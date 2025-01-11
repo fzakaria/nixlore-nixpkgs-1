@@ -1,49 +1,52 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Bori?= <theo1.bori@epitech.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] taterclient-ddnet: 10.0.1 -> 10.0.3
-Date: Sat, 11 Jan 2025 21:16:50 +0000
-Message-ID: <373039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] taterclient-ddnet: 10.0.1 -> 10.0.3
+Date: Sat, 11 Jan 2025 21:16:51 +0000
+Message-ID: <373039.patch.7db3aaafdaf0@nixpkgs.nixlore.dev>
+In-Reply-To: <373039@nixpkgs.nixlore.dev>
+References: <373039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373039/commits/7db3aaafdaf0d6246d944e9aba710b21d90e8a1e
 X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sjrc6/TaterClient-ddnet/compare/V10.0.1...V10.0.3
-
-In this PR I am also disabling the unfree Discord features, I talked with the upstream developper and he said that he will disable it anyway in the next version.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ta/taterclient-ddnet/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373039
-base-commit: 55077dd5f5c968818daa60dd1ca0e97dd78c364c
+diff --git a/pkgs/by-name/ta/taterclient-ddnet/package.nix b/pkgs/by-name/ta/taterclient-ddnet/package.nix
+index c203061f5164..55ad58d4abaf 100644
+--- a/pkgs/by-name/ta/taterclient-ddnet/package.nix
++++ b/pkgs/by-name/ta/taterclient-ddnet/package.nix
+@@ -34,18 +34,18 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "taterclient-ddnet";
+-  version = "10.0.1";
++  version = "10.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "sjrc6";
+     repo = "taterclient-ddnet";
+     tag = "V${finalAttrs.version}";
+-    hash = "sha256-mYT/njNzMwGOFKcWZMGOpS0DMu7Wy07nBP4wGpDi4Fc=";
++    hash = "sha256-RhOZuPsjyXq5UcM+5dawDi1BfjMMQ3K9O3PHkCg5sDI=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit (finalAttrs) pname src version;
+-    hash = "sha256-aJmdh9OthB2OyrFdxkq4xjLBphA7nn3JVmcNdJZ4pZ8=";
++    hash = "sha256-NDeHpf1iYApP/Y/DE7FGBu67ld6A0+8227oTVlOMe1M=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -94,6 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "CLIENT" true)
+     (lib.cmakeBool "SERVER" false)
+     (lib.cmakeBool "TOOLS" false)
++    (lib.cmakeBool "DISCORD" false)
+     (lib.cmakeFeature "CLIENT_EXECUTABLE" clientExecutable)
+   ];
+ 

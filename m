@@ -1,33 +1,45 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] pkgs/top-level: make package sets composable
-Date: Sat, 11 Jan 2025 11:47:59 +0000
-Message-ID: <303849.rc1911977047@nixpkgs.nixlore.dev>
-In-Reply-To: <303849.patch.2acca93befe5@nixpkgs.nixlore.dev>
-References: <303849@nixpkgs.nixlore.dev> <303849.patch.2acca93befe5@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jan 2025 12:02:19 +0000
+Message-ID: <303849.rc1911985032@nixpkgs.nixlore.dev>
+In-Reply-To: <303849.rc1911968685@nixpkgs.nixlore.dev>
+References: <303849@nixpkgs.nixlore.dev> <303849.rc1911968685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303849#discussion_r1911977047
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303849#discussion_r1911985032
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-> @@ -176,155 +176,104 @@ let
+> diff --git a/pkgs/test/top-level/stage.nix b/pkgs/test/top-level/stage.nix
+> @@ -0,0 +1,104 @@
 > [...]
-> +    });
-> +    # This is only cross when we are already cross, otherwise local.
-> +    # For the case of "native cross", i.e. pkgsCross.gnu64 on a x86_64-linux system, we need to adjust **both**
-> +    # localSystem **and** crossSystem, otherwise they're out of sync.
-> +    mkHybridPkgs = name: hybridAttrs: mkPkgs name (prevArgs: let
-> +        newSystem = (lib.systems.systemToAttrs (lib.defaultTo prevArgs.localSystem prevArgs.crossSystem or null)) // hybridAttrs;
-> +      in lib.optionalAttrs (stdenv.hostPlatform == stdenv.buildPlatform) { localSystem = newSystem; }
-> +      // lib.optionalAttrs (prevArgs ? crossSystem) { crossSystem = newSystem; }
+> +    && discardEvaluationErrors (pkgs.pkgsLinux.${set}.stdenv.buildPlatform.isLinux)
+> +    && discardEvaluationErrors (pkgs.pkgsMusl.${set}.stdenv.hostPlatform.isMusl)
+> +    && discardEvaluationErrors (pkgs.pkgsStatic.${set}.stdenv.hostPlatform.isStatic)
+> +    && discardEvaluationErrors (pkgs.pkgsi686Linux.${set}.stdenv.hostPlatform.isx86_32)
+> +    && discardEvaluationErrors (pkgs.pkgsx86_64Darwin.${set}.stdenv.hostPlatform.isx86_64);
+> +in
+> +
+> +# Appends same flags over and over again
 
-Cross-ness is not an intrinsic, but derived property of a build+host configuration.
-By differentiating on the presence of `crossSystem`, we're extending the configuration space from build+host to build+host+cross, which complicates the interface and/or user interface of Nixpkgs as a function.
+I'm referring to the `defaultHardeningFlags` which this package set adds. Consider:
 
-Concretely, a configuration where the `localSystem` and `crossSystem` are identical values should be indistinguishable from a configuration where only `localSystem` was passed.
-I believe this is currently not entirely the case, which is a bug.
+```
+% nix-instantiate --eval -A pkgs.pkgsExtraHardening.stdenv.cc.defaultHardeningFlags
+[ "bindnow" "format" "fortify" "fortify3" "pic" "relro" "stackprotector" "strictoverflow" "zerocallusedregs" "shadowstack" "pacret" "stackclashprotection" "trivialautovarinit" "shadowstack" "pacret" "stackclashprotection" "trivialautovarinit" ]
+```
 
-This particularly line with expression `prevArgs?crossSystem` seems either affected by or prone to that bug.
+and
+
+```
+nix-instantiate --eval -A pkgs.pkgsExtraHardening.pkgsExtraHardening.pkgsExtraHardening.stdenv.cc.defaultHardeningFlags
+[ "bindnow" "format" "fortify" "fortify3" "pic" "relro" "stackprotector" "strictoverflow" "zerocallusedregs" "shadowstack" "pacret" "stackclashprotection" "trivialautovarinit" "shadowstack" "pacret" "stackclashprotection" "trivialautovarinit" "shadowstack" "pacret" "stackclashprotection" "trivialautovarinit" "shadowstack" "pacret" "stackclashprotection" "trivialautovarinit" ]
+```
+
+A lot more flags, repeated.
+
+There's something odd going on, too: One layer of pkgsExtraHardening adds two instances of each of those flags...
+
+Anyway, this happens before this PR already, we just can't test idempotency here.

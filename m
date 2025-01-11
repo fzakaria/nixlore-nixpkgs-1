@@ -1,23 +1,22 @@
-From: "charludo" <charludo@users.noreply.github.com>
+From: "siddharth-narayan" <siddharth-narayan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pinchflat: init at 2025.3.17, nixos/pinchflat: init
-Date: Sat, 11 Jan 2025 13:44:04 +0000
-Message-ID: <364135.rc1912053233@nixpkgs.nixlore.dev>
-In-Reply-To: <364135.rc1912050930@nixpkgs.nixlore.dev>
-References: <364135@nixpkgs.nixlore.dev> <364135.rc1912050930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssl_quantum: init at 3.3.2
+Date: Sat, 11 Jan 2025 18:18:39 +0000
+Message-ID: <364167.rc1912139148@nixpkgs.nixlore.dev>
+In-Reply-To: <364167.rc1911957679@nixpkgs.nixlore.dev>
+References: <364167@nixpkgs.nixlore.dev> <364167.rc1911957679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364135#discussion_r1912053233
-X-GitHub-Login: charludo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364167#discussion_r1912139148
+X-GitHub-Login: siddharth-narayan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-> @@ -355,7 +355,6 @@ in
->        rstudio-server = 324;
->        localtimed = 325;
->        automatic-timezoned = 326;
-> -      whisparr = 328;
+> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+> @@ -264,7 +268,6 @@ let
+>                  --add-flags "rehash"
+>              ''
+>          + ''
+> -
 
-Oops, looks like I bungled that when migrating to `DynamicUser` 👀 
-Thanks for noticing, should be fixed now.
+Wow, I was wondering what caused the mass rebuild, but I thought it was just changing the postInstall code!

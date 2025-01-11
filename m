@@ -1,52 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.auditwheel: refactor
-Date: Sat, 11 Jan 2025 19:34:59 +0000
-Message-ID: <373013.patch.71e486cd10cc@nixpkgs.nixlore.dev>
-In-Reply-To: <373013@nixpkgs.nixlore.dev>
-References: <373013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.aiogram: 3.16.0 -> 3.17.0
+Date: Sat, 11 Jan 2025 19:35:07 +0000
+Message-ID: <373014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373013/commits/71e486cd10cc5d78490e25551c2d975a9a5ea9d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373014
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/auditwheel/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Diff: https://github.com/aiogram/aiogram/compare/refs/tags/v3.16.0...v3.17.0
 
-diff --git a/pkgs/development/python-modules/auditwheel/default.nix b/pkgs/development/python-modules/auditwheel/default.nix
-index c010fd7dce1d..831d9eeef95e 100644
---- a/pkgs/development/python-modules/auditwheel/default.nix
-+++ b/pkgs/development/python-modules/auditwheel/default.nix
-@@ -5,7 +5,7 @@
-   fetchPypi,
-   setuptools-scm,
-   pyelftools,
--  importlib-metadata,
-+  packaging,
-   pretend,
-   pytestCheckHook,
-   # non-python dependencies
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   version = "6.3.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     inherit pname version;
-@@ -29,7 +29,10 @@ buildPythonPackage rec {
- 
-   build-system = [ setuptools-scm ];
- 
--  dependencies = [ pyelftools ] ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
-+  dependencies = [
-+    packaging
-+    pyelftools
-+  ];
- 
-   nativeCheckInputs = [
-     pretend
+Changelog: https://github.com/aiogram/aiogram/releases/tag/v3.17.0
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373014
+base-commit: 430e618f93f5a55f2c5ebe6c546c6ac5ee906f51

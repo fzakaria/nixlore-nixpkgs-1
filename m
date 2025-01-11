@@ -1,185 +1,56 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.lazr: update & refactor
-Date: Sat, 11 Jan 2025 12:38:52 +0000
-Message-ID: <372858.c2585249491@nixpkgs.nixlore.dev>
-In-Reply-To: <372858@nixpkgs.nixlore.dev>
-References: <372858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bird: 2.16 -> 2.16.1
+Date: Sat, 11 Jan 2025 12:39:56 +0000
+Message-ID: <372920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372858#issuecomment-2585249491
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372920
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- ASPA: fixed parser bug in static protocol
+- ASPA: fixed static protocol reconfiguration
+- Babel: fixed seqno comparison
+- BSD: fixed onlink flag assumption with Netlink
+- Fixed memory alignment issues
+- Fixed possible rte src collisions in L3VPN
 
-Command: `nixpkgs-review pr 372858`
+Source: https://gitlab.nic.cz/labs/bird/-/blob/v2.16.1/NEWS
 
----
-### `x86_64-linux`
+## Things done
 
-  :x: 2 packages failed to build:
-
-- python313Packages.breezy
-- python313Packages.check-manifest
-
-  :white_check_mark: 38 packages built:
-
-- breezy (python312Packages.breezy)
-- cabal2nix
-- charmcraft
-- devpi-client
-- flatpak-builder
-- flatpak-builder.doc
-- flatpak-builder.installedTests
-- flatpak-builder.man
-- haskellPackages.cabal2nix-unstable
-- hydra
-- hydra.doc
-- luarocks-packages-updater
-- mailman
-- mailman-hyperkitty
-- nix-prefetch-bzr
-- nix-prefetch-scripts
-- nix-update-source
-- python312Packages.check-manifest
-- python312Packages.craft-application
-- python312Packages.craft-archives
-- python312Packages.launchpadlib
-- python312Packages.lazr-config
-- python312Packages.lazr-delegates
-- python312Packages.lazr-restfulclient
-- python312Packages.lazr-uri
-- python312Packages.wadllib
-- python313Packages.craft-application
-- python313Packages.craft-archives
-- python313Packages.launchpadlib
-- python313Packages.lazr-config
-- python313Packages.lazr-delegates
-- python313Packages.lazr-restfulclient
-- python313Packages.lazr-uri
-- python313Packages.wadllib
-- rockcraft
-- silver-platter
-- snapcraft
-- vcstool
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :x: 2 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python313Packages.breezy
-- python313Packages.check-manifest
-
-  :white_check_mark: 38 packages built:
-
-- breezy (python312Packages.breezy)
-- cabal2nix
-- charmcraft
-- devpi-client
-- flatpak-builder
-- flatpak-builder.doc
-- flatpak-builder.installedTests
-- flatpak-builder.man
-- haskellPackages.cabal2nix-unstable
-- hydra
-- hydra.doc
-- luarocks-packages-updater
-- mailman
-- mailman-hyperkitty
-- nix-prefetch-bzr
-- nix-prefetch-scripts
-- nix-update-source
-- python312Packages.check-manifest
-- python312Packages.craft-application
-- python312Packages.craft-archives
-- python312Packages.launchpadlib
-- python312Packages.lazr-config
-- python312Packages.lazr-delegates
-- python312Packages.lazr-restfulclient
-- python312Packages.lazr-uri
-- python312Packages.wadllib
-- python313Packages.craft-application
-- python313Packages.craft-archives
-- python313Packages.launchpadlib
-- python313Packages.lazr-config
-- python313Packages.lazr-delegates
-- python313Packages.lazr-restfulclient
-- python313Packages.lazr-uri
-- python313Packages.wadllib
-- rockcraft
-- silver-platter
-- snapcraft
-- vcstool
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :x: 2 packages failed to build:
-
-- python313Packages.breezy <https://gist.github.com/natsukium/85a91f1f6b08532eb26c0124386d0761>
-- python313Packages.check-manifest
-
-  :white_check_mark: 23 packages built:
-
-- breezy (python312Packages.breezy)
-- cabal2nix
-- devpi-client
-- haskellPackages.cabal2nix-unstable
-- luarocks-packages-updater
-- nix-prefetch-bzr
-- nix-prefetch-scripts
-- nix-update-source
-- python312Packages.check-manifest
-- python312Packages.launchpadlib
-- python312Packages.lazr-config
-- python312Packages.lazr-delegates
-- python312Packages.lazr-restfulclient
-- python312Packages.lazr-uri
-- python312Packages.wadllib
-- python313Packages.launchpadlib
-- python313Packages.lazr-config
-- python313Packages.lazr-delegates
-- python313Packages.lazr-restfulclient
-- python313Packages.lazr-uri
-- python313Packages.wadllib
-- silver-platter
-- vcstool
-
----
-### `aarch64-darwin`
-
-  :x: 2 packages failed to build:
-
-- python313Packages.breezy <https://gist.github.com/natsukium/926f54a7447840b46674b0b0e8d3e888>
-- python313Packages.check-manifest
-
-  :white_check_mark: 23 packages built:
-
-- breezy (python312Packages.breezy)
-- cabal2nix
-- devpi-client
-- haskellPackages.cabal2nix-unstable
-- luarocks-packages-updater
-- nix-prefetch-bzr
-- nix-prefetch-scripts
-- nix-update-source
-- python312Packages.check-manifest
-- python312Packages.launchpadlib
-- python312Packages.lazr-config
-- python312Packages.lazr-delegates
-- python312Packages.lazr-restfulclient
-- python312Packages.lazr-uri
-- python312Packages.wadllib
-- python313Packages.launchpadlib
-- python313Packages.lazr-config
-- python313Packages.lazr-delegates
-- python313Packages.lazr-restfulclient
-- python313Packages.lazr-uri
-- python313Packages.wadllib
-- silver-platter
-- vcstool
+GitHub: https://github.com/NixOS/nixpkgs/pull/372920
+base-commit: 48d5c5fec28f21dd4c49c47d4cf90790d5cee6df

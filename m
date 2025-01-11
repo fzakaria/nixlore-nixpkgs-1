@@ -1,17 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkg cockpit: error enabling admin controls when using cockpit from a different machine within the same network
-Date: Sat, 11 Jan 2025 01:44:37 +0000
-Message-ID: <370118.c2584991336@nixpkgs.nixlore.dev>
-In-Reply-To: <370118@nixpkgs.nixlore.dev>
-References: <370118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fheroes2: 1.1.4 -> 1.1.5
+Date: Sat, 11 Jan 2025 02:19:48 +0000
+Message-ID: <370515.merged.1736561988@nixpkgs.nixlore.dev>
+In-Reply-To: <370515@nixpkgs.nixlore.dev>
+References: <370515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370118#issuecomment-2584991336
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370515
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested it in my instance
-
-It is having this issue :| https://github.com/cockpit-project/cockpit/issues/20150
+Merged into master as 9406b0eda479170a2636c3abc8129ccfc8b8c52b.

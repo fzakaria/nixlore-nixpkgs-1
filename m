@@ -1,41 +1,41 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] home-assistant-custom-components.midea-air-appliances-lan: 0.9.4 -> 0.9.6
-Date: Sat, 11 Jan 2025 14:48:15 +0000
-Message-ID: <372947.patch.06ea272b857d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] home-assistant-custom-components.smartthinq-sensors: 0.40.3 -> 0.41.1
+Date: Sat, 11 Jan 2025 14:48:16 +0000
+Message-ID: <372947.patch.b7f0133ab3ba@nixpkgs.nixlore.dev>
 In-Reply-To: <372947@nixpkgs.nixlore.dev>
 References: <372947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372947/commits/06ea272b857d29d779564c3b32b9d3a592ca59b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372947/commits/b7f0133ab3baba75117f6f1958bd6c96e87a84c4
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nbogojevic/homeassistant-midea-air-appliances-lan/compare/v0.9.4...v0.9.6
+Diff: https://github.com/ollo69/ha-smartthinq-sensors/compare/v0.40.3...v0.41.1
 
-Changelog: https://github.com/nbogojevic/homeassistant-midea-air-appliances-lan/releases/tag/v0.9.6
+Changelog: https://github.com/ollo69/ha-smartthinq-sensors/releases/tag/v0.41.1
 ---
- .../custom-components/midea-air-appliances-lan/package.nix    | 4 ++--
+ .../custom-components/smartthinq-sensors/package.nix          | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/midea-air-appliances-lan/package.nix b/pkgs/servers/home-assistant/custom-components/midea-air-appliances-lan/package.nix
-index 9195553ba62b..8e4b7ca0059c 100644
---- a/pkgs/servers/home-assistant/custom-components/midea-air-appliances-lan/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/midea-air-appliances-lan/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/smartthinq-sensors/package.nix b/pkgs/servers/home-assistant/custom-components/smartthinq-sensors/package.nix
+index daeb34c4adee..89609238a092 100644
+--- a/pkgs/servers/home-assistant/custom-components/smartthinq-sensors/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/smartthinq-sensors/package.nix
+@@ -10,13 +10,13 @@
  buildHomeAssistantComponent rec {
-   owner = "nbogojevic";
-   domain = "midea_dehumidifier_lan";
--  version = "0.9.4";
-+  version = "0.9.6";
+   owner = "ollo69";
+   domain = "smartthinq_sensors";
+-  version = "0.40.3";
++  version = "0.41.1";
  
    src = fetchFromGitHub {
      inherit owner;
-     repo = "homeassistant-midea-air-appliances-lan";
+     repo = "ha-smartthinq-sensors";
      rev = "v${version}";
--    hash = "sha256-Fl8qwsW9NdjnYdu7IGQDelXTLqNx5ioUoxkhv+p5L0I=";
-+    hash = "sha256-61LAecJRHQi9/Wf4L25HwAMOV5Yzsr8irAnh5xuWJ7c=";
+-    hash = "sha256-mcxXBnVGrlVxbSi+IwmGJiWqy5PlQmHQl+hgW6i7NFc=";
++    hash = "sha256-L0diABbUq/0wmwvhHeMOg6ieNrvM+LWZ/ynezEpBblk=";
    };
  
-   dependencies = [ midea-beautiful-air ];
+   dependencies = [

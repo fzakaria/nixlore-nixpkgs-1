@@ -1,22 +1,19 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiramisu: 2.0-unstable-2023-03-29 -> 2.0.20240610
-Date: Sat, 11 Jan 2025 12:33:01 +0000
-Message-ID: <372917.rc1912005495@nixpkgs.nixlore.dev>
-In-Reply-To: <372917.patch.6b30c2f7ead5@nixpkgs.nixlore.dev>
-References: <372917@nixpkgs.nixlore.dev> <372917.patch.6b30c2f7ead5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] searxng: 0-unstable-2024-11-25 -> 0-unstable-2025-01-10
+Date: Sat, 11 Jan 2025 12:34:34 +0000
+Message-ID: <372758.r2544711509@nixpkgs.nixlore.dev>
+In-Reply-To: <372758@nixpkgs.nixlore.dev>
+References: <372758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372917#discussion_r1912005495
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372758#pullrequestreview-2544711509
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tiramisu/package.nix b/pkgs/by-name/ti/tiramisu/package.nix
-> @@ -10,12 +10,11 @@
->  stdenv.mkDerivation rec {
->    pname = "tiramisu";
->    # FIXME: once a newer release in upstream is available
+Approved.
 
-```suggestion
-```
+Thanks!
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

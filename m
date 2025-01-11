@@ -1,114 +1,56 @@
 From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] nixosTests.systemd-ssh-proxy: init
-Date: Sat, 11 Jan 2025 16:39:17 +0000
-Message-ID: <372979.patch.8a641ddffed5@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] doc/rl-2505: document systemd-ssh-generator changes
+Date: Sat, 11 Jan 2025 16:39:18 +0000
+Message-ID: <372979.patch.a0962df9025d@nixpkgs.nixlore.dev>
 In-Reply-To: <372979@nixpkgs.nixlore.dev>
 References: <372979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372979/commits/8a641ddffed541fba82ad6e4587ffc5aee3eb7ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372979/commits/a0962df9025d8b981f598978601038aa9b8c0648
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix         |  1 +
- nixos/tests/systemd-ssh-proxy.nix | 76 +++++++++++++++++++++++++++++++
- 2 files changed, 77 insertions(+)
- create mode 100644 nixos/tests/systemd-ssh-proxy.nix
+ doc/manpage-urls.json                             |  2 ++
+ nixos/doc/manual/release-notes/rl-2505.section.md | 13 +++++++++++++
+ 2 files changed, 15 insertions(+)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 24d6e0725f2a..9193156cfd53 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1067,6 +1067,7 @@ in {
-   systemd-portabled = handleTest ./systemd-portabled.nix {};
-   systemd-repart = handleTest ./systemd-repart.nix {};
-   systemd-resolved = handleTest ./systemd-resolved.nix {};
-+  systemd-ssh-proxy = runTest ./systemd-ssh-proxy.nix;
-   systemd-shutdown = handleTest ./systemd-shutdown.nix {};
-   systemd-sysupdate = runTest ./systemd-sysupdate.nix;
-   systemd-sysusers-mutable = runTest ./systemd-sysusers-mutable.nix;
-diff --git a/nixos/tests/systemd-ssh-proxy.nix b/nixos/tests/systemd-ssh-proxy.nix
-new file mode 100644
-index 000000000000..7f19cfcce09d
---- /dev/null
-+++ b/nixos/tests/systemd-ssh-proxy.nix
-@@ -0,0 +1,76 @@
-+{
-+  pkgs,
-+  lib,
-+  config,
-+  ...
-+}:
-+# This tests that systemd-ssh-proxy and systemd-ssh-generator work correctly with:
-+# - a local unix socket on the same system
-+# - a vsock socket inside a vm
-+let
-+  inherit (import ./ssh-keys.nix pkgs)
-+    snakeOilEd25519PrivateKey
-+    snakeOilEd25519PublicKey
-+    ;
-+  qemu = config.nodes.virthost.virtualisation.qemu.package;
-+  iso =
-+    (import ../lib/eval-config.nix {
-+      inherit (pkgs.stdenv.hostPlatform) system;
-+      modules = [
-+        ../modules/installer/cd-dvd/iso-image.nix
-+        {
-+          services.openssh = {
-+            enable = true;
-+            settings.PermitRootLogin = "prohibit-password";
-+          };
-+          isoImage.isoBaseName = lib.mkForce "nixos";
-+          isoImage.makeBiosBootable = true;
-+          system.stateVersion = lib.trivial.release;
-+        }
-+      ];
-+    }).config.system.build.isoImage;
-+in
-+{
-+  name = "systemd-ssh-proxy";
-+  meta.maintainers = with pkgs.lib.maintainers; [ marie ];
+diff --git a/doc/manpage-urls.json b/doc/manpage-urls.json
+index 63f877dcb660..8b3b58c15125 100644
+--- a/doc/manpage-urls.json
++++ b/doc/manpage-urls.json
+@@ -228,6 +228,8 @@
+   "systemd-socket-activate(1)": "https://www.freedesktop.org/software/systemd/man/systemd-socket-activate.html",
+   "systemd-socket-proxyd(8)": "https://www.freedesktop.org/software/systemd/man/systemd-socket-proxyd.html",
+   "systemd-soft-reboot.service(8)": "https://www.freedesktop.org/software/systemd/man/systemd-soft-reboot.service.html",
++  "systemd-ssh-generator(8)": "https://www.freedesktop.org/software/systemd/man/systemd-ssh-generator.html",
++  "systemd-ssh-proxy(1)": "https://www.freedesktop.org/software/systemd/man/systemd-ssh-proxy.html",
+   "systemd-stdio-bridge(1)": "https://www.freedesktop.org/software/systemd/man/systemd-stdio-bridge.html",
+   "systemd-stub(7)": "https://www.freedesktop.org/software/systemd/man/systemd-stub.html",
+   "systemd-suspend-then-hibernate.service(8)": "https://www.freedesktop.org/software/systemd/man/systemd-suspend-then-hibernate.service.html",
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 37dab65d2eba..401dcff540bd 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -457,6 +457,19 @@
+ 
+ - GOverlay has been updated to 1.2, please check the [upstream changelog](https://github.com/benjamimgois/goverlay/releases) for more details.
+ 
++- systemd's {manpage}`systemd-ssh-generator(8)` now works out of the box on NixOS.
++  - You can ssh into VMs without any networking configuration if your hypervisor configures the vm to support AF_VSOCK.
++    It still requires the usual ssh authentication methods.
++  - An SSH key for the root user can be provisioned using the `ssh.authorized_keys.root` systemd credential.
++    This can be useful for booting an installation image and providing the SSH key with an smbios string.
++  - SSH can be used for suid-less privilege escalation on the local system without having to rely on networking:
++    ```shell
++    ssh root@.host
++    ```
++  - systemd's {manpage}`systemd-ssh-proxy(1)` is enabled by default. It can be disabled using [`programs.ssh.systemd-ssh-proxy.enable`](#opt-programs.ssh.systemd-ssh-proxy.enable).
 +
-+  nodes = {
-+    virthost = {
-+      services.openssh = {
-+        enable = true;
-+        settings.PermitRootLogin = "prohibit-password";
-+      };
-+      users.users = {
-+        root.openssh.authorizedKeys.keys = [ snakeOilEd25519PublicKey ];
-+        nixos = {
-+          isNormalUser = true;
-+        };
-+      };
-+      systemd.services.test-vm = {
-+        script = "${lib.getExe qemu} --nographic -smp 1 -m 512 -cdrom ${iso}/iso/nixos.iso -device vhost-vsock-pci,guest-cid=3 -smbios type=11,value=\"io.systemd.credential:ssh.authorized_keys.root=${snakeOilEd25519PublicKey}\"";
-+      };
-+    };
-+  };
++- SSH host key generation has been separated into the dedicated systemd service sshd-keygen.service.
 +
-+  testScript = ''
-+    virthost.systemctl("start test-vm.service")
-+
-+    virthost.succeed("mkdir -p ~/.ssh")
-+    virthost.succeed("cp '${snakeOilEd25519PrivateKey}' ~/.ssh/id_ed25519")
-+    virthost.succeed("chmod 600 ~/.ssh/id_ed25519")
-+
-+    with subtest("ssh into a vm with vsock"):
-+      virthost.wait_until_succeeds("systemctl is-active test-vm.service")
-+      virthost.wait_until_succeeds("ssh -i ~/.ssh/id_ed25519 vsock/3 echo meow | grep meow")
-+      virthost.wait_until_succeeds("ssh -i ~/.ssh/id_ed25519 vsock/3 shutdown now")
-+      virthost.wait_until_succeeds("! systemctl is-active test-vm.service")
-+
-+    with subtest("elevate permissions using local ssh socket"):
-+      virthost.wait_for_unit("sshd-unix-local.socket")
-+      virthost.succeed("sudo --user=nixos mkdir -p /home/nixos/.ssh")
-+      virthost.succeed("cp ~/.ssh/id_ed25519 /home/nixos/.ssh/id_ed25519")
-+      virthost.succeed("chmod 600 /home/nixos/.ssh/id_ed25519")
-+      virthost.succeed("chown nixos /home/nixos/.ssh/id_ed25519")
-+      virthost.succeed("sudo --user=nixos ssh -o StrictHostKeyChecking=no -o IdentitiesOnly=yes -i /home/nixos/.ssh/id_ed25519 root@.host whoami | grep root")
-+  '';
-+}
+ - [`services.mongodb`](#opt-services.mongodb.enable) is now compatible with the `mongodb-ce` binary package. To make use of it, set [`services.mongodb.package`](#opt-services.mongodb.package) to `pkgs.mongodb-ce`.
+ 
+ - [`services.jupyter`](#opt-services.jupyter.enable) is now compatible with `Jupyter Notebook 7`. See [the migration guide](https://jupyter-notebook.readthedocs.io/en/latest/migrate_to_notebook7.html) for details.

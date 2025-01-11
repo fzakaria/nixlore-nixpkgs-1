@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xfce.Ristretto can not open heif images
-Date: Sat, 11 Jan 2025 13:52:54 +0000
-Message-ID: <372885.closed.1736603574@nixpkgs.nixlore.dev>
-In-Reply-To: <372885@nixpkgs.nixlore.dev>
-References: <372885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchy: init at 1.2.7
+Date: Sat, 11 Jan 2025 13:53:05 +0000
+Message-ID: <372709.r2544849720@nixpkgs.nixlore.dev>
+In-Reply-To: <372709@nixpkgs.nixlore.dev>
+References: <372709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372885
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372709#pullrequestreview-2544849720
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Defelo <Defelo@users.noreply.github.com>

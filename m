@@ -1,15 +1,63 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.lazy: 1.4 -> 1.6
-Date: Sat, 11 Jan 2025 02:43:22 +0000
-Message-ID: <372649.merged.1736563402@nixpkgs.nixlore.dev>
-In-Reply-To: <372649@nixpkgs.nixlore.dev>
-References: <372649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.jedi-language-server: 0.42.0 -> 0.43.1
+Date: Sat, 11 Jan 2025 02:48:09 +0000
+Message-ID: <372750.c2585032075@nixpkgs.nixlore.dev>
+In-Reply-To: <372750@nixpkgs.nixlore.dev>
+References: <372750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372750#issuecomment-2585032075
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55e0b798c50eee79abb69936683a2a5f3a58409b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372750`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.jedi-language-server
+- python313Packages.jedi-language-server
+- vimPlugins.YouCompleteMe
+- vscode-extensions.ms-python.python
+- ycmd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.jedi-language-server
+- python313Packages.jedi-language-server
+- vimPlugins.YouCompleteMe
+- vscode-extensions.ms-python.python
+- ycmd
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.jedi-language-server
+- python313Packages.jedi-language-server
+- vimPlugins.YouCompleteMe
+- vscode-extensions.ms-python.python
+- ycmd
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.jedi-language-server
+- python313Packages.jedi-language-server
+- vimPlugins.YouCompleteMe
+- vscode-extensions.ms-python.python
+- ycmd

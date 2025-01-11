@@ -1,15 +1,27 @@
-From: "mahtaran" <mahtaran@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.mkdocs-material-insiders: init at 9.5.40-insiders-4.53.14
-Date: Fri, 10 Jan 2025 22:27:59 +0000
-Message-ID: <344616.c2584548298@nixpkgs.nixlore.dev>
-In-Reply-To: <344616@nixpkgs.nixlore.dev>
-References: <344616@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jan 2025 11:06:40 +0000
+Message-ID: <344616.rc1911965436@nixpkgs.nixlore.dev>
+In-Reply-To: <344616.patch.daf2506c851e@nixpkgs.nixlore.dev>
+References: <344616@nixpkgs.nixlore.dev> <344616.patch.daf2506c851e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344616#issuecomment-2584548298
-X-GitHub-Login: mahtaran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344616#discussion_r1911965436
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@misuzu apologies for taking a little while, but I have just rebased & updated this PR to the latest version of the package!
+> diff --git a/pkgs/development/python-modules/mkdocs-material-insiders/default.nix b/pkgs/development/python-modules/mkdocs-material-insiders/default.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +  pname = "mkdocs-material";
+> +  version = "9.5.49-insiders-4.53.14";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "squidfunk";
+> +    repo = "mkdocs-material-insiders";
+> +    private = true;
+
+imo this package should be in your own repo, we already have [mkdocs-material](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/python-modules/mkdocs-material/default.nix) in nixpkgs which can be built by hydra without impure tricks

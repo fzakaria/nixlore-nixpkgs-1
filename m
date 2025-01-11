@@ -1,67 +1,52 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] weidu: add darwin support
-Date: Sat, 11 Jan 2025 01:13:12 +0000
-Message-ID: <372808.patch.38f32ee49ef9@nixpkgs.nixlore.dev>
-In-Reply-To: <372808@nixpkgs.nixlore.dev>
-References: <372808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apple-sdk: use llvm-readtapi instead of tapi
+Date: Sat, 11 Jan 2025 01:13:16 +0000
+Message-ID: <372801.rc1911785161@nixpkgs.nixlore.dev>
+In-Reply-To: <372801.rc1911779595@nixpkgs.nixlore.dev>
+References: <372801@nixpkgs.nixlore.dev> <372801.rc1911779595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372808/commits/38f32ee49ef9cf711bb97b110fca9379063b4b37
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372801#discussion_r1911785161
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/weidu/package.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/ap/apple-sdk/common/process-stubs.nix b/pkgs/by-name/ap/apple-sdk/common/process-stubs.nix
+> @@ -10,36 +10,32 @@ in
+> [...]
+>              .
+>            end
+>            | .main_library.reexported_libraries[].names[] |= select([.] | inside($libs) | not)
+> -        ' usr/lib/$libSystem > usr/lib/$libSystem~
+> -        mv usr/lib/$libSystem~ usr/lib/$libSystem
+> +        ' > usr/lib/$libSystem~
+> +        # Convert libSystem back to tbd-v4 because not all tooling supports the JSON-based format yet.
+> +        llvm-readtapi -delete-input --filetype=tbd-v4 usr/lib/$libSystem~ -o usr/lib/$libSystem
 
-diff --git a/pkgs/by-name/we/weidu/package.nix b/pkgs/by-name/we/weidu/package.nix
-index a8ca4c2422de..02b4b13371a5 100644
---- a/pkgs/by-name/we/weidu/package.nix
-+++ b/pkgs/by-name/we/weidu/package.nix
-@@ -6,7 +6,7 @@
-   ocaml-ng,
-   perl,
-   which,
--  gnumake42,
-+  fetchpatch,
- }:
- 
- let
-@@ -27,9 +27,17 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-+vkKTzFZdAzY2dL+mZ4A0PDxhTKGgs9bfArz7S6b4m4=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/WeiDUorg/weidu/commit/bb90190d8bf7d102952c07d8288a7dc6c7a3322e.patch";
-+      hash = "sha256-Z4hHdMR1dYjJeERJSqlYynyPu2CvE6+XJuCr9ogDmvk=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substitute sample.Configuration Configuration \
-       --replace /usr/bin ${lib.makeBinPath [ ocaml' ]} \
-+      --replace /usr/local/bin ${lib.makeBinPath [ ocaml' ]} \
-       --replace elkhound ${elkhound}/bin/elkhound
- 
-     mkdir -p obj/{.depend,x86_LINUX}
-@@ -43,7 +51,6 @@ stdenv.mkDerivation rec {
-     ocaml'
-     perl
-     which
--    gnumake42
-   ];
- 
-   buildFlags = [
-@@ -69,7 +76,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://weidu.org";
-     license = licenses.gpl2Only;
-     maintainers = with maintainers; [ peterhoeg ];
--    # should work fine on both Darwin and Windows
--    platforms = platforms.linux;
-+    # should work fine on Windows
-+    platforms = platforms.unix;
-   };
- }
+That’s correct. `llvm-readtapi` uses a single dash for most commands and arguments.
+```
+OVERVIEW: LLVM TAPI file reader and transformer
+
+USAGE: USAGE: llvm-readtapi <command> [-arch <architecture> <options>]* <inputs> [-o <output>]*
+
+COMMANDS:
+  -compare compare tapi files for library differences
+  -extract extract <architecture> from input file
+  -merge   merge the input files that represent the same library
+  -remove  remove <architecture> from input file
+  -stubify create a tapi file from a dynamic library or framework
+
+OPTIONS:
+  --arch=<architecture> specify the <architecture>
+  -compact              write compact tapi output file
+  -delete-input         delete and replace input file on success
+  -delete-private-libraries
+                        delete private system dynamic libraries and frameworks
+  --filetype=<value>    specify the output file type (tbd-v3, tbd-v4 or tbd-v5)
+  -help                 display this help
+  --o=<file>            write output to <file>
+  -t                    logs each library loaded, useful for debugging problems with search paths where the wrong library is loaded
+  -version              print the llvm-readtapi version
+  -v                    alias for --version
+```

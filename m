@@ -1,29 +1,29 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] libspeechprovider: init at 1.0.3
-Date: Sat, 11 Jan 2025 00:18:04 +0000
-Message-ID: <372795.patch.c3e488cb5cbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] libspiel: init at 1.0.3
+Date: Sat, 11 Jan 2025 00:18:05 +0000
+Message-ID: <372795.patch.f610cf47efbc@nixpkgs.nixlore.dev>
 In-Reply-To: <372795@nixpkgs.nixlore.dev>
 References: <372795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372795/commits/c3e488cb5cbd4df92379ffe39bc4b186a44d5fa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372795/commits/f610cf47efbc94b3ce72c1f9deb03459f322e0dc
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/project-spiel/libspeechprovider
+https://github.com/project-spiel/libspiel
 ---
- pkgs/by-name/li/libspeechprovider/package.nix | 58 +++++++++++++++++++
- 1 file changed, 58 insertions(+)
- create mode 100644 pkgs/by-name/li/libspeechprovider/package.nix
+ pkgs/by-name/li/libspiel/package.nix | 67 ++++++++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
+ create mode 100644 pkgs/by-name/li/libspiel/package.nix
 
-diff --git a/pkgs/by-name/li/libspeechprovider/package.nix b/pkgs/by-name/li/libspeechprovider/package.nix
+diff --git a/pkgs/by-name/li/libspiel/package.nix b/pkgs/by-name/li/libspiel/package.nix
 new file mode 100644
-index 000000000000..b52e912a38c2
+index 000000000000..5b67872a4b09
 --- /dev/null
-+++ b/pkgs/by-name/li/libspeechprovider/package.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/by-name/li/libspiel/package.nix
+@@ -0,0 +1,67 @@
 +{
 +  lib,
 +  stdenv,
@@ -35,10 +35,12 @@ index 000000000000..b52e912a38c2
 +  gobject-introspection,
 +  gi-docgen,
 +  glib,
++  gst_all_1,
++  libspeechprovider,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "libspeechprovider";
++  pname = "libspiel";
 +  version = "1.0.3";
 +
 +  outputs = [
@@ -49,9 +51,9 @@ index 000000000000..b52e912a38c2
 +
 +  src = fetchFromGitHub {
 +    owner = "project-spiel";
-+    repo = "libspeechprovider";
-+    rev = "SPEECHPROVIDER_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}}";
-+    hash = "sha256-OUIK2PWnAh6zEqYV8a/YJw8L0bsewA5wnD3rEbIFZ3U=";
++    repo = "libspiel";
++    rev = "SPIEL_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
++    hash = "sha256-brxSRfQD71BWeoQ4bZILxyiFZY31uU8b5e/qCZ/AxPk=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -61,6 +63,12 @@ index 000000000000..b52e912a38c2
 +    python3
 +    gobject-introspection
 +    gi-docgen
++  ];
++
++  buildInputs = [
++    gst_all_1.gstreamer
++    gst_all_1.gst-plugins-base
++    libspeechprovider
 +  ];
 +
 +  propagatedBuildInputs = [
@@ -75,10 +83,11 @@ index 000000000000..b52e912a38c2
 +  # '';
 +
 +  meta = {
-+    description = "Speech Provider Resources";
-+    homepage = "https://github.com/project-spiel/libspeechprovider";
-+    license = lib.licenses.asl20;
++    description = "Speech synthesis client library";
++    homepage = "https://github.com/project-spiel/libspiel";
++    license = lib.licenses.lgpl21Only;
 +    maintainers = with lib.maintainers; [ jtojnar ];
++    mainProgram = "spiel";
 +    platforms = lib.platforms.unix;
 +  };
 +})

@@ -1,39 +1,45 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] home-assistant-custom-lovelace-modules.card-mod: 3.4.3 -> 3.5.0
-Date: Sat, 11 Jan 2025 14:48:17 +0000
-Message-ID: <372947.patch.4b72b2e52b01@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] home-assistant-custom-lovelace-modules.universal-remote-card: 4.3.4 -> 4.3.5
+Date: Sat, 11 Jan 2025 14:48:18 +0000
+Message-ID: <372947.patch.5006485e94c6@nixpkgs.nixlore.dev>
 In-Reply-To: <372947@nixpkgs.nixlore.dev>
 References: <372947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372947/commits/4b72b2e52b01ca26abc1e379acfd029ccd5383c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372947/commits/5006485e94c6d2f720d500c1f7f5d47ee3690c16
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/thomasloven/lovelace-card-mod/compare/v3.4.3...v3.5.0
+Diff: https://github.com/Nerwyn/android-tv-card/compare/4.3.4...4.3.5
 ---
- .../custom-lovelace-modules/card-mod/package.nix              | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../universal-remote-card/package.nix                       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/card-mod/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/card-mod/package.nix
-index 28f3c6f6e94c..8a6df713f416 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/card-mod/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/card-mod/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
+index 96795efb62be..cb6a6963faf3 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
+@@ -6,18 +6,18 @@
  
  buildNpmPackage rec {
-   pname = "lovelace-card-mod";
--  version = "3.4.3";
-+  version = "3.5.0";
+   pname = "universal-remote-card";
+-  version = "4.3.4";
++  version = "4.3.5";
  
    src = fetchFromGitHub {
-     owner = "thomasloven";
-     repo = "lovelace-card-mod";
-     rev = "v${version}";
--    hash = "sha256-LFKOTu0SBeHpf8Hjvsgc/xOUux9d4lBCshdD9u7eO5o=";
-+    hash = "sha256-MjeLbo1r/PMbzDfZurZYm1fHUukHfzOx6njRgEB8rWk=";
+     owner = "Nerwyn";
+     repo = "android-tv-card";
+     rev = version;
+-    hash = "sha256-PTVO84HwxmLdwWNsSA8FfcVqPREyVVSuDbXbcZm63+E=";
++    hash = "sha256-xc0xgCj+m9+xslAgnbZxeD7KEFgTK9WdaMjOhhWopFs=";
    };
  
-   npmDepsHash = "sha256-JJexFmVbDHi2JCiCpcDupzVf0xfwy+vqWILq/dLVcBo=";
+   patches = [ ./dont-call-git.patch ];
+ 
+-  npmDepsHash = "sha256-nh8JG+cH3KgSwlTvu5wvrBgPIOXN0LXIKh/RmYw2OO0=";
++  npmDepsHash = "sha256-qw8EignkEJIt85UJPLu2zuno95d3oSGnCujX7vgns/M=";
+ 
+   installPhase = ''
+     runHook preInstall

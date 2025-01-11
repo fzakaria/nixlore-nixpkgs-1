@@ -1,39 +1,45 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Parth" <Parth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.jsonconversion: disable failing test on Python 3.13
-Date: Sat, 11 Jan 2025 22:36:18 +0000
-Message-ID: <373057.patch.66de21965a6c@nixpkgs.nixlore.dev>
-In-Reply-To: <373057@nixpkgs.nixlore.dev>
-References: <373057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lockbook: 0.9.15 -> 0.9.16
+Date: Sat, 11 Jan 2025 22:51:08 +0000
+Message-ID: <373058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373057/commits/66de21965a6c8f9e91916a6f9aec5e6d86066dbe
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373058
+X-GitHub-Login: Parth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jsonconversion/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## Things done
 
-diff --git a/pkgs/development/python-modules/jsonconversion/default.nix b/pkgs/development/python-modules/jsonconversion/default.nix
-index 0b1976b5e785..50bda6d36865 100644
---- a/pkgs/development/python-modules/jsonconversion/default.nix
-+++ b/pkgs/development/python-modules/jsonconversion/default.nix
-@@ -5,6 +5,7 @@
-   numpy,
-   pdm-backend,
-   pytestCheckHook,
-+  pythonAtLeast,
-   pythonOlder,
-   setuptools,
- }:
-@@ -41,6 +42,8 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "jsonconversion" ];
- 
-+  disabledTests = lib.optionals (pythonAtLeast "3.13") [ "test_dict" ];
-+
-   meta = with lib; {
-     description = "This python module helps converting arbitrary Python objects into JSON strings and back";
-     homepage = "https://github.com/DLR-RM/python-jsonconversion";
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373058
+base-commit: df3ea3c29a7792e8103625dcef3802cc135dc87d

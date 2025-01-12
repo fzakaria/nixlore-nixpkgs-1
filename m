@@ -1,31 +1,27 @@
-From: "docbobo" <docbobo@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] igir: 2.11.0 -> 3.0.2, adding support for darwin
-Date: Sun, 12 Jan 2025 20:06:49 +0000
-Message-ID: <372184.rc1912527287@nixpkgs.nixlore.dev>
-In-Reply-To: <372184.rc1912522437@nixpkgs.nixlore.dev>
-References: <372184@nixpkgs.nixlore.dev> <372184.rc1912522437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] multiqc: init at 1.26
+Date: Sun, 12 Jan 2025 20:07:36 +0000
+Message-ID: <372510.rc1912527386@nixpkgs.nixlore.dev>
+In-Reply-To: <372510.patch.77d19d14b4a0@nixpkgs.nixlore.dev>
+References: <372510@nixpkgs.nixlore.dev> <372510.patch.77d19d14b4a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372184#discussion_r1912527287
-X-GitHub-Login: docbobo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372510#discussion_r1912527386
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ig/igir/package.nix b/pkgs/by-name/ig/igir/package.nix
-> @@ -2,46 +2,87 @@
+> diff --git a/pkgs/development/python-modules/spectra/default.nix b/pkgs/development/python-modules/spectra/default.nix
+> @@ -0,0 +1,25 @@
 > [...]
-> +      -exec install_name_tool -change /opt/homebrew/opt/sdl2/lib/libSDL2-2.0.0.dylib ${SDL2}/lib/libSDL2-2.0.0.dylib {} \;
+> +  version = "0.0.11";
+> +  pname = "spectra";
 > +
-> +    # Fix maxcso
-> +    find $out/lib/node_modules/igir/node_modules/@emmercm/ -name maxcso -executable -type f \
-> +      -exec install_name_tool -change /opt/homebrew/opt/libuv/lib/libuv.1.dylib ${libuv}/lib/libuv.1.dylib {} \;
-> +    find $out/lib/node_modules/igir/node_modules/@emmercm/ -name maxcso -executable -type f \
-> +      -exec install_name_tool -change /opt/homebrew/opt/lz4/lib/liblz4.1.dylib ${lz4.lib}/lib/liblz4.1.dylib {} \;
-> +  '';
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-jrNipRh8tjzuE80BGGeZwMeRo6077FeyeRMuElIXYrg=";
+> +  };
+> +  doCheck = false;
 
-Tried it, does not work. The comment on top of [fixDarwinDylibNames](https://github.com/NixOS/nixpkgs/blob/c79c52d6ddeccbdfa7366d7cbd732d59ee33c36f/pkgs/build-support/setup-hooks/fix-darwin-dylib-names.sh#L9-L11) also says:
-
-> This setup hook fixes dylibs by setting their install names to their absolute path
-
-However, we need to replace the absolute path inside the binaries compiled for homebrew to reference the corresponding libraries in nix.
+Please add a comment explaining why checks are disabled.

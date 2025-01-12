@@ -1,35 +1,26 @@
-From: "Dalton Luce" <daltonluce42@gmail.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add da-luce
-Date: Sun, 12 Jan 2025 23:34:01 +0000
-Message-ID: <373316.patch.f42791fa124a@nixpkgs.nixlore.dev>
-In-Reply-To: <373316@nixpkgs.nixlore.dev>
-References: <373316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mermaid-cli: 10.9.0 -> 11.4.2
+Date: Sun, 12 Jan 2025 23:34:02 +0000
+Message-ID: <373315.c2585964741@nixpkgs.nixlore.dev>
+In-Reply-To: <373315@nixpkgs.nixlore.dev>
+References: <373315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373316/commits/f42791fa124a825a8b47292410b435fe364048db
-X-GitHub-Login: da-luce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373315#issuecomment-2585964741
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index bb25b9c485b4..def877e3927a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4956,6 +4956,12 @@
-     name = "Dov Alperin";
-     keys = [ { fingerprint = "4EED 5096 B925 86FA 1101  6673 7F2C 07B9 1B52 BB61"; } ];
-   };
-+  da-luce = {
-+    email = "daltonluce42@gmail.com";
-+    github = "da-luce";
-+    githubId = 102048662;
-+    name = "Dalton Luce";
-+  };
-   damhiya = {
-     name = "SoonWon Moon";
-     email = "damhiya@gmail.com";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373315`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mermaid-cli

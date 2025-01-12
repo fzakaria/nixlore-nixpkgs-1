@@ -1,40 +1,39 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] python312Packages.zarr: 3.0.2 -> 3.0.4
-Date: Sun, 12 Jan 2025 17:52:34 +0000
-Message-ID: <373248.patch.843cad0caee6@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] python312Packages.zarr: don't test flaky tests
+Date: Sun, 12 Jan 2025 17:52:35 +0000
+Message-ID: <373248.patch.331df0c65b90@nixpkgs.nixlore.dev>
 In-Reply-To: <373248@nixpkgs.nixlore.dev>
 References: <373248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373248/commits/843cad0caee6973309d5ceb9a34373af9b9dc759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373248/commits/331df0c65b90b06334b3b45ea0a8c7aee700c028
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/zarr-developers/zarr-python/releases/tag/v3.0.4
+This issue might still be observed though:
+
+https://github.com/zarr-developers/zarr-python/issues/2732
 ---
- pkgs/development/python-modules/zarr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/zarr/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/development/python-modules/zarr/default.nix b/pkgs/development/python-modules/zarr/default.nix
-index 922344ec781e..a0c04bd166aa 100644
+index a0c04bd166aa..2b15240576d6 100644
 --- a/pkgs/development/python-modules/zarr/default.nix
 +++ b/pkgs/development/python-modules/zarr/default.nix
-@@ -29,14 +29,14 @@
+@@ -70,6 +70,13 @@ buildPythonPackage rec {
+     ++ moto.optional-dependencies.s3
+     ++ moto.optional-dependencies.server
+     ++ optional-dependencies.remote;
++  pytestFlagsArray = [
++    # Don't measure the time it takes for hypothesis related tests to succeed.
++    # See https://github.com/astropy/astropy/issues/17649 for a similar
++    # discussion, and see:
++    # https://github.com/zarr-developers/zarr-python/blob/v3.0.4/tests/conftest.py#L182C1-L187C2
++    "--hypothesis-profile=ci"
++  ];
  
- buildPythonPackage rec {
-   pname = "zarr";
--  version = "3.0.2";
-+  version = "3.0.4";
-   pyproject = true;
+   pythonImportsCheck = [ "zarr" ];
  
-   disabled = pythonOlder "3.11";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-A2stq/+p8BSMrVenvmxp2XYfazuDO2G30pwu6Kg2tGw=";
-+    hash = "sha256-br5tZdH26vteu45DT8bld7DQwDOv6/G7XNHv1GeU05g=";
-   };
- 
-   build-system = [

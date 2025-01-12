@@ -1,50 +1,56 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] libgit2: 1.8.4 -> 1.9.0 (also pygit2 update)
-Date: Sun, 12 Jan 2025 02:03:32 +0000
-Message-ID: <373096@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] libgit2: 1.8.4 -> 1.9.0
+Date: Sun, 12 Jan 2025 02:03:33 +0000
+Message-ID: <373096.patch.9ac23506d556@nixpkgs.nixlore.dev>
+In-Reply-To: <373096@nixpkgs.nixlore.dev>
+References: <373096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373096/commits/9ac23506d5562f37733a26f7c534f770a1c2bc81
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also includes a small configuration diff to get it to build on OpenBSD. I'll run nixpkgs-review overnight.
-
-[Changelog](https://github.com/libgit2/libgit2/releases/tag/v1.9.0)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] x86_64-openbsd (cross)
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libgit2/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373096
-base-commit: b52c272c89ce5fe75d614601da421e28aafab5ad
+diff --git a/pkgs/development/libraries/libgit2/default.nix b/pkgs/development/libraries/libgit2/default.nix
+index 72c52ea899eb..354424444f65 100644
+--- a/pkgs/development/libraries/libgit2/default.nix
++++ b/pkgs/development/libraries/libgit2/default.nix
+@@ -22,7 +22,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libgit2";
+-  version = "1.8.4";
++  version = "1.9.0";
+   # also check the following packages for updates: python3Packages.pygit2 and libgit2-glib
+ 
+   outputs = ["lib" "dev" "out"];
+@@ -31,12 +31,12 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "libgit2";
+     repo = "libgit2";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-AVhDq9nC2ccwFYJmejr0hmnyV4AxZLamuHktYPlkzUs=";
++    hash = "sha256-v32yGMo5oFEl6HUdg8czCsCLDL+sy9PPT0AEWmKxUhk=";
+   };
+ 
+   cmakeFlags = [
+     "-DREGEX_BACKEND=pcre2"
+-    "-DUSE_HTTP_PARSER=system"
++    "-DUSE_HTTP_PARSER=llhttp"
+     "-DUSE_SSH=ON"
+     (lib.cmakeBool "USE_GSSAPI" withGssapi)
+     "-DBUILD_SHARED_LIBS=${if staticBuild then "OFF" else "ON"}"
+@@ -44,6 +44,9 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DDLLTOOL=${stdenv.cc.bintools.targetPrefix}dlltool"
+     # For ws2_32, refered to by a `*.pc` file
+     "-DCMAKE_LIBRARY_PATH=${stdenv.cc.libc}/lib"
++  ] ++ lib.optionals stdenv.hostPlatform.isOpenBSD [
++    # openbsd headers fail with default c90
++    "-DCMAKE_C_STANDARD=99"
+   ];
+ 
+   nativeBuildInputs = [ cmake python3 pkg-config ];

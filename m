@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnxruntime: mark as broken on darwin
-Date: Sun, 12 Jan 2025 02:39:34 +0000
-Message-ID: <372517.merged.1736649574@nixpkgs.nixlore.dev>
-In-Reply-To: <372517@nixpkgs.nixlore.dev>
-References: <372517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: fix GO_NO_VENDOR_CHECKS for v1.23+
+Date: Sun, 12 Jan 2025 02:41:20 +0000
+Message-ID: <372367.c2585552678@nixpkgs.nixlore.dev>
+In-Reply-To: <372367@nixpkgs.nixlore.dev>
+References: <372367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372517
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372367#issuecomment-2585552678
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8430af8c4e4d65d447b86379cb5e9a3c21337c22.
+Would it be worth backporting this fix to 24.11 once it has hit `master`?

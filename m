@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] python312Packages.graphql-core: allow Poetry 2
-Date: Sun, 12 Jan 2025 18:30:05 +0000
-Message-ID: <372660.closed.1736706605@nixpkgs.nixlore.dev>
-In-Reply-To: <372660@nixpkgs.nixlore.dev>
-References: <372660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] superfile: 1.1.7 -> 1.1.7.1
+Date: Sun, 12 Jan 2025 18:30:15 +0000
+Message-ID: <372563.merged.1736706615@nixpkgs.nixlore.dev>
+In-Reply-To: <372563@nixpkgs.nixlore.dev>
+References: <372563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372660
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372563
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 8228f96fc946fb6069b3f8586910de3a8cdbe60b.

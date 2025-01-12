@@ -1,19 +1,35 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niri: avoid flaky tests
-Date: Sun, 12 Jan 2025 09:17:25 +0000
-Message-ID: <373130.c2585654722@nixpkgs.nixlore.dev>
-In-Reply-To: <373130@nixpkgs.nixlore.dev>
-References: <373130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/renovate: Fix ShellCheck issue
+Date: Sun, 12 Jan 2025 09:17:48 +0000
+Message-ID: <373131.c2585654852@nixpkgs.nixlore.dev>
+In-Reply-To: <373131@nixpkgs.nixlore.dev>
+References: <373131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373130#issuecomment-2585654722
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373131#issuecomment-2585654852
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did this fail on the nixpkgs builder / hydra? If it didn't, then i don't think it is a significant concern since everyone can and will be downloading from the cache?
+## `nixpkgs-review` result
 
-This didn't get built on hydra yet, but I got failing builds myself on 2 out of 3 machines that I tested this on, so I think it's better to avoid the potential churn.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-If it fails to build on hydra, the channel will still advance (since this isn't a channel blocker) and everyone will end up having to build locally, which is annoying.
+Command: `nixpkgs-review pr 373131`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 5 packages built:
+
+- tests.devShellTools.nixos
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references

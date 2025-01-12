@@ -1,53 +1,141 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "GGG" <gggkiller2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dotnet: implement autoPatchcilHook
-Date: Sun, 12 Jan 2025 03:42:22 +0000
-Message-ID: <373107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] patchcil: init at 0.2.2
+Date: Sun, 12 Jan 2025 03:42:23 +0000
+Message-ID: <373107.patch.ace099220780@nixpkgs.nixlore.dev>
+In-Reply-To: <373107@nixpkgs.nixlore.dev>
+References: <373107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373107/commits/ace099220780e4968b74641c24b85c0ae880e670
 X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a new tool called [`patchcil`](https://github.com/GGG-KILLER/patchcil) which aims to be the CIL (.NET's intermediate language) equivalent of `patchelf`.
-
-Also implements a new hook called `autoPatchcilHook` which uses the [`patchcil`](https://github.com/GGG-KILLER/patchcil) tool to rewrite all **static** (read: `[DllImport]`-based) native library uses to point to the correct location in the nix store.
-
-~~Finally, rewrites `avalonia-ilspy` to use `autoPatchcilHook` as a (rather extreme, as it uses quite a few Xorg libraries, GTK 3 and OpenGL) test case.~~
-
-cc: @NixOS/dotnet @js6pak @AngryAnt @emilytrau
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pa/patchcil/deps.json   | 32 ++++++++++++
+ pkgs/by-name/pa/patchcil/package.nix | 76 ++++++++++++++++++++++++++++
+ 2 files changed, 108 insertions(+)
+ create mode 100644 pkgs/by-name/pa/patchcil/deps.json
+ create mode 100644 pkgs/by-name/pa/patchcil/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373107
-base-commit: 10af2526708481b778042399501a38ce6745c27b
+diff --git a/pkgs/by-name/pa/patchcil/deps.json b/pkgs/by-name/pa/patchcil/deps.json
+new file mode 100644
+index 000000000000..175fd1c3cb4d
+--- /dev/null
++++ b/pkgs/by-name/pa/patchcil/deps.json
+@@ -0,0 +1,32 @@
++[
++  {
++    "pname": "AsmResolver",
++    "version": "6.0.0-beta.1",
++    "hash": "sha256-ZW61z6Qmztdy2NaiqxvNcP5RWBIiIO6CWNnqYq0MwoA="
++  },
++  {
++    "pname": "AsmResolver.DotNet",
++    "version": "6.0.0-beta.1",
++    "hash": "sha256-VoTiIr2/r2my6sg2AOEeiqz9vZhWtq5mGaW2Hx90Uo4="
++  },
++  {
++    "pname": "AsmResolver.PE",
++    "version": "6.0.0-beta.1",
++    "hash": "sha256-tTU/flTxRJaC4gkmI/gctqIriGIMntkgTs51TqzcQlg="
++  },
++  {
++    "pname": "AsmResolver.PE.File",
++    "version": "6.0.0-beta.1",
++    "hash": "sha256-hPuFrpcm2VMiYEirsL4kYmAhOzjwjNXUklIfYJEonLo="
++  },
++  {
++    "pname": "DotNet.Glob",
++    "version": "3.1.3",
++    "hash": "sha256-5uGSaGY1IqDjq4RCDLPJm0Lg9oyWmyR96OiNeGqSj84="
++  },
++  {
++    "pname": "System.CommandLine",
++    "version": "2.0.0-beta4.22272.1",
++    "hash": "sha256-zSO+CYnMH8deBHDI9DHhCPj79Ce3GOzHCyH1/TiHxcc="
++  }
++]
+diff --git a/pkgs/by-name/pa/patchcil/package.nix b/pkgs/by-name/pa/patchcil/package.nix
+new file mode 100644
+index 000000000000..d0bdfb97c7b2
+--- /dev/null
++++ b/pkgs/by-name/pa/patchcil/package.nix
+@@ -0,0 +1,76 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildDotnetModule,
++  dotnetCorePackages,
++  stdenv,
++  nix-update-script,
++  aot ? dotnetCorePackages.sdk_9_0.hasILCompiler && !stdenv.hostPlatform.isDarwin,
++}:
++
++buildDotnetModule rec {
++  pname = "patchcil";
++  version = "0.2.2";
++
++  src = fetchFromGitHub {
++    owner = "GGG-KILLER";
++    repo = "patchcil";
++    tag = "v${version}";
++    hash = "sha256-jqVXKp5ShWkIMAgmcwu9/QHy+Ey9d1Piv62wsO0Xm44=";
++  };
++
++  nativeBuildInputs = lib.optional aot stdenv.cc;
++
++  projectFile = "src/PatchCil.csproj";
++  nugetDeps = ./deps.json;
++
++  dotnet-sdk = dotnetCorePackages.sdk_9_0;
++  dotnet-runtime = if aot then null else dotnetCorePackages.runtime_9_0;
++
++  selfContainedBuild = aot;
++  dotnetFlags = lib.optionals (!aot) [
++    # Disable AOT
++    "-p:PublishAot=false"
++    "-p:InvariantGlobalization=false"
++    "-p:EventSourceSupport=true"
++    "-p:HttpActivityPropagationSupport=true"
++    "-p:MetadataUpdaterSupport=true"
++    "-p:MetricsSupport=true"
++    "-p:UseNativeHttpHandler=false"
++    "-p:XmlResolverIsNetworkingEnabledByDefault=true"
++    "-p:EnableGeneratedComInterfaceComImportInterop=true"
++    "-p:_ComObjectDescriptorSupport=true"
++    "-p:_DataSetXmlSerializationSupport=true"
++    "-p:_DefaultValueAttributeSupport=true"
++    "-p:_DesignerHostSupport=true"
++    "-p:_EnableConsumingManagedCodeFromNativeHosting=true"
++    "-p:_UseManagedNtlm=true"
++  ];
++
++  preFixup = lib.optionalString aot ''
++    # Remove debug symbols as they shouldn't have anything in them.
++    rm $out/lib/patchcil/patchcil.dbg
++  '';
++
++  executables = [ "patchcil" ];
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "A small utility to modify the library paths from PInvoke in .NET assemblies.";
++    homepage = "https://github.com/GGG-KILLER/patchcil";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ ggg ];
++    mainProgram = "patchcil";
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++      "x86_64-darwin"
++      "aarch64-darwin"
++      "x86_64-windows"
++      "i686-windows"
++    ];
++  };
++}

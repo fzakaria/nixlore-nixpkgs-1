@@ -1,64 +1,450 @@
-From: "Ziqi-Yang" <Ziqi-Yang@users.noreply.github.com>
+From: "meowking" <mr.meowking@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] aider-chat: refactor (make it available as both a python package and an application)
-Date: Sun, 12 Jan 2025 11:54:10 +0000
-Message-ID: <373160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] aider-chat: refactor (make it both a python package and application)
+Date: Sun, 12 Jan 2025 11:54:11 +0000
+Message-ID: <373160.patch.93b8fbbb1449@nixpkgs.nixlore.dev>
+In-Reply-To: <373160@nixpkgs.nixlore.dev>
+References: <373160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373160/commits/93b8fbbb14491f14b8af196e81080bd81b4e33de
 X-GitHub-Login: Ziqi-Yang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-make it available as both a python package and an application, so that user can install `aider-chat` as python package and easily use python development tools like `flake8` linter in aider-chat
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-```
-1 package marked as broken and skipped:
-gnuk
-
-1 package blacklisted:
-nixos-install-tools
-
-1 package failed to build:
-gmrender-resurrect
-
-73 packages built:
-ardopc armTrustedFirmwareTools disko exo exo.dist famistudio flrig fusee-launcher gnome-settings-daemon43 jtdx monitor mutter43 mutter43.debug mutter43.dev mutter43.devdoc mutter43.man newlib newlib-nano niri nixos-enter nixos-install openwebrx openwebrx.dist pantheon-tweaks pantheon.elementary-default-settings pantheon.elementary-dock pantheon.elementary-dock.dev pantheon.elementary-files pantheon.elementary-files.dev pantheon.elementary-greeter pantheon.elementary-gsettings-schemas pantheon.elementary-notifications pantheon.elementary-onboarding pantheon.elementary-session-settings pantheon.elementary-shortcut-overlay pantheon.gala pantheon.pantheon-agent-polkit pantheon.switchboard-plug-bluetooth pantheon.switchboard-plug-keyboard pantheon.switchboard-plug-mouse-touchpad pantheon.switchboard-plug-notifications pantheon.switchboard-plug-pantheon-shell pantheon.switchboard-plug-power pantheon.switchboard-plug-security-privacy pantheon.switchboard-with-plugs pantheon.wingpanel pantheon.wingpanel-applications-menu pantheon.wingpanel-indicator-a11y pantheon.wingpanel-indicator-bluetooth pantheon.wingpanel-indicator-datetime pantheon.wingpanel-indicator-keyboard pantheon.wingpanel-indicator-network pantheon.wingpanel-indicator-nightlight pantheon.wingpanel-indicator-notifications pantheon.wingpanel-indicator-power pantheon.wingpanel-indicator-sound pantheon.wingpanel-quick-settings pantheon.wingpanel-with-indicators pantheon.xdg-desktop-portal-pantheon rss-bridge rss-bridge-cli spike stardust-xr-kiara symcc tiled tiled.dev typos-lsp vcmi vscode-extensions.tekumara.typos-vscode wingpanel-indicator-ayatana wingpanel-indicator-namarupa wsjtx wsjt
-```
-but I believe the failed build of `gmrender-resurrect` is caused by itself or other things.
-
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@happysalada It would be appreciated that you could review this change in your suitable time.
-
+make it avaiable as both a python package and an application, so that user
+easily can use python development tools like `flake8` in aider-chat (NOTE
+that due to aider-chat's hard coded `flake8` linter calling method, it's
+impossible to directly call `flake8` when `aider-chat` is not installed
+as a python package)
 ---
+ pkgs/by-name/ai/aider-chat/package.nix        | 200 +-----------------
+ .../python-modules/aider-chat/default.nix     | 199 +++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 3 files changed, 203 insertions(+), 198 deletions(-)
+ create mode 100644 pkgs/development/python-modules/aider-chat/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373160
-base-commit: 7401f56b0ef3ff2877514ecfbfbdca38a574f512
+diff --git a/pkgs/by-name/ai/aider-chat/package.nix b/pkgs/by-name/ai/aider-chat/package.nix
+index 1a9deb7e2120..56709c7076d9 100644
+--- a/pkgs/by-name/ai/aider-chat/package.nix
++++ b/pkgs/by-name/ai/aider-chat/package.nix
+@@ -1,199 +1,3 @@
+-{
+-  lib,
+-  stdenv,
+-  python312,
+-  fetchFromGitHub,
+-  gitMinimal,
+-  portaudio,
+-}:
++{ python3Packages }:
+ 
+-let
+-  python3 = python312.override {
+-    self = python3;
+-    packageOverrides = _: super: { tree-sitter = super.tree-sitter_0_21; };
+-  };
+-  version = "0.70.0";
+-  aider-chat = python3.pkgs.buildPythonApplication {
+-    pname = "aider-chat";
+-    inherit version;
+-    pyproject = true;
+-
+-    src = fetchFromGitHub {
+-      owner = "Aider-AI";
+-      repo = "aider";
+-      tag = "v${version}";
+-      hash = "sha256-wGm6JV9ISRi/p1lA3JyzOdHQKFHFxEhfr+NdShUxm0M=";
+-    };
+-
+-    pythonRelaxDeps = true;
+-
+-    build-system = with python3.pkgs; [ setuptools-scm ];
+-
+-    dependencies = with python3.pkgs; [
+-      aiohappyeyeballs
+-      aiohttp
+-      aiosignal
+-      annotated-types
+-      anyio
+-      attrs
+-      backoff
+-      beautifulsoup4
+-      certifi
+-      cffi
+-      charset-normalizer
+-      click
+-      configargparse
+-      diff-match-patch
+-      diskcache
+-      distro
+-      filelock
+-      flake8
+-      frozenlist
+-      fsspec
+-      gitdb
+-      gitpython
+-      grep-ast
+-      h11
+-      httpcore
+-      httpx
+-      huggingface-hub
+-      idna
+-      importlib-resources
+-      jinja2
+-      jiter
+-      json5
+-      jsonschema
+-      jsonschema-specifications
+-      litellm
+-      markdown-it-py
+-      markupsafe
+-      mccabe
+-      mdurl
+-      multidict
+-      networkx
+-      numpy
+-      openai
+-      packaging
+-      pathspec
+-      pexpect
+-      pillow
+-      prompt-toolkit
+-      psutil
+-      ptyprocess
+-      pycodestyle
+-      pycparser
+-      pydantic
+-      pydantic-core
+-      pydub
+-      pyflakes
+-      pygments
+-      pypandoc
+-      pyperclip
+-      python-dotenv
+-      pyyaml
+-      referencing
+-      regex
+-      requests
+-      rich
+-      rpds-py
+-      scipy
+-      smmap
+-      sniffio
+-      sounddevice
+-      soundfile
+-      soupsieve
+-      tiktoken
+-      tokenizers
+-      tqdm
+-      tree-sitter
+-      tree-sitter-languages
+-      typing-extensions
+-      urllib3
+-      watchfiles
+-      wcwidth
+-      yarl
+-      zipp
+-      pip
+-
+-      # Not listed in requirements
+-      mixpanel
+-      monotonic
+-      posthog
+-      propcache
+-      python-dateutil
+-    ];
+-
+-    buildInputs = [ portaudio ];
+-
+-    nativeCheckInputs = (with python3.pkgs; [ pytestCheckHook ]) ++ [ gitMinimal ];
+-
+-    disabledTestPaths = [
+-      # Tests require network access
+-      "tests/scrape/test_scrape.py"
+-      # Expected 'mock' to have been called once
+-      "tests/help/test_help.py"
+-    ];
+-
+-    disabledTests =
+-      [
+-        # Tests require network
+-        "test_urls"
+-        "test_get_commit_message_with_custom_prompt"
+-        # FileNotFoundError
+-        "test_get_commit_message"
+-        # Expected 'launch_gui' to have been called once
+-        "test_browser_flag_imports_streamlit"
+-        # AttributeError
+-        "test_simple_send_with_retries"
+-        # Expected 'check_version' to have been called once
+-        "test_main_exit_calls_version_check"
+-        # AssertionError: assert 2 == 1
+-        "test_simple_send_non_retryable_error"
+-      ]
+-      ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-        # Tests fails on darwin
+-        "test_dark_mode_sets_code_theme"
+-        "test_default_env_file_sets_automatic_variable"
+-        # FileNotFoundError: [Errno 2] No such file or directory: 'vim'
+-        "test_pipe_editor"
+-      ];
+-
+-    makeWrapperArgs = [
+-      "--set AIDER_CHECK_UPDATE false"
+-      "--set AIDER_ANALYTICS false"
+-    ];
+-
+-    preCheck = ''
+-      export HOME=$(mktemp -d)
+-      export AIDER_ANALYTICS="false"
+-    '';
+-
+-    optional-dependencies = with python3.pkgs; {
+-      playwright = [
+-        greenlet
+-        playwright
+-        pyee
+-        typing-extensions
+-      ];
+-    };
+-
+-    passthru = {
+-      withPlaywright = aider-chat.overridePythonAttrs (
+-        { dependencies, ... }:
+-        {
+-          dependencies = dependencies ++ aider-chat.optional-dependencies.playwright;
+-        }
+-      );
+-    };
+-
+-    meta = {
+-      description = "AI pair programming in your terminal";
+-      homepage = "https://github.com/paul-gauthier/aider";
+-      changelog = "https://github.com/paul-gauthier/aider/blob/v${version}/HISTORY.md";
+-      license = lib.licenses.asl20;
+-      maintainers = with lib.maintainers; [ taha-yassine ];
+-      mainProgram = "aider";
+-    };
+-  };
+-in
+-aider-chat
++python3Packages.toPythonApplication python3Packages.aider-chat
+diff --git a/pkgs/development/python-modules/aider-chat/default.nix b/pkgs/development/python-modules/aider-chat/default.nix
+new file mode 100644
+index 000000000000..1a9deb7e2120
+--- /dev/null
++++ b/pkgs/development/python-modules/aider-chat/default.nix
+@@ -0,0 +1,199 @@
++{
++  lib,
++  stdenv,
++  python312,
++  fetchFromGitHub,
++  gitMinimal,
++  portaudio,
++}:
++
++let
++  python3 = python312.override {
++    self = python3;
++    packageOverrides = _: super: { tree-sitter = super.tree-sitter_0_21; };
++  };
++  version = "0.70.0";
++  aider-chat = python3.pkgs.buildPythonApplication {
++    pname = "aider-chat";
++    inherit version;
++    pyproject = true;
++
++    src = fetchFromGitHub {
++      owner = "Aider-AI";
++      repo = "aider";
++      tag = "v${version}";
++      hash = "sha256-wGm6JV9ISRi/p1lA3JyzOdHQKFHFxEhfr+NdShUxm0M=";
++    };
++
++    pythonRelaxDeps = true;
++
++    build-system = with python3.pkgs; [ setuptools-scm ];
++
++    dependencies = with python3.pkgs; [
++      aiohappyeyeballs
++      aiohttp
++      aiosignal
++      annotated-types
++      anyio
++      attrs
++      backoff
++      beautifulsoup4
++      certifi
++      cffi
++      charset-normalizer
++      click
++      configargparse
++      diff-match-patch
++      diskcache
++      distro
++      filelock
++      flake8
++      frozenlist
++      fsspec
++      gitdb
++      gitpython
++      grep-ast
++      h11
++      httpcore
++      httpx
++      huggingface-hub
++      idna
++      importlib-resources
++      jinja2
++      jiter
++      json5
++      jsonschema
++      jsonschema-specifications
++      litellm
++      markdown-it-py
++      markupsafe
++      mccabe
++      mdurl
++      multidict
++      networkx
++      numpy
++      openai
++      packaging
++      pathspec
++      pexpect
++      pillow
++      prompt-toolkit
++      psutil
++      ptyprocess
++      pycodestyle
++      pycparser
++      pydantic
++      pydantic-core
++      pydub
++      pyflakes
++      pygments
++      pypandoc
++      pyperclip
++      python-dotenv
++      pyyaml
++      referencing
++      regex
++      requests
++      rich
++      rpds-py
++      scipy
++      smmap
++      sniffio
++      sounddevice
++      soundfile
++      soupsieve
++      tiktoken
++      tokenizers
++      tqdm
++      tree-sitter
++      tree-sitter-languages
++      typing-extensions
++      urllib3
++      watchfiles
++      wcwidth
++      yarl
++      zipp
++      pip
++
++      # Not listed in requirements
++      mixpanel
++      monotonic
++      posthog
++      propcache
++      python-dateutil
++    ];
++
++    buildInputs = [ portaudio ];
++
++    nativeCheckInputs = (with python3.pkgs; [ pytestCheckHook ]) ++ [ gitMinimal ];
++
++    disabledTestPaths = [
++      # Tests require network access
++      "tests/scrape/test_scrape.py"
++      # Expected 'mock' to have been called once
++      "tests/help/test_help.py"
++    ];
++
++    disabledTests =
++      [
++        # Tests require network
++        "test_urls"
++        "test_get_commit_message_with_custom_prompt"
++        # FileNotFoundError
++        "test_get_commit_message"
++        # Expected 'launch_gui' to have been called once
++        "test_browser_flag_imports_streamlit"
++        # AttributeError
++        "test_simple_send_with_retries"
++        # Expected 'check_version' to have been called once
++        "test_main_exit_calls_version_check"
++        # AssertionError: assert 2 == 1
++        "test_simple_send_non_retryable_error"
++      ]
++      ++ lib.optionals stdenv.hostPlatform.isDarwin [
++        # Tests fails on darwin
++        "test_dark_mode_sets_code_theme"
++        "test_default_env_file_sets_automatic_variable"
++        # FileNotFoundError: [Errno 2] No such file or directory: 'vim'
++        "test_pipe_editor"
++      ];
++
++    makeWrapperArgs = [
++      "--set AIDER_CHECK_UPDATE false"
++      "--set AIDER_ANALYTICS false"
++    ];
++
++    preCheck = ''
++      export HOME=$(mktemp -d)
++      export AIDER_ANALYTICS="false"
++    '';
++
++    optional-dependencies = with python3.pkgs; {
++      playwright = [
++        greenlet
++        playwright
++        pyee
++        typing-extensions
++      ];
++    };
++
++    passthru = {
++      withPlaywright = aider-chat.overridePythonAttrs (
++        { dependencies, ... }:
++        {
++          dependencies = dependencies ++ aider-chat.optional-dependencies.playwright;
++        }
++      );
++    };
++
++    meta = {
++      description = "AI pair programming in your terminal";
++      homepage = "https://github.com/paul-gauthier/aider";
++      changelog = "https://github.com/paul-gauthier/aider/blob/v${version}/HISTORY.md";
++      license = lib.licenses.asl20;
++      maintainers = with lib.maintainers; [ taha-yassine ];
++      mainProgram = "aider";
++    };
++  };
++in
++aider-chat
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 39b7f679e2c6..300d7667bd9f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -135,6 +135,8 @@ self: super: with self; {
+ 
+   ahocorasick-rs = callPackage ../development/python-modules/ahocorasick-rs { };
+ 
++  aider-chat = callPackage ../development/python-modules/aider-chat {};
++
+   aigpy = callPackage ../development/python-modules/aigpy { };
+ 
+   aio-geojson-client = callPackage ../development/python-modules/aio-geojson-client { };

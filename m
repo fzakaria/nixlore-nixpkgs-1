@@ -1,49 +1,124 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mattermost: allow overriding the webapp easily
-Date: Sun, 12 Jan 2025 01:22:15 +0000
-Message-ID: <373085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mattermost: allow overriding the webapp easily
+Date: Sun, 12 Jan 2025 01:22:16 +0000
+Message-ID: <373085.patch.13cd3a1f32d4@nixpkgs.nixlore.dev>
+In-Reply-To: <373085@nixpkgs.nixlore.dev>
+References: <373085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373085/commits/13cd3a1f32d43a4dec6946eb286b135828f2f4c9
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Add a test since users will often want to make patches to the webapp.
-
-See: https://discourse.nixos.org/t/overriding-a-nested-attribute/58586
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/mattermost.nix             | 18 ++++++++++++++++++
+ pkgs/by-name/ma/mattermost/package.nix | 22 +++++++++++++++-------
+ 2 files changed, 33 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373085
-base-commit: 7088d453ef3feb8102f17fdaa4639f885ca140e6
+diff --git a/nixos/tests/mattermost.nix b/nixos/tests/mattermost.nix
+index 04df954eef1a..a39033ced31d 100644
+--- a/nixos/tests/mattermost.nix
++++ b/nixos/tests/mattermost.nix
+@@ -52,6 +52,16 @@ import ./make-test-python.nix (
+           ];
+       };
+       immutable = makeMattermost {
++        package = pkgs.mattermost.overrideAttrs (prev: {
++          webapp = prev.webapp.overrideAttrs (prevWebapp: {
++            # Ensure that users can add patches.
++            postPatch =
++              prevWebapp.postPatch or ""
++              + ''
++                substituteInPlace channels/src/root.html --replace-fail "Mattermost" "Patched Mattermost"
++              '';
++          });
++        });
+         mutableConfig = false;
+         extraConfig.SupportSettings.HelpLink = "https://search.nixos.org";
+       };
+@@ -94,6 +104,8 @@ import ./make-test-python.nix (
+         ## Mutable node tests ##
+         mutable.wait_for_unit("mattermost.service")
+         mutable.wait_for_open_port(8065)
++        mutable.succeed("curl -L http://localhost:8065/index.html | grep '${siteName}'")
++        mutable.succeed("curl -L http://localhost:8065/index.html | grep 'Mattermost'")
+ 
+         # Get the initial config
+         mutable.succeed("${expectConfig ''.AboutLink == "https://nixos.org" and .HelpLink == "https://search.nixos.org"''}")
+@@ -110,6 +122,8 @@ import ./make-test-python.nix (
+         ## Mostly mutable node tests ##
+         mostlyMutable.wait_for_unit("mattermost.service")
+         mostlyMutable.wait_for_open_port(8065)
++        mostlyMutable.succeed("curl -L http://localhost:8065/index.html | grep '${siteName}'")
++        mostlyMutable.succeed("curl -L http://localhost:8065/index.html | grep 'Mattermost'")
+ 
+         # Get the initial config
+         mostlyMutable.succeed("${expectConfig ''.AboutLink == "https://nixos.org"''}")
+@@ -126,6 +140,8 @@ import ./make-test-python.nix (
+         ## Immutable node tests ##
+         immutable.wait_for_unit("mattermost.service")
+         immutable.wait_for_open_port(8065)
++        # Since we patched it, it doesn't replace the site name at runtime anymore
++        immutable.succeed("curl -L http://localhost:8065/index.html | grep 'Patched Mattermost'")
+ 
+         # Get the initial config
+         immutable.succeed("${expectConfig ''.AboutLink == "https://nixos.org" and .HelpLink == "https://search.nixos.org"''}")
+@@ -143,6 +159,8 @@ import ./make-test-python.nix (
+         ## Environment File node tests ##
+         environmentFile.wait_for_unit("mattermost.service")
+         environmentFile.wait_for_open_port(8065)
++        environmentFile.succeed("curl -L http://localhost:8065/index.html | grep '${siteName}'")
++        environmentFile.succeed("curl -L http://localhost:8065/index.html | grep 'Mattermost'")
+ 
+         # Settings in the environment file should override settings set otherwise
+         environmentFile.succeed("${expectConfig ''.AboutLink == "https://nixos.org"''}")
+diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
+index 87bbe8402713..61036a0fdb9e 100644
+--- a/pkgs/by-name/ma/mattermost/package.nix
++++ b/pkgs/by-name/ma/mattermost/package.nix
+@@ -6,7 +6,6 @@
+   nix-update-script,
+   npm-lockfile-fix,
+   fetchNpmDeps,
+-  diffutils,
+   jq,
+   nixosTests,
+ }:
+@@ -94,7 +93,7 @@ buildGoModule rec {
+       runHook preInstall
+ 
+       mkdir -p $out
+-      cp -r channels/dist/* $out
++      cp -a channels/dist/* $out
+ 
+       runHook postInstall
+     '';
+@@ -123,11 +122,20 @@ buildGoModule rec {
+   ];
+ 
+   postInstall = ''
+-    mkdir -p $out/{client,i18n,fonts,templates,config}
+-    cp -r ${webapp}/* $out/client/
+-    cp -r ${src}/server/i18n/* $out/i18n/
+-    cp -r ${src}/server/fonts/* $out/fonts/
+-    cp -r ${src}/server/templates/* $out/templates/
++    shopt -s extglob
++    mkdir -p $out/{i18n,fonts,templates,config}
++
++    # Link in the client and copy the language packs.
++    ln -sf $webapp $out/client
++    cp -a $src/server/i18n/* $out/i18n/
++
++    # Fonts have the execute bit set, remove it.
++    cp --no-preserve=mode $src/server/fonts/* $out/fonts/
++
++    # Don't copy the Makefile.
++    cp -a $src/server/templates/!(Makefile) $out/templates/
++
++    # Generate the config.
+     OUTPUT_CONFIG=$out/config/config.json \
+       go run -tags production ./scripts/config_generator
+   '';

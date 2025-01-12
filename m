@@ -1,17 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dendrite: 0.13.8 -> 0.14.0
-Date: Sun, 12 Jan 2025 09:50:34 +0000
-Message-ID: <366129.r2545391343@nixpkgs.nixlore.dev>
-In-Reply-To: <366129@nixpkgs.nixlore.dev>
-References: <366129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: add fonttools dependency
+Date: Sun, 12 Jan 2025 11:53:20 +0000
+Message-ID: <366152.merged.1736682800@nixpkgs.nixlore.dev>
+In-Reply-To: <366152@nixpkgs.nixlore.dev>
+References: <366152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366129#pullrequestreview-2545391343
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366152
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: azahi <azahi@users.noreply.github.com>
+Merged into master as 405bff4003ddd9697a39c01bd0d5cbaa31b1586c.

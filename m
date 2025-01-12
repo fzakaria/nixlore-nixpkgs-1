@@ -1,56 +1,131 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] lm_sensors: fix build, split outputs, modernize and remove perl from library closure
-Date: Sun, 12 Jan 2025 17:26:11 +0000
-Message-ID: <373242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] lm_sensors: split outputs and modernize
+Date: Sun, 12 Jan 2025 17:26:12 +0000
+Message-ID: <373242.patch.ca828efb7580@nixpkgs.nixlore.dev>
+In-Reply-To: <373242@nixpkgs.nixlore.dev>
+References: <373242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373242/commits/ca828efb7580de4b9eb623874a483b2ba7ca210b
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Fix build with `sensord = true` on GCC 14.
-- Split outputs, so the library no longer depends on `perl`, removing `perl` from closure of its dependents (especially, htop).
-- Use `tag = ` for `fetchFromGitHub`.
-- Use `--replace-fail` for `substituteInPlace`.
-- `enableParallelBuilding = true`
-
-Unresolved:
-
-- Should we rename the package to `lm-sensors` (dash instead of underscore), because of the [upstream project name](https://github.com/lm-sensors/lm-sensors)? The code and docs seem to use lm_sensors and lm-sensors interchangeable. For reference, [Arch](https://archlinux.org/packages/extra/x86_64/lm_sensors/) and [Fedora](https://packages.fedoraproject.org/pkgs/lm_sensors/lm_sensors/) both use `lm_sensors` (underscore). I don't have a strong opinion about it.
-- Is the `doc` output really useful? It's done by manually `cp -r configs doc/* <outdir>` and it's not installed by upstream Makefile. [The arch package](https://archlinux.org/packages/extra/x86_64/lm_sensors/) does not install these files either. cc the introducer @peterhoeg
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lm/lm_sensors/package.nix | 52 ++++++++++++++++++--------
+ 1 file changed, 36 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373242
-base-commit: ed4a395ea001367c1f13d34b1e01aa10290f67d6
+diff --git a/pkgs/by-name/lm/lm_sensors/package.nix b/pkgs/by-name/lm/lm_sensors/package.nix
+index 59cb31477546..2661fd41a62d 100644
+--- a/pkgs/by-name/lm/lm_sensors/package.nix
++++ b/pkgs/by-name/lm/lm_sensors/package.nix
+@@ -7,29 +7,40 @@
+   flex,
+   which,
+   perl,
++  rrdtool,
+   sensord ? false,
+-  rrdtool ? null,
+ }:
+ 
+-assert sensord -> rrdtool != null;
++let
++  version = "3.6.0";
++  tag = lib.replaceStrings [ "." ] [ "-" ] version;
++in
+ 
+ stdenv.mkDerivation rec {
+   pname = "lm-sensors";
+-  version = "3.6.0";
+-  dashedVersion = lib.replaceStrings [ "." ] [ "-" ] version;
++  inherit version;
+ 
+   src = fetchFromGitHub {
+     owner = "lm-sensors";
+     repo = "lm-sensors";
+-    rev = "V${dashedVersion}";
++    inherit tag;
+     hash = "sha256-9lfHCcODlS7sZMjQhK0yQcCBEoGyZOChx/oM0CU37sY=";
+   };
+ 
++  outputs = [
++    "bin"
++    "out"
++    "dev"
++    "man"
++    "doc"
++  ];
++
+   # Upstream build system have knob to enable and disable building of static
+   # library, shared library is built unconditionally.
+   postPatch = lib.optionalString stdenv.hostPlatform.isStatic ''
+     sed -i 'lib/Module.mk' -e '/LIBTARGETS :=/,+1d; /-m 755/ d'
+-    substituteInPlace prog/sensors/Module.mk --replace 'lib/$(LIBSHBASENAME)' ""
++    substituteInPlace prog/sensors/Module.mk \
++      --replace-fail 'lib/$(LIBSHBASENAME)' ""
+   '';
+ 
+   nativeBuildInputs = [
+@@ -37,6 +48,7 @@ stdenv.mkDerivation rec {
+     flex
+     which
+   ];
++
+   # bash is required for correctly replacing the shebangs in all tools for cross-compilation.
+   buildInputs = [
+     bash
+@@ -45,35 +57,43 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [
+     "PREFIX=${placeholder "out"}"
++    "BINDIR=${placeholder "bin"}/bin"
++    "SBINDIR=${placeholder "bin"}/bin"
++    "INCLUDEDIR=${placeholder "dev"}/include"
++    "MANDIR=${placeholder "man"}/share/man"
++    # This is a dependency of the library.
++    "ETCDIR=${placeholder "out"}/etc"
++
+     "CC=${stdenv.cc.targetPrefix}cc"
+     "AR=${stdenv.cc.targetPrefix}ar"
+   ] ++ lib.optional sensord "PROG_EXTRA=sensord";
+ 
+-  installFlags = [
+-    "ETCDIR=${placeholder "out"}/etc"
+-  ];
++  enableParallelBuilding = true;
+ 
+   # Making regexp to patch-out installing of .so symlinks from Makefile is
+   # complicated, it is easier to remove them post-install.
+   postInstall =
+     ''
+-      mkdir -p $out/share/doc/${pname}
+-      cp -r configs doc/* $out/share/doc/${pname}
++      mkdir -p $doc/share/doc/${pname}
++      cp -r configs doc/* $doc/share/doc/${pname}
+     ''
+     + lib.optionalString stdenv.hostPlatform.isStatic ''
+       rm $out/lib/*.so*
+     '';
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://hwmon.wiki.kernel.org/lm_sensors";
+-    changelog = "https://raw.githubusercontent.com/lm-sensors/lm-sensors/V${dashedVersion}/CHANGES";
++    changelog = "https://raw.githubusercontent.com/lm-sensors/lm-sensors/${tag}/CHANGES";
+     description = "Tools for reading hardware sensors";
+-    license = with licenses; [
++    license = with lib.licenses; [
+       lgpl21Plus
+       gpl2Plus
+     ];
+-    maintainers = with maintainers; [ pmy ];
+-    platforms = platforms.linux;
++    maintainers = with lib.maintainers; [
++      pmy
++      oxalica
++    ];
++    platforms = lib.platforms.linux;
+     mainProgram = "sensors";
+   };
+ }

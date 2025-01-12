@@ -1,17 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exo: 0.0.4-alpha -> 0.0.5-alpha
-Date: Sun, 12 Jan 2025 10:14:46 +0000
-Message-ID: <373135.r2545396378@nixpkgs.nixlore.dev>
-In-Reply-To: <373135@nixpkgs.nixlore.dev>
-References: <373135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-zigbuild, cargo-lambda: unpin zig_0_12
+Date: Sun, 12 Jan 2025 10:15:37 +0000
+Message-ID: <373138.c2585672799@nixpkgs.nixlore.dev>
+In-Reply-To: <373138@nixpkgs.nixlore.dev>
+References: <373138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373135#pullrequestreview-2545396378
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373138#issuecomment-2585672799
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373138`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cargo-lambda
+- cargo-zigbuild

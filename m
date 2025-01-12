@@ -1,37 +1,30 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add zerotier desktop UI
-Date: Sun, 12 Jan 2025 20:26:58 +0000
-Message-ID: <371419.rc1912530381@nixpkgs.nixlore.dev>
-In-Reply-To: <371419.patch.598dcc852282@nixpkgs.nixlore.dev>
-References: <371419@nixpkgs.nixlore.dev> <371419.patch.598dcc852282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] update cursor to 0.44.11, add multi-platform support, modify update sh
+Date: Sun, 12 Jan 2025 20:39:23 +0000
+Message-ID: <371260.c2585908828@nixpkgs.nixlore.dev>
+In-Reply-To: <371260@nixpkgs.nixlore.dev>
+References: <371260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371419#discussion_r1912530381
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371260#issuecomment-2585908828
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zerotierone-desktop-ui/package.nix b/pkgs/by-name/ze/zerotierone-desktop-ui/package.nix
-> @@ -0,0 +1,112 @@
-> [...]
-> +      mkdir -p $out/lib
-> +      mkdir -p $out/include
-> +      cp libzt_desktop_tray.a $out/lib/
-> +      cp tray.h $out/include/
-> +    '';
-> +
-> +    NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
-> +  };
+Since we're stuck struggling with git, and I would like to get you through the PR process (so you can see the whole thing), let's do this:
+1. Bring `master` up to date
+2. Create a new branch with just your edit to `nix-maintainers.nix`
+3. Submit it as a PR.
 
-Both of those should be split into their own files. (separate commits for each)
-
-You can call upon the `src` attribute from another derivation, like so:
-```nix
-stdenv.mkDerivation {
-  ...
-  sourceRoot = "${zerotierone-desktop-ui.src.name}/tray";
-  ...
-}
+```sh
+git switch master
+git fetch upstream master
+git checkout -b add-aspaulding
 ```
-This will not cause an infinite recursion because `src` is a separate derivation.
+
+Then edit the maintainers file again (sorry), save it, and push your changes. Then create a PR from that and let me know about it so I can approve.
+
+After that, we can finish the multi-platform support.
+
+Also, I'm going to push some changes to `code-cursor` so the update script knows how to handle multiple platforms (with co-authoring credit to you) and it will help to have you in the maintainers file.

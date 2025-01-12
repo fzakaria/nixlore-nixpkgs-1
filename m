@@ -1,31 +1,30 @@
 From: "Antoine Cotten" <hello@acotten.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] awsume: install correct Zsh autocompletion
-Date: Sun, 12 Jan 2025 10:03:39 +0000
-Message-ID: <373140.patch.92371eb1be5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] awsume: substitute path to awsume-autocomplete bin
+Date: Sun, 12 Jan 2025 10:03:40 +0000
+Message-ID: <373140.patch.795cbd1a7610@nixpkgs.nixlore.dev>
 In-Reply-To: <373140@nixpkgs.nixlore.dev>
 References: <373140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373140/commits/92371eb1be5e392cfeaa9054db7de1f9058a9033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373140/commits/795cbd1a76100c637500289fd64c079feec70f9b
 X-GitHub-Login: antoineco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/awsume/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/admin/awsume/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/tools/admin/awsume/default.nix b/pkgs/tools/admin/awsume/default.nix
-index 267de059adb3..83ca755166d3 100644
+index 83ca755166d3..1916ebaf1f45 100644
 --- a/pkgs/tools/admin/awsume/default.nix
 +++ b/pkgs/tools/admin/awsume/default.nix
-@@ -44,7 +44,7 @@ buildPythonApplication rec {
-   postInstall = ''
-     installShellCompletion --cmd awsume \
-       --bash <(PYTHONPATH=./awsume/configure ${python3}/bin/python3 -c"import autocomplete; print(autocomplete.SCRIPTS['bash'])") \
--      --zsh <(PYTHONPATH=./awsume/configure ${python3}/bin/python3 -c"import autocomplete; print(autocomplete.SCRIPTS['zsh'])") \
-+      --zsh <(PYTHONPATH=./awsume/configure ${python3}/bin/python3 -c"import autocomplete; print(autocomplete.ZSH_AUTOCOMPLETE_FUNCTION)") \
-       --fish <(PYTHONPATH=./awsume/configure ${python3}/bin/python3 -c"import autocomplete; print(autocomplete.SCRIPTS['fish'])") \
+@@ -39,6 +39,7 @@ buildPythonApplication rec {
+   postPatch = ''
+     patchShebangs shell_scripts
+     substituteInPlace shell_scripts/{awsume,awsume.fish} --replace-fail "awsumepy" "$out/bin/awsumepy"
++    substituteInPlace awsume/configure/autocomplete.py --replace-fail "awsume-autocomplete" "$out/bin/awsume-autocomplete"
+   '';
  
-     rm -f $out/bin/awsume.bat
+   postInstall = ''

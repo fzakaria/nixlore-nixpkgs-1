@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpack: fix gcc-14 and add Debian patches
-Date: Sun, 12 Jan 2025 03:44:14 +0000
-Message-ID: <369796.merged.1736653454@nixpkgs.nixlore.dev>
-In-Reply-To: <369796@nixpkgs.nixlore.dev>
-References: <369796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newlib: 4.4.0.20231231 -> 4.5.0.20241231
+Date: Sun, 12 Jan 2025 09:26:06 +0000
+Message-ID: <369994.r2545386119@nixpkgs.nixlore.dev>
+In-Reply-To: <369994@nixpkgs.nixlore.dev>
+References: <369994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369796
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369994#pullrequestreview-2545386119
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b621926eb44bbefee7a044b9f11beda2c426d526.
+Approved.
+
+Builds on x64 Linux, including changed packages (as reported by Eval)
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

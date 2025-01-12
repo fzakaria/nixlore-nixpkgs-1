@@ -1,47 +1,119 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.{aesara,aeppl}: remove
-Date: Sun, 12 Jan 2025 23:37:10 +0000
-Message-ID: <373317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.aeppl: remove at 0.1.5
+Date: Sun, 12 Jan 2025 23:37:11 +0000
+Message-ID: <373317.patch.e74c27b6317f@nixpkgs.nixlore.dev>
+In-Reply-To: <373317@nixpkgs.nixlore.dev>
+References: <373317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373317/commits/e74c27b6317f2bd1b1490c8c6f7969d0a44359c6
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove `aesara` as it was [archived upstream according to the README](https://github.com/aesara-devs/aesara/blob/main/README.md) and no longer builds with Python 3.12, let alone numpy 2, and remove `aeppl` as it requires `aesara`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/aeppl/default.nix          | 67 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 69 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/aeppl/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373317
-base-commit: ebc074d89f759a7edea8921bdc8dbaf55f9db616
+diff --git a/pkgs/development/python-modules/aeppl/default.nix b/pkgs/development/python-modules/aeppl/default.nix
+deleted file mode 100644
+index 62067166d5df..000000000000
+--- a/pkgs/development/python-modules/aeppl/default.nix
++++ /dev/null
+@@ -1,67 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  pythonOlder,
+-  fetchFromGitHub,
+-  setuptools,
+-  aesara,
+-  numpy,
+-  scipy,
+-  numdifftools,
+-  pytestCheckHook,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "aeppl";
+-  version = "0.1.5";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.8";
+-
+-  src = fetchFromGitHub {
+-    owner = "aesara-devs";
+-    repo = "aeppl";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-mqBbXwWJwQA2wSHuEdBeXQMfTIcgwYEjpq8AVmOjmHM=";
+-  };
+-
+-  build-system = [ setuptools ];
+-
+-  dependencies = [
+-    aesara
+-    numpy
+-    scipy
+-  ];
+-
+-  nativeCheckInputs = [
+-    numdifftools
+-    pytestCheckHook
+-  ];
+-
+-  preCheck = ''
+-    export HOME=$(mktemp -d);
+-  '';
+-
+-  pythonImportsCheck = [ "aeppl" ];
+-
+-  disabledTests = [
+-    # Compute issue
+-    "test_initial_values"
+-  ];
+-
+-  pytestFlagsArray = [
+-    # `numpy.distutils` is deprecated since NumPy 1.23.0, as a result of the deprecation of `distutils` itself.
+-    # It will be removed for Python >= 3.12. For older Python versions it will remain present.
+-    "-Wignore::DeprecationWarning"
+-    # Blas cannot be found, allow fallback to the numpy slower implementation
+-    "-Wignore::UserWarning"
+-  ];
+-
+-  meta = with lib; {
+-    description = "Library for an Aesara-based PPL";
+-    homepage = "https://github.com/aesara-devs/aeppl";
+-    changelog = "https://github.com/aesara-devs/aeppl/releases/tag/v${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ fab ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 926b83659415..2d21fb54caf4 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -38,6 +38,7 @@ mapAliases ({
+   acebinf = throw "acebinf has been removed because it is abandoned and broken."; # Added 2023-05-19
+   acoustics = throw "acoustics has been removed because the upstream repository was archived in 2024"; # Added 2024-10-04
+   adafruit-nrfutil = throw "adafruit-nrfutil has been promoted to a top-level attribute name: `pkgs.adafruit-nrfutil`."; # Added 2023-11-19
++  aeppl = throw "aeppl was removed as it depends on aesara, which is unmaintained"; # added 2025-01-12
+   aioaladdinconnect = throw "aioaladdinconnect has been removed, as the API is supported was obsoleted on 2024-01-24."; # Added 2024-06-07
+   aiohttp-isal = throw "aiohttp-isal has been removed, as it has been archived and replace by aiohttp-fast-zlib"; # Added 2024-08-11
+   aiohttp-zlib-ng = throw "aiohttp-zlib-ng has been removed, as it has been archived and replaced by aiohttp-fast-zlib"; # Added 2024-11-14
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0aa9e2fd929e..ddf5e3caa67b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -99,8 +99,6 @@ self: super: with self; {
+ 
+   aenum = callPackage ../development/python-modules/aenum { };
+ 
+-  aeppl = callPackage ../development/python-modules/aeppl { };
+-
+   aerosandbox = callPackage ../development/python-modules/aerosandbox { };
+ 
+   aesara = callPackage ../development/python-modules/aesara { };

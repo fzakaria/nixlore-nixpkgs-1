@@ -1,15 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-24.11] inkscape: 1.3.2 -> 1.4
-Date: Sat, 11 Jan 2025 17:47:59 +0000
-Message-ID: <366809.merged.1736617679@nixpkgs.nixlore.dev>
-In-Reply-To: <366809@nixpkgs.nixlore.dev>
-References: <366809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wsjtx: fix and enable strictDeps
+Date: Sun, 12 Jan 2025 01:32:37 +0000
+Message-ID: <366619.c2585535626@nixpkgs.nixlore.dev>
+In-Reply-To: <366619@nixpkgs.nixlore.dev>
+References: <366619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366809
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366619#issuecomment-2585535626
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 8c7086c0273e0e7aef86e5da0d3658ce28a69abe.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366619`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- jtdx
+- openwebrx
+- openwebrx.dist
+- wsjtx

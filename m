@@ -1,22 +1,19 @@
-From: "accelbread" <accelbread@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zile: Fix build
-Date: Sun, 12 Jan 2025 21:48:14 +0000
-Message-ID: <373100.rc1912543748@nixpkgs.nixlore.dev>
-In-Reply-To: <373100.rc1912430564@nixpkgs.nixlore.dev>
-References: <373100@nixpkgs.nixlore.dev> <373100.rc1912430564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bold: init at 0.1.0
+Date: Sun, 12 Jan 2025 21:50:31 +0000
+Message-ID: <373289.c2585929777@nixpkgs.nixlore.dev>
+In-Reply-To: <373289@nixpkgs.nixlore.dev>
+References: <373289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373100#discussion_r1912543748
-X-GitHub-Login: accelbread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373289#issuecomment-2585929777
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zi/zile/package.nix b/pkgs/by-name/zi/zile/package.nix
-> @@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
->    # fiddle with the terminal.
->    doCheck = false;
->  
-> -  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=incompatible-function-pointer-types";
+https://github.com/user-attachments/assets/7e198cec-d2c8-4da6-a50c-545d46e874a7
 
-The dependencies of zile don't even build on `pkgsLLVM`. I get a build failure in `elfutils`.
+https://github.com/user-attachments/assets/0f9f05cd-3845-44a9-8fbc-6063b9d6ec30
+
+Fails to build on NixOS, can't create deps.nix file due to some parse error when running zon2nix, converting to draft

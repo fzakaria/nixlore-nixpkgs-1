@@ -1,27 +1,23 @@
-From: "eilvelia" <eilvelia@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tldr: 1.6.1 -> 3.3.0; switch to tldr-python-client
-Date: Sun, 12 Jan 2025 19:38:45 +0000
-Message-ID: <372718.rc1912522617@nixpkgs.nixlore.dev>
-In-Reply-To: <372718.rc1912507618@nixpkgs.nixlore.dev>
-References: <372718@nixpkgs.nixlore.dev> <372718.rc1912507618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryfs: 0.11.4 -> 1.0.1
+Date: Sun, 12 Jan 2025 19:48:58 +0000
+Message-ID: <372862.rc1912524338@nixpkgs.nixlore.dev>
+In-Reply-To: <372862.patch.e7f45b05ba86@nixpkgs.nixlore.dev>
+References: <372862@nixpkgs.nixlore.dev> <372862.patch.e7f45b05ba86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372718#discussion_r1912522617
-X-GitHub-Login: eilvelia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372862#discussion_r1912524338
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tl/tldr/package.nix b/pkgs/by-name/tl/tldr/package.nix
-> @@ -1,60 +1,67 @@
-> [...]
-> +    runHook preCheck
-> +    pytest -k 'not test_error_message'
-> +    runHook postCheck
-> +  '';
-> +
-> +  doCheck = true;
->  
->    postInstall = ''
+> diff --git a/pkgs/by-name/cr/cryfs/package.nix b/pkgs/by-name/cr/cryfs/package.nix
+> @@ -64,13 +63,11 @@ stdenv.mkDerivation rec {
+>      spdlog
+>    ] ++ lib.optional stdenv.cc.isClang llvmPackages.openmp;
 
-Added `lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform)`
+```suggestion
+  buildInputs = [ gtest ];
+```
+Did you manage to build this on Linux? CMake errors out with a missing `gtest` error.

@@ -1,15 +1,15 @@
-From: "jficz" <jficz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools.streamLayeredImage containers can't runt nix-friendly `#!/usr/bin/env bash` script
-Date: Sun, 12 Jan 2025 10:22:20 +0000
-Message-ID: <373143.c2585674943@nixpkgs.nixlore.dev>
-In-Reply-To: <373143@nixpkgs.nixlore.dev>
-References: <373143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exo: 0.0.4-alpha -> 0.0.5-alpha
+Date: Sun, 12 Jan 2025 10:24:09 +0000
+Message-ID: <373135.merged.1736677449@nixpkgs.nixlore.dev>
+In-Reply-To: <373135@nixpkgs.nixlore.dev>
+References: <373135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373143#issuecomment-2585674943
-X-GitHub-Login: jficz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373135
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm aware I can work around this issue by doing `/usr/bin -> /bin` symlink in `extraCommands` but it _is_ a workaround, not a solution imho. It also breaks when there is a `fromImage` based on, say, Debian, which has a symlink in the opposite direction.
+Merged into master as 5d120e8592d7e01582b27c6e8f8ab3e78f4412a2.

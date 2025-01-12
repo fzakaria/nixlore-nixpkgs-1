@@ -1,42 +1,29 @@
-From: "Tibso" <thibaut.dls28@hotmail.com>
+From: "Corristo" <Corristo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulseeffects-legacy: 4.8.7 -> 4.8.7-unstable-2024-09-17
-Date: Sun, 12 Jan 2025 17:24:41 +0000
-Message-ID: <373241.patch.8ab6ca7705e2@nixpkgs.nixlore.dev>
-In-Reply-To: <373241@nixpkgs.nixlore.dev>
-References: <373241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aqbanking: 6.5.12beta -> 6.6.0; gwenhywfar: 5.11.2beta -> 5.12.0
+Date: Sun, 12 Jan 2025 17:24:46 +0000
+Message-ID: <373153.c2585841599@nixpkgs.nixlore.dev>
+In-Reply-To: <373153@nixpkgs.nixlore.dev>
+References: <373153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373241/commits/8ab6ca7705e2d1b780870e8f147aa4933cf8f28c
-X-GitHub-Login: Tibso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373153#issuecomment-2585841599
+X-GitHub-Login: Corristo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pu/pulseeffects-legacy/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pu/pulseeffects-legacy/package.nix b/pkgs/by-name/pu/pulseeffects-legacy/package.nix
-index 995b3be2a477..ed4ea7cd6bbf 100644
---- a/pkgs/by-name/pu/pulseeffects-legacy/package.nix
-+++ b/pkgs/by-name/pu/pulseeffects-legacy/package.nix
-@@ -46,15 +46,15 @@ let
-     zam-plugins # maximizer
-   ];
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "pulseeffects";
--  version = "4.8.7";
-+  version = "4.8.7-unstable-2024-09-17";
- 
-   src = fetchFromGitHub {
-     owner = "wwmm";
-     repo = "pulseeffects";
--    rev = "v${version}";
--    sha256 = "sha256-ldvcA8aTHOgaascH6MF4CzmJ8I2rYOiR0eAkCZzvK/M=";
-+    rev = "fbe0a724c1405cee624802f381476cf003dfcfa";
-+    hash = "sha256-tyVUWc8w08WUnJRTjJVTIiG/YBWTETNYG+4amwEYezY=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373153`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- gnucash
+- gwenhywfar
+- kmymoney
+- libchipcard

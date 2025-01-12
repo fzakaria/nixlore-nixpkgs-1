@@ -1,15 +1,27 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remind: 05.01.01 -> 05.02.01
-Date: Sun, 12 Jan 2025 21:14:57 +0000
-Message-ID: <368389.closed.1736716497@nixpkgs.nixlore.dev>
-In-Reply-To: <368389@nixpkgs.nixlore.dev>
-References: <368389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ayugram-desktop: init at 5.8.3
+Date: Sun, 12 Jan 2025 22:09:23 +0000
+Message-ID: <368375.rc1912547315@nixpkgs.nixlore.dev>
+In-Reply-To: <368375.rc1912487984@nixpkgs.nixlore.dev>
+References: <368375@nixpkgs.nixlore.dev> <368375.rc1912487984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368389
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368375#discussion_r1912547315
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ay/ayugram-desktop/package.nix b/pkgs/by-name/ay/ayugram-desktop/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +            # (with it, it causes the application to not be seen by the app launcher)
+> +            # https://github.com/AyuGram/AyuGramDesktop/blob/5566a8ca0abe448a7f1865222b64b68ed735ee07/Telegram/SourceFiles/platform/linux/specific_linux.cpp#L455
+> +            ''
+> +              substituteInPlace lib/xdg/com.ayugram.desktop.desktop \
+> +                --replace-fail "DESKTOPINTEGRATION=1 " ""
+> +            ''
+> +        +
+> +          # Since we aren't in Flatpak, "DBusActivatable" has no unit to
+
+I don't know whether it runs but if it doesn't it means something works incorrectly which will lead to problems

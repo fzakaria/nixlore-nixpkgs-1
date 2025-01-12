@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/zipline: init module
-Date: Sun, 12 Jan 2025 16:22:31 +0000
-Message-ID: <370878.rc1912486297@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jan 2025 16:23:49 +0000
+Message-ID: <370878.rc1912486516@nixpkgs.nixlore.dev>
 In-Reply-To: <370878.patch.24f222fbe036@nixpkgs.nixlore.dev>
 References: <370878@nixpkgs.nixlore.dev> <370878.patch.24f222fbe036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370878#discussion_r1912486297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370878#discussion_r1912486516
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,13 +17,11 @@ Content-Transfer-Encoding: 8bit
 > [...]
 > +      '';
 > +    };
+> +  };
 > +
-> +    database.createLocally = lib.mkOption {
-> +      type = lib.types.bool;
-> +      default = true;
-> +      description = ''
-> +        Whether to create a local database with PostgreSQL.
+> +  config = lib.mkIf cfg.enable {
+> +    services.zipline.settings = {
+> +      CORE_DATABASE_URL = lib.mkIf cfg.database.createLocally "postgresql://zipline@localhost/zipline?host=/run/postgresql";
+> +      DATASOURCE_LOCAL_DIRECTORY = lib.mkDefault "/var/lib/zipline/uploads";
 
-```suggestion
-        Whether to enable and configure a local PostgreSQL database server.
-```
+That directory should be created with tmpfilesd

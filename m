@@ -1,15 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_famistudio_4.3.0_=E2=86=92_4.3.1?=
-Date: Sun, 12 Jan 2025 10:09:41 +0000
-Message-ID: <373020.closed.1736676581@nixpkgs.nixlore.dev>
-In-Reply-To: <373020@nixpkgs.nixlore.dev>
-References: <373020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-01-11
+Date: Sun, 12 Jan 2025 10:37:51 +0000
+Message-ID: <373041.r2545400669@nixpkgs.nixlore.dev>
+In-Reply-To: <373041@nixpkgs.nixlore.dev>
+References: <373041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373020
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373041#pullrequestreview-2545400669
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Main LGTM
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>

@@ -1,18 +1,27 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.flask-marshmallow: 1.2.1 -> 1.3.0
-Date: Sun, 12 Jan 2025 12:32:42 +0000
-Message-ID: <373155.c2585716133@nixpkgs.nixlore.dev>
-In-Reply-To: <373155@nixpkgs.nixlore.dev>
-References: <373155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pinentry-rofi: fix strictDeps build
+Date: Sun, 12 Jan 2025 12:37:07 +0000
+Message-ID: <373176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373155#issuecomment-2585716133
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373176
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# [nixpkgs-reviewd](https://github.com/Bot-wxt1221/nixpkgs-reviewd) workflow started
+Cross still broken due to guile not cross-compiling.
+ref. #178468
 
-**Status and logs**: https://github.com/Bot-wxt1221/nixpkgs-reviewd/actions/runs/12733527901
-**Extra args**: ``
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373176
+base-commit: b33fdab0d3e9cd87f17a06c022527c37fe71494d

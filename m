@@ -1,27 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngs: init at 0.2.16
-Date: Fri, 10 Jan 2025 09:05:30 +0000
-Message-ID: <345886.rc1910034887@nixpkgs.nixlore.dev>
-In-Reply-To: <345886.patch.e39ded7a1a62@nixpkgs.nixlore.dev>
-References: <345886@nixpkgs.nixlore.dev> <345886.patch.e39ded7a1a62@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/komga: introduce 'settings' option
+Date: Sun, 12 Jan 2025 15:04:20 +0000
+Message-ID: <345594.c2585769185@nixpkgs.nixlore.dev>
+In-Reply-To: <345594@nixpkgs.nixlore.dev>
+References: <345594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345886#discussion_r1910034887
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345594#issuecomment-2585769185
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ng/ngs/package.nix b/pkgs/by-name/ng/ngs/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    cmake
-> +    pkg-config
-> +  ];
-> +
-> +  buildInputs = [
-> +    libffi
-> +    pandoc
+> Only thing i ran into is setting `komga.settings.server.port` gave me a trace telling me i was still using `komga.port`
 
-pandoc also goes in native, unless ngs uses it at runtime.
+It's because the `openFirewall` option still uses it. Fixed here (pending review): #373211

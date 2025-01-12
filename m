@@ -1,28 +1,17 @@
-From: "amozeo" <amozeo@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/nixpkgs: add option to specify Nixpkgs source path
-Date: Sun, 12 Jan 2025 17:49:24 +0000
-Message-ID: <373201.rc1912501185@nixpkgs.nixlore.dev>
-In-Reply-To: <373201.patch.d6215d0a6046@nixpkgs.nixlore.dev>
-References: <373201@nixpkgs.nixlore.dev> <373201.patch.d6215d0a6046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-zigbuild, cargo-lambda: unpin zig_0_12
+Date: Sun, 12 Jan 2025 17:50:24 +0000
+Message-ID: <373138.r2545482653@nixpkgs.nixlore.dev>
+In-Reply-To: <373138@nixpkgs.nixlore.dev>
+References: <373138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373201#discussion_r1912501185
-X-GitHub-Login: amozeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373138#pullrequestreview-2545482653
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-> @@ -553,16 +549,37 @@ prebuiltNix() {
-> [...]
-> +getNixpkgsPath() {
-> +    nixpkgsPath=
-> +
-> +    # Get NixOS configuration
-> +    NIXOS_CONFIG=${NIXOS_CONFIG:-$(runCmd nix-instantiate --find-file nixos-config)}
-> +    if [[ -d $NIXOS_CONFIG ]]; then
-> +        NIXOS_CONFIG=$NIXOS_CONFIG/default.nix
-> +    fi
+Approved.
 
-I don't think it is necessary to move that code from line 517 (before changes) here.
-What is the purpose of moving it?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

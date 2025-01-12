@@ -1,27 +1,27 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imager: init at 4.4-01
-Date: Sun, 12 Jan 2025 18:26:11 +0000
-Message-ID: <367248.c2585860146@nixpkgs.nixlore.dev>
-In-Reply-To: <367248@nixpkgs.nixlore.dev>
-References: <367248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.netbox-floorplan-plugin: init at 0.6.0
+Date: Sun, 12 Jan 2025 21:18:40 +0000
+Message-ID: <367107.rc1912538973@nixpkgs.nixlore.dev>
+In-Reply-To: <367107.rc1912485208@nixpkgs.nixlore.dev>
+References: <367107@nixpkgs.nixlore.dev> <367107.rc1912485208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367248#issuecomment-2585860146
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367107#discussion_r1912538973
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/netbox-floorplan-plugin/default.nix b/pkgs/development/python-modules/netbox-floorplan-plugin/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  preFixup = ''
+> +    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
+> +  '';
+> +
+> +  pythonImportsCheck = [ "netbox_floorplan" ];
+> +
+> +  meta = with lib; {
+> +    description = "A netbox plugin providing floorplan mapping capability for locations and sites.";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 367248`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- gildas
-- imager
+Nevermind I was wrong ;)

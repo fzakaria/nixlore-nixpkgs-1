@@ -1,31 +1,26 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mudlet: fix strictDeps build
-Date: Sun, 12 Jan 2025 14:44:48 +0000
-Message-ID: <373208.patch.f0f9237a399c@nixpkgs.nixlore.dev>
-In-Reply-To: <373208@nixpkgs.nixlore.dev>
-References: <373208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chiaki-ng: 1.9.3 -> 1.9.4
+Date: Sun, 12 Jan 2025 14:53:24 +0000
+Message-ID: <373206.c2585765216@nixpkgs.nixlore.dev>
+In-Reply-To: <373206@nixpkgs.nixlore.dev>
+References: <373206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373208/commits/f0f9237a399cb7ac4aca54a0ea3a4a2dc0a72837
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373206#issuecomment-2585765216
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lua is required to generate some JSON files.
----
- pkgs/games/mudlet/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/games/mudlet/default.nix b/pkgs/games/mudlet/default.nix
-index eef4560e386a..e2e02c45da65 100644
---- a/pkgs/games/mudlet/default.nix
-+++ b/pkgs/games/mudlet/default.nix
-@@ -77,6 +77,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     cmake
-     git
-+    luaEnv
-     pkg-config
-     qttools
-     which
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373206`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- chiaki-ng

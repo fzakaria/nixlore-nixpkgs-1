@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/archtika: init at 1.0.1
-Date: Sun, 12 Jan 2025 13:57:05 +0000
-Message-ID: <365218.c2585745239@nixpkgs.nixlore.dev>
-In-Reply-To: <365218@nixpkgs.nixlore.dev>
-References: <365218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tangara-companion: init at 0.4.3
+Date: Sun, 12 Jan 2025 15:48:39 +0000
+Message-ID: <365308.r2545463010@nixpkgs.nixlore.dev>
+In-Reply-To: <365308@nixpkgs.nixlore.dev>
+References: <365308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365218#issuecomment-2585745239
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365308#pullrequestreview-2545463010
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2188
+LGTM. Did not test functionality.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

@@ -1,39 +1,37 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] python312Packages.numcodecs: 0.16.0 -> 0.16.1
-Date: Sun, 12 Jan 2025 17:52:36 +0000
-Message-ID: <373248.patch.a9adc75eb9c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] python312Packages.tifffile: no with lib; in meta
+Date: Sun, 12 Jan 2025 17:52:37 +0000
+Message-ID: <373248.patch.5d7eff027747@nixpkgs.nixlore.dev>
 In-Reply-To: <373248@nixpkgs.nixlore.dev>
 References: <373248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373248/commits/a9adc75eb9c4f13414f17dbb2c7090bd1570867f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373248/commits/5d7eff0277473497ae8cd3d3ca22469aaef815d2
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/numcodecs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/tifffile/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/numcodecs/default.nix b/pkgs/development/python-modules/numcodecs/default.nix
-index f9d8ba2703e5..ae55cda810bf 100644
---- a/pkgs/development/python-modules/numcodecs/default.nix
-+++ b/pkgs/development/python-modules/numcodecs/default.nix
-@@ -26,14 +26,14 @@
+diff --git a/pkgs/development/python-modules/tifffile/default.nix b/pkgs/development/python-modules/tifffile/default.nix
+index 763049874841..c562ff2c1d97 100644
+--- a/pkgs/development/python-modules/tifffile/default.nix
++++ b/pkgs/development/python-modules/tifffile/default.nix
+@@ -58,11 +58,11 @@ buildPythonPackage rec {
+   # flaky, often killed due to OOM or timeout
+   env.SKIP_LARGE = "1";
  
- buildPythonPackage rec {
-   pname = "numcodecs";
--  version = "0.16.0";
-+  version = "0.16.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-9xIpqVHEmRqyJt9BR/N4DJiNHOzxMJ44jZ5XvLqCc4c=";
-+    hash = "sha256-xH8g1lZFRWjGtGl84CCB5ru1EvGYc4xqVvr+gCnJf7E=";
+-  meta = with lib; {
++  meta = {
+     description = "Read and write image data from and to TIFF files";
+     homepage = "https://github.com/cgohlke/tifffile/";
+     changelog = "https://github.com/cgohlke/tifffile/blob/v${version}/CHANGES.rst";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ lebastr ];
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ lebastr ];
    };
- 
-   build-system = [
+ }

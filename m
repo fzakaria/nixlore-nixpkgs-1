@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.stable-baselines3: 2.4.0 -> 2.4.1-unstable-2025-01-07
-Date: Sun, 12 Jan 2025 20:09:48 +0000
-Message-ID: <373253.r2545510209@nixpkgs.nixlore.dev>
-In-Reply-To: <373253@nixpkgs.nixlore.dev>
-References: <373253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.11] python312Packages.datalad: 1.1.3 -> 1.1.5
+Date: Sun, 12 Jan 2025 20:09:53 +0000
+Message-ID: <373163.c2585900003@nixpkgs.nixlore.dev>
+In-Reply-To: <373163@nixpkgs.nixlore.dev>
+References: <373163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373253#pullrequestreview-2545510209
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373163#issuecomment-2585900003
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-numpy 2 is supported on master: https://github.com/DLR-RM/stable-baselines3/commit/daaebd0a5280974591c1557e29370bd6f6510d3a, maybe bump to an unstable version?
+While at it, also added #365286.

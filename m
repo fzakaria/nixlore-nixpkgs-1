@@ -1,35 +1,20 @@
-From: "Manuel Bergler" <berglerma@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gwenhywfar: 6.11.2beta -> 5.12.1
-Date: Sun, 12 Jan 2025 11:36:32 +0000
-Message-ID: <373153.patch.2aa96fe7e06a@nixpkgs.nixlore.dev>
-In-Reply-To: <373153@nixpkgs.nixlore.dev>
-References: <373153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] linux_xanmod, linux_xanmod_latest: 2025-01-11
+Date: Sun, 12 Jan 2025 11:36:51 +0000
+Message-ID: <373154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373153/commits/2aa96fe7e06a4f6f751bb9d207a5813e8c6ab4d5
-X-GitHub-Login: Corristo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373154
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/aqbanking/sources.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #373041.
 
-diff --git a/pkgs/development/libraries/aqbanking/sources.nix b/pkgs/development/libraries/aqbanking/sources.nix
-index 0381db1f9b68..bdaa76ced6a5 100644
---- a/pkgs/development/libraries/aqbanking/sources.nix
-+++ b/pkgs/development/libraries/aqbanking/sources.nix
-@@ -1,9 +1,9 @@
- {
-   # https://www.aquamaniac.de/rdm/projects/gwenhywfar/files
-   gwenhywfar = {
--    version = "5.11.2beta";
--    hash = "sha256-5/KxLAktb1mPKeJVsLAD2YrBeWyFtzpXCJDb8tzzWyQ=";
--    releaseId = "518";
-+    version = "5.12.1";
-+    hash = "sha256-0YhEi5w6lwlyFCLuATS50Ld5CrdRQFjZngQ5njlGXdo=";
-+    releaseId = "533";
-   };
- 
-   # https://www.aquamaniac.de/rdm/projects/libchipcard/files
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373154
+base-commit: dee7a47c4777b12f64bc74aa3296aa3f511a5ad1

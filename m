@@ -1,39 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "amozeo" <amozeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.distrax: disable failing tests; mark as broken on darwin
-Date: Sun, 12 Jan 2025 18:44:59 +0000
-Message-ID: <373258.c2585867595@nixpkgs.nixlore.dev>
-In-Reply-To: <373258@nixpkgs.nixlore.dev>
-References: <373258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/nixpkgs: add option to specify Nixpkgs source path
+Date: Sun, 12 Jan 2025 18:45:25 +0000
+Message-ID: <373201.r2545476559@nixpkgs.nixlore.dev>
+In-Reply-To: <373201@nixpkgs.nixlore.dev>
+References: <373201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373258#issuecomment-2585867595
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373201#pullrequestreview-2545476559
+X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Hey, `nixpkgs.source` option in nixos is an interesting approach to pin nixpkgs for a given nixos configuration. I found several issues with your implementation of it.
 
-Command: `nixpkgs-review pr 373258`
+I cannot review changes in nixos-rebuild-ng because I am not familiar with its code.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.distrax
-- python312Packages.distrax.dist
-- python312Packages.rlax
-- python312Packages.rlax.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.distrax
-- python312Packages.distrax.dist
-- python312Packages.rlax
-- python312Packages.rlax.dist
+in nixos-rebuild.sh, there is also one more instance of getting nixpkgs from nix path in line 646 (after changes). I think you forgot about that occurence.

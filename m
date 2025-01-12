@@ -1,27 +1,73 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ayugram-desktop: init at 5.8.3
-Date: Sun, 12 Jan 2025 22:09:23 +0000
-Message-ID: <368375.rc1912547315@nixpkgs.nixlore.dev>
-In-Reply-To: <368375.rc1912487984@nixpkgs.nixlore.dev>
-References: <368375@nixpkgs.nixlore.dev> <368375.rc1912487984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astal: init at 0-unstable-2025-01-12
+Date: Sun, 12 Jan 2025 23:12:35 +0000
+Message-ID: <368338.c2585957748@nixpkgs.nixlore.dev>
+In-Reply-To: <368338@nixpkgs.nixlore.dev>
+References: <368338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368375#discussion_r1912547315
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368338#issuecomment-2585957748
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ay/ayugram-desktop/package.nix b/pkgs/by-name/ay/ayugram-desktop/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +            # (with it, it causes the application to not be seen by the app launcher)
-> +            # https://github.com/AyuGram/AyuGramDesktop/blob/5566a8ca0abe448a7f1865222b64b68ed735ee07/Telegram/SourceFiles/platform/linux/specific_linux.cpp#L455
-> +            ''
-> +              substituteInPlace lib/xdg/com.ayugram.desktop.desktop \
-> +                --replace-fail "DESKTOPINTEGRATION=1 " ""
-> +            ''
-> +        +
-> +          # Since we aren't in Flatpak, "DBusActivatable" has no unit to
+## `nixpkgs-review` result
 
-I don't know whether it runs but if it doesn't it means something works incorrectly which will lead to problems
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368338`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- astal.cava
+- astal.tray
+
+  :white_check_mark: 16 packages built:
+
+- astal.apps
+- astal.astal3
+- astal.astal4
+- astal.auth
+- astal.battery
+- astal.bluetooth
+- astal.gjs
+- astal.greet
+- astal.hyprland
+- astal.io
+- astal.mpris
+- astal.network
+- astal.notifd
+- astal.powerprofiles
+- astal.river
+- astal.wireplumber
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- astal.cava
+- astal.tray
+
+  :white_check_mark: 16 packages built:
+
+- astal.apps
+- astal.astal3
+- astal.astal4
+- astal.auth
+- astal.battery
+- astal.bluetooth
+- astal.gjs
+- astal.greet
+- astal.hyprland
+- astal.io
+- astal.mpris
+- astal.network
+- astal.notifd
+- astal.powerprofiles
+- astal.river
+- astal.wireplumber

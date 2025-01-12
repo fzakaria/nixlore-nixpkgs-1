@@ -1,87 +1,55 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] python313Packages.xarray-dataclass: init at 3.0.0
-Date: Sun, 12 Jan 2025 17:52:40 +0000
-Message-ID: <373248.patch.05d73488d4b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] python313Packages.spatial-image: 1.2.1 -> 1.2.3
+Date: Sun, 12 Jan 2025 17:52:41 +0000
+Message-ID: <373248.patch.9aa39320d485@nixpkgs.nixlore.dev>
 In-Reply-To: <373248@nixpkgs.nixlore.dev>
 References: <373248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373248/commits/05d73488d4b33270543cdab63dcc28f60da1467d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373248/commits/9aa39320d4857ecac0425e413998988cfaba5e0e
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../xarray-dataclass/default.nix              | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/xarray-dataclass/default.nix
+ pkgs/development/python-modules/spatial-image/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xarray-dataclass/default.nix b/pkgs/development/python-modules/xarray-dataclass/default.nix
-new file mode 100644
-index 000000000000..675c6cb2ca26
---- /dev/null
-+++ b/pkgs/development/python-modules/xarray-dataclass/default.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pythonOlder,
-+  hatchling,
-+  pytestCheckHook,
-+  numpy,
-+  typing-extensions,
-+  xarray,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "xarray-dataclass";
-+  version = "3.0.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "xarray-contrib";
-+    repo = "xarray-dataclass";
-+    tag = "v${version}";
-+    hash = "sha256-NHJvrkoRhq5cPSBBMWzrWVn+3sPvveMRgTXc/NdLfuA=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+  ];
-+
-+  pythonRelaxDeps = [ "xarray" ];
-+
-+  dependencies = [
-+    numpy
-+    typing-extensions
-+    xarray
-+  ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "xarray_dataclass" ];
-+
-+  meta = with lib; {
-+    description = "Xarray data creation made easy by dataclass";
-+    homepage = "https://xarray-contrib.github.io/xarray-dataclass";
-+    changelog = "https://github.com/xarray-contrib/xarray-dataclass/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ bcdarwin ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5566867bdfd2..19bbf0541f81 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -19804,6 +19804,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/spatial-image/default.nix b/pkgs/development/python-modules/spatial-image/default.nix
+index bd50198af431..9d4c051ba668 100644
+--- a/pkgs/development/python-modules/spatial-image/default.nix
++++ b/pkgs/development/python-modules/spatial-image/default.nix
+@@ -7,12 +7,12 @@
+   pytestCheckHook,
+   numpy,
+   xarray,
+-  xarray-dataclasses,
++  xarray-dataclass,
+ }:
  
-   xarray = callPackage ../development/python-modules/xarray { };
+ buildPythonPackage rec {
+   pname = "spatial-image";
+-  version = "1.2.1";
++  version = "1.2.3";
+   pyproject = true;
  
-+  xarray-dataclass = callPackage ../development/python-modules/xarray-dataclass { };
-+
-   xarray-dataclasses = callPackage ../development/python-modules/xarray-dataclasses { };
+   disabled = pythonOlder "3.10";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "spatial-image";
+     repo = "spatial-image";
+     tag = "v${version}";
+-    hash = "sha256-PGc2uey2xcfE0PcYDaCp7U0lgeGL1I6MMP3vbTN+Alk=";
++    hash = "sha256-mhT86v4/5s4dFw9sDYm5Ba7sM0ME9ifN9KEzhxVigOc=";
+   };
  
-   xarray-einstats = callPackage ../development/python-modules/xarray-einstats { };
+   build-system = [ hatchling ];
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
+   dependencies = [
+     numpy
+     xarray
+-    xarray-dataclasses
++    xarray-dataclass
+   ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];

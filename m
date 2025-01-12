@@ -1,27 +1,15 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnu-cim: unbreak
-Date: Sun, 12 Jan 2025 00:01:24 +0000
-Message-ID: <372000.rc1912313615@nixpkgs.nixlore.dev>
-In-Reply-To: <372000.rc1912313118@nixpkgs.nixlore.dev>
-References: <372000@nixpkgs.nixlore.dev> <372000.rc1912313118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-synapse: fix test errors
+Date: Sun, 12 Jan 2025 00:39:18 +0000
+Message-ID: <371815.merged.1736642358@nixpkgs.nixlore.dev>
+In-Reply-To: <371815@nixpkgs.nixlore.dev>
+References: <371815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372000#discussion_r1912313615
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371815
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gn/gnu-cim/package.nix b/pkgs/by-name/gn/gnu-cim/package.nix
-> @@ -29,7 +29,18 @@ stdenv.mkDerivation rec {
-> [...]
-> +    [
-> +      "-Wno-error=implicit-function-declaration"
-> +      "-Wno-error=implicit-int"
-> +      "-Wno-error=return-mismatch"
-> +      "-Wno-error=incompatible-pointer-types"
-> +    ]
-> +    ++ lib.optionals stdenv.cc.isClang [
-> +      "-Wno-return-type"
-
-`nix-build -E "with import ./. {}; pkgs.gnu-cim.override{ stdenv = pkgs.clangStdenv; }"`
+Merged into master as 4046a28baaa685d787332a6fe20890aaa7548d1f.

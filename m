@@ -1,73 +1,84 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] python312Packages.flask-seasurf: refactor
-Date: Sun, 12 Jan 2025 05:11:43 +0000
-Message-ID: <373118.patch.ff3f956f3762@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] python312Packages.flask-bootstrap: refactor
+Date: Sun, 12 Jan 2025 05:11:44 +0000
+Message-ID: <373118.patch.6c2d8a101050@nixpkgs.nixlore.dev>
 In-Reply-To: <373118@nixpkgs.nixlore.dev>
 References: <373118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373118/commits/ff3f956f37628f1b5d9cf76bc60983978c97e162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373118/commits/6c2d8a1010502df2336e91efa9504fc3e27722b9
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask-seasurf/default.nix  | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ .../flask-bootstrap/default.nix               | 37 +++++++++++++++----
+ 1 file changed, 29 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flask-seasurf/default.nix b/pkgs/development/python-modules/flask-seasurf/default.nix
-index aec0b17c4737..31a20d9b4b41 100644
---- a/pkgs/development/python-modules/flask-seasurf/default.nix
-+++ b/pkgs/development/python-modules/flask-seasurf/default.nix
-@@ -1,40 +1,40 @@
+diff --git a/pkgs/development/python-modules/flask-bootstrap/default.nix b/pkgs/development/python-modules/flask-bootstrap/default.nix
+index 4c4e24aa7225..2c7cd8dcb51b 100644
+--- a/pkgs/development/python-modules/flask-bootstrap/default.nix
++++ b/pkgs/development/python-modules/flask-bootstrap/default.nix
+@@ -1,32 +1,53 @@
  {
    lib,
-   fetchFromGitHub,
--  fetchpatch,
    buildPythonPackage,
--  isPy3k,
+-  fetchPypi,
++  fetchFromGitHub,
 +  setuptools,
    flask,
-   mock,
--  unittestCheckHook,
+   visitor,
+   dominate,
 +  pytestCheckHook,
++  requests,
  }:
  
  buildPythonPackage rec {
-   pname = "flask-seasurf";
-   version = "2.0.0";
--  disabled = !isPy3k;
+   pname = "flask-bootstrap";
+   version = "3.3.7.1";
 +  pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "maxcountryman";
-     repo = "flask-seasurf";
--    rev = version;
+-  src = fetchPypi {
+-    pname = "Flask-Bootstrap";
+-    inherit version;
+-    sha256 = "1j1s2bplaifsnmr8vfxa3czca4rz78xyhrg4chx39xl306afs26b";
++  src = fetchFromGitHub {
++    owner = "mbr";
++    repo = "flask-bootstrap";
 +    tag = version;
-     hash = "sha256-ajQiDizNaF0em9CVeaHEuJEeSaYraJh9YgvhvBPTIsk=";
++    hash = "sha256-TsRSNhrI1jZU/beX3G7LM64IrFagD6AYiluoGzy12jE=";
    };
  
+-  propagatedBuildInputs = [
 +  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [ flask ];
-+  dependencies = [ flask ];
- 
-   nativeCheckInputs = [
--    unittestCheckHook
-+    pytestCheckHook
-     mock
++
++  dependencies = [
+     flask
+     visitor
+     dominate
    ];
  
-   pythonImportsCheck = [ "flask_seasurf" ];
- 
 -  meta = with lib; {
++  pythonImportsCheck = [ "flask_bootstrap" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    requests
++  ];
++
++  disabledTests = [
++    # requires network access
++    "test_bootstrap_version_matches"
++    # requires flask-appconfig
++    "test_index"
++  ];
++
 +  meta = {
-     description = "Flask extension for preventing cross-site request forgery";
-     homepage = "https://github.com/maxcountryman/flask-seasurf";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ zhaofengli ];
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ zhaofengli ];
+     homepage = "https://github.com/mbr/flask-bootstrap";
+     description = "Ready-to-use Twitter-bootstrap for use in Flask";
+-    license = licenses.asl20;
++    license = lib.licenses.asl20;
+     maintainers = [ ];
    };
  }

@@ -1,41 +1,38 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Antoine Cotten" <hello@acotten.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exo: 0.0.4-alpha -> 0.0.5-alpha
+Subject: [PATCH 1/1] impl: 1.3.0 -> 1.4.0
 Date: Sun, 12 Jan 2025 09:44:33 +0000
-Message-ID: <373135.patch.f4fafc4bc250@nixpkgs.nixlore.dev>
-In-Reply-To: <373135@nixpkgs.nixlore.dev>
-References: <373135@nixpkgs.nixlore.dev>
+Message-ID: <373136.patch.b284586d5c72@nixpkgs.nixlore.dev>
+In-Reply-To: <373136@nixpkgs.nixlore.dev>
+References: <373136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373135/commits/f4fafc4bc25095fd27dc3ec4a5a2c7049dafe471
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373136/commits/b284586d5c722cad8030d9a2f7474cb7ac292544
+X-GitHub-Login: antoineco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/exo-explore/exo/compare/v0.0.4-alpha...v0.0.5-alpha
 ---
- pkgs/by-name/ex/exo/package.nix | 4 ++--
+ pkgs/by-name/im/impl/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ex/exo/package.nix b/pkgs/by-name/ex/exo/package.nix
-index 0616a1ccea49..03cc972dca1d 100644
---- a/pkgs/by-name/ex/exo/package.nix
-+++ b/pkgs/by-name/ex/exo/package.nix
-@@ -7,14 +7,14 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "exo";
--  version = "0.0.4-alpha";
-+  version = "0.0.5-alpha";
-   pyproject = true;
+diff --git a/pkgs/by-name/im/impl/package.nix b/pkgs/by-name/im/impl/package.nix
+index 7f44746a6767..3f08de58dd9a 100644
+--- a/pkgs/by-name/im/impl/package.nix
++++ b/pkgs/by-name/im/impl/package.nix
+@@ -6,13 +6,13 @@
+ 
+ buildGoModule rec {
+   pname = "impl";
+-  version = "1.3.0";
++  version = "1.4.0";
  
    src = fetchFromGitHub {
-     owner = "exo-explore";
-     repo = "exo";
-     tag = "v${version}";
--    hash = "sha256-tB+/MtAAyBwoculoToiUgwqHOKEOu6Ip1Jvx0+FqC8o=";
-+    hash = "sha256-bAbKmLoJbDVwGoWTxA3a0CUzVFoso6/Uz6e48MSJDgw=";
+     owner = "josharian";
+     repo = "impl";
+     rev = "v${version}";
+-    hash = "sha256-a9jAoZp/wVnTyaE4l2yWSf5aSxXEtqN6SoxU68XhRhk=";
++    hash = "sha256-0TSyg7YEPur+h0tkDxI3twr2PzT7tmo3shKgmSSJ6qk=";
    };
  
-   build-system = with python3Packages; [ setuptools ];
+   vendorHash = "sha256-vTqDoM/LK5SHkayLKYig+tCrXLelOoILmQGCxlTWHog=";

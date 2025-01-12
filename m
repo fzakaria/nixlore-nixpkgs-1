@@ -1,27 +1,22 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: give neovim its own neovim.section.md
-Date: Sun, 12 Jan 2025 21:15:25 +0000
-Message-ID: <373090.rc1912538421@nixpkgs.nixlore.dev>
-In-Reply-To: <373090.rc1912371824@nixpkgs.nixlore.dev>
-References: <373090@nixpkgs.nixlore.dev> <373090.rc1912371824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/nixpkgs: add option to specify Nixpkgs source path
+Date: Sun, 12 Jan 2025 21:15:48 +0000
+Message-ID: <373201.c2585919191@nixpkgs.nixlore.dev>
+In-Reply-To: <373201@nixpkgs.nixlore.dev>
+References: <373201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373090#discussion_r1912538421
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373201#issuecomment-2585919191
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/neovim.section.md b/doc/languages-frameworks/neovim.section.md
-> @@ -0,0 +1,107 @@
-> [...]
-> +      "asyncrun.toggleterm"
-> +      "asyncrun.toggleterm2"
-> +    ];
-> +  };
-> +```
-> +
-> +In rare cases, we might not want to actually test loading lua modules for a plugin. In those cases, we can disable `neovimRequireCheck` with `doCheck = false;`.
-> +
+> Hey, nixpkgs.source option in nixos is an interesting approach to pin nixpkgs for a given nixos configuration.
+> I found several issues with your implementation of it.
 
-@khaneliman is there any instance of us disabling doCheck just because of `neovimRequireCheck` ? If not let's delete this part.
+Thank you for reviewing!
+
+> in nixos-rebuild.sh, there is also one more instance of getting nixpkgs from nix path in line 646 (after changes). I think you forgot about that occurence.
+
+Yes, I missed it because I was looking only for the angle brackets syntax.

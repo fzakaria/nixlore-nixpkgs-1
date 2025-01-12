@@ -1,168 +1,299 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos-rebuild: use nixpkgs.source over <nixpkgs> if set
-Date: Sun, 12 Jan 2025 14:30:31 +0000
-Message-ID: <373201.patch.d6215d0a6046@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos-rebuild-ng: use nixpkgs.source over <nixpkgs> if set
+Date: Sun, 12 Jan 2025 14:30:32 +0000
+Message-ID: <373201.patch.9ecb30b097d2@nixpkgs.nixlore.dev>
 In-Reply-To: <373201@nixpkgs.nixlore.dev>
 References: <373201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373201/commits/d6215d0a60466b6c178b6c607599c6d385568e3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373201/commits/9ecb30b097d294716fae31f28708e5d610e621b0
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/nixos-rebuild/nixos-rebuild.sh      | 60 ++++++++++++++-----
- 1 file changed, 44 insertions(+), 16 deletions(-)
+ .../src/nixos_rebuild/models.py               | 27 ++++++-
+ .../nixos-rebuild-ng/src/tests/test_main.py   | 74 ++++++++++++++-----
+ .../nixos-rebuild-ng/src/tests/test_models.py | 17 ++++-
+ 3 files changed, 98 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-index 864b20c25221..98e389631a3f 100755
---- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-+++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-@@ -218,6 +218,34 @@ runCmd() {
-     "$@"
- }
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
+index c79052f3752f..c69c999e355d 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
+@@ -1,6 +1,8 @@
+ import platform
+ import re
++import os
+ import subprocess
++import textwrap
+ from dataclasses import dataclass
+ from enum import Enum
+ from pathlib import Path
+@@ -57,7 +59,30 @@ class BuildAttr:
+     @classmethod
+     def from_arg(cls, attr: str | None, file: str | None) -> Self:
+         if not (attr or file):
+-            return cls("<nixpkgs/nixos>", None)
++            # If present, use config.nixpkgs.source
++            nixos_config = os.getenv("NIXOS_CONFIG", "<nixos-config>")
++            r = run_wrapper(
++                [
++                    "nix-instantiate",
++                    "--eval",
++                    "--expr",
++                    textwrap.dedent(f"""
++                      (import <nixpkgs/nixos> {{
++                        configuration = {{
++                          imports = [ {nixos_config} ];
++                          _module.check = false;
++                        }};
++                      }}).config.nixpkgs.source
++                    """),
++                ],
++                check=False,
++                capture_output=True,
++            )
++            if r.returncode == 0:
++                return cls(r.stdout.strip('"\n') + "/nixos", None)
++            else:
++                # Fall back to nixpkgs channel
++                return cls("<nixpkgs/nixos>", None)
+         return cls(Path(file or "default.nix"), attr)
  
-+getNixpkgsPath() {
-+    nixpkgsPath=
+ 
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
+index ba67fa838578..a7fe7213aa3e 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
+@@ -140,19 +140,37 @@ def test_execute_nix_boot(mock_run: Any, tmp_path: Path) -> None:
+         elif args[0] == "nix-build":
+             return CompletedProcess([], 0, str(config_path))
+         else:
+-            return CompletedProcess([], 0)
++            return CompletedProcess([], 0, "")
+ 
+     mock_run.side_effect = run_side_effect
+ 
+     nr.execute(["nixos-rebuild", "boot", "--no-flake", "-vvv", "--fast"])
+ 
+-    assert mock_run.call_count == 6
++    assert mock_run.call_count == 7
+     mock_run.assert_has_calls(
+         [
++            call(
++                [
++                    "nix-instantiate",
++                    "--eval",
++                    "--expr",
++                    textwrap.dedent("""
++                      (import <nixpkgs/nixos> {
++                        configuration = {
++                          imports = [ <nixos-config> ];
++                          _module.check = false;
++                        };
++                      }).config.nixpkgs.source
++                    """)
++                ],
++                check=False,
++                capture_output=True,
++                **DEFAULT_RUN_KWARGS
++            ),
+             call(
+                 ["nix-instantiate", "--find-file", "nixpkgs", "-vvv"],
+-                stdout=PIPE,
+                 check=False,
++                stdout=PIPE,
+                 **DEFAULT_RUN_KWARGS,
+             ),
+             call(
+@@ -169,7 +187,7 @@ def test_execute_nix_boot(mock_run: Any, tmp_path: Path) -> None:
+             call(
+                 [
+                     "nix-build",
+-                    "<nixpkgs/nixos>",
++                    str(nixpkgs_path / "nixos"),
+                     "--attr",
+                     "config.system.build.toplevel",
+                     "-vvv",
+@@ -269,7 +287,7 @@ def test_execute_nix_build_image_flake(mock_run: Any, tmp_path: Path) -> None:
+         elif args[0] == "nix":
+             return CompletedProcess([], 0, str(config_path))
+         else:
+-            return CompletedProcess([], 0)
++            return CompletedProcess([], 0, "")
+ 
+     mock_run.side_effect = run_side_effect
+ 
+@@ -284,7 +302,7 @@ def test_execute_nix_build_image_flake(mock_run: Any, tmp_path: Path) -> None:
+         ]
+     )
+ 
+-    assert mock_run.call_count == 2
++    assert mock_run.call_count == 3
+     mock_run.assert_has_calls(
+         [
+             call(
+@@ -327,7 +345,7 @@ def test_execute_nix_switch_flake(mock_run: Any, tmp_path: Path) -> None:
+         if args[0] == "nix":
+             return CompletedProcess([], 0, str(config_path))
+         else:
+-            return CompletedProcess([], 0)
++            return CompletedProcess([], 0, "")
+ 
+     mock_run.side_effect = run_side_effect
+ 
+@@ -348,7 +366,7 @@ def test_execute_nix_switch_flake(mock_run: Any, tmp_path: Path) -> None:
+         ]
+     )
+ 
+-    assert mock_run.call_count == 3
++    assert mock_run.call_count == 4
+     mock_run.assert_has_calls(
+         [
+             call(
+@@ -405,7 +423,7 @@ def test_execute_nix_switch_flake_target_host(
+         if args[0] == "nix":
+             return CompletedProcess([], 0, str(config_path))
+         else:
+-            return CompletedProcess([], 0)
++            return CompletedProcess([], 0, "")
+ 
+     mock_run.side_effect = run_side_effect
+ 
+@@ -422,7 +440,7 @@ def test_execute_nix_switch_flake_target_host(
+         ]
+     )
+ 
+-    assert mock_run.call_count == 4
++    assert mock_run.call_count == 5
+     mock_run.assert_has_calls(
+         [
+             call(
+@@ -496,7 +514,7 @@ def test_execute_nix_switch_flake_build_host(
+         if args[0] == "ssh" and "nix" in args:
+             return CompletedProcess([], 0, str(config_path))
+         else:
+-            return CompletedProcess([], 0)
++            return CompletedProcess([], 0, "")
+ 
+     mock_run.side_effect = run_side_effect
+ 
+@@ -512,7 +530,7 @@ def test_execute_nix_switch_flake_build_host(
+         ]
+     )
+ 
+-    assert mock_run.call_count == 6
++    assert mock_run.call_count == 7
+     mock_run.assert_has_calls(
+         [
+             call(
+@@ -621,15 +639,37 @@ def test_execute_build(mock_run: Any, tmp_path: Path) -> None:
+     config_path = tmp_path / "test"
+     config_path.touch()
+     mock_run.side_effect = [
++        # nix-instantiate
++        CompletedProcess([], 1, ""),
+         # nixos_build_flake
+         CompletedProcess([], 0, str(config_path)),
+     ]
+ 
+     nr.execute(["nixos-rebuild", "build", "--no-flake", "--fast"])
+ 
+-    assert mock_run.call_count == 1
++    assert mock_run.call_count == 2
+     mock_run.assert_has_calls(
+         [
++            call(
++                [
++                    "nix-instantiate",
++                    "--eval",
++                    "--expr",
++                    textwrap.dedent("""
++                      (import <nixpkgs/nixos> {
++                        configuration = {
++                          imports = [ <nixos-config> ];
++                          _module.check = false;
++                        };
++                      }).config.nixpkgs.source
++                    """)
 +
-+    # Get NixOS configuration
-+    NIXOS_CONFIG=${NIXOS_CONFIG:-$(runCmd nix-instantiate --find-file nixos-config 2>/dev/null || true)}
-+    if [[ -d $NIXOS_CONFIG ]]; then
-+        NIXOS_CONFIG=$NIXOS_CONFIG/default.nix
-+    fi
++                ],
++                check=False,
++                capture_output=True,
++                **DEFAULT_RUN_KWARGS,
 +
-+    # Try config.nixpkgs.source from build file
-+    if [[ -z $buildingAttribute ]]; then
-+        if nixpkgsPath=$(runCmd nix-instantiate "$buildFile" -A "${attr:+$attr.}config.nixpkgs.source" 2>/dev/null | jq -r); then return; fi
-+    fi
-+
-+    # Try config.nixpkgs.source from NixOS config
-+    if nixpkgsPath=$(test -n "$NIXOS_CONFIG" && runCmd nix-instantiate --eval --expr "
-+     (import <nixpkgs/nixos> {
-+       configuration = {
-+         imports = [ $NIXOS_CONFIG ];
-+         _module.check = false;
-+       };
-+     }).config.nixpkgs.source
-+    " 2>/dev/null | jq -r); then return; fi
-+
-+    # Fall back to nixpkgs channel
-+    nixpkgsPath=$(runCmd nix-instantiate --find-file nixpkgs)
-+}
-+
- buildHostCmd() {
-     local c
-     if [[ "${useSudo:-x}" = 1 ]]; then
-@@ -383,6 +411,7 @@ nixFlakeBuild() {
-     fi
- }
++            ),
+             call(
+                 [
+                     "nix-build",
+@@ -654,7 +694,7 @@ def test_execute_test_flake(mock_run: Any, tmp_path: Path) -> None:
+         if args[0] == "nix":
+             return CompletedProcess([], 0, str(config_path))
+         else:
+-            return CompletedProcess([], 0)
++            return CompletedProcess([], 0, "")
  
-+getNixpkgsPath
+     mock_run.side_effect = run_side_effect
  
- if [ -z "$action" ]; then showSyntax; fi
+@@ -662,7 +702,7 @@ def test_execute_test_flake(mock_run: Any, tmp_path: Path) -> None:
+         ["nixos-rebuild", "test", "--flake", "github:user/repo#hostname", "--fast"]
+     )
  
-@@ -489,7 +518,7 @@ if [[ -z $_NIXOS_REBUILD_REEXEC && -n $canRun && -z $fast ]]; then
-         p=$(runCmd nix-build --no-out-link $buildFile -A "${attr:+$attr.}config.system.build.nixos-rebuild" "${extraBuildFlags[@]}")
-         SHOULD_REEXEC=1
-     elif [[ -z $flake ]]; then
--        if p=$(runCmd nix-build --no-out-link --expr 'with import <nixpkgs/nixos> {}; config.system.build.nixos-rebuild' "${extraBuildFlags[@]}"); then
-+        if p=$(runCmd nix-build --no-out-link --expr "with import '$nixpkgsPath/nixos' {}; config.system.build.nixos-rebuild" "${extraBuildFlags[@]}"); then
-             SHOULD_REEXEC=1
-         fi
-     else
-@@ -514,9 +543,9 @@ if [ "$action" = edit ]; then
-         log "error: '--file' and '--attr' are not supported with 'edit'"
-         exit 1
-     elif [[ -z $flake ]]; then
--        NIXOS_CONFIG=${NIXOS_CONFIG:-$(runCmd nix-instantiate --find-file nixos-config)}
--        if [[ -d $NIXOS_CONFIG ]]; then
--            NIXOS_CONFIG=$NIXOS_CONFIG/default.nix
-+        if [[ -z $NIXOS_CONFIG ]]; then
-+            log "error: configuration not found, both NIXOS_CONFIG and <nixos-config> unset"
-+            exit 1
-         fi
-         runCmd exec ${EDITOR:-nano} "$NIXOS_CONFIG"
-     else
-@@ -559,10 +588,10 @@ getNixDrv() {
-     if [[ -z $buildingAttribute ]]; then
-         if nixDrv="$(runCmd nix-instantiate $buildFile --add-root "$tmpDir/nix.drv" --indirect -A ${attr:+$attr.}config.nix.package.out "${extraBuildFlags[@]}")"; then return; fi
-     fi
--    if nixDrv="$(runCmd nix-instantiate '<nixpkgs/nixos>' --add-root "$tmpDir/nix.drv" --indirect -A config.nix.package.out "${extraBuildFlags[@]}")"; then return; fi
--    if nixDrv="$(runCmd nix-instantiate '<nixpkgs>' --add-root "$tmpDir/nix.drv" --indirect -A nix "${extraBuildFlags[@]}")"; then return; fi
-+    if nixDrv="$(runCmd nix-instantiate "$nixpkgsPath/nixos" --add-root "$tmpDir/nix.drv" --indirect -A config.nix.package.out "${extraBuildFlags[@]}")"; then return; fi
-+    if nixDrv="$(runCmd nix-instantiate "$nixpkgsPath" --add-root "$tmpDir/nix.drv" --indirect -A nix "${extraBuildFlags[@]}")"; then return; fi
+-    assert mock_run.call_count == 2
++    assert mock_run.call_count == 3
+     mock_run.assert_has_calls(
+         [
+             call(
+@@ -707,7 +747,7 @@ def test_execute_test_rollback(
+                 """),
+             )
+         else:
+-            return CompletedProcess([], 0)
++            return CompletedProcess([], 0, "")
  
--    if ! nixStorePath="$(runCmd nix-instantiate --eval '<nixpkgs/nixos/modules/installer/tools/nix-fallback-paths.nix>' -A "$(nixSystem)" | sed -e 's/^"//' -e 's/"$//')"; then
-+    if ! nixStorePath="$(runCmd nix-instantiate --eval "$nixpkgsPath/nixos/modules/installer/tools/nix-fallback-paths.nix" -A "$(nixSystem)" | sed -e 's/^"//' -e 's/"$//')"; then
-         nixStorePath="$(prebuiltNix "$(uname -m)")"
-     fi
-     if ! runCmd nix-store -r "$nixStorePath" --add-root "${tmpDir}/nix" --indirect \
-@@ -603,7 +632,6 @@ getVersion() {
-     fi
- }
+     mock_run.side_effect = run_side_effect
  
--
- if [[ -n $buildNix && -z $flake ]]; then
-     log "building Nix..."
-     getNixDrv
-@@ -624,10 +652,10 @@ fi
- # Update the version suffix if we're building from Git (so that
- # nixos-version shows something useful).
- if [[ -n $canRun && -z $flake ]]; then
--    if nixpkgs=$(runCmd nix-instantiate --find-file nixpkgs "${extraBuildFlags[@]}"); then
--        suffix=$(getVersion "$nixpkgs" || true)
-+    if [ -n "$nixpkgsPath" ]; then
-+        suffix=$(getVersion "$nixpkgsPath" || true)
-         if [ -n "$suffix" ]; then
--            echo -n "$suffix" > "$nixpkgs/.version-suffix" || true
-+            echo -n "$suffix" > "$nixpkgsPath/.version-suffix" || true
-         fi
-     fi
- fi
-@@ -644,7 +672,7 @@ if [ "$action" = repl ]; then
-     if [[ -z $buildingAttribute ]]; then
-         exec nix repl --file $buildFile $attr "${extraBuildFlags[@]}"
-     elif [[ -z $flake ]]; then
--        exec nix repl --file '<nixpkgs/nixos>' "${extraBuildFlags[@]}"
-+        exec nix repl --file "$nixpkgsPath/nixos" "${extraBuildFlags[@]}"
-     else
-         if [[ -n "${lockFlags[0]}" ]]; then
-             # nix repl itself does not support locking flags
-@@ -798,7 +826,7 @@ if [ -z "$rollback" ]; then
-         if [[ -z $buildingAttribute ]]; then
-             pathToConfig="$(nixBuild $buildFile -A "${attr:+$attr.}config.system.build.toplevel" "${extraBuildFlags[@]}")"
-         elif [[ -z $flake ]]; then
--            pathToConfig="$(nixBuild '<nixpkgs/nixos>' --no-out-link -A system "${extraBuildFlags[@]}")"
-+            pathToConfig="$(nixBuild "$nixpkgsPath/nixos" --no-out-link -A system "${extraBuildFlags[@]}")"
-         else
-             pathToConfig="$(nixFlakeBuild "$flake#$flakeAttr.config.system.build.toplevel" "${extraBuildFlags[@]}" "${lockFlags[@]}")"
-         fi
-@@ -808,7 +836,7 @@ if [ -z "$rollback" ]; then
-         if [[ -z $buildingAttribute ]]; then
-             pathToConfig="$(nixBuild $buildFile -A "${attr:+$attr.}config.system.build.toplevel" "${extraBuildFlags[@]}")"
-         elif [[ -z $flake ]]; then
--            pathToConfig="$(nixBuild '<nixpkgs/nixos>' -A system -k "${extraBuildFlags[@]}")"
-+            pathToConfig="$(nixBuild "$nixpkgsPath/nixos" -A system -k "${extraBuildFlags[@]}")"
-         else
-             pathToConfig="$(nixFlakeBuild "$flake#$flakeAttr.config.system.build.toplevel" "${extraBuildFlags[@]}" "${lockFlags[@]}")"
-         fi
-@@ -816,7 +844,7 @@ if [ -z "$rollback" ]; then
-         if [[ -z $buildingAttribute ]]; then
-             pathToConfig="$(nixBuild $buildFile -A "${attr:+$attr.}config.system.build.vm" "${extraBuildFlags[@]}")"
-         elif [[ -z $flake ]]; then
--            pathToConfig="$(nixBuild '<nixpkgs/nixos>' -A vm -k "${extraBuildFlags[@]}")"
-+            pathToConfig="$(nixBuild "$nixpkgsPath/nixos" -A vm -k "${extraBuildFlags[@]}")"
-         else
-             pathToConfig="$(nixFlakeBuild "$flake#$flakeAttr.config.system.build.vm" "${extraBuildFlags[@]}" "${lockFlags[@]}")"
-         fi
-@@ -824,7 +852,7 @@ if [ -z "$rollback" ]; then
-         if [[ -z $buildingAttribute ]]; then
-             pathToConfig="$(nixBuild $buildFile -A "${attr:+$attr.}config.system.build.vmWithBootLoader" "${extraBuildFlags[@]}")"
-         elif [[ -z $flake ]]; then
--            pathToConfig="$(nixBuild '<nixpkgs/nixos>' -A vmWithBootLoader -k "${extraBuildFlags[@]}")"
-+            pathToConfig="$(nixBuild "$nixpkgsPath/nixos" -A vmWithBootLoader -k "${extraBuildFlags[@]}")"
-         else
-             pathToConfig="$(nixFlakeBuild "$flake#$flakeAttr.config.system.build.vmWithBootLoader" "${extraBuildFlags[@]}" "${lockFlags[@]}")"
-         fi
+@@ -715,7 +755,7 @@ def test_execute_test_rollback(
+         ["nixos-rebuild", "test", "--rollback", "--profile-name", "foo", "--fast"]
+     )
+ 
+-    assert mock_run.call_count == 2
++    assert mock_run.call_count == 3
+     mock_run.assert_has_calls(
+         [
+             call(
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py
+index 20a5b85cf455..5349f4626a5e 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py
+@@ -4,13 +4,26 @@ from pathlib import Path
+ from typing import Any
+ from unittest.mock import patch
+ 
++import nixos_rebuild as nr
+ import nixos_rebuild.models as m
+ 
+ from .helpers import get_qualified_name
+ 
+ 
+-def test_build_attr_from_arg() -> None:
+-    assert m.BuildAttr.from_arg(None, None) == m.BuildAttr("<nixpkgs/nixos>", None)
++def test_build_attr_from_arg(tmp_path: Path) -> None:
++    nixpkgs_path = tmp_path / "nixpkgs"
++    with patch(
++        get_qualified_name(nr.process.subprocess.run),
++        autospec=True,
++        return_value=subprocess.CompletedProcess([], 0, f"\"{nixpkgs_path}\"\n")
++    ):
++        assert m.BuildAttr.from_arg(None, None) == m.BuildAttr(str(nixpkgs_path / "nixos"), None)
++    with patch(
++        get_qualified_name(nr.process.subprocess.run),
++        autospec=True,
++        return_value=subprocess.CompletedProcess([], 1, "")
++    ):
++        assert m.BuildAttr.from_arg(None, None) == m.BuildAttr("<nixpkgs/nixos>", None)
+     assert m.BuildAttr.from_arg("attr", None) == m.BuildAttr(
+         Path("default.nix"), "attr"
+     )

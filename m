@@ -1,34 +1,27 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] niri: avoid flaky tests
-Date: Sun, 12 Jan 2025 09:20:51 +0000
-Message-ID: <373132.patch.4126a9829ca9@nixpkgs.nixlore.dev>
-In-Reply-To: <373132@nixpkgs.nixlore.dev>
-References: <373132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/renovate: Fix ShellCheck issue
+Date: Sun, 12 Jan 2025 09:37:27 +0000
+Message-ID: <373131.c2585660817@nixpkgs.nixlore.dev>
+In-Reply-To: <373131@nixpkgs.nixlore.dev>
+References: <373131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373132/commits/4126a9829ca915454a79a30bbfd273ba38d5e189
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373131#issuecomment-2585660817
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/YaLTeR/niri/issues/953
+My runs of `nix-build -A nixosTests.renovate` got stuck in a loop, with the last two lines repeating seemingly indefinitely:
 
-(cherry picked from commit a478143064c0fe370f27f88e464bad2f6aaa5932)
----
- pkgs/by-name/ni/niri/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+```
+machine # [   11.548947] gitea[878]: 2025/01/12 09:38:01 ...s/graceful/server.go:50:NewServer() [I] Starting new Web server: tcp:0.0.0.0:3000 on PID: 878
+machine: Guest root shell did not produce any data yet...
+machine:   To debug, enter the VM and run 'systemctl status backdoor.service'.
+machine: Guest root shell did not produce any data yet...
+machine:   To debug, enter the VM and run 'systemctl status backdoor.service'.
+```
 
-diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
-index 111eb83e8599..847f446628c5 100644
---- a/pkgs/by-name/ni/niri/package.nix
-+++ b/pkgs/by-name/ni/niri/package.nix
-@@ -104,6 +104,8 @@ rustPlatform.buildRustPackage rec {
- 
-   preCheck = ''
-     export XDG_RUNTIME_DIR=$(mktemp -d)
-+    # See https://github.com/YaLTeR/niri/issues/953
-+    export RAYON_NUM_THREADS=1
-   '';
- 
-   passthru = {
+So:
+
+@ofborg test renovate

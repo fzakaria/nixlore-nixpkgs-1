@@ -1,30 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kuruczgy" <kuruczgy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.homematicip_local: 1.77.0 -> 1.78.0
-Date: Sun, 12 Jan 2025 12:21:08 +0000
-Message-ID: <373134.c2585712191@nixpkgs.nixlore.dev>
-In-Reply-To: <373134@nixpkgs.nixlore.dev>
-References: <373134@nixpkgs.nixlore.dev>
+Subject: Re: Package request: fex-emu
+Date: Sun, 12 Jan 2025 12:21:58 +0000
+Message-ID: <373165.c2585712414@nixpkgs.nixlore.dev>
+In-Reply-To: <373165@nixpkgs.nixlore.dev>
+References: <373165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373134#issuecomment-2585712191
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373165#issuecomment-2585712414
+X-GitHub-Login: kuruczgy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+First non-trivial thing is that the source repo includes some submodules with pre-built binaries for testing. In order to be able to say `sourceProvenance = [ lib.sourceTypes.fromSource ];` with confidence it's best if these are not present during building.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Fortunately according to the maintainer this is a supported use-case: https://github.com/FEX-Emu/FEX/issues/4267
+He even provided a list of further directories that we can remove from the source tree to reduce its size further.
 
-Command: `nixpkgs-review pr 373134`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-custom-components.homematicip_local
-- python312Packages.hahomematic
-- python312Packages.hahomematic.dist
-- python313Packages.hahomematic
-- python313Packages.hahomematic.dist
+This can either be solved with a `postFetch` hook, or we might want to add a new option to `fetchgit` to filter submodules.

@@ -1,29 +1,22 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "pschmitt" <pschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/pr-tracker: init module
-Date: Tue, 07 Jan 2025 14:18:29 +0000
-Message-ID: <334482.rc1905523167@nixpkgs.nixlore.dev>
-In-Reply-To: <334482.rc1795810606@nixpkgs.nixlore.dev>
-References: <334482@nixpkgs.nixlore.dev> <334482.rc1795810606@nixpkgs.nixlore.dev>
+Subject: Re: services.displayManager.defaultSession does not work with gdm when using hyprland or sway
+Date: Sun, 12 Jan 2025 15:41:59 +0000
+Message-ID: <334404.c2585784024@nixpkgs.nixlore.dev>
+In-Reply-To: <334404@nixpkgs.nixlore.dev>
+References: <334404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334482#discussion_r1905523167
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334404#issuecomment-2585784024
+X-GitHub-Login: pschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/pr-tracker.nix b/nixos/modules/services/web-apps/pr-tracker.nix
-> @@ -0,0 +1,315 @@
-> [...]
-> +        }
-> +      }/bin/pr-tracker-pre";
-> +
-> +      commonUnitSettings = {
-> +        User = cfg.user;
-> +        Group = cfg.group;
-> +
-> +        StateDirectory = builtins.baseNameOf cfg.dataDir;
+Hit this issue today, I was able to make gdm start hyprland on autologin after adding this to my config:
 
-You can use `systemd.tmpfiles.settings`.
+```nix
+systemd.services."autovt@tty1".enable = false;
+systemd.services."getty@tty1".enable = false;
+```
 
-I did it with swapspace module, allows specifying any directory.
+Ref: https://nixos.wiki/wiki/GNOME#automatic_login

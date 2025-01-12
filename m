@@ -1,48 +1,24 @@
-From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] betterdisplay: version check
-Date: Sun, 12 Jan 2025 19:11:08 +0000
-Message-ID: <373265.patch.d88e68758a9e@nixpkgs.nixlore.dev>
-In-Reply-To: <373265@nixpkgs.nixlore.dev>
-References: <373265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] linux_xanmod, linux_xanmod_latest: 2025-01-11
+Date: Sun, 12 Jan 2025 19:11:49 +0000
+Message-ID: <373154.c2585883523@nixpkgs.nixlore.dev>
+In-Reply-To: <373154@nixpkgs.nixlore.dev>
+References: <373154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373265/commits/d88e68758a9edcb889541e731b0a0ed8402d7610
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373154#issuecomment-2585883523
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/betterdisplay/package.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+That seems to be the issue that was causing 6.6.71.
 
-diff --git a/pkgs/by-name/be/betterdisplay/package.nix b/pkgs/by-name/be/betterdisplay/package.nix
-index f49b68a5a60d..937988cd135f 100644
---- a/pkgs/by-name/be/betterdisplay/package.nix
-+++ b/pkgs/by-name/be/betterdisplay/package.nix
-@@ -4,6 +4,9 @@
-   fetchurl,
-   undmg,
-   nix-update-script,
-+  versionCheckHook,
-+  writeShellScript,
-+  xcbuild,
- }:
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-@@ -32,6 +35,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgram = writeShellScript "version-check" ''
-+    ${xcbuild}/bin/PlistBuddy -c "Print :CFBundleShortVersionString" "$1"
-+  '';
-+  versionCheckProgramArg = [
-+    "${placeholder "out"}/Applications/BetterDisplay.app/Contents/Info.plist"
-+  ];
-+  doInstallCheck = true;
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.6.71
+
+https://lore.kernel.org/all/3DB3A6D3-0D3A-4682-B4FA-407B2D3263B2@cloudflare.com/
+
+there was not yet any update from xanmod side (first i wanted to hold 6.6.70 due to that). 
+So we might want to wait for 6.6.71 then.
+
+Do you customize your kernel config? (edit: seems not to, strange that then build for me, i just set v3 compilation, aside that i am on stock too)

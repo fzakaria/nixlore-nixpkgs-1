@@ -1,26 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] mangojuice: 0.7.9 -> 0.8.0
-Date: Sun, 12 Jan 2025 18:49:32 +0000
-Message-ID: <373087.c2585871873@nixpkgs.nixlore.dev>
-In-Reply-To: <373087@nixpkgs.nixlore.dev>
-References: <373087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svg2tikz: 3.2.0 -> 3.3.0
+Date: Sun, 12 Jan 2025 18:49:35 +0000
+Message-ID: <373213.c2585871886@nixpkgs.nixlore.dev>
+In-Reply-To: <373213@nixpkgs.nixlore.dev>
+References: <373213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373087#issuecomment-2585871873
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373213#issuecomment-2585871886
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > Did you check whether it's still broken?
+> 
+> Nope.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 373087`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mangojuice
+So why would you merge something where nixpkgs-review reports no rebuilds?

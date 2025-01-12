@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amozeo" <amozeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aquamarine: 0.5.1 -> 0.7.0
-Date: Sun, 12 Jan 2025 17:08:46 +0000
-Message-ID: <373238.patch.c84e1e255ba5@nixpkgs.nixlore.dev>
-In-Reply-To: <373238@nixpkgs.nixlore.dev>
-References: <373238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/nixpkgs: add option to specify Nixpkgs source path
+Date: Sun, 12 Jan 2025 17:09:13 +0000
+Message-ID: <373201.rc1912494289@nixpkgs.nixlore.dev>
+In-Reply-To: <373201.r2545476559@nixpkgs.nixlore.dev>
+References: <373201@nixpkgs.nixlore.dev> <373201.r2545476559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373238/commits/c84e1e255ba5a571501133a71ca31369ded2861d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373201#discussion_r1912494289
+X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aq/aquamarine/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
+> @@ -157,6 +157,30 @@ in
+>        '';
+>      };
+>  
+> +    source = lib.mkOption {
+> +      type = lib.types.str;
 
-diff --git a/pkgs/by-name/aq/aquamarine/package.nix b/pkgs/by-name/aq/aquamarine/package.nix
-index e5f44520c15d..a3072ecdcde2 100644
---- a/pkgs/by-name/aq/aquamarine/package.nix
-+++ b/pkgs/by-name/aq/aquamarine/package.nix
-@@ -23,13 +23,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "aquamarine";
--  version = "0.5.1";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "aquamarine";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Gxv1kTz5jEvIzmkF6XgsdKglL2jmjJOQdZ+hO9uVnlQ=";
-+    hash = "sha256-OYe09vfM0lY8wu8diQO0yEYhi9Cp5B3hft+d/8SF0r0=";
-   };
- 
-   nativeBuildInputs = [
+current type allows to point to a path outside of the nix store.
+I don't think this was intended to allow out of store paths or any string here. Consider using `lib.types.derivation`, which checks if the path, or string, is a store path.

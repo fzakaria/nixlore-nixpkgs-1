@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: asymptote on Darwin
-Date: Sun, 12 Jan 2025 18:08:37 +0000
-Message-ID: <373106.c2585854432@nixpkgs.nixlore.dev>
-In-Reply-To: <373106@nixpkgs.nixlore.dev>
-References: <373106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kde-geometry-change: init at 1.5
+Date: Sun, 12 Jan 2025 18:10:15 +0000
+Message-ID: <373151.rc1912504544@nixpkgs.nixlore.dev>
+In-Reply-To: <373151.patch.a34c17f367e8@nixpkgs.nixlore.dev>
+References: <373151@nixpkgs.nixlore.dev> <373151.patch.a34c17f367e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373106#issuecomment-2585854432
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373151#discussion_r1912504544
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR to fix #373252
+> diff --git a/pkgs/kde/default.nix b/pkgs/kde/default.nix
+> @@ -12,92 +12,91 @@
+> [...]
+> -  allPackages =
+> -    self:
+> -    let
+> -      frameworks = import ./frameworks { inherit (self) callPackage; };
+> -      gear = import ./gear { inherit (self) callPackage; };
+> -      plasma = import ./plasma { inherit (self) callPackage; };
+> +}: let
+> +  allPackages = self: let
+
+Why did this get reformatted?

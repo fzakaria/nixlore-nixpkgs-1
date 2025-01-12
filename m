@@ -1,47 +1,43 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maskprocessor: init at 0.73
-Date: Sun, 12 Jan 2025 19:06:51 +0000
-Message-ID: <371349.c2585882141@nixpkgs.nixlore.dev>
-In-Reply-To: <371349@nixpkgs.nixlore.dev>
-References: <371349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] update cursor to 0.44.11, add multi-platform support, modify update sh
+Date: Sun, 12 Jan 2025 19:08:43 +0000
+Message-ID: <371260.c2585882667@nixpkgs.nixlore.dev>
+In-Reply-To: <371260@nixpkgs.nixlore.dev>
+References: <371260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371349#issuecomment-2585882141
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371260#issuecomment-2585882667
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+That looks good. One more check (a trick I just looked up):
+`git log master..cursor-add-platforms`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This shows only the changes on your branch.
 
-Command: `nixpkgs-review pr 371349`
+I'm assuming that this part is your branch:
+```sh
+commit aaa1625d3ce3c0b9f973693b207a11128e78f63a (HEAD -> cursor-add-platforms, origin/cursor-add-platforms)
+Author: aspauldingcode <aspauldingcode@gmail.com>
+Date:   Tue Jan 7 14:34:45 2025 -0800
 
----
-### `x86_64-linux`
+    formatted, removed with lib
 
-  :white_check_mark: 1 package built:
+commit 14b5340c91a129c6ac436eda6f8a21125b688bdf
+Author: aspauldingcode <aspauldingcode@gmail.com>
+Date:   Tue Jan 7 14:26:26 2025 -0800
 
-- maskprocessor
+    add aspauldingcode to contributors list
 
----
-### `aarch64-linux`
+commit bfc3d5c74825e839497f7948509fbb533c8959d6
+Merge: d95d8ffb9ac2 1944a966101b
+Author: Alex S. <aspauldingcode@gmail.com>
+Date:   Sun Jan 5 18:39:51 2025 -0800
 
-  :x: 1 package failed to build:
+    Merge branch 'NixOS:master' into cursor-add-platforms
+```
+Can you run `git log master..cursor-add-platforms` for me to check the contents of your branch? It looks like you may have gotten `master` mixed into your branch.
 
-- maskprocessor
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- maskprocessor
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- maskprocessor
+(I'm trying to get us back to a place where you can combine the commits into two: adding yourself to the maintainers and the cursor-specific changes)

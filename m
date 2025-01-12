@@ -1,49 +1,81 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] python313Packages.ome-zarr: 0.11.1 -> 0.12rc1
-Date: Sun, 12 Jan 2025 17:52:43 +0000
-Message-ID: <373248.patch.9fbc79320ac4@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] python313Packages.legacy-api-wrap: init at 1.4.1
+Date: Sun, 12 Jan 2025 17:52:44 +0000
+Message-ID: <373248.patch.22005326cc2c@nixpkgs.nixlore.dev>
 In-Reply-To: <373248@nixpkgs.nixlore.dev>
 References: <373248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373248/commits/9fbc79320ac4975f7f6602be3dc151be45a8b2ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373248/commits/22005326cc2cb091dc0e658bd27442cf75e3d42b
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ome-zarr/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../legacy-api-wrap/default.nix               | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/legacy-api-wrap/default.nix
 
-diff --git a/pkgs/development/python-modules/ome-zarr/default.nix b/pkgs/development/python-modules/ome-zarr/default.nix
-index 263479410782..4ebfd118b616 100644
---- a/pkgs/development/python-modules/ome-zarr/default.nix
-+++ b/pkgs/development/python-modules/ome-zarr/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage rec {
-   pname = "ome-zarr";
--  version = "0.11.1";
-+  version = "0.12rc1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ome";
-     repo = "ome-zarr-py";
-     tag = "v${version}";
--    hash = "sha256-3RXkz+UQvLixfYYhm5y/5vu9r0ga6s3xKx1azbmKFgg=";
-+    hash = "sha256-uwAcICrFHZYYULfacWII5C3Y+Rs2Bf8ZLQEijfkldn8=";
-   };
- 
-   build-system = [
-@@ -78,6 +78,9 @@ buildPythonPackage rec {
-     "tests/test_starting_points.py::TestStartingPoints::test_label"
-     "tests/test_starting_points.py::TestStartingPoints::test_labels"
-     "tests/test_starting_points.py::TestStartingPoints::test_top_level"
+diff --git a/pkgs/development/python-modules/legacy-api-wrap/default.nix b/pkgs/development/python-modules/legacy-api-wrap/default.nix
+new file mode 100644
+index 000000000000..ce286a520803
+--- /dev/null
++++ b/pkgs/development/python-modules/legacy-api-wrap/default.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatch-docstring-description,
++  hatch-vcs,
++  hatchling,
++  pytestCheckHook,
++}:
 +
-+    # tries to access network:
-+    "ome_zarr/io.py"
-   ];
++buildPythonPackage rec {
++  pname = "legacy-api-wrap";
++  version = "1.4.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "flying-sheep";
++    repo = "legacy-api-wrap";
++    tag = "v${version}";
++    hash = "sha256-ySkhfUyRBd4QS3f46KlaA5NrHxHr+dlkgmD4fGk2KsA=";
++  };
++
++  build-system = [
++    hatch-docstring-description
++    hatch-vcs
++    hatchling
++  ];
++
++  pythonImportsCheck = [
++    "legacy_api_wrap"
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  meta = {
++    description = "Wrap legacy APIs in python projects";
++    homepage = "https://github.com/flying-sheep/legacy-api-wrap";
++    changelog = "https://github.com/flying-sheep/legacy-api-wrap/releases/tag/${src.tag}";
++    license = lib.licenses.mpl20;
++    maintainers = with lib.maintainers; [ bcdarwin ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 19bbf0541f81..8ed1666d62e8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8003,6 +8003,8 @@ self: super: with self; {
  
-   pythonImportsCheck = [
+   ledgerwallet = callPackage ../development/python-modules/ledgerwallet { };
+ 
++  legacy-api-wrap = callPackage ../development/python-modules/legacy-api-wrap { };
++
+   legacy-cgi = callPackage ../development/python-modules/legacy-cgi { };
+ 
+   leidenalg = callPackage ../development/python-modules/leidenalg { igraph-c = pkgs.igraph; };

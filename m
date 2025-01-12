@@ -1,26 +1,27 @@
 From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] almo: 0.9.5-alpha -> 0.9.6-alpha
-Date: Sun, 12 Jan 2025 13:59:20 +0000
-Message-ID: <372857.rc1912458211@nixpkgs.nixlore.dev>
-In-Reply-To: <372857.rc1912366615@nixpkgs.nixlore.dev>
-References: <372857@nixpkgs.nixlore.dev> <372857.rc1912366615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msgpack-tools: 0.6 -> 1.0-unstable-2021-09-12
+Date: Sun, 12 Jan 2025 14:06:12 +0000
+Message-ID: <372840.rc1912459537@nixpkgs.nixlore.dev>
+In-Reply-To: <372840.rc1912368052@nixpkgs.nixlore.dev>
+References: <372840@nixpkgs.nixlore.dev> <372840.rc1912368052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372857#discussion_r1912458211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372840#discussion_r1912459537
 X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/almo/package.nix b/pkgs/by-name/al/almo/package.nix
-> @@ -6,7 +6,8 @@
->    python312Packages,
->  }:
->  let
-> -  version = "0.9.5-alpha";
-> +  version = "0.9.6-alpha";
-> +  tag = "v${version}";
->  in
->  stdenv.mkDerivation {
+> diff --git a/pkgs/by-name/ms/msgpack-tools/package.nix b/pkgs/by-name/ms/msgpack-tools/package.nix
+> @@ -3,49 +3,68 @@
+> [...]
+> +  preBuild = ''
+> +        cat > config.mk <<EOF
+> +    ${
+> +      if configure_host == null then
+> +        ""
+> +      else
+> +        "HOST = ${configure_host}\nTOOL_PREFIX = ${configure_host}-\n"
+> +    }
 
-Thank you, I have fixed it.
+Thank you for pointing out, I have fixed these.

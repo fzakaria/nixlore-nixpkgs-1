@@ -1,40 +1,41 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] curtail: 1.11.0 -> 1.11.1
-Date: Sun, 12 Jan 2025 20:25:35 +0000
-Message-ID: <373277.patch.b470475bf7ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] curtail: 1.11.1 -> 1.12.0
+Date: Sun, 12 Jan 2025 20:25:36 +0000
+Message-ID: <373277.patch.7d45d1bed505@nixpkgs.nixlore.dev>
 In-Reply-To: <373277@nixpkgs.nixlore.dev>
 References: <373277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373277/commits/b470475bf7ad4cef81a84740c0960b095c1fc318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373277/commits/7d45d1bed50524b0a733947186675869ad6018b3
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2ca6859d93e8e121c18c61b9ac1453177639a106)
+Refs: a1f9903cc637a1e3199e827db9b1b81787ef7443
 ---
- pkgs/by-name/cu/curtail/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/cu/curtail/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/cu/curtail/package.nix b/pkgs/by-name/cu/curtail/package.nix
-index 8c59de338348..82eb25d5e8af 100644
+index 82eb25d5e8af..65fdf67934b8 100644
 --- a/pkgs/by-name/cu/curtail/package.nix
 +++ b/pkgs/by-name/cu/curtail/package.nix
 @@ -21,14 +21,14 @@
  
  python3.pkgs.buildPythonApplication rec {
    pname = "curtail";
--  version = "1.11.0";
-+  version = "1.11.1";
+-  version = "1.11.1";
++  version = "1.12.0";
    format = "other";
  
    src = fetchFromGitHub {
      owner = "Huluti";
      repo = "Curtail";
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-bN901v2M644EN7tBKN9/kv12AE2XuIPjDSCoohfevFI=";
-+    sha256 = "sha256-IpN1NMIT13icYnflkcZW+aSzw0Nau8UIOP38Kzji3bg=";
+-    rev = "refs/tags/${version}";
+-    sha256 = "sha256-IpN1NMIT13icYnflkcZW+aSzw0Nau8UIOP38Kzji3bg=";
++    tag = version;
++    sha256 = "sha256-+TnGCLRJsdqdChqonHGuA4kUEiB9Mfc2aQttyt+uFnM=";
    };
  
    nativeBuildInputs = [

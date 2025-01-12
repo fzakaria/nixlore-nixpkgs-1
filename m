@@ -1,52 +1,53 @@
-From: "CyberShadow" <CyberShadow@users.noreply.github.com>
+From: "Vladimir Panteleev" <git@cy.md>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] streamripper: fix compilation
-Date: Sun, 12 Jan 2025 10:31:18 +0000
-Message-ID: <373144@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] streamripper: fix compilation
+Date: Sun, 12 Jan 2025 10:31:19 +0000
+Message-ID: <373144.patch.2c3a317e91f5@nixpkgs.nixlore.dev>
+In-Reply-To: <373144@nixpkgs.nixlore.dev>
+References: <373144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373144/commits/2c3a317e91f52669e3728153355463469cc94a9e
 X-GitHub-Login: CyberShadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compilation was failing with:
-```
-lib/argv.c: In function 'dupargv':
-lib/argv.c:126:7: error: implicit declaration of function 'strcpy' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-function-declaration-Wimplicit-function-declaration8;;]
-  126 |       strcpy (copy[argc], argv[argc]);
-      |       ^~~~~~
-```
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/st/streamripper/fix-compilation.patch | 12 ++++++++++++
+ pkgs/by-name/st/streamripper/package.nix           |  4 ++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/by-name/st/streamripper/fix-compilation.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373144
-base-commit: 5d120e8592d7e01582b27c6e8f8ab3e78f4412a2
+diff --git a/pkgs/by-name/st/streamripper/fix-compilation.patch b/pkgs/by-name/st/streamripper/fix-compilation.patch
+new file mode 100644
+index 000000000000..2aa7f8d72e1d
+--- /dev/null
++++ b/pkgs/by-name/st/streamripper/fix-compilation.patch
+@@ -0,0 +1,12 @@
++diff --git a/lib/argv.c b/lib/argv.c
++index 42b260b..efcd8c6 100644
++--- a/lib/argv.c
+++++ b/lib/argv.c
++@@ -70,6 +70,7 @@ extern char *malloc ();		/* Standard memory allocater */
++ extern char *realloc ();	/* Standard memory reallocator */
++ extern void free ();		/* Free malloc'd memory */
++ extern char *strdup ();		/* Duplicate a string */
+++extern char *strcpy ();		/* Copy a string */
++ #endif
++ 
++ #endif	/* ANSI_PROTOTYPES */
+diff --git a/pkgs/by-name/st/streamripper/package.nix b/pkgs/by-name/st/streamripper/package.nix
+index 50ec647755ab..7e93a956ca9d 100644
+--- a/pkgs/by-name/st/streamripper/package.nix
++++ b/pkgs/by-name/st/streamripper/package.nix
+@@ -18,6 +18,10 @@ stdenv.mkDerivation rec {
+     sha256 = "0hnyv3206r0rfprn3k7k6a0j959kagsfyrmyjm3gsf3vkhp5zmy1";
+   };
+ 
++  patches = [
++    ./fix-compilation.patch
++  ];
++
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
+     glib

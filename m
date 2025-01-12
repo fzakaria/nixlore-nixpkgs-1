@@ -1,15 +1,22 @@
 From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnxruntime: fix build on darwin
-Date: Sun, 12 Jan 2025 11:37:44 +0000
-Message-ID: <373145.merged.1736681864@nixpkgs.nixlore.dev>
-In-Reply-To: <373145@nixpkgs.nixlore.dev>
-References: <373145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zile: Fix build
+Date: Sun, 12 Jan 2025 11:40:06 +0000
+Message-ID: <373100.rc1912430564@nixpkgs.nixlore.dev>
+In-Reply-To: <373100.patch.9fe713bce989@nixpkgs.nixlore.dev>
+References: <373100@nixpkgs.nixlore.dev> <373100.patch.9fe713bce989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373100#discussion_r1912430564
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d361bb4bb4d371743fcacda074eb08caa7f65ef2.
+> diff --git a/pkgs/by-name/zi/zile/package.nix b/pkgs/by-name/zi/zile/package.nix
+> @@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
+>    # fiddle with the terminal.
+>    doCheck = false;
+>  
+> -  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=incompatible-function-pointer-types";
+
+Is your change still compatible with clang?

@@ -1,27 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "schnow265" <schnow265@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde-geometry-change: init at 1.5
-Date: Sun, 12 Jan 2025 11:42:42 +0000
-Message-ID: <373151.rc1912431204@nixpkgs.nixlore.dev>
-In-Reply-To: <373151.patch.a34c17f367e8@nixpkgs.nixlore.dev>
-References: <373151@nixpkgs.nixlore.dev> <373151.patch.a34c17f367e8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] ente-auth: 4.2.3 -> 4.2.4
+Date: Sun, 12 Jan 2025 11:43:05 +0000
+Message-ID: <373061.r2545412275@nixpkgs.nixlore.dev>
+In-Reply-To: <373061@nixpkgs.nixlore.dev>
+References: <373061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373151#discussion_r1912431204
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373061#pullrequestreview-2545412275
+X-GitHub-Login: schnow265
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/third-party/kde-geometry-change/default.nix b/pkgs/kde/third-party/kde-geometry-change/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +
-> +    mkdir -p $out/share/kwin/effects/kwin4_effect_geometry_change/
-> +    cp -r package/* $out/share/kwin/effects/kwin4_effect_geometry_change/
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  LANG = "C.UTF-8";
+Approved.
 
-What does this even affect?
+Reviewed-by: schnow265 <schnow265@users.noreply.github.com>

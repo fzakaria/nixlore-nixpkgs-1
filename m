@@ -1,15 +1,26 @@
-From: "EmanuelM153" <EmanuelM153@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-adventure: init at 1.20
-Date: Sun, 12 Jan 2025 21:40:39 +0000
-Message-ID: <370955.c2585926768@nixpkgs.nixlore.dev>
-In-Reply-To: <370955@nixpkgs.nixlore.dev>
-References: <370955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] librecad: 2.2.0.2 -> 2.2.1
+Date: Sun, 12 Jan 2025 21:40:59 +0000
+Message-ID: <371016.c2585926872@nixpkgs.nixlore.dev>
+In-Reply-To: <371016@nixpkgs.nixlore.dev>
+References: <371016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370955#issuecomment-2585926768
-X-GitHub-Login: EmanuelM153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371016#issuecomment-2585926872
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jsjsj yeah. Thank you for guiding me in this process :)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371016`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- librecad

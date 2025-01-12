@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "tarantoj" <tarantoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-gitlab: 5.3.0 -> 5.3.1
-Date: Sun, 12 Jan 2025 07:07:23 +0000
-Message-ID: <372094.merged.1736665643@nixpkgs.nixlore.dev>
-In-Reply-To: <372094@nixpkgs.nixlore.dev>
-References: <372094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typos-lsp: 0.1.32 -> 0.1.33
+Date: Sun, 12 Jan 2025 09:50:11 +0000
+Message-ID: <372181.c2585664807@nixpkgs.nixlore.dev>
+In-Reply-To: <372181@nixpkgs.nixlore.dev>
+References: <372181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372094
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372181#issuecomment-2585664807
+X-GitHub-Login: tarantoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f719b5d6cc2054a504a98d5e2bc30336432046aa.
+@NixOS/nixpkgs-merge-bot merge

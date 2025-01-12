@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/zipline: init module
-Date: Sun, 12 Jan 2025 16:26:35 +0000
-Message-ID: <370878.rc1912487065@nixpkgs.nixlore.dev>
-In-Reply-To: <370878.patch.c48390017c1f@nixpkgs.nixlore.dev>
-References: <370878@nixpkgs.nixlore.dev> <370878.patch.c48390017c1f@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jan 2025 17:12:14 +0000
+Message-ID: <370878.rc1912494872@nixpkgs.nixlore.dev>
+In-Reply-To: <370878.rc1912487065@nixpkgs.nixlore.dev>
+References: <370878@nixpkgs.nixlore.dev> <370878.rc1912487065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370878#discussion_r1912487065
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370878#discussion_r1912494872
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  patches = [ ./prisma6.patch ];
 
-What's the source of this patch?
+Added a comment

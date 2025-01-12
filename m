@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.boschshcpy: 0.2.101 -> 0.2.104
-Date: Sun, 12 Jan 2025 12:19:34 +0000
-Message-ID: <373169.c2585711628@nixpkgs.nixlore.dev>
-In-Reply-To: <373169@nixpkgs.nixlore.dev>
-References: <373169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.homematicip_local: 1.77.0 -> 1.78.0
+Date: Sun, 12 Jan 2025 12:21:08 +0000
+Message-ID: <373134.c2585712191@nixpkgs.nixlore.dev>
+In-Reply-To: <373134@nixpkgs.nixlore.dev>
+References: <373134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373169#issuecomment-2585711628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373134#issuecomment-2585712191
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,24 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 373169`
+Command: `nixpkgs-review pr 373134`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 14 packages built:
+  :white_check_mark: 5 packages built:
 
-- chart-testing
-- home-assistant-component-tests.bosch_shc
-- python312Packages.boschshcpy
-- python312Packages.boschshcpy.dist
-- python312Packages.python-fx
-- python312Packages.python-fx.dist
-- python312Packages.qiling
-- python312Packages.qiling.dist
-- yamale (python312Packages.yamale)
-- yamale.dist (python312Packages.yamale.dist)
-- python313Packages.boschshcpy
-- python313Packages.boschshcpy.dist
-- python313Packages.yamale
-- python313Packages.yamale.dist
+- home-assistant-custom-components.homematicip_local
+- python312Packages.hahomematic
+- python312Packages.hahomematic.dist
+- python313Packages.hahomematic
+- python313Packages.hahomematic.dist

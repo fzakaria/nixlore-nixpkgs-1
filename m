@@ -1,47 +1,77 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.easy-dotnet-nvim: init at 2025-01-11
-Date: Sun, 12 Jan 2025 12:59:02 +0000
-Message-ID: <373180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.easy-dotnet-nvim: init at 2025-01-11
+Date: Sun, 12 Jan 2025 12:59:03 +0000
+Message-ID: <373180.patch.9570be0ff69a@nixpkgs.nixlore.dev>
+In-Reply-To: <373180@nixpkgs.nixlore.dev>
+References: <373180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373180/commits/9570be0ff69a71ac42cdec1ef054dcb8950fae39
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [easy-dotnet.nvim](https://github.com/GustavEikaas/easy-dotnet.nvim), a Neovim plugin for working with .Net projects.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix  | 11 +++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 3 files changed, 24 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373180
-base-commit: fc5c5812ec7241c5f991a08741d5e893bfd19df7
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 0cf40bd5787f..9c2898b48d53 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -3763,6 +3763,18 @@ final: prev:
+     meta.homepage = "https://github.com/earthly/earthly.vim/";
+   };
+ 
++  easy-dotnet-nvim = buildVimPlugin {
++    pname = "easy-dotnet.nvim";
++    version = "2025-01-11";
++    src = fetchFromGitHub {
++      owner = "GustavEikaas";
++      repo = "easy-dotnet.nvim";
++      rev = "b689ea29d112e91d33cdf11ba702dfc9adfb10de";
++      sha256 = "1vc4qr9h97rmhmhsfviihx8kv7c2d0kzvvfnq7qqpmfgw44xjq0x";
++    };
++    meta.homepage = "https://github.com/GustavEikaas/easy-dotnet.nvim/";
++  };
++
+   echodoc-vim = buildVimPlugin {
+     pname = "echodoc.vim";
+     version = "2022-11-27";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index f3c3de7c4925..47053c2da49a 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -1015,6 +1015,17 @@ in
+     nvimSkipModule = "dropbar.menu";
+   };
+ 
++  easy-dotnet-nvim = super.easy-dotnet-nvim.overrideAttrs {
++    dependencies = with self; [
++      plenary-nvim
++      telescope-nvim
++    ];
++    checkInputs = with self; [
++      # Pickers, can use telescope or fzf-lua
++      fzf-lua
++    ];
++  };
++
+   efmls-configs-nvim = super.efmls-configs-nvim.overrideAttrs {
+     dependencies = [ self.nvim-lspconfig ];
+   };
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 509127cb2e2a..7186d90b20f7 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -311,6 +311,7 @@ https://github.com/Mofiqul/dracula.nvim/,HEAD,
+ https://github.com/stevearc/dressing.nvim/,,
+ https://github.com/Bekaboo/dropbar.nvim/,HEAD,
+ https://github.com/earthly/earthly.vim/,HEAD,
++https://github.com/GustavEikaas/easy-dotnet.nvim/,HEAD,
+ https://github.com/Shougo/echodoc.vim/,,
+ https://github.com/sainnhe/edge/,,
+ https://github.com/edgedb/edgedb-vim/,,

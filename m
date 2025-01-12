@@ -1,15 +1,47 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tauri: 2.2.0 -> 2.2.1
-Date: Sun, 12 Jan 2025 01:18:24 +0000
-Message-ID: <372996.c2585530394@nixpkgs.nixlore.dev>
-In-Reply-To: <372996@nixpkgs.nixlore.dev>
-References: <372996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdm: 2.22.1 -> 2.22.2
+Date: Sun, 12 Jan 2025 02:32:20 +0000
+Message-ID: <372895.c2585550682@nixpkgs.nixlore.dev>
+In-Reply-To: <372895@nixpkgs.nixlore.dev>
+References: <372895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372996#issuecomment-2585530394
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372895#issuecomment-2585550682
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests were broken in this bump. Fixed in https://github.com/NixOS/nixpkgs/pull/373081
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372895`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pdm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pdm
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pdm
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pdm

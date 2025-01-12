@@ -1,77 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "soywod" <soywod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rofi-file-browser: Fix build error & warnings
-Date: Sun, 12 Jan 2025 13:31:43 +0000
-Message-ID: <372856.c2585736689@nixpkgs.nixlore.dev>
-In-Reply-To: <372856@nixpkgs.nixlore.dev>
-References: <372856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] himalaya: 1.0.0-beta.4 -> 1.1.0
+Date: Sun, 12 Jan 2025 13:38:42 +0000
+Message-ID: <373026.c2585739205@nixpkgs.nixlore.dev>
+In-Reply-To: <373026@nixpkgs.nixlore.dev>
+References: <373026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372856#issuecomment-2585736689
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373026#issuecomment-2585739205
+X-GitHub-Login: soywod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would include the Gentoo patch too, for pkgsi686
-```
-From 27cb7d6e92de5cd48c2a70e3bd095fac905d5b7f Mon Sep 17 00:00:00 2001
-From: Brahmajit Das <brahmajit.xyz@gmail.com>
-Date: Tue, 30 Apr 2024 11:39:59 +0530
-Subject: [PATCH] Fix building with GCC 14 on i686
-
-Signed-off-by: Brahmajit Das <brahmajit.xyz@gmail.com>
----
- src/files.c | 2 +-
- src/icons.c | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/src/files.c b/src/files.c
-index 29a5f9c..663a5f4 100644
---- a/src/files.c
-+++ b/src/files.c
-@@ -167,7 +167,7 @@ static bool match_glob_patterns ( const char *basename, FileBrowserFileData *fd
- {
-     int len = strlen ( basename );
-     for ( int i = 0; i < fd->num_exclude_patterns; i++ ) {
--        if ( g_pattern_match ( fd->exclude_patterns[i], len, basename, NULL ) ) {
-+        if ( g_pattern_spec_match ( fd->exclude_patterns[i], len, basename, NULL ) ) {
-             return false;
-         }
-     }
-diff --git a/src/icons.c b/src/icons.c
-index eee00a4..ae476de 100644
---- a/src/icons.c
-+++ b/src/icons.c
-@@ -48,7 +48,7 @@ void request_icons_for_file ( FBFile *fbfile, int icon_size, FileBrowserIconData
-         }
-     }
- 
--    unsigned long num_icon_names;
-+    gsize num_icon_names;
-     char** icon_names_raw = g_array_steal ( icon_names, &num_icon_names );
- 
-     /* Create icon fetcher requests. */
-
-From 170e5b5b88267970cd17efb2d3e46157e681e69e Mon Sep 17 00:00:00 2001
-From: Arne Keller <arne.keller@posteo.de>
-Date: Sun, 12 Jan 2025 14:28:34 +0100
-Subject: [PATCH] filebrowser.c: fix GCC 14 build
-
----
- src/filebrowser.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/src/filebrowser.c b/src/filebrowser.c
-index a5a19af..59f0140 100644
---- a/src/filebrowser.c
-+++ b/src/filebrowser.c
-@@ -263,7 +263,7 @@ static char *file_browser_get_display_value ( const Mode *sw, unsigned int selec
-     }
- }
- 
--static cairo_surface_t *file_browser_get_icon ( const Mode *sw, unsigned int selected_line, int height )
-+static cairo_surface_t *file_browser_get_icon ( const Mode *sw, unsigned int selected_line, unsigned int height )
- {
-     FileBrowserModePrivateData *pd = ( FileBrowserModePrivateData * ) mode_get_private_data ( sw );
-     FileBrowserFileData *fd = &pd->file_data;
-```
+Fair enough. I just pushed the changes. The door will always be open, feel free to join back whenever you feel like :wink:

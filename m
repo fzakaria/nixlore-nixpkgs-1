@@ -1,84 +1,93 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] python312Packages.flask-bootstrap: refactor
-Date: Sun, 12 Jan 2025 05:11:44 +0000
-Message-ID: <373118.patch.6c2d8a101050@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] python312Packages.flask-common: remove
+Date: Sun, 12 Jan 2025 05:11:45 +0000
+Message-ID: <373118.patch.32799c1f42fc@nixpkgs.nixlore.dev>
 In-Reply-To: <373118@nixpkgs.nixlore.dev>
 References: <373118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373118/commits/6c2d8a1010502df2336e91efa9504fc3e27722b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373118/commits/32799c1f42fcaed95eeb5ddef0177c5c12fa17ad
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+flask-common was removed, as it is not compatible with flask 3.0 and
+unmaintained since 2018
 ---
- .../flask-bootstrap/default.nix               | 37 +++++++++++++++----
- 1 file changed, 29 insertions(+), 8 deletions(-)
+ .../python-modules/flask-common/default.nix   | 39 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 41 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/flask-common/default.nix
 
-diff --git a/pkgs/development/python-modules/flask-bootstrap/default.nix b/pkgs/development/python-modules/flask-bootstrap/default.nix
-index 4c4e24aa7225..2c7cd8dcb51b 100644
---- a/pkgs/development/python-modules/flask-bootstrap/default.nix
-+++ b/pkgs/development/python-modules/flask-bootstrap/default.nix
-@@ -1,32 +1,53 @@
- {
-   lib,
-   buildPythonPackage,
+diff --git a/pkgs/development/python-modules/flask-common/default.nix b/pkgs/development/python-modules/flask-common/default.nix
+deleted file mode 100644
+index 00881d7d8fe5..000000000000
+--- a/pkgs/development/python-modules/flask-common/default.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{
+-  lib,
 -  fetchPypi,
-+  fetchFromGitHub,
-+  setuptools,
-   flask,
-   visitor,
-   dominate,
-+  pytestCheckHook,
-+  requests,
- }:
- 
- buildPythonPackage rec {
-   pname = "flask-bootstrap";
-   version = "3.3.7.1";
-+  pyproject = true;
- 
+-  buildPythonPackage,
+-  crayons,
+-  flask,
+-  flask-caching,
+-  gunicorn,
+-  maya,
+-  meinheld,
+-  whitenoise,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "flask-common";
+-  version = "0.3.0";
+-
 -  src = fetchPypi {
--    pname = "Flask-Bootstrap";
+-    pname = "Flask-Common";
 -    inherit version;
--    sha256 = "1j1s2bplaifsnmr8vfxa3czca4rz78xyhrg4chx39xl306afs26b";
-+  src = fetchFromGitHub {
-+    owner = "mbr";
-+    repo = "flask-bootstrap";
-+    tag = version;
-+    hash = "sha256-TsRSNhrI1jZU/beX3G7LM64IrFagD6AYiluoGzy12jE=";
-   };
- 
+-    sha256 = "13d99f2dbc0a332b8bc4b2cc394d3e48f89672c266868e372cd9d7b433d921a9";
+-  };
+-
 -  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     flask
-     visitor
-     dominate
-   ];
- 
+-    crayons
+-    flask
+-    flask-caching
+-    gunicorn
+-    maya
+-    meinheld
+-    whitenoise
+-  ];
+-
 -  meta = with lib; {
-+  pythonImportsCheck = [ "flask_bootstrap" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    requests
-+  ];
-+
-+  disabledTests = [
-+    # requires network access
-+    "test_bootstrap_version_matches"
-+    # requires flask-appconfig
-+    "test_index"
-+  ];
-+
-+  meta = {
-     homepage = "https://github.com/mbr/flask-bootstrap";
-     description = "Ready-to-use Twitter-bootstrap for use in Flask";
--    license = licenses.asl20;
-+    license = lib.licenses.asl20;
-     maintainers = [ ];
-   };
- }
+-    description = "Flask extension with lots of common time-savers";
+-    homepage = "https://github.com/kennethreitz/flask-common";
+-    license = licenses.asl20; # XXX: setup.py lists BSD but git repo has Apache 2.0 LICENSE
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 0f47f30526a4..3b26a94d0fd6 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -226,6 +226,7 @@ mapAliases ({
+   flask_testing = flask-testing; # added 2022-04-25
+   flask_wtf = flask-wtf; # added 2022-05-24
+   flask-autoindex = throw "flask-autoindex was removed, as it is not compatible with flask 3.0 and unmaintained since 2020.";
++  flask-common = throw "flask-common was removed, as it is not compatible with flask 3.0 and unmaintained since 2018."; # added 2025-01-11
+   flask-basicauth = throw "flask-basicauth was removed, as it is not compatible with flask 3.0 and unmaintained since 2016.";
+   flask-sessionstore = throw "flask-sessionstore was removed, as it is not compatible with flask 3.0 and unmaintained since 2017.";
+   flask-sockets = throw "flask-sockets has been removed as the upstream repository was archived in 2022"; # Added 2025-01-01
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index abe85e67370d..67d10c7e6aad 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4671,8 +4671,6 @@ self: super: with self; {
+ 
+   flask = callPackage ../development/python-modules/flask { };
+ 
+-  flask-common = callPackage ../development/python-modules/flask-common { };
+-
+   flask-compress = callPackage ../development/python-modules/flask-compress { };
+ 
+   flask-cors = callPackage ../development/python-modules/flask-cors { };

@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kde-geometry-change: init at 1.5
-Date: Sun, 12 Jan 2025 18:10:15 +0000
-Message-ID: <373151.rc1912504544@nixpkgs.nixlore.dev>
-In-Reply-To: <373151.patch.a34c17f367e8@nixpkgs.nixlore.dev>
-References: <373151@nixpkgs.nixlore.dev> <373151.patch.a34c17f367e8@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jan 2025 18:14:52 +0000
+Message-ID: <373151.rc1912505277@nixpkgs.nixlore.dev>
+In-Reply-To: <373151.rc1912504544@nixpkgs.nixlore.dev>
+References: <373151@nixpkgs.nixlore.dev> <373151.rc1912504544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373151#discussion_r1912504544
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373151#discussion_r1912505277
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +}: let
 > +  allPackages = self: let
 
-Why did this get reformatted?
+sorry, auto alejandra format on save ^^

@@ -1,13 +1,13 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/jupyter: migrate service to jupyter 7 setup
-Date: Sun, 12 Jan 2025 15:36:58 +0000
-Message-ID: <367106.rc1912477939@nixpkgs.nixlore.dev>
-In-Reply-To: <367106.patch.cc109136cd3e@nixpkgs.nixlore.dev>
-References: <367106@nixpkgs.nixlore.dev> <367106.patch.cc109136cd3e@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jan 2025 16:01:44 +0000
+Message-ID: <367106.rc1912482761@nixpkgs.nixlore.dev>
+In-Reply-To: <367106.rc1912477939@nixpkgs.nixlore.dev>
+References: <367106@nixpkgs.nixlore.dev> <367106.rc1912477939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367106#discussion_r1912477939
-X-GitHub-Login: nbdd0121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367106#discussion_r1912482761
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    c.NotebookApp.password = ${cfg.password}
 > +    c.ServerApp.password = "${cfg.password}"
 
-This is a breaking change and should be mentioned in relnotes.
+Yep, already done :) https://github.com/NixOS/nixpkgs/pull/367106/files

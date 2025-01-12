@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocamlPackages.camlp4: fix build
-Date: Sun, 12 Jan 2025 14:56:39 +0000
-Message-ID: <372762.c2585766377@nixpkgs.nixlore.dev>
-In-Reply-To: <372762@nixpkgs.nixlore.dev>
-References: <372762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-pinyin-moegirl: 20241211 -> 20250111
+Date: Sun, 12 Jan 2025 15:01:34 +0000
+Message-ID: <373011.r2545453891@nixpkgs.nixlore.dev>
+In-Reply-To: <373011@nixpkgs.nixlore.dev>
+References: <373011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372762#issuecomment-2585766377
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373011#pullrequestreview-2545453891
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please explicitly disable `ulex` and `config-file`? They won’t build with OCaml ≥ 5.0 but were hidden behind the disabled `camlp4`.
+Diff link is broken, otherwise LGTM.

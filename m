@@ -1,71 +1,93 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.meinheld: refactor
-Date: Sun, 12 Jan 2025 05:15:28 +0000
-Message-ID: <373119.patch.c47e7f291fd7@nixpkgs.nixlore.dev>
-In-Reply-To: <373119@nixpkgs.nixlore.dev>
-References: <373119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python312Packages.flask: modernize
+Date: Sun, 12 Jan 2025 05:23:40 +0000
+Message-ID: <373118.c2585592975@nixpkgs.nixlore.dev>
+In-Reply-To: <373118@nixpkgs.nixlore.dev>
+References: <373118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373119/commits/c47e7f291fd7017d881975a22ca5baace6ca868f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373118#issuecomment-2585592975
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/meinheld/default.nix       | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/meinheld/default.nix b/pkgs/development/python-modules/meinheld/default.nix
-index 376a59b9a493..fa0b6fccec7b 100644
---- a/pkgs/development/python-modules/meinheld/default.nix
-+++ b/pkgs/development/python-modules/meinheld/default.nix
-@@ -4,39 +4,38 @@
-   pythonAtLeast,
-   fetchPypi,
-   buildPythonPackage,
-+  setuptools,
-   greenlet,
- }:
- 
- buildPythonPackage rec {
-   pname = "meinheld";
-   version = "1.0.2";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonAtLeast "3.13";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "008c76937ac2117cc69e032dc69cea9f85fc605de9bac1417f447c41c16a56d6";
-+    hash = "sha256-AIx2k3rCEXzGngMtxpzqn4X8YF3pusFBf0R8QcFqVtY=";
-   };
- 
--  patchPhase = ''
--    # Allow greenlet-1.0.0.
--    # See https://github.com/mopemope/meinheld/pull/123
--    substituteInPlace setup.py --replace "greenlet>=0.4.5,<0.5" "greenlet>=0.4.5"
--  '';
-+  pythonRelaxDeps = [ "greenlet" ];
- 
-   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isGNU "-Wno-error=implicit-function-declaration";
- 
--  propagatedBuildInputs = [ greenlet ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ greenlet ];
- 
-   # No tests
-   doCheck = false;
- 
-   pythonImportsCheck = [ "meinheld" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "High performance asynchronous Python WSGI Web Server";
-     homepage = "https://meinheld.org/";
--    license = licenses.bsd3;
-+    license = lib.licenses.bsd3;
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373118`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- powerdns-admin
+- python312Packages.flask-bootstrap
+- python312Packages.flask-seasurf
+- python312Packages.flask-silk
+- python312Packages.flask-sslify
+- python312Packages.flask-versioned
+- python313Packages.flask-bootstrap
+- python313Packages.flask-seasurf
+- python313Packages.flask-silk
+- python313Packages.flask-sslify
+- python313Packages.flask-versioned
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- powerdns-admin
+- python312Packages.flask-bootstrap
+- python312Packages.flask-seasurf
+- python312Packages.flask-silk
+- python312Packages.flask-sslify
+- python312Packages.flask-versioned
+- python313Packages.flask-bootstrap
+- python313Packages.flask-seasurf
+- python313Packages.flask-silk
+- python313Packages.flask-sslify
+- python313Packages.flask-versioned
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- powerdns-admin
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.flask-bootstrap
+- python312Packages.flask-seasurf
+- python312Packages.flask-silk
+- python312Packages.flask-sslify
+- python312Packages.flask-versioned
+- python313Packages.flask-bootstrap
+- python313Packages.flask-seasurf
+- python313Packages.flask-silk
+- python313Packages.flask-sslify
+- python313Packages.flask-versioned
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- powerdns-admin
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.flask-bootstrap
+- python312Packages.flask-seasurf
+- python312Packages.flask-silk
+- python312Packages.flask-sslify
+- python312Packages.flask-versioned
+- python313Packages.flask-bootstrap
+- python313Packages.flask-seasurf
+- python313Packages.flask-silk
+- python313Packages.flask-sslify
+- python313Packages.flask-versioned

@@ -1,15 +1,24 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "accelbread" <accelbread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipmiutil: 3.2.0 -> 3.2.1
-Date: Sun, 12 Jan 2025 19:03:40 +0000
-Message-ID: <373093.merged.1736708620@nixpkgs.nixlore.dev>
-In-Reply-To: <373093@nixpkgs.nixlore.dev>
-References: <373093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zile: Fix build
+Date: Sun, 12 Jan 2025 19:04:32 +0000
+Message-ID: <373100.rc1912517209@nixpkgs.nixlore.dev>
+In-Reply-To: <373100.rc1912430564@nixpkgs.nixlore.dev>
+References: <373100@nixpkgs.nixlore.dev> <373100.rc1912430564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373093
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373100#discussion_r1912517209
+X-GitHub-Login: accelbread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4b45eacfa33f42a16c1b33aa51f3b704ac047d2.
+> diff --git a/pkgs/by-name/zi/zile/package.nix b/pkgs/by-name/zi/zile/package.nix
+> @@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
+>    # fiddle with the terminal.
+>    doCheck = false;
+>  
+> -  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=incompatible-function-pointer-types";
+
+Not sure. I ran nixpkgs-review so if something was using it with clang, then probably?
+
+Is there a nixpkgs output that builds it with clang?

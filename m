@@ -1,17 +1,15 @@
-From: "0n-s" <0n-s@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [regression] GNOME 47: XKB `caps:backspace` is broken
-Date: Sat, 11 Jan 2025 21:19:22 +0000
-Message-ID: <362118.c2585434086@nixpkgs.nixlore.dev>
-In-Reply-To: <362118@nixpkgs.nixlore.dev>
-References: <362118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] strongswan: 5.9.14 -> 6.0.2
+Date: Sun, 12 Jan 2025 16:40:04 +0000
+Message-ID: <362302.c2585816924@nixpkgs.nixlore.dev>
+In-Reply-To: <362302@nixpkgs.nixlore.dev>
+References: <362302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362118#issuecomment-2585434086
-X-GitHub-Login: 0n-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362302#issuecomment-2585816924
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another detail that may be insightful is that in the GNOME keyboard layout viewer, clicking on the physical backspace key reveals it is mapped to BackSpace, while clicking on the CapsLock key shows nothing.
-
-On another layout without the option `caps:backspace`, CapsLock shows CapsLock bound on its physical key. This especially is very strange, since it would seem to mean that Caps Lock is unbound but also not, or more likely there's some much deeper issue going on here & the keyboard layout viewer is being misled.
+@johanot After weeks of use I feel strongswan 6 is mostly backwards compatible with strongswan 5, maybe there isn't that much a need to keep strongswan 5 around?

@@ -1,29 +1,17 @@
-From: "mymindstorm" <mymindstorm@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: ccstudio
-Date: Sun, 12 Jan 2025 05:08:19 +0000
-Message-ID: <363998.c2585589979@nixpkgs.nixlore.dev>
-In-Reply-To: <363998@nixpkgs.nixlore.dev>
-References: <363998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zen-browser: init at 1.23.4b
+Date: Sun, 12 Jan 2025 07:19:01 +0000
+Message-ID: <363992.c2585619517@nixpkgs.nixlore.dev>
+In-Reply-To: <363992@nixpkgs.nixlore.dev>
+References: <363992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363998#issuecomment-2585589979
-X-GitHub-Login: mymindstorm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363992#issuecomment-2585619517
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got it to run, but it exits with SIGTRAP immediately. 
+> But still doesn't make the fact they left it for 12 days instead of 48-72 hrs or less respondent as requested by the firefox/buildMozillaMach maintainer @mweinelt, read https://github.com/NixOS/nixpkgs/pull/363992#pullrequestreview-2523997020
 
-```
-$ ccstudio
-Configuration directory URI: 'file:///home/mymindstorm/.config/Texas%20Instruments/CCS/opt/2/theia'
-Configuring to accept webviews on '^.+\.webview\..+$' hostname.
-CCSGuiComposerBackendContribution loaded...
-CCSBackendApplicationContribution loaded...
-CCSPluginHttpBackendImpl loaded...
-fish: Job 1, 'ccstudio' terminated by signal SIGTRAP (Trace or breakpoint trap)
-```
-
-package.nix file: 
-
-https://gist.github.com/mymindstorm/0a47f1a9ea93e83ae205263a1a191e05
+I don't fully agree: it's clear that the developer didn't know about keeping their patches up-to-date with the nightly builds, and it's also clear that once it was shown that releasing on top of an outdated Firefox was both unacceptable and avoidable, they took steps towards making sure it won't happen again. This seems to have been a learning experience for the zen-browser developer, and it shouldn't disqualify zen-browser from inclusion in nixpkgs, _as long as the new process holds up._ Whether it does remains to be seen.

@@ -1,46 +1,51 @@
-From: "Emily" <vcs@emily.moe>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] git-warp-time: 0.8.4 -> 0.8.5
+Subject: [PATCH 1/1] c-ares: 1.27.0 -> 1.34.4
 Date: Sun, 12 Jan 2025 02:03:44 +0000
-Message-ID: <373096.patch.97975c25ad14@nixpkgs.nixlore.dev>
-In-Reply-To: <373096@nixpkgs.nixlore.dev>
-References: <373096@nixpkgs.nixlore.dev>
+Message-ID: <373097.patch.c61f629dd9d3@nixpkgs.nixlore.dev>
+In-Reply-To: <373097@nixpkgs.nixlore.dev>
+References: <373097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373096/commits/97975c25ad1492f9d920959b014086a0af6467ca
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373097/commits/c61f629dd9d3f2ab0629899fbc890a124282cad4
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/alerque/git-warp-time/compare/None...v0.8.5
-
-Changelog: https://github.com/alerque/git-warp-time/raw/v0.8.5/CHANGELOG.md
 ---
- pkgs/by-name/gi/git-warp-time/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/c-ares/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/gi/git-warp-time/package.nix b/pkgs/by-name/gi/git-warp-time/package.nix
-index ff50317d8ec8..a4f19641adf0 100644
---- a/pkgs/by-name/gi/git-warp-time/package.nix
-+++ b/pkgs/by-name/gi/git-warp-time/package.nix
-@@ -17,17 +17,17 @@
+diff --git a/pkgs/development/libraries/c-ares/default.nix b/pkgs/development/libraries/c-ares/default.nix
+index 913c65e93f97..aeeda1bf5073 100644
+--- a/pkgs/development/libraries/c-ares/default.nix
++++ b/pkgs/development/libraries/c-ares/default.nix
+@@ -18,14 +18,12 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "git-warp-time";
--  version = "0.8.4";
-+  version = "0.8.5";
+ stdenv.mkDerivation rec {
+   pname = "c-ares";
+-  version = "1.27.0";
++  version = "1.34.4";
  
    src = fetchurl {
-     url = "https://github.com/alerque/git-warp-time/releases/download/v${finalAttrs.version}/git-warp-time-${finalAttrs.version}.tar.zst";
--    hash = "sha256-Xh30nA77cJ7+UfKlIslnyD+93AtnQ+8P3sCFsG0DAUk=";
-+    hash = "sha256-bt94Y1EIcLzz1v2Nwyde63y6FWD+iaFkoEYoQpWVWGY=";
+     # Note: tag name varies in some versions, e.g. v1.30.0, c-ares-1_17_0.
+-    url = "https://github.com/c-ares/${pname}/releases/download/cares-${
+-      builtins.replaceStrings [ "." ] [ "_" ] version
+-    }/${pname}-${version}.tar.gz";
+-    hash = "sha256-CnK+ZpWZVcQ+KvL70DQY6Cor1UZGBOyaYhR+N6zrQgs=";
++    url = "https://github.com/c-ares/${pname}/releases/download/v${version}/${pname}-${version}.tar.gz";
++    hash = "sha256-+jjb7WWe5MxaMt9eJ97aV1+mhSx5pyuhr4XeNaauIi8=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit (finalAttrs) pname version src;
-     nativeBuildInputs = [ zstd ];
--    hash = "sha256-bmClqtH1xU2KOKVbCOrgN14jpLKiA2ZMzWwrOiufwnQ=";
-+    hash = "sha256-qUhMTuvli4hUyHrFWmyaB1Rc/DS9Epae9S/mp6c9LSw=";
+   outputs = [
+@@ -50,6 +48,10 @@ stdenv.mkDerivation rec {
+     curl = (curl.override { c-aresSupport = true; }).tests.withCheck;
    };
  
-   nativeBuildInputs = [
++  preFixup = lib.optionalString withCMake ''
++    substituteInPlace $out/lib/pkgconfig/libcares.pc --replace-fail \''${prefix}/ ""
++  '';
++
+   meta = with lib; {
+     description = "C library for asynchronous DNS requests";
+     homepage = "https://c-ares.haxx.se";

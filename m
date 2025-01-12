@@ -1,40 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3: init at 3.1.8
-Date: Sat, 11 Jan 2025 22:35:29 +0000
-Message-ID: <326699.r2545301678@nixpkgs.nixlore.dev>
-In-Reply-To: <326699@nixpkgs.nixlore.dev>
-References: <326699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] z3: 4.8.17 -> 4.13.4; z3_4_12: 4.12.5 -> 4.12.6
+Date: Sun, 12 Jan 2025 01:48:03 +0000
+Message-ID: <327052.rc1912345807@nixpkgs.nixlore.dev>
+In-Reply-To: <327052.rc1901771007@nixpkgs.nixlore.dev>
+References: <327052@nixpkgs.nixlore.dev> <327052.rc1901771007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326699#pullrequestreview-2545301678
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327052#discussion_r1912345807
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1186,6 +1186,27 @@ self: super: {
+> [...]
+> +
+> +    src = pkgs.fetchFromGitHub {
+> +      owner = "IagoAbal";
+> +      repo = "haskell-z3";
+> +      # https://github.com/IagoAbal/haskell-z3/pull/88
+> +      rev = "b77a17e5eeb7db82656bcbcd66c6e952207e69ca";
+> +      hash = "sha256-spYijACiJFkIwLYV6NqQ7IJwNGtI/eaaIuWIIhNb6oY=";
+> +    };
 
-Let's complete the list of checked platforms:
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 326699`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- sdl3
-- sdl3.dev
-- sdl3.lib
-
----
-
-Also built `sdl3.passthru.tests`.
-
-At this point, I think we should just send this.
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+That was it. Can't believe we didn't think of that earlier.

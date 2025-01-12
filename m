@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/neo4j: add advertisedAddress options
-Date: Sun, 12 Jan 2025 20:40:04 +0000
-Message-ID: <364250.c2585909014@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jan 2025 20:40:11 +0000
+Message-ID: <364250.merged.1736714411@nixpkgs.nixlore.dev>
 In-Reply-To: <364250@nixpkgs.nixlore.dev>
 References: <364250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364250#issuecomment-2585909014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364250
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are no breaking changes and you don't need to take any action on updates, so not really.
+Merged into master as 641122c42275afc8497bbf7eabb2bb1c2c27a97d.

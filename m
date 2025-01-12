@@ -1,15 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] dendrite: 0.13.8 -> 0.14.0
-Date: Sun, 12 Jan 2025 17:51:12 +0000
-Message-ID: <373225.merged.1736704272@nixpkgs.nixlore.dev>
-In-Reply-To: <373225@nixpkgs.nixlore.dev>
-References: <373225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulseeffects-legacy: 4.8.7 -> 4.8.7-unstable-2024-09-17
+Date: Sun, 12 Jan 2025 17:51:54 +0000
+Message-ID: <373241.rc1912501514@nixpkgs.nixlore.dev>
+In-Reply-To: <373241.patch.8ab6ca7705e2@nixpkgs.nixlore.dev>
+References: <373241@nixpkgs.nixlore.dev> <373241.patch.8ab6ca7705e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373225
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373241#discussion_r1912501514
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 0e9890a7e6efdbae55a08fa07c4d941bd047836d.
+> diff --git a/pkgs/by-name/pu/pulseeffects-legacy/package.nix b/pkgs/by-name/pu/pulseeffects-legacy/package.nix
+> @@ -46,15 +46,15 @@ let
+>      zam-plugins # maximizer
+>    ];
+>  in
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation {
+>    pname = "pulseeffects";
+> -  version = "4.8.7";
+> +  version = "4.8.7-unstable";
+
+this should include the `2024-01-12`, if that is the commit date for `fbe0a724c1405cee624802f381476cf003dfcfa`

@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newlib: 4.4.0.20231231 -> 4.5.0.20241231
-Date: Sun, 12 Jan 2025 09:26:22 +0000
-Message-ID: <369994.merged.1736673982@nixpkgs.nixlore.dev>
-In-Reply-To: <369994@nixpkgs.nixlore.dev>
-References: <369994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yamale: 5.2.1 -> 5.3.0
+Date: Sun, 12 Jan 2025 12:15:18 +0000
+Message-ID: <369823.merged.1736684118@nixpkgs.nixlore.dev>
+In-Reply-To: <369823@nixpkgs.nixlore.dev>
+References: <369823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369994
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369823
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d3f1b46d87a506e0196a2e17fd8cee6602fe808.
+Merged into master as 3e6edad33ea8aa43568acb057e584e069a670ac3.

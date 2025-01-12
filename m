@@ -1,15 +1,15 @@
-From: "no-ej" <no-ej@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RSS Guard issues with adblock and NodeJS
-Date: Sun, 12 Jan 2025 21:57:00 +0000
-Message-ID: <371952.c2585931782@nixpkgs.nixlore.dev>
-In-Reply-To: <371952@nixpkgs.nixlore.dev>
-References: <371952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] actual-server: 24.12.0 -> 25.1.0
+Date: Sun, 12 Jan 2025 22:10:36 +0000
+Message-ID: <371818.merged.1736719836@nixpkgs.nixlore.dev>
+In-Reply-To: <371818@nixpkgs.nixlore.dev>
+References: <371818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371952#issuecomment-2585931782
-X-GitHub-Login: no-ej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371818
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What do you mean what service? These are actions performed in RSS Guard at default settings.
+Merged into master as 8420c1f518f45aa0d46248ab2590cebfcb611560.

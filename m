@@ -1,21 +1,36 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "willjr" <willjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/azure: move image-specific configs from azure-common to azure-image, fix console output
-Date: Sun, 12 Jan 2025 03:50:03 +0000
-Message-ID: <359365.c2585573393@nixpkgs.nixlore.dev>
-In-Reply-To: <359365@nixpkgs.nixlore.dev>
-References: <359365@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us can't find xdg-desktop-portal
+Date: Sun, 12 Jan 2025 21:16:23 +0000
+Message-ID: <359533.c2585919381@nixpkgs.nixlore.dev>
+In-Reply-To: <359533@nixpkgs.nixlore.dev>
+References: <359533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359365#issuecomment-2585573393
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359533#issuecomment-2585919381
+X-GitHub-Login: willjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > For `networking.useNetworkd`, the module did not force it to `true` because I found waagent also works well with NetworkManager, so I'd prefer to leave this option to end-user. I did a quick search and did not see any azure modules setting `systemd.network.enable = true;` by default, but please let me know if I've missed anything.
+> It works for me after properly configuring xdg-desktop-portals, specifically wlr when running sway. You can find my configuration here: https://github.com/bobvanderlinden/nixos-config/blob/12dc52d0e286c932a1f3e02bccb2bb457e5dd9c0/system/modules/suites/sway.nix#L42-L108
 > 
-> It is enabled by cloud-init module:
+> This is using the zoom-us version from nixos-24.11.
 > 
-> https://github.com/NixOS/nixpkgs/blob/bffc22eb12172e6db3c5dde9e3e5628f8e3e7912/nixos/modules/services/system/cloud-init.nix#L174
+> I think for hyprland you'd need something like:
+> 
+> ```nix
+> xdg.portal = {
+>   extraPortals = [
+>     xdg-desktop-portal-hyprland
+>   ];
+>   config.hyprland = {
+>     "org.freedesktop.impl.portal.ScreenCast" = "hyprland";
+>   };
+>   
+> };
+> ```
+> [...]
 
-Thank you @SamLukeYes, I have added `networking.useNetworkd = true;` and rebased in the latest iteration.
+Ooh, that's very interesting!
+I have to admit, I'm very unaware of the inner intracacies of XDG desktop portals, so this is useful detail.
+Any pointers about where you found these deeper details, @bobvanderlinden ?

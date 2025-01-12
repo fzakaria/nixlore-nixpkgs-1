@@ -1,141 +1,191 @@
 From: "GGG" <gggkiller2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] patchcil: init at 0.2.2
-Date: Sun, 12 Jan 2025 03:42:23 +0000
-Message-ID: <373107.patch.ace099220780@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] dotnetCorePackages.autoPatchcilHook: init
+Date: Sun, 12 Jan 2025 03:42:24 +0000
+Message-ID: <373107.patch.84aa2c4d8e51@nixpkgs.nixlore.dev>
 In-Reply-To: <373107@nixpkgs.nixlore.dev>
 References: <373107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373107/commits/ace099220780e4968b74641c24b85c0ae880e670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373107/commits/84aa2c4d8e51ce0e3d5080702cc3d538fb72930e
 X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/patchcil/deps.json   | 32 ++++++++++++
- pkgs/by-name/pa/patchcil/package.nix | 76 ++++++++++++++++++++++++++++
- 2 files changed, 108 insertions(+)
- create mode 100644 pkgs/by-name/pa/patchcil/deps.json
- create mode 100644 pkgs/by-name/pa/patchcil/package.nix
+ .../auto-patchcil-hook/auto-patchcil.sh       | 118 ++++++++++++++++++
+ .../dotnet/auto-patchcil-hook/default.nix     |  14 +++
+ pkgs/development/compilers/dotnet/default.nix |   1 +
+ pkgs/top-level/all-packages.nix               |   1 +
+ 4 files changed, 134 insertions(+)
+ create mode 100644 pkgs/build-support/dotnet/auto-patchcil-hook/auto-patchcil.sh
+ create mode 100644 pkgs/build-support/dotnet/auto-patchcil-hook/default.nix
 
-diff --git a/pkgs/by-name/pa/patchcil/deps.json b/pkgs/by-name/pa/patchcil/deps.json
+diff --git a/pkgs/build-support/dotnet/auto-patchcil-hook/auto-patchcil.sh b/pkgs/build-support/dotnet/auto-patchcil-hook/auto-patchcil.sh
 new file mode 100644
-index 000000000000..175fd1c3cb4d
+index 000000000000..898ad68cb969
 --- /dev/null
-+++ b/pkgs/by-name/pa/patchcil/deps.json
-@@ -0,0 +1,32 @@
-+[
-+  {
-+    "pname": "AsmResolver",
-+    "version": "6.0.0-beta.1",
-+    "hash": "sha256-ZW61z6Qmztdy2NaiqxvNcP5RWBIiIO6CWNnqYq0MwoA="
-+  },
-+  {
-+    "pname": "AsmResolver.DotNet",
-+    "version": "6.0.0-beta.1",
-+    "hash": "sha256-VoTiIr2/r2my6sg2AOEeiqz9vZhWtq5mGaW2Hx90Uo4="
-+  },
-+  {
-+    "pname": "AsmResolver.PE",
-+    "version": "6.0.0-beta.1",
-+    "hash": "sha256-tTU/flTxRJaC4gkmI/gctqIriGIMntkgTs51TqzcQlg="
-+  },
-+  {
-+    "pname": "AsmResolver.PE.File",
-+    "version": "6.0.0-beta.1",
-+    "hash": "sha256-hPuFrpcm2VMiYEirsL4kYmAhOzjwjNXUklIfYJEonLo="
-+  },
-+  {
-+    "pname": "DotNet.Glob",
-+    "version": "3.1.3",
-+    "hash": "sha256-5uGSaGY1IqDjq4RCDLPJm0Lg9oyWmyR96OiNeGqSj84="
-+  },
-+  {
-+    "pname": "System.CommandLine",
-+    "version": "2.0.0-beta4.22272.1",
-+    "hash": "sha256-zSO+CYnMH8deBHDI9DHhCPj79Ce3GOzHCyH1/TiHxcc="
-+  }
-+]
-diff --git a/pkgs/by-name/pa/patchcil/package.nix b/pkgs/by-name/pa/patchcil/package.nix
++++ b/pkgs/build-support/dotnet/auto-patchcil-hook/auto-patchcil.sh
+@@ -0,0 +1,118 @@
++#!@shell@
++# shellcheck shell=bash
++
++declare -a autoPatchcilLibs
++declare -a extraAutoPatchcilLibs
++
++gatherLibraries() {
++    if [ -d "$1/lib" ]; then
++        autoPatchcilLibs+=("$1/lib")
++    fi
++}
++
++addEnvHooks "${targetOffset:?}" gatherLibraries
++
++# Can be used to manually add additional directories with shared object files
++# to be included for the next autoPatchcil invocation.
++addAutoPatchcilSearchPath() {
++    local -a findOpts=()
++
++    while [ $# -gt 0 ]; do
++        case "$1" in
++        --)
++            shift
++            break
++            ;;
++        --no-recurse)
++            shift
++            findOpts+=("-maxdepth" 1)
++            ;;
++        --*)
++            echo "addAutoPatchcilSearchPath: ERROR: Invalid command line" \
++                "argument: $1" >&2
++            return 1
++            ;;
++        *) break ;;
++        esac
++    done
++
++    local dir=
++    while IFS= read -r -d '' dir; do
++        extraAutoPatchcilLibs+=("$dir")
++    done < <(
++        find "$@" "${findOpts[@]}" \! -type d \
++            \( -name '*.so' -o -name '*.so.*' \) -print0 |
++            sed -z 's#/[^/]*$##' |
++            uniq -z
++    )
++}
++
++autoPatchcil() {
++    local rid=
++    local norecurse=
++    while [ $# -gt 0 ]; do
++        case "$1" in
++        --)
++            shift
++            break
++            ;;
++        --rid)
++            rid="$2"
++            shift 2
++            ;;
++        --no-recurse)
++            shift
++            norecurse=1
++            ;;
++        --*)
++            echo "autoPatchcil: ERROR: Invalid command line" \
++                "argument: $1" >&2
++            return 1
++            ;;
++        *) break ;;
++        esac
++    done
++
++    if [ -z "$rid" ]; then
++        echo "autoPatchcil: ERROR: No RID (Runtime ID) provided." >&2
++        return 1
++    fi
++
++    local ignoreMissingDepsArray=("--ignore-missing")
++    concatTo ignoreMissingDepsArray autoPatchcilIgnoreMissingDeps
++
++    if [ ${#ignoreMissingDepsArray[@]} -lt 2 ]; then
++        ignoreMissingDepsArray=()
++    fi
++
++    local autoPatchcilFlags=(
++        ${norecurse:+--no-recurse}
++        --rid "$rid"
++        "${ignoreMissingDepsArray[@]}"
++        --paths "$@"
++        --libs "${autoPatchcilLibs[@]}"
++    )
++
++    # shellcheck disable=SC2016
++    echoCmd 'patchcil auto flags' "${autoPatchcilFlags[@]}"
++    @patchcil@ auto "${autoPatchcilFlags[@]}"
++}
++
++autoPatchcilFixupOutput() {
++    if [[ -z "${dontAutoPatchcil-}" ]]; then
++        if [ -n "${dotnetRuntimeIds+x}" ]; then
++            if [[ -n $__structuredAttrs ]]; then
++                local dotnetRuntimeIdsArray=("${dotnetRuntimeIds[@]}")
++            else
++                # shellcheck disable=SC2206 # Intentionally expanding it to preserve old behavior
++                local dotnetRuntimeIdsArray=($dotnetRuntimeIds)
++            fi
++        else
++            local dotnetRuntimeIdsArray=("")
++        fi
++
++        autoPatchcil --rid "${autoPatchcilRuntimeId:-${dotnetRuntimeIdsArray[0]}}" -- "${prefix:?}"
++    fi
++}
++
++fixupOutputHooks+=(autoPatchcilFixupOutput)
+diff --git a/pkgs/build-support/dotnet/auto-patchcil-hook/default.nix b/pkgs/build-support/dotnet/auto-patchcil-hook/default.nix
 new file mode 100644
-index 000000000000..d0bdfb97c7b2
+index 000000000000..cbe9105e6115
 --- /dev/null
-+++ b/pkgs/by-name/pa/patchcil/package.nix
-@@ -0,0 +1,76 @@
++++ b/pkgs/build-support/dotnet/auto-patchcil-hook/default.nix
+@@ -0,0 +1,14 @@
 +{
 +  lib,
-+  fetchFromGitHub,
-+  buildDotnetModule,
-+  dotnetCorePackages,
-+  stdenv,
-+  nix-update-script,
-+  aot ? dotnetCorePackages.sdk_9_0.hasILCompiler && !stdenv.hostPlatform.isDarwin,
++  bash,
++  patchcil,
++  makeSetupHook,
 +}:
 +
-+buildDotnetModule rec {
-+  pname = "patchcil";
-+  version = "0.2.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "GGG-KILLER";
-+    repo = "patchcil";
-+    tag = "v${version}";
-+    hash = "sha256-jqVXKp5ShWkIMAgmcwu9/QHy+Ey9d1Piv62wsO0Xm44=";
++makeSetupHook {
++  name = "auto-patchcil-hook";
++  substitutions = {
++    shell = lib.getExe bash;
++    patchcil = lib.getExe patchcil;
 +  };
-+
-+  nativeBuildInputs = lib.optional aot stdenv.cc;
-+
-+  projectFile = "src/PatchCil.csproj";
-+  nugetDeps = ./deps.json;
-+
-+  dotnet-sdk = dotnetCorePackages.sdk_9_0;
-+  dotnet-runtime = if aot then null else dotnetCorePackages.runtime_9_0;
-+
-+  selfContainedBuild = aot;
-+  dotnetFlags = lib.optionals (!aot) [
-+    # Disable AOT
-+    "-p:PublishAot=false"
-+    "-p:InvariantGlobalization=false"
-+    "-p:EventSourceSupport=true"
-+    "-p:HttpActivityPropagationSupport=true"
-+    "-p:MetadataUpdaterSupport=true"
-+    "-p:MetricsSupport=true"
-+    "-p:UseNativeHttpHandler=false"
-+    "-p:XmlResolverIsNetworkingEnabledByDefault=true"
-+    "-p:EnableGeneratedComInterfaceComImportInterop=true"
-+    "-p:_ComObjectDescriptorSupport=true"
-+    "-p:_DataSetXmlSerializationSupport=true"
-+    "-p:_DefaultValueAttributeSupport=true"
-+    "-p:_DesignerHostSupport=true"
-+    "-p:_EnableConsumingManagedCodeFromNativeHosting=true"
-+    "-p:_UseManagedNtlm=true"
-+  ];
-+
-+  preFixup = lib.optionalString aot ''
-+    # Remove debug symbols as they shouldn't have anything in them.
-+    rm $out/lib/patchcil/patchcil.dbg
-+  '';
-+
-+  executables = [ "patchcil" ];
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "A small utility to modify the library paths from PInvoke in .NET assemblies.";
-+    homepage = "https://github.com/GGG-KILLER/patchcil";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ggg ];
-+    mainProgram = "patchcil";
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+      "x86_64-darwin"
-+      "aarch64-darwin"
-+      "x86_64-windows"
-+      "i686-windows"
-+    ];
-+  };
-+}
++} ./auto-patchcil.sh
+diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
+index 923c31a7fcec..b40a3e9be4f2 100644
+--- a/pkgs/development/compilers/dotnet/default.nix
++++ b/pkgs/development/compilers/dotnet/default.nix
+@@ -78,6 +78,7 @@ let
+ 
+         patchNupkgs = callPackage ./patch-nupkgs.nix { };
+         nugetPackageHook = callPackage ./nuget-package-hook.nix { };
++        autoPatchcilHook = callPackage ../../../build-support/dotnet/auto-patchcil-hook { };
+ 
+         buildDotnetModule = callPackage ../../../build-support/dotnet/build-dotnet-module { };
+         buildDotnetGlobalTool = callPackage ../../../build-support/dotnet/build-dotnet-global-tool { };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 598fee2bfcba..4035436e05a7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -495,6 +495,7 @@ with pkgs;
+     buildDotnetGlobalTool
+     mkNugetSource
+     mkNugetDeps
++    autoPatchcilHook
+     ;
+ 
+   dotnetenv = callPackage ../build-support/dotnet/dotnetenv {

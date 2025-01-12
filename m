@@ -1,60 +1,47 @@
-From: "Emery Hemingway" <emery@slow.janky.email>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lziprecover: 1.24 -> 1.25
-Date: Sun, 12 Jan 2025 05:45:39 +0000
-Message-ID: <373121.patch.879a20c2be7e@nixpkgs.nixlore.dev>
-In-Reply-To: <373121@nixpkgs.nixlore.dev>
-References: <373121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ikos: remove unused argument fetchpatch
+Date: Sun, 12 Jan 2025 05:49:10 +0000
+Message-ID: <373122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373121/commits/879a20c2be7e812a9c23668eb525e2f25b80a4eb
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373122
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lz/lziprecover/package.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/lz/lziprecover/package.nix b/pkgs/by-name/lz/lziprecover/package.nix
-index 6c9109e90478..bc9b3248e2c0 100644
---- a/pkgs/by-name/lz/lziprecover/package.nix
-+++ b/pkgs/by-name/lz/lziprecover/package.nix
-@@ -5,13 +5,14 @@
-   lzip,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "lziprecover";
--  version = "1.24";
-+  version = "1.25";
- 
-   src = fetchurl {
--    url = "mirror://savannah/lzip/lziprecover/${pname}-${version}.tar.gz";
--    sha256 = "sha256-HWmc+u/pLrJiSjZSWAvK/gu7mP54GMJebegjvN0NRY8=";
-+    url = "mirror://savannah/lzip/lziprecover/lziprecover-${finalAttrs.version}.tar.gz";
-+    sha256 = "4f392f9c780ae266ee3d0db166b0f1b4d3ae07076e401dc2b199dc3a0fff8b45";
-+    # This hash taken from the mailing list announcement.
-   };
- 
-   configureFlags = [
-@@ -26,12 +27,15 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://www.nongnu.org/lzip/lziprecover.html";
-     description = "Data recovery tool for lzip compressed files";
-     license = lib.licenses.gpl2Plus;
--    maintainers = with maintainers; [ vlaci ];
-+    maintainers = with lib.maintainers; [
-+      vlaci
-+      ehmry
-+    ];
-     platforms = lib.platforms.all;
-     mainProgram = "lziprecover";
-   };
--}
-+})
+Part of this effort: https://github.com/NixOS/nixpkgs/issues/313981
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373122
+base-commit: 2f9e2f85cb14a46410a1399aa9ea7ecf433e422e

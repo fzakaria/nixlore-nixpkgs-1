@@ -1,17 +1,15 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlx-cli: 0.8.2 -> 0.8.3
-Date: Sun, 12 Jan 2025 07:06:17 +0000
-Message-ID: <373037.r2545362707@nixpkgs.nixlore.dev>
-In-Reply-To: <373037@nixpkgs.nixlore.dev>
-References: <373037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmrender-resurrect: 0.1 -> 0.3
+Date: Sun, 12 Jan 2025 07:17:28 +0000
+Message-ID: <373034.c2585619200@nixpkgs.nixlore.dev>
+In-Reply-To: <373034@nixpkgs.nixlore.dev>
+References: <373034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373037#pullrequestreview-2545362707
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373034#issuecomment-2585619200
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: xrelkd <xrelkd@users.noreply.github.com>
+Adding @FliegendeWurst as someone with merge privs.

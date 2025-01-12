@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.weather-card: 1.5.0 -> 1.5.0-unstable-2020-10-05
-Date: Sun, 12 Jan 2025 15:45:57 +0000
-Message-ID: <373200.merged.1736696757@nixpkgs.nixlore.dev>
-In-Reply-To: <373200@nixpkgs.nixlore.dev>
-References: <373200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svg2tikz: 3.2.0 -> 3.3.0
+Date: Sun, 12 Jan 2025 15:46:16 +0000
+Message-ID: <373213.r2545462488@nixpkgs.nixlore.dev>
+In-Reply-To: <373213@nixpkgs.nixlore.dev>
+References: <373213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373200
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373213#pullrequestreview-2545462488
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04a3149b4a27e856d5a9afd98175e6b2222c6253.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

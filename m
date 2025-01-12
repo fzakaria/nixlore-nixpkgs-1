@@ -1,15 +1,16 @@
-From: "antoineco" <antoineco@users.noreply.github.com>
+From: "aviallon" <aviallon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] awsume: install correct Zsh autocompletion
-Date: Sun, 12 Jan 2025 10:02:53 +0000
-Message-ID: <364989.closed.1736676173@nixpkgs.nixlore.dev>
-In-Reply-To: <364989@nixpkgs.nixlore.dev>
-References: <364989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whisper-cpp: add ROCm and Vulkan support, rename from openai-whisper-cpp
+Date: Sun, 12 Jan 2025 11:57:54 +0000
+Message-ID: <365033.c2585703937@nixpkgs.nixlore.dev>
+In-Reply-To: <365033@nixpkgs.nixlore.dev>
+References: <365033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364989
-X-GitHub-Login: antoineco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365033#issuecomment-2585703937
+X-GitHub-Login: aviallon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@rodfersou I can try, but it is unlikely to make any difference, as the issue is caused by a wrong RPATH due to the binaries not being part of CMake's install target.
+The environment variables are no longer used by the project, per CMake's warnings and the project's source code.

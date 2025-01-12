@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdm: 2.22.1 -> 2.22.2
-Date: Sun, 12 Jan 2025 02:36:41 +0000
-Message-ID: <372895.merged.1736649401@nixpkgs.nixlore.dev>
-In-Reply-To: <372895@nixpkgs.nixlore.dev>
-References: <372895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] music-assistant: relax pillow dep
+Date: Sun, 12 Jan 2025 02:45:14 +0000
+Message-ID: <373052.c2585553440@nixpkgs.nixlore.dev>
+In-Reply-To: <373052@nixpkgs.nixlore.dev>
+References: <373052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372895
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373052#issuecomment-2585553440
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f88651cdbe5f25762db7ce0220e1e36111576b5.
+Also needed zeroconf relaxed, so I pushed b842fb6b1f0fb22edf0842287406d50aadaf233f instead.

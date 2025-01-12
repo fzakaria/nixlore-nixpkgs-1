@@ -1,45 +1,49 @@
-From: "RungChungo" <RungChungo@users.noreply.github.com>
+From: "RungChungo" <155569880+RungChungo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/46] Add coq Matrix package 8.18
-Date: Sun, 12 Jan 2025 22:47:51 +0000
-Message-ID: <373307@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/46] Create default.nix
+Date: Sun, 12 Jan 2025 22:47:52 +0000
+Message-ID: <373307.patch.de0287e0c13f@nixpkgs.nixlore.dev>
+In-Reply-To: <373307@nixpkgs.nixlore.dev>
+References: <373307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373307/commits/de0287e0c13fa4d3eb4501c94d8ce4b1dbd06693
 X-GitHub-Login: RungChungo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [X ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+adding matrix coqpackage
 ---
+ .../coq-modules/matrix/default.nix            | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+ create mode 100644 pkgs/development/coq-modules/matrix/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373307
-base-commit: 47c271667487cdcaa24c88d9b18b2df2bc47c30f
+diff --git a/pkgs/development/coq-modules/matrix/default.nix b/pkgs/development/coq-modules/matrix/default.nix
+new file mode 100644
+index 000000000000..b35a39c0eaab
+--- /dev/null
++++ b/pkgs/development/coq-modules/matrix/default.nix
+@@ -0,0 +1,23 @@
++{
++  lib,
++  mkCoqDerivation,
++  coq
++}:
++mkCoqDerivation {
++  pname = "matrix-coq";
++  owner = "zhengpushi";
++  defaultVersion = "1.0.6";
++  release = {
++    "1.0.6".sha256 = "sha256-Myxwy749ZCBpqia6bf91cMTyJn0nRzXskD7Ue8kc37c="
++  };
++  releaseRev = v: "v${v}";
++  installPhase = ''
++    make -f Makefile.coq COQMF_COQLIB=$out/lib/coq/${coq.coq-version}/ install
++  '';
++  meta = {
++    homepage = "https://github.com/zhengpushi/CoqMatrix";
++    description = "Matrix math";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ damhiya ];
++  };
++}

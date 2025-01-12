@@ -1,47 +1,43 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "Jennifer Graul" <me@netali.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [24.11] zammad: apply fix for ZAA-2024-05
-Date: Sun, 12 Jan 2025 20:15:16 +0000
-Message-ID: <373275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] [24.11] zammad: apply fix for ZAA-2024-05
+Date: Sun, 12 Jan 2025 20:15:17 +0000
+Message-ID: <373275.patch.2b09c23c0614@nixpkgs.nixlore.dev>
+In-Reply-To: <373275@nixpkgs.nixlore.dev>
+References: <373275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373275/commits/2b09c23c0614dcd942db03119e82d44d064b2426
 X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch for [ZAA-2024-05](https://zammad.com/en/advisories/zaa-2024-05) for Zammad as suggested by @LeSuisse in #372724.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/misc/zammad/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373275
-base-commit: bf7f59f321979f576b13639dee2cb9998ff46128
+diff --git a/pkgs/applications/networking/misc/zammad/default.nix b/pkgs/applications/networking/misc/zammad/default.nix
+index 489308d44392..a6c36063e431 100644
+--- a/pkgs/applications/networking/misc/zammad/default.nix
++++ b/pkgs/applications/networking/misc/zammad/default.nix
+@@ -4,6 +4,7 @@
+   nixosTests,
+   fetchFromGitHub,
+   fetchYarnDeps,
++  fetchpatch2,
+   applyPatches,
+   bundlerEnv,
+   defaultGemConfig,
+@@ -32,6 +33,12 @@ let
+ 
+     patches = [
+       ./fix-sendmail-location.diff
++      # patch for ZAA-2024-05
++      (fetchpatch2 {
++        name = "ZAA-2024-05.patch";
++        url = "https://github.com/zammad/zammad/commit/880049b555c0aeb65e6413c513a44557b1c3df12.diff";
++        hash = "sha256-OZkeINcN9h4cp6uadpdTdKkEP4XX2gB0G5u9Es4Uabg=";
++      })
+     ];
+ 
+     postPatch = ''

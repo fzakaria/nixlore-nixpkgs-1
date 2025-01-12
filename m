@@ -1,23 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-01-11
-Date: Sun, 12 Jan 2025 10:39:46 +0000
-Message-ID: <373041.c2585680488@nixpkgs.nixlore.dev>
-In-Reply-To: <373041@nixpkgs.nixlore.dev>
-References: <373041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rss-bridge: 2024-02-02 -> 2025-01-02
+Date: Sun, 12 Jan 2025 10:51:56 +0000
+Message-ID: <372627.r2545403273@nixpkgs.nixlore.dev>
+In-Reply-To: <372627@nixpkgs.nixlore.dev>
+References: <372627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373041#issuecomment-2585680488
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372627#pullrequestreview-2545403273
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a couple of questions that I'd be grateful if anyone can clarify:
+Approved.
 
-1. The note above the package versions says:
-
-> When updating these, please also take a look at the changes done to kernel config in the xanmod version commit
-
-But which changes should we look for, exactly? Is it just the ones in `structuredExtraConfig`?
-
-2. I've noticed that the number of rebuilds for xanmod is always big (`501-1000`), but we're merging to master instead of staging. I assume this is fine, but I'm wondering about the reason. Is it because the rebuilt packages are just kernel modules?
+Reviewed-by: Mynacol <Mynacol@users.noreply.github.com>

@@ -1,27 +1,49 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ayugram-desktop: init at 5.8.3
-Date: Sun, 12 Jan 2025 16:32:22 +0000
-Message-ID: <368375.rc1912487984@nixpkgs.nixlore.dev>
-In-Reply-To: <368375.patch.2def2f2591a3@nixpkgs.nixlore.dev>
-References: <368375@nixpkgs.nixlore.dev> <368375.patch.2def2f2591a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astal: init at 0-unstable-2025-01-12
+Date: Sun, 12 Jan 2025 16:56:46 +0000
+Message-ID: <368338.rc1912492221@nixpkgs.nixlore.dev>
+In-Reply-To: <368338.patch.95701b57c45e@nixpkgs.nixlore.dev>
+References: <368338@nixpkgs.nixlore.dev> <368338.patch.95701b57c45e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368375#discussion_r1912487984
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368338#discussion_r1912492221
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ay/ayugram-desktop/package.nix b/pkgs/by-name/ay/ayugram-desktop/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +            # (with it, it causes the application to not be seen by the app launcher)
-> +            # https://github.com/AyuGram/AyuGramDesktop/blob/5566a8ca0abe448a7f1865222b64b68ed735ee07/Telegram/SourceFiles/platform/linux/specific_linux.cpp#L455
-> +            ''
-> +              substituteInPlace lib/xdg/com.ayugram.desktop.desktop \
-> +                --replace-fail "DESKTOPINTEGRATION=1 " ""
-> +            ''
-> +        +
-> +          # Since we aren't in Flatpak, "DBusActivatable" has no unit to
+> diff --git a/pkgs/development/libraries/astal/modules/gjs.nix b/pkgs/development/libraries/astal/modules/gjs.nix
 
-I'm perhaps a bit too late here but this comment isn't accurate, DBusActivatable has nothing to do with flatpak and you don't need a unit (is this referring to a systemd unit?) for it. If it fails to start with this option set, it means there are deeper problems with system integration.
+To fix the build with strictDeps = true. #178468
+```diff
+diff --git a/pkgs/development/libraries/astal/modules/gjs.nix b/pkgs/development/libraries/astal/modules/gjs.nix
+index 4803cf515334..1600d72487a3 100644
+--- a/pkgs/development/libraries/astal/modules/gjs.nix
++++ b/pkgs/development/libraries/astal/modules/gjs.nix
+@@ -1,6 +1,7 @@
+ {
+   buildAstalModule,
+   astal3,
++  glib,
+   io,
+ 
+   meson,
+@@ -15,12 +16,14 @@
+   {
+     # Remove all unused here inputs
+     nativeBuildInputs = [
+-      astal3
+-      io
+-
+       meson
+       ninja
+       pkg-config
+     ];
++    buildInputs = [
++      astal3
++      glib
++      io
++    ];
+     propagatedBuildInputs = [ ];
+   }
+```

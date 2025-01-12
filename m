@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "seqizz" <seqizz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/periodic-merge: move fork condition to calling workflow
-Date: Sun, 12 Jan 2025 12:55:20 +0000
-Message-ID: <373178.merged.1736686520@nixpkgs.nixlore.dev>
-In-Reply-To: <373178@nixpkgs.nixlore.dev>
-References: <373178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinentry-rofi: fix strictDeps build
+Date: Sun, 12 Jan 2025 12:56:20 +0000
+Message-ID: <373176.r2545427198@nixpkgs.nixlore.dev>
+In-Reply-To: <373176@nixpkgs.nixlore.dev>
+References: <373176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373178
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373176#pullrequestreview-2545427198
+X-GitHub-Login: seqizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc5c5812ec7241c5f991a08741d5e893bfd19df7.
+Approved.
+
+Reviewed-by: seqizz <seqizz@users.noreply.github.com>

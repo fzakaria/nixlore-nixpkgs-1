@@ -1,28 +1,15 @@
-From: "EricTheMagician" <EricTheMagician@users.noreply.github.com>
+From: "mistydemeo" <mistydemeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmamba: 2.0.5 -> 1.5.12
-Date: Sun, 12 Jan 2025 17:17:17 +0000
-Message-ID: <372293.c2585839534@nixpkgs.nixlore.dev>
-In-Reply-To: <372293@nixpkgs.nixlore.dev>
-References: <372293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-dist: 0.27.1 -> 0.28.0
+Date: Sun, 12 Jan 2025 19:11:23 +0000
+Message-ID: <372264.c2585883390@nixpkgs.nixlore.dev>
+In-Reply-To: <372264@nixpkgs.nixlore.dev>
+References: <372264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372293#issuecomment-2585839534
-X-GitHub-Login: EricTheMagician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372264#issuecomment-2585883390
+X-GitHub-Login: mistydemeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can be closed. This is an update to the 1.x.x series.
-
-The conda package manager in nix doesn't depend on this.
-
-On Sun, Jan 12, 2025, at 8:46 AM, LilianSchall wrote:
->
->
-> Any update on this? Blocking the usage of one of the major python's package manager seems to be quite an issue...
->
->
-> —
-> Reply to this email directly, view it on GitHub <https://github.com/NixOS/nixpkgs/pull/372293#issuecomment-2585830142>, or unsubscribe <https://github.com/notifications/unsubscribe-auth/AACO63B6LKJXYORI3IXCZYT2KKL7HAVCNFSM6AAAAABU3LFZ3WVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDKOBVHAZTAMJUGI>.
-> You are receiving this because you were mentioned.Message ID: ***@***.***>
->
+`mainProgram` changed to `dist` as pointed out in https://github.com/NixOS/nixpkgs/pull/371886#issuecomment-2585786385.

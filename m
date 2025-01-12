@@ -1,23 +1,26 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mame: fix on darwin
-Date: Sun, 12 Jan 2025 20:54:29 +0000
-Message-ID: <371422.rc1912534922@nixpkgs.nixlore.dev>
-In-Reply-To: <371422.patch.66ec56eddb0e@nixpkgs.nixlore.dev>
-References: <371422@nixpkgs.nixlore.dev> <371422.patch.66ec56eddb0e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mmex: fix aarch64-darwin build
+Date: Sun, 12 Jan 2025 20:58:58 +0000
+Message-ID: <371231.c2585914194@nixpkgs.nixlore.dev>
+In-Reply-To: <371231@nixpkgs.nixlore.dev>
+References: <371231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371422#discussion_r1912534922
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371231#issuecomment-2585914194
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/mame/default.nix b/pkgs/applications/emulators/mame/default.nix
-> @@ -156,7 +157,10 @@ stdenv.mkDerivation rec {
->    # to the final package after we figure out how they work
->    installPhase =
->      let
-> -      icon = "${papirus-icon-theme}/share/icons/Papirus/32x32/apps/mame.svg";
-> +      icon = fetchurl {
+## `nixpkgs-review` result
 
-Why this change?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371231`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mmex

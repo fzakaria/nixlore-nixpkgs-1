@@ -1,16 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fd" <fd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sqlx-cli: 0.8.2 -> 0.8.3
-Date: Sun, 12 Jan 2025 21:42:43 +0000
-Message-ID: <373037.c2585927358@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jan 2025 21:43:25 +0000
+Message-ID: <373037.r2545525299@nixpkgs.nixlore.dev>
 In-Reply-To: <373037@nixpkgs.nixlore.dev>
 References: <373037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373037#issuecomment-2585927358
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373037#pullrequestreview-2545525299
+X-GitHub-Login: fd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fd merge not permitted (#305350): 
-pkgs/development/tools/rust/sqlx-cli/default.nix is not in pkgs/by-name/
+Approved.
+
+Reviewed-by: fd <fd@users.noreply.github.com>

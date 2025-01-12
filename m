@@ -1,47 +1,32 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] tdb, talloc, tevent, ldb: fix `pkgsLLVM` build
-Date: Sun, 12 Jan 2025 19:01:36 +0000
-Message-ID: <373264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ldb: fix pkgsLLVM build
+Date: Sun, 12 Jan 2025 19:01:37 +0000
+Message-ID: <373264.patch.9fd398643a65@nixpkgs.nixlore.dev>
+In-Reply-To: <373264@nixpkgs.nixlore.dev>
+References: <373264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373264/commits/9fd398643a65b148d2b81b810ff2cd409153e016
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All https://reviews.llvm.org/D135402 related
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux `pkgsLLVM`
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ld/ldb/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373264
-base-commit: e290d236884088ae2f61432eb72b5229ebf0404d
+diff --git a/pkgs/by-name/ld/ldb/package.nix b/pkgs/by-name/ld/ldb/package.nix
+index 763eaa05c644..bea0ce8c70d3 100644
+--- a/pkgs/by-name/ld/ldb/package.nix
++++ b/pkgs/by-name/ld/ldb/package.nix
+@@ -73,6 +73,9 @@ stdenv.mkDerivation (finalAttrs: {
+   # module, which works correctly in all cases.
+   PYTHON_CONFIG = "/invalid";
+ 
++  # https://reviews.llvm.org/D135402
++  NIX_LDFLAGS = lib.optional stdenv.cc.isClang "--undefined-version";
++
+   stripDebugList = [ "bin" "lib" "modules" ];
+ 
+   passthru.tests.pkg-config = testers.hasPkgConfigModules {

@@ -1,18 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [BACKPORT]bilibili: 1.15.2-2 -> 1.16.1-3
-Date: Sun, 12 Jan 2025 08:12:06 +0000
-Message-ID: <372922.c2585635068@nixpkgs.nixlore.dev>
-In-Reply-To: <372922@nixpkgs.nixlore.dev>
-References: <372922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmrender-resurrect: 0.1 -> 0.3
+Date: Sun, 12 Jan 2025 08:18:20 +0000
+Message-ID: <373034.r2545373166@nixpkgs.nixlore.dev>
+In-Reply-To: <373034@nixpkgs.nixlore.dev>
+References: <373034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372922#issuecomment-2585635068
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373034#pullrequestreview-2545373166
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wolfgangwalther It is only a backport.
+Approved.
 
-https://github.com/NixOS/nixpkgs/pull/367029
-https://github.com/NixOS/nixpkgs/pull/368956
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

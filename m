@@ -1,27 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Anonymous4045" <Anonymous4045@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lm_sensors: fix build, split outputs, modernize and remove perl from library closure
-Date: Sun, 12 Jan 2025 17:37:25 +0000
-Message-ID: <373242.rc1912499206@nixpkgs.nixlore.dev>
-In-Reply-To: <373242.patch.dcd56b155a32@nixpkgs.nixlore.dev>
-References: <373242@nixpkgs.nixlore.dev> <373242.patch.dcd56b155a32@nixpkgs.nixlore.dev>
+Subject: Package request: sonarr-bin
+Date: Sun, 12 Jan 2025 17:37:39 +0000
+Message-ID: <373246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373242#discussion_r1912499206
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373246
+X-GitHub-Login: Anonymous4045
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lm/lm_sensors/package.nix b/pkgs/by-name/lm/lm_sensors/package.nix
-> @@ -45,35 +67,43 @@ stdenv.mkDerivation rec {
-> [...]
->    # Making regexp to patch-out installing of .so symlinks from Makefile is
->    # complicated, it is easier to remove them post-install.
->    postInstall =
->      ''
-> -      mkdir -p $out/share/doc/${pname}
-> -      cp -r configs doc/* $out/share/doc/${pname}
-> +      mkdir -p $doc/share/doc/${pname}
-> +      cp -r configs doc/* $doc/share/doc/${pname}
+## Project description
+Sonarr is already in nixpkgs, however in commit https://github.com/NixOS/nixpkgs/commit/b7c782f8a41410867e5d34aafb3d8a6d6d6b81d4 it was changed to a source build rather than downloading upstream binaries. I believe having the option to use the precompiled builds is still very helpful for some users with potentially underpowered servers.
+I'm requesting that we have the source build be the default, but users may explicitly set the package to the binary version.
 
-We shouldn't use pname here
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/373246

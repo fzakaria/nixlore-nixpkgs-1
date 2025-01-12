@@ -1,79 +1,48 @@
-From: "Mutsuha Asada" <me@momee.mt>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zxpy: 1.6.3 -> 1.6.4 Changelog: https://github.com/tusharsadhwani/zxpy/releases/tag/1.6.4 Diff: https://github.com/tusharsadhwani/zxpy/compare/1.6.3...1.6.4
-Date: Sun, 12 Jan 2025 02:15:00 +0000
-Message-ID: <373098.patch.d682baadd396@nixpkgs.nixlore.dev>
-In-Reply-To: <373098@nixpkgs.nixlore.dev>
-References: <373098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zxing-cpp: 2.2.1 -> 2.3.0
+Date: Sun, 12 Jan 2025 02:21:47 +0000
+Message-ID: <373099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373098/commits/d682baadd39675bdcc82e74f230e2bce16a57f4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373099
 X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zx/zxpy/package.nix | 29 ++++++++---------------------
- 1 file changed, 8 insertions(+), 21 deletions(-)
+Changelog: https://github.com/zxing-cpp/zxing-cpp/releases/tag/v2.3.0
+Diff: https://github.com/zxing-cpp/zxing-cpp/compare/v2.2.1...v2.3.0
 
-diff --git a/pkgs/by-name/zx/zxpy/package.nix b/pkgs/by-name/zx/zxpy/package.nix
-index 4c731b863602..070c0d22ca25 100644
---- a/pkgs/by-name/zx/zxpy/package.nix
-+++ b/pkgs/by-name/zx/zxpy/package.nix
-@@ -2,35 +2,22 @@
-   lib,
-   python3,
-   fetchFromGitHub,
--  fetchpatch,
-   deterministic-uname,
- }:
--
- python3.pkgs.buildPythonApplication rec {
-   pname = "zxpy";
--  version = "1.6.3";
--  format = "pyproject";
-+  version = "1.6.4";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tusharsadhwani";
-     repo = "zxpy";
--    rev = version;
--    hash = "sha256-/sOLSIqaAUkaAghPqe0Zoq7C8CSKAd61o8ivtjJFcJY=";
-+    tag = version;
-+    hash = "sha256-/VITHN517lPUmhLYgJHBYYvvlJdGg2Hhnwk47Mp9uc0=";
-   };
- 
--  patches = [
--    # fix test caused by `uname -p` printing unknown
--    # https://github.com/tusharsadhwani/zxpy/pull/53
--    (fetchpatch {
--      name = "allow-unknown-processor-in-injection-test.patch";
--      url = "https://github.com/tusharsadhwani/zxpy/commit/95ad80caddbab82346f60ad80a601258fd1238c9.patch";
--      hash = "sha256-iXasOKjWuxNjjTpb0umNMNhbFgBjsu5LsOpTaXllATM=";
--    })
--  ];
--
--  nativeBuildInputs = [
-+  build-system = [
-     python3.pkgs.setuptools
--    python3.pkgs.wheel
-   ];
- 
-   nativeCheckInputs = [
-@@ -44,12 +31,12 @@ python3.pkgs.buildPythonApplication rec {
- 
-   pythonImportsCheck = [ "zx" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Shell scripts made simple";
-     homepage = "https://github.com/tusharsadhwani/zxpy";
-     changelog = "https://github.com/tusharsadhwani/zxpy/releases/tag/${version}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ figsoda ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ figsoda ];
-     mainProgram = "zxpy";
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373099
+base-commit: 038f6e9c502e0d84bf043999d6155e2590b7ca88

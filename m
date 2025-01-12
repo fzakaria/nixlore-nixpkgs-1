@@ -1,27 +1,15 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages: fix build of miso/reflex deps
-Date: Sun, 12 Jan 2025 21:30:54 +0000
-Message-ID: <373056.rc1912540746@nixpkgs.nixlore.dev>
-In-Reply-To: <373056.rc1912529447@nixpkgs.nixlore.dev>
-References: <373056@nixpkgs.nixlore.dev> <373056.rc1912529447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waydroid: remove duplicate, broken d-bus service
+Date: Sun, 12 Jan 2025 21:32:24 +0000
+Message-ID: <373282.c2585924123@nixpkgs.nixlore.dev>
+In-Reply-To: <373282@nixpkgs.nixlore.dev>
+References: <373282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373056#discussion_r1912540746
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373282#issuecomment-2585924123
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1854,8 +1854,13 @@ self: super: {
-> [...]
->  
-> -  # 2022-06-19: Disable checks because of https://github.com/reflex-frp/reflex/issues/475
-> -  reflex = doJailbreak (dontCheck super.reflex);
-> +  reflex = lib.pipe super.reflex [
-> +    doJailbreak
-> +    # Until hackage release has https://github.com/reflex-frp/reflex/pull/517
-> +    (overrideCabal (drv: {
-> +      postPatch = "sed -i 's/Data.Witherable/Witherable/' src/Data/*.hs src/Reflex/*.hs src/Reflex/Spider/*.hs test/*.hs";
-
-Could not use `*` with `--replace-fail`, so I listed individual files.
+Curious which would be less maintenance long term. Defining the entire service config and ignoring upstream or just patching in the binary.

@@ -1,27 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "cherrypiejam" <cherrypiejam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
-Date: Sun, 12 Jan 2025 19:56:13 +0000
-Message-ID: <369283.rc1912525548@nixpkgs.nixlore.dev>
-In-Reply-To: <369283.rc1905308466@nixpkgs.nixlore.dev>
-References: <369283@nixpkgs.nixlore.dev> <369283.rc1905308466@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jan 2025 20:03:58 +0000
+Message-ID: <369283.rc1912526817@nixpkgs.nixlore.dev>
+In-Reply-To: <369283.rc1912525218@nixpkgs.nixlore.dev>
+References: <369283@nixpkgs.nixlore.dev> <369283.rc1912525218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1912525548
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1912526817
+X-GitHub-Login: cherrypiejam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/typst-packages/cetz.nix b/pkgs/development/typst-packages/cetz.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/build-support/build-typst-package.nix b/pkgs/build-support/build-typst-package.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> +    perl
-> +  ];
+> +      let
+> +        outDir = "$out/${pname}/${version}";
+> +      in
+> +      ''
+> +        runHook preInstall
+> +        mkdir -p ${outDir}
 > +
-> +  prePatch = ''
-> +    patchShebangs --build scripts/package
-> +  '';
-> +
-> +  buildPhase = ''
+> +        for excluded in $(yq '.package.exclude[]' typst.toml)
 
-Yes, see how it is done everywhere else in `nixpkgs`.
+Then it does nothing --- treated as an empty array. However, I am expecting `typst.toml` to always exist, as this is part of the requirement of Typst packages

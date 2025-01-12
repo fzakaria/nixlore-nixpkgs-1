@@ -1,57 +1,32 @@
-From: "rein" <manavrj.07@gmail.com>
+From: "amozeo" <amozeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paraview: 5.13.0 -> 5.13.2
-Date: Sun, 12 Jan 2025 17:15:37 +0000
-Message-ID: <373240.patch.35aa065d9b32@nixpkgs.nixlore.dev>
-In-Reply-To: <373240@nixpkgs.nixlore.dev>
-References: <373240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/nixpkgs: add option to specify Nixpkgs source path
+Date: Sun, 12 Jan 2025 17:16:35 +0000
+Message-ID: <373201.rc1912495535@nixpkgs.nixlore.dev>
+In-Reply-To: <373201.r2545476559@nixpkgs.nixlore.dev>
+References: <373201@nixpkgs.nixlore.dev> <373201.r2545476559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373240/commits/35aa065d9b32b6858ad42f860e4dc43aa29a7143
-X-GitHub-Login: qxrein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373201#discussion_r1912495535
+X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes: #373185
----
- pkgs/applications/graphics/paraview/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
+> @@ -157,6 +157,30 @@ in
+> [...]
+> +          url = "https://github.com/NixOS/nixpkgs/archive/3f0a8ac25fb6.tar.gz";
+> +          sha256 = "10i7fllqjzq171afzhdf2d9r1pk9irvmq5n55h92rc47vlaabvr4";
+> +        }
+> +      '';
+> +      description = ''
+> +        If set, the path to the Nixpkgs source that will be used by the
+> +        `nixos-rebuild` tool to build the NixOS system, otherwise the default
+> +        is to use the `<nixpkgs>` channel.
 
-diff --git a/pkgs/applications/graphics/paraview/default.nix b/pkgs/applications/graphics/paraview/default.nix
-index 4ff64094af80..b41e63e2c2df 100644
---- a/pkgs/applications/graphics/paraview/default.nix
-+++ b/pkgs/applications/graphics/paraview/default.nix
-@@ -26,13 +26,13 @@
- }:
- 
- let
--  version = "5.13.0";
-+  version = "5.13.2";
- 
-   docFiles = [
-     (fetchurl {
-       url = "https://www.paraview.org/paraview-downloads/download.php?submit=Download&version=v${lib.versions.majorMinor version}&type=data&os=Sources&downloadFile=ParaViewTutorial-${version}.pdf";
-       name = "Tutorial.pdf";
--      hash = "sha256-hoCa/aTy2mmsPHP3Zm0hLZlZKbtUMpjUlc2rFKKChco=";
-+      hash = "sha256-jJ6YUT2rgVExfKv900LbSO+MDQ4u73K7cBScHxWoP+g=";
-     })
-     (fetchurl {
-       url = "https://www.paraview.org/paraview-downloads/download.php?submit=Download&version=v${lib.versions.majorMinor version}&type=data&os=Sources&downloadFile=ParaViewGettingStarted-${version}.pdf";
-@@ -42,7 +42,7 @@ let
-     (fetchurl {
-       url = "https://www.paraview.org/paraview-downloads/download.php?submit=Download&version=v${lib.versions.majorMinor version}&type=data&os=Sources&downloadFile=ParaViewCatalystGuide-${version}.pdf";
-       name = "CatalystGuide.pdf";
--      hash = "sha256-t1lJ1Wiswhdxovt2O4sXTXfFxshDiZZVdnkXt/+BQn8=";
-+      hash = "sha256-Pl7X5cBj3OralkOw5A29CtXnA+agYr6kWHf/+KZNHow=";
-     })
-   ];
- 
-@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
-     owner = "paraview";
-     repo = "paraview";
-     rev = "v${version}";
--    hash = "sha256-JRSuvBON2n0UnbrFia4Qmf6eYb1Mc+Z7dIcXSeUhpIc=";
-+    hash = "sha256-29PLXVpvj8RLkSDWQgj5QjBZ6l1/0NoVx/qcJXOSssU=";
-     fetchSubmodules = true;
-   };
- 
+it is not sufficiently described for/if flakes are used. Consider adding what the default is, when flakes are used.
+
+```suggestion
+        is to use the nixpkgs NIX_PATH, or the flake input from where you're
+        using 'lib.nixosSystem'.
+```

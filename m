@@ -1,167 +1,107 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: zssh
-Date: Sun, 12 Jan 2025 04:32:18 +0000
-Message-ID: <371139.c2585582544@nixpkgs.nixlore.dev>
-In-Reply-To: <371139@nixpkgs.nixlore.dev>
-References: <371139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.httpx-ws: 0.7.0 -> 0.7.1
+Date: Sun, 12 Jan 2025 07:32:08 +0000
+Message-ID: <371327.c2585622552@nixpkgs.nixlore.dev>
+In-Reply-To: <371327@nixpkgs.nixlore.dev>
+References: <371327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371139#issuecomment-2585582544
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371327#issuecomment-2585622552
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## `nixpkgs-review` result
 
-either
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-apply Debian patches
-```diff
-diff --git a/pkgs/by-name/zs/zssh/package.nix b/pkgs/by-name/zs/zssh/package.nix
-index 3720976f055f..27b36343fa04 100644
---- a/pkgs/by-name/zs/zssh/package.nix
-+++ b/pkgs/by-name/zs/zssh/package.nix
-@@ -1,8 +1,10 @@
- {
-   lib,
-   stdenv,
-+  fetchpatch,
-   fetchurl,
-   readline,
-+  autoreconfHook,
- }:
- 
- let
-@@ -17,22 +19,65 @@ stdenv.mkDerivation rec {
-     sha256 = "06z73iq59lz8ibjrgs7d3xl39vh9yld1988yx8khssch4pw41s52";
-   };
- 
--  buildInputs = [ readline ];
-+  patches =
-+    let
-+      # https://salsa.debian.org/debian/zssh/-/tree/858dce8fb75c49f0216894c02dccd32832b43f13/debian/patches
-+      fetchDebPatch =
-+        { name, hash }:
-+        fetchpatch {
-+          inherit name hash;
-+          url = "https://salsa.debian.org/debian/zssh/-/raw/858dce8fb75c49f0216894c02dccd32832b43f13/debian/patches/${name}";
-+        };
-+    in
-+    map fetchDebPatch [
-+      {
-+        name = "0001-Remove-build-instruction-about-lrzsz.patch";
-+        hash = "sha256-R32sVDxplOieakIy41RWulp44a18VxLCGMwMRwvisgE=";
-+      }
-+      {
-+        name = "0002-Install-files-into-under-DESTDIR.patch";
-+        hash = "sha256-ibIjp6Wo9jzFCviZgsWrlxKBUDEiEwbVsESvOk+n1j8=";
-+      }
-+      {
-+        name = "0003-Do-not-symlink-zssh-to-ztelnet.patch";
-+        hash = "sha256-m/QAO9HkmCZWVDm7gVrOmlU3xyxNs+xlpUyiNXGO5c4=";
-+      }
-+      {
-+        name = "0004-Use-GNU-openpty-library-for-pty.h.patch";
-+        hash = "sha256-u2ILlgd5K/Caybuxxt4H3jYiUL4p4+ziEDMeyrPT7HE=";
-+      }
-+      {
-+        name = "0005-Do-not-call-strip-in-build-process.patch";
-+        hash = "sha256-15c0qPJ36w9NsqPl5KMZoj4AoeEryqKD3fyQGVBminU=";
-+      }
-+      {
-+        name = "0006-replace-CPPFunction-call-with-rl_completion_func_t.patch";
-+        hash = "sha256-oXQEE7Ht6UglD8HsQpluPEVCbSRhJG6aMlrH3ZKFsSQ=";
-+      }
-+      {
-+        name = "0007-Fix-typo-in-man-page-zssh.1.patch";
-+        hash = "sha256-Gdq0sElUWAuwPXIJ7qz1ko0uWuH1fKdkHrZPhqJmxyo=";
-+      }
-+      {
-+        name = "0008-Strip-build-date-from-version-string-to-enable-repro.patch";
-+        hash = "sha256-rTwNxErzuhFr8GkRWxsGVWJtjsKoVDErDBskRKIWqik=";
-+      }
-+    ];
-+
-+  # Cargo-culted from Arch, returns “out of pty's” without it
-+  # "https://raw.githubusercontent.com/archlinux/svntogit-community/0a7c92543f9309856d02e31196f06d7c3eaa8b67/trunk/fix_use_ptmx_on_arch.patch";
-+  postPatch = ''
-+    substituteInPlace configure.in \
-+      --replace-fail 'test -c /dev/ptmx && test -c /dev/pts/0' 'test -c /dev/ptmx'
-+  '';
- 
--  patches = [
--    # Cargo-culted from Arch, returns “out of pty's” without it
--    (fetchurl {
--      name = "fix_use_ptmx_on_arch.patch";
--      url = "https://raw.githubusercontent.com/archlinux/svntogit-community/0a7c92543f9309856d02e31196f06d7c3eaa8b67/trunk/fix_use_ptmx_on_arch.patch";
--      sha256 = "12daw9wpy58ql882zww945wk9cg2adwp8qsr5rvazx0xq0qawgbr";
--    })
--  ];
-+  nativeBuildInputs = [ autoreconfHook ];
- 
--  patchFlags = [ "-p0" ];
-+  buildInputs = [ readline ];
- 
-   # The makefile does not create the directories
--  postBuild = ''
--    install -dm755 "$out"/{bin,man/man1}
-+  preInstall = ''
-+    install -dm755 "$out"/{bin,share/man/man1}
-   '';
- 
-   meta = {
+Command: `nixpkgs-review pr 371327`
 
-```
-or
+---
+### `x86_64-linux`
 
-use autoreconfHook and add missing include
-```diff
-diff --git a/pkgs/by-name/zs/zssh/package.nix b/pkgs/by-name/zs/zssh/package.nix
-index 3720976f055f..de0a128b4af4 100644
---- a/pkgs/by-name/zs/zssh/package.nix
-+++ b/pkgs/by-name/zs/zssh/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  autoreconfHook,
-   readline,
- }:
- 
-@@ -17,22 +18,21 @@ stdenv.mkDerivation rec {
-     sha256 = "06z73iq59lz8ibjrgs7d3xl39vh9yld1988yx8khssch4pw41s52";
-   };
- 
--  buildInputs = [ readline ];
--
--  patches = [
-+  postPatch = ''
-     # Cargo-culted from Arch, returns “out of pty's” without it
--    (fetchurl {
--      name = "fix_use_ptmx_on_arch.patch";
--      url = "https://raw.githubusercontent.com/archlinux/svntogit-community/0a7c92543f9309856d02e31196f06d7c3eaa8b67/trunk/fix_use_ptmx_on_arch.patch";
--      sha256 = "12daw9wpy58ql882zww945wk9cg2adwp8qsr5rvazx0xq0qawgbr";
--    })
--  ];
-+    # "https://raw.githubusercontent.com/archlinux/svntogit-community/0a7c92543f9309856d02e31196f06d7c3eaa8b67/trunk/fix_use_ptmx_on_arch.patch";
-+    substituteInPlace configure.in \
-+      --replace-fail 'test -c /dev/ptmx && test -c /dev/pts/0' 'test -c /dev/ptmx'
- 
--  patchFlags = [ "-p0" ];
-+    sed -i 1i'#include <pty.h>' openpty.c
-+  '';
-+
-+  nativeBuildInputs = [ autoreconfHook ];
-+  buildInputs = [ readline ];
- 
-   # The makefile does not create the directories
--  postBuild = ''
--    install -dm755 "$out"/{bin,man/man1}
-+  preInstall = ''
-+    install -dm755 "$out"/{bin,share/man/man1}
-   '';
- 
-   meta = {
+  :fast_forward: 2 packages marked as broken and skipped:
 
-```
-fix the build for me.
+- python312Packages.bentoml
+- python313Packages.bentoml
+
+  :x: 3 packages failed to build:
+
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-server-ydoc
+- python313Packages.pycrdt-websocket
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.httpx-ws
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-server-ydoc
+- python312Packages.pycrdt-websocket
+- python313Packages.httpx-ws
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python313Packages.bentoml
+
+  :x: 3 packages failed to build:
+
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-server-ydoc
+- python313Packages.pycrdt-websocket
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.httpx-ws
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-server-ydoc
+- python312Packages.pycrdt-websocket
+- python313Packages.httpx-ws
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python313Packages.bentoml
+
+  :x: 3 packages failed to build:
+
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-server-ydoc
+- python313Packages.pycrdt-websocket
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.httpx-ws
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-server-ydoc
+- python312Packages.pycrdt-websocket
+- python313Packages.httpx-ws
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python313Packages.bentoml
+
+  :x: 3 packages failed to build:
+
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-server-ydoc
+- python313Packages.pycrdt-websocket
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.httpx-ws
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-server-ydoc
+- python312Packages.pycrdt-websocket
+- python313Packages.httpx-ws

@@ -1,43 +1,17 @@
-From: "Jennifer Graul" <me@netali.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] [24.11] zammad: apply fix for ZAA-2024-05
-Date: Sun, 12 Jan 2025 20:15:17 +0000
-Message-ID: <373275.patch.2b09c23c0614@nixpkgs.nixlore.dev>
-In-Reply-To: <373275@nixpkgs.nixlore.dev>
-References: <373275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [release-24.11] treewide: migrate fetchgit rev = "refs/tags/..." to tag
+Date: Sun, 12 Jan 2025 20:15:21 +0000
+Message-ID: <373256.c2585901450@nixpkgs.nixlore.dev>
+In-Reply-To: <373256@nixpkgs.nixlore.dev>
+References: <373256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373275/commits/2b09c23c0614dcd942db03119e82d44d064b2426
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373256#issuecomment-2585901450
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/misc/zammad/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Can we stop backporting massive treewide changes? I am not looking forward to all the merge conflicts this will create on my stable fork that I then have to fix.
 
-diff --git a/pkgs/applications/networking/misc/zammad/default.nix b/pkgs/applications/networking/misc/zammad/default.nix
-index 489308d44392..a6c36063e431 100644
---- a/pkgs/applications/networking/misc/zammad/default.nix
-+++ b/pkgs/applications/networking/misc/zammad/default.nix
-@@ -4,6 +4,7 @@
-   nixosTests,
-   fetchFromGitHub,
-   fetchYarnDeps,
-+  fetchpatch2,
-   applyPatches,
-   bundlerEnv,
-   defaultGemConfig,
-@@ -32,6 +33,12 @@ let
- 
-     patches = [
-       ./fix-sendmail-location.diff
-+      # patch for ZAA-2024-05
-+      (fetchpatch2 {
-+        name = "ZAA-2024-05.patch";
-+        url = "https://github.com/zammad/zammad/commit/880049b555c0aeb65e6413c513a44557b1c3df12.diff";
-+        hash = "sha256-OZkeINcN9h4cp6uadpdTdKkEP4XX2gB0G5u9Es4Uabg=";
-+      })
-     ];
- 
-     postPatch = ''
+Also as previously demonstrated this caused a bunch of regressions and I am pretty sure that others will happen on stable and for someone not super deep into nixpkgs they are not easily fixable.

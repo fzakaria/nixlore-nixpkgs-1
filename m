@@ -1,45 +1,70 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] n2048: fix build
-Date: Sun, 12 Jan 2025 10:10:58 +0000
-Message-ID: <373141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] n2048: fix build
+Date: Sun, 12 Jan 2025 10:10:59 +0000
+Message-ID: <373141.patch.74da643a43f8@nixpkgs.nixlore.dev>
+In-Reply-To: <373141@nixpkgs.nixlore.dev>
+References: <373141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373141/commits/74da643a43f86e0c03d88616aa23f8f561e97e32
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/n2/n2048/package.nix | 27 +++++++++++++++++++--------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373141
-base-commit: 3cdbf0a9ec6dcb0db3f2987759ce42057d788c24
+diff --git a/pkgs/by-name/n2/n2048/package.nix b/pkgs/by-name/n2/n2048/package.nix
+index 7b4c570a6fb5..e28b685d9f52 100644
+--- a/pkgs/by-name/n2/n2048/package.nix
++++ b/pkgs/by-name/n2/n2048/package.nix
+@@ -5,28 +5,39 @@
+   ncurses,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "n2048";
+   version = "0.1";
++
+   src = fetchurl {
+-    url = "http://www.dettus.net/n2048/n2048_v${version}.tar.gz";
+-    sha256 = "184z2rr0rnj4p740qb4mzqr6kgd76ynb5gw9bj8hrfshcxdcg1kk";
++    url = "http://www.dettus.net/n2048/n2048_v${finalAttrs.version}.tar.gz";
++    hash = "sha256-c4bHWmdQuwyRXIm/sqw3p71pMv6VLAzIuUTaDHIWn6A=";
++  };
++
++  env = {
++    NIX_CFLAGS_COMPILE = toString [
++      "-Wno-error=implicit-function-declaration"
++    ];
+   };
++
+   buildInputs = [
+     ncurses
+   ];
++
+   makeFlags = [
+     "DESTDIR=$(out)"
+   ];
++
+   preInstall = ''
+     mkdir -p "$out"/{share/man,bin}
+   '';
+-  meta = with lib; {
++
++  meta = {
+     description = "Console implementation of 2048 game";
+     mainProgram = "n2048";
+-    license = licenses.bsd2;
+-    maintainers = with maintainers; [ raskin ];
+-    platforms = platforms.linux;
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ raskin ];
++    platforms = lib.platforms.linux;
+     homepage = "http://www.dettus.net/n2048/";
+   };
+-}
++})

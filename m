@@ -1,17 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asymptote: fix build on Darwin
-Date: Sun, 12 Jan 2025 18:25:06 +0000
-Message-ID: <373252.c2585859763@nixpkgs.nixlore.dev>
-In-Reply-To: <373252@nixpkgs.nixlore.dev>
-References: <373252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dnsmasq: add config option to retrive config file path
+Date: Sun, 12 Jan 2025 18:25:28 +0000
+Message-ID: <373068.r2545487847@nixpkgs.nixlore.dev>
+In-Reply-To: <373068@nixpkgs.nixlore.dev>
+References: <373068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373252#issuecomment-2585859763
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373068#pullrequestreview-2545487847
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I just attempted a build on Darwin and it seems to have the same issue as before.
+Approved.
 
-Which package are you building?
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

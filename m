@@ -1,15 +1,19 @@
-From: "quinn-dougherty" <quinn-dougherty@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us support notice for wayland screensharing - no longer can screenshare.
-Date: Sat, 11 Jan 2025 19:04:30 +0000
-Message-ID: <322970.c2585377970@nixpkgs.nixlore.dev>
-In-Reply-To: <322970@nixpkgs.nixlore.dev>
-References: <322970@nixpkgs.nixlore.dev>
+Subject: Re: Nextcloud upgrade from 28 to 29 fails because of the Files app
+Date: Sun, 12 Jan 2025 11:08:14 +0000
+Message-ID: <322621.c2585689054@nixpkgs.nixlore.dev>
+In-Reply-To: <322621@nixpkgs.nixlore.dev>
+References: <322621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322970#issuecomment-2585377970
-X-GitHub-Login: quinn-dougherty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322621#issuecomment-2585689054
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i'm running plasma6, and i installed xdg-desktop-portal and xdg-desktop-portal-kde as it says in the message, and it still doesn't work.
+Hmm, with the logs you showed me I can't really say what went wrong.
+
+Is your Nextcloud installed at the default location or anywhere else?
+Can you show me which permissions the files & folders in your data directory have?
+Also, sharing your NixOS config for Nextcloud might help.

@@ -1,58 +1,42 @@
-From: "Tibso" <Tibso@users.noreply.github.com>
+From: "Tibso" <thibaut.dls28@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pulseeffects-legacy: 4.8.7 -> 4.8.7-unstable-2024-09-17
-Date: Sun, 12 Jan 2025 17:24:40 +0000
-Message-ID: <373241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pulseeffects-legacy: 4.8.7 -> 4.8.7-unstable-2024-09-17
+Date: Sun, 12 Jan 2025 17:24:41 +0000
+Message-ID: <373241.patch.8ab6ca7705e2@nixpkgs.nixlore.dev>
+In-Reply-To: <373241@nixpkgs.nixlore.dev>
+References: <373241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373241/commits/8ab6ca7705e2d1b780870e8f147aa4933cf8f28c
 X-GitHub-Login: Tibso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #372240
-
-The release 4.8.7 is broken due to a change in the Boost library,
-as stated by the owner of the now-renamed "EasyEffects" repository on [this comment](https://github.com/wwmm/easyeffects/issues/3464#issuecomment-2430432089).
-The "pulseaudio-legacy" branch should now be used instead of the 4.8.7 release.
-
-## Things done
-
-- Adapted `version`
-- Changed `rev` to the latest commit of the "pulseaudio-legacy" branch
-- Changed the value `sha256` to `hash` and adapted its content
-- Removed the facultative `rec` keyword
-
 ---
+ pkgs/by-name/pu/pulseeffects-legacy/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373241
-base-commit: 93dbaf6d1a0385b5a7d9b378db1176b76db622fd
+diff --git a/pkgs/by-name/pu/pulseeffects-legacy/package.nix b/pkgs/by-name/pu/pulseeffects-legacy/package.nix
+index 995b3be2a477..ed4ea7cd6bbf 100644
+--- a/pkgs/by-name/pu/pulseeffects-legacy/package.nix
++++ b/pkgs/by-name/pu/pulseeffects-legacy/package.nix
+@@ -46,15 +46,15 @@ let
+     zam-plugins # maximizer
+   ];
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "pulseeffects";
+-  version = "4.8.7";
++  version = "4.8.7-unstable-2024-09-17";
+ 
+   src = fetchFromGitHub {
+     owner = "wwmm";
+     repo = "pulseeffects";
+-    rev = "v${version}";
+-    sha256 = "sha256-ldvcA8aTHOgaascH6MF4CzmJ8I2rYOiR0eAkCZzvK/M=";
++    rev = "fbe0a724c1405cee624802f381476cf003dfcfa";
++    hash = "sha256-tyVUWc8w08WUnJRTjJVTIiG/YBWTETNYG+4amwEYezY=";
+   };
+ 
+   nativeBuildInputs = [

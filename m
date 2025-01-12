@@ -1,172 +1,49 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] http-prompt: refactor
-Date: Sun, 12 Jan 2025 14:59:02 +0000
-Message-ID: <373210.patch.43de4a0e86e4@nixpkgs.nixlore.dev>
-In-Reply-To: <373210@nixpkgs.nixlore.dev>
-References: <373210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/komga: fix settings option and default
+Date: Sun, 12 Jan 2025 15:01:51 +0000
+Message-ID: <373211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373210/commits/43de4a0e86e46eb08f1cf92ee951e8f755f63a11
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373211
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/prompt-toolkit/1.nix       | 45 ------------
- pkgs/tools/networking/http-prompt/default.nix | 68 +++++++++++++++----
- 2 files changed, 55 insertions(+), 58 deletions(-)
- delete mode 100644 pkgs/development/python-modules/prompt-toolkit/1.nix
+Use freeform submodule to make default visible in search and prevent the warning about the old option format being used. See https://github.com/NixOS/nixpkgs/pull/345594#issuecomment-2506816155
 
-diff --git a/pkgs/development/python-modules/prompt-toolkit/1.nix b/pkgs/development/python-modules/prompt-toolkit/1.nix
-deleted file mode 100644
-index b50f5ef7cd4f..000000000000
---- a/pkgs/development/python-modules/prompt-toolkit/1.nix
-+++ /dev/null
-@@ -1,45 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchPypi,
--  pytestCheckHook,
--  docopt,
--  six,
--  wcwidth,
--  pygments,
--}:
--
--buildPythonPackage rec {
--  pname = "prompt-toolkit";
--  version = "1.0.18";
--
--  src = fetchPypi {
--    pname = "prompt_toolkit";
--    inherit version;
--    sha256 = "dd4fca02c8069497ad931a2d09914c6b0d1b50151ce876bc15bde4c747090126";
--  };
--
--  propagatedBuildInputs = [
--    docopt
--    six
--    wcwidth
--    pygments
--  ];
--
--  nativeCheckInputs = [ pytestCheckHook ];
--
--  disabledTests = [ "test_pathcompleter_can_expanduser" ];
--
--  meta = with lib; {
--    description = "Python library for building powerful interactive command lines";
--    longDescription = ''
--      prompt_toolkit could be a replacement for readline, but it can be
--      much more than that. It is cross-platform, everything that you build
--      with it should run fine on both Unix and Windows systems. Also ships
--      with a nice interactive Python shell (called ptpython) built on top.
--    '';
--    homepage = "https://github.com/jonathanslenders/python-prompt-toolkit";
--    maintainers = [ ];
--    license = licenses.bsd3;
--  };
--}
-diff --git a/pkgs/tools/networking/http-prompt/default.nix b/pkgs/tools/networking/http-prompt/default.nix
-index 317f253dc69b..27b5ca13a301 100644
---- a/pkgs/tools/networking/http-prompt/default.nix
-+++ b/pkgs/tools/networking/http-prompt/default.nix
-@@ -1,41 +1,83 @@
- {
-   lib,
-   fetchFromGitHub,
--  python3Packages,
-+  python3,
-   httpie,
-+  versionCheckHook,
- }:
- 
--python3Packages.buildPythonApplication rec {
-+let
-+  python = python3.override {
-+    self = python;
-+    packageOverrides = _: super: {
-+      prompt-toolkit = super.prompt-toolkit.overridePythonAttrs (old: rec {
-+        version = "1.0.18";
-+        src = old.src.override {
-+          inherit version;
-+          hash = "sha256-3U/KAsgGlJetkxotCZFMaw0bUBUc6Ha8Fb3kx0cJASY=";
-+        };
-+      });
-+    };
-+  };
-+in
-+python.pkgs.buildPythonApplication rec {
-   pname = "http-prompt";
-   version = "2.1.0";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
--    rev = "v${version}";
-+    tag = "v${version}";
-     repo = "http-prompt";
-     owner = "httpie";
--    sha256 = "sha256-e4GyuxCeXYNsnBXyjIJz1HqSrqTGan0N3wxUFS+Hvkw=";
-+    hash = "sha256-e4GyuxCeXYNsnBXyjIJz1HqSrqTGan0N3wxUFS+Hvkw=";
-   };
- 
--  propagatedBuildInputs = with python3Packages; [
-+  build-system = [ python.pkgs.setuptools ];
-+
-+  dependencies = with python.pkgs; [
-     click
-     httpie
-     parsimonious
--    (python.pkgs.callPackage ../../../development/python-modules/prompt-toolkit/1.nix { })
-+    prompt-toolkit
-     pygments
-     six
-     pyyaml
-   ];
- 
--  checkPhase = ''
--    $out/bin/${pname} --version | grep -q "${version}"
--  '';
-+  pythonImportsCheck = [ "http_prompt" ];
-+
-+  nativeCheckInputs = [
-+    python.pkgs.mock
-+    python.pkgs.pexpect
-+    python.pkgs.pytest-cov-stub
-+    python.pkgs.pytestCheckHook
-+    versionCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # require network access
-+    "test_get_and_tee"
-+    "test_get_image"
-+    "test_get_querystring"
-+    "test_post_form"
-+    "test_post_json"
-+    "test_spec_from_http"
-+    "test_spec_from_http_only"
-+    # executable path is hardcoded
-+    "test_help"
-+    "test_interaction"
-+    "test_version"
-+    "test_vi_mode"
-+  ];
-+
-+  versionCheckProgramArg = [ "--version" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Interactive command-line HTTP client featuring autocomplete and syntax highlighting";
-     mainProgram = "http-prompt";
-     homepage = "https://github.com/eliangcs/http-prompt";
--    license = licenses.mit;
--    maintainers = with maintainers; [ matthiasbeyer ];
--    platforms = platforms.linux ++ platforms.darwin;
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ matthiasbeyer ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
- }
+It also allows type-checking this value properly, since it's going to be used to open the firewall as well.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373211
+base-commit: 0a15690cda47c5ad263397f08b0e04b8fc9b0ff0

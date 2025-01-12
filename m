@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages: update on 2025-01-10
-Date: Sun, 12 Jan 2025 14:45:23 +0000
-Message-ID: <372532.merged.1736693123@nixpkgs.nixlore.dev>
-In-Reply-To: <372532@nixpkgs.nixlore.dev>
-References: <372532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graalvm-oracle: update patch versions, 22.0.2, 17.0.12
+Date: Sun, 12 Jan 2025 15:03:17 +0000
+Message-ID: <372204.r2545454271@nixpkgs.nixlore.dev>
+In-Reply-To: <372204@nixpkgs.nixlore.dev>
+References: <372204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372532
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372204#pullrequestreview-2545454271
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fdec2c2e68b7b7845d1ea4e0894c63143e3261b.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

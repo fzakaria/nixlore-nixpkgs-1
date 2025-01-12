@@ -1,27 +1,27 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] weblate: 5.8.3 -> 5.9.2 and fix
-Date: Sun, 12 Jan 2025 05:20:11 +0000
-Message-ID: <369307.rc1912370134@nixpkgs.nixlore.dev>
-In-Reply-To: <369307.rc1899568414@nixpkgs.nixlore.dev>
-References: <369307@nixpkgs.nixlore.dev> <369307.rc1899568414@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jan 2025 05:20:34 +0000
+Message-ID: <369307.rc1912370162@nixpkgs.nixlore.dev>
+In-Reply-To: <369307.rc1899571583@nixpkgs.nixlore.dev>
+References: <369307@nixpkgs.nixlore.dev> <369307.rc1899571583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369307#discussion_r1912370134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369307#discussion_r1912370162
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/weblate/package.nix b/pkgs/by-name/we/weblate/package.nix
-> @@ -26,12 +26,10 @@ let
+> diff --git a/pkgs/development/python-modules/crochet/default.nix b/pkgs/development/python-modules/crochet/default.nix
+> @@ -0,0 +1,45 @@
 > [...]
->  python.pkgs.buildPythonApplication rec {
->    pname = "weblate";
-> -  version = "5.8.3";
-> +  version = "5.9.2";
->  
->    pyproject = true;
->  
-> -  disabled = python.pythonOlder "3.11";
+> +
+> +  dependencies = [
+> +    twisted
+> +    wrapt
+> +  ];
+> +
+> +  pythonImportsCheck = [ "crochet" ];
+> +
 
-I think it is not necessary because we do not run it on different Python versions as it is an application.
+Good catch,  thank you.

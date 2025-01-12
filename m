@@ -1,38 +1,47 @@
-From: "Patrick" <patrick@failmail.dev>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.weather-card: 1.5.0 -> 2.0.0b0
+Subject: [PATCH 0/5] nixos/nixpkgs: add option to specify Nixpkgs source path
 Date: Sun, 12 Jan 2025 14:30:28 +0000
-Message-ID: <373200.patch.e1af25de8294@nixpkgs.nixlore.dev>
-In-Reply-To: <373200@nixpkgs.nixlore.dev>
-References: <373200@nixpkgs.nixlore.dev>
+Message-ID: <373201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373200/commits/e1af25de8294bf775466bbdef3f55ea961c970b8
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373201
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-lovelace-modules/weather-card/package.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+A non-breaking and (IMHO) simpler alternative to https://github.com/NixOS/nixpkgs/pull/333788 for setting the Nixpkgs versions declaratively from configuration.nix.
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/weather-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/weather-card/package.nix
-index 1ae70654dea4..b021292f9b3c 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/weather-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/weather-card/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "weather-card";
--  version = "1.5.0";
-+  version = "2.0.0b0";
- 
-   src = fetchFromGitHub {
-     owner = "bramkragten";
-     repo = "weather-card";
-     tag = "v${version}";
--    hash = "sha256-pod5cayaHP+4vgdBgBRMQ7szkyz9HLaKVJWQX36XdTY=";
-+    hash = "sha256-139OhAHxulXovyywBuz552lmDqoV7aLHKKNb81dOKDo=";
-   };
-   dontBuild = true;
-   installPhase = ''
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change (`nixos-rebuild`, `nixos-rebuild-ng`)
+- [x] Tested basic functionality of all binary files
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373201
+base-commit: 1b33f1d9a5fa40f0a0e1832f9ba61e9ee8987c35

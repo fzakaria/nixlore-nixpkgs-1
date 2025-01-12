@@ -1,12 +1,12 @@
 From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnu-cim: unbreak
-Date: Sun, 12 Jan 2025 00:00:19 +0000
-Message-ID: <372000.rc1912313118@nixpkgs.nixlore.dev>
-In-Reply-To: <372000.patch.a1b9b3568df4@nixpkgs.nixlore.dev>
-References: <372000@nixpkgs.nixlore.dev> <372000.patch.a1b9b3568df4@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jan 2025 00:01:24 +0000
+Message-ID: <372000.rc1912313615@nixpkgs.nixlore.dev>
+In-Reply-To: <372000.rc1912313118@nixpkgs.nixlore.dev>
+References: <372000@nixpkgs.nixlore.dev> <372000.rc1912313118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372000#discussion_r1912313118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372000#discussion_r1912313615
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ++ lib.optionals stdenv.cc.isClang [
 > +      "-Wno-return-type"
 
-I built with clang and this wasn't necessary.
+`nix-build -E "with import ./. {}; pkgs.gnu-cim.override{ stdenv = pkgs.clangStdenv; }"`

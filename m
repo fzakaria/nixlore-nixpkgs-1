@@ -1,13 +1,13 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mame: fix on darwin
-Date: Sun, 12 Jan 2025 21:49:25 +0000
-Message-ID: <371422.c2585929438@nixpkgs.nixlore.dev>
-In-Reply-To: <371422@nixpkgs.nixlore.dev>
-References: <371422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maskprocessor: init at 0.73
+Date: Sun, 12 Jan 2025 22:13:20 +0000
+Message-ID: <371349.c2585937855@nixpkgs.nixlore.dev>
+In-Reply-To: <371349@nixpkgs.nixlore.dev>
+References: <371349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371422#issuecomment-2585929438
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371349#issuecomment-2585937855
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,32 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 371422`
+Command: `nixpkgs-review pr 371349`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- maskprocessor
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- maskprocessor
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- maskprocessor
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- mame
-- mame-tools (mame-tools.tools ,mame.tools)
+- maskprocessor

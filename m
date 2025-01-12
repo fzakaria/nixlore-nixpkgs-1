@@ -1,15 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waydroid: remove duplicate, broken d-bus service
-Date: Sun, 12 Jan 2025 21:32:24 +0000
-Message-ID: <373282.c2585924123@nixpkgs.nixlore.dev>
-In-Reply-To: <373282@nixpkgs.nixlore.dev>
-References: <373282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: give neovim its own neovim.section.md
+Date: Sun, 12 Jan 2025 21:35:27 +0000
+Message-ID: <373090.rc1912541560@nixpkgs.nixlore.dev>
+In-Reply-To: <373090.rc1912371824@nixpkgs.nixlore.dev>
+References: <373090@nixpkgs.nixlore.dev> <373090.rc1912371824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373282#issuecomment-2585924123
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373090#discussion_r1912541560
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Curious which would be less maintenance long term. Defining the entire service config and ignoring upstream or just patching in the binary.
+> diff --git a/doc/languages-frameworks/neovim.section.md b/doc/languages-frameworks/neovim.section.md
+> @@ -0,0 +1,107 @@
+> [...]
+> +      "asyncrun.toggleterm"
+> +      "asyncrun.toggleterm2"
+> +    ];
+> +  };
+> +```
+> +
+> +In rare cases, we might not want to actually test loading lua modules for a plugin. In those cases, we can disable `neovimRequireCheck` with `doCheck = false;`.
+> +
+
+also there is a mix of `neovimRequireCheck` and `nvimRequireCheck`. Maybe you want to talk about `neovimRequireCheckHook` but it can be fixed in a separate PR.

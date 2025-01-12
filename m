@@ -1,27 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wavelog: init at 1.9.1
-Date: Sun, 12 Jan 2025 18:26:20 +0000
-Message-ID: <371658.rc1912507143@nixpkgs.nixlore.dev>
-In-Reply-To: <371658.rc1912498476@nixpkgs.nixlore.dev>
-References: <371658@nixpkgs.nixlore.dev> <371658.rc1912498476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hcdiag: init at 0.5.5
+Date: Sun, 12 Jan 2025 18:30:11 +0000
+Message-ID: <371689.r2545488758@nixpkgs.nixlore.dev>
+In-Reply-To: <371689@nixpkgs.nixlore.dev>
+References: <371689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371658#discussion_r1912507143
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371689#pullrequestreview-2545488758
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/wavelog/package.nix b/pkgs/by-name/wa/wavelog/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    repo = pname;
-> +    tag = version;
-> +    hash = "sha256-BYCRqb27QWOo74w3O6tfZGEDF3UInsgshsIm9uxOm+8=";
-> +  };
-> +
-> +  installPhase = ''
-> +    cp -R . $out
-> +  '';
+Approved.
 
-Done! thanks.
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

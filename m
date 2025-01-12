@@ -1,44 +1,30 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lib.cli.toGnuCommandLine: no way to quote arguments
-Date: Sun, 12 Jan 2025 21:26:34 +0000
-Message-ID: <373291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tootik: 0.14.0 -> 0.15.0
+Date: Sun, 12 Jan 2025 21:27:08 +0000
+Message-ID: <373281.r2545522413@nixpkgs.nixlore.dev>
+In-Reply-To: <373281@nixpkgs.nixlore.dev>
+References: <373281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373291
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373281#pullrequestreview-2545522413
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is primarily notes to myself, as I plan on implementing this when I get around to it.
-## Issue description
+Approved.
 
-Currently, `toGnuCommandLine` with default settings will take an attrset like this: 
-```nix
-{
-  foo = "bar";
-}
-```
-And turn it into: 
-```nix
-''
-  --foo bar
-''
-```
-(I'm using multiline strings to differentiate from some literal double quotes later on)
+## `nixpkgs-review` result
 
-When `optionValueSeparator` is set to something, it will use a separator instead of a space. For example, setting `optionValueSeparator` to "=", you would instead get:
-```nix
-''
---foo=bar
-''
-```
-However, there's no option to enable behavior like this: 
-```nix
-''
---foo="bar"
-''
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373281`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/373291
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tootik
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

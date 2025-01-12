@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "LilianSchall" <LilianSchall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cbmc: 6.4.0 -> 6.4.1, fix darwin, drop unnecessary cadical dependency
-Date: Sun, 12 Jan 2025 16:28:50 +0000
-Message-ID: <372193.merged.1736699330@nixpkgs.nixlore.dev>
-In-Reply-To: <372193@nixpkgs.nixlore.dev>
-References: <372193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmamba: 2.0.5 -> 1.5.12
+Date: Sun, 12 Jan 2025 16:46:21 +0000
+Message-ID: <372293.c2585830142@nixpkgs.nixlore.dev>
+In-Reply-To: <372293@nixpkgs.nixlore.dev>
+References: <372293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372193
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372293#issuecomment-2585830142
+X-GitHub-Login: LilianSchall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f24828eff8a9e98bf89fe2b5d57ccaf74d314cf3.
+Any update on this? Blocking the usage of one of the major python's package manager seems to be quite an issue...

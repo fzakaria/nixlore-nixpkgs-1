@@ -1,17 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.weather-card: 1.5.0 -> 1.5.0-unstable-2020-10-05
-Date: Sun, 12 Jan 2025 15:36:42 +0000
-Message-ID: <373200.r2545460556@nixpkgs.nixlore.dev>
-In-Reply-To: <373200@nixpkgs.nixlore.dev>
-References: <373200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sile: fix strictDeps build
+Date: Sun, 12 Jan 2025 15:37:01 +0000
+Message-ID: <373209.r2545460600@nixpkgs.nixlore.dev>
+In-Reply-To: <373209@nixpkgs.nixlore.dev>
+References: <373209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373200#pullrequestreview-2545460556
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373209#pullrequestreview-2545460600
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+LGTM. I wonder what @alerque would think about this, and what would they think of the lack of cross compilation support.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>

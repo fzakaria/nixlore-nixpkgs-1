@@ -1,47 +1,301 @@
-From: "pizzapim" <pizzapim@users.noreply.github.com>
+From: "Pim Kunis" <pim@kunis.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] prowlarr: move to pkgs/by-name
-Date: Sun, 12 Jan 2025 00:58:27 +0000
-Message-ID: <373075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prowlarr: move to pkgs/by-name
+Date: Sun, 12 Jan 2025 00:58:28 +0000
+Message-ID: <373075.patch.010dba88d4e9@nixpkgs.nixlore.dev>
+In-Reply-To: <373075@nixpkgs.nixlore.dev>
+References: <373075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373075/commits/010dba88d4e9a3186213d0f54c0bf91de65073d9
 X-GitHub-Login: pizzapim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I can use the merge bot for it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pr/prowlarr/package.nix | 74 ++++++++++++++++++++++++++++
+ pkgs/by-name/pr/prowlarr/update.sh   | 45 +++++++++++++++++
+ pkgs/servers/prowlarr/default.nix    | 74 ----------------------------
+ pkgs/servers/prowlarr/update.sh      | 45 -----------------
+ pkgs/top-level/all-packages.nix      |  2 -
+ 5 files changed, 119 insertions(+), 121 deletions(-)
+ create mode 100644 pkgs/by-name/pr/prowlarr/package.nix
+ create mode 100755 pkgs/by-name/pr/prowlarr/update.sh
+ delete mode 100644 pkgs/servers/prowlarr/default.nix
+ delete mode 100755 pkgs/servers/prowlarr/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373075
-base-commit: f52cc903969954c3c683711a2df89491f6c1a8c6
+diff --git a/pkgs/by-name/pr/prowlarr/package.nix b/pkgs/by-name/pr/prowlarr/package.nix
+new file mode 100644
+index 000000000000..58885ab5da91
+--- /dev/null
++++ b/pkgs/by-name/pr/prowlarr/package.nix
+@@ -0,0 +1,74 @@
++{ lib, stdenv, fetchurl, mono, libmediainfo, sqlite, curl, makeWrapper, icu, dotnet-runtime, openssl, nixosTests, zlib }:
++
++let
++  pname = "prowlarr";
++
++  unsupported = throw "Unsupported system ${stdenv.hostPlatform.system} for ${pname}";
++
++  os =
++    if stdenv.hostPlatform.isDarwin then
++      "osx"
++    else if stdenv.hostPlatform.isLinux then
++      "linux"
++    else
++      unsupported;
++
++  arch = {
++    aarch64-darwin = "arm64";
++    aarch64-linux = "arm64";
++    x86_64-darwin = "x64";
++    x86_64-linux = "x64";
++  }.${stdenv.hostPlatform.system} or unsupported;
++
++  hash = {
++    aarch64-darwin = "sha256-N5BDsx9iunG5qUau6gJvdSFscPkNe5/35zMMfsvM+eE=";
++    aarch64-linux = "sha256-cqSakzwokb4ym8852MYsoyAV3vS9eSyU4/xhHPtsD4o=";
++    x86_64-darwin = "sha256-2x4k5c1HdNFzDmoEsrrQ3+s41+3wukSMJPHZJJKd/eE=";
++    x86_64-linux = "sha256-OqZo+kFMTSklwPlj2hr7sAOXCh0HvqbeXWzfmScWXKU=";
++  }.${stdenv.hostPlatform.system} or unsupported;
++
++in stdenv.mkDerivation rec {
++  inherit pname;
++  version = "1.29.2.4915";
++
++  src = fetchurl {
++    url = "https://github.com/Prowlarr/Prowlarr/releases/download/v${version}/Prowlarr.master.${version}.${os}-core-${arch}.tar.gz";
++    inherit hash;
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{bin,share/${pname}-${version}}
++    cp -r * $out/share/${pname}-${version}/.
++
++    makeWrapper "${dotnet-runtime}/bin/dotnet" $out/bin/Prowlarr \
++      --add-flags "$out/share/${pname}-${version}/Prowlarr.dll" \
++      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [
++        curl sqlite libmediainfo mono openssl icu zlib ]}
++
++    runHook postInstall
++  '';
++
++  passthru = {
++    updateScript = ./update.sh;
++    tests.smoke-test = nixosTests.prowlarr;
++  };
++
++  meta = with lib; {
++    description = "Indexer manager/proxy built on the popular arr .net/reactjs base stack";
++    homepage = "https://wiki.servarr.com/prowlarr";
++    changelog = "https://github.com/Prowlarr/Prowlarr/releases/tag/v${version}";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ pizzapim ];
++    mainProgram = "Prowlarr";
++    platforms = [
++      "aarch64-darwin"
++      "aarch64-linux"
++      "x86_64-darwin"
++      "x86_64-linux"
++    ];
++  };
++}
+diff --git a/pkgs/by-name/pr/prowlarr/update.sh b/pkgs/by-name/pr/prowlarr/update.sh
+new file mode 100755
+index 000000000000..17fcde224089
+--- /dev/null
++++ b/pkgs/by-name/pr/prowlarr/update.sh
+@@ -0,0 +1,45 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl gnused nix-prefetch jq
++
++set -eou pipefail
++
++dirname="$(dirname "$0")"
++
++updateHash()
++{
++    # nixos
++    version=$1
++    system=$2
++
++    # prowlarr
++    arch=$3
++    os=$4
++
++    url="https://github.com/Prowlarr/Prowlarr/releases/download/v$version/Prowlarr.master.$version.$os-core-$arch.tar.gz"
++    hash=$(nix-prefetch-url --type sha256 $url)
++    sriHash="$(nix hash to-sri --type sha256 $hash)"
++
++    sed -i "s|$system = \"sha256-[a-zA-Z0-9\/+-=]*\";|$system = \"$sriHash\";|g" "$dirname/package.nix"
++}
++
++updateVersion()
++{
++    sed -i "s/version = \"[0-9.]*\";/version = \"$1\";/g" "$dirname/package.nix"
++}
++
++currentVersion=$(cd $dirname && nix eval --raw -f ../../../.. prowlarr.version)
++
++latestTag=$(curl https://api.github.com/repos/Prowlarr/Prowlarr/releases/latest | jq -r ".tag_name")
++latestVersion="$(expr $latestTag : 'v\(.*\)')"
++
++if [[ "$currentVersion" == "$latestVersion" ]]; then
++    echo "Prowlarr is up-to-date: ${currentVersion}"
++    exit 0
++fi
++
++updateVersion $latestVersion
++
++updateHash $latestVersion aarch64-darwin arm64 osx
++updateHash $latestVersion aarch64-linux arm64 linux
++updateHash $latestVersion x86_64-darwin x64 osx
++updateHash $latestVersion x86_64-linux x64 linux
+diff --git a/pkgs/servers/prowlarr/default.nix b/pkgs/servers/prowlarr/default.nix
+deleted file mode 100644
+index 58885ab5da91..000000000000
+--- a/pkgs/servers/prowlarr/default.nix
++++ /dev/null
+@@ -1,74 +0,0 @@
+-{ lib, stdenv, fetchurl, mono, libmediainfo, sqlite, curl, makeWrapper, icu, dotnet-runtime, openssl, nixosTests, zlib }:
+-
+-let
+-  pname = "prowlarr";
+-
+-  unsupported = throw "Unsupported system ${stdenv.hostPlatform.system} for ${pname}";
+-
+-  os =
+-    if stdenv.hostPlatform.isDarwin then
+-      "osx"
+-    else if stdenv.hostPlatform.isLinux then
+-      "linux"
+-    else
+-      unsupported;
+-
+-  arch = {
+-    aarch64-darwin = "arm64";
+-    aarch64-linux = "arm64";
+-    x86_64-darwin = "x64";
+-    x86_64-linux = "x64";
+-  }.${stdenv.hostPlatform.system} or unsupported;
+-
+-  hash = {
+-    aarch64-darwin = "sha256-N5BDsx9iunG5qUau6gJvdSFscPkNe5/35zMMfsvM+eE=";
+-    aarch64-linux = "sha256-cqSakzwokb4ym8852MYsoyAV3vS9eSyU4/xhHPtsD4o=";
+-    x86_64-darwin = "sha256-2x4k5c1HdNFzDmoEsrrQ3+s41+3wukSMJPHZJJKd/eE=";
+-    x86_64-linux = "sha256-OqZo+kFMTSklwPlj2hr7sAOXCh0HvqbeXWzfmScWXKU=";
+-  }.${stdenv.hostPlatform.system} or unsupported;
+-
+-in stdenv.mkDerivation rec {
+-  inherit pname;
+-  version = "1.29.2.4915";
+-
+-  src = fetchurl {
+-    url = "https://github.com/Prowlarr/Prowlarr/releases/download/v${version}/Prowlarr.master.${version}.${os}-core-${arch}.tar.gz";
+-    inherit hash;
+-  };
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/{bin,share/${pname}-${version}}
+-    cp -r * $out/share/${pname}-${version}/.
+-
+-    makeWrapper "${dotnet-runtime}/bin/dotnet" $out/bin/Prowlarr \
+-      --add-flags "$out/share/${pname}-${version}/Prowlarr.dll" \
+-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [
+-        curl sqlite libmediainfo mono openssl icu zlib ]}
+-
+-    runHook postInstall
+-  '';
+-
+-  passthru = {
+-    updateScript = ./update.sh;
+-    tests.smoke-test = nixosTests.prowlarr;
+-  };
+-
+-  meta = with lib; {
+-    description = "Indexer manager/proxy built on the popular arr .net/reactjs base stack";
+-    homepage = "https://wiki.servarr.com/prowlarr";
+-    changelog = "https://github.com/Prowlarr/Prowlarr/releases/tag/v${version}";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ pizzapim ];
+-    mainProgram = "Prowlarr";
+-    platforms = [
+-      "aarch64-darwin"
+-      "aarch64-linux"
+-      "x86_64-darwin"
+-      "x86_64-linux"
+-    ];
+-  };
+-}
+diff --git a/pkgs/servers/prowlarr/update.sh b/pkgs/servers/prowlarr/update.sh
+deleted file mode 100755
+index 883f299d9aa0..000000000000
+--- a/pkgs/servers/prowlarr/update.sh
++++ /dev/null
+@@ -1,45 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl gnused nix-prefetch jq
+-
+-set -eou pipefail
+-
+-dirname="$(dirname "$0")"
+-
+-updateHash()
+-{
+-    # nixos
+-    version=$1
+-    system=$2
+-
+-    # prowlarr
+-    arch=$3
+-    os=$4
+-
+-    url="https://github.com/Prowlarr/Prowlarr/releases/download/v$version/Prowlarr.master.$version.$os-core-$arch.tar.gz"
+-    hash=$(nix-prefetch-url --type sha256 $url)
+-    sriHash="$(nix hash to-sri --type sha256 $hash)"
+-
+-    sed -i "s|$system = \"sha256-[a-zA-Z0-9\/+-=]*\";|$system = \"$sriHash\";|g" "$dirname/default.nix"
+-}
+-
+-updateVersion()
+-{
+-    sed -i "s/version = \"[0-9.]*\";/version = \"$1\";/g" "$dirname/default.nix"
+-}
+-
+-currentVersion=$(cd $dirname && nix eval --raw -f ../../.. prowlarr.version)
+-
+-latestTag=$(curl https://api.github.com/repos/Prowlarr/Prowlarr/releases/latest | jq -r ".tag_name")
+-latestVersion="$(expr $latestTag : 'v\(.*\)')"
+-
+-if [[ "$currentVersion" == "$latestVersion" ]]; then
+-    echo "Prowlarr is up-to-date: ${currentVersion}"
+-    exit 0
+-fi
+-
+-updateVersion $latestVersion
+-
+-updateHash $latestVersion aarch64-darwin arm64 osx
+-updateHash $latestVersion aarch64-linux arm64 linux
+-updateHash $latestVersion x86_64-darwin x64 osx
+-updateHash $latestVersion x86_64-linux x64 linux
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a7ba597d8c07..53e39f4577f1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4839,8 +4839,6 @@ with pkgs;
+   mpi = openmpi; # this attribute should used to build MPI applications
+   openmodelica = recurseIntoAttrs (callPackage ../applications/science/misc/openmodelica {});
+ 
+-  prowlarr = callPackage ../servers/prowlarr { };
+-
+   qarte = libsForQt5.callPackage ../applications/video/qarte { };
+ 
+   qdrant = darwin.apple_sdk_11_0.callPackage ../servers/search/qdrant {

@@ -1,15 +1,24 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n2048: fix build
-Date: Sun, 12 Jan 2025 15:25:48 +0000
-Message-ID: <373141.merged.1736695548@nixpkgs.nixlore.dev>
-In-Reply-To: <373141@nixpkgs.nixlore.dev>
-References: <373141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-zigbuild, cargo-lambda: unpin zig_0_12
+Date: Sun, 12 Jan 2025 15:26:21 +0000
+Message-ID: <373138.rc1912475929@nixpkgs.nixlore.dev>
+In-Reply-To: <373138.patch.4ee8874c17d8@nixpkgs.nixlore.dev>
+References: <373138@nixpkgs.nixlore.dev> <373138.patch.4ee8874c17d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373138#discussion_r1912475929
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab2f98c379a049cc1ea139b404e42dd92e3e611e.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6749,7 +6749,7 @@ with pkgs;
+>      inherit (darwin.apple_sdk.frameworks) Security;
+>    };
+>    cargo-lambda = callPackage ../development/tools/rust/cargo-lambda {
+> -    zig = buildPackages.zig_0_12;
+> +    zig = buildPackages.zig;
+
+```suggestion
+```

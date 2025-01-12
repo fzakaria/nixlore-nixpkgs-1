@@ -1,21 +1,33 @@
-From: "soywod" <soywod@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] himalaya: 1.0.0-beta.4 -> 1.1.0
-Date: Sun, 12 Jan 2025 11:27:01 +0000
-Message-ID: <373026.c2585694707@nixpkgs.nixlore.dev>
-In-Reply-To: <373026@nixpkgs.nixlore.dev>
-References: <373026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [BACKPORT]bilibili: 1.15.2-2 -> 1.16.1-3
+Date: Sun, 12 Jan 2025 11:29:03 +0000
+Message-ID: <372922.c2585695328@nixpkgs.nixlore.dev>
+In-Reply-To: <372922@nixpkgs.nixlore.dev>
+References: <372922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373026#issuecomment-2585694707
-X-GitHub-Login: soywod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372922#issuecomment-2585695328
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but would you mind dropping me from the maintainers?
+## `nixpkgs-review` result
 
-Sure, should it be done in a separate PR?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> Seeing the project’s move to Microsoft GitHub as a primary home will further solidify my switch to `aerc`.
+Command: `nixpkgs-review pr 372922`
 
-Judging a tool by the place its source code is hosted is, in my opinion, a narrow-minded opinion. Moving back to GitHub does not mean selling my project and my soul to Microsoft. I hate them as much as before. I just experienced a horrible year with Sourcehut. I care more about the well-being of the project, its visibility, its users experience (onboarding, integration, contributing etc).
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bilibili
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bilibili

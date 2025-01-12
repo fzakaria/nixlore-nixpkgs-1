@@ -1,15 +1,28 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3: fix tests with strictDeps
-Date: Sun, 12 Jan 2025 14:56:26 +0000
-Message-ID: <373157.merged.1736693786@nixpkgs.nixlore.dev>
-In-Reply-To: <373157@nixpkgs.nixlore.dev>
-References: <373157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sile: fix strictDeps build
+Date: Sun, 12 Jan 2025 14:58:46 +0000
+Message-ID: <373209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373157
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373209
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31d17fcee32feaedd6f47708b65a2e8043a3bc96.
+ref. #178468
+
+Cross-build unfortunately still broken due to build-time Lua detection stuff.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373209
+base-commit: c4ae74f26949c862e151a505a7212f5dd6e2fb11

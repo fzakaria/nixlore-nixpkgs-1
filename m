@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] nixos/frigate: Also listen on port 5000
-Date: Sun, 12 Jan 2025 11:28:14 +0000
-Message-ID: <370921.merged.1736681294@nixpkgs.nixlore.dev>
-In-Reply-To: <370921@nixpkgs.nixlore.dev>
-References: <370921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot3: fix PIE hardening
+Date: Sun, 12 Jan 2025 14:00:32 +0000
+Message-ID: <370627.c2585746323@nixpkgs.nixlore.dev>
+In-Reply-To: <370627@nixpkgs.nixlore.dev>
+References: <370627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370921
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370627#issuecomment-2585746323
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as ba30a81385b1e783e4807153aaae2617c3fc8264.
+PR updated to fix the build issue instead of disabling PIE.
+This seems to be a common error so I've added the error message + fix to the tracking issue.

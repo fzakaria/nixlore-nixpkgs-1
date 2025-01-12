@@ -1,15 +1,15 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitex: 0.12.0 -> 0.12.1
-Date: Sun, 12 Jan 2025 15:12:15 +0000
-Message-ID: <370587.merged.1736694735@nixpkgs.nixlore.dev>
-In-Reply-To: <370587@nixpkgs.nixlore.dev>
-References: <370587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ianny: 1.0.0 -> 2.0.0
+Date: Sun, 12 Jan 2025 15:21:43 +0000
+Message-ID: <371030.merged.1736695303@nixpkgs.nixlore.dev>
+In-Reply-To: <371030@nixpkgs.nixlore.dev>
+References: <371030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371030
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74885ac96360a8bfc1b61e20ae7eec918768eb8e.
+Merged into master as f639cc939d98eb932a3d7b7cfb92b189c7774ded.

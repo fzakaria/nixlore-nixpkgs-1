@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] racket: refactor and add features, 8.14 -> 8.15, mark Darwin as `badPlatforms`
-Date: Sat, 11 Jan 2025 21:42:44 +0000
-Message-ID: <365194.merged.1736631764@nixpkgs.nixlore.dev>
-In-Reply-To: <365194@nixpkgs.nixlore.dev>
-References: <365194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/archtika: init at 1.0.1
+Date: Sun, 12 Jan 2025 13:57:05 +0000
+Message-ID: <365218.c2585745239@nixpkgs.nixlore.dev>
+In-Reply-To: <365218@nixpkgs.nixlore.dev>
+References: <365218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365194
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365218#issuecomment-2585745239
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b86bf07bc10d91ac438a44513f4c97f2df68e93.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2188

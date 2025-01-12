@@ -1,17 +1,19 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ruffle: nightly-2024-11-07 -> nightly-2025-01-04
-Date: Sun, 12 Jan 2025 01:04:21 +0000
-Message-ID: <371012.r2545317798@nixpkgs.nixlore.dev>
-In-Reply-To: <371012@nixpkgs.nixlore.dev>
-References: <371012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtox: 1.17.6 -> 1.18.0, switch to TokTok fork
+Date: Sun, 12 Jan 2025 09:31:40 +0000
+Message-ID: <370832.r2545387252@nixpkgs.nixlore.dev>
+In-Reply-To: <370832@nixpkgs.nixlore.dev>
+References: <370832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371012#pullrequestreview-2545317798
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370832#pullrequestreview-2545387252
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: jchv <jchv@users.noreply.github.com>
+Looks good to me, and the tox.chat website refers to this TokTok fork now.
+
+Reviewed-by: MatthewCroughan <MatthewCroughan@users.noreply.github.com>

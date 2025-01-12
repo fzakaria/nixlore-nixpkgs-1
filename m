@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.hahomematic: 2025.1.0 -> 2025.1.2
-Date: Sun, 12 Jan 2025 12:23:28 +0000
-Message-ID: <372046.closed.1736684608@nixpkgs.nixlore.dev>
-In-Reply-To: <372046@nixpkgs.nixlore.dev>
-References: <372046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lha: unstable-2021-01-07 -> unstable-2024-11-27
+Date: Sun, 12 Jan 2025 13:34:49 +0000
+Message-ID: <372014.rc1912453083@nixpkgs.nixlore.dev>
+In-Reply-To: <372014.rc1912365398@nixpkgs.nixlore.dev>
+References: <372014@nixpkgs.nixlore.dev> <372014.rc1912365398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372046
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372014#discussion_r1912453083
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/lh/lha/package.nix b/pkgs/by-name/lh/lha/package.nix
+> @@ -7,27 +7,30 @@
+> [...]
+>      description = "LHa is an archiver and compressor using the LZSS and Huffman encoding compression algorithms";
+> -    platforms = platforms.unix;
+> -    maintainers = [ maintainers.sander ];
+> -    # Some of the original LhA code has been rewritten and the current author
+> +    platforms = lib.platforms.unix;
+> +    maintainers = with lib.maintainers; [
+> +      sander
+> +      momeemt
+
+I have fixed it.

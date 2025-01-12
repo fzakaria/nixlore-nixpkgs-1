@@ -1,15 +1,27 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "nbdd0121" <nbdd0121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.netbox-floorplan-plugin: init at 0.6.0
-Date: Sun, 12 Jan 2025 15:17:46 +0000
-Message-ID: <367107.c2585774122@nixpkgs.nixlore.dev>
-In-Reply-To: <367107@nixpkgs.nixlore.dev>
-References: <367107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jupyter: migrate service to jupyter 7 setup
+Date: Sun, 12 Jan 2025 15:36:58 +0000
+Message-ID: <367106.rc1912477939@nixpkgs.nixlore.dev>
+In-Reply-To: <367106.patch.cc109136cd3e@nixpkgs.nixlore.dev>
+References: <367106@nixpkgs.nixlore.dev> <367106.patch.cc109136cd3e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367107#issuecomment-2585774122
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367106#discussion_r1912477939
+X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR was updated. I don't have a 4.2 instance to properly test the support of the plugin, will try later on a 4.1.10 instance.
+> diff --git a/nixos/modules/services/development/jupyter/default.nix b/nixos/modules/services/development/jupyter/default.nix
+> @@ -2,29 +2,38 @@
+> [...]
+>    );
+>  
+> -  notebookConfig = pkgs.writeText "jupyter_config.py" ''
+> +  notebookConfig = pkgs.writeText "jupyter_server_config.py" ''
+>      ${cfg.notebookConfig}
+> -
+> -    c.NotebookApp.password = ${cfg.password}
+> +    c.ServerApp.password = "${cfg.password}"
+
+This is a breaking change and should be mentioned in relnotes.

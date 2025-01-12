@@ -1,103 +1,87 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] python313Packages.zarr: 3.0.4 -> 3.1.0
-Date: Sun, 12 Jan 2025 17:52:39 +0000
-Message-ID: <373248.patch.c80fbada5c2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] python313Packages.xarray-dataclass: init at 3.0.0
+Date: Sun, 12 Jan 2025 17:52:40 +0000
+Message-ID: <373248.patch.05d73488d4b3@nixpkgs.nixlore.dev>
 In-Reply-To: <373248@nixpkgs.nixlore.dev>
 References: <373248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373248/commits/c80fbada5c2b46202e122207f9562fb3f1d21cb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373248/commits/05d73488d4b33270543cdab63dcc28f60da1467d
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/zarr-developers/zarr-python/releases/tag/v3.1.0
 ---
- .../python-modules/zarr/default.nix           | 44 ++++++++++++-------
- 1 file changed, 28 insertions(+), 16 deletions(-)
+ .../xarray-dataclass/default.nix              | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/xarray-dataclass/default.nix
 
-diff --git a/pkgs/development/python-modules/zarr/default.nix b/pkgs/development/python-modules/zarr/default.nix
-index 2b15240576d6..5ee06ae09ca3 100644
---- a/pkgs/development/python-modules/zarr/default.nix
-+++ b/pkgs/development/python-modules/zarr/default.nix
-@@ -25,18 +25,21 @@
-   fsspec,
-   moto,
-   requests,
-+  tomlkit,
-+  uv,
-+  writableTmpDirAsHomeHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "zarr";
--  version = "3.0.4";
-+  version = "3.1.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-br5tZdH26vteu45DT8bld7DQwDOv6/G7XNHv1GeU05g=";
-+    hash = "sha256-rOWxEdxp1TFcsWVd/Q+BbFrPl5jSrZL0O2CKUsjIrCs=";
-   };
- 
-   build-system = [
-@@ -51,25 +54,28 @@ buildPythonPackage rec {
-     fasteners
-     numcodecs
-     typing-extensions
--  ] ++ numcodecs.optional-dependencies.crc32c;
-+  ]
-+  ++ numcodecs.optional-dependencies.crc32c;
- 
-   optional-dependencies = {
-     remote = [ fsspec ];
-   };
- 
--  nativeCheckInputs =
--    [
--      pytestCheckHook
--      pytest-asyncio
--      pytest-cov-stub
--      hypothesis
--      aiohttp
--      moto
--      requests
--    ]
--    ++ moto.optional-dependencies.s3
--    ++ moto.optional-dependencies.server
--    ++ optional-dependencies.remote;
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-asyncio
-+    pytest-cov-stub
-+    hypothesis
-+    aiohttp
-+    moto
-+    requests
-+    tomlkit
-+    uv
-+    writableTmpDirAsHomeHook
-+  ]
-+  ++ moto.optional-dependencies.s3
-+  ++ moto.optional-dependencies.server
-+  ++ optional-dependencies.remote;
-   pytestFlagsArray = [
-     # Don't measure the time it takes for hypothesis related tests to succeed.
-     # See https://github.com/astropy/astropy/issues/17649 for a similar
-@@ -77,6 +83,12 @@ buildPythonPackage rec {
-     # https://github.com/zarr-developers/zarr-python/blob/v3.0.4/tests/conftest.py#L182C1-L187C2
-     "--hypothesis-profile=ci"
-   ];
-+  disabledTests = [
-+    # 3 tests that require multiple Python versions to co-exist
-+    "test_scripts_can_run"
-+    "test_roundtrip_v2"
-+    "test_roundtrip_v3"
+diff --git a/pkgs/development/python-modules/xarray-dataclass/default.nix b/pkgs/development/python-modules/xarray-dataclass/default.nix
+new file mode 100644
+index 000000000000..675c6cb2ca26
+--- /dev/null
++++ b/pkgs/development/python-modules/xarray-dataclass/default.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pythonOlder,
++  hatchling,
++  pytestCheckHook,
++  numpy,
++  typing-extensions,
++  xarray,
++}:
++
++buildPythonPackage rec {
++  pname = "xarray-dataclass";
++  version = "3.0.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "xarray-contrib";
++    repo = "xarray-dataclass";
++    tag = "v${version}";
++    hash = "sha256-NHJvrkoRhq5cPSBBMWzrWVn+3sPvveMRgTXc/NdLfuA=";
++  };
++
++  build-system = [
++    hatchling
 +  ];
++
++  pythonRelaxDeps = [ "xarray" ];
++
++  dependencies = [
++    numpy
++    typing-extensions
++    xarray
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "xarray_dataclass" ];
++
++  meta = with lib; {
++    description = "Xarray data creation made easy by dataclass";
++    homepage = "https://xarray-contrib.github.io/xarray-dataclass";
++    changelog = "https://github.com/xarray-contrib/xarray-dataclass/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ bcdarwin ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5566867bdfd2..19bbf0541f81 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -19804,6 +19804,8 @@ self: super: with self; {
  
-   pythonImportsCheck = [ "zarr" ];
+   xarray = callPackage ../development/python-modules/xarray { };
  
++  xarray-dataclass = callPackage ../development/python-modules/xarray-dataclass { };
++
+   xarray-dataclasses = callPackage ../development/python-modules/xarray-dataclasses { };
+ 
+   xarray-einstats = callPackage ../development/python-modules/xarray-einstats { };

@@ -1,27 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mame: fix on darwin
-Date: Sun, 12 Jan 2025 22:22:03 +0000
-Message-ID: <371422.c2585941081@nixpkgs.nixlore.dev>
-In-Reply-To: <371422@nixpkgs.nixlore.dev>
-References: <371422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi: 8.6.9 -> 9.0.108
+Date: Sun, 12 Jan 2025 22:22:42 +0000
+Message-ID: <371428.merged.1736720562@nixpkgs.nixlore.dev>
+In-Reply-To: <371428@nixpkgs.nixlore.dev>
+References: <371428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371422#issuecomment-2585941081
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371428
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 371422`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- mame
-- mame-tools (mame-tools.tools ,mame.tools)
+Merged into master as 48962e31ce66f23883472a665fc2f6395fdd4fbf.

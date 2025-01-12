@@ -1,15 +1,18 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graalvm-oracle: update patch versions, 22.0.2, 17.0.12
-Date: Sun, 12 Jan 2025 15:03:22 +0000
-Message-ID: <372204.merged.1736694202@nixpkgs.nixlore.dev>
-In-Reply-To: <372204@nixpkgs.nixlore.dev>
-References: <372204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vvenc: 1.12.1 -> 1.13.0
+Date: Sun, 12 Jan 2025 15:14:14 +0000
+Message-ID: <372214.c2585772850@nixpkgs.nixlore.dev>
+In-Reply-To: <372214@nixpkgs.nixlore.dev>
+References: <372214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372204
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372214#issuecomment-2585772850
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a15690cda47c5ad263397f08b0e04b8fc9b0ff0.
+Hey, I'm getting this error on darwin after this PR.
+
+error: cycle detected in build of '/nix/store/2jg4kxr02sl0wzvic2gaxqrba25dr
+mb4-vvenc-1.13.0.drv' in the references of output 'lib' from output 'out'

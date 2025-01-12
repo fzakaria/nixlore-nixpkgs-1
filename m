@@ -1,17 +1,35 @@
-From: "jficz" <jficz@users.noreply.github.com>
+From: "robert-elles" <robert-elles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools.streamLayeredImage containers can't runt nix-friendly `#!/usr/bin/env bash` script
-Date: Sun, 12 Jan 2025 10:45:53 +0000
-Message-ID: <373143.c2585682269@nixpkgs.nixlore.dev>
-In-Reply-To: <373143@nixpkgs.nixlore.dev>
-References: <373143@nixpkgs.nixlore.dev>
+Subject: nextcloud: nextcloud-setup systemd service fails to start: Config file has leading content, please remove everything
+Date: Sun, 12 Jan 2025 10:52:44 +0000
+Message-ID: <373147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373143#issuecomment-2585682269
-X-GitHub-Login: jficz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373147
+X-GitHub-Login: robert-elles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I see now this would be more complex than I initially thought. `symlinkJoin` links all paths' `/bin` and other dirs directly to `$out` which means we would need to override the function somehow for docker purposes to link to `$out/usr` instead. I think this is feasible as most of the directories should be linked to `/usr` anyway (like `/share`) if we want to follow FHS (which is I believe partially the point of doing the symlinks in images in the first place).
+On latest nixpkgs unstable nextcloud-setup systemd service fails to start with the following error message:
+```
+Jan 11 12:46:34 falcon systemd[1]: Starting nextcloud-setup.service...
+Jan 11 12:46:34 falcon nextcloud-setup-start[1700]: An unhandled exception has been thrown:
+Jan 11 12:46:34 falcon nextcloud-setup-start[1700]: Exception: Config file has leading content, please remove everything before "<?php" in config.php in /nix/store/l2xs7x8kcrfv9rsfa53wgvkrvr828gyz-nextcloud-30.0.>
+Jan 11 12:46:34 falcon nextcloud-setup-start[1700]: Stack trace:
+Jan 11 12:46:34 falcon nextcloud-setup-start[1700]: #0 /nix/store/l2xs7x8kcrfv9rsfa53wgvkrvr828gyz-nextcloud-30.0.4/lib/private/Config.php(40): OC\Config->readData()
+Jan 11 12:46:34 falcon nextcloud-setup-start[1700]: #1 /nix/store/l2xs7x8kcrfv9rsfa53wgvkrvr828gyz-nextcloud-30.0.4/lib/base.php(89): OC\Config->__construct('/data/nextcloud...')
+Jan 11 12:46:34 falcon nextcloud-setup-start[1700]: #2 /nix/store/l2xs7x8kcrfv9rsfa53wgvkrvr828gyz-nextcloud-30.0.4/lib/base.php(571): OC::initPaths()
+Jan 11 12:46:34 falcon nextcloud-setup-start[1700]: #3 /nix/store/l2xs7x8kcrfv9rsfa53wgvkrvr828gyz-nextcloud-30.0.4/lib/base.php(1134): OC::init()
+Jan 11 12:46:34 falcon nextcloud-setup-start[1700]: #4 /nix/store/l2xs7x8kcrfv9rsfa53wgvkrvr828gyz-nextcloud-30.0.4/console.php(28): require_once('/nix/store/l2xs...')
+Jan 11 12:46:34 falcon nextcloud-setup-start[1700]: #5 /nix/store/l2xs7x8kcrfv9rsfa53wgvkrvr828gyz-nextcloud-30.0.4/occ(11): require_once('/nix/store/l2xs...')
+Jan 11 12:46:34 falcon systemd[1]: nextcloud-setup.service: Main process exited, code=exited, status=1/FAILURE
+Jan 11 12:46:34 falcon nextcloud-setup-start[1700]: #6 {main}
+Jan 11 12:46:34 falcon systemd[1]: nextcloud-setup.service: Failed with result 'exit-code'.
+Jan 11 12:46:34 falcon systemd[1]: Failed to start nextcloud-setup.service.
+Jan 11 12:46:34 falcon systemd[1]: nextcloud-setup.service: Consumed 118ms CPU time, 51.2M memory peak, 40.7M read from disk.
+Jan 11 12:48:37 falcon systemd[1]: Starting nextcloud-setup.service...
+```
+Nextcloud won't start up
 
-If this assumption is correct however, I don't understand what causes #129007, unless `lndir` itself nukes the existing `/bin` symlink.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/373147

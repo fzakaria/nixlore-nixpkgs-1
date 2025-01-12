@@ -1,16 +1,21 @@
-From: "jjanzenn" <jjanzenn@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: asymptote on Darwin
-Date: Sun, 12 Jan 2025 18:55:36 +0000
-Message-ID: <373106.c2585878938@nixpkgs.nixlore.dev>
-In-Reply-To: <373106@nixpkgs.nixlore.dev>
-References: <373106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [release-24.11] treewide: migrate fetchgit rev = "refs/tags/..." to tag
+Date: Sun, 12 Jan 2025 18:57:10 +0000
+Message-ID: <373256.r2545499787@nixpkgs.nixlore.dev>
+In-Reply-To: <373256@nixpkgs.nixlore.dev>
+References: <373256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373106#issuecomment-2585878938
-X-GitHub-Login: jjanzenn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373256#pullrequestreview-2545499787
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://github.com/user-attachments/assets/98555851-02c0-438e-891e-4a4daf0a5f98)
-I don't see anything between them on the master branch.
+Approved.
+
+CI is just codeowners noping out of requesting too many reviews.
+
+I spot-chekced and it LGTM.
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

@@ -1,52 +1,55 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] python312Packages.flask: modernize
-Date: Sun, 12 Jan 2025 05:11:41 +0000
-Message-ID: <373118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] python312Packages.flask-seasurf: 1.1.1 -> 2.0.0
+Date: Sun, 12 Jan 2025 05:11:42 +0000
+Message-ID: <373118.patch.b81c2b71d391@nixpkgs.nixlore.dev>
+In-Reply-To: <373118@nixpkgs.nixlore.dev>
+References: <373118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373118/commits/b81c2b71d391214255f5f2609cbd689127886219
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## updates
-- python312Packages.flask-seasurf: 1.1.1 -> 2.0.0
 Diff: https://github.com/maxcountryman/flask-seasurf/compare/1.1.1...2.0.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-python312Packages.flask-seasurf: 1.1.1 -> 2.0.0
-
-Diff: maxcountryman/flask-seasurf@1.1.1...2.0.0
-
 ---
+ .../python-modules/flask-seasurf/default.nix    | 17 ++---------------
+ 1 file changed, 2 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373118
-base-commit: 2f9e2f85cb14a46410a1399aa9ea7ecf433e422e
+diff --git a/pkgs/development/python-modules/flask-seasurf/default.nix b/pkgs/development/python-modules/flask-seasurf/default.nix
+index 4ea3134fefa8..aec0b17c4737 100644
+--- a/pkgs/development/python-modules/flask-seasurf/default.nix
++++ b/pkgs/development/python-modules/flask-seasurf/default.nix
+@@ -11,29 +11,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "flask-seasurf";
+-  version = "1.1.1";
++  version = "2.0.0";
+   disabled = !isPy3k;
+ 
+   src = fetchFromGitHub {
+     owner = "maxcountryman";
+     repo = "flask-seasurf";
+     rev = version;
+-    hash = "sha256-L/ZUEqqHmsyXG5eShcITII36ttwQlZN5GBngo+GcCdw=";
++    hash = "sha256-ajQiDizNaF0em9CVeaHEuJEeSaYraJh9YgvhvBPTIsk=";
+   };
+ 
+-  patches = [
+-    # Remove usage of deprecated flask._app_ctx_stack
+-    (fetchpatch {
+-      url = "https://github.com/maxcountryman/flask-seasurf/commit/9039764a4e44aeb1acb6ae7747deb438bee0826b.patch";
+-      hash = "sha256-bVYzJN6MXzH3fNMknd2bh+04JlPJRkU0cLcWv+Rigqc=";
+-    })
+-    ./0001-Fix-with-new-dependency-versions.patch
+-  ];
+-
+-  postPatch = ''
+-    # Disable some tests, pytest is not supported
+-    sed -i "s#\(\(test_header_set_on_post\|test_https_good_referer\|test_https_referer_check_disabled\)(self):\)#\1\n        return#g" test_seasurf.py
+-  '';
+ 
+   propagatedBuildInputs = [ flask ];
+ 

@@ -1,26 +1,17 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] losslesscut-bin: 3.61.1 -> 3.64.0
-Date: Sun, 12 Jan 2025 16:15:13 +0000
-Message-ID: <373227.c2585794804@nixpkgs.nixlore.dev>
-In-Reply-To: <373227@nixpkgs.nixlore.dev>
-References: <373227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svg2tikz: 3.2.0 -> 3.3.0
+Date: Sun, 12 Jan 2025 16:15:21 +0000
+Message-ID: <373213.c2585794866@nixpkgs.nixlore.dev>
+In-Reply-To: <373213@nixpkgs.nixlore.dev>
+References: <373213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373227#issuecomment-2585794804
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373213#issuecomment-2585794866
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Did you check whether it's still broken?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 373227`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- losslesscut-bin
+Nope.

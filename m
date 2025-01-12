@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tangara-companion: init at 0.4.3
-Date: Sun, 12 Jan 2025 15:48:53 +0000
-Message-ID: <365308.merged.1736696933@nixpkgs.nixlore.dev>
-In-Reply-To: <365308@nixpkgs.nixlore.dev>
-References: <365308@nixpkgs.nixlore.dev>
+Subject: Re: biboumi: lacks compiler flags / libs for PostgreSQL support
+Date: Sun, 12 Jan 2025 19:13:42 +0000
+Message-ID: <365336.closed.1736709222@nixpkgs.nixlore.dev>
+In-Reply-To: <365336@nixpkgs.nixlore.dev>
+References: <365336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365308
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365336
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28615f461c9eedec97798eb130a3f2dee19658a3.
+Closed.

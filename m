@@ -1,17 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remind: 5.01.01 -> 5.02.02
-Date: Sun, 12 Jan 2025 23:38:44 +0000
-Message-ID: <373286.r2545555034@nixpkgs.nixlore.dev>
-In-Reply-To: <373286@nixpkgs.nixlore.dev>
-References: <373286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{aesara,aeppl}: remove
+Date: Sun, 12 Jan 2025 23:44:17 +0000
+Message-ID: <373317.r2545556284@nixpkgs.nixlore.dev>
+In-Reply-To: <373317@nixpkgs.nixlore.dev>
+References: <373317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373286#pullrequestreview-2545555034
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373317#pullrequestreview-2545556284
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

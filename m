@@ -1,47 +1,54 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] vimPlugins: remove explicit nvimRequireCheck pt2
-Date: Sun, 12 Jan 2025 21:09:46 +0000
-Message-ID: <373283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] vimPlugins.sg-nvim: remove explicit nvimRequireCheck
+Date: Sun, 12 Jan 2025 21:09:47 +0000
+Message-ID: <373283.patch.817213dd8e34@nixpkgs.nixlore.dev>
+In-Reply-To: <373283@nixpkgs.nixlore.dev>
+References: <373283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373283/commits/817213dd8e3405c17434d7dd9d18fb275fdc60db
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Follow up to https://github.com/NixOS/nixpkgs/pull/367801
-Also discovered https://github.com/yetone/avante.nvim/pull/1074 while doing this.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../vim/plugins/non-generated/sg-nvim/default.nix     | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373283
-base-commit: 320649722ab1d50ab19540b1c9113fc7f789e6f0
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/sg-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/sg-nvim/default.nix
+index 3ebc0f3c0204..05922d1adaad 100644
+--- a/pkgs/applications/editors/vim/plugins/non-generated/sg-nvim/default.nix
++++ b/pkgs/applications/editors/vim/plugins/non-generated/sg-nvim/default.nix
+@@ -43,6 +43,11 @@ vimUtils.buildVimPlugin {
+   pname = "sg.nvim";
+   inherit version src;
+ 
++  checkInputs = with vimPlugins; [
++    telescope-nvim
++    nvim-cmp
++  ];
++
+   dependencies = [ vimPlugins.plenary-nvim ];
+ 
+   postInstall = ''
+@@ -50,6 +55,11 @@ vimUtils.buildVimPlugin {
+     ln -s ${sg-nvim-rust}/{bin,lib}/* $out/target/debug
+   '';
+ 
++  nvimSkipModule = [
++    # Dependent on active fuzzy search state
++    "sg.cody.fuzzy"
++  ];
++
+   passthru = {
+     updateScript = nix-update-script {
+       extraArgs = [ "--version=branch" ];
+@@ -59,7 +69,6 @@ vimUtils.buildVimPlugin {
+     # needed for the update script
+     inherit sg-nvim-rust;
+   };
+-  nvimRequireCheck = "sg";
+ 
+   meta = {
+     description = "Neovim plugin designed to emulate the behaviour of the Cursor AI IDE";

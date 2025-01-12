@@ -1,48 +1,56 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wealthfolio: deactivate the upstream updater
-Date: Sun, 12 Jan 2025 14:20:36 +0000
-Message-ID: <373198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wealthfolio: deactivate the upstream updater
+Date: Sun, 12 Jan 2025 14:20:37 +0000
+Message-ID: <373198.patch.dc1fa5e41f07@nixpkgs.nixlore.dev>
+In-Reply-To: <373198@nixpkgs.nixlore.dev>
+References: <373198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373198/commits/dc1fa5e41f070a2183235fe195227d97bbc184f6
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After the merge of #370500, the wealthfolio build failed due to an issue with the upstream updater. The upstream updater isn't necessary in nixpkgs, so we should have patched it out regardless. This pull request resolves the issue by disabling the upstream updater, modifying the relevant settings in `tauri.conf.json`. (similar to how [gitbutler](https://github.com/NixOS/nixpkgs/blob/a32a06fee7f60a027d492302eba857b2faadb5fb/pkgs/by-name/gi/gitbutler/package.nix#L51) handels it)
-
-Resolves #373036
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/we/wealthfolio/package.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373198
-base-commit: 76168d1c90835f3bac2627dbda1b14c49ec2eea9
+diff --git a/pkgs/by-name/we/wealthfolio/package.nix b/pkgs/by-name/we/wealthfolio/package.nix
+index bdb44f343fdd..37b9c0a125ed 100644
+--- a/pkgs/by-name/we/wealthfolio/package.nix
++++ b/pkgs/by-name/we/wealthfolio/package.nix
+@@ -3,7 +3,9 @@
+   stdenv,
+   fetchFromGitHub,
+   cargo-tauri,
++  jq,
+   libsoup_3,
++  moreutils,
+   nodejs,
+   openssl,
+   pkg-config,
+@@ -41,6 +43,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     cargo-tauri.hook
++    jq
++    moreutils
+     nodejs
+     pkg-config
+     pnpm.configHook
+@@ -54,6 +58,14 @@ stdenv.mkDerivation (finalAttrs: {
+     webkitgtk_4_1
+   ];
+ 
++  postPatch = ''
++    jq \
++      '.plugins.updater.endpoints = [ ]
++      | .bundle.createUpdaterArtifacts = false' \
++      src-tauri/tauri.conf.json \
++      | sponge src-tauri/tauri.conf.json
++  '';
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {

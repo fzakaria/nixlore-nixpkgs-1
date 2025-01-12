@@ -1,46 +1,42 @@
 From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] lm_sensors: fix build with `sensord` enabled
-Date: Sun, 12 Jan 2025 17:26:15 +0000
-Message-ID: <373242.patch.9442a9d928c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] lm_sensors: do not use pname in postInstall
+Date: Sun, 12 Jan 2025 17:26:16 +0000
+Message-ID: <373242.patch.9b19a5cf61c2@nixpkgs.nixlore.dev>
 In-Reply-To: <373242@nixpkgs.nixlore.dev>
 References: <373242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373242/commits/9442a9d928c173198a1abef967c071b14494e0cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373242/commits/9b19a5cf61c2bd0ce82fb8fd6d74c6b8a3e06328
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lm/lm_sensors/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/lm/lm_sensors/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/lm/lm_sensors/package.nix b/pkgs/by-name/lm/lm_sensors/package.nix
-index 2661fd41a62d..26b2a1a4c64e 100644
+index 26b2a1a4c64e..bf35fa9801f4 100644
 --- a/pkgs/by-name/lm/lm_sensors/package.nix
 +++ b/pkgs/by-name/lm/lm_sensors/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   bash,
-   bison,
-   flex,
-@@ -27,6 +28,15 @@ stdenv.mkDerivation rec {
-     hash = "sha256-9lfHCcODlS7sZMjQhK0yQcCBEoGyZOChx/oM0CU37sY=";
-   };
+@@ -17,7 +17,7 @@ let
+   tag = lib.replaceStrings [ "." ] [ "-" ] version;
+ in
  
-+  patches = lib.optionals sensord [
-+    # Fix compile failure on GCC 14 with `sensord` enabled.
-+    # From: https://github.com/lm-sensors/lm-sensors/pull/483
-+    (fetchpatch {
-+      url = "https://github.com/lm-sensors/lm-sensors/pull/483/commits/7a6170f07d05cc6601b4668f211e9389f2e75286.patch";
-+      hash = "sha256-Q49quv3eXeMvY3jgZFs/F7Rljbq4YyehIDIlsgmloBQ=";
-+    })
-+  ];
-+
-   outputs = [
-     "bin"
-     "out"
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "lm-sensors";
+   inherit version;
+ 
+@@ -84,8 +84,8 @@ stdenv.mkDerivation rec {
+   # complicated, it is easier to remove them post-install.
+   postInstall =
+     ''
+-      mkdir -p $doc/share/doc/${pname}
+-      cp -r configs doc/* $doc/share/doc/${pname}
++      mkdir -p $doc/share/doc/lm_sensors
++      cp -r configs doc/* $doc/share/doc/lm_sensors
+     ''
+     + lib.optionalString stdenv.hostPlatform.isStatic ''
+       rm $out/lib/*.so*

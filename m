@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ollama: 0.5.1 -> 0.5.4
-Date: Sun, 12 Jan 2025 18:55:41 +0000
-Message-ID: <365718.c2585878963@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jan 2025 18:55:49 +0000
+Message-ID: <365718.merged.1736708149@nixpkgs.nixlore.dev>
 In-Reply-To: <365718@nixpkgs.nixlore.dev>
 References: <365718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365718#issuecomment-2585878963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365718
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok merging since it's building fine outside the sandbox.
+Merged into master as f23ec9f976b86609b29a1c818cf2607a868e997a.

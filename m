@@ -1,17 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] himalaya: 1.0.0-beta.4 -> 1.1.0
-Date: Sun, 12 Jan 2025 14:27:14 +0000
-Message-ID: <373026.r2545446898@nixpkgs.nixlore.dev>
-In-Reply-To: <373026@nixpkgs.nixlore.dev>
-References: <373026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: fix -I flag passed multiple times
+Date: Sun, 12 Jan 2025 14:27:46 +0000
+Message-ID: <372919.c2585756486@nixpkgs.nixlore.dev>
+In-Reply-To: <372919@nixpkgs.nixlore.dev>
+References: <372919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373026#pullrequestreview-2545446898
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372919#issuecomment-2585756486
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: toastal <toastal@users.noreply.github.com>
+CC @clamydo for testing.

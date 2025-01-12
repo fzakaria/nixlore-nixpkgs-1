@@ -1,19 +1,16 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs-lib.formats.xml: init
-Date: Thu, 09 Jan 2025 20:11:00 +0000
-Message-ID: <342633.c2581162158@nixpkgs.nixlore.dev>
-In-Reply-To: <342633@nixpkgs.nixlore.dev>
-References: <342633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Mesa 24.3.1
+Date: Sun, 12 Jan 2025 22:52:57 +0000
+Message-ID: <342794.c2585951247@nixpkgs.nixlore.dev>
+In-Reply-To: <342794@nixpkgs.nixlore.dev>
+References: <342794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342633#issuecomment-2581162158
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342794#issuecomment-2585951247
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@infinisil thanks for the feedback.
-
-the two functions were placed to give a choice which one is preferred.
-
-Additionally I fixed the merge-conflicts.
+The d209d800b7df2d4b05ea1266b14a47cba5da129b change also broke `enlightenment.efl`. Proposed the fix as:
+- https://github.com/NixOS/nixpkgs/pull/373308

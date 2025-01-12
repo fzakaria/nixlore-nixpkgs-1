@@ -1,25 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ayatana-indicator-messages: fix PIE hardening
-Date: Sun, 12 Jan 2025 00:07:30 +0000
-Message-ID: <372768.rc1912318073@nixpkgs.nixlore.dev>
-In-Reply-To: <372768.rc1912281709@nixpkgs.nixlore.dev>
-References: <372768@nixpkgs.nixlore.dev> <372768.rc1912281709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arti: cleanup
+Date: Sun, 12 Jan 2025 00:10:10 +0000
+Message-ID: <372740.c2585488412@nixpkgs.nixlore.dev>
+In-Reply-To: <372740@nixpkgs.nixlore.dev>
+References: <372740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372768#discussion_r1912318073
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372740#issuecomment-2585488412
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ay/ayatana-indicator-messages/package.nix b/pkgs/by-name/ay/ayatana-indicator-messages/package.nix
-> @@ -40,6 +40,10 @@ stdenv.mkDerivation (finalAttrs: {
->      "dev"
->    ] ++ lib.optionals withDocumentation [ "devdoc" ];
->  
-> +  patches = [
-> +    ./fix-pie.patch
+> > Is there going to be a backport soon of arti?
+> 
+> `arti` is already available on `nixos-24.11`. What do you mean by "backport" ?
 
-Alrighty, section got added since the last time I had a deep look at `pkgs/CENTRIBUTING.md` that properly details when & why to do this: https://github.com/NixOS/nixpkgs/blob/2c8f8a719a9018a43984062272ebf5772dc786d6/pkgs/README.md#vendoring-patches
-
-Are we in a rush to get this resolved? Otherwise I'd just wait abit for upstream to respond to the PR, to see if we can avoid adding the patch to Nixpkgs.
+Yes, but it hasn't been updated since 1.2 and the latest is 1.3. What I mean is there going to be manual backport to update arti?

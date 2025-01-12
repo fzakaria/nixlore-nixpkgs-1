@@ -1,15 +1,15 @@
-From: "kuruczgy" <kuruczgy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: fex-emu
-Date: Sun, 12 Jan 2025 13:05:58 +0000
-Message-ID: <373165.closed.1736687158@nixpkgs.nixlore.dev>
-In-Reply-To: <373165@nixpkgs.nixlore.dev>
-References: <373165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.boschshcpy: 0.2.101 -> 0.2.104
+Date: Sun, 12 Jan 2025 13:06:40 +0000
+Message-ID: <373169.merged.1736687200@nixpkgs.nixlore.dev>
+In-Reply-To: <373169@nixpkgs.nixlore.dev>
+References: <373169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373165
-X-GitHub-Login: kuruczgy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373169
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 20f6e9d4b02f7d26b8f0c696c97da68c1d34f354.

@@ -1,44 +1,50 @@
-From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] task-keeper: 0.28.0 -> 0.28.1
-Date: Sun, 12 Jan 2025 18:35:20 +0000
-Message-ID: <373259.patch.3e8fdb57a3b1@nixpkgs.nixlore.dev>
-In-Reply-To: <373259@nixpkgs.nixlore.dev>
-References: <373259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.aiohappyeyeballs: sphinx-autobuild is unneeded
+Date: Sun, 12 Jan 2025 18:36:58 +0000
+Message-ID: <373260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373259/commits/3e8fdb57a3b182a1d95d099072738b13533bf03b
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373260
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/task-keeper/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+sphinx-autobuild is unneeded for build, replace with regular sphinx
+sphinx-autobuild is a web based thing, which contain webserver and used for generating docs on the fly.
+It also depends on starlette, which builds pretty slow due extensive testsuite (over 2 hours on my 28core xeon).
+So I feel reducing build surface here is good idea
 
-diff --git a/pkgs/by-name/ta/task-keeper/package.nix b/pkgs/by-name/ta/task-keeper/package.nix
-index 098ae263619f..8acf10bffa77 100644
---- a/pkgs/by-name/ta/task-keeper/package.nix
-+++ b/pkgs/by-name/ta/task-keeper/package.nix
-@@ -8,18 +8,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "task-keeper";
--  version = "0.28.0";
-+  version = "0.28.1";
- 
-   src = fetchFromGitHub {
-     owner = "linux-china";
-     repo = "task-keeper";
-     tag = "v${version}";
--    hash = "sha256-ufKHKQULN1zaEmnLx4voL/rL8bBe0aZEfclb+5/ybps=";
-+    hash = "sha256-PT8NN6rHY9Ph15KikoAYAfJ++u6t6Mp8SPm24ZBdPDk=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ];
--  cargoHash = "sha256-g2CxCpSBAKUn+ENduuh+u5l3KD7rchY0qLAuPz8ATww=";
-+  cargoHash = "sha256-fFN7nkkOlOreFVg2phvX2uj3crnohJrLgpgDUJucz5Y=";
- 
-   # tests depend on many packages (java, node, python, sbt, ...) - which I'm not currently willing to set up 😅
-   doCheck = false;
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373260
+base-commit: e290d236884088ae2f61432eb72b5229ebf0404d

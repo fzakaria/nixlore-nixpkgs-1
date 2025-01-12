@@ -1,109 +1,73 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] duckstation: Fix build on aarch64-linux
-Date: Sun, 12 Jan 2025 13:02:20 +0000
-Message-ID: <373182.patch.6a3e390d2c73@nixpkgs.nixlore.dev>
-In-Reply-To: <373182@nixpkgs.nixlore.dev>
-References: <373182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.flaxlib: fix build
+Date: Sun, 12 Jan 2025 13:03:16 +0000
+Message-ID: <373159.c2585726068@nixpkgs.nixlore.dev>
+In-Reply-To: <373159@nixpkgs.nixlore.dev>
+References: <373159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373182/commits/6a3e390d2c735a4d1216d7b78e75ca358fb4d8b7
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373159#issuecomment-2585726068
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../duckstation/003-fix-NEON-intrinsics.patch | 70 +++++++++++++++++++
- pkgs/by-name/du/duckstation/package.nix       |  2 +
- 2 files changed, 72 insertions(+)
- create mode 100644 pkgs/by-name/du/duckstation/003-fix-NEON-intrinsics.patch
+# [nixpkgs-reviewd](https://github.com/Bot-wxt1221/nixpkgs-reviewd) workflow finished
 
-diff --git a/pkgs/by-name/du/duckstation/003-fix-NEON-intrinsics.patch b/pkgs/by-name/du/duckstation/003-fix-NEON-intrinsics.patch
-new file mode 100644
-index 000000000000..571a15d4aad6
---- /dev/null
-+++ b/pkgs/by-name/du/duckstation/003-fix-NEON-intrinsics.patch
-@@ -0,0 +1,70 @@
-+From 19e094e5c7aaaf375a13424044521701e85c8313 Mon Sep 17 00:00:00 2001
-+From: OPNA2608 <opna2608@protonmail.com>
-+Date: Thu, 9 Jan 2025 17:46:25 +0100
-+Subject: [PATCH] Fix usage of NEON intrinsics
-+
-+---
-+ src/common/gsvector_neon.h | 12 ++++++------
-+ 1 file changed, 6 insertions(+), 6 deletions(-)
-+
-+diff --git a/src/common/gsvector_neon.h b/src/common/gsvector_neon.h
-+index e4991af5e..61b8dc09b 100644
-+--- a/src/common/gsvector_neon.h
-++++ b/src/common/gsvector_neon.h
-+@@ -867,7 +867,7 @@ public:
-+ 
-+   ALWAYS_INLINE int mask() const
-+   {
-+-    const uint32x2_t masks = vshr_n_u32(vreinterpret_u32_s32(v2s), 31);
-++    const uint32x2_t masks = vshr_n_u32(vreinterpret_u32_f32(v2s), 31);
-+     return (vget_lane_u32(masks, 0) | (vget_lane_u32(masks, 1) << 1));
-+   }
-+ 
-+@@ -2882,7 +2882,7 @@ public:
-+   ALWAYS_INLINE GSVector4 gt64(const GSVector4& v) const
-+   {
-+ #ifdef CPU_ARCH_ARM64
-+-    return GSVector4(vreinterpretq_f32_f64(vcgtq_f64(vreinterpretq_f64_f32(v4s), vreinterpretq_f64_f32(v.v4s))));
-++    return GSVector4(vreinterpretq_f32_u64(vcgtq_f64(vreinterpretq_f64_f32(v4s), vreinterpretq_f64_f32(v.v4s))));
-+ #else
-+     GSVector4 ret;
-+     ret.U64[0] = (F64[0] > v.F64[0]) ? 0xFFFFFFFFFFFFFFFFULL : 0;
-+@@ -2894,7 +2894,7 @@ public:
-+   ALWAYS_INLINE GSVector4 eq64(const GSVector4& v) const
-+   {
-+ #ifdef CPU_ARCH_ARM64
-+-    return GSVector4(vreinterpretq_f32_f64(vceqq_f64(vreinterpretq_f64_f32(v4s), vreinterpretq_f64_f32(v.v4s))));
-++    return GSVector4(vreinterpretq_f32_u64(vceqq_f64(vreinterpretq_f64_f32(v4s), vreinterpretq_f64_f32(v.v4s))));
-+ #else
-+     GSVector4 ret;
-+     ret.U64[0] = (F64[0] == v.F64[0]) ? 0xFFFFFFFFFFFFFFFFULL : 0;
-+@@ -2906,7 +2906,7 @@ public:
-+   ALWAYS_INLINE GSVector4 lt64(const GSVector4& v) const
-+   {
-+ #ifdef CPU_ARCH_ARM64
-+-    return GSVector4(vreinterpretq_f32_f64(vcgtq_f64(vreinterpretq_f64_f32(v4s), vreinterpretq_f64_f32(v.v4s))));
-++    return GSVector4(vreinterpretq_f32_u64(vcgtq_f64(vreinterpretq_f64_f32(v4s), vreinterpretq_f64_f32(v.v4s))));
-+ #else
-+     GSVector4 ret;
-+     ret.U64[0] = (F64[0] < v.F64[0]) ? 0xFFFFFFFFFFFFFFFFULL : 0;
-+@@ -2918,7 +2918,7 @@ public:
-+   ALWAYS_INLINE GSVector4 ge64(const GSVector4& v) const
-+   {
-+ #ifdef CPU_ARCH_ARM64
-+-    return GSVector4(vreinterpretq_f32_f64(vcgeq_f64(vreinterpretq_f64_f32(v4s), vreinterpretq_f64_f32(v.v4s))));
-++    return GSVector4(vreinterpretq_f32_u64(vcgeq_f64(vreinterpretq_f64_f32(v4s), vreinterpretq_f64_f32(v.v4s))));
-+ #else
-+     GSVector4 ret;
-+     ret.U64[0] = (F64[0] >= v.F64[0]) ? 0xFFFFFFFFFFFFFFFFULL : 0;
-+@@ -2930,7 +2930,7 @@ public:
-+   ALWAYS_INLINE GSVector4 le64(const GSVector4& v) const
-+   {
-+ #ifdef CPU_ARCH_ARM64
-+-    return GSVector4(vreinterpretq_f32_f64(vcleq_f64(vreinterpretq_f64_f32(v4s), vreinterpretq_f64_f32(v.v4s))));
-++    return GSVector4(vreinterpretq_f32_u64(vcleq_f64(vreinterpretq_f64_f32(v4s), vreinterpretq_f64_f32(v.v4s))));
-+ #else
-+     GSVector4 ret;
-+     ret.U64[0] = (F64[0] <= v.F64[0]) ? 0xFFFFFFFFFFFFFFFFULL : 0;
-+-- 
-+2.47.0
-+
-diff --git a/pkgs/by-name/du/duckstation/package.nix b/pkgs/by-name/du/duckstation/package.nix
-index 65ddc92ea2de..c0838e8fe32f 100644
---- a/pkgs/by-name/du/duckstation/package.nix
-+++ b/pkgs/by-name/du/duckstation/package.nix
-@@ -40,6 +40,8 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
-     ./001-fix-test-inclusion.diff
-     # Patching yet another script that fills data based on git commands . . .
-     ./002-hardcode-vars.diff
-+    # Fix NEON intrinsics usage
-+    ./003-fix-NEON-intrinsics.patch
-   ];
- 
-   nativeBuildInputs = [
+**Status and logs**: https://github.com/Bot-wxt1221/nixpkgs-reviewd/actions/runs/12733525530
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373159`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.flaxlib
+- python312Packages.flaxlib.dist
+- python313Packages.flaxlib
+- python313Packages.flaxlib.dist
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373159`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+
+  :x: 12 packages failed to build:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.flaxlib
+- python312Packages.flaxlib.dist
+- python313Packages.flaxlib
+- python313Packages.flaxlib.dist

@@ -1,19 +1,19 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-01-11
-Date: Sun, 12 Jan 2025 11:20:33 +0000
-Message-ID: <373041.r2545408239@nixpkgs.nixlore.dev>
-In-Reply-To: <373041@nixpkgs.nixlore.dev>
-References: <373041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [BACKPORT]bilibili: 1.15.2-2 -> 1.16.1-3
+Date: Sun, 12 Jan 2025 11:20:57 +0000
+Message-ID: <372922.c2585692887@nixpkgs.nixlore.dev>
+In-Reply-To: <372922@nixpkgs.nixlore.dev>
+References: <372922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373041#pullrequestreview-2545408239
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372922#issuecomment-2585692887
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks. Because you used `-x`, the check cherry picks job is now confirming for us, that the changes in here match the changes in the PRs:
 
-main boots
+https://github.com/NixOS/nixpkgs/actions/runs/12733005376/job/35488853134?pr=372922
 
-Reviewed-by: moni-dz <moni-dz@users.noreply.github.com>
+The job succeeds, so I don't even need to look at the code - the changes will be the same as on master.

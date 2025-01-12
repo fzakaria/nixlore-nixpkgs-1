@@ -1,8 +1,8 @@
 From: "antoineco" <antoineco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] awsume: install correct Zsh autocompletion
-Date: Sun, 12 Jan 2025 09:54:28 +0000
-Message-ID: <364989.closed.1736675668@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jan 2025 09:54:32 +0000
+Message-ID: <364989.reopened.1736675672@nixpkgs.nixlore.dev>
 In-Reply-To: <364989@nixpkgs.nixlore.dev>
 References: <364989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

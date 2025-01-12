@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/eval: no maintainer reviews in draft mode
-Date: Sat, 11 Jan 2025 23:35:36 +0000
-Message-ID: <372479.c2585479636@nixpkgs.nixlore.dev>
-In-Reply-To: <372479@nixpkgs.nixlore.dev>
-References: <372479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nph: 0.6.0 -> 0.6.1
+Date: Sun, 12 Jan 2025 00:02:50 +0000
+Message-ID: <372143.merged.1736640170@nixpkgs.nixlore.dev>
+In-Reply-To: <372143@nixpkgs.nixlore.dev>
+References: <372143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372479#issuecomment-2585479636
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372143
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thankfully that’s no longer relevant since the new CI pinging stuff detects that case.
+Merged into master as 2c8f8a719a9018a43984062272ebf5772dc786d6.

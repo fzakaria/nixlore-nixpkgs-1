@@ -1,24 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] electron-source: copy node_headers.tar to new 'header' output
-Date: Sat, 11 Jan 2025 23:58:34 +0000
-Message-ID: <371189.c2585484057@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jan 2025 01:31:15 +0000
+Message-ID: <371189.c2585535223@nixpkgs.nixlore.dev>
 In-Reply-To: <371189@nixpkgs.nixlore.dev>
 References: <371189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371189#issuecomment-2585484057
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371189#issuecomment-2585535223
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-371189-to-release-24.11 origin/release-24.11
-cd .worktree/backport-371189-to-release-24.11
-git switch --create backport-371189-to-release-24.11
-git cherry-pick -x e045b360f3515cea97092d9fbdba10da0f953dc0
-```
+opened https://github.com/NixOS/nixpkgs/pull/373082
+haven't done a manual backport before, so please check if it's correct

@@ -1,19 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grimripper: init at 3.0.2
-Date: Mon, 13 Jan 2025 16:10:59 +0000
-Message-ID: <350452.c2587549999@nixpkgs.nixlore.dev>
-In-Reply-To: <350452@nixpkgs.nixlore.dev>
-References: <350452@nixpkgs.nixlore.dev>
+Subject: Re: Package request: hyprpanel
+Date: Mon, 13 Jan 2025 22:00:37 +0000
+Message-ID: <350324.c2588312076@nixpkgs.nixlore.dev>
+In-Reply-To: <350324@nixpkgs.nixlore.dev>
+References: <350324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350452#issuecomment-2587549999
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350324#issuecomment-2588312076
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying to rip an audio CD (encode to opus) results in
-```
-*** buffer overflow detected ***: terminated
-zsh: abort (core dumped)  /nix/store/3cqdzghd5ddrsv1fmj331c2s7465qwlz-grimripper-3.0.2/bin/grimripper
-```
+It is finally here! Well, almost. I need #373562 before I can open a PR for hyprpanel, but you can try and use it already!
+
+https://github.com/PerchunPak/nixpkgs/tree/hyprpanel
+
+I would appreciate any testing (also note that for now tray and cava functionality are cut out, because there is no required dependency in nixpkgs)

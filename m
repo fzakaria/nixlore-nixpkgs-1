@@ -1,15 +1,25 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ISSUE_TEMPLATE: convert into YAML forms
-Date: Mon, 13 Jan 2025 18:17:58 +0000
-Message-ID: <368656.merged.1736792278@nixpkgs.nixlore.dev>
-In-Reply-To: <368656@nixpkgs.nixlore.dev>
-References: <368656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.xray: pass the settings file with systemd loadCredential
+Date: Mon, 13 Jan 2025 19:48:47 +0000
+Message-ID: <368763.rc1913727802@nixpkgs.nixlore.dev>
+In-Reply-To: <368763.patch.167d6634f8a4@nixpkgs.nixlore.dev>
+References: <368763@nixpkgs.nixlore.dev> <368763.patch.167d6634f8a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368656
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368763#discussion_r1913727802
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af0cd203ab1d2f904a6a1d783f44814039257166.
+> diff --git a/nixos/modules/services/networking/xray.nix b/nixos/modules/services/networking/xray.nix
+> @@ -80,9 +80,12 @@ with lib;
+>        description = "xray Daemon";
+>        after = [ "network.target" ];
+>        wantedBy = [ "multi-user.target" ];
+> +      script = ''
+> +        exec "${cfg.package}/bin/xray" -config "${CREDENTIALS_DIRECTORY}/config.json"
+
+Your code is invalid, since `${CRE...}` is not the same as `$CRE...`
+The right code is:
+`exec "${cfg.package}/bin/xray" -config "$CREDENTIALS_DIRECTORY/config.json"`

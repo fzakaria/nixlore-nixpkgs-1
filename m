@@ -1,45 +1,39 @@
-From: "fanquake" <fanquake@users.noreply.github.com>
+From: "fanquake" <fanquake@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitcoin: 28.0 -> 28.1
-Date: Mon, 13 Jan 2025 13:17:16 +0000
-Message-ID: <373443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitcoin: 28.0 -> 28.1
+Date: Mon, 13 Jan 2025 13:17:17 +0000
+Message-ID: <373443.patch.95ccc479de5d@nixpkgs.nixlore.dev>
+In-Reply-To: <373443@nixpkgs.nixlore.dev>
+References: <373443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373443/commits/95ccc479de5dd984ecaf56cbf1342376651bf0ee
 X-GitHub-Login: fanquake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/blockchains/bitcoin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373443
-base-commit: b8d482a8fb4676422833dfa3bcc59c9af4c55b3a
+diff --git a/pkgs/applications/blockchains/bitcoin/default.nix b/pkgs/applications/blockchains/bitcoin/default.nix
+index 43f72f4bba1c..1bcbab13b063 100644
+--- a/pkgs/applications/blockchains/bitcoin/default.nix
++++ b/pkgs/applications/blockchains/bitcoin/default.nix
+@@ -35,14 +35,14 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = if withGui then "bitcoin" else "bitcoind";
+-  version = "28.0";
++  version = "28.1";
+ 
+   src = fetchurl {
+     urls = [
+       "https://bitcoincore.org/bin/bitcoin-core-${version}/bitcoin-${version}.tar.gz"
+     ];
+     # hash retrieved from signed SHA256SUMS
+-    sha256 = "700ae2d1e204602eb07f2779a6e6669893bc96c0dca290593f80ff8e102ff37f";
++    sha256 = "c5ae2dd041c7f9d9b7c722490ba5a9d624f7e9a089c67090615e1ba4ad0883ba";
+   };
+ 
+   nativeBuildInputs =

@@ -1,26 +1,17 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xygrib: unpin proj_7
-Date: Mon, 13 Jan 2025 05:44:50 +0000
-Message-ID: <373368.c2586213576@nixpkgs.nixlore.dev>
-In-Reply-To: <373368@nixpkgs.nixlore.dev>
-References: <373368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault-tasks: 0.8.0 -> 0.8.1
+Date: Mon, 13 Jan 2025 05:47:25 +0000
+Message-ID: <373311.r2545743622@nixpkgs.nixlore.dev>
+In-Reply-To: <373311@nixpkgs.nixlore.dev>
+References: <373311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373368#issuecomment-2586213576
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373311#pullrequestreview-2545743622
+X-GitHub-Login: louis-thevenet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 373368`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- xygrib
+Reviewed-by: louis-thevenet <louis-thevenet@users.noreply.github.com>

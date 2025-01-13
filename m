@@ -1,49 +1,36 @@
-From: "alberand" <alberand@users.noreply.github.com>
+From: "Andrej Alberstejn" <andrey.albershteyn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfstests: 2023.05.14 -> 2024.12.01
-Date: Mon, 13 Jan 2025 14:24:37 +0000
-Message-ID: <373464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfstests: 2023.05.14 -> 2024.12.01
+Date: Mon, 13 Jan 2025 14:24:38 +0000
+Message-ID: <373464.patch.420676d52c19@nixpkgs.nixlore.dev>
+In-Reply-To: <373464@nixpkgs.nixlore.dev>
+References: <373464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373464/commits/420676d52c1998b6c86223e5a9419fc67193d01f
 X-GitHub-Login: alberand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update xfstests package I didn't do much testing for this change (just checked that main script runs), but I do use this [newer version of xfstests with NixOS](https://github.com/alberand/nix-kernel-vm/blob/master/xfstests/xfstests.nix) (with modifications for my usecase).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Only checked that main script runs.
-
 ---
+ pkgs/by-name/xf/xfstests/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373464
-base-commit: 6634db63b60b4218b75191ddbccd6f8825732612
+diff --git a/pkgs/by-name/xf/xfstests/package.nix b/pkgs/by-name/xf/xfstests/package.nix
+index 6e3fa6fdb484..a9c347720937 100644
+--- a/pkgs/by-name/xf/xfstests/package.nix
++++ b/pkgs/by-name/xf/xfstests/package.nix
+@@ -34,11 +34,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xfstests";
+-  version = "2023.05.14";
++  version = "2024.12.01";
+ 
+   src = fetchzip {
+     url = "https://git.kernel.org/pub/scm/fs/xfs/xfstests-dev.git/snapshot/xfstests-dev-v${version}.tar.gz";
+-    hash = "sha256-yyjY9Q3eUH+q+o15zFUjOcNz1HpXPCwdcxWXoycOx98=";
++    hash = "sha256-96zuvPPSRbFL/G5Q1y3lqf4IiTT/E/jbf0iCzWNNpSk=";
+   };
+ 
+   nativeBuildInputs = [

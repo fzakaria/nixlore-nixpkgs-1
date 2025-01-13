@@ -1,19 +1,19 @@
-From: "arduano" <arduano@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suitesparse: use effectiveStdenv pattern for cudaSupport
-Date: Mon, 13 Jan 2025 09:23:10 +0000
-Message-ID: <371640.c2586585525@nixpkgs.nixlore.dev>
-In-Reply-To: <371640@nixpkgs.nixlore.dev>
-References: <371640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnu-cim: unbreak
+Date: Mon, 13 Jan 2025 10:10:50 +0000
+Message-ID: <372000.r2546202376@nixpkgs.nixlore.dev>
+In-Reply-To: <372000@nixpkgs.nixlore.dev>
+References: <372000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371640#issuecomment-2586585525
-X-GitHub-Login: arduano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372000#pullrequestreview-2546202376
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Builds with GCC and clang  on x64 nixos
 
-Command: `nixpkgs-review pr 371640`
+Reviewed-by: JohnAZoidberg <JohnAZoidberg@users.noreply.github.com>

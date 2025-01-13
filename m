@@ -1,102 +1,117 @@
 From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] python312Packages.trie: init at 3.0.1
-Date: Mon, 13 Jan 2025 21:43:22 +0000
-Message-ID: <373563.patch.956ce9ad733d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] python312Packages.py-evm: init at 0.10.1-beta.2
+Date: Mon, 13 Jan 2025 21:43:23 +0000
+Message-ID: <373563.patch.6c7026adcaa0@nixpkgs.nixlore.dev>
 In-Reply-To: <373563@nixpkgs.nixlore.dev>
 References: <373563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563/commits/956ce9ad733d507ada9fc4367ae47e1c1fbc18e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563/commits/6c7026adcaa00f24726d61df40317e7309ffe1ec
 X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/trie/default.nix           | 63 +++++++++++++++++++
+ .../python-modules/py-evm/default.nix         | 78 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/trie/default.nix
+ 2 files changed, 80 insertions(+)
+ create mode 100644 pkgs/development/python-modules/py-evm/default.nix
 
-diff --git a/pkgs/development/python-modules/trie/default.nix b/pkgs/development/python-modules/trie/default.nix
+diff --git a/pkgs/development/python-modules/py-evm/default.nix b/pkgs/development/python-modules/py-evm/default.nix
 new file mode 100644
-index 000000000000..261cc26df341
+index 000000000000..73ae873bcfca
 --- /dev/null
-+++ b/pkgs/development/python-modules/trie/default.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/development/python-modules/py-evm/default.nix
+@@ -0,0 +1,78 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
 +  # dependencies
-+  eth-hash,
++  cached-property,
++  ckzg,
++  eth-bloom,
++  eth-keys,
++  eth-typing,
 +  eth-utils,
-+  hexbytes,
++  lru-dict,
++  pydantic,
++  py-ecc,
 +  rlp,
-+  sortedcontainers,
++  trie,
 +  # nativeCheckInputs
++  factory-boy,
 +  hypothesis,
 +  pytestCheckHook,
 +  pytest-xdist,
++  eth-hash,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "trie";
-+  version = "3.0.1";
++  pname = "py-evm";
++  version = "0.10.1-beta.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "ethereum";
-+    repo = "py-trie";
++    repo = "py-evm";
 +    tag = "v${version}";
-+    hash = "sha256-kG/5ijckiEOfB5y1c3Yqudqnb1MDbPD25YZZM+H13Lw=";
++    hash = "sha256-2BWMen/6ZcL1/SgGP0XcrTC63+LEjZO7Ogb3anhavsE=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    eth-hash
++    cached-property
++    ckzg
++    eth-bloom
++    eth-keys
++    eth-typing
 +    eth-utils
-+    hexbytes
++    lru-dict
++    py-ecc
 +    rlp
-+    sortedcontainers
++    trie
 +  ];
 +
 +  nativeCheckInputs = [
++    factory-boy
 +    hypothesis
 +    pytestCheckHook
 +    pytest-xdist
 +  ] ++ eth-hash.optional-dependencies.pycryptodome;
 +
 +  disabledTests = [
-+    # some core tests require fixture submodule and execution spec
-+    "test_fixtures_exist"
-+    "test_bin_trie_update_value"
-+    "test_branch_updates"
++    # side-effect: runs pip online check and is blocked by sandbox
++    "test_install_local_wheel"
 +  ];
-+  disabledTestPaths = [ "tests/core/test_iter.py" ];
 +
-+  pythonImportsCheck = [ "trie" ];
++  disabledTestPaths = [
++    # json-fixtures require fixture submodule and execution spec
++    "tests/json-fixtures"
++  ];
++
++  pythonImportsCheck = [ "eth" ];
 +
 +  meta = {
-+    description = "Python library which implements the Ethereum Trie structure";
-+    homepage = "https://github.com/ethereum/py-trie";
-+    changelog = "https://github.com/ethereum/py-trie/blob/v${version}/CHANGELOG.rst";
++    description = "A Python implementation of the Ethereum Virtual Machine.";
++    homepage = "https://github.com/ethereum/py-evm";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ hellwolf ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index aea2fba97117..048e8dba91fc 100644
+index 048e8dba91fc..abfaf70da0ab 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16457,6 +16457,8 @@ self: super: with self; {
+@@ -9476,6 +9476,8 @@ self: super: with self; {
  
-   trezor = callPackage ../development/python-modules/trezor { };
+   py-eth-sig-utils = callPackage ../development/python-modules/py-eth-sig-utils { };
  
-+  trie = callPackage ../development/python-modules/trie { };
++  py-evm = callPackage ../development/python-modules/py-evm { };
 +
-   trimesh = callPackage ../development/python-modules/trimesh { };
+   py-expression-eval = callPackage ../development/python-modules/py-expression-eval { };
  
-   trino-python-client = callPackage ../development/python-modules/trino-python-client { };
+   py-improv-ble-client = callPackage ../development/python-modules/py-improv-ble-client { };

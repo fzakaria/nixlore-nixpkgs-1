@@ -1,23 +1,30 @@
-From: "axman6" <axman6@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Incorrect license: xz
-Date: Mon, 13 Jan 2025 00:49:27 +0000
-Message-ID: <373326@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_python313Packages.cramjam_2.8.3_=E2=86=92_2.9.1?=
+Date: Mon, 13 Jan 2025 00:50:48 +0000
+Message-ID: <373327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373326
-X-GitHub-Login: axman6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373327
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+Please update cramjam to 2.9.1. From 2.9.0 it supports Python 3.13.
 
-The `xz` package states that the [license is either GPLv2 or LGPLv2](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/compression/xz/default.nix#L92) - this is true for some parts pf the package but not for developers using the library: https://tukaani.org/xz/#_licensing & https://github.com/tukaani-project/xz/blob/master/COPYING. The library itself is under a 0BSD license though some tools shipped with the release come under different licenses: https://github.com/tukaani-project/xz/blob/master/COPYING. This looks somewhat complicated to resolve accurately, but it feels that at least the `.dev` output likely should not have the same `.meta.license` field as `.out` which _may_(?) contain binaries which need another license.
+## Package information
 
+- Package name: python313Packages.cramjam
+- Latest released version: 2.9.1
+- Current version on the unstable channel: 2.8.3
+
+## Checklist
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
 ## Notify maintainers
 
-@svanderburg 
+@veprbl
 
 ---
 
@@ -31,4 +38,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/373326
+GitHub: https://github.com/NixOS/nixpkgs/issues/373327

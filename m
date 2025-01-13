@@ -1,47 +1,96 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.sonarr: drop
-Date: Mon, 13 Jan 2025 00:57:34 +0000
-Message-ID: <373330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.sonarr: drop
+Date: Mon, 13 Jan 2025 00:57:35 +0000
+Message-ID: <373330.patch.b5be1ec96180@nixpkgs.nixlore.dev>
+In-Reply-To: <373330@nixpkgs.nixlore.dev>
+References: <373330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373330/commits/b5be1ec96180468cd7d96bcee84f095ad4237672
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Deprecated in 2022-06 and home-assistant migrated to aiopyarr instead.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/sonarr/default.nix         | 43 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 45 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/sonarr/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373330
-base-commit: cfa65e75532771700e9887492c6be78910d4d97e
+diff --git a/pkgs/development/python-modules/sonarr/default.nix b/pkgs/development/python-modules/sonarr/default.nix
+deleted file mode 100644
+index 479ae69e96b9..000000000000
+--- a/pkgs/development/python-modules/sonarr/default.nix
++++ /dev/null
+@@ -1,43 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  aiohttp,
+-  yarl,
+-  aresponses,
+-  pytest-asyncio,
+-  pytestCheckHook,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "sonarr";
+-  version = "0.3.0";
+-  format = "setuptools";
+-
+-  src = fetchFromGitHub {
+-    owner = "ctalkington";
+-    repo = "python-sonarr";
+-    rev = version;
+-    sha256 = "0gi34951qhzzrq59hj93mnkid8cvvknlamkhir6ya9mb23fr7bya";
+-  };
+-
+-  propagatedBuildInputs = [
+-    aiohttp
+-    yarl
+-  ];
+-
+-  nativeCheckInputs = [
+-    aresponses
+-    pytest-asyncio
+-    pytestCheckHook
+-  ];
+-
+-  pythonImportsCheck = [ "sonarr" ];
+-
+-  meta = with lib; {
+-    description = "Asynchronous Python client for the Sonarr API";
+-    homepage = "https://github.com/ctalkington/python-sonarr";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ dotlambda ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 8bd8f32db7a3..85db7cd6755d 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -648,6 +648,7 @@ mapAliases ({
+   smmap2 = throw "smmap2 has been deprecated, use smmap instead."; # added 2020-03-14
+   smpp_pdu = smpp-pdu; # added 2024-03-05
+   somecomfort = throw "somecomfort was removed because Home Assistant switched to aiosomecomfort"; # added 2023-02-01
++  sonarr = throw "sonarr has been deprecated and removed"; # added 2025-10-13
+   solaredge = throw "solaredge was removed because Home Assistant switched to aiosolaredge"; # added 2024-07-15
+   sorl_thumbnail = sorl-thumbnail; # added 2023-11-12
+   spacy_models = spacy-models; # added 2024-04-21
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 851b3f9c7d5b..33c4217bfd1f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15071,8 +15071,6 @@ self: super: with self; {
+ 
+   somweb = callPackage ../development/python-modules/somweb { };
+ 
+-  sonarr = callPackage ../development/python-modules/sonarr { };
+-
+   sonos-websocket = callPackage ../development/python-modules/sonos-websocket { };
+ 
+   sopel = callPackage ../development/python-modules/sopel { };

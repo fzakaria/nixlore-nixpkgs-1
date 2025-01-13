@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libossp_uuid: remove invalid ac_cv_va_copy value; fix darwin
-Date: Mon, 13 Jan 2025 11:02:15 +0000
-Message-ID: <369649.c2586798291@nixpkgs.nixlore.dev>
-In-Reply-To: <369649@nixpkgs.nixlore.dev>
-References: <369649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hashlink: fix build with gcc-14
+Date: Mon, 13 Jan 2025 12:58:21 +0000
+Message-ID: <369800.c2587039228@nixpkgs.nixlore.dev>
+In-Reply-To: <369800@nixpkgs.nixlore.dev>
+References: <369800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369649#issuecomment-2586798291
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369800#issuecomment-2587039228
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2190
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369800`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- hashlink

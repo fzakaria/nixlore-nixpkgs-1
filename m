@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.boto3-stubs: 1.35.97 -> 1.35.98, python313Packages.botocore-stubs: 1.35.97 -> 1.35.98
-Date: Mon, 13 Jan 2025 22:00:24 +0000
-Message-ID: <373565.c2588311728@nixpkgs.nixlore.dev>
-In-Reply-To: <373565@nixpkgs.nixlore.dev>
-References: <373565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.mypy-boto3-*: updates
+Date: Mon, 13 Jan 2025 22:02:36 +0000
+Message-ID: <373567.c2588315355@nixpkgs.nixlore.dev>
+In-Reply-To: <373567@nixpkgs.nixlore.dev>
+References: <373567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373565#issuecomment-2588311728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373567#issuecomment-2588315355
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,24 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 373565`
+Command: `nixpkgs-review pr 373567`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 14 packages built:
+  :white_check_mark: 12 packages built:
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.botocore-stubs
-- python313Packages.botocore-stubs.dist
-- python313Packages.types-aiobotocore
-- python313Packages.types-aiobotocore.dist
+- python312Packages.mypy-boto3-ec2
+- python312Packages.mypy-boto3-ec2.dist
+- python312Packages.mypy-boto3-kafkaconnect
+- python312Packages.mypy-boto3-kafkaconnect.dist
+- python312Packages.mypy-boto3-transcribe
+- python312Packages.mypy-boto3-transcribe.dist
+- python313Packages.mypy-boto3-ec2
+- python313Packages.mypy-boto3-ec2.dist
+- python313Packages.mypy-boto3-kafkaconnect
+- python313Packages.mypy-boto3-kafkaconnect.dist
+- python313Packages.mypy-boto3-transcribe
+- python313Packages.mypy-boto3-transcribe.dist

@@ -1,58 +1,49 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/release-notes: move hardware.alsa changes to 25.05
-Date: Mon, 13 Jan 2025 19:22:01 +0000
-Message-ID: <373529.patch.afcdbf388200@nixpkgs.nixlore.dev>
-In-Reply-To: <373529@nixpkgs.nixlore.dev>
-References: <373529@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signalbackup-tools: 20250107 -> 20250113-1
+Date: Mon, 13 Jan 2025 19:23:43 +0000
+Message-ID: <373530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373529/commits/afcdbf388200bd2023647196f4c29ebf246b6213
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373530
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2411.section.md | 9 ++++-----
- nixos/doc/manual/release-notes/rl-2505.section.md | 3 +++
- 2 files changed, 7 insertions(+), 5 deletions(-)
+Update to latest version. No changes that effect build.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index cefcb14e1bbb..339c4bb38c36 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -936,16 +936,15 @@ The `sound` options have been largely removed, as they are unnecessary for most
- 
- If you set `sound.enable` in your configuration:
-   - If you are using Pulseaudio or PipeWire, simply remove that option
--  - If you are using ALSA as your only sound system (no sound server), set `hardware.alsa.enable = true` instead
-+  - If you are not using an external sound server, and want volumes to be persisted across shutdowns, set `hardware.alsa.enablePersistence = true` instead
- 
- If you set `sound.enableOSSEmulation` in your configuration:
-   - Make sure it is still necessary, as very few applications actually use OSS
--  - If necessary, set `hardware.alsa.enableOSSEmulation = true`
-+  - If necessary, set `boot.kernelModules = [ "snd_pcm_oss" ]`
- 
- If you set `sound.extraConfig` in your configuration:
--  - If you are using a sound server, like Pulseaudio, JACK or PipeWire, migrate your configuration to that
--  - If you are using ALSA as your only sound system, check if you can use the new structured ALSA options `hardware.alsa.defaultDevice`, `hardware.alsa.cardAliases`, `hardware.alsa.controls`, etc.
--  - Otherwise, move your configuration directly into `hardware.alsa.config`
-+  - If you are using another sound server, like Pulseaudio, JACK or PipeWire, migrate your configuration to that
-+  - If you are not using an external sound server, set `environment.etc."asound.conf".text = yourExtraConfig` instead
- 
- If you set `sound.mediaKeys` in your configuration:
-   - Preferably switch to handling media keys in your desktop environment/compositor
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index 0c28f1d79f74..2040bbe07459 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -359,6 +359,9 @@
- - The paperless module now has an option for regular automatic export of
-   documents data using the integrated document exporter.
- 
-+- New options for the declarative configuration of the user space part of ALSA have been introduced under [hardware.alsa](options.html#opt-hardware.alsa.enable), including setting the default capture and playback device, defining sound card aliases and volume controls.
-+  Note: these are intended for users not running a sound server like PulseAudio or PipeWire, but having ALSA as their only sound system.
-+
- - Caddy can now be built with plugins by using `caddy.withPlugins`, a `passthru` function that accepts an attribute set as a parameter. The `plugins` argument represents a list of Caddy plugins, with each Caddy plugin being a versioned module. The `hash` argument represents the `vendorHash` of the resulting Caddy source code with the plugins added.
- 
-   Example:
+Diff: https://github.com/bepaald/signalbackup-tools/compare/20250107...20250113-1
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373530
+base-commit: b2ddf2d7d6bf66d07b305246d9d4f750d8bd3282

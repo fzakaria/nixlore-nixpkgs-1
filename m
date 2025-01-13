@@ -1,31 +1,112 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.pytest-md-report: update disabled
-Date: Mon, 13 Jan 2025 10:12:59 +0000
-Message-ID: <373407.patch.956d259f04e3@nixpkgs.nixlore.dev>
-In-Reply-To: <373407@nixpkgs.nixlore.dev>
-References: <373407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.levenshtein: 0.26.0 -> 0.26.1
+Date: Mon, 13 Jan 2025 10:17:54 +0000
+Message-ID: <373405.c2586705132@nixpkgs.nixlore.dev>
+In-Reply-To: <373405@nixpkgs.nixlore.dev>
+References: <373405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373407/commits/956d259f04e365d28d34c321ddc5f649d6e645e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373405#issuecomment-2586705132
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytest-md-report/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pytest-md-report/default.nix b/pkgs/development/python-modules/pytest-md-report/default.nix
-index a5e18b9f062d..8bdb260b6e3d 100644
---- a/pkgs/development/python-modules/pytest-md-report/default.nix
-+++ b/pkgs/development/python-modules/pytest-md-report/default.nix
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   version = "0.6.3";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     pname = "pytest_md_report";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373405`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.autofaiss
+- python312Packages.autofaiss.dist
+- python313Packages.autofaiss
+- python313Packages.autofaiss.dist
+
+  :white_check_mark: 80 packages built:
+
+- anime-downloader
+- anime-downloader.dist
+- apostrophe
+- atomic-operator
+- atomic-operator.dist
+- creds
+- creds.dist
+- eyewitness
+- gnome-pass-search-provider
+- ibus-engines.uniemoji
+- knowsmore
+- knowsmore.dist
+- mokuro
+- mokuro.dist
+- mov-cli
+- mov-cli.dist
+- nitrokey-fido2-firmware
+- osc-cli
+- osc-cli.dist
+- puddletag
+- puddletag.dist
+- pynitrokey (python312Packages.pynitrokey)
+- pynitrokey.dist (python312Packages.pynitrokey.dist)
+- python312Packages.attacut
+- python312Packages.attacut.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.epitran
+- python312Packages.epitran.dist
+- python312Packages.fire
+- python312Packages.fire.dist
+- python312Packages.fuzzywuzzy
+- python312Packages.fuzzywuzzy.dist
+- python312Packages.levenshtein
+- python312Packages.levenshtein.dist
+- python312Packages.manga-ocr
+- python312Packages.manga-ocr.dist
+- python312Packages.nkdfu
+- python312Packages.nkdfu.dist
+- python312Packages.panphon
+- python312Packages.panphon.dist
+- python312Packages.pdf2docx
+- python312Packages.pdf2docx.dist
+- python312Packages.ssg
+- python312Packages.ssg.dist
+- python312Packages.thefuzz
+- python312Packages.thefuzz.dist
+- trytond (python312Packages.trytond)
+- trytond.dist (python312Packages.trytond.dist)
+- python312Packages.videocr
+- python312Packages.videocr.dist
+- python313Packages.attacut
+- python313Packages.attacut.dist
+- python313Packages.epitran
+- python313Packages.epitran.dist
+- python313Packages.fire
+- python313Packages.fire.dist
+- python313Packages.fuzzywuzzy
+- python313Packages.fuzzywuzzy.dist
+- python313Packages.levenshtein
+- python313Packages.levenshtein.dist
+- python313Packages.nkdfu
+- python313Packages.nkdfu.dist
+- python313Packages.panphon
+- python313Packages.panphon.dist
+- python313Packages.pdf2docx
+- python313Packages.pdf2docx.dist
+- python313Packages.ssg
+- python313Packages.ssg.dist
+- python313Packages.thefuzz
+- python313Packages.thefuzz.dist
+- python313Packages.trytond
+- python313Packages.trytond.dist
+- python313Packages.videocr
+- python313Packages.videocr.dist
+- streamcontroller
+- sublime-music
+- sublime-music.dist
+- ulauncher
+- ulauncher.dist

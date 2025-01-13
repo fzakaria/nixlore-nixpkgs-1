@@ -1,15 +1,23 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Freax13" <Freax13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] endless-sky: fix cross build
-Date: Mon, 13 Jan 2025 18:56:36 +0000
-Message-ID: <373468.merged.1736794596@nixpkgs.nixlore.dev>
-In-Reply-To: <373468@nixpkgs.nixlore.dev>
-References: <373468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gef: 2024.06 -> 2025.01
+Date: Mon, 13 Jan 2025 18:57:57 +0000
+Message-ID: <373445.r2547570046@nixpkgs.nixlore.dev>
+In-Reply-To: <373445@nixpkgs.nixlore.dev>
+References: <373445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373468
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373445#pullrequestreview-2547570046
+X-GitHub-Login: Freax13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93bcc1922d54911f61499e95925fe4e7ced00620.
+Approved.
+
+Looks good to me, thanks!
+
+Tested on x86-64 linux.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: Freax13 <Freax13@users.noreply.github.com>

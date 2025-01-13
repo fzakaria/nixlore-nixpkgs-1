@@ -1,15 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [release-24.11] treewide: migrate fetchgit rev = "refs/tags/..." to tag
-Date: Mon, 13 Jan 2025 00:05:27 +0000
-Message-ID: <373256.c2585976348@nixpkgs.nixlore.dev>
-In-Reply-To: <373256@nixpkgs.nixlore.dev>
-References: <373256@nixpkgs.nixlore.dev>
+Subject: Re: Package request: sonarr-bin
+Date: Mon, 13 Jan 2025 00:08:21 +0000
+Message-ID: <373246.c2585977814@nixpkgs.nixlore.dev>
+In-Reply-To: <373246@nixpkgs.nixlore.dev>
+References: <373246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373256#issuecomment-2585976348
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373246#issuecomment-2585977814
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I see, It prevent backporting bot working properly many times.
+Shouldn't the package be built on nixos hydra and cached? Is there a reason that this isn't occurring? IIUC as long as it is freely licensed (which it seems to be) it should be built.

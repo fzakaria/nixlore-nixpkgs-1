@@ -1,73 +1,17 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] astal: init at 0-unstable-2025-01-12
-Date: Sun, 12 Jan 2025 23:12:35 +0000
-Message-ID: <368338.c2585957748@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jan 2025 07:40:14 +0000
+Message-ID: <368338.r2545907375@nixpkgs.nixlore.dev>
 In-Reply-To: <368338@nixpkgs.nixlore.dev>
 References: <368338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368338#issuecomment-2585957748
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368338#pullrequestreview-2545907375
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 368338`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- astal.cava
-- astal.tray
-
-  :white_check_mark: 16 packages built:
-
-- astal.apps
-- astal.astal3
-- astal.astal4
-- astal.auth
-- astal.battery
-- astal.bluetooth
-- astal.gjs
-- astal.greet
-- astal.hyprland
-- astal.io
-- astal.mpris
-- astal.network
-- astal.notifd
-- astal.powerprofiles
-- astal.river
-- astal.wireplumber
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- astal.cava
-- astal.tray
-
-  :white_check_mark: 16 packages built:
-
-- astal.apps
-- astal.astal3
-- astal.astal4
-- astal.auth
-- astal.battery
-- astal.bluetooth
-- astal.gjs
-- astal.greet
-- astal.hyprland
-- astal.io
-- astal.mpris
-- astal.network
-- astal.notifd
-- astal.powerprofiles
-- astal.river
-- astal.wireplumber
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

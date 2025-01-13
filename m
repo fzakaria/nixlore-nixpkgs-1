@@ -1,27 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/nixpkgs: add option to specify Nixpkgs source path
-Date: Mon, 13 Jan 2025 07:12:03 +0000
-Message-ID: <373201.rc1912752383@nixpkgs.nixlore.dev>
-In-Reply-To: <373201.rc1912495535@nixpkgs.nixlore.dev>
-References: <373201@nixpkgs.nixlore.dev> <373201.rc1912495535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lvm2: put the profile scripts into `etc/profile.d`
+Date: Mon, 13 Jan 2025 07:15:42 +0000
+Message-ID: <373288.c2586357765@nixpkgs.nixlore.dev>
+In-Reply-To: <373288@nixpkgs.nixlore.dev>
+References: <373288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373201#discussion_r1912752383
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373288#issuecomment-2586357765
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
-> @@ -157,6 +157,30 @@ in
-> [...]
-> +          url = "https://github.com/NixOS/nixpkgs/archive/3f0a8ac25fb6.tar.gz";
-> +          sha256 = "10i7fllqjzq171afzhdf2d9r1pk9irvmq5n55h92rc47vlaabvr4";
-> +        }
-> +      '';
-> +      description = ''
-> +        If set, the path to the Nixpkgs source that will be used by the
-> +        `nixos-rebuild` tool to build the NixOS system, otherwise the default
-> +        is to use the `<nixpkgs>` channel.
-
-Done.
+You still seem to have 11 commits from another branch in this PR. I suggest you rebase interactively and drop them - those are probably commits that were on master already, but didn't make their way to staging at the time, yet.

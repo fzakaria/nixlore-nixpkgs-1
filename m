@@ -1,27 +1,17 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fertilizer: init at 0.3.0
-Date: Sun, 12 Jan 2025 17:50:11 +0000
-Message-ID: <366988.rc1912501322@nixpkgs.nixlore.dev>
-In-Reply-To: <366988.rc1911871449@nixpkgs.nixlore.dev>
-References: <366988@nixpkgs.nixlore.dev> <366988.rc1911871449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfproviderdocs: init at 0.12.1
+Date: Mon, 13 Jan 2025 14:58:02 +0000
+Message-ID: <366576.c2587333906@nixpkgs.nixlore.dev>
+In-Reply-To: <366576@nixpkgs.nixlore.dev>
+References: <366576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366988#discussion_r1912501322
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366576#issuecomment-2587333906
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fe/fertilizer/package.nix b/pkgs/by-name/fe/fertilizer/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    requests-mock
-> +  ];
-> +
-> +  pythonImportsCheck = [ "fertilizer" ];
-> +
-> +  meta = {
-> +    description = "Cross-seeding tool for music";
-> +    homepage = "https://github.com/moleculekayak/fertilizer";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Yeah I will, I'm just away from a computer at the moment.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5080

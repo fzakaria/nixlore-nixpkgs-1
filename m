@@ -1,74 +1,126 @@
 From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] python312Packages.eth-keyfile: 0.8.0 -> 0.8.1
-Date: Mon, 13 Jan 2025 21:43:28 +0000
-Message-ID: <373563.patch.5950ae0f2d7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] python312Packages.web3: 6.5.0 -> 7.6.1
+Date: Mon, 13 Jan 2025 21:43:29 +0000
+Message-ID: <373563.patch.1a400c9182f9@nixpkgs.nixlore.dev>
 In-Reply-To: <373563@nixpkgs.nixlore.dev>
 References: <373563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563/commits/5950ae0f2d7bbb6e7bfc53f83fd685e180b69f0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563/commits/1a400c9182f9182426173c1b9c60c41d4137a03f
 X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/eth-keyfile/default.nix    | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ .../python-modules/web3/default.nix           | 61 +++++++++++++++----
+ 1 file changed, 48 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/eth-keyfile/default.nix b/pkgs/development/python-modules/eth-keyfile/default.nix
-index 8175b2cfe761..0d16bc1ff21a 100644
---- a/pkgs/development/python-modules/eth-keyfile/default.nix
-+++ b/pkgs/development/python-modules/eth-keyfile/default.nix
-@@ -3,30 +3,30 @@
+diff --git a/pkgs/development/python-modules/web3/default.nix b/pkgs/development/python-modules/web3/default.nix
+index 08fc850f9e50..df894986b3ed 100644
+--- a/pkgs/development/python-modules/web3/default.nix
++++ b/pkgs/development/python-modules/web3/default.nix
+@@ -2,7 +2,8 @@
+   lib,
    buildPythonPackage,
    fetchFromGitHub,
-   setuptools,
-+  # dependencies
-   eth-keys,
-   eth-utils,
-   pycryptodome,
-+  # nativeCheckInputs
-   pytestCheckHook,
 -  pythonOlder,
++  setuptools,
++  # dependencies
+   aiohttp,
+   eth-abi,
+   eth-account,
+@@ -14,22 +15,32 @@
+   jsonschema,
+   lru-dict,
+   protobuf,
++  pydantic,
+   requests,
++  types-requests,
+   websockets,
++  # nativeCheckInputs
++  eth-tester,
++  flaky,
++  hypothesis,
++  py-evm,
++  pytest-asyncio_0_21,
++  pytestCheckHook,
++  pytest-mock,
++  pytest-xdist,
++  pyunormalize,
  }:
  
  buildPythonPackage rec {
-   pname = "eth-keyfile";
--  version = "0.8.0";
-+  version = "0.8.1";
-   pyproject = true;
--  disabled = pythonOlder "3.8";
+   pname = "web3";
+-  version = "6.5.0";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.7";
++  version = "7.6.1";
++  pyproject = true;
  
    src = fetchFromGitHub {
      owner = "ethereum";
-     repo = "eth-keyfile";
+     repo = "web3.py";
 -    rev = "v${version}";
+-    hash = "sha256-RNWCZQjcse415SSNkHhMWckDcBJGFZnjisckF7gbYY8=";
 +    tag = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-797yhHuU9/lm96YKxl3SZ5IQAwDxDSYkLkiBdAHh0Uk=";
-+    hash = "sha256-HufsN3aXdQErcQmnG2PZnEm5joqpy4f8IWNm3VrzJSY=";
++    hash = "sha256-rpXSkQtqUZiCLMF2XlElbsjFjJmX+3j/NdAU2oaPU54=";
    };
  
-   build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     eth-keys
-     eth-utils
-     pycryptodome
-@@ -36,10 +36,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "eth_keyfile" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Tools for handling the encrypted keyfile format used to store private keys";
-     homepage = "https://github.com/ethereum/eth-keyfile";
--    license = licenses.mit;
--    maintainers = [ ];
-+    changelog = "https://github.com/ethereum/eth-keyfile/blob/v${version}/CHANGELOG.rst";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ hellwolf ];
+   # Note: to reflect the extra_requires in main/setup.py.
+@@ -37,7 +48,9 @@ buildPythonPackage rec {
+     ipfs = [ ipfshttpclient ];
    };
- }
+ 
+-  propagatedBuildInputs =
++  build-system = [ setuptools ];
++
++  dependencies =
+     [
+       aiohttp
+       eth-abi
+@@ -52,16 +65,38 @@ buildPythonPackage rec {
+       jsonschema
+       lru-dict
+       protobuf
++      pydantic
+       requests
++      types-requests
+       websockets
+     ];
+ 
+-  # TODO: package eth-tester required for tests
+-  doCheck = false;
++  nativeCheckInputs = [
++    eth-tester
++    flaky
++    hypothesis
++    py-evm
++    pytest-asyncio_0_21
++    pytestCheckHook
++    pytest-mock
++    pytest-xdist
++    pyunormalize
++  ];
++
++  disabledTests = [
++    # side-effect: runs pip online check and is blocked by sandbox
++    "test_install_local_wheel"
++    # not sure why they fail
++    "test_init_multiple_contracts_performance"
++    "test_async_init_multiple_contracts_performance"
++  ];
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py --replace "types-protobuf==3.19.13" "types-protobuf"
+-  '';
++  disabledTestPaths = [
++    # requires geth library and binaries
++    "tests/integration/go_ethereum"
++    # requires local running beacon node
++    "tests/beacon"
++  ];
+ 
+   pythonImportsCheck = [ "web3" ];
+ 

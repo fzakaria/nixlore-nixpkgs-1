@@ -1,15 +1,59 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] aider-chat: refactor (make it available as both a python package and an application)
-Date: Mon, 13 Jan 2025 12:27:51 +0000
-Message-ID: <373160.c2586974749@nixpkgs.nixlore.dev>
-In-Reply-To: <373160@nixpkgs.nixlore.dev>
-References: <373160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.mmengine: 0.10.5 -> 0.10.6
+Date: Mon, 13 Jan 2025 12:29:21 +0000
+Message-ID: <373421.c2586977946@nixpkgs.nixlore.dev>
+In-Reply-To: <373421@nixpkgs.nixlore.dev>
+References: <373421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373160#issuecomment-2586974749
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373421#issuecomment-2586977946
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the update !
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373421`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist

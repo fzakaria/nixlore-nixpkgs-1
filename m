@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShaddyDC" <ShaddyDC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.wagtail: 6.3.1 -> 6.3.2
-Date: Mon, 13 Jan 2025 16:53:13 +0000
-Message-ID: <373500.patch.833a4301c13b@nixpkgs.nixlore.dev>
-In-Reply-To: <373500@nixpkgs.nixlore.dev>
-References: <373500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llm-anthropic: init at 0.11
+Date: Mon, 13 Jan 2025 16:54:21 +0000
+Message-ID: <373495.r2547236396@nixpkgs.nixlore.dev>
+In-Reply-To: <373495@nixpkgs.nixlore.dev>
+References: <373495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373500/commits/833a4301c13ba0360f66c465d411fb176d699c99
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373495#pullrequestreview-2547236396
+X-GitHub-Login: ShaddyDC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wagtail/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/wagtail/default.nix b/pkgs/development/python-modules/wagtail/default.nix
-index 172dfea908f7..0e6aa006fb15 100644
---- a/pkgs/development/python-modules/wagtail/default.nix
-+++ b/pkgs/development/python-modules/wagtail/default.nix
-@@ -26,14 +26,14 @@
- 
- buildPythonPackage rec {
-   pname = "wagtail";
--  version = "6.3.1";
-+  version = "6.3.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-k4dsx6O/z/9MA5OUlWLL8knyRMTKZT1Yoturc39FVxU=";
-+    hash = "sha256-5CcSIr0kmAQKYN1eJyKNzUgcwjEKqPyVHw9OI9IPvFA=";
-   };
- 
-   postPatch = ''
+Tested like this:
+```
+› nix-shell -E 'with import (fetchTarball "https://github.com/NixOS/nixpkgs/archive/pull/373495/head.tar.gz") {}; mkShell { buildInputs = [ (python3.withPackages (ps: [ ps.llm ps.llm-anthropic ])) ]; }'
+› llm keys set anthropic --value "$(llm keys get claude)"
+› llm prompt --model claude-3.5-sonnet "give me some random text as a test"
+Here's some random text:
+
+The purple elephant danced through fields of neon mushrooms while reciting Shakespeare backwards. Meanwhile, three clockwork penguins wearing top hats debated the merits of underwater basket weaving. A passing cloud shaped like a teapot sprinkled cinnamon rain onto a chorus of singing cacti. 
+
+The mechanical giraffe's quantum physics lecture was interrupted by a breakdancing squad of mathematical equations. In the distance, a library of forgotten dreams collected dust on shelves made from crystallized laughter. As the sun set, it turned into a disco ball, casting rainbow reflections across the surface of a lake filled with floating origami boats.
+
+That should work as some suitably random test text!
+```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373495`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.llm-anthropic
+- python312Packages.llm-anthropic.dist
+- python313Packages.llm-anthropic
+- python313Packages.llm-anthropic.dist
+
+Reviewed-by: ShaddyDC <ShaddyDC@users.noreply.github.com>

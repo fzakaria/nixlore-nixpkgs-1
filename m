@@ -1,19 +1,28 @@
-From: "Aos Dabbagh" <25783780+aos@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] init
-Date: Mon, 13 Jan 2025 16:04:51 +0000
-Message-ID: <373495.patch.e202ba3780d1@nixpkgs.nixlore.dev>
-In-Reply-To: <373495@nixpkgs.nixlore.dev>
-References: <373495@nixpkgs.nixlore.dev>
+Subject: Re: 1password cli stuck on read
+Date: Mon, 13 Jan 2025 16:08:14 +0000
+Message-ID: <373415.c2587543172@nixpkgs.nixlore.dev>
+In-Reply-To: <373415@nixpkgs.nixlore.dev>
+References: <373415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373495/commits/e202ba3780d1de1f6dac4a3f1986c72d26962d87
-X-GitHub-Login: aos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373415#issuecomment-2587543172
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Hmm, interesting. I wonder what makes it work for you. I'm on wayland, sway, nixpkgs-unstable, . Apparently the package definition of NixOS also isn't the problem here. I've reused the latest definition and overridden the `src` to switch to different versions. Here are the results:
 
----
-[nixlore: this commit changes 46198 files, too many to show as a patch.]
+* 8.10.23: success
+* 8.10.36: success
+* 8.10.40: success
+* 8.10.41: not found
+* 8.10.42: not found
+* 8.10.43: not found
+* 8.10.44: fail
+* 8.10.46: fail
+* 8.10.48: fail
+* 8.10.56: fail
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/e202ba3780d1de1f6dac4a3f1986c72d26962d87.patch
+So apparently something changed between 8.10.40 and 8.10.44.

@@ -1,19 +1,19 @@
-From: "DonOregano" <DonOregano@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dia no longer supports creating and opening gzipped .dia files
-Date: Mon, 13 Jan 2025 22:01:26 +0000
-Message-ID: <373513.c2588313513@nixpkgs.nixlore.dev>
-In-Reply-To: <373513@nixpkgs.nixlore.dev>
-References: <373513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib/cli: add wrappingValueString option to `toGNUCommandLineShell`
+Date: Mon, 13 Jan 2025 22:09:26 +0000
+Message-ID: <373332.c2588325972@nixpkgs.nixlore.dev>
+In-Reply-To: <373332@nixpkgs.nixlore.dev>
+References: <373332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373513#issuecomment-2588313513
-X-GitHub-Login: DonOregano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373332#issuecomment-2588325972
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I realize that the title does not match the steps to reproduce. Attached is a file that has worked perfectly to open until now, but where I only get a message box with "Error loading diagram <path to file>", and the following output on stdout:
-`.../block_diagram.dia:1: parser error : Start tag expected, '<' not found`
+Ah, I understand your point now. 
 
-Rename the file to block_diagram.dia, github does not allow the upload of a .dia file, but wanted the extension. Do not unpack the file, dia is supposed to do that itself!
-[block_diagram.dia.gz](https://github.com/user-attachments/files/18402554/block_diagram.dia.gz)
+While `escapeShellArgs` would properly escape this input: `[ "--foo" "bar" ]`, it *wouldn't* escape this input: `[ "--foo=bar" ]`. If a program only accepts command line arguments via the `=` syntax (something I've experienced), and you need to escape the option's value, I don't know of a clean way to do that currently via escaping functions. 
+
+If you'd like, I can clarify this in the documentation.

@@ -1,25 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "da-luce" <da-luce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.sonarr: drop
-Date: Mon, 13 Jan 2025 02:06:07 +0000
-Message-ID: <373330.rc1912600017@nixpkgs.nixlore.dev>
-In-Reply-To: <373330.patch.f15fea45025a@nixpkgs.nixlore.dev>
-References: <373330@nixpkgs.nixlore.dev> <373330.patch.f15fea45025a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] astroterm: init at 1.0.4, maintainers: add da-luce
+Date: Mon, 13 Jan 2025 02:06:54 +0000
+Message-ID: <373316.rc1912600197@nixpkgs.nixlore.dev>
+In-Reply-To: <373316.rc1912588791@nixpkgs.nixlore.dev>
+References: <373316@nixpkgs.nixlore.dev> <373316.rc1912588791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373330#discussion_r1912600017
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373316#discussion_r1912600197
+X-GitHub-Login: da-luce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -648,6 +648,7 @@ mapAliases ({
->    smmap2 = throw "smmap2 has been deprecated, use smmap instead."; # added 2020-03-14
->    smpp_pdu = smpp-pdu; # added 2024-03-05
->    somecomfort = throw "somecomfort was removed because Home Assistant switched to aiosomecomfort"; # added 2023-02-01
-> +  sonarr = throw "sonarr has been deprecated and removed"; # added 2025-10-13
+> diff --git a/pkgs/by-name/as/astroterm/package.nix b/pkgs/by-name/as/astroterm/package.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +  };
+> +
+> +  bsc5File = fetchurl {
+> +    url = "http://tdc-www.harvard.edu/catalogs/BSC5";
+> +    sha256 = "e471d02eaf4eecb61c12f879a1cb6432ba9d7b68a9a8c5654a1eb42a0c8cc340";
+> +  };
+> +
+> +  mesonFlags = [ "-Dprefer_static=false" ];
 
-```suggestion
-  sonarr = throw "sonarr has been deprecated and removed"; # added 2025-01-13
-```
-typo
+That's a relic from when I was packaging for Homebrew. Removed.

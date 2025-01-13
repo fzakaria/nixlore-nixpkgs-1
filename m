@@ -1,27 +1,30 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.netbox-floorplan-plugin: init at 0.6.0
-Date: Sun, 12 Jan 2025 21:18:40 +0000
-Message-ID: <367107.rc1912538973@nixpkgs.nixlore.dev>
-In-Reply-To: <367107.rc1912485208@nixpkgs.nixlore.dev>
-References: <367107@nixpkgs.nixlore.dev> <367107.rc1912485208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.virtual-glob: init at 0.2.0
+Date: Mon, 13 Jan 2025 07:11:12 +0000
+Message-ID: <367475.rc1912751876@nixpkgs.nixlore.dev>
+In-Reply-To: <367475.patch.ccc74115160d@nixpkgs.nixlore.dev>
+References: <367475@nixpkgs.nixlore.dev> <367475.patch.ccc74115160d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367107#discussion_r1912538973
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367475#discussion_r1912751876
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/netbox-floorplan-plugin/default.nix b/pkgs/development/python-modules/netbox-floorplan-plugin/default.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/development/python-modules/virtual-glob/default.nix b/pkgs/development/python-modules/virtual-glob/default.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +  preFixup = ''
-> +    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
-> +  '';
 > +
-> +  pythonImportsCheck = [ "netbox_floorplan" ];
+> +  pythonImportsCheck = [
+> +    "virtual_glob"
+> +  ];
 > +
-> +  meta = with lib; {
-> +    description = "A netbox plugin providing floorplan mapping capability for locations and sites.";
+> +  disabledTests = lib.optionals (pythonAtLeast "3.13.1") [
+> +    "test_baseline_pathlib[a/b/c/d.txt;**]"
+> +    "test_baseline_pathlib[a/b/c/d.txt;a/b/**]"
 
-Nevermind I was wrong ;)
+```suggestion
+    "test_baseline_pathlib"
+```
+Think our current disabledTests setup does not like parametrized tests

@@ -1,13 +1,13 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] build-support: add new hooks
-Date: Mon, 13 Jan 2025 15:30:18 +0000
-Message-ID: <370869.rc1913382022@nixpkgs.nixlore.dev>
-In-Reply-To: <370869.patch.f8110737aeed@nixpkgs.nixlore.dev>
-References: <370869@nixpkgs.nixlore.dev> <370869.patch.f8110737aeed@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jan 2025 15:33:14 +0000
+Message-ID: <370869.rc1913386440@nixpkgs.nixlore.dev>
+In-Reply-To: <370869.rc1913382022@nixpkgs.nixlore.dev>
+References: <370869@nixpkgs.nixlore.dev> <370869.rc1913382022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370869#discussion_r1913382022
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370869#discussion_r1913386440
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,8 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    if [[ ! -w "$HOME" ]]; then
 > +        HOME=$(mkdir -p "$NIX_BUILD_TOP/.home")
 
-```sh
-HOME="$NIX_BUILD_TOP/.home"
-mkdir -p $HOME
-```
-because mkdir has no output
+Good point, fixed. Thank you.

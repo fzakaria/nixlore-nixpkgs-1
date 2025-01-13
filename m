@@ -1,105 +1,39 @@
-From: "Florian Franzen" <Florian.Franzen@gmail.com>
+From: "jthulhu" <adrien.lc.mathieu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] python312Packages.eth-keys: 0.5.0 -> 0.6.0
+Subject: [PATCH 3/3] lean4: 4.14.0 -> 4.15.0
 Date: Mon, 13 Jan 2025 21:43:27 +0000
-Message-ID: <373563.patch.757f4e6755ba@nixpkgs.nixlore.dev>
-In-Reply-To: <373563@nixpkgs.nixlore.dev>
-References: <373563@nixpkgs.nixlore.dev>
+Message-ID: <373564.patch.49b8bad2d783@nixpkgs.nixlore.dev>
+In-Reply-To: <373564@nixpkgs.nixlore.dev>
+References: <373564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563/commits/757f4e6755ba1bccea2146423461e4ef47caa3c6
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373564/commits/49b8bad2d783dfe7180b94f178c176f80954c659
+X-GitHub-Login: jthulhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Release notes: https://github.com/leanprover/lean4/releases/tag/v4.15.0
 ---
- .../python-modules/eth-keys/default.nix       | 42 +++++++------------
- 1 file changed, 15 insertions(+), 27 deletions(-)
+ pkgs/by-name/le/lean4/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/eth-keys/default.nix b/pkgs/development/python-modules/eth-keys/default.nix
-index c64470a2c485..95965af550f0 100644
---- a/pkgs/development/python-modules/eth-keys/default.nix
-+++ b/pkgs/development/python-modules/eth-keys/default.nix
-@@ -1,37 +1,37 @@
- {
-   lib,
--  buildPythonPackage,
-   fetchFromGitHub,
-+  buildPythonPackage,
-   setuptools,
--  asn1tools,
--  coincurve,
--  eth-hash,
-+  # dependencies
-   eth-typing,
-   eth-utils,
-+  # nativeCheckInputs
-+  asn1tools,
-   factory-boy,
-   hypothesis,
--  isPyPy,
-   pyasn1,
-   pytestCheckHook,
--  pythonOlder,
-+  coincurve,
-+  eth-hash,
-+  isPyPy,
- }:
+diff --git a/pkgs/by-name/le/lean4/package.nix b/pkgs/by-name/le/lean4/package.nix
+index 2e2ba3e6631a..5feafb9d2969 100644
+--- a/pkgs/by-name/le/lean4/package.nix
++++ b/pkgs/by-name/le/lean4/package.nix
+@@ -13,13 +13,13 @@
  
- buildPythonPackage rec {
-   pname = "eth-keys";
--  version = "0.5.0";
-+  version = "0.6.0";
-   pyproject = true;
--  disabled = pythonOlder "3.8";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lean4";
+-  version = "4.14.0";
++  version = "4.15.0";
  
    src = fetchFromGitHub {
-     owner = "ethereum";
-     repo = "eth-keys";
--    rev = "v${version}";
--    hash = "sha256-vyyaLCG2uIHXX0t93DmFq8/u0rZL+nsBsH2gfgjziyo=";
-+    tag = "v${version}";
-+    hash = "sha256-HyOfuzwldtqjjowW7HGdZ8RNMXNK3y2NrXUoeMlWJjs=";
+     owner = "leanprover";
+     repo = "lean4";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-xVQCbZLVSI+UiFoimw7TK1P5DQca412ss/9z3LzaxCQ=";
++    hash = "sha256-Xzuk41voBP93vsl3u/bBii9Y6DMfvi6UazKiLLABgHA=";
    };
  
-   build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     eth-typing
-     eth-utils
-   ];
-@@ -48,29 +48,17 @@ buildPythonPackage rec {
-     ++ lib.optional (!isPyPy) eth-hash.optional-dependencies.pysha3
-     ++ lib.optional isPyPy eth-hash.optional-dependencies.pycryptodome;
- 
--  disabledTests = [
--    # tests are broken
--    "test_compress_decompress_inversion"
--    "test_public_key_generation_is_equal"
--    "test_signing_is_equal"
--    "test_native_to_coincurve_recover"
--    "test_public_key_compression_is_equal"
--    "test_public_key_decompression_is_equal"
--    "test_signatures_with_high_s"
--    # timing sensitive
--    "test_encode_decode_pairings"
--  ];
--
-   pythonImportsCheck = [ "eth_keys" ];
- 
-   optional-dependencies = {
-     coincurve = [ coincurve ];
-   };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Common API for Ethereum key operations";
-     homepage = "https://github.com/ethereum/eth-keys";
--    license = licenses.mit;
--    maintainers = [ ];
-+    changelog = "https://github.com/ethereum/eth-keys/blob/v${version}/CHANGELOG.rst";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ hellwolf ];
-   };
- }
+   postPatch = ''

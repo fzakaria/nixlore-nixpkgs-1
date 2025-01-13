@@ -1,19 +1,30 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incorrect license: xz
-Date: Mon, 13 Jan 2025 01:13:36 +0000
-Message-ID: <373326.c2586016234@nixpkgs.nixlore.dev>
-In-Reply-To: <373326@nixpkgs.nixlore.dev>
-References: <373326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] astroterm: init at 1.0.4, maintainers: add da-luce
+Date: Mon, 13 Jan 2025 01:17:16 +0000
+Message-ID: <373316.rc1912587751@nixpkgs.nixlore.dev>
+In-Reply-To: <373316.patch.ae625955d527@nixpkgs.nixlore.dev>
+References: <373316@nixpkgs.nixlore.dev> <373316.patch.ae625955d527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373326#issuecomment-2586016234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373316#discussion_r1912587751
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the .dev output likely should not have the same .meta.license field as .out
+> diff --git a/pkgs/by-name/as/astroterm/package.nix b/pkgs/by-name/as/astroterm/package.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +  xxd,
+> +  meson,
+> +  ninja,
+> +  ncurses,
+> +  argtable,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
-I'm pretty sure per-output licensing isn't a thing, unfortunately.
-
-The best we can do is add all three licenses in the `meta.license` list and include comments explaining which license applies at any given time.
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
+Not blocking, but it'd be great to reduce the number of `rec`s in Nixpkgs!

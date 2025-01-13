@@ -1,30 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "amozeo" <amozeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.switchbot-api: 2.2.1 -> 2.3.1
-Date: Mon, 13 Jan 2025 08:25:10 +0000
-Message-ID: <373385.c2586472073@nixpkgs.nixlore.dev>
-In-Reply-To: <373385@nixpkgs.nixlore.dev>
-References: <373385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/nixpkgs: add option to specify Nixpkgs source path
+Date: Mon, 13 Jan 2025 08:25:48 +0000
+Message-ID: <373201.rc1912816825@nixpkgs.nixlore.dev>
+In-Reply-To: <373201.rc1912497863@nixpkgs.nixlore.dev>
+References: <373201@nixpkgs.nixlore.dev> <373201.rc1912497863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373385#issuecomment-2586472073
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373201#discussion_r1912816825
+X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
+> @@ -359,6 +383,16 @@ in
+> [...]
+> +    system.extraSystemBuilderCmds = lib.mkIf (
+> +      config.nixpkgs ? source
+> +    ) "ln -s ${config.nixpkgs.source} $out/nixpkgs";
+> +
+> +    # Set nixpkgs in NIX_PATH if nix-channel is disabled
+> +    nix.nixPath = lib.optional (
+> +      config.nixpkgs ? source && !config.nix.channel.enable
+> +    ) "nixpkgs=/run/current-system/nixpkgs";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I'm proposing to
 
-Command: `nixpkgs-review pr 373385`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.switchbot_cloud
-- python312Packages.switchbot-api
-- python312Packages.switchbot-api.dist
-- python313Packages.switchbot-api
-- python313Packages.switchbot-api.dist
+1. not symlinking `nixpkgs.source` in system derivation
+2. add enable option for behavior of adding `nixpkgs.source` to nix path

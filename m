@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes-controller-tools: 0.17.0 -> 0.17.1
-Date: Mon, 13 Jan 2025 13:45:00 +0000
-Message-ID: <373452.patch.a8d7d4d47d86@nixpkgs.nixlore.dev>
-In-Reply-To: <373452@nixpkgs.nixlore.dev>
-References: <373452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: give neovim its own neovim.section.md
+Date: Mon, 13 Jan 2025 13:50:44 +0000
+Message-ID: <373090.rc1913222965@nixpkgs.nixlore.dev>
+In-Reply-To: <373090.rc1912945949@nixpkgs.nixlore.dev>
+References: <373090@nixpkgs.nixlore.dev> <373090.rc1912945949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373452/commits/a8d7d4d47d863442473160529cfcd61661388c6d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373090#discussion_r1913222965
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubernetes-controller-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/doc/redirects.json b/doc/redirects.json
+> @@ -3772,10 +3779,12 @@
+>    "what-if-your-favourite-vim-plugin-isnt-already-packaged": [
+>      "index.html#what-if-your-favourite-vim-plugin-isnt-already-packaged"
+>    ],
+> -  "vim-plugin-specificities": [
+> -    "index.html#vim-plugin-specificities"
+> +  "neovim-plugin-specificities": [
+> +    "index.html#neovim-plugin-specificities",
+> +    "neovim-plugin-specificities#vim-plugin-specificities"
 
-diff --git a/pkgs/by-name/ku/kubernetes-controller-tools/package.nix b/pkgs/by-name/ku/kubernetes-controller-tools/package.nix
-index 413c950d2511..8fa94f902d1f 100644
---- a/pkgs/by-name/ku/kubernetes-controller-tools/package.nix
-+++ b/pkgs/by-name/ku/kubernetes-controller-tools/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "controller-tools";
--  version = "0.17.0";
-+  version = "0.17.1";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes-sigs";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ybm20A8VCbLZdS190O0VnzCKxasRg6zX2S8rEtB+igA=";
-+    sha256 = "sha256-6tqUWsI8SJsBOUO9i+czilOJWlflZ8Sj/rdnZaLJeSQ=";
-   };
- 
--  vendorHash = "sha256-QCl0IOWJzk1ddr8yS94Jh/RuGruK/0BLbFnIxbwV9pE=";
-+  vendorHash = "sha256-NX4e//77G+jTL2309x6+UEmFarsNWO/n0Pex2pJ+S/s=";
- 
-   ldflags = [
-     "-s"
+maybe ? Because I had seen the PR about the redirection and all I had an idea of what was going on, otherwise I think the feedback would have surprised me more. I understand the idea behind the redirects but as a maintainer it's one additional hurdle to contribute to the doc and the UX frustrated me quite a bit. I spent more time trying to work out the redirections rather than the doc changes. Note that I contribute to the doc reluctantly as a last resort so I am already grumpy by then ^^'
+First I think the errors should give a bit of context otherwise these errors popup without explanation.
+I dont know how hard that is but if we could use `redirects.jsonc` instead of `redirects.json`, one could document the format a bit at the top of the file and document the redirects later (it might not matter much though).
+the redirects executable differentiate between `rename` and `moved` content but it seemed articial. I believe this are no checks on the input arguments ? several times I ended up with wrong anchors or duplicates. 
+Is there any other possible value for path than "index.html" ? else we could default to that.

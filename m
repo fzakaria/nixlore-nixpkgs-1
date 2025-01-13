@@ -1,89 +1,56 @@
-From: "OptimoSupreme" <OptimoSupreme@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: onlyoffice-desktopeditors: installed fonts not listed
-Date: Mon, 13 Jan 2025 18:34:16 +0000
-Message-ID: <373521@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/public-inbox: fix test by creating Gitolite repositories
+Date: Mon, 13 Jan 2025 18:34:47 +0000
+Message-ID: <373522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373521
-X-GitHub-Login: OptimoSupreme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373522
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Previously in https://github.com/NixOS/nixpkgs/pull/308740 `BindReadOnlyPaths=` was fixed, but remained mounting non-existing Git repositories:
 
-- Stable (24.11)
+> vm-test-run-public-inbox> machine # [   19.503051] (ox-httpd)[1489]:
+> public-inbox-httpd.service: Failed to set up mount namespacing:
+> /var/lib/gitolite/repositories/user/repo1.git: No such file or directory
 
-### Describe the bug
+## Things done
 
-Installed font's (either system or user) do not appear as choices in the font drop down menu.
+- [X] Create Git repositories (**without** using gitolite anymore).
+- [X] Fix race condition between `curl` and `public-inbox-httpd.socket`
 
-### Steps to reproduce
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-1. Have font and and `onlyoffice-desktopeditors` installed:
-```
-  users.users = {
-    username = {
-      isNormalUser = true;
-      extraGroups = [ "corectrl" "networkmanager" "wheel" "libvirtd" ];
-      packages = with pkgs; [
-        libre-baskerville
-        onlyoffice-desktopeditors
-      ];
-    };
-  };
-```
-2. Try to change font from default to installed font
-
-### Expected behaviour
-
-See all fonts installed as available choices.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-_No response_
-
-### Additional context
-
-Without an adjustment to my nix config, all my fonts are available in GIMP and WPS Office.
-
-### System metadata
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.8, NixOS, 24.11 (Vicuna), 24.11.712512.3f0a8ac25fb6`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - channels(root): `"nixos-24.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-### Notify maintainers
-
-@GTrunSec @nh2 
+Ping @alyssais
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [X] I assert that this is a bug and not a support request.
-- [X] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [X] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/373521
+GitHub: https://github.com/NixOS/nixpkgs/pull/373522
+base-commit: c77d1fcab595c3bb9242d9b2fc6390e6d182e3e4

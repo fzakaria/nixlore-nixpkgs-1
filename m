@@ -1,18 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] freerdp3: 3.9.0 -> 3.10.3
-Date: Mon, 13 Jan 2025 19:35:13 +0000
-Message-ID: <369808.rc1913711958@nixpkgs.nixlore.dev>
-In-Reply-To: <369808.patch.30ad2116fc0b@nixpkgs.nixlore.dev>
-References: <369808@nixpkgs.nixlore.dev> <369808.patch.30ad2116fc0b@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jan 2025 19:35:35 +0000
+Message-ID: <369808.c2588027141@nixpkgs.nixlore.dev>
+In-Reply-To: <369808@nixpkgs.nixlore.dev>
+References: <369808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369808#discussion_r1913711958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369808#issuecomment-2588027141
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/freerdp/3.nix b/pkgs/applications/networking/remote/freerdp/3.nix
-> @@ -69,13 +69,13 @@
+> The errors in the nixpkgs-review seem related to remmina only. Freerdp3 can be built successfully.
 
-Can you also remove the unused buildPackages and fetchpatch?
+Remmina is one of the main consumers of freerdp3. If it doesn't build, we shouldn't merge this PR.

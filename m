@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.mmengine: 0.10.5 -> 0.10.6
-Date: Mon, 13 Jan 2025 19:28:37 +0000
-Message-ID: <373421.merged.1736796517@nixpkgs.nixlore.dev>
-In-Reply-To: <373421@nixpkgs.nixlore.dev>
-References: <373421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.fastexcel: init at 0.12.1
+Date: Mon, 13 Jan 2025 19:29:19 +0000
+Message-ID: <373419.rc1913705771@nixpkgs.nixlore.dev>
+In-Reply-To: <373419.rc1913136656@nixpkgs.nixlore.dev>
+References: <373419@nixpkgs.nixlore.dev> <373419.rc1913136656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373419#discussion_r1913705771
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9f2cb4a9e01792d457b0b954deab3c8993016be.
+> diff --git a/pkgs/development/python-modules/fastexcel/default.nix b/pkgs/development/python-modules/fastexcel/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  };
+> +
+> +  pythonImportsCheck = [
+> +    "fastexcel"
+> +  ];
+> +
+> +  # No tests present in the pypi archive
+> +  doCheck = false;
+
+Did you try setting sourceRoot?

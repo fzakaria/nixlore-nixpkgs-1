@@ -1,31 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.json-stream: 2.3.2 -> 2.3.3
-Date: Mon, 13 Jan 2025 09:34:48 +0000
-Message-ID: <373396.c2586609083@nixpkgs.nixlore.dev>
-In-Reply-To: <373396@nixpkgs.nixlore.dev>
-References: <373396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/renovate: Fix ShellCheck issue
+Date: Mon, 13 Jan 2025 09:36:59 +0000
+Message-ID: <373131.r2546124066@nixpkgs.nixlore.dev>
+In-Reply-To: <373131@nixpkgs.nixlore.dev>
+References: <373131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373396#issuecomment-2586609083
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373131#pullrequestreview-2546124066
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 373396`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- mitmproxy2swagger
-- mitmproxy2swagger.dist
-- python312Packages.json-stream
-- python312Packages.json-stream.dist
-- python313Packages.json-stream
-- python313Packages.json-stream.dist
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

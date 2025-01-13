@@ -1,42 +1,46 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Arne Keller" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .devcontainer: tweaks
-Date: Mon, 13 Jan 2025 12:24:30 +0000
-Message-ID: <373427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .devcontainer: tweaks
+Date: Mon, 13 Jan 2025 12:24:31 +0000
+Message-ID: <373427.patch.e9c59776b3d4@nixpkgs.nixlore.dev>
+In-Reply-To: <373427@nixpkgs.nixlore.dev>
+References: <373427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373427/commits/e9c59776b3d4824e13e9e0b9a96497bf18d0252a
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some suggestions from the original PR #211063, modified to actually work.
-
-Test via https://github.com/codespaces
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/373427
-base-commit: ec484e71c4a3926ca39cca88208f18f9105be3b5
+ .devcontainer/devcontainer.json | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/.devcontainer/devcontainer.json b/.devcontainer/devcontainer.json
+index 18afce75372b..02b2f9f0273d 100644
+--- a/.devcontainer/devcontainer.json
++++ b/.devcontainer/devcontainer.json
+@@ -3,7 +3,22 @@
+   "image": "mcr.microsoft.com/devcontainers/universal:2-linux",
+   "features": {
+     "ghcr.io/devcontainers/features/nix:1": {
+-      "multiUser": false
++      // fails in the devcontainer sandbox, enable sandbox via config instead
++      "multiUser": false,
++      "packages": "nixd,nixfmt-unstable",
++      "extraNixConfig": "experimental-features = nix-command flakes,sandbox = true"
++    }
++  },
++  "customizations": {
++    "vscode": {
++      "extensions": [
++        "jnoortheen.nix-ide"
++      ],
++      "settings": {
++        "nix.formatterPath": "nixfmt-rfc-style",
++        "nix.enableLanguageServer": true,
++        "nix.serverPath": "nixd"
++      }
+     }
+   },
+   "remoteEnv": {

@@ -1,54 +1,39 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.rmsd: switch to pypa builder
-Date: Mon, 13 Jan 2025 21:05:12 +0000
-Message-ID: <373555.patch.270356aa6021@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.rmsd: enable tests
+Date: Mon, 13 Jan 2025 21:05:13 +0000
+Message-ID: <373555.patch.cfd43ead5622@nixpkgs.nixlore.dev>
 In-Reply-To: <373555@nixpkgs.nixlore.dev>
 References: <373555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373555/commits/270356aa6021c84e83ed332113bfab393af630cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373555/commits/cfd43ead56226631f767be51c689df46c5ccccfe
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rmsd/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/rmsd/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/python-modules/rmsd/default.nix b/pkgs/development/python-modules/rmsd/default.nix
-index 80d3b1e8b546..825016480b35 100644
+index 825016480b35..6a3664440a78 100644
 --- a/pkgs/development/python-modules/rmsd/default.nix
 +++ b/pkgs/development/python-modules/rmsd/default.nix
-@@ -2,21 +2,28 @@
-   buildPythonPackage,
-   lib,
-   fetchPypi,
-+  numpy,
+@@ -5,6 +5,7 @@
+   numpy,
    scipy,
-+  setuptools,
+   setuptools,
++  pytestCheckHook,
  }:
  
  buildPythonPackage rec {
-   pname = "rmsd";
-   version = "1.6.4";
--  format = "setuptools";
--
--  propagatedBuildInputs = [ scipy ];
-+  pyproject = true;
+@@ -26,6 +27,8 @@ buildPythonPackage rec {
  
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-dhLsFGts45PitSVZxXw5FND3EOeHHWYrH8PZJEYoq+M=";
-   };
- 
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    numpy
-+    scipy
-+  ];
-+
    pythonImportsCheck = [ "rmsd" ];
  
++  nativeCheckInputs = [ pytestCheckHook ];
++
    meta = with lib; {
+     description = "Calculate root-mean-square deviation (RMSD) between two sets of cartesian coordinates";
+     mainProgram = "calculate_rmsd";

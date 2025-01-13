@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bzip2: Embed autoconf patch
-Date: Mon, 13 Jan 2025 20:09:46 +0000
-Message-ID: <373337.merged.1736798986@nixpkgs.nixlore.dev>
-In-Reply-To: <373337@nixpkgs.nixlore.dev>
-References: <373337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: add aarch64-linux
+Date: Mon, 13 Jan 2025 20:10:36 +0000
+Message-ID: <373536.c2588095612@nixpkgs.nixlore.dev>
+In-Reply-To: <373536@nixpkgs.nixlore.dev>
+References: <373536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373337
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373536#issuecomment-2588095612
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6269d0714b06991b0c2e5437574c8cc28d218484.
+@GaetanLepage I believe you have the ability to build aarch64-linux? If so, I welcome a `nixpkgs-review` and a PR review.

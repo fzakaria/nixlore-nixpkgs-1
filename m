@@ -1,24 +1,15 @@
-From: "David-Kopczynski" <David-Kopczynski@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.uptime-kuma.settings.DATA_DIR is not defined as default value
-Date: Sun, 15 Dec 2024 18:49:43 +0000
-Message-ID: <324105.c2544000994@nixpkgs.nixlore.dev>
-In-Reply-To: <324105@nixpkgs.nixlore.dev>
-References: <324105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-qbittorrent-exporter: init
+Date: Mon, 13 Jan 2025 20:54:12 +0000
+Message-ID: <324360.c2588177600@nixpkgs.nixlore.dev>
+In-Reply-To: <324360@nixpkgs.nixlore.dev>
+References: <324360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324105#issuecomment-2544000994
-X-GitHub-Login: David-Kopczynski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324360#issuecomment-2588177600
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After some tinkering around, I got the following symlink to work:
-
-```nix
-system.activationScripts.uptime-kuma = ''
-  mkdir -p /var/lib/private
-  chmod 700 /var/lib/private
-
-  ln -s YOUR_PATH_HERE /var/lib/private/uptime-kuma
-'';
-```
+I don't have a personal interest to push this to completion or maintain it going forward, so I'm closing this. Anybody is free to reuse the code in this PR to create their own PR instead :)

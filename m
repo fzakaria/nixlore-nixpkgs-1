@@ -1,40 +1,51 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] endless-sky: fix cross build
-Date: Mon, 13 Jan 2025 14:32:42 +0000
-Message-ID: <373468.patch.c6f41fa69a1b@nixpkgs.nixlore.dev>
-In-Reply-To: <373468@nixpkgs.nixlore.dev>
-References: <373468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.34.0 -> 2.34.1
+Date: Mon, 13 Jan 2025 14:32:59 +0000
+Message-ID: <373462.c2587265443@nixpkgs.nixlore.dev>
+In-Reply-To: <373462@nixpkgs.nixlore.dev>
+References: <373462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373468/commits/c6f41fa69a1b3de5dbe389d02450d334c43c5966
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373462#issuecomment-2587265443
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/endless-sky/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/en/endless-sky/package.nix b/pkgs/by-name/en/endless-sky/package.nix
-index a27bc6e31024..1fe5d05eff48 100644
---- a/pkgs/by-name/en/endless-sky/package.nix
-+++ b/pkgs/by-name/en/endless-sky/package.nix
-@@ -41,13 +41,16 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  nativeBuildInputs = [
-+    scons
-+  ];
-+
-   buildInputs = [
-     SDL2
-     libpng
-     libjpeg
-     glew
-     openal
--    scons
-     libmad
-     libuuid
-   ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373462`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fastfetch
+- fastfetch.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fastfetch
+- fastfetch.man
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- fastfetch
+- fastfetch.man
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- fastfetch
+- fastfetch.man

@@ -1,19 +1,19 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prowlarr: 1.28.2.4885 -> 1.29.2.4915
-Date: Mon, 13 Jan 2025 02:01:19 +0000
-Message-ID: <372321.r2545599888@nixpkgs.nixlore.dev>
-In-Reply-To: <372321@nixpkgs.nixlore.dev>
-References: <372321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: fix GO_NO_VENDOR_CHECKS for v1.23+
+Date: Mon, 13 Jan 2025 02:05:32 +0000
+Message-ID: <372367.c2586050379@nixpkgs.nixlore.dev>
+In-Reply-To: <372367@nixpkgs.nixlore.dev>
+References: <372367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372321#pullrequestreview-2545599888
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372367#issuecomment-2586050379
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > I saw that the automated backport failed, so I went ahead and raised #373274.
+> 
+> Oh sorry, forgot to link https://github.com/NixOS/nixpkgs/pull/373194 to this PR. 
 
-Works on `x86_64-linux`
-
-Reviewed-by: rhoriguchi <rhoriguchi@users.noreply.github.com>
+No worries! Thank you for raising that. I'll close mine as a duplicate.

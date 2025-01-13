@@ -1,15 +1,28 @@
-From: "qxrein" <qxrein@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/paperless: #242084 follow up to fix defaultText
-Date: Mon, 13 Jan 2025 14:47:32 +0000
-Message-ID: <373472.c2587304851@nixpkgs.nixlore.dev>
-In-Reply-To: <373472@nixpkgs.nixlore.dev>
-References: <373472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] goxel: 0.15.1 -> 0.15.1-unstable-2024-12-27
+Date: Mon, 13 Jan 2025 14:47:42 +0000
+Message-ID: <373473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373472#issuecomment-2587304851
-X-GitHub-Login: qxrein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373473
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It failed
+Fixes build error with GCC 14 https://paste.fliegendewurst.eu/s4myXd.log
+
+ref. #356812
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373473
+base-commit: b2a0dd613c926d3a96e55baa027e6ed89c75071f

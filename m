@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio: 2024.2.1.12 -> 2024.2.2.13
-Date: Mon, 13 Jan 2025 14:03:50 +0000
-Message-ID: <373280.c2587191402@nixpkgs.nixlore.dev>
-In-Reply-To: <373280@nixpkgs.nixlore.dev>
-References: <373280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] m4ri: do not autodetect some SIMD cpuflags
+Date: Mon, 13 Jan 2025 14:05:14 +0000
+Message-ID: <373455.c2587194977@nixpkgs.nixlore.dev>
+In-Reply-To: <373455@nixpkgs.nixlore.dev>
+References: <373455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373280#issuecomment-2587191402
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373455#issuecomment-2587194977
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right I wanted to know how much of AS' functionality you tested; e.g. a gradle sync + bulid, jetpack compose preveiws etc.
+This is not yet ready for review because of the ABM/BMI1/BMI2 flags. I think we should disable them unconditionally since we don't have flags for them in `stdenv.hostSupport`.
+
+Edit: Actually, these flags get added to CPUEXT_FLAGS (and not SIMD_FLAGS), which isn't used anywhere as far as I can tell, so not disabling them should be fine.

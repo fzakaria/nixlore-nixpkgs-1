@@ -1,17 +1,19 @@
-From: "anatawa12" <anatawa12@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alcom: 1.8.2 -> 1.0.1
-Date: Mon, 13 Jan 2025 14:37:22 +0000
-Message-ID: <368786.c2587277124@nixpkgs.nixlore.dev>
-In-Reply-To: <368786@nixpkgs.nixlore.dev>
-References: <368786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ISSUE_TEMPLATE: convert into YAML forms
+Date: Mon, 13 Jan 2025 18:17:04 +0000
+Message-ID: <368656.r2547440274@nixpkgs.nixlore.dev>
+In-Reply-To: <368656@nixpkgs.nixlore.dev>
+References: <368656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368786#issuecomment-2587277124
-X-GitHub-Login: anatawa12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368656#pullrequestreview-2547440274
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh sorry I forgot to push and merge the commit before release. I saw pr list is empty so I thought I already merged the fix.
+Approved.
 
-[3f56f8c7127a56b132c78f73d45768c99a747028](https://github.com/vrc-get/vrc-get/commit/3f56f8c7127a56b132c78f73d45768c99a747028) is the fix commit and will be included in 1.0.1. If nix has system to patch source code, please apply this fix along with 1.0.0.
+LGTM for a start, I say let's try it out and address any issues as they come up. Thank you @SigmaSquadron for taking charge of this!
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>

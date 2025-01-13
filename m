@@ -1,18 +1,45 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "mattkang" <mattkang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.postgresql-libpq: fix build
-Date: Mon, 13 Jan 2025 19:24:01 +0000
-Message-ID: <373322.c2588004377@nixpkgs.nixlore.dev>
-In-Reply-To: <373322@nixpkgs.nixlore.dev>
-References: <373322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gcc-arm-embedded-14: init at 14.2.rel1
+Date: Mon, 13 Jan 2025 19:24:49 +0000
+Message-ID: <373531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373322#issuecomment-2588004377
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373531
+X-GitHub-Login: mattkang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is not quite correct, the way they changed it is that the `use-pkg-config` flag is still attached to `postgresql-libpq`, but now it dispatches between two dependency packages, `postgresql-libpq-configure` and `postgresql-libpq-pkgconfig`, for the library dependency (both just try to detect the library without declaring the dependency which I think is a terrible solution). I think what we should do is:
+## Things done
 
-1. Set `-fuse-pkg-config` on `postgresql-libpq` (as we used to). To match that we need to pass `postgresql-libpq-pkgconfig` instead of `postgresql-libpq-configure`. For more convenience, we could make this flag the default in `cabal2nix`.
-2. Add `libpq` as a `libraryPkgconfigDependency` for `postgresql-libpq-pkgconfig`.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373531
+base-commit: c8867b89f81a95ecba2d7bdad2d01c5e9400020f

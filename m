@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] baddns: 1.3.3 -> 1.6.68
-Date: Mon, 13 Jan 2025 21:56:56 +0000
-Message-ID: <373575.patch.8d4c2adfc439@nixpkgs.nixlore.dev>
-In-Reply-To: <373575@nixpkgs.nixlore.dev>
-References: <373575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.habiticalib: 0.3.2 -> 0.3.3
+Date: Mon, 13 Jan 2025 21:57:15 +0000
+Message-ID: <373569.c2588305676@nixpkgs.nixlore.dev>
+In-Reply-To: <373569@nixpkgs.nixlore.dev>
+References: <373569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373575/commits/8d4c2adfc4397cc5087108eeb5ae27636d8cfb1d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373569#issuecomment-2588305676
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/baddns/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ba/baddns/package.nix b/pkgs/by-name/ba/baddns/package.nix
-index cedbaec9ee1c..aea9b5bf287e 100644
---- a/pkgs/by-name/ba/baddns/package.nix
-+++ b/pkgs/by-name/ba/baddns/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "baddns";
--  version = "1.3.3";
-+  version = "1.6.68";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "blacklanternsecurity";
-     repo = "baddns";
--    tag = "v${version}";
--    hash = "sha256-pF7HYl1l+TSahJHuyVBZtYeET6wPCiSi+Yi7Rg46T44=";
-+    tag = version;
-+    hash = "sha256-TQPjSmLXgcHYxBQFO1QPozs1XRaJDTakGN24LLuFdfY=";
-   };
- 
-   pythonRelaxDeps = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373569`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.habiticalib
+- python312Packages.habiticalib.dist
+- python313Packages.habiticalib
+- python313Packages.habiticalib.dist

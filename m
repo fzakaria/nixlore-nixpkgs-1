@@ -1,19 +1,26 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: add aarch64-linux
-Date: Mon, 13 Jan 2025 20:48:41 +0000
-Message-ID: <373536.c2588167900@nixpkgs.nixlore.dev>
-In-Reply-To: <373536@nixpkgs.nixlore.dev>
-References: <373536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tigerbeetle: 0.16.20 -> 0.16.21
+Date: Mon, 13 Jan 2025 20:52:00 +0000
+Message-ID: <373553.c2588173788@nixpkgs.nixlore.dev>
+In-Reply-To: <373553@nixpkgs.nixlore.dev>
+References: <373553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373536#issuecomment-2588167900
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373553#issuecomment-2588173788
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Exciting to see. I think this looks good.
+## `nixpkgs-review` result
 
-Thank you. I just need to work out a few stylistic questions with Gaetan, who is reviewing.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Edit: I think the main issue was he wanted to replace the table of two URLs with a single URL with a conditional part and a list of hashes. Unfortunately, it doesn't quite do what we want.
+Command: `nixpkgs-review pr 373553`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tigerbeetle

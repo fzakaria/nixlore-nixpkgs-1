@@ -1,17 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: elfutils: Error linking libraries against `elfutils` with `undefined symbol: eu_search_tree_init`
-Date: Mon, 13 Jan 2025 23:45:35 +0000
-Message-ID: <373516.c2588467709@nixpkgs.nixlore.dev>
-In-Reply-To: <373516@nixpkgs.nixlore.dev>
-References: <373516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: 0.3.56 -> 0.3.61
+Date: Mon, 13 Jan 2025 23:47:53 +0000
+Message-ID: <373324.r2548230262@nixpkgs.nixlore.dev>
+In-Reply-To: <373324@nixpkgs.nixlore.dev>
+References: <373324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373516#issuecomment-2588467709
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373324#pullrequestreview-2548230262
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Congratulations on being the first person to use the new issue forms, introduced in #368656!
+Approved.
 
-If you have any comments, please let us know what you think about the issue creation workflow in a separate issue.
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>

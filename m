@@ -1,47 +1,38 @@
-From: "Julow" <Julow@users.noreply.github.com>
+From: "Jules Aguillon" <jules@j3s.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages: Update merlin
-Date: Mon, 13 Jan 2025 14:50:03 +0000
-Message-ID: <373475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages_5_3.merlin: Init at 5.4.1-503
+Date: Mon, 13 Jan 2025 14:50:04 +0000
+Message-ID: <373475.patch.439bb0b7acc0@nixpkgs.nixlore.dev>
+In-Reply-To: <373475@nixpkgs.nixlore.dev>
+References: <373475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373475/commits/439bb0b7acc021154669fd6df4ccb5e1a24b742d
 X-GitHub-Login: Julow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a version of merlin compatible with OCaml 5.3 and update merlin for OCaml 4.14 and 5.2.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/ocaml/merlin/4.x.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373475
-base-commit: 54547d2b551144ce8b76b275b4580ad497340bf5
+diff --git a/pkgs/development/tools/ocaml/merlin/4.x.nix b/pkgs/development/tools/ocaml/merlin/4.x.nix
+index 2e206d850c6b..e0138c742c68 100644
+--- a/pkgs/development/tools/ocaml/merlin/4.x.nix
++++ b/pkgs/development/tools/ocaml/merlin/4.x.nix
+@@ -28,6 +28,7 @@
+       "5.1.1" = "4.17.1-501";
+       "5.2.0" = "5.2.1-502";
+       "5.2.1" = "5.2.1-502";
++      "5.3.0" = "5.4.1-503";
+     }
+     ."${ocaml.version}",
+ }:
+@@ -43,6 +44,7 @@ let
+     "4.17.1-414" = "sha256-vz+AbvSGMgU4YdVLc73vlTm6QhivAh2LCsrY435kX8Y=";
+     "4.17.1-501" = "sha256-N2cHqocfCeljlFbT++S4miHJrXXHdOlMu75n+EKwpQA=";
+     "5.2.1-502" = "sha256-XALccbLTG2GYUcFKlluRxlCk281Jv1YATu5h4MWNWEw=";
++    "5.4.1-503" = "sha256-SbO0x3jBISX8dAXnN5CwsxLV15dJ3XPUg4tlYqJTMCI=";
+   };
+ 
+ in

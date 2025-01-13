@@ -1,43 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fsagbuya" <fsagbuya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.tencentcloud-sdk-python: 3.0.1300 -> 3.0.1301
-Date: Mon, 13 Jan 2025 08:23:06 +0000
-Message-ID: <373386.patch.9ec238ac9981@nixpkgs.nixlore.dev>
-In-Reply-To: <373386@nixpkgs.nixlore.dev>
-References: <373386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mattermostLatest: init at 10.4.1; mattermost: 9.11.6 -> 9.11.7
+Date: Mon, 13 Jan 2025 08:24:21 +0000
+Message-ID: <373113.c2586470710@nixpkgs.nixlore.dev>
+In-Reply-To: <373113@nixpkgs.nixlore.dev>
+References: <373113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373386/commits/9ec238ac9981c10e3b5e1e29f577672fadee8cf3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373113#issuecomment-2586470710
+X-GitHub-Login: fsagbuya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/refs/tags/3.0.1300...3.0.1301
+> Looks like an empty result? In any case I think it's just a `nix-build -A mattermostLatest`
 
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1301/CHANGELOG.md
----
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+nix-build -A mattermostLatest && ls -lhLS result/
+/nix/store/zspzwzcf4mvq44szgchvvah3xl1qzb0k-mattermost-10.3.1
+total 52K
+dr-xr-xr-x 8 root root  28K Jan  1  1970 client
+dr-xr-xr-x 2 root root 4.0K Jan  1  1970 bin
+dr-xr-xr-x 2 root root 4.0K Jan  1  1970 config
+dr-xr-xr-x 2 root root 4.0K Jan  1  1970 fonts
+dr-xr-xr-x 2 root root 4.0K Jan  1  1970 i18n
+dr-xr-xr-x 3 root root 4.0K Jan  1  1970 templates
+```
 
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index 430baca08ccf..7f33059565d3 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "tencentcloud-sdk-python";
--  version = "3.0.1300";
-+  version = "3.0.1301";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     tag = version;
--    hash = "sha256-pvs2vLceRtg4Ro+ZqGdTNXchezu/dO6xizoRZ4xYRZ8=";
-+    hash = "sha256-FdLulpo58oj54R289dnI2gEQJCxQk8asSjpIBwKkjZI=";
-   };
- 
-   build-system = [ setuptools ];
+Package built. Can `nixosTests.mattermost` be applied to this as well?
+
+EDIT: Okay, I think you already mentioned that in the description. Otherwise, I'm good with this PR. Nice!

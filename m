@@ -1,47 +1,68 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] alacritty: 0.14.0 -> 0.15.0
-Date: Mon, 13 Jan 2025 23:14:46 +0000
-Message-ID: <373582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] alacritty: 0.14.0 -> 0.15.0
+Date: Mon, 13 Jan 2025 23:14:47 +0000
+Message-ID: <373582.patch.232bc55fb108@nixpkgs.nixlore.dev>
+In-Reply-To: <373582@nixpkgs.nixlore.dev>
+References: <373582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373582/commits/232bc55fb108c06b4e1fd1250af775a09e5de066
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 See https://github.com/alacritty/alacritty/releases/tag/v0.15.0
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Update pkgs/by-name/al/alacritty/package.nix
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
+ pkgs/by-name/al/alacritty/package.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373582
-base-commit: 33b6eda93a763642186b4aabd8ffc912ec6fa195
+diff --git a/pkgs/by-name/al/alacritty/package.nix b/pkgs/by-name/al/alacritty/package.nix
+index 67f349bf7ef3..29e2cfd084c6 100644
+--- a/pkgs/by-name/al/alacritty/package.nix
++++ b/pkgs/by-name/al/alacritty/package.nix
+@@ -22,6 +22,7 @@
+   wayland,
+   xdg-utils,
+ 
++  nix-update-script,
+ }:
+ let
+   rpathLibs =
+@@ -43,16 +44,16 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "alacritty";
+-  version = "0.14.0";
++  version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "alacritty";
+-    repo = pname;
++    repo = "alacritty";
+     tag = "v${version}";
+-    hash = "sha256-ZhkuuxTx2y8vOfxfpDpJAyNyDdRWab0pqyDdbOCQ2XE=";
++    hash = "sha256-CAxf0ltvYXYTdjQmLQnRwRRJUBgABbHSB8DxfAbgBdo=";
+   };
+ 
+-  cargoHash = "sha256-T+/G2z7H/egJ/IlP3KA31jydg1CmFdLW8bLYSf/yWck=";
++  cargoHash = "sha256-pVwPo9O3ortTtVzZn1p1grFGLBA2gVTOatdNFqNQ5zc=";
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -121,7 +122,10 @@ rustPlatform.buildRustPackage rec {
+ 
+   dontPatchELF = true;
+ 
+-  passthru.tests.test = nixosTests.terminal-emulators.alacritty;
++  passthru = {
++    tests.test = nixosTests.terminal-emulators.alacritty;
++    updateScript = nix-update-script { };
++  };
+ 
+   meta = with lib; {
+     description = "Cross-platform, GPU-accelerated terminal emulator";

@@ -1,56 +1,123 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/public-inbox: fix test by creating Gitolite repositories
-Date: Mon, 13 Jan 2025 18:34:47 +0000
-Message-ID: <373522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/public-inbox: fix test by creating Git repositories
+Date: Mon, 13 Jan 2025 18:34:48 +0000
+Message-ID: <373522.patch.f5a78d3badcf@nixpkgs.nixlore.dev>
+In-Reply-To: <373522@nixpkgs.nixlore.dev>
+References: <373522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373522/commits/f5a78d3badcf804c6b972be1c3318c64fbeb0de3
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously in https://github.com/NixOS/nixpkgs/pull/308740 `BindReadOnlyPaths=` was fixed, but remained mounting non-existing Git repositories:
+Previously in https://github.com/NixOS/nixpkgs/pull/308740
+`BindReadOnlyPaths=` was fixed, but remained mounting non-existing Git repositories:
 
-> vm-test-run-public-inbox> machine # [   19.503051] (ox-httpd)[1489]:
-> public-inbox-httpd.service: Failed to set up mount namespacing:
-> /var/lib/gitolite/repositories/user/repo1.git: No such file or directory
-
-## Things done
-
-- [X] Create Git repositories (**without** using gitolite anymore).
-- [X] Fix race condition between `curl` and `public-inbox-httpd.socket`
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Ping @alyssais
-
+vm-test-run-public-inbox> machine # [   19.503051] (ox-httpd)[1489]:
+public-inbox-httpd.service: Failed to set up mount namespacing:
+/var/lib/gitolite/repositories/user/repo1.git: No such file or directory
 ---
+ nixos/tests/public-inbox.nix | 46 ++++++++++++++++--------------------
+ 1 file changed, 21 insertions(+), 25 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373522
-base-commit: c77d1fcab595c3bb9242d9b2fc6390e6d182e3e4
+diff --git a/nixos/tests/public-inbox.nix b/nixos/tests/public-inbox.nix
+index 36f67b09a4c6..bbb20bd3c29f 100644
+--- a/nixos/tests/public-inbox.nix
++++ b/nixos/tests/public-inbox.nix
+@@ -9,6 +9,13 @@ import ./make-test-python.nix (
+         -subj '/CN=machine.${domain}'
+       install -D -t $out key.pem cert.pem
+     '';
++
++    # Git repositories paths in Gitolite.
++    # Here only their baseNameOf is used for configuring public-inbox inboxes.
++    gitRepositories = [
++      "user/repo1"
++      "user/repo2"
++    ];
+   in
+   {
+     name = "public-inbox";
+@@ -23,13 +30,7 @@ import ./make-test-python.nix (
+         ...
+       }:
+       let
+-        inherit (config.services) gitolite public-inbox;
+-        # Git repositories paths in Gitolite.
+-        # Only their baseNameOf is used for configuring public-inbox.
+-        repositories = [
+-          "user/repo1"
+-          "user/repo2"
+-        ];
++        inherit (config.services) public-inbox;
+       in
+       {
+         virtualisation.diskSize = 1 * 1024;
+@@ -80,7 +81,7 @@ import ./make-test-python.nix (
+           };
+           inboxes =
+             lib.recursiveUpdate
+-              (lib.genAttrs (map baseNameOf repositories) (repo: {
++              (lib.genAttrs (map baseNameOf gitRepositories) (repo: {
+                 address = [
+                   # Routed to the "public-inbox:" transport in services.postfix.transport
+                   "${repo}@${domain}"
+@@ -104,24 +105,15 @@ import ./make-test-python.nix (
+               };
+           settings.coderepo = lib.listToAttrs (
+             map (
+-              path:
+-              lib.nameValuePair (baseNameOf path) {
+-                dir = "/var/lib/gitolite/repositories/${path}.git";
+-                cgitUrl = "https://git.${domain}/${path}.git";
++              repositoryName:
++              lib.nameValuePair (baseNameOf repositoryName) {
++                dir = "/var/lib/public-inbox/repositories/${repositoryName}.git";
++                cgitUrl = "https://git.${domain}/${repositoryName}.git";
+               }
+-            ) repositories
++            ) gitRepositories
+           );
+         };
+ 
+-        # Use gitolite to store Git repositories listed in coderepo entries
+-        services.gitolite = {
+-          enable = true;
+-          adminPubkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJmoTOQnGqX+//us5oye8UuE+tQBx9QEM7PN13jrwgqY root@localhost";
+-        };
+-        systemd.services.public-inbox-httpd = {
+-          serviceConfig.SupplementaryGroups = [ gitolite.group ];
+-        };
+-
+         # Use nginx as a reverse proxy for public-inbox-httpd
+         services.nginx = {
+           enable = true;
+@@ -181,6 +173,7 @@ import ./make-test-python.nix (
+         };
+ 
+         environment.systemPackages = [
++          pkgs.gitMinimal
+           pkgs.mailutils
+           pkgs.openssl
+         ];
+@@ -189,12 +182,15 @@ import ./make-test-python.nix (
+ 
+     testScript = ''
+       start_all()
++
+       machine.wait_for_unit("multi-user.target")
+       machine.wait_for_unit("public-inbox-init.service")
+ 
+-      # Very basic check that Gitolite can work;
+-      # Gitolite is not needed for the rest of this testScript
+-      machine.wait_for_unit("gitolite-init.service")
++      machine.succeed(
++        ${lib.concatMapStrings (repositoryName: ''
++          "sudo -u public-inbox git init --bare -b main /var/lib/public-inbox/repositories/${repositoryName}.git",
++        '') gitRepositories}
++      )
+ 
+       # List inboxes through public-inbox-httpd
+       machine.wait_for_unit("nginx.service")

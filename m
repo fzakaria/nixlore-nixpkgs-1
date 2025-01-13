@@ -1,21 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: improve readability of meta using "with lib;"
-Date: Mon, 13 Jan 2025 21:12:48 +0000
-Message-ID: <373548.c2588223578@nixpkgs.nixlore.dev>
-In-Reply-To: <373548@nixpkgs.nixlore.dev>
-References: <373548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: add aarch64-linux
+Date: Mon, 13 Jan 2025 21:14:17 +0000
+Message-ID: <373536.rc1913813899@nixpkgs.nixlore.dev>
+In-Reply-To: <373536.rc1913756125@nixpkgs.nixlore.dev>
+References: <373536@nixpkgs.nixlore.dev> <373536.rc1913756125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373548#issuecomment-2588223578
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373536#discussion_r1913813899
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
+> diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
+> @@ -10,20 +10,32 @@ let
+> [...]
+> +    x86_64-linux = fetchurl {
+> +      url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.44.11-build-250103fqxdt5u9z-x86_64.AppImage";
+> +      hash = "sha256-eOZuofnpED9F6wic0S9m933Tb7Gq7cb/v0kRDltvFVg=";
+> +    };
+> +    aarch64-linux = fetchurl {
+> +      url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.44.11-build-250103fqxdt5u9z-arm64.AppImage";
+> +      hash = "sha256-mxq7tQJfDccE0QsZDZbaFUKO0Xc141N00ntX3oEYRcc=";
+> +    };
 
-I'm surprised with this PR, we (the maintainers) are trying to get rid of `with lib;` in every PR we review, especially when they are in front of an attribute set.
-
-It may improve readability (and I'm not sure of that, this is opinionated), but it may mess with any kind of static analysis tools the Nix language might have.
-
-So, I don't agree with this PR, at all.
+Yes, it's slightly more compact I guess.
+But it's more a recommendation than a hard request.
+You should be the one who get to decide :)

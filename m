@@ -1,23 +1,18 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ShaddyDC" <ShaddyDC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hyperv-guest: drop fb_hyperv in favor of drm_hyperv
-Date: Mon, 13 Jan 2025 11:00:50 +0000
-Message-ID: <372743.rc1913012656@nixpkgs.nixlore.dev>
-In-Reply-To: <372743.rc1913010316@nixpkgs.nixlore.dev>
-References: <372743@nixpkgs.nixlore.dev> <372743.rc1913010316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llm-claude-3: init at 0.10
+Date: Mon, 13 Jan 2025 11:00:58 +0000
+Message-ID: <372713.c2586795561@nixpkgs.nixlore.dev>
+In-Reply-To: <372713@nixpkgs.nixlore.dev>
+References: <372713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372743#discussion_r1913012656
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372713#issuecomment-2586795561
+X-GitHub-Login: ShaddyDC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -525,6 +525,8 @@ let
->          DRM_I915_GVT_KVMGT = module;
->          # Enable Hyper-V Synthetic DRM Driver
->          DRM_HYPERV = whenAtLeast "5.14" module;
-> +        # And disable the legacy framebuffer driver when we have the new one
-> +        FB_HYPERV = whenOlder "5.14" yes;
+I think this might be superseded by llm-anthropic now?
 
-Oh yeah, I guess we have to explicitly force it to no on newer ones...
+- https://github.com/simonw/llm-anthropic/releases/tag/0.11
+- https://github.com/simonw/llm-claude-3/issues/31

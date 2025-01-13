@@ -1,20 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OVMF `passthru.firmware`: MMIO emulation failed
-Date: Mon, 13 Jan 2025 14:02:50 +0000
-Message-ID: <373416.c2587188976@nixpkgs.nixlore.dev>
-In-Reply-To: <373416@nixpkgs.nixlore.dev>
-References: <373416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio: 2024.2.1.12 -> 2024.2.2.13
+Date: Mon, 13 Jan 2025 14:03:50 +0000
+Message-ID: <373280.c2587191402@nixpkgs.nixlore.dev>
+In-Reply-To: <373280@nixpkgs.nixlore.dev>
+References: <373280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373416#issuecomment-2587188976
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373280#issuecomment-2587191402
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm thinking there are two separate bugs here:
-1. We should not be using `OVMF_CODE.fd`, but the merged `OVMF.fd`
-2. Something is preventing NixOS from booting on EFI on Xen.
-2b. **OR** OVMF on Xen is broken entirely.
-
-For now, I think the actionable issue is to fix `#1`. `#2` needs more investigation.
+Right I wanted to know how much of AS' functionality you tested; e.g. a gradle sync + bulid, jetpack compose preveiws etc.

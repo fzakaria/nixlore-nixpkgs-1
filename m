@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "dibenzepin" <dibenzepin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dnsperf: add musl fix
-Date: Mon, 13 Jan 2025 22:38:55 +0000
-Message-ID: <370881.rc1913893917@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jan 2025 22:51:22 +0000
+Message-ID: <370881.rc1913903852@nixpkgs.nixlore.dev>
 In-Reply-To: <370881.rc1913893662@nixpkgs.nixlore.dev>
 References: <370881@nixpkgs.nixlore.dev> <370881.rc1913893662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370881#discussion_r1913893917
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370881#discussion_r1913903852
+X-GitHub-Login: dibenzepin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  patches = lib.optional stdenv.hostPlatform.isMusl [
 
-Otherwise it will be patches = [[ fetchpatch ]];
+oh, that's interesting, i'm surprised it worked with the list of lists

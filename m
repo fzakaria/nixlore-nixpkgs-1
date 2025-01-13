@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] difftastic: 0.61.0 -> 0.62.0
-Date: Mon, 13 Jan 2025 21:19:33 +0000
-Message-ID: <373375.merged.1736803173@nixpkgs.nixlore.dev>
-In-Reply-To: <373375@nixpkgs.nixlore.dev>
-References: <373375@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vfkit 0.6.0 on x86_64-darwin
+Date: Mon, 13 Jan 2025 21:22:33 +0000
+Message-ID: <373493.c2588243548@nixpkgs.nixlore.dev>
+In-Reply-To: <373493@nixpkgs.nixlore.dev>
+References: <373493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373375
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373493#issuecomment-2588243548
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 286a336580f864aef666a60fd17ad4f56d9b5e1e.
+Really curious to me how a seemingly arch-specific difference (builds fine on hydra on aarch64-darwin as well) shows itself as failing to connect to a socket.
+
+As i don't have access to a native x86_64-darwin machine and don't really know how to reproduce this otherwise I am not sure how to handle this best.
+
+@konradmalik Could you try to disable that test and check manually whether running vms works outside the sandbox?

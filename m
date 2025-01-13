@@ -1,17 +1,40 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "matytyma" <matytyma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib/cli: add wrappingValueString option to `toGNUCommandLineShell`
-Date: Mon, 13 Jan 2025 17:33:20 +0000
-Message-ID: <373332.r2547326520@nixpkgs.nixlore.dev>
-In-Reply-To: <373332@nixpkgs.nixlore.dev>
-References: <373332@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_kotlin-native_1.9.24_=E2=86=92_2.1.0?=
+Date: Mon, 13 Jan 2025 17:34:47 +0000
+Message-ID: <373506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373332#pullrequestreview-2547326520
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373506
+X-GitHub-Login: matytyma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## Package information
 
-This doesn't sound right, the point of `toGNUCommandLineShell` is to return a list of arguments, which you can then use with e.g. `escapeShellArgs` (or some different escaping mechanism) to turn it into a string suitable to pass to e.g. bash. Is there a reason this doesn't work for you? https://github.com/NixOS/nixpkgs/issues/373291 doesn't mention anything about that.
+- Package name: kotlin-native
+- Latest released version: 2.1.0
+- Current version on the unstable channel: 1.9.24
+- Current version on the stable/release channel: 1.9.23
+
+## Checklist
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+
+@fabianhjr 
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/373506

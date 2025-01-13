@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.fastexcel: init at 0.12.1
-Date: Mon, 13 Jan 2025 19:54:08 +0000
-Message-ID: <373419.rc1913733523@nixpkgs.nixlore.dev>
-In-Reply-To: <373419.rc1913136656@nixpkgs.nixlore.dev>
-References: <373419@nixpkgs.nixlore.dev> <373419.rc1913136656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Allow overriding duplicates in DLL dependencies at dotnet-sdk-setup-hook.sh
+Date: Mon, 13 Jan 2025 19:54:13 +0000
+Message-ID: <373492.c2588064299@nixpkgs.nixlore.dev>
+In-Reply-To: <373492@nixpkgs.nixlore.dev>
+References: <373492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373419#discussion_r1913733523
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373492#issuecomment-2588064299
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fastexcel/default.nix b/pkgs/development/python-modules/fastexcel/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +  };
-> +
-> +  pythonImportsCheck = [
-> +    "fastexcel"
-> +  ];
-> +
-> +  # No tests present in the pypi archive
-> +  doCheck = false;
-
-Ok I made it work. The solution was to not put anything X)
+This was sort of done intentionally to catch duplicate packages.  Really the deps.json shouldn't include packages that are provided by nixpkgs.  Are you calling `nuget-to-json` directly instead of using `fetch-deps`?

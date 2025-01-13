@@ -1,37 +1,43 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Bruno Bzeznik" <Bruno.Bzeznik@univ-grenoble-alpes.fr>
 To: nixpkgs@nixlore.dev
-Subject: Re: OVMF on Xen cannot boot
+Subject: [PATCH 1/2] avro-cpp: switch to finalAttrs pattern
 Date: Mon, 13 Jan 2025 14:35:56 +0000
-Message-ID: <373469.c2587273117@nixpkgs.nixlore.dev>
-In-Reply-To: <373469@nixpkgs.nixlore.dev>
-References: <373469@nixpkgs.nixlore.dev>
+Message-ID: <373470.patch.bd557327f4e6@nixpkgs.nixlore.dev>
+In-Reply-To: <373470@nixpkgs.nixlore.dev>
+References: <373470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373469#issuecomment-2587273117
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373470/commits/bd557327f4e6ad4379ff7f0a5e9f7ba221cdfd50
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @ckgxrg-salt: Please add the following line to your `xl.cfg` and try running the domain again:
-> > 
-> > ```toml
-> > bios_path_override = '/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-OVMF-VERSION-fd/FV/OVMF.fd'
-> > ```
-> > 
-> > (Naturally, it should point to a valid store path. The important part is the `OVMF.fd` at the end.)
-> 
-> Still no good, the guest keeps rebooting infinitely
-> But strangely this time even `xl dmesg` gives totally no output
-> I can see something is indeed trying to boot up as `dmesg` shows there are connections to the network bridge
-> 
-> In previous attempt guest state shown by `xl top` looks like this:
-> sp -> p -> sp ... -> nothing -> the guest disappears and reappears after a while
-> And this time:
-> r -> nothing -> r -> nothing ...
-> 
-> I've tried to use the method provided by Xen website `https://wiki.xenproject.org/wiki/OVMF` but sadly the log file is empty
-> 
-> However the MMIO emulation failed indeed disappeared
-> 
+---
+ pkgs/by-name/av/avro-cpp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-_Originally posted by @ckgxrg-salt in https://github.com/NixOS/nixpkgs/issues/373416#issuecomment-2587143028_
+diff --git a/pkgs/by-name/av/avro-cpp/package.nix b/pkgs/by-name/av/avro-cpp/package.nix
+index b0bd09a65756..05a64ac22618 100644
+--- a/pkgs/by-name/av/avro-cpp/package.nix
++++ b/pkgs/by-name/av/avro-cpp/package.nix
+@@ -9,12 +9,12 @@
+   versionCheckHook,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "avro-c++";
+   version = "1.12.0";
+ 
+   src = fetchurl {
+-    url = "mirror://apache/avro/avro-${version}/cpp/avro-cpp-${version}.tar.gz";
++    url = "mirror://apache/avro/avro-${finalAttrs.version}/cpp/avro-cpp-${finalAttrs.version}.tar.gz";
+     hash = "sha256-8u33cSanWw7BrRZncr4Fg1HOo9dESL5+LO8gBQwPmKs=";
+   };
+ 
+@@ -49,4 +49,4 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ rasendubi ];
+     platforms = lib.platforms.all;
+   };
+-}
++})

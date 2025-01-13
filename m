@@ -1,47 +1,123 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.fastexcel: init at 0.12.1
-Date: Mon, 13 Jan 2025 11:46:21 +0000
-Message-ID: <373419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.fastexcel: init at 0.12.1
+Date: Mon, 13 Jan 2025 11:46:22 +0000
+Message-ID: <373419.patch.9bfe9c98e7cb@nixpkgs.nixlore.dev>
+In-Reply-To: <373419@nixpkgs.nixlore.dev>
+References: <373419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373419/commits/9bfe9c98e7cb4cd548e22221a463737e764bcfa4
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [fastexcel](https://github.com/ToucanToco/fastexcel), a Python wrapper around calamine.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/fastexcel/default.nix      | 84 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 86 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fastexcel/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373419
-base-commit: d48707ac45df1ccde38b7b4e0fe27c043f0b7134
+diff --git a/pkgs/development/python-modules/fastexcel/default.nix b/pkgs/development/python-modules/fastexcel/default.nix
+new file mode 100644
+index 000000000000..7eb217114bd6
+--- /dev/null
++++ b/pkgs/development/python-modules/fastexcel/default.nix
+@@ -0,0 +1,84 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  rustPlatform,
++
++  # nativeBuildInputs
++  cargo,
++  rustc,
++
++  # dependencies
++  pyarrow,
++  pythonOlder,
++  typing-extensions,
++
++  # optional-dependencies
++  pandas,
++  polars,
++
++  # tests
++  pytest-mock,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "fastexcel";
++  version = "0.12.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "ToucanToco";
++    repo = "fastexcel";
++    tag = "v${version}";
++    hash = "sha256-1BcArjhdbsYZ8VIz1FJYOLKSKQXOjLUXFonIXB+TfiY=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit pname version src;
++    hash = "sha256-JGDNqRF264hNAjQ9bwJnBsQgAcqJjreEbgRZAA58JnY=";
++  };
++
++  nativeBuildInputs = [
++    cargo
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++    rustc
++  ];
++
++  dependencies =
++    [
++      pyarrow
++    ]
++    ++ lib.optionals (pythonOlder "3.9") [
++      typing-extensions
++    ];
++
++  optional-dependencies = {
++    pandas = [
++      pandas
++    ];
++    polars = [
++      polars
++    ];
++  };
++
++  pythonImportsCheck = [
++    "fastexcel"
++  ];
++
++  nativeCheckInputs = [
++    pandas
++    polars
++    pytest-mock
++    pytestCheckHook
++  ];
++
++  meta = {
++    description = "Fast excel file reader for Python, written in Rust";
++    homepage = "https://github.com/ToucanToco/fastexcel/";
++    changelog = "https://github.com/ToucanToco/fastexcel/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index eba465c9e2c1..6549ed1c8edd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4480,6 +4480,8 @@ self: super: with self; {
+ 
+   faster-whisper = callPackage ../development/python-modules/faster-whisper { };
+ 
++  fastexcel = callPackage ../development/python-modules/fastexcel { };
++
+   fastimport = callPackage ../development/python-modules/fastimport { };
+ 
+   fastjet = callPackage ../development/python-modules/fastjet { };

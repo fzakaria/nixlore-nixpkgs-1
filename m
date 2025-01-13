@@ -1,15 +1,28 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [24.11] unbound: 1.21.1 -> 1.22.0 with cross fixes
-Date: Mon, 13 Jan 2025 15:12:56 +0000
-Message-ID: <370926.r2546944019@nixpkgs.nixlore.dev>
-In-Reply-To: <370926@nixpkgs.nixlore.dev>
-References: <370926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build-support: add new hooks
+Date: Mon, 13 Jan 2025 15:14:51 +0000
+Message-ID: <370869.rc1913355349@nixpkgs.nixlore.dev>
+In-Reply-To: <370869.patch.f8110737aeed@nixpkgs.nixlore.dev>
+References: <370869@nixpkgs.nixlore.dev> <370869.patch.f8110737aeed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370926#pullrequestreview-2546944019
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370869#discussion_r1913355349
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, but wouldn't it be a good idea to wait until this has landed on master first, so that any fallout is known before backporting?
+> diff --git a/pkgs/build-support/setup-hooks/writable-tmpdir-as-home.sh b/pkgs/build-support/setup-hooks/writable-tmpdir-as-home.sh
+> @@ -0,0 +1,14 @@
+> +# shellcheck shell=bash
+> +# This setup hook set the HOME environment variable to a temporary directory.
+> +
+> +export HOME
+> +
+> +writableTmpDirAsHome () {
+> +    if [[ ! -w "$HOME" ]]; then
+> +        HOME=$(mktemp -d "$NIX_BUILD_TOP/home.XXXX")
+
+Will `mktemp -d` has consistent dirname in two version of build? 
+If not, can we just use `mkdir -p $NIX_BUILD_TOP/.home` or something like this?
+Because we want to introduce as little randomness as possible into our builds.

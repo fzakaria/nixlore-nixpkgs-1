@@ -1,27 +1,38 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Veloren on Darwin
-Date: Mon, 13 Jan 2025 22:55:57 +0000
-Message-ID: <372702.c2588400049@nixpkgs.nixlore.dev>
-In-Reply-To: <372702@nixpkgs.nixlore.dev>
-References: <372702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-terminal: fix cross build
+Date: Mon, 13 Jan 2025 23:01:08 +0000
+Message-ID: <372957.r2548145888@nixpkgs.nixlore.dev>
+In-Reply-To: <372957@nixpkgs.nixlore.dev>
+References: <372957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372702#issuecomment-2588400049
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372957#pullrequestreview-2548145888
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Veloren doesn't support building on the latest rust nightly (and likely wont for a while, because of how often things break there), instead we use a pinned nightly toolchain which is currently `2024-07-07` (also found in the `rust-toolchain` at the root of the veloren repository). I'm not familiar with the nix packaging system at all so this might not help, but I thought I'd add it anyways ;)
-> 
-> @TomaSajt
+Approved.
 
+cross build is blocked on nautilus, but after patching that then your PR builds fine & the result (native and cross) looks right.
 
-Unfortunate... thanks for the info
-AFAIK nixpkgs itself only provides one version of rust, but there are external nix-based projects packaging different versions, so maybe some external project can package veloren using those versions.
+```diff
+diff --git a/pkgs/by-name/na/nautilus/package.nix b/pkgs/by-name/na/nautilus/package.nix
+index 3a1f30dfb909..4d24076ab4f2 100644
+--- a/pkgs/by-name/na/nautilus/package.nix
++++ b/pkgs/by-name/na/nautilus/package.nix
+@@ -100,6 +100,7 @@ stdenv.mkDerivation (finalAttrs: {
 
+   mesonFlags = [
+     "-Ddocs=true"
++    "-Dtests=none"
+   ];
 
+   preFixup = ''
+```
 
-> Considering running Veloren directly is technically unsupported upstream, could we just get Airshipper to build on darwin?
+`$ nix-build -A pkgsCross.aarch64-multiplatform.gnome-terminal`
 
-It might be possible, though I'm unfamiliar with how darwin loads libraries exactly. (we can't use the patchelf method, like it is currently being done on linux)
+i've been carrying an identical patch locally for a while now, so i'm fine merging as-is & fixing nautilus later.
+
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>

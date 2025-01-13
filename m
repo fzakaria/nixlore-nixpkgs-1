@@ -1,45 +1,108 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "ZHAO Jin-Xiang" <xiaoxiangmoe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rattler-build: 0.33.1 -> 0.34.1
-Date: Mon, 13 Jan 2025 13:38:07 +0000
-Message-ID: <373448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rattler-build: 0.33.1 -> 0.34.1
+Date: Mon, 13 Jan 2025 13:38:08 +0000
+Message-ID: <373448.patch.857715074da0@nixpkgs.nixlore.dev>
+In-Reply-To: <373448@nixpkgs.nixlore.dev>
+References: <373448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373448/commits/857715074da07594307f3b728d1f491b4fb53eb9
 X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ra/rattler-build/package.nix | 46 +++++++++++++++++------
+ 1 file changed, 34 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373448
-base-commit: e85ca752493348fb50e86fed0a47e564ebf7ac36
+diff --git a/pkgs/by-name/ra/rattler-build/package.nix b/pkgs/by-name/ra/rattler-build/package.nix
+index bd9646242741..57f9a77368fa 100644
+--- a/pkgs/by-name/ra/rattler-build/package.nix
++++ b/pkgs/by-name/ra/rattler-build/package.nix
+@@ -1,51 +1,73 @@
+ {
+   lib,
++  stdenv,
+   fetchFromGitHub,
+   rustPlatform,
+-  versionCheckHook,
+ 
+   openssl,
+   pkg-config,
++  installShellFiles,
++  buildPackages,
++  versionCheckHook,
++  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rattler-build";
+-  version = "0.33.1";
++  version = "0.34.1";
+ 
+   src = fetchFromGitHub {
+     owner = "prefix-dev";
+     repo = "rattler-build";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-yceScRfZuMVnNVNVg3Xs+jU3spdFn0hPMmwMLaYzkNE=";
++    tag = "v${version}";
++    hash = "sha256-HDRQveWOJKGBWxN7ZyIECo1HBfz+vSaLW7ueSok+d64=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-eJH7a+9asSPDv0gBwvLc4zssJGCY2jAfVKKOWb3oQ/Q=";
++  cargoHash = "sha256-b44bL/xVUwBdqwr/jawZbyV+yHsGR3hREm4nvHDMCWA=";
+ 
+   doCheck = false; # test requires network access
+ 
++  buildInputs = [
++    openssl
++  ];
++
+   nativeBuildInputs = [
+     pkg-config
++    installShellFiles
+   ];
+ 
+-  buildInputs = [
+-    openssl
+-  ];
++  cargoBuildFlags = [ "--bin rattler-build" ]; # other bin like `generate-cli-docs` shouldn't be distributed.
+ 
+-  doInstallCheck = true;
++  postInstall = lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) (
++    let
++      emulator = stdenv.hostPlatform.emulator buildPackages;
++    in
++    ''
++      installShellCompletion --cmd rattler-build \
++        --bash <(${emulator} $out/bin/rattler-build completion --shell bash) \
++        --fish <(${emulator} $out/bin/rattler-build completion --shell fish) \
++        --zsh <(${emulator} $out/bin/rattler-build completion --shell zsh)
++    ''
++  );
+ 
++  doInstallCheck = true;
+   nativeInstallCheckInputs = [
+     versionCheckHook
+   ];
++  versionCheckProgramArg = [ "--version" ];
+ 
+-  versionCheckProgramArg = [ "-V" ];
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     description = "Universal package builder for Windows, macOS and Linux";
+-    homepage = "https://github.com/prefix-dev/rattler-build";
++    homepage = "https://rattler.build/";
+     changelog = "https://github.com/prefix-dev/rattler-build/releases/tag/v${version}";
+     license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ genga898 ];
++    maintainers = with lib.maintainers; [
++      genga898
++      xiaoxiangmoe
++    ];
+     mainProgram = "rattler-build";
+   };
+ }

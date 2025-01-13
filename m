@@ -1,39 +1,74 @@
-From: "jthulhu" <adrien.lc.mathieu@gmail.com>
+From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lean4: 4.14.0 -> 4.15.0
-Date: Mon, 13 Jan 2025 21:43:27 +0000
-Message-ID: <373564.patch.49b8bad2d783@nixpkgs.nixlore.dev>
-In-Reply-To: <373564@nixpkgs.nixlore.dev>
-References: <373564@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] python312Packages.eth-keyfile: 0.8.0 -> 0.8.1
+Date: Mon, 13 Jan 2025 21:43:28 +0000
+Message-ID: <373563.patch.5950ae0f2d7b@nixpkgs.nixlore.dev>
+In-Reply-To: <373563@nixpkgs.nixlore.dev>
+References: <373563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373564/commits/49b8bad2d783dfe7180b94f178c176f80954c659
-X-GitHub-Login: jthulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563/commits/5950ae0f2d7bbb6e7bfc53f83fd685e180b69f0b
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/leanprover/lean4/releases/tag/v4.15.0
 ---
- pkgs/by-name/le/lean4/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/eth-keyfile/default.nix    | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/le/lean4/package.nix b/pkgs/by-name/le/lean4/package.nix
-index 2e2ba3e6631a..5feafb9d2969 100644
---- a/pkgs/by-name/le/lean4/package.nix
-+++ b/pkgs/by-name/le/lean4/package.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/development/python-modules/eth-keyfile/default.nix b/pkgs/development/python-modules/eth-keyfile/default.nix
+index 8175b2cfe761..0d16bc1ff21a 100644
+--- a/pkgs/development/python-modules/eth-keyfile/default.nix
++++ b/pkgs/development/python-modules/eth-keyfile/default.nix
+@@ -3,30 +3,30 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   setuptools,
++  # dependencies
+   eth-keys,
+   eth-utils,
+   pycryptodome,
++  # nativeCheckInputs
+   pytestCheckHook,
+-  pythonOlder,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lean4";
--  version = "4.14.0";
-+  version = "4.15.0";
+ buildPythonPackage rec {
+   pname = "eth-keyfile";
+-  version = "0.8.0";
++  version = "0.8.1";
+   pyproject = true;
+-  disabled = pythonOlder "3.8";
  
    src = fetchFromGitHub {
-     owner = "leanprover";
-     repo = "lean4";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-xVQCbZLVSI+UiFoimw7TK1P5DQca412ss/9z3LzaxCQ=";
-+    hash = "sha256-Xzuk41voBP93vsl3u/bBii9Y6DMfvi6UazKiLLABgHA=";
+     owner = "ethereum";
+     repo = "eth-keyfile";
+-    rev = "v${version}";
++    tag = "v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-797yhHuU9/lm96YKxl3SZ5IQAwDxDSYkLkiBdAHh0Uk=";
++    hash = "sha256-HufsN3aXdQErcQmnG2PZnEm5joqpy4f8IWNm3VrzJSY=";
    };
  
-   postPatch = ''
+   build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     eth-keys
+     eth-utils
+     pycryptodome
+@@ -36,10 +36,11 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "eth_keyfile" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Tools for handling the encrypted keyfile format used to store private keys";
+     homepage = "https://github.com/ethereum/eth-keyfile";
+-    license = licenses.mit;
+-    maintainers = [ ];
++    changelog = "https://github.com/ethereum/eth-keyfile/blob/v${version}/CHANGELOG.rst";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ hellwolf ];
+   };
+ }

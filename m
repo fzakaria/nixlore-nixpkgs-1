@@ -1,45 +1,90 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.fast-histogram: disable failing test
-Date: Mon, 13 Jan 2025 12:34:16 +0000
-Message-ID: <373429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.fast-histogram: refactor
+Date: Mon, 13 Jan 2025 12:34:17 +0000
+Message-ID: <373429.patch.06c9cf23aa84@nixpkgs.nixlore.dev>
+In-Reply-To: <373429@nixpkgs.nixlore.dev>
+References: <373429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373429/commits/06c9cf23aa84608bab0acf7146072d2f65e7656b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/fast-histogram/default.nix | 29 +++++++++----------
+ 1 file changed, 14 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373429
-base-commit: bbc685002552d72217c73a295a7a92a193a00dab
+diff --git a/pkgs/development/python-modules/fast-histogram/default.nix b/pkgs/development/python-modules/fast-histogram/default.nix
+index 790100108da9..09b5eeac92e3 100644
+--- a/pkgs/development/python-modules/fast-histogram/default.nix
++++ b/pkgs/development/python-modules/fast-histogram/default.nix
+@@ -1,44 +1,42 @@
+ {
+   lib,
+   buildPythonPackage,
+-  pytestCheckHook,
+   fetchFromGitHub,
++  hypothesis,
++  numpy,
++  pytest-cov-stub,
++  pytestCheckHook,
+   python,
+   pythonOlder,
+-  setuptools,
+   setuptools-scm,
+-  numpy,
+-  wheel,
+-  hypothesis,
+-  pytest-cov-stub,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "fast-histogram";
+   version = "0.14";
+-  format = "setuptools";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "astrofrog";
+-    repo = pname;
++    repo = "fast-histogram";
+     tag = "v${version}";
+-    sha256 = "sha256-vIzDDzz6e7PXArHdZdSSgShuTjy3niVdGtXqgmyJl1w=";
++    hash = "sha256-vIzDDzz6e7PXArHdZdSSgShuTjy3niVdGtXqgmyJl1w=";
+   };
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+     setuptools-scm
+-    wheel
+   ];
+ 
+-  propagatedBuildInputs = [ numpy ];
++  dependencies = [ numpy ];
+ 
+   nativeCheckInputs = [
+-    pytestCheckHook
+     hypothesis
+     pytest-cov-stub
++    pytestCheckHook
+   ];
+ 
+   pytestFlagsArray = [ "${builtins.placeholder "out"}/${python.sitePackages}" ];
+@@ -46,8 +44,9 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "fast_histogram" ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/astrofrog/fast-histogram";
+     description = "Fast 1D and 2D histogram functions in Python";
++    homepage = "https://github.com/astrofrog/fast-histogram";
++    changelog = "https://github.com/astrofrog/fast-histogram/blob/v${version}/CHANGES.md";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ ifurther ];
+   };

@@ -1,27 +1,37 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/nixpkgs: add option to specify Nixpkgs source path
-Date: Mon, 13 Jan 2025 08:20:52 +0000
-Message-ID: <373201.rc1912811906@nixpkgs.nixlore.dev>
-In-Reply-To: <373201.rc1912497863@nixpkgs.nixlore.dev>
-References: <373201@nixpkgs.nixlore.dev> <373201.rc1912497863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.rns: add bleak
+Date: Mon, 13 Jan 2025 08:21:04 +0000
+Message-ID: <373384.c2586465360@nixpkgs.nixlore.dev>
+In-Reply-To: <373384@nixpkgs.nixlore.dev>
+References: <373384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373201#discussion_r1912811906
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373384#issuecomment-2586465360
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
-> @@ -359,6 +383,16 @@ in
-> [...]
-> +    system.extraSystemBuilderCmds = lib.mkIf (
-> +      config.nixpkgs ? source
-> +    ) "ln -s ${config.nixpkgs.source} $out/nixpkgs";
-> +
-> +    # Set nixpkgs in NIX_PATH if nix-channel is disabled
-> +    nix.nixPath = lib.optional (
-> +      config.nixpkgs ? source && !config.nix.channel.enable
-> +    ) "nixpkgs=/run/current-system/nixpkgs";
+## `nixpkgs-review` result
 
-So you're proposing to keep the `nixPath` entry by default?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373384`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.lxmf
+- python312Packages.lxmf.dist
+- python312Packages.nomadnet
+- python312Packages.nomadnet.dist
+- python312Packages.rns
+- python312Packages.rns.dist
+- python313Packages.lxmf
+- python313Packages.lxmf.dist
+- python313Packages.nomadnet
+- python313Packages.nomadnet.dist
+- python313Packages.rns
+- python313Packages.rns.dist

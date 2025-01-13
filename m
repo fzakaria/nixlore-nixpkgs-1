@@ -1,17 +1,19 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bs-manager: init at 1.5.2
-Date: Mon, 13 Jan 2025 03:25:40 +0000
-Message-ID: <372403.c2586107607@nixpkgs.nixlore.dev>
-In-Reply-To: <372403@nixpkgs.nixlore.dev>
-References: <372403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roslyn-ls: 4.13.0-3.24577.4 -> 4.13.0-3.25051.1
+Date: Mon, 13 Jan 2025 08:47:17 +0000
+Message-ID: <372476.c2586512321@nixpkgs.nixlore.dev>
+In-Reply-To: <372476@nixpkgs.nixlore.dev>
+References: <372476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372403#issuecomment-2586107607
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372476#issuecomment-2586512321
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Builds fine, but I'm getting a "No GSettings schemas are installed on the system" error followed by a crash when trying to set the data and proton paths on first boot. Adding `wrapGAppsHook3` to `nativeBuildInputs` seems to fix it though!
+@corngood I've tried to update _MsbuildVersion to 17.9.8, then to 17.11.9, and both attempts failed. Build crashes with missing namespaces in Microsoft.Build.
 
-Ah ! Thank you so much, I've been trying to fix that for a few weeks now, and figured maybe someone would have the answer if I opened the PR :')
+I ended up applying your patch directly (without MsbuildVersion changes) and it seems to compile and work fine. I've tested the basic functionality in Neovim.
+
+see https://github.com/NixOS/nixpkgs/pull/373293

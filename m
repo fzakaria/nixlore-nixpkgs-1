@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] treewide: handle *Phases variables __structuredAttrs-agnostically (round 2)
-Date: Fri, 10 Jan 2025 15:45:56 +0000
-Message-ID: <352709.c2583002475@nixpkgs.nixlore.dev>
-In-Reply-To: <352709@nixpkgs.nixlore.dev>
-References: <352709@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cataclysmDDA.git.curses
+Date: Mon, 13 Jan 2025 07:42:52 +0000
+Message-ID: <352985.closed.1736754172@nixpkgs.nixlore.dev>
+In-Reply-To: <352985@nixpkgs.nixlore.dev>
+References: <352985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352709#issuecomment-2583002475
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352985
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-24.11`:
-- #372688
+Closed.

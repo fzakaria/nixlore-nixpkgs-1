@@ -1,51 +1,41 @@
 From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gitui: refactor
-Date: Mon, 13 Jan 2025 23:17:02 +0000
-Message-ID: <373583.patch.99ebeee1c870@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gitui: add `passthru.updateScript`
+Date: Mon, 13 Jan 2025 23:17:03 +0000
+Message-ID: <373583.patch.39e879321802@nixpkgs.nixlore.dev>
 In-Reply-To: <373583@nixpkgs.nixlore.dev>
 References: <373583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373583/commits/99ebeee1c870fcd498aa7f9e6f65a66a7520c809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373583/commits/39e8793218022311944d633b5eb5aa83783b886f
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/gitui/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/by-name/gi/gitui/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/gi/gitui/package.nix b/pkgs/by-name/gi/gitui/package.nix
-index 4eaa81d68fa8..7b1111bdec6b 100644
+index 7b1111bdec6b..3e6dd54dbe52 100644
 --- a/pkgs/by-name/gi/gitui/package.nix
 +++ b/pkgs/by-name/gi/gitui/package.nix
-@@ -9,10 +9,12 @@
+@@ -8,6 +8,7 @@
+   pkg-config,
    xclip,
    darwin,
++  nix-update-script,
  }:
--
--rustPlatform.buildRustPackage rec {
-+let
+ let
    pname = "gitui";
-   version = "0.26.3";
-+in
-+rustPlatform.buildRustPackage {
-+  inherit pname version;
- 
-   src = fetchFromGitHub {
-     owner = "extrawurst";
-@@ -55,11 +57,11 @@ rustPlatform.buildRustPackage rec {
+@@ -56,6 +57,10 @@ rustPlatform.buildRustPackage {
+     "--skip=keys::key_config::tests::test_symbolic_links"
    ];
  
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version=unstable" ];
++  };
++
    meta = {
-+    changelog = "https://github.com/extrawurst/gitui/blob/v${version}/CHANGELOG.md";
+     changelog = "https://github.com/extrawurst/gitui/blob/v${version}/CHANGELOG.md";
      description = "Blazing fast terminal-ui for Git written in Rust";
-     homepage = "https://github.com/extrawurst/gitui";
--    changelog = "https://github.com/extrawurst/gitui/blob/v${version}/CHANGELOG.md";
--    mainProgram = "gitui";
-     license = lib.licenses.mit;
-+    mainProgram = "gitui";
-     maintainers = with lib.maintainers; [
-       Br1ght0ne
-       yanganto

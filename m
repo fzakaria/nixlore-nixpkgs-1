@@ -1,48 +1,15 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] doc/rust: pass cargoRoot to fetcher in example
-Date: Mon, 13 Jan 2025 20:09:23 +0000
-Message-ID: <373541.patch.8e8767599447@nixpkgs.nixlore.dev>
-In-Reply-To: <373541@nixpkgs.nixlore.dev>
-References: <373541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bzip2: Embed autoconf patch
+Date: Mon, 13 Jan 2025 20:09:46 +0000
+Message-ID: <373337.merged.1736798986@nixpkgs.nixlore.dev>
+In-Reply-To: <373337@nixpkgs.nixlore.dev>
+References: <373337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373541/commits/8e876759944795a410b39455d5c79b19b697d0e9
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373337
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/rust.section.md | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
-
-diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-index 5078de14d80f..39a24856cd31 100644
---- a/doc/languages-frameworks/rust.section.md
-+++ b/doc/languages-frameworks/rust.section.md
-@@ -605,8 +605,8 @@ In some projects, the Rust crate is not in the main Python source
- directory.  In such cases, the `cargoRoot` attribute can be used to
- specify the crate's directory relative to `sourceRoot`. In the
- following example, the crate is in `src/rust`, as specified in the
--`cargoRoot` attribute. Note that we also need to specify the correct
--path for `fetchCargoVendor`.
-+`cargoRoot` attribute. Note that we also need to pass in `cargoRoot`
-+to `fetchCargoVendor`.
- 
- ```nix
- {
-@@ -627,8 +627,12 @@ buildPythonPackage rec {
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit pname version src;
--    sourceRoot = "${pname}-${version}/${cargoRoot}";
-+    inherit
-+      pname
-+      version
-+      src
-+      cargoRoot
-+      ;
-     hash = "sha256-ctUt8maCjnGddKPf+Ii++wKsAXA1h+JM6zKQNXXwJqQ=";
-   };
- 
+Merged into staging as 6269d0714b06991b0c2e5437574c8cc28d218484.

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfproviderdocs: init at 0.12.1
-Date: Mon, 13 Jan 2025 14:58:02 +0000
-Message-ID: <366576.c2587333906@nixpkgs.nixlore.dev>
-In-Reply-To: <366576@nixpkgs.nixlore.dev>
-References: <366576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlib: use default configure script on windows
+Date: Mon, 13 Jan 2025 15:54:39 +0000
+Message-ID: <366922.c2587505590@nixpkgs.nixlore.dev>
+In-Reply-To: <366922@nixpkgs.nixlore.dev>
+References: <366922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366576#issuecomment-2587333906
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366922#issuecomment-2587505590
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> FWIW, MSYS2 apply this rather large patch (among others): [msys2/MINGW-packages@`28541f5`/mingw-w64-zlib/01-zlib-1.2.11-1-buildsys.mingw.patch](https://github.com/msys2/MINGW-packages/blob/28541f5804d02e076799484049a0fd366a494622/mingw-w64-zlib/01-zlib-1.2.11-1-buildsys.mingw.patch).
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5080
+That does seem a more robust way of handling it. Any reason to not try that one out, @getchoo ?

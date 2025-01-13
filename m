@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/hyperv-guest: drop fb_hyperv in favor of drm_hyperv
-Date: Mon, 13 Jan 2025 10:58:55 +0000
-Message-ID: <372743.rc1913010316@nixpkgs.nixlore.dev>
-In-Reply-To: <372743.patch.c00e9ebd9d2a@nixpkgs.nixlore.dev>
-References: <372743@nixpkgs.nixlore.dev> <372743.patch.c00e9ebd9d2a@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jan 2025 11:00:50 +0000
+Message-ID: <372743.rc1913012656@nixpkgs.nixlore.dev>
+In-Reply-To: <372743.rc1913010316@nixpkgs.nixlore.dev>
+References: <372743@nixpkgs.nixlore.dev> <372743.rc1913010316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372743#discussion_r1913010316
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372743#discussion_r1913012656
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +        # And disable the legacy framebuffer driver when we have the new one
 > +        FB_HYPERV = whenOlder "5.14" yes;
 
-How does setting it to yes sometimes disable it?
+Oh yeah, I guess we have to explicitly force it to no on newer ones...

@@ -1,61 +1,105 @@
-From: "jthulhu" <adrien.lc.mathieu@gmail.com>
+From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lean4: 4.13.0 -> 4.14.0
-Date: Mon, 13 Jan 2025 21:43:26 +0000
-Message-ID: <373564.patch.ed3033393ead@nixpkgs.nixlore.dev>
-In-Reply-To: <373564@nixpkgs.nixlore.dev>
-References: <373564@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] python312Packages.eth-keys: 0.5.0 -> 0.6.0
+Date: Mon, 13 Jan 2025 21:43:27 +0000
+Message-ID: <373563.patch.757f4e6755ba@nixpkgs.nixlore.dev>
+In-Reply-To: <373563@nixpkgs.nixlore.dev>
+References: <373563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373564/commits/ed3033393ead7b19737a8dbc9702833a5eda2fe1
-X-GitHub-Login: jthulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563/commits/757f4e6755ba1bccea2146423461e4ef47caa3c6
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/leanprover/lean4/releases/tag/v4.14.0
-Moved `cadical` from nativeBuildInputs to buildInputs, because it doesn't build otherwise.
-Enforced failure of build if the substitution in CMakeLists fails.
 ---
- pkgs/by-name/le/lean4/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/eth-keys/default.nix       | 42 +++++++------------
+ 1 file changed, 15 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/by-name/le/lean4/package.nix b/pkgs/by-name/le/lean4/package.nix
-index 63447e110c1d..2e2ba3e6631a 100644
---- a/pkgs/by-name/le/lean4/package.nix
-+++ b/pkgs/by-name/le/lean4/package.nix
-@@ -13,18 +13,18 @@
+diff --git a/pkgs/development/python-modules/eth-keys/default.nix b/pkgs/development/python-modules/eth-keys/default.nix
+index c64470a2c485..95965af550f0 100644
+--- a/pkgs/development/python-modules/eth-keys/default.nix
++++ b/pkgs/development/python-modules/eth-keys/default.nix
+@@ -1,37 +1,37 @@
+ {
+   lib,
+-  buildPythonPackage,
+   fetchFromGitHub,
++  buildPythonPackage,
+   setuptools,
+-  asn1tools,
+-  coincurve,
+-  eth-hash,
++  # dependencies
+   eth-typing,
+   eth-utils,
++  # nativeCheckInputs
++  asn1tools,
+   factory-boy,
+   hypothesis,
+-  isPyPy,
+   pyasn1,
+   pytestCheckHook,
+-  pythonOlder,
++  coincurve,
++  eth-hash,
++  isPyPy,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lean4";
--  version = "4.13.0";
-+  version = "4.14.0";
+ buildPythonPackage rec {
+   pname = "eth-keys";
+-  version = "0.5.0";
++  version = "0.6.0";
+   pyproject = true;
+-  disabled = pythonOlder "3.8";
  
    src = fetchFromGitHub {
-     owner = "leanprover";
-     repo = "lean4";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-UemA3H0YxdrXQ/6uG6YFphj/6ab2jb0zbRkDZaMSXok=";
-+    hash = "sha256-xVQCbZLVSI+UiFoimw7TK1P5DQca412ss/9z3LzaxCQ=";
+     owner = "ethereum";
+     repo = "eth-keys";
+-    rev = "v${version}";
+-    hash = "sha256-vyyaLCG2uIHXX0t93DmFq8/u0rZL+nsBsH2gfgjziyo=";
++    tag = "v${version}";
++    hash = "sha256-HyOfuzwldtqjjowW7HGdZ8RNMXNK3y2NrXUoeMlWJjs=";
    };
  
-   postPatch = ''
-     substituteInPlace src/CMakeLists.txt \
--      --replace 'set(GIT_SHA1 "")' 'set(GIT_SHA1 "${finalAttrs.src.rev}")'
-+      --replace-fail 'set(GIT_SHA1 "")' 'set(GIT_SHA1 "${finalAttrs.src.rev}")'
+   build-system = [ setuptools ];
  
-     # Remove tests that fails in sandbox.
-     # It expects `sourceRoot` to be a git repository.
-@@ -37,12 +37,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [
-     cmake
--    cadical
+-  propagatedBuildInputs = [
++  dependencies = [
+     eth-typing
+     eth-utils
    ];
+@@ -48,29 +48,17 @@ buildPythonPackage rec {
+     ++ lib.optional (!isPyPy) eth-hash.optional-dependencies.pysha3
+     ++ lib.optional isPyPy eth-hash.optional-dependencies.pycryptodome;
  
-   buildInputs = [
-     gmp
-     libuv
-+    cadical
-   ];
+-  disabledTests = [
+-    # tests are broken
+-    "test_compress_decompress_inversion"
+-    "test_public_key_generation_is_equal"
+-    "test_signing_is_equal"
+-    "test_native_to_coincurve_recover"
+-    "test_public_key_compression_is_equal"
+-    "test_public_key_decompression_is_equal"
+-    "test_signatures_with_high_s"
+-    # timing sensitive
+-    "test_encode_decode_pairings"
+-  ];
+-
+   pythonImportsCheck = [ "eth_keys" ];
  
-   nativeCheckInputs = [
+   optional-dependencies = {
+     coincurve = [ coincurve ];
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Common API for Ethereum key operations";
+     homepage = "https://github.com/ethereum/eth-keys";
+-    license = licenses.mit;
+-    maintainers = [ ];
++    changelog = "https://github.com/ethereum/eth-keys/blob/v${version}/CHANGELOG.rst";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ hellwolf ];
+   };
+ }

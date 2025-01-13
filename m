@@ -1,60 +1,48 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.postgresql-libpq: fix build
-Date: Mon, 13 Jan 2025 00:16:47 +0000
-Message-ID: <373322.patch.6afc234ca972@nixpkgs.nixlore.dev>
-In-Reply-To: <373322@nixpkgs.nixlore.dev>
-References: <373322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alt-tab-macos: 7.18.0 -> 7.18.1
+Date: Mon, 13 Jan 2025 00:19:19 +0000
+Message-ID: <373323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373322/commits/6afc234ca97208a8557bd21a5bcd6fb81ad61cd2
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373323
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../configuration-hackage2nix/broken.yaml       |  2 --
- .../haskell-modules/configuration-nix.nix       | 17 +++++++++++++----
- 2 files changed, 13 insertions(+), 6 deletions(-)
+Changelog: https://github.com/lwouis/alt-tab-macos/releases/tag/v7.18.1
+Diff: https://github.com/lwouis/alt-tab-macos/compare/v7.18.0...v7.18.1
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 68ab6d763688..90c2f79cab60 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -4721,8 +4721,6 @@ broken-packages:
-   - postgresql-config # failure in job https://hydra.nixos.org/build/233197788 at 2023-09-02
-   - postgresql-cube # failure in job https://hydra.nixos.org/build/233195283 at 2023-09-02
-   - PostgreSQL # failure in job https://hydra.nixos.org/build/233258066 at 2023-09-02
--  - postgresql-libpq-configure # doesn't declare system deps, but only needed for postgresql-libpq >= 0.11
--  - postgresql-libpq-pkgconfig # doesn't declare system deps, but only needed for postgresql-libpq >= 0.11
-   - postgresql-lo-stream # failure in job https://hydra.nixos.org/build/233194012 at 2023-09-02
-   - postgresql-ltree # failure in job https://hydra.nixos.org/build/233199998 at 2023-09-02
-   - postgresql-named # failure in job https://hydra.nixos.org/build/233241920 at 2023-09-02
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index dff1123cfb9f..97db9f909da2 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1479,10 +1479,19 @@ self: super: builtins.intersectAttrs super {
-     mpi-hs-binary
-     ;
- 
--  postgresql-libpq = overrideCabal (drv: {
--    # Using use-pkg-config flag, because pg_config won't work when cross-compiling.
--    configureFlags = drv.configureFlags or [] ++ [ "-fuse-pkg-config" ];
--  }) super.postgresql-libpq;
-+  postgresql-libpq = lib.pipe super.postgresql-libpq [
-+    (x: x.override { postgresql-libpq-configure = null; })
-+    (appendConfigureFlag "-fuse-pkg-config")
-+    (addBuildDepend self.postgresql-libpq-pkgconfig)
-+  ];
-+
-+  postgresql-libpq-configure = overrideCabal
-+    (drv: {
-+      librarySystemDepends = (drv.librarySystemDepends or [ ]) ++ [ pkgs.postgresql ];
-+    })
-+    super.postgresql-libpq-configure;
-+
-+  postgresql-libpq-pkgconfig = addPkgconfigDepend pkgs.postgresql super.postgresql-libpq-pkgconfig;
- 
-   # Test failure is related to a GHC implementation detail of primitives and doesn't
-   # cause actual problems in dependent packages, see https://github.com/lehins/pvar/issues/4
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373323
+base-commit: 5327c2ee2fb90f441267d4098bd4398af2b95a9e

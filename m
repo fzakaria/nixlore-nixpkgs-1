@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] [Backport release-24.11] workflows/eval: Request reviews from changed package maintainers
-Date: Mon, 13 Jan 2025 19:58:50 +0000
-Message-ID: <370709.c2588072667@nixpkgs.nixlore.dev>
-In-Reply-To: <370709@nixpkgs.nixlore.dev>
-References: <370709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsperf: add musl fix
+Date: Mon, 13 Jan 2025 21:56:14 +0000
+Message-ID: <370881.c2588303210@nixpkgs.nixlore.dev>
+In-Reply-To: <370881@nixpkgs.nixlore.dev>
+References: <370881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370709#issuecomment-2588072667
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370881#issuecomment-2588303210
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wolfgangwalther Thank you, great work!
+Have you tried adding `-D_POSIX_C_SOURCE=200112L` to NIX_CFLAGS_COMPILE?

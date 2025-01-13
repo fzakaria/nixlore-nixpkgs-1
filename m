@@ -1,35 +1,32 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.GnuPGInterface: use gnupg instead of gnupg1compat
-Date: Mon, 13 Jan 2025 21:21:02 +0000
-Message-ID: <373557.patch.06bdc5a5737f@nixpkgs.nixlore.dev>
-In-Reply-To: <373557@nixpkgs.nixlore.dev>
-References: <373557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] OWNERS: Change ownership of pkgs-lib
+Date: Mon, 13 Jan 2025 21:27:32 +0000
+Message-ID: <373558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373557/commits/06bdc5a5737fd0da95d273cbe6637e40e69ea4b6
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373558
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package information explicitly mention GPG 2.2.x so using the compat
-layer should not be needed.
+I'd like to pass off maintainership of `pkgs-lib` and therefore `pkgs.formats` to others, so that I can focus on other things. There aren't a lot of PRs for that part of the code, but it adds up.
 
-https://metacpan.org/pod/GnuPG::Interface#GnuPG-Versions
+Here I'm proposing @Stunkymonkey and @h7x4 based on past engagement, let me know if you're okay with that!
+
+Overall I recommend following the [lib PR guidelines](https://github.com/NixOS/nixpkgs/tree/master/lib#pr-guidelines) for maintenance. Note that:
+- The [docs](https://nixos.org/manual/nixos/stable/#sec-settings-nix-representable) are easy to forget to update since they're far away from the code (ideally that would be improved).
+- Make sure that formats only have `generate`, `type` and optionally `lib` as defined in the docs.
+
+And you're always welcome to ask me if you're unsure about something.
+
 ---
- pkgs/top-level/perl-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 7162c0d4a942..9877ed997523 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -10991,7 +10991,7 @@ with self; {
-       url = "mirror://cpan/authors/id/B/BP/BPS/GnuPG-Interface-1.03.tar.gz";
-       hash = "sha256-WvVmMPD6wpDXJCGD9kSaoOAoKfRhHcYrxunps4CPGHo=";
-     };
--    buildInputs = [ pkgs.which pkgs.gnupg1compat ];
-+    buildInputs = [ pkgs.which pkgs.gnupg ];
-     propagatedBuildInputs = [ MooXHandlesVia MooXlate ];
-     doCheck = false;
-     meta = {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373558
+base-commit: 8c61ee81a51e85eaa1d42cb9f2f99eb23840c1e8

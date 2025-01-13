@@ -1,17 +1,44 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "TerryGarcia" <TerryGarcia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseeffects-legacy: 4.8.7 -> 4.8.7-unstable-2024-09-17
-Date: Mon, 13 Jan 2025 08:50:30 +0000
-Message-ID: <373241.r2546023631@nixpkgs.nixlore.dev>
-In-Reply-To: <373241@nixpkgs.nixlore.dev>
-References: <373241@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_lego_4.19.2_=E2=86=92_4.21.0?=
+Date: Mon, 13 Jan 2025 08:51:19 +0000
+Message-ID: <373391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373241#pullrequestreview-2546023631
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373391
+X-GitHub-Login: TerryGarcia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Package information
 
-Reviewed-by: NobbZ <NobbZ@users.noreply.github.com>
+- Package name: Lego
+- Latest released version: 4.21.0
+- Current version on the unstable channel: 4.19.2
+- Current version on the stable/release channel: 4.19.2
+
+## Checklist
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+
+@aanderse
+@arianvp
+@emilazy
+@flokli
+@m1cr0man
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/373391

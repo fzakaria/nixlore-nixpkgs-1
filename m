@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] electron-source: copy node_headers.tar to new 'header' output
-Date: Mon, 13 Jan 2025 07:41:06 +0000
-Message-ID: <373082.merged.1736754066@nixpkgs.nixlore.dev>
-In-Reply-To: <373082@nixpkgs.nixlore.dev>
-References: <373082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mattermostLatest: init at 10.4.1; mattermost: 9.11.6 -> 9.11.7
+Date: Mon, 13 Jan 2025 07:55:20 +0000
+Message-ID: <373113.c2586424348@nixpkgs.nixlore.dev>
+In-Reply-To: <373113@nixpkgs.nixlore.dev>
+References: <373113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373082
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373113#issuecomment-2586424348
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 67e9c880898889470f153157a96b595e758167fc.
+@fsagbuya No changes were necessary for this to get it working

@@ -1,29 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: add aarch64-linux
-Date: Mon, 13 Jan 2025 22:29:48 +0000
-Message-ID: <373536.rc1913884953@nixpkgs.nixlore.dev>
-In-Reply-To: <373536.patch.934768bf103f@nixpkgs.nixlore.dev>
-References: <373536@nixpkgs.nixlore.dev> <373536.patch.934768bf103f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcap: use correct cross golang cross compiler
+Date: Mon, 13 Jan 2025 22:34:18 +0000
+Message-ID: <373364.c2588366099@nixpkgs.nixlore.dev>
+In-Reply-To: <373364@nixpkgs.nixlore.dev>
+References: <373364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373536#discussion_r1913884953
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373364#issuecomment-2588366099
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
-> @@ -7,23 +7,37 @@
-> [...]
-> -  src = appimageTools.wrapType2 { inherit version pname src; };
-> +  supportedPlatforms = [
-> +    "x86_64-linux"
-> +    "aarch64-linux"
-> +  ];
->  
-> -  nativeBuildInputs = [ makeWrapper ];
-> +  src = sources.${system};
+> The issue is with the attributes being pulled out of go, e.g. GOOS. Those can't be spliced, can they?
 
-```suggestion
-  src = sources.${stdenvNoCC.hostPlatform.system};
+right, those can't be spliced. i had checked that with aarch64 though, and didn't see any difference:
+```
+$ nix eval -f . pkgsCross.aarch64-multiplatform.go.GOARCH
+"arm64"
+$  nix eval -f . pkgsCross.aarch64-multiplatform.pkgsBuildHost.go.GOARCH
+"arm64"
 ```

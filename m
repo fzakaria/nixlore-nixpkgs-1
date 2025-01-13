@@ -1,45 +1,40 @@
 From: "normalc" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] ruffle-bin: wip: refactor url link
-Date: Mon, 13 Jan 2025 18:32:31 +0000
-Message-ID: <373520.patch.16315d0447e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] ruffle-bin: wip: rename to `withXorg`
+Date: Mon, 13 Jan 2025 18:32:32 +0000
+Message-ID: <373520.patch.4f1d2d402cbc@nixpkgs.nixlore.dev>
 In-Reply-To: <373520@nixpkgs.nixlore.dev>
 References: <373520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373520/commits/16315d0447e654854c868c067b3ca017b27526d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373520/commits/4f1d2d402cbc5b7fc3effc179e2f30cef8cfa7f5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ru/ruffle-bin/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/ru/ruffle-bin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ru/ruffle-bin/package.nix b/pkgs/by-name/ru/ruffle-bin/package.nix
-index a8c4751fbd7f..acbda2e28863 100644
+index acbda2e28863..febdf723b4d0 100644
 --- a/pkgs/by-name/ru/ruffle-bin/package.nix
 +++ b/pkgs/by-name/ru/ruffle-bin/package.nix
-@@ -26,6 +26,11 @@ let
-     };
-     postPatch = "";
-   });
-+  urlPrefix =
-+    version:
-+    "https://github.com/ruffle-rs/ruffle/releases/download/${version}/ruffle-nightly-${
-+      builtins.replaceStrings [ "-" ] [ "_" ] (lib.strings.removePrefix "nightly-" version)
-+    }";
-   x86_64-linux = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit
-       pname
-@@ -34,9 +39,7 @@ let
-       ;
- 
-     src = fetchurl {
--      url = "https://github.com/ruffle-rs/ruffle/releases/download/${finalAttrs.version}/ruffle-nightly-${
--        builtins.replaceStrings [ "-" ] [ "_" ] (lib.strings.removePrefix "nightly-" finalAttrs.version)
--      }-linux-x86_64.tar.gz";
-+      url = "${urlPrefix finalAttrs.version}-linux-x86_64.tar.gz";
-       hash = "sha256-pn+3cWgMnH06VCBgRxVGB9Dx9Kxq5IAm6ytLa744OOY=";
-     };
- 
+@@ -11,7 +11,7 @@
+   vulkan-loader,
+   xorg,
+   openh264,
+-  xorgSupport ? stdenvNoCC.hostPlatform.isLinux,
++  withXorg ? stdenvNoCC.hostPlatform.isLinux,
+ }:
+ let
+   pname = "ruffle-bin";
+@@ -59,7 +59,7 @@ let
+         vulkan-loader
+         openh264-2-4-1
+       ]
+-      ++ lib.optionals xorgSupport [
++      ++ lib.optionals withXorg [
+         xorg.libX11
+         xorg.libXcursor
+         xorg.libXi

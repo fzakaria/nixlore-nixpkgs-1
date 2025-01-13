@@ -1,27 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ISSUE_TEMPLATE: convert into YAML forms
-Date: Sun, 12 Jan 2025 19:11:47 +0000
-Message-ID: <368656.rc1912518360@nixpkgs.nixlore.dev>
-In-Reply-To: <368656.rc1908738415@nixpkgs.nixlore.dev>
-References: <368656@nixpkgs.nixlore.dev> <368656.rc1908738415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immersed: 10.5.0 -> 10.6.0
+Date: Mon, 13 Jan 2025 00:39:41 +0000
+Message-ID: <368996.rc1912579033@nixpkgs.nixlore.dev>
+In-Reply-To: <368996.rc1899401409@nixpkgs.nixlore.dev>
+References: <368996@nixpkgs.nixlore.dev> <368996.rc1899401409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368656#discussion_r1912518360
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368996#discussion_r1912579033
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/ISSUE_TEMPLATE/10_unreproducible_package.yml b/.github/ISSUE_TEMPLATE/10_unreproducible_package.yml
-> @@ -0,0 +1,172 @@
+> diff --git a/pkgs/by-name/im/immersed/package.nix b/pkgs/by-name/im/immersed/package.nix
+> @@ -7,16 +7,20 @@
 > [...]
-> +      options:
-> +        - "Please select a version."
-> +        - "- Unstable (25.05)"
-> +        - "- Stable (24.11)"
-> +        - "- Previous Stable (24.05)"
-> +      default: 0
-> +    validations:
-> +      required: true
+> +  version = "10.6.0";
+>  
+>    sources = rec {
+>      x86_64-linux = {
+> -      url = "https://web.archive.org/web/20240909144905if_/https://static.immersed.com/dl/Immersed-x86_64.AppImage";
+> -      hash = "sha256-/fc/URYJZftZPyVicmZjyvcGPLaHrnlsrERlQFN5E98=";
+> +      url = "https://web.archive.org/web/20241229041449/https://static.immersed.com/dl/Immersed-x86_64.AppImage";
+> +      hash = "sha256-PUV3Nt2HpFZkJ7dof2gjC1Ayey0HYRoG2dZqTZQgDpo=";
 
-Replaced with the (optional) Nixpkgs commit.
+Can repro. Re-evaluated all the hashes, it appears to just be that one.

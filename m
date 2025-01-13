@@ -1,45 +1,95 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python312Packages.pymorphy{2,3}: refactor
-Date: Mon, 13 Jan 2025 06:01:33 +0000
-Message-ID: <373369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python312Packages.pymorphy2: refactor
+Date: Mon, 13 Jan 2025 06:01:34 +0000
+Message-ID: <373369.patch.7b52bf4a4007@nixpkgs.nixlore.dev>
+In-Reply-To: <373369@nixpkgs.nixlore.dev>
+References: <373369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373369/commits/7b52bf4a400719487f1e42535e507a25b033c184
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pymorphy2/default.nix      | 45 ++++++++++++++-----
+ 1 file changed, 34 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373369
-base-commit: 171cf4b6caee3b12e2d968ea83c1afb1c6802c64
+diff --git a/pkgs/development/python-modules/pymorphy2/default.nix b/pkgs/development/python-modules/pymorphy2/default.nix
+index 748f7d8d24a3..ce25a54c00cc 100644
+--- a/pkgs/development/python-modules/pymorphy2/default.nix
++++ b/pkgs/development/python-modules/pymorphy2/default.nix
+@@ -1,26 +1,36 @@
+ {
+   lib,
+-  fetchPypi,
++  fetchFromGitHub,
+   buildPythonPackage,
+-  isPy3k,
++  setuptools,
+   dawg-python,
+   docopt,
+   pymorphy2-dicts-ru,
++  pytestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pymorphy2";
+   version = "0.9.1";
+-  format = "setuptools";
++  pyproject = true;
+ 
+-  disabled = !isPy3k;
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-hsRHFX3uLrI0HvvkU44SgadUdWuhqjLad6iWFMWLVgw=";
++  src = fetchFromGitHub {
++    owner = "pymorphy2";
++    repo = "pymorphy2";
++    tag = version;
++    hash = "sha256-J7mSq6TY06q06LIRYDwjiHjqXRIxRCX423KOfhK92/U=";
+   };
+ 
+-  propagatedBuildInputs = [
++  # fix for python>=3.11
++  # https://github.com/pymorphy2/pymorphy2/pull/161
++  postPatch = ''
++    substituteInPlace pymorphy2/units/base.py \
++      --replace-fail "args, varargs, kw, default = inspect.getargspec(cls.__init__)" "args = inspect.getfullargspec(cls.__init__).args"
++  '';
++
++  build-system = [ setuptools ];
++
++  dependencies = [
+     dawg-python
+     docopt
+     pymorphy2-dicts-ru
+@@ -28,11 +38,24 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "pymorphy2" ];
+ 
+-  meta = with lib; {
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  disabledTests = [
++    # AssertionError
++    "test_has_parse"
++    "test_has_parse_title"
++    "test_has_parse_upper"
++    "test_has_proper_lexemes"
++    "test_normal_forms"
++    "test_threading_multiple_morph_analyzers"
++    "test_threading_single_morph_analyzer"
++  ];
++
++  meta = {
+     description = "Morphological analyzer/inflection engine for Russian and Ukrainian";
+     mainProgram = "pymorphy";
+     homepage = "https://github.com/kmike/pymorphy2";
+-    license = licenses.mit;
++    license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+ }

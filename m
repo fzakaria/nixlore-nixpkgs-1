@@ -1,15 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] mattermost: allow overriding the webapp easily
-Date: Mon, 13 Jan 2025 06:20:56 +0000
-Message-ID: <373372.merged.1736749256@nixpkgs.nixlore.dev>
-In-Reply-To: <373372@nixpkgs.nixlore.dev>
-References: <373372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sile: fix strictDeps build
+Date: Mon, 13 Jan 2025 06:25:06 +0000
+Message-ID: <373209.rc1912704616@nixpkgs.nixlore.dev>
+In-Reply-To: <373209.rc1912536886@nixpkgs.nixlore.dev>
+References: <373209@nixpkgs.nixlore.dev> <373209.rc1912536886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373372
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373209#discussion_r1912704616
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 3393d6ea454a886cc0c585ef6947c4b65d21caf0.
+> diff --git a/pkgs/by-name/si/sile/package.nix b/pkgs/by-name/si/sile/package.nix
+> @@ -45,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    nativeBuildInputs = [
+>      zstd
+>      pkg-config
+> +    fontconfig # fc-match
+
+> Are you sure? The build result depends on fontconfig-lib.
+
+You are right, I was mistaken. Thanks :+1: .

@@ -1,15 +1,15 @@
-From: "ezemtsov" <ezemtsov@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_Merge_pull_request_#1_from_ezemtsov/Allow-overridin?= =?utf-8?q?g-duplicates-in-DL=E2=80=A6?=
-Date: Mon, 13 Jan 2025 15:55:25 +0000
-Message-ID: <373492.patch.d69decaacf94@nixpkgs.nixlore.dev>
-In-Reply-To: <373492@nixpkgs.nixlore.dev>
-References: <373492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sfml: 2.5.1 -> 3.0.0; fix darwin build
+Date: Mon, 13 Jan 2025 15:56:52 +0000
+Message-ID: <373487.c2587511286@nixpkgs.nixlore.dev>
+In-Reply-To: <373487@nixpkgs.nixlore.dev>
+References: <373487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373492/commits/d69decaacf9460bb52a18eca40bbbf9ec71e3606
-X-GitHub-Login: ezemtsov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373487#issuecomment-2587511286
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d69decaacf9460bb52a18eca40bbbf9ec71e3606 is a merge and has no patch of its own.]
+packages incompatible with 3.0.0 but darwin builds. darwin breaks with 2.6.2. leaving as is.

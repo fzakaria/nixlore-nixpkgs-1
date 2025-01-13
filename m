@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/renovate: Fix ShellCheck issue
-Date: Mon, 13 Jan 2025 09:37:07 +0000
-Message-ID: <373131.merged.1736761027@nixpkgs.nixlore.dev>
-In-Reply-To: <373131@nixpkgs.nixlore.dev>
-References: <373131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacedrive: fix darwin binary symlink
+Date: Mon, 13 Jan 2025 09:37:28 +0000
+Message-ID: <373271.c2586614691@nixpkgs.nixlore.dev>
+In-Reply-To: <373271@nixpkgs.nixlore.dev>
+References: <373271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373131
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373271#issuecomment-2586614691
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c41581136efbc1ba2cbcbbf14d400f48914096f7.
+Awesome! Thank you for reporting and correcting this bug. I don't have a MacOS system anymore, so I cannot validate changes.
+
+LGTM

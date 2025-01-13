@@ -1,39 +1,38 @@
 From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xilinx-bootgen: add updateScript to passthru
-Date: Mon, 13 Jan 2025 18:44:56 +0000
-Message-ID: <373523.patch.7fb6d5962d17@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xilinx-bootgen: xilinx_v2024.1 -> xilinx_v2024.2
+Date: Mon, 13 Jan 2025 18:44:57 +0000
+Message-ID: <373523.patch.2686ec7e75c3@nixpkgs.nixlore.dev>
 In-Reply-To: <373523@nixpkgs.nixlore.dev>
 References: <373523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373523/commits/7fb6d5962d1712845c9a1915c4681892861ac8f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373523/commits/2686ec7e75c3912056075a83d50079b3ebeb5cd1
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xi/xilinx-bootgen/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/xi/xilinx-bootgen/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/xi/xilinx-bootgen/package.nix b/pkgs/by-name/xi/xilinx-bootgen/package.nix
-index eb0bd3f025ca..e31981cc510f 100644
+index e31981cc510f..57abaf0e36d6 100644
 --- a/pkgs/by-name/xi/xilinx-bootgen/package.nix
 +++ b/pkgs/by-name/xi/xilinx-bootgen/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   openssl,
-+  nix-update-script,
- }:
+@@ -8,13 +8,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -24,6 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
-     install -Dm755 bootgen $out/bin/bootgen
-   '';
+   pname = "xilinx-bootgen";
+-  version = "xilinx_v2024.1";
++  version = "xilinx_v2024.2";
  
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Generate Boot Images for Xilinx Zynq and ZU+ SoCs";
-     longDescription = ''
+   src = fetchFromGitHub {
+     owner = "xilinx";
+     repo = "bootgen";
+     rev = finalAttrs.version;
+-    hash = "sha256-/gNAqjwfaD2NWxs2536XGv8g2IyRcQRHzgLcnCr4a34=";
++    hash = "sha256-t165nTG4IkI3WrcS3ZryINmAOVzfctxg5zY3oqmNtLw=";
+   };
+ 
+   buildInputs = [ openssl ];

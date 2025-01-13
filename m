@@ -1,31 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.mandown: 1.10.1 -> 1.11.1
-Date: Mon, 13 Jan 2025 14:37:45 +0000
-Message-ID: <371362.rc1913294665@nixpkgs.nixlore.dev>
-In-Reply-To: <371362.patch.c59e3ea1085b@nixpkgs.nixlore.dev>
-References: <371362@nixpkgs.nixlore.dev> <371362.patch.c59e3ea1085b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] update cursor to 0.44.11, add multi-platform support, modify update sh
+Date: Mon, 13 Jan 2025 15:27:36 +0000
+Message-ID: <371260.c2587430440@nixpkgs.nixlore.dev>
+In-Reply-To: <371260@nixpkgs.nixlore.dev>
+References: <371260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371362#discussion_r1913294665
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371260#issuecomment-2587430440
+X-GitHub-Login: aspauldingcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/comicon/default.nix b/pkgs/development/python-modules/comicon/default.nix
-> @@ -14,34 +13,23 @@
-> [...]
-> -    (fetchpatch2 {
-> -      name = "comicon-version-bump.patch";
-> -      url = "https://github.com/potatoeggy/comicon/commit/d698f0f03b1a391f988176885686e9fca135676e.diff";
-> -      hash = "sha256-ZHltw4OSYuHF8mH0kBZDsuozPy08Bm7nme+XSwfGNn8=";
-> -    })
-> -  ];
-> -
->    nativeBuildInputs = [
+> Can you run `git log master..cursor-add-platforms` for me
 
-```suggestion
-  build-system = [
-```
+https://paste.ee/p/iwoQNhNz
 
-and `dependencies` as well, for both package, please.
+
+I think this is what happened:
+I forked the nixpkgs repo
+I made a change on master of fork
+tried to revert that change on master of fork
+then I made a branch
+made changes to that branch
+the whole thing was still messed up
+
+should I maybe start over with a fresh fork? the only file I've changed is contributors and the cursor package

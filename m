@@ -1,26 +1,15 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "JBassett" <JBassett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildpack: 0.36.2 -> 0.36.4
-Date: Mon, 13 Jan 2025 03:06:57 +0000
-Message-ID: <373342.c2586093717@nixpkgs.nixlore.dev>
-In-Reply-To: <373342@nixpkgs.nixlore.dev>
-References: <373342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio: 2024.2.1.12 -> 2024.2.2.13
+Date: Mon, 13 Jan 2025 03:10:14 +0000
+Message-ID: <373280.c2586096124@nixpkgs.nixlore.dev>
+In-Reply-To: <373280@nixpkgs.nixlore.dev>
+References: <373280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373342#issuecomment-2586093717
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373280#issuecomment-2586096124
+X-GitHub-Login: JBassett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 373342`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- buildpack
+I used `nixpkgs-review` and tested the resulting binary.

@@ -1,27 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lvm2: put the profile scripts into `etc/profile.d`
-Date: Mon, 13 Jan 2025 08:40:02 +0000
-Message-ID: <373288.rc1912832546@nixpkgs.nixlore.dev>
-In-Reply-To: <373288.patch.df2cf0d18e8f@nixpkgs.nixlore.dev>
-References: <373288@nixpkgs.nixlore.dev> <373288.patch.df2cf0d18e8f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serie: 0.4.1 -> 0.4.2
+Date: Mon, 13 Jan 2025 08:46:57 +0000
+Message-ID: <373352.r2546016620@nixpkgs.nixlore.dev>
+In-Reply-To: <373352@nixpkgs.nixlore.dev>
+References: <373352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373288#discussion_r1912832546
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373352#pullrequestreview-2546016620
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/lvm2/common.nix b/pkgs/os-specific/linux/lvm2/common.nix
-> @@ -35,44 +45,56 @@ stdenv.mkDerivation rec {
-> [...]
-> +    [
-> +      "--disable-readline"
-> +      "--enable-pkgconfig"
-> +      "--with-default-locking-dir=/run/lock/lvm"
-> +      "--with-default-run-dir=/run/lvm"
-> +      "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
-> +      "--with-systemd-run=/run/current-system/systemd/bin/systemd-run"
-> +      "--with-default-profile-subdir=profile.d"
+Approved.
 
-(this line is the added one)
+works for me on x86_64-linux
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

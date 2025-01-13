@@ -1,52 +1,109 @@
-From: "ymstnt" <ymstnt@users.noreply.github.com>
+From: "ymstnt" <21342713+ymstnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deepdwn: init at 0.41.0
-Date: Mon, 13 Jan 2025 22:34:33 +0000
-Message-ID: <373579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deepdwn: init at 0.41.0
+Date: Mon, 13 Jan 2025 22:34:34 +0000
+Message-ID: <373579.patch.82c8f194a1a1@nixpkgs.nixlore.dev>
+In-Reply-To: <373579@nixpkgs.nixlore.dev>
+References: <373579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373579/commits/82c8f194a1a148be092cb1d958f7b406c558ea54
 X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Deepdwn is a proprietary Markdown editor and organizer for Windows, Mac and Linux.
-Homepage: https://www.deepdwn.com/
-
-It is a paid app, so this package only provides the necessary build instructions and not the program itself, the user needs to supply their own AppImage, which can be purchased here: https://billiam.itch.io/deepdwn
-
-I've also made an updater script which can be run locally and expects the program's AppImage to be downloaded from Itch (`pkgs.itch`) to the default path given.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/de/deepdwn/package.nix | 45 +++++++++++++++++++++++++++++
+ pkgs/by-name/de/deepdwn/source.json |  4 +++
+ pkgs/by-name/de/deepdwn/update.sh   | 19 ++++++++++++
+ 3 files changed, 68 insertions(+)
+ create mode 100644 pkgs/by-name/de/deepdwn/package.nix
+ create mode 100644 pkgs/by-name/de/deepdwn/source.json
+ create mode 100755 pkgs/by-name/de/deepdwn/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373579
-base-commit: 80b6c1af983a8b7d61fd422a8fe691874d81ad26
+diff --git a/pkgs/by-name/de/deepdwn/package.nix b/pkgs/by-name/de/deepdwn/package.nix
+new file mode 100644
+index 000000000000..be68f29ddd64
+--- /dev/null
++++ b/pkgs/by-name/de/deepdwn/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  requireFile,
++  appimageTools,
++}:
++
++let
++  pname = "deepdwn";
++  version = source.version;
++
++  source = lib.importJSON ./source.json;
++
++  src = requireFile {
++    name = "Deepdwn-${version}.AppImage";
++    hash = source.hash;
++    url = "https://www.deepdwn.com/";
++  };
++
++  appimageContents = appimageTools.extractType2 {
++    inherit pname version src;
++  };
++in
++appimageTools.wrapType2 {
++  inherit pname version src;
++
++  extraInstallCommands = ''
++    install -m 444 -D ${appimageContents}/deepdwn.desktop $out/share/applications/deepdwn.desktop
++    install -m 444 -D ${appimageContents}/deepdwn.png $out/share/icons/hicolor/512x512/apps/deepdwn.png
++    substituteInPlace $out/share/applications/deepdwn.desktop \
++      --replace-fail 'Exec=AppRun' 'Exec=deepdwn'
++  '';
++
++  passthru.updateScript = ./update.sh;
++
++  meta = {
++    description = "Markdown editor and organizer for Windows, Mac and Linux";
++    homepage = "https://www.deepdwn.com/";
++    downloadPage = "https://billiam.itch.io/deepdwn";
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ ymstnt ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    mainProgram = "deepdwn";
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/by-name/de/deepdwn/source.json b/pkgs/by-name/de/deepdwn/source.json
+new file mode 100644
+index 000000000000..bebd65090996
+--- /dev/null
++++ b/pkgs/by-name/de/deepdwn/source.json
+@@ -0,0 +1,4 @@
++{
++  "version": "0.41.0",
++  "hash": "sha256-kMv8GDOFuqjkNyehkj/onKJgbWKc4WuHAMeBM/xzWDQ="
++}
+diff --git a/pkgs/by-name/de/deepdwn/update.sh b/pkgs/by-name/de/deepdwn/update.sh
+new file mode 100755
+index 000000000000..595a7733861b
+--- /dev/null
++++ b/pkgs/by-name/de/deepdwn/update.sh
+@@ -0,0 +1,19 @@
++#!/usr/bin/env nix-shell
++#!nix-shell --pure -i bash -p nix jq
++set -euo pipefail
++cd "$(dirname "${BASH_SOURCE[0]}")"
++package=(~/.config/itch/apps/deepdwn/Deepdwn-*.AppImage)
++
++if [ ! -e "${package[0]}" ]; then
++  echo "No matching file found.";
++  exit 1
++fi
++
++hash=$(nix hash file --type sha256 --sri "${package[0]}")
++filename=$(basename "${package[0]}")
++version="${filename#Deepdwn-}"
++version="${version%.AppImage}"
++
++jq -n "{version: \"$version\", hash: \"$hash\"}" > source.json
++
++nix-store --add-fixed sha256 "${package[0]}"

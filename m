@@ -1,17 +1,23 @@
-From: "Erethon" <Erethon@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llm-claude-3: init at 0.10
-Date: Mon, 13 Jan 2025 10:42:35 +0000
-Message-ID: <372713.r2546269850@nixpkgs.nixlore.dev>
-In-Reply-To: <372713@nixpkgs.nixlore.dev>
-References: <372713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hyperv-guest: drop fb_hyperv in favor of drm_hyperv
+Date: Mon, 13 Jan 2025 10:58:55 +0000
+Message-ID: <372743.rc1913010316@nixpkgs.nixlore.dev>
+In-Reply-To: <372743.patch.c00e9ebd9d2a@nixpkgs.nixlore.dev>
+References: <372743@nixpkgs.nixlore.dev> <372743.patch.c00e9ebd9d2a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372713#pullrequestreview-2546269850
-X-GitHub-Login: Erethon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372743#discussion_r1913010316
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -525,6 +525,8 @@ let
+>          DRM_I915_GVT_KVMGT = module;
+>          # Enable Hyper-V Synthetic DRM Driver
+>          DRM_HYPERV = whenAtLeast "5.14" module;
+> +        # And disable the legacy framebuffer driver when we have the new one
+> +        FB_HYPERV = whenOlder "5.14" yes;
 
-Reviewed-by: Erethon <Erethon@users.noreply.github.com>
+How does setting it to yes sometimes disable it?

@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.casbin: 1.37.0 -> 1.38.0
-Date: Mon, 13 Jan 2025 15:14:06 +0000
-Message-ID: <373374.merged.1736781246@nixpkgs.nixlore.dev>
-In-Reply-To: <373374@nixpkgs.nixlore.dev>
-References: <373374@nixpkgs.nixlore.dev>
+Subject: Re: kernel intel_ipu6_psys bug
+Date: Mon, 13 Jan 2025 15:14:34 +0000
+Message-ID: <373483.c2587386492@nixpkgs.nixlore.dev>
+In-Reply-To: <373483@nixpkgs.nixlore.dev>
+References: <373483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373374
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373483#issuecomment-2587386492
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1b6a7cebac35a2ed19077d86b5f396f9caf1858.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/upgrade-to-nixos-24-11-fails-due-to-ipu6-driver/57622/6

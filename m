@@ -1,26 +1,19 @@
 From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pbzip2: fix clang-19 build
-Date: Mon, 13 Jan 2025 02:20:44 +0000
-Message-ID: <371515.c2586060297@nixpkgs.nixlore.dev>
-In-Reply-To: <371515@nixpkgs.nixlore.dev>
-References: <371515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arpack-mpi: workaround darwin link error / append '-mpi' to pname
+Date: Mon, 13 Jan 2025 02:56:46 +0000
+Message-ID: <371421.c2586086388@nixpkgs.nixlore.dev>
+In-Reply-To: <371421@nixpkgs.nixlore.dev>
+References: <371421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371515#issuecomment-2586060297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371421#issuecomment-2586086388
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > not sure what is going on with your darwin systems.
+> 
+> Me neither :D
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 371515`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- pbzip2
+maybe running outside of the sandbox? I've seen nixpkg-review results for darwin fail in various ways due to build impurities recently.

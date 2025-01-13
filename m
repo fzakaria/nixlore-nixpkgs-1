@@ -1,24 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.stable-baselines3: 2.4.0 -> 2.4.1-unstable-2025-01-07
-Date: Mon, 13 Jan 2025 09:31:21 +0000
-Message-ID: <373253.rc1912896202@nixpkgs.nixlore.dev>
-In-Reply-To: <373253.patch.617a55ad7994@nixpkgs.nixlore.dev>
-References: <373253@nixpkgs.nixlore.dev> <373253.patch.617a55ad7994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.json-stream: 2.3.2 -> 2.3.3
+Date: Mon, 13 Jan 2025 09:34:48 +0000
+Message-ID: <373396.c2586609083@nixpkgs.nixlore.dev>
+In-Reply-To: <373396@nixpkgs.nixlore.dev>
+References: <373396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373253#discussion_r1912896202
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373396#issuecomment-2586609083
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/stable-baselines3/default.nix b/pkgs/development/python-modules/stable-baselines3/default.nix
-> @@ -22,14 +22,16 @@
->  }:
->  buildPythonPackage rec {
->    pname = "stable-baselines3";
-> -  version = "2.4.0";
-> +  # TODO: To this date, the latest release is not compatible with numpy 2
-> +  version = "2.4.1-unstable-2025-01-07";
+## `nixpkgs-review` result
 
-Why then don't stay on 2.4.1?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373396`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- mitmproxy2swagger
+- mitmproxy2swagger.dist
+- python312Packages.json-stream
+- python312Packages.json-stream.dist
+- python313Packages.json-stream
+- python313Packages.json-stream.dist

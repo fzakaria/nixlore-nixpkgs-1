@@ -1,36 +1,59 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: xojo
-Date: Mon, 13 Jan 2025 09:39:22 +0000
-Message-ID: <373398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.facedancer: 3.0.6 -> 3.1.0
+Date: Mon, 13 Jan 2025 09:47:33 +0000
+Message-ID: <373393.c2586635199@nixpkgs.nixlore.dev>
+In-Reply-To: <373393@nixpkgs.nixlore.dev>
+References: <373393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373398
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373393#issuecomment-2586635199
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+## `nixpkgs-review` result
 
-Develop (native), run, test and debug your applications for any platform (macOS, Windows, Linux, Web, iOS (iPad/iPhone), Android and Raspberry Pi).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-## Metadata
-
-* homepage URL: https://xojo.com
-* source URL: https://xojo.com/download/
-* license: proprietary 
-* platforms: linux, darwin
+Command: `nixpkgs-review pr 373393`
 
 ---
+### `x86_64-linux`
 
-Note for maintainers: Please tag this issue in your PR.
+  :white_check_mark: 4 packages built:
+
+- python312Packages.facedancer
+- python312Packages.facedancer.dist
+- python313Packages.facedancer
+- python313Packages.facedancer.dist
 
 ---
+### `aarch64-linux`
 
-Add a :+1: [reaction] to [issues you find important].
+  :white_check_mark: 4 packages built:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- python312Packages.facedancer
+- python312Packages.facedancer.dist
+- python313Packages.facedancer
+- python313Packages.facedancer.dist
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/373398
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.facedancer
+- python312Packages.facedancer.dist
+- python313Packages.facedancer
+- python313Packages.facedancer.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.facedancer
+- python312Packages.facedancer.dist
+- python313Packages.facedancer
+- python313Packages.facedancer.dist

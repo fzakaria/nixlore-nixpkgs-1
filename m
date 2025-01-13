@@ -1,17 +1,21 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] igir: 2.11.0 -> 3.0.2, adding support for darwin
-Date: Mon, 13 Jan 2025 00:39:33 +0000
-Message-ID: <372184.r2545570344@nixpkgs.nixlore.dev>
-In-Reply-To: <372184@nixpkgs.nixlore.dev>
-References: <372184@nixpkgs.nixlore.dev>
+Subject: Re: Steam no longer starts due to dconf profile
+Date: Mon, 13 Jan 2025 01:52:49 +0000
+Message-ID: <372216.c2586040298@nixpkgs.nixlore.dev>
+In-Reply-To: <372216@nixpkgs.nixlore.dev>
+References: <372216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372184#pullrequestreview-2545570344
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372216#issuecomment-2586040298
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I can share additional info, but not sure what else might be relevant honestly.
 
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+I guess anything Steam or glib/gio/gsettings/dconf related? Environment vars set at runtime in your session might help too or any particularly uncommon/custom bits in your sway config
+
+> Should I email the email listed in your profile for sharing the coredump?
+
+Yep, the email address there is fine :)

@@ -1,48 +1,59 @@
-From: "Nobody-alias-N" <Nobody-alias-N@users.noreply.github.com>
+From: "Nobody_alias_N" <165517462+Nobody-alias-N@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rofi-wayland-unwrapped: 1.7.5+wayland3 -> 1.7.7+wayland1
-Date: Mon, 13 Jan 2025 14:48:28 +0000
-Message-ID: <373474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rofi-wayland-unwrapped: 1.7.5+wayland3 -> 1.7.7+wayland1
+Date: Mon, 13 Jan 2025 14:48:29 +0000
+Message-ID: <373474.patch.7745cf2bb692@nixpkgs.nixlore.dev>
+In-Reply-To: <373474@nixpkgs.nixlore.dev>
+References: <373474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373474/commits/7745cf2bb692e502f8eec6900df8e41ce71e3a90
 X-GitHub-Login: Nobody-alias-N
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As mentioned in the removed part, the patch has been upstreamed, so it can be removed.
-Besides that, it's just a regular update.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/rofi/wayland.nix | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373474
-base-commit: 046eee4ec50a7b86148b056d6ddb44c4fc9a6a15
+diff --git a/pkgs/applications/misc/rofi/wayland.nix b/pkgs/applications/misc/rofi/wayland.nix
+index 56e23ffb7c52..c79ec6debc8f 100644
+--- a/pkgs/applications/misc/rofi/wayland.nix
++++ b/pkgs/applications/misc/rofi/wayland.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  fetchpatch,
+   rofi-unwrapped,
+   wayland-scanner,
+   pkg-config,
+@@ -11,26 +10,16 @@
+ 
+ rofi-unwrapped.overrideAttrs (oldAttrs: rec {
+   pname = "rofi-wayland-unwrapped";
+-  version = "1.7.5+wayland3";
++  version = "1.7.7+wayland1";
+ 
+   src = fetchFromGitHub {
+     owner = "lbonn";
+     repo = "rofi";
+     rev = version;
+     fetchSubmodules = true;
+-    hash = "sha256-pKxraG3fhBh53m+bLPzCigRr6dBcH/A9vbdf67CO2d8=";
++    hash = "sha256-wGBB7h2gZRQNmHV0NIbD0vvHtKZqnT5hd2gz5smKGoU=";
+   };
+ 
+-  patches = [
+-    # Fix use on niri window manager
+-    # ref. https://github.com/davatorium/rofi/discussions/2008
+-    # this was merged upstream, and can be removed on next release
+-    (fetchpatch {
+-      url = "https://github.com/lbonn/rofi/commit/55425f72ff913eb72f5ba5f5d422b905d87577d0.patch";
+-      hash = "sha256-vTUxtJs4SuyPk0PgnGlDIe/GVm/w1qZirEhKdBp4bHI=";
+-    })
+-  ];
+-
+   depsBuildBuild = oldAttrs.depsBuildBuild ++ [ pkg-config ];
+   nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [
+     wayland-protocols

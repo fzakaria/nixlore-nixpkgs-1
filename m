@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kor: 0.5.7 -> 0.5.8
-Date: Mon, 13 Jan 2025 01:18:23 +0000
-Message-ID: <373335.patch.b932736fab89@nixpkgs.nixlore.dev>
-In-Reply-To: <373335@nixpkgs.nixlore.dev>
-References: <373335@nixpkgs.nixlore.dev>
+Subject: Package request: antares
+Date: Mon, 13 Jan 2025 01:18:48 +0000
+Message-ID: <373336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373335/commits/b932736fab893dd9bd81494c5771c2bf999e8114
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373336
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/kor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Project description
 
-diff --git a/pkgs/by-name/ko/kor/package.nix b/pkgs/by-name/ko/kor/package.nix
-index 2886fe61997f..bf2a0f9cf521 100644
---- a/pkgs/by-name/ko/kor/package.nix
-+++ b/pkgs/by-name/ko/kor/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "kor";
--  version = "0.5.7";
-+  version = "0.5.8";
- 
-   src = fetchFromGitHub {
-     owner = "yonahd";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-r494fmkT94rLEAfeXpiYKt8sCmTHT5fktQXaIbUgMoM=";
-+    hash = "sha256-cRnhLh1LSI9JXNes8USoGs8crVejh57tXWWI3xzf7o8=";
-   };
- 
--  vendorHash = "sha256-OldJ80DYSlihhnjaCGh3Qh0g80pC4EstP+r3UO309Y0=";
-+  vendorHash = "sha256-VxSdN4VjVDT2gjQFPY79O/yGX87TFQG6+fe/lckQ7J8=";
- 
-   preCheck = ''
-     HOME=$(mktemp -d)
+Antares is a tactical space combat game.
+
+NOTE: this is different than the antares SQL ui.
+
+## Metadata
+
+* homepage URL: https://github.com/arescentral/antares?tab=readme-ov-file
+* source URL: https://github.com/arescentral/antares?tab=readme-ov-file
+* license: gplv3, lgplv3
+* platforms: darwin
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/373336

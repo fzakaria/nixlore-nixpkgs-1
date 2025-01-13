@@ -1,37 +1,50 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] lib/cli: add comment clarifying behavior
-Date: Mon, 13 Jan 2025 01:10:38 +0000
-Message-ID: <373332.patch.032647e967c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] lib.cli.toGNUCommandLine: add wrapped test
+Date: Mon, 13 Jan 2025 01:10:39 +0000
+Message-ID: <373332.patch.86e73c3116b0@nixpkgs.nixlore.dev>
 In-Reply-To: <373332@nixpkgs.nixlore.dev>
 References: <373332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373332/commits/032647e967c0b5d15fceb6a1746e6731202f2d9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373332/commits/86e73c3116b03dc8858105563468c893873a5e8f
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It wasn't clear to me why `toGNUCommandLine` would take an input like
-this `foo = "bar"`, and turn it into `[ "foo" "bar" ]`. I implemented
-a change to this, only to realize that this behavior is actually for
-`toGNUCommandLineShell`. It uses `lib.escapeShellArgs`, which treats
-the input `[ "--foo" "bar" ]` and `[ "--foo bar" ]` differently. The
-comment will hopefully prevent others from going down the same rabbit
-hole that I did.
 ---
- lib/cli.nix | 1 +
- 1 file changed, 1 insertion(+)
+ lib/tests/misc.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/lib/cli.nix b/lib/cli.nix
-index 947e9a69dcce..c4182a7351c7 100644
---- a/lib/cli.nix
-+++ b/lib/cli.nix
-@@ -137,6 +137,7 @@ rec {
-         in
-         if v == null then
-           [ ]
-+        # We need the option and its value in different list elements, to play nice with `lib.escapeShellArgs`
-         else if optionValueSeparator == null then
-           [
-             (mkOptionName k)
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index f0c4b6f2c5e1..345137d0d194 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -1832,6 +1832,27 @@ runTests {
+     ];
+   };
+ 
++  testToGNUCommandLineWrapped = {
++    expr = cli.toGNUCommandLine { wrappingValueString = "\""; } {
++      data = builtins.toJSON { id = 0; };
++      X = "PUT";
++      retry = 3;
++      retry-delay = null;
++      url = [ "https://example.com/foo" "https://example.com/bar" ];
++      silent = false;
++      verbose = true;
++    };
++
++    expected = [
++      "-X" "\"PUT\""
++      "--data" "\"{\"id\":0}\""
++      "--retry" "\"3\""
++      "--url" "\"https://example.com/foo\""
++      "--url" "\"https://example.com/bar\""
++      "--verbose"
++    ];
++  };
++
+   testToGNUCommandLineShell = {
+     expr = cli.toGNUCommandLineShell {} {
+       data = builtins.toJSON { id = 0; };

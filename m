@@ -1,39 +1,15 @@
-From: "Antoine Cotten" <hello@acotten.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] impl: 1.3.0 -> 1.4.0
-Date: Mon, 13 Jan 2025 14:20:49 +0000
-Message-ID: <373463.patch.f7eaf406ffff@nixpkgs.nixlore.dev>
-In-Reply-To: <373463@nixpkgs.nixlore.dev>
-References: <373463@nixpkgs.nixlore.dev>
+Subject: Re: 1password cli stuck on read
+Date: Mon, 13 Jan 2025 14:20:54 +0000
+Message-ID: <373415.c2587233645@nixpkgs.nixlore.dev>
+In-Reply-To: <373415@nixpkgs.nixlore.dev>
+References: <373415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373463/commits/f7eaf406ffff5352d8d98cdfc60c83e09475d75d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373415#issuecomment-2587233645
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b284586d5c722cad8030d9a2f7474cb7ac292544)
----
- pkgs/by-name/im/impl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/im/impl/package.nix b/pkgs/by-name/im/impl/package.nix
-index 7f44746a6767..3f08de58dd9a 100644
---- a/pkgs/by-name/im/impl/package.nix
-+++ b/pkgs/by-name/im/impl/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "impl";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "josharian";
-     repo = "impl";
-     rev = "v${version}";
--    hash = "sha256-a9jAoZp/wVnTyaE4l2yWSf5aSxXEtqN6SoxU68XhRhk=";
-+    hash = "sha256-0TSyg7YEPur+h0tkDxI3twr2PzT7tmo3shKgmSSJ6qk=";
-   };
- 
-   vendorHash = "sha256-vTqDoM/LK5SHkayLKYig+tCrXLelOoILmQGCxlTWHog=";
+I confirmed this is a problem with 1password GUI and not with 1password CLI. I downgraded 1password GUI to 8.10.23 from nixpkgs 7a339d87931bba829f68e94621536cad9132971a from 2024-01-25 using https://lazamar.co.uk/nix-versions/, while still using the recent 1password CLI from nixpkgs-unstable. This combination works.

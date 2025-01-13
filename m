@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dvc: 3.58.0 -> 3.59.0
-Date: Mon, 13 Jan 2025 14:08:20 +0000
-Message-ID: <373441.merged.1736777300@nixpkgs.nixlore.dev>
-In-Reply-To: <373441@nixpkgs.nixlore.dev>
-References: <373441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dvc-with-remotes: 3.58.0 -> 3.59.0
+Date: Mon, 13 Jan 2025 14:08:28 +0000
+Message-ID: <373442.closed.1736777308@nixpkgs.nixlore.dev>
+In-Reply-To: <373442@nixpkgs.nixlore.dev>
+References: <373442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373442
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0381b86304ba49f46821fd7e9d24d50163227d80.
+Closed without merging.

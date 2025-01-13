@@ -1,27 +1,19 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zbg: init at 0.2.0
-Date: Mon, 13 Jan 2025 16:54:10 +0000
-Message-ID: <371106.rc1913506749@nixpkgs.nixlore.dev>
-In-Reply-To: <371106.rc1903543502@nixpkgs.nixlore.dev>
-References: <371106@nixpkgs.nixlore.dev> <371106.rc1903543502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] update cursor to 0.44.11, add multi-platform support, modify update sh
+Date: Mon, 13 Jan 2025 18:36:40 +0000
+Message-ID: <371260.c2587912880@nixpkgs.nixlore.dev>
+In-Reply-To: <371260@nixpkgs.nixlore.dev>
+References: <371260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371106#discussion_r1913506749
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371260#issuecomment-2587912880
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/zbg/default.nix b/pkgs/development/ocaml-modules/zbg/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    ppx_inline_test
-> +    ppx_jane
-> +  ];
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "chshersh";
-> +    repo = "zbg";
-> +    rev = "9fa381bd0301027e5ac25ef157b6c0075c00f6f2";
+> I think this is what happened: I forked the nixpkgs repo I made a change on master of fork tried to revert that change on master of fork then I made a branch made changes to that branch the whole thing was still messed up
+> 
+> should I maybe start over with a fresh fork? the only file I've changed is contributors and the cursor package
 
-Then we probably would signal that in the version
+That would explain the state of the branch. The fresh fork is a good idea.

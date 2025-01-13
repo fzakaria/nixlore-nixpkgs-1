@@ -1,32 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: add aarch64-linux
-Date: Mon, 13 Jan 2025 20:15:44 +0000
-Message-ID: <373536.rc1913756125@nixpkgs.nixlore.dev>
-In-Reply-To: <373536.patch.934768bf103f@nixpkgs.nixlore.dev>
-References: <373536@nixpkgs.nixlore.dev> <373536.patch.934768bf103f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add aspauldingcode
+Date: Mon, 13 Jan 2025 20:16:59 +0000
+Message-ID: <373489.c2588108761@nixpkgs.nixlore.dev>
+In-Reply-To: <373489@nixpkgs.nixlore.dev>
+References: <373489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373536#discussion_r1913756125
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373489#issuecomment-2588108761
+X-GitHub-Login: aspauldingcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
-> @@ -10,20 +10,32 @@ let
-> [...]
-> +    x86_64-linux = fetchurl {
-> +      url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.44.11-build-250103fqxdt5u9z-x86_64.AppImage";
-> +      hash = "sha256-eOZuofnpED9F6wic0S9m933Tb7Gq7cb/v0kRDltvFVg=";
-> +    };
-> +    aarch64-linux = fetchurl {
-> +      url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.44.11-build-250103fqxdt5u9z-arm64.AppImage";
-> +      hash = "sha256-mxq7tQJfDccE0QsZDZbaFUKO0Xc141N00ntX3oEYRcc=";
-> +    };
+> P.S. Your bio says "Certified Front-End Web Developer". Where did you get certified?
 
-```suggestion
-  hashes = {
-    x86_64-linux = "sha256-eOZuofnpED9F6wic0S9m933Tb7Gq7cb/v0kRDltvFVg=";
-    aarch64-linux = "sha256-mxq7tQJfDccE0QsZDZbaFUKO0Xc141N00ntX3oEYRcc=";
-  };
-```
+I am from montana, they had a MT Coding School. They transitioned over to contracting with Promineo Tech, but they had a neat little course for learning front end or backend. It was 18 weeks for me, I learned javascript, html, css but mostly I learned frameworks, we did projects with React.js library, used bootstrap buttons, grid, and other components, learned state management and dynamic mobile-web responsive apps. This bootcamp sent me to college, I’m currently pursuing an undergrad major in CSCI

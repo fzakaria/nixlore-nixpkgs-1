@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] riffdiff: 3.3.7 -> 3.3.8
-Date: Mon, 13 Jan 2025 18:12:51 +0000
-Message-ID: <373511.patch.1beac390f98e@nixpkgs.nixlore.dev>
-In-Reply-To: <373511@nixpkgs.nixlore.dev>
-References: <373511@nixpkgs.nixlore.dev>
+Subject: calc: malformed documentation file
+Date: Mon, 13 Jan 2025 18:14:05 +0000
+Message-ID: <373512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373511/commits/1beac390f98ecc7eb745d6c54f74d80052d3944a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373512
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/riffdiff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/by-name/ri/riffdiff/package.nix b/pkgs/by-name/ri/riffdiff/package.nix
-index 15efca5ee471..68791985d8a6 100644
---- a/pkgs/by-name/ri/riffdiff/package.nix
-+++ b/pkgs/by-name/ri/riffdiff/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "riffdiff";
--  version = "3.3.7";
-+  version = "3.3.8";
- 
-   src = fetchFromGitHub {
-     owner = "walles";
-     repo = "riff";
-     tag = version;
--    hash = "sha256-PlE94OikRabxSr+23903nveXXa0DqqQmGgUJJfSZg1M=";
-+    hash = "sha256-KJ+2MdhBW0og6uj9eTUsoKcpenQj7tp3fZzgCNfdrqI=";
-   };
- 
--  cargoHash = "sha256-ZDlhU6izva0lPi66Gv0fjpLcGiBBo/Ym6FizBhqmcuQ=";
-+  cargoHash = "sha256-RN//dB53Jy6fGJeUHHM7jdJrPhnbfjKiJ5TFFOtcbFI=";
- 
-   passthru = {
-     tests.version = testers.testVersion { package = riffdiff; };
+```
+$ LESS=-F nix run nixpkgs-unstable\#calc -- help usage
+/nix/store/5mh7kaj2fyv8mk4sfq1brwxgc02884wi-bash-5.2p37/bin/bash: line 2: less: command not found
+```
+And that's not an error happening in the moment. It's the actual contents of the help file:
+```
+$ cat $(nix build nixpkgs-unstable\#calc --no-link --print-out-paths)/share/calc/help/usage
+/nix/store/5mh7kaj2fyv8mk4sfq1brwxgc02884wi-bash-5.2p37/bin/bash: line 2: less: command not found
+```
+
+## Steps to reproduce
+
+Steps to reproduce the behavior:
+
+1. Run `calc help usage`. Seems to happen on both stable and unstable.
+
+## Expected behavior
+
+The proper help file should be present.
+
+## Notify maintainers
+
+@matthewbauer
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/373512

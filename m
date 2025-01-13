@@ -1,34 +1,15 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xen: use the merged OVMF blob
-Date: Mon, 13 Jan 2025 21:35:17 +0000
-Message-ID: <373560.patch.a35e5e53753f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] OVMF: add `passthru.mergedFirmware` parameter; xen: use the merged OVMF blob
+Date: Mon, 13 Jan 2025 21:36:13 +0000
+Message-ID: <373560.c2588269558@nixpkgs.nixlore.dev>
 In-Reply-To: <373560@nixpkgs.nixlore.dev>
 References: <373560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373560/commits/a35e5e53753fb6722093a7c28a253221962fd6df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373560#issuecomment-2588269558
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #373416
-
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
----
- pkgs/build-support/xen/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/xen/default.nix b/pkgs/build-support/xen/default.nix
-index ebeb8b98d4ca..f5d127c15796 100644
---- a/pkgs/build-support/xen/default.nix
-+++ b/pkgs/build-support/xen/default.nix
-@@ -171,7 +171,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "--disable-qemu-traditional"
-     "--with-system-qemu"
-     (if withSeaBIOS then "--with-system-seabios=${systemSeaBIOS.firmware}" else "--disable-seabios")
--    (if withOVMF then "--with-system-ovmf=${OVMF.firmware}" else "--disable-ovmf")
-+    (if withOVMF then "--with-system-ovmf=${OVMF.mergedFirmware}" else "--disable-ovmf")
-     (if withIPXE then "--with-system-ipxe=${ipxe.firmware}" else "--disable-ipxe")
-     (enableFeature withFlask "xsmpolicy")
-   ];
+A question: since `OVMF_CODE.fd` is indeed the wrong blob to use, why does everything in Nixpkgs use it as the de-facto UEFI firmware blob? Why aren't we using the merged version in things like `nixos/qemu-vm`?

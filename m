@@ -1,33 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/codeowners-v2: only run if github.repository_owner is NixOS
-Date: Sat, 11 Jan 2025 13:24:14 +0000
-Message-ID: <360286.c2585268724@nixpkgs.nixlore.dev>
-In-Reply-To: <360286@nixpkgs.nixlore.dev>
-References: <360286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-gnome: add missing nautilus dependency
+Date: Mon, 13 Jan 2025 07:30:26 +0000
+Message-ID: <360101.c2586379023@nixpkgs.nixlore.dev>
+In-Reply-To: <360101@nixpkgs.nixlore.dev>
+References: <360101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360286#issuecomment-2585268724
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360101#issuecomment-2586379023
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@infinisil LGTM, WDYT?
+> For non-GNOME users who are using `xdg-desktop-portal-gnome`, such as myself using [Niri](https://github.com/YaLTeR/niri/wiki/Important-Software#portals), I encountered this issue because Nautilus was not installed.
 
----
-
-side note: I stumbled across the odd behavior of OWNERS and the review requests, again.
-
-Note that in this PR we only request review from you, @infinisil, not from the others who are often pinged for CI changes. This is because:
+@rebmit In the case of Niri, you can try this without installing nautilus:
 
 ```
-/.github/workflows @NixOS/Security @Mic92 @zowoq @infinisil @azuwis
-[...]
-/.github/workflows/codeowners-v2.yml @infinisil
+xdg.portal.config.niri."org.freedesktop.impl.portal.FileChooser" = "gtk";
 ```
-
-The latter overwrites the former.
-
-But is this really what we want here? The security team should be notified about **all** CI-related changes, right?
-
-I think we should change the logic for code owner reviews, to always consider all matches and not only the most specific one.

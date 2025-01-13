@@ -1,19 +1,17 @@
-From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule: fix GO_NO_VENDOR_CHECKS for v1.23+
-Date: Mon, 13 Jan 2025 02:05:32 +0000
-Message-ID: <372367.c2586050379@nixpkgs.nixlore.dev>
-In-Reply-To: <372367@nixpkgs.nixlore.dev>
-References: <372367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bs-manager: init at 1.5.2
+Date: Mon, 13 Jan 2025 03:25:40 +0000
+Message-ID: <372403.c2586107607@nixpkgs.nixlore.dev>
+In-Reply-To: <372403@nixpkgs.nixlore.dev>
+References: <372403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372367#issuecomment-2586050379
-X-GitHub-Login: lafrenierejm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372403#issuecomment-2586107607
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I saw that the automated backport failed, so I went ahead and raised #373274.
-> 
-> Oh sorry, forgot to link https://github.com/NixOS/nixpkgs/pull/373194 to this PR. 
+> Builds fine, but I'm getting a "No GSettings schemas are installed on the system" error followed by a crash when trying to set the data and proton paths on first boot. Adding `wrapGAppsHook3` to `nativeBuildInputs` seems to fix it though!
 
-No worries! Thank you for raising that. I'll close mine as a duplicate.
+Ah ! Thank you so much, I've been trying to fix that for a few weeks now, and figured maybe someone would have the answer if I opened the PR :')

@@ -1,19 +1,20 @@
-From: "Isidor Zeuner" <nix@quidecco.pl>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treewide: remove "with lib;" from meta
-Date: Mon, 13 Jan 2025 21:54:43 +0000
-Message-ID: <373573.patch.1c23168d34a4@nixpkgs.nixlore.dev>
-In-Reply-To: <373573@nixpkgs.nixlore.dev>
-References: <373573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nixosTests.homepage-dashboard: check declarative settings
+Date: Mon, 13 Jan 2025 21:56:04 +0000
+Message-ID: <373574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373573/commits/1c23168d34a4a5c76713f734f01b8c3d365f8faf
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373574
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Bot-based backport to `release-24.11`, triggered by a label in #371122.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-[nixlore: this commit changes 13593 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/1c23168d34a4a5c76713f734f01b8c3d365f8faf.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/373574
+base-commit: 833f97aaa34f01c30d52c11d141757a7366d1147

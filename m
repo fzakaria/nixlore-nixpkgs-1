@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{aesara,aeppl}: remove
-Date: Mon, 13 Jan 2025 09:08:57 +0000
-Message-ID: <373317.merged.1736759337@nixpkgs.nixlore.dev>
-In-Reply-To: <373317@nixpkgs.nixlore.dev>
-References: <373317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lvm2: put the profile scripts into `etc/profile.d`
+Date: Mon, 13 Jan 2025 09:09:10 +0000
+Message-ID: <373288.rc1912866756@nixpkgs.nixlore.dev>
+In-Reply-To: <373288.rc1912832546@nixpkgs.nixlore.dev>
+References: <373288@nixpkgs.nixlore.dev> <373288.rc1912832546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373317
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373288#discussion_r1912866756
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 196febc24144e3e4438fdbde9eb9089f50222341.
+> diff --git a/pkgs/os-specific/linux/lvm2/common.nix b/pkgs/os-specific/linux/lvm2/common.nix
+> @@ -35,44 +45,56 @@ stdenv.mkDerivation rec {
+> [...]
+> +    [
+> +      "--disable-readline"
+> +      "--enable-pkgconfig"
+> +      "--with-default-locking-dir=/run/lock/lvm"
+> +      "--with-default-run-dir=/run/lvm"
+> +      "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
+> +      "--with-systemd-run=/run/current-system/systemd/bin/systemd-run"
+> +      "--with-default-profile-subdir=profile.d"
+
+The latter, because otherwise CI complained, while the real change is hopefully pretty trivial.

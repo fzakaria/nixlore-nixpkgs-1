@@ -1,29 +1,29 @@
 From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] python312Packages.eth-bloom: init at 3.1.0
-Date: Mon, 13 Jan 2025 21:43:21 +0000
-Message-ID: <373563.patch.30acf4b8f0db@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] python312Packages.trie: init at 3.0.1
+Date: Mon, 13 Jan 2025 21:43:22 +0000
+Message-ID: <373563.patch.956ce9ad733d@nixpkgs.nixlore.dev>
 In-Reply-To: <373563@nixpkgs.nixlore.dev>
 References: <373563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563/commits/30acf4b8f0db2e3bac5a37feab120152024c4eb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563/commits/956ce9ad733d507ada9fc4367ae47e1c1fbc18e8
 X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/eth-bloom/default.nix      | 50 +++++++++++++++++++
+ .../python-modules/trie/default.nix           | 63 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/eth-bloom/default.nix
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/trie/default.nix
 
-diff --git a/pkgs/development/python-modules/eth-bloom/default.nix b/pkgs/development/python-modules/eth-bloom/default.nix
+diff --git a/pkgs/development/python-modules/trie/default.nix b/pkgs/development/python-modules/trie/default.nix
 new file mode 100644
-index 000000000000..8c2a84e35908
+index 000000000000..261cc26df341
 --- /dev/null
-+++ b/pkgs/development/python-modules/eth-bloom/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/trie/default.nix
+@@ -0,0 +1,63 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -31,6 +31,10 @@ index 000000000000..8c2a84e35908
 +  setuptools,
 +  # dependencies
 +  eth-hash,
++  eth-utils,
++  hexbytes,
++  rlp,
++  sortedcontainers,
 +  # nativeCheckInputs
 +  hypothesis,
 +  pytestCheckHook,
@@ -38,20 +42,26 @@ index 000000000000..8c2a84e35908
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "eth-bloom";
-+  version = "3.1.0";
++  pname = "trie";
++  version = "3.0.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "ethereum";
-+    repo = "eth-bloom";
++    repo = "py-trie";
 +    tag = "v${version}";
-+    hash = "sha256-WrBLFICPyb+1bIitHZ172A1p1VYqLR75YfJ5/IBqDr8=";
++    hash = "sha256-kG/5ijckiEOfB5y1c3Yqudqnb1MDbPD25YZZM+H13Lw=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [ eth-hash ];
++  dependencies = [
++    eth-hash
++    eth-utils
++    hexbytes
++    rlp
++    sortedcontainers
++  ];
 +
 +  nativeCheckInputs = [
 +    hypothesis
@@ -59,31 +69,34 @@ index 000000000000..8c2a84e35908
 +    pytest-xdist
 +  ] ++ eth-hash.optional-dependencies.pycryptodome;
 +
-+  pythonImportsCheck = [ "eth_bloom" ];
-+
 +  disabledTests = [
-+    # not testable in nix build
-+    "test_install_local_wheel"
++    # some core tests require fixture submodule and execution spec
++    "test_fixtures_exist"
++    "test_bin_trie_update_value"
++    "test_branch_updates"
 +  ];
++  disabledTestPaths = [ "tests/core/test_iter.py" ];
++
++  pythonImportsCheck = [ "trie" ];
 +
 +  meta = {
-+    description = "Implementation of the Ethereum bloom filter";
-+    homepage = "https://github.com/ethereum/eth-bloom";
-+    changelog = "https://github.com/ethereum/eth-bloom/blob/v${version}/CHANGELOG.rst";
++    description = "Python library which implements the Ethereum Trie structure";
++    homepage = "https://github.com/ethereum/py-trie";
++    changelog = "https://github.com/ethereum/py-trie/blob/v${version}/CHANGELOG.rst";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ hellwolf ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 77018732cb41..aea2fba97117 100644
+index aea2fba97117..048e8dba91fc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4258,6 +4258,8 @@ self: super: with self; {
+@@ -16457,6 +16457,8 @@ self: super: with self; {
  
-   eth-account = callPackage ../development/python-modules/eth-account { };
+   trezor = callPackage ../development/python-modules/trezor { };
  
-+  eth-bloom = callPackage ../development/python-modules/eth-bloom { };
++  trie = callPackage ../development/python-modules/trie { };
 +
-   eth-hash = callPackage ../development/python-modules/eth-hash { };
+   trimesh = callPackage ../development/python-modules/trimesh { };
  
-   eth-keyfile = callPackage ../development/python-modules/eth-keyfile { };
+   trino-python-client = callPackage ../development/python-modules/trino-python-client { };

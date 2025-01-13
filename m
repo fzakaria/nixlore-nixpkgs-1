@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mihomo-party: 1.5.12 -> 1.6.0
-Date: Mon, 13 Jan 2025 21:40:26 +0000
-Message-ID: <372986.c2588276980@nixpkgs.nixlore.dev>
-In-Reply-To: <372986@nixpkgs.nixlore.dev>
-References: <372986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onboard: fix cross build
+Date: Mon, 13 Jan 2025 21:42:23 +0000
+Message-ID: <372927.c2588280008@nixpkgs.nixlore.dev>
+In-Reply-To: <372927@nixpkgs.nixlore.dev>
+References: <372927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372986#issuecomment-2588276980
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372927#issuecomment-2588280008
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5082
+Fixed.

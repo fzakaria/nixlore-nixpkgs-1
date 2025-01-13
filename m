@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: 24.12.0 -> 25.1.0
-Date: Sun, 12 Jan 2025 22:10:36 +0000
-Message-ID: <371818.merged.1736719836@nixpkgs.nixlore.dev>
-In-Reply-To: <371818@nixpkgs.nixlore.dev>
-References: <371818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apko: 0.22.4 -> 0.22.6
+Date: Mon, 13 Jan 2025 00:40:02 +0000
+Message-ID: <371663.merged.1736728802@nixpkgs.nixlore.dev>
+In-Reply-To: <371663@nixpkgs.nixlore.dev>
+References: <371663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371818
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371663
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8420c1f518f45aa0d46248ab2590cebfcb611560.
+Merged into master as a2482da61bd0b39aa77eac7942b9a149c14593ff.

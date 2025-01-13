@@ -1,18 +1,27 @@
-From: "ailocam" <ailocam@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: postgresql [multiple versions] - broken package
-Date: Mon, 13 Jan 2025 01:08:54 +0000
-Message-ID: <371348.c2586013613@nixpkgs.nixlore.dev>
-In-Reply-To: <371348@nixpkgs.nixlore.dev>
-References: <371348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pbzip2: fix clang-19 build
+Date: Mon, 13 Jan 2025 02:13:38 +0000
+Message-ID: <371515.c2586055761@nixpkgs.nixlore.dev>
+In-Reply-To: <371515@nixpkgs.nixlore.dev>
+References: <371515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371348#issuecomment-2586013613
-X-GitHub-Login: ailocam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371515#issuecomment-2586055761
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @wolfgangwalther .
+## `nixpkgs-review` result
 
-Is there a way that released like this could be prioritized in future?
-The buggy packages were the only options in nixos-stable-24.11 for almost 2 months.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371515`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- automysqlbackup
+- pbzip2

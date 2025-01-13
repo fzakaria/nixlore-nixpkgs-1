@@ -1,62 +1,17 @@
-From: "phaer" <hello@phaer.org>
+From: "antoineco" <antoineco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] repart: Enable custom --empty flags in initrd
-Date: Mon, 13 Jan 2025 11:14:51 +0000
-Message-ID: <373414.patch.d2cadf484c31@nixpkgs.nixlore.dev>
-In-Reply-To: <373414@nixpkgs.nixlore.dev>
-References: <373414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] impl: 1.3.0 -> 1.4.0
+Date: Mon, 13 Jan 2025 11:29:15 +0000
+Message-ID: <373136.c2586854332@nixpkgs.nixlore.dev>
+In-Reply-To: <373136@nixpkgs.nixlore.dev>
+References: <373136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373414/commits/d2cadf484c319f19272d4f11a07c4d192069f1d9
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373136#issuecomment-2586854332
+X-GitHub-Login: antoineco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By default, systemd-repart refuses to act on empty disk devices, i.e.
-those without any existing partition table for safety reasons.
+@NickCao thanks for merging this 🙌
 
-This behaviour can be customized via the `--empty` flag, which we now
-expose via the module system. This makes to partition empty disks
-on first boot.
----
- nixos/modules/system/boot/systemd/repart.nix | 20 +++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/system/boot/systemd/repart.nix b/nixos/modules/system/boot/systemd/repart.nix
-index 0e1c1b4e2785..283d3ca05245 100644
---- a/nixos/modules/system/boot/systemd/repart.nix
-+++ b/nixos/modules/system/boot/systemd/repart.nix
-@@ -56,6 +56,22 @@ in
-         default = null;
-         example = "/dev/vda";
-       };
-+
-+      empty = lib.mkOption {
-+        type = lib.types.enum [
-+          "refuse"
-+          "allow"
-+          "require"
-+          "force"
-+          "create"
-+        ];
-+        description = ''
-+          Controls how to operate on empty devices that contain no partition table yet.
-+          See {manpage}`systemd-repart(8)` for details.
-+        '';
-+        example = "require";
-+        default = "refuse";
-+      };
-     };
- 
-     systemd.repart = {
-@@ -145,7 +161,9 @@ in
-               ''
-                 ${config.boot.initrd.systemd.package}/bin/systemd-repart \
-                                   --definitions=/etc/repart.d \
--                                  --dry-run=no ${lib.optionalString (initrdCfg.device != null) initrdCfg.device}
-+                                  --dry-run=no \
-+                                  --empty=${initrdCfg.empty} \
-+                                  ${lib.optionalString (initrdCfg.device != null) initrdCfg.device}
-               ''
-             ];
-           };
+Would it be an option to backport this package update to stable? As of 1.3.0, `impl` does not even support [Go modules](https://go.dev/ref/mod), a feature that has been enabled by default in Go 1.16, which was released almost 4 years ago.

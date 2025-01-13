@@ -1,45 +1,68 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.alexapy: 1.28.0 -> 1.29.5
-Date: Mon, 13 Jan 2025 12:55:31 +0000
-Message-ID: <373436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.alexapy: 1.28.0 -> 1.29.5
+Date: Mon, 13 Jan 2025 12:55:32 +0000
+Message-ID: <373436.patch.5fe676f6a03c@nixpkgs.nixlore.dev>
+In-Reply-To: <373436@nixpkgs.nixlore.dev>
+References: <373436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373436/commits/5fe676f6a03c4c02a19944055cf18ca524882f89
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/alexapy/default.nix           | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373436
-base-commit: b8d482a8fb4676422833dfa3bcc59c9af4c55b3a
+diff --git a/pkgs/development/python-modules/alexapy/default.nix b/pkgs/development/python-modules/alexapy/default.nix
+index 7ff595cb8b33..dfe18239ee88 100644
+--- a/pkgs/development/python-modules/alexapy/default.nix
++++ b/pkgs/development/python-modules/alexapy/default.nix
+@@ -19,7 +19,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "alexapy";
+-  version = "1.28.0";
++  version = "1.29.5";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.10";
+@@ -27,17 +27,17 @@ buildPythonPackage rec {
+   src = fetchFromGitLab {
+     owner = "keatontaylor";
+     repo = "alexapy";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-sRTK3qaIiYxz9Z+LT2pFjqKXBHyr3EkSD4dtc+KXFQw=";
++    tag = "v${version}";
++    hash = "sha256-46dRjVm3d1/bMlJCO6Dy/+cOYsPNruUADshrdrObw5Q=";
+   };
+ 
+   pythonRelaxDeps = [ "aiofiles" ];
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     poetry-core
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiofiles
+     aiohttp
+     authcaptureproxy
+@@ -56,11 +56,11 @@ buildPythonPackage rec {
+   # Module has no tests (only a websocket test which seems unrelated to the module)
+   doCheck = false;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Python Package for controlling Alexa devices (echo dot, etc) programmatically";
+     homepage = "https://gitlab.com/keatontaylor/alexapy";
+     changelog = "https://gitlab.com/keatontaylor/alexapy/-/blob/v${version}/CHANGELOG.md";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ fab ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ fab ];
+   };
+ }

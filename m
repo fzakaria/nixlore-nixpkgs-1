@@ -1,91 +1,60 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.amshan: init at 2.1.1
-Date: Mon, 13 Jan 2025 17:01:11 +0000
-Message-ID: <373501.patch.e6d95accb28e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] home-assistant-custom-components.amshan: init at 2024.12.0
+Date: Mon, 13 Jan 2025 17:01:12 +0000
+Message-ID: <373501.patch.71385a0e1d99@nixpkgs.nixlore.dev>
 In-Reply-To: <373501@nixpkgs.nixlore.dev>
 References: <373501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373501/commits/e6d95accb28ec3e659fd5336e54937ac410c24db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373501/commits/71385a0e1d99f387e64c58bb8e56f4f08bbb27b5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/toreamun/amshan
-(cherry picked from commit 3978e1f7b149f0416e49efe1e546eda172ff2ae3)
+(cherry picked from commit f194e743c271619fa2149b8999f7ad71175756d2)
 ---
- .../python-modules/amshan/default.nix         | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/amshan/default.nix
+ .../custom-components/amshan/package.nix      | 34 +++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/amshan/package.nix
 
-diff --git a/pkgs/development/python-modules/amshan/default.nix b/pkgs/development/python-modules/amshan/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/amshan/package.nix b/pkgs/servers/home-assistant/custom-components/amshan/package.nix
 new file mode 100644
-index 000000000000..82eaa056d876
+index 000000000000..60e55f3edad7
 --- /dev/null
-+++ b/pkgs/development/python-modules/amshan/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/servers/home-assistant/custom-components/amshan/package.nix
+@@ -0,0 +1,34 @@
 +{
 +  lib,
-+  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
-+  construct,
-+  paho-mqtt,
-+  pyserial-asyncio,
-+  pytestCheckHook,
++  buildHomeAssistantComponent,
++  amshan,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "amshan";
-+  version = "2.1.1";
-+  pyproject = true;
++buildHomeAssistantComponent rec {
++  owner = "toreamun";
++  domain = "amshan";
++  version = "2024.12.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "toreamun";
-+    repo = "amshan";
-+    rev = version;
-+    hash = "sha256-aw0wTqb2s84STVUN55h6L926pXwaMSppBCfXZVb87w0=";
++    repo = "amshan-homeassistant";
++    tag = version;
++    hash = "sha256-L7TGdUjDvIRP9dHIkng9GYwilmRzhGbUK6ivx8PVtQ4=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+  ];
-+
 +  dependencies = [
-+    construct
-+    paho-mqtt
-+    pyserial-asyncio
++    amshan
 +  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "han" ];
 +
 +  meta = {
-+    description = "Decode smart power meter data stream of Cosem HDLC frames used by MBUS";
++    description = "Home Assistant integration for electricity meters (AMS/HAN/P1)";
 +    longDescription = ''
-+      The package has special support of formats for Aidon, Kaifa and Kamstrup
-+      meters used in Norway and Sweden (AMS HAN).
++      The integration supports both streaming (serial port / TCP/IP) and MQTT
++      (Tibber Pulse, energyintelligence.se etc.).
 +    '';
-+    homepage = "https://github.com/toreamun/amshan";
++    homepage = "https://github.com/toreamun/amshan-homeassistant";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ bjornfor ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6dbd95c0e39b..87d8075968a2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -580,6 +580,8 @@ self: super: with self; {
- 
-   amqtt = callPackage ../development/python-modules/amqtt { };
- 
-+  amshan = callPackage ../development/python-modules/amshan { };
-+
-   anchor-kr = callPackage ../development/python-modules/anchor-kr { };
- 
-   ancp-bids = callPackage ../development/python-modules/ancp-bids { };

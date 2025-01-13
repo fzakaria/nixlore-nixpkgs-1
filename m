@@ -1,27 +1,20 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] protobuf: fix protoc used when cross-compiling
-Date: Mon, 13 Jan 2025 20:17:31 +0000
-Message-ID: <370155.rc1913757987@nixpkgs.nixlore.dev>
-In-Reply-To: <370155.rc1913742789@nixpkgs.nixlore.dev>
-References: <370155@nixpkgs.nixlore.dev> <370155.rc1913742789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdnet: fix cross build
+Date: Mon, 13 Jan 2025 20:18:51 +0000
+Message-ID: <370316.rc1913759385@nixpkgs.nixlore.dev>
+In-Reply-To: <370316.rc1913742437@nixpkgs.nixlore.dev>
+References: <370316@nixpkgs.nixlore.dev> <370316.rc1913742437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370155#discussion_r1913757987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370316#discussion_r1913759385
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/protobuf/generic.nix b/pkgs/development/libraries/protobuf/generic.nix
-> @@ -36,10 +36,19 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      substituteInPlace src/google/protobuf/testing/googletest.cc \
-> +        --replace-fail 'tmpnam(b)' '"'$TMPDIR'/foo"'
-> +    ''
-> +    + (lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
-> +      substituteInPlace cmake/protobuf-config.cmake.in \
-> +        --replace-quiet 'COMMAND protobuf::protoc' \
-> +        'COMMAND ${lib.getExe buildPackages."protobuf_${lib.versions.major version}"}'
-> +      substituteInPlace cmake/protobuf-generate.cmake \
+> diff --git a/pkgs/by-name/li/libdnet/package.nix b/pkgs/by-name/li/libdnet/package.nix
+> @@ -28,7 +28,10 @@ stdenv.mkDerivation (finalAttrs: {
+>      pkg-config
+>      check
 
-Oh, I must have missed that version. Will check again.
+I'll check if it can be removed

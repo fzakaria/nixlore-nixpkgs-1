@@ -1,30 +1,15 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firecracker: 1.9.1 -> 1.10.1
-Date: Mon, 13 Jan 2025 07:11:08 +0000
-Message-ID: <373359.c2586352347@nixpkgs.nixlore.dev>
-In-Reply-To: <373359@nixpkgs.nixlore.dev>
-References: <373359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remind: 5.01.01 -> 5.02.02
+Date: Mon, 13 Jan 2025 07:11:34 +0000
+Message-ID: <373286.c2586352913@nixpkgs.nixlore.dev>
+In-Reply-To: <373286@nixpkgs.nixlore.dev>
+References: <373286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373359#issuecomment-2586352347
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373286#issuecomment-2586352913
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks @usertam, could you nixfmt this as well?
-
-It will turn
-```
-cargoTestFlags = [ "--package" "firecracker" "--package" "jailer" ];
-```
-into
-```
-cargoTestFlags = [
-  "--package"
-  "firecracker"
-  "--package"
-  "jailer"
-];
-```
-which looks kinda off... 😬 Do I still do it?
+Thanks for the review @ethancedwards8 and for merging, @7c6f434c, both very much appreciated 👍

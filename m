@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OVMF `passthru.firmware`: MMIO emulation failed
-Date: Mon, 13 Jan 2025 13:57:39 +0000
-Message-ID: <373416.c2587175809@nixpkgs.nixlore.dev>
-In-Reply-To: <373416@nixpkgs.nixlore.dev>
-References: <373416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault-tasks: 0.8.0 -> 0.8.1
+Date: Mon, 13 Jan 2025 13:57:43 +0000
+Message-ID: <373311.merged.1736776663@nixpkgs.nixlore.dev>
+In-Reply-To: <373311@nixpkgs.nixlore.dev>
+References: <373311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373416#issuecomment-2587175809
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373311
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, it works outside of UEFI? Does the ISO boot without OVMF?
+Merged into master as f6df08b82353a0f13e919184d173fcb25653c08d.

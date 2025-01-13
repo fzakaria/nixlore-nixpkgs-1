@@ -1,71 +1,49 @@
-From: "ckgxrg-salt" <ckgxrg-salt@users.noreply.github.com>
+From: "alberand" <alberand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OVMF `passthru.firmware`: MMIO emulation failed
-Date: Mon, 13 Jan 2025 11:41:25 +0000
-Message-ID: <373416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfsprogs: 6.1.1 -> 6.12.0
+Date: Mon, 13 Jan 2025 11:42:26 +0000
+Message-ID: <373417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373416
-X-GitHub-Login: ckgxrg-salt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373417
+X-GitHub-Login: alberand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+Update xfsprogs package. A few new input files were added in `preConfigure` phase.
 
-When using HVM guests on Xen hypervisor on UEFI mode, the guest dies immediately
-`xl dmesg` shows this error:
-```
-(XEN) MMIO emulation failed (1): d1v0 16bit @ f000:0000fea7 -> 66 ea af fe ff ff 10 00 b8 40 06 00 00 0f 22 e0
-(XEN) d1v0 Triple fault - invoking HVM shutdown action 1
-```
+## Things done
 
-## Steps to reproduce
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of **a few** binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Steps to reproduce the behavior:
-
-1. Setup Xen hypervisor
-2. Use a minimal configuration like
-```
-name = 'test'
-bios = 'ovmf'
-type = 'hvm'
-builder = 'hvm'
-device_model_version = 'qemu-xen'
-device_model_override = '/nix/store/...qemu-xen-9.1.2/bin/qemu-system-i386'
-boot = 'cd'
-memory = ...
-vcpus = ...
-vif = ...
-disk = ...
-```
-3. Run `xl create test.cfg`
-4. The command exits and `xl top` shows the guest infinitely rebooting
-
-## Expected behavior
-
-The guest runs normally
-
-## Additional context
-
-I'm using lqx kernel but I have switched multiple kernel versions so I believe it might not be a kernel issue.
-According to information here `https://www.mail-archive.com/xen-devel@lists.xen.org/msg118481.html` it might be related to the OVMF build?
-
-## Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.2-lqx3, NixOS, 24.11 (Vicuna), 24.11pre-git`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.91.1
-System type: x86_64-linux
-Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /home/.../.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/.../.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/.../.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/.../etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/10svq03nhia9ag99jqh29qmarmmv33bi-lix-2.91.1/share`
- - nixpkgs: `not found`
+I did run a few utilities to check their -V (version) and run `xfs_db` with a few commands, all of which worked.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/373416
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373417
+base-commit: c27de4142255a962681defd3c42723c40f9433ed

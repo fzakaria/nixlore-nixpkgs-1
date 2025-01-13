@@ -1,58 +1,34 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] treewide: directly pass cargoRoot to fetcher
-Date: Mon, 13 Jan 2025 20:09:08 +0000
-Message-ID: <373541@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] ccextractor: directly pass cargoRoot to fetcher
+Date: Mon, 13 Jan 2025 20:09:09 +0000
+Message-ID: <373541.patch.c1d2184a49c7@nixpkgs.nixlore.dev>
+In-Reply-To: <373541@nixpkgs.nixlore.dev>
+References: <373541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373541/commits/c1d2184a49c7e590536020fc8121531dc96a5527
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Followup to https://github.com/NixOS/nixpkgs/pull/350541
-
-You can run the following to test that it actually still can re-generate the FODs.
-```
-nix build .#{ccextractor,ibus-engines.openbangla-keyboard,kdePackages.akonadi-search,kdePackages.kdepim-addons,librepcb,opengamepadui,python313Packages.bcrypt,python313Packages.biliass,python313Packages.libcst,python313Packages.temporalio,ruby,surrealist,wealthfolio}.cargoDeps.vendorStaging --rebuild
-```
-(I have left out `ceph`'s inner derivations from this command because they are not exposed directly)
-
-Note: I have split this PR into separate commits in case some parts need backporting.
-
-Question: should the docs follow the formatting rules, or can it stay in a format that's more readable (single-line)?
-*Edit: was answered in comments*
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cc/ccextractor/package.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373541
-base-commit: b66f0c4519bb03003ed18b21848b52e77d7a439c
+diff --git a/pkgs/by-name/cc/ccextractor/package.nix b/pkgs/by-name/cc/ccextractor/package.nix
+index ae94897395ff..7c8fbb886b86 100644
+--- a/pkgs/by-name/cc/ccextractor/package.nix
++++ b/pkgs/by-name/cc/ccextractor/package.nix
+@@ -49,10 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
+   cargoRoot = "src/rust";
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit (finalAttrs) src;
+-    sourceRoot = "${finalAttrs.src.name}/${finalAttrs.cargoRoot}";
++    inherit (finalAttrs) src cargoRoot;
+     patches = [ ./use-rsmpeg-0.15.patch ];
+-    patchFlags = [ "-p3" ];
+     hash = "sha256-7v3gQghByUDWZLJRRGa/7X2ivUumirq6BbexNQcCXCk=";
+   };
+ 

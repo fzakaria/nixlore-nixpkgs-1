@@ -1,19 +1,15 @@
-From: "jjanzenn" <jjanzenn@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asymptote: fix build on Darwin
-Date: Mon, 13 Jan 2025 14:37:22 +0000
-Message-ID: <373252.r2546817847@nixpkgs.nixlore.dev>
-In-Reply-To: <373252@nixpkgs.nixlore.dev>
-References: <373252@nixpkgs.nixlore.dev>
+Subject: Re: OVMF on Xen cannot boot
+Date: Mon, 13 Jan 2025 14:38:02 +0000
+Message-ID: <373469.c2587278809@nixpkgs.nixlore.dev>
+In-Reply-To: <373469@nixpkgs.nixlore.dev>
+References: <373469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373252#pullrequestreview-2546817847
-X-GitHub-Login: jjanzenn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373469#issuecomment-2587278809
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-New changes build successfully on aarch64-darwin.
-
-Reviewed-by: jjanzenn <jjanzenn@users.noreply.github.com>
+`virtualisation.xen.trace` is enabled, right? If you have the resources to build OVMF and Xen, I'd recommend making a Nixpkgs overlay where OVMF is replaced with a custom OVMF built with the `-D DEBUG_ON_SERIAL_PORT` flag. We can then extract the logs from the serial interface.

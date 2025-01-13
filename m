@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mattermostLatest: init at 10.4.1; mattermost: 9.11.6 -> 9.11.7
-Date: Mon, 13 Jan 2025 07:55:20 +0000
-Message-ID: <373113.c2586424348@nixpkgs.nixlore.dev>
-In-Reply-To: <373113@nixpkgs.nixlore.dev>
-References: <373113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yt-dlp: 2024.12.23 -> 2025.01.12
+Date: Mon, 13 Jan 2025 08:03:40 +0000
+Message-ID: <373321.r2545941548@nixpkgs.nixlore.dev>
+In-Reply-To: <373321@nixpkgs.nixlore.dev>
+References: <373321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373113#issuecomment-2586424348
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373321#pullrequestreview-2545941548
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fsagbuya No changes were necessary for this to get it working
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

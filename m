@@ -1,19 +1,19 @@
-From: "dibenzepin" <dibenzepin@users.noreply.github.com>
+From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: onlyoffice-desktopeditors: installed fonts not listed
-Date: Mon, 13 Jan 2025 20:46:04 +0000
-Message-ID: <373521.c2588163165@nixpkgs.nixlore.dev>
-In-Reply-To: <373521@nixpkgs.nixlore.dev>
-References: <373521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: add aarch64-linux
+Date: Mon, 13 Jan 2025 20:46:11 +0000
+Message-ID: <373536.r2547848117@nixpkgs.nixlore.dev>
+In-Reply-To: <373536@nixpkgs.nixlore.dev>
+References: <373536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373521#issuecomment-2588163165
-X-GitHub-Login: dibenzepin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373536#pullrequestreview-2547848117
+X-GitHub-Login: aspauldingcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems to be upstream: https://github.com/ONLYOFFICE/DocumentServer/issues/1859, looks like it doesn't like symlinks or something...
+Approved.
 
-the wiki gives a [workaround](https://wiki.nixos.org/wiki/ONLYOFFICE#Troubleshooting), but it's basically just adding the font to your config and copying them into `~/.local/share/fonts`
+Exciting to see. I think this looks good.
 
-there's probably a way to automate that though, like adding it as a script that gets run every rebuild...
+Reviewed-by: aspauldingcode <aspauldingcode@users.noreply.github.com>

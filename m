@@ -1,58 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KSJ2000" <KSJ2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kicad: 8.0.7 -> 8.0.8
-Date: Mon, 13 Jan 2025 09:59:27 +0000
-Message-ID: <373403.patch.9bb01785e1a4@nixpkgs.nixlore.dev>
-In-Reply-To: <373403@nixpkgs.nixlore.dev>
-References: <373403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] binwalk: add missing dependencies & versionCheckHook
+Date: Mon, 13 Jan 2025 10:06:11 +0000
+Message-ID: <373404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373403/commits/9bb01785e1a473753de90a0418e7d90301a5e7cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373404
+X-GitHub-Login: KSJ2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/electronics/kicad/versions.nix    | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/science/electronics/kicad/versions.nix b/pkgs/applications/science/electronics/kicad/versions.nix
-index a0a35a789d3f..49cfc8033b4f 100644
---- a/pkgs/applications/science/electronics/kicad/versions.nix
-+++ b/pkgs/applications/science/electronics/kicad/versions.nix
-@@ -3,23 +3,23 @@
- {
-   "kicad" = {
-     kicadVersion = {
--      version =			"8.0.7";
-+      version =			"8.0.8";
-       src = {
--        rev =			"bfcc0ac495d7a5fcfc5546c07bf16049d346b795";
--        sha256 =		"0k3xn2pkn4lw9jqx1l5r1h91x2azkq4b9zzhrq15cr4jw8af1y8w";
-+        rev =			"069af84a1114b28d967dbdb15ac21ef39fc5273f";
-+        sha256 =		"1672aii6902m1njgrh9hsfywcz0m7ryjsc2mkngr3frg6pg4yqp2";
-       };
-     };
-     libVersion = {
--      version =			"8.0.7";
-+      version =			"8.0.8";
-       libSources = {
--        symbols.rev =		"42f411da32d930a1255a9e842859d6ff8f034b17";
--        symbols.sha256 =	"0fp56xs7jb1pmqjammq0wkr5cq1fz1a3y3jriavxs09mrb56nghl";
--        templates.rev =		"8402f4c99a45cfbb2ba5185a975f60fb6718d631";
--        templates.sha256 =	"03idwrk3vj9h2az8j8lqpbdbnfxdbkzh4db68kq3644yj3cnlcza";
--        footprints.rev =	"e40b11ba8b166956f1a654fa02613f65683ae20d";
--        footprints.sha256 =	"1ssrmx2bh6v4psg89q0l69d40jj10adz0506p2mq5yc1sgy0bag2";
--        packages3d.rev =	"27171b4df32b3e76e7b47098eae8e5ec61b136e5";
--        packages3d.sha256 =	"159dm48zm5n6301ck2w48alwgy5a2yl075hb94gy67bir4sc0ijb";
-+        symbols.rev =		"b408fec68c5bee64b76d4e28829870f5932f7748";
-+        symbols.sha256 =	"090pvx28sk0nkqzdm8xxlshqgfrmp7y7r1bblv4sz0k1iab4wd9l";
-+        templates.rev =		"4a7825ea3365318e9d943e855b45d0da0708b287";
-+        templates.sha256 =	"1vpfh7ihi00c2cjla24a2dm4cwlrklivbig5zihrylj3185p01cr";
-+        footprints.rev =	"3cb185423ec819cc0808cef440c1567fe45bb3f5";
-+        footprints.sha256 =	"1z5bnvavjaxy52ydlp6dbqbr7dxiddhnmn56g0l58iva1xsr9gvj";
-+        packages3d.rev =	"f0a2e3b29f57d39f4c8a5e4d622e2eda90719385";
-+        packages3d.sha256 =	"1cqj6lnqj0qa4j203wrny8bsxp2zsfgpf96xy7nq4i968la6b88z";
-       };
-     };
-   };
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373404
+base-commit: e6b98fad93f8c937bc20ee3fbc2e1897266fe59c

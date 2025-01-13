@@ -1,15 +1,20 @@
-From: "Yumekui" <Yumekui@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: asymptote on Darwin
-Date: Mon, 13 Jan 2025 03:57:13 +0000
-Message-ID: <373106.c2586130226@nixpkgs.nixlore.dev>
-In-Reply-To: <373106@nixpkgs.nixlore.dev>
-References: <373106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] tangara-companion: init at 0.4.3
+Date: Mon, 13 Jan 2025 04:03:22 +0000
+Message-ID: <373357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373106#issuecomment-2586130226
-X-GitHub-Login: Yumekui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373357
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, the Makefile on darwin does not contain `-lGLX` at all. The relevant section that generates that part of the Makefile seems to be here: https://github.com/vectorgraphics/asymptote/blob/2.95/configure.ac#L712-L738. Building asymptote-2.95 with the `postConfigure` phase commented out still fails, but now during the buildPhase. However, texlive.pkgs.asymptote (asymptote-2.92) builds successfully.
+Bot-based backport to `release-24.11`, triggered by a label in #365308.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373357
+base-commit: 4c5b06d8752689f5b1dd1b4a8cad47592a92d1f5

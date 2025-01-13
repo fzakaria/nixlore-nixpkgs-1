@@ -1,29 +1,27 @@
-From: "amozeo" <amozeo@users.noreply.github.com>
+From: "augustebaum" <augustebaum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/nixpkgs: add option to specify Nixpkgs source path
-Date: Mon, 13 Jan 2025 08:13:41 +0000
-Message-ID: <373201.rc1912805152@nixpkgs.nixlore.dev>
-In-Reply-To: <373201.rc1912497863@nixpkgs.nixlore.dev>
-References: <373201@nixpkgs.nixlore.dev> <373201.rc1912497863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sqlalchemy-json: refactor
+Date: Mon, 13 Jan 2025 08:15:25 +0000
+Message-ID: <373361.rc1912806786@nixpkgs.nixlore.dev>
+In-Reply-To: <373361.patch.303a115d49bd@nixpkgs.nixlore.dev>
+References: <373361@nixpkgs.nixlore.dev> <373361.patch.303a115d49bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373201#discussion_r1912805152
-X-GitHub-Login: amozeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373361#discussion_r1912806786
+X-GitHub-Login: augustebaum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
-> @@ -359,6 +383,16 @@ in
+> diff --git a/pkgs/development/python-modules/sqlalchemy-json/default.nix b/pkgs/development/python-modules/sqlalchemy-json/default.nix
+> @@ -3,18 +3,14 @@
 > [...]
-> +    system.extraSystemBuilderCmds = lib.mkIf (
-> +      config.nixpkgs ? source
-> +    ) "ln -s ${config.nixpkgs.source} $out/nixpkgs";
-> +
-> +    # Set nixpkgs in NIX_PATH if nix-channel is disabled
-> +    nix.nixPath = lib.optional (
-> +      config.nixpkgs ? source && !config.nix.channel.enable
-> +    ) "nixpkgs=/run/current-system/nixpkgs";
+>    sqlalchemy,
+>  }:
+>  
+> -let
+> -  version = "0.7.0";
+> -in
+> -buildPythonPackage {
+> +buildPythonPackage rec {
 
-> Wouldn't it be garbage collected otherwise?
-
-no, since the nixpkgs defined in `nixpkgs.source` will be a dependency of etc environment.
+Just curious, is there a technical reason why `rec` would be preferable to `let-in`? The latter is more explicit and has a smaller scope.

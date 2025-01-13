@@ -1,30 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tplink-omada-client: 1.4.3 -> 1.4.4
-Date: Mon, 13 Jan 2025 08:35:55 +0000
-Message-ID: <373388.c2586491521@nixpkgs.nixlore.dev>
-In-Reply-To: <373388@nixpkgs.nixlore.dev>
-References: <373388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lvm2: put the profile scripts into `etc/profile.d`
+Date: Mon, 13 Jan 2025 08:40:02 +0000
+Message-ID: <373288.rc1912832546@nixpkgs.nixlore.dev>
+In-Reply-To: <373288.patch.df2cf0d18e8f@nixpkgs.nixlore.dev>
+References: <373288@nixpkgs.nixlore.dev> <373288.patch.df2cf0d18e8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373388#issuecomment-2586491521
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373288#discussion_r1912832546
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/os-specific/linux/lvm2/common.nix b/pkgs/os-specific/linux/lvm2/common.nix
+> @@ -35,44 +45,56 @@ stdenv.mkDerivation rec {
+> [...]
+> +    [
+> +      "--disable-readline"
+> +      "--enable-pkgconfig"
+> +      "--with-default-locking-dir=/run/lock/lvm"
+> +      "--with-default-run-dir=/run/lvm"
+> +      "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
+> +      "--with-systemd-run=/run/current-system/systemd/bin/systemd-run"
+> +      "--with-default-profile-subdir=profile.d"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 373388`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.tplink_omada
-- python312Packages.tplink-omada-client
-- python312Packages.tplink-omada-client.dist
-- python313Packages.tplink-omada-client
-- python313Packages.tplink-omada-client.dist
+(this line is the added one)

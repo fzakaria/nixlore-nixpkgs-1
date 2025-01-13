@@ -1,16 +1,20 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "[Backport release-24.11] nixos/alsa: rebirth from the ashes"
-Date: Mon, 13 Jan 2025 19:31:17 +0000
-Message-ID: <373263.c2588018745@nixpkgs.nixlore.dev>
-In-Reply-To: <373263@nixpkgs.nixlore.dev>
-References: <373263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] python312Packages.netbox-qrcode: init at 0.0.15
+Date: Mon, 13 Jan 2025 19:36:18 +0000
+Message-ID: <373532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373263#issuecomment-2588018745
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373532
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 I opened https://github.com/NixOS/nixpkgs/pull/373529 to fix the unintended breaking change.
-I'm not sure what to do with the release notes: if the module is the backported to 24.11 (the best way to fix ALSA), the release notes can reference `hardware.alsa.enable`, otherwise I would have to move the instructions to the 25.05 ones.
+Bot-based backport to `release-24.11`, triggered by a label in #369931.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373532
+base-commit: 4616bdf77fdfc7c1b6276718c7496d305e4aa694

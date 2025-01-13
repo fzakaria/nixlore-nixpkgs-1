@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] samrewritten: 202008-unstable-2023-05-22 -> 202008-unstable-2025-01-09
-Date: Mon, 13 Jan 2025 20:34:55 +0000
-Message-ID: <373550.patch.80777898565b@nixpkgs.nixlore.dev>
-In-Reply-To: <373550@nixpkgs.nixlore.dev>
-References: <373550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: add aarch64-linux
+Date: Mon, 13 Jan 2025 20:38:18 +0000
+Message-ID: <373536.rc1913778529@nixpkgs.nixlore.dev>
+In-Reply-To: <373536.rc1913760055@nixpkgs.nixlore.dev>
+References: <373536@nixpkgs.nixlore.dev> <373536.rc1913760055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373550/commits/80777898565bbc89ffbfe990dfe6be3aabe78fc5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373536#discussion_r1913778529
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/samrewritten/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
+> @@ -10,20 +10,32 @@ let
+> [...]
+> -  src = appimageTools.wrapType2 { inherit version pname src; };
+> +  supportedPlatforms = [
+> +    "x86_64-linux"
+> +    "aarch64-linux"
+> +  ];
+>  
+> -  nativeBuildInputs = [ makeWrapper ];
+> +  src = sources.${stdenvNoCC.hostPlatform.system};
 
-diff --git a/pkgs/by-name/sa/samrewritten/package.nix b/pkgs/by-name/sa/samrewritten/package.nix
-index d689a1feb089..978f6a973137 100644
---- a/pkgs/by-name/sa/samrewritten/package.nix
-+++ b/pkgs/by-name/sa/samrewritten/package.nix
-@@ -12,14 +12,14 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "samrewritten";
--  version = "202008-unstable-2023-05-22";
-+  version = "202008-unstable-2025-01-09";
- 
-   src = fetchFromGitHub {
-     owner = "PaulCombal";
-     repo = "SamRewritten";
-     # The latest release is too old, use latest commit instead
--    rev = "39d524a72678a226bf9140db6b97641f554563c3";
--    hash = "sha256-sS/lVY5EWXdTOg7cDWPbi/n5TNt+pRAF1x7ZEaYG4wM=";
-+    rev = "b18a009c20eb90e2edffb6ee6d5290c86c860e03";
-+    hash = "sha256-qwasSxNc4hJDadGTUOxzumJ4lZcHQ4Aa8W8jIJAvTt4=";
-   };
- 
-   makeFlags = [ "PREFIX=$(out)" ];
+Unfortunately, cursor's package urls are irregular. Compare linux vs. Darwin:
+```sh
+  sources = {
+    x86_64-linux = fetchurl {
+      url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.44.11-build-250103fqxdt5u9z-x86_64.AppImage";
+      hash = "sha256-eOZuofnpED9F6wic0S9m933Tb7Gq7cb/v0kRDltvFVg=";
+    };
+    aarch64-linux = fetchurl {
+      url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.44.11-build-250103fqxdt5u9z-arm64.AppImage";
+      hash = "sha256-mxq7tQJfDccE0QsZDZbaFUKO0Xc141N00ntX3oEYRcc=";
+    };
+    x86_64-darwin = fetchurl {
+      url = "https://download.todesktop.com/230313mzl4w4u92/Cursor%200.44.11%20-%20Build%20250103fqxdt5u9z-x64.dmg";
+      hash = "sha256-JKPClcUD2W3KWRlRTomDF4FOOA1DDw3iAQ+IH7yan+E=";
+    };
+    aarch64-darwin = fetchurl {
+      url = "https://download.todesktop.com/230313mzl4w4u92/Cursor%200.44.11%20-%20Build%20250103fqxdt5u9z-arm64.dmg";
+      hash = "sha256-0HDnRYfy+jKJy5dvaulQczAoFqYmGGWcdhIkaFZqEPA=";
+    };
+  };
+```
+
+which is where we're going, see #373494. This disallows the optimizations you're suggesting.
+
+I'm setting it up this way to facilitate the work of a first-time contributor in adding Darwin support.

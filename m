@@ -1,15 +1,15 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnu-cim: unbreak
-Date: Mon, 13 Jan 2025 10:11:11 +0000
-Message-ID: <372000.merged.1736763071@nixpkgs.nixlore.dev>
-In-Reply-To: <372000@nixpkgs.nixlore.dev>
-References: <372000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/image.modules: siplify type for better UX
+Date: Mon, 13 Jan 2025 12:07:01 +0000
+Message-ID: <371696.merged.1736770021@nixpkgs.nixlore.dev>
+In-Reply-To: <371696@nixpkgs.nixlore.dev>
+References: <371696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372000
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371696
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 599c108a8553f348314c9551fd190c551ca872b5.
+Merged into master as 7f986554128980ba953eee4315f65d84d93f6f04.

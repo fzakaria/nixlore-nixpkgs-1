@@ -1,30 +1,21 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Rubikoid" <Rubikoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] finalcut: init at 0.9.1
-Date: Mon, 13 Jan 2025 14:00:24 +0000
-Message-ID: <371143.rc1913237306@nixpkgs.nixlore.dev>
-In-Reply-To: <371143.patch.072cf6784aef@nixpkgs.nixlore.dev>
-References: <371143@nixpkgs.nixlore.dev> <371143.patch.072cf6784aef@nixpkgs.nixlore.dev>
+Subject: Re: Docker `--gpus all` hangs due to segfault in ibnvidia-container.so while `--device nvidia.com/gpu=all` is fine?
+Date: Mon, 13 Jan 2025 14:27:24 +0000
+Message-ID: <371527.c2587250519@nixpkgs.nixlore.dev>
+In-Reply-To: <371527@nixpkgs.nixlore.dev>
+References: <371527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371143#discussion_r1913237306
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371527#issuecomment-2587250519
+X-GitHub-Login: Rubikoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/finalcut/package.nix b/pkgs/by-name/fi/finalcut/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    pkg-config
-> +  ];
-> +
-> +  buildInputs = [ ncurses ];
-> +
-> +  meta = {
-> +    description = "A text-based widget toolkit";
-> +    homepage = "https://github.com/gansm/finalcut";
+Faced the same issue.
 
-```suggestion
-    homepage = "https://github.com/gansm/finalcut";
-    changelog = "https://github.com/gansm/finalcut/releases/tag/${finalAttrs.version}";
+Had `--gpus all`, after updating from `nixpkgs/23e89b7da85c3640bbc2173fe04f4bd114342367` to `nixpkgs/ed4a395ea001367c1f13d34b1e01aa10290f67d6` running `docker run --rm -it --gpus all ubuntu:latest nvidia-smi` results in the next error
+```
+docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: error running prestart hook #0: exit status 127, stdout: , stderr: Auto-detected mode as 'legacy'
+/nix/store/z2l62622x0ybdr8i1qvngszmx23xnlvn-libnvidia-container-1.17.2/bin/nvidia-container-cli: error while loading shared libraries: libnvidia-container.so.1: cannot open shared object file: No such file or directory: unknown.
 ```

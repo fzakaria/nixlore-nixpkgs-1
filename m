@@ -1,19 +1,19 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "felixalbrigtsen" <felixalbrigtsen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roslyn-ls: 4.13.0-3.24577.4 -> 4.13.0-3.25051.1
-Date: Mon, 13 Jan 2025 08:47:17 +0000
-Message-ID: <372476.c2586512321@nixpkgs.nixlore.dev>
-In-Reply-To: <372476@nixpkgs.nixlore.dev>
-References: <372476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlclient: 4.17.0-3543 -> 4.18.0-3768
+Date: Mon, 13 Jan 2025 08:49:50 +0000
+Message-ID: <372086.r2546022411@nixpkgs.nixlore.dev>
+In-Reply-To: <372086@nixpkgs.nixlore.dev>
+References: <372086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372476#issuecomment-2586512321
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372086#pullrequestreview-2546022411
+X-GitHub-Login: felixalbrigtsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@corngood I've tried to update _MsbuildVersion to 17.9.8, then to 17.11.9, and both attempts failed. Build crashes with missing namespaces in Microsoft.Build.
+Approved.
 
-I ended up applying your patch directly (without MsbuildVersion changes) and it seems to compile and work fine. I've tested the basic functionality in Neovim.
+Looks good! Tested, works :+1:
 
-see https://github.com/NixOS/nixpkgs/pull/373293
+Reviewed-by: felixalbrigtsen <felixalbrigtsen@users.noreply.github.com>

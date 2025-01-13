@@ -1,112 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.levenshtein: 0.26.0 -> 0.26.1
-Date: Mon, 13 Jan 2025 10:17:54 +0000
-Message-ID: <373405.c2586705132@nixpkgs.nixlore.dev>
-In-Reply-To: <373405@nixpkgs.nixlore.dev>
-References: <373405@nixpkgs.nixlore.dev>
+Subject: Package request: Kanri
+Date: Mon, 13 Jan 2025 10:18:47 +0000
+Message-ID: <373408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373405#issuecomment-2586705132
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373408
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Project description
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Kanri is an offline Kanban board app for Windows, macOS, and Linux built using Tauri and Nuxt. It is designed to be a simple and modern application providing you with a basic Kanban board experience without requiring an internet connection.
 
-Command: `nixpkgs-review pr 373405`
+## Metadata
+
+* homepage URL: https://www.kanriapp.com
+* source URL: https://github.com/kanriapp/kanri
+* license: GPL v3
+* platforms: macos (intel & apple silicon), windows, linux (x86-64, Debian, Ubuntu)
 
 ---
-### `x86_64-linux`
 
-  :x: 4 packages failed to build:
+Note for maintainers: Please tag this issue in your PR.
 
-- python312Packages.autofaiss
-- python312Packages.autofaiss.dist
-- python313Packages.autofaiss
-- python313Packages.autofaiss.dist
+---
 
-  :white_check_mark: 80 packages built:
+Add a :+1: [reaction] to [issues you find important].
 
-- anime-downloader
-- anime-downloader.dist
-- apostrophe
-- atomic-operator
-- atomic-operator.dist
-- creds
-- creds.dist
-- eyewitness
-- gnome-pass-search-provider
-- ibus-engines.uniemoji
-- knowsmore
-- knowsmore.dist
-- mokuro
-- mokuro.dist
-- mov-cli
-- mov-cli.dist
-- nitrokey-fido2-firmware
-- osc-cli
-- osc-cli.dist
-- puddletag
-- puddletag.dist
-- pynitrokey (python312Packages.pynitrokey)
-- pynitrokey.dist (python312Packages.pynitrokey.dist)
-- python312Packages.attacut
-- python312Packages.attacut.dist
-- python312Packages.deepface
-- python312Packages.deepface.dist
-- python312Packages.epitran
-- python312Packages.epitran.dist
-- python312Packages.fire
-- python312Packages.fire.dist
-- python312Packages.fuzzywuzzy
-- python312Packages.fuzzywuzzy.dist
-- python312Packages.levenshtein
-- python312Packages.levenshtein.dist
-- python312Packages.manga-ocr
-- python312Packages.manga-ocr.dist
-- python312Packages.nkdfu
-- python312Packages.nkdfu.dist
-- python312Packages.panphon
-- python312Packages.panphon.dist
-- python312Packages.pdf2docx
-- python312Packages.pdf2docx.dist
-- python312Packages.ssg
-- python312Packages.ssg.dist
-- python312Packages.thefuzz
-- python312Packages.thefuzz.dist
-- trytond (python312Packages.trytond)
-- trytond.dist (python312Packages.trytond.dist)
-- python312Packages.videocr
-- python312Packages.videocr.dist
-- python313Packages.attacut
-- python313Packages.attacut.dist
-- python313Packages.epitran
-- python313Packages.epitran.dist
-- python313Packages.fire
-- python313Packages.fire.dist
-- python313Packages.fuzzywuzzy
-- python313Packages.fuzzywuzzy.dist
-- python313Packages.levenshtein
-- python313Packages.levenshtein.dist
-- python313Packages.nkdfu
-- python313Packages.nkdfu.dist
-- python313Packages.panphon
-- python313Packages.panphon.dist
-- python313Packages.pdf2docx
-- python313Packages.pdf2docx.dist
-- python313Packages.ssg
-- python313Packages.ssg.dist
-- python313Packages.thefuzz
-- python313Packages.thefuzz.dist
-- python313Packages.trytond
-- python313Packages.trytond.dist
-- python313Packages.videocr
-- python313Packages.videocr.dist
-- streamcontroller
-- sublime-music
-- sublime-music.dist
-- ulauncher
-- ulauncher.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/373408

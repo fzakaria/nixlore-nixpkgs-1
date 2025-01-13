@@ -1,37 +1,48 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] wealthfolio: directly pass cargoRoot to fetcher
-Date: Mon, 13 Jan 2025 20:09:22 +0000
-Message-ID: <373541.patch.501b8f1c698b@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] doc/rust: pass cargoRoot to fetcher in example
+Date: Mon, 13 Jan 2025 20:09:23 +0000
+Message-ID: <373541.patch.8e8767599447@nixpkgs.nixlore.dev>
 In-Reply-To: <373541@nixpkgs.nixlore.dev>
 References: <373541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373541/commits/501b8f1c698bc10902b70b2f36f9c6ebd24d55d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373541/commits/8e876759944795a410b39455d5c79b19b697d0e9
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/we/wealthfolio/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ doc/languages-frameworks/rust.section.md | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/we/wealthfolio/package.nix b/pkgs/by-name/we/wealthfolio/package.nix
-index 4f8b7ac07faf..56672781d455 100644
---- a/pkgs/by-name/we/wealthfolio/package.nix
-+++ b/pkgs/by-name/we/wealthfolio/package.nix
-@@ -36,8 +36,12 @@ stdenv.mkDerivation (finalAttrs: {
-   buildAndTestSubdir = finalAttrs.cargoRoot;
+diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+index 5078de14d80f..39a24856cd31 100644
+--- a/doc/languages-frameworks/rust.section.md
++++ b/doc/languages-frameworks/rust.section.md
+@@ -605,8 +605,8 @@ In some projects, the Rust crate is not in the main Python source
+ directory.  In such cases, the `cargoRoot` attribute can be used to
+ specify the crate's directory relative to `sourceRoot`. In the
+ following example, the crate is in `src/rust`, as specified in the
+-`cargoRoot` attribute. Note that we also need to specify the correct
+-path for `fetchCargoVendor`.
++`cargoRoot` attribute. Note that we also need to pass in `cargoRoot`
++to `fetchCargoVendor`.
+ 
+ ```nix
+ {
+@@ -627,8 +627,12 @@ buildPythonPackage rec {
+   };
  
    cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit (finalAttrs) pname version src;
--    sourceRoot = "${finalAttrs.src.name}/${finalAttrs.cargoRoot}";
-+    inherit (finalAttrs)
+-    inherit pname version src;
+-    sourceRoot = "${pname}-${version}/${cargoRoot}";
++    inherit
 +      pname
 +      version
 +      src
 +      cargoRoot
 +      ;
-     hash = "sha256-MmdvEutdkX98DgX1aVuxs4gabuMX5aM8yC4eqgvd8Q4=";
+     hash = "sha256-ctUt8maCjnGddKPf+Ii++wKsAXA1h+JM6zKQNXXwJqQ=";
    };
  

@@ -1,30 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bs-manager: init at 1.5.2
-Date: Mon, 13 Jan 2025 17:40:44 +0000
-Message-ID: <372403.rc1913567066@nixpkgs.nixlore.dev>
-In-Reply-To: <372403.patch.b712cb147338@nixpkgs.nixlore.dev>
-References: <372403@nixpkgs.nixlore.dev> <372403.patch.b712cb147338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twitch-dl: 2.9.4 -> 2.10.0
+Date: Mon, 13 Jan 2025 18:21:05 +0000
+Message-ID: <372435.merged.1736792465@nixpkgs.nixlore.dev>
+In-Reply-To: <372435@nixpkgs.nixlore.dev>
+References: <372435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372403#discussion_r1913567066
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372435
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bs/bs-manager/package.nix b/pkgs/by-name/bs/bs-manager/package.nix
-> @@ -0,0 +1,174 @@
-> [...]
-> +    EOF
-> +
-> +    chmod +x $out/opt/BSManager/resources/assets/scripts/DepotDownloader
-> +
-> +    # Update the desktop file
-> +    substituteInPlace $out/share/applications/bs-manager.desktop \
-> +      --replace /opt/BSManager/bs-manager \
-> +      "$out/bin/bs-manager"
-
-```suggestion
-      --replace-fail /opt/BSManager/bs-manager bs-manager
-```
-We try to avoid absolute paths in .desktop files
+Merged into master as b748e80cbea1748e46410d2fd26681b685464e16.

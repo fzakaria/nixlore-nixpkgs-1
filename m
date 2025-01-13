@@ -1,22 +1,24 @@
-From: "itz-Jana" <itz-Jana@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wyoming-faster-whisper: remove ProcSubset protection
-Date: Mon, 13 Jan 2025 13:39:12 +0000
-Message-ID: <372898.rc1913207475@nixpkgs.nixlore.dev>
-In-Reply-To: <372898.rc1911964567@nixpkgs.nixlore.dev>
-References: <372898@nixpkgs.nixlore.dev> <372898.rc1911964567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apple-sdk: use llvm-readtapi instead of tapi
+Date: Mon, 13 Jan 2025 13:41:25 +0000
+Message-ID: <372801.rc1913210437@nixpkgs.nixlore.dev>
+In-Reply-To: <372801.rc1913112246@nixpkgs.nixlore.dev>
+References: <372801@nixpkgs.nixlore.dev> <372801.rc1913112246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372898#discussion_r1913207475
-X-GitHub-Login: itz-Jana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372801#discussion_r1913210437
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/home-automation/wyoming/faster-whisper.nix b/nixos/modules/services/home-automation/wyoming/faster-whisper.nix
-> @@ -272,8 +272,6 @@ in
->              ProtectKernelModules = true;
->              ProtectKernelTunables = true;
->              ProtectControlGroups = true;
-> -            ProtectProc = "invisible";
+> diff --git a/pkgs/by-name/ap/apple-sdk/package.nix b/pkgs/by-name/ap/apple-sdk/package.nix
+> @@ -37,8 +38,10 @@ let
+>        (callPackage ./common/remove-disallowed-packages.nix { })
+>      ]
+>      # Only process stubs and convert them to tbd-v4 if jq is available. This can be made unconditional once
+> -    # the bootstrap tools have jq and libtapi.
+> -    ++ lib.optional (jq != null) (callPackage ./common/process-stubs.nix { })
+> +    # the bootstrap tools have jq and llvm-readtapi.
 
-@mweinelt Done
+The bootstrap tools need to include `llvm-readtapi`, which they currently don’t. I have a separate PR I will be opening to add them and remove libtapi.

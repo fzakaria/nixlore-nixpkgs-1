@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goperf: 0-unstable-2024-12-04 -> 0-unstable-2025-01-06
-Date: Tue, 14 Jan 2025 23:17:27 +0000
-Message-ID: <373735.merged.1736896647@nixpkgs.nixlore.dev>
-In-Reply-To: <373735@nixpkgs.nixlore.dev>
-References: <373735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nautilus: fix cross compilation
+Date: Tue, 14 Jan 2025 23:18:07 +0000
+Message-ID: <373662.c2591301020@nixpkgs.nixlore.dev>
+In-Reply-To: <373662@nixpkgs.nixlore.dev>
+References: <373662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373735
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373662#issuecomment-2591301020
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d360e0512341347f29a2d041713b8d5c10d45296.
+> I would think those Exec= lines should point to the binary. Maybe a gnome maintainer can check whether it is okay as is or not.
+
+i would think so too. the `Exec=/app/libexec/localsearch-3` lines you show exist today on master, for native builds. so gonna undraft this PR & say that's a separate issue to look into.

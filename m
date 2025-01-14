@@ -1,71 +1,48 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [24.11] asterisk_18: 18.24.3 -> 18.26.1, asterisk_20: 20.9.3 -> 20.11.1
-Date: Tue, 14 Jan 2025 21:36:03 +0000
-Message-ID: <373859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] asterisk: 20.9.3 -> 20.11.0
+Date: Tue, 14 Jan 2025 21:36:04 +0000
+Message-ID: <373859.patch.9a9f21585607@nixpkgs.nixlore.dev>
+In-Reply-To: <373859@nixpkgs.nixlore.dev>
+References: <373859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373859/commits/9a9f215856070edc5bd93758e508f0e9f8a46723
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2024-53566
-
-Changes:
-https://github.com/asterisk/asterisk/releases/tag/20.11.1
-https://github.com/asterisk/asterisk/releases/tag/20.11.0
-https://github.com/asterisk/asterisk/releases/tag/20.10.0
-https://github.com/asterisk/asterisk/releases/tag/18.26.1
-https://github.com/asterisk/asterisk/releases/tag/18.26.0
-https://github.com/asterisk/asterisk/releases/tag/18.25.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 373859`
-
+(cherry picked from commit ca0c858a92f5edbafb9b1085f27b99febb95910c)
 ---
-### `x86_64-linux`
+ pkgs/servers/asterisk/versions.json | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-  :white_check_mark: 4 packages built:
-
-- asterisk (asterisk-stable ,asterisk_20)
-- asterisk-ldap
-- asterisk_18 (asterisk-lts)
-- asterisk-module-sccp
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373859
-base-commit: 620f0eb1707ab8d7d1ccf27acf9b05d5c4991ebc
+diff --git a/pkgs/servers/asterisk/versions.json b/pkgs/servers/asterisk/versions.json
+index 19e2e2651d11..c460b289f9c2 100644
+--- a/pkgs/servers/asterisk/versions.json
++++ b/pkgs/servers/asterisk/versions.json
+@@ -1,14 +1,18 @@
+ {
+   "asterisk_18": {
+-    "sha256": "70af95d1067a5afec7acbf98a242d853ae5dc8637c8f20d1f30d0dcf96eadb29",
+-    "version": "18.24.3"
++    "sha256": "5da6fbd94f668115ae85aabf484a8b584faac72d75ed98bbb2bb800eeb17db3e",
++    "version": "18.26.0"
+   },
+   "asterisk_20": {
+-    "sha256": "3d3d3c558f0ca9c3209a6aa7c561c2b85a1ab1b4099d4995f33c917b4cff9ee4",
+-    "version": "20.9.3"
++    "sha256": "69325bf5ae0b38b361c9fd2f936fafdf2387be9812e857bdeb379cbec252bcca",
++    "version": "20.11.0"
+   },
+   "asterisk_21": {
+-    "sha256": "bd9f492d3a9e6a5c9f0a69440402be61285d14df9dc7049377f29f9cbecfeeda",
+-    "version": "21.4.3"
++    "sha256": "a46e22478b891b2e6d7ce9ba7b1908c6a7f1c4095c013d95415864da80ab2831",
++    "version": "21.6.0"
++  },
++  "asterisk_22": {
++    "sha256": "c892e9a51919d62bee2bed8b7c6f59ec79dfd48768ae289df61dba2da83f4413",
++    "version": "22.1.0"
+   }
+ }

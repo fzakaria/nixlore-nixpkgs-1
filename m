@@ -1,51 +1,98 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "Christian Theune" <ct@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Fixes and housekeeping for the varnish module
-Date: Tue, 14 Jan 2025 14:09:40 +0000
-Message-ID: <373747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] varnish76: init at 7.6.1
+Date: Tue, 14 Jan 2025 14:09:41 +0000
+Message-ID: <373747.patch.0129b83a0251@nixpkgs.nixlore.dev>
+In-Reply-To: <373747@nixpkgs.nixlore.dev>
+References: <373747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373747/commits/0129b83a02516278fdcf123343034f6744767ad6
 X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The varnish module is semi-broken at the moment. Our last changes weren't properly covered by
-tests and using `varnishadm` didn't work afterwards.
-
-I've fixed this, added test and did a bit of house keeping. Our team is available to maintain this in the
-future, so I've marked us as maintainers.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix         | 1 +
+ pkgs/servers/varnish/default.nix  | 5 +++++
+ pkgs/servers/varnish/modules.nix  | 4 ++++
+ pkgs/servers/varnish/packages.nix | 5 +++++
+ pkgs/top-level/all-packages.nix   | 4 ++--
+ 5 files changed, 17 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373747
-base-commit: 0bda27c93d0ba6ef5fae7e916f4c4691571e0471
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 837bdc7e9fdd..9c40a78094fa 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1139,6 +1139,7 @@ in {
+   v2ray = handleTest ./v2ray.nix {};
+   varnish60 = handleTest ./varnish.nix { package = pkgs.varnish60; };
+   varnish75 = handleTest ./varnish.nix { package = pkgs.varnish75; };
++  varnish76 = handleTest ./varnish.nix { package = pkgs.varnish76; };
+   vault = handleTest ./vault.nix {};
+   vault-agent = handleTest ./vault-agent.nix {};
+   vault-dev = handleTest ./vault-dev.nix {};
+diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
+index d1d67d74b153..fd969f35f3be 100644
+--- a/pkgs/servers/varnish/default.nix
++++ b/pkgs/servers/varnish/default.nix
+@@ -99,4 +99,9 @@ in
+     version = "7.5.0";
+     hash = "sha256-/KYbmDE54arGHEVG0SoaOrmAfbsdgxRXHjFIyT/3K10=";
+   };
++  # EOL 2025-09-15
++  varnish76 = common {
++    version = "7.6.1";
++    hash = "sha256-Wpu1oUn/J4Z7VKZs4W0qS5Pt/6VHPLh8nHH3aZz4Rbo=";
++  };
+ }
+diff --git a/pkgs/servers/varnish/modules.nix b/pkgs/servers/varnish/modules.nix
+index 225d5c5e9f42..d51a2dae3f7c 100644
+--- a/pkgs/servers/varnish/modules.nix
++++ b/pkgs/servers/varnish/modules.nix
+@@ -59,4 +59,8 @@ in
+     version = "0.24.0";
+     hash = "sha256-2MfcrhhkBz9GyQxEWzjipdn1CBEqnCvC3t1G2YSauak=";
+   };
++  modules25 = common {
++    version = "0.25.0";
++    hash = "sha256-m/7moizVyvoP8xnpircAFVUqCmCfTGkgVyRc6zkdVsk=";
++  };
+ }
+diff --git a/pkgs/servers/varnish/packages.nix b/pkgs/servers/varnish/packages.nix
+index f5d72f8226da..114e3db4b131 100644
+--- a/pkgs/servers/varnish/packages.nix
++++ b/pkgs/servers/varnish/packages.nix
+@@ -3,6 +3,7 @@
+   callPackage,
+   varnish60,
+   varnish75,
++  varnish76,
+ }:
+ {
+   varnish60Packages = rec {
+@@ -23,4 +24,8 @@
+     varnish = varnish75;
+     modules = (callPackages ./modules.nix { inherit varnish; }).modules24;
+   };
++  varnish76Packages = rec {
++    varnish = varnish76;
++    modules = (callPackages ./modules.nix { inherit varnish; }).modules25;
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 68b022b96e8f..f9a464997b2b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5493,9 +5493,9 @@ with pkgs;
+   unzipNLS = lowPrio (unzip.override { enableNLS = true; });
+ 
+   inherit (callPackages ../servers/varnish { })
+-    varnish60 varnish75;
++    varnish60 varnish75 varnish76;
+   inherit (callPackages ../servers/varnish/packages.nix { })
+-    varnish60Packages varnish75Packages;
++    varnish60Packages varnish75Packages varnish76Packages;
+ 
+   varnishPackages = varnish75Packages;
+   varnish = varnishPackages.varnish;

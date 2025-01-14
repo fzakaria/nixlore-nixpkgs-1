@@ -1,19 +1,35 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/public-inbox: fix test by creating Gitolite repositories
-Date: Tue, 14 Jan 2025 09:00:21 +0000
-Message-ID: <373522.r2549139021@nixpkgs.nixlore.dev>
-In-Reply-To: <373522@nixpkgs.nixlore.dev>
-References: <373522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.rmsd: 1.6.2 -> 1.6.4
+Date: Tue, 14 Jan 2025 09:03:07 +0000
+Message-ID: <373555.c2589368607@nixpkgs.nixlore.dev>
+In-Reply-To: <373555@nixpkgs.nixlore.dev>
+References: <373555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373522#pullrequestreview-2549139021
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373555#issuecomment-2589368607
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I do wonder if it would be simpler to just use bare git repos that we could `git init` than using gitolite at all in this test, but if this makes it work again it's fine.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Command: `nixpkgs-review pr 373555`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.rmsd
+- python313Packages.rmsd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.rmsd
+- python313Packages.rmsd

@@ -1,37 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "earldouglas" <earldouglas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glamoroustoolkit: 1.1.8 -> 1.1.9
-Date: Tue, 14 Jan 2025 01:38:56 +0000
-Message-ID: <373603.patch.805a18975a9b@nixpkgs.nixlore.dev>
-In-Reply-To: <373603@nixpkgs.nixlore.dev>
-References: <373603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/minidlna: add options for user and group
+Date: Tue, 14 Jan 2025 01:44:54 +0000
+Message-ID: <373604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373603/commits/805a18975a9b5879c64d8dad379ca0a534ccac35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373604
+X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glamoroustoolkit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/by-name/gl/glamoroustoolkit/package.nix b/pkgs/by-name/gl/glamoroustoolkit/package.nix
-index 345ebe83d10e..a9018cb1fda3 100644
---- a/pkgs/by-name/gl/glamoroustoolkit/package.nix
-+++ b/pkgs/by-name/gl/glamoroustoolkit/package.nix
-@@ -29,12 +29,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "glamoroustoolkit";
--  version = "1.1.8";
-+  version = "1.1.9";
- 
-   src = fetchzip {
-     url = "https://github.com/feenkcom/gtoolkit-vm/releases/download/v${finalAttrs.version}/GlamorousToolkit-x86_64-unknown-linux-gnu.zip";
-     stripRoot = false;
--    hash = "sha256-r7q8apszeiON3MPMSY7GHHTh+hSXlAl35pUTxFV78kk=";
-+    hash = "sha256-dBUMn5KMSLTfmJnKTS6seEYDRy2JCiR+fi37UIUJ5aM=";
-   };
- 
-   nativeBuildInputs = [
+This adds configuration options to specify the user/group to use for
+running the MiniDLNA daemon.
+
+The default `minidlna` user/group will not be created when a different
+user/group is specified.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+- Tested on NixOS (x86_64-linux) via `nixos-rebuild -I path/to/nixpkgs`
+    - [x] Using the default `minidlna` user/group
+    - [x] Using a custom user/group
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373604
+base-commit: 2b1fca3296ddd1602d2c4f104a4050e006f4b0cb

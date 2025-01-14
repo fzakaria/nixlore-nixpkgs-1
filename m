@@ -1,27 +1,15 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
-Date: Tue, 14 Jan 2025 11:04:18 +0000
-Message-ID: <373563.rc1914635386@nixpkgs.nixlore.dev>
-In-Reply-To: <373563.rc1914594299@nixpkgs.nixlore.dev>
-References: <373563@nixpkgs.nixlore.dev> <373563.rc1914594299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: apply eventfd free patch
+Date: Tue, 14 Jan 2025 11:04:53 +0000
+Message-ID: <373692.c2589625305@nixpkgs.nixlore.dev>
+In-Reply-To: <373692@nixpkgs.nixlore.dev>
+References: <373692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#discussion_r1914635386
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373692#issuecomment-2589625305
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/trie/default.nix b/pkgs/development/python-modules/trie/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +
-> +  pythonImportsCheck = [ "trie" ];
-> +
-> +  meta = with lib; {
-> +    description = "Python library which implements the Ethereum Trie structure";
-> +    homepage = "https://github.com/ethereum/py-trie";
-> +    license = licenses.mit;
-> +    maintainers = [ ];
-
-done
+Right now, merging `staging-next` to `master` only waits for humans fixing regression(s).

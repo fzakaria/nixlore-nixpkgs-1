@@ -1,22 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k6: 0.55.2 -> 0.56.0
-Date: Tue, 14 Jan 2025 11:24:14 +0000
-Message-ID: <372355.c2589661424@nixpkgs.nixlore.dev>
-In-Reply-To: <372355@nixpkgs.nixlore.dev>
-References: <372355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lapack-reference: 3.12.0 -> 3.12.1
+Date: Tue, 14 Jan 2025 11:33:32 +0000
+Message-ID: <372136.merged.1736854412@nixpkgs.nixlore.dev>
+In-Reply-To: <372136@nixpkgs.nixlore.dev>
+References: <372136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372355#issuecomment-2589661424
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372136
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub API error (#371492):
-@kashw2 merge failed:
-```
-502 Bad Gateway: {
-  "message": "Server Error"
-}
-
-```
+Merged into staging as ec86b7b6c827c310c42da2c53936225c516b1f20.

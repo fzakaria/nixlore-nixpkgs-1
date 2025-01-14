@@ -1,33 +1,19 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyrus-imapd: fix sieveshell
-Date: Tue, 14 Jan 2025 14:36:18 +0000
-Message-ID: <373751.c2590093558@nixpkgs.nixlore.dev>
-In-Reply-To: <373751@nixpkgs.nixlore.dev>
-References: <373751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ags: 1.8.2 -> 2.2.1
+Date: Tue, 14 Jan 2025 14:41:08 +0000
+Message-ID: <373562.c2590106018@nixpkgs.nixlore.dev>
+In-Reply-To: <373562@nixpkgs.nixlore.dev>
+References: <373562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373751#issuecomment-2590093558
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373562#issuecomment-2590106018
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I'll get to reviewing Friday of next week. 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+(Will be busy for work for the next week till the weekend)
 
-Command: `nixpkgs-review pr 373751`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cyrus-imapd
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cyrus-imapd
+If anyone wants to review this and merge, they can go ahead.

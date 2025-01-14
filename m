@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `pkgsStatic.dnsperf`
-Date: Tue, 14 Jan 2025 12:29:28 +0000
-Message-ID: <370498.closed.1736857768@nixpkgs.nixlore.dev>
-In-Reply-To: <370498@nixpkgs.nixlore.dev>
-References: <370498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPython*: allow providing a finalAttrs function
+Date: Tue, 14 Jan 2025 12:33:18 +0000
+Message-ID: <370232.rc1914741648@nixpkgs.nixlore.dev>
+In-Reply-To: <370232.rc1914731095@nixpkgs.nixlore.dev>
+References: <370232@nixpkgs.nixlore.dev> <370232.rc1914731095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370498
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370232#discussion_r1914741648
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
+> @@ -14,15 +14,50 @@ let
+> [...]
+> +                    # we got just an attr set instead of function
+> +                    overlay
+> +                  else if lib.isFunction first then
+> +                    first final
+> +                  else
+> +                    first;
+> +              in
+> +              f (lib.extends twoArgsOverlay origArgs);
+
+These are not commonly known, I just have been working a ton on fixed point stuff inside nixpkgs, so I've read a lot of the inner implementation.

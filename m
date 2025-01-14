@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] azure-cli-extensions.mcc: 1.0.0b1 -> 1.0.0b2
-Date: Tue, 14 Jan 2025 07:24:54 +0000
-Message-ID: <373655.patch.b8cb5d0b4cd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] azure-cli-extensions.devcenter: 6.1.0 -> 6.2.0
+Date: Tue, 14 Jan 2025 07:24:55 +0000
+Message-ID: <373655.patch.9b853cf20924@nixpkgs.nixlore.dev>
 In-Reply-To: <373655@nixpkgs.nixlore.dev>
 References: <373655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373655/commits/b8cb5d0b4cd592a5ed94a2e31ab58de273e3e78a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373655/commits/9b853cf2092490130e898a77adbdb6422e7a26eb
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index 0c32cb53efcb..30621ebfa0f0 100644
+index 30621ebfa0f0..2ecc70b2c486 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -659,9 +659,9 @@
+@@ -337,9 +337,9 @@
    },
-   "mcc": {
-     "pname": "mcc",
--    "version": "1.0.0b1",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/mcc-1.0.0b1-py3-none-any.whl",
--    "hash": "sha256-anNMf7Gdca1dIQFGSyR8e//doeWcJlHphUf/eesZ7U0=",
-+    "version": "1.0.0b2",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/mcc-1.0.0b2-py3-none-any.whl",
-+    "hash": "sha256-z8u9+D5A5bq8WAUqeZx1H1Y+2ukQQXnAyefW51OvEU0=",
-     "description": "Microsoft Connected Cache CLI Commands"
+   "devcenter": {
+     "pname": "devcenter",
+-    "version": "6.1.0",
+-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/devcenter-6.1.0-py3-none-any.whl",
+-    "hash": "sha256-OaWjjAv4bu2KsUYXcQrxrlEiiUrnqa2rfHXg7ZxbyB4=",
++    "version": "6.2.0",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/devcenter-6.2.0-py3-none-any.whl",
++    "hash": "sha256-JPT+sOq8D1Ojjy/7e4Nwd9jWuUNg1o/Dhn8C6Y4PcLc=",
+     "description": "Microsoft Azure Command-Line Tools DevCenter Extension"
    },
-   "mdp": {
+   "diskpool": {

@@ -1,22 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: add aarch64-linux
-Date: Tue, 14 Jan 2025 00:34:03 +0000
-Message-ID: <373536.c2588502834@nixpkgs.nixlore.dev>
-In-Reply-To: <373536@nixpkgs.nixlore.dev>
-References: <373536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.jsonconversion: relax numpy
+Date: Tue, 14 Jan 2025 00:51:23 +0000
+Message-ID: <373057.r2548324971@nixpkgs.nixlore.dev>
+In-Reply-To: <373057@nixpkgs.nixlore.dev>
+References: <373057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373536#issuecomment-2588502834
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373057#pullrequestreview-2548324971
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Looks good to me.
 
-Command: `nixpkgs-review pr 373536`
-
----
-### `x86_64-linux`
+Reviewed-by: terlar <terlar@users.noreply.github.com>

@@ -1,13 +1,13 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pleroma: 2.7.0 -> 2.8.0
-Date: Tue, 14 Jan 2025 14:29:24 +0000
-Message-ID: <372324.rc1914920563@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jan 2025 14:38:17 +0000
+Message-ID: <372324.rc1914936467@nixpkgs.nixlore.dev>
 In-Reply-To: <372324.rc1914867927@nixpkgs.nixlore.dev>
 References: <372324@nixpkgs.nixlore.dev> <372324.rc1914867927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372324#discussion_r1914920563
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372324#discussion_r1914936467
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +          repo = "phoenix";
 > +          rev = "v1.7.14-websocket-headers";
 
-Nice, I did not know about this one. Cool recent addition!
+In fact this reveals that the "tag" is really a branch. (It will fail if you don't have it cached.)
+
+So it would be better to add the relevant commit to patches. Or specify the full commit as rev.

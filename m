@@ -1,17 +1,27 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simdutf: 5.7.2 -> 6.0.3
-Date: Tue, 14 Jan 2025 10:54:40 +0000
-Message-ID: <373665.r2549394582@nixpkgs.nixlore.dev>
-In-Reply-To: <373665@nixpkgs.nixlore.dev>
-References: <373665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
+Date: Tue, 14 Jan 2025 10:57:17 +0000
+Message-ID: <373563.rc1914626433@nixpkgs.nixlore.dev>
+In-Reply-To: <373563.rc1914594299@nixpkgs.nixlore.dev>
+References: <373563@nixpkgs.nixlore.dev> <373563.rc1914594299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373665#pullrequestreview-2549394582
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#discussion_r1914626433
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/trie/default.nix b/pkgs/development/python-modules/trie/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +
+> +  pythonImportsCheck = [ "trie" ];
+> +
+> +  meta = with lib; {
+> +    description = "Python library which implements the Ethereum Trie structure";
+> +    homepage = "https://github.com/ethereum/py-trie";
+> +    license = licenses.mit;
+> +    maintainers = [ ];
 
-Reviewed-by: wineee <wineee@users.noreply.github.com>
+I will add myself

@@ -1,46 +1,60 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zeroad: pin boost183 and allow implicit-function-declaration to fix build
-Date: Tue, 14 Jan 2025 23:53:13 +0000
-Message-ID: <373889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zeroad: pin boost183 and allow implicit-function-declaration to fix build
+Date: Tue, 14 Jan 2025 23:53:14 +0000
+Message-ID: <373889.patch.ac72e7050560@nixpkgs.nixlore.dev>
+In-Reply-To: <373889@nixpkgs.nixlore.dev>
+References: <373889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373889/commits/ac72e705056005ccd2db3957a5c68ef9aa6b8ad8
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/0ad/game.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373889
-base-commit: 34b867720c73864931f02b89f570090bf5feabd4
+diff --git a/pkgs/games/0ad/game.nix b/pkgs/games/0ad/game.nix
+index 7f41d04321a8..57927aaad218 100644
+--- a/pkgs/games/0ad/game.nix
++++ b/pkgs/games/0ad/game.nix
+@@ -10,7 +10,7 @@
+   libidn,
+   pkg-config,
+   spidermonkey_78,
+-  boost,
++  boost183,
+   icu,
+   libxml2,
+   libpng,
+@@ -43,7 +43,7 @@
+ let
+   # the game requires a special version 78.6.0 of spidermonkey, otherwise
+   # we get compilation errors. We override the src attribute of spidermonkey_78
+-  # in order to reuse that declartion, while giving it a different source input.
++  # in order to reuse that declaration, while giving it a different source input.
+   spidermonkey_78_6 = spidermonkey_78.overrideAttrs (old: rec {
+     version = "78.6.0";
+     src = fetchurl {
+@@ -72,7 +72,9 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     spidermonkey_78_6
+-    boost
++    # boost 1.86 fails with the following error:
++    # error: 'boost::filesystem::wpath' {aka 'class boost::filesystem::path'} has no member named 'leaf'
++    boost183
+     icu
+     libxml2
+     libpng
+@@ -106,6 +108,8 @@ stdenv.mkDerivation rec {
+     "-I${SDL2}/include/SDL2"
+     "-I${fmt.dev}/include"
+     "-I${nvidia-texture-tools.dev}/include"
++    # TODO: drop with next update
++    "-Wno-error=implicit-function-declaration"
+   ];
+ 
+   NIX_CFLAGS_LINK = toString [

@@ -1,37 +1,17 @@
-From: =?utf-8?q?Viorel-C=C4=83t=C4=83lin_R=C4=83pi=C8=9Beanu?= <rapiteanu.catalin@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quickgui: icon fix
-Date: Tue, 14 Jan 2025 20:01:13 +0000
-Message-ID: <373833.patch.d29914fb7510@nixpkgs.nixlore.dev>
-In-Reply-To: <373833@nixpkgs.nixlore.dev>
-References: <373833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] lockbook-desktop: 0.9.15 -> 0.9.16
+Date: Tue, 14 Jan 2025 20:02:26 +0000
+Message-ID: <373822.c2590997246@nixpkgs.nixlore.dev>
+In-Reply-To: <373822@nixpkgs.nixlore.dev>
+References: <373822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373833/commits/d29914fb7510cf2f0fca01925dd209f7b73126ec
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373822#issuecomment-2590997246
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the icon paths for the desktop file.
----
- pkgs/by-name/qu/quickgui/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> Feel free to request review from me for your simple update PRs, ideally with the info above :)
 
-diff --git a/pkgs/by-name/qu/quickgui/package.nix b/pkgs/by-name/qu/quickgui/package.nix
-index 7a39f648cacf..2080dc8be4e5 100644
---- a/pkgs/by-name/qu/quickgui/package.nix
-+++ b/pkgs/by-name/qu/quickgui/package.nix
-@@ -31,9 +31,10 @@ flutter.buildFlutterApplication rec {
-   nativeBuildInputs = [ copyDesktopItems ];
- 
-   postFixup = ''
--    for SIZE in 16 32 48 64 128 256 512; do
--      mkdir -p $out/share/icons/hicolor/$SIZEx$SIZE/apps/
--      cp -av assets/resources/quickgui_$SIZE.png $out/share/icons/hicolor/$SIZEx$SIZE/apps/quickgui.png
-+    for n in 16 32 48 64 128 256 512; do
-+      size=$n"x"$n
-+      mkdir -p $out/share/icons/hicolor/$size/apps/
-+      cp -av assets/resources/quickgui_$n.png $out/share/icons/hicolor/$size/apps/quickgui.png
-     done
-   '';
- 
+Addition: Ideally the request for review comes in when CI has run through already and the review result is there. With everything on the table, I could merge on the spot and not have to keep track of the PR myself.

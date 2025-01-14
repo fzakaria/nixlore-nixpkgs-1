@@ -1,12 +1,12 @@
 From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/sonarr: add settings option
-Date: Tue, 14 Jan 2025 20:45:03 +0000
-Message-ID: <373576.rc1915575815@nixpkgs.nixlore.dev>
-In-Reply-To: <373576.rc1915523852@nixpkgs.nixlore.dev>
-References: <373576@nixpkgs.nixlore.dev> <373576.rc1915523852@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jan 2025 20:45:15 +0000
+Message-ID: <373576.rc1915576004@nixpkgs.nixlore.dev>
+In-Reply-To: <373576.rc1914682398@nixpkgs.nixlore.dev>
+References: <373576@nixpkgs.nixlore.dev> <373576.rc1914682398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373576#discussion_r1915575815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373576#discussion_r1915576004
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        configContent =
 > +          settingsCombined // (lib.optionalAttrs (cfg.apiKeyFile != "") { ApiKey = "#APIKEY#"; });
 
-added `assertions`
+done

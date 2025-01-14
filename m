@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: add alexfmpe as maintainer to more packages
-Date: Tue, 14 Jan 2025 10:07:16 +0000
-Message-ID: <373593.merged.1736849236@nixpkgs.nixlore.dev>
-In-Reply-To: <373593@nixpkgs.nixlore.dev>
-References: <373593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
+Date: Tue, 14 Jan 2025 10:08:03 +0000
+Message-ID: <373563.c2589504336@nixpkgs.nixlore.dev>
+In-Reply-To: <373563@nixpkgs.nixlore.dev>
+References: <373563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373593
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#issuecomment-2589504336
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 41b5ff3f17c7a424099dfde3ec3029ed8fa7ad1e.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5083

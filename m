@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.levenshtein: 0.26.0 -> 0.27.0
-Date: Tue, 14 Jan 2025 08:59:49 +0000
-Message-ID: <373668.rc1914464384@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jan 2025 09:03:30 +0000
+Message-ID: <373668.rc1914469172@nixpkgs.nixlore.dev>
 In-Reply-To: <373668.rc1914433528@nixpkgs.nixlore.dev>
 References: <373668@nixpkgs.nixlore.dev> <373668.rc1914433528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373668#discussion_r1914464384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373668#discussion_r1914469172
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    badPlatforms = [
 > +      # error: implicit instantiation of undefined template 'std::char_traits<unsigned int>'
 
-This is what I thought, but I'm not very familiar with C/++ compiler errors.
-I tried to add `-Wno-error` to `NIX_CFLAGS_COMPILE` but this time it was not enough.
-
-Maybe we should mark it as broken on clang then.
-Also, I will report the issue upstream.
+https://github.com/rapidfuzz/Levenshtein/issues/71

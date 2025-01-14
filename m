@@ -1,27 +1,27 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
-Date: Tue, 14 Jan 2025 10:48:45 +0000
-Message-ID: <373563.rc1914615697@nixpkgs.nixlore.dev>
-In-Reply-To: <373563.rc1914593287@nixpkgs.nixlore.dev>
-References: <373563@nixpkgs.nixlore.dev> <373563.rc1914593287@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jan 2025 10:50:06 +0000
+Message-ID: <373563.rc1914617476@nixpkgs.nixlore.dev>
+In-Reply-To: <373563.patch.8b7dd9cdd94f@nixpkgs.nixlore.dev>
+References: <373563@nixpkgs.nixlore.dev> <373563.patch.8b7dd9cdd94f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#discussion_r1914615697
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#discussion_r1914617476
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/trie/default.nix b/pkgs/development/python-modules/trie/default.nix
-> @@ -0,0 +1,60 @@
+> diff --git a/pkgs/development/python-modules/ckzg/default.nix b/pkgs/development/python-modules/ckzg/default.nix
+> @@ -0,0 +1,49 @@
 > [...]
-> +    "test_bin_trie_update_value"
-> +    "test_branch_updates"
-> +  ];
-> +  disabledTestPaths = [ "tests/core/test_iter.py" ];
+> +    fetchSubmodules = true;
+> +  };
 > +
-> +  pythonImportsCheck = [ "trie" ];
+> +  build-system = [ setuptools ];
 > +
-> +  meta = with lib; {
+> +  nativeBuildInputs = [
+> +    clang
+> +    pyyaml
 
-changed, anyhow.
+I think that `pyyaml` should go in `dependencies`.

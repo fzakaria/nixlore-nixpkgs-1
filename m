@@ -1,18 +1,22 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: stalwart-cli
-Date: Tue, 14 Jan 2025 16:18:08 +0000
-Message-ID: <373687.c2590410443@nixpkgs.nixlore.dev>
-In-Reply-To: <373687@nixpkgs.nixlore.dev>
-References: <373687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {buildRustCrate, defaultCrateOverrides}: remove
+Date: Tue, 14 Jan 2025 16:18:27 +0000
+Message-ID: <373744.rc1915163590@nixpkgs.nixlore.dev>
+In-Reply-To: <373744.patch.02bd0ea36e2a@nixpkgs.nixlore.dev>
+References: <373744@nixpkgs.nixlore.dev> <373744.patch.02bd0ea36e2a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373687#issuecomment-2590410443
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373744#discussion_r1915163590
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> make a derivation of stalwart-mail which only builds stalwart-cli instead of adding a complete new package
+> diff --git a/doc/redirects.json b/doc/redirects.json
+> @@ -3679,21 +3679,6 @@
+>    "rust-package-built-with-meson": [
+>      "index.html#rust-package-built-with-meson"
+>    ],
+> -  "compiling-rust-crates-using-nix-instead-of-cargo": [
 
-Sounds reasonable. Unfortunately I dont know exactly how to do it.
-How would I manipulate the existing package.nix to achieve this?
+Please don't simply delete old locations, but redirect them to release notes. That way whoever has a bookmark will instantly find the reason why the thing they were using is gone.

@@ -1,19 +1,21 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "FrostKiwi" <FrostKiwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: display proper error message when encountering not trusted certificate
-Date: Thu, 09 Jan 2025 23:40:52 +0000
-Message-ID: <351920.r2541156397@nixpkgs.nixlore.dev>
-In-Reply-To: <351920@nixpkgs.nixlore.dev>
-References: <351920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update http_proxy_connect_module_generic to allow HTTP CONNECT in NGINX v1.26 & v1.27
+Date: Tue, 14 Jan 2025 03:07:31 +0000
+Message-ID: <351880.c2588819596@nixpkgs.nixlore.dev>
+In-Reply-To: <351880@nixpkgs.nixlore.dev>
+References: <351880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351920#pullrequestreview-2541156397
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351880#issuecomment-2588819596
+X-GitHub-Login: FrostKiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> CONTRIBUTING.md
 
-wow, that's absolutely haunted. thanks for finding it.
+I'll align with those instructions 👍
 
-Reviewed-by: lf- <lf-@users.noreply.github.com>
+> Did you test the new version with Nginx 1.24 up to 1.27?
+
+Some, not all of them. The patch didn't change a single letter since `1.21.4` so I didn't due the due diligence of checking all of them.

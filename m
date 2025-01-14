@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cleanlab: fix patch
-Date: Tue, 14 Jan 2025 07:56:59 +0000
-Message-ID: <373654.merged.1736841419@nixpkgs.nixlore.dev>
-In-Reply-To: <373654@nixpkgs.nixlore.dev>
-References: <373654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.168.2 -> 0.168.3
+Date: Tue, 14 Jan 2025 07:57:38 +0000
+Message-ID: <373634.merged.1736841458@nixpkgs.nixlore.dev>
+In-Reply-To: <373634@nixpkgs.nixlore.dev>
+References: <373634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373634
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ab8a33c8d0d7e3b8ab7c037702a358c126f4afa.
+Merged into master as fb23f7e3902a365a8b944c30de5d543361bded92.

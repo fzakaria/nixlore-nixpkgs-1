@@ -1,45 +1,90 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.trectools: 0.0.49 -> 0.0.50
-Date: Tue, 14 Jan 2025 11:35:41 +0000
-Message-ID: <373708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.trectools: 0.0.49 -> 0.0.50
+Date: Tue, 14 Jan 2025 11:35:42 +0000
+Message-ID: <373708.patch.29f35b5482bc@nixpkgs.nixlore.dev>
+In-Reply-To: <373708@nixpkgs.nixlore.dev>
+References: <373708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373708/commits/29f35b5482bcc2157f85ffcce889caee351fd431
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/trectools/default.nix      | 34 +++++++++++--------
+ 1 file changed, 20 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373708
-base-commit: 71b5f9892918d854d570a102a6e4f3448f49fe0f
+diff --git a/pkgs/development/python-modules/trectools/default.nix b/pkgs/development/python-modules/trectools/default.nix
+index e6e585397f42..e70b806ec17c 100644
+--- a/pkgs/development/python-modules/trectools/default.nix
++++ b/pkgs/development/python-modules/trectools/default.nix
+@@ -12,29 +12,32 @@
+   lxml,
+   matplotlib,
+   sarge,
++  unittestCheckHook,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "trectools";
+-  version = "0.0.49";
+-  format = "setuptools";
++  version = "0.0.50";
+ 
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "joaopalotti";
+-    repo = pname;
++    repo = "trectools";
+     # https://github.com/joaopalotti/trectools/issues/41
+-    rev = "5c1d56e9cf955f45b5a1780ee6a82744d31e7a79";
+-    hash = "sha256-Lh6sK2rxEdCsOUKHn1jgm+rsn8FK1f2po0UuZfZajBA=";
++    rev = "8a896def007e3d657eb29f820ee3de98e2f32691";
++    hash = "sha256-p8BvLO+rD/l+ATE4+u3I6k25R1RVKlk2dn+RLQZTLDs=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace "bs4 >= 0.0.0.1" "beautifulsoup4 >= 4.11.1"
++      --replace-fail "bs4 >= 0.0.0.1" "beautifulsoup4 >= 4.11.1"
+   '';
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     pandas
+     numpy
+     scikit-learn
+@@ -45,17 +48,20 @@ buildPythonPackage rec {
+     sarge
+   ];
+ 
+-  checkPhase = ''
+-    cd unittests
+-    ${python.interpreter} -m unittest runner
+-  '';
++  unittestFlagsArray = [
++    "unittests/"
++  ];
++
++  nativeCheckInputs = [
++    unittestCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "trectools" ];
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/joaopalotti/trectools";
+     description = "Library for assisting Information Retrieval (IR) practitioners with TREC-like campaigns";
+-    license = licenses.bsdOriginal;
+-    maintainers = with maintainers; [ MoritzBoehme ];
++    license = lib.licenses.bsdOriginal;
++    maintainers = with lib.maintainers; [ MoritzBoehme ];
+   };
+ }

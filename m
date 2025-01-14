@@ -1,15 +1,18 @@
-From: "code-asher" <code-asher@users.noreply.github.com>
+From: "L-Trump" <L-Trump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_code-server_4.91.1_=E2=86=92_4.96.2?=
-Date: Mon, 13 Jan 2025 20:04:16 +0000
-Message-ID: <361349.c2588083185@nixpkgs.nixlore.dev>
-In-Reply-To: <361349@nixpkgs.nixlore.dev>
-References: <361349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nezha: 0.20.3 -> 1.9.5; nezha-agent: 0.20.5 -> 1.9.2; nixos/nezha-agent: refactor
+Date: Tue, 14 Jan 2025 16:06:29 +0000
+Message-ID: <361515.c2590364078@nixpkgs.nixlore.dev>
+In-Reply-To: <361515@nixpkgs.nixlore.dev>
+References: <361515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361349#issuecomment-2588083185
-X-GitHub-Login: code-asher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361515#issuecomment-2590364078
+X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry no, I had a new project come up and have not had the time.  Admittedly, I am also avoiding it because last time it was a bit of a nightmare... :sweat_smile:
+nezha v1.5.13 and nezha-agent v1.5.6 has been released
+https://github.com/nezhahq/nezha/releases/tag/v1.5.13
+https://github.com/nezhahq/agent/releases/tag/v1.5.6
+:D

@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "igo95862" <igo95862@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openlinkhub: 0.4.5 -> 0.4.8
-Date: Tue, 14 Jan 2025 18:56:56 +0000
-Message-ID: <373810.patch.8b0572e21060@nixpkgs.nixlore.dev>
-In-Reply-To: <373810@nixpkgs.nixlore.dev>
-References: <373810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bubblejail: init at 0.9.4.1
+Date: Tue, 14 Jan 2025 18:59:40 +0000
+Message-ID: <373790.c2590885049@nixpkgs.nixlore.dev>
+In-Reply-To: <373790@nixpkgs.nixlore.dev>
+References: <373790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373810/commits/8b0572e21060b762f1f33041d193c119c44f813b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373790#issuecomment-2590885049
+X-GitHub-Login: igo95862
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openlinkhub/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I'm a bit confused about how this would apply itself... are you saying there's a flag I need to give meson during install? Forgive me, I'm not very familiar with this build system.
 
-diff --git a/pkgs/by-name/op/openlinkhub/package.nix b/pkgs/by-name/op/openlinkhub/package.nix
-index 5ce20bf1f99b..da1def67a90f 100644
---- a/pkgs/by-name/op/openlinkhub/package.nix
-+++ b/pkgs/by-name/op/openlinkhub/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "openlinkhub";
--  version = "0.4.5";
-+  version = "0.4.8";
- 
-   src = fetchFromGitHub {
-     owner = "jurkovic-nikola";
-     repo = "OpenLinkHub";
-     tag = version;
--    hash = "sha256-67dnZr83QCAy7fWrrbdSV3Yh8ProewZsL6Gv8Bnc3f4=";
-+    hash = "sha256-gsMzquVK4QVXZPHIeAuZW/vHW8tRBWcVAX+/fORDp+U=";
-   };
- 
-   proxyVendor = true;
+The meson should be installing the files in the launch scripts in the `rwxr-xr-x` mode by default. However, now that I think of I am not sure how the shebang would be handled. Right now it is hardcoded as `#!/usr/bin/python3`.

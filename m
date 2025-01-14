@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "askielboe" <askielboe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p2pool: 4.2 -> 4.3
-Date: Tue, 14 Jan 2025 22:17:31 +0000
-Message-ID: <372480.merged.1736893051@nixpkgs.nixlore.dev>
-In-Reply-To: <372480@nixpkgs.nixlore.dev>
-References: <372480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vvenc: 1.12.1 -> 1.13.0
+Date: Tue, 14 Jan 2025 23:30:54 +0000
+Message-ID: <372214.c2591314681@nixpkgs.nixlore.dev>
+In-Reply-To: <372214@nixpkgs.nixlore.dev>
+References: <372214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372480
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372214#issuecomment-2591314681
+X-GitHub-Login: askielboe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed2e09372383fd2d33d192c1e453f0b8f6902613.
+1.13.0 introduced some changes to the cmake build variables that broke the build on Darwin, see https://github.com/NixOS/nixpkgs/pull/373879 for a potential fix.

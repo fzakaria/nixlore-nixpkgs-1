@@ -1,48 +1,37 @@
-From: "42willow" <42willow@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightburn: fix qt version incompatibility
-Date: Tue, 14 Jan 2025 21:28:17 +0000
-Message-ID: <372918.c2591135883@nixpkgs.nixlore.dev>
-In-Reply-To: <372918@nixpkgs.nixlore.dev>
-References: <372918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/rustic: init module
+Date: Tue, 14 Jan 2025 22:26:00 +0000
+Message-ID: <373042.rc1915693919@nixpkgs.nixlore.dev>
+In-Reply-To: <373042.rc1915189352@nixpkgs.nixlore.dev>
+References: <373042@nixpkgs.nixlore.dev> <373042.rc1915189352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372918#issuecomment-2591135883
-X-GitHub-Login: 42willow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373042#discussion_r1915693919
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if it's just me, but I am having some troubles connecting to the laser from lightburn. This is also the case running the version in nixpkgs.
+> diff --git a/nixos/modules/services/backup/rustic.nix b/nixos/modules/services/backup/rustic.nix
+> @@ -0,0 +1,445 @@
+> [...]
+> +  commonOpts =
+> +    v:
+> +    if v ? files then
+> +      v.files
+> +    else if v ? command then
+> +      v.command
+> +    else if v ? postgres then
+> +      v.postgres
 
-It connects successfully on windows. I'll try to debug this later when I have time
+Hmm… While it makes sense, it looks to me like the `postgresqlBackup` can only write to a file. Whereas here I'm using the rustic ability of streaming from stdin.
 
-```bash
-$ export QT_PLUGIN_PATH=""; export QML_IMPORT_PATH="";  ./result/bin/lightburn  
-QApplication: invalid style override 'kvantum' passed, ignoring it.
-	Available styles: Windows, Fusion
-Using the core prefs dir
-QMetaObject::connectSlotsByName: No matching signal for on_actionSettings_triggered()
-QMetaObject::connectSlotsByName: No matching signal for on_actionEdit_GameControllers_triggered()
-connected
-qt.network.ssl: QSslSocket::connectToHostEncrypted: TLS initialization failed
-QMetaObject::connectSlotsByName: No matching signal for on_lvDevices_rowsMoved()
-Found port: PID 16385 VID 12346
-Manufacturer: "Espressif Systems"
-Product: "Espressif Device" on "ttyACM0"
-attempting connection... 115200, DTR setting: false
-Port open succeeded
-opener
-Wait for initial response...
-$i response
-"Vend: 0x1d6b  Prod: 0x0003"
-"Vend: 0x1d6b  Prod: 0x0002"
-"Vend: 0x1d6b  Prod: 0x0003"
-"Vend: 0x06cb  Prod: 0x00bd"
-"Vend: 0x04f2  Prod: 0xb67c"
-"Vend: 0x056a  Prod: 0x51bd"
-"Vend: 0x046d  Prod: 0xc53f"
-"Vend: 0x303a  Prod: 0x4001"
-"Vend: 0x8087  Prod: 0x0aaa"
-"Vend: 0x1d6b  Prod: 0x0002"
-```
-![2025-01-15-082710_1920x1080_scrot](https://github.com/user-attachments/assets/27cb0cbb-f675-40c5-9910-832cd9e87a1a)
+To give an example, I have one database of 13G (a pretty old matrix-synapse database), and I know some people have much bigger databases. I don't really want to write it to disk each day and then delete it for the backups — especially as I'm considering increasing the frequency of backups, thanks to rustic's deduplication.
+
+Modifying the `postgresqlBackup` module to add a `rustic` backup location would be possible, but would likely be pretty complex (from an end-user UI perspective). And I'd argue it'd be even less well-placed there.
+
+As for other databases, I already checked and mysql/mariadb seem to only allow running a global `mysqldump` without the postgresql-specific `pg_dumpall` + `pg_dump` * db; so I don't think it'd make sense to add it as people can just use the `command` backup type to backup all at once. I unfortunately don't know enough about the other databases to comment.
+
+WDYT? If you have any other idea to support no-write-to-disk backup of databases I'd be happy to try it out!
+
+The only alternative I can think of is something like a `dynamic` backup type that'd allow users to give one command that generates a JSON of backups, and then it'd generate one backup per such value. But that'd be pretty hard to use, as exhibited by the current `postgres` backup type — it'd lose the plug-and-play aspect of the nixos expert system :/

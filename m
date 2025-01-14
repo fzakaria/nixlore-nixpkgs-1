@@ -1,15 +1,15 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: androidenv: extras;google;auto not found
-Date: Tue, 14 Jan 2025 21:36:14 +0000
-Message-ID: <373785.c2591153554@nixpkgs.nixlore.dev>
-In-Reply-To: <373785@nixpkgs.nixlore.dev>
-References: <373785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mercure: 0.17.1 -> 0.18.1
+Date: Tue, 14 Jan 2025 21:38:23 +0000
+Message-ID: <373764.merged.1736890703@nixpkgs.nixlore.dev>
+In-Reply-To: <373764@nixpkgs.nixlore.dev>
+References: <373764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373785#issuecomment-2591153554
-X-GitHub-Login: hadilq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373764
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@daniel-naegele Thank you for your contribution. The problem is that `extras;google;auto` is not available in the [android-automative's XML](https://dl.google.com/android/repository/sys-img/android-automotive/sys-img2-3.xml), or any other Google's XML files we fetch in the `androidenv`. By any chance, do you have a link to the XML that contains this path?
+Merged into master as 65dfed95526f20c70b6baceb4a3bea7bae7ecfbe.

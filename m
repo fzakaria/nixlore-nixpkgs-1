@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alacritty: 0.14.0 -> 0.15.0
-Date: Tue, 14 Jan 2025 15:41:57 +0000
-Message-ID: <373582.rc1915081126@nixpkgs.nixlore.dev>
-In-Reply-To: <373582.rc1915043877@nixpkgs.nixlore.dev>
-References: <373582@nixpkgs.nixlore.dev> <373582.rc1915043877@nixpkgs.nixlore.dev>
+Subject: Re: Package request: stalwart-cli
+Date: Tue, 14 Jan 2025 15:44:58 +0000
+Message-ID: <373687.c2590294987@nixpkgs.nixlore.dev>
+In-Reply-To: <373687@nixpkgs.nixlore.dev>
+References: <373687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373582#discussion_r1915081126
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373687#issuecomment-2590294987
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alacritty/package.nix b/pkgs/by-name/al/alacritty/package.nix
-> @@ -43,16 +44,16 @@ let
-> [...]
->  rustPlatform.buildRustPackage rec {
->    pname = "alacritty";
-> -  version = "0.14.0";
-> +  version = "0.15.0";
->  
->    src = fetchFromGitHub {
->      owner = "alacritty";
->      repo = pname;
-
-If you have nitpick changes like that, could you just push them directly to the pr in question? This saves another review round trip on both ends.
+The package `stalwart-mail` already provides `stalwart-cli`. i guess the best approach would be to make a derivation of stalwart-mail which only builds stalwart-cli instead of adding a complete new package?

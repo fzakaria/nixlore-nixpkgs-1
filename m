@@ -1,13 +1,13 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildPython*: allow providing a finalAttrs function
-Date: Tue, 14 Jan 2025 12:46:08 +0000
-Message-ID: <370232.rc1914756420@nixpkgs.nixlore.dev>
-In-Reply-To: <370232.patch.d09b941d0d9c@nixpkgs.nixlore.dev>
-References: <370232@nixpkgs.nixlore.dev> <370232.patch.d09b941d0d9c@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jan 2025 12:59:13 +0000
+Message-ID: <370232.rc1914772628@nixpkgs.nixlore.dev>
+In-Reply-To: <370232.rc1914756420@nixpkgs.nixlore.dev>
+References: <370232@nixpkgs.nixlore.dev> <370232.rc1914756420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370232#discussion_r1914756420
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370232#discussion_r1914772628
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -) { } self
 > +  unfixed.disabled or false -> throw "${drv.name} not supported for interpreter ${python.executable}"
 
-Using "`unfixed`" is not too pretty.
+Just setting `__disabledAssertion = throw` doesn't error, as it is not evaluated. Not sure how you want to implement this.
 
-If you look at the implementation of `extendDerivation`, the given condition is forced to evaluate to true before the derivation can be realized.
-
-I *think* we may be able to add an interal `__assertionForDisabled = final.disabled -> throw ...` into the genExtraArgs. Since all attributes except meta and passthru are needed to eval before realizing a derivation, this should be able to replace the usage of `extendDerivation`.
+Also this causes a global rebuild

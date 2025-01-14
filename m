@@ -1,39 +1,39 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] libretro.play: 0-unstable-2025-01-09 -> 0-unstable-2025-01-11
-Date: Tue, 14 Jan 2025 21:29:27 +0000
-Message-ID: <373856.patch.710d275efcaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] libretro.mgba: 0-unstable-2024-11-12 -> 0-unstable-2025-01-14
+Date: Tue, 14 Jan 2025 21:29:28 +0000
+Message-ID: <373856.patch.dc1d510f5ba3@nixpkgs.nixlore.dev>
 In-Reply-To: <373856@nixpkgs.nixlore.dev>
 References: <373856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373856/commits/710d275efcafa85d15965e72c36ea5ab674f35fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373856/commits/dc1d510f5ba3fd401c9a6656d0450417233aa539
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/libretro/cores/play.nix | 6 +++---
+ pkgs/applications/emulators/libretro/cores/mgba.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/emulators/libretro/cores/play.nix b/pkgs/applications/emulators/libretro/cores/play.nix
-index 79993a8ddd3f..cb44ae96c122 100644
---- a/pkgs/applications/emulators/libretro/cores/play.nix
-+++ b/pkgs/applications/emulators/libretro/cores/play.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/applications/emulators/libretro/cores/mgba.nix b/pkgs/applications/emulators/libretro/cores/mgba.nix
+index 02bd1e8b837c..603be01c87b0 100644
+--- a/pkgs/applications/emulators/libretro/cores/mgba.nix
++++ b/pkgs/applications/emulators/libretro/cores/mgba.nix
+@@ -5,13 +5,13 @@
  }:
  mkLibretroCore {
-   core = "play";
--  version = "0-unstable-2025-01-09";
-+  version = "0-unstable-2025-01-11";
+   core = "mgba";
+-  version = "0-unstable-2024-11-12";
++  version = "0-unstable-2025-01-14";
  
    src = fetchFromGitHub {
-     owner = "jpd002";
-     repo = "Play-";
--    rev = "2958fa6c5ada62a3150513e4d8b6c4343c1cfbb8";
--    hash = "sha256-beo3tOUW62tiZISdAAGdeSVrS8w1l8x+JIi0nDDl5wA=";
-+    rev = "b35ef5663b809a449a4c89f6e9808fd0a63e7e49";
-+    hash = "sha256-P3R8gV4LxorfW0qo8HVOZunK58+/SO5pvlmij/HlnKw=";
-     fetchSubmodules = true;
+     owner = "libretro";
+     repo = "mgba";
+-    rev = "747362c02d2e71ee7c363e8dcb240925be8af906";
+-    hash = "sha256-dBhdS6C1H02iwdYDVvJmkPWob81vpmQJdHUHJFAq2vo=";
++    rev = "72b5a9d3c4945c381d3230d59ea484729bcfe6c7";
++    hash = "sha256-90APQtjwYh/KPrvvlnVU+3G45gaibpOEBf9MoVWOzDI=";
    };
  
+   meta = {

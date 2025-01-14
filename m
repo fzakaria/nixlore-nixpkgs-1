@@ -1,15 +1,21 @@
-From: "Parth" <Parth@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lockbook: 0.9.15 -> 0.9.16
-Date: Tue, 14 Jan 2025 18:40:47 +0000
-Message-ID: <373058.c2590842307@nixpkgs.nixlore.dev>
-In-Reply-To: <373058@nixpkgs.nixlore.dev>
-References: <373058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/nixpkgs: add option to specify Nixpkgs source path
+Date: Tue, 14 Jan 2025 18:41:35 +0000
+Message-ID: <373201.r2550735266@nixpkgs.nixlore.dev>
+In-Reply-To: <373201@nixpkgs.nixlore.dev>
+References: <373201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373058#issuecomment-2590842307
-X-GitHub-Login: Parth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373201#pullrequestreview-2550735266
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:wave: @donovanglover @Aleksanaa @wolfgangwalther could you (also) take a look at this when you have a moment?
+Approved.
+
+`nixos-rebuild-ng` part LGTM, but not tested.
+
+Also didn't review the other changes.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

@@ -1,95 +1,38 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] workflows/check-maintainers-sorted: Use .yml extension for consistency
-Date: Tue, 14 Jan 2025 05:38:17 +0000
-Message-ID: <373641.patch.01832460695d@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] workflows/eval: fix actionlint
+Date: Tue, 14 Jan 2025 05:38:18 +0000
+Message-ID: <373641.patch.40d3bb9d5ec4@nixpkgs.nixlore.dev>
 In-Reply-To: <373641@nixpkgs.nixlore.dev>
 References: <373641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373641/commits/01832460695d82c97d2e0b217d77f005297741f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373641/commits/40d3bb9d5ec4c0a1ddd556de12fbc0367ce54694
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All other workflows do - and most importantly actionlint only runs on
-.yml files!
+mergedSha is available from needs.get-merge-commit, not needs.attrs.
+Actionlint rightfully complains about that.
 
-(cherry picked from commit fcb24b90d0704cd4511c9bb1b6be87f1e616bc17)
+The code still works as expected because nixpkgs/ is checked out at
+mergedSha, so the diff will be between mergedSha and baseSha.
+
+(cherry picked from commit 72fd375d1c6685cf1e6cbaf1142f86fafc33103c)
 ---
- .../workflows/check-maintainers-sorted.yaml   | 29 -------------------
- .../workflows/check-maintainers-sorted.yml    | 29 +++++++++++++++++++
- 2 files changed, 29 insertions(+), 29 deletions(-)
- delete mode 100644 .github/workflows/check-maintainers-sorted.yaml
- create mode 100644 .github/workflows/check-maintainers-sorted.yml
+ .github/workflows/eval.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/.github/workflows/check-maintainers-sorted.yaml b/.github/workflows/check-maintainers-sorted.yaml
-deleted file mode 100644
-index 21247e20cb9b..000000000000
---- a/.github/workflows/check-maintainers-sorted.yaml
-+++ /dev/null
-@@ -1,29 +0,0 @@
--name: "Check that maintainer list is sorted"
--
--on:
--  pull_request_target:
--    paths:
--      - 'maintainers/maintainer-list.nix'
--permissions:
--  contents: read
--
--jobs:
--  nixos:
--    name: maintainer-list-check
--    runs-on: ubuntu-24.04
--    if: github.repository_owner == 'NixOS'
--    steps:
--      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
--        with:
--          # pull_request_target checks out the base branch by default
--          ref: refs/pull/${{ github.event.pull_request.number }}/merge
--          # Only these directories to perform the check
--          sparse-checkout: |
--            lib
--            maintainers
--      - uses: cachix/install-nix-action@08dcb3a5e62fa31e2da3d490afc4176ef55ecd72 # v30
--        with:
--          # explicitly enable sandbox
--          extra_nix_config: sandbox = true
--      - name: Check that maintainer-list.nix is sorted
--        run: nix-instantiate --eval maintainers/scripts/check-maintainers-sorted.nix
-diff --git a/.github/workflows/check-maintainers-sorted.yml b/.github/workflows/check-maintainers-sorted.yml
-new file mode 100644
-index 000000000000..21247e20cb9b
---- /dev/null
-+++ b/.github/workflows/check-maintainers-sorted.yml
-@@ -0,0 +1,29 @@
-+name: "Check that maintainer list is sorted"
-+
-+on:
-+  pull_request_target:
-+    paths:
-+      - 'maintainers/maintainer-list.nix'
-+permissions:
-+  contents: read
-+
-+jobs:
-+  nixos:
-+    name: maintainer-list-check
-+    runs-on: ubuntu-24.04
-+    if: github.repository_owner == 'NixOS'
-+    steps:
-+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-+        with:
-+          # pull_request_target checks out the base branch by default
-+          ref: refs/pull/${{ github.event.pull_request.number }}/merge
-+          # Only these directories to perform the check
-+          sparse-checkout: |
-+            lib
-+            maintainers
-+      - uses: cachix/install-nix-action@08dcb3a5e62fa31e2da3d490afc4176ef55ecd72 # v30
-+        with:
-+          # explicitly enable sandbox
-+          extra_nix_config: sandbox = true
-+      - name: Check that maintainer-list.nix is sorted
-+        run: nix-instantiate --eval maintainers/scripts/check-maintainers-sorted.nix
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index 64969dc2b426..152a1b5d3468 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -203,7 +203,7 @@ jobs:
+         if: steps.baseRunId.outputs.baseRunId
+         run: |
+           git -C nixpkgs worktree add ../base ${{ needs.attrs.outputs.baseSha }}
+-          git -C nixpkgs diff --name-only ${{ needs.attrs.outputs.baseSha }} ${{ needs.attrs.outputs.mergedSha }} \
++          git -C nixpkgs diff --name-only ${{ needs.attrs.outputs.baseSha }} \
+             | jq --raw-input --slurp 'split("\n")[:-1]' > touched-files.json
+ 
+           # Use the base branch to get accurate maintainer info

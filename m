@@ -1,31 +1,22 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Parth" <Parth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sonarr: add settings option
-Date: Tue, 14 Jan 2025 19:42:23 +0000
-Message-ID: <373576.rc1915506775@nixpkgs.nixlore.dev>
-In-Reply-To: <373576.patch.3e40ff7bbe0b@nixpkgs.nixlore.dev>
-References: <373576@nixpkgs.nixlore.dev> <373576.patch.3e40ff7bbe0b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] lockbook-desktop: 0.9.15 -> 0.9.16
+Date: Tue, 14 Jan 2025 19:44:34 +0000
+Message-ID: <373822.c2590966504@nixpkgs.nixlore.dev>
+In-Reply-To: <373822@nixpkgs.nixlore.dev>
+References: <373822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373576#discussion_r1915506775
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373822#issuecomment-2590966504
+X-GitHub-Login: Parth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/sonarr.nix b/nixos/modules/services/misc/sonarr.nix
-> @@ -27,6 +36,31 @@ in
->          '';
->        };
->  
-> +      settings = lib.mkOption {
-> +        inherit (settingsFormat) type;
-> +        description = "An attribute set containing Sonarr configuration settings.";
-> +        default = { };
+Open to advice on what I should be testing generally. Here is what's on my mind:
+- on lockbook's end we QA'd this release pretty thoroughly, but I imagine you're saying something nix specific may have broken? 
+- I figured if it's some category of defect in our nix expression CI will catch the build breakage
+- If something is wrong in a dependency then that dependency, once fixed, would trigger a rebuild of our package.
 
-AFAICT, changes done in the web UI is still allowed, but will be reverted on the next service start. I think that should be noted in the `description` field. How about
+We also release fairly often. But open to advice and updating my models generally.
 
-> An attribute set containing Sonarr configuration written to the config.xml file, which will be applied on every service start. IOW, it overwrites imperative changes done in web UI.
-
-I think config.xml covers roughly the stuff in Settings -> General -- should we mention it?
-
-By reading the generated documentation, it seems the default settings are empty. But they're not. Can we have the actual default settings in the option default value?
+Also wouldn't mind feedback on what the most nix-friendly way to delivery small updates often to our community is. I waited about 6 hours for @r-ryantm pickup our changes, but figured a pr like this may be faster. But I don't want to increase load on nix committers, and I'm not sure it actually is faster. So open to advice on that front as well.

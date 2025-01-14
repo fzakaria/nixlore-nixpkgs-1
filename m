@@ -1,25 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alacritty: 0.14.0 -> 0.15.0
-Date: Tue, 14 Jan 2025 15:11:34 +0000
-Message-ID: <373582.rc1915007661@nixpkgs.nixlore.dev>
-In-Reply-To: <373582.rc1914358375@nixpkgs.nixlore.dev>
-References: <373582@nixpkgs.nixlore.dev> <373582.rc1914358375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: 1.10.6 -> 1.10.7
+Date: Tue, 14 Jan 2025 15:12:31 +0000
+Message-ID: <373713.r2550033214@nixpkgs.nixlore.dev>
+In-Reply-To: <373713@nixpkgs.nixlore.dev>
+References: <373713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373582#discussion_r1915007661
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373713#pullrequestreview-2550033214
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alacritty/package.nix b/pkgs/by-name/al/alacritty/package.nix
-> @@ -121,7 +122,10 @@ rustPlatform.buildRustPackage rec {
->  
->    dontPatchELF = true;
->  
-> -  passthru.tests.test = nixosTests.terminal-emulators.alacritty;
-> +  passthru = {
-> +    tests.test = nixosTests.terminal-emulators.alacritty;
-> +    updateScript = nix-update-script { };
+Approved.
 
-Alright, done
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

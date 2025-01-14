@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pathvalidate: 3.2.1 -> 3.2.3
-Date: Tue, 14 Jan 2025 09:11:14 +0000
-Message-ID: <371314.merged.1736845874@nixpkgs.nixlore.dev>
-In-Reply-To: <371314@nixpkgs.nixlore.dev>
-References: <371314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] oterm: fix runtime error
+Date: Tue, 14 Jan 2025 09:55:35 +0000
+Message-ID: <371271.c2589477813@nixpkgs.nixlore.dev>
+In-Reply-To: <371271@nixpkgs.nixlore.dev>
+References: <371271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371314
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371271#issuecomment-2589477813
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8711e159153036762cd7026c64621c959b6c486.
+Am I expected to close the conversations or should I let you do it ? From my point of view all requested changes were addressed.

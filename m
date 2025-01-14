@@ -1,21 +1,31 @@
-From: "Illusion65" <Illusion65@users.noreply.github.com>
+From: "sanderhollaar" <sanderhollaar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nss: fails to install provided programs, but no error msg on build/nix-shell -p
-Date: Tue, 14 Jan 2025 15:38:01 +0000
-Message-ID: <373725.c2590276239@nixpkgs.nixlore.dev>
-In-Reply-To: <373725@nixpkgs.nixlore.dev>
-References: <373725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etc-overlay: fix chmod call in activation script
+Date: Tue, 14 Jan 2025 15:38:16 +0000
+Message-ID: <373712.rc1915071300@nixpkgs.nixlore.dev>
+In-Reply-To: <373712.rc1915027718@nixpkgs.nixlore.dev>
+References: <373712@nixpkgs.nixlore.dev> <373712.rc1915027718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373725#issuecomment-2590276239
-X-GitHub-Login: Illusion65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373712#discussion_r1915071300
+X-GitHub-Login: sanderhollaar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe it's a caddy problem, but I might be able to reconfig. I've had caddy running on NixOS for a few months with no problem, but just added a new service that is only served over my private VPNs (private IP addresses only). In order to serve those over https, caddy needs to generate self-signed certificates - using `certutil`.  The caddy warning I get with this new config is (even when `nss.tools` is installed):
+> diff --git a/nixos/modules/system/etc/etc.nix b/nixos/modules/system/etc/etc.nix
+> @@ -268,10 +268,10 @@ in
+> [...]
+>              ${lib.optionalString config.system.etc.overlay.mutable ''
+>                # These directories are usually created in initrd,
+> -              # but we need to create them here when we didn't we're called directly,
+> +              # but we need to create them here when we're called directly,
+>                # for instance by nixos-enter
+>                mkdir --parents /.rw-etc/upper /.rw-etc/work
+> -              chmod --recursive 0755 /.rw-etc
+> +              chmod 0755 /.rw-etc /.rw-etc/upper /.rw-etc/work
 
-```
-warning: \"certutil\" is not available, install \"certutil\" with \"apt install libnss3-tools\" or \"yum install nss-tools\" and try again"
-```
+Yes.
 
-I get another caddy-related issue: `failed to install root certificate`, which I'll track down myself - it looks like others have seen that before in the caddy forums.
+The recursive `chmod` makes ssh secret keys world-readable, which causes `sshd` refuse to (re)start.
+
+https://github.com/NixOS/nixpkgs/issues/373691 - nixos/modules/system/etc/etc.nix: chmod --recursive 0755 /.rw-etc should not be recursive? breaks ssh

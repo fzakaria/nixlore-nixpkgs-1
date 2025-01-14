@@ -1,21 +1,43 @@
-From: "faho" <faho@users.noreply.github.com>
+From: "ShaddyDC" <ShaddyDC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] fish: 3.7.1 -> 4.0
-Date: Tue, 14 Jan 2025 10:23:12 +0000
-Message-ID: <367229.c2589536335@nixpkgs.nixlore.dev>
-In-Reply-To: <367229@nixpkgs.nixlore.dev>
-References: <367229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datasette: fix failing app on aarch64-darwin
+Date: Tue, 14 Jan 2025 14:09:43 +0000
+Message-ID: <367389.r2549823310@nixpkgs.nixlore.dev>
+In-Reply-To: <367389@nixpkgs.nixlore.dev>
+References: <367389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367229#issuecomment-2589536335
-X-GitHub-Login: faho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367389#pullrequestreview-2549823310
+X-GitHub-Login: ShaddyDC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Will the recent fixes from master still be cherry-picked into the integration branch then?
+Approved.
 
-Yes, that's the plan.
+Can confirm that this fixes the issue for me on linux and the binary runs again.
 
-> Like for instance the zellij bug for which a workaround was committed yesterday.
+## `nixpkgs-review` result
 
-That bug wasn't in 4.0 to begin with (it's triggered by querying that we don't do in 4.0).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367389`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- datasette (python312Packages.datasette)
+- datasette.dist (python312Packages.datasette.dist)
+- python311Packages.datasette
+- python311Packages.datasette-publish-fly
+- python311Packages.datasette-publish-fly.dist
+- python311Packages.datasette-template-sql
+- python311Packages.datasette-template-sql.dist
+- python311Packages.datasette.dist
+- python312Packages.datasette-publish-fly
+- python312Packages.datasette-publish-fly.dist
+- python312Packages.datasette-template-sql
+- python312Packages.datasette-template-sql.dist
+
+Reviewed-by: ShaddyDC <ShaddyDC@users.noreply.github.com>

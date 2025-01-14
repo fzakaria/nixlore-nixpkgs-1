@@ -1,21 +1,47 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plugdata: 0.8.0 -> 0.9.1
-Date: Tue, 14 Jan 2025 01:35:19 +0000
-Message-ID: <372508.c2588575006@nixpkgs.nixlore.dev>
-In-Reply-To: <372508@nixpkgs.nixlore.dev>
-References: <372508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] satysfi: 0.0.10 -> 0.0.11
+Date: Tue, 14 Jan 2025 01:42:20 +0000
+Message-ID: <372315.c2588582375@nixpkgs.nixlore.dev>
+In-Reply-To: <372315@nixpkgs.nixlore.dev>
+References: <372315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372508#issuecomment-2588575006
-X-GitHub-Login: l1npengfih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372315#issuecomment-2588582375
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > do you mind if I request reviews from you when I open PRs for them?
-> 
-> Sure, go for it! I can't guarantee that I'll have time to look at everything, but I'll do what I can.
-> 
-> Also, I'm @PowerUser64:matrix.org on Matrix if you want to message me directly about anything.
+## `nixpkgs-review` result
 
-Thanks, I'll keep that in mind. I'm @l1npengtul:matrix.org btw.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372315`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- satysfi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- satysfi
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- satysfi
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- satysfi

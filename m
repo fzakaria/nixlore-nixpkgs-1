@@ -1,15 +1,27 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] binwalk: add missing dependencies & versionCheckHook
-Date: Tue, 14 Jan 2025 20:31:57 +0000
-Message-ID: <373404.c2591047131@nixpkgs.nixlore.dev>
-In-Reply-To: <373404@nixpkgs.nixlore.dev>
-References: <373404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ejabberd: fix mod_matrix_gw
+Date: Tue, 14 Jan 2025 21:11:15 +0000
+Message-ID: <373257.rc1915603304@nixpkgs.nixlore.dev>
+In-Reply-To: <373257.rc1912619372@nixpkgs.nixlore.dev>
+References: <373257@nixpkgs.nixlore.dev> <373257.rc1912619372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373404#issuecomment-2591047131
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373257#discussion_r1915603304
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@KSJ2000 srec2bin has been merged, so after a rebase it should be possible to also add this package.
+> diff --git a/nixos/tests/xmpp/ejabberd.nix b/nixos/tests/xmpp/ejabberd.nix
+> @@ -275,9 +282,16 @@ import ../make-test-python.nix (
+> [...]
+> +                  key_name: MATRIX_KEY_NAME
+> +                  key: MATRIX_SECRET
+>              '';
+>            };
+>  
+> +          systemd.services.ejabberd.serviceConfig.EnvironmentFile = pkgs.writeText "ejabberd.env" ''
+> +            EJABBERD_MACRO_MATRIX_KEY_NAME=key1
+> +            EJABBERD_MACRO_MATRIX_SECRET=SU4mu/j8b8A1i1EdyxIcKlFlrp+eSRBIlZwGyHP7Mfo=
+
+It's just a test

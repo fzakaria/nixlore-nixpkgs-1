@@ -1,43 +1,42 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] zfs_unstable: 2.3.0-rc4 -> 2.3.0-rc5
-Date: Tue, 14 Jan 2025 20:35:39 +0000
-Message-ID: <373841.patch.8b3fa8fb1387@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] zfs_unstable: 2.3.0-rc5 -> 2.3.0
+Date: Tue, 14 Jan 2025 20:35:40 +0000
+Message-ID: <373841.patch.a71486cb8e09@nixpkgs.nixlore.dev>
 In-Reply-To: <373841@nixpkgs.nixlore.dev>
 References: <373841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373841/commits/8b3fa8fb1387a8b0d3c6fb15ec2bce80b290b724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373841/commits/a71486cb8e099f1fd341f8d8c28c6154b9f5e8fe
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openzfs/zfs/compare/zfs-2.3.0-rc4...zfs-2.3.0-rc5
-
-Changelog: https://github.com/openzfs/zfs/releases/tag/zfs-2.3.0-rc5
-(cherry picked from commit 6e2e92113bedd818892226e28b3548769712d780)
+Changelog: https://github.com/openzfs/zfs/releases/tag/zfs-2.3.0
+Diff: https://github.com/openzfs/zfs/compare/zfs-2.3.0-rc5...zfs-2.3.0
+(cherry picked from commit 40e0f7233b33aabebc42167a5e16d386a45972c9)
 ---
  pkgs/os-specific/linux/zfs/unstable.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
-index 849a2ee4473d..967dcc54c607 100644
+index 967dcc54c607..92bec70aeb8a 100644
 --- a/pkgs/os-specific/linux/zfs/unstable.nix
 +++ b/pkgs/os-specific/linux/zfs/unstable.nix
 @@ -21,14 +21,14 @@ callPackage ./generic.nix args {
    # IMPORTANT: Always use a tagged release candidate or commits from the
    # zfs-<version>-staging branch, because this is tested by the OpenZFS
    # maintainers.
--  version = "2.3.0-rc4";
-+  version = "2.3.0-rc5";
+-  version = "2.3.0-rc5";
++  version = "2.3.0";
    # rev = "";
  
    tests = {
      inherit (nixosTests.zfs) unstable;
    };
  
--  hash = "sha256-6O+XQvggyVCZBYpx8/7jbq15tLZsvzmDqp+AtEb9qFU=";
-+  hash = "sha256-gTpj1hYEkx+f/VvvfgeZeqwUhBVQyOIMKic8AaiwYzg=";
+-  hash = "sha256-gTpj1hYEkx+f/VvvfgeZeqwUhBVQyOIMKic8AaiwYzg=";
++  hash = "sha256-ZWWrVwMP/DSSIxuXp6GuHCD0wiRekHbRXFGaclqd/ns=";
  
    extraLongDescription = ''
      This is "unstable" ZFS, and will usually be a pre-release version of ZFS.

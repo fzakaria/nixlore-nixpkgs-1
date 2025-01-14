@@ -1,35 +1,19 @@
-From: "ParsaNobahari" <ParsaNobahari@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: 3x-ui
-Date: Mon, 13 Jan 2025 23:51:02 +0000
-Message-ID: <373589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archiver: tag with knownVulnerabilities for CVE-2024-0406
+Date: Tue, 14 Jan 2025 00:08:40 +0000
+Message-ID: <373586.r2548266953@nixpkgs.nixlore.dev>
+In-Reply-To: <373586@nixpkgs.nixlore.dev>
+References: <373586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373589
-X-GitHub-Login: ParsaNobahari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373586#pullrequestreview-2548266953
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
-Xray panel supporting multi-protocol multi-user expire day & traffic & ip limit (Vmess & Vless & Trojan & ShadowSocks & Wireguard)
+Approved.
 
-## Metadata
+Looks good to me, though I wouldn't be opposed to outright removing the package. Upstream says it was superseded with **[mholt/archives](https://github.com/mholt/archives)**, so I don't know if there's any point to keeping this around.
 
-* homepage URL: https://t.me/XrayUI
-* source URL: https://github.com/MHSanaei/3x-ui
-* license: GPL-3.0
-* platforms: linux
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/373589
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>

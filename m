@@ -1,17 +1,27 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: 0.1.17 -> 0.2.3
-Date: Tue, 14 Jan 2025 16:34:15 +0000
-Message-ID: <359621.r2550354325@nixpkgs.nixlore.dev>
-In-Reply-To: <359621@nixpkgs.nixlore.dev>
-References: <359621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maven.buildMavenPackage: support finalAttrs and overrideAttrs
+Date: Tue, 14 Jan 2025 23:26:31 +0000
+Message-ID: <359573.rc1915745839@nixpkgs.nixlore.dev>
+In-Reply-To: <359573.rc1864235744@nixpkgs.nixlore.dev>
+References: <359573@nixpkgs.nixlore.dev> <359573.rc1864235744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359621#pullrequestreview-2550354325
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359573#discussion_r1915745839
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ma/maven/build-maven-package.nix b/pkgs/by-name/ma/maven/build-maven-package.nix
+> @@ -1,105 +1,116 @@
+> [...]
+> -
+> -    nativeBuildInputs = [
+> +argsOrFn:
+> +
+> +stdenv.mkDerivation (
+> +  finalAttrs:
+> +  let
+> +    args = if lib.isFunction argsOrFn then argsOrFn finalAttrs else argsOrFn;
 
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Done

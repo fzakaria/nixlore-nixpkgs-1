@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] attic-client: use fetchCargoVendor
-Date: Tue, 14 Jan 2025 07:43:11 +0000
-Message-ID: <371937.c2589226016@nixpkgs.nixlore.dev>
-In-Reply-To: <371937@nixpkgs.nixlore.dev>
-References: <371937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.keras: 3.7.0 -> 3.8.0
+Date: Tue, 14 Jan 2025 08:36:39 +0000
+Message-ID: <371938.c2589314494@nixpkgs.nixlore.dev>
+In-Reply-To: <371938@nixpkgs.nixlore.dev>
+References: <371938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371937#issuecomment-2589226016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371938#issuecomment-2589314494
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,224 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 371937`
+Command: `nixpkgs-review pr 371938`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :fast_forward: 18 packages marked as broken and skipped:
 
-- attic-client
-- attic-server
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.objax
+- python312Packages.objax.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.tf2onnx
+- python312Packages.tf2onnx.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+
+  :x: 2 packages failed to build:
+
+- python312Packages.oryx
+- python312Packages.oryx.dist
+
+  :white_check_mark: 50 packages built:
+
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.distrax
+- python312Packages.distrax.dist
+- python312Packages.edward
+- python312Packages.edward.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.keras
+- python312Packages.keras.dist
+- python312Packages.mhcflurry
+- python312Packages.mhcflurry.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
+- python312Packages.rlax
+- python312Packages.rlax.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tensorflow-probability
+- python312Packages.tensorflow-probability.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :fast_forward: 18 packages marked as broken and skipped:
 
-- attic-client
-- attic-server
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.objax
+- python312Packages.objax.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.tf2onnx
+- python312Packages.tf2onnx.dist
+- python312Packages.treex
+- python312Packages.treex.dist
 
----
-### `x86_64-darwin`
+  :x: 2 packages failed to build:
 
-  :white_check_mark: 2 packages built:
+- python312Packages.oryx
+- python312Packages.oryx.dist
 
-- attic-client
-- attic-server
+  :white_check_mark: 50 packages built:
+
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.distrax
+- python312Packages.distrax.dist
+- python312Packages.edward
+- python312Packages.edward.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.keras
+- python312Packages.keras.dist
+- python312Packages.mhcflurry
+- python312Packages.mhcflurry.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
+- python312Packages.rlax
+- python312Packages.rlax.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tensorflow-probability
+- python312Packages.tensorflow-probability.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 2 packages built:
+  :fast_forward: 18 packages marked as broken and skipped:
 
-- attic-client
-- attic-server
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.objax
+- python312Packages.objax.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
+- python312Packages.tf2onnx
+- python312Packages.tf2onnx.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+
+  :x: 4 packages failed to build:
+
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.oryx
+- python312Packages.oryx.dist
+
+  :white_check_mark: 22 packages built:
+
+- python312Packages.edward
+- python312Packages.edward.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+- python312Packages.keras
+- python312Packages.keras.dist
+- python312Packages.mhcflurry
+- python312Packages.mhcflurry.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
+- python312Packages.tensorflow-probability
+- python312Packages.tensorflow-probability.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist

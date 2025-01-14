@@ -1,19 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyrus-imapd: fix sieveshell
-Date: Tue, 14 Jan 2025 15:31:15 +0000
-Message-ID: <373751.r2550103694@nixpkgs.nixlore.dev>
-In-Reply-To: <373751@nixpkgs.nixlore.dev>
-References: <373751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] disko: 1.10.0 -> 1.11.0
+Date: Tue, 14 Jan 2025 15:31:31 +0000
+Message-ID: <373756.c2590253187@nixpkgs.nixlore.dev>
+In-Reply-To: <373756@nixpkgs.nixlore.dev>
+References: <373756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373751#pullrequestreview-2550103694
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373756#issuecomment-2590253187
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Command: `nixpkgs-review pr 373756`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- disko

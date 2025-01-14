@@ -1,19 +1,15 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cryptpad: fix service with nodejs 22.11 (for real)
-Date: Tue, 14 Jan 2025 00:21:38 +0000
-Message-ID: <372342.c2588488674@nixpkgs.nixlore.dev>
-In-Reply-To: <372342@nixpkgs.nixlore.dev>
-References: <372342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plugdata: 0.8.0 -> 0.9.1
+Date: Tue, 14 Jan 2025 01:09:49 +0000
+Message-ID: <372508.c2588543832@nixpkgs.nixlore.dev>
+In-Reply-To: <372508@nixpkgs.nixlore.dev>
+References: <372508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372342#issuecomment-2588488674
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372508#issuecomment-2588543832
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofborg barfed on x86-64 linux:
-> The following builds were skipped because they don't evaluate on x86_64-linux: nixos/cryptpad, nixos/cryptpad.passthru.tests
-
-Not sure this will be of much help, but retrying...
-@ofborg build nixosTests.cryptpad
+Interesting, I guess it's a problem with my setup somehow? Not sure why LV2 doesn't run on my end.

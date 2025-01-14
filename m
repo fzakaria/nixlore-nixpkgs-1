@@ -1,18 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ISSUE_TEMPLATE: convert into YAML forms
-Date: Tue, 14 Jan 2025 13:16:17 +0000
-Message-ID: <368656.c2589886274@nixpkgs.nixlore.dev>
-In-Reply-To: <368656@nixpkgs.nixlore.dev>
-References: <368656@nixpkgs.nixlore.dev>
+Subject: Re: Showing "No space left on device" even though clearly having enough space
+Date: Tue, 14 Jan 2025 14:25:44 +0000
+Message-ID: <368739.c2590060674@nixpkgs.nixlore.dev>
+In-Reply-To: <368739@nixpkgs.nixlore.dev>
+References: <368739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368656#issuecomment-2589886274
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368739#issuecomment-2590060674
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe remove implied tags so the issue list is easier to skim?
-
-- With this PR: `0.kind: enhancement` `0.kind: packaging request` `6.topic: nim` `9.needs: package (new)`
-- Previously: `0.kind: packaging request` `6.topic: nim`
+Your `ncdu` screenshot says <4GiB. Not sure how much of this is `/var/log`, and what else do you had in `/var`

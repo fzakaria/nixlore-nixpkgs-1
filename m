@@ -1,15 +1,17 @@
-From: "justDeeevin" <justDeeevin@users.noreply.github.com>
+From: "qxrein" <qxrein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bubblejail: init at 0.9.4.1
-Date: Tue, 14 Jan 2025 17:42:46 +0000
-Message-ID: <373790.c2590691105@nixpkgs.nixlore.dev>
-In-Reply-To: <373790@nixpkgs.nixlore.dev>
-References: <373790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] libsearpc: 3.3-20230626 -> 3.3-20241031 fix build with GCC14
+Date: Tue, 14 Jan 2025 17:46:39 +0000
+Message-ID: <373788.r2550583276@nixpkgs.nixlore.dev>
+In-Reply-To: <373788@nixpkgs.nixlore.dev>
+References: <373788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373790#issuecomment-2590691105
-X-GitHub-Login: justDeeevin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373788#pullrequestreview-2550583276
+X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marked as draft because, for some reason, the build doesn't generate any actually executable files. It does place some files in `$out/bin`, but the files themselves don't have the executable flag. Unsure why this is, or how I can fix it.
+Approved.
+
+Reviewed-by: qxrein <qxrein@users.noreply.github.com>

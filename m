@@ -1,75 +1,29 @@
-From: =?utf-8?q?Simon_=C5=BDlender?= <pub.git@zlender.si>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curl: apply eventfd free patch
-Date: Tue, 14 Jan 2025 10:03:41 +0000
-Message-ID: <373692.patch.120644ef0b8b@nixpkgs.nixlore.dev>
-In-Reply-To: <373692@nixpkgs.nixlore.dev>
-References: <373692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.levenshtein: 0.26.0 -> 0.27.0
+Date: Tue, 14 Jan 2025 10:05:39 +0000
+Message-ID: <373668.rc1914557582@nixpkgs.nixlore.dev>
+In-Reply-To: <373668.rc1914433528@nixpkgs.nixlore.dev>
+References: <373668@nixpkgs.nixlore.dev> <373668.rc1914433528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373692/commits/120644ef0b8b872a33d1278247050d6ecc8cf536
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373668#discussion_r1914557582
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cu/curlMinimal/fix-eventfd-free.patch     | 33 +++++++++++++++++++
- pkgs/by-name/cu/curlMinimal/package.nix       |  5 +++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/cu/curlMinimal/fix-eventfd-free.patch
+> diff --git a/pkgs/development/python-modules/levenshtein/default.nix b/pkgs/development/python-modules/levenshtein/default.nix
+> @@ -44,11 +42,15 @@ buildPythonPackage rec {
+> [...]
+> -    changelog = "https://github.com/maxbachmann/Levenshtein/blob/${src.rev}/HISTORY.md";
+> -    license = licenses.gpl2Plus;
+> -    maintainers = with maintainers; [ fab ];
+> +    changelog = "https://github.com/maxbachmann/Levenshtein/blob/v${version}/HISTORY.md";
+> +    license = lib.licenses.gpl2Plus;
+> +    maintainers = with lib.maintainers; [ fab ];
+> +    badPlatforms = [
+> +      # error: implicit instantiation of undefined template 'std::char_traits<unsigned int>'
 
-diff --git a/pkgs/by-name/cu/curlMinimal/fix-eventfd-free.patch b/pkgs/by-name/cu/curlMinimal/fix-eventfd-free.patch
-new file mode 100644
-index 000000000000..5b0979fd4cbd
---- /dev/null
-+++ b/pkgs/by-name/cu/curlMinimal/fix-eventfd-free.patch
-@@ -0,0 +1,33 @@
-+From ff5091aa9f73802e894b1cbdf24ab84e103200e2 Mon Sep 17 00:00:00 2001
-+From: Andy Pan <i@andypan.me>
-+Date: Thu, 12 Dec 2024 12:48:56 +0000
-+Subject: [PATCH] async-thread: avoid closing eventfd twice
-+
-+When employing eventfd for socketpair, there is only one file
-+descriptor. Closing that fd twice might result in fd corruption.
-+Thus, we should avoid closing the eventfd twice, following the
-+pattern in lib/multi.c.
-+
-+Fixes #15725
-+Closes #15727
-+Reported-by: Christian Heusel
-+---
-+ lib/asyn-thread.c | 2 ++
-+ 1 file changed, 2 insertions(+)
-+
-+diff --git a/lib/asyn-thread.c b/lib/asyn-thread.c
-+index a58e4b790494..32d496b107cb 100644
-+--- a/lib/asyn-thread.c
-++++ b/lib/asyn-thread.c
-+@@ -195,9 +195,11 @@ void destroy_thread_sync_data(struct thread_sync_data *tsd)
-+    * close one end of the socket pair (may be done in resolver thread);
-+    * the other end (for reading) is always closed in the parent thread.
-+    */
-++#ifndef USE_EVENTFD
-+   if(tsd->sock_pair[1] != CURL_SOCKET_BAD) {
-+     wakeup_close(tsd->sock_pair[1]);
-+   }
-++#endif
-+ #endif
-+   memset(tsd, 0, sizeof(*tsd));
-+ }
-diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
-index 589077fabb0c..e3771d06d2d8 100644
---- a/pkgs/by-name/cu/curlMinimal/package.nix
-+++ b/pkgs/by-name/cu/curlMinimal/package.nix
-@@ -63,6 +63,11 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-x8p9tIsJCXQ+rvNCUNoCwZvGHU8dzt1mA/EJQJU2q1Y=";
-   };
- 
-+  patches = [
-+    # https://github.com/curl/curl/issues/15725
-+    ./fix-eventfd-free.patch
-+  ];
-+
-   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
-   # necessary for FreeBSD code path in configure
-   postPatch = ''
+> This is what I thought, but I'm not very familiar with C/++ compiler errors. I tried to add `-Wno-error` to `NIX_CFLAGS_COMPILE` but this time it was not enough.
+
+unfortunately these `char_traits` errors can't be resolved with a compiler flag. sometimes can just substitute the correct type -- would be a `char32_t` in this case which is basically an `uint32_t` / `unsigned int`. many times we've seen the error it ends up being in a test so we just report the error and disable the test. though in this case `cython` doesn't seem to recognize `char32_t` so a little more effort is involved.

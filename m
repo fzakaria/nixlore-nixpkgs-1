@@ -1,22 +1,60 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ags: 1.8.2 -> 2.2.1
-Date: Tue, 14 Jan 2025 08:17:30 +0000
-Message-ID: <373562.rc1914412147@nixpkgs.nixlore.dev>
-In-Reply-To: <373562.rc1914408392@nixpkgs.nixlore.dev>
-References: <373562@nixpkgs.nixlore.dev> <373562.rc1914408392@nixpkgs.nixlore.dev>
+Subject: Package request: esbonio
+Date: Tue, 14 Jan 2025 08:26:19 +0000
+Message-ID: <373667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373562#discussion_r1914412147
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373667
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-> @@ -212,6 +212,8 @@
->    [v1.7.0](https://github.com/jtroo/kanata/releases/tag/v1.7.0)
->    for more information.
->  
-> +- `ags` was updated to v2, which is brand new project with different goals. If you still need v1, use `ags_1`.
+### Nixpkgs version
 
-v1 is [a library built for GJS to allow defining GTK widgets in a declarative way](https://github.com/Aylur/ags/tree/v1?tab=readme-ov-file#aylurs-gtk-shell) and v2 is just a [CLI wrapper around esbuild](https://github.com/Aylur/ags/releases/tag/v2.0.0) (search for `AGS v2 bundler`)
+- Unstable (25.05)
+
+### Describe the package
+
+A language server for working with Sphinx projects.
+
+### Upstream homepage
+
+https://pypi.org/project/esbonio/
+
+### Source URL
+
+https://github.com/swyddfa/esbonio
+
+### License
+
+MIT
+
+### Platforms
+
+x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin
+
+### Additional context
+
+author: @swyddfa
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [X] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [X] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [X] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/373667

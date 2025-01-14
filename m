@@ -1,314 +1,65 @@
-From: "seth" <getchoo@tuta.io>
+From: "j-baker" <j-baker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] easyeffects: 7.1.9 -> 7.2.3
-Date: Tue, 14 Jan 2025 22:54:15 +0000
-Message-ID: <373878.patch.273dcbd96f49@nixpkgs.nixlore.dev>
-In-Reply-To: <373878@nixpkgs.nixlore.dev>
-References: <373878@nixpkgs.nixlore.dev>
+Subject: Re: ca-derivations/linux: built kernel not bootable
+Date: Tue, 14 Jan 2025 22:54:51 +0000
+Message-ID: <373871.c2591272996@nixpkgs.nixlore.dev>
+In-Reply-To: <373871@nixpkgs.nixlore.dev>
+References: <373871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373878/commits/273dcbd96f493b7b56177e5eb6cc0524c00791de
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373871#issuecomment-2591272996
+X-GitHub-Login: j-baker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wwmm/easyeffects/compare/v7.1.9...v7.2.3
+Update: I dug in a bit more and modified 'extract-vmlinux' like so:
+```
+try_decompress()
+{
+	# The obscure use of the "tr" filter is to work around older versions of
+	# "grep" that report the byte offset of the line instead of the pattern.
 
-Changelog: https://github.com/wwmm/easyeffects/blob/145a4a8cc329ec56bbef42d67450638f69dafb4a/CHANGELOG.md#723
----
- ...l-request-3340-from-violetmage-viole.patch | 229 ------------------
- pkgs/by-name/ea/easyeffects/package.nix       |  13 +-
- 2 files changed, 5 insertions(+), 237 deletions(-)
- delete mode 100644 pkgs/by-name/ea/easyeffects/0001-Revert-Merge-pull-request-3340-from-violetmage-viole.patch
+	# Try to find the header ($1) and decompress from here
+	for	pos in `tr "$1\n$2" "\n$2=" < "$img" | grep -abo "^$2"`
+	do
+		pos=${pos%%:*}
+	        tail -c+$pos "$img" | $3 > $tmp 2> /dev/null
+		>&2 echo $tmp $3
+		tail -c+$pos "$img" | $3 -t # this bit is new
+		check_vmlinux $tmp
+	done
+}
+```
+here '$3' is the decompressor e.g. unzstd, so the -t generally means 'run with integrity checks'. My assumption was that linux might do integrity checks on the kernel decompress because that would be sane.
 
-diff --git a/pkgs/by-name/ea/easyeffects/0001-Revert-Merge-pull-request-3340-from-violetmage-viole.patch b/pkgs/by-name/ea/easyeffects/0001-Revert-Merge-pull-request-3340-from-violetmage-viole.patch
-deleted file mode 100644
-index e67e1bcf2c19..000000000000
---- a/pkgs/by-name/ea/easyeffects/0001-Revert-Merge-pull-request-3340-from-violetmage-viole.patch
-+++ /dev/null
-@@ -1,229 +0,0 @@
--From a2f524ffe163e1a15dc8a4b6f21964092ec8e0a7 Mon Sep 17 00:00:00 2001
--From: Sofi <sofi+git@mailbox.org>
--Date: Sat, 28 Sep 2024 00:31:11 +0200
--Subject: [PATCH] Revert "Merge pull request #3340 from
-- violetmage/violetmage-spectrum-avsync"
--
--This reverts commit d40ff638e2f0db00579e1f30a9880b7d35f137fd, reversing
--changes made to ee0fe4a8da57ef84a39600ad02280ddc98d9de31.
-----
-- ...thub.wwmm.easyeffects.spectrum.gschema.xml |  5 --
-- data/ui/preferences_spectrum.ui               | 21 -----
-- include/spectrum.hpp                          |  5 --
-- src/preferences_spectrum.cpp                  |  7 +-
-- src/spectrum.cpp                              | 86 +++----------------
-- 5 files changed, 14 insertions(+), 110 deletions(-)
--
--diff --git a/data/schemas/com.github.wwmm.easyeffects.spectrum.gschema.xml b/data/schemas/com.github.wwmm.easyeffects.spectrum.gschema.xml
--index 340da382e..1260810f3 100644
----- a/data/schemas/com.github.wwmm.easyeffects.spectrum.gschema.xml
--+++ b/data/schemas/com.github.wwmm.easyeffects.spectrum.gschema.xml
--@@ -49,10 +49,5 @@
--             <range min="120" max="22000" />
--             <default>20000</default>
--         </key>
---
---        <key name="avsync-delay" type="i">
---            <range min="0" max="1000" />
---            <default>0</default>
---        </key>
--     </schema>
-- </schemalist>
--\ No newline at end of file
--diff --git a/data/ui/preferences_spectrum.ui b/data/ui/preferences_spectrum.ui
--index 2eae7b8ab..97535d518 100644
----- a/data/ui/preferences_spectrum.ui
--+++ b/data/ui/preferences_spectrum.ui
--@@ -18,27 +18,6 @@
--                         </child>
--                     </object>
--                 </child>
---
---                <child>
---                    <object class="AdwActionRow">
---                        <property name="title" translatable="yes">Compensating Delay (ms)</property>
---
---                        <child>
---                            <object class="GtkSpinButton" id="avsync_delay">
---                                <property name="valign">center</property>
---                                <property name="digits">0</property>
---                                <property name="adjustment">
---                                    <object class="GtkAdjustment">
---                                        <property name="lower">0</property>
---                                        <property name="upper">1000</property>
---                                        <property name="step-increment">1</property>
---                                        <property name="page-increment">10</property>
---                                    </object>
---                                </property>
---                            </object>
---                        </child>
---                    </object>
---                </child>
--             </object>
--         </child>
-- 
--diff --git a/include/spectrum.hpp b/include/spectrum.hpp
--index 546ceec59..af49dd9e5 100644
----- a/include/spectrum.hpp
--+++ b/include/spectrum.hpp
--@@ -65,11 +65,6 @@ class Spectrum : public PluginBase {
-- 
--   std::array<float, n_bands> real_input;
--   std::array<double, n_bands / 2U + 1U> output;
---  
---  std::vector<float> left_delayed_vector;
---  std::vector<float> right_delayed_vector;
---  std::span<float> left_delayed;
---  std::span<float> right_delayed;
-- 
--   std::array<float, n_bands> latest_samples_mono;
-- 
--diff --git a/src/preferences_spectrum.cpp b/src/preferences_spectrum.cpp
--index 2902a8ee4..151960bef 100644
----- a/src/preferences_spectrum.cpp
--+++ b/src/preferences_spectrum.cpp
--@@ -49,7 +49,7 @@ struct _PreferencesSpectrum {
-- 
--   GtkDropDown* type;
-- 
---  GtkSpinButton *n_points, *height, *line_width, *minimum_frequency, *maximum_frequency, *avsync_delay;
--+  GtkSpinButton *n_points, *height, *line_width, *minimum_frequency, *maximum_frequency;
-- 
--   GSettings* settings;
-- 
--@@ -119,7 +119,6 @@ void preferences_spectrum_class_init(PreferencesSpectrumClass* klass) {
--   gtk_widget_class_bind_template_child(widget_class, PreferencesSpectrum, axis_color_button);
--   gtk_widget_class_bind_template_child(widget_class, PreferencesSpectrum, minimum_frequency);
--   gtk_widget_class_bind_template_child(widget_class, PreferencesSpectrum, maximum_frequency);
---  gtk_widget_class_bind_template_child(widget_class, PreferencesSpectrum, avsync_delay);
-- 
--   gtk_widget_class_bind_template_callback(widget_class, on_spectrum_color_set);
--   gtk_widget_class_bind_template_callback(widget_class, on_spectrum_axis_color_set);
--@@ -193,9 +192,9 @@ void preferences_spectrum_init(PreferencesSpectrum* self) {
--   // spectrum section gsettings bindings
-- 
--   gsettings_bind_widgets<"show", "fill", "rounded-corners", "show-bar-border", "dynamic-y-scale", "n-points", "height",
---                         "line-width", "minimum-frequency", "maximum-frequency", "avsync-delay">(
--+                         "line-width", "minimum-frequency", "maximum-frequency">(
--       self->settings, self->show, self->fill, self->rounded_corners, self->show_bar_border, self->dynamic_y_scale,
---      self->n_points, self->height, self->line_width, self->minimum_frequency, self->maximum_frequency, self->avsync_delay);
--+      self->n_points, self->height, self->line_width, self->minimum_frequency, self->maximum_frequency);
-- 
--   ui::gsettings_bind_enum_to_combo_widget(self->settings, "type", self->type);
-- 
--diff --git a/src/spectrum.cpp b/src/spectrum.cpp
--index 28f7ff4da..1075a358f 100644
----- a/src/spectrum.cpp
--+++ b/src/spectrum.cpp
--@@ -55,30 +55,6 @@ Spectrum::Spectrum(const std::string& tag,
-- 
--   plan = fftwf_plan_dft_r2c_1d(static_cast<int>(n_bands), real_input.data(), complex_output, FFTW_ESTIMATE);
-- 
---
---
---  lv2_wrapper = std::make_unique<lv2::Lv2Wrapper>("http://lsp-plug.in/plugins/lv2/comp_delay_x2_stereo");
---
---  package_installed = lv2_wrapper->found_plugin;
---
---  if (!package_installed) {
---    util::debug(log_tag + "http://lsp-plug.in/plugins/lv2/comp_delay_x2_stereo is not installed, spectrum will not have A/V sync compensation");
---  }
---
---  lv2_wrapper->set_control_port_value("mode_l", 2);
---  lv2_wrapper->set_control_port_value("mode_r", 2);
---
---  lv2_wrapper->set_control_port_value("dry_l", 0.0F);
---  lv2_wrapper->set_control_port_value("dry_r", 0.0F);
---
---  lv2_wrapper->set_control_port_value("wet_l", static_cast<float>(util::db_to_linear(0.0F)));
---  lv2_wrapper->set_control_port_value("wet_r", static_cast<float>(util::db_to_linear(0.0F)));
---
---  lv2_wrapper->bind_key_int<"time_l", "avsync-delay">(settings);
---  lv2_wrapper->bind_key_int<"time_r", "avsync-delay">(settings);
---
---
---
--   g_signal_connect(settings, "changed::show", G_CALLBACK(+[](GSettings* settings, char* key, gpointer user_data) {
--                      auto* self = static_cast<Spectrum*>(user_data);
-- 
--@@ -106,19 +82,6 @@ Spectrum::~Spectrum() {
-- void Spectrum::setup() {
--   std::ranges::fill(real_input, 0.0F);
--   std::ranges::fill(latest_samples_mono, 0.0F);
---
---  left_delayed_vector.resize(n_samples, 0.0F);
---  right_delayed_vector.resize(n_samples, 0.0F);
---
---  left_delayed = std::span<float>(left_delayed_vector);
---  right_delayed = std::span<float>(right_delayed_vector);
---
---  lv2_wrapper->set_n_samples(n_samples);
---
---  if (lv2_wrapper->get_rate() != rate) {
---    util::debug(log_tag + " creating instance of comp delay x2 stereo for spectrum A/V sync");
---    lv2_wrapper->create_instance(rate);
---  }
-- }
-- 
-- void Spectrum::process(std::span<float>& left_in,
--@@ -132,46 +95,19 @@ void Spectrum::process(std::span<float>& left_in,
--     return;
--   }
-- 
---  // delay the visualization of the spectrum by the reported latency
---  // of the output device, so that the spectrum is visually in sync
---  // with the audio as experienced by the user. (A/V sync)
---  if ( lv2_wrapper->found_plugin && lv2_wrapper->has_instance() ) {
---    lv2_wrapper->connect_data_ports(left_in, right_in, left_delayed, right_delayed);
---    lv2_wrapper->run();
--+  if (n_samples < n_bands) {
--+    // Drop the oldest quantum.
--+    std::memmove(&latest_samples_mono[0], &latest_samples_mono[n_samples],
--+        (n_bands - n_samples) * sizeof(float));
-- 
---    // Downmix the latest n_bands samples from the delayed signal.
---    if (n_samples < n_bands) {
---      // Drop the oldest quantum.
---      std::memmove(&latest_samples_mono[0], &latest_samples_mono[n_samples],
---          (n_bands - n_samples) * sizeof(float));
---
---      // Copy the new quantum.
---      for (size_t n = 0; n < n_samples; n++) {
---        latest_samples_mono[n_bands - n_samples + n] = 0.5F * (left_delayed[n] + right_delayed[n]);
---      }
---    } else {
---      // Copy the latest n_bands samples.
---      for (size_t n = 0; n < n_bands; n++)
---        latest_samples_mono[n] = 0.5F * (left_delayed[n_samples - n_bands + n] +
---                                        right_delayed[n_samples - n_bands + n]);
---    }
--+    // Copy the new quantum.
--+    for (size_t n = 0; n < n_samples; n++)
--+      latest_samples_mono[n_bands - n_samples + n] = 0.5F * (left_in[n] + right_in[n]);
--   } else {
---    // Downmix the latest n_bands samples from the non-delayed signal.
---    if (n_samples < n_bands) {
---      // Drop the oldest quantum.
---      std::memmove(&latest_samples_mono[0], &latest_samples_mono[n_samples],
---          (n_bands - n_samples) * sizeof(float));
---
---      // Copy the new quantum.
---      for (size_t n = 0; n < n_samples; n++) {
---        latest_samples_mono[n_bands - n_samples + n] = 0.5F * (left_in[n] + right_in[n]);
---      }
---    } else {
---      // Copy the latest n_bands samples.
---      for (size_t n = 0; n < n_bands; n++)
---        latest_samples_mono[n] = 0.5F * (left_in[n_samples - n_bands + n] +
---                                        right_in[n_samples - n_bands + n]);
---    }
--+    // Copy the latest n_bands samples.
--+    for (size_t n = 0; n < n_bands; n++)
--+      latest_samples_mono[n] = 0.5F * (left_in[n_samples - n_bands + n] +
--+                                       right_in[n_samples - n_bands + n]);
--   }
-- 
--   /*
---- 
--2.46.0
--
-diff --git a/pkgs/by-name/ea/easyeffects/package.nix b/pkgs/by-name/ea/easyeffects/package.nix
-index dabc47f19320..9cc27b35d31a 100644
---- a/pkgs/by-name/ea/easyeffects/package.nix
-+++ b/pkgs/by-name/ea/easyeffects/package.nix
-@@ -1,11 +1,11 @@
- {
-   lib,
-   stdenv,
--  fetchFromGitHub,
-   appstream-glib,
-   calf,
-   deepfilternet,
-   desktop-file-utils,
-+  fetchFromGitHub,
-   fftw,
-   fftwFloat,
-   fmt_9,
-@@ -45,15 +45,16 @@ let
-   # Fix crashes with speexdsp effects
-   speexdsp' = speexdsp.override { withFftw3 = false; };
- in
-+
- stdenv.mkDerivation rec {
-   pname = "easyeffects";
--  version = "7.1.9";
-+  version = "7.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "wwmm";
-     repo = "easyeffects";
-     tag = "v${version}";
--    hash = "sha256-It+kldlhThWF9y/rTgKt9QlIouH1cQcCtSHQTsaGjfo=";
-+    hash = "sha256-bTyPStOQusIho8x6RI+2Z+4wHSG9ERjo4NuvLUILIm8=";
-   };
- 
-   nativeBuildInputs = [
-@@ -102,6 +103,7 @@ stdenv.mkDerivation rec {
-         mda_lv2 # loudness
-         zam-plugins # maximizer
-       ];
-+
-       ladspaPlugins = [
-         deepfilternet # deep noise remover
-         rubberband # pitch shifting
-@@ -114,11 +116,6 @@ stdenv.mkDerivation rec {
-       )
-     '';
- 
--  patches = [
--    # Remove when lsp-plugins is >= 1.2.17. (https://github.com/wwmm/easyeffects/issues/3394)
--    ./0001-Revert-Merge-pull-request-3340-from-violetmage-viole.patch
--  ];
--
-   separateDebugInfo = true;
- 
-   passthru = {
+We would expect a bunch of errors as the way the script works is to try decompressing with each algorithm. When decompressing the 'before' and 'after' kernel files, I see, on one:
+```
+./extract-vmlinux /boot/EFI/nixos/kernel-6.12.8-qoiuszlcwe2g33vo2yru65obglimoxq44izwm4mi5fufx4mvrwvq.efi > /dev/null
+/tmp/vmlinux-8O4 gunzip
+gzip: stdin is encrypted -- not supported
+/tmp/vmlinux-8O4 gunzip
+gzip: stdin: header checksum 0xb2b8 != computed checksum 0x27b0
+/tmp/vmlinux-8O4 gunzip
+gzip: stdin has flags 0x9b -- not supported
+/tmp/vmlinux-8O4 lzop -d
+lzop: <stdin>: not a lzop file
+/tmp/vmlinux-8O4 unzstd
+/*stdin*\            : 0 B...     zstd: /*stdin*\: unsupported format
+```
+and on the ca-derivations version
+```
+./extract-vmlinux /boot/EFI/nixos/kernel-6.12.8-hwfhfbh6ff3lo3qzsgw675vaone4ugl5ykuagibjbgoop7zezmea.efi > /dev/null
+/tmp/vmlinux-ERB gunzip
+gzip: stdin is encrypted -- not supported
+/tmp/vmlinux-ERB gunzip
+gzip: stdin: header checksum 0xb2b8 != computed checksum 0x27b0
+/tmp/vmlinux-ERB gunzip
+gzip: stdin has flags 0x9b -- not supported
+/tmp/vmlinux-ERB lzop -d
+lzop: <stdin>: not a lzop file
+/tmp/vmlinux-ERB unzstd
+/*stdin*\            : 0 B...     /*stdin*\ : Decoding error (36) : Restored data doesn't match checksum
+```
+so I can only assume that the fixup work in ca-derivations is causing a zstd checksum to fail, and this is causing linux to barf on startup.
+
+Either way, even though my system actually builds, it doesn't boot :(.

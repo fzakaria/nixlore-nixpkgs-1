@@ -1,31 +1,27 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] containerd: fix meta.changelog
-Date: Tue, 14 Jan 2025 07:53:53 +0000
-Message-ID: <373661.patch.403f98f7d277@nixpkgs.nixlore.dev>
-In-Reply-To: <373661@nixpkgs.nixlore.dev>
-References: <373661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: replace substituteAll with replaceVars (part 2)
+Date: Tue, 14 Jan 2025 07:54:27 +0000
+Message-ID: <373658.rc1914386731@nixpkgs.nixlore.dev>
+In-Reply-To: <373658.patch.90ef4b5740f2@nixpkgs.nixlore.dev>
+References: <373658@nixpkgs.nixlore.dev> <373658.patch.90ef4b5740f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373661/commits/403f98f7d277da1f551be8512f0c636a358c1d69
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373658#discussion_r1914386731
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/containerd/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -1523,10 +1519,7 @@ in
+> [...]
+>      # https://github.com/camspiers/lens.vim/pull/40/files
+>      patches = [
+> -      (substituteAll {
+> -        src = ./patches/lens-vim/remove_duplicate_g_lens_animate.patch;
+> -        inherit languagetool;
+> -      })
+> +      ./patches/lens-vim/remove_duplicate_g_lens_animate.patch
+>      ];
 
-diff --git a/pkgs/by-name/co/containerd/package.nix b/pkgs/by-name/co/containerd/package.nix
-index 2db01be8d86d..3c36629d4d69 100644
---- a/pkgs/by-name/co/containerd/package.nix
-+++ b/pkgs/by-name/co/containerd/package.nix
-@@ -89,7 +89,7 @@ buildGoModule rec {
-   meta = {
-     description = "Daemon to control runC";
-     homepage = "https://containerd.io/";
--    changelog = "https://github.com/containerd/containerd/releases/tag/${version}";
-+    changelog = "https://github.com/containerd/containerd/releases/tag/v${version}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
-       offline
+This one is an exception. Not automatically fixed like that, but fixed easily: There is nothing to replace in that patch file, so removed the replaceVars.

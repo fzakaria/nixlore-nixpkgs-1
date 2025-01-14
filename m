@@ -1,23 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "dietmarw" <dietmarw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab-runner: add dockerHost module option
-Date: Tue, 14 Jan 2025 05:09:55 +0000
-Message-ID: <371480.rc1914255381@nixpkgs.nixlore.dev>
-In-Reply-To: <371480.patch.bc9d80d5c10d@nixpkgs.nixlore.dev>
-References: <371480@nixpkgs.nixlore.dev> <371480.patch.bc9d80d5c10d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vokoscreen-ng: 4.3.0 -> 4.4.0
+Date: Tue, 14 Jan 2025 08:39:22 +0000
+Message-ID: <371473.r2549094591@nixpkgs.nixlore.dev>
+In-Reply-To: <371473@nixpkgs.nixlore.dev>
+References: <371473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371480#discussion_r1914255381
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371473#pullrequestreview-2549094591
+X-GitHub-Login: dietmarw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/gitlab-runner.nix b/nixos/modules/services/continuous-integration/gitlab-runner.nix
-> @@ -186,6 +186,10 @@ let
->                            ) "dockerImage option is required for ${service.executor} executor (${name})"
->                          );
->                          [ "--docker-image ${service.dockerImage}" ]
-> +                        ++ [
-> +                          "--docker-host"
+Approved.
 
-Check if service.dockerHost is empty here.
+Reviewed-by: dietmarw <dietmarw@users.noreply.github.com>

@@ -1,17 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k3s_1_32: init at 1.32.0+k3s1
-Date: Tue, 14 Jan 2025 08:01:41 +0000
-Message-ID: <373173.r2549025109@nixpkgs.nixlore.dev>
-In-Reply-To: <373173@nixpkgs.nixlore.dev>
-References: <373173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tigerbeetle: 0.16.20 -> 0.16.21
+Date: Tue, 14 Jan 2025 08:12:56 +0000
+Message-ID: <373553.c2589272225@nixpkgs.nixlore.dev>
+In-Reply-To: <373553@nixpkgs.nixlore.dev>
+References: <373553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373173#pullrequestreview-2549025109
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373553#issuecomment-2589272225
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+@DanielSidhion thanks for the reply!

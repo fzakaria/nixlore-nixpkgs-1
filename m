@@ -1,15 +1,21 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] doc: improve lib.options reference documentation
-Date: Mon, 13 Jan 2025 21:02:34 +0000
-Message-ID: <316862.merged.1736802154@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jan 2025 02:21:22 +0000
+Message-ID: <316862.c2588705428@nixpkgs.nixlore.dev>
 In-Reply-To: <316862@nixpkgs.nixlore.dev>
 References: <316862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316862
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316862#issuecomment-2588705428
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77156bcc8f56d9ee804d17d9282c52d26578d848.
+Review header messages get lost in the noise sometimes (or just the PR `/files` page)
+
+> Just a small review, but note that this is a bit of a duplicate with https://nixos.org/manual/nixos/stable/#sec-option-declarations
+> 
+> We should really move those docs to the Nixpkgs manual, they don't belong into the NixOS one.
+
+My thoughts exactly. I hope this could be done as a next step.

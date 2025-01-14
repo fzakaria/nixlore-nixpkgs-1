@@ -1,21 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/nixpkgs: add option to specify Nixpkgs source path
-Date: Tue, 14 Jan 2025 18:41:35 +0000
-Message-ID: <373201.r2550735266@nixpkgs.nixlore.dev>
-In-Reply-To: <373201@nixpkgs.nixlore.dev>
-References: <373201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lockbook-desktop: 0.9.15 -> 0.9.16
+Date: Tue, 14 Jan 2025 18:48:31 +0000
+Message-ID: <373059.c2590857809@nixpkgs.nixlore.dev>
+In-Reply-To: <373059@nixpkgs.nixlore.dev>
+References: <373059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373201#pullrequestreview-2550735266
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373059#issuecomment-2590857809
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+You checked the boxes for "have built on xxx-darwin", too. Does that mean it runs on MacOS as well?
 
-`nixos-rebuild-ng` part LGTM, but not tested.
-
-Also didn't review the other changes.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Currently you have this `platforms = lib.platforms.linux;` and we have no darwin rebuilds (as you can see from CI / labels). So if we could enable darwin, that would be great.

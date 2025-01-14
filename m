@@ -1,42 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-expand: 1.0.96 -> 1.0.100
-Date: Tue, 14 Jan 2025 19:04:52 +0000
-Message-ID: <373813.patch.c7a41a299996@nixpkgs.nixlore.dev>
-In-Reply-To: <373813@nixpkgs.nixlore.dev>
-References: <373813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iana-etc: 20240318 -> 20250108
+Date: Tue, 14 Jan 2025 19:06:32 +0000
+Message-ID: <373804.c2590898478@nixpkgs.nixlore.dev>
+In-Reply-To: <373804@nixpkgs.nixlore.dev>
+References: <373804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373813/commits/c7a41a299996f30fab0c56eb6bd5d59f7d542f1b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373804#issuecomment-2590898478
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-expand/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ca/cargo-expand/package.nix b/pkgs/by-name/ca/cargo-expand/package.nix
-index 5a3bfaf457f4..22368dfa43e2 100644
---- a/pkgs/by-name/ca/cargo-expand/package.nix
-+++ b/pkgs/by-name/ca/cargo-expand/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-expand";
--  version = "1.0.96";
-+  version = "1.0.100";
- 
-   src = fetchFromGitHub {
-     owner = "dtolnay";
-     repo = pname;
-     rev = version;
--    hash = "sha256-uLJ7XD1m4KreIue+p6Duoa8+DYjhaHagDMmPKcvHZ0I=";
-+    hash = "sha256-nbzQmZ8hAiU8K+/VHwbEniTsioCgQhbADIxV9tL3M1k=";
-   };
- 
--  cargoHash = "sha256-XAkEcd/QDw1SyrPuuk5ojqlKHiG28DgdipbKtnlWsGg=";
-+  cargoHash = "sha256-sOxLRNGIHsUBNWWRUo2qyeewL06rU5paq4LbXpksMzg=";
- 
-   meta = with lib; {
-     description = "Cargo subcommand to show result of macro expansion";
+The PR's base branch is set to master, but 1188 commits from the staging branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the staging branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to staging
+- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto deb4f62a8ad1971753042cdb34138f739110425f 30935b389ec32c4c3c5f14b9dd4a7c43afc9d6a9
+  git push --force-with-lease
+  ```

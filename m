@@ -1,15 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] rsync: apply patches for 6 vulnerabilities
-Date: Tue, 14 Jan 2025 20:45:45 +0000
-Message-ID: <373811.c2591069219@nixpkgs.nixlore.dev>
-In-Reply-To: <373811@nixpkgs.nixlore.dev>
-References: <373811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sonarr: add settings option
+Date: Tue, 14 Jan 2025 20:45:49 +0000
+Message-ID: <373576.rc1915576638@nixpkgs.nixlore.dev>
+In-Reply-To: <373576.rc1914676525@nixpkgs.nixlore.dev>
+References: <373576@nixpkgs.nixlore.dev> <373576.rc1914676525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373811#issuecomment-2591069219
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373576#discussion_r1915576638
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, lots of transient failures.  But anyway...
+> diff --git a/nixos/modules/services/misc/sonarr.nix b/nixos/modules/services/misc/sonarr.nix
+> @@ -27,6 +36,31 @@ in
+>          '';
+>        };
+>  
+> +      settings = lib.mkOption {
+> +        inherit (settingsFormat) type;
+> +        description = "An attribute set containing Sonarr configuration settings.";
+> +        default = { };
+> +        example = lib.literalExpression ''
+
+use the attrset directly

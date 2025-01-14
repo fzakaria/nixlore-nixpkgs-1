@@ -1,32 +1,41 @@
-From: "NAHO" <90870942+trueNAHO@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] workflows: lock macOS runner to macos-14
-Date: Tue, 14 Jan 2025 05:38:06 +0000
-Message-ID: <373641.patch.c2ab54c6c5ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] workflows/eval: add swap to tackle recent borderline OOM
+Date: Tue, 14 Jan 2025 05:38:07 +0000
+Message-ID: <373641.patch.a6ea384dc002@nixpkgs.nixlore.dev>
 In-Reply-To: <373641@nixpkgs.nixlore.dev>
 References: <373641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373641/commits/c2ab54c6c5ae56d17beacb5e99b63fb439fd4aa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373641/commits/a6ea384dc002be2b1716d454613ed84f7a4caed8
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dbd20ce0eb83ec5cffe11f2fa3feb78ca3f36506)
----
- .github/workflows/check-shell.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Removed in https://github.com/NixOS/nixpkgs/pull/356023#discussion_r1844961453
 
-diff --git a/.github/workflows/check-shell.yml b/.github/workflows/check-shell.yml
-index d3ac3690641a..fda7db309e75 100644
---- a/.github/workflows/check-shell.yml
-+++ b/.github/workflows/check-shell.yml
-@@ -23,7 +23,7 @@ jobs:
- 
-   aarch64-darwin:
-     name: shell-check-aarch64-darwin
--    runs-on: macos-latest
-+    runs-on: macos-14
+Due to https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2566688172 https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2559907806 https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2543915995
+
+(cherry picked from commit 9ccdc413e40b4c4c5dd2cf03822e9c13ce9e7d2e)
+---
+ .github/workflows/eval.yml | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index fba8e23649e5..62505af39dd2 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -85,6 +85,13 @@ jobs:
+       matrix:
+         system: ${{ fromJSON(needs.attrs.outputs.systems) }}
      steps:
-       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++      - name: Enable swap
++        run: |
++          sudo fallocate -l 10G /swapfile
++          sudo chmod 600 /swapfile
++          sudo mkswap /swapfile
++          sudo swapon /swapfile
++
+       - name: Download the list of all attributes
+         uses: actions/download-artifact@fa0a91b85d4f404e444e00e005971372dc801d16 # v4.1.8
          with:

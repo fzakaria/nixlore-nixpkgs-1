@@ -1,41 +1,114 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zfs_unstable: 2.3.0-rc5 -> 2.3.0
-Date: Tue, 14 Jan 2025 01:26:53 +0000
-Message-ID: <373599.patch.40e0f7233b33@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zfs_2_3: init at 2.3.0
+Date: Tue, 14 Jan 2025 01:26:54 +0000
+Message-ID: <373599.patch.6477277a79d1@nixpkgs.nixlore.dev>
 In-Reply-To: <373599@nixpkgs.nixlore.dev>
 References: <373599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373599/commits/40e0f7233b33aabebc42167a5e16d386a45972c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373599/commits/6477277a79d19ac852b79d000bb6ce02c6f4adbb
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/openzfs/zfs/releases/tag/zfs-2.3.0
-Diff: https://github.com/openzfs/zfs/compare/zfs-2.3.0-rc5...zfs-2.3.0
 ---
- pkgs/os-specific/linux/zfs/unstable.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/zfs.nix                |  5 +++++
+ pkgs/os-specific/linux/zfs/2_3.nix | 33 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  4 ++++
+ pkgs/top-level/linux-kernels.nix   |  4 ++++
+ 4 files changed, 46 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/zfs/2_3.nix
 
-diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
-index 967dcc54c607..92bec70aeb8a 100644
---- a/pkgs/os-specific/linux/zfs/unstable.nix
-+++ b/pkgs/os-specific/linux/zfs/unstable.nix
-@@ -21,14 +21,14 @@ callPackage ./generic.nix args {
-   # IMPORTANT: Always use a tagged release candidate or commits from the
-   # zfs-<version>-staging branch, because this is tested by the OpenZFS
-   # maintainers.
--  version = "2.3.0-rc5";
-+  version = "2.3.0";
-   # rev = "";
- 
-   tests = {
-     inherit (nixosTests.zfs) unstable;
+diff --git a/nixos/tests/zfs.nix b/nixos/tests/zfs.nix
+index 13db2c8e06be..441b57689ef0 100644
+--- a/nixos/tests/zfs.nix
++++ b/nixos/tests/zfs.nix
+@@ -202,6 +202,11 @@ in {
+     kernelPackages = pkgs.linuxPackages;
    };
  
--  hash = "sha256-gTpj1hYEkx+f/VvvfgeZeqwUhBVQyOIMKic8AaiwYzg=";
++  series_2_3 = makeZfsTest {
++    zfsPackage = pkgs.zfs_2_3;
++    kernelPackages = pkgs.linuxPackages;
++  };
++
+   unstable = makeZfsTest rec {
+     zfsPackage = pkgs.zfs_unstable;
+     kernelPackages = pkgs.linuxPackages;
+diff --git a/pkgs/os-specific/linux/zfs/2_3.nix b/pkgs/os-specific/linux/zfs/2_3.nix
+new file mode 100644
+index 000000000000..b39ebc52b0d8
+--- /dev/null
++++ b/pkgs/os-specific/linux/zfs/2_3.nix
+@@ -0,0 +1,33 @@
++{
++  callPackage,
++  kernel ? null,
++  stdenv,
++  lib,
++  nixosTests,
++  ...
++}@args:
++
++let
++  stdenv' = if kernel == null then stdenv else kernel.stdenv;
++in
++callPackage ./generic.nix args {
++  # You have to ensure that in `pkgs/top-level/linux-kernels.nix`
++  # this attribute is the correct one for this package.
++  kernelModuleAttribute = "zfs_2_3";
++  # check the release notes for compatible kernels
++  kernelCompatible = kernel: kernel.kernelOlder "6.13";
++
++  # this package should point to the latest release.
++  version = "2.3.0";
++
++  tests = {
++    inherit (nixosTests.zfs) installer series_2_3;
++  };
++
++  maintainers = with lib.maintainers; [
++    adamcstephens
++    amarshall
++  ];
++
 +  hash = "sha256-ZWWrVwMP/DSSIxuXp6GuHCD0wiRekHbRXFGaclqd/ns=";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f3042065516b..c916da05cd00 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12580,12 +12580,16 @@ with pkgs;
+       zfs_2_2 = callPackage ../os-specific/linux/zfs/2_2.nix {
+         configFile = "user";
+       };
++      zfs_2_3 = callPackage ../os-specific/linux/zfs/2_3.nix {
++        configFile = "user";
++      };
+       zfs_unstable = callPackage ../os-specific/linux/zfs/unstable.nix {
+         configFile = "user";
+       };
+     })
+     zfs_2_1
+     zfs_2_2
++    zfs_2_3
+     zfs_unstable;
+   zfs = zfs_2_2;
  
-   extraLongDescription = ''
-     This is "unstable" ZFS, and will usually be a pre-release version of ZFS.
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 266909d4dedf..01ef55bee374 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -591,6 +591,10 @@ in {
+       configFile = "kernel";
+       inherit pkgs kernel;
+     };
++    zfs_2_3 = callPackage ../os-specific/linux/zfs/2_3.nix {
++      configFile = "kernel";
++      inherit pkgs kernel;
++    };
+     zfs_unstable = callPackage ../os-specific/linux/zfs/unstable.nix {
+       configFile = "kernel";
+       inherit pkgs kernel;

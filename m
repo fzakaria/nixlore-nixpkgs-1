@@ -1,53 +1,26 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openjpeg: apply patches for CVE-2024-56826
-Date: Tue, 14 Jan 2025 11:36:17 +0000
-Message-ID: <373709.patch.b851789ab0f7@nixpkgs.nixlore.dev>
-In-Reply-To: <373709@nixpkgs.nixlore.dev>
-References: <373709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sonarr: add settings option
+Date: Tue, 14 Jan 2025 11:36:58 +0000
+Message-ID: <373576.rc1914676525@nixpkgs.nixlore.dev>
+In-Reply-To: <373576.patch.3e40ff7bbe0b@nixpkgs.nixlore.dev>
+References: <373576@nixpkgs.nixlore.dev> <373576.patch.3e40ff7bbe0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373709/commits/b851789ab0f7ae545da7292b04c8cd2aad12bff4
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373576#discussion_r1914676525
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Preferred to apply patches instead of bumping to 2.5.3
-until the upgrade can be dealt with, see https://github.com/NixOS/nixpkgs/pull/370072
-for the last attempt.
----
- pkgs/by-name/op/openjpeg/package.nix | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/misc/sonarr.nix b/nixos/modules/services/misc/sonarr.nix
+> @@ -27,6 +36,31 @@ in
+>          '';
+>        };
+>  
+> +      settings = lib.mkOption {
+> +        inherit (settingsFormat) type;
+> +        description = "An attribute set containing Sonarr configuration settings.";
+> +        default = { };
+> +        example = lib.literalExpression ''
 
-diff --git a/pkgs/by-name/op/openjpeg/package.nix b/pkgs/by-name/op/openjpeg/package.nix
-index 15296d33b85d..d0ccfe04924e 100644
---- a/pkgs/by-name/op/openjpeg/package.nix
-+++ b/pkgs/by-name/op/openjpeg/package.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake, pkg-config
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, pkg-config
- , libpng, libtiff, zlib, lcms2
- , jpipLibSupport ? false # JPIP library & executables
- , jpipServerSupport ? false, curl, fcgi # JPIP Server
-@@ -38,6 +38,21 @@ stdenv.mkDerivation rec {
-     hash = "sha256-mQ9B3MJY2/bg0yY/7jUJrAXM6ozAHT5fmwES5Q1SGxw=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      # https://github.com/uclouvain/openjpeg/issues/1564
-+      name = "CVE-2024-56826_ISSUE1564.patch";
-+      url = "https://github.com/uclouvain/openjpeg/commit/e492644fbded4c820ca55b5e50e598d346e850e8.patch";
-+      hash = "sha256-v+odu4/MXRA+RKOlPO+m/Xk66BMH6mOcEN4ScHn3VAo=";
-+    })
-+    (fetchpatch {
-+      # https://github.com/uclouvain/openjpeg/issues/1563
-+      name = "CVE-2024-56826_ISSUE1563.patch";
-+      url = "https://github.com/uclouvain/openjpeg/commit/98592ee6d6904f1b48e8207238779b89a63befa2.patch";
-+      hash = "sha256-1ScnEZAPuvclyRME5kbeo7dBMG31Njs5CaYC4sGyx08=";
-+    })
-+  ];
-+
-   outputs = [ "out" "dev" ];
- 
-   cmakeFlags = [
+I think there should be curly brackets in the example, inside the multi-line string, to represent an attrset.

@@ -1,19 +1,22 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "DaniD3v" <DaniD3v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ciftilib: unbreak by pinning boost
-Date: Tue, 14 Jan 2025 04:08:55 +0000
-Message-ID: <372788.c2588904265@nixpkgs.nixlore.dev>
-In-Reply-To: <372788@nixpkgs.nixlore.dev>
-References: <372788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sddm-astronaut: 1.0 -> 1.0-unstable-2025-01-05
+Date: Tue, 14 Jan 2025 06:43:22 +0000
+Message-ID: <372568.c2589150765@nixpkgs.nixlore.dev>
+In-Reply-To: <372568@nixpkgs.nixlore.dev>
+References: <372568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372788#issuecomment-2588904265
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372568#issuecomment-2589150765
+X-GitHub-Login: DaniD3v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks a lot for the update.
+I totally missed the new themes.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Do you think we could use `pkgs.makeDesktopItem` instead? I dont really like the sed workaround.
 
-Command: `nixpkgs-review pr 372788`
+We can use `builtins.fromTOML` to convert the existing desktop file into a nix expression and then override the `ConfigFile` field, leaving everything else as-is.
+
+If that does not end up working out please add a comment explaining what the sed command does.

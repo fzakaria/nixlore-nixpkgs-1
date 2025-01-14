@@ -1,17 +1,57 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etc-overlay: fix chmod call in activation script
-Date: Tue, 14 Jan 2025 15:20:59 +0000
-Message-ID: <373712.r2550065572@nixpkgs.nixlore.dev>
-In-Reply-To: <373712@nixpkgs.nixlore.dev>
-References: <373712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {buildRustCrate, defaultCrateOverrides}: remove
+Date: Tue, 14 Jan 2025 15:21:21 +0000
+Message-ID: <373744.c2590225717@nixpkgs.nixlore.dev>
+In-Reply-To: <373744@nixpkgs.nixlore.dev>
+References: <373744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373712#pullrequestreview-2550065572
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373744#issuecomment-2590225717
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: phaer <phaer@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373744`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual

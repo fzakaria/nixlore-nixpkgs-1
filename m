@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lomiri.lomiri-sounds: 22.02 -> 25.01
-Date: Tue, 14 Jan 2025 10:32:07 +0000
-Message-ID: <373696.patch.491cbe116831@nixpkgs.nixlore.dev>
-In-Reply-To: <373696@nixpkgs.nixlore.dev>
-References: <373696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
+Date: Tue, 14 Jan 2025 10:32:18 +0000
+Message-ID: <373563.rc1914593955@nixpkgs.nixlore.dev>
+In-Reply-To: <373563.patch.956ce9ad733d@nixpkgs.nixlore.dev>
+References: <373563@nixpkgs.nixlore.dev> <373563.patch.956ce9ad733d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373696/commits/491cbe116831ca6a46e797a3b4b9f7a5bfc94c20
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#discussion_r1914593955
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/lomiri/data/lomiri-sounds/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/trie/default.nix b/pkgs/development/python-modules/trie/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  ];
+> +  disabledTestPaths = [ "tests/core/test_iter.py" ];
+> +
+> +  pythonImportsCheck = [ "trie" ];
+> +
+> +  meta = with lib; {
+> +    description = "Python library which implements the Ethereum Trie structure";
+> +    homepage = "https://github.com/ethereum/py-trie";
 
-diff --git a/pkgs/desktops/lomiri/data/lomiri-sounds/default.nix b/pkgs/desktops/lomiri/data/lomiri-sounds/default.nix
-index 37cdf3a4a1d1..e940bb1c03e6 100644
---- a/pkgs/desktops/lomiri/data/lomiri-sounds/default.nix
-+++ b/pkgs/desktops/lomiri/data/lomiri-sounds/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "lomiri-sounds";
--  version = "22.02";
-+  version = "25.01";
- 
-   src = fetchFromGitLab {
-     owner = "ubports";
-     repo = "development/core/lomiri-sounds";
-     rev = finalAttrs.version;
--    hash = "sha256-t9JYxrJ5ICslxidHmbD1wa6n7XZMf2a+PgMLcwgsDvU=";
-+    hash = "sha256-j4OUwE1z++rLsg5y2YvZktFQfOys3QjoE8Ravd1JFVA=";
-   };
- 
-   postPatch = ''
+```suggestion
+    homepage = "https://github.com/ethereum/py-trie";
+    changelog = "https://github.com/ethereum/py-trie/blob/v${version}/CHANGELOG.rst";
+```

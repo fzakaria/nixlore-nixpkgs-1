@@ -1,19 +1,17 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "qxrein" <qxrein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensnitch-ui: fix runtime crash
-Date: Tue, 14 Jan 2025 20:27:11 +0000
-Message-ID: <372352.r2550948551@nixpkgs.nixlore.dev>
-In-Reply-To: <372352@nixpkgs.nixlore.dev>
-References: <372352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scribus: 1.6.2 -> 1.6.3
+Date: Tue, 14 Jan 2025 20:44:27 +0000
+Message-ID: <372262.r2550979320@nixpkgs.nixlore.dev>
+In-Reply-To: <372262@nixpkgs.nixlore.dev>
+References: <372262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372352#pullrequestreview-2550948551
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372262#pullrequestreview-2550979320
+X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM! Crashed before on startup
-
-Reviewed-by: mohe2015 <mohe2015@users.noreply.github.com>
+Reviewed-by: qxrein <qxrein@users.noreply.github.com>

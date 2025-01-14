@@ -1,49 +1,22 @@
-From: "Colin" <colin@uninsane.org>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-settings-daemon: fix cross compilation
-Date: Tue, 14 Jan 2025 08:16:08 +0000
-Message-ID: <373666.patch.417670631a1d@nixpkgs.nixlore.dev>
-In-Reply-To: <373666@nixpkgs.nixlore.dev>
-References: <373666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ags: 1.8.2 -> 2.2.1
+Date: Tue, 14 Jan 2025 08:17:30 +0000
+Message-ID: <373562.rc1914412147@nixpkgs.nixlore.dev>
+In-Reply-To: <373562.rc1914408392@nixpkgs.nixlore.dev>
+References: <373562@nixpkgs.nixlore.dev> <373562.rc1914408392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373666/commits/417670631a1d9135f933aeced1676363d2e40067
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373562#discussion_r1914412147
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gnome-settings-daemon/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+> @@ -212,6 +212,8 @@
+>    [v1.7.0](https://github.com/jtroo/kanata/releases/tag/v1.7.0)
+>    for more information.
+>  
+> +- `ags` was updated to v2, which is brand new project with different goals. If you still need v1, use `ags_1`.
 
-diff --git a/pkgs/by-name/gn/gnome-settings-daemon/package.nix b/pkgs/by-name/gn/gnome-settings-daemon/package.nix
-index ce5d5400bf34..e07a354c20ba 100644
---- a/pkgs/by-name/gn/gnome-settings-daemon/package.nix
-+++ b/pkgs/by-name/gn/gnome-settings-daemon/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   substituteAll,
-+  buildPackages,
-   fetchurl,
-   meson,
-   ninja,
-@@ -59,12 +60,18 @@ stdenv.mkDerivation (finalAttrs: {
-     })
-   ];
- 
-+  depsBuildBuild = [
-+    buildPackages.stdenv.cc
-+    pkg-config
-+  ];
-+
-   nativeBuildInputs = [
-     meson
-     ninja
-     pkg-config
-     perl
-     gettext
-+    glib
-     libxml2
-     libxslt
-     docbook_xsl
+v1 is [a library built for GJS to allow defining GTK widgets in a declarative way](https://github.com/Aylur/ags/tree/v1?tab=readme-ov-file#aylurs-gtk-shell) and v2 is just a [CLI wrapper around esbuild](https://github.com/Aylur/ags/releases/tag/v2.0.0) (search for `AGS v2 bundler`)

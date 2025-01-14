@@ -1,15 +1,26 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "XBagon" <XBagon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: lha
-Date: Tue, 14 Jan 2025 01:56:29 +0000
-Message-ID: <370358.closed.1736819789@nixpkgs.nixlore.dev>
-In-Reply-To: <370358@nixpkgs.nixlore.dev>
-References: <370358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffizer: init at 2.13.1
+Date: Tue, 14 Jan 2025 02:35:51 +0000
+Message-ID: <370378.c2588752755@nixpkgs.nixlore.dev>
+In-Reply-To: <370378@nixpkgs.nixlore.dev>
+References: <370378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370358
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370378#issuecomment-2588752755
+X-GitHub-Login: XBagon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370378`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ffizer

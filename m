@@ -1,19 +1,27 @@
 From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudio: add patch for Boost 1.86
-Date: Tue, 14 Jan 2025 11:58:44 +0000
-Message-ID: <370391.r2549522599@nixpkgs.nixlore.dev>
-In-Reply-To: <370391@nixpkgs.nixlore.dev>
-References: <370391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPython*: allow providing a finalAttrs function
+Date: Tue, 14 Jan 2025 12:24:00 +0000
+Message-ID: <370232.rc1914731095@nixpkgs.nixlore.dev>
+In-Reply-To: <370232.patch.d09b941d0d9c@nixpkgs.nixlore.dev>
+References: <370232@nixpkgs.nixlore.dev> <370232.patch.d09b941d0d9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370391#pullrequestreview-2549522599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370232#discussion_r1914731095
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
+> @@ -14,15 +14,50 @@ let
+> [...]
+> +                    # we got just an attr set instead of function
+> +                    overlay
+> +                  else if lib.isFunction first then
+> +                    first final
+> +                  else
+> +                    first;
+> +              in
+> +              f (lib.extends twoArgsOverlay origArgs);
 
-LGTM
-
-Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>
+I think you're looking for `lib.toExtension`

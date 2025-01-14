@@ -1,19 +1,22 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nss: fails to install provided programs, but no error msg on build/nix-shell -p
-Date: Tue, 14 Jan 2025 15:59:56 +0000
-Message-ID: <373725.c2590335048@nixpkgs.nixlore.dev>
-In-Reply-To: <373725@nixpkgs.nixlore.dev>
-References: <373725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2025-01-02 -> 0-unstable-2025-01-13
+Date: Tue, 14 Jan 2025 16:07:13 +0000
+Message-ID: <373701.r2550231299@nixpkgs.nixlore.dev>
+In-Reply-To: <373701@nixpkgs.nixlore.dev>
+References: <373701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373725#issuecomment-2590335048
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373701#pullrequestreview-2550231299
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMO you don't need the nss stuff and certutil
+Approved.
 
-see if [skip-install-trust](https://caddyserver.com/docs/caddyfile/options#skip-install-trust) helps
+Tested locally, looking good! A possible breaking change is:
+- https://github.com/nix-community/home-manager/pull/6277
 
-relevant: https://github.com/caddyserver/caddy/issues/6729#issuecomment-2519900167
+But that shouldn't affect many people.
+
+Reviewed-by: bryango <bryango@users.noreply.github.com>

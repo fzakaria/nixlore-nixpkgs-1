@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "da-luce" <da-luce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lockbook: 0.9.15 -> 0.9.16
-Date: Tue, 14 Jan 2025 19:00:05 +0000
-Message-ID: <373058.c2590885798@nixpkgs.nixlore.dev>
-In-Reply-To: <373058@nixpkgs.nixlore.dev>
-References: <373058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] astroterm: init at 1.0.4, maintainers: add da-luce
+Date: Tue, 14 Jan 2025 19:00:33 +0000
+Message-ID: <373316.c2590886633@nixpkgs.nixlore.dev>
+In-Reply-To: <373316@nixpkgs.nixlore.dev>
+References: <373316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373058#issuecomment-2590885798
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373316#issuecomment-2590886633
+X-GitHub-Login: da-luce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+@FliegendeWurst I suspect the local implementation not be including the header correctly. Will update once fixed.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-373058-to-release-24.11 origin/release-24.11
-cd .worktree/backport-373058-to-release-24.11
-git switch --create backport-373058-to-release-24.11
-git cherry-pick -x 01aa1e3212b6995b163f1be702974a419c7ed7dc
-```
+I would test locally but I'm unable to reproduce on WSL. Windows uses the local implementation but MSVC doesn't complain about implicit declarations.
+
+Update: issue may have been that certain definitions were missing as described [here](https://stackoverflow.com/questions/15334558/compiler-gets-warnings-when-using-strptime-function-c)

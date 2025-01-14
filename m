@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] envision: add libnotify dependency to wivrn
-Date: Tue, 14 Jan 2025 08:31:09 +0000
-Message-ID: <372276.c2589304434@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jan 2025 08:31:20 +0000
+Message-ID: <372276.c2589304769@nixpkgs.nixlore.dev>
 In-Reply-To: <372276@nixpkgs.nixlore.dev>
 References: <372276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372276#issuecomment-2589304434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372276#issuecomment-2589304769
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

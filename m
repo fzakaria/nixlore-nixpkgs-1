@@ -1,16 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsearpc: 3.3-20230626 -> 3.3-20241031 fix build with GCC14
-Date: Tue, 14 Jan 2025 17:36:11 +0000
-Message-ID: <368185.c2590668018@nixpkgs.nixlore.dev>
-In-Reply-To: <368185@nixpkgs.nixlore.dev>
-References: <368185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nekoray: 3.26 -> 4.0.1
+Date: Tue, 14 Jan 2025 18:16:51 +0000
+Message-ID: <368385.rc1915391579@nixpkgs.nixlore.dev>
+In-Reply-To: <368385.rc1915296521@nixpkgs.nixlore.dev>
+References: <368385@nixpkgs.nixlore.dev> <368385.rc1915296521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368185#issuecomment-2590668018
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368385#discussion_r1915391579
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #373788
+> diff --git a/pkgs/by-name/ne/nekoray/package.nix b/pkgs/by-name/ne/nekoray/package.nix
+> @@ -3,14 +3,17 @@
+>    stdenv,
+>    fetchFromGitHub,
+>    libsForQt5,
+
+Agreed.

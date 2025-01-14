@@ -1,17 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "ForgottenBeast" <ForgottenBeast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/komga: introduce 'settings' option
-Date: Sun, 12 Jan 2025 15:04:20 +0000
-Message-ID: <345594.c2585769185@nixpkgs.nixlore.dev>
-In-Reply-To: <345594@nixpkgs.nixlore.dev>
-References: <345594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vanguards: init at 0.3.1
+Date: Tue, 14 Jan 2025 06:56:07 +0000
+Message-ID: <345996.closed.1736837767@nixpkgs.nixlore.dev>
+In-Reply-To: <345996@nixpkgs.nixlore.dev>
+References: <345996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345594#issuecomment-2585769185
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345996
+X-GitHub-Login: ForgottenBeast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Only thing i ran into is setting `komga.settings.server.port` gave me a trace telling me i was still using `komga.port`
-
-It's because the `openFirewall` option still uses it. Fixed here (pending review): #373211
+Closed without merging.

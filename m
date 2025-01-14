@@ -1,102 +1,49 @@
-From: "nipsy" <nipsy@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: tunefish
-Date: Tue, 14 Jan 2025 20:03:13 +0000
-Message-ID: <373834@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_coqPackages.paco:_4.2.0_=E2=86=92_4.2.2?=
+Date: Tue, 14 Jan 2025 20:06:20 +0000
+Message-ID: <373835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373834
-X-GitHub-Login: nipsy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373835
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Tested: https://github.com/coq-community/coq-nix-toolbox/pull/274
 
-- Unstable (25.05)
+Also update ITree waiting for next release.
 
-### Steps to reproduce
+## Things done
 
-1. Install tunefish via whichever mechanism.
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/284954575
-
-### Relevant log output
-
-```console
-error: builder for '/nix/store/13b9qp1s8x4y3yyhhzzfviwbvmjl9kk6-tunefish-unstable-2020-08-13.drv' failed with exit code 2;
-       last 25 log lines:
-       >       | ^
-       > /nix/store/k18p1ir7r8hg2jrz1w7aiafs8vda3rpp-webkitgtk-2.46.5+abi=4.0-dev/include/webkitgtk-4.0/webkit/WebKitDefines.h:46:45: note: expanded from macro 'WEBKIT_DEPRECATED_FOR'
-       >    46 | #define WEBKIT_DEPRECATED_FOR(f) WEBKIT_API G_DEPRECATED_FOR(f)
-       >       |                                             ^
-       > /nix/store/y8fxzs8srzd6d74a85zbpssjr8wkj9q4-glib-2.82.1-dev/include/glib-2.0/glib/gmacros.h:1277:44: note: expanded from macro 'G_DEPRECATED_FOR'
-       >  1277 | #define G_DEPRECATED_FOR(f) __attribute__((__deprecated__("Use '" #f "' instead")))
-       >       |                                            ^
-       > In file included from ../../JuceLibraryCode/include_juce_gui_extra.cpp:9:
-       > In file included from ../../../../thirdparty/JUCE/modules/juce_gui_extra/juce_gui_extra.cpp:140:
-       > ../../../../thirdparty/JUCE/modules/juce_gui_extra/native/juce_linux_X11_WebBrowserComponent.cpp:350:41: warning: 'webkit_navigation_policy_decision_get_frame_name' is deprecated: Use 'webkit_navigation_policy_decision_get_navigation_action' instead [-Wdeprecated-declarations]
-       >   350 |                 const char* frameName = webkit_navigation_policy_decision_get_frame_name (navigationDecision);
-       >       |                                         ^
-       > /nix/store/k18p1ir7r8hg2jrz1w7aiafs8vda3rpp-webkitgtk-2.46.5+abi=4.0-dev/include/webkitgtk-4.0/webkit/WebKitNavigationPolicyDecision.h:69:1: note: 'webkit_navigation_policy_decision_get_frame_name' has been explicitly marked deprecated here
-       >    69 | WEBKIT_DEPRECATED_FOR(webkit_navigation_policy_decision_get_navigation_action) const gchar *
-       >       | ^
-       > /nix/store/k18p1ir7r8hg2jrz1w7aiafs8vda3rpp-webkitgtk-2.46.5+abi=4.0-dev/include/webkitgtk-4.0/webkit/WebKitDefines.h:46:45: note: expanded from macro 'WEBKIT_DEPRECATED_FOR'
-       >    46 | #define WEBKIT_DEPRECATED_FOR(f) WEBKIT_API G_DEPRECATED_FOR(f)
-       >       |                                             ^
-       > /nix/store/y8fxzs8srzd6d74a85zbpssjr8wkj9q4-glib-2.82.1-dev/include/glib-2.0/glib/gmacros.h:1277:44: note: expanded from macro 'G_DEPRECATED_FOR'
-       >  1277 | #define G_DEPRECATED_FOR(f) __attribute__((__deprecated__("Use '" #f "' instead")))
-       >       |                                            ^
-       > 2 warnings generated.
-       > 2 warnings generated.
-       > 1 warning generated.
-       > make: Leaving directory '/build/source/src/tunefish4/Builds/LinuxMakefile'
-       For full logs, run 'nix log /nix/store/13b9qp1s8x4y3yyhhzzfviwbvmjl9kk6-tunefish-unstable-2020-08-13.drv'.
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-```
-# nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.9, NixOS, 25.05 (Warbler), 25.05.20250113.9abb87b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/7hw19rbs6p20l2gxbf13la04pcs2znmz-source`
-```
-
-### Notify maintainers
-
-@orivej 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/373834
+GitHub: https://github.com/NixOS/nixpkgs/pull/373835
+base-commit: 3817f78894729cf7d07930a1b1c733b72f5b24a3

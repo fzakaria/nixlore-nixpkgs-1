@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemctl-tui: 0.3.8 -> 0.3.9
-Date: Tue, 14 Jan 2025 07:17:25 +0000
-Message-ID: <373651.r2548961682@nixpkgs.nixlore.dev>
-In-Reply-To: <373651@nixpkgs.nixlore.dev>
-References: <373651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cleanlab: fix patch
+Date: Tue, 14 Jan 2025 07:17:46 +0000
+Message-ID: <373654.r2548962091@nixpkgs.nixlore.dev>
+In-Reply-To: <373654@nixpkgs.nixlore.dev>
+References: <373654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373651#pullrequestreview-2548961682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373654#pullrequestreview-2548962091
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

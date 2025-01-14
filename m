@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] appium-inspector: init at 2024.12.1
-Date: Tue, 14 Jan 2025 10:29:21 +0000
-Message-ID: <373677.merged.1736850561@nixpkgs.nixlore.dev>
-In-Reply-To: <373677@nixpkgs.nixlore.dev>
-References: <373677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
+Date: Tue, 14 Jan 2025 10:31:45 +0000
+Message-ID: <373563.c2589555654@nixpkgs.nixlore.dev>
+In-Reply-To: <373563@nixpkgs.nixlore.dev>
+References: <373563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373677
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#issuecomment-2589555654
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 0e50d7980fbdb437996b7e73429eebdf2b7b2fdc.
+@GaetanLepage Thanks. I also went ahead and fixed other places regarding the `rev` vs `tag` attributes.

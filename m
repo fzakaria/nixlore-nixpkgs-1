@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lockbook-desktop: 0.9.15 -> 0.9.16
-Date: Tue, 14 Jan 2025 19:34:09 +0000
-Message-ID: <373059.c2590948418@nixpkgs.nixlore.dev>
-In-Reply-To: <373059@nixpkgs.nixlore.dev>
-References: <373059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] astroterm: init at 1.0.4, maintainers: add da-luce
+Date: Tue, 14 Jan 2025 19:39:05 +0000
+Message-ID: <373316.c2590957520@nixpkgs.nixlore.dev>
+In-Reply-To: <373316@nixpkgs.nixlore.dev>
+References: <373316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373059#issuecomment-2590948418
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373316#issuecomment-2590957520
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #373822
+Do you set `-no-pie` somewhere in your build? We are planning to enable PIE by default soon.

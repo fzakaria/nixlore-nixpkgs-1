@@ -1,24 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "XenGi" <XenGi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nebula: add CAP_NET_BIND_SERVICE when lighthouse node serves DNS
-Date: Mon, 13 Jan 2025 08:13:59 +0000
-Message-ID: <353665.rc1912805429@nixpkgs.nixlore.dev>
-In-Reply-To: <353665.rc1845309329@nixpkgs.nixlore.dev>
-References: <353665@nixpkgs.nixlore.dev> <353665.rc1845309329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.21.2831 -> 0.22.893
+Date: Tue, 14 Jan 2025 08:48:37 +0000
+Message-ID: <353606.c2589340545@nixpkgs.nixlore.dev>
+In-Reply-To: <353606@nixpkgs.nixlore.dev>
+References: <353606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353665#discussion_r1912805429
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353606#issuecomment-2589340545
+X-GitHub-Login: XenGi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nebula.nix b/nixos/modules/services/networking/nebula.nix
-> @@ -210,6 +210,11 @@ in
->              ''
->              settings
->            );
-> +        capabilities = concatStringsSep " " ([
-> +          "CAP_NET_ADMIN"
-> +        ] ++ (optionals (settings.lighthouse.serve_dns or false) [
-
-Probably should still have this condition. If any port is < 1024 and > 0 we need CAP_NET_ADMIN.
+Can this also be backported to 24.11? The build is broken because of a datetime constraint in their test suite.

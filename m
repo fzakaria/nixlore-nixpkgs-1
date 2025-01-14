@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freerdp3: 3.9.0 -> 3.10.3
-Date: Tue, 14 Jan 2025 16:10:34 +0000
-Message-ID: <369808.merged.1736871034@nixpkgs.nixlore.dev>
-In-Reply-To: <369808@nixpkgs.nixlore.dev>
-References: <369808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ast-grep: rename command sg to ast-grep
+Date: Tue, 14 Jan 2025 17:17:12 +0000
+Message-ID: <369666.c2590612713@nixpkgs.nixlore.dev>
+In-Reply-To: <369666@nixpkgs.nixlore.dev>
+References: <369666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369808
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369666#issuecomment-2590612713
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4599c432ad5532b9d1ef9c0acdebe16d29238c1.
+> which means adding this to the breaking changes list
+
+@xiaoxiangmoe can you add this change to the list of breaking changes please ?

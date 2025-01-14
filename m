@@ -1,23 +1,33 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] perlPackages.(various): fix strictDeps / cross build
-Date: Tue, 14 Jan 2025 14:39:09 +0000
-Message-ID: <371816.rc1914938018@nixpkgs.nixlore.dev>
-In-Reply-To: <371816.rc1914052750@nixpkgs.nixlore.dev>
-References: <371816@nixpkgs.nixlore.dev> <371816.rc1914052750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] the-unarchiver: init at 4.3.8
+Date: Tue, 14 Jan 2025 17:16:29 +0000
+Message-ID: <371773.c2590611159@nixpkgs.nixlore.dev>
+In-Reply-To: <371773@nixpkgs.nixlore.dev>
+References: <371773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371816#discussion_r1914938018
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371773#issuecomment-2590611159
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -10230,6 +10236,8 @@ with self; {
->        description = "Locate per-dist and per-module shared files";
->        homepage = "https://metacpan.org/release/File-ShareDir";
->        license = with lib.licenses; [ artistic1 gpl1Plus ];
-> +      # Can't load module IO, dynamic loading not available in this perl.
-> +      broken = stdenv.hostPlatform != stdenv.buildPlatform;
+## `nixpkgs-review` result
 
-Done. Don't really know how to test it however.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371773`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- the-unarchiver
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- the-unarchiver

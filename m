@@ -1,17 +1,15 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "snaakey" <snaakey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Grayjay Desktop
-Date: Mon, 13 Jan 2025 20:38:31 +0000
-Message-ID: <366543.c2588147092@nixpkgs.nixlore.dev>
-In-Reply-To: <366543@nixpkgs.nixlore.dev>
-References: <366543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/bird: rename bird2 to bird, switch to bird3 by default
+Date: Tue, 14 Jan 2025 10:02:55 +0000
+Message-ID: <366190.c2589493215@nixpkgs.nixlore.dev>
+In-Reply-To: <366190@nixpkgs.nixlore.dev>
+References: <366190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366543#issuecomment-2588147092
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366190#issuecomment-2589493215
+X-GitHub-Login: snaakey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems they've fixed the hardcoded paths and the changes will be in the next release: https://github.com/futo-org/Grayjay.Desktop/issues/63#issuecomment-2588115934
-
-I'm trying to get a working package that builds it from master but I can't build this app for the life of me.
+Defaulting to bird3 will break the configuration of some people. I would suggest to default to bird2 for now and throw a warning when the package option is not explicitly set and `checkConfig` is disabled. So that people get notified that the default package will change in the future and break their configuration if they don't explicitly specify the package.

@@ -1,51 +1,31 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.binance-connector: 3.11.0 -> 3.12.0
-Date: Tue, 14 Jan 2025 08:56:33 +0000
-Message-ID: <373568.c2589355657@nixpkgs.nixlore.dev>
-In-Reply-To: <373568@nixpkgs.nixlore.dev>
-References: <373568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.levenshtein: 0.26.0 -> 0.27.0
+Date: Tue, 14 Jan 2025 08:59:49 +0000
+Message-ID: <373668.rc1914464384@nixpkgs.nixlore.dev>
+In-Reply-To: <373668.rc1914433528@nixpkgs.nixlore.dev>
+References: <373668@nixpkgs.nixlore.dev> <373668.rc1914433528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373568#issuecomment-2589355657
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373668#discussion_r1914464384
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/levenshtein/default.nix b/pkgs/development/python-modules/levenshtein/default.nix
+> @@ -44,11 +42,15 @@ buildPythonPackage rec {
+> [...]
+> -    changelog = "https://github.com/maxbachmann/Levenshtein/blob/${src.rev}/HISTORY.md";
+> -    license = licenses.gpl2Plus;
+> -    maintainers = with maintainers; [ fab ];
+> +    changelog = "https://github.com/maxbachmann/Levenshtein/blob/v${version}/HISTORY.md";
+> +    license = lib.licenses.gpl2Plus;
+> +    maintainers = with lib.maintainers; [ fab ];
+> +    badPlatforms = [
+> +      # error: implicit instantiation of undefined template 'std::char_traits<unsigned int>'
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This is what I thought, but I'm not very familiar with C/++ compiler errors.
+I tried to add `-Wno-error` to `NIX_CFLAGS_COMPILE` but this time it was not enough.
 
-Command: `nixpkgs-review pr 373568`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.binance-connector
-- python313Packages.binance-connector
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.binance-connector
-- python313Packages.binance-connector
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.binance-connector
-- python313Packages.binance-connector
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.binance-connector
-- python313Packages.binance-connector
+Maybe we should mark it as broken on clang then.
+Also, I will report the issue upstream.

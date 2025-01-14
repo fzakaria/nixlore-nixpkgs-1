@@ -1,25 +1,25 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Octelly" <Octelly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] lib.packagesFromDirectoryRecursive: use explicit recursion, support nested scopes
-Date: Mon, 13 Jan 2025 15:23:01 +0000
-Message-ID: <359984.r2546981448@nixpkgs.nixlore.dev>
-In-Reply-To: <359984@nixpkgs.nixlore.dev>
-References: <359984@nixpkgs.nixlore.dev>
+Subject: Re: ALVR: Steam crash or pitch black view in headset (nixpkgs stable branch)
+Date: Tue, 14 Jan 2025 13:06:50 +0000
+Message-ID: <359680.c2589866784@nixpkgs.nixlore.dev>
+In-Reply-To: <359680@nixpkgs.nixlore.dev>
+References: <359680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359984#pullrequestreview-2546981448
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359680#issuecomment-2589866784
+X-GitHub-Login: Octelly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Have you ensured that ALVR is not blocked? I think the file `~/.steam/steam/config/steamvr.vrsettings` lists blocked plugins etc.
 
-Thanks for the PR! Me and @hsjobeki reviewed this PR more closely together in a call and agreed on this feedback:
-- The new `newScope` attribute argument and the removal of `...` from `packagesFromDirectoryRecursive` looks good to us.
-- However, the `recurseIntoDirectory` concept feels a bit messy and hard to understand (we didn't quite get it in our ~1 hour of reviewing this PR together). In particular:
-  - It's unclear what `processDir` does based on the documentation
-  - `recurseArgs` has unclear motivation, is not tested and is missing example documentation.
+SteamVR would crash for me with all AMD hw as well and would block the ALVR plugin on restart, but I did unblock it every single time. The furtherest I got was black inside the Quest, but for that it needs to connect first, so ALVR does run to at least some extent. (it would show the pre-connect environment in the headset instead, not black)
 
-In alignment with the [one PR for each change](https://github.com/NixOS/nixpkgs/tree/master/lib#make-one-pr-for-each-change) `lib` PR guideline, we think this PR should defer the `recurseIntoDirectory` and `recurseArgs` introduction to a separate PR that clearly states motivation for the new interfaces and adds missing docs with examples.
+> https://discourse.nixos.org/t/vr-not-working-correctly-drm-leasing-issue/58684/9
 
-Also note that there's now [separate Nixpkgs release notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2505.section.md#nixpkgs-library-sec-nixpkgs-release-2505-lib) where you need to note the `lib` changes, which is the cause of the merge conflict.
+The DRM issue mentioned here seems like it could be the root cause.
+
+Regardless, it did not work for me on Plasma 6 Wayland or Xorg on NixOS. I did get it working on Arch, albeit with streaming artifacts. (both Linux Zen)
+
+(AMD Ryzen 7 5700, AMD Radeon RX 5500 XT, 32 GB RAM, PC wired, headset on 5Ghz WiFi)

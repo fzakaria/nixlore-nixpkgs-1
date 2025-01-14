@@ -1,15 +1,19 @@
-From: "42willow" <42willow@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightburn: fix qt version incompatibility
-Date: Tue, 14 Jan 2025 03:35:10 +0000
-Message-ID: <372918.c2588849238@nixpkgs.nixlore.dev>
-In-Reply-To: <372918@nixpkgs.nixlore.dev>
-References: <372918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ciftilib: unbreak by pinning boost
+Date: Tue, 14 Jan 2025 04:08:55 +0000
+Message-ID: <372788.c2588904265@nixpkgs.nixlore.dev>
+In-Reply-To: <372788@nixpkgs.nixlore.dev>
+References: <372788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372918#issuecomment-2588849238
-X-GitHub-Login: 42willow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372788#issuecomment-2588904265
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-unfortunately I am still getting the same error: `Cannot mix incompatible Qt library (5.15.15) with this library (5.15.17)`
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372788`

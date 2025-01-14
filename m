@@ -1,33 +1,18 @@
-From: "James Atkins" <james@jamesatkins.com>
+From: "daniel-naegele" <daniel-naegele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tinyproxy: allow listening on all interfaces
-Date: Tue, 14 Jan 2025 22:26:19 +0000
-Message-ID: <373870.patch.7f706bb8de15@nixpkgs.nixlore.dev>
-In-Reply-To: <373870@nixpkgs.nixlore.dev>
-References: <373870@nixpkgs.nixlore.dev>
+Subject: Re: androidenv: extras;google;auto not found
+Date: Tue, 14 Jan 2025 22:32:07 +0000
+Message-ID: <373785.c2591243328@nixpkgs.nixlore.dev>
+In-Reply-To: <373785@nixpkgs.nixlore.dev>
+References: <373785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373870/commits/7f706bb8de15e7e06e846854737ccbfebb12bac5
-X-GitHub-Login: james-atkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373785#issuecomment-2591243328
+X-GitHub-Login: daniel-naegele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When the Listen option is not present, tinyproxy will bind to all
-interfaces.
----
- nixos/modules/services/networking/tinyproxy.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Using `sdkmanager --list` it gets displayed as one of available packages:
+`  extras;google;auto                                                              | 2.0               | Android Auto Desktop Head Unit Emulator`
 
-diff --git a/nixos/modules/services/networking/tinyproxy.nix b/nixos/modules/services/networking/tinyproxy.nix
-index 5712f7949ef0..98bb0ad9587b 100644
---- a/nixos/modules/services/networking/tinyproxy.nix
-+++ b/nixos/modules/services/networking/tinyproxy.nix
-@@ -63,7 +63,7 @@ in
-             freeformType = settingsFormat.type;
-             options = {
-               Listen = mkOption {
--                type = types.str;
-+                type = types.nullOr types.str;
-                 default = "127.0.0.1";
-                 description = ''
-                   Specify which address to listen to.
+But I don't know where sdkmanager get its XML from.

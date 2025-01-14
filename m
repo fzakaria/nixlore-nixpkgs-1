@@ -1,27 +1,17 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.asn1-combinators: 0.3.1 -> 0.3.2
-Date: Tue, 14 Jan 2025 15:54:13 +0000
-Message-ID: <373485.rc1915103025@nixpkgs.nixlore.dev>
-In-Reply-To: <373485.rc1915011702@nixpkgs.nixlore.dev>
-References: <373485@nixpkgs.nixlore.dev> <373485.rc1915011702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.fastexcel: init at 0.12.1
+Date: Tue, 14 Jan 2025 15:54:53 +0000
+Message-ID: <373419.r2550189276@nixpkgs.nixlore.dev>
+In-Reply-To: <373419@nixpkgs.nixlore.dev>
+References: <373419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373485#discussion_r1915103025
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373419#pullrequestreview-2550189276
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/asn1-combinators/default.nix b/pkgs/development/ocaml-modules/asn1-combinators/default.nix
-> @@ -1,31 +1,38 @@
-> [...]
->    pname = "asn1-combinators";
-> -  version = "0.3.1";
-> +  version = "0.3.2";
->  
-> -  src = fetchurl {
-> -    url = "https://github.com/mirleft/ocaml-asn1-combinators/releases/download/v${version}/asn1-combinators-${version}.tbz";
-> -    hash = "sha256-+imExupuHhxP4gM/AWWvYRljwkAM4roFEAS3ffxVfE4=";
-> +  src = fetchFromGitHub {
+Approved.
 
-I had overlooked this, thanks for pointing it out! I will be sure to make the changes with care.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

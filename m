@@ -1,15 +1,15 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authentik,authentik.outposts.{radius,ldap,proxy}: 2024.12.1 -> 2024.12.2
-Date: Tue, 14 Jan 2025 21:30:14 +0000
-Message-ID: <373395.merged.1736890214@nixpkgs.nixlore.dev>
-In-Reply-To: <373395@nixpkgs.nixlore.dev>
-References: <373395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traccar: 6.5 -> 6.6
+Date: Tue, 14 Jan 2025 21:37:25 +0000
+Message-ID: <373104.merged.1736890645@nixpkgs.nixlore.dev>
+In-Reply-To: <373104@nixpkgs.nixlore.dev>
+References: <373104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373104
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4048600cb15e1d99ffe7d145c3cca3822bdc70c5.
+Merged into master as 596bda5058b9e43a7cdb516325c7e1046c296bfd.

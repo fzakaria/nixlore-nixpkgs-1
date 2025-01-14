@@ -1,31 +1,19 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/fileSystems: omit swap comment if there are no swapDevices
-Date: Tue, 14 Jan 2025 21:32:42 +0000
-Message-ID: <373857.patch.faadb5162c4b@nixpkgs.nixlore.dev>
-In-Reply-To: <373857@nixpkgs.nixlore.dev>
-References: <373857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {buildRustCrate, defaultCrateOverrides}: remove
+Date: Tue, 14 Jan 2025 21:34:55 +0000
+Message-ID: <373744.c2591149952@nixpkgs.nixlore.dev>
+In-Reply-To: <373744@nixpkgs.nixlore.dev>
+References: <373744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373857/commits/faadb5162c4b973a3d510d85c48c2fdd47e80c99
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373744#issuecomment-2591149952
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/filesystems.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> I'm personally not a fan of this change, at least not without fully understanding the implications. In this form, it'll simply break all crate2nix-packaged projects on the next nixpkgs bump if merged.
 
-diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
-index f98ef3304635..9afb2e45334f 100644
---- a/nixos/modules/tasks/filesystems.nix
-+++ b/nixos/modules/tasks/filesystems.nix
-@@ -400,7 +400,7 @@ in
-         # Filesystems.
-         ${makeFstabEntries fileSystems {}}
- 
--        # Swap devices.
-+        ${lib.optionalString (config.swapDevices != []) "# Swap devices."}
-         ${flip concatMapStrings config.swapDevices (sw:
-             "${sw.realDevice} none swap ${swapOptions sw}\n"
-         )}
+Thank you for the feedback, @flokli. Do you think an approach from the opposite direction, bringing `buildRustCrate` and `defaultCrateOverrides` into crate2nix before considering them for removal from nixpkgs, may be more acceptable? If so, I would be willing to work on such a PR and only bring back this one once we have found an acceptable solution.
+
+Regarding the concern of having to bring in `buildRustCrate` into Cargo.nix from a source other than nixpkgs, this is already the norm for most "2nix" projects in the ecosystem, such as [gomod2nix](https://github.com/nix-community/gomod2nix), [cargo2nix](https://github.com/cargo2nix/cargo2nix) or [yarnpnp2nix](https://github.com/madjam002/yarnpnp2nix).

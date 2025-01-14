@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemctl-tui: 0.3.8 -> 0.3.9
-Date: Tue, 14 Jan 2025 07:07:41 +0000
-Message-ID: <373651.rc1914343244@nixpkgs.nixlore.dev>
-In-Reply-To: <373651.rc1914339731@nixpkgs.nixlore.dev>
-References: <373651@nixpkgs.nixlore.dev> <373651.rc1914339731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ags: 1.8.2 -> 2.2.1
+Date: Tue, 14 Jan 2025 07:08:41 +0000
+Message-ID: <373562.rc1914344063@nixpkgs.nixlore.dev>
+In-Reply-To: <373562.rc1914218798@nixpkgs.nixlore.dev>
+References: <373562@nixpkgs.nixlore.dev> <373562.rc1914218798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373651#discussion_r1914343244
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373562#discussion_r1914344063
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/systemctl-tui/package.nix b/pkgs/by-name/sy/systemctl-tui/package.nix
-> @@ -1,30 +1,32 @@
-> [...]
->  
-> -  src = fetchCrate {
-> -    inherit pname version;
-> -    hash = "sha256-i2PKSvjsrITLp3a3EgfFF3IR464mkkDnh8ITLO+o0hU=";
-> +  src = fetchFromGitHub {
-> +    owner = "rgwood";
-> +    repo = "systemctl-tui";
-> +    rev = "v${version}";
+> diff --git a/pkgs/by-name/ag/ags/bundle.nix b/pkgs/by-name/ag/ags/bundle.nix
 
-Fixed, thanks for spotting it :)
+Done, unsure if commit messages are right, feel free to correct

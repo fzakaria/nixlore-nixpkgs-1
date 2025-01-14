@@ -1,50 +1,45 @@
-From: "Mutsuha Asada" <me@momee.mt>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.bigstringaf: modernize the derivation and add changelog and longDescription
-Date: Tue, 14 Jan 2025 05:18:28 +0000
-Message-ID: <373638.patch.12732826b270@nixpkgs.nixlore.dev>
-In-Reply-To: <373638@nixpkgs.nixlore.dev>
-References: <373638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gerrit: 3.11.0 -> 3.11.1
+Date: Tue, 14 Jan 2025 05:26:49 +0000
+Message-ID: <373639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373638/commits/12732826b270eb8f3ef972862179985b4a6732c5
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373639
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/bigstringaf/default.nix          | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/development/ocaml-modules/bigstringaf/default.nix b/pkgs/development/ocaml-modules/bigstringaf/default.nix
-index 27fa59e80f73..1de4d8312dfb 100644
---- a/pkgs/development/ocaml-modules/bigstringaf/default.nix
-+++ b/pkgs/development/ocaml-modules/bigstringaf/default.nix
-@@ -16,7 +16,7 @@ buildDunePackage rec {
-   src = fetchFromGitHub {
-     owner = "inhabitedtype";
-     repo = pname;
--    rev = version;
-+    tag = version;
-     hash = "sha256-p1hdB3ArOd2UX7S6YvXCFbYjEiXdMDmBaC/lFQgua7Q=";
-   };
- 
-@@ -28,6 +28,18 @@ buildDunePackage rec {
- 
-   meta = {
-     description = "Bigstring intrinsics and fast blits based on memcpy/memmove";
-+    longDescription = ''
-+      Bigstring intrinsics and fast blits based on memcpy/memmove
-+
-+      The OCaml compiler has a bunch of intrinsics for Bigstrings, but they're not
-+      widely-known, sometimes misused, and so programs that use Bigstrings are slower
-+      than they have to be. And even if a library got that part right and exposed the
-+      intrinsics properly, the compiler doesn't have any fast blits between
-+      Bigstrings and other string-like types.
-+
-+      So here they are. Go crazy.
-+    '';
-+    changelog = "https://github.com/inhabitedtype/bigstringaf/releases/tag/${version}";
-     license = lib.licenses.bsd3;
-     maintainers = [ lib.maintainers.vbgl ];
-     inherit (src.meta) homepage;
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373639
+base-commit: 629ab9db28ab2b24e444472b6d3f512553843b42

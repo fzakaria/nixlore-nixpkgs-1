@@ -1,17 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wealthfolio: 1.0.22 -> 1.0.23
-Date: Tue, 14 Jan 2025 10:32:33 +0000
-Message-ID: <373683.r2549347586@nixpkgs.nixlore.dev>
-In-Reply-To: <373683@nixpkgs.nixlore.dev>
-References: <373683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
+Date: Tue, 14 Jan 2025 10:32:43 +0000
+Message-ID: <373563.r2549345977@nixpkgs.nixlore.dev>
+In-Reply-To: <373563@nixpkgs.nixlore.dev>
+References: <373563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373683#pullrequestreview-2549347586
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#pullrequestreview-2549345977
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+To be applied to all files.

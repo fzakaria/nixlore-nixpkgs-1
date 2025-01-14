@@ -1,118 +1,45 @@
-From: "Theo Paris" <theo@tinted.dev>
+From: "nionata" <nionata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jsc: init at unstable-2026-02-19
-Date: Tue, 14 Jan 2025 01:27:19 +0000
-Message-ID: <373600.patch.ce497af4103e@nixpkgs.nixlore.dev>
-In-Reply-To: <373600@nixpkgs.nixlore.dev>
-References: <373600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vector: 0.43.1 -> 0.44.0
+Date: Tue, 14 Jan 2025 01:29:54 +0000
+Message-ID: <373601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373600/commits/ce497af4103e753a2c1e110d6f57ea36defdd981
-X-GitHub-Login: theoparis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373601
+X-GitHub-Login: nionata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Theo Paris <theo@theoparis.com>
-Change-Id: I5a9cc7ace01de8b9e31381edbdb610a36a6a6964
----
- pkgs/by-name/js/jsc/package.nix | 91 +++++++++++++++++++++++++++++++++
- 1 file changed, 91 insertions(+)
- create mode 100644 pkgs/by-name/js/jsc/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/js/jsc/package.nix b/pkgs/by-name/js/jsc/package.nix
-new file mode 100644
-index 000000000000..d598a393f1de
---- /dev/null
-+++ b/pkgs/by-name/js/jsc/package.nix
-@@ -0,0 +1,91 @@
-+{
-+  lib,
-+  clangStdenv,
-+  autoPatchelfHook,
-+  fetchgit,
-+  cmakeMinimal,
-+  ninja,
-+  icu,
-+  perl,
-+  ruby,
-+  python3,
-+  rsync,
-+  enableStatic ? clangStdenv.hostPlatform.isStatic,
-+}:
-+
-+clangStdenv.mkDerivation {
-+  pname = "javascriptcore";
-+  version = "unstable-2026-02-19";
-+
-+  src = fetchgit {
-+    url = "https://github.com/WebKit/WebKit";
-+    rev = "e2639ef69577f28d66dc711233148970ba221657";
-+    hash = "sha256-J54SZ2uKWaXPJp2A8RATGzg2FgqDlZ0zoM8mmaxXY+c=";
-+    deepClone = false;
-+    fetchSubmodules = false;
-+  };
-+
-+  nativeBuildInputs = [
-+    cmakeMinimal
-+    ninja
-+    perl
-+    ruby
-+    python3
-+    rsync
-+    autoPatchelfHook
-+  ];
-+
-+  buildInputs = [
-+    icu
-+  ];
-+
-+  cmakeFlags = [
-+    "-GNinja"
-+    "-DPORT=JSCOnly"
-+    "-DENABLE_C_LOOP=OFF"
-+    "-DUSE_SYSTEM_MALLOC=ON"
-+    "-DENABLE_C_LOOP=OFF"
-+    "-DDEVELOPER_MODE=ON"
-+    "-DENABLE_API_TESTS=ON"
-+    "-DCMAKE_SKIP_BUILD_RPATH=ON"
-+    (lib.cmakeBool "ENABLE_STATIC_JSC" enableStatic)
-+  ];
-+
-+  # WebKit doesn't have a CMake install target
-+  installPhase = ''
-+    mkdir -p $out/{bin,lib,include}
-+
-+    # 1. Copy all headers from Source/JavaScriptCore while preserving directory structure
-+    # This will create $out/include/Source/JavaScriptCore/...
-+    find ../Source/JavaScriptCore -name "*.h" -exec cp --parents {} $out/include/ \;
-+
-+    # 2. Move them to the standard include path and clean up the extra nesting
-+    mv $out/include/../Source/JavaScriptCore $out/include/JavaScriptCore
-+    rm -rf $out/include/../Source
-+
-+    # 3. Copy WTF and bmalloc (straightforward paths)
-+    cp -r ../Source/WTF/wtf $out/include/
-+    mkdir -p $out/include/bmalloc
-+    cp -r ../Source/bmalloc/bmalloc/*.h $out/include/bmalloc/
-+
-+    # 4. Copy Generated/Derived headers (InternalPromise, etc. live here)
-+    # These are usually in the build directory, not the source directory
-+    cp -r JavaScriptCore/DerivedSources/*.h $out/include/JavaScriptCore/ 2>/dev/null || true
-+
-+    # 5. Binaries and Libraries
-+    cp bin/jsc $out/bin/
-+    cp lib/libJavaScriptCore* $out/lib/
-+  '';
-+
-+  meta = {
-+    description = "The built-in JavaScript engine for WebKit, which implements ECMAScript as in ECMA-262 specification.";
-+    homepage = "https://docs.webkit.org/Deep%20Dive/JSC/JavaScriptCore.html";
-+    license = [
-+      lib.licenses.lgpl2Plus
-+      lib.licenses.bsd2
-+    ];
-+    maintainers = [ lib.maintainers.theoparis ];
-+    platforms = lib.platforms.all;
-+    mainProgram = "jsc";
-+  };
-+}
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373601
+base-commit: 7e9975061a5f01f3889cc08e9317478cf9081e6b

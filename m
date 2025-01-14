@@ -1,54 +1,50 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "eloycoto" <eloycoto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vector: 0.43.1 -> 0.44.0
-Date: Tue, 14 Jan 2025 11:27:39 +0000
-Message-ID: <373601.c2589667962@nixpkgs.nixlore.dev>
-In-Reply-To: <373601@nixpkgs.nixlore.dev>
-References: <373601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] espflash: 3.2.0 -> 3.3.0
+Date: Tue, 14 Jan 2025 11:29:51 +0000
+Message-ID: <373704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373601#issuecomment-2589667962
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373704
+X-GitHub-Login: eloycoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, thanks for this PR, @nionata.
+Added new version of espflash, there is a issue with a docstring, with the args[1] when is called using cargo test, so skipping that test and I'll submit the change upstream.
 
-We depend on `vector` in several `aarch64-darwin` machine configs, and for reasons I don't understand, it's often the case that `vector` builds fail on that platform due to a `zlib.h` problem:
-```
-error: builder for '/nix/store/gp1xmx6pbslr72pl2w16imz8q7bz9gb4-vector-0.44.0.drv' failed with exit code 101;
-       last 25 log lines:
-       >   cargo:warning=src/zlib/gzwrite.c:627:13: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
-       >
-       >   cargo:warning=  627 | int ZEXPORT gzclose_w(file)
-       >
-       >   cargo:warning=      |             ^
-       >
-       >   cargo:warning=11 warnings generated.
-       >
-       >
-       >   exit status: 0
-       >   exit status: 0
-       >   exit status: 0
-       >   exit status: 0
-       >
-       >   --- stderr
-       >   src/smoke.c:1:10: fatal error: 'zlib.h' file not found
-       >       1 | #include <zlib.h>
-       >         |          ^~~~~~~~
-       >   1 error generated.
-       >
-       >
-       >   error occurred: Command env -u IPHONEOS_DEPLOYMENT_TARGET "/nix/store/wkadfwbhn9b4kdih88j7izzy20qw79bk-clang-wrapper-19.1.5/bin/cc" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-arch" "arm64" "-I" "src/zlib" "-fvisibility=hidden" "-DSTDC" "-D_LARGEFILE64_SOURCE" "-D_POSIX_SOURCE" "-D_C99_SOURCE" "-o" "/private/tmp/nix-build-vector-0.44.0.drv-0/source/target/aarch64-apple-darwin/release/build/libz-sys-45e69f9c5ffb3776/out/lib/src/zlib/zutil.o" "-c" "src/zlib/zutil.c" with args "cc" did not execute successfully (status code exit status: 1).
-       >
-       >
-       > warning: build failed, waiting for other jobs to finish...
-       For full logs, run 'nix log /nix/store/gp1xmx6pbslr72pl2w16imz8q7bz9gb4-vector-0.44.0.drv'.
-```
-See, e.g., https://hydra.nixos.org/build/285322715
+Test issue:
+https://github.com/esp-rs/espflash/blob/3c5de2b996db21defec41c1b912a481e1133d501/espflash/src/cli/monitor/external_processors.rs#L22
 
-It's not clear to me why sometimes it builds and sometimes it doesn't, but we can reproduce these failures in our own builds, as well.
+Release:
+https://github.com/esp-rs/espflash/releases/tag/v3.3.0
 
-In any case, while testing `0.44.0` myself, I found that so long as we add `zlib` to `buildInputs` on `darwin`, it builds successfully. See https://github.com/hackworthltd/hacknix/pull/770
+## Things done
 
-Could you add this change to this PR and see if it fixes `aarch64-darwin` builds once and for all?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373704
+base-commit: 1ed5f53b29e2f899e8d4aa325b6443e77b54a755

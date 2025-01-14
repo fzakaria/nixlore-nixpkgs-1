@@ -1,26 +1,42 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Reduce stub-ld build time closure
-Date: Tue, 14 Jan 2025 16:49:23 +0000
-Message-ID: <373776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri.lomiri-sounds: 22.02 -> 25.01
+Date: Tue, 14 Jan 2025 16:51:27 +0000
+Message-ID: <373696.r2550416017@nixpkgs.nixlore.dev>
+In-Reply-To: <373696@nixpkgs.nixlore.dev>
+References: <373696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373776
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373696#pullrequestreview-2550416017
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat pointed out in https://github.com/NixOS/nixpkgs/pull/269551 that due to stub-ld's build-time dependency on pkgsStatic for both 64bit and 32bit, there is a large build-time closure for NixOS tests which is painful for bisecting NixOS tests in staging.
+Approved.
 
-stub-ld is a very simple c-program whose entire purpose it is to print a user-friendly error message when the global dynamic is attempted to be invoked.
+## `nixpkgs-review` result
 
-I see a few options:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-1. Don't use a stdenv. The program is so simple that we could conceivably just invoke the compile and link commands manually.
-2. Use nolibc instead of musl as @Mic92 recommended. We only need it to do a print. 
-3. Build it against the regular stdenv. I'm not quite sure why it's pkgsStatic actually. (cc @tejing1)
-
-Regardless of these closure minimisations, we should look into disabling stub-ld for every NixOS test but the one which tests stub-ld itself. This really doesn't need to be tested in those as this is only ever invoked with binaries that assume a FHS which you should never find inside a NixOS test and even if you do, this is just a nicer error message.
+Command: `nixpkgs-review pr 373696`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/373776
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- ayatana-indicator-datetime
+- ayatana-indicator-power
+- lomiri.lomiri
+- lomiri.lomiri-clock-app
+- lomiri.lomiri-session
+- lomiri.lomiri-sounds
+- lomiri.lomiri-system-settings
+- lomiri.lomiri-system-settings-unwrapped
+- lomiri.lomiri-system-settings-unwrapped.dev
+
+---
+
+Also ran the `.passthru.tests` of all of these packages, LGTM.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>

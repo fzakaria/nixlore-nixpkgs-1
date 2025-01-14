@@ -1,26 +1,15 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_8: init at 8.1.1
-Date: Tue, 14 Jan 2025 13:55:52 +0000
-Message-ID: <362414.c2589986271@nixpkgs.nixlore.dev>
-In-Reply-To: <362414@nixpkgs.nixlore.dev>
-References: <362414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/kanidm: fix startup failure
+Date: Tue, 14 Jan 2025 14:26:36 +0000
+Message-ID: <362218.c2590062898@nixpkgs.nixlore.dev>
+In-Reply-To: <362218@nixpkgs.nixlore.dev>
+References: <362218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362414#issuecomment-2589986271
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362218#issuecomment-2590062898
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 362414`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bazel_8
+Sorry you didn't solve this (and sorry for not responding before). The test passing does support that this is something unique to your setup. If the test would be useful, or you find a true fix, happy to revisit making changes.

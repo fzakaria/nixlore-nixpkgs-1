@@ -1,33 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
-Date: Tue, 14 Jan 2025 11:41:53 +0000
-Message-ID: <373563.rc1914681923@nixpkgs.nixlore.dev>
-In-Reply-To: <373563.patch.30acf4b8f0db@nixpkgs.nixlore.dev>
-References: <373563@nixpkgs.nixlore.dev> <373563.patch.30acf4b8f0db@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sonarr: add settings option
+Date: Tue, 14 Jan 2025 11:42:22 +0000
+Message-ID: <373576.rc1914682398@nixpkgs.nixlore.dev>
+In-Reply-To: <373576.patch.3e40ff7bbe0b@nixpkgs.nixlore.dev>
+References: <373576@nixpkgs.nixlore.dev> <373576.patch.3e40ff7bbe0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#discussion_r1914681923
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373576#discussion_r1914682398
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/eth-bloom/default.nix b/pkgs/development/python-modules/eth-bloom/default.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/nixos/modules/services/misc/sonarr.nix b/nixos/modules/services/misc/sonarr.nix
+> @@ -48,26 +82,41 @@ in
 > [...]
-> +    hypothesis
-> +    pytestCheckHook
-> +    pytest-xdist
-> +  ] ++ eth-hash.optional-dependencies.pycryptodome;
-> +
-> +  pythonImportsCheck = [ "eth_bloom" ];
-> +
-> +  disabledTests = [ "test_install_local_wheel" ];
+> -      description = "Sonarr";
+> -      after = [ "network.target" ];
+> -      wantedBy = [ "multi-user.target" ];
+> +    systemd.services.sonarr =
+> +      let
+> +        # add empty ApiKey so it can be replaced afterwards
+> +        configContent =
+> +          settingsCombined // (lib.optionalAttrs (cfg.apiKeyFile != "") { ApiKey = "#APIKEY#"; });
 
-```suggestion
-  disabledTests = [
-    # <Reason for skipping>
-    "test_install_local_wheel"
-  ];
-```
-(although in this case the name of the test says a lot already)
+Are the hashes around APIKEY something upstream uses? If not I think `@` is a more common "wrapper" for strings to be replaced.

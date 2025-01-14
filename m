@@ -1,15 +1,27 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 6.3.1.5673 -> 6.2.11.5069 (x86_64-linux only)
-Date: Tue, 14 Jan 2025 14:24:39 +0000
-Message-ID: <372511.c2590058129@nixpkgs.nixlore.dev>
-In-Reply-To: <372511@nixpkgs.nixlore.dev>
-References: <372511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pleroma: 2.7.0 -> 2.8.0
+Date: Tue, 14 Jan 2025 14:29:24 +0000
+Message-ID: <372324.rc1914920563@nixpkgs.nixlore.dev>
+In-Reply-To: <372324.rc1914867927@nixpkgs.nixlore.dev>
+References: <372324@nixpkgs.nixlore.dev> <372324.rc1914867927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372511#issuecomment-2590058129
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372324#discussion_r1914920563
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, as per zoom's recommendation. All I'm saying is, the downgrade might fix the related issue, but causes issues for probably a comparable amount of users.
+> diff --git a/pkgs/servers/pleroma/default.nix b/pkgs/servers/pleroma/default.nix
+> @@ -18,21 +18,43 @@
+> [...]
+>      overrides = final: prev: {
+> +      phoenix = beamPackages.buildMix {
+> +        name = "phoenix";
+> +        version = "v1.7.14-websocket-headers";
+> +        src = fetchFromGitHub {
+> +          owner = "feld";
+> +          repo = "phoenix";
+> +          rev = "v1.7.14-websocket-headers";
+
+Nice, I did not know about this one. Cool recent addition!

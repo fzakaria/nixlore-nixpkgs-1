@@ -1,17 +1,26 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p2pool: 4.2 -> 4.3
-Date: Tue, 14 Jan 2025 13:13:47 +0000
-Message-ID: <372480.r2549667408@nixpkgs.nixlore.dev>
-In-Reply-To: <372480@nixpkgs.nixlore.dev>
-References: <372480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmuxPlugins.tmux-which-key: init at 0-unstable-2024-06-08
+Date: Tue, 14 Jan 2025 13:43:40 +0000
+Message-ID: <372455.rc1914834626@nixpkgs.nixlore.dev>
+In-Reply-To: <372455.patch.d5bc05a4c961@nixpkgs.nixlore.dev>
+References: <372455@nixpkgs.nixlore.dev> <372455.patch.d5bc05a4c961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372480#pullrequestreview-2549667408
-X-GitHub-Login: ratsclub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372455#discussion_r1914834626
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/misc/tmux-plugins/tmux-which-key/default.nix b/pkgs/misc/tmux-plugins/tmux-which-key/default.nix
+> @@ -0,0 +1,36 @@
+> +{
+> +  mkTmuxPlugin,
+> +  fetchFromGitHub,
+> +  lib,
+> +  check-jsonschema,
+> +  python3,
+> +  ...
 
-Reviewed-by: ratsclub <ratsclub@users.noreply.github.com>
+```suggestion
+```

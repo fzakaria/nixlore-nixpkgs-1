@@ -1,15 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmamba: 2.0.5 -> 1.5.12
-Date: Tue, 14 Jan 2025 19:15:00 +0000
-Message-ID: <372293.closed.1736882100@nixpkgs.nixlore.dev>
-In-Reply-To: <372293@nixpkgs.nixlore.dev>
-References: <372293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bs-manager: init at 1.5.2
+Date: Tue, 14 Jan 2025 19:27:34 +0000
+Message-ID: <372403.rc1915487381@nixpkgs.nixlore.dev>
+In-Reply-To: <372403.patch.b712cb147338@nixpkgs.nixlore.dev>
+References: <372403@nixpkgs.nixlore.dev> <372403.patch.b712cb147338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372293
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372403#discussion_r1915487381
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/bs/bs-manager/package.nix b/pkgs/by-name/bs/bs-manager/package.nix
+> @@ -0,0 +1,173 @@
+> [...]
+> +    python3
+> +    systemd
+> +    depotdownloader
+> +    openssl
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    autoPatchelfHook
+
+```suggestion
+    autoPatchelfHook
+    dpkg
+```

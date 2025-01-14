@@ -1,27 +1,21 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "igo95862" <igo95862@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sonarr: add settings option
-Date: Tue, 14 Jan 2025 19:57:38 +0000
-Message-ID: <373576.rc1915523852@nixpkgs.nixlore.dev>
-In-Reply-To: <373576.patch.3e40ff7bbe0b@nixpkgs.nixlore.dev>
-References: <373576@nixpkgs.nixlore.dev> <373576.patch.3e40ff7bbe0b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bubblejail: init at 0.9.4.1
+Date: Tue, 14 Jan 2025 19:57:47 +0000
+Message-ID: <373790.c2590989147@nixpkgs.nixlore.dev>
+In-Reply-To: <373790@nixpkgs.nixlore.dev>
+References: <373790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373576#discussion_r1915523852
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373790#issuecomment-2590989147
+X-GitHub-Login: igo95862
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/sonarr.nix b/nixos/modules/services/misc/sonarr.nix
-> @@ -48,26 +82,41 @@ in
-> [...]
-> -      description = "Sonarr";
-> -      after = [ "network.target" ];
-> -      wantedBy = [ "multi-user.target" ];
-> +    systemd.services.sonarr =
-> +      let
-> +        # add empty ApiKey so it can be replaced afterwards
-> +        configContent =
-> +          settingsCombined // (lib.optionalAttrs (cfg.apiKeyFile != "") { ApiKey = "#APIKEY#"; });
+> Note that `meson install` _is not_ being called, seemingly some other install method is happening.
 
-I think the module should assert that `cfg.settings`does _not_ contain `ApiKey` due to it being a secret in the nix store.
+This is probably what is causing this issue. Does Nix always skip install step when installing?
+
+> I will try to use a plain `stdenv.mkDerivation` call instead of `makePythonApplication`.
+
+This could help. bubblejail is not a traditional Python application and is much closer to a regular meson project like systemd or mesa.

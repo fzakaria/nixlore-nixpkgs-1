@@ -1,18 +1,19 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] plugdata: 0.8.0 -> 0.9.1
-Date: Tue, 14 Jan 2025 01:25:37 +0000
-Message-ID: <372508.c2588561221@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jan 2025 01:32:10 +0000
+Message-ID: <372508.c2588570636@nixpkgs.nixlore.dev>
 In-Reply-To: <372508@nixpkgs.nixlore.dev>
 References: <372508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372508#issuecomment-2588561221
-X-GitHub-Login: l1npengfih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372508#issuecomment-2588570636
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> By the way, you should think about adding yourself as a maintainer to this package. There aren't many maintainers for audio applications, and you seem to have good knowledge of the things it takes to wrangle them into Nix.
+> do you mind if I request reviews from you when I open PRs for them?
 
-Thank you! I have a bunch more derivations written up that I need to get merged, do you mind if I request reviews from you when I open PRs for them?
-I'll also add myself as maintainer and squash the commits now.
+Sure, go for it! I can't guarantee that I'll have time to look at everything, but I'll do what I can.
+
+Also, I'm @PowerUser64:matrix.org on Matrix if you want to message me directly about anything.

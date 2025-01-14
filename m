@@ -1,35 +1,58 @@
-From: "Paul Meyer" <katexochen0@gmail.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] azure-cli-extensions.healthcareapis: 1.0.0 -> 1.0.1
-Date: Tue, 14 Jan 2025 07:25:03 +0000
-Message-ID: <373655.patch.a77e72e11120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] azure-cli: 2.67.0 -> 2.68.0; azure-cli-extensions: update package set for 2.68
+Date: Tue, 14 Jan 2025 07:25:27 +0000
+Message-ID: <373655.c2589202064@nixpkgs.nixlore.dev>
 In-Reply-To: <373655@nixpkgs.nixlore.dev>
 References: <373655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373655/commits/a77e72e111209f591b999ee67ce9690c5ff3fbe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373655#issuecomment-2589202064
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/az/azure-cli/extensions-generated.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index 3e926b9d0c8b..968bda7dac86 100644
---- a/pkgs/by-name/az/azure-cli/extensions-generated.json
-+++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -519,9 +519,9 @@
-   },
-   "healthcareapis": {
-     "pname": "healthcareapis",
--    "version": "1.0.0",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/healthcareapis-1.0.0-py3-none-any.whl",
--    "hash": "sha256-RSFMiiNWGMw4PjI+PKQ7UxGn00Jb5CUxRyKK/fRLruc=",
-+    "version": "1.0.1",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/healthcareapis-1.0.1-py3-none-any.whl",
-+    "hash": "sha256-VTL1/L/UfORNWvyY0hvSJrvoz5zHabLPFX/sEdQaLhI=",
-     "description": "Microsoft Azure Command-Line Tools HealthcareApisManagementClient Extension"
-   },
-   "hpc-cache": {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+
+  :white_check_mark: 28 packages built:
+
+- azure-cli
+- azure-cli-extensions.amg
+- azure-cli-extensions.amg.dist
+- azure-cli-extensions.connectedvmware
+- azure-cli-extensions.connectedvmware.dist
+- azure-cli-extensions.databricks
+- azure-cli-extensions.databricks.dist
+- azure-cli-extensions.datamigration
+- azure-cli-extensions.datamigration.dist
+- azure-cli-extensions.devcenter
+- azure-cli-extensions.devcenter.dist
+- azure-cli-extensions.durabletask
+- azure-cli-extensions.durabletask.dist
+- azure-cli-extensions.eventgrid
+- azure-cli-extensions.eventgrid.dist
+- azure-cli-extensions.healthcareapis
+- azure-cli-extensions.healthcareapis.dist
+- azure-cli-extensions.maintenance
+- azure-cli-extensions.maintenance.dist
+- azure-cli-extensions.mcc
+- azure-cli-extensions.mcc.dist
+- azure-cli-extensions.playwright-cli-extension
+- azure-cli-extensions.playwright-cli-extension.dist
+- azure-cli-extensions.spring
+- azure-cli-extensions.spring.dist
+- azure-cli-extensions.subscription
+- azure-cli-extensions.subscription.dist
+- azure-cli.dist

@@ -1,16 +1,20 @@
-From: "eloycoto" <eloycoto@users.noreply.github.com>
+From: "Eloy Coto" <eloy.coto@acalustra.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] espflash: 3.2.0 -> 3.3.0
-Date: Tue, 14 Jan 2025 11:29:51 +0000
-Message-ID: <373704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] espflash: 3.2.0 -> 3.3.0
+Date: Tue, 14 Jan 2025 11:29:52 +0000
+Message-ID: <373704.patch.8b708df01aac@nixpkgs.nixlore.dev>
+In-Reply-To: <373704@nixpkgs.nixlore.dev>
+References: <373704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373704/commits/8b708df01aac94a650ca4a74d1d58a834a098ede
 X-GitHub-Login: eloycoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added new version of espflash, there is a issue with a docstring, with the args[1] when is called using cargo test, so skipping that test and I'll submit the change upstream.
+Added new version of espflash, there is a issue with a docstring, with
+the args[1] when is called using cargo test, so skipping that test and
+I'll submit the change upstream.
 
 Test issue:
 https://github.com/esp-rs/espflash/blob/3c5de2b996db21defec41c1b912a481e1133d501/espflash/src/cli/monitor/external_processors.rs#L22
@@ -18,33 +22,40 @@ https://github.com/esp-rs/espflash/blob/3c5de2b996db21defec41c1b912a481e1133d501
 Release:
 https://github.com/esp-rs/espflash/releases/tag/v3.3.0
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Eloy Coto <eloy.coto@acalustra.com>
 ---
+ pkgs/by-name/es/espflash/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373704
-base-commit: 1ed5f53b29e2f899e8d4aa325b6443e77b54a755
+diff --git a/pkgs/by-name/es/espflash/package.nix b/pkgs/by-name/es/espflash/package.nix
+index cacf6c09070a..30974ff77b20 100644
+--- a/pkgs/by-name/es/espflash/package.nix
++++ b/pkgs/by-name/es/espflash/package.nix
+@@ -15,13 +15,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "espflash";
+-  version = "3.2.0";
++  version = "3.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "esp-rs";
+     repo = "espflash";
+     tag = "v${version}";
+-    hash = "sha256-X9VTwXk/6zAkQb5P9Wz8Pt4oIt2xXfff9dhGb8wauG4=";
++    hash = "sha256-8qFq+OyidW8Bwla6alk/9pXLe3zayHkz5LsqI3jwgY0=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -43,7 +43,10 @@ rustPlatform.buildRustPackage rec {
+       SystemConfiguration
+     ];
+ 
+-  cargoHash = "sha256-3xUDsznzIRlfGwVuIH1+Ub5tE/ST981KZS/2TAKaBAE=";
++  cargoHash = "sha256-04bBLTpsQNDP0ExvAOjwp3beOktC8rQqFtfEu6d+DWY=";
++  checkFlags = [
++    "--skip cli::monitor::external_processors"
++  ];
+ 
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd espflash \

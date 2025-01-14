@@ -1,47 +1,112 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wslu: 4.1.3 -> 4.1.4
-Date: Tue, 14 Jan 2025 15:14:40 +0000
-Message-ID: <373755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wslu: 4.1.3 -> 4.1.4
+Date: Tue, 14 Jan 2025 15:14:41 +0000
+Message-ID: <373755.patch.337c0bd8b495@nixpkgs.nixlore.dev>
+In-Reply-To: <373755@nixpkgs.nixlore.dev>
+References: <373755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373755/commits/337c0bd8b49512c573d766829306e3bd283671ae
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/wslutilities/wslu/compare/v4.1.3...v4.1.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This includes removing one of the patch files, half of which is
+unnecessary as the upstream package now installs the .desktop file in
+the correct place, and half of which is replaced with a
+substituteInPlace call.
 ---
+ pkgs/by-name/ws/wslu/fix-desktop-item.patch | 39 ---------------------
+ pkgs/by-name/ws/wslu/package.nix            |  9 +++--
+ 2 files changed, 4 insertions(+), 44 deletions(-)
+ delete mode 100644 pkgs/by-name/ws/wslu/fix-desktop-item.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373755
-base-commit: 6c12f0a9c7a868996b5139225e056f9e0ada9ff1
+diff --git a/pkgs/by-name/ws/wslu/fix-desktop-item.patch b/pkgs/by-name/ws/wslu/fix-desktop-item.patch
+deleted file mode 100644
+index 5645cff98ae6..000000000000
+--- a/pkgs/by-name/ws/wslu/fix-desktop-item.patch
++++ /dev/null
+@@ -1,39 +0,0 @@
+-From f63028c5712a89cb310165cde9701538fa85ce46 Mon Sep 17 00:00:00 2001
+-From: =?UTF-8?q?=C3=A9clairevoyant?=
+- <848000+eclairevoyant@users.noreply.github.com>
+-Date: Wed, 6 Mar 2024 06:09:44 -0500
+-Subject: [PATCH] fix desktop item
+-
+----
+- Makefile                | 1 -
+- src/etc/wslview.desktop | 2 +-
+- 2 files changed, 1 insertion(+), 2 deletions(-)
+-
+-diff --git a/Makefile b/Makefile
+-index 2399009..e823882 100644
+---- a/Makefile
+-+++ b/Makefile
+-@@ -59,7 +59,6 @@ res_install:
+- 	install -Dm 644 src/etc/*.ps1 -t $(DESTDIR)$(PREFIX)/share/wslu
+- 	install -Dm 644 src/etc/*.ico -t $(DESTDIR)$(PREFIX)/share/wslu
+- 	install -Dm 755 src/etc/*.sh -t $(DESTDIR)$(PREFIX)/share/wslu
+--	install -Dm 644 src/etc/*.desktop $(DESTDIR)$(PREFIX)/share/wslu
+- 	install -Dm 644 src/etc/conf $(DESTDIR)$(PREFIX)/share/wslu
+- 
+- conf_install:
+-diff --git a/src/etc/wslview.desktop b/src/etc/wslview.desktop
+-index ebb84b6..235a365 100644
+---- a/src/etc/wslview.desktop
+-+++ b/src/etc/wslview.desktop
+-@@ -2,7 +2,7 @@
+- Name=WSLView
+- Comment=Open files and addresses in Windows
+- Icon=windows
+--Exec=/usr/bin/wslview %U
+-+Exec=wslview %U
+- Terminal=false
+- Type=Application
+- Categories=Utility;
+--- 
+-2.43.1
+-
+diff --git a/pkgs/by-name/ws/wslu/package.nix b/pkgs/by-name/ws/wslu/package.nix
+index 52ea85c4c7b9..43fb9cbbfafc 100644
+--- a/pkgs/by-name/ws/wslu/package.nix
++++ b/pkgs/by-name/ws/wslu/package.nix
+@@ -7,25 +7,26 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "wslu";
+-  version = "4.1.3";
++  version = "4.1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "wslutilities";
+     repo = "wslu";
+     rev = "v${version}";
+-    hash = "sha256-lyJk8nOADq+s7GkZXsd1T4ilrDzMRsoALOesG8NxYK8=";
++    hash = "sha256-ssiwYkQg2rOirC/ZZVq2bJm4Ggc364uRkoS2y365Eb0=";
+   };
+ 
+   nativeBuildInputs = [ copyDesktopItems ];
+ 
+   patches = [
+     ./fallback-conf-nix-store.diff
+-    ./fix-desktop-item.patch
+   ];
+ 
+   postPatch = ''
+     substituteInPlace src/wslu-header \
+       --subst-var out
++    substituteInPlace src/etc/wslview.desktop \
++      --replace-fail /usr/bin/wslview wslview
+   '';
+ 
+   makeFlags = [
+@@ -33,8 +34,6 @@ stdenv.mkDerivation rec {
+     "PREFIX="
+   ];
+ 
+-  desktopItems = [ "src/etc/wslview.desktop" ];
+-
+   meta = with lib; {
+     description = "Collection of utilities for Windows Subsystem for Linux";
+     homepage = "https://github.com/wslutilities/wslu";

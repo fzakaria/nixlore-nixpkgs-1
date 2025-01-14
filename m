@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.yoto-api: 1.24.3 -> 1.24.4
-Date: Tue, 14 Jan 2025 18:51:36 +0000
-Message-ID: <373807.patch.6f6a8c18c39d@nixpkgs.nixlore.dev>
-In-Reply-To: <373807@nixpkgs.nixlore.dev>
-References: <373807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.wandb: 0.18.5 -> 0.19.5
+Date: Tue, 14 Jan 2025 18:52:43 +0000
+Message-ID: <373808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373807/commits/6f6a8c18c39d3c41572cf6f37960ea1cf3d63194
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373808
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yoto-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Please review whether the newly-disabled tests are important or not.
 
-diff --git a/pkgs/development/python-modules/yoto-api/default.nix b/pkgs/development/python-modules/yoto-api/default.nix
-index b42bfa2615c4..b119a8902d60 100644
---- a/pkgs/development/python-modules/yoto-api/default.nix
-+++ b/pkgs/development/python-modules/yoto-api/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "yoto-api";
--  version = "1.24.3";
-+  version = "1.24.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cdnninja";
-     repo = "yoto_api";
-     tag = "v${version}";
--    hash = "sha256-C6pucQDM/iyGTaCy9t7vZLNc1EVMqQGAknJQ+nk9QZY=";
-+    hash = "sha256-CZz1zfNoxrySo0cUobk0Sjzk4QjuZxpUczK+FhMKXMU=";
-   };
- 
-   build-system = [ setuptools ];
+Closes #365069
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373808
+base-commit: b81045a421532a13ee2ffdc27de2392c05398a51

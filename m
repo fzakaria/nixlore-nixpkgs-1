@@ -1,44 +1,47 @@
-From: "rein" <manavrj.07@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_seahub:_11.0.12_=E2=86=92_12.0.7?=
-Date: Tue, 14 Jan 2025 17:13:14 +0000
-Message-ID: <373781.patch.a3a228a7212b@nixpkgs.nixlore.dev>
-In-Reply-To: <373781@nixpkgs.nixlore.dev>
-References: <373781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jaq: 2.0.1 -> 2.1.0
+Date: Tue, 14 Jan 2025 17:13:17 +0000
+Message-ID: <373771.c2590604073@nixpkgs.nixlore.dev>
+In-Reply-To: <373771@nixpkgs.nixlore.dev>
+References: <373771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373781/commits/a3a228a7212b5cd071f1a6f1469d907874cdccdb
-X-GitHub-Login: qxrein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373771#issuecomment-2590604073
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes: #373705
----
- pkgs/by-name/se/seahub/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/se/seahub/package.nix b/pkgs/by-name/se/seahub/package.nix
-index b1df123cd814..854d0cde9cd4 100644
---- a/pkgs/by-name/se/seahub/package.nix
-+++ b/pkgs/by-name/se/seahub/package.nix
-@@ -6,16 +6,17 @@
-   nixosTests,
-   seafile-server,
- }:
-+
- python3.pkgs.buildPythonApplication rec {
-   pname = "seahub";
--  version = "11.0.12";
-+  version = "12.0.6-pro";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "haiwen";
-     repo = "seahub";
--    rev = "d998361dd890cac3f6d6ebec3af47a589e0332bc"; # using a fixed revision because upstream may re-tag releases :/
--    hash = "sha256-n56sRZ9TVb37JA0+12ZoF2Mt7dADjaYk7V0PmdBY0EU=";
-+    rev = "cb1460c0d5c2ec909587ff8ecb66381e330ff3cc"; # Using a fixed revision because upstream may re-tag releases
-+    hash = "sha256-pqKMuWO5r1TfLFyZOdRC0lN1y9+cVcrr1b8jKiBjT8g=";
-   };
- 
-   dontBuild = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373771`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jaq
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jaq
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- jaq
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- jaq

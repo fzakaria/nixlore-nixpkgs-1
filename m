@@ -1,15 +1,25 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] sogo: update libwbxml in activesync patch
-Date: Tue, 14 Jan 2025 15:09:23 +0000
-Message-ID: <373676.merged.1736867363@nixpkgs.nixlore.dev>
-In-Reply-To: <373676@nixpkgs.nixlore.dev>
-References: <373676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alacritty: 0.14.0 -> 0.15.0
+Date: Tue, 14 Jan 2025 15:11:34 +0000
+Message-ID: <373582.rc1915007661@nixpkgs.nixlore.dev>
+In-Reply-To: <373582.rc1914358375@nixpkgs.nixlore.dev>
+References: <373582@nixpkgs.nixlore.dev> <373582.rc1914358375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373676
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373582#discussion_r1915007661
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 9c6b49aeac36e2ed73a8c472f1546f6d9cf1addc.
+> diff --git a/pkgs/by-name/al/alacritty/package.nix b/pkgs/by-name/al/alacritty/package.nix
+> @@ -121,7 +122,10 @@ rustPlatform.buildRustPackage rec {
+>  
+>    dontPatchELF = true;
+>  
+> -  passthru.tests.test = nixosTests.terminal-emulators.alacritty;
+> +  passthru = {
+> +    tests.test = nixosTests.terminal-emulators.alacritty;
+> +    updateScript = nix-update-script { };
+
+Alright, done

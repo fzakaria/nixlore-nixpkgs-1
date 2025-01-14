@@ -1,19 +1,51 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: 1.28.1 -> 1.29.2
-Date: Tue, 14 Jan 2025 08:43:27 +0000
-Message-ID: <373656.r2549102558@nixpkgs.nixlore.dev>
-In-Reply-To: <373656@nixpkgs.nixlore.dev>
-References: <373656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.uxsim: 1.7.1 -> 1.7.2
+Date: Tue, 14 Jan 2025 08:45:40 +0000
+Message-ID: <373571.c2589331246@nixpkgs.nixlore.dev>
+In-Reply-To: <373571@nixpkgs.nixlore.dev>
+References: <373571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373656#pullrequestreview-2549102558
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373571#issuecomment-2589331246
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-works for me on x86_64-linux
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Command: `nixpkgs-review pr 373571`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.uxsim
+- python313Packages.uxsim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.uxsim
+- python313Packages.uxsim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.uxsim
+- python313Packages.uxsim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.uxsim
+- python313Packages.uxsim

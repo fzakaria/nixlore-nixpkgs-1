@@ -1,49 +1,59 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jaq: 2.0.1 -> 2.1.0
-Date: Tue, 14 Jan 2025 16:26:26 +0000
-Message-ID: <373771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jaq: 2.0.1 -> 2.1.0
+Date: Tue, 14 Jan 2025 16:26:27 +0000
+Message-ID: <373771.patch.ee9e485baa2e@nixpkgs.nixlore.dev>
+In-Reply-To: <373771@nixpkgs.nixlore.dev>
+References: <373771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373771/commits/ee9e485baa2ea71daa982575f497c5681a02afa7
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/01mf02/jaq/compare/refs/tags/v2.0.1...v2.1.0
 
 Changelog: https://github.com/01mf02/jaq/releases/tag/v2.1.0
-
-cc @siraben @figsoda
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ja/jaq/package.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373771
-base-commit: 7ef5978eec7803ec9ed3e167871c429ec6e607ab
+diff --git a/pkgs/by-name/ja/jaq/package.nix b/pkgs/by-name/ja/jaq/package.nix
+index f64e9855bd9f..395d20d30792 100644
+--- a/pkgs/by-name/ja/jaq/package.nix
++++ b/pkgs/by-name/ja/jaq/package.nix
+@@ -1,6 +1,5 @@
+ {
+   lib,
+-  stdenv,
+   rustPlatform,
+   fetchFromGitHub,
+   versionCheckHook,
+@@ -9,23 +8,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "jaq";
+-  version = "2.0.1";
++  version = "2.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "01mf02";
+     repo = "jaq";
+     tag = "v${version}";
+-    hash = "sha256-S8ELxUKU8g8+6HpM+DxINEqMDha7SgesDymhCb7T9bg=";
++    hash = "sha256-J+48TWGio6KplqYFJM25LGIuf+yAyE7NMqgPUPgpTeY=";
+   };
+ 
+-  cargoHash = "sha256-i3AxIlRY6r0zrMmZVh1l9fPiR652xjhTcwCyHCHCrL8=";
+-
+-  # This very line fails on `x86_64-darwin`: assertion failed: out.eq(ys)
+-  # https://github.com/01mf02/jaq/blob/v2.0.1/jaq-json/tests/funs.rs#L118
+-  postPatch = lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) ''
+-    substituteInPlace jaq-json/tests/funs.rs \
+-      --replace-fail 'give(json!(null), "2.1 % 0 | isnan", json!(true));' ""
+-  '';
++  cargoHash = "sha256-9N24D4fKsy/n+f5uTNkbQNgW+BgGkdEvgitvqbnOcGs=";
+ 
+   nativeInstallCheckInputs = [
+     versionCheckHook

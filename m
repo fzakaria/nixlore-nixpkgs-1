@@ -1,15 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wipe: fix cross-compilation
-Date: Tue, 14 Jan 2025 15:39:06 +0000
-Message-ID: <373438.c2590279367@nixpkgs.nixlore.dev>
-In-Reply-To: <373438@nixpkgs.nixlore.dev>
-References: <373438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.asn1-combinators: 0.3.1 -> 0.3.2
+Date: Tue, 14 Jan 2025 15:54:13 +0000
+Message-ID: <373485.rc1915103025@nixpkgs.nixlore.dev>
+In-Reply-To: <373485.rc1915011702@nixpkgs.nixlore.dev>
+References: <373485@nixpkgs.nixlore.dev> <373485.rc1915011702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373438#issuecomment-2590279367
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373485#discussion_r1915103025
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FliegendeWurst Thank you, fixed it :+1:
+> diff --git a/pkgs/development/ocaml-modules/asn1-combinators/default.nix b/pkgs/development/ocaml-modules/asn1-combinators/default.nix
+> @@ -1,31 +1,38 @@
+> [...]
+>    pname = "asn1-combinators";
+> -  version = "0.3.1";
+> +  version = "0.3.2";
+>  
+> -  src = fetchurl {
+> -    url = "https://github.com/mirleft/ocaml-asn1-combinators/releases/download/v${version}/asn1-combinators-${version}.tbz";
+> -    hash = "sha256-+imExupuHhxP4gM/AWWvYRljwkAM4roFEAS3ffxVfE4=";
+> +  src = fetchFromGitHub {
+
+I had overlooked this, thanks for pointing it out! I will be sure to make the changes with care.

@@ -1,19 +1,15 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildFHSEnv: implement overriding
-Date: Wed, 08 Jan 2025 10:11:50 +0000
-Message-ID: <358977.c2577294142@nixpkgs.nixlore.dev>
-In-Reply-To: <358977@nixpkgs.nixlore.dev>
-References: <358977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs_2_1: remove
+Date: Tue, 14 Jan 2025 19:36:59 +0000
+Message-ID: <358811.c2590953931@nixpkgs.nixlore.dev>
+In-Reply-To: <358811@nixpkgs.nixlore.dev>
+References: <358811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358977#issuecomment-2577294142
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358811#issuecomment-2590953931
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased onto master if it wasn't obvious.
-
-> I haven't looked at any details but those could be ironed out after the rebase.
-
-There are not that many details TBH, ignoring the `nixfmt` commit the diff pretty small.
+Confirmed 2.2 will become the LTS with the release of 2.3. https://github.com/openzfs/zfs/pull/16948

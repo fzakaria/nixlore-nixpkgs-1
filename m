@@ -1,22 +1,27 @@
 From: "philipmw" <philipmw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/rustic: init module
-Date: Tue, 14 Jan 2025 16:27:01 +0000
-Message-ID: <372935.rc1915186996@nixpkgs.nixlore.dev>
-In-Reply-To: <372935.patch.e0ae370dab9f@nixpkgs.nixlore.dev>
-References: <372935@nixpkgs.nixlore.dev> <372935.patch.e0ae370dab9f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/rustic: init module
+Date: Tue, 14 Jan 2025 16:28:18 +0000
+Message-ID: <373042.rc1915189352@nixpkgs.nixlore.dev>
+In-Reply-To: <373042.patch.a62ecf96eaf5@nixpkgs.nixlore.dev>
+References: <373042@nixpkgs.nixlore.dev> <373042.patch.a62ecf96eaf5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372935#discussion_r1915186996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373042#discussion_r1915189352
 X-GitHub-Login: philipmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-> @@ -99,6 +99,8 @@
->  
->  - [git-worktree-switcher](https://github.com/mateusauler/git-worktree-switcher), switch between git worktrees with speed. Available as [programs.git-worktree-switcher](#opt-programs.git-worktree-switcher.enable)
->  
-> +- [rustic](https://github.com/rustic-rs/rustic), a Rust-based backup tool. Available as [services.rustic](#opt-services.rustic.enable).
+> diff --git a/nixos/modules/services/backup/rustic.nix b/nixos/modules/services/backup/rustic.nix
+> @@ -0,0 +1,445 @@
+> [...]
+> +  commonOpts =
+> +    v:
+> +    if v ? files then
+> +      v.files
+> +    else if v ? command then
+> +      v.command
+> +    else if v ? postgres then
+> +      v.postgres
 
-As this module is quite complex, IMO it necessitates some unit tests.
+The integration with PostgreSQL seems overly specific. Nixpkgs has 20+ database packages; should this module grow to include them all? To me, it would make more sense for the operator to compose this module with the existing `postgresqlBackup` module. The latter would dump the databases on a schedule, then this one would back them up. Wdyt?

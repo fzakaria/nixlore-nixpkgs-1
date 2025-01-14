@@ -1,18 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/home-assistant: Imperial unit system deprecated, cannot set new option
-Date: Tue, 14 Jan 2025 10:28:31 +0000
-Message-ID: <373674.c2589548443@nixpkgs.nixlore.dev>
-In-Reply-To: <373674@nixpkgs.nixlore.dev>
-References: <373674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] appium-inspector: init at 2024.12.1
+Date: Tue, 14 Jan 2025 10:29:21 +0000
+Message-ID: <373677.merged.1736850561@nixpkgs.nixlore.dev>
+In-Reply-To: <373677@nixpkgs.nixlore.dev>
+References: <373677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373674#issuecomment-2589548443
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373677
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like all this needs is a tiny change in the assertion, so I'm marking this as a good first issue.
-
-This is the line that needs to be changed:
-https://github.com/NixOS/nixpkgs/blob/635e887b48521e912a516625eee7df6cf0eba9c1/nixos/modules/services/home-automation/home-assistant.nix#L276
+Merged into release-24.11 as 0e50d7980fbdb437996b7e73429eebdf2b7b2fdc.

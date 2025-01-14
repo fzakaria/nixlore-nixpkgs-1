@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] thunderbird-128-unwrapped: 128.5.2esr -> 128.6.0esr
-Date: Tue, 14 Jan 2025 08:21:33 +0000
-Message-ID: <372860.merged.1736842893@nixpkgs.nixlore.dev>
-In-Reply-To: <372860@nixpkgs.nixlore.dev>
-References: <372860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hyperv-guest: drop fb_hyperv in favor of drm_hyperv
+Date: Tue, 14 Jan 2025 08:55:21 +0000
+Message-ID: <372743.c2589353300@nixpkgs.nixlore.dev>
+In-Reply-To: <372743@nixpkgs.nixlore.dev>
+References: <372743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372860
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372743#issuecomment-2589353300
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as a78c63a084314c55196488cf2252c5f6ea5c67a4.
+Kernel config change looks good.

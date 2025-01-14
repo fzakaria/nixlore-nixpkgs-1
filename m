@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tippecanoe: 2.73.0 -> 2.74.0
-Date: Tue, 14 Jan 2025 04:38:12 +0000
-Message-ID: <373627.patch.e427b8dae3b1@nixpkgs.nixlore.dev>
-In-Reply-To: <373627@nixpkgs.nixlore.dev>
-References: <373627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.contourpy: fix cross build
+Date: Tue, 14 Jan 2025 04:40:17 +0000
+Message-ID: <373628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373627/commits/e427b8dae3b1e4c09338a08a45994d74074df282
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373628
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tippecanoe/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The recent cross fix for contourpy (https://github.com/NixOS/nixpkgs/pull/369631) didn't quite cut it as it was referring to the wrong python site packages whenever it was built against any other python interpreter version.
 
-diff --git a/pkgs/by-name/ti/tippecanoe/package.nix b/pkgs/by-name/ti/tippecanoe/package.nix
-index 458dc34e40be..f4e1bdb7b32d 100644
---- a/pkgs/by-name/ti/tippecanoe/package.nix
-+++ b/pkgs/by-name/ti/tippecanoe/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tippecanoe";
--  version = "2.73.0";
-+  version = "2.74.0";
- 
-   src = fetchFromGitHub {
-     owner = "felt";
-     repo = "tippecanoe";
-     rev = finalAttrs.version;
--    hash = "sha256-IQEtfLRWe0/R6FSGzyar+qcpng0nm3LcyBb352TLZrs=";
-+    hash = "sha256-LOy9q2Qc47DQxPkAt2mmlmrJUcoL+hBpm0dFI4oZo/0=";
-   };
- 
-   buildInputs = [
+Also the `nuke-refs` was used incorrectly which is fixed here.
+
+This PR contains both commits, the one which was merged to staging recently, and another one which fixes it properly.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373628
+base-commit: 36d0b436dc9b4236aef6638f4bc101bc64c3e422

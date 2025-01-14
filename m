@@ -1,47 +1,71 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "PerchunPak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cruft: 2.15.0 -> 2.16.0
-Date: Tue, 14 Jan 2025 15:47:39 +0000
-Message-ID: <373763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cruft: 2.15.0 -> 2.16.0
+Date: Tue, 14 Jan 2025 15:47:40 +0000
+Message-ID: <373763.patch.1f9a92d204bb@nixpkgs.nixlore.dev>
+In-Reply-To: <373763@nixpkgs.nixlore.dev>
+References: <373763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373763/commits/1f9a92d204bb616efd3638021abcf26871d7ced6
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cruft/cruft: Allows you to maintain all the necessary boilerplate for building projects
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cr/cruft/package.nix | 28 ++++++++++++++++++----------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373763
-base-commit: 21923b5917b798a433e6cf7150f1ec5830e5eec5
+diff --git a/pkgs/by-name/cr/cruft/package.nix b/pkgs/by-name/cr/cruft/package.nix
+index 496afcc4939d..fb64c38e861b 100644
+--- a/pkgs/by-name/cr/cruft/package.nix
++++ b/pkgs/by-name/cr/cruft/package.nix
+@@ -5,30 +5,38 @@
+ }:
+ python3Packages.buildPythonApplication rec {
+   pname = "cruft";
+-  version = "2.15.0";
++  version = "2.16.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "cruft";
+     repo = "cruft";
+-    rev = version;
+-    hash = "sha256-qIVyNMoI3LsoOV/6XPa60Y1vTRvkezesF7wF9WVSLGk=";
++    tag = version;
++    hash = "sha256-hUucSfgDBlT5jVk/oF8JjbcYhjHgkprfGRwsSNfgjfg=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'version = "0.0.0"' 'version = "${version}"'
++  '';
++
+   build-system = with python3Packages; [
+-    poetry-core
++    hatchling
+   ];
+ 
+   nativeCheckInputs = with python3Packages; [
+     pytest7CheckHook
+   ];
+ 
+-  dependencies = with python3Packages; [
+-    click
+-    cookiecutter
+-    gitpython
+-    typer
+-  ];
++  dependencies =
++    with python3Packages;
++    [
++      click
++      cookiecutter
++      gitpython
++      typer
++    ]
++    ++ lib.optional (pythonOlder "3.11") python3Packages.toml;
+ 
+   pythonImportsCheck = "cruft";
+ 

@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dashy-ui: Pin nodejs to a supported version
-Date: Tue, 14 Jan 2025 07:21:08 +0000
-Message-ID: <371920.merged.1736839268@nixpkgs.nixlore.dev>
-In-Reply-To: <371920@nixpkgs.nixlore.dev>
-References: <371920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] drat-trim: fix `gcc-14` build
+Date: Tue, 14 Jan 2025 07:22:00 +0000
+Message-ID: <372049.merged.1736839320@nixpkgs.nixlore.dev>
+In-Reply-To: <372049@nixpkgs.nixlore.dev>
+References: <372049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371920
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372049
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c549556fea109d69289b0a5d185867d5a6f97db.
+Merged into master as 646e77445c573653dd19b7da8bce680f8042e1fd.

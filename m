@@ -1,20 +1,27 @@
-From: "BashBandito" <BashBandito@users.noreply.github.com>
+From: "Tochiaha" <Tochiaha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: vivaldi-snapshots
-Date: Tue, 07 Jan 2025 16:39:21 +0000
-Message-ID: <330528.c2575756444@nixpkgs.nixlore.dev>
-In-Reply-To: <330528@nixpkgs.nixlore.dev>
-References: <330528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pcre2-py: init at 0.4.0
+Date: Tue, 14 Jan 2025 17:43:12 +0000
+Message-ID: <330193.rc1915335598@nixpkgs.nixlore.dev>
+In-Reply-To: <330193.rc1837002256@nixpkgs.nixlore.dev>
+References: <330193@nixpkgs.nixlore.dev> <330193.rc1837002256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330528#issuecomment-2575756444
-X-GitHub-Login: BashBandito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330193#discussion_r1915335598
+X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I've come to realize that beta versions of software are not accommodated on NixOS. I say this because my pleas for Thunderbird Beta were also ignored and that was the response I received, so I have zero hope that this thread will ever be considered.
-> > I reopened it, but I doubt it will get anywhere.
-> 
-> Understandable, no worries. I agree that unstable versions aren't really explored in nixpkgs. My logic is that if the issue is open, it could be more visible to people willing to contribute. And we already have things like Firefox Beta/Developer, so the chances are there. I would even try to tackle this myself if I didn't switch to Zen.
+> diff --git a/pkgs/development/python-modules/pcre2-py/default.nix b/pkgs/development/python-modules/pcre2-py/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +  version = "0.4.0";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "grtetrault";
+> +    repo = "pcre2.py";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-NPpI3IWg58num0MZjlEam37Qz9D3dDMhFjfVXB8ugOg=";
 
-Fair enough. I'll keep it open :)
+Using fetchmodules = false no need to change the hash value again

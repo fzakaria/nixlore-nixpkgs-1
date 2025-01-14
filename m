@@ -1,31 +1,37 @@
-From: "sanderhollaar" <sanderhollaar@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etc-overlay: fix chmod call in activation script
-Date: Tue, 14 Jan 2025 15:38:16 +0000
-Message-ID: <373712.rc1915071300@nixpkgs.nixlore.dev>
-In-Reply-To: <373712.rc1915027718@nixpkgs.nixlore.dev>
-References: <373712@nixpkgs.nixlore.dev> <373712.rc1915027718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] bird: 2.16 -> 2.16.1
+Date: Tue, 14 Jan 2025 15:41:11 +0000
+Message-ID: <373758.c2590284899@nixpkgs.nixlore.dev>
+In-Reply-To: <373758@nixpkgs.nixlore.dev>
+References: <373758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373712#discussion_r1915071300
-X-GitHub-Login: sanderhollaar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373758#issuecomment-2590284899
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/etc/etc.nix b/nixos/modules/system/etc/etc.nix
-> @@ -268,10 +268,10 @@ in
-> [...]
->              ${lib.optionalString config.system.etc.overlay.mutable ''
->                # These directories are usually created in initrd,
-> -              # but we need to create them here when we didn't we're called directly,
-> +              # but we need to create them here when we're called directly,
->                # for instance by nixos-enter
->                mkdir --parents /.rw-etc/upper /.rw-etc/work
-> -              chmod --recursive 0755 /.rw-etc
-> +              chmod 0755 /.rw-etc /.rw-etc/upper /.rw-etc/work
+## `nixpkgs-review` result
 
-Yes.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The recursive `chmod` makes ssh secret keys world-readable, which causes `sshd` refuse to (re)start.
+Command: `nixpkgs-review pr 373758`
 
-https://github.com/NixOS/nixpkgs/issues/373691 - nixos/modules/system/etc/etc.nix: chmod --recursive 0755 /.rw-etc should not be recursive? breaks ssh
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.bird
+
+  :white_check_mark: 1 package built:
+
+- bird
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bird

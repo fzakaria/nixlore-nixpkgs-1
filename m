@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tmuxPlugins.tmux-which-key: init at 0-unstable-2024-06-08
-Date: Tue, 14 Jan 2025 13:45:23 +0000
-Message-ID: <372455.rc1914837409@nixpkgs.nixlore.dev>
-In-Reply-To: <372455.patch.d5bc05a4c961@nixpkgs.nixlore.dev>
-References: <372455@nixpkgs.nixlore.dev> <372455.patch.d5bc05a4c961@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jan 2025 13:46:10 +0000
+Message-ID: <372455.rc1914838959@nixpkgs.nixlore.dev>
+In-Reply-To: <372455.rc1914837409@nixpkgs.nixlore.dev>
+References: <372455@nixpkgs.nixlore.dev> <372455.rc1914837409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372455#discussion_r1914837409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372455#discussion_r1914838959
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    check-jsonschema
 > +    (python3.withPackages (ps: with ps; [ pyyaml ]))
 
-If the plugin is a python script it might be better to patch it to use this python instead of propagating it everywhere.
+You could try using `patchShebangs` in postInstall and have the python env in buildInputs.

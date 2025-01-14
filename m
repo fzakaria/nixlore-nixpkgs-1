@@ -1,17 +1,15 @@
-From: "pingiun" <pingiun@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyrus-imapd: fix sieveshell
-Date: Tue, 14 Jan 2025 17:04:10 +0000
-Message-ID: <373751.r2550459566@nixpkgs.nixlore.dev>
-In-Reply-To: <373751@nixpkgs.nixlore.dev>
-References: <373751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-facter: 0.3.0 -> 0.3.1
+Date: Tue, 14 Jan 2025 17:04:35 +0000
+Message-ID: <373779.c2590583512@nixpkgs.nixlore.dev>
+In-Reply-To: <373779@nixpkgs.nixlore.dev>
+References: <373779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373751#pullrequestreview-2550459566
-X-GitHub-Login: pingiun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373779#issuecomment-2590583512
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pingiun <pingiun@users.noreply.github.com>
+https://github.com/nix-community/nixos-facter/releases/tag/v0.3.1

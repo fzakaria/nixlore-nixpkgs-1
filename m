@@ -1,19 +1,20 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archiver: tag with knownVulnerabilities for CVE-2024-0406
-Date: Tue, 14 Jan 2025 03:26:15 +0000
-Message-ID: <373586.r2548692463@nixpkgs.nixlore.dev>
-In-Reply-To: <373586@nixpkgs.nixlore.dev>
-References: <373586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] frigate: fix event preview
+Date: Tue, 14 Jan 2025 03:50:18 +0000
+Message-ID: <373614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373586#pullrequestreview-2548692463
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373614
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #372427.
 
-Feel free to also remove the package since it's no longer maintained. Thanks for reporting this!
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373614
+base-commit: 08c58a2b0f0081cba294f5419cc38e94c179c1f3

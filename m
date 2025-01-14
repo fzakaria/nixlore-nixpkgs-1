@@ -1,26 +1,17 @@
-From: "Nobody-alias-N" <Nobody-alias-N@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin-native: 1.9.24 -> 2.1.0
-Date: Tue, 14 Jan 2025 06:34:57 +0000
-Message-ID: <373635.c2589141560@nixpkgs.nixlore.dev>
-In-Reply-To: <373635@nixpkgs.nixlore.dev>
-References: <373635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ags: 1.8.2 -> 2.2.1
+Date: Tue, 14 Jan 2025 06:36:31 +0000
+Message-ID: <373562.r2548913306@nixpkgs.nixlore.dev>
+In-Reply-To: <373562@nixpkgs.nixlore.dev>
+References: <373562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373635#issuecomment-2589141560
-X-GitHub-Login: Nobody-alias-N
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373562#pullrequestreview-2548913306
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Please also add a release-notes, prompting users to switch to `ags_1` if they want to retain compatibility with previous config. 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 373635`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kotlin-native
+As this is a backwards incompatible change, we should not backport it.

@@ -1,17 +1,26 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_osmium-tool:_1.16.0_=E2=86=92_1.17.0?=
-Date: Tue, 14 Jan 2025 15:33:19 +0000
-Message-ID: <373753.r2550114668@nixpkgs.nixlore.dev>
-In-Reply-To: <373753@nixpkgs.nixlore.dev>
-References: <373753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] disko: 1.10.0 -> 1.11.0
+Date: Tue, 14 Jan 2025 15:35:20 +0000
+Message-ID: <373756.c2590267234@nixpkgs.nixlore.dev>
+In-Reply-To: <373756@nixpkgs.nixlore.dev>
+References: <373756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373753#pullrequestreview-2550114668
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373756#issuecomment-2590267234
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approving now. 
+## `nixpkgs-review` result
 
-@sikmir , thanks for migrating to `nlohmann_json` to replace the patches.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373756`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- disko

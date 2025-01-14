@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubedock: 0.17.1 -> 0.18.0
-Date: Tue, 14 Jan 2025 01:49:48 +0000
-Message-ID: <373605.patch.30f497ec779b@nixpkgs.nixlore.dev>
-In-Reply-To: <373605@nixpkgs.nixlore.dev>
-References: <373605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Firefox: 134.0 -> 134.0.1
+Date: Tue, 14 Jan 2025 01:52:43 +0000
+Message-ID: <373585.merged.1736819563@nixpkgs.nixlore.dev>
+In-Reply-To: <373585@nixpkgs.nixlore.dev>
+References: <373585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373605/commits/30f497ec779b990952ba0a7c551cce5bb9e77e5e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373585
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubedock/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ku/kubedock/package.nix b/pkgs/by-name/ku/kubedock/package.nix
-index b1c15a4b1ef9..317733741cdb 100644
---- a/pkgs/by-name/ku/kubedock/package.nix
-+++ b/pkgs/by-name/ku/kubedock/package.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kubedock";
--  version = "0.17.1";
-+  version = "0.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "joyrex2001";
-     repo = "kubedock";
-     rev = version;
--    hash = "sha256-413VUnVYPHKoy9r/XQ4An/TNfEjozsGANfKawFN7Y08=";
-+    hash = "sha256-axJNlmQfcltmFHNiCkQiK7l2KydvP8HEiHqN6JwsrjQ=";
-   };
- 
--  vendorHash = "sha256-S/0oyps1zrbncfy31C6SV13gt/oE+GeXGxD0KaKCn/s=";
-+  vendorHash = "sha256-9mPcHMNAkjO8Ae9HcgvdR2+UUPMYmE2oTfYksZ/KL+Y=";
- 
-   # config.Build not defined as it would break r-ryantm
-   ldflags = [
+Merged into master as 5593fccdd20bd2f47a60f55d799a99f36f90795d.

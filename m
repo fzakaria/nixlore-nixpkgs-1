@@ -1,17 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Reduce stub-ld build time closure
-Date: Tue, 14 Jan 2025 17:34:48 +0000
-Message-ID: <373776.c2590660955@nixpkgs.nixlore.dev>
-In-Reply-To: <373776@nixpkgs.nixlore.dev>
-References: <373776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] libsearpc: 3.3-20230626 -> 3.3-20241031 fix build with GCC14
+Date: Tue, 14 Jan 2025 17:36:10 +0000
+Message-ID: <373788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373776#issuecomment-2590660955
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373788
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What is the reason for needing it to be statically linked actually?
+Bot-based backport to `release-24.11`, triggered by a label in #368185.
 
-They also need to be relocatable on top of statically linked because the actual elf binary is already mapped when the link-loader is executed. Chaining elf interpreter would be quite difficult to implement since it's unclear what state the first link-loader would left behind before entering the second one.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373788
+base-commit: 9c6b49aeac36e2ed73a8c472f1546f6d9cf1addc

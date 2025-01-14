@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
-Date: Tue, 14 Jan 2025 10:08:03 +0000
-Message-ID: <373563.c2589504336@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jan 2025 10:09:05 +0000
+Message-ID: <373563.c2589506492@nixpkgs.nixlore.dev>
 In-Reply-To: <373563@nixpkgs.nixlore.dev>
 References: <373563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#issuecomment-2589504336
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#issuecomment-2589506492
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5083
+@ofborg build python313Packages.web3

@@ -1,17 +1,17 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchFromGitHub: use the API tarball endpoint for `private`
-Date: Mon, 13 Jan 2025 23:18:38 +0000
-Message-ID: <321484.c2588430577@nixpkgs.nixlore.dev>
-In-Reply-To: <321484@nixpkgs.nixlore.dev>
-References: <321484@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodePackages.webtorrent-cli
+Date: Tue, 14 Jan 2025 23:37:44 +0000
+Message-ID: <321300.c2591321819@nixpkgs.nixlore.dev>
+In-Reply-To: <321300@nixpkgs.nixlore.dev>
+References: <321300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321484#issuecomment-2588430577
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321300#issuecomment-2591321819
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Missing enhancement: most? github enterprise instances have SAML/OIDC protection and redirects in front of the instance. So fetchurl will never reach the download and will get redirected to the login page.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Would it be a good enhancement to call the tarball API without "private" being set and a different flag instead? "private" requires special ENV to get set and i would love to see support for nix.conf netrc-file or access-tokens which may get used
+https://discourse.nixos.org/t/buildnpmpackage-enotcached/58832/1

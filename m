@@ -1,61 +1,55 @@
-From: "Eloy Coto" <eloy.coto@acalustra.com>
+From: "TooDistractedToFocus" <TooDistractedToFocus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] espflash: 3.2.0 -> 3.3.0
-Date: Tue, 14 Jan 2025 11:29:52 +0000
-Message-ID: <373704.patch.8b708df01aac@nixpkgs.nixlore.dev>
-In-Reply-To: <373704@nixpkgs.nixlore.dev>
-References: <373704@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_seahub_11.0.12_=E2=86=92_12.0.7?=
+Date: Tue, 14 Jan 2025 11:30:01 +0000
+Message-ID: <373705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373704/commits/8b708df01aac94a650ca4a74d1d58a834a098ede
-X-GitHub-Login: eloycoto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373705
+X-GitHub-Login: TooDistractedToFocus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added new version of espflash, there is a issue with a docstring, with
-the args[1] when is called using cargo test, so skipping that test and
-I'll submit the change upstream.
+### Nixpkgs version
 
-Test issue:
-https://github.com/esp-rs/espflash/blob/3c5de2b996db21defec41c1b912a481e1133d501/espflash/src/cli/monitor/external_processors.rs#L22
+- Unstable (25.05)
 
-Release:
-https://github.com/esp-rs/espflash/releases/tag/v3.3.0
+### Package name
 
-Signed-off-by: Eloy Coto <eloy.coto@acalustra.com>
+seahub
+
+### Upstream version
+
+12.0.7
+
+### Nixpkgs version
+
+11.0.12
+
+### Changelog
+
+_No response_
+
+### Notify maintainers
+
+@greizgh @schmittlauch @melvyn2
 ---
- pkgs/by-name/es/espflash/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/es/espflash/package.nix b/pkgs/by-name/es/espflash/package.nix
-index cacf6c09070a..30974ff77b20 100644
---- a/pkgs/by-name/es/espflash/package.nix
-+++ b/pkgs/by-name/es/espflash/package.nix
-@@ -15,13 +15,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "espflash";
--  version = "3.2.0";
-+  version = "3.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "esp-rs";
-     repo = "espflash";
-     tag = "v${version}";
--    hash = "sha256-X9VTwXk/6zAkQb5P9Wz8Pt4oIt2xXfff9dhGb8wauG4=";
-+    hash = "sha256-8qFq+OyidW8Bwla6alk/9pXLe3zayHkz5LsqI3jwgY0=";
-   };
- 
-   nativeBuildInputs = [
-@@ -43,7 +43,10 @@ rustPlatform.buildRustPackage rec {
-       SystemConfiguration
-     ];
- 
--  cargoHash = "sha256-3xUDsznzIRlfGwVuIH1+Ub5tE/ST981KZS/2TAKaBAE=";
-+  cargoHash = "sha256-04bBLTpsQNDP0ExvAOjwp3beOktC8rQqFtfEu6d+DWY=";
-+  checkFlags = [
-+    "--skip cli::monitor::external_processors"
-+  ];
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd espflash \
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/373705

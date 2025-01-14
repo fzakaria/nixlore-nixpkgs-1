@@ -1,15 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] astroterm: init at 1.0.4, maintainers: add da-luce
-Date: Tue, 14 Jan 2025 19:57:03 +0000
-Message-ID: <373316.c2590987838@nixpkgs.nixlore.dev>
-In-Reply-To: <373316@nixpkgs.nixlore.dev>
-References: <373316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dvdauthor: fix cross build
+Date: Tue, 14 Jan 2025 20:19:02 +0000
+Message-ID: <373460.r2550933940@nixpkgs.nixlore.dev>
+In-Reply-To: <373460@nixpkgs.nixlore.dev>
+References: <373460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373316#issuecomment-2590987838
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373460#pullrequestreview-2550933940
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our argtable is PIC. So it would be good make `-no-pie` optional :)
+Approved.
+
+darn, and those two patches i linked don't apply cleanly against the current release. configuring it as you've done here is probably the most pragmatic fix, then.
+
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>

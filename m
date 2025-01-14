@@ -1,373 +1,93 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Illusion65" <Illusion65@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.levenshtein: 0.26.0 -> 0.27.0
-Date: Tue, 14 Jan 2025 12:35:49 +0000
-Message-ID: <373668.c2589802311@nixpkgs.nixlore.dev>
-In-Reply-To: <373668@nixpkgs.nixlore.dev>
-References: <373668@nixpkgs.nixlore.dev>
+Subject: nss: fails to install provided programs, but no error msg on build/nix-shell -p
+Date: Tue, 14 Jan 2025 12:38:17 +0000
+Message-ID: <373725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373668#issuecomment-2589802311
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373725
+X-GitHub-Login: Illusion65
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Stable (24.11)
 
-Command: `nixpkgs-review pr 373668`
+### Describe the bug
+
+I'm running Caddy and need to provide **certutil** for self-signed certificates, but when I add either **nss** or **nss_latest** to my packages, the build completes with no errors, but the programs provided by **nss** are not available. I also tried with `nix-shell -p nss` - completes with no error, but **certutil** isn't available.
+
+### Steps to reproduce
+
+The simplest way to reproduce:
+
+```
+$ nix-shell -p nss
+this path will be fetched (0.23 MiB download, 1.36 MiB unpacked):
+  /nix/store/ylal7jslp1rjmavpp2szyd6xq4akc1zy-nss-3.101.2-dev
+copying path '/nix/store/ylal7jslp1rjmavpp2szyd6xq4akc1zy-nss-3.101.2-dev' from 'https://cache.nixos.org'...
+
+[nix-shell:~]$ command -v certutil
+
+[nix-shell:~]$ certutil
+The program 'certutil' is not in your PATH. It is provided by several packages.
+You can make it available in an ephemeral shell by typing one of the following:
+  nix-shell -p nss
+  nix-shell -p nss_latest
+```
+I ran `nix-shell -v ...` but it produced much more output than I could reasonably analyze (I can provide that, if needed). I have a couple other servers (running 23.11 & 24.05), all produce the same results.
+
+### Expected behaviour
+
+I expected to have the programs provided by the package
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.52, NixOS, 24.11 (Vicuna), 24.11.712148.edf04b75c13c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.22.1`
+ - channels(root): `"nixos-24.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+
+### Notify maintainers
+
+@mweinelt @ajs124 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.autofaiss
-- python312Packages.autofaiss.dist
-- python313Packages.autofaiss
-- python313Packages.autofaiss.dist
-
-  :white_check_mark: 80 packages built:
-
-- anime-downloader
-- anime-downloader.dist
-- apostrophe
-- atomic-operator
-- atomic-operator.dist
-- creds
-- creds.dist
-- eyewitness
-- gnome-pass-search-provider
-- ibus-engines.uniemoji
-- knowsmore
-- knowsmore.dist
-- mokuro
-- mokuro.dist
-- mov-cli
-- mov-cli.dist
-- nitrokey-fido2-firmware
-- osc-cli
-- osc-cli.dist
-- puddletag
-- puddletag.dist
-- pynitrokey (python312Packages.pynitrokey)
-- pynitrokey.dist (python312Packages.pynitrokey.dist)
-- python312Packages.attacut
-- python312Packages.attacut.dist
-- python312Packages.deepface
-- python312Packages.deepface.dist
-- python312Packages.epitran
-- python312Packages.epitran.dist
-- python312Packages.fire
-- python312Packages.fire.dist
-- python312Packages.fuzzywuzzy
-- python312Packages.fuzzywuzzy.dist
-- python312Packages.levenshtein
-- python312Packages.levenshtein.dist
-- python312Packages.manga-ocr
-- python312Packages.manga-ocr.dist
-- python312Packages.nkdfu
-- python312Packages.nkdfu.dist
-- python312Packages.panphon
-- python312Packages.panphon.dist
-- python312Packages.pdf2docx
-- python312Packages.pdf2docx.dist
-- python312Packages.ssg
-- python312Packages.ssg.dist
-- python312Packages.thefuzz
-- python312Packages.thefuzz.dist
-- trytond (python312Packages.trytond)
-- trytond.dist (python312Packages.trytond.dist)
-- python312Packages.videocr
-- python312Packages.videocr.dist
-- python313Packages.attacut
-- python313Packages.attacut.dist
-- python313Packages.epitran
-- python313Packages.epitran.dist
-- python313Packages.fire
-- python313Packages.fire.dist
-- python313Packages.fuzzywuzzy
-- python313Packages.fuzzywuzzy.dist
-- python313Packages.levenshtein
-- python313Packages.levenshtein.dist
-- python313Packages.nkdfu
-- python313Packages.nkdfu.dist
-- python313Packages.panphon
-- python313Packages.panphon.dist
-- python313Packages.pdf2docx
-- python313Packages.pdf2docx.dist
-- python313Packages.ssg
-- python313Packages.ssg.dist
-- python313Packages.thefuzz
-- python313Packages.thefuzz.dist
-- python313Packages.trytond
-- python313Packages.trytond.dist
-- python313Packages.videocr
-- python313Packages.videocr.dist
-- streamcontroller
-- sublime-music
-- sublime-music.dist
-- ulauncher
-- ulauncher.dist
-
----
-### `aarch64-linux`
-
-  :x: 5 packages failed to build:
-
-- python312Packages.autofaiss
-- python312Packages.autofaiss.dist
-- python313Packages.autofaiss
-- python313Packages.autofaiss.dist
-- streamcontroller
-
-  :white_check_mark: 79 packages built:
-
-- anime-downloader
-- anime-downloader.dist
-- apostrophe
-- atomic-operator
-- atomic-operator.dist
-- creds
-- creds.dist
-- eyewitness
-- gnome-pass-search-provider
-- ibus-engines.uniemoji
-- knowsmore
-- knowsmore.dist
-- mokuro
-- mokuro.dist
-- mov-cli
-- mov-cli.dist
-- nitrokey-fido2-firmware
-- osc-cli
-- osc-cli.dist
-- puddletag
-- puddletag.dist
-- pynitrokey (python312Packages.pynitrokey)
-- pynitrokey.dist (python312Packages.pynitrokey.dist)
-- python312Packages.attacut
-- python312Packages.attacut.dist
-- python312Packages.deepface
-- python312Packages.deepface.dist
-- python312Packages.epitran
-- python312Packages.epitran.dist
-- python312Packages.fire
-- python312Packages.fire.dist
-- python312Packages.fuzzywuzzy
-- python312Packages.fuzzywuzzy.dist
-- python312Packages.levenshtein
-- python312Packages.levenshtein.dist
-- python312Packages.manga-ocr
-- python312Packages.manga-ocr.dist
-- python312Packages.nkdfu
-- python312Packages.nkdfu.dist
-- python312Packages.panphon
-- python312Packages.panphon.dist
-- python312Packages.pdf2docx
-- python312Packages.pdf2docx.dist
-- python312Packages.ssg
-- python312Packages.ssg.dist
-- python312Packages.thefuzz
-- python312Packages.thefuzz.dist
-- trytond (python312Packages.trytond)
-- trytond.dist (python312Packages.trytond.dist)
-- python312Packages.videocr
-- python312Packages.videocr.dist
-- python313Packages.attacut
-- python313Packages.attacut.dist
-- python313Packages.epitran
-- python313Packages.epitran.dist
-- python313Packages.fire
-- python313Packages.fire.dist
-- python313Packages.fuzzywuzzy
-- python313Packages.fuzzywuzzy.dist
-- python313Packages.levenshtein
-- python313Packages.levenshtein.dist
-- python313Packages.nkdfu
-- python313Packages.nkdfu.dist
-- python313Packages.panphon
-- python313Packages.panphon.dist
-- python313Packages.pdf2docx
-- python313Packages.pdf2docx.dist
-- python313Packages.ssg
-- python313Packages.ssg.dist
-- python313Packages.thefuzz
-- python313Packages.thefuzz.dist
-- python313Packages.trytond
-- python313Packages.trytond.dist
-- python313Packages.videocr
-- python313Packages.videocr.dist
-- sublime-music
-- sublime-music.dist
-- ulauncher
-- ulauncher.dist
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 10 packages marked as broken and skipped:
-
-- atomic-operator
-- atomic-operator.dist
-- knowsmore
-- knowsmore.dist
-- python312Packages.trytond
-- python312Packages.trytond.dist
-- python313Packages.trytond
-- python313Packages.trytond.dist
-- trytond
-- trytond.dist
-
-  :x: 14 packages failed to build:
-
-- python312Packages.autofaiss
-- python312Packages.autofaiss.dist
-- python312Packages.epitran
-- python312Packages.epitran.dist
-- python312Packages.panphon
-- python312Packages.panphon.dist
-- python313Packages.attacut
-- python313Packages.attacut.dist
-- python313Packages.autofaiss
-- python313Packages.autofaiss.dist
-- python313Packages.epitran
-- python313Packages.epitran.dist
-- python313Packages.panphon
-- python313Packages.panphon.dist
-
-  :white_check_mark: 47 packages built:
-
-- creds
-- creds.dist
-- mokuro
-- mokuro.dist
-- mov-cli
-- mov-cli.dist
-- nitrokey-fido2-firmware
-- osc-cli
-- osc-cli.dist
-- pynitrokey (python312Packages.pynitrokey)
-- pynitrokey.dist (python312Packages.pynitrokey.dist)
-- python312Packages.attacut
-- python312Packages.attacut.dist
-- python312Packages.fire
-- python312Packages.fire.dist
-- python312Packages.fuzzywuzzy
-- python312Packages.fuzzywuzzy.dist
-- python312Packages.levenshtein
-- python312Packages.levenshtein.dist
-- python312Packages.manga-ocr
-- python312Packages.manga-ocr.dist
-- python312Packages.nkdfu
-- python312Packages.nkdfu.dist
-- python312Packages.pdf2docx
-- python312Packages.pdf2docx.dist
-- python312Packages.ssg
-- python312Packages.ssg.dist
-- python312Packages.thefuzz
-- python312Packages.thefuzz.dist
-- python312Packages.videocr
-- python312Packages.videocr.dist
-- python313Packages.fire
-- python313Packages.fire.dist
-- python313Packages.fuzzywuzzy
-- python313Packages.fuzzywuzzy.dist
-- python313Packages.levenshtein
-- python313Packages.levenshtein.dist
-- python313Packages.nkdfu
-- python313Packages.nkdfu.dist
-- python313Packages.pdf2docx
-- python313Packages.pdf2docx.dist
-- python313Packages.ssg
-- python313Packages.ssg.dist
-- python313Packages.thefuzz
-- python313Packages.thefuzz.dist
-- python313Packages.videocr
-- python313Packages.videocr.dist
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 10 packages marked as broken and skipped:
-
-- atomic-operator
-- atomic-operator.dist
-- knowsmore
-- knowsmore.dist
-- python312Packages.trytond
-- python312Packages.trytond.dist
-- python313Packages.trytond
-- python313Packages.trytond.dist
-- trytond
-- trytond.dist
-
-  :x: 12 packages failed to build:
-
-- python312Packages.autofaiss
-- python312Packages.autofaiss.dist
-- python312Packages.epitran
-- python312Packages.epitran.dist
-- python312Packages.panphon
-- python312Packages.panphon.dist
-- python313Packages.autofaiss
-- python313Packages.autofaiss.dist
-- python313Packages.epitran
-- python313Packages.epitran.dist
-- python313Packages.panphon
-- python313Packages.panphon.dist
-
-  :white_check_mark: 51 packages built:
-
-- creds
-- creds.dist
-- mokuro
-- mokuro.dist
-- mov-cli
-- mov-cli.dist
-- nitrokey-fido2-firmware
-- osc-cli
-- osc-cli.dist
-- pynitrokey (python312Packages.pynitrokey)
-- pynitrokey.dist (python312Packages.pynitrokey.dist)
-- python312Packages.attacut
-- python312Packages.attacut.dist
-- python312Packages.deepface
-- python312Packages.deepface.dist
-- python312Packages.fire
-- python312Packages.fire.dist
-- python312Packages.fuzzywuzzy
-- python312Packages.fuzzywuzzy.dist
-- python312Packages.levenshtein
-- python312Packages.levenshtein.dist
-- python312Packages.manga-ocr
-- python312Packages.manga-ocr.dist
-- python312Packages.nkdfu
-- python312Packages.nkdfu.dist
-- python312Packages.pdf2docx
-- python312Packages.pdf2docx.dist
-- python312Packages.ssg
-- python312Packages.ssg.dist
-- python312Packages.thefuzz
-- python312Packages.thefuzz.dist
-- python312Packages.videocr
-- python312Packages.videocr.dist
-- python313Packages.attacut
-- python313Packages.attacut.dist
-- python313Packages.fire
-- python313Packages.fire.dist
-- python313Packages.fuzzywuzzy
-- python313Packages.fuzzywuzzy.dist
-- python313Packages.levenshtein
-- python313Packages.levenshtein.dist
-- python313Packages.nkdfu
-- python313Packages.nkdfu.dist
-- python313Packages.pdf2docx
-- python313Packages.pdf2docx.dist
-- python313Packages.ssg
-- python313Packages.ssg.dist
-- python313Packages.thefuzz
-- python313Packages.thefuzz.dist
-- python313Packages.videocr
-- python313Packages.videocr.dist
+GitHub: https://github.com/NixOS/nixpkgs/issues/373725

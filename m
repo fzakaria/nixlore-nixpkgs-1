@@ -1,39 +1,26 @@
-From: "sanana" <umutinanerdogan@pm.me>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] freesweep: add sanana as maintainer
-Date: Tue, 14 Jan 2025 18:19:41 +0000
-Message-ID: <373800.patch.d43db7865db3@nixpkgs.nixlore.dev>
-In-Reply-To: <373800@nixpkgs.nixlore.dev>
-References: <373800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-facter: 0.3.0 -> 0.3.1
+Date: Tue, 14 Jan 2025 18:19:42 +0000
+Message-ID: <373779.c2590778089@nixpkgs.nixlore.dev>
+In-Reply-To: <373779@nixpkgs.nixlore.dev>
+References: <373779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373800/commits/d43db7865db390dcb7f840d00d4442d11d98b91f
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373779#issuecomment-2590778089
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/freesweep/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fr/freesweep/package.nix b/pkgs/by-name/fr/freesweep/package.nix
-index 9fff2fa59719..712bede171b2 100644
---- a/pkgs/by-name/fr/freesweep/package.nix
-+++ b/pkgs/by-name/fr/freesweep/package.nix
-@@ -55,12 +55,12 @@ stdenv.mkDerivation {
-     runHook postInstall
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Console minesweeper-style game written in C for Unix-like systems";
-     mainProgram = "freesweep";
-     homepage = "https://github.com/rwestlund/freesweep";
--    license = licenses.gpl2Only;
--    maintainers = with maintainers; [ ];
--    platforms = platforms.unix;
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [ sanana ];
-+    platforms = lib.platforms.unix;
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373779`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nixos-facter

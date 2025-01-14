@@ -1,19 +1,27 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "jboynyc" <jboynyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nsswitch.nix breaks internal DNS resolution for OpenVPN3
-Date: Sun, 12 Jan 2025 01:25:43 +0000
-Message-ID: <339836.c2585534030@nixpkgs.nixlore.dev>
-In-Reply-To: <339836@nixpkgs.nixlore.dev>
-References: <339836@nixpkgs.nixlore.dev>
+Subject: Re: Castopod setup script fails
+Date: Tue, 14 Jan 2025 10:57:00 +0000
+Message-ID: <340034.c2589607795@nixpkgs.nixlore.dev>
+In-Reply-To: <340034@nixpkgs.nixlore.dev>
+References: <340034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339836#issuecomment-2585534030
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340034#issuecomment-2589607795
+X-GitHub-Login: jboynyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry, I don't use openvpn anymore. I didn't have issues like this when I did, though.
+The bug persists in 24.11 as well:
 
-> 4. Try to connect to this resource using a browser, or try to ping the resource - it will NOT work and will fail with a DNS resolution error.
-
-Is this reproducible with `resolvectl`? For example, `resolvectl query internal.lan` (where `internal.lan` is something provided by your VPN's DNS)?
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.53, NixOS, 24.11 (Vicuna), 24.11.713149.a78c63a08431`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(root): `"nixos-24.11-small"`
+ - channels(jboy): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```

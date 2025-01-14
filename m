@@ -1,42 +1,21 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.beartype: disable broken test
-Date: Tue, 14 Jan 2025 18:12:28 +0000
-Message-ID: <373799.patch.b2e321691920@nixpkgs.nixlore.dev>
-In-Reply-To: <373799@nixpkgs.nixlore.dev>
-References: <373799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: replace substituteAll with replaceVars (part 2)
+Date: Tue, 14 Jan 2025 18:14:50 +0000
+Message-ID: <373658.r2550678249@nixpkgs.nixlore.dev>
+In-Reply-To: <373658@nixpkgs.nixlore.dev>
+References: <373658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373799/commits/b2e32169192009fde6fff103a26b9f76164c36e4
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373658#pullrequestreview-2550678249
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/beartype/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/beartype/default.nix b/pkgs/development/python-modules/beartype/default.nix
-index a99da96fff26..dd1a4268a4aa 100644
---- a/pkgs/development/python-modules/beartype/default.nix
-+++ b/pkgs/development/python-modules/beartype/default.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   hatchling,
-   pytestCheckHook,
-+  pythonAtLeast,
-   typing-extensions,
- }:
- 
-@@ -29,6 +30,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "beartype" ];
- 
-+  # this test is not run upstream, and broke in 3.13 (_nparams removed)
-+  disabledTests = lib.optionals (pythonAtLeast "3.13") [
-+    "test_door_is_subhint"
-+  ];
-+
-   meta = {
-     description = "Fast runtime type checking for Python";
-     homepage = "https://github.com/beartype/beartype";
+All changes look good and very straightforward. Due to `replaceVars` checks, I know that if there are missing replacements or failed replacements, building the package would expose them. That's great.
+
+I also love that this is a net negative LOC change.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

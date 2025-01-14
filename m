@@ -1,39 +1,39 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] libretro.flycast: 0-unstable-2025-01-09 -> 0-unstable-2025-01-10
-Date: Tue, 14 Jan 2025 21:29:26 +0000
-Message-ID: <373856.patch.0c1b04c8b680@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] libretro.play: 0-unstable-2025-01-09 -> 0-unstable-2025-01-11
+Date: Tue, 14 Jan 2025 21:29:27 +0000
+Message-ID: <373856.patch.710d275efcaf@nixpkgs.nixlore.dev>
 In-Reply-To: <373856@nixpkgs.nixlore.dev>
 References: <373856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373856/commits/0c1b04c8b6807c1e216083591e787aa1a36097c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373856/commits/710d275efcafa85d15965e72c36ea5ab674f35fc
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/libretro/cores/flycast.nix | 6 +++---
+ pkgs/applications/emulators/libretro/cores/play.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/emulators/libretro/cores/flycast.nix b/pkgs/applications/emulators/libretro/cores/flycast.nix
-index 7d495f00d62c..1c53c152d700 100644
---- a/pkgs/applications/emulators/libretro/cores/flycast.nix
-+++ b/pkgs/applications/emulators/libretro/cores/flycast.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/applications/emulators/libretro/cores/play.nix b/pkgs/applications/emulators/libretro/cores/play.nix
+index 79993a8ddd3f..cb44ae96c122 100644
+--- a/pkgs/applications/emulators/libretro/cores/play.nix
++++ b/pkgs/applications/emulators/libretro/cores/play.nix
+@@ -14,13 +14,13 @@
  }:
  mkLibretroCore {
-   core = "flycast";
+   core = "play";
 -  version = "0-unstable-2025-01-09";
-+  version = "0-unstable-2025-01-10";
++  version = "0-unstable-2025-01-11";
  
    src = fetchFromGitHub {
-     owner = "flyinghead";
-     repo = "flycast";
--    rev = "3114344414dbd8fb08efe1d6a25dbae457a2ec44";
--    hash = "sha256-UgH8L02WkAPaMMUnes6GYLjRbkuY8+9b6LCGaaQWhjQ=";
-+    rev = "2e8984804170afce31a6d85e10ee4e153bbfb5aa";
-+    hash = "sha256-jOOfYZ33SZM39vaJ/OqL7OpvIjuYoSewspOWNVTOBdk=";
+     owner = "jpd002";
+     repo = "Play-";
+-    rev = "2958fa6c5ada62a3150513e4d8b6c4343c1cfbb8";
+-    hash = "sha256-beo3tOUW62tiZISdAAGdeSVrS8w1l8x+JIi0nDDl5wA=";
++    rev = "b35ef5663b809a449a4c89f6e9808fd0a63e7e49";
++    hash = "sha256-P3R8gV4LxorfW0qo8HVOZunK58+/SO5pvlmij/HlnKw=";
      fetchSubmodules = true;
    };
  

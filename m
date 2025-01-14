@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bet4it" <bet4it@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mattermostLatest: init at 10.4.1; mattermost: 9.11.6 -> 9.11.7
-Date: Tue, 14 Jan 2025 04:06:10 +0000
-Message-ID: <373113.c2588901819@nixpkgs.nixlore.dev>
-In-Reply-To: <373113@nixpkgs.nixlore.dev>
-References: <373113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: add aarch64-linux
+Date: Tue, 14 Jan 2025 04:12:32 +0000
+Message-ID: <373536.c2588907633@nixpkgs.nixlore.dev>
+In-Reply-To: <373536@nixpkgs.nixlore.dev>
+References: <373536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373113#issuecomment-2588901819
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373536#issuecomment-2588907633
+X-GitHub-Login: bet4it
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2193
+![Screenshot from 2025-01-14 12-06-34](https://github.com/user-attachments/assets/7b102247-d18b-4967-8dfa-00fea5d50d54)
+The application UI displays incorrectly. Works fine when I use AppImage directly.

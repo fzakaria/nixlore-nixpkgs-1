@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lanzaboote-tool: use tag in src, do not reference src, remove with lib in meta, add update script, 0.3.0 -> 0.4.1
-Date: Tue, 14 Jan 2025 20:46:02 +0000
-Message-ID: <368246.rc1915576857@nixpkgs.nixlore.dev>
-In-Reply-To: <368246.patch.193179855be7@nixpkgs.nixlore.dev>
-References: <368246@nixpkgs.nixlore.dev> <368246.patch.193179855be7@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jan 2025 20:48:29 +0000
+Message-ID: <368246.rc1915579666@nixpkgs.nixlore.dev>
+In-Reply-To: <368246.rc1915576857@nixpkgs.nixlore.dev>
+References: <368246@nixpkgs.nixlore.dev> <368246.rc1915576857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368246#discussion_r1915576857
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368246#discussion_r1915579666
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +      mv $out/bin/lzbt{-systemd,}
 > +    fi
 
-Could you elaborate why we need a condition here? Why is this not always the case?
-
-Couldn't we just move this to `-unwrapped` immediately?
+I actually did that because mainProgram, and that was the only binary there.

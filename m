@@ -1,30 +1,19 @@
-From: "Moraxyc" <i@qaq.li>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cyrus-imapd: fix sieveshell
-Date: Tue, 14 Jan 2025 14:25:09 +0000
-Message-ID: <373751.patch.1c22128caa3b@nixpkgs.nixlore.dev>
-In-Reply-To: <373751@nixpkgs.nixlore.dev>
-References: <373751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpng: 1.6.43 -> 1.6.46
+Date: Tue, 14 Jan 2025 14:26:44 +0000
+Message-ID: <373737.r2549878362@nixpkgs.nixlore.dev>
+In-Reply-To: <373737@nixpkgs.nixlore.dev>
+References: <373737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373751/commits/1c22128caa3b48882821a9228f3dd507c1c71d20
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373737#pullrequestreview-2549878362
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cy/cyrus-imapd/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/by-name/cy/cyrus-imapd/package.nix b/pkgs/by-name/cy/cyrus-imapd/package.nix
-index c2e6ddd804fe..afb1fef30293 100644
---- a/pkgs/by-name/cy/cyrus-imapd/package.nix
-+++ b/pkgs/by-name/cy/cyrus-imapd/package.nix
-@@ -126,6 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
-         [
-           zlib
-           cyrus_sasl
-+          sqlite
-         ]
-         # Darwin doesn't have libuuid, try to build without it
-         ++ lib.optional (!stdenv.hostPlatform.isDarwin) libuuid;
+Changes LGTM.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

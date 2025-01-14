@@ -1,19 +1,17 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "earldouglas" <earldouglas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.jsonconversion: relax numpy
-Date: Tue, 14 Jan 2025 00:51:23 +0000
-Message-ID: <373057.r2548324971@nixpkgs.nixlore.dev>
-In-Reply-To: <373057@nixpkgs.nixlore.dev>
-References: <373057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jenkins: 2.479.2 -> 2.479.3
+Date: Tue, 14 Jan 2025 01:05:54 +0000
+Message-ID: <373528.r2548347330@nixpkgs.nixlore.dev>
+In-Reply-To: <373528@nixpkgs.nixlore.dev>
+References: <373528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373057#pullrequestreview-2548324971
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373528#pullrequestreview-2548347330
+X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good to me.
-
-Reviewed-by: terlar <terlar@users.noreply.github.com>
+Reviewed-by: earldouglas <earldouglas@users.noreply.github.com>

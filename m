@@ -1,36 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpop: 1.4.20 -> 1.4.21
-Date: Tue, 14 Jan 2025 12:47:07 +0000
-Message-ID: <373726.patch.2b492ee652bb@nixpkgs.nixlore.dev>
-In-Reply-To: <373726@nixpkgs.nixlore.dev>
-References: <373726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nautilus: fix cross compilation
+Date: Tue, 14 Jan 2025 12:48:14 +0000
+Message-ID: <373662.c2589828464@nixpkgs.nixlore.dev>
+In-Reply-To: <373662@nixpkgs.nixlore.dev>
+References: <373662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373726/commits/2b492ee652bbff957a4dbf4459bc4369968ff323
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373662#issuecomment-2589828464
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mpop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I am not sure the fix works as intended
+```
+> rg localsearch /nix/store/15da83wrcqwyl68hwv6jdgh4wvlj8g30-nautilus-aarch64-unknown-linux-gnu-47.1/
+/nix/store/15da83wrcqwyl68hwv6jdgh4wvlj8g30-nautilus-aarch64-unknown-linux-gnu-47.1/share/dbus-1/services/org.gnome.Nautilus.Tracker3.Miner.Files.service
+3:Exec=/app/libexec/localsearch-3 --domain-ontology /nix/store/15da83wrcqwyl68hwv6jdgh4wvlj8g30-nautilus-aarch64-unknown-linux-gnu-47.1/share/localsearch3/domain-ontologies/org.gnome.Nautilus.domain.rule --initial-sleep 0
+5:# Miner details needed for localsearch-control
 
-diff --git a/pkgs/applications/networking/mpop/default.nix b/pkgs/applications/networking/mpop/default.nix
-index c0fab98d6102..7cd4d9349997 100644
---- a/pkgs/applications/networking/mpop/default.nix
-+++ b/pkgs/applications/networking/mpop/default.nix
-@@ -21,11 +21,11 @@ assert lib.assertOneOf "sslLibrary" sslLibrary [
- 
- stdenv.mkDerivation rec {
-   pname = "mpop";
--  version = "1.4.20";
-+  version = "1.4.21";
- 
-   src = fetchurl {
-     url = "https://marlam.de/${pname}/releases/${pname}-${version}.tar.xz";
--    sha256 = "sha256-Ncx94X492spHQ4Y0ZEiPjIKoOsGzdk/d1/QjiBQ1v0s=";
-+    sha256 = "sha256-TKDR4NATZv4+DPSQ2I0VTfURJ4+1lWOHE748pnVmWFU=";
-   };
- 
-   nativeBuildInputs = [
+/nix/store/15da83wrcqwyl68hwv6jdgh4wvlj8g30-nautilus-aarch64-unknown-linux-gnu-47.1/share/dbus-1/services/org.gnome.Nautilus.Tracker3.Miner.Extract.service
+3:Exec=/app/libexec/localsearch-extractor-3 --domain-ontology /nix/store/15da83wrcqwyl68hwv6jdgh4wvlj8g30-nautilus-aarch64-unknown-linux-gnu-47.1/share/localsearch3/domain-ontologies/org.gnome.Nautilus.domain.rule
+5:# Miner details needed for localsearch-control
+```
+I would think those Exec= lines should point to the binary. Maybe a gnome maintainer can check whether it is okay as is or not.

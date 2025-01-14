@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] govulncheck: 1.1.3 -> 1.1.4
-Date: Tue, 14 Jan 2025 14:24:35 +0000
-Message-ID: <373524.merged.1736864675@nixpkgs.nixlore.dev>
-In-Reply-To: <373524@nixpkgs.nixlore.dev>
-References: <373524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/paperless: #242084 follow up to fix defaultText
+Date: Tue, 14 Jan 2025 14:26:12 +0000
+Message-ID: <373472.c2590061810@nixpkgs.nixlore.dev>
+In-Reply-To: <373472@nixpkgs.nixlore.dev>
+References: <373472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373524
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373472#issuecomment-2590061810
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a793dbbbf2d276e7a58f9921b202bff07d0068d0.
+The change to `paperless.dataDir` is fine. I meant the changes related to `paperless.exporter.settings`.

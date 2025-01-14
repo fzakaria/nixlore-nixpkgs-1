@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "cccslater" <cccslater@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readarr: 0.4.6.2711 -> 0.4.8.2726
-Date: Tue, 14 Jan 2025 20:26:34 +0000
-Message-ID: <373422.c2591037582@nixpkgs.nixlore.dev>
-In-Reply-To: <373422@nixpkgs.nixlore.dev>
-References: <373422@nixpkgs.nixlore.dev>
+Subject: Re: Soteria systemd service does not start
+Date: Tue, 14 Jan 2025 20:29:26 +0000
+Message-ID: <373290.c2591042731@nixpkgs.nixlore.dev>
+In-Reply-To: <373290@nixpkgs.nixlore.dev>
+References: <373290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373422#issuecomment-2591037582
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373290#issuecomment-2591042731
+X-GitHub-Login: cccslater
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+I'd love to, but I have no idea how :-)

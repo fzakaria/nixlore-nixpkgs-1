@@ -1,15 +1,17 @@
-From: "luxus" <luxus@users.noreply.github.com>
+From: "ratsclub" <ratsclub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vvenc: 1.12.1 -> 1.13.0
-Date: Tue, 14 Jan 2025 12:10:04 +0000
-Message-ID: <372214.c2589750237@nixpkgs.nixlore.dev>
-In-Reply-To: <372214@nixpkgs.nixlore.dev>
-References: <372214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p2pool: 4.2 -> 4.3
+Date: Tue, 14 Jan 2025 13:13:47 +0000
+Message-ID: <372480.r2549667408@nixpkgs.nixlore.dev>
+In-Reply-To: <372480@nixpkgs.nixlore.dev>
+References: <372480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372214#issuecomment-2589750237
-X-GitHub-Login: luxus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372480#pullrequestreview-2549667408
+X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this breaks some packages, sadly i don't even understand the error :( is it a upstream problem? (having the issue on aarch64-darwin)
+Approved.
+
+Reviewed-by: ratsclub <ratsclub@users.noreply.github.com>

@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdalMinimal: 3.10.0 -> 3.10.1
+Subject: [PATCH 1/1] gdal: 3.10.0 -> 3.10.1
 Date: Tue, 14 Jan 2025 03:19:37 +0000
-Message-ID: <373610.patch.ef103893ca68@nixpkgs.nixlore.dev>
-In-Reply-To: <373610@nixpkgs.nixlore.dev>
-References: <373610@nixpkgs.nixlore.dev>
+Message-ID: <373611.patch.ae561f4e390b@nixpkgs.nixlore.dev>
+In-Reply-To: <373611@nixpkgs.nixlore.dev>
+References: <373611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373610/commits/ef103893ca68261ef3e5ef559cffb63ce277bad7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373611/commits/ae561f4e390bf1384f9415ba5f19d4028bb6577b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goread: 1.7.2 -> 1.7.3
-Date: Tue, 14 Jan 2025 08:32:57 +0000
-Message-ID: <373648.c2589307716@nixpkgs.nixlore.dev>
-In-Reply-To: <373648@nixpkgs.nixlore.dev>
-References: <373648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pigz: add meta.mainProgram
+Date: Tue, 14 Jan 2025 08:33:07 +0000
+Message-ID: <373670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373648#issuecomment-2589307716
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373670
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373670
+base-commit: e87cd4bae48b2fd996095e6c36c09f93d9a2506c

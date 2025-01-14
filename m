@@ -1,17 +1,15 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "av-gal" <av-gal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] autobrr: init at 1.57.0
-Date: Tue, 07 Jan 2025 12:05:12 +0000
-Message-ID: <287593.r2534170886@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jan 2025 07:52:01 +0000
+Message-ID: <287593.c2589238709@nixpkgs.nixlore.dev>
 In-Reply-To: <287593@nixpkgs.nixlore.dev>
 References: <287593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287593#pullrequestreview-2534170886
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287593#issuecomment-2589238709
+X-GitHub-Login: av-gal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: BatteredBunny <BatteredBunny@users.noreply.github.com>
+@SuperSandro2000 friendly ping :)

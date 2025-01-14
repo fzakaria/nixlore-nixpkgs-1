@@ -1,17 +1,27 @@
-From: "TerryGarcia" <TerryGarcia@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplex-chat-desktop: 6.2.3 -> 6.2.4
-Date: Tue, 14 Jan 2025 19:54:45 +0000
-Message-ID: <373766.r2550891718@nixpkgs.nixlore.dev>
-In-Reply-To: <373766@nixpkgs.nixlore.dev>
-References: <373766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sonarr: add settings option
+Date: Tue, 14 Jan 2025 19:55:24 +0000
+Message-ID: <373576.rc1915521258@nixpkgs.nixlore.dev>
+In-Reply-To: <373576.patch.3e40ff7bbe0b@nixpkgs.nixlore.dev>
+References: <373576@nixpkgs.nixlore.dev> <373576.patch.3e40ff7bbe0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373766#pullrequestreview-2550891718
-X-GitHub-Login: TerryGarcia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373576#discussion_r1915521258
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/sonarr.nix b/nixos/modules/services/misc/sonarr.nix
+> @@ -27,6 +36,31 @@ in
+> [...]
+> +          UpdateMechanism = "external";
+> +          Branch = "main";
+> +          InstanceName = "Sonarr";
+> +        '';
+> +      };
+> +
+> +      apiKeyFile = lib.mkOption {
+> +        type = lib.types.path;
 
-Reviewed-by: TerryGarcia <TerryGarcia@users.noreply.github.com>
+Nit: IMO making it nullable with a `null` default is more explicit than an empty string.

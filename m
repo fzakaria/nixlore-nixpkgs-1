@@ -1,15 +1,15 @@
-From: "ReStranger" <ReStranger@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nwg-dock-hyprland hash mismatch in fixed-output derivation
-Date: Tue, 14 Jan 2025 02:30:31 +0000
-Message-ID: <373457.closed.1736821831@nixpkgs.nixlore.dev>
-In-Reply-To: <373457@nixpkgs.nixlore.dev>
-References: <373457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: 0.3.56 -> 0.3.61
+Date: Tue, 14 Jan 2025 02:37:42 +0000
+Message-ID: <373324.merged.1736822262@nixpkgs.nixlore.dev>
+In-Reply-To: <373324@nixpkgs.nixlore.dev>
+References: <373324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373457
-X-GitHub-Login: ReStranger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373324
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 435a03e425fbe3f359d656829147bebb146dc1bd.

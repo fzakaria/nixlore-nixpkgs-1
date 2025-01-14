@@ -1,19 +1,22 @@
 From: "Coda-Coda" <Coda-Coda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lean4: 4.11.0 -> 4.12.0
-Date: Fri, 10 Jan 2025 04:44:25 +0000
-Message-ID: <354670.c2581732490@nixpkgs.nixlore.dev>
-In-Reply-To: <354670@nixpkgs.nixlore.dev>
-References: <354670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lean4: 4.12.0 -> 4.13.0
+Date: Tue, 14 Jan 2025 06:10:10 +0000
+Message-ID: <354671.c2589112719@nixpkgs.nixlore.dev>
+In-Reply-To: <354671@nixpkgs.nixlore.dev>
+References: <354671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354670#issuecomment-2581732490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354671#issuecomment-2589112719
 X-GitHub-Login: Coda-Coda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Hi @jthulhu, I'm having second thoughts about the idea of updating Lean 4 one version at a time (especially since it is pretty much taking longer to merge PRs than it takes for a new version of Lean to be released...)
-> 
-> What's the status of this, @Coda-Coda?
+Closing in favour of https://github.com/NixOS/nixpkgs/pull/373564.
 
-Hi @ehamberg, the discussion is yet to happen but should be happening soon (@jthulhu and I are in contact about this). Bit of a delay over the Christmas holiday period, sorry.
+After discussion with @jthulhu, the current plan is to switch directly to the latest Lean version (currently 4.15) but also including commits in the history for the interim versions.
+
+See also:
+> As discussed https://github.com/NixOS/nixpkgs/pull/331445#issuecomment-2335143842 the intention is to update Lean one version at a time, until the latest stable version, currently 4.13.0.
+
+So, with the new plan, the interim versions won't end up in cache.nixos.org, but hopefully Lean will be up to date (soon) in nixpkgs.

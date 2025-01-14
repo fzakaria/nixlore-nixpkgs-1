@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harlequin: 1.25.2-unstable-2024-12-30 -> 1.25.2
-Date: Tue, 14 Jan 2025 15:15:35 +0000
-Message-ID: <373748.r2550047749@nixpkgs.nixlore.dev>
-In-Reply-To: <373748@nixpkgs.nixlore.dev>
-References: <373748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-bridge: 3.15.1 -> 3.16.0
+Date: Tue, 14 Jan 2025 15:15:54 +0000
+Message-ID: <373623.r2550048966@nixpkgs.nixlore.dev>
+In-Reply-To: <373623@nixpkgs.nixlore.dev>
+References: <373623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373748#pullrequestreview-2550047749
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373623#pullrequestreview-2550048966
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-rev is not updated.
+Reviewed-by: daniel-fahey <daniel-fahey@users.noreply.github.com>

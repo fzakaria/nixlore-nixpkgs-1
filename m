@@ -1,75 +1,50 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lomiri.lomiri-indicator-network: 1.0.2 -> 1.1.0
-Date: Wed, 15 Jan 2025 23:21:00 +0000
-Message-ID: <374165.patch.27f6a1807f9d@nixpkgs.nixlore.dev>
-In-Reply-To: <374165@nixpkgs.nixlore.dev>
-References: <374165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] palemoon-bin: 33.5.0 -> 33.5.1
+Date: Wed, 15 Jan 2025 23:30:14 +0000
+Message-ID: <374166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374165/commits/27f6a1807f9de49b2507d20785523796d955f677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374166
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../lomiri-indicator-network/default.nix      | 23 ++++++++-----------
- 1 file changed, 9 insertions(+), 14 deletions(-)
+https://www.palemoon.org/releasenotes.shtml
+![image](https://github.com/user-attachments/assets/2070628b-bbd2-44ec-8fe3-4511a396db56)
 
-diff --git a/pkgs/desktops/lomiri/services/lomiri-indicator-network/default.nix b/pkgs/desktops/lomiri/services/lomiri-indicator-network/default.nix
-index 58ca6d208779..4cd9ea9e7db3 100644
---- a/pkgs/desktops/lomiri/services/lomiri-indicator-network/default.nix
-+++ b/pkgs/desktops/lomiri/services/lomiri-indicator-network/default.nix
-@@ -34,13 +34,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lomiri-indicator-network";
--  version = "1.0.2";
-+  version = "1.1.0";
- 
-   src = fetchFromGitLab {
-     owner = "ubports";
-     repo = "development/core/lomiri-indicator-network";
--    rev = finalAttrs.version;
--    hash = "sha256-9AQCWCZFbt4XcmKsjoTXJlWOm02/kBhpPxbHRtftNFM=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-pN5M5VKRyo6csmI/vrmp/bonnap3oEdPuHAUJ1PjdOs=";
-   };
- 
-   outputs = [
-@@ -49,21 +49,16 @@ stdenv.mkDerivation (finalAttrs: {
-     "doc"
-   ];
- 
--  patches = [
--    # Move to new lomiri-indicators target
--    # Remove when version > 1.0.2
--    (fetchpatch {
--      name = "0001-lomiri-indicator-network-lomiri-indicators-target.patch";
--      url = "https://gitlab.com/ubports/development/core/lomiri-indicator-network/-/commit/b1e1f7da4b298964eba3caea37b1dace7a6182e9.patch";
--      hash = "sha256-pZKpEn2OJtB1pG/U+6IjtPGiOchRDhdbBHEZbTW7Lx0=";
--    })
--  ];
--
-   postPatch = ''
-     # Override original prefixes
-     substituteInPlace data/CMakeLists.txt \
-       --replace-fail 'pkg_get_variable(DBUS_SESSION_BUS_SERVICES_DIR dbus-1 session_bus_services_dir)' 'pkg_get_variable(DBUS_SESSION_BUS_SERVICES_DIR dbus-1 session_bus_services_dir DEFINE_VARIABLES datadir=''${CMAKE_INSTALL_FULL_SYSCONFDIR})' \
-       --replace-fail 'pkg_get_variable(SYSTEMD_USER_DIR systemd systemduserunitdir)' 'pkg_get_variable(SYSTEMD_USER_DIR systemd systemduserunitdir DEFINE_VARIABLES prefix=''${CMAKE_INSTALL_PREFIX})'
-+
-+    # Fix typo
-+    # Remove when https://gitlab.com/ubports/development/core/lomiri-indicator-network/-/merge_requests/131 merged & in release
-+    substituteInPlace src/indicator/nmofono/wwan/modem.cpp \
-+      --replace-fail 'if (m_isManaged = managed)' 'if (m_isManaged == managed)'
-   '';
- 
-   strictDeps = true;
-@@ -115,7 +110,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postInstall = ''
-     substituteInPlace $out/etc/dbus-1/services/com.lomiri.connectivity1.service \
--      --replace '/bin/false' '${lib.getExe' coreutils "false"}'
-+      --replace-fail '/bin/false' '${lib.getExe' coreutils "false"}'
-   '';
- 
-   passthru = {
+![image](https://github.com/user-attachments/assets/8e448997-c195-4eb6-906b-426809161815)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374166
+base-commit: c7f73ed1ad47009a95815327d478dba0db03c844

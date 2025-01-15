@@ -1,27 +1,31 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_ruby-grpc:_Only_apply_the_GCC_14_patch_if_it?= =?utf-8?q?=E2=80=99s_not_upstream?=
-Date: Wed, 15 Jan 2025 07:22:25 +0000
-Message-ID: <368732.rc1916050773@nixpkgs.nixlore.dev>
-In-Reply-To: <368732.rc1911961173@nixpkgs.nixlore.dev>
-References: <368732@nixpkgs.nixlore.dev> <368732.rc1911961173@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jan 2025 07:35:11 +0000
+Message-ID: <368732.c2591835598@nixpkgs.nixlore.dev>
+In-Reply-To: <368732@nixpkgs.nixlore.dev>
+References: <368732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368732#discussion_r1916050773
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368732#issuecomment-2591835598
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-> @@ -407,17 +407,17 @@ in
-> [...]
-> -        extraPrefix = "third_party/boringssl-with-bazel/src/";
-> -        hash = "sha256-1QyQm5s55op268r72dfExNGV+UyV5Ty6boHa9DQq40U=";
-> -       })
-> -    ];
-> +    env = lib.optionalAttrs (lib.versionOlder attrs.version "1.68.1") {
-> +      NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
-> +    };
-> +    patches = lib.optional (lib.versionOlder attrs.version "1.65.0") (fetchpatch {
+## `nixpkgs-review` result
 
-It’s unlikely that the next patch will have the same version cutoff, but, whatever.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368732`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vagrant
+
+darwin seems like it's been broken for a while:
+https://hydra.nixos.org/job/nixpkgs/trunk/vagrant.aarch64-darwin
+
+current breakage is due to to a vendored zlib which fails to compile with `clang-19`.

@@ -1,15 +1,17 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: androidenv: extras;google;auto not found
-Date: Wed, 15 Jan 2025 15:27:56 +0000
-Message-ID: <373785.c2593204696@nixpkgs.nixlore.dev>
-In-Reply-To: <373785@nixpkgs.nixlore.dev>
-References: <373785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] envoy: 1.32.3 -> 1.33.0
+Date: Wed, 15 Jan 2025 15:29:41 +0000
+Message-ID: <374003.c2593212996@nixpkgs.nixlore.dev>
+In-Reply-To: <374003@nixpkgs.nixlore.dev>
+References: <374003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373785#issuecomment-2593204696
-X-GitHub-Login: hadilq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374003#issuecomment-2593212996
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @alapshin! great observation! This happened because the `extras;google;auto` is listed in [repository2-2.xml](https://dl.google.com/android/repository/repository2-2.xml), where `androidenv/mkrepo.rb` file assumed all of them should be `packages`, not `extras`! It's an exception, so I'll make a PR to handle this.
+> Retried, still `sha256-A4faXoO0WiXLrepk7DV88NavL/fytZa2UPepC+QkR3E=` for me.
+
+I also get `sha256-A4faXoO0WiXLrepk7DV88NavL/fytZa2UPepC+QkR3E=` @katexochen

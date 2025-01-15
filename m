@@ -1,75 +1,49 @@
-From: "Nico Felbinger" <nico@felbinger.eu>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.netbox-plugin-dns: init at 1.1.7
-Date: Wed, 15 Jan 2025 20:33:49 +0000
-Message-ID: <374139.patch.0a9077e4cad0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.netbox-plugin-dns: init at 1.1.7
+Date: Wed, 15 Jan 2025 20:34:15 +0000
+Message-ID: <374139.c2593879639@nixpkgs.nixlore.dev>
 In-Reply-To: <374139@nixpkgs.nixlore.dev>
 References: <374139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374139/commits/0a9077e4cad041649125045b4c124237e8a94812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374139#issuecomment-2593879639
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/netbox-dns/default.nix     | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/netbox-dns/default.nix
-
-diff --git a/pkgs/development/python-modules/netbox-dns/default.nix b/pkgs/development/python-modules/netbox-dns/default.nix
-new file mode 100644
-index 000000000000..b08b3a845198
---- /dev/null
+Import Check still fails:
+```
+django.core.exceptions.ImproperlyConfigured: Requested setting FIELD_CHOICES, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.
+```
+I'm not quiet sure if this can be fixed, so for now I removed them:
+```patch
+index 3c532e31a369..adeb9fbe1881 100644
+--- a/pkgs/development/python-modules/netbox-dns/default.nix
 +++ b/pkgs/development/python-modules/netbox-dns/default.nix
-@@ -0,0 +1,36 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  dnspython,
-+}:
-+buildPythonPackage rec {
-+  pname = "netbox-plugin-dns";
-+  version = "1.1.7";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "peteeckel";
-+    repo = "netbox-plugin-dns";
-+    tag = version;
-+    hash = "sha256-wrVTsVKjGPJCIoSo6uuWtorJBjn4Kh2kYkBXxM88kCo";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    dnspython
-+  ];
-+
-+  # pythonImportsCheck fails due to improperly configured django app
-+
-+  meta = {
-+    description = "Netbox plugin for managing DNS data";
-+    homepage = "https://github.com/peteeckel/netbox-plugin-dns";
-+    changelog = "https://github.com/peteeckel/netbox-plugin-dns/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ felbinger ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c0b4b6e5bfd4..bc13a32b2675 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9156,6 +9156,8 @@ self: super: with self; {
+@@ -4,8 +4,6 @@
+   fetchFromGitHub,
+   setuptools,
+   dnspython,
+-  netbox,
+-  python,
+ }:
+ buildPythonPackage rec {
+   pname = "netbox-plugin-dns";
+@@ -25,15 +23,6 @@ buildPythonPackage rec {
+     dnspython
+   ];
  
-   netbox-bgp = callPackage ../development/python-modules/netbox-bgp { };
- 
-+  netbox-dns = callPackage ../development/python-modules/netbox-dns { };
-+
-   netbox-documents = callPackage ../development/python-modules/netbox-documents { };
- 
-   netbox-plugin-prometheus-sd = callPackage ../development/python-modules/netbox-plugin-prometheus-sd { };
+-  nativeCheckInputs = [ netbox ];
+-
+-  preFixup = ''
+-    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
+-  '';
+-
+-  dontUsePythonImportsCheck = python.pythonVersion != netbox.python.pythonVersion;
+-  pythonImportsCheck = [ "netbox_dns" ];
+-
+   meta = {
+     description = "Netbox plugin for managing DNS data";
+     homepage = "https://github.com/peteeckel/netbox-plugin-dns";
+```

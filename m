@@ -1,43 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.cyclopts: 3.1.5 -> 3.2.0
+Subject: [PATCH 0/1] [Backport release-24.11] pam_u2f: 1.3.0 -> 1.3.1
 Date: Wed, 15 Jan 2025 08:05:38 +0000
-Message-ID: <373960.patch.395b6b3dfac0@nixpkgs.nixlore.dev>
-In-Reply-To: <373960@nixpkgs.nixlore.dev>
-References: <373960@nixpkgs.nixlore.dev>
+Message-ID: <373961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373960/commits/395b6b3dfac0c5b706be889510ed5c79d2dafceb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373961
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/BrianPugh/cyclopts/compare/refs/tags/v3.1.5...v3.2.0
+Bot-based backport to `release-24.11`, triggered by a label in #373818.
 
-Changelog: https://github.com/BrianPugh/cyclopts/releases/tag/v3.2.0
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/development/python-modules/cyclopts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cyclopts/default.nix b/pkgs/development/python-modules/cyclopts/default.nix
-index c998852ac3d9..71dea8620e2d 100644
---- a/pkgs/development/python-modules/cyclopts/default.nix
-+++ b/pkgs/development/python-modules/cyclopts/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "cyclopts";
--  version = "3.1.5";
-+  version = "3.2.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "BrianPugh";
-     repo = "cyclopts";
-     tag = "v${version}";
--    hash = "sha256-iYlQeBR9xuuiTp9mma5okGdAimnEpKd0x4HvC9OkYq0=";
-+    hash = "sha256-U2H/SyVqoNlKAiim6FieEQw0SKK/b9diP9AjXb8PZjg=";
-   };
- 
-   build-system = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/373961
+base-commit: e24b4c09e963677b1beea49d411cd315a024ad3a

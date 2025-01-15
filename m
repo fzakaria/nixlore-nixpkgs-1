@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/codeowners-v2: only run if github.repository_owner is NixOS
-Date: Mon, 13 Jan 2025 20:03:17 +0000
-Message-ID: <360286.c2588081237@nixpkgs.nixlore.dev>
-In-Reply-To: <360286@nixpkgs.nixlore.dev>
-References: <360286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv: upgrade to repository2-3
+Date: Wed, 15 Jan 2025 14:42:01 +0000
+Message-ID: <360151.c2593044416@nixpkgs.nixlore.dev>
+In-Reply-To: <360151@nixpkgs.nixlore.dev>
+References: <360151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360286#issuecomment-2588081237
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360151#issuecomment-2593044416
+X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #373538
+Hey @adrian-gierakowski I just found some time to take a further look at this problem. I see that all the Android tests in devenv are passing now! It's not clear why we blocked this PR! BTW, isn't devenv's problem out of scope for this PR? I think we should merge this one, since it already solved the problem in https://github.com/NixOS/nixpkgs/issues/359918, then later fix up comming issues. What do you think?

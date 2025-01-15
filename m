@@ -1,76 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.django-cache-url: 3.2.2 -> 3.4.5
-Date: Wed, 15 Jan 2025 08:57:44 +0000
-Message-ID: <373990.patch.ed1c058774ef@nixpkgs.nixlore.dev>
-In-Reply-To: <373990@nixpkgs.nixlore.dev>
-References: <373990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.django-cacheops: 7.0.2 -> 7.1
+Date: Wed, 15 Jan 2025 08:57:51 +0000
+Message-ID: <373991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373990/commits/ed1c058774efb00b71035f1015be609693a17053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373991
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: epicserve/django-cache-url@refs/tags/v3.2.2...v3.4.5
----
- .../django-cache-url/default.nix              | 30 ++++++++++++-------
- 1 file changed, 20 insertions(+), 10 deletions(-)
+Changelog: https://github.com/Suor/django-cacheops/blob/7.1/CHANGELOG
 
-diff --git a/pkgs/development/python-modules/django-cache-url/default.nix b/pkgs/development/python-modules/django-cache-url/default.nix
-index 89fdb9df9d83..6caeb87cb973 100644
---- a/pkgs/development/python-modules/django-cache-url/default.nix
-+++ b/pkgs/development/python-modules/django-cache-url/default.nix
-@@ -1,32 +1,42 @@
- {
-   lib,
-   buildPythonPackage,
-+  django,
-   fetchFromGitHub,
-+  pytest-cov-stub,
-   pytestCheckHook,
-+  pythonOlder,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
--  version = "3.2.2";
--  format = "setuptools";
-   pname = "django-cache-url";
-+  version = "3.4.5";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "epicserve";
-     repo = "django-cache-url";
--    rev = "v${version}";
--    sha256 = "0fxma2w6zl3cfl6wnynmlmp8snks67ffz4jcq4qmdc65xv1l204l";
-+    tag = "v${version}";
-+    hash = "sha256-SjTcBYaFMD8XwIlqOgoJrc30FLrpX+M2ZcvZzA9ou6g=";
-   };
- 
--  postPatch = ''
--    # disable coverage tests
--    sed -i '/--cov/d' setup.cfg
--  '';
-+  build-system = [ setuptools ];
-+
-+  nativeCheckInputs = [
-+    django
-+    pytest-cov-stub
-+    pytestCheckHook
-+  ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  pythonImportsCheck = [ "django_cache_url" ];
- 
-   meta = with lib; {
--    homepage = "https://github.com/epicserve/django-cache-url";
-     description = "Use Cache URLs in your Django application";
-+    homepage = "https://github.com/epicserve/django-cache-url";
-+    changelog = "https://github.com/epicserve/django-cache-url/blob/v${version}/CHANGELOG.rst";
-     license = licenses.mit;
-     maintainers = [ ];
-   };
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373991
+base-commit: a712dc6708b682d30659ad5b6f28bf581a7e56c0

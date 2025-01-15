@@ -1,74 +1,51 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "RAVENz46" <RAVENz46@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] servo: 0-unstable-2024-09-09 -> 0-unstable-2025-01-14
-Date: Wed, 15 Jan 2025 10:59:09 +0000
-Message-ID: <373903.rc1916357367@nixpkgs.nixlore.dev>
-In-Reply-To: <373903.patch.57e6060a4467@nixpkgs.nixlore.dev>
-References: <373903@nixpkgs.nixlore.dev> <373903.patch.57e6060a4467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oculante: fix icon, add wayland support
+Date: Wed, 15 Jan 2025 10:59:59 +0000
+Message-ID: <374016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373903#discussion_r1916357367
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374016
+X-GitHub-Login: RAVENz46
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
+## Things done
 
-It builds for me on x86_64-linux, maybe cache issues
+- Fix desktop icon wasn't displayed.
+- Fix unable to execute.
+- change `with lib;` usage in meta section.
 
-I also applied these changes
+Notify package maintainers: @dit7ya @figsoda
 
-```diff
-diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
-index b90a3ec9cc7f..eddb0ebaeafd 100644
---- a/pkgs/by-name/se/servo/package.nix
-+++ b/pkgs/by-name/se/servo/package.nix
-@@ -41,22 +41,24 @@
- let
-   customPython = python3.withPackages (
-     ps: with ps; [
--      #dbus-python
--      #packaging
--      #pip
--      #six
--      #virtualenv
-+      dbus-python
-+      packaging
-+      pip
-+      six
-+      virtualenv
-+    ]
-+  );
-+  runtimePaths = lib.makeLibraryPath (
-+    lib.optionals (stdenv.hostPlatform.isLinux) [
-+      xorg.libXcursor
-+      xorg.libXrandr
-+      xorg.libXi
-+      libxkbcommon
-+      vulkan-loader
-+      wayland
-+      libGL
-     ]
-   );
--  runtimePaths = lib.makeLibraryPath (lib.optionals (stdenv.hostPlatform.isLinux) [
--    xorg.libXcursor
--    xorg.libXrandr
--    xorg.libXi
--    libxkbcommon
--    vulkan-loader
--    wayland
--    libGL
--  ]);
- in
- 
- rustPlatform.buildRustPackage {
-@@ -67,7 +69,7 @@ rustPlatform.buildRustPackage {
-     owner = "servo";
-     repo = "servo";
-     rev = "f5ef8aaed32e6a6da3faca3a710e73cd35c31059";
--    hash = "sha256-SX1OdMAQ42YE0n5LSiLsM1C1Jmr/TwgGMlui+Qhi3W4=";
-+    hash = "sha256-LaAg07Lp/oWNsrtqM6UrqmPAm/ajmPJPZb5O7q9eLO8=";
-   };
- 
-   # need to use a `Cargo.lock` as there are git dependencies
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374016
+base-commit: 32fbeb51744b78d8827f26c1a4c5bdf385e73686

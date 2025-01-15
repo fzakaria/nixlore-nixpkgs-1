@@ -1,57 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.5.4 -> 0.5.5
-Date: Wed, 15 Jan 2025 10:00:09 +0000
-Message-ID: <373234.c2592183344@nixpkgs.nixlore.dev>
-In-Reply-To: <373234@nixpkgs.nixlore.dev>
-References: <373234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/nixpkgs: add option to specify Nixpkgs source path
+Date: Wed, 15 Jan 2025 10:05:36 +0000
+Message-ID: <373201.rc1916280749@nixpkgs.nixlore.dev>
+In-Reply-To: <373201.rc1915654983@nixpkgs.nixlore.dev>
+References: <373201@nixpkgs.nixlore.dev> <373201.rc1915654983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373234#issuecomment-2592183344
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373201#discussion_r1916280749
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/misc/nixpkgs-pin.nix b/nixos/modules/misc/nixpkgs-pin.nix
+> @@ -6,10 +6,21 @@
+>    ...
+>  }:
+>  let
+> -  cfg = config.nixpkgs.flake;
+> +  cfg = config.nixpkgs;
+> +  usingFlakes = lib ? nixosSystem;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 373234`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- alpaca
-- chatd
-- ollama
-- ollama-cuda
-- ollama-rocm
-
----
-### `aarch64-linux`
-
-  :x: 3 packages failed to build:
-
-- alpaca
-- chatd
-- ollama
-
-  :white_check_mark: 1 package built:
-
-- ollama-cuda
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ollama
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- ollama
+Done.

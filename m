@@ -1,26 +1,26 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-settings-daemon: 1.0.0-alpha.4 -> 1.0.0-alpha.5.1
-Date: Wed, 15 Jan 2025 15:26:08 +0000
-Message-ID: <374083.c2593196220@nixpkgs.nixlore.dev>
-In-Reply-To: <374083@nixpkgs.nixlore.dev>
-References: <374083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.Socket6: fix cross build
+Date: Wed, 15 Jan 2025 15:30:26 +0000
+Message-ID: <374086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374083#issuecomment-2593196220
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374086
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Also fixes regular strictDeps build, ref. #178468
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 374083`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cosmic-settings-daemon
+GitHub: https://github.com/NixOS/nixpkgs/pull/374086
+base-commit: 2326fc0dadb0b74131a26981a7f74d9f1cd1914d

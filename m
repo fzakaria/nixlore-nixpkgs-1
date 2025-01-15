@@ -1,30 +1,23 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtkspell2: fix cross build
-Date: Wed, 15 Jan 2025 09:34:20 +0000
-Message-ID: <374001.patch.868b2235d26d@nixpkgs.nixlore.dev>
-In-Reply-To: <374001@nixpkgs.nixlore.dev>
-References: <374001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.django-q2: fix hiredis override (fixes #373982)
+Date: Wed, 15 Jan 2025 09:37:00 +0000
+Message-ID: <373988.rc1916239393@nixpkgs.nixlore.dev>
+In-Reply-To: <373988.patch.5da8a1aebd15@nixpkgs.nixlore.dev>
+References: <373988@nixpkgs.nixlore.dev> <373988.patch.5da8a1aebd15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374001/commits/868b2235d26d18b7789f9d83c53c06eb9d52d48d
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373988#discussion_r1916239393
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gtkspell/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/python-modules/django-q2/default.nix b/pkgs/development/python-modules/django-q2/default.nix
+> @@ -24,7 +24,7 @@ buildPythonPackage rec {
+>    src = fetchFromGitHub {
+>      owner = "django-q2";
+>      repo = "django-q2";
+> -    rev = "refs/tags/v${version}";
+> +    tag = "refs/tags/v${version}";
 
-diff --git a/pkgs/development/libraries/gtkspell/default.nix b/pkgs/development/libraries/gtkspell/default.nix
-index b663839ac53c..b0ad6cece22d 100644
---- a/pkgs/development/libraries/gtkspell/default.nix
-+++ b/pkgs/development/libraries/gtkspell/default.nix
-@@ -34,6 +34,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     autoreconfHook
-     docbook_xsl
-+    gtk2 # GLIB_GNU_GETTEXT
-     gtk-doc
-     intltool
-     pkg-config
+You forgot to remove res/tags here

@@ -1,97 +1,266 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vscode-extensions.vadimcn.vscode-lldb: cleanup lldb derivation
-Date: Wed, 15 Jan 2025 05:03:17 +0000
-Message-ID: <373933.patch.87fe42d77fb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vscode-extensions.vadimcn.vscode-lldb: split up derivation
+Date: Wed, 15 Jan 2025 05:03:18 +0000
+Message-ID: <373933.patch.975344e10e2a@nixpkgs.nixlore.dev>
 In-Reply-To: <373933@nixpkgs.nixlore.dev>
 References: <373933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373933/commits/87fe42d77fb9d381175b495f9993be911dbccc67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373933/commits/975344e10e2a61625f832db92b193bf81b6a7f49
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Multiple derivations nested in a single file can be split up to be
+easier to logically track what's going on.
 ---
- .../vadimcn.vscode-lldb/default.nix           |  3 +-
- .../extensions/vadimcn.vscode-lldb/lldb.nix   | 40 +++++++++----------
- 2 files changed, 21 insertions(+), 22 deletions(-)
+ .../vadimcn.vscode-lldb/adapter.nix           |  52 +++++++++
+ .../vadimcn.vscode-lldb/default.nix           | 109 +++++-------------
+ .../vadimcn.vscode-lldb/node_deps.nix         |  35 ++++++
+ 3 files changed, 119 insertions(+), 77 deletions(-)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/adapter.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/node_deps.nix
 
+diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/adapter.nix b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/adapter.nix
+new file mode 100644
+index 000000000000..d040ef11778f
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/adapter.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  lldb,
++  makeWrapper,
++  rustPlatform,
++  stdenv,
++
++  pname,
++  src,
++  version,
++}:
++rustPlatform.buildRustPackage {
++  pname = "${pname}-adapter";
++  inherit version src;
++
++  cargoHash = "sha256-e/Jki/4pCs0qzaBVR4iiUhdBFmWlTZYREQkuFSoWYFo=";
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ lldb ];
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin { NIX_LDFLAGS = "-llldb -lc++abi"; };
++
++  buildAndTestSubdir = "adapter";
++
++  buildFeatures = [ "weak-linkage" ];
++
++  cargoBuildFlags = [
++    "--lib"
++    "--bin=codelldb"
++  ];
++
++  postFixup = ''
++    mkdir -p $out/share/{adapter,formatters}
++    # codelldb expects libcodelldb.so to be in the same
++    # directory as the executable, and can't find it in $out/lib.
++    # To make codelldb executable as a standalone,
++    # we put all files in $out/share, and then wrap the binary in $out/bin.
++    mv $out/bin/* $out/share/adapter
++    cp $out/lib/* $out/share/adapter
++    cp -r adapter/scripts $out/share/adapter
++    cp -t $out/share/formatters formatters/*.py
++    ln -s ${lib.getLib lldb} $out/share/lldb
++    makeWrapper $out/share/adapter/codelldb $out/bin/codelldb \
++      --set-default LLDB_DEBUGSERVER_PATH "${lldb.out}/bin/lldb-server"
++  '';
++
++  patches = [ ./adapter-output-shared_object.patch ];
++
++  # Tests are linked to liblldb but it is not available here.
++  doCheck = false;
++}
 diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
-index a4dec529aba6..c28093798a43 100644
+index c28093798a43..b257361d70a3 100644
 --- a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  runCommand,
-   rustPlatform,
-   makeWrapper,
-   llvmPackages,
-@@ -33,7 +32,7 @@ let
-   };
- 
-   # need to build a custom version of lldb and llvm for enhanced rust support
--  lldb = (import ./lldb.nix { inherit fetchFromGitHub runCommand llvmPackages; });
-+  lldb = (import ./lldb.nix { inherit fetchFromGitHub llvmPackages; });
- 
-   adapter = rustPlatform.buildRustPackage {
-     pname = "${pname}-adapter";
-diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/lldb.nix b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/lldb.nix
-index 7708c52c80b0..5a17141bf933 100644
---- a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/lldb.nix
-+++ b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/lldb.nix
-@@ -1,7 +1,6 @@
- # Patched lldb for Rust language support.
- {
-   fetchFromGitHub,
--  runCommand,
-   llvmPackages,
+@@ -12,7 +12,6 @@
+   python3,
+   pkg-config,
+   libsecret,
+-  darwin,
  }:
+ assert lib.versionAtLeast python3.version "3.5";
  let
-@@ -12,24 +11,25 @@ let
-     rev = "4c267c83cbb55fedf2e0b89644dc1db320fdfde7";
-     hash = "sha256-jM//ej6AxnRYj+8BAn4QrxHPT6HiDzK5RqHPSg3dCcw=";
-   };
--in
--(llvmPackages.lldb.overrideAttrs (oldAttrs: rec {
--  passthru = (oldAttrs.passthru or { }) // {
--    inherit llvmSrc;
+@@ -34,80 +33,36 @@ let
+   # need to build a custom version of lldb and llvm for enhanced rust support
+   lldb = (import ./lldb.nix { inherit fetchFromGitHub llvmPackages; });
+ 
+-  adapter = rustPlatform.buildRustPackage {
+-    pname = "${pname}-adapter";
+-    inherit version src;
+-
+-    cargoHash = "sha256-e/Jki/4pCs0qzaBVR4iiUhdBFmWlTZYREQkuFSoWYFo=";
+-
+-    buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ lldb ];
+-
+-    nativeBuildInputs = [ makeWrapper ];
+-
+-    env = lib.optionalAttrs stdenv.hostPlatform.isDarwin { NIX_LDFLAGS = "-llldb -lc++abi"; };
+-
+-    buildAndTestSubdir = "adapter";
+-
+-    buildFeatures = [ "weak-linkage" ];
+-
+-    cargoBuildFlags = [
+-      "--lib"
+-      "--bin=codelldb"
+-    ];
+-
+-    postFixup = ''
+-      mkdir -p $out/share/{adapter,formatters}
+-      # codelldb expects libcodelldb.so to be in the same
+-      # directory as the executable, and can't find it in $out/lib.
+-      # To make codelldb executable as a standalone,
+-      # we put all files in $out/share, and then wrap the binary in $out/bin.
+-      mv $out/bin/* $out/share/adapter
+-      cp $out/lib/* $out/share/adapter
+-      cp -r adapter/scripts $out/share/adapter
+-      cp -t $out/share/formatters formatters/*.py
+-      ln -s ${lib.getLib lldb} $out/share/lldb
+-      makeWrapper $out/share/adapter/codelldb $out/bin/codelldb \
+-        --set-default LLDB_DEBUGSERVER_PATH "${lldb.out}/bin/lldb-server"
+-    '';
+-
+-    patches = [ ./adapter-output-shared_object.patch ];
+-
+-    # Tests are linked to liblldb but it is not available here.
+-    doCheck = false;
 -  };
- 
--  doInstallCheck = true;
-+  lldbDrv = llvmPackages.lldb.overrideAttrs (oldAttrs: {
-+    passthru = (oldAttrs.passthru or { }) // {
-+      inherit llvmSrc;
-+    };
- 
--  # installCheck for lldb_14 currently broken
--  # https://github.com/NixOS/nixpkgs/issues/166604#issuecomment-1086103692
--  # ignore the oldAttrs installCheck
--  installCheckPhase = ''
--    versionOutput="$($out/bin/lldb --version)"
--    echo "'lldb --version' returns: $versionOutput"
--    echo "$versionOutput" | grep -q 'rust-enabled'
--  '';
--})).override
--  ({
--    monorepoSrc = llvmSrc;
--    libllvm = llvmPackages.libllvm.override ({ monorepoSrc = llvmSrc; });
--  })
-+    doInstallCheck = true;
+-
+-  nodeDeps = buildNpmPackage {
+-    pname = "${pname}-node-deps";
+-    inherit version src;
+-
+-    npmDepsHash = "sha256-fMKGi+AJTMlWl7SQtZ21hUwOLgqlFYDhwLvEergQLfI=";
+-
+-    nativeBuildInputs = [
+-      python3
+-      pkg-config
+-    ];
+-
+-    buildInputs =
+-      [ libsecret ]
+-      ++ lib.optionals stdenv.hostPlatform.isDarwin (
+-        with darwin.apple_sdk.frameworks;
+-        [
+-          Security
+-          AppKit
+-        ]
+-      );
+-
+-    dontNpmBuild = true;
+-
+-    installPhase = ''
+-      runHook preInstall
+-
+-      mkdir -p $out/lib
+-      cp -r node_modules $out/lib
+-
+-      runHook postInstall
+-    '';
+-  };
++  adapter = (
++    import ./adapter.nix {
++      inherit
++        lib
++        lldb
++        makeWrapper
++        rustPlatform
++        stdenv
 +
-+    # installCheck for lldb_14 currently broken
-+    # https://github.com/NixOS/nixpkgs/issues/166604#issuecomment-1086103692
-+    # ignore the oldAttrs installCheck
-+    installCheckPhase = ''
-+      versionOutput="$($out/bin/lldb --version)"
-+      echo "'lldb --version' returns: $versionOutput"
-+      echo "$versionOutput" | grep -q 'rust-enabled'
-+    '';
-+  });
-+in
-+lldbDrv.override {
-+  monorepoSrc = llvmSrc;
-+  libllvm = llvmPackages.libllvm.override { monorepoSrc = llvmSrc; };
++        pname
++        src
++        version
++        ;
++    }
++  );
++
++  nodeDeps = (
++    import ./node_deps.nix {
++      inherit
++        buildNpmPackage
++        libsecret
++        pkg-config
++        python3
++
++        pname
++        src
++        version
++        ;
++    }
++  );
+ 
+   # debugservers on macOS require the 'com.apple.security.cs.debugger'
+   # entitlement which nixpkgs' lldb-server does not yet provide; see
+@@ -132,9 +87,9 @@ stdenv.mkDerivation {
+ 
+   nativeBuildInputs = [
+     cmake
++    makeWrapper
+     nodejs
+     unzip
+-    makeWrapper
+   ];
+ 
+   patches = [ ./cmake-build-extension-only.patch ];
+@@ -142,7 +97,7 @@ stdenv.mkDerivation {
+   postPatch = ''
+     # temporary patch for forgotten version updates
+     substituteInPlace CMakeLists.txt \
+-      --replace "1.9.2" ${version}
++      --replace-fail "1.9.2" ${version}
+   '';
+ 
+   postConfigure =
+diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/node_deps.nix b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/node_deps.nix
+new file mode 100644
+index 000000000000..08dd9dc7e558
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/node_deps.nix
+@@ -0,0 +1,35 @@
++{
++  buildNpmPackage,
++
++  libsecret,
++  python3,
++  pkg-config,
++
++  pname,
++  src,
++  version,
++}:
++buildNpmPackage {
++  pname = "${pname}-node-deps";
++  inherit version src;
++
++  npmDepsHash = "sha256-fMKGi+AJTMlWl7SQtZ21hUwOLgqlFYDhwLvEergQLfI=";
++
++  nativeBuildInputs = [
++    python3
++    pkg-config
++  ];
++
++  buildInputs = [ libsecret ];
++
++  dontNpmBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib
++    cp -r node_modules $out/lib
++
++    runHook postInstall
++  '';
 +}

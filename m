@@ -1,40 +1,109 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "genga" <genga898@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python312Packages.recipe-scrapers: 15.3.3 -> 15.4.0
-Date: Wed, 15 Jan 2025 21:17:28 +0000
-Message-ID: <374142.patch.bfc5cf386f95@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python312Packages.biosppy: init at 2.2.2
+Date: Wed, 15 Jan 2025 21:17:29 +0000
+Message-ID: <374142.patch.62c7468dbf17@nixpkgs.nixlore.dev>
 In-Reply-To: <374142@nixpkgs.nixlore.dev>
 References: <374142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374142/commits/bfc5cf386f953f083dfca8f5857c112519e7647e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374142/commits/62c7468dbf175539ed7a586424c5b0b4d18adf63
 X-GitHub-Login: HarisDotParis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/recipe-scrapers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/biosppy/default.nix        | 70 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/development/python-modules/biosppy/default.nix
 
-diff --git a/pkgs/development/python-modules/recipe-scrapers/default.nix b/pkgs/development/python-modules/recipe-scrapers/default.nix
-index 2686138caa44..097ff6f693f3 100644
---- a/pkgs/development/python-modules/recipe-scrapers/default.nix
-+++ b/pkgs/development/python-modules/recipe-scrapers/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/biosppy/default.nix b/pkgs/development/python-modules/biosppy/default.nix
+new file mode 100644
+index 000000000000..0e739754692c
+--- /dev/null
++++ b/pkgs/development/python-modules/biosppy/default.nix
+@@ -0,0 +1,70 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  buildPythonPackage,
++  setuptools,
++  bidict,
++  h5py,
++  matplotlib,
++  numpy,
++  scikit-learn,
++  scipy,
++  shortuuid,
++  six,
++  joblib,
++  pywavelets,
++  mock,
++  tkinter,
++  opencv-python,
++}:
++
++buildPythonPackage rec {
++  pname = "biosppy";
++  version = "2.2.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "scientisst";
++    repo = "BioSPPy";
++    tag = "v${version}";
++    hash = "sha256-U0ZftAlRlazSO66raH74o/6eP1RpmuFoA6HJ+xmgKR8=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    opencv-python
++    bidict
++    h5py
++    matplotlib
++    numpy
++    scikit-learn
++    scipy
++    shortuuid
++    six
++    joblib
++    pywavelets
++    mock
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ tkinter ];
++
++  doCheck = false; # no tests
++
++  pythonImportsCheck = [
++    "biosppy"
++    "biosppy.signals"
++    "biosppy.synthesizers"
++    "biosppy.inter_plotting"
++    "biosppy.features"
++  ];
++
++  meta = {
++    description = "Biosignal Processing in Python";
++    homepage = "https://biosppy.readthedocs.io/";
++    changelog = "https://github.com/scientisst/BioSPPy/releases/tag/v${version}";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ genga898 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 326234f325be..63d61d67e262 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1677,6 +1677,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "recipe-scrapers";
--  version = "15.3.3";
-+  version = "15.4.0";
-   pyproject = true;
+   biopython = callPackage ../development/python-modules/biopython { };
  
-   disabled = pythonOlder "3.9";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "hhursev";
-     repo = "recipe-scrapers";
-     tag = version;
--    hash = "sha256-rIQ6OfxsVczidLYVvXtkfpBk/KGLgDo+h4kqKXXSD80=";
-+    hash = "sha256-IAsa/GjTydKZq9Nh9MSVRb2DujICVQT38hMPTjzQyBw=";
-   };
++  biosppy = callPackage ../development/python-modules/biosppy { };
++
+   biothings-client = callPackage ../development/python-modules/biothings-client { };
  
-   nativeBuildInputs = [ setuptools ];
+   biplist = callPackage ../development/python-modules/biplist { };

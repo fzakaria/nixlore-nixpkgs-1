@@ -1,70 +1,59 @@
-From: "midchildan" <git@midchildan.org>
+From: "Peter Kling" <1018801+pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] svox: extend target platform to unix
-Date: Wed, 15 Jan 2025 06:11:53 +0000
-Message-ID: <373940.patch.9d5724790777@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] speechd: 0.11.5 -> 0.12.0-rc4
+Date: Wed, 15 Jan 2025 06:11:54 +0000
+Message-ID: <373940.patch.defa4cb9eafa@nixpkgs.nixlore.dev>
 In-Reply-To: <373940@nixpkgs.nixlore.dev>
 References: <373940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373940/commits/9d572479077735c693a91b518118f9d6272ca8cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373940/commits/defa4cb9eafa7a5b1ef81283b98f67b0f38f1c65
 X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from draft PR #324666)
+The upgrade to `0.12.0-rc4` enables building `speechd-minimal` on Darwin.
 ---
- .../sv/svox/fix-darwin-endian-h-include.patch | 21 +++++++++++++++++++
- pkgs/by-name/sv/svox/package.nix              |  4 +++-
- 2 files changed, 24 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/sv/svox/fix-darwin-endian-h-include.patch
+ pkgs/by-name/sp/speechd/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/sv/svox/fix-darwin-endian-h-include.patch b/pkgs/by-name/sv/svox/fix-darwin-endian-h-include.patch
-new file mode 100644
-index 000000000000..1d40c119746a
---- /dev/null
-+++ b/pkgs/by-name/sv/svox/fix-darwin-endian-h-include.patch
-@@ -0,0 +1,21 @@
-+diff --git a/pico/lib/picopltf.h b/pico/lib/picopltf.h
-+index e206b6a..8af8663 100644
-+--- a/pico/lib/picopltf.h
-++++ b/pico/lib/picopltf.h
-+@@ -66,7 +66,16 @@
-+ #define PICO_PLATFORM_STRING "UnknownPlatform"
-+ #endif
-+ 
-++#if defined(__FreeBSD__)
-++#define __BYTE_ORDER _BYTE_ORDER
-++#define __BIG_ENDIAN _BIG_ENDIAN
-++#include <sys/endian.h>
-++#elif (PICO_PLATFORM == PICO_MacOSX)
-++#include <machine/endian.h>
-++#else
-+ #include <endian.h>
-++#endif
-++
-+ #if __BYTE_ORDER == __BIG_ENDIAN
-+ #define PICO_ENDIANNESS ENDIANNESS_BIG
-+ #else
-diff --git a/pkgs/by-name/sv/svox/package.nix b/pkgs/by-name/sv/svox/package.nix
-index 7664f0433575..79bf5e860b35 100644
---- a/pkgs/by-name/sv/svox/package.nix
-+++ b/pkgs/by-name/sv/svox/package.nix
-@@ -18,6 +18,8 @@ stdenv.mkDerivation {
-     sha256 = "0k3m7vh1ak9gmxd83x29cvhzfkybgz5hnlhd9xj19l1bjyx84s8v";
+diff --git a/pkgs/by-name/sp/speechd/package.nix b/pkgs/by-name/sp/speechd/package.nix
+index 58bee929bfab..443ae960ca0d 100644
+--- a/pkgs/by-name/sp/speechd/package.nix
++++ b/pkgs/by-name/sp/speechd/package.nix
+@@ -38,11 +38,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "speech-dispatcher";
+-  version = "0.11.5";
++  version = "0.12.0-rc4";
+ 
+   src = fetchurl {
+     url = "https://github.com/brailcom/speechd/releases/download/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-HOR1n/q7rxrrQzpewHOb4Gdum9+66URKezvhsq8+wSs=";
++    sha256 = "sha256-OXie09kZhad2Wno+gucMm6Rfkix8Y+aTQqHc+pIlQm0=";
    };
  
-+  patches = [ ./fix-darwin-endian-h-include.patch ];
-+
-   postPatch = ''
-     cd pico
-   '';
-@@ -29,7 +31,7 @@ stdenv.mkDerivation {
-   meta = with lib; {
-     description = "Text-to-speech engine";
-     homepage = "https://android.googlesource.com/platform/external/svox";
+   patches =
+@@ -77,9 +77,11 @@ stdenv.mkDerivation rec {
+       libsndfile
+       libao
+       libpulseaudio
+-      alsa-lib
+       python
+     ]
++    ++ lib.optionals withAlsa [
++      alsa-lib
++    ]
+     ++ lib.optionals withEspeak [
+       espeak
+       sonic
+@@ -146,7 +148,7 @@ stdenv.mkDerivation rec {
+       berce
+       jtojnar
+     ];
 -    platforms = platforms.linux;
 +    platforms = platforms.unix;
-     license = licenses.asl20;
-     maintainers = with maintainers; [ abbradar ];
-     mainProgram = "pico2wave";
+     mainProgram = "speech-dispatcher";
+   };
+ }

@@ -1,19 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] meson: remove unnecessary stuff
-Date: Wed, 15 Jan 2025 14:06:22 +0000
-Message-ID: <373812.r2552849406@nixpkgs.nixlore.dev>
-In-Reply-To: <373812@nixpkgs.nixlore.dev>
-References: <373812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.goslide-api: 0.7.3 -> 0.7.4
+Date: Wed, 15 Jan 2025 14:06:56 +0000
+Message-ID: <374019.merged.1736950016@nixpkgs.nixlore.dev>
+In-Reply-To: <374019@nixpkgs.nixlore.dev>
+References: <374019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373812#pullrequestreview-2552849406
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374019
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, especially the net line count : )
-
-Reviewed-by: toonn <toonn@users.noreply.github.com>
+Merged into master as fae8ee052d78050e9f860d4cbc8c180b476aeaeb.

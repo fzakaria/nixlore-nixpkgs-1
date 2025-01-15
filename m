@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] git: 2.47.2 -> 2.48.1
-Date: Wed, 15 Jan 2025 10:09:11 +0000
-Message-ID: <372784.r2552119666@nixpkgs.nixlore.dev>
-In-Reply-To: <372784@nixpkgs.nixlore.dev>
-References: <372784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-bin: 128.5.2esr -> 128.6.0esr
+Date: Wed, 15 Jan 2025 10:16:23 +0000
+Message-ID: <372843.c2592229625@nixpkgs.nixlore.dev>
+In-Reply-To: <372843@nixpkgs.nixlore.dev>
+References: <372843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372784#pullrequestreview-2552119666
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372843#issuecomment-2592229625
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Close in favor of #373749.

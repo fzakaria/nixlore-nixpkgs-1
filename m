@@ -1,43 +1,140 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "genga" <genga898@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python312Packages.aiohomeconnect: 0.10.0 -> 0.11.0
-Date: Wed, 15 Jan 2025 21:17:33 +0000
-Message-ID: <374142.patch.4ff7525200b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python312Packages.neurokit2: init at 0.2.10
+Date: Wed, 15 Jan 2025 21:17:34 +0000
+Message-ID: <374142.patch.81af87439337@nixpkgs.nixlore.dev>
 In-Reply-To: <374142@nixpkgs.nixlore.dev>
 References: <374142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374142/commits/4ff7525200b962293480277c1ae2039b58d9dbd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374142/commits/81af87439337ca84156e18a71b2aae7fb59a2451
 X-GitHub-Login: HarisDotParis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MartinHjelmare/aiohomeconnect/compare/refs/tags/v0.10.0...v0.11.0
-
-Changelog: https://github.com/MartinHjelmare/aiohomeconnect/blob/refs/tags/v0.11.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/aiohomeconnect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/neurokit2/default.nix      | 101 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 103 insertions(+)
+ create mode 100644 pkgs/development/python-modules/neurokit2/default.nix
 
-diff --git a/pkgs/development/python-modules/aiohomeconnect/default.nix b/pkgs/development/python-modules/aiohomeconnect/default.nix
-index db12e5436701..6e307ef3d118 100644
---- a/pkgs/development/python-modules/aiohomeconnect/default.nix
-+++ b/pkgs/development/python-modules/aiohomeconnect/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/development/python-modules/neurokit2/default.nix b/pkgs/development/python-modules/neurokit2/default.nix
+new file mode 100644
+index 000000000000..acbfa7b94929
+--- /dev/null
++++ b/pkgs/development/python-modules/neurokit2/default.nix
+@@ -0,0 +1,101 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  buildPythonPackage,
++  setuptools,
++  pytest,
++  scipy,
++  scikit-learn,
++  pandas,
++  matplotlib,
++  requests,
++  cvxopt,
++  biosppy,
++  pytest-cov-stub,
++  mock,
++  plotly,
++  astropy,
++  coverage,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "neurokit2";
++  version = "0.2.10";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "neuropsychology";
++    repo = "NeuroKit";
++    tag = "v${version}";
++    hash = "sha256-e/B1JvO6uYZ6iVskFvxZLSSXi0cPep9bBZ0JXZTVS28=";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail '"pytest-runner"' '"pytest"'
++  '';
++
++  build-system = [
++    setuptools
++    pytest
++  ];
++
++  dependencies = [
++    scipy
++    scikit-learn
++    pandas
++    matplotlib
++    requests
++    cvxopt
++    biosppy
++  ];
++
++  nativeCheckInputs = [
++    pytest-cov-stub
++    mock
++    plotly
++    astropy
++    coverage
++    pytestCheckHook
++  ];
++
++  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
++    # Crash in matplotlib (Fatal Python error: Aborted)
++    "test_events_plot"
++  ];
++
++  disabledTestPaths = [
++    # Required dependencies not available in nixpkgs
++    "tests/tests_complexity.py"
++    "tests/tests_eeg.py"
++    "tests/tests_eog.py"
++    "tests/tests_ecg.py"
++    "tests/tests_bio.py"
++    "tests/tests_data.py"
++    "tests/tests_epochs.py"
++    "tests/tests_ecg_findpeaks.py"
++    "tests/tests_eda.py"
++    "tests/tests_emg.py"
++    "tests/tests_hrv.py"
++    "tests/tests_rsp.py"
++    "tests/tests_ppg.py"
++    "tests/tests_signal.py"
++
++    # Dependency is broken `mne-python`
++    "tests/tests_microstates.py"
++  ];
++
++  pythonImportsCheck = [
++    "neurokit2"
++  ];
++
++  meta = {
++    description = "Python Toolbox for Neurophysiological Signal Processing";
++    homepage = "https://github.com/neuropsychology/NeuroKit";
++    changelog = "https://github.com/neuropsychology/NeuroKit/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ genga898 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 63d61d67e262..8940950d012a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9191,6 +9191,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "aiohomeconnect";
--  version = "0.10.0";
-+  version = "0.11.0";
-   pyproject = true;
+   neuralfoil = callPackage ../development/python-modules/neuralfoil { };
  
-   disabled = pythonOlder "3.11";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "MartinHjelmare";
-     repo = "aiohomeconnect";
-     tag = "v${version}";
--    hash = "sha256-3ugV0stIUdFlcjN+Z8N4GBrXbjBfZcYZmd3THSS7oZg=";
-+    hash = "sha256-fg3WusrONJtPO/IpHlXzO17C2OuQe28kprXrBG9PqMY=";
-   };
++  neurokit2 = callPackage ../development/python-modules/neurokit2 { };
++
+   neuron-full = pkgs.neuron-full.override { python3 = python; };
  
-   pythonRelaxDeps = [ "httpx" ];
+   neuronpy = toPythonModule neuron-full;

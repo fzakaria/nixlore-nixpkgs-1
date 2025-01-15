@@ -1,30 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-conventional-commits: init at 2.7.2
-Date: Wed, 15 Jan 2025 10:56:33 +0000
-Message-ID: <373930.rc1916353877@nixpkgs.nixlore.dev>
-In-Reply-To: <373930.patch.2206f31a0daf@nixpkgs.nixlore.dev>
-References: <373930@nixpkgs.nixlore.dev> <373930.patch.2206f31a0daf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renovate: 39.90.2 -> 39.107.0
+Date: Wed, 15 Jan 2025 10:56:55 +0000
+Message-ID: <373855.r2552233034@nixpkgs.nixlore.dev>
+In-Reply-To: <373855@nixpkgs.nixlore.dev>
+References: <373855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373930#discussion_r1916353877
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373855#pullrequestreview-2552233034
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git-conventional-commits/package.nix b/pkgs/by-name/gi/git-conventional-commits/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    ln -s $out/share/${pname}/cli.js $out/bin/${pname}
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = with lib; {
+Approved.
 
-```suggestion
-  meta = {
-```
-https://github.com/NixOS/nixpkgs/issues/292468#issuecomment-2016454242
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>

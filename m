@@ -1,10 +1,12 @@
-From: "Saeverix" <Saeverix@users.noreply.github.com>
+From: "Saeverix" <email@github.vries.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitwarden-desktop: 2024.12.1 -> 2025.1.1
-Date: Wed, 15 Jan 2025 11:11:51 +0000
-Message-ID: <374021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitwarden-desktop: 2024.12.1 -> 2025.1.1
+Date: Wed, 15 Jan 2025 11:11:52 +0000
+Message-ID: <374021.patch.23c1d61b2b23@nixpkgs.nixlore.dev>
+In-Reply-To: <374021@nixpkgs.nixlore.dev>
+References: <374021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374021/commits/23c1d61b2b23d574805bfecebe8221eb561e2053
 X-GitHub-Login: Saeverix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,82 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/bitwarden/clients/compare/desktop-v2024.12.1...desktop-v2025.1.1
 
 Changelog: https://github.com/bitwarden/clients/releases/tag/desktop-v2025.1.1
-
-* Please also backport
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bi/bitwarden-desktop/package.nix | 21 ++++++-------------
+ 1 file changed, 6 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374021
-base-commit: 735a044321ba9d7728081b3a0a0b9e13ea1d5e13
+diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+index 4bb110d0b884..40912b780968 100644
+--- a/pkgs/by-name/bi/bitwarden-desktop/package.nix
++++ b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+@@ -3,13 +3,10 @@
+   buildNpmPackage,
+   cargo,
+   copyDesktopItems,
+-  electron_32,
++  electron_33,
+   fetchFromGitHub,
+-  glib,
+   gnome-keyring,
+-  gtk3,
+   jq,
+-  libsecret,
+   makeDesktopItem,
+   makeWrapper,
+   napi-rs-cli,
+@@ -26,7 +23,7 @@
+ let
+   description = "Secure and free password manager for all of your devices";
+   icon = "bitwarden";
+-  electron = electron_32;
++  electron = electron_33;
+ 
+   bitwardenDesktopNativeArch =
+     {
+@@ -39,13 +36,13 @@ let
+ in
+ buildNpmPackage rec {
+   pname = "bitwarden-desktop";
+-  version = "2024.12.1";
++  version = "2025.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "bitwarden";
+     repo = "clients";
+     rev = "desktop-v${version}";
+-    hash = "sha256-nmQUfVhSJrnYWbxjNk0r6vEtPqA8kksEX5gUmpeKe6M=";
++    hash = "sha256-0NXrTBkCyo9Hw+fyFTfXfa1efBlaM6xWd9Uvsbathpw=";
+   };
+ 
+   patches = [
+@@ -70,7 +67,7 @@ buildNpmPackage rec {
+     "--legacy-peer-deps"
+   ];
+   npmWorkspace = "apps/desktop";
+-  npmDepsHash = "sha256-5rOA7xtw2jqjoLxEl4lsLWpv32/TYmEaK+UN7R8EoJc=";
++  npmDepsHash = "sha256-DDsPkvLGOhjmdYEOmhZfe4XHGFyowvWO24YcCA5griM=";
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+@@ -82,7 +79,7 @@ buildNpmPackage rec {
+     ) patches;
+     patchFlags = [ "-p4" ];
+     sourceRoot = "${src.name}/${cargoRoot}";
+-    hash = "sha256-Fh6pbmFof/qIhVETtBA1fGlC45fuu1n7g9hosvmfHZc=";
++    hash = "sha256-IL8+n+rhRbvRO1jxJSy9PjUMb/tI4S/gzpUNOojBPWk=";
+   };
+   cargoRoot = "apps/desktop/desktop_native";
+ 
+@@ -100,12 +97,6 @@ buildNpmPackage rec {
+     rustPlatform.cargoSetupHook
+   ];
+ 
+-  buildInputs = [
+-    glib
+-    gtk3
+-    libsecret
+-  ];
+-
+   preBuild = ''
+     if [[ $(jq --raw-output '.devDependencies.electron' < package.json | grep -E --only-matching '^[0-9]+') != ${lib.escapeShellArg (lib.versions.major electron.version)} ]]; then
+       echo 'ERROR: electron version mismatch'

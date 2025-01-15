@@ -1,27 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/sonarr: add settings option
-Date: Wed, 15 Jan 2025 22:26:37 +0000
-Message-ID: <373576.rc1917417205@nixpkgs.nixlore.dev>
-In-Reply-To: <373576.patch.3e40ff7bbe0b@nixpkgs.nixlore.dev>
-References: <373576@nixpkgs.nixlore.dev> <373576.patch.3e40ff7bbe0b@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jan 2025 22:30:03 +0000
+Message-ID: <373576.rc1917419955@nixpkgs.nixlore.dev>
+In-Reply-To: <373576.rc1917389552@nixpkgs.nixlore.dev>
+References: <373576@nixpkgs.nixlore.dev> <373576.rc1917389552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373576#discussion_r1917417205
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373576#discussion_r1917419955
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/sonarr.nix b/nixos/modules/services/misc/sonarr.nix
-> @@ -7,6 +7,20 @@
+> diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+> @@ -356,41 +356,24 @@ let
 > [...]
-> +  settingsFormat = pkgs.formats.xml { };
-> +  settingsDefault = {
-> +    Port = 8989;
-> +    BindAddress = "*";
-> +    AuthenticationMethod = "None";
-> +    UpdateMechanism = "external";
-> +  };
-> +  settingsCombined = settingsDefault // cfg.settings;
+> +          inherit apiKeyFile;
+> +        };
+>        };
+>        exporterTest = ''
+>          wait_for_unit("sonarr.service")
+>          wait_for_open_port(8989)
+>          wait_for_unit("prometheus-exportarr-sonarr-exporter.service")
+> +        wait_for_file("/var/lib/sonarr/.config/NzbDrone/config.xml")
 
-settingsCombined can be removed now and replaced with `cfg.settings` everywhere, I think.
+you are right. not really needed

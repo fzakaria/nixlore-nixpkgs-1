@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] envoy: 1.32.3 -> 1.33.0
-Date: Wed, 15 Jan 2025 14:40:38 +0000
-Message-ID: <374003.c2593041027@nixpkgs.nixlore.dev>
-In-Reply-To: <374003@nixpkgs.nixlore.dev>
-References: <374003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 26.0.8 -> 26.1.0
+Date: Wed, 15 Jan 2025 14:40:47 +0000
+Message-ID: <374024.merged.1736952047@nixpkgs.nixlore.dev>
+In-Reply-To: <374024@nixpkgs.nixlore.dev>
+References: <374024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374003#issuecomment-2593041027
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374024
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get `sha256-mteIkvWf+7c7J5gA+W51G7VDuG/N3Q+mm0mLNH8GPfA=` for x86_64-linux.
+Merged into master as f76210bb20d02943d2c13d2af154883c9551964d.

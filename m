@@ -1,24 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tylerjl" <tylerjl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpris-timer: 2.0.3 -> 2.0.5
-Date: Wed, 15 Jan 2025 19:44:19 +0000
-Message-ID: <373860.c2593794764@nixpkgs.nixlore.dev>
-In-Reply-To: <373860@nixpkgs.nixlore.dev>
-References: <373860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frr: add optional grpc support via grpcSupport parameter
+Date: Wed, 15 Jan 2025 19:45:42 +0000
+Message-ID: <373865.rc1917248576@nixpkgs.nixlore.dev>
+In-Reply-To: <373865.rc1916606553@nixpkgs.nixlore.dev>
+References: <373865@nixpkgs.nixlore.dev> <373865.rc1916606553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373860#issuecomment-2593794764
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373865#discussion_r1917248576
+X-GitHub-Login: tylerjl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/fr/frr/package.nix b/pkgs/by-name/fr/frr/package.nix
+> @@ -44,6 +47,7 @@
+>  , irdpSupport ? true
+>  , routeReplacementSupport ? true
+>  , mgmtdSupport ? true
+> +, grpcSupport ? true
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-373860-to-release-24.11 origin/release-24.11
-cd .worktree/backport-373860-to-release-24.11
-git switch --create backport-373860-to-release-24.11
-git cherry-pick -x 4bd7ffca9b3b3bf3dd81c8c4a01d31dfc03e6ada
-```
+Changed in e2d1572c6a70f7a841b8a069f04941182b014b49

@@ -1,16 +1,15 @@
-From: "Mansindam" <Mansindam@users.noreply.github.com>
+From: "martinjlowm" <martinjlowm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: libSDL3
-Date: Sat, 11 Jan 2025 11:10:56 +0000
-Message-ID: <324694.c2585205991@nixpkgs.nixlore.dev>
-In-Reply-To: <324694@nixpkgs.nixlore.dev>
-References: <324694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] Init: chromium-bin
+Date: Wed, 15 Jan 2025 19:09:00 +0000
+Message-ID: <324701.c2593735876@nixpkgs.nixlore.dev>
+In-Reply-To: <324701@nixpkgs.nixlore.dev>
+References: <324701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324694#issuecomment-2585205991
-X-GitHub-Login: Mansindam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324701#issuecomment-2593735876
+X-GitHub-Login: martinjlowm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, what's the proper way to get a project going with SDL3 / import a custom package into a flake?
-I understand it is packaged but unavailable directly, I don't care if it's imperfect, and have had enough of waiting for this pr
+Just stumbled upon this and it looks a little stale. @lrworth can you do another iteration and account for Arne's feedback?

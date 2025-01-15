@@ -1,17 +1,20 @@
-From: "TLMcNulty" <TLMcNulty@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop: In-app update workflow breaks system package, removal does not work
-Date: Wed, 15 Jan 2025 19:06:51 +0000
-Message-ID: <374114.c2593732108@nixpkgs.nixlore.dev>
-In-Reply-To: <374114@nixpkgs.nixlore.dev>
-References: <374114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] resources: 1.7.0 -> 1.7.1
+Date: Wed, 15 Jan 2025 19:07:54 +0000
+Message-ID: <374123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374114#issuecomment-2593732108
-X-GitHub-Login: TLMcNulty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374123
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The "notify maintainers" field is there for a reason. 🙁
+Bot-based backport to `release-24.11`, triggered by a label in #363218.
 
-Apologies, thank you for your administration.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374123
+base-commit: fef51deb8764296be4beac5a66f9ccea6bff276a

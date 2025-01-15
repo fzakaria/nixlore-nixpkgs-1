@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.kneaddata: 0.7.7-alpha -> 0.12.1
-Date: Wed, 15 Jan 2025 07:43:03 +0000
-Message-ID: <373951.patch.00c56bc4ecdf@nixpkgs.nixlore.dev>
-In-Reply-To: <373951@nixpkgs.nixlore.dev>
-References: <373951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] dxvk_2: 2.5.1 -> 2.5.2
+Date: Wed, 15 Jan 2025 07:46:43 +0000
+Message-ID: <373952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373951/commits/00c56bc4ecdf86ddd280cb235f9855667a976987
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373952
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/kneaddata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #367663.
 
-diff --git a/pkgs/development/python-modules/kneaddata/default.nix b/pkgs/development/python-modules/kneaddata/default.nix
-index f63218afaa42..310d3ad10164 100644
---- a/pkgs/development/python-modules/kneaddata/default.nix
-+++ b/pkgs/development/python-modules/kneaddata/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "kneaddata";
--  version = "0.7.7-alpha";
-+  version = "0.12.1";
-   pyproject = true;
- 
-   dependencies = [ setuptools ];
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "biobakery";
-     repo = "kneaddata";
-     tag = version;
--    hash = "sha256-8pXabwMGNZETEXP0A31SInj37pvogyKpJAaAY7aTyns=";
-+    hash = "sha256-biZ6lS0a81CBAAhTOb1Ol38/YagLqXA3AbMr2nBmSEw=";
-   };
- 
-   nativeCheckInputs = [ unittestCheckHook ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373952
+base-commit: e24b4c09e963677b1beea49d411cd315a024ad3a

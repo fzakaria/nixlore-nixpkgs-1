@@ -1,26 +1,15 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-notifications: 1.0.0-alpha.2 -> 1.0.0-alpha.5.1
-Date: Wed, 15 Jan 2025 12:47:05 +0000
-Message-ID: <374044.c2592757084@nixpkgs.nixlore.dev>
-In-Reply-To: <374044@nixpkgs.nixlore.dev>
-References: <374044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jitsi-meet-electron: 2024.6.0 -> 2025.1.0
+Date: Wed, 15 Jan 2025 12:48:16 +0000
+Message-ID: <374041.merged.1736945296@nixpkgs.nixlore.dev>
+In-Reply-To: <374041@nixpkgs.nixlore.dev>
+References: <374041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374044#issuecomment-2592757084
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374041
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 374044`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cosmic-notifications
+Merged into master as 2f131b1cb087123396c5e577571fd8ec088328dd.

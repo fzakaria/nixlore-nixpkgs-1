@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "osnyx" <osnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.clarifai-grpc: 10.11.2 -> 11.0.0
-Date: Wed, 15 Jan 2025 14:13:50 +0000
-Message-ID: <373843.r2552868895@nixpkgs.nixlore.dev>
-In-Reply-To: <373843@nixpkgs.nixlore.dev>
-References: <373843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] matomo: refactor, matomo-beta: remove
+Date: Wed, 15 Jan 2025 14:13:51 +0000
+Message-ID: <374022.c2592965233@nixpkgs.nixlore.dev>
+In-Reply-To: <374022@nixpkgs.nixlore.dev>
+References: <374022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373843#pullrequestreview-2552868895
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374022#issuecomment-2592965233
+X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+The large test changes *might* clash with https://github.com/NixOS/nixpkgs/pull/373894, let's see how this goes.

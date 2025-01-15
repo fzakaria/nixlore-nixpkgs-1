@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.django-currentuser: 0.6.1 -> 0.8.0
-Date: Wed, 15 Jan 2025 08:46:34 +0000
-Message-ID: <373987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.django-currentuser: 0.6.1 -> 0.8.0
+Date: Wed, 15 Jan 2025 08:46:35 +0000
+Message-ID: <373987.patch.6e8cb737764c@nixpkgs.nixlore.dev>
+In-Reply-To: <373987@nixpkgs.nixlore.dev>
+References: <373987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373987/commits/6e8cb737764cdd46a6cf3a77b1cc049fb73e8217
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,62 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/zsoldosp/django-currentuser/compare/refs/tags/v0.6.1...v0.8.0
 
 Changelog: https://github.com/zsoldosp/django-currentuser/#release-notes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../django-currentuser/default.nix            | 31 ++++++++++---------
+ 1 file changed, 17 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373987
-base-commit: 0f3acc5297b284e3c39874ffdf6b2753460b3fbb
+diff --git a/pkgs/development/python-modules/django-currentuser/default.nix b/pkgs/development/python-modules/django-currentuser/default.nix
+index 4bbbe4fdb955..d8fa83aaa89b 100644
+--- a/pkgs/development/python-modules/django-currentuser/default.nix
++++ b/pkgs/development/python-modules/django-currentuser/default.nix
+@@ -1,33 +1,36 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchFromGitHub,
+-  python,
+-  pythonOlder,
+   django,
++  fetchFromGitHub,
+   hatchling,
+   pyhamcrest,
++  python,
++  pythonOlder,
++  setuptools,
++  setuptools-scm,
+ }:
+-let
+-  version = "0.6.1";
+-in
+-buildPythonPackage {
++
++buildPythonPackage rec {
+   pname = "django-currentuser";
+-  inherit version;
++  version = "0.8.0";
+   pyproject = true;
+ 
++  disabled = pythonOlder "3.8";
++
+   src = fetchFromGitHub {
+     owner = "zsoldosp";
+     repo = "django-currentuser";
+-    rev = "v${version}";
+-    hash = "sha256-sxt4ZMkaFANINd1faIA5pqP8UoDMXElM3unsxcJU/ag=";
++    tag = "v${version}";
++    hash = "sha256-buWYVl/nGxzoaDgA6Ds2R/AhGTYpi9JxxO0ER8Vuly4=";
+   };
+ 
+-  disabled = pythonOlder "3.8";
+-
+-  nativeBuildInputs = [ hatchling ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
+ 
+-  propagatedBuildInputs = [ django ];
++  dependencies = [ django ];
+ 
+   nativeCheckInputs = [ pyhamcrest ];
+ 

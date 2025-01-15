@@ -1,27 +1,34 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] workflows: switch to NIXPKGS_CI specific variables
-Date: Wed, 15 Jan 2025 05:06:31 +0000
-Message-ID: <373935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] workflows/backport: switch to new variables
+Date: Wed, 15 Jan 2025 05:06:32 +0000
+Message-ID: <373935.patch.f6976283058d@nixpkgs.nixlore.dev>
+In-Reply-To: <373935@nixpkgs.nixlore.dev>
+References: <373935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373935/commits/f6976283058deb6d6eaa30967c09b4ee471e3193
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will allow GitHub to run actions on those commits, specifically Eval action. Currently as these merges are commited by `github-actions`, Eval doesn't run on the commits. 
-
-ie, https://github.com/NixOS/nixpkgs/actions/runs/12646467735/job/35237397411?pr=371701 Processing failed due to https://github.com/NixOS/nixpkgs/commit/fa2d66f36366a6f04bdd3beec4936001f9a623ad commit was done by github-actions.
-
-With this every periodic merge will be authored and commited by the nixpkgs-ci bot.
-
-Supercedes https://github.com/NixOS/nixpkgs/pull/372041 
-
-Relevant org discussion: https://github.com/NixOS/org/issues/54
-
-PR created from a NixOS/nixpkgs branch as to make it easier to test.
-
+As per https://github.com/NixOS/org/issues/54, new variables are now NIXPKGS_CI_APP_ID and NIXPKGS_CI_APP_PRIVATE_KEY.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/373935
-base-commit: e6b98fad93f8c937bc20ee3fbc2e1897266fe59c
+ .github/workflows/backport.yml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+index bae29bc9428b..8e95a9a21a97 100644
+--- a/.github/workflows/backport.yml
++++ b/.github/workflows/backport.yml
+@@ -22,8 +22,8 @@ jobs:
+       - uses: actions/create-github-app-token@c1a285145b9d317df6ced56c09f525b5c2b6f755 # v1.11.1
+         id: app-token
+         with:
+-          app-id: ${{ vars.BACKPORT_APP_ID }}
+-          private-key: ${{ secrets.BACKPORT_PRIVATE_KEY }}
++          app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
++          private-key: ${{ secrets.NIXPKGS_CI_APP_PRIVATE_KEY }}
+ 
+       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+         with:

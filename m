@@ -1,43 +1,24 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] trilium-next-desktop: fix Darwin build
-Date: Wed, 15 Jan 2025 15:36:52 +0000
-Message-ID: <374087.patch.5ceb97ecbbe1@nixpkgs.nixlore.dev>
-In-Reply-To: <374087@nixpkgs.nixlore.dev>
-References: <374087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.Tk: fix cross build
+Date: Wed, 15 Jan 2025 15:41:14 +0000
+Message-ID: <374088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374087/commits/5ceb97ecbbe1cbb01b1db9b147aabdf6f2fc9f85
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374088
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e6cf3e6db33f131e7caba1c4d5d489c65f2cfcae)
----
- pkgs/by-name/tr/trilium-next-desktop/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/tr/trilium-next-desktop/package.nix b/pkgs/by-name/tr/trilium-next-desktop/package.nix
-index 50ae15afeabd..91663165f311 100644
---- a/pkgs/by-name/tr/trilium-next-desktop/package.nix
-+++ b/pkgs/by-name/tr/trilium-next-desktop/package.nix
-@@ -115,12 +115,16 @@ let
-   darwin = stdenv.mkDerivation {
-     inherit pname version meta;
- 
--    src = fetchzip darwinSource;
-+    src = fetchurl darwinSource;
-+
-+    nativeBuildInputs = [
-+      unzip
-+    ];
- 
-     installPhase = ''
-       runHook preInstall
--      mkdir -p $out/Applications
--      cp -r *.app $out/Applications
-+      mkdir -p "$out/Applications/TriliumNext Notes.app"
-+      cp -r * "$out/Applications/TriliumNext Notes.app/"
-       runHook postInstall
-     '';
-   };
+- Built on platform(s)
+  - [x] x86_64-linux: and cross to aarch64
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374088
+base-commit: 618c81f7b15d3e2dd73d9d413d9e7b13fbc9520f

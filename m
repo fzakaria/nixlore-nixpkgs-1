@@ -1,15 +1,29 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seafile-server: fix broken build on GCC 14
-Date: Wed, 15 Jan 2025 04:18:12 +0000
-Message-ID: <370753.merged.1736914692@nixpkgs.nixlore.dev>
-In-Reply-To: <370753@nixpkgs.nixlore.dev>
-References: <370753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cardimpose: 0.2.1 -> 0.2.1-unstable-2024-12-28
+Date: Wed, 15 Jan 2025 08:17:41 +0000
+Message-ID: <370729.c2591906103@nixpkgs.nixlore.dev>
+In-Reply-To: <370729@nixpkgs.nixlore.dev>
+References: <370729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370753
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370729#issuecomment-2591906103
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcc6b7d70da0752fa8aea22e05a6a3201bcb16c3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370729`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- cardimpose (python312Packages.cardimpose)
+- cardimpose.dist (python312Packages.cardimpose.dist)
+- python313Packages.cardimpose
+- python313Packages.cardimpose.dist

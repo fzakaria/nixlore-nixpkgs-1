@@ -1,47 +1,86 @@
-From: "josephfinlayson" <josephfinlayson@users.noreply.github.com>
+From: "Joseph Finlayson" <joseph.finlayson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] simplenote: init at version 2.22.2
-Date: Wed, 15 Jan 2025 07:53:30 +0000
-Message-ID: <373955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] simplenote: init at version 2.22.2
+Date: Wed, 15 Jan 2025 07:53:31 +0000
+Message-ID: <373955.patch.3fc874581fd7@nixpkgs.nixlore.dev>
+In-Reply-To: <373955@nixpkgs.nixlore.dev>
+References: <373955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373955/commits/3fc874581fd7261446cbdc7c86f23327b313ac88
 X-GitHub-Login: josephfinlayson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This includes the package simplenote from Automattic (the wordpress company). It is a cross platform app for synchronizing notes.
+Update pkgs/by-name/si/simplenote/package.nix
 
+Co-authored-by: David Chocholatý <chocholaty.david@protonmail.com>
 
-## Things done
-
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+simplenote: init at version 2.22.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/373955
-base-commit: 5356e36dbf471d74efe6a8304cc48da6911d67db
+ pkgs/by-name/si/simplenote/package.nix | 56 ++++++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/si/simplenote/package.nix
+
+diff --git a/pkgs/by-name/si/simplenote/package.nix b/pkgs/by-name/si/simplenote/package.nix
+new file mode 100644
+index 000000000000..976f7b73c9b1
+--- /dev/null
++++ b/pkgs/by-name/si/simplenote/package.nix
+@@ -0,0 +1,56 @@
++{
++  appimageTools,
++  lib,
++  fetchurl,
++  nix-update-script,
++  makeDesktopItem,
++}:
++
++let
++  pname = "simplenote";
++  version = "2.22.2";
++
++  src = fetchurl {
++    url = "https://github.com/Automattic/simplenote-electron/releases/download/v${version}/Simplenote-linux-${version}-x86_64.AppImage";
++    sha512 = "4aTMCbnURlJqgZqSqU/b3HTaWDp3FzFhWcES1ANxElNumfUs7IBdCGroyiumBUbQQb+4NG+Yj0kCKuVBjVXZXQ==";
++  };
++
++  appimageContents = appimageTools.extract { inherit pname version src; };
++in
++appimageTools.wrapType2 {
++  inherit pname version src;
++
++  extraInstallCommands = ''
++    install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
++    substituteInPlace $out/share/applications/${pname}.desktop \
++      --replace-warn 'Exec=AppRun' 'Exec=${pname}'
++
++    cp -r ${appimageContents}/usr/share/icons $out/share
++  '';
++
++  extraPkgs =
++    pkgs: with pkgs; [
++      libsecret
++      libnotify
++      libappindicator-gtk3
++    ];
++
++  desktopItems = [
++  makeDesktopItem
++    {
++      name = pname;
++      exec = pname;
++      icon = "simplenote";
++      description = "The simplest way to keep notes";
++    }
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = with lib; {
++    description = "The simplest way to keep notes";
++    homepage = "https://github.com/Automattic/simplenote-electron";
++    license = licenses.gpl2Plus;
++    platforms = [ "x86_64-linux" ];
++  };
++}

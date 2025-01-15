@@ -1,19 +1,19 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] naja: 0-unstable-2024-08-27 -> 0-unstable-2025-01-13, fix cross
+Subject: Re: [PATCH 0/1] frei: 0.1.0 -> 0.1.1
 Date: Wed, 15 Jan 2025 10:10:48 +0000
-Message-ID: <373848.c2592216134@nixpkgs.nixlore.dev>
-In-Reply-To: <373848@nixpkgs.nixlore.dev>
-References: <373848@nixpkgs.nixlore.dev>
+Message-ID: <373904.r2552123981@nixpkgs.nixlore.dev>
+In-Reply-To: <373904@nixpkgs.nixlore.dev>
+References: <373904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373848#issuecomment-2592216134
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373904#pullrequestreview-2552123981
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup, it cross-compiles fine now for aarch64.
+Approved.
 
-> I fixed capnproto cross some time ago but didn't get around to making a PR.
+works for me on x86_64-linux
 
-Should we perhaps add a note to remove those two flags after the `capnproto` fix is merged?
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

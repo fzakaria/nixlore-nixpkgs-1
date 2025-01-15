@@ -1,29 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiohomeconnect: 0.10.0 -> 0.11.0
-Date: Wed, 15 Jan 2025 10:38:15 +0000
-Message-ID: <374011.c2592277229@nixpkgs.nixlore.dev>
-In-Reply-To: <374011@nixpkgs.nixlore.dev>
-References: <374011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cyclopts: 3.1.5 -> 3.2.0
+Date: Wed, 15 Jan 2025 10:38:53 +0000
+Message-ID: <373960.merged.1736937533@nixpkgs.nixlore.dev>
+In-Reply-To: <373960@nixpkgs.nixlore.dev>
+References: <373960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374011#issuecomment-2592277229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373960
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 374011`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.aiohomeconnect
-- python312Packages.aiohomeconnect.dist
-- python313Packages.aiohomeconnect
-- python313Packages.aiohomeconnect.dist
+Merged into master as d936d136dd4d1771d52922a128f3d7b1f95a850a.

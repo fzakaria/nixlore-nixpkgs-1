@@ -1,22 +1,15 @@
-From: "scd31" <scd31@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fix ollama gpu acceleration
-Date: Wed, 15 Jan 2025 20:55:35 +0000
-Message-ID: <373924.rc1917322998@nixpkgs.nixlore.dev>
-In-Reply-To: <373924.rc1915909569@nixpkgs.nixlore.dev>
-References: <373924@nixpkgs.nixlore.dev> <373924.rc1915909569@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jan 2025 21:21:04 +0000
+Message-ID: <373924.c2593960977@nixpkgs.nixlore.dev>
+In-Reply-To: <373924@nixpkgs.nixlore.dev>
+References: <373924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373924#discussion_r1917322998
-X-GitHub-Login: scd31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373924#issuecomment-2593960977
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-> @@ -199,6 +199,13 @@ goBuild {
->        make ${dist_cmd} -j $NIX_BUILD_CORES
->      '';
->  
-> +  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-
-Done!
+Since https://github.com/NixOS/nixpkgs/pull/373234 is a superset of this PR and it is older, let's close this PR in favor of the other.

@@ -1,17 +1,22 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ffmpeg-headless
-Date: Wed, 15 Jan 2025 03:13:46 +0000
-Message-ID: <372254.c2591552018@nixpkgs.nixlore.dev>
-In-Reply-To: <372254@nixpkgs.nixlore.dev>
-References: <372254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gping: 1.18.0 -> 1.19.0, move to pkgs/by-name
+Date: Wed, 15 Jan 2025 07:48:21 +0000
+Message-ID: <372259.rc1916076307@nixpkgs.nixlore.dev>
+In-Reply-To: <372259.patch.41cf2b03a58a@nixpkgs.nixlore.dev>
+References: <372259@nixpkgs.nixlore.dev> <372259.patch.41cf2b03a58a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372254#issuecomment-2591552018
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372259#discussion_r1916076307
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only reason why an attribute you think should be cached isn't cached is that it's not the same derivation as the one hydra builds.
+> diff --git a/pkgs/tools/networking/gping/default.nix b/pkgs/tools/networking/gping/default.nix
+> @@ -29,6 +29,12 @@ rustPlatform.buildRustPackage rec {
+>      installManPage gping.1
+>    '';
+>  
+> +  checkFlags = [
 
-For this you should compare the derivation you attempted to build and the one hydra built successfully. I'd use `nix-diff` for that purpose. This will show you the differences between the derivations which will hopefully allow you to figure out how it's different and hopefully give clues why that is.
+please add a comment as to why these are disabled

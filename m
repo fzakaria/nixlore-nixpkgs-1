@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] agdaPackages.standard-library: 2.1.1 -> 2.2
-Date: Wed, 15 Jan 2025 13:10:12 +0000
-Message-ID: <374055.patch.234fc5736199@nixpkgs.nixlore.dev>
-In-Reply-To: <374055@nixpkgs.nixlore.dev>
-References: <374055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chakracore: init chakracore at 1.13.0.0-unstable-2024-08-01
+Date: Wed, 15 Jan 2025 13:11:09 +0000
+Message-ID: <374045.c2592821939@nixpkgs.nixlore.dev>
+In-Reply-To: <374045@nixpkgs.nixlore.dev>
+References: <374045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374055/commits/234fc573619993655456702bb7c6718b1f4dcbe8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374045#issuecomment-2592821939
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/agda/standard-library/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/agda/standard-library/default.nix b/pkgs/development/libraries/agda/standard-library/default.nix
-index a9315c34274c..f05158d56a1c 100644
---- a/pkgs/development/libraries/agda/standard-library/default.nix
-+++ b/pkgs/development/libraries/agda/standard-library/default.nix
-@@ -8,13 +8,13 @@
- 
- mkDerivation rec {
-   pname = "standard-library";
--  version = "2.1.1";
-+  version = "2.2";
- 
-   src = fetchFromGitHub {
-     repo = "agda-stdlib";
-     owner = "agda";
-     rev = "v${version}";
--    hash = "sha256-4HfwNAkIhk1yC/oSxZ30xilzUM5/22nzbUSqTjcW5Ng=";
-+    hash = "sha256-/Fy5EOSbVNXt6Jq0yKSnlNPW4SYfn+eCTAYFnMZrbR0=";
-   };
- 
-   nativeBuildInputs = [ (ghcWithPackages (self: [ self.filemanip ])) ];
+Thanks for everyone, I decided to put it in my own repository instead of nixpkgs.

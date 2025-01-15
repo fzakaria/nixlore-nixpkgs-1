@@ -1,46 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.dvc-data: 3.16.7 -> 3.16.8
-Date: Wed, 15 Jan 2025 07:50:43 +0000
-Message-ID: <373828.c2591858863@nixpkgs.nixlore.dev>
-In-Reply-To: <373828@nixpkgs.nixlore.dev>
-References: <373828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix ollama gpu acceleration
+Date: Wed, 15 Jan 2025 07:51:24 +0000
+Message-ID: <373924.rc1916082902@nixpkgs.nixlore.dev>
+In-Reply-To: <373924.rc1915887134@nixpkgs.nixlore.dev>
+References: <373924@nixpkgs.nixlore.dev> <373924.rc1915887134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373828#issuecomment-2591858863
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373924#discussion_r1916082902
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+> @@ -199,6 +199,13 @@ goBuild {
+>        make ${dist_cmd} -j $NIX_BUILD_CORES
+>      '';
+>  
+> +  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 373828`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python312Packages.dvc-gdrive
-- python312Packages.dvc-gdrive.dist
-
-  :white_check_mark: 16 packages built:
-
-- dvc (python312Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python312Packages.dvc.dist)
-- python312Packages.dvc-data
-- python312Packages.dvc-data.dist
-- python312Packages.dvc-hdfs
-- python312Packages.dvc-hdfs.dist
-- python312Packages.dvclive
-- python312Packages.dvclive.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
-- python313Packages.dvc-data
-- python313Packages.dvc-data.dist
+No I think I removed it because of some conflicts. I thought that it was not necessary anymore.
+Thanks for fixing this.

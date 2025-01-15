@@ -1,47 +1,209 @@
-From: "qxrein" <qxrein@users.noreply.github.com>
+From: "rein" <manavrj.07@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] extempore: init v0.8.9
-Date: Wed, 15 Jan 2025 09:25:26 +0000
-Message-ID: <373998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] extempore: init v0.8.9
+Date: Wed, 15 Jan 2025 09:25:27 +0000
+Message-ID: <373998.patch.e89451630dcb@nixpkgs.nixlore.dev>
+In-Reply-To: <373998@nixpkgs.nixlore.dev>
+References: <373998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373998/commits/e89451630dcb59ff7f9ce1f54fc8d2a324423a0d
 X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Resolves #373971
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../compilers/extempore/default.nix           | 183 ++++++++++++++++++
+ 1 file changed, 183 insertions(+)
+ create mode 100644 pkgs/development/compilers/extempore/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373998
-base-commit: 05c7a5dd404ff39dff5378f90ef65ef2d4008965
+diff --git a/pkgs/development/compilers/extempore/default.nix b/pkgs/development/compilers/extempore/default.nix
+new file mode 100644
+index 000000000000..46910f79dc6e
+--- /dev/null
++++ b/pkgs/development/compilers/extempore/default.nix
+@@ -0,0 +1,183 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchurl
++, writeText
++, cmake
++, pkg-config
++, pcre
++, libuv
++, portaudio
++, boost
++, zlib
++, python3
++, libffi
++, xorg
++, mesa
++, libGL
++}:
++let
++  llvm-patch = writeText "llvm-3.8.0-extempore.patch" ''
++    --- lib/AsmParser/LLParser.cpp	2015-12-21 09:07:14.000000000 -0500
++    +++ lib/AsmParser/LLParser.cpp	2016-04-11 13:38:21.988165739 -0400
++    @@ -1835,8 +1835,14 @@
++         // If the type hasn't been defined yet, create a forward definition and
++         // remember where that forward def'n was seen (in case it never is defined).
++         if (!Entry.first) {
++    -      Entry.first = StructType::create(Context, Lex.getStrVal());
++    -      Entry.second = Lex.getLoc();
++    +      // this here for extempore
++    +      if (M->getTypeByName(Lex.getStrVal())) {
++    +        Entry.first = M->getTypeByName(Lex.getStrVal());
++    +        Entry.second = SMLoc();
++    +      } else {
++    +        Entry.first = StructType::create(Context, Lex.getStrVal());
++    +        Entry.second = Lex.getLoc();
++    +      }
++         }
++         Result = Entry.first;
++         Lex.Lex();
++    --- lib/ExecutionEngine/MCJIT/MCJIT.cpp	2015-11-05 14:24:56.000000000 -0500
++    +++ lib/ExecutionEngine/MCJIT/MCJIT.cpp	2016-04-11 13:39:15.556164550 -0400
++    @@ -529,6 +529,15 @@
++             rv.IntVal = APInt(32, PF(ArgValues[0].IntVal.getZExtValue()));
++             return rv;
++           }
++    +      if (FTy->getNumParams() == 1 &&
++    +          RetTy->isVoidTy() &&
++    +          FTy->getParamType(0)->isPointerTy()) {
++    +        GenericValue rv;
++    +        void (*PF)(char *) = (void(*)(char *))FPtr;
++    +        char* mzone = (char*) GVTOP(ArgValues[0]);
++    +        PF(mzone);
++    +        return rv;
++    +      }
++           break;
++         }
++       }
++    --- include/llvm/IR/ValueMap.h	2015-08-04 00:30:24.000000000 +0200
++    +++ include/llvm/IR/ValueMap.h	2018-07-14 21:09:09.769502736 +0200
++    @@ -99,7 +99,7 @@
++       explicit ValueMap(const ExtraData &Data, unsigned NumInitBuckets = 64)
++           : Map(NumInitBuckets), Data(Data) {}
++
++    -  bool hasMD() const { return MDMap; }
++    +  bool hasMD() const { return static_cast<bool>(MDMap); }
++       MDMapT &MD() {
++         if (!MDMap)
++           MDMap.reset(new MDMapT);
++  '';
++
++  llvm-patched = stdenv.mkDerivation {
++    pname = "llvm";
++    version = "3.8.0";
++
++    src = fetchurl {
++      url = "https://releases.llvm.org/3.8.0/llvm-3.8.0.src.tar.xz";
++      hash = "sha256-VVsCjp7g9kRf+PlJ6hDpzYvg0ISEDiH7vh0x1R/AbkY=";
++    };
++
++    patches = [ llvm-patch ];
++    patchFlags = [ "-p0" ];
++
++    nativeBuildInputs = [ cmake pkg-config python3 ];
++    buildInputs = [ zlib libffi ];
++
++    cmakeFlags = [
++      "-DCMAKE_BUILD_TYPE=Release"
++      "-DLLVM_BUILD_LLVM_DYLIB=ON"
++      "-DPYTHON_EXECUTABLE=${python3}/bin/python3"
++      "-DLLVM_ENABLE_RTTI=ON"
++      "-DLLVM_ENABLE_FFI=ON"
++      "-DLLVM_ENABLE_TERMINFO=OFF"
++      "-DLLVM_TARGETS_TO_BUILD=X86"
++    ];
++
++    configurePhase = ''
++      runHook preConfigure
++      mkdir -p build
++      cd build
++      cmake $cmakeFlags $PWD/.. -DCMAKE_INSTALL_PREFIX=$out
++      runHook postConfigure
++    '';
++
++    buildPhase = ''
++      runHook preBuild
++      make -j$NIX_BUILD_CORES
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++      make install
++      mkdir -p $out/src
++      cd ..
++      cp -r . $out/src/
++      cd $out
++      tar -czf $out/llvm-3.8.0.src-patched-for-extempore.tar.xz src/*
++      rm -rf $out/src
++      runHook postInstall
++    '';
++
++    enableParallelBuilding = true;
++  };
++
++in stdenv.mkDerivation rec {
++  pname = "extempore";
++  version = "0.8.9";
++
++  src = fetchFromGitHub {
++    owner = "digego";
++    repo = "extempore";
++    rev = "v${version}";
++    hash = "sha256-mtJYxLxcx7pwi82Dl1yV4tUtvkdJeC84mF+NhUZTBj8=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    python3
++  ];
++
++  buildInputs = [
++    llvm-patched
++    pcre
++    libuv
++    portaudio
++    boost
++    zlib
++    mesa
++    libGL
++    xorg.libX11
++    xorg.libXext
++    xorg.libXrandr
++    xorg.libXi
++    xorg.libXinerama
++    xorg.xorgproto
++    xorg.libXcursor
++    xorg.libXcomposite
++    xorg.libXdamage
++    xorg.libXfixes
++    xorg.libXrender
++  ];
++
++  cmakeFlags = [
++    "-DLLVM_DIR=${llvm-patched}"
++    "-DEXT_TERM_SUPPORT=ON"
++    "-DCMAKE_INSTALL_PREFIX=$out"
++  ];
++
++  # Added NIX_CFLAGS_COMPILE to include OpenGL headers
++  NIX_CFLAGS_COMPILE = "-I${libGL.dev}/include";
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    description = "A cyber-physical programming environment for live coding";
++    homepage = "https://extemporelang.github.io/";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ qxrein ];
++    platforms = platforms.unix;
++    mainProgram = "extempore";
++  };
++}

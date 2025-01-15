@@ -1,51 +1,24 @@
-From: "aleksana" <me@aleksana.moe>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] baidupcs-go: 3.9.5-unstable-2024-06-23 -> 3.9.7
-Date: Wed, 15 Jan 2025 10:27:04 +0000
-Message-ID: <374008.patch.da10909dbb37@nixpkgs.nixlore.dev>
-In-Reply-To: <374008@nixpkgs.nixlore.dev>
-References: <374008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mujoco: 3.2.6 -> 3.2.7
+Date: Wed, 15 Jan 2025 10:27:21 +0000
+Message-ID: <373949.c2592253844@nixpkgs.nixlore.dev>
+In-Reply-To: <373949@nixpkgs.nixlore.dev>
+References: <373949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374008/commits/da10909dbb37fda0dfb02d5f1c6c08fd465ea8dc
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373949#issuecomment-2592253844
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/baidupcs-go/package.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/ba/baidupcs-go/package.nix b/pkgs/by-name/ba/baidupcs-go/package.nix
-index fbd1861e7c50..f939d674d703 100644
---- a/pkgs/by-name/ba/baidupcs-go/package.nix
-+++ b/pkgs/by-name/ba/baidupcs-go/package.nix
-@@ -1,20 +1,23 @@
- {
-   fetchFromGitHub,
--  buildGo122Module,
-+  buildGoModule,
-   lib,
-   versionCheckHook,
- }:
--buildGo122Module rec {
-+
-+buildGoModule rec {
-   pname = "baidupcs-go";
--  version = "3.9.5-unstable-2024-06-23";
-+  version = "3.9.7";
-+
-   src = fetchFromGitHub {
-     owner = "qjfoidnh";
-     repo = "BaiduPCS-Go";
--    rev = "5612fc337b9556ed330274987a2f876961639cff";
--    hash = "sha256-4mCJ5gVHjjvR6HNo47NTJvQEu7cdZZMfO8qQA7Kqzqo=";
-+    rev = "v${version}";
-+    hash = "sha256-C88q2tNNuX+tIvYKHbRE76xfPe81UHqfezyRXzrxzlc=";
-   };
- 
-   vendorHash = "sha256-msTlXtidxLTe3xjxTOWCqx/epFT0XPdwGPantDJUGpc=";
-+
-   doCheck = false;
- 
-   ldflags = [
+I've been getting
+```
+┃        > trying https://github.com/google-deepmind/mujoco/archive/refs/tags/3.2.7.tar.gz
+┃        >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+┃        >                                  Dload  Upload   Total   Spent    Left  Speed
+┃        >   0     0    0     0    0     0      0      0 --:--:--  0:00:10 --:--:--     0
+┃        > 100 59.5M    0 59.5M    0     0   227k      0 --:--:--  0:04:27 --:--:--     0
+┃        > curl: (56) Recv failure: Connection reset by peer
+┃        > error: cannot download source from any mirror
+```

@@ -1,19 +1,15 @@
-From: "kiike" <kiike@users.noreply.github.com>
+From: "bnlrnz" <bnlrnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] basedpyright: 1.23.1 -> 1.26.0; add misilelab to maintainers
-Date: Wed, 15 Jan 2025 19:21:00 +0000
-Message-ID: <371176.r2553699995@nixpkgs.nixlore.dev>
-In-Reply-To: <371176@nixpkgs.nixlore.dev>
-References: <371176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] wlr-layout-ui: 1.6.14 -> 1.6.15
+Date: Wed, 15 Jan 2025 19:48:09 +0000
+Message-ID: <371424.closed.1736970489@nixpkgs.nixlore.dev>
+In-Reply-To: <371424@nixpkgs.nixlore.dev>
+References: <371424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371176#pullrequestreview-2553699995
-X-GitHub-Login: kiike
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371424
+X-GitHub-Login: bnlrnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Thanks for adding yourself to the maintainers list!
-
-Reviewed-by: kiike <kiike@users.noreply.github.com>
+Closed without merging.

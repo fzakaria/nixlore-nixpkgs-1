@@ -1,19 +1,20 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.snacks-nvim: 2025-01-06 -> 2025-01-15
-Date: Wed, 15 Jan 2025 16:39:58 +0000
-Message-ID: <374099.r2553316422@nixpkgs.nixlore.dev>
-In-Reply-To: <374099@nixpkgs.nixlore.dev>
-References: <374099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] amazon-ec2-utils: wrap programs
+Date: Wed, 15 Jan 2025 16:40:07 +0000
+Message-ID: <374105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374099#pullrequestreview-2553316422
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374105
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #355259.
 
-Diff LGTM, needs nixpkgs-review
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374105
+base-commit: e492b8d342646fc32fe25688c323d85b954046c1

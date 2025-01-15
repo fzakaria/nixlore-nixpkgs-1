@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.trainer: 0.2.0 -> 0.2.2
-Date: Wed, 15 Jan 2025 16:45:49 +0000
-Message-ID: <374106.patch.093c47089063@nixpkgs.nixlore.dev>
-In-Reply-To: <374106@nixpkgs.nixlore.dev>
-References: <374106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.11] chromium,chromedriver: 131.0.6778.264 -> 132.0.6834.83, {rust,rustPackages}_1_83: init at 1.83.0
+Date: Wed, 15 Jan 2025 16:45:51 +0000
+Message-ID: <374107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374106/commits/093c47089063fc1621c2713649ed70828e0c1255
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374107
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/trainer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #374093.
 
-diff --git a/pkgs/development/python-modules/trainer/default.nix b/pkgs/development/python-modules/trainer/default.nix
-index e81a974a0e1a..bc33c993bffa 100644
---- a/pkgs/development/python-modules/trainer/default.nix
-+++ b/pkgs/development/python-modules/trainer/default.nix
-@@ -20,7 +20,7 @@
- 
- let
-   pname = "coqui-tts-trainer";
--  version = "0.2.0";
-+  version = "0.2.2";
- in
- buildPythonPackage {
-   inherit pname version;
-@@ -30,7 +30,7 @@ buildPythonPackage {
-     owner = "idiap";
-     repo = "coqui-ai-Trainer";
-     tag = "v${version}";
--    hash = "sha256-zm8BTfXvfwuWpmHFcSxuu+/V4bKanSBU2dniQboVdLY=";
-+    hash = "sha256-MQCLeTruTlXfs3QZxsMC2Gju5rlwWDfZjkyokiIgmOI=";
-   };
- 
-   nativeBuildInputs = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374107
+base-commit: e492b8d342646fc32fe25688c323d85b954046c1

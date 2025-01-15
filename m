@@ -1,71 +1,57 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python312Packages.django-cors-headers: refactor
-Date: Wed, 15 Jan 2025 21:17:20 +0000
-Message-ID: <374142.patch.f112d204e18a@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python312Packages.django-cleanup: 8.1.0 -> 9.0.0
+Date: Wed, 15 Jan 2025 21:17:21 +0000
+Message-ID: <374142.patch.6c9b2755ee72@nixpkgs.nixlore.dev>
 In-Reply-To: <374142@nixpkgs.nixlore.dev>
 References: <374142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374142/commits/f112d204e18aafce8b78852ef26f19054739bb05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374142/commits/6c9b2755ee7258f198865de1ed71001b8c3fbb60
 X-GitHub-Login: HarisDotParis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/un1t/django-cleanup/blob/8.1.0/CHANGELOG.md
 ---
- .../django-cors-headers/default.nix            | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ .../python-modules/django-cleanup/default.nix    | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-cors-headers/default.nix b/pkgs/development/python-modules/django-cors-headers/default.nix
-index ab6026814d42..c175f21bc01b 100644
---- a/pkgs/development/python-modules/django-cors-headers/default.nix
-+++ b/pkgs/development/python-modules/django-cors-headers/default.nix
-@@ -1,11 +1,13 @@
- {
-   lib,
--  fetchFromGitHub,
-+  asgiref,
-   buildPythonPackage,
--  setuptools,
+diff --git a/pkgs/development/python-modules/django-cleanup/default.nix b/pkgs/development/python-modules/django-cleanup/default.nix
+index b2a5a737f3bf..93416a3ee038 100644
+--- a/pkgs/development/python-modules/django-cleanup/default.nix
++++ b/pkgs/development/python-modules/django-cleanup/default.nix
+@@ -4,22 +4,28 @@
+   fetchPypi,
    django,
-+  fetchFromGitHub,
-   pytest-django,
-   pytestCheckHook,
-+  pythonOlder,
+   pythonOlder,
 +  setuptools,
  }:
  
  buildPythonPackage rec {
-@@ -13,16 +15,21 @@ buildPythonPackage rec {
-   version = "4.6.0";
-   pyproject = true;
+   pname = "django-cleanup";
+-  version = "8.1.0";
+-  format = "setuptools";
++  version = "9.0.0";
++  pyproject = true;
  
-+  disabled = pythonOlder "3.9";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-cN+QUHakTnoRGzEZgZmvYz3uCIduGZ5tzjbKjda4sQ8=";
++    pname = "django_cleanup";
++    inherit version;
++    hash = "sha256-u5+1YKr2KVnIHjH6QIhcNrvVhU1aohuQ3yx+S6YzUx4=";
+   };
+ 
++  build-system = [ setuptools ];
 +
-   src = fetchFromGitHub {
-     owner = "adamchainz";
--    repo = pname;
--    rev = version;
-+    repo = "django-cors-headers";
-+    tag = version;
-     hash = "sha256-Dvsuj+U1YFC9jT5qkh2h1aL71JkRsAyXW4rxhLzEbOw=";
-   };
+   nativeCheckInputs = [ django ];
  
-   build-system = [ setuptools ];
- 
--  dependencies = [ django ];
-+  dependencies = [
-+    asgiref
-+    django
-+  ];
- 
-   nativeCheckInputs = [
-     pytest-django
-@@ -34,6 +41,7 @@ buildPythonPackage rec {
++  pythonImportsCheck = [ "django_cleanup" ];
++
    meta = with lib; {
-     description = "Django app for handling server Cross-Origin Resource Sharing (CORS) headers";
-     homepage = "https://github.com/OttoYiu/django-cors-headers";
-+    changelog = "https://github.com/adamchainz/django-cors-headers/blob/${version}/CHANGELOG.rst";
-     license = licenses.mit;
-     maintainers = [ ];
-   };
+     description = "Automatically deletes old file for FileField and ImageField. It also deletes files on models instance deletion";
+     homepage = "https://github.com/un1t/django-cleanup";

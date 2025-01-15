@@ -1,26 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "tharakadesilva" <tharakadesilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] typespec: init at 0.64.0
-Date: Wed, 15 Jan 2025 16:14:11 +0000
-Message-ID: <359016.rc1916955254@nixpkgs.nixlore.dev>
-In-Reply-To: <359016.patch.0e80b9af0ff2@nixpkgs.nixlore.dev>
-References: <359016@nixpkgs.nixlore.dev> <359016.patch.0e80b9af0ff2@nixpkgs.nixlore.dev>
+Subject: Re: xcrun breaks interactive applications
+Date: Wed, 15 Jan 2025 17:28:02 +0000
+Message-ID: <358795.c2593538884@nixpkgs.nixlore.dev>
+In-Reply-To: <358795@nixpkgs.nixlore.dev>
+References: <358795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359016#discussion_r1916955254
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358795#issuecomment-2593538884
+X-GitHub-Login: tharakadesilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/typespec/package.nix b/pkgs/by-name/ty/typespec/package.nix
-> @@ -0,0 +1,105 @@
-> +{
-> +  lib,
-> +  stdenvNoCC,
-> +  fetchFromGitHub,
-> +  makeWrapper,
-> +  nix-update-script,
-> +  nodejs,
-> +  pnpm,
+> This happens because Nixpkgs' xcrun redirects stdout/stderr of the child process to a pipe. Apple's version probably doesn't.
 
-Most likely you need to change `pnpm` to `pnpm_9`. Since #371832, it points to `pnpm_10` instead of `pnpm_9`.
+I encountered a similar issue with Expo where stderr was being redirected to stdout (documented in [devenv#1668](https://github.com/cachix/devenv/issues/1668)). This fix will be helpful, thanks midchildan!
+
+I'm also running into an issue with [this code](https://sourcegraph.com/github.com/software-mansion/radon-ide/-/blob/packages/vscode-extension/src/builders/buildIOS.ts?L206-223). The command output differs significantly between devshell and non-devshell environments, causing the [parsing logic](https://sourcegraph.com/github.com/software-mansion/radon-ide/-/blob/packages/vscode-extension/src/builders/buildIOS.ts?L225) to fail. For example, inside Nix, it prints a list of all configured simulators. The command run here is something like:
+
+```
+xcodebuild -workspace "/Users/.../ios/MyProject.xcworkspace" -scheme "Project" -sdk "iphonesimulator" -configuration "Debug" -showBuildSettings "-json"
+```
+
+I'm looking for recommendations on using Apple's native `xc*` commands instead of the Nix-provided versions in devshells. At this point, I'm willing to sacrifice the tools' hermiticity to ensure consistent behavior with the rest of the ecosystem built around it. Any help would be appreciated!
+
+P.S. Apologies if this isn't the right place to ask. I tried getting guidance in the [Nix community forum](https://discourse.nixos.org/t/best-practices-for-expo-react-native-development-with-devenv/58776) but didn't receive a satisfactory answer. Others seem to be stuck with similar issues.

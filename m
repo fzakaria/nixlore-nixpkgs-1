@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "qxrein" <qxrein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ride: bump nan version to fix build with nodejs_22
-Date: Tue, 14 Jan 2025 23:15:19 +0000
-Message-ID: <369163.c2591297280@nixpkgs.nixlore.dev>
-In-Reply-To: <369163@nixpkgs.nixlore.dev>
-References: <369163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] seafile-server: 11.0.12 -> 12.0.7
+Date: Wed, 15 Jan 2025 07:51:30 +0000
+Message-ID: <369550.c2591861043@nixpkgs.nixlore.dev>
+In-Reply-To: <369550@nixpkgs.nixlore.dev>
+References: <369550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369163#issuecomment-2591297280
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369550#issuecomment-2591861043
+X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased onto master (also to retrigger CI)
+has merge conflits

@@ -1,15 +1,24 @@
-From: "nipsy" <nipsy@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fmsynth
-Date: Wed, 15 Jan 2025 22:48:31 +0000
-Message-ID: <373829.c2594093329@nixpkgs.nixlore.dev>
-In-Reply-To: <373829@nixpkgs.nixlore.dev>
-References: <373829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morph: install shell completions
+Date: Wed, 15 Jan 2025 22:49:10 +0000
+Message-ID: <374034.rc1917435344@nixpkgs.nixlore.dev>
+In-Reply-To: <374034.rc1916778710@nixpkgs.nixlore.dev>
+References: <374034@nixpkgs.nixlore.dev> <374034.rc1916778710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373829#issuecomment-2594093329
-X-GitHub-Login: nipsy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374034#discussion_r1917435344
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd say that's entirely your call.  I was simply installing any interesting looking LV2 plugins when I ran across this.  I know there was a bunch of recent churn around lvtk-gtkui in nixpkgs related to other applications also dependent on this same library.  But having said that, no, I don't particularly need this package on my end.  Either way works for me.
+> diff --git a/pkgs/by-name/mo/morph/package.nix b/pkgs/by-name/mo/morph/package.nix
+> @@ -30,6 +31,9 @@ buildGoModule rec {
+>      mkdir -p $lib
+>      cp -v ./data/*.nix $lib
+>      wrapProgram $out/bin/morph --prefix PATH : ${lib.makeBinPath [ openssh ]};
+> +    installShellCompletion --cmd morph \
+> +      --bash <($out/bin/morph --completion-script-bash) \
+> +      --zsh <($out/bin/morph --completion-script-zsh)
+
+You can also use an emulator when available, like in [vrc-get](https://github.com/NixOS/nixpkgs/blob/34e731d3f4620f6bee24a43c11f2baf815f1f5f0/pkgs/tools/misc/vrc-get/default.nix#L27-L38)

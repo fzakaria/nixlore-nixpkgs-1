@@ -1,41 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python311Packages.angr: 9.2.136 -> 9.2.137
-Date: Wed, 15 Jan 2025 08:18:04 +0000
-Message-ID: <373972.patch.6a5362f4e392@nixpkgs.nixlore.dev>
-In-Reply-To: <373972@nixpkgs.nixlore.dev>
-References: <373972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] cardimpose: 0.2.1 -> 0.2.1-unstable-2024-12-28
+Date: Wed, 15 Jan 2025 08:19:45 +0000
+Message-ID: <373973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373972/commits/6a5362f4e3921771af5427535468d0f9fec2dc18
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373973
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/angr/angr/compare/refs/tags/v9.2.136...v9.2.137
----
- pkgs/development/python-modules/angr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #370729.
 
-diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
-index c1e40334a9be..3bfeffe564ba 100644
---- a/pkgs/development/python-modules/angr/default.nix
-+++ b/pkgs/development/python-modules/angr/default.nix
-@@ -36,7 +36,7 @@
- 
- buildPythonPackage rec {
-   pname = "angr";
--  version = "9.2.136";
-+  version = "9.2.137";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -45,7 +45,7 @@ buildPythonPackage rec {
-     owner = "angr";
-     repo = "angr";
-     tag = "v${version}";
--    hash = "sha256-KEAB+dHZlBQuKfsllF1BPg3eqKO9EklIvUU7jy0ljYs=";
-+    hash = "sha256-RIsgE/WE7QEmOIyujLObnpTpUR0GgUbavPmgs9QwakE=";
-   };
- 
-   postPatch = ''
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373973
+base-commit: e24b4c09e963677b1beea49d411cd315a024ad3a

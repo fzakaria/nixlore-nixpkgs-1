@@ -1,98 +1,47 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lomiri.lomiri-api: 0.2.1 -> 0.2.2
-Date: Wed, 15 Jan 2025 20:27:23 +0000
-Message-ID: <374136.patch.a7e1062b05f8@nixpkgs.nixlore.dev>
-In-Reply-To: <374136@nixpkgs.nixlore.dev>
-References: <374136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] limbo: 0.0.11 -> 0.0.12
+Date: Wed, 15 Jan 2025 20:31:41 +0000
+Message-ID: <374137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374136/commits/a7e1062b05f8e53e0d79285a6c57aebf9cf7e334
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374137
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../lomiri/development/lomiri-api/default.nix | 29 +++++++------------
- 1 file changed, 10 insertions(+), 19 deletions(-)
+- Update to [0.0.12](https://github.com/tursodatabase/limbo/releases/tag/v0.0.12) ([diff](https://github.com/tursodatabase/limbo/compare/v0.0.11...v0.0.12))
+- Fix changelog url
 
-diff --git a/pkgs/desktops/lomiri/development/lomiri-api/default.nix b/pkgs/desktops/lomiri/development/lomiri-api/default.nix
-index 847569744a82..8786b0928d72 100644
---- a/pkgs/desktops/lomiri/development/lomiri-api/default.nix
-+++ b/pkgs/desktops/lomiri/development/lomiri-api/default.nix
-@@ -2,7 +2,6 @@
-   stdenv,
-   lib,
-   fetchFromGitLab,
--  fetchpatch,
-   gitUpdater,
-   makeFontsConf,
-   testers,
-@@ -22,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lomiri-api";
--  version = "0.2.1";
-+  version = "0.2.2";
- 
-   src = fetchFromGitLab {
-     owner = "ubports";
-     repo = "development/core/lomiri-api";
--    rev = finalAttrs.version;
--    hash = "sha256-UTl0vObSlEvHuLmDt7vS3yEqZWGklJ9tVwlUAtRSTlU=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-+ttmtvt18NMKYfGntEXgBOSJ3lW9Bf55327XYIzxMh8=";
-   };
- 
-   outputs = [
-@@ -37,19 +36,11 @@ stdenv.mkDerivation (finalAttrs: {
-     "doc"
-   ];
- 
--  patches = [
--    (fetchpatch {
--      name = "0001-lomiri-api-Add-missing-headers-for-GCC13.patch";
--      url = "https://gitlab.com/ubports/development/core/lomiri-api/-/commit/029b42a9b4d5467951595dff8bc536eb5a9e3ef7.patch";
--      hash = "sha256-eWrDQGrwf22X49rtUAVbrd+QN+OwyGacVLCWYFsS02o=";
--    })
--  ];
--
-   postPatch = ''
-     patchShebangs $(find test -name '*.py')
- 
--    substituteInPlace data/*.pc.in \
--      --replace "\''${prefix}/@CMAKE_INSTALL_LIBDIR@" "\''${prefix}/lib"
-+    substituteInPlace data/liblomiri-api.pc.in \
-+      --replace "\''${prefix}/@CMAKE_INSTALL_LIBDIR@" '@CMAKE_INSTALL_FULL_LIBDIR@'
- 
-     # Variable is queried via pkg-config by reverse dependencies
-     # TODO This is likely not supposed to be the regular Qt QML import prefix
-@@ -84,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   dontWrapQtApps = true;
- 
--  FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
-+  env.FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
- 
-   preBuild = ''
-     # Makes fontconfig produce less noise in logs
-@@ -104,15 +95,15 @@ stdenv.mkDerivation (finalAttrs: {
-     updateScript = gitUpdater { };
-   };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Lomiri API Library for integrating with the Lomiri shell";
-     homepage = "https://gitlab.com/ubports/development/core/lomiri-api";
--    license = with licenses; [
-+    license = with lib.licenses; [
-       lgpl3Only
-       gpl3Only
-     ];
--    maintainers = teams.lomiri.members;
--    platforms = platforms.linux;
-+    maintainers = lib.teams.lomiri.members;
-+    platforms = lib.platforms.linux;
-     pkgConfigModules = [
-       "liblomiri-api"
-       "lomiri-shell-api"
+## Things done
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374137
+base-commit: f4120b8ab4abd21b8f0c3002e3ed22869ed2c646

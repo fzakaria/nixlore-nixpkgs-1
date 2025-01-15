@@ -1,15 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librest: fix and enable strictDeps
-Date: Wed, 15 Jan 2025 22:26:17 +0000
-Message-ID: <374092.merged.1736979977@nixpkgs.nixlore.dev>
-In-Reply-To: <374092@nixpkgs.nixlore.dev>
-References: <374092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.168.3 -> 0.169.2
+Date: Wed, 15 Jan 2025 22:26:33 +0000
+Message-ID: <374144.r2554164244@nixpkgs.nixlore.dev>
+In-Reply-To: <374144@nixpkgs.nixlore.dev>
+References: <374144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374092
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374144#pullrequestreview-2554164244
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edc378e15a703acabb5405641a97fe02d419dfc3.
+Approved.
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

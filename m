@@ -1,39 +1,48 @@
-From: "a-kenji" <aks.kenji@protonmail.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cosmic-icons: 1.0.0-alpha.3 -> 1.0.0-alpha.5.1
-Date: Wed, 15 Jan 2025 11:21:18 +0000
-Message-ID: <374023.patch.5f9708102814@nixpkgs.nixlore.dev>
-In-Reply-To: <374023@nixpkgs.nixlore.dev>
-References: <374023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keycloak: 26.0.8 -> 26.1.0
+Date: Wed, 15 Jan 2025 11:22:41 +0000
+Message-ID: <374024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374023/commits/5f97081028148ca95ef29c8a25514dbfb2a1ea86
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374024
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cosmic-icons/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/keycloak/keycloak/releases/tag/26.1.0
+https://www.keycloak.org/docs/latest/upgrading/index.html#migration-changes
 
-diff --git a/pkgs/by-name/co/cosmic-icons/package.nix b/pkgs/by-name/co/cosmic-icons/package.nix
-index 842d182b278c..0ca07cecdecf 100644
---- a/pkgs/by-name/co/cosmic-icons/package.nix
-+++ b/pkgs/by-name/co/cosmic-icons/package.nix
-@@ -9,13 +9,13 @@
- }:
- stdenvNoCC.mkDerivation {
-   pname = "cosmic-icons";
--  version = "1.0.0-alpha.3";
-+  version = "1.0.0-alpha.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-icons";
--    rev = "epoch-1.0.0-alpha.3";
--    hash = "sha256-7gWCRBiE+XJX1JSjopyPN4bIIgZih6ZKGVSA7wBq3i0=";
-+    rev = "epoch-1.0.0-alpha.5.1";
-+    hash = "sha256-j5H2+BOWxq2jShN15QCvj9rY6OK+vlUbyR9R07Ka2rA=";
-   };
- 
-   nativeBuildInputs = [ just ];
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374024
+base-commit: 42679b9df74360dfa33acf6abb93c2a48a9032b3

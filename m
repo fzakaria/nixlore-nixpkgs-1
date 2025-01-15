@@ -1,15 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.priority: cleanup
-Date: Wed, 15 Jan 2025 21:26:53 +0000
-Message-ID: <374112.merged.1736976413@nixpkgs.nixlore.dev>
-In-Reply-To: <374112@nixpkgs.nixlore.dev>
-References: <374112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] notepad-next: 0.9 -> 0.10
+Date: Wed, 15 Jan 2025 21:31:21 +0000
+Message-ID: <374066.merged.1736976681@nixpkgs.nixlore.dev>
+In-Reply-To: <374066@nixpkgs.nixlore.dev>
+References: <374066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374112
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374066
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad79822e74cad8bd8c94a0a6103a1e9aa7c68154.
+Merged into master as 785cd5607ffa2c43441fbbb538caf7cfe6375c24.

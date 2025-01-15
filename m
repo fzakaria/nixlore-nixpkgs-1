@@ -1,41 +1,49 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liberation-sans-narrow: fix cross build
-Date: Wed, 15 Jan 2025 08:06:08 +0000
-Message-ID: <373965.patch.f9fce578f327@nixpkgs.nixlore.dev>
-In-Reply-To: <373965@nixpkgs.nixlore.dev>
-References: <373965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.weatherflow4py: 1.2.0 -> 1.3.1
+Date: Wed, 15 Jan 2025 08:06:09 +0000
+Message-ID: <373966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373965/commits/f9fce578f327c1a62761295bad929e4c821ae1dd
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373966
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/liberation-sans-narrow/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Diff: https://github.com/jeeftor/weatherflow4py/compare/refs/tags/v1.2.0...v1.3.1
 
-diff --git a/pkgs/by-name/li/liberation-sans-narrow/package.nix b/pkgs/by-name/li/liberation-sans-narrow/package.nix
-index 0fd45c6c500e..7945a5b0a4fd 100644
---- a/pkgs/by-name/li/liberation-sans-narrow/package.nix
-+++ b/pkgs/by-name/li/liberation-sans-narrow/package.nix
-@@ -18,15 +18,17 @@ stdenv.mkDerivation rec {
-     sha256 = "1qw554jbdnqkg6pjjl4cqkgsalq3398kzvww2naw30vykcz752bm";
-   };
- 
--  buildInputs = [
-+  nativeBuildInputs = [
-     fontforge
-     python3Packages.fonttools
-     python3
-   ];
- 
-   installPhase = ''
-+    runHook preInstall
-     find . -name '*Narrow*.ttf' -exec install -m444 -Dt $out/share/fonts/truetype {} \;
-     install -m444 -Dt $out/doc/${pname}-${version} AUTHORS ChangeLog COPYING License.txt README.rst
-+    runHook postInstall
-   '';
- 
-   meta = with lib; {
+Changelog: https://github.com/jeeftor/weatherflow4py/releases/tag/v1.3.1
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373966
+base-commit: 603698c2a7468e2f788fba18f68e11f3692d8512

@@ -1,17 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.readme-renderer: 45.0 -> 46.0, correct optional-dependencies, fail hard if optional dependencies are missing
-Date: Fri, 11 Dec 2026 21:06:46 +0000
-Message-ID: <600034.c7634960281@nixpkgs.nixlore.dev>
-In-Reply-To: <600034@nixpkgs.nixlore.dev>
-References: <600034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] python313Packages.django_5: 5.1.4 -> 5.1.5
+Date: Wed, 15 Jan 2025 13:14:04 +0000
+Message-ID: <374056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600034#issuecomment-7634960281
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374056
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The update to readme-renderer was required as otherwise I would have had to package an older version of comrak.
+Bot-based backport to `release-24.11`, triggered by a label in #373794.
 
-We could downgrade it, but then we would need to ignore some falling test.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374056
+base-commit: bdabcf784d36f3af505ce02e3c7a1b919b25d775

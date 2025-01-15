@@ -1,27 +1,23 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vencloud: init at 0.0.1; nixos/vencloud: init
-Date: Wed, 15 Jan 2025 20:40:35 +0000
-Message-ID: <374132.rc1917306228@nixpkgs.nixlore.dev>
-In-Reply-To: <374132.patch.6e0fd81fa7c9@nixpkgs.nixlore.dev>
-References: <374132@nixpkgs.nixlore.dev> <374132.patch.6e0fd81fa7c9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/eval-config: fix minor typo
+Date: Wed, 15 Jan 2025 20:40:38 +0000
+Message-ID: <374130.rc1917306274@nixpkgs.nixlore.dev>
+In-Reply-To: <374130.rc1917283824@nixpkgs.nixlore.dev>
+References: <374130@nixpkgs.nixlore.dev> <374130.rc1917283824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374132#discussion_r1917306228
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374130#discussion_r1917306274
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/web-servers/vencloud.nix b/nixos/tests/web-servers/vencloud.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +      services.vencloud = {
-> +        enable = true;
-> +        settings = {
-> +          REDIS_URL = "redis://redis:vencloud@localhost:6379";
-> +        };
-> +      };
-> +
-> +      services.redis.servers."vencloud-redis" = {
+> diff --git a/nixos/lib/eval-config.nix b/nixos/lib/eval-config.nix
+> @@ -90,7 +90,7 @@ let
+>        You have set specialArgs.pkgs, which means that options like nixpkgs.config
+>        and nixpkgs.overlays will be ignored. If you wish to reuse an already created
+>        pkgs, which you know is configured correctly for this NixOS configuration,
+> -      please import the `nixosModules.pkgsReadOnly` module from the nixpkgs flake or
+> +      please import the `nixosModules.readOnlyPkg` module from the nixpkgs flake or
 
-If a Redis backend is required, we should be setting that up alongside the systemd service and configuring `settings.REDIS_URL` automatically (unless the user specifies otherwise). This is especially important for ensuring that the database has actually started prior to the service
+Dang it! My dastardly plan to inflate my PR count was thwarted! /s

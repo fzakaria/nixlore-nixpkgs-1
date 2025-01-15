@@ -1,47 +1,77 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqlite, sqlite-analyzer: 3.47.2 -> 3.48.0
-Date: Wed, 15 Jan 2025 06:47:46 +0000
-Message-ID: <373944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlite, sqlite-analyzer: 3.47.2 -> 3.48.0
+Date: Wed, 15 Jan 2025 06:47:47 +0000
+Message-ID: <373944.patch.7befd3471f0f@nixpkgs.nixlore.dev>
+In-Reply-To: <373944@nixpkgs.nixlore.dev>
+References: <373944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373944/commits/7befd3471f0ff2c05ca12da1753953960afadb7a
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: https://www.sqlite.org/releaselog/3_48_0.html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/sqlite/default.nix | 13 +++++--------
+ pkgs/development/libraries/sqlite/tools.nix   |  6 +++---
+ 2 files changed, 8 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373944
-base-commit: 4ef1d70964f96f223c20284013cfd1e0b431b271
+diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
+index c483d5e3a262..5522cab569ab 100644
+--- a/pkgs/development/libraries/sqlite/default.nix
++++ b/pkgs/development/libraries/sqlite/default.nix
+@@ -16,17 +16,17 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "sqlite${lib.optionalString interactive "-interactive"}";
+-  version = "3.47.2";
++  version = "3.48.0";
+ 
+   # nixpkgs-update: no auto update
+   # NB! Make sure to update ./tools.nix src (in the same directory).
+   src = fetchurl {
+-    url = "https://sqlite.org/2024/sqlite-autoconf-${archiveVersion version}.tar.gz";
+-    hash = "sha256-8bLuQSwo10cryVupljaNbwzc8ANir/2tsn7ShsF5VAs=";
++    url = "https://sqlite.org/2025/sqlite-autoconf-${archiveVersion version}.tar.gz";
++    hash = "sha256-rJkvf8o5id5+0f6ZwWNj+Eh5TIwyoVja/U65J6LgL9U=";
+   };
+   docsrc = fetchurl {
+-    url = "https://sqlite.org/2024/sqlite-doc-${archiveVersion version}.zip";
+-    hash = "sha256-bcyommdJAp+6gbwPQYjL1PeKy0jWo+rcbVSK+RF8P0E=";
++    url = "https://sqlite.org/2025/sqlite-doc-${archiveVersion version}.zip";
++    hash = "sha256-PcE3/NfGrLMmr2CmG5hE3RXTdzywXnqc4nbEH3E9dlo=";
+   };
+ 
+   outputs = [ "bin" "dev" "man" "doc" "out" ];
+@@ -86,9 +86,6 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   postInstall = ''
+-    # Do not contaminate dependent libtool-based projects with sqlite dependencies.
+-    sed -i $out/lib/libsqlite3.la -e "s/dependency_libs=.*/dependency_libs='''/"
+-
+     mkdir -p $doc/share/doc
+     unzip $docsrc
+     mv sqlite-doc-${archiveVersion version} $doc/share/doc/sqlite
+diff --git a/pkgs/development/libraries/sqlite/tools.nix b/pkgs/development/libraries/sqlite/tools.nix
+index 29c6192fd7de..fc32439f9e31 100644
+--- a/pkgs/development/libraries/sqlite/tools.nix
++++ b/pkgs/development/libraries/sqlite/tools.nix
+@@ -4,12 +4,12 @@ let
+   archiveVersion = import ./archive-version.nix lib;
+   mkTool = { pname, makeTarget, description, homepage, mainProgram }: stdenv.mkDerivation rec {
+     inherit pname;
+-    version = "3.47.2";
++    version = "3.48.0";
+ 
+     # nixpkgs-update: no auto update
+     src = assert version == sqlite.version; fetchurl {
+-      url = "https://sqlite.org/2024/sqlite-src-${archiveVersion version}.zip";
+-      hash = "sha256-5qRx8SOCJfNMLEjFYBtUAkzFOARDaCMPWf8Gcr4fxiM=";
++      url = "https://sqlite.org/2025/sqlite-src-${archiveVersion version}.zip";
++      hash = "sha256-LXsDK2/f6MRCqoCfhQaHqB0GOB3uzXvjMSYB0oYS5kA=";
+     };
+ 
+     nativeBuildInputs = [ unzip ];

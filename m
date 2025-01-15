@@ -1,31 +1,46 @@
-From: "Gavin John" <gavinnjohn@gmail.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/lib/eval-config: fix minor typo
-Date: Wed, 15 Jan 2025 19:54:22 +0000
-Message-ID: <374130.patch.fc43d7524544@nixpkgs.nixlore.dev>
-In-Reply-To: <374130@nixpkgs.nixlore.dev>
-References: <374130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amnezia-vpn: 4.8.2.3 -> 4.8.3.1
+Date: Wed, 15 Jan 2025 20:01:38 +0000
+Message-ID: <374131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374130/commits/fc43d7524544386993245844997fe34cf90ef922
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374131
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/lib/eval-config.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Things done
+Changelog: https://github.com/amnezia-vpn/amnezia-client/releases/tag/4.8.3.1
 
-diff --git a/nixos/lib/eval-config.nix b/nixos/lib/eval-config.nix
-index 49b9e483ad2b..e15ec7521d8b 100644
---- a/nixos/lib/eval-config.nix
-+++ b/nixos/lib/eval-config.nix
-@@ -90,7 +90,7 @@ let
-       You have set specialArgs.pkgs, which means that options like nixpkgs.config
-       and nixpkgs.overlays will be ignored. If you wish to reuse an already created
-       pkgs, which you know is configured correctly for this NixOS configuration,
--      please import the `nixosModules.pkgsReadOnly` module from the nixpkgs flake or
-+      please import the `nixosModules.readOnlyPkgs` module from the nixpkgs flake or
-       `(modulesPath + "/misc/nixpkgs/read-only.nix"), and set `{ nixpkgs.pkgs = <your pkgs>; }`.
-       This properly disables the ignored options to prevent future surprises.
-     ''
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374131
+base-commit: fb8a07b82e3d8e541cd7a8bc0a0147f2c981f3fe

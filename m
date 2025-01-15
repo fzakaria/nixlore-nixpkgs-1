@@ -1,27 +1,29 @@
-From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bindiff: 8-unstable-2024-11-11, binexport: 12-unstable-2024-11-01
-Date: Tue, 14 Jan 2025 09:04:38 +0000
-Message-ID: <355232.rc1914470658@nixpkgs.nixlore.dev>
-In-Reply-To: <355232.rc1895973257@nixpkgs.nixlore.dev>
-References: <355232@nixpkgs.nixlore.dev> <355232.rc1895973257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.{gdsfactory,kfactory,klayout,rectangle-packer,rectpack,ruamel-yaml-string}: init
+Date: Wed, 15 Jan 2025 11:56:27 +0000
+Message-ID: <355506.rc1916434558@nixpkgs.nixlore.dev>
+In-Reply-To: <355506.patch.25cfb94d69da@nixpkgs.nixlore.dev>
+References: <355506@nixpkgs.nixlore.dev> <355506.patch.25cfb94d69da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355232#discussion_r1914470658
-X-GitHub-Login: fidgetingbits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355506#discussion_r1916434558
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/binexport/package.nix b/pkgs/by-name/bi/binexport/package.nix
-> @@ -0,0 +1,105 @@
+> diff --git a/pkgs/development/python-modules/gdsfactory/default.nix b/pkgs/development/python-modules/gdsfactory/default.nix
+> @@ -0,0 +1,103 @@
 > [...]
-> +        binexport.override { enableIDA = true; }
-> +      ```
-> +      Note that this would render the entire package unfree and non-redistributable
-> +      due to the closed-source, proprietary nature of IDA and its SDK.
-> +    '';
-> +    homepage = "https://github.com/google/binexport";
-> +    license = with lib.licenses; [ asl20 ];
-> +    platforms = with lib.platforms; lib.intersectLists x86 (unix ++ windows);
+> +
+> +  # tests require >32GB of RAM
+> +  doCheck = false;
+> +
+> +  pythonImportsCheck = [ "gdsfactory" ];
+> +
+> +  meta = with lib; {
+> +    description = "python library to generate GDS layouts";
 
-Not entirely sure if this PR is hung up on anything else, but fwiw I think setting ida-sdk_8 to x86(-64)-only and only failing for it seems reasonable to me. Looking forward to this and eventual ghidra extension support making it's way in!
+```suggestion
+    description = "Python library to generate GDS layouts";
+```

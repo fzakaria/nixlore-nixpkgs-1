@@ -1,56 +1,17 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "Saeverix" <Saeverix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_libremidi_4.4.0_=E2=86=92_4.5.0?=
-Date: Wed, 15 Jan 2025 13:03:59 +0000
-Message-ID: <374052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-desktop: 2024.12.1 -> 2025.1.1
+Date: Wed, 15 Jan 2025 13:07:28 +0000
+Message-ID: <374021.c2592813559@nixpkgs.nixlore.dev>
+In-Reply-To: <374021@nixpkgs.nixlore.dev>
+References: <374021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374052
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374021#issuecomment-2592813559
+X-GitHub-Login: Saeverix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Looks like it's still `biometric.unix.main.ts` in https://github.com/bitwarden/clients/tree/desktop-v2025.1.0/apps/desktop/src/key-management/biometrics, so we are good on that.
 
-- Unstable (25.05)
-
-### Package name
-
-libremidi
-
-### Upstream version
-
-4.5.0
-
-### Nixpkgs version
-
-4.4.0
-
-### Changelog
-
-https://github.com/celtera/libremidi/releases/tag/v4.5.0
-
-### Notify maintainers
-
-@AndersonTorres  
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/374052
+I think it's best to let #347350 and #371479 be fixed in their own separate pull requests, since it's not really related to the update that I am doing. @nyawox it might be useful if you post your mentioned solutions in both issues.

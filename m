@@ -1,22 +1,30 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gping: 1.18.0 -> 1.19.0, move to pkgs/by-name
-Date: Wed, 15 Jan 2025 07:48:21 +0000
-Message-ID: <372259.rc1916076307@nixpkgs.nixlore.dev>
-In-Reply-To: <372259.patch.41cf2b03a58a@nixpkgs.nixlore.dev>
-References: <372259@nixpkgs.nixlore.dev> <372259.patch.41cf2b03a58a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmuxPlugins.tmux-which-key: init at 0-unstable-2024-06-08
+Date: Wed, 15 Jan 2025 07:53:21 +0000
+Message-ID: <372455.rc1916085672@nixpkgs.nixlore.dev>
+In-Reply-To: <372455.patch.d5bc05a4c961@nixpkgs.nixlore.dev>
+References: <372455@nixpkgs.nixlore.dev> <372455.patch.d5bc05a4c961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372259#discussion_r1916076307
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372455#discussion_r1916085672
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/gping/default.nix b/pkgs/tools/networking/gping/default.nix
-> @@ -29,6 +29,12 @@ rustPlatform.buildRustPackage rec {
->      installManPage gping.1
->    '';
->  
-> +  checkFlags = [
+> diff --git a/pkgs/misc/tmux-plugins/tmux-which-key/default.nix b/pkgs/misc/tmux-plugins/tmux-which-key/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  version = "0-unstable-2024-06-08";
+> +  buildInputs = [
+> +    check-jsonschema
+> +    (python3.withPackages (ps: with ps; [ pyyaml ]))
+> +  ];
+> +
+> +  postPatch = ''
+> +    sed -i -e 's|python3 |${python3}/bin/python3 |g' plugin.sh.tmux
 
-please add a comment as to why these are disabled
+```suggestion
+    substituteInPlace plugin.sh.tmux --replace-fail \
+      python3 "${lib.getExe (python3.withPackages (ps: with ps; [ pyyaml ]))}"
+```

@@ -1,43 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.cerberus: 1.3.6 -> 1.3.7
-Date: Wed, 15 Jan 2025 08:33:55 +0000
-Message-ID: <373978.patch.541f8cd4009f@nixpkgs.nixlore.dev>
-In-Reply-To: <373978@nixpkgs.nixlore.dev>
-References: <373978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python313Packages.weheat: 2024.12.22 -> 2025.1.15
+Date: Wed, 15 Jan 2025 08:33:59 +0000
+Message-ID: <373967.c2591936330@nixpkgs.nixlore.dev>
+In-Reply-To: <373967@nixpkgs.nixlore.dev>
+References: <373967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373978/commits/541f8cd4009ffe5ec3ba51e79971a00047a676bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373967#issuecomment-2591936330
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pyeve/cerberus/compare/refs/tags/1.3.6...1.3.7
+## `nixpkgs-review` result
 
-Changelog: https://github.com/pyeve/cerberus/blob/1.3.7/CHANGES.rst
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373967`
+
 ---
- pkgs/development/python-modules/cerberus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/cerberus/default.nix b/pkgs/development/python-modules/cerberus/default.nix
-index a7e47080e040..159bfc1662aa 100644
---- a/pkgs/development/python-modules/cerberus/default.nix
-+++ b/pkgs/development/python-modules/cerberus/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "cerberus";
--  version = "1.3.6";
-+  version = "1.3.7";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "pyeve";
-     repo = "cerberus";
-     tag = version;
--    hash = "sha256-puQcU8USYtylW5XN0VQzG/dizQR24s7+YgrOxIwaDKQ=";
-+    hash = "sha256-KYZpd8adKXahSc/amQHZMFdJtEtZLklZZgwfkYu8/qY=";
-   };
- 
-   build-system = [
+  :x: 1 package failed to build:
+
+- home-assistant-component-tests.weheat
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.weheat
+- python312Packages.weheat.dist
+- python313Packages.weheat
+- python313Packages.weheat.dist

@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "siegfried" <siegfried@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] rocmPackages: 6.0.2 -> 6.3.3, and various ROCm build fixes and new packages
-Date: Wed, 15 Jan 2025 17:31:31 +0000
-Message-ID: <367695.c2593545960@nixpkgs.nixlore.dev>
-In-Reply-To: <367695@nixpkgs.nixlore.dev>
-References: <367695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.curl: 5.2.1 -> 6.0.1
+Date: Wed, 15 Jan 2025 22:25:02 +0000
+Message-ID: <367838.c2594062585@nixpkgs.nixlore.dev>
+In-Reply-To: <367838@nixpkgs.nixlore.dev>
+References: <367838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#issuecomment-2593545960
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367838#issuecomment-2594062585
+X-GitHub-Login: siegfried
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can reproduce the ollama issues on a W6800/gfx1030 box, haven't worked out what's wrong.
+Hey, will this fix come to 24.11? Now rPackages.curl 5.2.1 is still on 24.11. I'm hesitant about migrating to unstable for it.

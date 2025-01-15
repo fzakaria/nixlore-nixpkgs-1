@@ -1,15 +1,15 @@
-From: "alienzj" <alienzj@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snakefmt: init at 0.10.2
-Date: Wed, 15 Jan 2025 09:57:17 +0000
-Message-ID: <371774.c2592176514@nixpkgs.nixlore.dev>
-In-Reply-To: <371774@nixpkgs.nixlore.dev>
-References: <371774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpm_10: init at 10.0.0
+Date: Wed, 15 Jan 2025 10:01:41 +0000
+Message-ID: <371832.c2592187087@nixpkgs.nixlore.dev>
+In-Reply-To: <371832@nixpkgs.nixlore.dev>
+References: <371832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371774#issuecomment-2592176514
-X-GitHub-Login: alienzj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371832#issuecomment-2592187087
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi all, can you merge it?
+Fixed a few instances where the file has `let pnpm = pnpm_9` and I mistakenly bumped `pnpm.{configHook,fetchDeps}`. I believed nixpkgs-vet would catch as `pnpm` became an unused variable but turns out it didn't.

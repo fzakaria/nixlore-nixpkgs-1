@@ -1,28 +1,59 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fix ollama gpu acceleration
-Date: Wed, 15 Jan 2025 17:56:16 +0000
-Message-ID: <373924.rc1917113549@nixpkgs.nixlore.dev>
-In-Reply-To: <373924.rc1915909569@nixpkgs.nixlore.dev>
-References: <373924@nixpkgs.nixlore.dev> <373924.rc1915909569@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jan 2025 17:58:16 +0000
+Message-ID: <373924.c2593600219@nixpkgs.nixlore.dev>
+In-Reply-To: <373924@nixpkgs.nixlore.dev>
+References: <373924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373924#discussion_r1917113549
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373924#issuecomment-2593600219
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-> @@ -199,6 +199,13 @@ goBuild {
->        make ${dist_cmd} -j $NIX_BUILD_CORES
->      '';
->  
-> +  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+## `nixpkgs-review` result
 
-Yeah, accel flag checking approach means CPU ollama build on this PR is missing `cpu_avx`/`cpu_avx2` :sweat_smile: 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-$ nix build github:nixos/nixpkgs/5e728b154d0e0f25cbc8f05b7006d001f20df52e#ollama
-$ ls result/lib/ollama/runners
-ls: cannot access 'result/lib/ollama/runners': No such file or directory
-```
+Command: `nixpkgs-review pr 373924`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- alpaca
+- chatd
+- ollama
+- ollama-cuda
+- ollama-rocm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- alpaca
+- chatd
+- ollama
+- ollama-cuda
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- chatd
+
+  :white_check_mark: 1 package built:
+
+- ollama
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- chatd
+- ollama

@@ -1,66 +1,15 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.typer: 0.12.5 -> 0.15.1
-Date: Wed, 15 Jan 2025 10:31:04 +0000
-Message-ID: <374010.patch.dfddec2a3c62@nixpkgs.nixlore.dev>
-In-Reply-To: <374010@nixpkgs.nixlore.dev>
-References: <374010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.nvdlib: 0.7.7 -> 0.7.9
+Date: Wed, 15 Jan 2025 10:31:49 +0000
+Message-ID: <373827.merged.1736937109@nixpkgs.nixlore.dev>
+In-Reply-To: <373827@nixpkgs.nixlore.dev>
+References: <373827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374010/commits/dfddec2a3c62e16b3b647216d51649d45f020fe0
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373827
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/tiangolo/typer/releases/tag/0.15.1
-
-Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
----
- pkgs/development/python-modules/typer/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/development/python-modules/typer/default.nix b/pkgs/development/python-modules/typer/default.nix
-index dae031fe710e..f9384b1fee22 100644
---- a/pkgs/development/python-modules/typer/default.nix
-+++ b/pkgs/development/python-modules/typer/default.nix
-@@ -7,7 +7,6 @@
-   fetchPypi,
-   pdm-backend,
-   procps,
--  pytest-sugar,
-   pytest-xdist,
-   pytestCheckHook,
-   pythonOlder,
-@@ -18,19 +17,19 @@
- 
- buildPythonPackage rec {
-   pname = "typer";
--  version = "0.12.5";
--  format = "pyproject";
-+  version = "0.15.1";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-9ZLwib7cyOwbl0El1khRApw7GvFF8ErKZNaUEPDJtyI=";
-+    hash = "sha256-oFiMCn+mihl4oGmBhld3j4ar5v9epqv0cvlAoIv+Two=";
-   };
- 
--  nativeBuildInputs = [ pdm-backend ];
-+  build-system = [ pdm-backend ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     click
-     typing-extensions
-     # Build includes the standard optional by default
-@@ -47,7 +46,6 @@ buildPythonPackage rec {
-   nativeCheckInputs =
-     [
-       coverage # execs coverage in tests
--      pytest-sugar
-       pytest-xdist
-       pytestCheckHook
-     ]
+Merged into master as 64d9b5c04d3f6fede22df5470b03a0797f2c5d11.

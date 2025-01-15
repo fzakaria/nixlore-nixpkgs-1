@@ -1,19 +1,27 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vfkit 0.6.0 on x86_64-darwin
-Date: Wed, 15 Jan 2025 15:20:39 +0000
-Message-ID: <373493.c2593171014@nixpkgs.nixlore.dev>
-In-Reply-To: <373493@nixpkgs.nixlore.dev>
-References: <373493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mitmproxy: 11.0.2 -> 11.1.3; python3Packages.mitmproxy-rs: 0.10.7 -> 0.11.5; python3Packages.mitmproxy-linux: init at 0.11.5
+Date: Wed, 15 Jan 2025 15:56:14 +0000
+Message-ID: <373425.rc1916916682@nixpkgs.nixlore.dev>
+In-Reply-To: <373425.patch.a73201e9724d@nixpkgs.nixlore.dev>
+References: <373425@nixpkgs.nixlore.dev> <373425.patch.a73201e9724d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373493#issuecomment-2593171014
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373425#discussion_r1916916682
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@konradmalik Sorry, my mistake. I misinterpreted the docs while minimizing the example from one of my scripts. The --bootloader flag seems to need an efi-variable-store here (that can be removed, after you are done. I updated the example above.
+> diff --git a/pkgs/development/python-modules/mitmproxy-linux/default.nix b/pkgs/development/python-modules/mitmproxy-linux/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  pname = "mitmproxy-linux";
+> +  version = "0.11.4";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "mitmproxy";
+> +    repo = "mitmproxy_rs";
+> +    rev = "v${version}";
 
-I also asked in the "nix on macos" matrix channels about tricks for me to reproduce this locally or otherwise debug this. EDIT: and did receive one: By turning the sandbox off, i can reproduce this locally 🎉 
-
-This means for now, you might be able to build successfully, with tests enabled if you enable the nix sandbox for that build
+We should use tag here

@@ -1,51 +1,88 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clickup: Enable Wayland compatibility
-Date: Wed, 15 Jan 2025 15:19:52 +0000
-Message-ID: <374084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clickup: Enable Wayland compatibility
+Date: Wed, 15 Jan 2025 15:19:53 +0000
+Message-ID: <374084.patch.0194a85908b5@nixpkgs.nixlore.dev>
+In-Reply-To: <374084@nixpkgs.nixlore.dev>
+References: <374084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374084/commits/0194a85908b5558b5a04c1dacc2efa4b9618a87e
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the ability to enable Wayland compatibility through `NIXOS_OZONE_WL`. To make this possible, change the final packaging from happening in `appimageTools.wrapType2` to a regular derivation.
+Add the ability to enable Wayland compatibility through
+`NIXOS_OZONE_WL`. To make this possible, change the final packaging
+from happening in `appimageTools.wrapType2` to a regular derivation.
 
 Also, simplify the icon copying a bit.
-
-cc @heisfer
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cl/clickup/package.nix | 36 ++++++++++++++++++++++-------
+ 1 file changed, 28 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374084
-base-commit: df4f2989a8f89e14bb94d73d93d159756c7766fe
+diff --git a/pkgs/by-name/cl/clickup/package.nix b/pkgs/by-name/cl/clickup/package.nix
+index bd00bb23ea71..e0d2a9e8b4c3 100644
+--- a/pkgs/by-name/cl/clickup/package.nix
++++ b/pkgs/by-name/cl/clickup/package.nix
+@@ -1,7 +1,9 @@
+ {
+   lib,
++  stdenvNoCC,
+   appimageTools,
+   fetchurl,
++  makeWrapper,
+ }:
+ let
+   pname = "clickup";
+@@ -13,24 +15,42 @@ let
+     hash = "sha256-jAOYDX9j+ZTqWsSg0rEckKZnErgsIV6+CtUv3M3wNqM=";
+   };
+ 
++  appimage = appimageTools.wrapType2 {
++    inherit pname version src;
++    extraPkgs = pkgs: [ pkgs.xorg.libxkbfile ];
++  };
++
+   appimageContents = appimageTools.extractType2 { inherit pname version src; };
+ in
+-appimageTools.wrapType2 {
+-  inherit pname version src;
++stdenvNoCC.mkDerivation {
++  inherit pname version;
++
++  src = appimage;
++
++  nativeBuildInputs = [ makeWrapper ];
+ 
+-  extraPkgs = pkgs: [ pkgs.xorg.libxkbfile ];
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/
++    cp -r bin $out/bin
++
++    mkdir -p $out/share/${pname}
++    cp -r ${appimageContents}/locales $out/share/${pname}
++    cp -r ${appimageContents}/resources $out/share/${pname}
++    cp -r --no-preserve=mode ${appimageContents}/usr/share/icons $out/share/
++    find $out/share/icons -name desktop.png -execdir mv {} clickup.png \;
+ 
+-  extraInstallCommands = ''
+     install -m 444 -D ${appimageContents}/desktop.desktop $out/share/applications/clickup.desktop
+ 
+     substituteInPlace $out/share/applications/clickup.desktop \
+       --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=clickup' \
+       --replace-fail 'Icon=desktop' 'Icon=clickup'
+ 
+-    for size in 16 32 64 128 256 512 1024; do
+-      install -Dm444 ${appimageContents}/usr/share/icons/hicolor/''${size}x''${size}/apps/desktop.png \
+-        -t $out/share/icons/hicolor/''${size}x''${size}/apps/clickup.png
+-    done
++    wrapProgram $out/bin/${pname} \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}} --no-update"
++
++    runHook postInstall
+   '';
+ 
+   meta = {

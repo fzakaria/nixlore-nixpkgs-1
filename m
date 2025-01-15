@@ -1,42 +1,45 @@
-From: "Egor Savkin" <es@m-labs.hk>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] network: make network-setup service do not depend on udevd directly; fix typo with GRE tunnels
-Date: Wed, 15 Jan 2025 04:07:17 +0000
-Message-ID: <373931.patch.201f27715e71@nixpkgs.nixlore.dev>
-In-Reply-To: <373931@nixpkgs.nixlore.dev>
-References: <373931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.lsp: 1.19.0 -> 1.21.0
+Date: Wed, 15 Jan 2025 04:11:57 +0000
+Message-ID: <373932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373931/commits/201f27715e71d51df97569fcb3e224451a8ffb2a
-X-GitHub-Login: thomasfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373932
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise, when doing nixos switch to major changes (typically when stdenv changes), udevd service gets loaded after addresses, which causes addresses service to wait indefinitely for the device and fail.
+## Things done
 
-Signed-off-by: Egor Savkin <es@m-labs.hk>
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/tasks/network-interfaces-scripted.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
-index be9af22e58b3..c3323b45228d 100644
---- a/nixos/modules/tasks/network-interfaces-scripted.nix
-+++ b/nixos/modules/tasks/network-interfaces-scripted.nix
-@@ -77,6 +77,7 @@ let
-              (hasAttr dev cfg.macvlans) ||
-              (hasAttr dev cfg.sits) ||
-              (hasAttr dev cfg.vlans) ||
-+             (hasAttr dev cfg.greTunnels) ||
-              (hasAttr dev cfg.vswitches)
-           then [ "${dev}-netdev.service" ]
-           else optional (!config.boot.isContainer) (subsystemDevice dev);
-@@ -94,7 +95,7 @@ let
-         networkSetup = lib.mkIf needNetworkSetup
-           { description = "Networking Setup";
- 
--            after = [ "network-pre.target" "systemd-udevd.service" "systemd-sysctl.service" ];
-+            after = [ "network-pre.target" ];
-             before = [ "network.target" "shutdown.target" ];
-             wants = [ "network.target" ];
-             # exclude bridges from the partOf relationship to fix container networking bug #47210
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373932
+base-commit: 457409083cd32eaf3f73202147b395e6f439ca43

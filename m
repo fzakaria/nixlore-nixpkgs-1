@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imhex: unpin LLVM17; darwin cleanup
-Date: Wed, 15 Jan 2025 02:17:13 +0000
-Message-ID: <371721.merged.1736907433@nixpkgs.nixlore.dev>
-In-Reply-To: <371721@nixpkgs.nixlore.dev>
-References: <371721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] openbsd: many new small packages
+Date: Wed, 15 Jan 2025 07:49:57 +0000
+Message-ID: <371699.c2591857108@nixpkgs.nixlore.dev>
+In-Reply-To: <371699@nixpkgs.nixlore.dev>
+References: <371699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371721
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371699#issuecomment-2591857108
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8937d7f26bf1b3f440fb6bd8bd50e44ada10792a.
+is it possible to test this via cross?

@@ -1,71 +1,63 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.django-cors-headers: refactor
-Date: Wed, 15 Jan 2025 08:46:01 +0000
-Message-ID: <373985.patch.f112d204e18a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python313Packages.netbox-qrcode: add missing inputs
+Date: Wed, 15 Jan 2025 08:46:02 +0000
+Message-ID: <373985.patch.d24593e0424a@nixpkgs.nixlore.dev>
 In-Reply-To: <373985@nixpkgs.nixlore.dev>
 References: <373985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373985/commits/f112d204e18aafce8b78852ef26f19054739bb05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373985/commits/d24593e0424afe4ba2a32708d0662113772a71e7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-cors-headers/default.nix            | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ .../python-modules/netbox-qrcode/default.nix     | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-cors-headers/default.nix b/pkgs/development/python-modules/django-cors-headers/default.nix
-index ab6026814d42..c175f21bc01b 100644
---- a/pkgs/development/python-modules/django-cors-headers/default.nix
-+++ b/pkgs/development/python-modules/django-cors-headers/default.nix
-@@ -1,11 +1,13 @@
+diff --git a/pkgs/development/python-modules/netbox-qrcode/default.nix b/pkgs/development/python-modules/netbox-qrcode/default.nix
+index d2dacfa5ec84..39b29b9b6fed 100644
+--- a/pkgs/development/python-modules/netbox-qrcode/default.nix
++++ b/pkgs/development/python-modules/netbox-qrcode/default.nix
+@@ -1,13 +1,15 @@
  {
    lib,
--  fetchFromGitHub,
-+  asgiref,
    buildPythonPackage,
++  django,
+   fetchFromGitHub,
 -  setuptools,
-   django,
-+  fetchFromGitHub,
-   pytest-django,
-   pytestCheckHook,
-+  pythonOlder,
+-  wheel,
++  netaddr,
++  netbox,
+   pillow,
+   qrcode,
+-  netbox,
 +  setuptools,
  }:
- 
- buildPythonPackage rec {
-@@ -13,16 +15,21 @@ buildPythonPackage rec {
-   version = "4.6.0";
-   pyproject = true;
- 
-+  disabled = pythonOlder "3.9";
 +
+ buildPythonPackage rec {
+   pname = "netbox-qrcode";
+   version = "0.0.15";
+@@ -16,7 +18,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "adamchainz";
--    repo = pname;
--    rev = version;
-+    repo = "django-cors-headers";
-+    tag = version;
-     hash = "sha256-Dvsuj+U1YFC9jT5qkh2h1aL71JkRsAyXW4rxhLzEbOw=";
+     owner = "netbox-community";
+     repo = "netbox-qrcode";
+-    rev = "v${version}";
++    tag = "v${version}";
+     hash = "sha256-gEBOjmX7dcLjiy0u6raAtAaqZUVYsPz3YhupjRRqVDE=";
    };
  
-   build-system = [ setuptools ];
+@@ -27,7 +29,11 @@ buildPythonPackage rec {
+     pillow
+   ];
  
--  dependencies = [ django ];
-+  dependencies = [
-+    asgiref
+-  nativeCheckInputs = [ netbox ];
++  nativeCheckInputs = [
 +    django
++    netaddr
++    netbox
 +  ];
  
-   nativeCheckInputs = [
-     pytest-django
-@@ -34,6 +41,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Django app for handling server Cross-Origin Resource Sharing (CORS) headers";
-     homepage = "https://github.com/OttoYiu/django-cors-headers";
-+    changelog = "https://github.com/adamchainz/django-cors-headers/blob/${version}/CHANGELOG.rst";
-     license = licenses.mit;
-     maintainers = [ ];
-   };
+   preFixup = ''
+     export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH

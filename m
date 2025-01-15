@@ -1,19 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glog: disable broken test
-Date: Wed, 15 Jan 2025 12:24:56 +0000
-Message-ID: <371915.c2592669676@nixpkgs.nixlore.dev>
-In-Reply-To: <371915@nixpkgs.nixlore.dev>
-References: <371915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpm_10: init at 10.0.0
+Date: Wed, 15 Jan 2025 13:54:27 +0000
+Message-ID: <371832.r2552818964@nixpkgs.nixlore.dev>
+In-Reply-To: <371832@nixpkgs.nixlore.dev>
+References: <371832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371915#issuecomment-2592669676
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371832#pullrequestreview-2552818964
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, here are the broken packages I found so far.
+Approved.
 
-- `lomiri-download-manager`
-- `mir` https://paste.fliegendewurst.eu/ZjLsaa.log
-- `trust-store`
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

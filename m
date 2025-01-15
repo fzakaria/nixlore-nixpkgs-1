@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwjs-ffmpeg-prebuilt: 0.94.0 -> 0.94.1
-Date: Wed, 15 Jan 2025 09:31:13 +0000
-Message-ID: <371812.merged.1736933473@nixpkgs.nixlore.dev>
-In-Reply-To: <371812@nixpkgs.nixlore.dev>
-References: <371812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.keras: 3.7.0 -> 3.8.0
+Date: Wed, 15 Jan 2025 09:37:48 +0000
+Message-ID: <371938.rc1916240541@nixpkgs.nixlore.dev>
+In-Reply-To: <371938.patch.b13426b24762@nixpkgs.nixlore.dev>
+References: <371938@nixpkgs.nixlore.dev> <371938.patch.b13426b24762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371812
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371938#discussion_r1916240541
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d657f4dbcd2f35eacd13c3f28660a9b94a8a7037.
+> diff --git a/pkgs/development/python-modules/torchrl/default.nix b/pkgs/development/python-modules/torchrl/default.nix
+> @@ -132,46 +133,51 @@ buildPythonPackage rec {
+> [...]
+> +      # AssertionError: assert 23 == 21
+> +      "test_auto_num_threads"
+> +
+> +      # Flaky (hangs indefinitely on some CPUs)
+> +      "test_gae_multidim"
+> +      "test_gae_param_as_tensor"
+> +    ]
+> +    ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+
+The new formatter is broken and no one cares....

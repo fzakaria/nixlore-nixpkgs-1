@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pygame-gui: 0612 -> 0613
-Date: Wed, 15 Jan 2025 08:55:07 +0000
-Message-ID: <369518.merged.1736931307@nixpkgs.nixlore.dev>
-In-Reply-To: <369518@nixpkgs.nixlore.dev>
-References: <369518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rasdaemon: 0.8.0 -> 0.8.2
+Date: Wed, 15 Jan 2025 11:27:13 +0000
+Message-ID: <369375.c2592448191@nixpkgs.nixlore.dev>
+In-Reply-To: <369375@nixpkgs.nixlore.dev>
+References: <369375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369518
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369375#issuecomment-2592448191
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a712dc6708b682d30659ad5b6f28bf581a7e56c0.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5091

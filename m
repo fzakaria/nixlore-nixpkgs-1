@@ -1,26 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alpaca: 3.2.0 -> 3.5.0
-Date: Wed, 15 Jan 2025 22:18:47 +0000
-Message-ID: <374152.c2594053598@nixpkgs.nixlore.dev>
-In-Reply-To: <374152@nixpkgs.nixlore.dev>
-References: <374152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] websurfx: 1.20.13 -> 1.22.2
+Date: Wed, 15 Jan 2025 22:19:19 +0000
+Message-ID: <374057.c2594054489@nixpkgs.nixlore.dev>
+In-Reply-To: <374057@nixpkgs.nixlore.dev>
+References: <374057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374152#issuecomment-2594053598
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374057#issuecomment-2594054489
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 374152`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- alpaca
+It is also working for me on x86_64-linux. I will merge it automatically when the GitHub Action workflow will be finished.

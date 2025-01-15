@@ -1,22 +1,17 @@
-From: "DataHearth" <DataHearth@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lrclibapi: init at 0.3.1
-Date: Wed, 15 Jan 2025 16:32:36 +0000
-Message-ID: <373542.c2593397207@nixpkgs.nixlore.dev>
-In-Reply-To: <373542@nixpkgs.nixlore.dev>
-References: <373542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 7.22.0 -> 7.24.0
+Date: Wed, 15 Jan 2025 16:54:50 +0000
+Message-ID: <373186.r2553357859@nixpkgs.nixlore.dev>
+In-Reply-To: <373186@nixpkgs.nixlore.dev>
+References: <373186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373542#issuecomment-2593397207
-X-GitHub-Login: DataHearth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373186#pullrequestreview-2553357859
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 373542` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python312Packages.lrclibapi
-- python312Packages.lrclibapi.dist
-- python313Packages.lrclibapi
-- python313Packages.lrclibapi.dist
+Reviewed-by: daniel-fahey <daniel-fahey@users.noreply.github.com>

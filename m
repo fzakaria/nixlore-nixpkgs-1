@@ -1,27 +1,27 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jupyter: migrate service to jupyter 7 setup
-Date: Wed, 15 Jan 2025 00:21:43 +0000
-Message-ID: <367106.rc1915786611@nixpkgs.nixlore.dev>
-In-Reply-To: <367106.patch.cc109136cd3e@nixpkgs.nixlore.dev>
-References: <367106@nixpkgs.nixlore.dev> <367106.patch.cc109136cd3e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.netbox-floorplan-plugin: init at 0.6.0
+Date: Wed, 15 Jan 2025 16:00:19 +0000
+Message-ID: <367107.rc1916923375@nixpkgs.nixlore.dev>
+In-Reply-To: <367107.rc1912485208@nixpkgs.nixlore.dev>
+References: <367107@nixpkgs.nixlore.dev> <367107.rc1912485208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367106#discussion_r1915786611
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367107#discussion_r1916923375
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/development/jupyter/default.nix b/nixos/modules/services/development/jupyter/default.nix
-> @@ -2,29 +2,38 @@
+> diff --git a/pkgs/development/python-modules/netbox-floorplan-plugin/default.nix b/pkgs/development/python-modules/netbox-floorplan-plugin/default.nix
+> @@ -0,0 +1,37 @@
 > [...]
-> -  package = cfg.package;
-> +  package = pkgs.python3.withPackages (
-> +    ps:
-> +    [
-> +      cfg.package
-> +    ]
-> +    ++ cfg.extraPackages
-> +  );
+> +  preFixup = ''
+> +    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
+> +  '';
+> +
+> +  pythonImportsCheck = [ "netbox_floorplan" ];
+> +
+> +  meta = with lib; {
+> +    description = "A netbox plugin providing floorplan mapping capability for locations and sites.";
 
-This is also a breaking change that should be mentioned in the changelog. This breaks any setup where `package = <some python environment>` as opposed to `package = <python package>` and using `extraPackages`.
+Thank you for the comment

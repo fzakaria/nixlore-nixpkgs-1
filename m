@@ -1,26 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arp-scan-rs: init at 0.14.0
-Date: Wed, 15 Jan 2025 10:55:35 +0000
-Message-ID: <371897.c2592320273@nixpkgs.nixlore.dev>
-In-Reply-To: <371897@nixpkgs.nixlore.dev>
-References: <371897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.keras: 3.7.0 -> 3.8.0
+Date: Wed, 15 Jan 2025 11:12:05 +0000
+Message-ID: <371938.rc1916373684@nixpkgs.nixlore.dev>
+In-Reply-To: <371938.rc1916240541@nixpkgs.nixlore.dev>
+References: <371938@nixpkgs.nixlore.dev> <371938.rc1916240541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371897#issuecomment-2592320273
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371938#discussion_r1916373684
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/torchrl/default.nix b/pkgs/development/python-modules/torchrl/default.nix
+> @@ -132,46 +133,51 @@ buildPythonPackage rec {
+> [...]
+> +      # AssertionError: assert 23 == 21
+> +      "test_auto_num_threads"
+> +
+> +      # Flaky (hangs indefinitely on some CPUs)
+> +      "test_gae_multidim"
+> +      "test_gae_param_as_tensor"
+> +    ]
+> +    ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 371897`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- arp-scan-rs
+https://discourse.nixos.org/t/formatting-team-meeting-2024-12-10-and-2025-01-07/58466

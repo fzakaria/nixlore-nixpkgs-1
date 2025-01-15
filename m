@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoekt: 3.7.2-2-unstable-2024-12-18 -> 3.7.2-2-unstable-2025-01-08
-Date: Wed, 15 Jan 2025 13:06:29 +0000
-Message-ID: <372570.c2592811331@nixpkgs.nixlore.dev>
-In-Reply-To: <372570@nixpkgs.nixlore.dev>
-References: <372570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hyperv-guest: drop fb_hyperv in favor of drm_hyperv
+Date: Wed, 15 Jan 2025 13:28:21 +0000
+Message-ID: <372743.c2592859725@nixpkgs.nixlore.dev>
+In-Reply-To: <372743@nixpkgs.nixlore.dev>
+References: <372743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372570#issuecomment-2592811331
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372743#issuecomment-2592859725
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+So I've done some more testing, and it looks like it's just pretty inconsistent with when it decides to start. I think I see some changes that could be relevant in newer kernels, so I'm currently trying again with 6.12.

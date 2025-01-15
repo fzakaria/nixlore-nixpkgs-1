@@ -1,53 +1,50 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.gpaw: 24.1.0 -> 25.1.0
-Date: Wed, 15 Jan 2025 21:42:07 +0000
-Message-ID: <374146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.gpaw: 24.1.0 -> 25.1.0
+Date: Wed, 15 Jan 2025 21:42:08 +0000
+Message-ID: <374146.patch.332af29d45d3@nixpkgs.nixlore.dev>
+In-Reply-To: <374146@nixpkgs.nixlore.dev>
+References: <374146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374146/commits/332af29d45d382aedb5b0d285284d224b939a858
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current build is broken, update unbreaks the build.
-Changelog: https://gpaw.readthedocs.io/releasenotes.html
-
-Update data sets: 0.9.20000 -> 24.11.0
-See https://gpaw.readthedocs.io/setups/setups.html#setups
-
-CC @sheepforce
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+update data sets 0.9.20000 -> 24.11.0
 ---
+ pkgs/development/python-modules/gpaw/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374146
-base-commit: 121560b0d0464b191411d8003232e07c7722612f
+diff --git a/pkgs/development/python-modules/gpaw/default.nix b/pkgs/development/python-modules/gpaw/default.nix
+index 9b647af6e2b1..6d7791434b8e 100644
+--- a/pkgs/development/python-modules/gpaw/default.nix
++++ b/pkgs/development/python-modules/gpaw/default.nix
+@@ -68,22 +68,22 @@ let
+     '';
+   };
+ 
+-  setupVersion = "0.9.20000";
++  setupVersion = "24.11.0";
+   pawDataSets = fetchurl {
+     url = "https://wiki.fysik.dtu.dk/gpaw-files/gpaw-setups-${setupVersion}.tar.gz";
+-    sha256 = "07yldxnn38gky39fxyv3rfzag9p4lb0xfpzn15wy2h9aw4mnhwbc";
++    hash = "sha256-lkyBzCj3+RpGhtPTGCxOvaMO+wnT+Wt/lerjFGSZwRA=";
+   };
+ in
+ buildPythonPackage rec {
+   pname = "gpaw";
+-  version = "24.1.0";
++  version = "25.1.0";
+   format = "setuptools";
+ 
+   src = fetchFromGitLab {
+     owner = "gpaw";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-8eX50F124R46dGN2rJS/dDvPeDmEm7XpVyTiOAjMKyI=";
++    hash = "sha256-tdS383qT6hBr5hOqjoFS36nRSS2vdVkUR7sExwjWhng=";
+   };
+ 
+   # `inetutils` is required because importing `gpaw`, as part of

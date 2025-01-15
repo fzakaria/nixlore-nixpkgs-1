@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "0x241F31" <0x241F31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 17.2.0 -> 17.7.0
-Date: Mon, 13 Jan 2025 15:05:49 +0000
-Message-ID: <349268.closed.1736780749@nixpkgs.nixlore.dev>
-In-Reply-To: <349268@nixpkgs.nixlore.dev>
-References: <349268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/eval-config: Add warning when masking pkgs
+Date: Wed, 15 Jan 2025 04:35:34 +0000
+Message-ID: <349453.c2591631904@nixpkgs.nixlore.dev>
+In-Reply-To: <349453@nixpkgs.nixlore.dev>
+References: <349453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349268
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349453#issuecomment-2591631904
+X-GitHub-Login: 0x241F31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@Pandapip1 there is no `pkgsReadOnly` in `nixpkgs.nixosModules`, module is called `readOnlyPkgs`

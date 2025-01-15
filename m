@@ -1,56 +1,66 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "RatCornu" <balthazar.patiachvili@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [Backport release-24.11] pingvin-share: 1.1.3 -> 1.8.0
-Date: Wed, 15 Jan 2025 21:34:25 +0000
-Message-ID: <374145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] pingvin-share: 1.1.3 -> 1.2.4
+Date: Wed, 15 Jan 2025 21:34:26 +0000
+Message-ID: <374145.patch.e04aaf95b000@nixpkgs.nixlore.dev>
+In-Reply-To: <374145@nixpkgs.nixlore.dev>
+References: <374145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374145/commits/e04aaf95b0005562b0b4ea09afa5cbd99c2b5f95
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of
-
-https://github.com/NixOS/nixpkgs/pull/354105
-https://github.com/NixOS/nixpkgs/pull/356551
-https://github.com/NixOS/nixpkgs/pull/361751
-https://github.com/NixOS/nixpkgs/pull/366607
-https://github.com/NixOS/nixpkgs/pull/368297
-https://github.com/NixOS/nixpkgs/pull/368297
-
-Fixes https://github.com/stonith404/pingvin-share/security/advisories/GHSA-rjwx-p44f-mcrv
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 8ec0981318b393e644f6967db0be5f5e7765a90f)
 ---
+ pkgs/servers/pingvin-share/backend.nix  | 2 +-
+ pkgs/servers/pingvin-share/default.nix  | 4 ++--
+ pkgs/servers/pingvin-share/frontend.nix | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374145
-base-commit: c4bb81edb3cc9481ca2206fad798a0886bbfe96f
+diff --git a/pkgs/servers/pingvin-share/backend.nix b/pkgs/servers/pingvin-share/backend.nix
+index 17046f1fd9f5..baefe0370d27 100644
+--- a/pkgs/servers/pingvin-share/backend.nix
++++ b/pkgs/servers/pingvin-share/backend.nix
+@@ -31,7 +31,7 @@ buildNpmPackage {
+     prisma
+   ];
+ 
+-  npmDepsHash = "sha256-F+pYEsaU4Rsiq1z3rwGeKznZqpITF+AoFgswhTFeXf8=";
++  npmDepsHash = "sha256-RedMH3zWXTNOu/15UDeATP+gWBfDvt4vhKVahL/sEKM=";
+   makeCacheWritable = true;
+   npmFlags = [ "--legacy-peer-deps" ];
+ 
+diff --git a/pkgs/servers/pingvin-share/default.nix b/pkgs/servers/pingvin-share/default.nix
+index eaf7392ab4d2..03e986f74034 100644
+--- a/pkgs/servers/pingvin-share/default.nix
++++ b/pkgs/servers/pingvin-share/default.nix
+@@ -5,12 +5,12 @@
+ }:
+ 
+ let
+-  version = "1.1.3";
++  version = "1.2.4";
+   src = fetchFromGitHub {
+     owner = "stonith404";
+     repo = "pingvin-share";
+     rev = "v${version}";
+-    hash = "sha256-n3EwmS8uKrhEuNOh55eAkEtibAerAy6AduszW4leJuI=";
++    hash = "sha256-hGM7xTgB+XTytnNdGNKQYd7YLAIMbBczxsrcNE3EXkc=";
+   };
+ in
+ 
+diff --git a/pkgs/servers/pingvin-share/frontend.nix b/pkgs/servers/pingvin-share/frontend.nix
+index 84092c174810..aa6ccda5afd1 100644
+--- a/pkgs/servers/pingvin-share/frontend.nix
++++ b/pkgs/servers/pingvin-share/frontend.nix
+@@ -23,7 +23,7 @@ buildNpmPackage {
+   buildInputs = [ vips ];
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  npmDepsHash = "sha256-laVAVwx/A/6TunCmmZYQKAuYqv1xTG3e1DIonj2S9IU=";
++  npmDepsHash = "sha256-aTarzVt+9Sn0xvAfPyoXFoHqPVjKDGv/OfLO8/RdkQw=";
+   makeCacheWritable = true;
+   npmFlags = [ "--legacy-peer-deps" ];
+ 

@@ -1,28 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release 24.11] pnpm_10: init at 10.0.0
-Date: Wed, 15 Jan 2025 16:36:43 +0000
-Message-ID: <374000.c2593406713@nixpkgs.nixlore.dev>
-In-Reply-To: <374000@nixpkgs.nixlore.dev>
-References: <374000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsync: 3.3.0 -> 3.4.1
+Date: Wed, 15 Jan 2025 16:41:07 +0000
+Message-ID: <373845.c2593416357@nixpkgs.nixlore.dev>
+In-Reply-To: <373845@nixpkgs.nixlore.dev>
+References: <373845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374000#issuecomment-2593406713
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373845#issuecomment-2593416357
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No unrelated rebuilds
+I changed the target and added a fix for a regression (https://github.com/RsyncProject/rsync/issues/702) introduced by one of the security fixes.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 374000`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pnpm_10
+We also might want the fix for https://github.com/RsyncProject/rsync/issues/704 before moving forward with this.

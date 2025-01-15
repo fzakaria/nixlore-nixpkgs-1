@@ -1,21 +1,28 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readest: init at 0.9.7
-Date: Wed, 15 Jan 2025 16:18:13 +0000
-Message-ID: <372249.rc1916965334@nixpkgs.nixlore.dev>
-In-Reply-To: <372249.patch.d7e055443e78@nixpkgs.nixlore.dev>
-References: <372249@nixpkgs.nixlore.dev> <372249.patch.d7e055443e78@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-prctl: Fix build failure
+Date: Wed, 15 Jan 2025 17:43:42 +0000
+Message-ID: <372437.rc1917094890@nixpkgs.nixlore.dev>
+In-Reply-To: <372437.rc1916283690@nixpkgs.nixlore.dev>
+References: <372437@nixpkgs.nixlore.dev> <372437.rc1916283690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372249#discussion_r1916965334
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372437#discussion_r1917094890
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
-> @@ -0,0 +1,96 @@
-> +{
-> +  rustPlatform,
-> +  pnpm,
+> diff --git a/pkgs/development/python-modules/python-prctl/default.nix b/pkgs/development/python-modules/python-prctl/default.nix
+> @@ -18,7 +19,17 @@ buildPythonPackage rec {
+> [...]
+> +    pytestCheckHook
+> +  ];
+> +
+> +  patchPhase = ''
+> +    substituteInPlace test_prctl.py \
+> +      --replace-fail \
+> +        'sys.version[0:3]' \
+> +        '"cpython-%d%d" % (sys.version_info.major, sys.version_info.minor)'
 
-Most likely you need to change `pnpm` to `pnpm_9`. Since #371832, it points to `pnpm_10` instead of `pnpm_9`.
+Glad to know that I'm not the only one with a tendency for nit-picking X)
+More seriously, is there an argument for not splitting such `substituteInPlace` calls over 3 lines @SuperSandro2000 ?

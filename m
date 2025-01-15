@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] matomo: refactor, matomo-beta: remove
-Date: Wed, 15 Jan 2025 18:52:01 +0000
-Message-ID: <374022.c2593705866@nixpkgs.nixlore.dev>
-In-Reply-To: <374022@nixpkgs.nixlore.dev>
-References: <374022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: apply eventfd free patch
+Date: Wed, 15 Jan 2025 18:53:26 +0000
+Message-ID: <373692.c2593708319@nixpkgs.nixlore.dev>
+In-Reply-To: <373692@nixpkgs.nixlore.dev>
+References: <373692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374022#issuecomment-2593705866
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373692#issuecomment-2593708319
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased and resolved conflicts with changes from https://github.com/NixOS/nixpkgs/pull/373894
+It’s possible we could patch `curl` only as used in certain dependencies like Nix in the meantime as you suggested. I think Nix rebuilds can just about go to `master`, though they do rebuild a bunch of NixOS tests.

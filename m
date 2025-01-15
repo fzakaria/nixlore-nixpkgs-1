@@ -1,19 +1,15 @@
-From: "LuNeder" <LuNeder@users.noreply.github.com>
+From: "soanvig" <soanvig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ALVR: Steam crash or pitch black view in headset (nixpkgs stable branch)
-Date: Wed, 15 Jan 2025 02:23:49 +0000
-Message-ID: <359680.c2591500484@nixpkgs.nixlore.dev>
-In-Reply-To: <359680@nixpkgs.nixlore.dev>
-References: <359680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: 0.1.17 -> 0.2.3
+Date: Wed, 15 Jan 2025 09:10:31 +0000
+Message-ID: <359621.c2592051629@nixpkgs.nixlore.dev>
+In-Reply-To: <359621@nixpkgs.nixlore.dev>
+References: <359621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359680#issuecomment-2591500484
-X-GitHub-Login: LuNeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359621#issuecomment-2592051629
+X-GitHub-Login: soanvig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> i resolved mine by updating everything over to the unstable branch as that apparently had some conflicts somehow. i had a mix of packages from 24.11 and unstable and now everything is on unstable and it works fine
-
-Oh, was it finally fixed again? I’ll need to try this as soon as I get back home from holidays!! (Hopefully it doesn’t get randomly broken again…)
-
-@balintbarna is it fixed for you too if you update everything to the latest unstable?
+Rio 0.2.3 requires Rust 1.84 and that's why the build fails: https://logs.ofborg.org/?key=nixos/nixpkgs.359621&attempt_id=5b3f6784-0ab6-4564-87e2-1c459244839f

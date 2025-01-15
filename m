@@ -1,19 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yabasic: 2.90.5 -> 2.91.0
-Date: Wed, 15 Jan 2025 00:07:24 +0000
-Message-ID: <373084.c2591352405@nixpkgs.nixlore.dev>
-In-Reply-To: <373084@nixpkgs.nixlore.dev>
-References: <373084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/garage: add user-given path to ReadWritePaths
+Date: Wed, 15 Jan 2025 00:37:39 +0000
+Message-ID: <373114.rc1915795979@nixpkgs.nixlore.dev>
+In-Reply-To: <373114.patch.97f27249297b@nixpkgs.nixlore.dev>
+References: <373114@nixpkgs.nixlore.dev> <373114.patch.97f27249297b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373084#issuecomment-2591352405
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373114#discussion_r1915795979
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub API error (#371492):
-@AndersonTorres merge failed:
-```
-403 Forbidden: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"403"}
-```
+> diff --git a/nixos/modules/services/web-servers/garage.nix b/nixos/modules/services/web-servers/garage.nix
+> @@ -125,18 +125,25 @@ in
+> [...]
+> -        EnvironmentFile = lib.optional (cfg.environmentFile != null) cfg.environmentFile;
+> -      };
+> +      serviceConfig =
+> +        let
+> +          paths = lib.flatten [
+> +            cfg.settings.data_dir
+> +            cfg.settings.metadata_dir
+> +          ];
+
+I think this will break when setting multiple data dirs, as the format for that is that each entry in the `data_dir` list will be an attrset: https://garagehq.deuxfleurs.fr/documentation/reference-manual/configuration/#data_dir

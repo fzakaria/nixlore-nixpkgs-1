@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] automatic-timezoned: 2.0.44 -> 2.0.45
+Subject: Re: [PATCH 0/1] keycloak: 26.0.8 -> 26.1.0
 Date: Wed, 15 Jan 2025 14:43:35 +0000
-Message-ID: <373917.merged.1736952215@nixpkgs.nixlore.dev>
-In-Reply-To: <373917@nixpkgs.nixlore.dev>
-References: <373917@nixpkgs.nixlore.dev>
+Message-ID: <374024.c2593049363@nixpkgs.nixlore.dev>
+In-Reply-To: <374024@nixpkgs.nixlore.dev>
+References: <374024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373917
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374024#issuecomment-2593049363
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e050ee4469c49728f59b37c5c0cbc571d789c5d3.
+Successfully created backport PR for `release-24.11`:
+- #374075

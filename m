@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloak: 26.0.8 -> 26.1.0
-Date: Wed, 15 Jan 2025 14:43:35 +0000
-Message-ID: <374024.c2593049363@nixpkgs.nixlore.dev>
-In-Reply-To: <374024@nixpkgs.nixlore.dev>
-References: <374024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/k3s: add `autoDeployCharts` option and use systemd-tmpfiles for content activation
+Date: Wed, 15 Jan 2025 14:44:51 +0000
+Message-ID: <374017.c2593052693@nixpkgs.nixlore.dev>
+In-Reply-To: <374017@nixpkgs.nixlore.dev>
+References: <374017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374024#issuecomment-2593049363
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374017#issuecomment-2593052693
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #374075
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/declaring-k3s-with-helm-and-cluster/56787/9

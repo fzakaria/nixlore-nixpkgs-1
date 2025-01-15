@@ -1,25 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cyphernetes: init at v0.17.0
-Date: Wed, 15 Jan 2025 16:17:06 +0000
-Message-ID: <369554.rc1916963349@nixpkgs.nixlore.dev>
-In-Reply-To: <369554.patch.3ee1348f69e6@nixpkgs.nixlore.dev>
-References: <369554@nixpkgs.nixlore.dev> <369554.patch.3ee1348f69e6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rasdaemon: 0.8.0 -> 0.8.2
+Date: Wed, 15 Jan 2025 17:03:25 +0000
+Message-ID: <369375.rc1917035508@nixpkgs.nixlore.dev>
+In-Reply-To: <369375.rc1916541036@nixpkgs.nixlore.dev>
+References: <369375@nixpkgs.nixlore.dev> <369375.rc1916541036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369554#discussion_r1916963349
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369375#discussion_r1917035508
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cy/cyphernetes/package.nix b/pkgs/by-name/cy/cyphernetes/package.nix
-> @@ -0,0 +1,82 @@
-> +{
-> +  lib,
-> +  buildGoModule,
-> +  fetchFromGitHub,
-> +  nodejs,
-> +  nix-update-script,
-> +  pnpm,
+> diff --git a/pkgs/by-name/ra/rasdaemon/package.nix b/pkgs/by-name/ra/rasdaemon/package.nix
+> @@ -1,65 +1,82 @@
+> [...]
+> +  version = "0.8.2";
+>  
+>    src = fetchFromGitHub {
+>      owner = "mchehab";
+> -    repo = "rasdaemon";
+> -    rev = "v${version}";
+> -    sha256 = "sha256-BX3kc629FOh5cnD6Sa/69wKdhmhT3Rpz5ZvhnD4MclQ=";
+> +    repo = finalAttrs.pname;
 
-Most likely you need to change `pnpm` to `pnpm_9`. Since #371832, it points to `pnpm_10` instead of `pnpm_9`.
+I'll remove it if there's a single person that objects to it, otherwise we can leave it there

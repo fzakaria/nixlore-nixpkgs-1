@@ -1,40 +1,30 @@
-From: "kenji" <aks.kenji@protonmail.com>
+From: "a-kenji" <aks.kenji@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cosmic-panel: Use `tag` in `fetchFromGitHub`
-Date: Wed, 15 Jan 2025 13:32:40 +0000
-Message-ID: <374061.patch.430d55bf8919@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] cosmic-panel: Remove unused `rust` attribute
+Date: Wed, 15 Jan 2025 13:32:41 +0000
+Message-ID: <374061.patch.c09f7b4ef177@nixpkgs.nixlore.dev>
 In-Reply-To: <374061@nixpkgs.nixlore.dev>
 References: <374061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374061/commits/430d55bf891986aab8e190d0bfb73272bc5d51e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374061/commits/c09f7b4ef1773d967bd6d74f71fa9e1e4db5d60c
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Nick Cao <nickcao@nichi.co>
 ---
- pkgs/by-name/co/cosmic-panel/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/cosmic-panel/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/by-name/co/cosmic-panel/package.nix b/pkgs/by-name/co/cosmic-panel/package.nix
-index d04d0e00206b..4d23173862f8 100644
+index 4d23173862f8..951c3ef3869f 100644
 --- a/pkgs/by-name/co/cosmic-panel/package.nix
 +++ b/pkgs/by-name/co/cosmic-panel/package.nix
-@@ -11,14 +11,14 @@
-   wayland,
- }:
- 
--rustPlatform.buildRustPackage {
-+rustPlatform.buildRustPackage rec {
-   pname = "cosmic-panel";
-   version = "1.0.0-alpha.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-panel";
--    rev = "epoch-1.0.0-alpha.5.1";
-+    tag = "epoch-${version}";
-     hash = "sha256-nO7Y1SpwvfHhL0OSy7Ti+e8NPzfknW2SGs7IYoF1Jow=";
-   };
- 
+@@ -4,7 +4,6 @@
+   fetchFromGitHub,
+   just,
+   pkg-config,
+-  rust,
+   rustPlatform,
+   libglvnd,
+   libxkbcommon,

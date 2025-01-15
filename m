@@ -1,19 +1,26 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.snacks-nvim: 2025-01-06 -> 2025-01-15
-Date: Wed, 15 Jan 2025 17:27:41 +0000
-Message-ID: <374099.c2593538190@nixpkgs.nixlore.dev>
-In-Reply-To: <374099@nixpkgs.nixlore.dev>
-References: <374099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.priority: cleanup
+Date: Wed, 15 Jan 2025 17:29:34 +0000
+Message-ID: <374112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374099#issuecomment-2593538190
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374112
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > So basically... telescope?
-> 
-> Basically telescope with more like fzf-lua performance-wise... haven't played with it, yet.
+pythonOlder only compares major + minor version.
 
-Playing around with it a bit, it's definitely a little beta :P
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374112
+base-commit: 8e3c015c42ffbbd07443daa60ebf7248e51af10b

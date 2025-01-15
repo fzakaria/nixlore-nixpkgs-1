@@ -1,57 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.django-cleanup: 8.1.0 -> 9.0.0
-Date: Wed, 15 Jan 2025 08:58:01 +0000
-Message-ID: <373992.patch.6c9b2755ee72@nixpkgs.nixlore.dev>
-In-Reply-To: <373992@nixpkgs.nixlore.dev>
-References: <373992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naja: 0-unstable-2024-08-27 -> 0-unstable-2025-01-13, fix cross
+Date: Wed, 15 Jan 2025 08:58:08 +0000
+Message-ID: <373848.c2591996347@nixpkgs.nixlore.dev>
+In-Reply-To: <373848@nixpkgs.nixlore.dev>
+References: <373848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373992/commits/6c9b2755ee7258f198865de1ed71001b8c3fbb60
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373848#issuecomment-2591996347
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/un1t/django-cleanup/blob/8.1.0/CHANGELOG.md
----
- .../python-modules/django-cleanup/default.nix    | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+With `nix build .#pkgsCross.aarch64-multiplatform.naja`, I'm unable to cross-compile this from x86_64-linux to aarch64:
 
-diff --git a/pkgs/development/python-modules/django-cleanup/default.nix b/pkgs/development/python-modules/django-cleanup/default.nix
-index b2a5a737f3bf..93416a3ee038 100644
---- a/pkgs/development/python-modules/django-cleanup/default.nix
-+++ b/pkgs/development/python-modules/django-cleanup/default.nix
-@@ -4,22 +4,28 @@
-   fetchPypi,
-   django,
-   pythonOlder,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "django-cleanup";
--  version = "8.1.0";
--  format = "setuptools";
-+  version = "9.0.0";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-cN+QUHakTnoRGzEZgZmvYz3uCIduGZ5tzjbKjda4sQ8=";
-+    pname = "django_cleanup";
-+    inherit version;
-+    hash = "sha256-u5+1YKr2KVnIHjH6QIhcNrvVhU1aohuQ3yx+S6YzUx4=";
-   };
- 
-+  build-system = [ setuptools ];
-+
-   nativeCheckInputs = [ django ];
- 
-+  pythonImportsCheck = [ "django_cleanup" ];
-+
-   meta = with lib; {
-     description = "Automatically deletes old file for FileField and ImageField. It also deletes files on models instance deletion";
-     homepage = "https://github.com/un1t/django-cleanup";
+```log
+ last 25 log lines:
+ > [ 42%] Compiling Cap'n Proto schema snl_implementation.capnp
+ > /nix/store/5mh7kaj2fyv8mk4sfq1brwxgc02884wi-bash-5.2p37/bin/bash: line 1: /nix/store/5pbqr4hhyphm1fmfv56y6279vig684xd-capnproto-aarch64-unknown-linux-gnu-1.0.2/bin/capnp: cannot execute binary file: Exec format error
+ > make[2]: *** [src/snl/snl/serialization/capnp/CMakeFiles/naja_snl_dump.dir/build.make:81: src/snl/snl/serialization/capnp/snl_interface.capnp.c++] Error 126
+ > make[2]: *** Waiting for unfinished jobs....
+ > [ 43%] Building CXX object src/snl/formats/verilog/CMakeFiles/naja_snl_verilog.dir/backend/SNLVRLDumper.cpp.o
+ > /nix/store/5mh7kaj2fyv8mk4sfq1brwxgc02884wi-bash-5.2p37/bin/bash: line 1: /nix/store/5pbqr4hhyphm1fmfv56y6279vig684xd-capnproto-aarch64-unknown-linux-gnu-1.0.2/bin/capnp: cannot execute binary file: Exec format error
+ > make[2]: *** [src/snl/snl/serialization/capnp/CMakeFiles/naja_snl_dump.dir/build.make:74: src/snl/snl/serialization/capnp/snl_common.capnp.c++] Error 126
+ > /nix/store/5mh7kaj2fyv8mk4sfq1brwxgc02884wi-bash-5.2p37/bin/bash: line 1: /nix/store/5pbqr4hhyphm1fmfv56y6279vig684xd-capnproto-aarch64-unknown-linux-gnu-1.0.2/bin/capnp: cannot execute binary file: Exec format error
+ > make[2]: *** [src/snl/snl/serialization/capnp/CMakeFiles/naja_snl_dump.dir/build.make:88: src/snl/snl/serialization/capnp/snl_implementation.capnp.c++] Error 126
+ > make[1]: *** [CMakeFiles/Makefile2:864: src/snl/snl/serialization/capnp/CMakeFiles/naja_snl_dump.dir/all] Error 2
+ > make[1]: *** Waiting for unfinished jobs....
+ > [ 45%] Building CXX object src/snl/snippets/cpp/CMakeFiles/snl_snippet.dir/SNLSnippet.cpp.o
+ > [ 46%] Building CXX object src/dnl/CMakeFiles/naja_dnl.dir/DNL.cpp.o
+ > [ 46%] Building CXX object src/snl/formats/liberty/CMakeFiles/naja_snl_liberty.dir/SNLBooleanTree.cpp.o
+ > [ 46%] Linking CXX executable snl_snippet
+ > [ 46%] Built target snl_snippet
+ > [ 46%] Linking CXX static library libnaja_snl_liberty.a
+ > [ 46%] Built target naja_snl_liberty
+ > [ 46%] Linking CXX shared library libnaja_dnl.so
+ > [ 46%] Built target naja_dnl
+ > [ 46%] Linking CXX static library libnaja_snl_verilog.a
+ > [ 46%] Built target naja_snl_verilog
+ > [ 47%] Linking CXX static library libnaja_snl_visual.a
+ > [ 47%] Built target naja_snl_visual
+ > make: *** [Makefile:136: all] Error 2
+```
+
+> Fixed. Though I don't really understand why "libnaja_bne.so" wasn't put in the lib output automatically.
+
+Yeah, I'm quite curious as well.

@@ -1,138 +1,47 @@
-From: "Nathan Jaremko" <nathan.jaremko@getcensus.com>
+From: "njaremko" <njaremko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add osv and parquet derivations
-Date: Wed, 15 Jan 2025 14:38:29 +0000
-Message-ID: <374073.patch.0c1dc9d21adb@nixpkgs.nixlore.dev>
-In-Reply-To: <374073@nixpkgs.nixlore.dev>
-References: <374073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Make gradle update script runnable on macos
+Date: Wed, 15 Jan 2025 14:40:27 +0000
+Message-ID: <374074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374073/commits/0c1dc9d21adb88d7c827cab6be25dc877725da83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374074
 X-GitHub-Login: njaremko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ruby-modules/gem-config/default.nix       | 102 ++++++++++++++++++
- 1 file changed, 102 insertions(+)
+## Things done
 
-diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-index 618fbfdd19d5..10c42a570b1d 100644
---- a/pkgs/development/ruby-modules/gem-config/default.nix
-+++ b/pkgs/development/ruby-modules/gem-config/default.nix
-@@ -629,6 +629,57 @@ in
-     '';
-   };
- 
-+  osv = attrs: {
-+    # Basic config
-+    dontBuild = false;
-+    CARGO_HOME = "${placeholder "out"}/.cargo";
-+
-+    # Build inputs
-+    nativeBuildInputs = [
-+      cargo
-+      rustc
-+      rustPlatform.cargoSetupHook
-+      rustPlatform.bindgenHook
-+    ];
-+
-+    # Cargo dependencies
-+    cargoDeps = rustPlatform.fetchCargoTarball {
-+      pname = "osv-deps-cargo-tarball";
-+      version = attrs.version;
-+      hash = "sha256-4foO8KxVhbi/8mFn9fMxBg0JwFCdevIbdyseG40K1+U=";
-+      src = stdenv.mkDerivation {
-+        inherit (buildRubyGem {
-+          inherit (attrs) gemName version source;
-+        })
-+          name
-+          src
-+          unpackPhase
-+          nativeBuildInputs
-+          ;
-+        installPhase = ''
-+          mkdir -p $out/ext/osv/.cargo
-+          cp -R ./Cargo.* $out/
-+          cp -R ./ext/osv/* $out/ext/osv/
-+        '';
-+      };
-+    };
-+
-+    # Build hooks
-+    preBuild = ''
-+      mkdir -p $CARGO_HOME/.cargo
-+      cp ../.cargo/config.toml $CARGO_HOME/config.toml
-+    '';
-+
-+    postInstall = ''
-+      find $out -type f -name .rustc_info.json -delete
-+    '';
-+
-+    # Cleanup
-+    disallowedReferences = [
-+      rustc.unwrapped
-+    ];
-+  };
-+
-   ovirt-engine-sdk = attrs: {
-     buildInputs = [ curl libxml2 ];
-     dontBuild = false;
-@@ -648,6 +699,57 @@ in
-     buildInputs = [ curl ];
-   };
- 
-+  parquet = attrs: {
-+    # Basic config
-+    dontBuild = false;
-+    CARGO_HOME = "${placeholder "out"}/.cargo";
-+
-+    # Build inputs
-+    nativeBuildInputs = [
-+      cargo
-+      rustc
-+      rustPlatform.cargoSetupHook
-+      rustPlatform.bindgenHook
-+    ];
-+
-+    # Cargo dependencies
-+    cargoDeps = rustPlatform.fetchCargoTarball {
-+      pname = "parquet-deps-cargo-tarball";
-+      version = attrs.version;
-+      hash = "sha256-jfx6cpu11rkwBhhh37cWI/6hrzsw/YCWW9+5aoezzww=";
-+      src = stdenv.mkDerivation {
-+        inherit (buildRubyGem {
-+          inherit (attrs) gemName version source;
-+        })
-+          name
-+          src
-+          unpackPhase
-+          nativeBuildInputs
-+          ;
-+        installPhase = ''
-+          mkdir -p $out/ext/parquet/.cargo
-+          cp -R ./Cargo.* $out/
-+          cp -R ./ext/parquet/* $out/ext/parquet/
-+        '';
-+      };
-+    };
-+
-+    # Build hooks
-+    preBuild = ''
-+      mkdir -p $CARGO_HOME/.cargo
-+      cp ../.cargo/config.toml $CARGO_HOME/config.toml
-+    '';
-+
-+    postInstall = ''
-+      find $out -type f -name .rustc_info.json -delete
-+    '';
-+
-+    # Cleanup
-+    disallowedReferences = [
-+      rustc.unwrapped
-+    ];
-+  };
-+
-   pcaprub = attrs: {
-     buildInputs = [ libpcap ];
-   };
+The existing script uses `ps -p`, which fails on my mac with an error stating that running that command requires special "entitlements". This updates the script to use `kill -0` instead, which doesn't require entitlements, but accomplishes the same thing.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374074
+base-commit: e3e3d0354d07f8db739c14c4131bc781226db12a

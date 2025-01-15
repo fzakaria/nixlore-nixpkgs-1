@@ -1,29 +1,34 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "m-bdf" <m-bdf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] pkgs/top-level: make package sets composable
-Date: Sat, 11 Jan 2025 13:03:31 +0000
-Message-ID: <303849.rc1912040980@nixpkgs.nixlore.dev>
-In-Reply-To: <303849.rc1911969234@nixpkgs.nixlore.dev>
-References: <303849@nixpkgs.nixlore.dev> <303849.rc1911969234@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jan 2025 02:32:24 +0000
+Message-ID: <303849.rc1915865794@nixpkgs.nixlore.dev>
+In-Reply-To: <303849.patch.2acca93befe5@nixpkgs.nixlore.dev>
+References: <303849@nixpkgs.nixlore.dev> <303849.patch.2acca93befe5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303849#discussion_r1912040980
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303849#discussion_r1915865794
+X-GitHub-Login: m-bdf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/top-level/stage.nix b/pkgs/test/top-level/stage.nix
-> @@ -0,0 +1,104 @@
+> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+> @@ -176,155 +176,104 @@ let
 > [...]
-> +let
-> +  # To silence platform specific evaluation errors
-> +  discardEvaluationErrors = e: (builtins.tryEval e).success -> e;
-> +
-> +  # Basic test for idempotency of the package set, i.e:
-> +  # Applying the same package set twice should work and
-> +  # not change anything.
-> +  isIdempotent = set: discardEvaluationErrors (pkgs.${set}.stdenv == pkgs.${set}.${set}.stdenv);
+> -  # - pkgsi686Linux
+> -  otherPackageSets = self: super: {
+> +  # these will instantiate a new version of allPackages.
+> +  otherPackageSets = let
+> +    mkPkgs = name: fn: nixpkgsFun (prevArgs: let nixpkgsArgs = fn prevArgs; in nixpkgsArgs // {
+> +      overlays = [
+> +        (self': super': {
+> +          "${name}" = super';
 
-For now, I made the `.outPath` comparison explicit, but didn't add the platform checks, yet.
+Is this overlay still needed now that the package sets are composable?
 
-Edit: I reverted the change to use outPath, because nixfmt then requires it to be split across two lines awkwardly. This'd be a net-negative for readability.
+It forces accessing an already accessed package set to be a no-op, which it now already is without the overlay for simple cases (e.g. `pkgsStatic.pkgsStatic`), and I believe is not desirable for more complex cases (e.g. when using `buildPackages`):
+
+```nix
+> pkgs.pkgsStatic.buildPackages.pkgsStatic.stdenv.hostPlatform.libc
+"glibc"
+```

@@ -1,27 +1,26 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmuxPlugins.tmux-which-key: init at 0-unstable-2024-06-08
-Date: Wed, 15 Jan 2025 07:53:59 +0000
-Message-ID: <372455.rc1916086373@nixpkgs.nixlore.dev>
-In-Reply-To: <372455.patch.d5bc05a4c961@nixpkgs.nixlore.dev>
-References: <372455@nixpkgs.nixlore.dev> <372455.patch.d5bc05a4c961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flaca: 3.1.6 -> 3.2.0
+Date: Wed, 15 Jan 2025 08:06:10 +0000
+Message-ID: <372188.c2591885998@nixpkgs.nixlore.dev>
+In-Reply-To: <372188@nixpkgs.nixlore.dev>
+References: <372188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372455#discussion_r1916086373
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372188#issuecomment-2591885998
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/tmux-which-key/default.nix b/pkgs/misc/tmux-plugins/tmux-which-key/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +
-> +  postPatch = ''
-> +    sed -i -e 's|python3 |${python3}/bin/python3 |g' plugin.sh.tmux
-> +  '';
-> +
-> +  preInstall = ''
-> +    rm -rf plugin/pyyaml
-> +    ln -s ${python3.pkgs.pyyaml.src} plugin/pyyaml
+## `nixpkgs-review` result
 
-Given that we pass in a Python with the pyyaml package available above, we can skip setting this link, I would assume.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372188`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- flaca

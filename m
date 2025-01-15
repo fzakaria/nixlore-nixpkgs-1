@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.adlfs: 2024.7.0 -> 2024.12.0
-Date: Wed, 15 Jan 2025 08:51:47 +0000
-Message-ID: <373981.c2591977017@nixpkgs.nixlore.dev>
-In-Reply-To: <373981@nixpkgs.nixlore.dev>
-References: <373981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix ollama gpu acceleration
+Date: Wed, 15 Jan 2025 08:52:07 +0000
+Message-ID: <373924.c2591978048@nixpkgs.nixlore.dev>
+In-Reply-To: <373924@nixpkgs.nixlore.dev>
+References: <373924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373981#issuecomment-2591977017
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373924#issuecomment-2591978048
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,29 +16,42 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 373981`
+Command: `nixpkgs-review pr 373924`
 
 ---
 ### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 5 packages built:
 
-- python313Packages.pins
-- python313Packages.pins.dist
+- alpaca
+- chatd
+- ollama
+- ollama-cuda
+- ollama-rocm
 
-  :white_check_mark: 14 packages built:
+---
+### `aarch64-linux`
 
-- browsr
-- browsr.dist
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- python312Packages.adlfs
-- python312Packages.adlfs.dist
-- python312Packages.dvc-azure
-- python312Packages.dvc-azure.dist
-- python312Packages.pins
-- python312Packages.pins.dist
-- python313Packages.adlfs
-- python313Packages.adlfs.dist
-- python313Packages.dvc-azure
-- python313Packages.dvc-azure.dist
+  :x: 3 packages failed to build:
+
+- alpaca
+- chatd
+- ollama
+
+  :white_check_mark: 1 package built:
+
+- ollama-cuda
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ollama
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- ollama

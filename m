@@ -1,59 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix ollama gpu acceleration
-Date: Wed, 15 Jan 2025 17:58:16 +0000
-Message-ID: <373924.c2593600219@nixpkgs.nixlore.dev>
-In-Reply-To: <373924@nixpkgs.nixlore.dev>
-References: <373924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-bridge: 3.15.1 -> 3.16.0
+Date: Wed, 15 Jan 2025 18:00:02 +0000
+Message-ID: <373623.merged.1736964002@nixpkgs.nixlore.dev>
+In-Reply-To: <373623@nixpkgs.nixlore.dev>
+References: <373623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373924#issuecomment-2593600219
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373623
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 373924`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- alpaca
-- chatd
-- ollama
-- ollama-cuda
-- ollama-rocm
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- alpaca
-- chatd
-- ollama
-- ollama-cuda
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- chatd
-
-  :white_check_mark: 1 package built:
-
-- ollama
-
----
-### `aarch64-darwin`
-
-  :x: 2 packages failed to build:
-
-- chatd
-- ollama
+Merged into master as dd6f98919d8eb963e2b713157390e94febc6ae95.

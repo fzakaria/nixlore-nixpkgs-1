@@ -1,39 +1,55 @@
-From: "Defelo" <mail@defelo.de>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ytdl-sub: 2024.12.27 -> 2025.01.15
-Date: Wed, 15 Jan 2025 23:45:19 +0000
-Message-ID: <374171.patch.458c4dfad9fe@nixpkgs.nixlore.dev>
-In-Reply-To: <374171@nixpkgs.nixlore.dev>
-References: <374171@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_bash-language-server_5.4.0_=E2=86=92_5.4.3?=
+Date: Wed, 15 Jan 2025 23:45:44 +0000
+Message-ID: <374172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374171/commits/458c4dfad9fe5927a1dcce13db5de44cb15317d7
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374172
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yt/ytdl-sub/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/yt/ytdl-sub/package.nix b/pkgs/by-name/yt/ytdl-sub/package.nix
-index ab4a81bc9f78..1bc1c30ae0c5 100644
---- a/pkgs/by-name/yt/ytdl-sub/package.nix
-+++ b/pkgs/by-name/yt/ytdl-sub/package.nix
-@@ -8,14 +8,14 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "ytdl-sub";
--  version = "2024.12.27";
-+  version = "2025.01.15";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jmbannon";
-     repo = "ytdl-sub";
-     tag = version;
--    hash = "sha256-PmkBZl4aUw5Wgr83Nyyv54Rra/rDDm04B9bt6Xl+AzE=";
-+    hash = "sha256-UjCs71nXi77yvB9BhYxT+2G9I+qHEB5Jnhe+GJuppdY=";
-   };
- 
-   postPatch = ''
+- Unstable (25.05)
+
+### Package name
+
+bash-language-server
+
+### Upstream version
+
+5.4.3
+
+### Nixpkgs version
+
+5.4.0
+
+### Changelog
+
+https://github.com/bash-lsp/bash-language-server/releases/tag/server-5.4.3
+
+### Notify maintainers
+
+@doronbehar 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/374172

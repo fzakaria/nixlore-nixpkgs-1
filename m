@@ -1,42 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "giomf" <giomf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prowler: 5.0.5 -> 5.1.0
-Date: Wed, 15 Jan 2025 08:21:52 +0000
-Message-ID: <373976.patch.ed30c8f8fcb6@nixpkgs.nixlore.dev>
-In-Reply-To: <373976@nixpkgs.nixlore.dev>
-References: <373976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-cli: init at 0.10.7
+Date: Wed, 15 Jan 2025 08:22:05 +0000
+Message-ID: <373754.rc1916119738@nixpkgs.nixlore.dev>
+In-Reply-To: <373754.rc1915402917@nixpkgs.nixlore.dev>
+References: <373754@nixpkgs.nixlore.dev> <373754.rc1915402917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373976/commits/ed30c8f8fcb60f706943278cc830fbba22db7f50
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373754#discussion_r1916119738
+X-GitHub-Login: giomf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/prowler-cloud/prowler/compare/refs/tags/5.0.5...5.1.0
+> diff --git a/pkgs/by-name/st/stalwart-cli/package.nix b/pkgs/by-name/st/stalwart-cli/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  versionCheckHook,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "stalwart-cli";
+> +  version = "0.11.1";
+> +
+> +  src = fetchFromGitHub {
 
-Changelog: https://github.com/prowler-cloud/prowler/releases/tag/5.1.0
----
- pkgs/by-name/pr/prowler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pr/prowler/package.nix b/pkgs/by-name/pr/prowler/package.nix
-index 32328b40491b..b44d0f08e49f 100644
---- a/pkgs/by-name/pr/prowler/package.nix
-+++ b/pkgs/by-name/pr/prowler/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "prowler";
--  version = "5.0.5";
-+  version = "5.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "prowler-cloud";
-     repo = "prowler";
-     tag = version;
--    hash = "sha256-rjx0s+qUnpGQoUlvsEqwlJWZbC8Gb72s9MF0lRvJKZU=";
-+    hash = "sha256-+wMoHzys4iceiQvRvwsl2aSvTYZxeZlKHy7D4xx33aU=";
-   };
- 
-   pythonRelaxDeps = true;
+There is an [idea](https://github.com/NixOS/nixpkgs/issues/373687#issuecomment-2590294987) to couple it even more. Maybe this is the better approach?

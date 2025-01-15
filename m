@@ -1,17 +1,24 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] OCaml: disable a few broken packages
-Date: Wed, 15 Jan 2025 13:28:52 +0000
-Message-ID: <317361.c2592860813@nixpkgs.nixlore.dev>
-In-Reply-To: <317361@nixpkgs.nixlore.dev>
-References: <317361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hoppscotch-community-edition: init at 2024.3.3, add nixos module
+Date: Wed, 15 Jan 2025 16:01:07 +0000
+Message-ID: <317162.rc1916924566@nixpkgs.nixlore.dev>
+In-Reply-To: <317162.patch.804e513a5567@nixpkgs.nixlore.dev>
+References: <317162@nixpkgs.nixlore.dev> <317162.patch.804e513a5567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317361#issuecomment-2592860813
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317162#discussion_r1916924566
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken packages can be overridden to make them work but a throw is fatal. If a package is not going to be fixed though, why not just remove it completely?
+> diff --git a/pkgs/by-name/ho/hoppscotch-community-edition/package.nix b/pkgs/by-name/ho/hoppscotch-community-edition/package.nix
+> @@ -0,0 +1,122 @@
+> +{
+> +  fetchFromGitHub,
+> +  lib,
+> +  makeBinaryWrapper,
+> +  nodejs,
+> +  pnpm,
 
-In the case of stdcompat it does have 5.2 support in an unreleased commit. https://github.com/thierry-martinez/stdcompat/commit/13aef7a2221d32493fc141e68ed6ba4a35288699
+Most likely you need to change `pnpm` to `pnpm_9`. Since #371832, it points to `pnpm_10` instead of `pnpm_9`.

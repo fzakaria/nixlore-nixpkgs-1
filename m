@@ -1,15 +1,24 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpris-timer: 2.0.3 -> 2.0.5
-Date: Wed, 15 Jan 2025 19:42:18 +0000
-Message-ID: <373860.merged.1736970138@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jan 2025 19:44:19 +0000
+Message-ID: <373860.c2593794764@nixpkgs.nixlore.dev>
 In-Reply-To: <373860@nixpkgs.nixlore.dev>
 References: <373860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373860
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373860#issuecomment-2593794764
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 713ef4f05fb45eb544aae6c8ad6c599b85e91745.
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-373860-to-release-24.11 origin/release-24.11
+cd .worktree/backport-373860-to-release-24.11
+git switch --create backport-373860-to-release-24.11
+git cherry-pick -x 4bd7ffca9b3b3bf3dd81c8c4a01d31dfc03e6ada
+```

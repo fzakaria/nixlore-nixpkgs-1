@@ -1,21 +1,26 @@
-From: "tlvince" <tlvince@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rkbin: 2024.02.22 -> 2024.10.23
-Date: Wed, 15 Jan 2025 08:44:04 +0000
-Message-ID: <373738.c2591957915@nixpkgs.nixlore.dev>
-In-Reply-To: <373738@nixpkgs.nixlore.dev>
-References: <373738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libixion: fix cross build
+Date: Wed, 15 Jan 2025 08:45:50 +0000
+Message-ID: <373983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373738#issuecomment-2591957915
-X-GitHub-Login: tlvince
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373983
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @thefossguy.
+Also fixes regular strictDeps build, ref. #178468
 
-Do you know what's up with the failing [pull_request_target](https://github.com/NixOS/nixpkgs/actions/runs/12768728361/job/35589701916?pr=373738) check? I'm targeting `master` here.
+## Things done
 
-Here's the corresponding bump to TF-A: https://github.com/NixOS/nixpkgs/pull/373685
+- Built on platform(s)
+  - [x] x86_64-linux: and cross to aarch64
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Should probably build it yourself, but here's the U-Boot I'm running with these in: [u-boot-rockchip.zip](https://github.com/user-attachments/files/18421218/u-boot-rockchip.zip). Edit: this is using the CM3588 device tree.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373983
+base-commit: 0f3acc5297b284e3c39874ffdf6b2753460b3fbb

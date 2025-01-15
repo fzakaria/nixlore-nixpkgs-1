@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.typst: init at 0.12.2
-Date: Wed, 15 Jan 2025 21:58:42 +0000
-Message-ID: <373561.merged.1736978322@nixpkgs.nixlore.dev>
-In-Reply-To: <373561@nixpkgs.nixlore.dev>
-References: <373561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sonarr: add settings option
+Date: Wed, 15 Jan 2025 21:59:05 +0000
+Message-ID: <373576.rc1917389552@nixpkgs.nixlore.dev>
+In-Reply-To: <373576.patch.203d5d954c6c@nixpkgs.nixlore.dev>
+References: <373576@nixpkgs.nixlore.dev> <373576.patch.203d5d954c6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373561
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373576#discussion_r1917389552
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70bcbc13a12d69a39b3a04a97351fbb507a34ee8.
+> diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+> @@ -356,41 +356,24 @@ let
+> [...]
+> +          inherit apiKeyFile;
+> +        };
+>        };
+>        exporterTest = ''
+>          wait_for_unit("sonarr.service")
+>          wait_for_open_port(8989)
+>          wait_for_unit("prometheus-exportarr-sonarr-exporter.service")
+> +        wait_for_file("/var/lib/sonarr/.config/NzbDrone/config.xml")
+
+Is it really necessary, given that we `wait_for_unit("sonarr.service")`?

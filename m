@@ -1,15 +1,15 @@
 From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kazumi: 1.5.0 -> 1.5.1
-Date: Wed, 15 Jan 2025 20:33:39 +0000
-Message-ID: <374134.merged.1736973219@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jan 2025 20:33:40 +0000
+Message-ID: <374134.c2593878645@nixpkgs.nixlore.dev>
 In-Reply-To: <374134@nixpkgs.nixlore.dev>
 References: <374134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374134#issuecomment-2593878645
 X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04828bdb78110733ac5f95c9f5361f1659d76ace.
+Merge completed (#306934)

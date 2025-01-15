@@ -1,23 +1,33 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix ollama gpu acceleration
-Date: Wed, 15 Jan 2025 07:51:24 +0000
-Message-ID: <373924.rc1916082902@nixpkgs.nixlore.dev>
-In-Reply-To: <373924.rc1915887134@nixpkgs.nixlore.dev>
-References: <373924@nixpkgs.nixlore.dev> <373924.rc1915887134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.nvdlib: 0.7.7 -> 0.7.9
+Date: Wed, 15 Jan 2025 07:51:41 +0000
+Message-ID: <373827.c2591861393@nixpkgs.nixlore.dev>
+In-Reply-To: <373827@nixpkgs.nixlore.dev>
+References: <373827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373924#discussion_r1916082902
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373827#issuecomment-2591861393
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-> @@ -199,6 +199,13 @@ goBuild {
->        make ${dist_cmd} -j $NIX_BUILD_CORES
->      '';
->  
-> +  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+## `nixpkgs-review` result
 
-No I think I removed it because of some conflicts. I thought that it was not necessary anymore.
-Thanks for fixing this.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373827`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.avidtools
+- python312Packages.avidtools.dist
+- python312Packages.nvdlib
+- python312Packages.nvdlib.dist
+- python313Packages.avidtools
+- python313Packages.avidtools.dist
+- python313Packages.nvdlib
+- python313Packages.nvdlib.dist

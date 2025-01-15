@@ -1,19 +1,15 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autosuspend: 7.0.3 -> 7.1.0
+Subject: Re: [PATCH 0/1] saga: 9.7.0 -> 9.7.1
 Date: Wed, 15 Jan 2025 07:42:06 +0000
-Message-ID: <373881.r2551760464@nixpkgs.nixlore.dev>
-In-Reply-To: <373881@nixpkgs.nixlore.dev>
-References: <373881@nixpkgs.nixlore.dev>
+Message-ID: <373941.merged.1736926926@nixpkgs.nixlore.dev>
+In-Reply-To: <373941@nixpkgs.nixlore.dev>
+References: <373941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373881#pullrequestreview-2551760464
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373941
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: bzizou <bzizou@users.noreply.github.com>
+Merged into master as 27fb57de6a20426d6e08088ac97db71d3193c4e2.

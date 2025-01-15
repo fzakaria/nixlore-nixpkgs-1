@@ -1,16 +1,15 @@
-From: "tcheronneau" <tcheronneau@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tinyproxy: allow listening on all interfaces
-Date: Wed, 15 Jan 2025 05:23:27 +0000
-Message-ID: <373870.c2591677920@nixpkgs.nixlore.dev>
-In-Reply-To: <373870@nixpkgs.nixlore.dev>
-References: <373870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] workflows: switch to NIXPKGS_CI specific variables
+Date: Wed, 15 Jan 2025 05:26:01 +0000
+Message-ID: <373935.c2591680307@nixpkgs.nixlore.dev>
+In-Reply-To: <373935@nixpkgs.nixlore.dev>
+References: <373935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373870#issuecomment-2591677920
-X-GitHub-Login: tcheronneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373935#issuecomment-2591680307
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why not put Listen "0.0.0.0" ? 
-This allows to listen to all interfaces.
+Humm, seems like secrets are not being passed properly? https://github.com/NixOS/nixpkgs/actions/runs/12781938173/job/35630648144

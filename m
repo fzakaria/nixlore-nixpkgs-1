@@ -1,41 +1,27 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k2pdfopt: disable tesseract support
-Date: Wed, 15 Jan 2025 18:08:55 +0000
-Message-ID: <369368.r2553551355@nixpkgs.nixlore.dev>
-In-Reply-To: <369368@nixpkgs.nixlore.dev>
-References: <369368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
+Date: Wed, 15 Jan 2025 20:16:58 +0000
+Message-ID: <369283.rc1917280727@nixpkgs.nixlore.dev>
+In-Reply-To: <369283.patch.5e43ed5495ea@nixpkgs.nixlore.dev>
+References: <369283@nixpkgs.nixlore.dev> <369283.patch.5e43ed5495ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369368#pullrequestreview-2553551355
-X-GitHub-Login: mschwaig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1917280727
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/build-support/build-typst-package.nix b/pkgs/build-support/build-typst-package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  ...
+> +}@attrs:
+> +let
+> +  cleanAttrs = lib.flip lib.removeAttrs [ "typstDeps" ];
+> +in
+> +stdenvNoCC.mkDerivation (
+> +  (cleanAttrs attrs)
+> +  // (with attrs; {
 
-Thanks for fixing the issue that I ran into!
-
-Your first commit (48153930b86ccd37b0b31fa6002ace688d94c772) looks good.
-
-You should not comment out all of that code in your second commit.
-I cleaned that up a bit at https://github.com/NixOS/nixpkgs/commit/5fde3e12446853966124d79b42e75e0d5f01caf2, which replaces your second commit.
-
-Feel free to just cherry-pick that commit or make the changes yourself.
-
-I also think the following is better than having two independent flags, like in your second commit, assuming `tesseract` needs `leptonica`, but I'd be happy to here other opinions on that.
-
-```diff
-@@ -225,10 +227,8 @@ stdenv.mkDerivation rec {
-     ++ lib.optional enableMuPDF mupdf_modded
-     ++ lib.optional enableDJVU djvulibre
-     ++ lib.optional enableGOCR gocr
--    ++ lib.optionals enableTesseract [
--      leptonica_modded
--      tesseract_modded
--    ];
-+    ++ lib.optional enableTesseract tesseract_modded
-+    ++ lib.optional (enableLeptonica || enableTesseract) leptonica_modded;
-
-   dontUseCmakeBuildDir = true;
-  ```
+Please remove the `with` going over the whole derivation. It's much clearer to just use `attrs.key` instead of having them be pulled into scope with the `with`.

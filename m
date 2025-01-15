@@ -1,24 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gitui: refactor, add `passthru.updateScript`, 0.26.3 -> 0.27.0
-Date: Wed, 15 Jan 2025 19:33:26 +0000
-Message-ID: <373583.rc1917235736@nixpkgs.nixlore.dev>
-In-Reply-To: <373583.rc1917214175@nixpkgs.nixlore.dev>
-References: <373583@nixpkgs.nixlore.dev> <373583.rc1917214175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] servo: 0-unstable-2024-09-09 -> 0-unstable-2025-01-14
+Date: Wed, 15 Jan 2025 19:36:31 +0000
+Message-ID: <373903.merged.1736969791@nixpkgs.nixlore.dev>
+In-Reply-To: <373903@nixpkgs.nixlore.dev>
+References: <373903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373583#discussion_r1917235736
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373903
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitui/package.nix b/pkgs/by-name/gi/gitui/package.nix
-> @@ -54,12 +61,16 @@ rustPlatform.buildRustPackage rec {
->      "--skip=keys::key_config::tests::test_symbolic_links"
->    ];
->  
-> +  passthru.updateScript = nix-update-script {
-> +    extraArgs = [ "--version=unstable" ];
-> +  };
-
-Yea, my bad I forgot to remove the extra args when force pushing last time
+Merged into master as c528739c019a514960e3161bf5df18863079c61e.

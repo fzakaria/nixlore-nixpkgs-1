@@ -1,16 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aarch64-apple-darwin package python311Packages.accelerate failed to build
-Date: Sat, 07 Dec 2024 00:41:16 +0000
-Message-ID: <265932.c2524709024@nixpkgs.nixlore.dev>
-In-Reply-To: <265932@nixpkgs.nixlore.dev>
-References: <265932@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_dorion:_5.0.1_=E2=86=92_6.7.1;_dorion:_build_fr?= =?utf-8?q?om_source?=
+Date: Wed, 15 Jan 2025 15:44:01 +0000
+Message-ID: <265771.rc1916884736@nixpkgs.nixlore.dev>
+In-Reply-To: <265771.patch.2f51cb1f8f65@nixpkgs.nixlore.dev>
+References: <265771@nixpkgs.nixlore.dev> <265771.patch.2f51cb1f8f65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265932#issuecomment-2524709024
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265771#discussion_r1916884736
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it's back. A commit in `transformers` has made the error appear once again in `accelerate`:
-https://github.com/huggingface/transformers/issues/35129
+> diff --git a/pkgs/by-name/do/dorion/package.nix b/pkgs/by-name/do/dorion/package.nix
+> @@ -1,65 +1,168 @@
+> [...]
+> +  glib-networking,
+> +  gst_all_1,
+> +  libayatana-appindicator,
+> +  nodejs,
+> +  openssl,
+> +  pkg-config,
+> +  yq-go,
+> +  pnpm,
+
+Most likely you need to change `pnpm` to `pnpm_9`. Since #371832, it points to `pnpm_10` instead of `pnpm_9`.

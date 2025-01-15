@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Coda-Coda" <Coda-Coda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddns-go: 6.7.7 -> 6.8.0
-Date: Wed, 15 Jan 2025 04:52:28 +0000
-Message-ID: <373902.c2591648597@nixpkgs.nixlore.dev>
-In-Reply-To: <373902@nixpkgs.nixlore.dev>
-References: <373902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update lean 4.15
+Date: Wed, 15 Jan 2025 05:01:48 +0000
+Message-ID: <373564.r2551559695@nixpkgs.nixlore.dev>
+In-Reply-To: <373564@nixpkgs.nixlore.dev>
+References: <373564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373902#issuecomment-2591648597
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373564#pullrequestreview-2551559695
+X-GitHub-Login: Coda-Coda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+LGTM. I built `lean4` at each of the commits and each of the versions 4.13, 4.14 and 4.15 build successfully for me.
+
+Reviewed-by: Coda-Coda <Coda-Coda@users.noreply.github.com>

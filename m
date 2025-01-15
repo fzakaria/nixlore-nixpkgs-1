@@ -1,46 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.recipe-scrapers: add optional-dependencies
-Date: Wed, 15 Jan 2025 09:12:46 +0000
-Message-ID: <373996.patch.0cfead9f56ef@nixpkgs.nixlore.dev>
-In-Reply-To: <373996@nixpkgs.nixlore.dev>
-References: <373996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.django-currentuser: 0.6.1 -> 0.8.0
+Date: Wed, 15 Jan 2025 09:12:58 +0000
+Message-ID: <373987.c2592057637@nixpkgs.nixlore.dev>
+In-Reply-To: <373987@nixpkgs.nixlore.dev>
+References: <373987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373996/commits/0cfead9f56efdd9be8c2cfdaa343769b9d050a68
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373987#issuecomment-2592057637
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/recipe-scrapers/default.nix           | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/recipe-scrapers/default.nix b/pkgs/development/python-modules/recipe-scrapers/default.nix
-index 097ff6f693f3..9da9db72da9b 100644
---- a/pkgs/development/python-modules/recipe-scrapers/default.nix
-+++ b/pkgs/development/python-modules/recipe-scrapers/default.nix
-@@ -29,17 +29,20 @@ buildPythonPackage rec {
-     hash = "sha256-IAsa/GjTydKZq9Nh9MSVRb2DujICVQT38hMPTjzQyBw=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     beautifulsoup4
-     extruct
-     isodate
-     language-tags
-     regex
--    requests
-   ];
- 
-+  optional-dependencies = {
-+    online = [ requests ];
-+  };
-+
-   nativeCheckInputs = [
-     pytestCheckHook
-     responses
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373987`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.django-currentuser
+- python312Packages.django-currentuser.dist
+- python313Packages.django-currentuser
+- python313Packages.django-currentuser.dist

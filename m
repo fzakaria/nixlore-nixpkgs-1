@@ -1,8 +1,8 @@
 From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chromium,chromedriver: 131.0.6778.264 -> 132.0.6834.83
-Date: Wed, 15 Jan 2025 16:13:24 +0000
-Message-ID: <374093.closed.1736957604@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jan 2025 16:13:26 +0000
+Message-ID: <374093.reopened.1736957606@nixpkgs.nixlore.dev>
 In-Reply-To: <374093@nixpkgs.nixlore.dev>
 References: <374093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

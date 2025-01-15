@@ -1,19 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amnezia-vpn: init at 4.8.2.3; nixos/programs/amnezia-vpn: init
-Date: Wed, 15 Jan 2025 10:42:00 +0000
-Message-ID: <367972.r2552196068@nixpkgs.nixlore.dev>
-In-Reply-To: <367972@nixpkgs.nixlore.dev>
-References: <367972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: 3.1.24 -> 3.2.4
+Date: Wed, 15 Jan 2025 11:06:30 +0000
+Message-ID: <367837.c2592369469@nixpkgs.nixlore.dev>
+In-Reply-To: <367837@nixpkgs.nixlore.dev>
+References: <367837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367972#pullrequestreview-2552196068
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367837#issuecomment-2592369469
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-looks reasonable to me now
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Also, this is still labeled as pre-release in the github repo. I think we should close this for now.

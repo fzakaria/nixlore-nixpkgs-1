@@ -1,26 +1,15 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-edit: 1.0.0-alpha.4 -> 1.0.0-alpha.5.1
-Date: Wed, 15 Jan 2025 11:57:01 +0000
-Message-ID: <374026.c2592541760@nixpkgs.nixlore.dev>
-In-Reply-To: <374026@nixpkgs.nixlore.dev>
-References: <374026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-hypervisor: backport UB fix in kvm-ioctls
+Date: Wed, 15 Jan 2025 11:57:30 +0000
+Message-ID: <373682.merged.1736942250@nixpkgs.nixlore.dev>
+In-Reply-To: <373682@nixpkgs.nixlore.dev>
+References: <373682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374026#issuecomment-2592541760
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373682
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 374026`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cosmic-edit
+Merged into master as 66be3121beec09a41b86feaed85efc94cd4ddab1.

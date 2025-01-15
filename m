@@ -1,17 +1,26 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop: In-app update workflow breaks system package, removal does not work
-Date: Wed, 15 Jan 2025 18:16:55 +0000
-Message-ID: <374114.c2593642444@nixpkgs.nixlore.dev>
-In-Reply-To: <374114@nixpkgs.nixlore.dev>
-References: <374114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-launcher: 1.0.0-alpha.4 -> 1.0.0-alpha.5.1
+Date: Wed, 15 Jan 2025 18:17:04 +0000
+Message-ID: <374117.c2593642716@nixpkgs.nixlore.dev>
+In-Reply-To: <374117@nixpkgs.nixlore.dev>
+References: <374117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374114#issuecomment-2593642444
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374117#issuecomment-2593642716
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The "notify maintainers" field is there for a reason. 🙁
+## `nixpkgs-review` result
 
-cc @Mic92 @equirosa @urandom2 @bkchr @teutat3s @emilazy @Gliczy
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374117`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cosmic-launcher

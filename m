@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "GamerKing122" <GamerKing122@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop: build from source
-Date: Mon, 13 Jan 2025 21:38:56 +0000
-Message-ID: <319579.c2588274243@nixpkgs.nixlore.dev>
-In-Reply-To: <319579@nixpkgs.nixlore.dev>
-References: <319579@nixpkgs.nixlore.dev>
+Subject: Re: atlauncher: Fails to launch Minecraft 1.20.6: GLFW Failed to detect any supported platform
+Date: Wed, 15 Jan 2025 06:13:49 +0000
+Message-ID: <319632.c2591732290@nixpkgs.nixlore.dev>
+In-Reply-To: <319632@nixpkgs.nixlore.dev>
+References: <319632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319579#issuecomment-2588274243
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319632#issuecomment-2591732290
+X-GitHub-Login: GamerKing122
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A fix for the electron headers has been merged recently: https://github.com/NixOS/nixpkgs/pull/371189
+i have this issue on NOBARA 41

@@ -1,49 +1,45 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "Hadi" <hadilq.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] androidenv: fix extras;google;auto
-Date: Wed, 15 Jan 2025 16:25:46 +0000
-Message-ID: <374102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] androidenv fix extras;google;auto
+Date: Wed, 15 Jan 2025 16:25:47 +0000
+Message-ID: <374102.patch.1ce07cfcbc31@nixpkgs.nixlore.dev>
+In-Reply-To: <374102@nixpkgs.nixlore.dev>
+References: <374102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374102/commits/1ce07cfcbc31e1617fd93b17ceeff120600b5fed
 X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the problem with `extras;google;auto` investigated in https://github.com/NixOS/nixpkgs/issues/373785.
-I also ran `mkrepo.sh` so the `repo.json` contains some extra updates.
-During the updates, I noticed `patcher;v4` is expired so I had to remove that one too!
+fix SDL_CreateWindowRenderer's problem while initiating the desktop-head-unit
 
-## Things done
+androidenv: format extras.nix
 
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+adding android-automotive-sys-img2-1.xml and ran mkrepo.sh which updated the packages
 
+androidenv: apply nixfmt-rfc-style
 ---
+ .../androidenv/compose-android-packages.nix   |   19 +-
+ .../examples/shell-with-emulator.nix          |    2 +-
+ .../examples/shell-without-emulator.nix       |    2 +-
+ .../mobile/androidenv/examples/shell.nix      |    9 +-
+ pkgs/development/mobile/androidenv/extras.nix |   39 +
+ pkgs/development/mobile/androidenv/mkrepo.rb  |   22 +-
+ pkgs/development/mobile/androidenv/mkrepo.sh  |    1 +
+ pkgs/development/mobile/androidenv/repo.json  | 6393 +++++++++++------
+ 8 files changed, 4138 insertions(+), 2349 deletions(-)
+ create mode 100644 pkgs/development/mobile/androidenv/extras.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
+[nixlore: this patch is 670966 bytes, so its hunks are left out. The file headers below are complete.]
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
+diff --git a/pkgs/development/mobile/androidenv/examples/shell-with-emulator.nix b/pkgs/development/mobile/androidenv/examples/shell-with-emulator.nix
+diff --git a/pkgs/development/mobile/androidenv/examples/shell-without-emulator.nix b/pkgs/development/mobile/androidenv/examples/shell-without-emulator.nix
+diff --git a/pkgs/development/mobile/androidenv/examples/shell.nix b/pkgs/development/mobile/androidenv/examples/shell.nix
+diff --git a/pkgs/development/mobile/androidenv/extras.nix b/pkgs/development/mobile/androidenv/extras.nix
+diff --git a/pkgs/development/mobile/androidenv/mkrepo.rb b/pkgs/development/mobile/androidenv/mkrepo.rb
+diff --git a/pkgs/development/mobile/androidenv/mkrepo.sh b/pkgs/development/mobile/androidenv/mkrepo.sh
+diff --git a/pkgs/development/mobile/androidenv/repo.json b/pkgs/development/mobile/androidenv/repo.json
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374102
-base-commit: 56ec4aa173bee2cee8d43d099c0543c5deac8e8f
+The whole patch: https://github.com/NixOS/nixpkgs/commit/1ce07cfcbc31e1617fd93b17ceeff120600b5fed.patch

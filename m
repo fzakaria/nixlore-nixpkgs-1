@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sops: 3.9.2 -> 3.9.3
-Date: Wed, 15 Jan 2025 09:54:58 +0000
-Message-ID: <369793.c2592171388@nixpkgs.nixlore.dev>
-In-Reply-To: <369793@nixpkgs.nixlore.dev>
-References: <369793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] include-what-you-use: 0.22 -> 0.23
+Date: Wed, 15 Jan 2025 23:56:39 +0000
+Message-ID: <369857.rc1917487186@nixpkgs.nixlore.dev>
+In-Reply-To: <369857.patch.1fef95235334@nixpkgs.nixlore.dev>
+References: <369857@nixpkgs.nixlore.dev> <369857.patch.1fef95235334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369793#issuecomment-2592171388
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369857#discussion_r1917487186
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/tools/analysis/include-what-you-use/default.nix b/pkgs/development/tools/analysis/include-what-you-use/default.nix
+> @@ -1,20 +1,23 @@
+> [...]
+> -    url = "${meta.homepage}/downloads/${pname}-${version}.src.tar.gz";
+> -    hash = "sha256-hZB0tGHqS4MlpzQYwgfKM7XmVmsI5rWH65FkQWVppt0=";
+> +  src = fetchFromGitHub {
+> +    owner = "include-what-you-use";
+> +    repo = "include-what-you-use";
+> +    tag = version;
+> +    hash = "sha256-djL1nfyVvkB+qnms8t2kVEZfJVvYWzLA1lpmznJCPsU=";
+>    };
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-369793-to-release-24.11 origin/release-24.11
-cd .worktree/backport-369793-to-release-24.11
-git switch --create backport-369793-to-release-24.11
-git cherry-pick -x d9d8c9feb9fc6617d4be0ade4fc5ea2570206bb8
-```
+Arguably we might want to keep using the upstream-provided source tarballs.

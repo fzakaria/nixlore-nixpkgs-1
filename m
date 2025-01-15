@@ -1,47 +1,40 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Joseph Finlayson" <joseph.finlayson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemctl-tui: 0.3.9 -> 0.3.10
+Subject: [PATCH 3/4] simplenote: fail if cannot substitute in place
 Date: Wed, 15 Jan 2025 07:53:33 +0000
-Message-ID: <373950.c2591864535@nixpkgs.nixlore.dev>
-In-Reply-To: <373950@nixpkgs.nixlore.dev>
-References: <373950@nixpkgs.nixlore.dev>
+Message-ID: <373955.patch.db50502bc4fc@nixpkgs.nixlore.dev>
+In-Reply-To: <373955@nixpkgs.nixlore.dev>
+References: <373955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373950#issuecomment-2591864535
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373955/commits/db50502bc4fcaaefd9c8a47be7c6d0aeda936761
+X-GitHub-Login: josephfinlayson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 373950`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/si/simplenote/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  :white_check_mark: 1 package built:
-
-- systemctl-tui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- systemctl-tui
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- systemctl-tui
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- systemctl-tui
+diff --git a/pkgs/by-name/si/simplenote/package.nix b/pkgs/by-name/si/simplenote/package.nix
+index dec6df9fffdf..b69ea4cc3b69 100644
+--- a/pkgs/by-name/si/simplenote/package.nix
++++ b/pkgs/by-name/si/simplenote/package.nix
+@@ -23,7 +23,7 @@ appimageTools.wrapType2 {
+   extraInstallCommands = ''
+     install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
+     substituteInPlace $out/share/applications/${pname}.desktop \
+-      --replace-warn 'Exec=AppRun' 'Exec=${pname}'
++      --replace-fail 'Exec=AppRun' 'Exec=${pname}'
+ 
+     cp -r ${appimageContents}/usr/share/icons $out/share
+   '';
+@@ -36,7 +36,7 @@ appimageTools.wrapType2 {
+     ];
+ 
+   desktopItems = [
+-  makeDesktopItem
++    makeDesktopItem
+     {
+       name = pname;
+       exec = pname;

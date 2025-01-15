@@ -1,25 +1,17 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-player: init at unstable-2025-01-14
-Date: Wed, 15 Jan 2025 13:39:33 +0000
-Message-ID: <373897.r2552780719@nixpkgs.nixlore.dev>
-In-Reply-To: <373897@nixpkgs.nixlore.dev>
-References: <373897@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: inshellisense
+Date: Wed, 15 Jan 2025 13:41:12 +0000
+Message-ID: <373999.c2592889245@nixpkgs.nixlore.dev>
+In-Reply-To: <373999@nixpkgs.nixlore.dev>
+References: <373999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373897#pullrequestreview-2552780719
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373999#issuecomment-2592889245
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Builds' check out on [Hydra](https://hydra.nixos.org/build/284868414)
 
-Thank you for packaging this package.
-
-This package is not upstreamable in its current form.
-
-Please look at the `cosmic-edit` package that you maintain: https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/co/cosmic-edit/package.nix#L32.
-
-It uses the `useFetchCargoVendor = true;` functionality, which makes the `Cargo.lock` file obsolete.
-
-I haven't looked at the source you got it from, but those packages don't seem upstreamable.
+There was a failed build going back a few weeks but I assume your flake's nixpkgs input is up to date.

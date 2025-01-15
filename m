@@ -1,19 +1,27 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/matomo: fix service failure when not fully set up
-Date: Wed, 15 Jan 2025 16:55:41 +0000
-Message-ID: <373894.r2553361534@nixpkgs.nixlore.dev>
-In-Reply-To: <373894@nixpkgs.nixlore.dev>
-References: <373894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
+Date: Wed, 15 Jan 2025 16:56:36 +0000
+Message-ID: <373563.rc1917024667@nixpkgs.nixlore.dev>
+In-Reply-To: <373563.rc1914763184@nixpkgs.nixlore.dev>
+References: <373563@nixpkgs.nixlore.dev> <373563.rc1914763184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373894#pullrequestreview-2553361534
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#discussion_r1917024667
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/ckzg/default.nix b/pkgs/development/python-modules/ckzg/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  pythonOlder,
+> +  pyyaml,
+> +  setuptools,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "ckzg";
+> +  version = "2.0.1";
 
-Tests are passing, the setup safeguard looks reasonable to me
-
-Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
+done

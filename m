@@ -1,102 +1,97 @@
-From: "punsii" <punsii@users.noreply.github.com>
+From: "tcb678" <tcb678@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: Ultralytics (Python Library)
-Date: Sat, 04 Jan 2025 15:39:44 +0000
-Message-ID: <308154.c2571336497@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jan 2025 21:07:15 +0000
+Message-ID: <308154.c2593937763@nixpkgs.nixlore.dev>
 In-Reply-To: <308154@nixpkgs.nixlore.dev>
 References: <308154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308154#issuecomment-2571336497
-X-GitHub-Login: punsii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308154#issuecomment-2593937763
+X-GitHub-Login: tcb678
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a diff from a personal project where i use ultralytics/yolo. Its pretty straight forward and seems to works for me on unstable.
-```
-commit 0ea51b89bc47305dfdb365f6076a33db2f2c0f64
-Author: Paul Menhart <->
-Date:   Sat Jan 1 16:26:19 2025 +0100
+A similar setup worked for me.  Here are copies of two files I use with my flake:
 
-    package ultralytics for nixos
+ultralytics.nix:
 
-diff --git a/nix/pkgs/default.nix b/nix/pkgs/default.nix
-index fd4dc3b..7d10cbb 100644
---- a/nix/pkgs/default.nix
-+++ b/nix/pkgs/default.nix
-@@ -30,6 +30,8 @@ rec {
-+  ultralytics = callPackage ./ultralytics { inherit ultralytics-thop; };
-+  ultralytics-thop = callPackage ./ultralytics-thop { };
- }
-diff --git a/nix/pkgs/ultralytics-thop/default.nix b/nix/pkgs/ultralytics-thop/default.nix
-new file mode 100644
-index 0000000..655fac4
---- /dev/null
-+++ b/nix/pkgs/ultralytics-thop/default.nix
-@@ -0,0 +1,18 @@
-+{ python3, fetchPypi, ... }:
-+python3.pkgs.buildPythonPackage rec {
-+  pname = "ultralytics-thop";
-+  version = "2.0.13";
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "ultralytics_thop";
-+    hash = "sha256-r9cWGbYaodEYWNaf/ynBweQ4ocdrwnTg6qBAVIYnw4Q=";
-+  };
-+
-+  pyproject = true;
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    setuptools
-+    torch
-+    numpy
-+  ];
-+}
-diff --git a/nix/pkgs/ultralytics/default.nix b/nix/pkgs/ultralytics/default.nix
-new file mode 100644
-index 0000000..55180a1
---- /dev/null
-+++ b/nix/pkgs/ultralytics/default.nix
-@@ -0,0 +1,39 @@
-+{
-+  python3,
-+  fetchPypi,
-+  ultralytics-thop,
-+  ...
-+}:
-+python3.pkgs.buildPythonPackage rec {
-+  pname = "ultralytics";
-+  version = "8.3.55";
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-BN3OteJOfiLpfH33UJVp8retnWnAzo0xUgLAlmJjv4A=";
-+  };
-+
-+  pyproject = true;
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    setuptools
-+    matplotlib
-+    numpy
-+    opencv-python
-+    pandas
-+    pillow
-+    psutil
-+    py-cpuinfo
-+    pyyaml
-+    requests
-+    scipy
-+    seaborn
-+    torch
-+    torchvision
-+    tqdm
-+    ultralytics-thop
-+  ];
-+
-+  preBuild = ''
-+    sed -i '/torchvision>=0.9.0/d' pyproject.toml
-+  '';
-+}
 ```
-Im not sure if removing the torchvision version lock actually breaks anything.
-If everything works i will adapt it for nixpkgs and create a MR in the following weeks.
+{ pkgs }:
+let
+  ultralytics-thop = pkgs.callPackage ./ultralytics-thop.nix {};
+in
+  pkgs.python3Packages.buildPythonPackage rec {
+  pname = "ultralytics";
+  version = "8.3.61";
+  src = pkgs.python3Packages.fetchPypi {
+    inherit pname version;
+    sha256 = "6cbed15f2447ff93d37cafa61f1816ca5bf333bec8b73a2379ea8e87cdc5ccaf";
+  };
+  pyproject = true;
+  propagatedBuildInputs = with pkgs.python3Packages; [
+    requests
+    numpy
+    setuptools
+    matplotlib
+    numpy
+    opencv-python
+    pandas
+    pillow
+    psutil
+    py-cpuinfo
+    pyyaml
+    scipy
+    seaborn
+    torch
+    torchvision
+    tqdm
+    ultralytics-thop
+  ];
+  preBuild = ''
+    sed -i '/torchvision>=0.9.0/d' pyproject.toml
+  '';
+  nativeBuildInputs = with pkgs.python3Packages; [
+    setuptools 
+    pip 
+  ];
+  meta = {
+    description = "Ultralytics";
+    homepage = "https://github.com/ultralytics/ultralytics";
+    license = pkgs.lib.licenses.mit;
+    platforms = pkgs.lib.platforms.all;
+  };
+}
+```
+
+ultralytics-thop.nix:
+
+```
+{ pkgs }:
+  pkgs.python3Packages.buildPythonPackage rec {
+  pname = "ultralytics_thop";
+  version = "2.0.13";
+  src = pkgs.python3Packages.fetchPypi {
+    inherit pname version;
+    sha256 = "afd71619b61aa1d11858d69fff29c1c1e438a1c76bc274e0eaa040548627c384";
+  };
+  pyproject = true;
+  propagatedBuildInputs = with pkgs.python3Packages; [
+    numpy
+    setuptools
+    torch
+  ];
+  nativeBuildInputs = with pkgs.python3Packages; [
+    setuptools 
+    pip 
+  ];
+  meta = {
+    description = "Ultralytics";
+    homepage = "https://github.com/ultralytics/ultralytics-thop";
+    license = pkgs.lib.licenses.mit;
+    platforms = pkgs.lib.platforms.all;
+  };
+}
+```
+
+I'm pretty poor with Nix so there may be cleaner ways to achieve this but after deploying them I was able to successfully test ultralytics/yolo.

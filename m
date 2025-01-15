@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ast-grep: rename command sg to ast-grep
-Date: Tue, 14 Jan 2025 17:17:12 +0000
-Message-ID: <369666.c2590612713@nixpkgs.nixlore.dev>
-In-Reply-To: <369666@nixpkgs.nixlore.dev>
-References: <369666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ld64: 951.9 -> 954.16
+Date: Wed, 15 Jan 2025 01:53:28 +0000
+Message-ID: <369988.c2591468600@nixpkgs.nixlore.dev>
+In-Reply-To: <369988@nixpkgs.nixlore.dev>
+References: <369988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369666#issuecomment-2590612713
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369988#issuecomment-2591468600
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> which means adding this to the breaking changes list
-
-@xiaoxiangmoe can you add this change to the list of breaking changes please ?
+I’m setting this to draft for now. ld64 954.16 was released today. I have it building, but I need to land the libtapi update first. The updated libtapi files that this derivation copies are more compatible with LLVM 19, requiring fewer changes, but it means the patch in this PR no longer applies.

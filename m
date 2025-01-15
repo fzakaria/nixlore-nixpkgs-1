@@ -1,28 +1,75 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.neurokit2: init at 0.2.10 and python312Packages.biosppy: init at 2.2.2
-Date: Wed, 15 Jan 2025 07:05:22 +0000
-Message-ID: <371449.rc1916036185@nixpkgs.nixlore.dev>
-In-Reply-To: <371449.rc1916027759@nixpkgs.nixlore.dev>
-References: <371449@nixpkgs.nixlore.dev> <371449.rc1916027759@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jan 2025 07:25:02 +0000
+Message-ID: <371449.c2591821214@nixpkgs.nixlore.dev>
+In-Reply-To: <371449@nixpkgs.nixlore.dev>
+References: <371449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371449#discussion_r1916036185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371449#issuecomment-2591821214
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/neurokit2/default.nix b/pkgs/development/python-modules/neurokit2/default.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +  postPatch = ''
-> +    substituteInPlace setup.py \
-> +      --replace-fail '"pytest-runner"' '"pytest"'
-> +  '';
-> +
-> +  build-system = [
-> +    setuptools
-> +    pytest
+## `nixpkgs-review` result
 
-Ok, quite weird !
-Thanks for checking.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371449`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.biosppy
+- python312Packages.biosppy.dist
+- python312Packages.neurokit2
+- python312Packages.neurokit2.dist
+- python313Packages.biosppy
+- python313Packages.biosppy.dist
+- python313Packages.neurokit2
+- python313Packages.neurokit2.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.biosppy
+- python312Packages.biosppy.dist
+- python312Packages.neurokit2
+- python312Packages.neurokit2.dist
+- python313Packages.biosppy
+- python313Packages.biosppy.dist
+- python313Packages.neurokit2
+- python313Packages.neurokit2.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 8 packages failed to build:
+
+- python312Packages.biosppy
+- python312Packages.biosppy.dist
+- python312Packages.neurokit2
+- python312Packages.neurokit2.dist
+- python313Packages.biosppy
+- python313Packages.biosppy.dist
+- python313Packages.neurokit2
+- python313Packages.neurokit2.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 8 packages failed to build:
+
+- python312Packages.biosppy
+- python312Packages.biosppy.dist
+- python312Packages.neurokit2
+- python312Packages.neurokit2.dist
+- python313Packages.biosppy
+- python313Packages.biosppy.dist
+- python313Packages.neurokit2
+- python313Packages.neurokit2.dist

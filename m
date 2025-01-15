@@ -1,31 +1,56 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/incus: add lxc hook path to service env
-Date: Wed, 15 Jan 2025 02:27:51 +0000
-Message-ID: <373920.patch.80e73d690ab2@nixpkgs.nixlore.dev>
-In-Reply-To: <373920@nixpkgs.nixlore.dev>
-References: <373920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogup: 0.27.5 -> 0.27.6
+Date: Wed, 15 Jan 2025 02:49:46 +0000
+Message-ID: <373906.c2591528637@nixpkgs.nixlore.dev>
+In-Reply-To: <373906@nixpkgs.nixlore.dev>
+References: <373906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373920/commits/80e73d690ab2c68a0e82eb9f2cd939a2fc2a23d1
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373906#issuecomment-2591528637
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes nvidia.runtime container passing
----
- nixos/modules/virtualisation/incus.nix | 1 +
- 1 file changed, 1 insertion(+)
+# [nixpkgs-reviewd](https://github.com/nixosbrasil/nixpkgs-reviewd) workflow finished
 
-diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
-index 73d52c162fe6..065cd1213b9a 100644
---- a/nixos/modules/virtualisation/incus.nix
-+++ b/nixos/modules/virtualisation/incus.nix
-@@ -122,6 +122,7 @@ let
-   environment = lib.mkMerge [
-     {
-       INCUS_EDK2_PATH = ovmf;
-+      INCUS_LXC_HOOK = "${cfg.lxcPackage}/share/lxc/hooks";
-       INCUS_LXC_TEMPLATE_CONFIG = "${pkgs.lxcfs}/share/lxc/config";
-       INCUS_USBIDS_PATH = "${pkgs.hwdata}/share/hwdata/usb.ids";
-       PATH = lib.mkForce serverBinPath;
+**Status and logs**: https://github.com/phanirithvij/nixpkgs-reviewd/actions/runs/12780248460
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373906`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gogup
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373906`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gogup
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373906`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gogup

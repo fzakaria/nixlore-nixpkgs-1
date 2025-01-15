@@ -1,15 +1,15 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: androidenv: extras;google;auto not found
-Date: Wed, 15 Jan 2025 20:26:54 +0000
-Message-ID: <373785.c2593866637@nixpkgs.nixlore.dev>
-In-Reply-To: <373785@nixpkgs.nixlore.dev>
-References: <373785@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_wluma_4.5.1_=E2=86=92_4.6.1?=
+Date: Wed, 15 Jan 2025 20:52:34 +0000
+Message-ID: <373854.closed.1736974354@nixpkgs.nixlore.dev>
+In-Reply-To: <373854@nixpkgs.nixlore.dev>
+References: <373854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373785#issuecomment-2593866637
-X-GitHub-Login: hadilq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373854
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think it's out of scope! thank you for raising this problem! I'll check it out tomorrow.
+Closed.

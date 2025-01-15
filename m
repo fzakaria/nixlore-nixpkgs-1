@@ -1,27 +1,19 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "osnyx" <osnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cruft: 2.15.0 -> 2.16.0
-Date: Wed, 15 Jan 2025 14:15:13 +0000
-Message-ID: <373763.rc1916722100@nixpkgs.nixlore.dev>
-In-Reply-To: <373763.rc1916693204@nixpkgs.nixlore.dev>
-References: <373763@nixpkgs.nixlore.dev> <373763.rc1916693204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] matomo: refactor, matomo-beta: remove
+Date: Wed, 15 Jan 2025 14:15:14 +0000
+Message-ID: <374022.r2552872549@nixpkgs.nixlore.dev>
+In-Reply-To: <374022@nixpkgs.nixlore.dev>
+References: <374022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373763#discussion_r1916722100
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374022#pullrequestreview-2552872549
+X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/cruft/package.nix b/pkgs/by-name/cr/cruft/package.nix
-> @@ -1,34 +1,35 @@
-> [...]
->  
->    build-system = with python3Packages; [
-> -    poetry-core
-> +    hatchling
->    ];
->  
->    nativeCheckInputs = with python3Packages; [
->      pytest7CheckHook
+Approved.
 
-No, upstream uses `pytest.raises(None)` and passing None is deprecated, it raises an error in v8
+Code LGTM, still waiting for the aarch64 CI runs.
+
+Reviewed-by: osnyx <osnyx@users.noreply.github.com>

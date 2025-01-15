@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Showing "No space left on device" even though clearly having enough space
-Date: Tue, 14 Jan 2025 23:41:28 +0000
-Message-ID: <368739.c2591325429@nixpkgs.nixlore.dev>
-In-Reply-To: <368739@nixpkgs.nixlore.dev>
-References: <368739@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ruby-grpc:_Only_apply_the_GCC_14_patch_if_it?= =?utf-8?q?=E2=80=99s_not_upstream?=
+Date: Wed, 15 Jan 2025 07:22:25 +0000
+Message-ID: <368732.rc1916050773@nixpkgs.nixlore.dev>
+In-Reply-To: <368732.rc1911961173@nixpkgs.nixlore.dev>
+References: <368732@nixpkgs.nixlore.dev> <368732.rc1911961173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368739#issuecomment-2591325429
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368732#discussion_r1916050773
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let too many failed builds accumulate in `/tmp` and now I know that some Linux kernel builds in Nixpkgs (if done locally) need more than 15GiB of `/tmp` space. (But yeah, this is «trying to run the tests on staging», if you update your system from a revision where NixOS tests have passed on Hydra, kernel comes from binary cache)
+> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+> @@ -407,17 +407,17 @@ in
+> [...]
+> -        extraPrefix = "third_party/boringssl-with-bazel/src/";
+> -        hash = "sha256-1QyQm5s55op268r72dfExNGV+UyV5Ty6boHa9DQq40U=";
+> -       })
+> -    ];
+> +    env = lib.optionalAttrs (lib.versionOlder attrs.version "1.68.1") {
+> +      NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
+> +    };
+> +    patches = lib.optional (lib.versionOlder attrs.version "1.65.0") (fetchpatch {
+
+It’s unlikely that the next patch will have the same version cutoff, but, whatever.

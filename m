@@ -1,47 +1,47 @@
-From: "m1dugh" <romain.le-miere@epita.fr>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gpclient: 2.3.9 -> 2.4.1
-Date: Wed, 15 Jan 2025 22:24:59 +0000
-Message-ID: <374154.patch.6dcea1928843@nixpkgs.nixlore.dev>
-In-Reply-To: <374154@nixpkgs.nixlore.dev>
-References: <374154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apbs: fix build with gcc-14
+Date: Wed, 15 Jan 2025 22:25:16 +0000
+Message-ID: <374155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374154/commits/6dcea1928843d04d41a54e6ee68188635ad055f8
-X-GitHub-Login: m1dugh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374155
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gpclient/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+unbreak build
 
-diff --git a/pkgs/by-name/gp/gpclient/package.nix b/pkgs/by-name/gp/gpclient/package.nix
-index a662c56f718a..083aebeed74b 100644
---- a/pkgs/by-name/gp/gpclient/package.nix
-+++ b/pkgs/by-name/gp/gpclient/package.nix
-@@ -6,20 +6,22 @@
-   openconnect,
-   openssl,
-   perl,
-+  pkg-config,
-   vpnc-scripts,
- }:
- 
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage {
-   pname = "gpclient";
- 
-   inherit (gpauth) version src meta;
- 
-   buildAndTestSubdir = "apps/gpclient";
--  cargoHash = "sha256-lKfcWKOxpXEB28JajypOdyJNxLIAI8udMlaEo+6pecQ=";
-+  cargoHash = "sha256-aanC0iwitvpKWCZSyaGVIkrWo/Hi1gjS19t3PfW+w4U=";
- 
-   nativeBuildInputs = [
-     perl
-     makeWrapper
-+    pkg-config
-   ];
-   buildInputs = [
-     gpauth
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374155
+base-commit: a4a489b2b11a969eabd8cc54767d3f9cb64cf06a

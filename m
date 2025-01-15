@@ -1,46 +1,97 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vscode-extensions.vadimcn.vscode-lldb: refactoring
-Date: Wed, 15 Jan 2025 05:03:16 +0000
-Message-ID: <373933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vscode-extensions.vadimcn.vscode-lldb: cleanup lldb derivation
+Date: Wed, 15 Jan 2025 05:03:17 +0000
+Message-ID: <373933.patch.87fe42d77fb9@nixpkgs.nixlore.dev>
+In-Reply-To: <373933@nixpkgs.nixlore.dev>
+References: <373933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373933/commits/87fe42d77fb9d381175b495f9993be911dbccc67
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Working on fixing build still to resolve https://github.com/NixOS/nixpkgs/issues/373400 and saw it was unmaintained and hasn't been updated in a bit.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../vadimcn.vscode-lldb/default.nix           |  3 +-
+ .../extensions/vadimcn.vscode-lldb/lldb.nix   | 40 +++++++++----------
+ 2 files changed, 21 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/373933
-base-commit: 20d2e6da70836953b778f6cd95e9312e65391ef9
+diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
+index a4dec529aba6..c28093798a43 100644
+--- a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  runCommand,
+   rustPlatform,
+   makeWrapper,
+   llvmPackages,
+@@ -33,7 +32,7 @@ let
+   };
+ 
+   # need to build a custom version of lldb and llvm for enhanced rust support
+-  lldb = (import ./lldb.nix { inherit fetchFromGitHub runCommand llvmPackages; });
++  lldb = (import ./lldb.nix { inherit fetchFromGitHub llvmPackages; });
+ 
+   adapter = rustPlatform.buildRustPackage {
+     pname = "${pname}-adapter";
+diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/lldb.nix b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/lldb.nix
+index 7708c52c80b0..5a17141bf933 100644
+--- a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/lldb.nix
++++ b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/lldb.nix
+@@ -1,7 +1,6 @@
+ # Patched lldb for Rust language support.
+ {
+   fetchFromGitHub,
+-  runCommand,
+   llvmPackages,
+ }:
+ let
+@@ -12,24 +11,25 @@ let
+     rev = "4c267c83cbb55fedf2e0b89644dc1db320fdfde7";
+     hash = "sha256-jM//ej6AxnRYj+8BAn4QrxHPT6HiDzK5RqHPSg3dCcw=";
+   };
+-in
+-(llvmPackages.lldb.overrideAttrs (oldAttrs: rec {
+-  passthru = (oldAttrs.passthru or { }) // {
+-    inherit llvmSrc;
+-  };
+ 
+-  doInstallCheck = true;
++  lldbDrv = llvmPackages.lldb.overrideAttrs (oldAttrs: {
++    passthru = (oldAttrs.passthru or { }) // {
++      inherit llvmSrc;
++    };
+ 
+-  # installCheck for lldb_14 currently broken
+-  # https://github.com/NixOS/nixpkgs/issues/166604#issuecomment-1086103692
+-  # ignore the oldAttrs installCheck
+-  installCheckPhase = ''
+-    versionOutput="$($out/bin/lldb --version)"
+-    echo "'lldb --version' returns: $versionOutput"
+-    echo "$versionOutput" | grep -q 'rust-enabled'
+-  '';
+-})).override
+-  ({
+-    monorepoSrc = llvmSrc;
+-    libllvm = llvmPackages.libllvm.override ({ monorepoSrc = llvmSrc; });
+-  })
++    doInstallCheck = true;
++
++    # installCheck for lldb_14 currently broken
++    # https://github.com/NixOS/nixpkgs/issues/166604#issuecomment-1086103692
++    # ignore the oldAttrs installCheck
++    installCheckPhase = ''
++      versionOutput="$($out/bin/lldb --version)"
++      echo "'lldb --version' returns: $versionOutput"
++      echo "$versionOutput" | grep -q 'rust-enabled'
++    '';
++  });
++in
++lldbDrv.override {
++  monorepoSrc = llvmSrc;
++  libllvm = llvmPackages.libllvm.override { monorepoSrc = llvmSrc; };
++}

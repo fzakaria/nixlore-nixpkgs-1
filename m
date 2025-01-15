@@ -1,24 +1,17 @@
-From: "forest-cat" <forest-cat@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.displayManager.defaultSession does not work with gdm when using hyprland or sway
-Date: Sun, 12 Jan 2025 16:38:55 +0000
-Message-ID: <334404.c2585814111@nixpkgs.nixlore.dev>
-In-Reply-To: <334404@nixpkgs.nixlore.dev>
-References: <334404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/README.md: relax the requirement of providing option defaults
+Date: Wed, 15 Jan 2025 03:09:58 +0000
+Message-ID: <334509.r2551471493@nixpkgs.nixlore.dev>
+In-Reply-To: <334509@nixpkgs.nixlore.dev>
+References: <334509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334404#issuecomment-2585814111
-X-GitHub-Login: forest-cat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334509#pullrequestreview-2551471493
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hit this issue today, I was able to make gdm start hyprland on autologin after adding this to my config:
-> 
-> ```nix
-> systemd.services."autovt@tty1".enable = false;
-> systemd.services."getty@tty1".enable = false;
-> ```
-> 
-> Ref: https://nixos.wiki/wiki/GNOME#automatic_login
+Approved.
 
-It seemed like this issue was caused in my case by xfce somehow. After disabling xfce the option worked fine. I dont know what went wrong there and i stopped using nixos so i cant confirm your fix to be working for me. My fix was disabling xfce which is not a proper fix at all
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

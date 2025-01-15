@@ -1,30 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/boot: add boot.tmp.useZram option
-Date: Tue, 31 Dec 2024 17:11:51 +0000
-Message-ID: <320917.rc1900202872@nixpkgs.nixlore.dev>
-In-Reply-To: <320917.patch.af93b70ddccc@nixpkgs.nixlore.dev>
-References: <320917@nixpkgs.nixlore.dev> <320917.patch.af93b70ddccc@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `just` cross-compliation fails
+Date: Wed, 15 Jan 2025 17:51:41 +0000
+Message-ID: <320569.closed.1736963501@nixpkgs.nixlore.dev>
+In-Reply-To: <320569@nixpkgs.nixlore.dev>
+References: <320569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320917#discussion_r1900202872
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320569
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/zram-as-tmp.nix b/nixos/modules/system/boot/zram-as-tmp.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +           In such a case either increase the zramSettings.zram-size or disable this option.
-> +           :::
-> +        '';
-> +      };
-> +
-> +      zramSettings = {
-> +        zram-size = mkOption {
-> +          type = types.str;
-
-```suggestion
-          type = lib.types.str;
-```
-Same for other types
+Closed.

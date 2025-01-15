@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.django-q2: fix hiredis override (fixes #373982)
-Date: Wed, 15 Jan 2025 09:20:39 +0000
-Message-ID: <373988.c2592091369@nixpkgs.nixlore.dev>
-In-Reply-To: <373988@nixpkgs.nixlore.dev>
-References: <373988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mujoco: 3.2.6 -> 3.2.7
+Date: Wed, 15 Jan 2025 09:21:38 +0000
+Message-ID: <373949.c2592093704@nixpkgs.nixlore.dev>
+In-Reply-To: <373949@nixpkgs.nixlore.dev>
+References: <373949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373988#issuecomment-2592091369
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373949#issuecomment-2592093704
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,14 +16,114 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 373988`
+Command: `nixpkgs-review pr 373949`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :fast_forward: 4 packages marked as broken and skipped:
 
-- python312Packages.django-q2
-- python312Packages.django-q2.dist
-- python313Packages.django-q2
-- python313Packages.django-q2.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+
+  :white_check_mark: 21 packages built:
+
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- mujoco
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.dm-control
+- python312Packages.dm-control.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.mujoco
+- python312Packages.mujoco.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python313Packages.dm-control
+- python313Packages.dm-control.dist
+- python313Packages.mujoco
+- python313Packages.mujoco.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+
+  :white_check_mark: 21 packages built:
+
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- mujoco
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.dm-control
+- python312Packages.dm-control.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.mujoco
+- python312Packages.mujoco.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python313Packages.dm-control
+- python313Packages.dm-control.dist
+- python313Packages.mujoco
+- python313Packages.mujoco.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 15 packages marked as broken and skipped:
+
+- mujoco
+- python312Packages.dm-control
+- python312Packages.dm-control.dist
+- python312Packages.mujoco
+- python312Packages.mujoco.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python313Packages.dm-control
+- python313Packages.dm-control.dist
+- python313Packages.mujoco
+- python313Packages.mujoco.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 15 packages marked as broken and skipped:
+
+- mujoco
+- python312Packages.dm-control
+- python312Packages.dm-control.dist
+- python312Packages.mujoco
+- python312Packages.mujoco.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python313Packages.dm-control
+- python313Packages.dm-control.dist
+- python313Packages.mujoco
+- python313Packages.mujoco.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist

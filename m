@@ -1,15 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: electrum-ltc
-Date: Wed, 15 Jan 2025 18:02:13 +0000
-Message-ID: <368106.closed.1736964133@nixpkgs.nixlore.dev>
-In-Reply-To: <368106@nixpkgs.nixlore.dev>
-References: <368106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electrum-ltc: unbreak
+Date: Wed, 15 Jan 2025 18:04:10 +0000
+Message-ID: <368149.c2593611598@nixpkgs.nixlore.dev>
+In-Reply-To: <368149@nixpkgs.nixlore.dev>
+References: <368149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368106
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368149#issuecomment-2593611598
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-24.11`:
+- #374115

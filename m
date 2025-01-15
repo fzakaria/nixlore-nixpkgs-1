@@ -1,36 +1,26 @@
-From: "ctcjab" <ctcjab@users.noreply.github.com>
+From: "daylinmorgan" <daylinmorgan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: conda-build
-Date: Wed, 15 Jan 2025 17:13:56 +0000
-Message-ID: <374110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nimlangserver: 1.6.0 -> 1.8.0
+Date: Wed, 15 Jan 2025 17:21:26 +0000
+Message-ID: <374109.c2593525440@nixpkgs.nixlore.dev>
+In-Reply-To: <374109@nixpkgs.nixlore.dev>
+References: <374109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374110
-X-GitHub-Login: ctcjab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374109#issuecomment-2593525440
+X-GitHub-Login: daylinmorgan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+## `nixpkgs-review` result
 
-Commands and tools for building conda packages
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-## Metadata
-
-* homepage URL: https://docs.conda.io/projects/conda-build/
-* source URL: https://github.com/conda/conda-build
-* license: https://github.com/conda/conda-build/blob/main/LICENSE
-* platforms: unix, linux, darwin
+Command: `nixpkgs-review pr 374109`
 
 ---
+### `x86_64-linux`
 
-Note for maintainers: Please tag this issue in your PR.
+  :white_check_mark: 1 package built:
 
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/374110
+- nimlangserver

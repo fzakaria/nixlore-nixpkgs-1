@@ -1,41 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.buienradar: 1.0.6 -> 1.0.7
-Date: Wed, 15 Jan 2025 21:23:13 +0000
-Message-ID: <374143.patch.0371b937995b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.buienradar: add changelog
+Date: Wed, 15 Jan 2025 21:23:14 +0000
+Message-ID: <374143.patch.769fe6b829bd@nixpkgs.nixlore.dev>
 In-Reply-To: <374143@nixpkgs.nixlore.dev>
 References: <374143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374143/commits/0371b937995beabb34d1533d87289f8fe37dc9cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374143/commits/769fe6b829bdcad3390a36078c8c2741dd4cf15b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/buienradar/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/buienradar/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/buienradar/default.nix b/pkgs/development/python-modules/buienradar/default.nix
-index 4ecf5a6abd22..f6e884be082a 100644
+index f6e884be082a..cbaf33dfcd0f 100644
 --- a/pkgs/development/python-modules/buienradar/default.nix
 +++ b/pkgs/development/python-modules/buienradar/default.nix
-@@ -13,15 +13,15 @@
+@@ -48,6 +48,7 @@ buildPythonPackage rec {
+   ];
  
- buildPythonPackage rec {
-   pname = "buienradar";
--  version = "1.0.6";
-+  version = "1.0.7";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "mjj4791";
-     repo = "python-buienradar";
-     # https://github.com/mjj4791/python-buienradar/issues/14
--    rev = "6081a860e190eb59c2ea3ebdcb8a50f6133a0b53";
--    hash = "sha256-5bFGPR8StyQTMRcvECdHGC33oAR/9noeCbpwx3DSquQ=";
-+    tag = version;
-+    hash = "sha256-DwOysdA6B9DMH1j/1Oetx2rCgqwk/UggCdH0lBVS6Hw=";
-   };
- 
-   propagatedBuildInputs = [
+   meta = with lib; {
++    changelog = "https://github.com/mjj4791/python-buienradar/blob/${src.tag}/CHANGLOG.rst";
+     description = "Library and CLI tools for interacting with buienradar";
+     mainProgram = "buienradar";
+     homepage = "https://github.com/mjj4791/python-buienradar";

@@ -1,19 +1,17 @@
-From: "osnyx" <osnyx@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] matomo: refactor, matomo-beta: remove
-Date: Wed, 15 Jan 2025 14:15:14 +0000
-Message-ID: <374022.r2552872549@nixpkgs.nixlore.dev>
-In-Reply-To: <374022@nixpkgs.nixlore.dev>
-References: <374022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discordo: 0-unstable-2024-12-22 -> 0-unstable-2025-01-12
+Date: Wed, 15 Jan 2025 14:15:24 +0000
+Message-ID: <373840.r2552872957@nixpkgs.nixlore.dev>
+In-Reply-To: <373840@nixpkgs.nixlore.dev>
+References: <373840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374022#pullrequestreview-2552872549
-X-GitHub-Login: osnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373840#pullrequestreview-2552872957
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Code LGTM, still waiting for the aarch64 CI runs.
-
-Reviewed-by: osnyx <osnyx@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

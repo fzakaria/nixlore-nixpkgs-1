@@ -1,19 +1,27 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pingvin-share: 1.8.0 -> 1.8.1
-Date: Wed, 15 Jan 2025 21:35:47 +0000
-Message-ID: <374111.r2554035185@nixpkgs.nixlore.dev>
-In-Reply-To: <374111@nixpkgs.nixlore.dev>
-References: <374111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.netbox-interface-synchronization: init at 4.1.4
+Date: Wed, 15 Jan 2025 21:36:10 +0000
+Message-ID: <374138.rc1917365003@nixpkgs.nixlore.dev>
+In-Reply-To: <374138.patch.03bab65ae5ae@nixpkgs.nixlore.dev>
+References: <374138@nixpkgs.nixlore.dev> <374138.patch.03bab65ae5ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374111#pullrequestreview-2554035185
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374138#discussion_r1917365003
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/netbox-interface-synchronization/default.nix b/pkgs/development/python-modules/netbox-interface-synchronization/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    repo = "netbox-interface-synchronization";
+> +    rev = version;
+> +    hash = "sha256-ikorJa5kCaVfxXsr8PSzuBME3PUc+UM+VDcq82WtDVs=";
+> +  };
+> +
+> +  build-system = [ setuptools ];
+> +
+> +  nativeCheckInputs = [ netbox ];
 
-Didn't test, but diff LGTM
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+I don't see any tests being run?

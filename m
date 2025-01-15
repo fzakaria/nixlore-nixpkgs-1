@@ -1,31 +1,19 @@
-From: "anna" <anna328p@gmail.com>
+From: "Andrew15-5" <Andrew15-5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inconsolata: install variable font
-Date: Wed, 15 Jan 2025 22:58:34 +0000
-Message-ID: <374163.patch.e96980a1ee8d@nixpkgs.nixlore.dev>
-In-Reply-To: <374163@nixpkgs.nixlore.dev>
-References: <374163@nixpkgs.nixlore.dev>
+Subject: Re: typst: datetime.today() always return 1980-01-01
+Date: Wed, 15 Jan 2025 23:02:03 +0000
+Message-ID: <374125.c2594111849@nixpkgs.nixlore.dev>
+In-Reply-To: <374125@nixpkgs.nixlore.dev>
+References: <374125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374163/commits/e96980a1ee8d8f276acfbd5b6b66d50557dc1991
-X-GitHub-Login: anna328p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374125#issuecomment-2594111849
+X-GitHub-Login: Andrew15-5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/inconsolata/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+An author that doesn't have sufficient permissions on the repo cannot personally re-open PRs or issues if it was closed by someone other than the author (who has enough permissions).
 
-diff --git a/pkgs/by-name/in/inconsolata/package.nix b/pkgs/by-name/in/inconsolata/package.nix
-index a2493ed2d227..02968d0ce9b8 100644
---- a/pkgs/by-name/in/inconsolata/package.nix
-+++ b/pkgs/by-name/in/inconsolata/package.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation {
-   };
- 
-   installPhase = ''
--    install -m644 --target $out/share/fonts/truetype/inconsolata -D $src/ofl/inconsolata/static/*.ttf
-+    install -m644 --target $out/share/fonts/truetype/inconsolata -D $src/ofl/inconsolata/static/*.ttf $src/ofl/inconsolata/*.ttf
-   '';
- 
-   meta = with lib; {
+P.S. I'm really unhappy that this is (at least) the 4th repository (out of 4 where I had this situation) where the maintainers are not aware of this and adding the "feel free" (_if_ knowing that this is not possible) feels even more sad/not nice toward the issue/PR author. I don't know how, but this situation should be improved. I guess this should be documented in the contributing and/or code of conduct files (in as many repositories as possible).
+
+P.P.S. I'm not aware if there is an option that allows the author to re-open the thing that was closed by maintainers, but so far I don't think this option exists.

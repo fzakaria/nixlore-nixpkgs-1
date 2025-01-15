@@ -1,37 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.graph-tool: 2.80 -> 2.85
-Date: Wed, 15 Jan 2025 08:51:14 +0000
-Message-ID: <373989.patch.06cbdf0c3538@nixpkgs.nixlore.dev>
-In-Reply-To: <373989@nixpkgs.nixlore.dev>
-References: <373989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.angr: 9.2.136 -> 9.2.137
+Date: Wed, 15 Jan 2025 08:51:15 +0000
+Message-ID: <373972.c2591975295@nixpkgs.nixlore.dev>
+In-Reply-To: <373972@nixpkgs.nixlore.dev>
+References: <373972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373989/commits/06cbdf0c35384f71b20bf4ff30008869b1e47aa1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373972#issuecomment-2591975295
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/graph-tool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/graph-tool/default.nix b/pkgs/development/python-modules/graph-tool/default.nix
-index 2521c23eb0cc..a11145e36594 100644
---- a/pkgs/development/python-modules/graph-tool/default.nix
-+++ b/pkgs/development/python-modules/graph-tool/default.nix
-@@ -32,12 +32,12 @@ let
- in
- buildPythonPackage rec {
-   pname = "graph-tool";
--  version = "2.80";
-+  version = "2.85";
-   format = "other";
- 
-   src = fetchurl {
-     url = "https://downloads.skewed.de/graph-tool/graph-tool-${version}.tar.bz2";
--    hash = "sha256-wacOB12+co+tJdw/WpqVl4gKbW/2hDW5HSHwtE742+Y=";
-+    hash = "sha256-GX0JUz5G7gtLemwlY1prQvCxIxpuyclo+1LN68j2H9o=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373972`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- python312Packages.angr
+- python312Packages.angr.dist
+- python312Packages.angrcli
+- python312Packages.angrcli.dist
+- python312Packages.angrop
+- python312Packages.angrop.dist
+
+  :white_check_mark: 20 packages built:
+
+- python312Packages.ailment
+- python312Packages.ailment.dist
+- python312Packages.archinfo
+- python312Packages.archinfo.dist
+- python312Packages.claripy
+- python312Packages.claripy.dist
+- python312Packages.cle
+- python312Packages.cle.dist
+- python312Packages.pyvex
+- python312Packages.pyvex.dist
+- python313Packages.ailment
+- python313Packages.ailment.dist
+- python313Packages.archinfo
+- python313Packages.archinfo.dist
+- python313Packages.claripy
+- python313Packages.claripy.dist
+- python313Packages.cle
+- python313Packages.cle.dist
+- python313Packages.pyvex
+- python313Packages.pyvex.dist

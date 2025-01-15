@@ -1,17 +1,28 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] matomo: refactor, matomo-beta: remove
-Date: Wed, 15 Jan 2025 16:30:24 +0000
-Message-ID: <374022.c2593392118@nixpkgs.nixlore.dev>
-In-Reply-To: <374022@nixpkgs.nixlore.dev>
-References: <374022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release 24.11] pnpm_10: init at 10.0.0
+Date: Wed, 15 Jan 2025 16:36:43 +0000
+Message-ID: <374000.c2593406713@nixpkgs.nixlore.dev>
+In-Reply-To: <374000@nixpkgs.nixlore.dev>
+References: <374000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374022#issuecomment-2593392118
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374000#issuecomment-2593406713
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Although, now that I think of it, #373894 might be a bit more urgent and it's important that it can be backported to 24.11. Because the matomo-5.2.x there currently is affected by the issue fixed there.
+No unrelated rebuilds
 
-In that case feel free to merge that first and I can rebase this PR afterwards. I'll also review your PR in a moment.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374000`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pnpm_10

@@ -1,25 +1,20 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sonarr: add settings option
-Date: Wed, 15 Jan 2025 21:45:08 +0000
-Message-ID: <373576.rc1917375861@nixpkgs.nixlore.dev>
-In-Reply-To: <373576.rc1915681659@nixpkgs.nixlore.dev>
-References: <373576@nixpkgs.nixlore.dev> <373576.rc1915681659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] envoy: 1.32.3 -> 1.33.0
+Date: Wed, 15 Jan 2025 21:45:14 +0000
+Message-ID: <374003.r2554062707@nixpkgs.nixlore.dev>
+In-Reply-To: <374003@nixpkgs.nixlore.dev>
+References: <374003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373576#discussion_r1917375861
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374003#pullrequestreview-2554062707
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/sonarr.nix b/nixos/modules/services/misc/sonarr.nix
-> @@ -27,6 +41,31 @@ in
->          '';
->        };
->  
-> +      settings = lib.mkOption {
-> +        inherit (settingsFormat) type;
-> +        description = "An attribute set containing Sonarr configuration settings.";
-> +        default = { };
+Approved.
 
-done
+New deps build for me :)
+`envoy` itself still running.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

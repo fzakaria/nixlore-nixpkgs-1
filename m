@@ -1,23 +1,30 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cursor -> add platforms
-Date: Wed, 15 Jan 2025 17:48:26 +0000
-Message-ID: <373494.c2593580218@nixpkgs.nixlore.dev>
-In-Reply-To: <373494@nixpkgs.nixlore.dev>
-References: <373494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wipe: fix cross-compilation
+Date: Wed, 15 Jan 2025 17:55:46 +0000
+Message-ID: <373438.rc1917112947@nixpkgs.nixlore.dev>
+In-Reply-To: <373438.patch.16238201caa1@nixpkgs.nixlore.dev>
+References: <373438@nixpkgs.nixlore.dev> <373438.patch.16238201caa1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373494#issuecomment-2593580218
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373438#discussion_r1917112947
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why I get this?
+> diff --git a/pkgs/by-name/wi/wipe/package.nix b/pkgs/by-name/wi/wipe/package.nix
+> @@ -11,9 +11,14 @@ stdenv.mkDerivation rec {
+> [...]
+>      url = "mirror://sourceforge/wipe/${version}/${pname}-${version}.tar.bz2";
+> -    sha256 = "180snqvh6k6il6prb19fncflf2jcvkihlb4w84sbndcv1wvicfa6";
+> +    hash = "sha256-RjkWNw+bNbs0QZwsCuPcTApHHbMuhZWvodFMAze2GqA=";
+>    };
+>  
+> +  postPatch = ''
+> +    # Do not strip binary during install
+> +    sed -i 's/\$(INSTALL_BIN) -s/\$(INSTALL_BIN)/' Makefile.in
 
-@bet4it This PR isn't ready yet.
-
-If you have a current copy of nixpkgs checked out, you can cd into it and run `nix-build -A code-cursor` to get your arm64 build.
-
-Otherwise, watch https://nixpk.gs/pr-tracker.html?pr=373536 and you can use the package once it reaches the `nixpkgs-unstable` branch.
-
-P.S. Did you file a bug on the startup issue you saw? I need the information to figure out if the bug is in the packaging (nixpkgs) or whether it has to be fixed by cursor themselves.
+```suggestion
+    substituteInPlace Makefile.in \
+      --replace-fail '$(INSTALL_BIN) -s' '$(INSTALL_BIN)'
+```

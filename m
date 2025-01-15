@@ -1,27 +1,27 @@
-From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/avahi: Sync module defaults with upstream
-Date: Mon, 13 Jan 2025 10:24:47 +0000
-Message-ID: <361191.rc1912967029@nixpkgs.nixlore.dev>
-In-Reply-To: <361191.rc1882316454@nixpkgs.nixlore.dev>
-References: <361191@nixpkgs.nixlore.dev> <361191.rc1882316454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] comictagger: init at 1.5.5
+Date: Wed, 15 Jan 2025 12:07:07 +0000
+Message-ID: <361155.rc1916475012@nixpkgs.nixlore.dev>
+In-Reply-To: <361155.r2552416373@nixpkgs.nixlore.dev>
+References: <361155@nixpkgs.nixlore.dev> <361155.r2552416373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361191#discussion_r1912967029
-X-GitHub-Login: frederictobiasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361155#discussion_r1916475012
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/avahi-daemon.nix b/nixos/modules/services/networking/avahi-daemon.nix
-> @@ -175,25 +175,25 @@ in
-> [...]
->        userServices = lib.mkOption {
->          type = lib.types.bool;
-> -        default = false;
-> +        default = true;
->          description = "Whether to publish user services. Will set `addresses=true`.";
->        };
->  
->        addresses = lib.mkOption {
+> diff --git a/pkgs/development/python-modules/multivolumefile/default.nix b/pkgs/development/python-modules/multivolumefile/default.nix
+> @@ -0,0 +1,36 @@
+> +{
+> +  buildPythonPackage,
+> +  fetchPypi,
+> +  lib,
+> +  nix-update-script,
+> +  python3Packages,
 
-No, this is also required to reply to mDNS requests.
+```suggestion
+  setuptools,
+  setuptools-scm,
+```

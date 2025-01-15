@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/k3s: add `autoDeployCharts` option and use systemd-tmpfiles for content activation
-Date: Wed, 15 Jan 2025 14:44:51 +0000
-Message-ID: <374017.c2593052693@nixpkgs.nixlore.dev>
-In-Reply-To: <374017@nixpkgs.nixlore.dev>
-References: <374017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-player: init at unstable-2025-01-14
+Date: Wed, 15 Jan 2025 14:46:31 +0000
+Message-ID: <373897.c2593057047@nixpkgs.nixlore.dev>
+In-Reply-To: <373897@nixpkgs.nixlore.dev>
+References: <373897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374017#issuecomment-2593052693
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373897#issuecomment-2593057047
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/declaring-k3s-with-helm-and-cluster/56787/9
+Yes, that is what I wanted. It builds fine. But I can't get it to run.

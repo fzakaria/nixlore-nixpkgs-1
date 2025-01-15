@@ -1,43 +1,40 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] sops: 3.9.2 -> 3.9.3
-Date: Wed, 15 Jan 2025 21:17:10 +0000
-Message-ID: <374142.patch.d9d8c9feb9fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python312Packages.apprise: 1.9.1 -> 1.9.2
+Date: Wed, 15 Jan 2025 21:17:11 +0000
+Message-ID: <374142.patch.8e82b73e7bb0@nixpkgs.nixlore.dev>
 In-Reply-To: <374142@nixpkgs.nixlore.dev>
 References: <374142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374142/commits/d9d8c9feb9fc6617d4be0ade4fc5ea2570206bb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374142/commits/8e82b73e7bb01895b844bd33b9670d60ea09791b
 X-GitHub-Login: HarisDotParis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+Changelog: https://github.com/caronc/apprise/releases/tag/v1.9.2
 ---
- pkgs/by-name/so/sops/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/apprise/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/so/sops/package.nix b/pkgs/by-name/so/sops/package.nix
-index 9c37e738853d..aab8f59de88a 100644
---- a/pkgs/by-name/so/sops/package.nix
-+++ b/pkgs/by-name/so/sops/package.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/development/python-modules/apprise/default.nix b/pkgs/development/python-modules/apprise/default.nix
+index 7440b2c08109..178eff6a9ed6 100644
+--- a/pkgs/development/python-modules/apprise/default.nix
++++ b/pkgs/development/python-modules/apprise/default.nix
+@@ -22,14 +22,14 @@
  
- buildGo122Module rec {
-   pname = "sops";
--  version = "3.9.2";
-+  version = "3.9.3";
+ buildPythonPackage rec {
+   pname = "apprise";
+-  version = "1.9.1";
++  version = "1.9.2";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "getsops";
-     repo = pname;
-     tag = "v${version}";
--    hash = "sha256-v35LRFYdnWigWYlDhrOgSOcCI7SUqJbJHaZvlQ6PC4I=";
-+    hash = "sha256-U8ZJktOSj0JJ70CbXDS3FpNmk07cKnco5w2rt4BnQBU=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-eezQLEHYbf/SEbs1zFwGyEbndwQavh0HAfmJmA3kRok=";
++    hash = "sha256-KQ6xIXAo3VBAgCNxSU1wwbyrkH5mNKd8JjSJ2+T9c6g=";
    };
  
--  vendorHash = "sha256-dnhrZPXZWeU98+dEaFLIdtcLWgIrh47l+WAxe+F+0/I=";
-+  vendorHash = "sha256-+UxngJgKG+gAjnXXEcdXPXQqRcMfRDn4wPeR1IhltC0=";
- 
-   postPatch = ''
-     substituteInPlace go.mod \
+   nativeBuildInputs = [ installShellFiles ];

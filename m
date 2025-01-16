@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracexec: 0.8.0 -> 0.8.2
-Date: Thu, 16 Jan 2025 08:45:03 +0000
-Message-ID: <373545.merged.1737017103@nixpkgs.nixlore.dev>
-In-Reply-To: <373545@nixpkgs.nixlore.dev>
-References: <373545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] awsume: install correct Zsh autocompletion
+Date: Thu, 16 Jan 2025 09:16:02 +0000
+Message-ID: <373140.c2594971088@nixpkgs.nixlore.dev>
+In-Reply-To: <373140@nixpkgs.nixlore.dev>
+References: <373140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373545
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373140#issuecomment-2594971088
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d6a9bc8b6274cdb2dc1c65b90ebb858d40b5781.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5093

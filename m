@@ -1,19 +1,22 @@
-From: "justDeeevin" <justDeeevin@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bubblejail: init at 0.9.4.1
-Date: Thu, 16 Jan 2025 17:24:01 +0000
-Message-ID: <373790.c2596299535@nixpkgs.nixlore.dev>
-In-Reply-To: <373790@nixpkgs.nixlore.dev>
-References: <373790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] simplenote: init at version 2.22.2
+Date: Thu, 16 Jan 2025 17:27:19 +0000
+Message-ID: <373955.rc1918935634@nixpkgs.nixlore.dev>
+In-Reply-To: <373955.patch.5189bd2cac55@nixpkgs.nixlore.dev>
+References: <373955@nixpkgs.nixlore.dev> <373955.patch.5189bd2cac55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373790#issuecomment-2596299535
-X-GitHub-Login: justDeeevin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373955#discussion_r1918935634
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think I might be able to have two separate packages here
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -11218,6 +11218,12 @@
+>      github = "jooooscha";
+>      githubId = 57965027;
+>    };
+> +  josephfinlayson = {
 
-didn't work.
-
-i'm at my wit's end.
+Please add yourself to maintainers list in a separate commit.

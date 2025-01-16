@@ -1,28 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
-Date: Thu, 16 Jan 2025 09:44:05 +0000
-Message-ID: <373563.rc1918140176@nixpkgs.nixlore.dev>
-In-Reply-To: <373563.rc1918129275@nixpkgs.nixlore.dev>
-References: <373563@nixpkgs.nixlore.dev> <373563.rc1918129275@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_gitkraken:_10.6.0_=E2=86=92_10.6.1?=
+Date: Thu, 16 Jan 2025 09:46:37 +0000
+Message-ID: <374005.rc1918143903@nixpkgs.nixlore.dev>
+In-Reply-To: <374005.patch.e1a3a64af950@nixpkgs.nixlore.dev>
+References: <374005@nixpkgs.nixlore.dev> <374005.patch.e1a3a64af950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#discussion_r1918140176
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374005#discussion_r1918143903
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ckzg/default.nix b/pkgs/development/python-modules/ckzg/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +  fetchFromGitHub,
-> +  clang,
-> +  buildPythonPackage,
-> +  python,
-> +  pythonOlder,
-> +  pyyaml,
-> +  blst,
-> +  setuptools,
+> diff --git a/pkgs/by-name/gi/gitkraken/package.nix b/pkgs/by-name/gi/gitkraken/package.nix
+> @@ -91,6 +91,7 @@ let
+>        evanjs
+>        arkivm
+>        nicolas-goudry
+> +      Rishik-Y
 
-Basically, the order in which the different inputs are used in the derivation.
-So, for this file, `buildPythonProject` is used first (line 13), then `fetchFromGitHub` (line 18) etc.
+As per the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions), can you please make a separate commit to add yourself as a maintainer?

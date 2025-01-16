@@ -1,27 +1,26 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cursor -> add platforms
-Date: Thu, 16 Jan 2025 02:13:27 +0000
-Message-ID: <373494.rc1917567972@nixpkgs.nixlore.dev>
-In-Reply-To: <373494.rc1917567001@nixpkgs.nixlore.dev>
-References: <373494@nixpkgs.nixlore.dev> <373494.rc1917567001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.5.4 -> 0.5.5
+Date: Thu, 16 Jan 2025 02:13:41 +0000
+Message-ID: <373234.rc1917568077@nixpkgs.nixlore.dev>
+In-Reply-To: <373234.rc1917355081@nixpkgs.nixlore.dev>
+References: <373234@nixpkgs.nixlore.dev> <373234.rc1917355081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373494#discussion_r1917567972
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373234#discussion_r1917568077
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
-> @@ -54,15 +66,32 @@ let
-> [...]
->    '';
+> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+> @@ -199,13 +201,20 @@ goBuild {
+>        make ${dist_cmd} -j $NIX_BUILD_CORES
+>      '';
 >  
-> +  darwinInstallPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/Applications
-> +    cp -r *.app $out/Applications/
-> +
+> +  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+> +    # copy libggml_*.so and runners into lib
+> +    # https://github.com/ollama/ollama/blob/v0.4.4/llama/make/gpu.make#L90
+> +    mkdir -p $out/lib
+> +    cp -r dist/*/lib/* $out/lib/
 
-There needs to be a `bin/` directory containing `cursor` to execute from the command line. This addition should fix that.
+That change is suboptimal because then on x86_64 CPU ollama will be missing the cpu_avx and cpu_avx2 runners.

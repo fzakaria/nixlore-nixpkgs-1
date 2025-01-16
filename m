@@ -1,45 +1,75 @@
-From: "141CJ" <141CJ@users.noreply.github.com>
+From: "FluffoCJ" <cj.inbx08@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] statcat: init at 3.1.0.beta
-Date: Thu, 16 Jan 2025 22:20:32 +0000
-Message-ID: <374390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] statcat: init at 3.1.0.beta
+Date: Thu, 16 Jan 2025 22:20:33 +0000
+Message-ID: <374390.patch.42a2b18e024b@nixpkgs.nixlore.dev>
+In-Reply-To: <374390@nixpkgs.nixlore.dev>
+References: <374390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374390/commits/42a2b18e024be1e6ce4c468e9fbac8fafea116a7
 X-GitHub-Login: 141CJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/statcat/default.nix | 36 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/tools/misc/statcat/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374390
-base-commit: cb886393bff991ef99ff14b5dec0a7b53ed355a0
+diff --git a/pkgs/tools/misc/statcat/default.nix b/pkgs/tools/misc/statcat/default.nix
+new file mode 100644
+index 000000000000..a15b7d0814be
+--- /dev/null
++++ b/pkgs/tools/misc/statcat/default.nix
+@@ -0,0 +1,36 @@
++{ pkgs ? import <nixpkgs> {} }:
++
++let
++  lib = pkgs.lib;
++  rustPlatform = pkgs.rustPlatform;
++  fetchFromGitHub = pkgs.fetchFromGitHub;
++in
++
++rustPlatform.buildRustPackage rec {
++  pname = "statcat";
++  version = "3.1.0.beta";
++
++  src = fetchFromGitHub {
++    owner = "FluffoCJ";
++    repo = "StatCat";
++    rev = "main";
++    hash = "sha256-HbFvBg91ymG7shzNMnT1HrZ4oj+x3LJsP7IM6yHXEb4=";
++  };
++
++  cargoLock = {
++    lockFile = ./Cargo.lock;
++  };
++
++  postPatch = ''
++    ln -s ${./Cargo.lock} Cargo.lock
++  '';
++
++  meta = {
++    description = "Configurable Linux System Fetch Written In Rust";
++    homepage = "https://github.com/FluffoCJ/StatCat";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ FluffoCJ ];
++    mainProgram = "statcat";
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 42d2f8e9ef91..7fa8b4e42308 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -280,6 +280,8 @@ with pkgs;
+ 
+   cewl = callPackage ../tools/security/cewl { };
+ 
++  statcat = callPackage ../tools/misc/statcat { };
++
+   chef-cli = callPackage ../tools/misc/chef-cli { };
+ 
+   checkov = callPackage ../development/tools/analysis/checkov { };

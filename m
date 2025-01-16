@@ -1,43 +1,18 @@
-From: =?utf-8?q?Christina_S=C3=B8rensen?= <ces@fem.gg>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eza: 0.20.16 -> 0.20.17
-Date: Thu, 16 Jan 2025 08:55:32 +0000
-Message-ID: <374253.patch.561fe54b21a3@nixpkgs.nixlore.dev>
-In-Reply-To: <374253@nixpkgs.nixlore.dev>
-References: <374253@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_bash-language-server_5.4.0_=E2=86=92_5.4.3?=
+Date: Thu, 16 Jan 2025 08:59:19 +0000
+Message-ID: <374172.c2594935367@nixpkgs.nixlore.dev>
+In-Reply-To: <374172@nixpkgs.nixlore.dev>
+References: <374172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374253/commits/561fe54b21a3bac080dc4f0efbdfe568c8a4b9ab
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374172#issuecomment-2594935367
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/eza-community/eza/releases/tag/v0.20.17
----
- pkgs/by-name/ez/eza/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I had similar issues when using `pnpm deploy` for other packages: https://github.com/pnpm/pnpm/issues/5315. I resorted to using `pnpm build` then cleaning up most of the files we don't need to distribute, with the help of `pnpm prune --prod --ignore-scripts` and deleting files like `.ts`, `.map` and whatever you can find that takes up a lot of space.
 
-diff --git a/pkgs/by-name/ez/eza/package.nix b/pkgs/by-name/ez/eza/package.nix
-index db3a5abf82e5..c82e7671d375 100644
---- a/pkgs/by-name/ez/eza/package.nix
-+++ b/pkgs/by-name/ez/eza/package.nix
-@@ -15,16 +15,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "eza";
--  version = "0.20.16";
-+  version = "0.20.17";
- 
-   src = fetchFromGitHub {
-     owner = "eza-community";
-     repo = "eza";
-     rev = "v${version}";
--    hash = "sha256-0Fh12LuCPTK9vVmrR0pV0z8rs0XMJN9hJg026bSR6Z8=";
-+    hash = "sha256-X3/qW8BFa6Muk4XzTO6z6SDP07NHh7MOkngHNgw/sUA=";
-   };
- 
--  cargoHash = "sha256-dEXY33dv700M066LB46/wFeaB9wZvpPuq1M4XjneLks=";
-+  cargoHash = "sha256-q48LhGwi6WnzV2JLYhwbr7GtHNH6kMglntZK+sFf5zo=";
- 
-   nativeBuildInputs = [
-     cmake
+~~But in your case `pnpm compile` should run `tsc -b`, it's surprising that this steps fails.~~
+Edit: nevermind, I see it failing for you in the install phase where you call `pnpm deploy` so pretty sure you have the same issue as I linked.

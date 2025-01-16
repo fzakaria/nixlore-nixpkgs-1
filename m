@@ -1,19 +1,17 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "numkem" <numkem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: remove rsync from environment.defaultPackages
-Date: Thu, 16 Jan 2025 14:20:41 +0000
-Message-ID: <374200.c2595857450@nixpkgs.nixlore.dev>
-In-Reply-To: <374200@nixpkgs.nixlore.dev>
-References: <374200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tellico: 4.0.1 -> 4.1
+Date: Thu, 16 Jan 2025 14:28:24 +0000
+Message-ID: <374195.r2556333423@nixpkgs.nixlore.dev>
+In-Reply-To: <374195@nixpkgs.nixlore.dev>
+References: <374195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374200#issuecomment-2595857450
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374195#pullrequestreview-2556333423
+X-GitHub-Login: numkem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if I understand the motivation of this pull request (however, english is not my mother tongue).
+Approved.
 
-> When I say "insecure" I am referring to the vulnerabilties that are in rsync right now that haven't be discovered or disclosed yet.
-
-Doesn't that apply to most packages?  There are possibly also undiscovered vulnerabilties in perl, also in many other packages the are installed with NixOS, and most certainly in the linux kernel.
+Reviewed-by: numkem <numkem@users.noreply.github.com>

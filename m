@@ -1,15 +1,15 @@
-From: "ezemtsov" <ezemtsov@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Allow overriding duplicates in DLL dependencies at dotnet-sdk-setup-hook.sh
-Date: Thu, 16 Jan 2025 11:20:21 +0000
-Message-ID: <373492.closed.1737026421@nixpkgs.nixlore.dev>
-In-Reply-To: <373492@nixpkgs.nixlore.dev>
-References: <373492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wipe: fix cross-compilation
+Date: Thu, 16 Jan 2025 11:45:52 +0000
+Message-ID: <373438.c2595305222@nixpkgs.nixlore.dev>
+In-Reply-To: <373438@nixpkgs.nixlore.dev>
+References: <373438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373492
-X-GitHub-Login: ezemtsov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373438#issuecomment-2595305222
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thank you @FliegendeWurst, fixed it :)

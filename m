@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging 24.11] vim: 9.1.0787 -> 9.1.1006
-Date: Thu, 16 Jan 2025 18:32:51 +0000
-Message-ID: <372981.c2596428669@nixpkgs.nixlore.dev>
-In-Reply-To: <372981@nixpkgs.nixlore.dev>
-References: <372981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] perlPackages.ImageMagick: use same version as main imagemagick package
+Date: Thu, 16 Jan 2025 20:01:41 +0000
+Message-ID: <372903.merged.1737057701@nixpkgs.nixlore.dev>
+In-Reply-To: <372903@nixpkgs.nixlore.dev>
+References: <372903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372981#issuecomment-2596428669
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372903
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Converting to draft until staging PR #372980 is merged.
+Merged into release-24.11 as f28d2d7560b5aea68d977f3fad5855b145992b3b.

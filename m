@@ -1,47 +1,67 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lomiri.lomiri-app-launch: 0.1.9 -> 0.1.11
-Date: Thu, 16 Jan 2025 11:31:18 +0000
-Message-ID: <374280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lomiri.lomiri-app-launch: 0.1.9 -> 0.1.11
+Date: Thu, 16 Jan 2025 11:31:19 +0000
+Message-ID: <374280.patch.545bf41ebdf4@nixpkgs.nixlore.dev>
+In-Reply-To: <374280@nixpkgs.nixlore.dev>
+References: <374280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374280/commits/545bf41ebdf45562d8bc78628b9e0dc5804c34ae
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/ubports/development/core/lomiri-app-launch/-/blob/0.1.11/ChangeLog
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/lomiri-app-launch/default.nix | 21 +++----------------
+ 1 file changed, 3 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374280
-base-commit: 51157ccbfffa6e79989ebc88abb2dc1908f07ec4
+diff --git a/pkgs/desktops/lomiri/development/lomiri-app-launch/default.nix b/pkgs/desktops/lomiri/development/lomiri-app-launch/default.nix
+index 71a233beb181..b4080874ee96 100644
+--- a/pkgs/desktops/lomiri/development/lomiri-app-launch/default.nix
++++ b/pkgs/desktops/lomiri/development/lomiri-app-launch/default.nix
+@@ -2,7 +2,6 @@
+   stdenv,
+   lib,
+   fetchFromGitLab,
+-  fetchpatch,
+   gitUpdater,
+   testers,
+   cmake,
+@@ -32,7 +31,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lomiri-app-launch";
+-  version = "0.1.9";
++  version = "0.1.11";
+ 
+   outputs =
+     [
+@@ -46,25 +45,11 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitLab {
+     owner = "ubports";
+     repo = "development/core/lomiri-app-launch";
+-    rev = finalAttrs.version;
+-    hash = "sha256-vuu6tZ5eDJN2rraOpmrDddSl1cIFFBSrILKMJqcUDVc=";
++    tag = finalAttrs.version;
++    hash = "sha256-5/8RCtDvCBtxyb65WhT63jL4TryMvJfHTSieb/vTs9I=";
+   };
+ 
+   patches = [
+-    # Remove when version > 0.1.9
+-    (fetchpatch {
+-      name = "0001-lomiri-app-launch-Fix-typelib-gir-dependency.patch";
+-      url = "https://gitlab.com/ubports/development/core/lomiri-app-launch/-/commit/8466e77914e73801499df224fcd4a53c4a0eab25.patch";
+-      hash = "sha256-11pEhFi39Cvqb9Hg47kT8+5hq+bz6WmySqaIdwt1MVk=";
+-    })
+-
+-    # Remove when version > 0.1.9
+-    (fetchpatch {
+-      name = "0002-lomiri-app-launch-Fix-parallel-access-to-_iconFinders.patch";
+-      url = "https://gitlab.com/ubports/development/core/lomiri-app-launch/-/commit/74da7db2d59e91d95129dcaa5f6d8960fbc32eca.patch";
+-      hash = "sha256-3r12eS9uLJIoBqSiKE2xnkfrJ7uPhyvYxXsxXs0cykg=";
+-    })
+-
+     # Use /run/current-system/sw/bin fallback for desktop file Exec= lookups, propagate to launched applications
+     ./2001-Inject-current-system-PATH.patch
+   ];

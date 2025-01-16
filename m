@@ -1,31 +1,36 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "theverygaming" <theverygaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
-Date: Thu, 16 Jan 2025 06:09:48 +0000
-Message-ID: <369283.rc1917799380@nixpkgs.nixlore.dev>
-In-Reply-To: <369283.patch.5e43ed5495ea@nixpkgs.nixlore.dev>
-References: <369283@nixpkgs.nixlore.dev> <369283.patch.5e43ed5495ea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] satdump: init at 1.2.2
+Date: Thu, 16 Jan 2025 07:44:05 +0000
+Message-ID: <369540.rc1917891581@nixpkgs.nixlore.dev>
+In-Reply-To: <369540.rc1917387021@nixpkgs.nixlore.dev>
+References: <369540@nixpkgs.nixlore.dev> <369540.rc1917387021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1917799380
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369540#discussion_r1917891581
+X-GitHub-Login: theverygaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-typst-package.nix b/pkgs/build-support/build-typst-package.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/by-name/sa/satdump/package.nix b/pkgs/by-name/sa/satdump/package.nix
+> @@ -0,0 +1,109 @@
 > [...]
-> +  // (with attrs; {
-> +    name = "typst-package-${pname}-${version}";
-> +
-> +    nativeBuildInputs = nativeBuildInputs ++ lib.singleton yq-go;
-> +
-> +    installPhase =
-> +      let
-> +        outDir = "$out/${pname}/${version}";
+> +  jemalloc,
+> +  volk,
+> +  nng,
+> +  curl,
+> +  # Optional dependencies
+> +  withZIQRecordingCompression ? true,
+> +  zstd,
+> +  withGUI ? true,
 
-Could we move "$outDir" somewhere more conforming, such as `lib/typst-packages/<name>`?
+I have now fixed the build without the GUI, it's the one thing i seem to have forgotten to test.
+For the other options, things automatically don't get built when the dependencies are missing - which doesn't seem to be the case for the GUI.
 
-Do you plan to provide all the versions for each package? The maintenance overhead would be significant unless the majority of work is done programmatically, e.g., having a way to bring the whole Typst universe into `typstPackages`, etc.
+Also the whole thing with dependencies being 7.53 MiB surprises me, that's out of the question then.
 
-(In such a scenario, I support gathering those packages in a central `typstPackages` set instead of scattering them around as I previously suggested in https://github.com/NixOS/nixpkgs/pull/369283/files#r1917771353)
+I don't think the options are a large extra maintenance effort, and i can also see them being useful in other cases. For exmple if i remember correctly there once was a bug in libhackrf (or maybe it was another SDR library, this was some years ago) that caused connected hackRF devices to be opened (which means they are unusable by other programs) at library initialization. In such cases the option of disabling these sources may prove to be quite useful.
+
+On top of that i do plan to add support for SatDump on darwin where some depdendencies may not be available, i can see the options being useful in that case too.
+
+And a piece of software similar to this one, also with various sources for various SDR devices also has a bunch of options for each source, see https://github.com/NixOS/nixpkgs/blob/5bc9fbb71a82f00665b23bc128a83fea3e28bf44/pkgs/applications/radio/sdrpp/default.nix#L15-L64

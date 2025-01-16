@@ -1,19 +1,26 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vhs: 0.8.0 -> 0.9.0
-Date: Thu, 16 Jan 2025 08:40:05 +0000
-Message-ID: <374192.r2555189422@nixpkgs.nixlore.dev>
-In-Reply-To: <374192@nixpkgs.nixlore.dev>
-References: <374192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libskk: fix cross build
+Date: Thu, 16 Jan 2025 08:42:41 +0000
+Message-ID: <374251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374192#pullrequestreview-2555189422
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374251
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This ensures the proper configureFlags are passed to autogen.sh
 
-works for me on x86_64-linux
+## Things done
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+- Built on platform(s)
+  - [x] x86_64-linux: and cross to aarch64
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374251
+base-commit: 4a292706cfa0b125b2deec98539b15d1eed7bba3

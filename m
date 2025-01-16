@@ -1,15 +1,15 @@
-From: "rouzwelt" <rouzwelt@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_wasm-bindgen-cli_0.2.95_=E2=86=92_0.2.100?=
-Date: Thu, 16 Jan 2025 18:42:53 +0000
-Message-ID: <374353.closed.1737052973@nixpkgs.nixlore.dev>
-In-Reply-To: <374353@nixpkgs.nixlore.dev>
-References: <374353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapserver: 8.2.2 -> 8.4.0
+Date: Thu, 16 Jan 2025 18:43:13 +0000
+Message-ID: <374198.merged.1737052993@nixpkgs.nixlore.dev>
+In-Reply-To: <374198@nixpkgs.nixlore.dev>
+References: <374198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374353
-X-GitHub-Login: rouzwelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374198
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as bedcba84aa20c95c7f0afc24606574ee5d13ca6a.

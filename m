@@ -1,13 +1,13 @@
-From: "omares" <omares@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] scrypted: init at 0.127.0
-Date: Thu, 16 Jan 2025 20:53:54 +0000
-Message-ID: <373883.rc1919182990@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jan 2025 20:59:31 +0000
+Message-ID: <373883.rc1919188735@nixpkgs.nixlore.dev>
 In-Reply-To: <373883.rc1918981549@nixpkgs.nixlore.dev>
 References: <373883@nixpkgs.nixlore.dev> <373883.rc1918981549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373883#discussion_r1919182990
-X-GitHub-Login: omares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373883#discussion_r1919188735
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = lib.platforms.all;
 > +    # maintainers = lib.maintainers [ ];
 
-Intentionally left this open as I am not sure if you simply can become one :) And what it implies.
+See https://github.com/NixOS/nixpkgs/tree/master/maintainers#how-to-become-a-maintainer:
+> We encourage people who care about a package to assign themselves as a maintainer.
+
+So, feel free to add yourself to maintainers list)

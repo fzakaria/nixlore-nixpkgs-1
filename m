@@ -1,15 +1,15 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "motiejus" <motiejus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gradle: Log message about missing libudev
-Date: Thu, 16 Jan 2025 09:07:35 +0000
-Message-ID: <358166.c2594953214@nixpkgs.nixlore.dev>
-In-Reply-To: <358166@nixpkgs.nixlore.dev>
-References: <358166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: backport BaseDomain and ServerURL checks
+Date: Thu, 16 Jan 2025 20:24:23 +0000
+Message-ID: <358255.c2596823682@nixpkgs.nixlore.dev>
+In-Reply-To: <358255@nixpkgs.nixlore.dev>
+References: <358255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358166#issuecomment-2594953214
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358255#issuecomment-2596823682
+X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging this @FliegendeWurst. I think for people using the Gradle wrapper, they need to duplicate the fix somehow into their local `gradle.properties` so that it's picked up by wrapper installations. Should be possible to do that using the Gradle home manager module.
+Here is a follow-up that removes the Nix assertion: https://github.com/NixOS/nixpkgs/pull/374374

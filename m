@@ -1,27 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
-Date: Thu, 16 Jan 2025 07:22:13 +0000
-Message-ID: <373563.rc1917865426@nixpkgs.nixlore.dev>
-In-Reply-To: <373563.patch.933ec3144359@nixpkgs.nixlore.dev>
-References: <373563@nixpkgs.nixlore.dev> <373563.patch.933ec3144359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] network: make network setup service do not depend on udev, and fix typo with greTunnels
+Date: Thu, 16 Jan 2025 07:53:16 +0000
+Message-ID: <373931.c2594753831@nixpkgs.nixlore.dev>
+In-Reply-To: <373931@nixpkgs.nixlore.dev>
+References: <373931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#discussion_r1917865426
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373931#issuecomment-2594753831
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/eth-tester/default.nix b/pkgs/development/python-modules/eth-tester/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  eth-utils,
-> +  pydantic,
-> +  pytestCheckHook,
-> +  pytest-xdist,
-> +  py-evm,
-> +  rlp,
-> +  semantic-version,
-> +  setuptools,
+> udevd service gets loaded after addresses service, which causes addresses service to wait for the device until failed.
 
-Please, keep inputs sorted by order of apparition (except `lib` and `stdenv` which should always be at the top).
+I'm not sure what's exactly happening here. Are you saing the network-addresses-* services are timing out because the device units take too long to (re)appear? If so, why would adding a `Requires=systemd-udev.service` change anything?
+
+Anyway, this doesn't feel right to me: the service depends on a device being available, the fact those units are implemented using udev events is an implementation detail. This looks more like a bug in systemd, if anything.

@@ -1,17 +1,26 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vencloud: init at 0.0.1; nixos/vencloud: init
-Date: Thu, 16 Jan 2025 14:37:01 +0000
-Message-ID: <374132.rc1918675662@nixpkgs.nixlore.dev>
-In-Reply-To: <374132.rc1917316856@nixpkgs.nixlore.dev>
-References: <374132@nixpkgs.nixlore.dev> <374132.rc1917316856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloop: 2.0.6 -> 2.0.7
+Date: Thu, 16 Jan 2025 14:38:26 +0000
+Message-ID: <374316.c2595902959@nixpkgs.nixlore.dev>
+In-Reply-To: <374316@nixpkgs.nixlore.dev>
+References: <374316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374132#discussion_r1918675662
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374316#issuecomment-2595902959
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/vencloud.md b/nixos/modules/services/web-servers/vencloud.md
+## `nixpkgs-review` result
 
-Well in the nixos modules checklist it says to add the docs which i did.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374316`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bloop

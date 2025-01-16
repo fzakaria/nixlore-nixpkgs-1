@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] tests.overriding: format with nixfmt-rfc-style and categorize
-Date: Thu, 16 Jan 2025 20:16:00 +0000
-Message-ID: <373959.r2557211250@nixpkgs.nixlore.dev>
-In-Reply-To: <373959@nixpkgs.nixlore.dev>
-References: <373959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: apply eventfd free patch
+Date: Thu, 16 Jan 2025 20:17:14 +0000
+Message-ID: <373692.c2596812205@nixpkgs.nixlore.dev>
+In-Reply-To: <373692@nixpkgs.nixlore.dev>
+References: <373692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373959#pullrequestreview-2557211250
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373692#issuecomment-2596812205
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+OK, done.

@@ -1,31 +1,50 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] matrix-authentication-service: fix vendor hash
-Date: Thu, 16 Jan 2025 10:20:01 +0000
-Message-ID: <374272.patch.71dd32f75b66@nixpkgs.nixlore.dev>
-In-Reply-To: <374272@nixpkgs.nixlore.dev>
-References: <374272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] nixos/mobilizon: update nginx config, mobilizon: fix media proxy
+Date: Thu, 16 Jan 2025 10:22:30 +0000
+Message-ID: <374273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374272/commits/71dd32f75b6650077fd619e83e803c3ae32a3695
-X-GitHub-Login: charlieegan3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374273
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matrix-authentication-service/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The nginx config of the NixOS Mobilizon module still is using the settings from Mobilizon's [development config](https://framagit.org/framasoft/mobilizon/-/blob/main/support/nginx/mobilizon-source.conf), while a proper [release config](https://framagit.org/framasoft/mobilizon/-/blob/main/support/nginx/mobilizon-release.conf) has been introduced since.
+This PR adopts these changes from the Mobilizon release config.
 
-diff --git a/pkgs/by-name/ma/matrix-authentication-service/package.nix b/pkgs/by-name/ma/matrix-authentication-service/package.nix
-index f53ca23f3819..5b760c56988a 100644
---- a/pkgs/by-name/ma/matrix-authentication-service/package.nix
-+++ b/pkgs/by-name/ma/matrix-authentication-service/package.nix
-@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-rFex6stw++xNrcCYnYn3N0HrUQd91DAw9QU0R2MUzyQ=";
-   };
- 
--  cargoHash = "sha256-iUAdVnIeBxURqEmqom8MTMLuNnggDxoeVHVlNN8dyJ0=";
-+  cargoHash = "sha256-0RqCgIiH7O4bAuzy1To0+8wfvZWnZ8irZNSCthaKqAk=";
- 
-   npmDeps = fetchNpmDeps {
-     name = "${pname}-${version}-npm-deps";
+I also took this opportunity to remove the use of `with lib;` and an unused `rec`, and migrated the tests from `handleTest` to `runTest`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374273
+base-commit: a3a87f4dfde19044effee8aaa1b2b055a35d16a4

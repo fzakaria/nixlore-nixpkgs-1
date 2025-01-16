@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ptyxis: 47.5 -> 47.6
-Date: Thu, 16 Jan 2025 19:38:13 +0000
-Message-ID: <374015.c2596708913@nixpkgs.nixlore.dev>
-In-Reply-To: <374015@nixpkgs.nixlore.dev>
-References: <374015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] libretro: updates
+Date: Thu, 16 Jan 2025 19:39:52 +0000
+Message-ID: <373856.c2596717307@nixpkgs.nixlore.dev>
+In-Reply-To: <373856@nixpkgs.nixlore.dev>
+References: <373856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374015#issuecomment-2596708913
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373856#issuecomment-2596717307
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #374367
+Ping @aanderse .

@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release 24.11] pnpm_10: init at 10.0.0
-Date: Thu, 16 Jan 2025 20:26:37 +0000
-Message-ID: <374000.merged.1737059197@nixpkgs.nixlore.dev>
-In-Reply-To: <374000@nixpkgs.nixlore.dev>
-References: <374000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] tests.overriding: format with nixfmt-rfc-style and categorize
+Date: Thu, 16 Jan 2025 20:31:37 +0000
+Message-ID: <373959.merged.1737059497@nixpkgs.nixlore.dev>
+In-Reply-To: <373959@nixpkgs.nixlore.dev>
+References: <373959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374000
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373959
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 85d2f87a2a36cceee3e2abddf5f63b0ad09e4dcd.
+Merged into release-24.11 as 869634eeb8e603d6092ea804dd1a01871e521cdb.

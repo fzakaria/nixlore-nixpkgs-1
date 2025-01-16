@@ -1,27 +1,19 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] include-what-you-use: 0.22 -> 0.23
-Date: Wed, 15 Jan 2025 23:56:39 +0000
-Message-ID: <369857.rc1917487186@nixpkgs.nixlore.dev>
-In-Reply-To: <369857.patch.1fef95235334@nixpkgs.nixlore.dev>
-References: <369857@nixpkgs.nixlore.dev> <369857.patch.1fef95235334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ld64: 951.9 -> 954.16
+Date: Thu, 16 Jan 2025 05:35:17 +0000
+Message-ID: <369988.r2554835326@nixpkgs.nixlore.dev>
+In-Reply-To: <369988@nixpkgs.nixlore.dev>
+References: <369988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369857#discussion_r1917487186
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369988#pullrequestreview-2554835326
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/include-what-you-use/default.nix b/pkgs/development/tools/analysis/include-what-you-use/default.nix
-> @@ -1,20 +1,23 @@
-> [...]
-> -    url = "${meta.homepage}/downloads/${pname}-${version}.src.tar.gz";
-> -    hash = "sha256-hZB0tGHqS4MlpzQYwgfKM7XmVmsI5rWH65FkQWVppt0=";
-> +  src = fetchFromGitHub {
-> +    owner = "include-what-you-use";
-> +    repo = "include-what-you-use";
-> +    tag = version;
-> +    hash = "sha256-djL1nfyVvkB+qnms8t2kVEZfJVvYWzLA1lpmznJCPsU=";
->    };
+Approved.
 
-Arguably we might want to keep using the upstream-provided source tarballs.
+looked over the diffs. not a particularly thorough review but the changes LGTM.
+
+Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>

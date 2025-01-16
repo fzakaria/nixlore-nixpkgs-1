@@ -1,165 +1,30 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "roomcays" <roomcays@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] dotnet: january 2025 releases
-Date: Thu, 16 Jan 2025 11:54:46 +0000
-Message-ID: <374284.c2595322850@nixpkgs.nixlore.dev>
-In-Reply-To: <374284@nixpkgs.nixlore.dev>
-References: <374284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitwatch package - possible lacking of gnugrep and gnused dependencies
+Date: Thu, 16 Jan 2025 11:55:02 +0000
+Message-ID: <374287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374284#issuecomment-2595322850
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374287
+X-GitHub-Login: roomcays
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+As I have described on [discourse thread](https://discourse.nixos.org/t/i-think-i-found-a-bug-in-gitwatch-package-but-i-dont-know-how-to-verify-and-possibly-fix-it/58167):
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+1. I have installed this packages system-wide on NixOS stable 24.11
+2. when using `gitwatch` program from interactive shell it worked fine
+3. I have then tried to put in under control of user-spaced *systemd* service unit to make it start automatically; this however could not happen due to errors:
 
-Command: `nixpkgs-review pr 374284`
+```
+Dec 31 22:34:50 hosthost gitwatch[3688627]: /nix/store/vabiazsm1vk3mcjhfx7cq31p211icx7s-gitwatch/bin/.gitwatch-wrapped: line 225: sed: command not found
+Dec 31 22:34:50 hosthost gitwatch[3688629]: /nix/store/vabiazsm1vk3mcjhfx7cq31p211icx7s-gitwatch/bin/.gitwatch-wrapped: line 273: grep: command not found
+```
+
+## Things done
+
+I have blindly added `gnused` and `gnugrep` to the `package.nix` script, **but I have not tested it** because I don't know how to do it in the "easy way" (I have tried cloning the nixpkgs repo though, but I have failed upon system update).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 140 packages built:
-
-- ArchiSteamFarm
-- alcom
-- alttpr-opentracker
-- am2rlauncher
-- avalonia-ilspy
-- avdump3
-- azure-artifacts-credprovider
-- azure-functions-core-tools
-- bicep
-- blendfarm
-- btcpayserver
-- btcpayserver-altcoins
-- cavalier
-- celeste64
-- certdump
-- clps2c-compiler
-- csharp-ls
-- csharpier
-- csharprepl
-- cyclonedx-cli
-- dafny
-- denaro
-- dependency-track
-- depotdownloader
-- discordchatexporter-cli
-- discordchatexporter-desktop
-- dotnet-aspnetcore
-- dotnet-aspnetcore_9
-- dotnet-ef
-- dotnet-outdated
-- dotnet-repl
-- dotnet-runtime
-- dotnet-runtime_9
-- dotnet-sdk
-- dotnet-sdk_9
-- dotnetCorePackages.dotnet_8.aspnetcore
-- dotnetCorePackages.dotnet_8.aspnetcore.man
-- dotnetCorePackages.dotnet_8.runtime
-- dotnetCorePackages.dotnet_8.runtime.man
-- dotnetCorePackages.dotnet_8.sdk
-- dotnetCorePackages.dotnet_8.sdk.man
-- dotnetCorePackages.dotnet_8.vmr
-- dotnetCorePackages.dotnet_8.vmr.man
-- dotnetCorePackages.dotnet_9.aspnetcore
-- dotnetCorePackages.dotnet_9.aspnetcore.man
-- dotnetCorePackages.dotnet_9.runtime
-- dotnetCorePackages.dotnet_9.runtime.man
-- dotnetCorePackages.dotnet_9.sdk
-- dotnetCorePackages.dotnet_9.sdk.man
-- dotnetCorePackages.dotnet_9.vmr
-- dotnetCorePackages.dotnet_9.vmr.man
-- dotnetCorePackages.sdk_8_0_1xx
-- dotnetCorePackages.sdk_8_0_3xx
-- fable
-- famistudio
-- fantomas
-- formula
-- fsautocomplete
-- galaxy-buds-client
-- garnet
-- gh-gei
-- git-credential-manager
-- github-runner
-- gitversion
-- godot3-mono
-- godot3-mono-debug-server
-- godot3-mono-export-templates
-- godot3-mono-headless
-- godot3-mono-headless.dev
-- godot3-mono-headless.man
-- godot3-mono-server
-- godot3-mono.dev
-- godot3-mono.man
-- ilspycmd
-- imewlconverter
-- inklecate
-- jackett
-- jellyfin
-- jetbrains.clion
-- jetbrains.rider
-- juniper
-- kavita
-- knossosnet
-- kryptor
-- libation
-- lidarr
-- lubelogger
-- lumafly
-- marksman
-- mesen
-- mqttmultimeter
-- msbuild-structured-log-viewer
-- msgraph-cli
-- nbxplorer
-- netcoredbg
-- nexusmods-app
-- nexusmods-app-unfree
-- omnisharp-roslyn
-- opentabletdriver
-- openutau
-- osu-lazer
-- parabolic
-- pbm
-- pinta
-- pre-commit
-- pre-commit.dist
-- prowlarr
-- ps3-disc-dumper
-- pupdate
-- python312Packages.clr-loader
-- python312Packages.clr-loader.dist
-- python313Packages.clr-loader
-- python313Packages.clr-loader.dist
-- radarr
-- readarr
-- recyclarr
-- renode
-- renode-unstable
-- retrospy
-- roslyn-ls
-- ryujinx
-- ryujinx-greemdev
-- scarab
-- seq-cli
-- skeditor
-- slskd
-- smtp4dev
-- space-station-14-launcher
-- tagger
-- technitium-dns-server
-- technitium-dns-server-library
-- tone
-- torrentstream
-- upgrade-assistant
-- v2rayn
-- vrcadvert
-- whisparr
-- wiseunpacker
-- xivlauncher
-- yafc-ce
+GitHub: https://github.com/NixOS/nixpkgs/pull/374287
+base-commit: a1e6e0698311108e80b3a28a555f4ce15b4035ba

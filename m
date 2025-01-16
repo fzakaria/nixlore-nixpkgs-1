@@ -1,15 +1,27 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-edit: 1.0.0-alpha.4 -> 1.0.0-alpha.5.1
-Date: Thu, 16 Jan 2025 01:35:24 +0000
-Message-ID: <374026.c2594283644@nixpkgs.nixlore.dev>
-In-Reply-To: <374026@nixpkgs.nixlore.dev>
-References: <374026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-player: init at unstable-2025-01-14
+Date: Thu, 16 Jan 2025 02:18:37 +0000
+Message-ID: <373897.rc1917570915@nixpkgs.nixlore.dev>
+In-Reply-To: <373897.patch.765478f52fca@nixpkgs.nixlore.dev>
+References: <373897@nixpkgs.nixlore.dev> <373897.patch.765478f52fca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374026#issuecomment-2594283644
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373897#discussion_r1917570915
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@a-kenji did you want to swap rev for tag like in https://github.com/NixOS/nixpkgs/pull/37405 ?
+> diff --git a/pkgs/by-name/co/cosmic-player/package.nix b/pkgs/by-name/co/cosmic-player/package.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +  meta = with lib; {
+> +    homepage = "https://github.com/pop-os/cosmic-player";
+> +    description = "Media player for the COSMIC Desktop Environment";
+> +    license = licenses.gpl3Only;
+> +    maintainers = with maintainers; [ ahoneybun ];
+> +    platforms = platforms.linux;
+> +    mainProgram = "cosmic-player";
+> +  };
+
+No `with lib` please.

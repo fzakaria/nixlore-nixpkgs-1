@@ -1,50 +1,15 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "artemislena" <artemislena@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 1.121.1 -> 1.122.0
-Date: Thu, 16 Jan 2025 21:37:40 +0000
-Message-ID: <374385.patch.3b288e66049a@nixpkgs.nixlore.dev>
-In-Reply-To: <374385@nixpkgs.nixlore.dev>
-References: <374385@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_redict_7.3.0_=E2=86=92_7.3.2?=
+Date: Thu, 16 Jan 2025 21:38:22 +0000
+Message-ID: <374384.c2596943088@nixpkgs.nixlore.dev>
+In-Reply-To: <374384@nixpkgs.nixlore.dev>
+References: <374384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374385/commits/3b288e66049aa5e7485162c6ae6bd6acce715d86
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374384#issuecomment-2596943088
+X-GitHub-Login: artemislena
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/element-hq/synapse/releases/tag/v1.122.0
-
-Signed-off-by: Sumner Evans <me@sumnerevans.com>
-(cherry picked from commit f912b947aa39354e949c5e88b0863db3d2ee8c6f)
----
- pkgs/servers/matrix-synapse/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index a1f78d9a2158..6013aeaac0d3 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -18,20 +18,20 @@ let
- in
- python3.pkgs.buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.121.1";
-+  version = "1.122.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "synapse";
-     rev = "v${version}";
--    hash = "sha256-0sLzngo6jBpKyqgw8XwgPzpmSWR7pjXT58XcDJCUq0s=";
-+    hash = "sha256-pucGVKEjQNihlHmFxhgJSiX7sxpQYrCpSwhZByBtbe8=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-LGFuz3NtNqH+XumJOirvflH0fyfTtqz5qgYlJx2fmAU=";
-+    hash = "sha256-AZi3QIPHqfxfCGcZAAD0rzmzLH6tUxhuq+Tc38qdUKc=";
-   };
- 
-   postPatch = ''
+T.: 's this package still being maintained at all? 7.3.2 was released just a week ago (which's still a long time considering it's a security release), but 7.3.1 was released four months ago n had important security fixes, as the changelog says.

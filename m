@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] websurfx: 1.20.13 -> 1.22.2
-Date: Thu, 16 Jan 2025 14:39:25 +0000
-Message-ID: <374057.r2556366583@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jan 2025 14:39:34 +0000
+Message-ID: <374057.merged.1737038374@nixpkgs.nixlore.dev>
 In-Reply-To: <374057@nixpkgs.nixlore.dev>
 References: <374057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374057#pullrequestreview-2556366583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374057
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as daac9fcfae2917414d4d9b5d21217fe6c1a137e7.

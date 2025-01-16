@@ -1,27 +1,19 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildRustPackage: refactor to support finalAttrs pattern
-Date: Wed, 15 Jan 2025 00:57:13 +0000
-Message-ID: <354999.c2591411568@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jan 2025 06:15:44 +0000
+Message-ID: <354999.c2594619605@nixpkgs.nixlore.dev>
 In-Reply-To: <354999@nixpkgs.nixlore.dev>
 References: <354999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354999#issuecomment-2591411568
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354999#issuecomment-2594619605
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure why you believe this. PRs to master are definitely allowed to cause rebuilds, even lots of rebuilds.
+> I'm not sure why you believe this. PRs to `master` are definitely allowed to cause rebuilds, even lots of rebuilds. Here's a PR that caused 5001+ Linux rebuilds (the same amount as this PR) that was merged an hour ago: #373784
 
-Quoting the contributing guide:
+Context: The rules are not applied strictly, to allow security sensitive prs go to master directly. The linked pr was fixing High Severity security issues (that allowed RCE). I assume that there everyone would agree that it should not merged to staging to receive the update in 2-3 weeks.
 
-> The staging workflow exists to batch Hydra builds of many packages together. [...] It works by directing commits that cause [mass rebuilds](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-causing-mass-rebuilds) to a separate staging branch that isn't directly built by Hydra.
-
-And while the definition of mass rebuilds is not "formally defined", the guide does give us a marker for it by saying:
-
-> As a rule of thumb, if the number of rebuilds is over 500, it can be considered a mass rebuild
-
-So while yes, this is on a case-by case (such as in the `rsync` patch above, which was done due to it being a security fix and staging-next being blocked), it's perfectly reasonable to assume mass rebuilds are only fit for staging a vast majority of the time (as is the case with nearly every PR in your search link)
-
-Regarding this patch specifically, it is causing rebuilds of *every* Rust package and it's dependents -- totaling up to over 31k packages -- for something that doesn't actually change the behavior of binaries. I think Toma was correct in targeting staging here
+non security sensitive mass rebuilds in general should target staging, in the past such prs also have been reverted in the past (when merged directly to master) to not let hydra eat full rebuilds

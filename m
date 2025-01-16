@@ -1,42 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jcli: 0.0.46 -> 0.0.47
-Date: Thu, 16 Jan 2025 15:08:51 +0000
-Message-ID: <374325.patch.0dd7f3032e32@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] jcli: modernize
+Date: Thu, 16 Jan 2025 15:08:52 +0000
+Message-ID: <374325.patch.dfb1fdf35f63@nixpkgs.nixlore.dev>
 In-Reply-To: <374325@nixpkgs.nixlore.dev>
 References: <374325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374325/commits/0dd7f3032e326dfb2f1a3ffbe597ec2ce198efff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374325/commits/dfb1fdf35f6382b2cc261248d6af44dd4df56e5c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/jc/jcli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/jc/jcli/package.nix | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/jc/jcli/package.nix b/pkgs/by-name/jc/jcli/package.nix
-index d32957e24538..1aa9731b5bd3 100644
+index 1aa9731b5bd3..8d542ff949d5 100644
 --- a/pkgs/by-name/jc/jcli/package.nix
 +++ b/pkgs/by-name/jc/jcli/package.nix
-@@ -8,16 +8,16 @@
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   buildGoModule,
++  buildPackages,
+   fetchFromGitHub,
+   installShellFiles,
+ }:
+@@ -30,21 +31,27 @@ buildGoModule rec {
+   nativeBuildInputs = [ installShellFiles ];
  
- buildGoModule rec {
-   pname = "jcli";
--  version = "0.0.46";
-+  version = "0.0.47";
+   postInstall =
++    let
++      jcliBin =
++        if stdenv.buildPlatform.canExecute stdenv.hostPlatform then
++          "$out"
++        else
++          lib.getBin buildPackages.jcli;
++    in
+     ''
+       mv $out/bin/{jenkins-cli,jcli}
+-    ''
+-    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++
+       installShellCompletion --cmd jcli \
+-        --bash <($out/bin/jcli completion --type bash) \
+-        --fish <($out/bin/jcli completion --type fish) \
+-        --zsh <($out/bin/jcli completion --type zsh)
++        --bash <(${jcliBin}/bin/jcli completion --type bash) \
++        --fish <(${jcliBin}/bin/jcli completion --type fish) \
++        --zsh <(${jcliBin}/bin/jcli completion --type zsh)
+     '';
  
-   src = fetchFromGitHub {
-     owner = "jenkins-zh";
-     repo = "jenkins-cli";
-     tag = "v${version}";
--    hash = "sha256-l0qpyrggDJSzaJMbhgJYVK2Y3A/R+xS0Qoy3afA/eGo=";
-+    hash = "sha256-HsuYTgGe0cDRAG5FP77CGJG+xCDSWjBthPeAclmqd44=";
+   meta = {
+     description = "Jenkins CLI allows you to manage your Jenkins in an easy way";
+     mainProgram = "jcli";
+     homepage = "https://github.com/jenkins-zh/jenkins-cli";
+-    changelog = "https://github.com/jenkins-zh/jenkins-cli/releases/tag/${src.tag}";
++    changelog = "https://github.com/jenkins-zh/jenkins-cli/releases/tag/v${version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ sikmir ];
    };
- 
--  vendorHash = "sha256-0x0Cl6cqullGIvtQTlHTGnWz9dBCT7aMEIRSB/Cuy8k=";
-+  vendorHash = "sha256-Ld59i91k1tyR9BhlRohHiRPB8Zt3rQWMtRw+J+13TFw=";
- 
-   ldflags = [
-     "-s"

@@ -1,51 +1,124 @@
 From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nixos/mobilizon: remove `with lib;` and unused `rec`
-Date: Thu, 16 Jan 2025 10:22:32 +0000
-Message-ID: <374273.patch.142d7c0f8825@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] nixosTests.mobilizon: migrate from handleTest to runTest
+Date: Thu, 16 Jan 2025 10:22:33 +0000
+Message-ID: <374273.patch.eb9659fa9b63@nixpkgs.nixlore.dev>
 In-Reply-To: <374273@nixpkgs.nixlore.dev>
 References: <374273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374273/commits/142d7c0f8825f85877b51ac9d5d1a76bbd899f37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374273/commits/eb9659fa9b63f7eee1666ac2cf78884eb53fecf0
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/mobilizon.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ nixos/tests/all-tests.nix |  2 +-
+ nixos/tests/mobilizon.nix | 78 +++++++++++++++++++--------------------
+ 2 files changed, 39 insertions(+), 41 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/mobilizon.nix b/nixos/modules/services/web-apps/mobilizon.nix
-index e64fb3766522..b139fc836125 100644
---- a/nixos/modules/services/web-apps/mobilizon.nix
-+++ b/nixos/modules/services/web-apps/mobilizon.nix
-@@ -5,9 +5,17 @@
-   ...
- }:
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index dd117cca93b8..3cfd2cd4526b 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -615,7 +615,7 @@ in {
+   misc = handleTest ./misc.nix {};
+   misskey = handleTest ./misskey.nix {};
+   mjolnir = handleTest ./matrix/mjolnir.nix {};
+-  mobilizon = handleTest ./mobilizon.nix {};
++  mobilizon = runTest ./mobilizon.nix;
+   mod_perl = handleTest ./mod_perl.nix {};
+   molly-brown = handleTest ./molly-brown.nix {};
+   mollysocket = handleTest ./mollysocket.nix { };
+diff --git a/nixos/tests/mobilizon.nix b/nixos/tests/mobilizon.nix
+index c456242e1b31..1a07c5fc2732 100644
+--- a/nixos/tests/mobilizon.nix
++++ b/nixos/tests/mobilizon.nix
+@@ -1,49 +1,47 @@
+-import ./make-test-python.nix (
+-  { lib, ... }:
+-  let
+-    certs = import ./common/acme/server/snakeoil-certs.nix;
+-    mobilizonDomain = certs.domain;
+-    port = 41395;
+-  in
++{ lib, ... }:
++let
++  certs = import ./common/acme/server/snakeoil-certs.nix;
++  mobilizonDomain = certs.domain;
++  port = 41395;
++in
  
--with lib;
+-  {
+-    name = "mobilizon";
+-    meta.maintainers = with lib.maintainers; [
+-      minijackson
+-      erictapen
+-    ];
++{
++  name = "mobilizon";
++  meta.maintainers = with lib.maintainers; [
++    minijackson
++    erictapen
++  ];
+ 
+-    nodes.server =
+-      { ... }:
+-      {
+-        services.mobilizon = {
+-          enable = true;
+-          settings = {
+-            ":mobilizon" = {
+-              ":instance" = {
+-                name = "Test Mobilizon";
+-                hostname = mobilizonDomain;
+-              };
+-              "Mobilizon.Web.Endpoint".http.port = port;
++  nodes.server =
++    { ... }:
++    {
++      services.mobilizon = {
++        enable = true;
++        settings = {
++          ":mobilizon" = {
++            ":instance" = {
++              name = "Test Mobilizon";
++              hostname = mobilizonDomain;
+             };
++            "Mobilizon.Web.Endpoint".http.port = port;
+           };
+         };
++      };
+ 
+-        security.pki.certificateFiles = [ certs.ca.cert ];
 -
- let
-+  inherit (lib)
-+    mkEnableOption
-+    mkPackageOption
-+    mkOption
-+    mkDefault
-+    mkIf
-+    types
-+    literalExpression
-+    ;
+-        services.nginx.virtualHosts."${mobilizonDomain}" = {
+-          enableACME = lib.mkForce false;
+-          sslCertificate = certs.${mobilizonDomain}.cert;
+-          sslCertificateKey = certs.${mobilizonDomain}.key;
+-        };
++      security.pki.certificateFiles = [ certs.ca.cert ];
+ 
+-        networking.hosts."::1" = [ mobilizonDomain ];
++      services.nginx.virtualHosts."${mobilizonDomain}" = {
++        enableACME = lib.mkForce false;
++        sslCertificate = certs.${mobilizonDomain}.cert;
++        sslCertificateKey = certs.${mobilizonDomain}.key;
+       };
+ 
+-    testScript = ''
+-      server.wait_for_unit("mobilizon.service")
+-      server.wait_for_open_port(${toString port})
+-      server.succeed("curl --fail https://${mobilizonDomain}/")
+-    '';
+-  }
+-)
++      networking.hosts."::1" = [ mobilizonDomain ];
++    };
 +
-   cfg = config.services.mobilizon;
- 
-   user = "mobilizon";
-@@ -20,7 +28,7 @@ let
-   # Make a package containing launchers with the correct envirenment, instead of
-   # setting it with systemd services, so that the user can also use them without
-   # troubles
--  launchers = pkgs.stdenv.mkDerivation rec {
-+  launchers = pkgs.stdenv.mkDerivation {
-     pname = "${cfg.package.pname}-launchers";
-     inherit (cfg.package) version;
- 
++  testScript = ''
++    server.wait_for_unit("mobilizon.service")
++    server.wait_for_open_port(${toString port})
++    server.succeed("curl --fail https://${mobilizonDomain}/")
++  '';
++}

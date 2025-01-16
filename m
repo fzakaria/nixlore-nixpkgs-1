@@ -1,39 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.netbox-documents: 0.7.1 -> 0.7.2
-Date: Thu, 16 Jan 2025 18:36:23 +0000
-Message-ID: <374356.patch.e3acda804e9f@nixpkgs.nixlore.dev>
-In-Reply-To: <374356@nixpkgs.nixlore.dev>
-References: <374356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nanobench: init at 4.3.11
+Date: Thu, 16 Jan 2025 18:36:44 +0000
+Message-ID: <374269.c2596441825@nixpkgs.nixlore.dev>
+In-Reply-To: <374269@nixpkgs.nixlore.dev>
+References: <374269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374356/commits/e3acda804e9f85e6b6ac2f4917b994cb3c9f7617
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374269#issuecomment-2596441825
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/netbox-documents/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/netbox-documents/default.nix b/pkgs/development/python-modules/netbox-documents/default.nix
-index 64f03d588926..59d893b063e2 100644
---- a/pkgs/development/python-modules/netbox-documents/default.nix
-+++ b/pkgs/development/python-modules/netbox-documents/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "netbox-documents";
--  version = "0.7.1";
-+  version = "0.7.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jasonyates";
-     repo = "netbox-documents";
-     tag = "v${version}";
--    hash = "sha256-DfkY/VX2hQR0JZ08IiwWxgZ1owyuX4ytB6bmEyzlx0c=";
-+    hash = "sha256-AJuWzZSVsodShLIfdlhLN8ycnC28DULcINCD3av35jI=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374269`
+### Reviewed points
+
+  :white_check_mark: 16 | :red_circle: 0
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on x86_64-linux
+- [x] executables tested on x86_64-linux
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.platforms` is set
+- [x] `meta.maintainers` is set
+  - We need to set a maintainer. (DONE)
+- [x] `meta.mainProgram` is set, if applicable.
+  - It is a library, no main program.
+- [x] build time only dependencies are declared in `nativeBuildInputs`
+- [x] source is fetched using the appropriate function
+- [x] the list of `phases` is not overridden
+- [x] when a phase (like `installPhase`) is overridden, it starts with `runHook preInstall` and ends with `runHook postInstall`.
+- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+- [x] patches that are remotely available are fetched rather than vendored
+
+#### Additional comments
+Note that the project CMake installs the static library in `.../lib/nanobench/nanobench.a` instead of the standard `.../lib/nanobench.a`. It might be worth thinking about whether we should move the resulting static library from the subfolder one level up. Or we could pull in patches from the upstream PR https://github.com/martinus/nanobench/pull/98 as well.

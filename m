@@ -1,56 +1,15 @@
-From: "LuminarLeaf" <LuminarLeaf@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_lact_0.6.0_=E2=86=92_0.7.0?=
-Date: Thu, 16 Jan 2025 18:51:03 +0000
-Message-ID: <374358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.netbox-documents: 0.7.1 -> 0.7.2
+Date: Thu, 16 Jan 2025 18:51:50 +0000
+Message-ID: <374356.c2596496508@nixpkgs.nixlore.dev>
+In-Reply-To: <374356@nixpkgs.nixlore.dev>
+References: <374356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374358
-X-GitHub-Login: LuminarLeaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374356#issuecomment-2596496508
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (25.05)
-
-### Package name
-
-lact
-
-### Upstream version
-
-0.7.0
-
-### Nixpkgs version
-
-0.6.0
-
-### Changelog
-
-https://github.com/ilya-zlobintsev/LACT/releases/tag/v0.7.0
-
-### Notify maintainers
-
-@figsoda 
-@Atemu 
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/374358
+This is for Netbox 4.2, which hasn't been added yet. It should (haven't tested it in particular) be incompatible with 4.1.x, so we need to wait for this being merged until netbox 4.2 exists in nixpkgs-unstable

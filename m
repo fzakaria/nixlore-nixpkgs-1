@@ -1,27 +1,29 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] comictagger: init at 1.5.5
-Date: Thu, 16 Jan 2025 13:14:03 +0000
-Message-ID: <361155.rc1918515914@nixpkgs.nixlore.dev>
-In-Reply-To: <361155.rc1916475758@nixpkgs.nixlore.dev>
-References: <361155@nixpkgs.nixlore.dev> <361155.rc1916475758@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jan 2025 14:11:27 +0000
+Message-ID: <361155.rc1918625228@nixpkgs.nixlore.dev>
+In-Reply-To: <361155.patch.2697e255c4c3@nixpkgs.nixlore.dev>
+References: <361155@nixpkgs.nixlore.dev> <361155.patch.2697e255c4c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361155#discussion_r1918515914
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361155#discussion_r1918625228
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/multivolumefile/default.nix b/pkgs/development/python-modules/multivolumefile/default.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/by-name/co/comictagger/package.nix b/pkgs/by-name/co/comictagger/package.nix
+> @@ -0,0 +1,82 @@
 > [...]
-> +  disabled = pythonOlder "3.6";
+> +    text2digits
+> +    thefuzz
+> +    typing-extensions
+> +    unrar2-cffi # drop this when updating ComicTagger to version 1.6.0
+> +    wordninja
+> +  ];
 > +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    hash = "sha256-oGSNCq+8luWRmNXBfprK1+tTGr6lEDXQjOgGDcrXCdY=";
-> +  };
-> +
-> +  build-system = with python3Packages; [
+> +  buildInputs = lib.optionals stdenvNoCC.isLinux [ qt5.qtwayland ];
 
-Fixed
+```suggestion
+  buildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [ qt5.qtwayland ];
+```

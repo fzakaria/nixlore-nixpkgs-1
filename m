@@ -1,327 +1,49 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.kirigami-addons: 1.6.0 -> 1.7.0
-Date: Thu, 16 Jan 2025 19:27:32 +0000
-Message-ID: <374357.c2596658605@nixpkgs.nixlore.dev>
-In-Reply-To: <374357@nixpkgs.nixlore.dev>
-References: <374357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mautrix-signal: 0.7.4 -> 0.7.5
+Date: Thu, 16 Jan 2025 19:28:33 +0000
+Message-ID: <374366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374357#issuecomment-2596658605
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374366
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+changelog: https://github.com/mautrix/signal/releases/tag/v0.7.5
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+mautrix-signal is currently broken on 0.7.4 because of changes signal made, this update fixes that.
 
-Command: `nixpkgs-review pr 374357`
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 9 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- kazv
-- kdePackages.itinerary
-- kdePackages.itinerary.debug
-- kdePackages.itinerary.dev
-- kdePackages.itinerary.devtools
-- kdePackages.neochat
-- kdePackages.neochat.debug
-- kdePackages.neochat.dev
-- kdePackages.neochat.devtools
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 290 packages built:
-
-- hyprpolkitagent
-- karp
-- kdePackages.akonadi-calendar
-- kdePackages.akonadi-calendar-tools
-- kdePackages.akonadi-calendar-tools.debug
-- kdePackages.akonadi-calendar-tools.dev
-- kdePackages.akonadi-calendar-tools.devtools
-- kdePackages.akonadi-calendar.debug
-- kdePackages.akonadi-calendar.dev
-- kdePackages.akonadi-calendar.devtools
-- kdePackages.akonadi-import-wizard
-- kdePackages.akonadi-import-wizard.debug
-- kdePackages.akonadi-import-wizard.dev
-- kdePackages.akonadi-import-wizard.devtools
-- kdePackages.akonadiconsole
-- kdePackages.akonadiconsole.debug
-- kdePackages.akonadiconsole.dev
-- kdePackages.akonadiconsole.devtools
-- kdePackages.akregator
-- kdePackages.akregator.debug
-- kdePackages.akregator.dev
-- kdePackages.akregator.devtools
-- kdePackages.alligator
-- kdePackages.alligator.debug
-- kdePackages.alligator.dev
-- kdePackages.alligator.devtools
-- kdePackages.angelfish
-- kdePackages.angelfish.debug
-- kdePackages.angelfish.dev
-- kdePackages.angelfish.devtools
-- kdePackages.arianna
-- kdePackages.arianna.debug
-- kdePackages.arianna.dev
-- kdePackages.arianna.devtools
-- kdePackages.audiotube
-- kdePackages.audiotube.debug
-- kdePackages.audiotube.dev
-- kdePackages.audiotube.devtools
-- kdePackages.calendarsupport
-- kdePackages.calendarsupport.debug
-- kdePackages.calendarsupport.dev
-- kdePackages.calendarsupport.devtools
-- kdePackages.discover
-- kdePackages.discover.debug
-- kdePackages.discover.dev
-- kdePackages.discover.devtools
-- kdePackages.elisa
-- kdePackages.elisa.debug
-- kdePackages.elisa.dev
-- kdePackages.elisa.devtools
-- kdePackages.eventviews
-- kdePackages.eventviews.debug
-- kdePackages.eventviews.dev
-- kdePackages.eventviews.devtools
-- kdePackages.filelight
-- kdePackages.filelight.debug
-- kdePackages.filelight.dev
-- kdePackages.filelight.devtools
-- kdePackages.francis
-- kdePackages.francis.debug
-- kdePackages.francis.dev
-- kdePackages.francis.devtools
-- kdePackages.grantlee-editor
-- kdePackages.grantlee-editor.debug
-- kdePackages.grantlee-editor.dev
-- kdePackages.grantlee-editor.devtools
-- kdePackages.incidenceeditor
-- kdePackages.incidenceeditor.debug
-- kdePackages.incidenceeditor.dev
-- kdePackages.incidenceeditor.devtools
-- kdePackages.kalarm
-- kdePackages.kalarm.debug
-- kdePackages.kalarm.dev
-- kdePackages.kalarm.devtools
-- kdePackages.kalk
-- kdePackages.kalk.debug
-- kdePackages.kalk.dev
-- kdePackages.kalk.devtools
-- kdePackages.kalm
-- kdePackages.kalm.debug
-- kdePackages.kalm.dev
-- kdePackages.kalm.devtools
-- kdePackages.kapptemplate
-- kdePackages.kapptemplate.debug
-- kdePackages.kapptemplate.dev
-- kdePackages.kapptemplate.devtools
-- kdePackages.kasts
-- kdePackages.kasts.debug
-- kdePackages.kasts.dev
-- kdePackages.kasts.devtools
-- kdePackages.kcalutils
-- kdePackages.kcalutils.debug
-- kdePackages.kcalutils.dev
-- kdePackages.kcalutils.devtools
-- kdePackages.kclock
-- kdePackages.kclock.debug
-- kdePackages.kclock.dev
-- kdePackages.kclock.devtools
-- kdePackages.kcron
-- kdePackages.kcron.debug
-- kdePackages.kcron.dev
-- kdePackages.kcron.devtools
-- kdePackages.kdeconnect-kde
-- kdePackages.kdeconnect-kde.debug
-- kdePackages.kdeconnect-kde.dev
-- kdePackages.kdeconnect-kde.devtools
-- kdePackages.kdepim-addons
-- kdePackages.kdepim-addons.debug
-- kdePackages.kdepim-addons.dev
-- kdePackages.kdepim-addons.devtools
-- kdePackages.kdepim-runtime
-- kdePackages.kdepim-runtime.debug
-- kdePackages.kdepim-runtime.dev
-- kdePackages.kdepim-runtime.devtools
-- kdePackages.kdeplasma-addons
-- kdePackages.kdeplasma-addons.debug
-- kdePackages.kdeplasma-addons.dev
-- kdePackages.kdeplasma-addons.devtools
-- kdePackages.kidentitymanagement
-- kdePackages.kidentitymanagement.debug
-- kdePackages.kidentitymanagement.dev
-- kdePackages.kidentitymanagement.devtools
-- kdePackages.kinfocenter
-- kdePackages.kinfocenter.debug
-- kdePackages.kinfocenter.dev
-- kdePackages.kinfocenter.devtools
-- kdePackages.kirigami-addons
-- kdePackages.kirigami-addons.debug
-- kdePackages.kirigami-addons.dev
-- kdePackages.kirigami-addons.devtools
-- kdePackages.kirigami-gallery
-- kdePackages.kirigami-gallery.debug
-- kdePackages.kirigami-gallery.dev
-- kdePackages.kirigami-gallery.devtools
-- kdePackages.kleopatra
-- kdePackages.kleopatra.debug
-- kdePackages.kleopatra.dev
-- kdePackages.kleopatra.devtools
-- kdePackages.klevernotes
-- kdePackages.klevernotes.debug
-- kdePackages.klevernotes.dev
-- kdePackages.klevernotes.devtools
-- kdePackages.kmail
-- kdePackages.kmail-account-wizard
-- kdePackages.kmail-account-wizard.debug
-- kdePackages.kmail-account-wizard.dev
-- kdePackages.kmail-account-wizard.devtools
-- kdePackages.kmail.debug
-- kdePackages.kmail.dev
-- kdePackages.kmail.devtools
-- kdePackages.koko
-- kdePackages.koko.debug
-- kdePackages.koko.dev
-- kdePackages.koko.devtools
-- kdePackages.kongress
-- kdePackages.kongress.debug
-- kdePackages.kongress.dev
-- kdePackages.kongress.devtools
-- kdePackages.kontact
-- kdePackages.kontact.debug
-- kdePackages.kontact.dev
-- kdePackages.kontact.devtools
-- kdePackages.kontrast
-- kdePackages.kontrast.debug
-- kdePackages.kontrast.dev
-- kdePackages.kontrast.devtools
-- kdePackages.korganizer
-- kdePackages.korganizer.debug
-- kdePackages.korganizer.dev
-- kdePackages.korganizer.devtools
-- kdePackages.kosmindoormap
-- kdePackages.kosmindoormap.debug
-- kdePackages.kosmindoormap.dev
-- kdePackages.kosmindoormap.devtools
-- kdePackages.krecorder
-- kdePackages.krecorder.debug
-- kdePackages.krecorder.dev
-- kdePackages.krecorder.devtools
-- kdePackages.ktnef
-- kdePackages.ktnef.debug
-- kdePackages.ktnef.dev
-- kdePackages.ktnef.devtools
-- kdePackages.ktrip
-- kdePackages.ktrip.debug
-- kdePackages.ktrip.dev
-- kdePackages.ktrip.devtools
-- kdePackages.kweather
-- kdePackages.kweather.debug
-- kdePackages.kweather.dev
-- kdePackages.kweather.devtools
-- kdePackages.kwordquiz
-- kdePackages.kwordquiz.debug
-- kdePackages.kwordquiz.dev
-- kdePackages.kwordquiz.devtools
-- kdePackages.libksieve
-- kdePackages.libksieve.debug
-- kdePackages.libksieve.dev
-- kdePackages.libksieve.devtools
-- kdePackages.mailcommon
-- kdePackages.mailcommon.debug
-- kdePackages.mailcommon.dev
-- kdePackages.mailcommon.devtools
-- kdePackages.marknote
-- kdePackages.marknote.debug
-- kdePackages.marknote.dev
-- kdePackages.marknote.devtools
-- kdePackages.mbox-importer
-- kdePackages.mbox-importer.debug
-- kdePackages.mbox-importer.dev
-- kdePackages.mbox-importer.devtools
-- kdePackages.merkuro
-- kdePackages.merkuro.debug
-- kdePackages.merkuro.dev
-- kdePackages.merkuro.devtools
-- kdePackages.messagelib
-- kdePackages.messagelib.debug
-- kdePackages.messagelib.dev
-- kdePackages.messagelib.devtools
-- kdePackages.pim-data-exporter
-- kdePackages.pim-data-exporter.debug
-- kdePackages.pim-data-exporter.dev
-- kdePackages.pim-data-exporter.devtools
-- kdePackages.pim-sieve-editor
-- kdePackages.pim-sieve-editor.debug
-- kdePackages.pim-sieve-editor.dev
-- kdePackages.pim-sieve-editor.devtools
-- kdePackages.plasma-browser-integration
-- kdePackages.plasma-browser-integration.debug
-- kdePackages.plasma-browser-integration.dev
-- kdePackages.plasma-browser-integration.devtools
-- kdePackages.plasma-desktop
-- kdePackages.plasma-desktop.debug
-- kdePackages.plasma-desktop.dev
-- kdePackages.plasma-desktop.devtools
-- kdePackages.plasma-dialer
-- kdePackages.plasma-dialer.debug
-- kdePackages.plasma-dialer.dev
-- kdePackages.plasma-dialer.devtools
-- kdePackages.plasma-mobile
-- kdePackages.plasma-mobile.debug
-- kdePackages.plasma-mobile.dev
-- kdePackages.plasma-mobile.devtools
-- kdePackages.plasma-pa
-- kdePackages.plasma-pa.debug
-- kdePackages.plasma-pa.dev
-- kdePackages.plasma-pa.devtools
-- kdePackages.plasma-systemmonitor
-- kdePackages.plasma-systemmonitor.debug
-- kdePackages.plasma-systemmonitor.dev
-- kdePackages.plasma-systemmonitor.devtools
-- kdePackages.plasma-welcome
-- kdePackages.plasma-welcome.debug
-- kdePackages.plasma-welcome.dev
-- kdePackages.plasma-welcome.devtools
-- kdePackages.plasma-workspace
-- kdePackages.plasma-workspace.debug
-- kdePackages.plasma-workspace.dev
-- kdePackages.plasma-workspace.devtools
-- kdePackages.plasmatube
-- kdePackages.plasmatube.debug
-- kdePackages.plasmatube.dev
-- kdePackages.plasmatube.devtools
-- kdePackages.powerdevil
-- kdePackages.powerdevil.debug
-- kdePackages.powerdevil.dev
-- kdePackages.powerdevil.devtools
-- kdePackages.qmlkonsole
-- kdePackages.qmlkonsole.debug
-- kdePackages.qmlkonsole.dev
-- kdePackages.qmlkonsole.devtools
-- kdePackages.spacebar
-- kdePackages.spacebar.debug
-- kdePackages.spacebar.dev
-- kdePackages.spacebar.devtools
-- kdePackages.telly-skout
-- kdePackages.telly-skout.debug
-- kdePackages.telly-skout.dev
-- kdePackages.telly-skout.devtools
-- kdePackages.tokodon
-- kdePackages.tokodon.debug
-- kdePackages.tokodon.dev
-- kdePackages.tokodon.devtools
-- kdePackages.zanshin
-- kdePackages.zanshin.debug
-- kdePackages.zanshin.dev
-- kdePackages.zanshin.devtools
-- ktailctl
-- plasma-panel-colorizer
-- plasma-panel-spacer-extended
-- utterly-nord-plasma
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374366
+base-commit: ec49eb3c80bb3180154ee592f0b0c9e037ef2b99

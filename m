@@ -1,39 +1,15 @@
-From: "Rishik Yalamanchili" <73787402+Rishik-Y@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_telegram-desktop:_5.10.2_=E2=86=92_5.10.3?=
-Date: Thu, 16 Jan 2025 18:01:37 +0000
-Message-ID: <374350.patch.ab1c313e29cf@nixpkgs.nixlore.dev>
-In-Reply-To: <374350@nixpkgs.nixlore.dev>
-References: <374350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.netbox-plugin-dns: init at 1.1.7
+Date: Thu, 16 Jan 2025 18:02:49 +0000
+Message-ID: <374139.c2596374559@nixpkgs.nixlore.dev>
+In-Reply-To: <374139@nixpkgs.nixlore.dev>
+References: <374139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374350/commits/ab1c313e29cfc326250454442d6751e5b74e31bd
-X-GitHub-Login: Rishik-Y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374139#issuecomment-2596374559
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../telegram/telegram-desktop/unwrapped.nix                   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-index 62baa1666be5..1ae7ee66ead9 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-@@ -46,14 +46,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "telegram-desktop-unwrapped";
--  version = "5.10.2";
-+  version = "5.10.3";
- 
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-uVXBQPUz1eSJkHk5q7MK2JOT4R7sbtJjTxXBt9WsUzI=";
-+    hash = "sha256-AsxCDh/pneRHVuGtlqFYD6c9pezmKo/wrMU4RPtWlXA=";
-   };
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+I oversaw that version 1.2.0 is only for netbox >= 4.2, which is not yet packaged for nixpkgs-unstable. So for now, let's start with 1.1.7...

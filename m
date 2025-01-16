@@ -1,45 +1,19 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyunbound: fix build
-Date: Thu, 16 Jan 2025 19:54:16 +0000
-Message-ID: <374369.patch.9518d1f831bb@nixpkgs.nixlore.dev>
-In-Reply-To: <374369@nixpkgs.nixlore.dev>
-References: <374369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.3.2 -> 4.3.3
+Date: Thu, 16 Jan 2025 19:54:56 +0000
+Message-ID: <374348.r2557173988@nixpkgs.nixlore.dev>
+In-Reply-To: <374348@nixpkgs.nixlore.dev>
+References: <374348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374369/commits/9518d1f831bb38de42b6a16bbf5fb525645a6f23
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374348#pullrequestreview-2557173988
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was broken by c011c36c003c801a21d60d884128c87710a00c02.
----
- pkgs/development/python-modules/pyunbound/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pyunbound/default.nix b/pkgs/development/python-modules/pyunbound/default.nix
-index a8378b5ad22b..0878c20a2c24 100644
---- a/pkgs/development/python-modules/pyunbound/default.nix
-+++ b/pkgs/development/python-modules/pyunbound/default.nix
-@@ -5,6 +5,8 @@
-   openssl,
-   expat,
-   libevent,
-+  bison,
-+  flex,
-   swig,
-   python,
-   stdenv,
-@@ -17,7 +19,11 @@ buildPythonPackage rec {
- 
-   patches = unbound.patches or null;
- 
--  nativeBuildInputs = [ swig ];
-+  nativeBuildInputs = [
-+    bison
-+    flex
-+    swig
-+  ];
- 
-   buildInputs = [
-     openssl
+deployed and works
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

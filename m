@@ -1,43 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] greetd.regreet: 0.1.1 -> 0.1.2
-Date: Thu, 16 Jan 2025 14:36:55 +0000
-Message-ID: <374317.patch.d67773f9b130@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] nix-fast-build: 1.0.0 -> 1.1.0
+Date: Thu, 16 Jan 2025 14:36:56 +0000
+Message-ID: <374317.patch.b019286968ca@nixpkgs.nixlore.dev>
 In-Reply-To: <374317@nixpkgs.nixlore.dev>
 References: <374317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374317/commits/d67773f9b13088e53a5f64efbc020ed024c9efe3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374317/commits/b019286968ca17f404848554233d213b22487e44
 X-GitHub-Login: roomcays
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 52c24be72dc1c2fa495667d8739a5aaf1a8999bf)
+(cherry picked from commit d81f7ff8a996124988d9ea3bba6286e838bd0822)
 ---
- pkgs/applications/display-managers/greetd/regreet.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ni/nix-fast-build/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/display-managers/greetd/regreet.nix b/pkgs/applications/display-managers/greetd/regreet.nix
-index 99b5dce2455d..9d851879dd6a 100644
---- a/pkgs/applications/display-managers/greetd/regreet.nix
-+++ b/pkgs/applications/display-managers/greetd/regreet.nix
-@@ -12,16 +12,16 @@
+diff --git a/pkgs/by-name/ni/nix-fast-build/package.nix b/pkgs/by-name/ni/nix-fast-build/package.nix
+index f610c1f3a9ac..2c4e485d8d4b 100644
+--- a/pkgs/by-name/ni/nix-fast-build/package.nix
++++ b/pkgs/by-name/ni/nix-fast-build/package.nix
+@@ -10,14 +10,14 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "regreet";
--  version = "0.1.1";
-+  version = "0.1.2";
+ python3Packages.buildPythonApplication rec {
+   pname = "nix-fast-build";
+-  version = "1.0.0";
++  version = "1.1.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "rharish101";
-     repo = "ReGreet";
-     rev = version;
--    hash = "sha256-MPLlHYTfDyL2Uy50A4lVke9SblXCErgJ24SP3kFuIPw=";
-+    hash = "sha256-ubKSqt3axp46ECIKwq9K1aHTPeuMQ3fCx6aRlhXh2F0=";
+     owner = "Mic92";
+     repo = "nix-fast-build";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-8zW6eWvE9T03cMpo/hY8RRZIsSCfs1zmsJOkEZzuYwM=";
++    hash = "sha256-HkaJeIFgxncLm8MC1BaWRTkge9b1/+mjPcbzXTRshoM=";
    };
  
--  cargoHash = "sha256-dR6veXCGVMr5TbCvP0EqyQKTG2XM65VHF9U2nRWyzfA=";
-+  cargoHash = "sha256-Gwz1xs6OhrBb4xOuUUmxDVKxTC2lyp4Ckzi+9bnaRgo=";
- 
-   buildFeatures = [ "gtk4_8" ];
- 
+   build-system = [ python3Packages.setuptools ];

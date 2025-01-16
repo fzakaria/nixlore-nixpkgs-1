@@ -1,27 +1,17 @@
-From: "znd4" <znd4@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilt: add completions
-Date: Thu, 16 Jan 2025 19:16:28 +0000
-Message-ID: <374349.rc1919074364@nixpkgs.nixlore.dev>
-In-Reply-To: <374349.rc1918971774@nixpkgs.nixlore.dev>
-References: <374349@nixpkgs.nixlore.dev> <374349.rc1918971774@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_telegram-desktop:_5.10.2_=E2=86=92_5.10.3?=
+Date: Thu, 16 Jan 2025 19:18:45 +0000
+Message-ID: <374350.r2557065197@nixpkgs.nixlore.dev>
+In-Reply-To: <374350@nixpkgs.nixlore.dev>
+References: <374350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374349#discussion_r1919074364
-X-GitHub-Login: znd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374350#pullrequestreview-2557065197
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tilt/binary.nix b/pkgs/by-name/ti/tilt/binary.nix
-> @@ -21,16 +23,30 @@ buildGoModule rec {
-> [...]
->      homepage = "https://tilt.dev/";
->      license = lib.licenses.asl20;
->      maintainers = with lib.maintainers; [ anton-dessiatov ];
->    };
-> -}
-> +}).overrideAttrs
-> +  (old: {
-> +    postInstall =
+Approved.
 
-Also, lmk if I should do [the fancy stdenv.buildPlatform.canExecute thing](https://github.com/NixOS/nixpkgs/blob/bedcba84aa20c95c7f0afc24606574ee5d13ca6a/pkgs/by-name/ar/argocd/package.nix?plain=1#L60)
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

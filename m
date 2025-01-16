@@ -1,17 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] signal-desktop: 7.37.0 -> 7.38.0; signal-desktop(darwin): 7.37.0 -> 7.38.0
-Date: Thu, 16 Jan 2025 22:05:55 +0000
-Message-ID: <374389.r2557508014@nixpkgs.nixlore.dev>
-In-Reply-To: <374389@nixpkgs.nixlore.dev>
-References: <374389@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_lact_0.6.0_=E2=86=92_0.7.0?=
+Date: Thu, 16 Jan 2025 22:12:51 +0000
+Message-ID: <374358.c2597015436@nixpkgs.nixlore.dev>
+In-Reply-To: <374358@nixpkgs.nixlore.dev>
+References: <374358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374389#pullrequestreview-2557508014
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374358#issuecomment-2597015436
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Would you like to give it a try yourself?
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+I likely won't be around my workstation where I use LACT for some time, so I can't promise a timely review though.

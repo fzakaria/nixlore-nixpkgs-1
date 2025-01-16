@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.{snacks, todo-comments, trouble}-nvim: updates
-Date: Thu, 16 Jan 2025 21:57:09 +0000
-Message-ID: <374381.r2557478904@nixpkgs.nixlore.dev>
-In-Reply-To: <374381@nixpkgs.nixlore.dev>
-References: <374381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python312Packages.mypy-boto3-*: updates
+Date: Thu, 16 Jan 2025 21:57:32 +0000
+Message-ID: <374262.merged.1737064652@nixpkgs.nixlore.dev>
+In-Reply-To: <374262@nixpkgs.nixlore.dev>
+References: <374262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374381#pullrequestreview-2557478904
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374262
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as 1d626d23c41dd449143fe0d7f4e01ab3ae590086.

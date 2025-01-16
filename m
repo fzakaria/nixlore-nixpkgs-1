@@ -1,51 +1,33 @@
 From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] electron-chromedriver_31: 31.7.6 -> 31.7.7
-Date: Thu, 16 Jan 2025 14:39:50 +0000
-Message-ID: <374318.patch.bd19e43d2ec6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] electron_31-bin: mark as insecure because it's EOL
+Date: Thu, 16 Jan 2025 14:39:51 +0000
+Message-ID: <374318.patch.c3eade0afb43@nixpkgs.nixlore.dev>
 In-Reply-To: <374318@nixpkgs.nixlore.dev>
 References: <374318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374318/commits/bd19e43d2ec6f7bbcdf8760c7bbbb70192e6c742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374318/commits/c3eade0afb433431e712cd9869a7d63832158dba
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v31.7.7
-- Diff: https://github.com/electron/electron/compare/refs/tags/v31.7.6...v31.7.7
-- Fixes CVE-2024-12053
-- Fixes CVE-2024-12693
-- Fixes CVE-2024-12694
-
-(cherry picked from commit 893cf020ac899d1a092b06abe79f4c871a3c3ed7)
+https://github.com/electron/electron/blob/2745771a22dc7aec4364fec758804e0b7f230357/docs/tutorial/electron-timelines.md
+(cherry picked from commit c2699af8e677fca093c1e372d812eeb66decb74b)
 ---
- .../tools/electron/chromedriver/info.json          | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/tools/electron/binary/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
-index 9f99a2c1886b..9477fed389b3 100644
---- a/pkgs/development/tools/electron/chromedriver/info.json
-+++ b/pkgs/development/tools/electron/chromedriver/info.json
-@@ -23,14 +23,14 @@
-     },
-     "31": {
-         "hashes": {
--            "aarch64-darwin": "60787d55dcb2e565451c5237596e4d8e44ad859daee6fb07575949f5fa0ac224",
--            "aarch64-linux": "b3ef48d6caa1287ba9688c5c64cd3df4292dee6b1dfa117e789cc02cc53629fb",
--            "armv7l-linux": "8141b977a6cf8d8a8748ae53abbee606c4474c6ea45b29deef53842e67f06752",
--            "headers": "1cngqqcj2aggnwvgdqv9nn03k0hyc4y3346vgrnljfa9q8l1gs3d",
--            "x86_64-darwin": "fdd45e858db9de700b9feaa83a64a97b29b8b2ffbc7007690abffe9e4099c66a",
--            "x86_64-linux": "ee5225ab33396219cf8b72bc883a5a0791d9c9564f797163e84345ac561a5241"
-+            "aarch64-darwin": "17015acc125d2a453ff9e7a6623ce856113c0f435bfffd65b60d73e9cd81d40e",
-+            "aarch64-linux": "7a545397292b405153b2d73b525fcd0821ea5a2200330a9bb4f48cd83010a30b",
-+            "armv7l-linux": "ace8b955b12b196d442d315ad62911eeda1ee4957cba4423e3cfe2703ff85673",
-+            "headers": "1dakbhv1f1cc8zr8rvhjgbmly43db1l1gcf0l8c7yn8h0lb17aq5",
-+            "x86_64-darwin": "7c8886bed6128791b6637a54a3d76712e9b37a34252376478d3c843ed93c9ff9",
-+            "x86_64-linux": "39b59f8dbca6cb2f7d9c2299bd6885a7041d3242d18fe3beedf89028b7e0376a"
-         },
--        "version": "31.7.6"
-+        "version": "31.7.7"
-     },
-     "32": {
-         "hashes": {
+diff --git a/pkgs/development/tools/electron/binary/generic.nix b/pkgs/development/tools/electron/binary/generic.nix
+index b053700719c9..6d5b47f3aea8 100644
+--- a/pkgs/development/tools/electron/binary/generic.nix
++++ b/pkgs/development/tools/electron/binary/generic.nix
+@@ -53,7 +53,7 @@ let
+       ++ optionals (versionOlder version "19.0.0") [ "i686-linux" ];
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     # https://www.electronjs.org/docs/latest/tutorial/electron-timelines
+-    knownVulnerabilities = optional (versionOlder version "31.0.0") "Electron version ${version} is EOL";
++    knownVulnerabilities = optional (versionOlder version "32.0.0") "Electron version ${version} is EOL";
+   };
+ 
+   fetcher =

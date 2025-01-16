@@ -1,19 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 4.3.2 -> 4.3.3
-Date: Thu, 16 Jan 2025 19:54:56 +0000
-Message-ID: <374348.r2557173988@nixpkgs.nixlore.dev>
-In-Reply-To: <374348@nixpkgs.nixlore.dev>
-References: <374348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] dendrite: 0.14.0 -> 0.14.1
+Date: Thu, 16 Jan 2025 19:56:23 +0000
+Message-ID: <374370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374348#pullrequestreview-2557173988
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374370
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #374365.
 
-deployed and works
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374370
+base-commit: 2dbbd6ad6bc67792183d743405b29ab4c04ce578

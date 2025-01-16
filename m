@@ -1,15 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termius: add Rishik-Y to maintainers
-Date: Thu, 16 Jan 2025 22:02:56 +0000
-Message-ID: <374351.merged.1737064976@nixpkgs.nixlore.dev>
-In-Reply-To: <374351@nixpkgs.nixlore.dev>
-References: <374351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envision: Add yet another batch of missing wivrn deps
+Date: Thu, 16 Jan 2025 22:03:28 +0000
+Message-ID: <374373.r2557502904@nixpkgs.nixlore.dev>
+In-Reply-To: <374373@nixpkgs.nixlore.dev>
+References: <374373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374351
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374373#pullrequestreview-2557502904
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bee7ef9e6b912f93f3873f7c6693be31588059cb.
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

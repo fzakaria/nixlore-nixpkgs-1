@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.kde-material-you-colors: 1.9.3 -> 1.10.0
-Date: Thu, 16 Jan 2025 09:07:16 +0000
-Message-ID: <374264.patch.54ed76353b1e@nixpkgs.nixlore.dev>
-In-Reply-To: <374264@nixpkgs.nixlore.dev>
-References: <374264@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python312Packages.mypy-boto3-iotthingsgraph: 1.35.93 -> 1.36.0
+Date: Thu, 16 Jan 2025 09:07:17 +0000
+Message-ID: <374262.patch.5d90d606eb12@nixpkgs.nixlore.dev>
+In-Reply-To: <374262@nixpkgs.nixlore.dev>
+References: <374262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374264/commits/54ed76353b1e063443998ac70e6f3609c2f827cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374262/commits/5d90d606eb12a5e3088fce2fabd223d5cfdeed3a
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/kde-material-you-colors/default.nix        | 4 ++--
+ pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/kde-material-you-colors/default.nix b/pkgs/development/python-modules/kde-material-you-colors/default.nix
-index b760e52c2a0d..d8c2d8b14329 100644
---- a/pkgs/development/python-modules/kde-material-you-colors/default.nix
-+++ b/pkgs/development/python-modules/kde-material-you-colors/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
+index 272e8f4bcf10..efca8182ef43 100644
+--- a/pkgs/development/python-modules/mypy-boto3/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3/default.nix
+@@ -686,8 +686,8 @@ rec {
+       "sha256-VLRYSXse89aCgRjMr2t8ndDLnS60Bl+i8WLBe9fSoM8=";
  
- buildPythonPackage rec {
-   pname = "kde-material-you-colors";
--  version = "1.9.3";
-+  version = "1.10.0";
-   pyproject = true;
+   mypy-boto3-iotthingsgraph =
+-    buildMypyBoto3Package "iotthingsgraph" "1.35.93"
+-      "sha256-pDRu3al9uBr5wkEcMmOVRr3Ops7pPs6XN7rmy2ZCcxQ=";
++    buildMypyBoto3Package "iotthingsgraph" "1.36.0"
++      "sha256-smH5AheV5DDKSzjSwTzZAx+hZfTXsjTaitSUfGvxyL0=";
  
-   src = fetchFromGitHub {
-     owner = "luisbocanegra";
-     repo = "kde-material-you-colors";
-     tag = "v${version}";
--    hash = "sha256-hew+aWbfWmqTsxsNx/0Ow0WZAVl0e6OyzDxcKm+nlzQ=";
-+    hash = "sha256-qT2F3OtRzYagbBH/4kijuy4udD6Ak74WacIhfzaNWqo=";
-   };
- 
-   build-system = [ setuptools ];
+   mypy-boto3-iottwinmaker =
+     buildMypyBoto3Package "iottwinmaker" "1.35.93"

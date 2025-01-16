@@ -1,15 +1,20 @@
-From: "deftdawg" <deftdawg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Torzu: udev rules have no effect on Joycons
-Date: Thu, 16 Jan 2025 06:56:01 +0000
-Message-ID: <374238.c2594669627@nixpkgs.nixlore.dev>
-In-Reply-To: <374238@nixpkgs.nixlore.dev>
-References: <374238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.11] rsync: 3.3.0 -> 3.4.1
+Date: Thu, 16 Jan 2025 07:15:44 +0000
+Message-ID: <374239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374238#issuecomment-2594669627
-X-GitHub-Login: deftdawg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374239
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@liamwhite, would you happen to know these udev rules should still work on a properly configured system?
+Bot-based backport to `staging-24.11`, triggered by a label in #373845.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374239
+base-commit: ea56e3d3a4e11eb24e8dbc2658923e4a0da02a12

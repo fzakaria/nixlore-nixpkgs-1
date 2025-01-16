@@ -1,27 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readest: init at 0.9.7
-Date: Thu, 16 Jan 2025 16:45:32 +0000
-Message-ID: <372249.rc1918879826@nixpkgs.nixlore.dev>
-In-Reply-To: <372249.rc1918454404@nixpkgs.nixlore.dev>
-References: <372249@nixpkgs.nixlore.dev> <372249.rc1918454404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmuxPlugins.tmux-which-key: init at 0-unstable-2024-06-08
+Date: Thu, 16 Jan 2025 18:42:04 +0000
+Message-ID: <372455.rc1919026734@nixpkgs.nixlore.dev>
+In-Reply-To: <372455.rc1916086373@nixpkgs.nixlore.dev>
+References: <372455@nixpkgs.nixlore.dev> <372455.rc1916086373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372249#discussion_r1918879826
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372455#discussion_r1919026734
+X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
-> @@ -0,0 +1,98 @@
+> diff --git a/pkgs/misc/tmux-plugins/tmux-which-key/default.nix b/pkgs/misc/tmux-plugins/tmux-which-key/default.nix
+> @@ -0,0 +1,44 @@
 > [...]
 > +
-> +  buildAndTestSubdir = cargoRoot;
-> +
 > +  postPatch = ''
-> +    substituteInPlace $cargoRoot/Cargo.toml \
-> +      --replace-fail '"devtools"' '"devtools", "rustls-tls"'
-> +    substituteInPlace $cargoRoot/tauri.conf.json \
-> +      --replace-fail '"createUpdaterArtifacts": true' '"createUpdaterArtifacts": false'
+> +    sed -i -e 's|python3 |${python3}/bin/python3 |g' plugin.sh.tmux
+> +  '';
+> +
+> +  preInstall = ''
+> +    rm -rf plugin/pyyaml
+> +    ln -s ${python3.pkgs.pyyaml.src} plugin/pyyaml
 
-I prefer the previous solution as that looks much simpler and this could break after upstream updates. What are the benefits of patching the paths in over adding the required packages to PATH?
+Just confirmed my suspicion, if I took that entire line out then the configuration build script (used with home-manager or even manually calling the script) fails to execute because it imports the library (pyyaml.lib).

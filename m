@@ -1,40 +1,45 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vencloud: init at 0.0.1; nixos/vencloud: init
-Date: Thu, 16 Jan 2025 11:18:46 +0000
-Message-ID: <374132.rc1918278720@nixpkgs.nixlore.dev>
-In-Reply-To: <374132.rc1917347340@nixpkgs.nixlore.dev>
-References: <374132@nixpkgs.nixlore.dev> <374132.rc1917347340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pay-respects: 0.4.18 -> 0.6.10
+Date: Thu, 16 Jan 2025 11:21:39 +0000
+Message-ID: <374279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374132#discussion_r1918278720
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374279
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/vencloud.nix b/nixos/modules/services/web-servers/vencloud.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +          DISCORD_CLIENT_ID = mkOption {
-> +            type = types.nullOr types.int;
-> +            default = null;
-> +            example = 321436435432;
-> +            description = "The client id that should be used for discord OAuth";
-> +          };
-> +
-> +          DISCORD_CLIENT_SECRET = mkOption {
+## Things done
 
-Sure! Sorry, we should really document this pattern somewhere.
-Here's an example in nixpkgs: https://github.com/NixOS/nixpkgs/blob/bb92628f7b3ffe5c3eda189046901f1a5dd661cc/nixos/modules/services/misc/cfdyndns.nix#L67
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Something in this direction:
-```nix
-serviceConfig = {
-  # ...
-  LoadCredential = "discord-client-secret:${cfg.discordClientSecretFile}"
-};
-script = ''
-  export DISCORD_CLIENT_SECRET="$(${lib.getExe' config.systemd.package "systemd-creds"} cat discord-client-secret)"
-  exec ${lib.getExe cfg.package}
-'';
-```
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374279
+base-commit: 51157ccbfffa6e79989ebc88abb2dc1908f07ec4

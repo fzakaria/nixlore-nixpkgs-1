@@ -1,15 +1,39 @@
-From: "roomcays" <roomcays@users.noreply.github.com>
+From: "Henner Zeller" <h.zeller@acm.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] [Backport release-24.11] gitlab: 17.6.2 -> 17.7.1 (#372602)
-Date: Thu, 16 Jan 2025 14:35:22 +0000
-Message-ID: <374317.patch.1dab772dd4a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] libsixel: 1.10.3 -> 1.10.5
+Date: Thu, 16 Jan 2025 14:35:23 +0000
+Message-ID: <374317.patch.b81c0b2e71f0@nixpkgs.nixlore.dev>
 In-Reply-To: <374317@nixpkgs.nixlore.dev>
 References: <374317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374317/commits/1dab772dd4a68a7bba5d9460685547ff8e17d899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374317/commits/b81c0b2e71f018123e1756bcb1c9348cc9f82fd6
 X-GitHub-Login: roomcays
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1dab772dd4a68a7bba5d9460685547ff8e17d899 is a merge and has no patch of its own.]
+(cherry picked from commit 97c78583923bcd16c0ab451e720b91bcb2cbf507)
+---
+ pkgs/by-name/li/libsixel/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libsixel/package.nix b/pkgs/by-name/li/libsixel/package.nix
+index 3add0a77716d..eff6148ad508 100644
+--- a/pkgs/by-name/li/libsixel/package.nix
++++ b/pkgs/by-name/li/libsixel/package.nix
+@@ -10,13 +10,13 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "libsixel";
+-  version = "1.10.3";
++  version = "1.10.5";
+ 
+   src = fetchFromGitHub {
+     owner = "libsixel";
+     repo = "libsixel";
+     rev = "v${version}";
+-    sha256 = "1nny4295ipy4ajcxmmh04c796hcds0y7z7rv3qd17mj70y8j0r2d";
++    hash = "sha256-obzBZAknN3N7+Bvtd0+JHuXcemVb7wRv+Pt4VjS6Bck=";
+   };
+ 
+   buildInputs = [

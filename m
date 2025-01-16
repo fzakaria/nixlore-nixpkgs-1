@@ -1,26 +1,17 @@
-From: "agilesteel" <agilesteel@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloop: 2.0.6 -> 2.0.7
-Date: Thu, 16 Jan 2025 14:38:26 +0000
-Message-ID: <374316.c2595902959@nixpkgs.nixlore.dev>
-In-Reply-To: <374316@nixpkgs.nixlore.dev>
-References: <374316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] websurfx: 1.20.13 -> 1.22.2
+Date: Thu, 16 Jan 2025 14:39:25 +0000
+Message-ID: <374057.r2556366583@nixpkgs.nixlore.dev>
+In-Reply-To: <374057@nixpkgs.nixlore.dev>
+References: <374057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374316#issuecomment-2595902959
-X-GitHub-Login: agilesteel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374057#pullrequestreview-2556366583
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 374316`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bloop
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

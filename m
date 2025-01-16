@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wownero: 0.11.0.1 -> 0.11.3.0
-Date: Thu, 16 Jan 2025 10:56:09 +0000
-Message-ID: <371670.merged.1737024969@nixpkgs.nixlore.dev>
-In-Reply-To: <371670@nixpkgs.nixlore.dev>
-References: <371670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rzls: init at 9.0.0-preview.25052.3
+Date: Thu, 16 Jan 2025 12:38:41 +0000
+Message-ID: <371569.rc1918418788@nixpkgs.nixlore.dev>
+In-Reply-To: <371569.rc1913728664@nixpkgs.nixlore.dev>
+References: <371569@nixpkgs.nixlore.dev> <371569.rc1913728664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371670
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371569#discussion_r1918418788
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb92628f7b3ffe5c3eda189046901f1a5dd661cc.
+> diff --git a/pkgs/by-name/rz/rzls/package.nix b/pkgs/by-name/rz/rzls/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +  pname = "rzls";
+> +  dotnet-sdk =
+> +    with dotnetCorePackages;
+> +    sdk_9_0
+> +    // {
+> +      inherit
+> +        (combinePackages [
+> +          sdk_9_0
+
+Ah okay, thanks for checking.

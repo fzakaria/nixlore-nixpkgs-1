@@ -1,37 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polypane: 22.1.1 -> 23.0.0
-Date: Thu, 16 Jan 2025 14:07:06 +0000
-Message-ID: <374313.patch.150cc9a7ce57@nixpkgs.nixlore.dev>
-In-Reply-To: <374313@nixpkgs.nixlore.dev>
-References: <374313@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gollum_6.0.1_=E2=86=92_6.1.0?=
+Date: Thu, 16 Jan 2025 14:09:01 +0000
+Message-ID: <374314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374313/commits/150cc9a7ce570a86e52e6058a76542a25d2a8e3e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374314
+X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/polypane/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/po/polypane/package.nix b/pkgs/by-name/po/polypane/package.nix
-index c002a89f57ea..e44c38ba453a 100644
---- a/pkgs/by-name/po/polypane/package.nix
-+++ b/pkgs/by-name/po/polypane/package.nix
-@@ -6,12 +6,12 @@
- 
- let
-   pname = "polypane";
--  version = "22.1.1";
-+  version = "23.0.0";
- 
-   src = fetchurl {
-     url = "https://github.com/firstversionist/${pname}/releases/download/v${version}/${pname}-${version}.AppImage";
-     name = "${pname}-${version}.AppImage";
--    sha256 = "sha256-QPKbiecwh0eqbQ5PaGf+yBPUbRR4CfgxN12UOWx+Z9U=";
-+    sha256 = "sha256-YGNv3J1nAzj7BtJUxtgYQqlqisqzrGN9SpFs9RnaEh0=";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+- Stable (24.11)
+
+### Package name
+
+gollum
+
+### Upstream version
+
+6.1.0
+
+### Nixpkgs version
+
+6.0.1
+
+### Changelog
+
+https://github.com/gollum/gollum/releases/tag/v6.1.0
+
+### Notify maintainers
+
+@erictapen
+@jgillich 
+@nicknovitski 
+@bbenno 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/374314

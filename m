@@ -1,50 +1,44 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Guanran Wang" <guanran928@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backort release-24.11] osu-lazer{,-bin}: 2024.1009.1 -> 2025.101.0
-Date: Thu, 16 Jan 2025 19:08:12 +0000
-Message-ID: <374362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] osu-lazer{,-bin}: add Guanran928 as maintainer
+Date: Thu, 16 Jan 2025 19:08:13 +0000
+Message-ID: <374362.patch.0dd36d97b9b7@nixpkgs.nixlore.dev>
+In-Reply-To: <374362@nixpkgs.nixlore.dev>
+References: <374362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374362/commits/0dd36d97b9b77a9b7c83d23b9511c881a824f58f
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since score submission only works on the latest release (or the top x most recent releases), we should backport every update.
-
-(couldn't cherry-pick the individual bumps as the deps.nix -> deps.json backport caused conflicts)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit d366b9a6f3b1ddff29291483f6e8ee5874a2e4c4)
 ---
+ pkgs/by-name/os/osu-lazer-bin/package.nix | 1 +
+ pkgs/by-name/os/osu-lazer/package.nix     | 1 +
+ 2 files changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-(cherry picked from commit d366b9a)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374362
-base-commit: 714aa8a56a44c5334f3ccb6ec38c2ed6937b4af3
+diff --git a/pkgs/by-name/os/osu-lazer-bin/package.nix b/pkgs/by-name/os/osu-lazer-bin/package.nix
+index 3cecd70c66c4..3489cc28126f 100644
+--- a/pkgs/by-name/os/osu-lazer-bin/package.nix
++++ b/pkgs/by-name/os/osu-lazer-bin/package.nix
+@@ -42,6 +42,7 @@ let
+     maintainers = with lib.maintainers; [
+       gepbird
+       stepbrobd
++      Guanran928
+     ];
+     mainProgram = "osu!";
+     platforms = [
+diff --git a/pkgs/by-name/os/osu-lazer/package.nix b/pkgs/by-name/os/osu-lazer/package.nix
+index 2cbe1e4b957c..eddb2a74cbc2 100644
+--- a/pkgs/by-name/os/osu-lazer/package.nix
++++ b/pkgs/by-name/os/osu-lazer/package.nix
+@@ -106,6 +106,7 @@ buildDotnetModule rec {
+     maintainers = with lib.maintainers; [
+       gepbird
+       thiagokokada
++      Guanran928
+     ];
+     platforms = [ "x86_64-linux" ];
+     mainProgram = "osu!";

@@ -1,27 +1,22 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ld64: 951.9 -> 954.16
-Date: Thu, 16 Jan 2025 20:44:37 +0000
-Message-ID: <369988.rc1919173936@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jan 2025 20:46:04 +0000
+Message-ID: <369988.rc1919175255@nixpkgs.nixlore.dev>
 In-Reply-To: <369988.r2557251369@nixpkgs.nixlore.dev>
 References: <369988@nixpkgs.nixlore.dev> <369988.r2557251369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369988#discussion_r1919173936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369988#discussion_r1919175255
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ld/ld64/patches/0005-Inline-missing-definitions-instead-of-using-private-.patch b/pkgs/by-name/ld/ld64/patches/0005-Inline-missing-definitions-instead-of-using-private-.patch
-> @@ -0,0 +1,65 @@
-> [...]
-> + namespace libunwind {
-> +
-> +@@ -101,7 +109,7 @@ public:
-> + 		uintptr_t		getP(pint_t addr);
-> + 	static uint64_t		getULEB128(pint_t& addr, pint_t end);
-> + 	static int64_t		getSLEB128(pint_t& addr, pint_t end);
-> +-
-> ++
+> diff --git a/pkgs/by-name/ld/ld64/patches/0009-Add-CrashReportedClient-header.patch b/pkgs/by-name/ld/ld64/patches/0009-Add-CrashReportedClient-header.patch
+> @@ -0,0 +1,91 @@
+> +From eee12563d7cbbbef99c594f52958e904e5f7c5e2 Mon Sep 17 00:00:00 2001
+> +From: Randy Eckenrode <randy@largeandhighquality.com>
+> +Date: Wed, 13 Nov 2024 13:53:14 -0500
+> +Subject: [PATCH 09/20] Add CrashReportedClient header
 
-nit: unnecessary whitespace change that adds an entire hunk to the patch
+nit: CrashReporte**r**Client

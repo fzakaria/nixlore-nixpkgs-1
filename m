@@ -1,19 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresql: fix build if pythonSupport is enabled
-Date: Thu, 16 Jan 2025 22:22:32 +0000
-Message-ID: <372655.r2557531655@nixpkgs.nixlore.dev>
-In-Reply-To: <372655@nixpkgs.nixlore.dev>
-References: <372655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] z88dk: 2.3 -> 2.3-unstable-2025-01-08
+Date: Thu, 16 Jan 2025 22:34:16 +0000
+Message-ID: <372989.r2557546551@nixpkgs.nixlore.dev>
+In-Reply-To: <372989@nixpkgs.nixlore.dev>
+References: <372989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372655#pullrequestreview-2557531655
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372989#pullrequestreview-2557546551
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Personally I'd be fine with merging this as-is and implementing @wolfgangwalther's suggestion later on (I can add it to my pile of things, but no guarantees it'll happen soon then).
+z88dk builds and runs 👍
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Reviewed-by: siraben <siraben@users.noreply.github.com>

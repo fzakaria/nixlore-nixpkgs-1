@@ -1,60 +1,17 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "three" <three@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: diode
-Date: Thu, 16 Jan 2025 18:24:45 +0000
-Message-ID: <374352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipv6calc: 4.2.1 -> 4.2.2
+Date: Thu, 16 Jan 2025 18:27:17 +0000
+Message-ID: <374294.r2556917687@nixpkgs.nixlore.dev>
+In-Reply-To: <374294@nixpkgs.nixlore.dev>
+References: <374294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374352
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374294#pullrequestreview-2556917687
+X-GitHub-Login: three
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Approved.
 
-- Unstable (25.05)
-
-### Describe the package
-
-Diode is a NetBox data ingestion service that greatly simplifies and enhances the process to add and update network data in NetBox, ensuring your network source of truth is always accurate and can be trusted to power your network automation pipelines.
-
-### Upstream homepage
-
-https://docs.netboxlabs.com/netbox-extensions/diode/
-
-### Source URL
-
-https://github.com/netboxlabs/diode/tree/develop/diode-server
-
-### License
-
-PolyForm Shield License 1.0.0
-
-### Platforms
-
-x86_64-linux
-
-### Additional context
-
-_No response_
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### For this package's maintainers:
-
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/374352
+Reviewed-by: three <three@users.noreply.github.com>

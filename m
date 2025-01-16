@@ -1,342 +1,56 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mastodon: 4.3.2 -> 4.3.3
-Date: Thu, 16 Jan 2025 17:27:48 +0000
-Message-ID: <374348.patch.0829e5c78166@nixpkgs.nixlore.dev>
-In-Reply-To: <374348@nixpkgs.nixlore.dev>
-References: <374348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.netbox-interface-synchronization: init at 4.1.4
+Date: Thu, 16 Jan 2025 17:30:25 +0000
+Message-ID: <374138.rc1918940173@nixpkgs.nixlore.dev>
+In-Reply-To: <374138.rc1917365003@nixpkgs.nixlore.dev>
+References: <374138@nixpkgs.nixlore.dev> <374138.rc1917365003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374348/commits/0829e5c78166a4798b7703d6a0415b881f2a2106
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374138#discussion_r1918940173
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/mastodon/mastodon/releases/tag/v4.3.3
----
- pkgs/servers/mastodon/gemset.nix | 95 ++++++++++++++++++++++----------
- pkgs/servers/mastodon/source.nix |  4 +-
- pkgs/servers/mastodon/update.sh  | 26 +++++----
- 3 files changed, 82 insertions(+), 43 deletions(-)
+> diff --git a/pkgs/development/python-modules/netbox-interface-synchronization/default.nix b/pkgs/development/python-modules/netbox-interface-synchronization/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    repo = "netbox-interface-synchronization";
+> +    rev = version;
+> +    hash = "sha256-ikorJa5kCaVfxXsr8PSzuBME3PUc+UM+VDcq82WtDVs=";
+> +  };
+> +
+> +  build-system = [ setuptools ];
+> +
+> +  nativeCheckInputs = [ netbox ];
 
-diff --git a/pkgs/servers/mastodon/gemset.nix b/pkgs/servers/mastodon/gemset.nix
-index c3a2253b86fb..e3ce75a919ab 100644
---- a/pkgs/servers/mastodon/gemset.nix
-+++ b/pkgs/servers/mastodon/gemset.nix
-@@ -11,10 +11,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "1mfb5x6kwxwprprhzj2a1hff7vw37v1wd9hl70nqq23xr82w20wx";
-+      sha256 = "03dai8z2dxb2cf29hp6md7bhysyipxvw2qnm2bj98yyrnaskfikn";
-       type = "gem";
-     };
--    version = "7.1.4.1";
-+    version = "7.1.5.1";
-   };
-   actionmailbox = {
-     dependencies = [
-@@ -32,10 +32,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "1z95jcq4cmk7zzy4jjgxjbigk0zaxm2gpf8p0s0jn3b5px0k3ljk";
-+      sha256 = "02inlpsmjz8rz159ljhzac1dvzq5k1pnmmx2pf4gmrj3zs4hbhn3";
-       type = "gem";
-     };
--    version = "7.1.4.1";
-+    version = "7.1.5.1";
-   };
-   actionmailer = {
-     dependencies = [
-@@ -56,10 +56,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "1h39ffp0zs0r46bfm8bbgvc8icwamq4icsf1qn32xskdssnb8xyr";
-+      sha256 = "0ncplhcrxldj6jvbaw9g8ik4cznjlf3lyfzgrwy0jfxjh3cdc4xj";
-       type = "gem";
-     };
--    version = "7.1.4.1";
-+    version = "7.1.5.1";
-   };
-   actionpack = {
-     dependencies = [
-@@ -83,10 +83,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "1mrdaql56iqnqcg7n3frc0r48bca8b4g9f2ifc69f15dpps2wfsx";
-+      sha256 = "066p70mngqk8m7qp3wq2frbl1w8imdcrdxb06cxwq5izykcn7hib";
-       type = "gem";
-     };
--    version = "7.1.4.1";
-+    version = "7.1.5.1";
-   };
-   actiontext = {
-     dependencies = [
-@@ -101,10 +101,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "06az0qalnvz0hv1wq8nn5q70gak9r50b6b95avmkz860lhbpx70d";
-+      sha256 = "1v7psa946frm79x04vywnd0h069jgxy5xghm7y5sgijvmp7n3qmq";
-       type = "gem";
-     };
--    version = "7.1.4.1";
-+    version = "7.1.5.1";
-   };
-   actionview = {
-     dependencies = [
-@@ -124,10 +124,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "02zrp7x6k6sgd4rrpsh2b9k2h0qhx538fsb1grsw25ss8d9k2b2j";
-+      sha256 = "1apnqjfwbvyhf7svlamal1pvy2x78fk42lqbnllqwy816lhrlmcc";
-       type = "gem";
-     };
--    version = "7.1.4.1";
-+    version = "7.1.5.1";
-   };
-   active_model_serializers = {
-     dependencies = [
-@@ -157,10 +157,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "1r0i34jrsibwkbg61kjm1xjbc8ppy8r91bnach8rv7jgjrid4dyl";
-+      sha256 = "0rspwfvhxs5by6im90rrjp2sy1wzdpcgb9xm0qfljk3zhmn3fcvn";
-       type = "gem";
-     };
--    version = "7.1.4.1";
-+    version = "7.1.5.1";
-   };
-   activemodel = {
-     dependencies = [ "activesupport" ];
-@@ -172,10 +172,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "1dpdfa132zsfw5l754p2iwialbscvhp9dblq9fg65ww306s3g0pl";
-+      sha256 = "1wci45aas8g909zby9j91m87ff5j28qwl0i7izzbszsahmk78wkl";
-       type = "gem";
-     };
--    version = "7.1.4.1";
-+    version = "7.1.5.1";
-   };
-   activerecord = {
-     dependencies = [
-@@ -191,10 +191,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "1cwx0a7pbl2shm0jc0m7aylacb84j2p4f3h0v7f6aas2b8s6lkf1";
-+      sha256 = "1qzij5xmsqqxsc9v9kil68aif5bvly06vqf4pnjrnfzkkdhd22pl";
-       type = "gem";
-     };
--    version = "7.1.4.1";
-+    version = "7.1.5.1";
-   };
-   activestorage = {
-     dependencies = [
-@@ -208,21 +208,24 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "07zw4r8n3ag3d8jfynngpk0cxjwwlh7pxg3hrz1fdww2fnl6nan8";
-+      sha256 = "0qzz8dxwj70zys1lmqk1x0sl4rb7ddw6v2bgmpm6dijqd03qnsxf";
-       type = "gem";
-     };
--    version = "7.1.4.1";
-+    version = "7.1.5.1";
-   };
-   activesupport = {
-     dependencies = [
-       "base64"
-+      "benchmark"
-       "bigdecimal"
-       "concurrent-ruby"
-       "connection_pool"
-       "drb"
-       "i18n"
-+      "logger"
-       "minitest"
-       "mutex_m"
-+      "securerandom"
-       "tzinfo"
-     ];
-     groups = [
-@@ -235,10 +238,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "0p3167vw7csidyfl731hbp27xaz90w0v31l3fqzrsipci69p7qw0";
-+      sha256 = "1f6gqyl49hdabid5jkrfq0127gd396srsgpy7p5ni61v8wp4h34z";
-       type = "gem";
-     };
--    version = "7.1.4.1";
-+    version = "7.1.5.1";
-   };
-   addressable = {
-     dependencies = [ "public_suffix" ];
-@@ -467,6 +470,22 @@
-     };
-     version = "3.1.20";
-   };
-+  benchmark = {
-+    groups = [
-+      "default"
-+      "development"
-+      "pam_authentication"
-+      "production"
-+      "test"
-+    ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0jl71qcgamm96dzyqk695j24qszhcc7liw74qc83fpjljp2gh4hg";
-+      type = "gem";
-+    };
-+    version = "0.4.0";
-+  };
-   better_errors = {
-     dependencies = [
-       "erubi"
-@@ -2400,10 +2419,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "15gysw8rassqgdq3kwgl4mhqmrgh7nk2qvrcqp4ijyqazgywn6gq";
-+      sha256 = "18ajyy4d16q4ahnrfmj6d6z9ak21mnbn4wblx2vddck3lvwlpkny";
-       type = "gem";
-     };
--    version = "1.16.7";
-+    version = "1.16.8";
-   };
-   oj = {
-     dependencies = [
-@@ -3315,10 +3334,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "0fa7maxd1ydbnws0fym43pv8j2c6k5dkg0z0fkq31j8jr1aqk7ja";
-+      sha256 = "0148c00v3hks98rymdiilhjm0i8qw5fla4gww0fb94k3ggns5bh5";
-       type = "gem";
-     };
--    version = "7.1.4.1";
-+    version = "7.1.5.1";
-   };
-   rails-controller-testing = {
-     dependencies = [
-@@ -3371,10 +3390,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "1pm4z853nyz1bhhqr7fzl44alnx4bjachcr6rh6qjj375sfz3sc6";
-+      sha256 = "0q55i6mpad20m2x1lg5pkqfpbmmapk0sjsrvr1sqgnj2hb5f5z1m";
-       type = "gem";
-     };
--    version = "1.6.0";
-+    version = "1.6.2";
-   };
-   rails-i18n = {
-     dependencies = [
-@@ -3413,10 +3432,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "0ypihpilhxdz5p3sb5g37jn2sbfjhf2ydkxj097kkn7ri7a7702x";
-+      sha256 = "1yz28fq55drl4c2dwgap96xcjf6qns2ghc3c3gffzm6yw9i5bq8b";
-       type = "gem";
-     };
--    version = "7.1.4.1";
-+    version = "7.1.5.1";
-   };
-   rainbow = {
-     groups = [
-@@ -4032,6 +4051,22 @@
-     };
-     version = "1.8.0";
-   };
-+  securerandom = {
-+    groups = [
-+      "default"
-+      "development"
-+      "pam_authentication"
-+      "production"
-+      "test"
-+    ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "1cd0iriqfsf1z91qg271sm88xjnfd92b832z49p1nd542ka96lfc";
-+      type = "gem";
-+    };
-+    version = "0.4.1";
-+  };
-   selenium-webdriver = {
-     dependencies = [
-       "base64"
-diff --git a/pkgs/servers/mastodon/source.nix b/pkgs/servers/mastodon/source.nix
-index 9d2b79d74b41..11ba04d38b97 100644
---- a/pkgs/servers/mastodon/source.nix
-+++ b/pkgs/servers/mastodon/source.nix
-@@ -5,14 +5,14 @@
-   patches ? [ ],
- }:
- let
--  version = "4.3.2";
-+  version = "4.3.3";
- in
- (applyPatches {
-   src = fetchFromGitHub {
-     owner = "mastodon";
-     repo = "mastodon";
-     rev = "v${version}";
--    hash = "sha256-A1sSUBtlztKFsZ3TY/c9CXFV8LhttRW2JmSU0QSVOIg=";
-+    hash = "sha256-6FyLhRy+/uW+RYt+IRHpkTABjKGTQYjR/4GSPN+GlGY=";
-   };
-   patches = patches ++ [ ];
- })
-diff --git a/pkgs/servers/mastodon/update.sh b/pkgs/servers/mastodon/update.sh
-index 6d6be16e333d..b9e3c6453f6d 100755
---- a/pkgs/servers/mastodon/update.sh
-+++ b/pkgs/servers/mastodon/update.sh
-@@ -82,20 +82,24 @@ HASH=$(echo "$JSON" | jq -r .hash)
- 
- cat > source.nix << EOF
- # This file was generated by pkgs.mastodon.updateScript.
--{ fetchFromGitHub, applyPatches, patches ? [] }:
-+{
-+  fetchFromGitHub,
-+  applyPatches,
-+  patches ? [ ],
-+}:
- let
-   version = "$VERSION";
- in
--(
--  applyPatches {
--    src = fetchFromGitHub {
--      owner = "$OWNER";
--      repo = "$REPO";
--      rev = "v\${version}";
--      hash = "$HASH";
--    };
--    patches = patches ++ [$PATCHES];
--  }) // {
-+(applyPatches {
-+  src = fetchFromGitHub {
-+    owner = "$OWNER";
-+    repo = "$REPO";
-+    rev = "v\${version}";
-+    hash = "$HASH";
-+  };
-+  patches = patches ++ [$PATCHES];
-+})
-+// {
-   inherit version;
-   yarnHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
- }
+```
+error: builder for '/nix/store/9aqy2nvcjak6mzr6kz5iljxgiw5qmsv5-python3.12-netbox-interface-synchronization-4.1.4.drv' failed with exit code 1;
+       last 25 log lines:
+       > Finished executing pythonRemoveTestsDir
+       > Running phase: installCheckPhase
+       > no Makefile or custom installCheckPhase, doing nothing
+       > Running phase: pythonCatchConflictsPhase
+       > Running phase: pythonRemoveBinBytecodePhase
+       > Running phase: pythonImportsCheckPhase
+       > Executing pythonImportsCheckPhase
+       > Check whether the following modules can be imported: netbox_interface_synchronization
+       > Traceback (most recent call last):
+       >   File "<string>", line 1, in <module>
+       >   File "<string>", line 1, in <lambda>
+       >   File "/nix/store/zv1kaq7f1q20x62kbjv6pfjygw5jmwl6-python3-3.12.7/lib/python3.12/importlib/__init__.py", line 90, in import_module
+       >     return _bootstrap._gcd_import(name[level:], package, level)
+       >            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+       >   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+       >   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+       >   File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+       >   File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+       >   File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+       >   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+       >   File "/nix/store/3jd88hzkaqb81080m4s621bpzr0df484-python3.12-netbox-interface-synchronization-4.1.4/lib/python3.12/site-packages/netbox_interface_synchronization/__init__.py", line 1, in <module>
+       >     from netbox.plugins import PluginConfig
+       >   File "/nix/store/s8mzdsbfa68csj0zn41q6pp5d70dkdx6-netbox-4.1.3/opt/netbox/netbox/netbox/plugins/__init__.py", line 4, in <module>
+       >     from django.apps import AppConfig
+       > ModuleNotFoundError: No module named 'django'
+       For full logs, run 'nix log /nix/store/9aqy2nvcjak6mzr6kz5iljxgiw5qmsv5-python3.12-netbox-interface-synchronization-4.1.4.drv'.
+```

@@ -1,66 +1,48 @@
-From: "wxt" <3264117476@qq.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] libplctag: fix build
-Date: Thu, 16 Jan 2025 14:35:38 +0000
-Message-ID: <374317.patch.4a7117bb5af9@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] actions/no-channel-pr: re run when base branch is updated
+Date: Thu, 16 Jan 2025 14:35:39 +0000
+Message-ID: <374317.patch.8ccc1cf1e2f5@nixpkgs.nixlore.dev>
 In-Reply-To: <374317@nixpkgs.nixlore.dev>
 References: <374317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374317/commits/4a7117bb5af9de97ae6679873b2ec8540aad4284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374317/commits/8ccc1cf1e2f52fb6cf2ba37a978f556d378ffd30
 X-GitHub-Login: roomcays
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a6e3802b11a08983b6023cea0a59ad5d3d2660c3)
+Additionally, no permissions are needed so set it to an empty set
+Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
+(cherry picked from commit 3ff50a219b1a218a1bbaf601ffde2a5c53bf6db3)
 ---
- pkgs/by-name/li/libplctag/package.nix | 23 +++++++++++++++--------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+ .github/workflows/no-channel.yml | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/li/libplctag/package.nix b/pkgs/by-name/li/libplctag/package.nix
-index 3c6548073e04..b83fb999b2aa 100644
---- a/pkgs/by-name/li/libplctag/package.nix
-+++ b/pkgs/by-name/li/libplctag/package.nix
-@@ -5,27 +5,34 @@
-   fetchFromGitHub,
- }:
+diff --git a/.github/workflows/no-channel.yml b/.github/workflows/no-channel.yml
+index 90c38f22c007..623a011c6e73 100644
+--- a/.github/workflows/no-channel.yml
++++ b/.github/workflows/no-channel.yml
+@@ -1,18 +1,17 @@
+ name: "No channel PR"
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libplctag";
-   version = "2.6.3";
+ on:
+-  pull_request:
++  pull_request_target:
++    # Re-run should be triggered when the base branch is updated, instead of silently failing
++    types: [opened, synchronize, reopened, edited]
+     branches:
+       - 'nixos-**'
+       - 'nixpkgs-**'
  
-   src = fetchFromGitHub {
-     owner = "libplctag";
-     repo = "libplctag";
--    rev = "v${version}";
--    sha256 = "sha256-HUog7Tlm4jiqYXk22dziumCA/68c35+OwnTNYu9mV5E=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-HUog7Tlm4jiqYXk22dziumCA/68c35+OwnTNYu9mV5E=";
-+  };
-+
-+  env = {
-+    NIX_CFLAGS_COMPILE = toString [
-+      "-Wno-error=implicit-function-declaration"
-+      "-Wno-error=int-conversion"
-+    ];
-   };
+-permissions:
+-  contents: read
++permissions: {}
  
-   nativeBuildInputs = [ cmake ];
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/libplctag/libplctag";
-     description = "Library that uses EtherNet/IP or Modbus TCP to read and write tags in PLCs";
--    license = with licenses; [
-+    license = with lib.licenses; [
-       lgpl2Plus
-       mpl20
-     ];
--    maintainers = with maintainers; [ petterstorvik ];
--    platforms = platforms.all;
-+    maintainers = with lib.maintainers; [ petterstorvik ];
-+    platforms = lib.platforms.all;
-   };
--}
-+})
+ jobs:
+   fail:
+-    permissions:
+-      contents: none
+     name: "This PR is is targeting a channel branch"
+     runs-on: ubuntu-latest
+     steps:

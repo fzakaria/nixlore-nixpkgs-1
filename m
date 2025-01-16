@@ -1,15 +1,17 @@
-From: "HarisDotParis" <HarisDotParis@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'NixOS:master' into patch-1
-Date: Thu, 16 Jan 2025 11:58:47 +0000
-Message-ID: <374289.patch.5c55ccd9492a@nixpkgs.nixlore.dev>
-In-Reply-To: <374289@nixpkgs.nixlore.dev>
-References: <374289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.typr: init at 2025-01-15
+Date: Thu, 16 Jan 2025 12:00:23 +0000
+Message-ID: <374072.r2555737923@nixpkgs.nixlore.dev>
+In-Reply-To: <374072@nixpkgs.nixlore.dev>
+References: <374072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374289/commits/5c55ccd9492a158b3cb8799366aadc22676c0cb7
-X-GitHub-Login: HarisDotParis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374072#pullrequestreview-2555737923
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5c55ccd9492a158b3cb8799366aadc22676c0cb7 is a merge and has no patch of its own.]
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

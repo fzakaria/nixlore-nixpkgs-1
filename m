@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocketsphinx: 5.0.3 -> 5.0.4
-Date: Thu, 16 Jan 2025 11:48:16 +0000
-Message-ID: <373693.merged.1737028096@nixpkgs.nixlore.dev>
-In-Reply-To: <373693@nixpkgs.nixlore.dev>
-References: <373693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/home-assistant: update unit_system options
+Date: Thu, 16 Jan 2025 12:06:20 +0000
+Message-ID: <374025.merged.1737029180@nixpkgs.nixlore.dev>
+In-Reply-To: <374025@nixpkgs.nixlore.dev>
+References: <374025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373693
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374025
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28e97f12035bb5d2f1305772f328e1531a642649.
+Merged into master as f1ee91a5ba147d9b0f37909b983193df1867fc46.

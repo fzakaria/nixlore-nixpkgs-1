@@ -1,30 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hoarder: init at 0.21.0
-Date: Thu, 16 Jan 2025 17:23:13 +0000
-Message-ID: <374312.rc1918930272@nixpkgs.nixlore.dev>
-In-Reply-To: <374312.patch.fa228b01a9df@nixpkgs.nixlore.dev>
-References: <374312@nixpkgs.nixlore.dev> <374312.patch.fa228b01a9df@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_kitty:_0.38.1_=E2=86=92_0.39.0?=
+Date: Thu, 16 Jan 2025 17:23:34 +0000
+Message-ID: <374346.closed.1737048214@nixpkgs.nixlore.dev>
+In-Reply-To: <374346@nixpkgs.nixlore.dev>
+References: <374346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374312#discussion_r1918930272
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374346
+X-GitHub-Login: Rishik-Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/hoarder/package.nix b/pkgs/by-name/ho/hoarder/package.nix
-> @@ -0,0 +1,136 @@
-> [...]
-> +  pname = "hoarder";
-> +  inherit version;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "hoarder-app";
-> +    repo = "hoarder";
-> +    rev = "v${finalAttrs.version}";
-> +    sha256 = "sha256-3xgpiqq+BV0a/OlcQiGDt59fYNF+zP0+HPeBCRiZj48=";
-
-```suggestion
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-3xgpiqq+BV0a/OlcQiGDt59fYNF+zP0+HPeBCRiZj48=";
-```
+Closed without merging.

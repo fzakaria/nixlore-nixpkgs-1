@@ -1,31 +1,26 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo: fix install check phase when cross
-Date: Thu, 16 Jan 2025 05:08:45 +0000
-Message-ID: <374228.patch.419c11664443@nixpkgs.nixlore.dev>
-In-Reply-To: <374228@nixpkgs.nixlore.dev>
-References: <374228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harper: 0.15.0 -> 0.16.0
+Date: Thu, 16 Jan 2025 05:16:24 +0000
+Message-ID: <374164.rc1917763827@nixpkgs.nixlore.dev>
+In-Reply-To: <374164.patch.c0d94a364ed4@nixpkgs.nixlore.dev>
+References: <374164@nixpkgs.nixlore.dev> <374164.patch.c0d94a364ed4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374228/commits/419c116644439d6e526f75c7799e353f035b3f93
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374164#discussion_r1917763827
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/rust/cargo.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ha/harper/package.nix b/pkgs/by-name/ha/harper/package.nix
+> @@ -6,16 +6,16 @@
+>  
+>  rustPlatform.buildRustPackage rec {
+>    pname = "harper";
+> -  version = "0.15.0";
+> +  version = "0.16.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "elijah-potter";
 
-diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
-index 6ece7c304fc5..7000f1daadd4 100644
---- a/pkgs/development/compilers/rust/cargo.nix
-+++ b/pkgs/development/compilers/rust/cargo.nix
-@@ -65,7 +65,7 @@ rustPlatform.buildRustPackage.override {
-   doInstallCheck = !stdenv.hostPlatform.isStatic && stdenv.hostPlatform.isElf;
-   installCheckPhase = ''
-     runHook preInstallCheck
--    readelf -a $out/bin/.cargo-wrapped | grep -F 'Shared library: [libcurl.so'
-+    ${stdenv.cc.targetPrefix}readelf -a $out/bin/.cargo-wrapped | grep -F 'Shared library: [libcurl.so'
-     runHook postInstallCheck
-   '';
- 
+We should probably change the owner and `meta` to point at the new repository (Elijah moved the repo under the Automattic organization)

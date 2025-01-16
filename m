@@ -1,17 +1,15 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.graph-tool: 2.80 -> 2.85
-Date: Thu, 16 Jan 2025 08:46:24 +0000
-Message-ID: <373989.r2555236140@nixpkgs.nixlore.dev>
-In-Reply-To: <373989@nixpkgs.nixlore.dev>
-References: <373989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsync: 3.3.0 -> 3.4.1
+Date: Thu, 16 Jan 2025 08:48:11 +0000
+Message-ID: <373845.c2594904404@nixpkgs.nixlore.dev>
+In-Reply-To: <373845@nixpkgs.nixlore.dev>
+References: <373845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373989#pullrequestreview-2555236140
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373845#issuecomment-2594904404
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mjoerg <mjoerg@users.noreply.github.com>
+Also picked to staging-next PR https://github.com/NixOS/nixpkgs/pull/371501

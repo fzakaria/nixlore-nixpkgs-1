@@ -1,15 +1,19 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vdrift: fix cross build, misc. cleanup
-Date: Thu, 16 Jan 2025 23:09:00 +0000
-Message-ID: <373467.merged.1737068940@nixpkgs.nixlore.dev>
-In-Reply-To: <373467@nixpkgs.nixlore.dev>
-References: <373467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gallery-dl: 1.28.3 -> 1.28.4, refactor
+Date: Thu, 16 Jan 2025 23:50:20 +0000
+Message-ID: <373237.r2557671530@nixpkgs.nixlore.dev>
+In-Reply-To: <373237@nixpkgs.nixlore.dev>
+References: <373237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373467
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373237#pullrequestreview-2557671530
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac429ef6c6f26cee993a3be34bb020943da2ffa6.
+Approved.
+
+Diff LGTM, I didn't test tho
+
+Reviewed-by: lucasew <lucasew@users.noreply.github.com>

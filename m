@@ -1,30 +1,40 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
-Date: Thu, 16 Jan 2025 20:23:24 +0000
-Message-ID: <373563.c2596822156@nixpkgs.nixlore.dev>
-In-Reply-To: <373563@nixpkgs.nixlore.dev>
-References: <373563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release 24.11] pnpm_10: init at 10.0.0
+Date: Thu, 16 Jan 2025 20:26:26 +0000
+Message-ID: <374000.c2596826850@nixpkgs.nixlore.dev>
+In-Reply-To: <374000@nixpkgs.nixlore.dev>
+References: <374000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#issuecomment-2596822156
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374000#issuecomment-2596826850
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get 404 for one of the sources: https://codeload.github.com/mlodewijck/pyunormalize/tar.gz/refs/tags/4b45c576567fb0293acb93a308c97cbaba3caa5f
-```
-error: builder for '/nix/store/89mnhp5bgfv90gix6l9rpb6ppnx5zzs3-source.drv' failed with exit code 1;
-       last 8 log lines:
-       >
-       > trying https://github.com/mlodewijck/pyunormalize/archive/refs/tags/4b45c576567fb0293acb93a308c97cbaba3caa5f.tar.gz
-       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-       >                                  Dload  Upload   Total   Spent    Left  Speed
-       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-       > curl: (22) The requested URL returned error: 404
-       > error: cannot download source from any mirror
-       For full logs, run 'nix log /nix/store/89mnhp5bgfv90gix6l9rpb6ppnx5zzs3-source.drv'.
-error: 1 dependencies of derivation '/nix/store/psiv0j6rz2ndcg8wjp2hwqpa8mckn6p6-python3.12-pyunormalize-16.0.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/4j1yx8f2wy02lwb03y00y1yqbrkfcdii-python3.12-web3-7.6.1.drv' failed to build
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374000`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pnpm_10
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pnpm_10
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pnpm_10

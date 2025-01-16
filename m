@@ -1,23 +1,15 @@
-From: "mastoca" <mastoca@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.5.4 -> 0.5.5
-Date: Thu, 16 Jan 2025 15:30:17 +0000
-Message-ID: <373234.rc1918763812@nixpkgs.nixlore.dev>
-In-Reply-To: <373234.rc1918723903@nixpkgs.nixlore.dev>
-References: <373234@nixpkgs.nixlore.dev> <373234.rc1918723903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geonkick: 3.5.0 -> 3.5.1
+Date: Thu, 16 Jan 2025 15:35:00 +0000
+Message-ID: <373439.merged.1737041700@nixpkgs.nixlore.dev>
+In-Reply-To: <373439@nixpkgs.nixlore.dev>
+References: <373439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373234#discussion_r1918763812
-X-GitHub-Login: mastoca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373439
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-> @@ -129,7 +131,7 @@ let
->    wrapperArgs = builtins.concatStringsSep " " wrapperOptions;
->  
->    goBuild =
-> -    if enableCuda then buildGoModule.override { stdenv = overrideCC stdenv gcc12; } else buildGoModule;
-> +    if enableGPU then buildGoModule.override { stdenv = overrideCC stdenv gcc12; } else buildGoModule;
-
-I think it may have something to do with cuda 11...I'm going from memory.
+Merged into master as a6616b2bbd7378db8d675a6a70aa42a04ff3e32c.

@@ -1,52 +1,70 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] octopus: fix build
-Date: Thu, 16 Jan 2025 21:10:28 +0000
-Message-ID: <374380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] scalapack: fix cmake files and version string
+Date: Thu, 16 Jan 2025 21:10:29 +0000
+Message-ID: <374380.patch.a381f040e9c0@nixpkgs.nixlore.dev>
+In-Reply-To: <374380@nixpkgs.nixlore.dev>
+References: <374380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374380/commits/a381f040e9c0014fd9826d34be2968ad1a5611d7
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix fallout of https://github.com/NixOS/nixpkgs/pull/373686
-
-scalapack has started to use target aliases  in the form of MPI::MPI_lang. Octopus only discovers MPI's Fortran component and does not set MPI::MPI_C. Scalapack discovery fails with unset MPI::MPI_C.
-
-## Things done
-* Re-introduce fix for cmake files in scalapack, which has been removed in the update.
-* Patch scalapack to show correct version (the respective commit was made after the scalapack release).
-* Patch octopus cmake files to work with scalapack 2.2.2
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sc/scalapack/package.nix | 21 +++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374380
-base-commit: a4d40d6af83ce626a14fcc11408d312ee1b209ff
+diff --git a/pkgs/by-name/sc/scalapack/package.nix b/pkgs/by-name/sc/scalapack/package.nix
+index cf5d8a5e4480..3c5485c2318c 100644
+--- a/pkgs/by-name/sc/scalapack/package.nix
++++ b/pkgs/by-name/sc/scalapack/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+   mpiCheckPhaseHook,
+   mpi,
+@@ -18,14 +19,22 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "Reference-ScaLAPACK";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-KDMW/D7ubGaD2L7eTwULJ04fAYDPAKl8xKPZGZMkeik=";
++    tag = "v${version}";
++    hash = "sha256-KDMW/D7ubGaD2L7eTwULJ04fAYDPAKl8xKPZGZMkeik=";
+   };
+ 
+   passthru = { inherit (blas) isILP64; };
+ 
+   __structuredAttrs = true;
+ 
++  patches = [
++    (fetchpatch {
++      name = "version-string";
++      url = "https://github.com/Reference-ScaLAPACK/scalapack/commit/76cc1ed3032e9a4158a4513c9047c3746b269f04.patch";
++      hash = "sha256-kmllLa9GUeTrHRYeS0yIk9I8LwaIoEytdyQGRuinn3A=";
++    })
++  ];
++
+   # Required to activate ILP64.
+   # See https://github.com/Reference-ScaLAPACK/scalapack/pull/19
+   postPatch = lib.optionalString passthru.isILP64 ''
+@@ -76,6 +85,14 @@ stdenv.mkDerivation rec {
+   # sometimes fail due to this
+   checkFlags = [ "ARGS=--timeout 10000" ];
+ 
++  postFixup = ''
++    # _IMPORT_PREFIX, used to point to lib, points to dev output. Every package using the generated
++    # cmake file will thus look for the library in the dev output instead of out.
++    # Use the absolute path to $out instead to fix the issue.
++    substituteInPlace  $dev/lib/cmake/scalapack-${version}/scalapack-targets-release.cmake \
++      --replace "\''${_IMPORT_PREFIX}" "$out"
++  '';
++
+   meta = with lib; {
+     homepage = "http://www.netlib.org/scalapack/";
+     description = "Library of high-performance linear algebra routines for parallel distributed memory machines";

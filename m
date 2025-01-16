@@ -1,47 +1,29 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314: 3.14.0a2 -> 3.14.0a4
-Date: Thu, 16 Jan 2025 14:26:02 +0000
-Message-ID: <366127.c2595871292@nixpkgs.nixlore.dev>
-In-Reply-To: <366127@nixpkgs.nixlore.dev>
-References: <366127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nik4: init at 1.8
+Date: Thu, 16 Jan 2025 15:33:04 +0000
+Message-ID: <366194.rc1918768190@nixpkgs.nixlore.dev>
+In-Reply-To: <366194.patch.cc192b69143c@nixpkgs.nixlore.dev>
+References: <366194@nixpkgs.nixlore.dev> <366194.patch.cc192b69143c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366127#issuecomment-2595871292
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366194#discussion_r1918768190
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> currently brokeen, because something started referencing openssl.dev
+> diff --git a/pkgs/by-name/op/openstreetmap-carto/package.nix b/pkgs/by-name/op/openstreetmap-carto/package.nix
+> @@ -0,0 +1,211 @@
+> [...]
+> +        "${noto-fonts}/share/fonts/noto"
+> +        "${hanazono}/share/fonts/truetype"
+> +      ];
+> +    };
+> +
+> +    # The original get-fonts.sh is currently broken, see https://github.com/gravitystorm/openstreetmap-carto/issues/5013
+> +    # This original script also does not aim to be reproducible. It does not do any commit pinning or checksumming.
+> +    get-fonts = writeShellApplication {
 
-As a result of git bisect, this was the commit that broke our build.
-https://github.com/python/cpython/pull/127302
+We shouldn't need to copy them. If I understand correctly, create a store path with all the needed font with `symlinkJoin` like you did, then patching font.mss [here](https://github.com/gravitystorm/openstreetmap-carto/blob/master/style/fonts.mss#L53) to make it use it would be better (at least more aligned with what I've seen in nixpkgs).
 
-If I delete the following line, I can build, but I have no idea why. 🤷
-https://github.com/python/cpython/blob/f26daa9470925120f6336ca508f7ea193b00a3f4/Lib/sysconfig/__main__.py#L238
-
-```diff
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index c5bb4b556432..c9659d6cbdc6 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -294,7 +294,7 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
-   ] ++ optionals (pythonOlder "3.12") [
-     # https://github.com/python/cpython/issues/90656
-     ./loongarch-support.patch
--  ] ++ optionals (pythonAtLeast "3.12") [
-+  ] ++ optionals (pythonAtLeast "3.12" && pythonOlder "3.14") [
-     ./3.12/CVE-2024-12254.patch
-   ] ++ optionals (pythonAtLeast "3.11" && pythonOlder "3.13") [
-     # backport fix for https://github.com/python/cpython/issues/95855
-@@ -337,6 +337,9 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
-     substituteInPlace "Lib/tkinter/tix.py" --replace-fail \
-       "os.environ.get('TIX_LIBRARY')" \
-       "os.environ.get('TIX_LIBRARY') or '${tclPackages.tix}/lib'"
-+  '' + optionalString (pythonAtLeast "3.14") ''
-+    substituteInPlace "Lib/sysconfig/__main__.py" \
-+      --replace-fail "json.dump(get_config_vars(), f, indent=2)" "..."
-   '';
- 
-   env = {
-```
+In fact, the very principle of `get-fonts` is not really what we do with nix/nixos (because, as you said elsewhere, it is neither reproducible nor predictable).

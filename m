@@ -1,45 +1,99 @@
-From: "DaGenix" <DaGenix@users.noreply.github.com>
+From: "Palmer Cox" <p@lmercox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.hypercorn: 0.16.0 -> 0.17.3
-Date: Thu, 16 Jan 2025 06:39:50 +0000
-Message-ID: <374235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.hypercorn: 0.16.0 -> 0.17.3
+Date: Thu, 16 Jan 2025 06:39:51 +0000
+Message-ID: <374235.patch.5fa6fba16f38@nixpkgs.nixlore.dev>
+In-Reply-To: <374235@nixpkgs.nixlore.dev>
+References: <374235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374235/commits/5fa6fba16f3898e1e61868b119ef079b49fa1281
 X-GitHub-Login: DaGenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+https://github.com/pgjones/hypercorn/blob/0.17.3/CHANGELOG.rs
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
 ---
+ .../python-modules/hypercorn/default.nix      | 29 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374235
-base-commit: fe150d9234eea066ed984ee065d31bf58ec3e6b8
+diff --git a/pkgs/development/python-modules/hypercorn/default.nix b/pkgs/development/python-modules/hypercorn/default.nix
+index 2ac0cb8e381a..26c134aa5e30 100644
+--- a/pkgs/development/python-modules/hypercorn/default.nix
++++ b/pkgs/development/python-modules/hypercorn/default.nix
+@@ -3,10 +3,13 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   pythonOlder,
+-  exceptiongroup,
++  aioquic,
+   h11,
+   h2,
++  httpx,
+   priority,
++  trio,
++  uvloop,
+   wsproto,
+   poetry-core,
+   pytest-asyncio,
+@@ -16,16 +19,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "hypercorn";
+-  version = "0.16.0";
+-  format = "pyproject";
++  version = "0.17.3";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.11"; # missing taskgroup dependency
+ 
+   src = fetchFromGitHub {
+     owner = "pgjones";
+     repo = "Hypercorn";
+-    rev = version;
+-    hash = "sha256-pIUZCQmC3c6FiV0iMMwJGs9TMi6B/YM+vaSx//sAmKE=";
++    tag = version;
++    hash = "sha256-AtSMURz1rOr6VTQ7L2EQ4XZeKVEGTPXTbs3u7IhnZo8";
+   };
+ 
+   postPatch = ''
+@@ -35,27 +38,31 @@ buildPythonPackage rec {
+   build-system = [ poetry-core ];
+ 
+   dependencies = [
+-    exceptiongroup
+     h11
+     h2
+     priority
+     wsproto
+   ];
+ 
++  optional-dependencies = {
++    h3 = [ aioquic ];
++    trio = [ trio ];
++    uvloop = [ uvloop ];
++  };
++
+   nativeCheckInputs = [
++    httpx
+     pytest-asyncio
+     pytest-trio
+     pytestCheckHook
+-  ];
++  ] ++ lib.flatten (lib.attrValues optional-dependencies);
+ 
+-  disabledTests = [
+-    # https://github.com/pgjones/hypercorn/issues/217
+-    "test_startup_failure"
+-  ];
++  __darwinAllowLocalNetworking = true;
+ 
+   pythonImportsCheck = [ "hypercorn" ];
+ 
+   meta = with lib; {
++    changelog = "https://github.com/pgjones/hypercorn/blob/${src.tag}/CHANGELOG.rst";
+     homepage = "https://github.com/pgjones/hypercorn";
+     description = "ASGI web server inspired by Gunicorn";
+     mainProgram = "hypercorn";

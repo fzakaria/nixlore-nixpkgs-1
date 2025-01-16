@@ -1,19 +1,15 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "deftdawg" <deftdawg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunacy: 10.10 -> 10.11
-Date: Thu, 16 Jan 2025 06:55:18 +0000
-Message-ID: <374224.c2594668723@nixpkgs.nixlore.dev>
-In-Reply-To: <374224@nixpkgs.nixlore.dev>
-References: <374224@nixpkgs.nixlore.dev>
+Subject: Re: Torzu: udev rules have no effect on Joycons
+Date: Thu, 16 Jan 2025 06:56:01 +0000
+Message-ID: <374238.c2594669627@nixpkgs.nixlore.dev>
+In-Reply-To: <374238@nixpkgs.nixlore.dev>
+References: <374238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374224#issuecomment-2594668723
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374238#issuecomment-2594669627
+X-GitHub-Login: deftdawg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 374224`
+@liamwhite, would you happen to know these udev rules should still work on a properly configured system?

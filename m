@@ -1,47 +1,61 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.nvzone-typr: fix sort and pname
-Date: Thu, 16 Jan 2025 21:25:29 +0000
-Message-ID: <374382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.nvzone-typr: fix sort and pname
+Date: Thu, 16 Jan 2025 21:25:30 +0000
+Message-ID: <374382.patch.9ad4df07cd76@nixpkgs.nixlore.dev>
+In-Reply-To: <374382@nixpkgs.nixlore.dev>
+References: <374382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374382/commits/9ad4df07cd76960d96a8f134b566fe1b742d74a5
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 updater keeps trying to rename it
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/vim/plugins/generated.nix         | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374382
-base-commit: 5df43628fdf08d642be8ba5b3625a6c70731c19c
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 19c5fd9abbcf..2ac7329036cc 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -10145,6 +10145,18 @@ final: prev:
+     meta.homepage = "https://github.com/nvzone/minty/";
+   };
+ 
++  nvzone-typr = buildVimPlugin {
++    pname = "nvzone-typr";
++    version = "2025-01-15";
++    src = fetchFromGitHub {
++      owner = "nvzone";
++      repo = "typr";
++      rev = "a60c7f237be94d4b39228a3bd2ced80fe9fe2781";
++      sha256 = "0hbd85s2d28832qqy0lnm7f2iqa5n5s16h7n10hsm9iawi0z2ll9";
++    };
++    meta.homepage = "https://github.com/nvzone/typr/";
++  };
++
+   nvzone-volt = buildVimPlugin {
+     pname = "nvzone-volt";
+     version = "2024-12-31";
+@@ -13315,18 +13327,6 @@ final: prev:
+     meta.homepage = "https://github.com/leafgarland/typescript-vim/";
+   };
+ 
+-  nvzone-typr = buildVimPlugin {
+-    pname = "typr";
+-    version = "2025-01-15";
+-    src = fetchFromGitHub {
+-      owner = "nvzone";
+-      repo = "typr";
+-      rev = "a60c7f237be94d4b39228a3bd2ced80fe9fe2781";
+-      sha256 = "0hbd85s2d28832qqy0lnm7f2iqa5n5s16h7n10hsm9iawi0z2ll9";
+-    };
+-    meta.homepage = "https://github.com/nvzone/typr/";
+-  };
+-
+   typst-conceal-vim = buildVimPlugin {
+     pname = "typst-conceal.vim";
+     version = "2023-10-13";

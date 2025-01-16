@@ -1,17 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: tailwindcss v4.0
-Date: Wed, 15 Jan 2025 23:06:59 +0000
-Message-ID: <374004.c2594118101@nixpkgs.nixlore.dev>
-In-Reply-To: <374004@nixpkgs.nixlore.dev>
-References: <374004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsync: 3.3.0 -> 3.4.1
+Date: Thu, 16 Jan 2025 00:19:24 +0000
+Message-ID: <373845.c2594196257@nixpkgs.nixlore.dev>
+In-Reply-To: <373845@nixpkgs.nixlore.dev>
+References: <373845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374004#issuecomment-2594118101
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373845#issuecomment-2594196257
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd love to have a built from source version and would be happy to work with you to get it merged. 
-
-Will v4 be that different from v3 though? I hate to version the package just for a temporary overlap.
+Bumped to 3.4.1 with the regression fix. Flagged the PR as security related, out of caution, for the new use-after-free even if it does not look exploitable.

@@ -1,47 +1,27 @@
-From: "Lorenz Leutgeb" <lorenz@leutgeb.xyz>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_benchexec:_3.21_=E2=86=92_3.27?=
-Date: Thu, 16 Jan 2025 10:55:29 +0000
-Message-ID: <374278.patch.29e175caa746@nixpkgs.nixlore.dev>
-In-Reply-To: <374278@nixpkgs.nixlore.dev>
-References: <374278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apbs: fix compiler flag passing
+Date: Thu, 16 Jan 2025 10:55:31 +0000
+Message-ID: <374252.rc1918247660@nixpkgs.nixlore.dev>
+In-Reply-To: <374252.rc1918129222@nixpkgs.nixlore.dev>
+References: <374252@nixpkgs.nixlore.dev> <374252.rc1918129222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374278/commits/29e175caa7462eb3d7d222538ee61ea12c5f83a0
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374252#discussion_r1918247660
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/benchexec/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ap/apbs/package.nix b/pkgs/by-name/ap/apbs/package.nix
+> @@ -95,12 +92,9 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      "-DENABLE_TESTS=1"
+> +    "-DCMAKE_C_FLAGS=-Wno-error=incompatible-pointer-types"
+>    ];
+>  
+> -  env = lib.optionalAttrs stdenv.cc.isClang {
+> -    NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-function-pointer-types";
+> -  };
+> -
 
-diff --git a/pkgs/by-name/be/benchexec/package.nix b/pkgs/by-name/be/benchexec/package.nix
-index be860eaad4d0..bca21cbc4506 100644
---- a/pkgs/by-name/be/benchexec/package.nix
-+++ b/pkgs/by-name/be/benchexec/package.nix
-@@ -9,17 +9,22 @@
- }:
- python3.pkgs.buildPythonApplication rec {
-   pname = "benchexec";
--  version = "3.21";
-+  version = "3.27";
- 
-   src = fetchFromGitHub {
-     owner = "sosy-lab";
-     repo = "benchexec";
-     rev = version;
--    hash = "sha256-bE3brmmLHZQakDKvd47I1hm9Dcsu6DrSeJyjWWtEZWI=";
-+    hash = "sha256-lokz7klAQAascij0T/T43/PrbMh6ZUAvFnIqg13pVUk=";
-   };
- 
-   pyproject = true;
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'setuptools ==' 'setuptools >='
-+  '';
-+
-   nativeBuildInputs = with python3.pkgs; [ setuptools ];
- 
-   # NOTE: CPU Energy Meter is not added,
+The current version also works perfectly fine with `llvmPackages.stdenv` :sheep: :tada:

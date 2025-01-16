@@ -1,12 +1,12 @@
 From: "ruro" <ruro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Python fix venv
-Date: Thu, 16 Jan 2025 17:29:55 +0000
-Message-ID: <358823.rc1918939581@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jan 2025 17:58:07 +0000
+Message-ID: <358823.rc1918974453@nixpkgs.nixlore.dev>
 In-Reply-To: <358823.rc1905635502@nixpkgs.nixlore.dev>
 References: <358823@nixpkgs.nixlore.dev> <358823.rc1905635502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358823#discussion_r1918939581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358823#discussion_r1918974453
 X-GitHub-Login: ruro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,18 +23,12 @@ Content-Transfer-Encoding: 8bit
 > +                  echo "import os" >> "$out/bin/$prg"
 > +                  echo 'os.environ["NIX_PYTHON_IN_ENV"] = "true"' >> "$out/bin/$prg"
 
-> Could be that at some point something else in nixpkgs wraps a wrapped python executable and then this code tries to undo the preamble which proceeds to delete the other wrap because it ended up on the same line.
+Actually, now that I started thinking about the `.$prg-wrapped` scripts, I am suddenly unsure if the current "unwrapping" implementation is 100% correct.
 
-I don't think that this is possible, because that would imply that this hypothetical wrapping code inserts the code onto the same line with already existing code (which is broken anyway) instead of inserting a new line (like this wrapping code does).
+The "wrapping" performed in `wrap-python.nix` consists of two parts:
+1) `$prg` - is a bash script produced by `wrapProgram` that add stuff to `$PATH`, sets `PYTHONNOUSERSITE` and then calls `.$prg-wrapped` (2)
+2) `.$prg-wrapped` - is a patched version of the original python script that is being wrapped, but with a magic preamble that sets `argv[0]` back to `$prg` (1) and sets up the site dir appropriately
 
-If anything, I think that my proposed solution might be slightly more robust, because it would actually verify (by checking for the presence of the magic comment) that the script that we are trying to unwrap **was** actually wrapped by `wrap-python.nix`.
+The current "unwrapping" logic replaces `$prg` with `.$prg-wrapped`, but with the `argv[0]` and site dir logic disabled and with a different shebang (pointing to the python interpreter with the correct environment setup).
 
-Also, I noticed, that the current code doesn't clean up the `.$prg-wrapped` scripts after replacing `$prg` with the proper "unwrapped" version.
-
-> As for the still remaining reference, yeah you're right I didn't think of that. With my solution it's not possible to get rid of it.
-
-I think, that once we've verified that the `NIX_PYTHON_ENV_PREAMBLE` comment is present in the file, removing the old shebang line should be 100% safe, since the shebang line **must** be the first line in the script for it to function as a shebang in the first place.
-
----
-
-Please, let me know if you are planning on adding any of the changes that I've suggested in the previous review. No pressure, if you are busy or unwilling to add these changes (I understand your reasoning for implementing the current approach, even if I still think that we ought to try to remove as much of this wrapping/unwrapping cruft as possible). I'd just like to know if it's worth waiting for you to add these changes or if I should make my own PR.
+However, this might be subtly wrong, since it only accounts for (2) in the original wrapping logic. At the very least, `PYTHONNOUSERSITE` is no longer being set. Additionally, `PATH` isn't being set correctly (although it seems that this problem is present in the current master anyway). I think that ideally, the currently constructed `bin` folder should be added to the `PATH`.

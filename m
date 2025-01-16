@@ -1,49 +1,86 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libspatialindex: fix on Darwin
-Date: Thu, 16 Jan 2025 00:25:10 +0000
-Message-ID: <374177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libspatialindex: fix on Darwin
+Date: Thu, 16 Jan 2025 00:25:11 +0000
+Message-ID: <374177.patch.17c76b0312a9@nixpkgs.nixlore.dev>
+In-Reply-To: <374177@nixpkgs.nixlore.dev>
+References: <374177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374177/commits/17c76b0312a9ca0cf15fc02f73f7a998b3c1c7a7
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Recent bump to 2.1.0 changed the soversion from 7 to 8. It broke python3-rtree as follows:
+Recent bump to 2.1.0 changed the soversion from 7 to 8. It broke
+python3-rtree as follows:
 
 OSError: Could not load libspatialindex_c library
 
-## Things done
+Instead of bumping the version in postFixup, disable rpath in cmake
+instructions.
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-Authored-By: Reno Dakota <paparodeo@proton.me>
 ---
+ .../li/libspatialindex/no-rpath-for-darwin.diff       | 11 +++++++++++
+ pkgs/by-name/li/libspatialindex/package.nix           | 11 +++++------
+ 2 files changed, 16 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/by-name/li/libspatialindex/no-rpath-for-darwin.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374177
-base-commit: 235caa7edf688e0c5f0795d00ea0d4835aa210b1
+diff --git a/pkgs/by-name/li/libspatialindex/no-rpath-for-darwin.diff b/pkgs/by-name/li/libspatialindex/no-rpath-for-darwin.diff
+new file mode 100644
+index 000000000000..d26dec8cdb99
+--- /dev/null
++++ b/pkgs/by-name/li/libspatialindex/no-rpath-for-darwin.diff
+@@ -0,0 +1,11 @@
++--- a/src/CMakeLists.txt
+++++ b/src/CMakeLists.txt
++@@ -248,7 +248,7 @@ if(HAVE_BCOPY)
++ endif()
++ 
++ 
++-if(APPLE)
+++if(FALSE)
++   set(MACOSX_RPATH ON)
++   set_target_properties(spatialindex spatialindex_c
++                         PROPERTIES INSTALL_NAME_DIR "@rpath")
+diff --git a/pkgs/by-name/li/libspatialindex/package.nix b/pkgs/by-name/li/libspatialindex/package.nix
+index 1c07b6dae6ea..ad39600beb19 100644
+--- a/pkgs/by-name/li/libspatialindex/package.nix
++++ b/pkgs/by-name/li/libspatialindex/package.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   fetchFromGitHub,
+   cmake,
+-  fixDarwinDylibNames,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -17,11 +16,15 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-a2CzRLHdQMnVhHZhwYsye4X644r8gp1m6vU2CJpSRpU=";
+   };
+ 
++  patches = [
++    ./no-rpath-for-darwin.diff
++  ];
++
+   postPatch = ''
+     patchShebangs test/
+   '';
+ 
+-  nativeBuildInputs = [ cmake ] ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
++  nativeBuildInputs = [ cmake ];
+ 
+   cmakeFlags = [
+     (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
+@@ -37,10 +40,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doCheck = true;
+ 
+-  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    install_name_tool -change "@rpath/libspatialindex.7.dylib" "$out/lib/libspatialindex.7.dylib" $out/lib/libspatialindex_c.dylib
+-  '';
+-
+   meta = {
+     description = "Extensible spatial index library in C++";
+     homepage = "https://libspatialindex.org";

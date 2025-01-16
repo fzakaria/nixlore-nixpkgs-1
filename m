@@ -1,27 +1,26 @@
-From: "skowalak" <skowalak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gqlgen: init at 0.17.63
-Date: Thu, 16 Jan 2025 09:45:06 +0000
-Message-ID: <374121.rc1918141512@nixpkgs.nixlore.dev>
-In-Reply-To: <374121.rc1917540258@nixpkgs.nixlore.dev>
-References: <374121@nixpkgs.nixlore.dev> <374121.rc1917540258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitleaks: 8.23.0 -> 8.23.1
+Date: Thu, 16 Jan 2025 09:45:35 +0000
+Message-ID: <374259.c2595036272@nixpkgs.nixlore.dev>
+In-Reply-To: <374259@nixpkgs.nixlore.dev>
+References: <374259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374121#discussion_r1918141512
-X-GitHub-Login: skowalak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374259#issuecomment-2595036272
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gq/gqlgen/package.nix b/pkgs/by-name/gq/gqlgen/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  subPackages = [ "." ];
-> +
-> +  env.CGO_ENABLED = 0;
-> +
-> +  checkFlags = [
-> +    "-skip=^TestGenerate$" # skip tests that want to run `go mod tidy`
-> +  ];
-> +
+## `nixpkgs-review` result
 
-Thank you! Done.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374259`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitleaks

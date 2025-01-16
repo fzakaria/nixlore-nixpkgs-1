@@ -1,78 +1,61 @@
-From: "Matthew T. Pham (NixOS)" <mtpham.nixos@protonmail.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nanobench: init at 4.3.11
-Date: Thu, 16 Jan 2025 10:02:57 +0000
-Message-ID: <374269.patch.e356d3187c68@nixpkgs.nixlore.dev>
-In-Reply-To: <374269@nixpkgs.nixlore.dev>
-References: <374269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wrapFirefox: make `makeWrapperArgs` overridable
+Date: Thu, 16 Jan 2025 10:04:48 +0000
+Message-ID: <374270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374269/commits/e356d3187c68516306baaee890308e246166e83b
-X-GitHub-Login: mtpham99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374270
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nanobench/package.nix | 53 +++++++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/na/nanobench/package.nix
+This PR allows changing the wrapper's `makeWrapperArgs` via `overrideAttrs` utilizing `__structuredAttrs = true` and `mkDerivation`'s fixed-point arguments support.
 
-diff --git a/pkgs/by-name/na/nanobench/package.nix b/pkgs/by-name/na/nanobench/package.nix
-new file mode 100644
-index 000000000000..af59b41ee20b
---- /dev/null
-+++ b/pkgs/by-name/na/nanobench/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  cmake,
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "nanobench";
-+  version = "4.3.11";
-+
-+  src = fetchFromGitHub {
-+    owner = "martinus";
-+    repo = "nanobench";
-+    tag = "v${version}";
-+    hash = "sha256-6OoVU31cNY0pIYpK/PdB9Qej+9IJo7+fHFQCTymBVrk=";
-+  };
-+
-+  patches = [
-+    # Missing header from a test file. Required for compiling as of gcc13. Patched in commit from master branch.
-+    # Remove on next release.
-+    (fetchpatch {
-+      url = "https://github.com/martinus/nanobench/commit/e4327893194f06928012eb81cabc606c4e4791ac.patch";
-+      hash = "sha256-vmpohg9TbIxT+p4JerWh/QBcZ3/+1gPSNf15sqW6leM=";
-+    })
-+
-+    # Change cmake install directories to conventional locations. Patches from unmerged pull request.
-+    # Remove when merged upstream.
-+    (fetchpatch {
-+      url = "https://github.com/martinus/nanobench/pull/98/commits/92c6995ccaebbda87fed13de8eaf3d135d1af0c0.patch";
-+      hash = "sha256-JwCpwSRzV1qnwwcJIGEJWxthT4Vj12TXhAGG0bc8KGM=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/martinus/nanobench/pull/98/commits/17a1f0b598a09d399dd492c72bca5b48ad76c794.patch";
-+      hash = "sha256-2lOD63qN7gywUQxrdSRVyddpzcQjjeWOrA3hqu7x+CY=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Simple, fast, accurate single-header microbenchmarking functionality for C++11/14/17/20";
-+    homepage = "https://nanobench.ankerl.com/";
-+    changelog = "https://github.com/martinus/nanobench/releases/tag/v${version}";
-+    platforms = lib.platforms.all;
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ mtpham99 ];
-+  };
-+}
+Example use case:
+```
+firefox.overrideAttrs (
+  previousAttrs:
+  {
+    makeWrapperArgs = previousAttrs.makeWrapperArgs ++ [
+      "--set-default"
+      "MOZ_USE_XINPUT2"
+      "1"
+    ];
+  })
+```
+I preserved the overriding behaviour of the `libs` and `gtk_modules` for compatibility purposes.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374270
+base-commit: ace00c06917431774b1f10a572f3c28db46cd0ab

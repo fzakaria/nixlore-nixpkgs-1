@@ -1,72 +1,46 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "GKHWB" <GKHWB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] firefox: Remove obsolete native host configurations
-Date: Thu, 16 Jan 2025 00:15:02 +0000
-Message-ID: <374175.patch.4545eb3e01b7@nixpkgs.nixlore.dev>
-In-Reply-To: <374175@nixpkgs.nixlore.dev>
-References: <374175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jellyfin-tui: init at v1.0.5
+Date: Thu, 16 Jan 2025 00:21:16 +0000
+Message-ID: <374176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374175/commits/4545eb3e01b7d9448a4c8bb24cfb85daf4f384da
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374176
+X-GitHub-Login: GKHWB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Warnings were generated since 23.11. It's probably time to clean up.
----
- .../networking/browsers/firefox/wrapper.nix   | 28 ++-----------------
- 1 file changed, 2 insertions(+), 26 deletions(-)
+https://github.com/dhonus/jellyfin-tui
+## Things done
 
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 4790768ab399..48f829e340ae 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -5,10 +5,7 @@
- ## various stuff that can be plugged in
- , ffmpeg, xorg, alsa-lib, libpulseaudio, libcanberra-gtk3, libglvnd, libnotify, opensc
- , adwaita-icon-theme
--, browserpass, gnome-browser-connector, uget-integrator, plasma5Packages, bukubrow, pipewire
--, tridactyl-native
--, fx-cast-bridge
--, keepassxc
-+, pipewire
- , udev
- , libkrb5
- , libva
-@@ -36,7 +33,6 @@ let
-     , icon ? applicationName
-     , wmClass ? applicationName
-     , nativeMessagingHosts ? []
--    , extraNativeMessagingHosts ? []
-     , pkcs11Modules ? []
-     , useGlvnd ? true
-     , cfg ? config.${applicationName} or {}
-@@ -65,27 +61,7 @@ let
-       # PCSC-Lite daemon (services.pcscd) also must be enabled for firefox to access smartcards
-       smartcardSupport = cfg.smartcardSupport or false;
- 
--      deprecatedNativeMessagingHost = option: pkg:
--        if (cfg.${option} or false)
--          then
--            lib.warn "The cfg.${option} argument for `firefox.override` is deprecated, please add `pkgs.${pkg.pname}` to `nativeMessagingHosts` instead"
--            [pkg]
--          else [];
--
--      allNativeMessagingHosts = builtins.map lib.getBin (
--        nativeMessagingHosts
--          ++ deprecatedNativeMessagingHost "enableBrowserpass" browserpass
--          ++ deprecatedNativeMessagingHost "enableBukubrow" bukubrow
--          ++ deprecatedNativeMessagingHost "enableTridactylNative" tridactyl-native
--          ++ deprecatedNativeMessagingHost "enableGnomeExtensions" gnome-browser-connector
--          ++ deprecatedNativeMessagingHost "enableUgetIntegrator" uget-integrator
--          ++ deprecatedNativeMessagingHost "enablePlasmaBrowserIntegration" plasma5Packages.plasma-browser-integration
--          ++ deprecatedNativeMessagingHost "enableFXCastBridge" fx-cast-bridge
--          ++ deprecatedNativeMessagingHost "enableKeePassXC" keepassxc
--          ++ (if extraNativeMessagingHosts != []
--                then lib.warn "The extraNativeMessagingHosts argument for the Firefox wrapper is deprecated, please use `nativeMessagingHosts`" extraNativeMessagingHosts
--                else [])
--       );
-+      allNativeMessagingHosts = builtins.map lib.getBin nativeMessagingHosts;
- 
-        libs = lib.optionals stdenv.hostPlatform.isLinux (
-             [ udev libva libgbm libnotify xorg.libXScrnSaver cups pciutils vulkan-loader ]
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374176
+base-commit: 9e4d5190a9482a1fb9d18adf0bdb83c6e506eaab

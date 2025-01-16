@@ -1,44 +1,15 @@
 From: "roomcays" <roomcays@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] build(deps): bump actions/create-github-app-token from 1.11.0 to 1.11.1 (#371397)
-Date: Thu, 16 Jan 2025 14:35:46 +0000
-Message-ID: <374317.patch.aaa48e94ff7c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_028/100]_[Backport_release-24.11]_build(deps):_bump_acti?= =?utf-8?q?ons/create-github-app-=E2=80=A6?=
+Date: Thu, 16 Jan 2025 14:35:47 +0000
+Message-ID: <374317.patch.52fea37ae0f0@nixpkgs.nixlore.dev>
 In-Reply-To: <374317@nixpkgs.nixlore.dev>
 References: <374317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374317/commits/aaa48e94ff7c2a59761835114b7e627b8d3d578f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374317/commits/52fea37ae0f061486b1724cddefd359e3817e41f
 X-GitHub-Login: roomcays
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [actions/create-github-app-token](https://github.com/actions/create-github-app-token) from 1.11.0 to 1.11.1.
-- [Release notes](https://github.com/actions/create-github-app-token/releases)
-- [Commits](https://github.com/actions/create-github-app-token/compare/v1.11.0...c1a285145b9d317df6ced56c09f525b5c2b6f755)
-
----
-updated-dependencies:
-- dependency-name: actions/create-github-app-token
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <support@github.com>
-(cherry picked from commit ebdb307d51e998a7755bf02731dafd230d27ddd6)
----
- .github/workflows/eval.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index 62505af39dd2..64969dc2b426 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -234,7 +234,7 @@ jobs:
-     steps:
-       # See ./codeowners-v2.yml, reuse the same App because we need the same permissions
-       # Can't use the token received from permissions above, because it can't get enough permissions
--      - uses: actions/create-github-app-token@5d869da34e18e7287c1daad50e0b8ea0f506ce69 # v1.11.0
-+      - uses: actions/create-github-app-token@c1a285145b9d317df6ced56c09f525b5c2b6f755 # v1.11.1
-         id: app-token
-         with:
-           app-id: ${{ vars.OWNER_APP_ID }}
+[nixlore: commit 52fea37ae0f061486b1724cddefd359e3817e41f is a merge and has no patch of its own.]

@@ -1,12 +1,12 @@
 From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ollama: 0.5.4 -> 0.5.5
-Date: Thu, 16 Jan 2025 20:11:09 +0000
-Message-ID: <373234.rc1919141696@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jan 2025 20:12:07 +0000
+Message-ID: <373234.rc1919142669@nixpkgs.nixlore.dev>
 In-Reply-To: <373234.rc1919130465@nixpkgs.nixlore.dev>
 References: <373234@nixpkgs.nixlore.dev> <373234.rc1919130465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373234#discussion_r1919141696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373234#discussion_r1919142669
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    cp -r dist/*/lib/* $out/lib/
 > +  '';
 
-Seems good enough!
+Oh, someone should check that x86_64-darwin's happy. I can't.

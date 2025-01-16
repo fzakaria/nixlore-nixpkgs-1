@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bryanhonof" <bryanhonof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pysilero-vad: 2.0.0 -> 2.0.1
-Date: Thu, 16 Jan 2025 23:43:59 +0000
-Message-ID: <374402.patch.164c6033d9fc@nixpkgs.nixlore.dev>
-In-Reply-To: <374402@nixpkgs.nixlore.dev>
-References: <374402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nix: add option to preface remote machines with a comment
+Date: Thu, 16 Jan 2025 23:46:01 +0000
+Message-ID: <374360.rc1919375791@nixpkgs.nixlore.dev>
+In-Reply-To: <374360.rc1919307666@nixpkgs.nixlore.dev>
+References: <374360@nixpkgs.nixlore.dev> <374360.rc1919307666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374402/commits/164c6033d9fc4f9f463e9a33a0511ef21843ebdb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374360#discussion_r1919375791
+X-GitHub-Login: bryanhonof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysilero-vad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/config/nix-remote-build.nix b/nixos/modules/config/nix-remote-build.nix
+> @@ -1,209 +1,182 @@
+> [...]
+> -    mkMerge
+> -    mkOption
+> -    optional
+> -    optionalString
+> -    types
+> -    versionAtLeast
+> -    ;
+> +    any concatMapStrings concatStringsSep filter getVersion mkIf mkMerge
 
-diff --git a/pkgs/development/python-modules/pysilero-vad/default.nix b/pkgs/development/python-modules/pysilero-vad/default.nix
-index 69810c710e26..c91a605ea0b9 100644
---- a/pkgs/development/python-modules/pysilero-vad/default.nix
-+++ b/pkgs/development/python-modules/pysilero-vad/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "pysilero-vad";
--  version = "2.0.0";
-+  version = "2.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "rhasspy";
-     repo = "pysilero-vad";
-     tag = "v${version}";
--    hash = "sha256-p0pPhQo/raZhlHettmoc7FwnlZH9n2NI4tYHvikJ8i4=";
-+    hash = "sha256-v6Ok0JWhdp0oM6I87BVojJgMikdomUX/Vk2ZVje0z+w=";
-   };
- 
-   build-system = [ setuptools ];
+Looks like I did...

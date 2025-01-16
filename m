@@ -1,27 +1,19 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.5.4 -> 0.5.5
-Date: Thu, 16 Jan 2025 20:12:07 +0000
-Message-ID: <373234.rc1919142669@nixpkgs.nixlore.dev>
-In-Reply-To: <373234.rc1919130465@nixpkgs.nixlore.dev>
-References: <373234@nixpkgs.nixlore.dev> <373234.rc1919130465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [release-24.11] treewide: migrate fetchgit rev = "refs/tags/..." to tag
+Date: Thu, 16 Jan 2025 20:14:15 +0000
+Message-ID: <373256.r2557208452@nixpkgs.nixlore.dev>
+In-Reply-To: <373256@nixpkgs.nixlore.dev>
+References: <373256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373234#discussion_r1919142669
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373256#pullrequestreview-2557208452
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-> @@ -199,6 +199,13 @@ goBuild {
-> [...]
->      '';
->  
-> +  postInstall = lib.optionalString (stdenv.hostPlatform.isx86 || enableRocm || enableCuda) ''
-> +    # copy libggml_*.so and runners into lib
-> +    # https://github.com/ollama/ollama/blob/v0.4.4/llama/make/gpu.make#L90
-> +    mkdir -p $out/lib
-> +    cp -r dist/*/lib/* $out/lib/
-> +  '';
+Approved.
 
-Oh, someone should check that x86_64-darwin's happy. I can't.
+I did not look at the code or the diff at all - but I'd like to strongly support backporting this. Resolving conflicts manually on backports is just really annoying.
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>

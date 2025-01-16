@@ -1,13 +1,13 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ld64: 951.9 -> 954.16
-Date: Thu, 16 Jan 2025 21:08:49 +0000
-Message-ID: <369988.rc1919197770@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jan 2025 21:33:02 +0000
+Message-ID: <369988.rc1919234905@nixpkgs.nixlore.dev>
 In-Reply-To: <369988.rc1919170461@nixpkgs.nixlore.dev>
 References: <369988@nixpkgs.nixlore.dev> <369988.rc1919170461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369988#discussion_r1919197770
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369988#discussion_r1919234905
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      cp ${libtapisrc}/include/tapi/$header subprojects/libtapi/tapi/$header
 > +    done
 
-That would be a store path, which I can’t modify.
+Fair enough, but just `cp`ing the whole tree would be simpler and have very little cost, right?

@@ -1,38 +1,47 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "Lorenz Leutgeb" <lorenz@leutgeb.xyz>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_benchexec:_3.21_=E2=86=92_3.27?=
-Date: Thu, 16 Jan 2025 10:55:28 +0000
-Message-ID: <374278@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_benchexec:_3.21_=E2=86=92_3.27?=
+Date: Thu, 16 Jan 2025 10:55:29 +0000
+Message-ID: <374278.patch.29e175caa746@nixpkgs.nixlore.dev>
+In-Reply-To: <374278@nixpkgs.nixlore.dev>
+References: <374278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374278/commits/29e175caa7462eb3d7d222538ee61ea12c5f83a0
 X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/374278
-base-commit: 35db52e2af1aca1a5e0b642c92056657d8d21abd
+ pkgs/by-name/be/benchexec/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/be/benchexec/package.nix b/pkgs/by-name/be/benchexec/package.nix
+index be860eaad4d0..bca21cbc4506 100644
+--- a/pkgs/by-name/be/benchexec/package.nix
++++ b/pkgs/by-name/be/benchexec/package.nix
+@@ -9,17 +9,22 @@
+ }:
+ python3.pkgs.buildPythonApplication rec {
+   pname = "benchexec";
+-  version = "3.21";
++  version = "3.27";
+ 
+   src = fetchFromGitHub {
+     owner = "sosy-lab";
+     repo = "benchexec";
+     rev = version;
+-    hash = "sha256-bE3brmmLHZQakDKvd47I1hm9Dcsu6DrSeJyjWWtEZWI=";
++    hash = "sha256-lokz7klAQAascij0T/T43/PrbMh6ZUAvFnIqg13pVUk=";
+   };
+ 
+   pyproject = true;
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'setuptools ==' 'setuptools >='
++  '';
++
+   nativeBuildInputs = with python3.pkgs; [ setuptools ];
+ 
+   # NOTE: CPU Energy Meter is not added,

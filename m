@@ -1,47 +1,86 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] install-grub.pl: support bindmounts
-Date: Thu, 16 Jan 2025 23:09:33 +0000
-Message-ID: <374398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] install-grub.pl: use findmnt to get the boot filesystem
+Date: Thu, 16 Jan 2025 23:09:34 +0000
+Message-ID: <374398.patch.8f4a4fbafd73@nixpkgs.nixlore.dev>
+In-Reply-To: <374398@nixpkgs.nixlore.dev>
+References: <374398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374398/commits/8f4a4fbafd7317b621f7000921c4b2b543001e1f
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Specifically, this fixes grub generation when bind-mounting your `/nix` & `/boot` directory with [NixOS impermanence](https://github.com/nix-community/impermanence).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The current implementation of GetFS uses heuristics to find the best
+filesystem for the given boot path. Using findmnt is more robust.
 ---
+ .../system/boot/loader/grub/install-grub.pl   | 50 ++-----------------
+ 1 file changed, 5 insertions(+), 45 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374398
-base-commit: 6054bf497d87f0973dbf88c97903499d552db3f2
+diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
+index 6f0f62546a01..c3652e883511 100644
+--- a/nixos/modules/system/boot/loader/grub/install-grub.pl
++++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
+@@ -113,56 +113,16 @@ struct(Fs => {
+     type => '$',
+     mount => '$',
+ });
+-sub PathInMount {
+-    my ($path, $mount) = @_;
+-    my @splitMount = split /\//, $mount;
+-    my @splitPath = split /\//, $path;
+-    if ($#splitPath < $#splitMount) {
+-        return 0;
+-    }
+-    for (my $i = 0; $i <= $#splitMount; $i++) {
+-        if ($splitMount[$i] ne $splitPath[$i]) {
+-            return 0;
+-        }
+-    }
+-    return 1;
+-}
+ 
+ # Figure out what filesystem is used for the directory with init/initrd/kernel files
+ sub GetFs {
+     my ($dir) = @_;
+-    my $bestFs = Fs->new(device => "", type => "", mount => "");
+-    foreach my $fs (read_file("/proc/self/mountinfo")) {
+-        chomp $fs;
+-        my @fields = split / /, $fs;
+-        my $mountPoint = $fields[4];
+-        my @mountOptions = split /,/, $fields[5];
+-
+-        # Skip the optional fields.
+-        my $n = 6; $n++ while $fields[$n] ne "-"; $n++;
+-        my $fsType = $fields[$n];
+-        my $device = $fields[$n + 1];
+-        my @superOptions = split /,/, $fields[$n + 2];
+-
+-        # Skip the bind-mount on /nix/store.
+-        next if $mountPoint eq "/nix/store" && (grep { $_ eq "rw" } @superOptions);
+-        # Skip mount point generated by systemd-efi-boot-generator?
+-        next if $fsType eq "autofs";
+-
+-        # Ensure this matches the intended directory
+-        next unless PathInMount($dir, $mountPoint);
+-
+-        # Is it better than our current match?
+-        if (length($mountPoint) > length($bestFs->mount)) {
+-
+-            # -d performs a stat, which can hang forever on network file systems,
+-            # so we only make this call last, when it's likely that this is the mount point we need.
+-            next unless -d $mountPoint;
+-
+-            $bestFs = Fs->new(device => $device, type => $fsType, mount => $mountPoint);
+-        }
++    my ($status, @pathInfo) = runCommand("@utillinux@/bin/findmnt", "-n", "-v", "-o", "SOURCE,FSTYPE,TARGET", "-T", @{[$dir]});
++    if ($status != 0 || @pathInfo != 1) {
++        die "Failed to get file system (returned $status) for @{[$dir]}";
+     }
+-    return $bestFs;
++    my @fields = split /\s+/, $pathInfo[0];
++    return Fs->new(device => $fields[0], type => $fields[1], mount => $fields[2]);
+ }
+ struct (Grub => {
+     path => '$',

@@ -1,35 +1,26 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amnezia-vpn: 4.8.2.3 -> 4.8.3.1
-Date: Thu, 16 Jan 2025 08:30:05 +0000
-Message-ID: <374131.rc1917948323@nixpkgs.nixlore.dev>
-In-Reply-To: <374131.rc1917343868@nixpkgs.nixlore.dev>
-References: <374131@nixpkgs.nixlore.dev> <374131.rc1917343868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anthy: fix cross build
+Date: Thu, 16 Jan 2025 08:33:40 +0000
+Message-ID: <374248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374131#discussion_r1917948323
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374248
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amnezia-vpn/package.nix b/pkgs/by-name/am/amnezia-vpn/package.nix
-> @@ -20,8 +20,20 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "amnezia-vpn";
-> +    repo = "amnezia-client";
-> +    tag = version;
-> +    hash = "sha256-U/fVO9GcSdxFg5r57vX5Ylgu6CMjG4GKyInIgBNUiEw=";
-> +    fetchSubmodules = true;
-> +  };
+Bit hacky but it works.
 
-I set 
-```
-  inherit
-    amnezia-tun2socks
-    amnezia-xray
-    ;
-```
+## Things done
 
-Maybe this should work.
+- Built on platform(s)
+  - [x] x86_64-linux: and cross to aarch64
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374248
+base-commit: 4a292706cfa0b125b2deec98539b15d1eed7bba3

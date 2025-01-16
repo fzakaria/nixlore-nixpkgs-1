@@ -1,27 +1,19 @@
 From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vencloud: init at 0.0.1; nixos/vencloud: init
-Date: Thu, 16 Jan 2025 07:28:03 +0000
-Message-ID: <374132.rc1917873798@nixpkgs.nixlore.dev>
-In-Reply-To: <374132.rc1917347340@nixpkgs.nixlore.dev>
-References: <374132@nixpkgs.nixlore.dev> <374132.rc1917347340@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jan 2025 07:30:30 +0000
+Message-ID: <374132.rc1917876219@nixpkgs.nixlore.dev>
+In-Reply-To: <374132.rc1917312360@nixpkgs.nixlore.dev>
+References: <374132@nixpkgs.nixlore.dev> <374132.rc1917312360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374132#discussion_r1917873798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374132#discussion_r1917876219
 X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/vencloud.nix b/nixos/modules/services/web-servers/vencloud.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +          DISCORD_CLIENT_ID = mkOption {
-> +            type = types.nullOr types.int;
-> +            default = null;
-> +            example = 321436435432;
-> +            description = "The client id that should be used for discord OAuth";
-> +          };
-> +
-> +          DISCORD_CLIENT_SECRET = mkOption {
+> diff --git a/nixos/modules/services/web-servers/vencloud.md b/nixos/modules/services/web-servers/vencloud.md
+> @@ -0,0 +1,7 @@
+> +# Vencord {#module-services-vencord}
 
-So read it from `builtins.readFile`? Can you please evaluate more or provide an example because this is not making sense to me?
+Whoops I totally missed this, Thankyou!

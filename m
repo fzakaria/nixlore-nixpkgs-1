@@ -1,27 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-conventional-commits: init at 2.7.2
-Date: Thu, 16 Jan 2025 12:46:32 +0000
-Message-ID: <373930.rc1918444397@nixpkgs.nixlore.dev>
-In-Reply-To: <373930.rc1916358402@nixpkgs.nixlore.dev>
-References: <373930@nixpkgs.nixlore.dev> <373930.rc1916358402@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.extlib:_1.7.9_=E2=86=92_1.8.0?=
+Date: Thu, 16 Jan 2025 12:59:17 +0000
+Message-ID: <373689.merged.1737032357@nixpkgs.nixlore.dev>
+In-Reply-To: <373689@nixpkgs.nixlore.dev>
+References: <373689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373930#discussion_r1918444397
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373689
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git-conventional-commits/package.nix b/pkgs/by-name/gi/git-conventional-commits/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    runHook postInstall
-> +  '';
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/qoomon/git-conventional-commits";
-> +    description = "Git Conventional Commits Util to generate Semantic Version and Markdown Change Log and Validate Commit Message";
-
-See https://github.com/NixOS/nixpkgs/tree/master/pkgs#meta-attributes
+Merged into master as ffeebf0acf3ae8b29f8c7049cd911b9636efd7e7.

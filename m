@@ -1,19 +1,16 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ld64: 951.9 -> 954.16
-Date: Thu, 16 Jan 2025 05:35:17 +0000
-Message-ID: <369988.r2554835326@nixpkgs.nixlore.dev>
-In-Reply-To: <369988@nixpkgs.nixlore.dev>
-References: <369988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ast-grep: rename command sg to ast-grep
+Date: Thu, 16 Jan 2025 08:30:41 +0000
+Message-ID: <369666.c2594821623@nixpkgs.nixlore.dev>
+In-Reply-To: <369666@nixpkgs.nixlore.dev>
+References: <369666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369988#pullrequestreview-2554835326
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369666#issuecomment-2594821623
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-looked over the diffs. not a particularly thorough review but the changes LGTM.
-
-Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>
+As @cafkafk has not given any news, I will go ahead and merge this.
+We can always follow-up with another PR if needed.

@@ -1,40 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.laces: 0.1.1 -> 0.1.2
-Date: Thu, 16 Jan 2025 11:39:27 +0000
-Message-ID: <374283.patch.703c51a6223c@nixpkgs.nixlore.dev>
-In-Reply-To: <374283@nixpkgs.nixlore.dev>
-References: <374283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] chromium,chromedriver: 131.0.6778.264 -> 132.0.6834.83, {rust,rustPackages}_1_83: init at 1.83.0
+Date: Thu, 16 Jan 2025 11:39:42 +0000
+Message-ID: <374107.c2595293545@nixpkgs.nixlore.dev>
+In-Reply-To: <374107@nixpkgs.nixlore.dev>
+References: <374107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374283/commits/703c51a6223cc3dbb2b35e18c7772e278d56fd42
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374107#issuecomment-2595293545
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/laces/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/laces/default.nix b/pkgs/development/python-modules/laces/default.nix
-index 9f5c74af8329..3c802209cd34 100644
---- a/pkgs/development/python-modules/laces/default.nix
-+++ b/pkgs/development/python-modules/laces/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "laces";
--  version = "0.1.1";
-+  version = "0.1.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tbrlpld";
-     repo = "laces";
--    rev = "v${version}";
--    hash = "sha256-N3UUJomlihdM+6w9jmn9t10Q2meIqEOjW/rf3ZLrD78=";
-+    tag = "v${version}";
-+    hash = "sha256-ELpPq7pqcLfAqUuHh8NOAOOiGPDImTFsA7WUHvVfMiI=";
-   };
- 
-   nativeBuildInputs = [ flit-core ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374107`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- archivebox
+- archivebox.dist
+
+  :white_check_mark: 36 packages built:
+
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- fast-cli
+- flaresolverr
+- gotenberg
+- grafana-kiosk
+- mermaid-cli
+- mermaid-filter
+- percollate
+- pinnwand
+- pinnwand.dist
+- playwright-test
+- puppeteer-cli
+- python311Packages.great-tables
+- python311Packages.great-tables.dist
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- python311Packages.shiny
+- python311Packages.shiny.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist
+- python312Packages.pytest-playwright
+- python312Packages.pytest-playwright.dist
+- python312Packages.shiny
+- python312Packages.shiny.dist
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- sitespeed-io
+- undetected-chromedriver
+- vhs
+- wayback

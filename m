@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1303 -> 3.0.1304
-Date: Thu, 16 Jan 2025 09:33:47 +0000
-Message-ID: <374263.c2595010703@nixpkgs.nixlore.dev>
-In-Reply-To: <374263@nixpkgs.nixlore.dev>
-References: <374263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.msgraph-sdk: 1.16.0 -> 1.17.0
+Date: Thu, 16 Jan 2025 09:35:01 +0000
+Message-ID: <374256.c2595013291@nixpkgs.nixlore.dev>
+In-Reply-To: <374256@nixpkgs.nixlore.dev>
+References: <374256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374263#issuecomment-2595010703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374256#issuecomment-2595013291
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,17 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 374263`
+Command: `nixpkgs-review pr 374256`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 7 packages built:
 
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
+- authentik
+- prowler
+- prowler.dist
+- python312Packages.msgraph-sdk
+- python312Packages.msgraph-sdk.dist
+- python313Packages.msgraph-sdk
+- python313Packages.msgraph-sdk.dist

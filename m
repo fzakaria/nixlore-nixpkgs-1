@@ -1,29 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scrypted: init at 0.127.0
-Date: Thu, 16 Jan 2025 17:47:27 +0000
-Message-ID: <373883.rc1918961786@nixpkgs.nixlore.dev>
-In-Reply-To: <373883.patch.5e51b6f00c26@nixpkgs.nixlore.dev>
-References: <373883@nixpkgs.nixlore.dev> <373883.patch.5e51b6f00c26@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fixes and housekeeping for the varnish module
+Date: Thu, 16 Jan 2025 17:47:47 +0000
+Message-ID: <373747.c2596347594@nixpkgs.nixlore.dev>
+In-Reply-To: <373747@nixpkgs.nixlore.dev>
+References: <373747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373883#discussion_r1918961786
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373747#issuecomment-2596347594
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scrypted/package.nix b/pkgs/by-name/sc/scrypted/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    } $out/install.json
-> +  '';
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = ''
-> +      Scrypted is a high performance home video integration platform and NVR with smart detections.
+> Can you please remove the `fix #208242` from the message of [0fb4534](https://github.com/NixOS/nixpkgs/commit/0fb4534853c55094ab92b210a5006d18f8afd4c7). This would close the issue.
 
-```suggestion
-      Scrypted is a high performance home video integration platform and NVR with smart detections
-```
+Of course - better now?

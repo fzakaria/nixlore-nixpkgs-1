@@ -1,38 +1,38 @@
-From: "roomcays" <roomcays@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Missing runtime dependencies for gitwatch
-Date: Thu, 16 Jan 2025 14:35:19 +0000
-Message-ID: <374317@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_001/100]_localsearch:_3.8.1_=E2=86=92_3.8.2?=
+Date: Thu, 16 Jan 2025 14:35:20 +0000
+Message-ID: <374317.patch.1ec05e369bc7@nixpkgs.nixlore.dev>
+In-Reply-To: <374317@nixpkgs.nixlore.dev>
+References: <374317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374317/commits/1ec05e369bc72cbf47d65f0be7c5956163ea8265
 X-GitHub-Login: roomcays
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I have described on [discourse thread](https://discourse.nixos.org/t/i-think-i-found-a-bug-in-gitwatch-package-but-i-dont-know-how-to-verify-and-possibly-fix-it/58167):
-
-1. I have installed this packages system-wide on NixOS stable 24.11
-2. when using `gitwatch` program from interactive shell it worked fine
-3. I have then tried to put in under control of user-spaced *systemd* service unit to make it start automatically; this however could not happen due to errors:
-
-```
-Dec 31 22:34:50 hosthost gitwatch[3688627]: /nix/store/vabiazsm1vk3mcjhfx7cq31p211icx7s-gitwatch/bin/.gitwatch-wrapped: line 225: sed: command not found
-Dec 31 22:34:50 hosthost gitwatch[3688629]: /nix/store/vabiazsm1vk3mcjhfx7cq31p211icx7s-gitwatch/bin/.gitwatch-wrapped: line 273: grep: command not found
-```
-
-## Things done
-
-I have added `gnused`, `gnugrep` and `coreutils` to the `package.nix` script.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-
-- [x] Tested using `nixos-rebuild switch`
-
+https://gitlab.gnome.org/GNOME/localsearch/-/compare/3.8.1...3.8.2
+(cherry picked from commit a24b92a9b3457f08feead82d138750487817accb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/374317
-base-commit: 6d20ffba35c557d4f5e79660568645321c94d040
+ pkgs/by-name/lo/localsearch/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/lo/localsearch/package.nix b/pkgs/by-name/lo/localsearch/package.nix
+index e00828be0865..9533e51e006e 100644
+--- a/pkgs/by-name/lo/localsearch/package.nix
++++ b/pkgs/by-name/lo/localsearch/package.nix
+@@ -50,11 +50,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "localsearch";
+-  version = "3.8.1";
++  version = "3.8.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/localsearch/${lib.versions.majorMinor finalAttrs.version}/localsearch-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-p7JKTweAXfdUOk3QI2hPzeXuaZygDrWwkSOgSdOuzNg=";
++    hash = "sha256-zaaRlfaEU1eo2RwCNnDv6SI49NE4oe96FAH0WiqEA84=";
+   };
+ 
+   patches = [

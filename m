@@ -1,15 +1,165 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: Fix relative links to packages moved to `/by-name/`
-Date: Thu, 16 Jan 2025 20:49:29 +0000
-Message-ID: <374368.merged.1737060569@nixpkgs.nixlore.dev>
-In-Reply-To: <374368@nixpkgs.nixlore.dev>
-References: <374368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] dotnet: january 2025 releases
+Date: Thu, 16 Jan 2025 21:06:39 +0000
+Message-ID: <374284.c2596888574@nixpkgs.nixlore.dev>
+In-Reply-To: <374284@nixpkgs.nixlore.dev>
+References: <374284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374368
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374284#issuecomment-2596888574
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 167585a6d8fdf6b6c71a42bd5f084e1d35ab1ea3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374284`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 140 packages built:
+
+- ArchiSteamFarm
+- alcom
+- alttpr-opentracker
+- am2rlauncher
+- avalonia-ilspy
+- avdump3
+- azure-artifacts-credprovider
+- azure-functions-core-tools
+- bicep
+- blendfarm
+- btcpayserver
+- btcpayserver-altcoins
+- cavalier
+- celeste64
+- certdump
+- clps2c-compiler
+- csharp-ls
+- csharpier
+- csharprepl
+- cyclonedx-cli
+- dafny
+- denaro
+- dependency-track
+- depotdownloader
+- discordchatexporter-cli
+- discordchatexporter-desktop
+- dotnet-aspnetcore
+- dotnet-aspnetcore_9
+- dotnet-ef
+- dotnet-outdated
+- dotnet-repl
+- dotnet-runtime
+- dotnet-runtime_9
+- dotnet-sdk
+- dotnet-sdk_9
+- dotnetCorePackages.dotnet_8.aspnetcore
+- dotnetCorePackages.dotnet_8.aspnetcore.man
+- dotnetCorePackages.dotnet_8.runtime
+- dotnetCorePackages.dotnet_8.runtime.man
+- dotnetCorePackages.dotnet_8.sdk
+- dotnetCorePackages.dotnet_8.sdk.man
+- dotnetCorePackages.dotnet_8.vmr
+- dotnetCorePackages.dotnet_8.vmr.man
+- dotnetCorePackages.dotnet_9.aspnetcore
+- dotnetCorePackages.dotnet_9.aspnetcore.man
+- dotnetCorePackages.dotnet_9.runtime
+- dotnetCorePackages.dotnet_9.runtime.man
+- dotnetCorePackages.dotnet_9.sdk
+- dotnetCorePackages.dotnet_9.sdk.man
+- dotnetCorePackages.dotnet_9.vmr
+- dotnetCorePackages.dotnet_9.vmr.man
+- dotnetCorePackages.sdk_8_0_1xx
+- dotnetCorePackages.sdk_8_0_3xx
+- fable
+- famistudio
+- fantomas
+- formula
+- fsautocomplete
+- galaxy-buds-client
+- garnet
+- gh-gei
+- git-credential-manager
+- github-runner
+- gitversion
+- godot3-mono
+- godot3-mono-debug-server
+- godot3-mono-export-templates
+- godot3-mono-headless
+- godot3-mono-headless.dev
+- godot3-mono-headless.man
+- godot3-mono-server
+- godot3-mono.dev
+- godot3-mono.man
+- ilspycmd
+- imewlconverter
+- inklecate
+- jackett
+- jellyfin
+- jetbrains.clion
+- jetbrains.rider
+- juniper
+- kavita
+- knossosnet
+- kryptor
+- libation
+- lidarr
+- lubelogger
+- lumafly
+- marksman
+- mesen
+- mqttmultimeter
+- msbuild-structured-log-viewer
+- msgraph-cli
+- nbxplorer
+- netcoredbg
+- nexusmods-app
+- nexusmods-app-unfree
+- omnisharp-roslyn
+- opentabletdriver
+- openutau
+- osu-lazer
+- parabolic
+- pbm
+- pinta
+- pre-commit
+- pre-commit.dist
+- prowlarr
+- ps3-disc-dumper
+- pupdate
+- python312Packages.clr-loader
+- python312Packages.clr-loader.dist
+- python313Packages.clr-loader
+- python313Packages.clr-loader.dist
+- radarr
+- readarr
+- recyclarr
+- renode
+- renode-unstable
+- retrospy
+- roslyn-ls
+- ryujinx
+- ryujinx-greemdev
+- scarab
+- seq-cli
+- skeditor
+- slskd
+- smtp4dev
+- space-station-14-launcher
+- tagger
+- technitium-dns-server
+- technitium-dns-server-library
+- tone
+- torrentstream
+- upgrade-assistant
+- v2rayn
+- vrcadvert
+- whisparr
+- wiseunpacker
+- xivlauncher
+- yafc-ce

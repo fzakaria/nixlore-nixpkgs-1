@@ -1,15 +1,30 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-launcher: 1.0.0-alpha.4 -> 1.0.0-alpha.5.1
-Date: Thu, 16 Jan 2025 00:53:54 +0000
-Message-ID: <374117.merged.1736988834@nixpkgs.nixlore.dev>
-In-Reply-To: <374117@nixpkgs.nixlore.dev>
-References: <374117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nimlangserver: 1.6.0 -> 1.8.0
+Date: Thu, 16 Jan 2025 00:54:42 +0000
+Message-ID: <374109.r2554443318@nixpkgs.nixlore.dev>
+In-Reply-To: <374109@nixpkgs.nixlore.dev>
+References: <374109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374109#pullrequestreview-2554443318
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d3e3da278a381a9750acd124af8f64ba181608e.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374109`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nimlangserver
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

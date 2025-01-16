@@ -1,29 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/realmd: init
-Date: Thu, 16 Jan 2025 09:40:06 +0000
-Message-ID: <372318.rc1918133936@nixpkgs.nixlore.dev>
-In-Reply-To: <372318.patch.04e79697fa77@nixpkgs.nixlore.dev>
-References: <372318@nixpkgs.nixlore.dev> <372318.patch.04e79697fa77@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readest: init at 0.9.7
+Date: Thu, 16 Jan 2025 12:00:53 +0000
+Message-ID: <372249.rc1918329593@nixpkgs.nixlore.dev>
+In-Reply-To: <372249.patch.d7e055443e78@nixpkgs.nixlore.dev>
+References: <372249@nixpkgs.nixlore.dev> <372249.patch.d7e055443e78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372318#discussion_r1918133936
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372249#discussion_r1918329593
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/realmd.nix b/nixos/modules/services/misc/realmd.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
+> @@ -0,0 +1,100 @@
 > [...]
-> +      after = [
-> +        "network.target"
-> +        "dbus.service"
-> +      ];
-> +      serviceConfig = {
-> +        Type = "dbus";
-> +        BusName = "org.freedesktop.realmd";
-> +        ExecStart = "${pkgs.realmd}/libexec/realmd";
+> +    makeWrapper
+> +  ];
+> +
+> +  buildInputs = [
+> +    webkitgtk_4_1
+> +    gtk3
+> +    librsvg
+> +    libappindicator
 
-```suggestion
-        ExecStart = "${cfg.package}/libexec/realmd";
-```
+I can see no indicator. Does it have this function?

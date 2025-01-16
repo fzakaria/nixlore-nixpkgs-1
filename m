@@ -1,18 +1,26 @@
-From: "justDeeevin" <justDeeevin@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bubblejail: init at 0.9.4.1
-Date: Thu, 16 Jan 2025 15:51:43 +0000
-Message-ID: <373790.c2596086929@nixpkgs.nixlore.dev>
-In-Reply-To: <373790@nixpkgs.nixlore.dev>
-References: <373790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glamoroustoolkit: 1.1.8 -> 1.1.9
+Date: Thu, 16 Jan 2025 16:30:50 +0000
+Message-ID: <373603.c2596181660@nixpkgs.nixlore.dev>
+In-Reply-To: <373603@nixpkgs.nixlore.dev>
+References: <373603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373790#issuecomment-2596086929
-X-GitHub-Login: justDeeevin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373603#issuecomment-2596181660
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-T_T
-![image](https://github.com/user-attachments/assets/d4d1a853-5280-4adb-9533-4b3ff31099d5)
+## `nixpkgs-review` result
 
-Thinking that maybe I could get away with using `buildPythonPackage` after all...
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373603`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- glamoroustoolkit

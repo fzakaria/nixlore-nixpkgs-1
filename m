@@ -1,80 +1,60 @@
-From: "Rishik Yalamanchili" <73787402+Rishik-Y@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] termius: add Rishik-Y to maintainers
-Date: Thu, 16 Jan 2025 18:17:59 +0000
-Message-ID: <374351.patch.3f5562793ad6@nixpkgs.nixlore.dev>
-In-Reply-To: <374351@nixpkgs.nixlore.dev>
-References: <374351@nixpkgs.nixlore.dev>
+Subject: Package request: diode
+Date: Thu, 16 Jan 2025 18:24:45 +0000
+Message-ID: <374352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374351/commits/3f5562793ad6f9a791489cdf81432b6b9ac12259
-X-GitHub-Login: Rishik-Y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374352
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/termius/package.nix | 40 ++++++++++++++++++-----------
- 1 file changed, 25 insertions(+), 15 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/te/termius/package.nix b/pkgs/by-name/te/termius/package.nix
-index ab296bf67968..25fa1c1cf8b2 100644
---- a/pkgs/by-name/te/termius/package.nix
-+++ b/pkgs/by-name/te/termius/package.nix
-@@ -1,16 +1,17 @@
--{ autoPatchelfHook
--, squashfsTools
--, alsa-lib
--, fetchurl
--, makeDesktopItem
--, makeWrapper
--, stdenv
--, lib
--, libsecret
--, libgbm
--, udev
--, wrapGAppsHook3
--, writeScript
-+{
-+  autoPatchelfHook,
-+  squashfsTools,
-+  alsa-lib,
-+  fetchurl,
-+  makeDesktopItem,
-+  makeWrapper,
-+  stdenv,
-+  lib,
-+  libsecret,
-+  libgbm,
-+  udev,
-+  wrapGAppsHook3,
-+  writeScript,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -45,7 +46,12 @@ stdenv.mkDerivation rec {
-   dontWrapGApps = true;
- 
-   # TODO: migrate off autoPatchelfHook and use nixpkgs' electron
--  nativeBuildInputs = [ autoPatchelfHook squashfsTools makeWrapper wrapGAppsHook3 ];
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    squashfsTools
-+    makeWrapper
-+    wrapGAppsHook3
-+  ];
- 
-   buildInputs = [
-     alsa-lib
-@@ -107,7 +113,11 @@ stdenv.mkDerivation rec {
-     downloadPage = "https://termius.com/linux/";
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     license = licenses.unfree;
--    maintainers = with maintainers; [ Br1ght0ne th0rgal ];
-+    maintainers = with maintainers; [
-+      Br1ght0ne
-+      th0rgal
-+      Rishik-Y
-+    ];
-     platforms = [ "x86_64-linux" ];
-     mainProgram = "termius-app";
-   };
+- Unstable (25.05)
+
+### Describe the package
+
+Diode is a NetBox data ingestion service that greatly simplifies and enhances the process to add and update network data in NetBox, ensuring your network source of truth is always accurate and can be trusted to power your network automation pipelines.
+
+### Upstream homepage
+
+https://docs.netboxlabs.com/netbox-extensions/diode/
+
+### Source URL
+
+https://github.com/netboxlabs/diode/tree/develop/diode-server
+
+### License
+
+PolyForm Shield License 1.0.0
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/374352

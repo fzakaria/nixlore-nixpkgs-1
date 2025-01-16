@@ -1,13 +1,13 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "theverygaming" <theverygaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] satdump: init at 1.2.2
-Date: Wed, 15 Jan 2025 21:56:53 +0000
-Message-ID: <369540.rc1917387021@nixpkgs.nixlore.dev>
-In-Reply-To: <369540.patch.c1baf807e81d@nixpkgs.nixlore.dev>
-References: <369540@nixpkgs.nixlore.dev> <369540.patch.c1baf807e81d@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jan 2025 03:59:51 +0000
+Message-ID: <369540.rc1917630831@nixpkgs.nixlore.dev>
+In-Reply-To: <369540.rc1917387021@nixpkgs.nixlore.dev>
+References: <369540@nixpkgs.nixlore.dev> <369540.rc1917387021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369540#discussion_r1917387021
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369540#discussion_r1917630831
+X-GitHub-Login: theverygaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  zstd,
 > +  withGUI ? true,
 
-Two things:
-
-- I can't imagine that too many people will be using these option flags. They are typically used when a non-free dependency has to be used to enable the feature, or if the option significantly changes how the program works (e.g. monado's tracing support). This is a lot to maintain, and disk space is relatively cheap nowadays.
-- If you decide to keep the flags, can I recommend you put them at the bottom of the parameter list so they can be differentiated from dependencies at a glance?
+- I chose to add these options because most of them are SDR sources, realistically people may only own a small subset of the receivers the software supports, so they may prefer to keep some of them disabled to save disk space. I can see SatDump being used in more embedded-ish applications where disk space may actually matter
+- Each of the flags is above the dependencies it enables, which i think is more readable than having the dependencies alltogether above the flags

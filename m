@@ -1,33 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python312Packages.mypy-boto3-efs: 1.35.93 -> 1.36.0
+Subject: [PATCH 1/1] python313Packages.tencentcloud-sdk-python: 3.0.1303 -> 3.0.1304
 Date: Thu, 16 Jan 2025 09:06:24 +0000
-Message-ID: <374262.patch.2b12195546d7@nixpkgs.nixlore.dev>
-In-Reply-To: <374262@nixpkgs.nixlore.dev>
-References: <374262@nixpkgs.nixlore.dev>
+Message-ID: <374263.patch.932ad13dc32d@nixpkgs.nixlore.dev>
+In-Reply-To: <374263@nixpkgs.nixlore.dev>
+References: <374263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374262/commits/2b12195546d7ae84a9f49ea43fb3c112f40eaa01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374263/commits/932ad13dc32dc23f1beaabf8c1365bb6263e04d5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/refs/tags/3.0.1303...3.0.1304
+
+Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1304/CHANGELOG.md
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 00bc874a9660..a7f566fdcb3a 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -466,8 +466,8 @@ rec {
-       "sha256-uO/y0aDNH4aayyvRDFH/WedHTku0A8QRvrzCe34P6gY=";
+diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
+index 2ca7a0559ce0..57ab8522e78a 100644
+--- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
++++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
+@@ -10,7 +10,7 @@
  
-   mypy-boto3-efs =
--    buildMypyBoto3Package "efs" "1.35.93"
--      "sha256-0BCzjicVUMxYPI9rEdnzZyy9dXe1I0CtxrKcuO0WgMU=";
-+    buildMypyBoto3Package "efs" "1.36.0"
-+      "sha256-5xK6JX8tM+3EDHC5Ma4G6fGYSf/9Q1V7O2YS+E20HOo=";
+ buildPythonPackage rec {
+   pname = "tencentcloud-sdk-python";
+-  version = "3.0.1303";
++  version = "3.0.1304";
+   pyproject = true;
  
-   mypy-boto3-eks =
-     buildMypyBoto3Package "eks" "1.35.93"
+   disabled = pythonOlder "3.9";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "TencentCloud";
+     repo = "tencentcloud-sdk-python";
+     tag = version;
+-    hash = "sha256-eXvdFvOiBpOwd7/7SpoOm1aWZmvE1517eJaiEdjFjTo=";
++    hash = "sha256-51tRvvavAYGa6XTyB6bL9a7TOZsv6DvVrFgrma5aJq8=";
+   };
+ 
+   build-system = [ setuptools ];

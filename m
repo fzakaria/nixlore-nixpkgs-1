@@ -1,65 +1,49 @@
-From: "Surya Vamsi" <d.suryavamsi@gmail.com>
+From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcontrolcenter: 0.4.1 -> 0.5.0
-Date: Thu, 16 Jan 2025 15:53:10 +0000
-Message-ID: <374333.patch.fbe603d84404@nixpkgs.nixlore.dev>
-In-Reply-To: <374333@nixpkgs.nixlore.dev>
-References: <374333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gollum: add option for base path
+Date: Thu, 16 Jan 2025 15:54:12 +0000
+Message-ID: <374334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374333/commits/fbe603d84404dec539748af830690be7b041c641
-X-GitHub-Login: suryavamsi6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374334
+X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mc/mcontrolcenter/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Adds option to specify base path, as documented by gollum's README.
 
-diff --git a/pkgs/by-name/mc/mcontrolcenter/package.nix b/pkgs/by-name/mc/mcontrolcenter/package.nix
-index 60a927bbf096..13fa0a150ea9 100644
---- a/pkgs/by-name/mc/mcontrolcenter/package.nix
-+++ b/pkgs/by-name/mc/mcontrolcenter/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  libsForQt5,
-+  qt6,
-   makeDesktopItem,
-   copyDesktopItems,
-   fetchFromGitHub,
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mcontrolcenter";
--  version = "0.4.1";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "dmitry-s93";
-     repo = "MControlCenter";
-     rev = finalAttrs.version;
--    hash = "sha256-SV78OVRGzy2zFLT3xqeUtbjlh81Z97PVao18P3h/8dI=";
-+    hash = "sha256-Gl+YnbUbwtwF2WHT39bIKh48qSIMe3fpzxgdvifR4DQ=";
-   };
- 
-   postPatch = ''
-@@ -39,14 +39,14 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   nativeBuildInputs = [
--    libsForQt5.wrapQtAppsHook
--    libsForQt5.qttools
-+    qt6.wrapQtAppsHook
-+    qt6.qttools
-     copyDesktopItems
-     cmake
-   ];
- 
-   buildInputs = [
--    libsForQt5.qtbase
-+    qt6.qtbase
-     kmod
-   ];
- 
+  https://github.com/gollum/gollum/blob/v6.1.0/README.md?plain=1#L138
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374334
+base-commit: c2bc8a7157a1c719321ac88eae516fc19a67b95b

@@ -1,49 +1,58 @@
-From: "Robert Rose" <robert.rose@mailbox.org>
+From: "ohaukeboe" <ohaukeboe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] rke2_stable: 1.30.5+rke2r1 -> 1.31.4+rke2r1
-Date: Thu, 16 Jan 2025 09:56:30 +0000
-Message-ID: <374267.patch.d9ad15355f5b@nixpkgs.nixlore.dev>
-In-Reply-To: <374267@nixpkgs.nixlore.dev>
-References: <374267@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_aws-nuke_2.25.0_=E2=86=92_3.44.0?=
+Date: Thu, 16 Jan 2025 10:02:41 +0000
+Message-ID: <374268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374267/commits/d9ad15355f5b15e4b2d09d5072b44d9427f3896d
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374268
+X-GitHub-Login: ohaukeboe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/rancher/rke2/releases/tag/v1.31.4%2Brke2r1
----
- .../cluster/rke2/stable/versions.nix          | 22 +++++++++----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/networking/cluster/rke2/stable/versions.nix b/pkgs/applications/networking/cluster/rke2/stable/versions.nix
-index 879a54b39937..af3ad0afacd1 100644
---- a/pkgs/applications/networking/cluster/rke2/stable/versions.nix
-+++ b/pkgs/applications/networking/cluster/rke2/stable/versions.nix
-@@ -1,14 +1,14 @@
- {
--  rke2Version = "1.30.5+rke2r1";
--  rke2Commit = "0c83bc82315cd61664880d0b52a7e070e9fbd623";
--  rke2TarballHash = "sha256-K5e7TNlL97PQ13IYnr4PSrXb4XaGJT9bPq55iWL0m1g=";
--  rke2VendorHash = "sha256-QIcVyWnedKNF10OqJ2WmZqZeKA+8hvwDQ4Pl+WUOEJY=";
--  k8sVersion = "v1.30.5";
--  k8sImageTag = "v1.30.5-rke2r1-build20240912";
--  etcdVersion = "v3.5.13-k3s1-build20240910";
-+  rke2Version = "1.31.4+rke2r1";
-+  rke2Commit = "5142beec71f7a61804840df5b434c2fd7137ce82";
-+  rke2TarballHash = "sha256-Lebi3a7kNA9IQCVVkYfUoGEeEiLScqpOx1aTCFElDvw=";
-+  rke2VendorHash = "sha256-DGmu1vFNcu1O2wuEwRZRBTL/TP2lJ9ggQ2M/Ix+jknM=";
-+  k8sVersion = "v1.31.4";
-+  k8sImageTag = "v1.31.4-rke2r1-build20241212";
-+  etcdVersion = "v3.5.16-k3s1-build20241106";
-   pauseVersion = "3.6";
--  ccmVersion = "v1.30.4-build20240910";
--  dockerizedVersion = "v1.30.5-rke2r1";
--  golangVersion = "go1.22.6";
--  eol = "2025-06-28";
-+  ccmVersion = "v1.31.2-0.20241016053446-0955fa330f90-build20241016";
-+  dockerizedVersion = "v1.31.4-rke2r1";
-+  golangVersion = "go1.22.9";
-+  eol = "2025-10-28";
- }
+- Unstable (25.05)
+
+### Package name
+
+aws-nuke
+
+### Upstream version
+
+3.44.0
+
+### Nixpkgs version
+
+2.25.0
+
+### Changelog
+
+_No response_
+
+### Notify maintainers
+
+The project has moved from https://github.com/rebuy-de/aws-nuke to https://github.com/ekristen/aws-nuke
+
+@grahamc 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/374268

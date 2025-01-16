@@ -1,19 +1,19 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] dotnet: january 2025 releases
-Date: Thu, 16 Jan 2025 13:30:05 +0000
-Message-ID: <374284.r2556152062@nixpkgs.nixlore.dev>
-In-Reply-To: <374284@nixpkgs.nixlore.dev>
-References: <374284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdlib: fix cross-compilation
+Date: Thu, 16 Jan 2025 13:32:35 +0000
+Message-ID: <374150.r2556165584@nixpkgs.nixlore.dev>
+In-Reply-To: <374150@nixpkgs.nixlore.dev>
+References: <374150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374284#pullrequestreview-2556152062
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374150#pullrequestreview-2556165584
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Everything on the dotnet side looks fine. LGTM!
+Diff LGTM and it can be built.
 
-Reviewed-by: GGG-KILLER <GGG-KILLER@users.noreply.github.com>
+Reviewed-by: Vonfry <Vonfry@users.noreply.github.com>

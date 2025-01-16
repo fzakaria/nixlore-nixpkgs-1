@@ -1,15 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ld64: 951.9 -> 954.16
-Date: Thu, 16 Jan 2025 20:57:42 +0000
-Message-ID: <369988.r2557251369@nixpkgs.nixlore.dev>
-In-Reply-To: <369988@nixpkgs.nixlore.dev>
-References: <369988@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jan 2025 21:08:49 +0000
+Message-ID: <369988.rc1919197770@nixpkgs.nixlore.dev>
+In-Reply-To: <369988.rc1919170461@nixpkgs.nixlore.dev>
+References: <369988@nixpkgs.nixlore.dev> <369988.rc1919170461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369988#pullrequestreview-2557251369
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369988#discussion_r1919197770
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good overall! Haven’t done an in‐depth C++ code review, but these are substantially similar to the patches we’ve already been using and I trust your testing on that front. Mostly nits follow, I’d be okay seeing this merged as‐is, though we’re weeks out from the next `staging-next` anyway so hopefully bikeshedding shouldn’t cause any delays.
+> diff --git a/pkgs/by-name/ld/ld64/package.nix b/pkgs/by-name/ld/ld64/package.nix
+> @@ -84,84 +49,90 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +      Symbol.h
+> +      Version.h
+> +      Version.inc.in
+> +      tapi.h
+> +    )
+> +    for header in "''${tapiHeaders[@]}"; do
+> +      cp ${libtapisrc}/include/tapi/$header subprojects/libtapi/tapi/$header
+> +    done
+
+That would be a store path, which I can’t modify.

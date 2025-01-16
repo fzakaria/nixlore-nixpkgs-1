@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] satdump: init at 1.2.2
-Date: Thu, 16 Jan 2025 19:36:48 +0000
-Message-ID: <369540.c2596702082@nixpkgs.nixlore.dev>
-In-Reply-To: <369540@nixpkgs.nixlore.dev>
-References: <369540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] k2pdfopt: disable tesseract support
+Date: Thu, 16 Jan 2025 19:37:58 +0000
+Message-ID: <369368.closed.1737056278@nixpkgs.nixlore.dev>
+In-Reply-To: <369368@nixpkgs.nixlore.dev>
+References: <369368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369540#issuecomment-2596702082
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369368
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2195
+Closed without merging.

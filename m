@@ -1,38 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.caio: 0.9.17 -> 0.9.21
-Date: Thu, 16 Jan 2025 09:40:07 +0000
-Message-ID: <374258.c2595024333@nixpkgs.nixlore.dev>
-In-Reply-To: <374258@nixpkgs.nixlore.dev>
-References: <374258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apbs: fix compiler flag passing
+Date: Thu, 16 Jan 2025 09:40:52 +0000
+Message-ID: <374252.rc1918135217@nixpkgs.nixlore.dev>
+In-Reply-To: <374252.rc1918129222@nixpkgs.nixlore.dev>
+References: <374252@nixpkgs.nixlore.dev> <374252.rc1918129222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374258#issuecomment-2595024333
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374252#discussion_r1918135217
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ap/apbs/package.nix b/pkgs/by-name/ap/apbs/package.nix
+> @@ -95,12 +92,9 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      "-DENABLE_TESTS=1"
+> +    "-DCMAKE_C_FLAGS=-Wno-error=incompatible-pointer-types"
+>    ];
+>  
+> -  env = lib.optionalAttrs stdenv.cc.isClang {
+> -    NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-function-pointer-types";
+> -  };
+> -
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 374258`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 13 packages built:
-
-- home-assistant-component-tests.velbus
-- python312Packages.aiofile
-- python312Packages.aiofile.dist
-- python312Packages.caio
-- python312Packages.caio.dist
-- python312Packages.velbus-aio
-- python312Packages.velbus-aio.dist
-- python313Packages.aiofile
-- python313Packages.aiofile.dist
-- python313Packages.caio
-- python313Packages.caio.dist
-- python313Packages.velbus-aio
-- python313Packages.velbus-aio.dist
+I have no idea honestly what Clang does. GCC throws this error and does not accept the "fuction-" version. I will try to make a test with clang and check.

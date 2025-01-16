@@ -1,27 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readest: init at 0.9.7
-Date: Thu, 16 Jan 2025 19:18:56 +0000
-Message-ID: <372249.rc1919077748@nixpkgs.nixlore.dev>
-In-Reply-To: <372249.rc1918454404@nixpkgs.nixlore.dev>
-References: <372249@nixpkgs.nixlore.dev> <372249.rc1918454404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-dist: 0.27.1 -> 0.28.0
+Date: Thu, 16 Jan 2025 21:23:00 +0000
+Message-ID: <372264.merged.1737062580@nixpkgs.nixlore.dev>
+In-Reply-To: <372264@nixpkgs.nixlore.dev>
+References: <372264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372249#discussion_r1919077748
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372264
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
-> @@ -0,0 +1,98 @@
-> [...]
-> +
-> +  buildAndTestSubdir = cargoRoot;
-> +
-> +  postPatch = ''
-> +    substituteInPlace $cargoRoot/Cargo.toml \
-> +      --replace-fail '"devtools"' '"devtools", "rustls-tls"'
-> +    substituteInPlace $cargoRoot/tauri.conf.json \
-> +      --replace-fail '"createUpdaterArtifacts": true' '"createUpdaterArtifacts": false'
-
-I thoght this approach makes it more clear why a lib is needed and if this lib is removed the build will fail. :)
+Merged into master as 32deaa0f0f38cd7897f0d3bac3556189167d86cf.

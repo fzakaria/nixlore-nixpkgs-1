@@ -1,15 +1,35 @@
-From: "roomcays" <roomcays@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_028/100]_[Backport_release-24.11]_build(deps):_bump_acti?= =?utf-8?q?ons/create-github-app-=E2=80=A6?=
-Date: Thu, 16 Jan 2025 14:35:47 +0000
-Message-ID: <374317.patch.52fea37ae0f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] ci/request-reviews: Fix code owner requests for filenames with spaces
+Date: Thu, 16 Jan 2025 14:35:48 +0000
+Message-ID: <374317.patch.01dcbcedda41@nixpkgs.nixlore.dev>
 In-Reply-To: <374317@nixpkgs.nixlore.dev>
 References: <374317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374317/commits/52fea37ae0f061486b1724cddefd359e3817e41f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374317/commits/01dcbcedda41d592e1c30dc6b82c079c5f20e9d2
 X-GitHub-Login: roomcays
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 52fea37ae0f061486b1724cddefd359e3817e41f is a merge and has no patch of its own.]
+Discovered in https://github.com/NixOS/nixpkgs/pull/368656#issuecomment-2564266513
+
+(cherry picked from commit 33257a9d7c400cef3ba7f0ee0b9b27ea30c31aae)
+---
+ ci/request-reviews/get-code-owners.sh | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/ci/request-reviews/get-code-owners.sh b/ci/request-reviews/get-code-owners.sh
+index f447e2a7e597..13a377429b92 100755
+--- a/ci/request-reviews/get-code-owners.sh
++++ b/ci/request-reviews/get-code-owners.sh
+@@ -36,7 +36,8 @@ declare -A users=()
+ for file in "${touchedFiles[@]}"; do
+     result=$(codeowners --file "$tmp"/codeowners "$file")
+ 
+-    read -r file owners <<< "$result"
++    # Remove the file prefix and trim the surrounding spaces
++    read -r owners <<< "${result#"$file"}"
+     if [[ "$owners" == "(unowned)" ]]; then
+         log "File $file is unowned"
+         continue

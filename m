@@ -1,33 +1,15 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "DaGenix" <DaGenix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cjson: fix building with clang
-Date: Thu, 16 Jan 2025 06:41:01 +0000
-Message-ID: <374236.patch.3cef4905f083@nixpkgs.nixlore.dev>
-In-Reply-To: <374236@nixpkgs.nixlore.dev>
-References: <374236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hypercorn: 0.16.0 -> 0.17.3
+Date: Thu, 16 Jan 2025 06:41:24 +0000
+Message-ID: <374235.c2594651515@nixpkgs.nixlore.dev>
+In-Reply-To: <374235@nixpkgs.nixlore.dev>
+References: <374235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374236/commits/3cef4905f08361e896c6567f9ce682240277d34b
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374235#issuecomment-2594651515
+X-GitHub-Login: DaGenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cj/cjson/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/cj/cjson/package.nix b/pkgs/by-name/cj/cjson/package.nix
-index d344e5ad45ec..7f1eac88571a 100644
---- a/pkgs/by-name/cj/cjson/package.nix
-+++ b/pkgs/by-name/cj/cjson/package.nix
-@@ -18,6 +18,10 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ];
- 
-+  cmakeFlags = lib.optional (stdenv.cc.isClang && !stdenv.hostPlatform.isDarwin) (
-+    lib.cmakeBool "ENABLE_CUSTOM_COMPILER_FLAGS" false
-+  );
-+
-   # cJSON actually uses C99 standard, not C89
-   # https://github.com/DaveGamble/cJSON/issues/275
-   postPatch = ''
+FYI: @dgliwka

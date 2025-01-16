@@ -1,45 +1,50 @@
-From: "lriesebos" <lriesebos@users.noreply.github.com>
+From: "Leon Riesebos" <28567817+lriesebos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openfortivpn-webview: 1.2.0 -> 1.2.3
-Date: Thu, 16 Jan 2025 22:25:43 +0000
-Message-ID: <374391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openfortivpn-webview: 1.2.0 -> 1.2.3
+Date: Thu, 16 Jan 2025 22:25:44 +0000
+Message-ID: <374391.patch.5cf8e529e8be@nixpkgs.nixlore.dev>
+In-Reply-To: <374391@nixpkgs.nixlore.dev>
+References: <374391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374391/commits/5cf8e529e8be04bfdf297e2ecc11a0f08b1f895e
 X-GitHub-Login: lriesebos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Leon Riesebos <28567817+lriesebos@users.noreply.github.com>
 ---
+ pkgs/by-name/op/openfortivpn-webview/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374391
-base-commit: 69c411bc18126d635b98b920f6a3d5ad93997d7f
+diff --git a/pkgs/by-name/op/openfortivpn-webview/package.nix b/pkgs/by-name/op/openfortivpn-webview/package.nix
+index e0887c17d80d..903b03bdf261 100644
+--- a/pkgs/by-name/op/openfortivpn-webview/package.nix
++++ b/pkgs/by-name/op/openfortivpn-webview/package.nix
+@@ -6,7 +6,7 @@
+ }:
+ 
+ let
+-  version = "1.2.0";
++  version = "1.2.3";
+ in
+ buildNpmPackage {
+   pname = "openfortivpn-webview";
+@@ -16,7 +16,7 @@ buildNpmPackage {
+       owner = "gm-vm";
+       repo = "openfortivpn-webview";
+       rev = "v${version}-electron";
+-      hash = "sha256-HheqDjlWxHJS0+OEhRTwANs9dyz3lhhCmWh+YH4itOk=";
++      hash = "sha256-jGDCFdqRfnYwUgVs3KO1pDr52JgkYVRHi2KvABaZFl4=";
+     })
+     + "/openfortivpn-webview-electron";
+ 
+@@ -27,7 +27,7 @@ buildNpmPackage {
+     runHook postInstall
+   '';
+ 
+-  npmDepsHash = "sha256-Vf8R0+RXHlXwPOnPENw8ooxIXT3kSppQmB2yk5TWEwg=";
++  npmDepsHash = "sha256-NKGu9jZMc+gd4BV1PnF4ukCNkjdUpZIJlYJ7ZzO+5WI=";
+   dontNpmBuild = true;
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+ 

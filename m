@@ -1,60 +1,47 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "HarisDotParis" <HarisDotParis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Get better content addressed store support into OCI image spec
-Date: Thu, 16 Jan 2025 11:57:49 +0000
-Message-ID: <374288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ansible_2_16: 2.16.8 -> 2.16.14
+Date: Thu, 16 Jan 2025 11:58:45 +0000
+Message-ID: <374289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374288
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374289
+X-GitHub-Login: HarisDotParis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OCI image concepts tend to work reasonably well as a store for Nix-built software, but we are running into limitations:
-- 256 layer limit
-- some backends do not store layers individually
+Updated pinned minor release of ansible 2.16 to its latest patch release.
 
-Both of these follow from `docker build`'s conceptual reliance on overlays, and by using OCI blobs as layers, we inherit these limitations for store paths.
-Fortunately, store paths do not require overlay semantics, so an extension of the image spec could resolve these issues, and enable other non-Nix use cases in the process.
+## Things done
 
-Concretely what I'm thinking of is to extend the [OCI image spec] so that as a sibling to the `layers` property, it supports `mounts`, which are handled after the layers have been merged, by mounting layer blobs at the intended locations in the root file system.
-```
-layers: [
-  blob1
-  blob2
-],
-mounts: [
-  { "path": "/nix/store/...-foo": {
-    readOnly: true,
-    blob: blob3
-  } }
-]
-```
-Backends could implement this by merging the layers as usual (in whichever way, as usual), and then doing the same for the mounts.
-
-Things that need to be done
-- prototype implementation, docker/podman?
-- are the names and schema consistent with existing OCI conventions?
-- detailed proposal
-- work with OCI folks
-
-Don't make it Nix-specific, because it isn't.
-All content-addressed stores (or similar) can be translated to mounts, and bypass the limitations of overlays and storage backends.
-
-I don't believe this is an original idea, but I don't know who to credit.
-My purpose for this issue is to promote the idea and serve as a crystallization point for those who are interested to get involved with this. (Personally I'm only tangentially involved with container stuff)
-
-### Other, discarded alternatives
-
-- **Alternate storage backend**: by implementing a custom backend, a specific content-addressed store could be leveraged. This would perhaps be difficult to exploit by the wider OCI ecosystem, which can't make assumptions about backends.
-- **Alternate volume backend**: seems feasible, but also creates a dependency on an external store which isn't the store of OCI blobs/layers
-- **Container bind mounts**: widely supported, but requires a prepared host, defeating OCI images' distributability
-
-### Related
-
-- https://github.com/NixOS/nixpkgs/pull/122608#issuecomment-2594001191
-
-[OCI image spec]: https://github.com/opencontainers/image-spec/blob/main/manifest.md
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/374288
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374289
+base-commit: 28e97f12035bb5d2f1305772f328e1531a642649

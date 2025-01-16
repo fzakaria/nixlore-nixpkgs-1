@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Bert-Proesmans" <Bert-Proesmans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] electron_31-bin: mark as insecure because it's EOL, electron-source.electron_31: remove as it's EOL
-Date: Thu, 16 Jan 2025 14:25:53 +0000
-Message-ID: <370758.merged.1737037553@nixpkgs.nixlore.dev>
-In-Reply-To: <370758@nixpkgs.nixlore.dev>
-References: <370758@nixpkgs.nixlore.dev>
+Subject: Re: Nginx option defaultListen doesn't consider unix socket paths
+Date: Thu, 16 Jan 2025 16:54:53 +0000
+Message-ID: <370905.c2596236498@nixpkgs.nixlore.dev>
+In-Reply-To: <370905@nixpkgs.nixlore.dev>
+References: <370905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370758
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370905#issuecomment-2596236498
+X-GitHub-Login: Bert-Proesmans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d20ffba35c557d4f5e79660568645321c94d040.
+@SuperSandro2000 do you want to give feedback on the linked PR?

@@ -1,15 +1,17 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreboot-utils: turn into package set
-Date: Thu, 16 Jan 2025 10:17:33 +0000
-Message-ID: <358769.c2595120120@nixpkgs.nixlore.dev>
-In-Reply-To: <358769@nixpkgs.nixlore.dev>
-References: <358769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] typespec: init at 0.64.0
+Date: Thu, 16 Jan 2025 12:58:27 +0000
+Message-ID: <359016.r2555978111@nixpkgs.nixlore.dev>
+In-Reply-To: <359016@nixpkgs.nixlore.dev>
+References: <359016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358769#issuecomment-2595120120
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359016#pullrequestreview-2555978111
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this should be similar to what has been done to nerd-fonts
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

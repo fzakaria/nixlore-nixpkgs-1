@@ -1,13 +1,13 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "omares" <omares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] scrypted: init at 0.127.0
-Date: Thu, 16 Jan 2025 21:07:57 +0000
-Message-ID: <373883.rc1919196961@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jan 2025 21:13:24 +0000
+Message-ID: <373883.rc1919202121@nixpkgs.nixlore.dev>
 In-Reply-To: <373883.rc1918961322@nixpkgs.nixlore.dev>
 References: <373883@nixpkgs.nixlore.dev> <373883.rc1918961322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373883#discussion_r1919196961
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373883#discussion_r1919202121
+X-GitHub-Login: omares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "${pname}";
 > +    rev = "v${version}";
 
-repo name and pname are not the same things semantically. For example you can override derivation with custom pname, but obviously repo name should not depend on it. So `repo = pname` is an antipattern, but still widely used.
+Makes total sense, thank you.

@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylette: init at 4.0.0
-Date: Thu, 16 Jan 2025 17:15:52 +0000
-Message-ID: <373544.c2596283208@nixpkgs.nixlore.dev>
-In-Reply-To: <373544@nixpkgs.nixlore.dev>
-References: <373544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.5.4 -> 0.5.5
+Date: Thu, 16 Jan 2025 17:32:04 +0000
+Message-ID: <373234.r2556810609@nixpkgs.nixlore.dev>
+In-Reply-To: <373234@nixpkgs.nixlore.dev>
+References: <373234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373544#issuecomment-2596283208
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373234#pullrequestreview-2556810609
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5094
+Good job, thanks !
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

@@ -1,19 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] satdump: init at 1.2.2
-Date: Thu, 16 Jan 2025 19:36:06 +0000
-Message-ID: <369540.r2557121878@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jan 2025 19:36:48 +0000
+Message-ID: <369540.c2596702082@nixpkgs.nixlore.dev>
 In-Reply-To: <369540@nixpkgs.nixlore.dev>
 References: <369540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369540#pullrequestreview-2557121878
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369540#issuecomment-2596702082
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This LGTM.
-
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2195

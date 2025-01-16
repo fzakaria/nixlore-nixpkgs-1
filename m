@@ -1,20 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Saeverix" <email@github.vries.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] ptyxis: 47.5 -> 47.6
-Date: Thu, 16 Jan 2025 19:38:13 +0000
-Message-ID: <374367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ptyxis: 47.5 -> 47.6
+Date: Thu, 16 Jan 2025 19:38:14 +0000
+Message-ID: <374367.patch.11512be9901a@nixpkgs.nixlore.dev>
+In-Reply-To: <374367@nixpkgs.nixlore.dev>
+References: <374367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374367/commits/11512be9901a0bbe9ca8f0d8cdd7088ba6ed53aa
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #374015.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Diff: https://gitlab.gnome.org/chergert/ptyxis/-/compare/47.5...47.6
+(cherry picked from commit abaf15913f3db92197afee03b8119432072c1fd2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/374367
-base-commit: 34c4a7cbc79c8fecbc25fdeeb497323e7b1956ed
+ pkgs/by-name/pt/ptyxis/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pt/ptyxis/package.nix b/pkgs/by-name/pt/ptyxis/package.nix
+index 56676c62505d..41ef7d512198 100644
+--- a/pkgs/by-name/pt/ptyxis/package.nix
++++ b/pkgs/by-name/pt/ptyxis/package.nix
+@@ -16,14 +16,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ptyxis";
+-  version = "47.5";
++  version = "47.6";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "chergert";
+     repo = "ptyxis";
+     rev = finalAttrs.version;
+-    hash = "sha256-h5e+H4Tf7T1poM1Srf/ZINk5chScXNFLaEqtlMgrhHs=";
++    hash = "sha256-q8JDQfTRKNnfSXtM26ezgjo6OHReOYrjf2aCMBTgbyc=";
+   };
+ 
+   nativeBuildInputs = [

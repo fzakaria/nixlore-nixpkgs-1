@@ -1,47 +1,65 @@
-From: "Hasnep" <Hasnep@users.noreply.github.com>
+From: "Hannes" <h@nnes.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] json-sort-cli: init at 2.0.2
-Date: Thu, 16 Jan 2025 03:06:52 +0000
-Message-ID: <374206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] json-sort-cli: init at 2.0.2
+Date: Thu, 16 Jan 2025 03:06:53 +0000
+Message-ID: <374206.patch.8db76ca7c3ea@nixpkgs.nixlore.dev>
+In-Reply-To: <374206@nixpkgs.nixlore.dev>
+References: <374206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374206/commits/8db76ca7c3ea63ee43d05e317935196a565ff83e
 X-GitHub-Login: Hasnep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [`json-sort`](https://github.com/tillig/json-sort-cli), a CLI tool to sort JSON files
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/js/json-sort-cli/package.nix | 40 +++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/js/json-sort-cli/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374206
-base-commit: 9a29738f3a958f3676d3a3156eb764874a75f574
+diff --git a/pkgs/by-name/js/json-sort-cli/package.nix b/pkgs/by-name/js/json-sort-cli/package.nix
+new file mode 100644
+index 000000000000..16b8ce35bcb0
+--- /dev/null
++++ b/pkgs/by-name/js/json-sort-cli/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  nodejs,
++  nix-update-script,
++}:
++
++buildNpmPackage rec {
++  pname = "json-sort-cli";
++  version = "2.0.2";
++
++  src = fetchFromGitHub {
++    owner = "tillig";
++    repo = "json-sort-cli";
++    rev = "v${version}";
++    hash = "sha256-h7RlAFSb2pFolkd+0M5tddPxM5RgZJtNLLAoTuYNdIQ=";
++  };
++
++  npmDepsHash = "sha256-g+6yLvEnZ2Zi7+4M+KDVSL2Qf3COWGgiBtpYrwG4HRM=";
++  dontNpmBuild = true;
++
++  doCheck = true;
++  checkPhase = ''
++    runHook preCheck
++    npm run test
++    runHook postCheck
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "CLI interface to json-stable-stringify.";
++    homepage = "https://github.com/tillig/json-sort-cli";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ hasnep ];
++    inherit (nodejs.meta) platforms;
++    mainProgram = "json-sort";
++  };
++}

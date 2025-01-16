@@ -1,17 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.curl: 5.2.1 -> 6.0.1
-Date: Thu, 16 Jan 2025 02:58:55 +0000
-Message-ID: <367838.c2594370048@nixpkgs.nixlore.dev>
-In-Reply-To: <367838@nixpkgs.nixlore.dev>
-References: <367838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] bespokesynth: Modernise, 1.2.1 -> 1.3.0
+Date: Thu, 16 Jan 2025 10:19:39 +0000
+Message-ID: <367767.c2595124897@nixpkgs.nixlore.dev>
+In-Reply-To: <367767@nixpkgs.nixlore.dev>
+References: <367767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367838#issuecomment-2594370048
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367767#issuecomment-2595124897
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey, will this fix come to 24.11? Now rPackages.curl 5.2.1 is still on 24.11. I'm hesitant about migrating to unstable for it.
-
-We could potentially backport it, but since it's a major version bump I'm unsure if it includes breaking changes. Looking at the codebase it might be ok, but needs some testing.
+@PowerUser64 bump.

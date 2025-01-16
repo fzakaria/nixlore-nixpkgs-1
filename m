@@ -1,49 +1,86 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] dotnet: january 2025 releases
-Date: Thu, 16 Jan 2025 11:46:14 +0000
-Message-ID: <374284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] ps3-disc-dumper: restore for linux only
+Date: Thu, 16 Jan 2025 11:46:15 +0000
+Message-ID: <374284.patch.adf826603a90@nixpkgs.nixlore.dev>
+In-Reply-To: <374284@nixpkgs.nixlore.dev>
+References: <374284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374284/commits/adf826603a90066cbc28a48d04ffdd448a80c4bd
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also fixes some problems I found with the update scripts.
-
-Cc: @NixOS/dotnet
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ps/ps3-disc-dumper/deps.json   | 25 ---------------------
+ pkgs/by-name/ps/ps3-disc-dumper/package.nix |  1 +
+ 2 files changed, 1 insertion(+), 25 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374284
-base-commit: bedcba84aa20c95c7f0afc24606574ee5d13ca6a
+diff --git a/pkgs/by-name/ps/ps3-disc-dumper/deps.json b/pkgs/by-name/ps/ps3-disc-dumper/deps.json
+index c66eeb5e3423..666b78036b14 100644
+--- a/pkgs/by-name/ps/ps3-disc-dumper/deps.json
++++ b/pkgs/by-name/ps/ps3-disc-dumper/deps.json
+@@ -14,26 +14,11 @@
+     "version": "0.0.29",
+     "hash": "sha256-WPHRMNowRnYSCh88DWNBCltWsLPyOfzXGzBqLYE7tRY="
+   },
+-  {
+-    "pname": "Avalonia.Controls.ColorPicker",
+-    "version": "11.2.0",
+-    "hash": "sha256-x6IdcSo3e2Pq/En9/N80HpPblEXSAv51VRlBrF8wlVM="
+-  },
+-  {
+-    "pname": "Avalonia.Controls.DataGrid",
+-    "version": "11.2.0",
+-    "hash": "sha256-pd/cD82onMZ0iMLl9TOCl35PEvAPbyX2lUj49lrBpOA="
+-  },
+   {
+     "pname": "Avalonia.Desktop",
+     "version": "11.2.0",
+     "hash": "sha256-+5ISi6WXe8AIjClVo3UqZHgzZpFbMgFk13YvHHhx9MM="
+   },
+-  {
+-    "pname": "Avalonia.Diagnostics",
+-    "version": "11.2.0",
+-    "hash": "sha256-k60HGDKnsXiDOnxSH+Hx2ihyqmxSSeWIBJx2XD1ELW0="
+-  },
+   {
+     "pname": "Avalonia.Fonts.Inter",
+     "version": "11.2.0",
+@@ -69,11 +54,6 @@
+     "version": "11.2.0",
+     "hash": "sha256-Ate6KC61pwXmTAk5h1uh7rjwAViuiO/qgAVMl3F1BA8="
+   },
+-  {
+-    "pname": "Avalonia.Themes.Simple",
+-    "version": "11.2.0",
+-    "hash": "sha256-l88ZX50Nao8wjtRnyZxNFFgRpJ/yxxNki6NY48dyTUg="
+-  },
+   {
+     "pname": "Avalonia.Win32",
+     "version": "11.2.0",
+@@ -154,11 +134,6 @@
+     "version": "6.0.0",
+     "hash": "sha256-lNL5C4W7/p8homWooO/3ZKDZQ2M0FUTDixJwqWBPVbo="
+   },
+-  {
+-    "pname": "Microsoft.NETCore.App.Host.win-x64",
+-    "version": "9.0.0",
+-    "hash": "sha256-tiI+4iRWXx2mAj2BW+OYNq4EX8+u+23CglANYHAmS5Q="
+-  },
+   {
+     "pname": "Microsoft.NETCore.Platforms",
+     "version": "5.0.0",
+diff --git a/pkgs/by-name/ps/ps3-disc-dumper/package.nix b/pkgs/by-name/ps/ps3-disc-dumper/package.nix
+index 0a30081d05fe..841a50f14997 100644
+--- a/pkgs/by-name/ps/ps3-disc-dumper/package.nix
++++ b/pkgs/by-name/ps/ps3-disc-dumper/package.nix
+@@ -21,6 +21,7 @@ buildDotnetModule rec {
+   dotnet-sdk = dotnetCorePackages.sdk_9_0;
+   dotnet-runtime = dotnetCorePackages.sdk_9_0;
+   dotnetFlags = [ "-p:TargetFramework=net9.0" ];
++  dotnetRestoreFlags = [ "-p:Configuration=${buildType}" ];
+   buildType = "Linux";
+   projectFile = "UI.Avalonia/UI.Avalonia.csproj";
+   nugetDeps = ./deps.json;

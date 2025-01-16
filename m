@@ -1,27 +1,27 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmuxPlugins.tmux-which-key: init at 0-unstable-2024-06-08
-Date: Thu, 16 Jan 2025 18:42:04 +0000
-Message-ID: <372455.rc1919026734@nixpkgs.nixlore.dev>
-In-Reply-To: <372455.rc1916086373@nixpkgs.nixlore.dev>
-References: <372455@nixpkgs.nixlore.dev> <372455.rc1916086373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readest: init at 0.9.7
+Date: Thu, 16 Jan 2025 19:18:56 +0000
+Message-ID: <372249.rc1919077748@nixpkgs.nixlore.dev>
+In-Reply-To: <372249.rc1918454404@nixpkgs.nixlore.dev>
+References: <372249@nixpkgs.nixlore.dev> <372249.rc1918454404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372455#discussion_r1919026734
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372249#discussion_r1919077748
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/tmux-which-key/default.nix b/pkgs/misc/tmux-plugins/tmux-which-key/default.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
+> @@ -0,0 +1,98 @@
 > [...]
 > +
-> +  postPatch = ''
-> +    sed -i -e 's|python3 |${python3}/bin/python3 |g' plugin.sh.tmux
-> +  '';
+> +  buildAndTestSubdir = cargoRoot;
 > +
-> +  preInstall = ''
-> +    rm -rf plugin/pyyaml
-> +    ln -s ${python3.pkgs.pyyaml.src} plugin/pyyaml
+> +  postPatch = ''
+> +    substituteInPlace $cargoRoot/Cargo.toml \
+> +      --replace-fail '"devtools"' '"devtools", "rustls-tls"'
+> +    substituteInPlace $cargoRoot/tauri.conf.json \
+> +      --replace-fail '"createUpdaterArtifacts": true' '"createUpdaterArtifacts": false'
 
-Just confirmed my suspicion, if I took that entire line out then the configuration build script (used with home-manager or even manually calling the script) fails to execute because it imports the library (pyyaml.lib).
+I thoght this approach makes it more clear why a lib is needed and if this lib is removed the build will fail. :)

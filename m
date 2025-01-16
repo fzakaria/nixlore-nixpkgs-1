@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us on nix-os unstable won't launch and maxes out system memory usage
-Date: Thu, 16 Jan 2025 19:22:31 +0000
-Message-ID: <371488.c2596634719@nixpkgs.nixlore.dev>
-In-Reply-To: <371488@nixpkgs.nixlore.dev>
-References: <371488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-24.11] qt6.qtwayland: backport fix for qtwayland compositor
+Date: Thu, 16 Jan 2025 20:04:41 +0000
+Message-ID: <371388.merged.1737057881@nixpkgs.nixlore.dev>
+In-Reply-To: <371388@nixpkgs.nixlore.dev>
+References: <371388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371488#issuecomment-2596634719
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371388
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we should tear down the latest flatpak (https://github.com/flathub/us.zoom.Zoom/pull/504) and diff it with the flatpak for 6.2.10 (https://github.com/flathub/us.zoom.Zoom/pull/493).
+Merged into staging-24.11 as 2e4b20ca8b78ef5790d110493a908cb2aa1bf23d.

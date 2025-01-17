@@ -1,15 +1,15 @@
-From: "jeltsch" <jeltsch@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing Documentation: NixOS manual
-Date: Fri, 17 Jan 2025 21:19:24 +0000
-Message-ID: <374634.c2599235279@nixpkgs.nixlore.dev>
-In-Reply-To: <374634@nixpkgs.nixlore.dev>
-References: <374634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mautrix: 0.20.6 -> 0.20.7
+Date: Fri, 17 Jan 2025 21:20:32 +0000
+Message-ID: <374640.c2599236618@nixpkgs.nixlore.dev>
+In-Reply-To: <374640@nixpkgs.nixlore.dev>
+References: <374640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374634#issuecomment-2599235279
-X-GitHub-Login: jeltsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374640#issuecomment-2599236618
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In any case, I think that the manual should provide this information. 🙂
+Tested with mautrix-telegram.

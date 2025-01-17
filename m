@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CakeMask" <CakeMask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.sievelib: 1.4.1 -> 1.4.2
-Date: Fri, 17 Jan 2025 18:09:29 +0000
-Message-ID: <374598.patch.15eb70efe516@nixpkgs.nixlore.dev>
-In-Reply-To: <374598@nixpkgs.nixlore.dev>
-References: <374598@nixpkgs.nixlore.dev>
+Subject: Package request: Vendetta Online
+Date: Fri, 17 Jan 2025 18:13:41 +0000
+Message-ID: <374599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374598/commits/15eb70efe516d7d0775639c09b36ec933e434281
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374599
+X-GitHub-Login: CakeMask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sievelib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/sievelib/default.nix b/pkgs/development/python-modules/sievelib/default.nix
-index f52b15c7dfaf..f7291edee6e7 100644
---- a/pkgs/development/python-modules/sievelib/default.nix
-+++ b/pkgs/development/python-modules/sievelib/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "sievelib";
--  version = "1.4.1";
-+  version = "1.4.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-z0cUBzFVMs9x2/b2YrAAzq0rR3pwz/XEshvF1DJLpT4=";
-+    hash = "sha256-YOoANqVRTiYQ5b9WFYbzJOdf/ZGnIJ9fueBrj+KLBrs=";
-   };
- 
-   build-system = [ setuptools-scm ];
+- Unstable (25.05)
+
+### Describe the package
+
+An old but actively maintained and lightweight MMO. Installed on more typical linux distros through an installer script, and auto-updates itself on launch.
+
+### Upstream homepage
+
+https://www.vendetta-online.com/
+
+### Source URL
+
+unfree
+
+### License
+
+unfree
+
+### Platforms
+
+x86_64-linux, x86_64-darwin, Exotic, aarch64-darwin
+
+### Additional context
+
+Vendetta has ports to Linux, Windows, MacOS, iOS, and Andriod.
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/374599

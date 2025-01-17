@@ -1,17 +1,27 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mkBinaryCache: improve performance by processing items in parallel
-Date: Fri, 17 Jan 2025 13:03:14 +0000
-Message-ID: <371082.c2598322390@nixpkgs.nixlore.dev>
-In-Reply-To: <371082@nixpkgs.nixlore.dev>
-References: <371082@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jan 2025 13:03:44 +0000
+Message-ID: <371082.rc1920161156@nixpkgs.nixlore.dev>
+In-Reply-To: <371082.patch.f702ebf5940b@nixpkgs.nixlore.dev>
+References: <371082@nixpkgs.nixlore.dev> <371082.patch.f702ebf5940b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371082#issuecomment-2598322390
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371082#discussion_r1920161156
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi there @philiptaron -- since you were kind enough to look at my other PR, and I've had trouble getting reviewers for `mkBinaryCache`, is there any way I could trouble you to look at this one as well? It should be a perf improvement only with no change to functionality.
+> diff --git a/pkgs/build-support/binary-cache/make-binary-cache.py b/pkgs/build-support/binary-cache/make-binary-cache.py
+> @@ -1,32 +1,30 @@
+> [...]
+>    xzFile = "nar/" + narInfoHash + ".nar.xz"
+>    with open(xzFile, "w") as f:
+>      subprocess.run("nix-store --dump %s | xz -c" % item["path"], stdout=f, shell=True)
+>  
+> -  fileHash = subprocess.run(["nix-hash", "--base32", "--type", "sha256", "--flat", xzFile], capture_output=True).stdout.decode().strip()
+> +  fileHash = subprocess.run(
+> +    ["nix-hash", "--base32", "--type", "sha256", "--flat", xzFile],
+> +    capture_output=True
 
-This is the 2nd of 3 PRs I'd like to make to get `mkBinaryCache` to be fast and well-tested.
+needs `check=True` also I think. See also the other `subprocess.run` calls.

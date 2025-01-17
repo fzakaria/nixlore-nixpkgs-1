@@ -1,47 +1,62 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alsa-lib: fix building with llvm
-Date: Fri, 17 Jan 2025 05:23:55 +0000
-Message-ID: <374462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alsa-lib: fix building with llvm
+Date: Fri, 17 Jan 2025 05:23:56 +0000
+Message-ID: <374462.patch.666e32678509@nixpkgs.nixlore.dev>
+In-Reply-To: <374462@nixpkgs.nixlore.dev>
+References: <374462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374462/commits/666e3267850998efd257c660d67a156c41c8ab10
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fixes `pkgsLLVM.alsa-lib`.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/al/alsa-lib/package.nix | 26 +++++++++++++++++++-------
+ 1 file changed, 19 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374462
-base-commit: 0993fc268872148cebcd1fac8660a8b8ced49542
+diff --git a/pkgs/by-name/al/alsa-lib/package.nix b/pkgs/by-name/al/alsa-lib/package.nix
+index 21234c648375..f21d216a63bb 100644
+--- a/pkgs/by-name/al/alsa-lib/package.nix
++++ b/pkgs/by-name/al/alsa-lib/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   alsa-topology-conf,
+   alsa-ucm-conf,
+   testers,
+@@ -16,13 +17,24 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-jE/zdVPL6JYY4Yfkx3n3GpuyqLJ7kfh+1AmHzJIz2PY=";
+   };
+ 
+-  patches = [
+-    # Add a "libs" field to the syntax recognized in the /etc/asound.conf file.
+-    # The nixos modules for pulseaudio, jack, and pipewire are leveraging this
+-    # "libs" field to declare locations for both native and 32bit plugins, in
+-    # order to support apps with 32bit sound running on x86_64 architecture.
+-    ./alsa-plugin-conf-multilib.patch
+-  ];
++  patches =
++    [
++      # Add a "libs" field to the syntax recognized in the /etc/asound.conf file.
++      # The nixos modules for pulseaudio, jack, and pipewire are leveraging this
++      # "libs" field to declare locations for both native and 32bit plugins, in
++      # order to support apps with 32bit sound running on x86_64 architecture.
++      ./alsa-plugin-conf-multilib.patch
++    ]
++    ++ lib.optional (stdenv.hostPlatform.useLLVM or false)
++      # Fixes version script under LLVM, should be fixed in the next update.
++      # Check if "pkgsLLVM.alsa-lib" builds on next version bump and remove this
++      # if it succeeds.
++      (
++        fetchurl {
++          url = "https://github.com/alsa-project/alsa-lib/commit/76edab4e595bd5f3f4c636cccc8d7976d3c519d6.patch";
++          hash = "sha256-WCOXfe0/PPZRMXdNa29Jn28S2r0PQ7iTsabsxZVSwnk=";
++        }
++      );
+ 
+   enableParallelBuilding = true;
+ 

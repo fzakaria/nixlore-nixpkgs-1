@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.libtorch-ffi: Fix the link to libtorch
-Date: Fri, 17 Jan 2025 18:20:07 +0000
-Message-ID: <367998.c2598941240@nixpkgs.nixlore.dev>
-In-Reply-To: <367998@nixpkgs.nixlore.dev>
-References: <367998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] v2rayn: 7.4.1 -> 7.6.2
+Date: Fri, 17 Jan 2025 20:39:18 +0000
+Message-ID: <367858.r2559920070@nixpkgs.nixlore.dev>
+In-Reply-To: <367858@nixpkgs.nixlore.dev>
+References: <367858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367998#issuecomment-2598941240
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367858#pullrequestreview-2559920070
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@junjihashimoto In #371032, `haskell.packages.ghc96.hasktorch` works again (though it is incorrectly marked as broken currently). Unfortunately, we got an unlucky timing and don't have `libtorch-ffi-helper >= 2.0.0.1` which would also support GHC 9.8 (which is the new default).
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

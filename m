@@ -1,26 +1,16 @@
-From: "Nobody-alias-N" <Nobody-alias-N@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valkey: 8.0.1 -> 8.0.2
-Date: Fri, 17 Jan 2025 16:16:04 +0000
-Message-ID: <374481.c2598705865@nixpkgs.nixlore.dev>
-In-Reply-To: <374481@nixpkgs.nixlore.dev>
-References: <374481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] chromium,chromedriver: 131.0.6778.264 -> 132.0.6834.83, {rust,rustPackages}_1_83: init at 1.83.0
+Date: Fri, 17 Jan 2025 16:26:23 +0000
+Message-ID: <374107.c2598727360@nixpkgs.nixlore.dev>
+In-Reply-To: <374107@nixpkgs.nixlore.dev>
+References: <374107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374481#issuecomment-2598705865
-X-GitHub-Login: Nobody-alias-N
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374107#issuecomment-2598727360
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FliegendeWurst
-Hi I saw you are very active.
-I am sorry if this is inappropriate.
-I am quite new, and I would like to ask to you, to help us out here, please.
-Does it build for you? And if not, what am I doing wrong?
-For me 
-`nixpkgs-review pr 374481 --eval local -p valkey`
-`nixpkgs-review pr 374481 --eval github`
-`nixpkgs-review pr 374481`
-all worked
-plus I can run the valkey-server and valkey-cli after entering
-`nix shell github:/Nobody-alias-N/nixpkgs/valkey-update#valkey`
+aarch64-linux seems broken now: https://hydra.nixos.org/build/285580105
+(and the `release-24.11` channel is blocked by that)

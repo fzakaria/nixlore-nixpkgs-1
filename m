@@ -1,19 +1,19 @@
-From: "Nobody-alias-N" <Nobody-alias-N@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valkey: 8.0.1 -> 8.0.2
-Date: Fri, 17 Jan 2025 17:44:58 +0000
-Message-ID: <374481.c2598878262@nixpkgs.nixlore.dev>
-In-Reply-To: <374481@nixpkgs.nixlore.dev>
-References: <374481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pypdfium2: init at 4.30.1
+Date: Fri, 17 Jan 2025 17:48:44 +0000
+Message-ID: <374461.r2559621324@nixpkgs.nixlore.dev>
+In-Reply-To: <374461@nixpkgs.nixlore.dev>
+References: <374461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374481#issuecomment-2598878262
-X-GitHub-Login: Nobody-alias-N
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374461#pullrequestreview-2559621324
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > If it is building locally and still failing after you remove the cache please put the log to a paste bin and send it, for me to be able to see.
-> 
-> here's the log: https://pastes.dev/lkrHezP9N4
+Approved.
 
-I don't know if it is possible that the unit test includes opening a port on your network and your firewall does not allow that, and that being the reason for the timeout.
+Diff LGTM but I haven't tested it.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

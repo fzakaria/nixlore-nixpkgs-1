@@ -1,47 +1,64 @@
-From: "krovuxdev" <krovuxdev@users.noreply.github.com>
+From: "krovuxdev" <62192487+krovuxdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bun: 1.1.43 -> 1.1.44
-Date: Fri, 17 Jan 2025 06:29:13 +0000
-Message-ID: <374468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bun: 1.1.43 -> 1.1.44
+Date: Fri, 17 Jan 2025 06:29:14 +0000
+Message-ID: <374468.patch.ad74f4124390@nixpkgs.nixlore.dev>
+In-Reply-To: <374468@nixpkgs.nixlore.dev>
+References: <374468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374468/commits/ad74f4124390e62f3ccebe95115cc3f2c7ba85c6
 X-GitHub-Login: krovuxdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://bun.sh/blog/bun-v1.1.44
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bu/bun/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374468
-base-commit: c97cbc1c98e3515de6e61cff429def14b05399de
+diff --git a/pkgs/by-name/bu/bun/package.nix b/pkgs/by-name/bu/bun/package.nix
+index 5de7c2a9e838..3c1b593d7f79 100644
+--- a/pkgs/by-name/bu/bun/package.nix
++++ b/pkgs/by-name/bu/bun/package.nix
+@@ -14,7 +14,7 @@
+ }:
+ 
+ stdenvNoCC.mkDerivation rec {
+-  version = "1.1.43";
++  version = "1.1.44";
+   pname = "bun";
+ 
+   src = passthru.sources.${stdenvNoCC.hostPlatform.system} or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
+@@ -73,19 +73,19 @@ stdenvNoCC.mkDerivation rec {
+     sources = {
+       "aarch64-darwin" = fetchurl {
+         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-aarch64.zip";
+-        hash = "sha256-3sbiB84OHnxm7bSAL6eu+EKeOUQZvWqlqCGuXDCuoBE=";
++        hash = "sha256-8ZIpfUVwFl768O0P+ZOfcMVUpjnMVst9VpY5SOoYUC4=";
+       };
+       "aarch64-linux" = fetchurl {
+         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-aarch64.zip";
+-        hash = "sha256-SjI5u1jhmsRMRDqpANuhqyz3YCCiWzz1XJxG5IZharM=";
++        hash = "sha256-z2JO60dBJOgPlRKHjqwq90BpSZW9tnhL7wOTV+rbunY=";
+       };
+       "x86_64-darwin" = fetchurl {
+         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-x64-baseline.zip";
+-        hash = "sha256-q2vBAlBJ7FRowGje7F50MUdgDrOmeyG0xHYC1nRpETY=";
++        hash = "sha256-QvZNjucc5cFA+nxAcP2IPsr+b+t6Z8hloGQEZnsXYTM=";
+       };
+       "x86_64-linux" = fetchurl {
+         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-x64.zip";
+-        hash = "sha256-j5iqhwkVV2R9wjxlwyBrFO6QLI4n0CA9qhIAstH6PCE=";
++        hash = "sha256-CzXRBAm5UTotBknu4/jRTUn8ROHa6GLt1dcyZDFQAZM=";
+       };
+     };
+     updateScript = writeShellScript "update-bun" ''
+@@ -114,7 +114,7 @@ stdenvNoCC.mkDerivation rec {
+       lgpl21Only # javascriptcore and webkit
+     ];
+     mainProgram = "bun";
+-    maintainers = with maintainers; [ DAlperin jk thilobillerbeck cdmistman coffeeispower diogomdp ];
++    maintainers = with maintainers; [ DAlperin jk thilobillerbeck cdmistman coffeeispower diogomdp krovuxdev ];
+     platforms = builtins.attrNames passthru.sources;
+     # Broken for Musl at 2024-01-13, tracking issue:
+     # https://github.com/NixOS/nixpkgs/issues/280716

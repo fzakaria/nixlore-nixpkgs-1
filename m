@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.icalevents: 0.1.29 -> 0.2.0
-Date: Fri, 17 Jan 2025 20:39:02 +0000
-Message-ID: <374632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.icalevents: 0.1.29 -> 0.2.0
+Date: Fri, 17 Jan 2025 20:39:03 +0000
+Message-ID: <374632.patch.51e4b3bf169e@nixpkgs.nixlore.dev>
+In-Reply-To: <374632@nixpkgs.nixlore.dev>
+References: <374632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374632/commits/51e4b3bf169e8f63179eaaa064d835da9fd6fe0b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,76 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/jazzband/icalevents/compare/refs/tags/v0.1.29...v0.2.0
 
 Changelog: https://github.com/jazzband/icalevents/releases/tag/v0.2.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/icalevents/default.nix     | 27 ++++++-------------
+ 1 file changed, 8 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374632
-base-commit: df5a154f887ace80bcbea9b1e93622e1652ac0cb
+diff --git a/pkgs/development/python-modules/icalevents/default.nix b/pkgs/development/python-modules/icalevents/default.nix
+index 32e4972e1add..76252ba97269 100644
+--- a/pkgs/development/python-modules/icalevents/default.nix
++++ b/pkgs/development/python-modules/icalevents/default.nix
+@@ -2,19 +2,19 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch2,
+   pythonOlder,
+   pytestCheckHook,
+   poetry-core,
+-  httplib2,
+   icalendar,
++  pook,
+   python-dateutil,
+   pytz,
++  urllib3,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "icalevents";
+-  version = "0.1.29";
++  version = "0.2.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -23,36 +23,25 @@ buildPythonPackage rec {
+     owner = "jazzband";
+     repo = "icalevents";
+     tag = "v${version}";
+-    hash = "sha256-Bp+Wz88q65Gem8LyRz0A4xE5hIgOD+iZ7E1UlnfFiD4=";
++    hash = "sha256-xIio+zJtIa0mM7aHFHm1QW36hww82h4A1YWaWUCxx14=";
+   };
+ 
+-  patches = [
+-    (fetchpatch2 {
+-      name = "icalendar-v6-compat.patch";
+-      url = "https://github.com/jazzband/icalevents/commit/fa925430bd63e46b0941b84a1ae2c9a063f2f720.patch";
+-      hash = "sha256-MeRC3iJ5raKvl9udzv/44Vs34LxSzq1S6VVKAVFSpiY=";
+-    })
+-  ];
+-
+   build-system = [
+     poetry-core
+   ];
+ 
+   dependencies = [
+-    httplib2
+     icalendar
+     python-dateutil
+     pytz
++    urllib3
+   ];
+ 
+-  pythonRelaxDeps = [
+-    "httplib2"
+-    "icalendar"
+-    "pytz"
++  nativeCheckInputs = [
++    pook
++    pytestCheckHook
+   ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
+-
+   disabledTests = [
+     # Makes HTTP calls
+     "test_events_url"

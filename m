@@ -1,18 +1,21 @@
-From: "renesat" <renesat@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: euporie (TUI jupyter notebook)
-Date: Fri, 17 Jan 2025 16:45:45 +0000
-Message-ID: <374033.c2598767522@nixpkgs.nixlore.dev>
-In-Reply-To: <374033@nixpkgs.nixlore.dev>
-References: <374033@nixpkgs.nixlore.dev>
+Subject: Re: php: `buildComposerProject2` does not work with Drupal projects
+Date: Fri, 17 Jan 2025 16:47:02 +0000
+Message-ID: <373626.c2598769869@nixpkgs.nixlore.dev>
+In-Reply-To: <373626@nixpkgs.nixlore.dev>
+References: <373626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374033#issuecomment-2598767522
-X-GitHub-Login: renesat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373626#issuecomment-2598769869
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created a package in my [NUR](https://github.com/renesat/nur-renesat). You can use it by flake for example:
-`nix run github:renesat/nur-renesat#euporie`. 
+> [@drupol](https://github.com/drupol) that's completely understandable. Although I feel like someone with the name _drupol_ should be more into _drupal_! :D
 
-I plan, to do a PR over the weekend at nixpkgs (if I find the time).
+I actually was for many years... but never really changed my username, the one I want is already taken! (I'm looking at you @pol ! :D)
+ 
+> But seriously, thanks for letting us know, I'll have a look at it if I get time in the next few weeks. If anyone else has time, please go ahead.
+
+I'll watch it too, but it's very hard for me to really go back into it these days.

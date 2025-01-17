@@ -1,29 +1,27 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: stalwart-cli
-Date: Fri, 17 Jan 2025 14:34:00 +0000
-Message-ID: <373687.c2598501436@nixpkgs.nixlore.dev>
-In-Reply-To: <373687@nixpkgs.nixlore.dev>
-References: <373687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] refinery-cli: update time crate
+Date: Fri, 17 Jan 2025 14:34:28 +0000
+Message-ID: <373814.rc1920283051@nixpkgs.nixlore.dev>
+In-Reply-To: <373814.patch.cc6b7b484200@nixpkgs.nixlore.dev>
+References: <373814@nixpkgs.nixlore.dev> <373814.patch.cc6b7b484200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373687#issuecomment-2598501436
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373814#discussion_r1920283051
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are many ways to do it and I am not entirely sure what would be the nicest, but what I would do is add a new boolean attribute parameter to the function at the top which defaults to `false`, plus a reference to our own package like:
+> diff --git a/pkgs/by-name/re/refinery-cli/package.nix b/pkgs/by-name/re/refinery-cli/package.nix
+> @@ -15,10 +15,15 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>      inherit version;
+> -    hash = "sha256-gHW+5WWzk1H2O5B2sWdl6QcOeUbNvbdZZBD10SmE1GA=";
+> +    hash = "sha256-8XYbPiF77r2gQM3rE4Pca3EXKOXjXBetJPkkL8Bf5dI=";
+> +    # The `time` crate doesn't build on Rust 1.80+
+> +    # https://github.com/NixOS/nixpkgs/issues/332957
+> +    postFetch = ''
+> +      patch $out/Cargo.lock ${./time-crate.patch}
+> +    '';
 
-```
-{
-  lib,
-  rustPlatform,
-  # ...
-  onlyBuildCli ? falsebuildCliOnly # b,
-  stalwart-mail,
-  # ...
-}:
-# ...
-```
-
-Then use this variable to modify the build as needed. You can then also set `passthru.cli = stalwart-mail.override { onlyBuildCli = true; };`. You can then access the cli using `stalwart-mail.cli`. If the build should be cached by hydra you'd need to add `stalwart-cli` to the top-level packages.
+cargoPatches might be a nicer way to achieve this.

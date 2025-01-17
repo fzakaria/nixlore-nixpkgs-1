@@ -1,84 +1,80 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] deepin.deepin-image-viewer: remove
-Date: Fri, 17 Jan 2025 01:55:42 +0000
-Message-ID: <374427.patch.6019cb8c61e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] deepin.image-editor: remove
+Date: Fri, 17 Jan 2025 01:55:43 +0000
+Message-ID: <374427.patch.3021e6d66832@nixpkgs.nixlore.dev>
 In-Reply-To: <374427@nixpkgs.nixlore.dev>
 References: <374427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374427/commits/6019cb8c61e077f2487b40b4ed4a35c02c48f7f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374427/commits/3021e6d66832a92704f7f24d060cf1e846ce9887
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libraw/package.nix            |  2 -
- .../apps/deepin-image-viewer/default.nix      | 63 -------------------
  pkgs/desktops/deepin/default.nix              |  2 +-
- 3 files changed, 1 insertion(+), 66 deletions(-)
- delete mode 100644 pkgs/desktops/deepin/apps/deepin-image-viewer/default.nix
+ .../deepin/library/image-editor/default.nix   | 57 -------------------
+ pkgs/top-level/release-cuda.nix               |  1 -
+ 3 files changed, 1 insertion(+), 59 deletions(-)
+ delete mode 100644 pkgs/desktops/deepin/library/image-editor/default.nix
 
-diff --git a/pkgs/by-name/li/libraw/package.nix b/pkgs/by-name/li/libraw/package.nix
-index 7b63fb45435e..700092119a7e 100644
---- a/pkgs/by-name/li/libraw/package.nix
-+++ b/pkgs/by-name/li/libraw/package.nix
-@@ -7,7 +7,6 @@
-   pkg-config,
- 
-   # for passthru.tests
--  deepin,
-   freeimage,
-   hdrmerge,
-   imagemagick,
-@@ -43,7 +42,6 @@ stdenv.mkDerivation rec {
- 
-   passthru.tests = {
-     inherit imagemagick hdrmerge freeimage;
--    inherit (deepin) deepin-image-viewer;
-     inherit (python3.pkgs) rawkit;
-   };
- 
-diff --git a/pkgs/desktops/deepin/apps/deepin-image-viewer/default.nix b/pkgs/desktops/deepin/apps/deepin-image-viewer/default.nix
+diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
+index a83335c7a08e..a7e01c215d11 100644
+--- a/pkgs/desktops/deepin/default.nix
++++ b/pkgs/desktops/deepin/default.nix
+@@ -26,7 +26,6 @@ let
+       disomaster = callPackage ./library/disomaster { };
+       docparser = callPackage ./library/docparser { };
+       gio-qt = callPackage ./library/gio-qt { };
+-      image-editor = callPackage ./library/image-editor { };
+       udisks2-qt5 = callPackage ./library/udisks2-qt5 { };
+       util-dfm = callPackage ./library/util-dfm { };
+       dtk6core = callPackage ./library/dtk6core { };
+@@ -116,6 +115,7 @@ let
+       deepin-ocr-plugin-manager = throw "'deepin.deepin-ocr-plugin-manager' has been removed as it was outdated"; # added 2025-01-16
+       deepin-camera = throw "'deepin.deepin-camera' has been removed as it was unmaintained in nixpkgs, Please use 'snapshot' instead"; # added 2025-01-16
+       deepin-image-viewer = throw "'deepin.deepin-image-viewer' has been removed as it was broken and unmaintained in nixpkgs, Please use 'kdePackages.gwenview' instead"; # added 2025-01-16
++      image-editor = throw "'deepin.image-editor' has been removed as it was unmaintained in nixpkgs"; # added 2025-01-16
+     };
+ in
+ lib.makeScope pkgs.newScope packages
+diff --git a/pkgs/desktops/deepin/library/image-editor/default.nix b/pkgs/desktops/deepin/library/image-editor/default.nix
 deleted file mode 100644
-index 8f15c0895182..000000000000
---- a/pkgs/desktops/deepin/apps/deepin-image-viewer/default.nix
+index 1154b5e0e89c..000000000000
+--- a/pkgs/desktops/deepin/library/image-editor/default.nix
 +++ /dev/null
-@@ -1,63 +0,0 @@
+@@ -1,57 +0,0 @@
 -{
 -  stdenv,
 -  lib,
 -  fetchFromGitHub,
--  fetchpatch,
--  cmake,
--  pkg-config,
--  libsForQt5,
--  qt5platform-plugins,
 -  dtkwidget,
--  dtkdeclarative,
--  deepin-ocr-plugin-manager,
--  libraw,
+-  cmake,
+-  libsForQt5,
+-  pkg-config,
+-  opencv,
 -  freeimage,
+-  libmediainfo,
+-  ffmpegthumbnailer,
+-  pcre,
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "deepin-image-viewer";
--  version = "6.0.2";
+-  pname = "image-editor";
+-  version = "1.0.41";
 -
 -  src = fetchFromGitHub {
 -    owner = "linuxdeepin";
 -    repo = pname;
 -    rev = version;
--    hash = "sha256-YT3wK+ELXjgtsXbkiCjQF0zczQi89tF1kyIQtl9/mMA=";
+-    hash = "sha256-9V9B0YSUTWv/4IbTRtKJSVrZx6j8jqJxIIR9TwUZ0U0=";
 -  };
 -
--  patches = [
--    (fetchpatch {
--      name = "fix-build-with-libraw-0_21.patch";
--      url = "https://raw.githubusercontent.com/archlinux/svntogit-community/2ff11979704dd7156a7e7c3bae9b30f08894063d/trunk/libraw-0.21.patch";
--      hash = "sha256-I/w4uiANT8Z8ud/F9WCd3iRHOfplu3fpqnu8ZIs4C+w=";
--    })
--  ];
+-  postPatch = ''
+-    substituteInPlace libimageviewer/CMakeLists.txt --replace '/usr' '$out'
+-    substituteInPlace libimagevisualresult/CMakeLists.txt --replace '/usr' '$out'
+-  '';
 -
 -  nativeBuildInputs = [
 -    cmake
@@ -88,43 +84,33 @@ index 8f15c0895182..000000000000
 -  ];
 -
 -  buildInputs = [
--    qt5platform-plugins
 -    dtkwidget
--    dtkdeclarative
--    deepin-ocr-plugin-manager
--    libraw
+-    opencv
 -    freeimage
+-    libmediainfo
+-    ffmpegthumbnailer
+-    pcre
 -  ];
 -
--  strictDeps = true;
--
--  cmakeFlags = [ "-DVERSION=${version}" ];
+-  cmakeFlags = [ "-DCMAKE_INSTALL_LIBDIR=lib" ];
 -
 -  meta = with lib; {
--    description = "Image viewing tool with fashion interface and smooth performance";
--    homepage = "https://github.com/linuxdeepin/deepin-image-viewer";
+-    description = "Image editor lib for dtk";
+-    homepage = "https://github.com/linuxdeepin/image-editor";
 -    license = licenses.gpl3Plus;
 -    platforms = platforms.linux;
 -    maintainers = teams.deepin.members;
 -  };
 -}
-diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index b80a0353b20b..a83335c7a08e 100644
---- a/pkgs/desktops/deepin/default.nix
-+++ b/pkgs/desktops/deepin/default.nix
-@@ -69,7 +69,6 @@ let
-       deepin-compressor = callPackage ./apps/deepin-compressor { };
-       deepin-draw = callPackage ./apps/deepin-draw { };
-       deepin-editor = callPackage ./apps/deepin-editor { };
--      deepin-image-viewer = callPackage ./apps/deepin-image-viewer { };
-       deepin-music = callPackage ./apps/deepin-music { };
-       deepin-picker = callPackage ./apps/deepin-picker { };
-       deepin-shortcut-viewer = callPackage ./apps/deepin-shortcut-viewer { };
-@@ -116,6 +115,7 @@ let
-       deepin-screen-recorder = throw "'deepin.deepin-screen-recorder' has been removed as it was broken and unmaintained in nixpkgs, Please use 'flameshot' or 'simplescreenrecorder' instead"; # added 2025-01-16
-       deepin-ocr-plugin-manager = throw "'deepin.deepin-ocr-plugin-manager' has been removed as it was outdated"; # added 2025-01-16
-       deepin-camera = throw "'deepin.deepin-camera' has been removed as it was unmaintained in nixpkgs, Please use 'snapshot' instead"; # added 2025-01-16
-+      deepin-image-viewer = throw "'deepin.deepin-image-viewer' has been removed as it was broken and unmaintained in nixpkgs, Please use 'kdePackages.gwenview' instead"; # added 2025-01-16
-     };
- in
- lib.makeScope pkgs.newScope packages
+diff --git a/pkgs/top-level/release-cuda.nix b/pkgs/top-level/release-cuda.nix
+index 819f694fbd11..e04a1f4a2ab8 100644
+--- a/pkgs/top-level/release-cuda.nix
++++ b/pkgs/top-level/release-cuda.nix
+@@ -89,7 +89,6 @@ let
+       cholmod-extra = linux;
+       colmap = linux;
+       ctranslate2 = linux;
+-      deepin.image-editor = linux;
+       ffmpeg-full = linux;
+       gimp = linux;
+       gpu-screen-recorder = linux;

@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] defaultCrateOverrides: remove obsolete darwin frameworks
-Date: Fri, 17 Jan 2025 01:39:35 +0000
-Message-ID: <374416.c2597255262@nixpkgs.nixlore.dev>
-In-Reply-To: <374416@nixpkgs.nixlore.dev>
-References: <374416@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ocelot-desktop
+Date: Fri, 17 Jan 2025 01:43:54 +0000
+Message-ID: <374407.c2597259540@nixpkgs.nixlore.dev>
+In-Reply-To: <374407@nixpkgs.nixlore.dev>
+References: <374407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374416#issuecomment-2597255262
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374407#issuecomment-2597259540
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let’s avoid the manual formatting; it’ll mean screwing up `git blame` for this large file or else another entry in `.git-blame-ignore-revs`. The final treewide format should come soon enough.
+https://github.com/zaninime/sbt-derivation/issues/3
+
+prob blocked on this rn. need to vendor the deps somehow.

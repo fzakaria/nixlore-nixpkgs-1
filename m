@@ -1,27 +1,20 @@
-From: "Limosine" <Limosine@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davis: 4.4.4 -> 5.0.2
-Date: Fri, 17 Jan 2025 18:25:12 +0000
-Message-ID: <374168.rc1920588034@nixpkgs.nixlore.dev>
-In-Reply-To: <374168.rc1920489999@nixpkgs.nixlore.dev>
-References: <374168@nixpkgs.nixlore.dev> <374168.rc1920489999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valkey: 8.0.1 -> 8.0.2
+Date: Fri, 17 Jan 2025 18:27:05 +0000
+Message-ID: <374481.c2598955372@nixpkgs.nixlore.dev>
+In-Reply-To: <374481@nixpkgs.nixlore.dev>
+References: <374481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374168#discussion_r1920588034
-X-GitHub-Login: Limosine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374481#issuecomment-2598955372
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/davis/package.nix b/pkgs/by-name/da/davis/package.nix
-> @@ -7,16 +7,16 @@
-> [...]
->    pname = "davis";
-> -  version = "4.4.4";
-> +  version = "5.0.2";
->  
->    src = fetchFromGitHub {
->      owner = "tchapi";
->      repo = "davis";
->      rev = "v${finalAttrs.version}";
+It's okay. Starting a build for this PR took less than a minute (thanks to my custom Telegram [bot](https://github.com/FliegendeWurst/nixpkgs-pr-build-bot) doing all the hard work).
 
-Fixed in 80a399b.
+Now, the log says `Timeout waiting for blocked clients` towards the end.
+I would guess your machine is fast enough to complete the test without hitting the timeout, while it may often fail on slower devices.
+
+In such cases we usually bump the timeout, or just disable the test.

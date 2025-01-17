@@ -1,38 +1,17 @@
-From: "Nobody_alias_N" <165517462+Nobody-alias-N@users.noreply.github.com>
+From: "Nobody-alias-N" <Nobody-alias-N@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] valkey: 8.0.1 -> 8.0.2
-Date: Fri, 17 Jan 2025 08:16:52 +0000
-Message-ID: <374481.patch.d197fd2994a5@nixpkgs.nixlore.dev>
-In-Reply-To: <374481@nixpkgs.nixlore.dev>
-References: <374481@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_valkey_8.0.1_=E2=86=92_8.0.2?=
+Date: Fri, 17 Jan 2025 08:21:29 +0000
+Message-ID: <374386.c2597677412@nixpkgs.nixlore.dev>
+In-Reply-To: <374386@nixpkgs.nixlore.dev>
+References: <374386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374481/commits/d197fd2994a57c143cfb2d419ff1d1b029b357cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374386#issuecomment-2597677412
 X-GitHub-Login: Nobody-alias-N
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/valkey/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> T.: (this release contains security fixes n it's been out for a week without a PR being opened; can we still assume Valkey's adequately maintained in nixpkgs?)
 
-diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
-index 8eca5d228869..463cec95f523 100644
---- a/pkgs/by-name/va/valkey/package.nix
-+++ b/pkgs/by-name/va/valkey/package.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "valkey";
--  version = "8.0.1";
-+  version = "8.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "valkey-io";
-     repo = "valkey";
-     rev = finalAttrs.version;
--    hash = "sha256-WB0blQLxQOTkK8UGsH6WISZAisUAtGIDfjoc4RnPSew=";
-+    hash = "sha256-05EuPjVokzfJxhrnvFHD7prwt5y7gPxemeDIkLML7lw=";
-   };
- 
-   patches = lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
+I am quite new here, but what I can tell you, when a new release is out, you are free to open an issue or a pr :)

@@ -1,29 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "42willow" <42willow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/rustic: init module
-Date: Fri, 17 Jan 2025 10:26:48 +0000
-Message-ID: <373042.rc1919890345@nixpkgs.nixlore.dev>
-In-Reply-To: <373042.rc1919724615@nixpkgs.nixlore.dev>
-References: <373042@nixpkgs.nixlore.dev> <373042.rc1919724615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightburn: fix qt version incompatibility
+Date: Fri, 17 Jan 2025 10:36:34 +0000
+Message-ID: <372918.c2597942754@nixpkgs.nixlore.dev>
+In-Reply-To: <372918@nixpkgs.nixlore.dev>
+References: <372918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373042#discussion_r1919890345
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372918#issuecomment-2597942754
+X-GitHub-Login: 42willow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/rustic.nix b/nixos/modules/services/backup/rustic.nix
-> @@ -0,0 +1,445 @@
-> [...]
-> +            serviceConfig = {
-> +              Type = "oneshot";
-> +              User = "root";
-> +              ExecStart = "${
-> +                backupConfigToCmd k {
-> +                  command = v.postgres // {
-> +                    filename = "${v.postgres.prefix}/globals.sql";
-> +                    command = "${pkgs.sudo}/bin/sudo -u postgres ${config.services.postgresql.package}/bin/pg_dumpall --globals-only";
+I tried with the appimage, same issue:
+https://github.com/42willow/flake/blob/783a2d3b6f2a88946eb49d53c90146a092b4bfe1/modules/home/programs/gui/lightburn.nix
 
-> because the password to the backup repo will (should) be readable only by root.
+I imported the device profile from windows, and it seems to find the expressif device in the console - it just won't connect
+my user is in the `dialout` group so I should have unprivileged access
+![image](https://github.com/user-attachments/assets/30060d5a-e634-4579-b9fb-49c6eae73e55)
 
-This sounds like a use for `LoadCredential` though.
+I'll try again tomorrow on xorg instead of xwayland but I'm not sure it'd make a difference, if you have any suggestions please let me know :)

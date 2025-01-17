@@ -1,27 +1,29 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cursor -> add platforms
-Date: Fri, 17 Jan 2025 20:36:16 +0000
-Message-ID: <373494.rc1920710957@nixpkgs.nixlore.dev>
-In-Reply-To: <373494.rc1920703947@nixpkgs.nixlore.dev>
-References: <373494@nixpkgs.nixlore.dev> <373494.rc1920703947@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jan 2025 20:41:55 +0000
+Message-ID: <373494.rc1920715517@nixpkgs.nixlore.dev>
+In-Reply-To: <373494.patch.794bcfa10244@nixpkgs.nixlore.dev>
+References: <373494@nixpkgs.nixlore.dev> <373494.patch.794bcfa10244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373494#discussion_r1920710957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373494#discussion_r1920715517
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
-> @@ -54,41 +70,73 @@ let
+> @@ -19,20 +21,34 @@ let
 > [...]
->  stdenvNoCC.mkDerivation {
->    inherit pname version;
-> 
-> -  src = wrappedAppImage;
-> +  src = if stdenvNoCC.isLinux then wrappedAppImage else source;
-> 
-> -  nativeBuildInputs = [ makeWrapper ];
-> +  nativeBuildInputs = [ makeWrapper ] ++ lib.optionals stdenvNoCC.isDarwin [ undmg ];
+>    ];
+>  
+> -  src = sources.${stdenvNoCC.hostPlatform.system};
+> +  source = sources.${stdenvNoCC.hostPlatform.system};
+>  
+>    appimageContents = appimageTools.extractType2 {
+> -    inherit version pname src;
+> +    inherit version pname;
 
-Also, since we're only adding one package, we can use the singular form: `lib.optional`
+```suggestion
+    inherit version pname src;
+```

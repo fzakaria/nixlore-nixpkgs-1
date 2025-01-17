@@ -1,47 +1,112 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] conda: 24.9.2 -> 24.11.1
-Date: Fri, 17 Jan 2025 22:32:12 +0000
-Message-ID: <374659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] conda: 24.9.2 -> 24.11.1
+Date: Fri, 17 Jan 2025 22:32:13 +0000
+Message-ID: <374659.patch.101392f085ec@nixpkgs.nixlore.dev>
+In-Reply-To: <374659@nixpkgs.nixlore.dev>
+References: <374659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374659/commits/101392f085ec081db63d43c3332fc558da0506ce
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.anaconda.com/miniconda/release-notes/#miniconda-24-11-1-0-dec-16-2024
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/co/conda/package.nix | 31 +++++++++++++++++--------------
+ 1 file changed, 17 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374659
-base-commit: f4c5b5563f4a46a1a2ff73698fe0822c5c67403a
+diff --git a/pkgs/by-name/co/conda/package.nix b/pkgs/by-name/co/conda/package.nix
+index 9fbfa31b90ca..a19dd552df13 100644
+--- a/pkgs/by-name/co/conda/package.nix
++++ b/pkgs/by-name/co/conda/package.nix
+@@ -36,32 +36,32 @@
+ # the installPath using the installer:
+ # $ nix-env -iA conda
+ # $ conda-shell
+-# $ conda-install
++# $ install-conda
+ #
+ # Under normal usage, simply call `conda-shell` to activate the FHS env,
+ # and then use conda commands as normal:
+ # $ conda-shell
+ # $ conda install spyder
+ let
+-  version = "24.9.2";
+-  selectSystem =
+-    attrs:
+-    attrs.${stdenv.hostPlatform.system}
+-      or (throw "conda: ${stdenv.hostPlatform.system} is not supported");
++  version = "24.11.1";
++
+   src =
+     let
++      selectSystem =
++        attrs:
++        attrs.${stdenv.hostPlatform.system}
++          or (throw "conda: ${stdenv.hostPlatform.system} is not supported");
+       arch = selectSystem {
+         x86_64-linux = "x86_64";
+         aarch64-linux = "aarch64";
+       };
+-      hash = selectSystem {
+-        x86_64-linux = "sha256-jZNrpgAwDgjso9h03uiMYcbzkwNZeytmuu5Ur097QSI=";
+-        aarch64-linux = "sha256-hrjfdIFkbPh+d4c+l4mtt1abWCSNOqYp6y2jXm8uLu0=";
+-      };
+     in
+     fetchurl {
+       url = "https://repo.anaconda.com/miniconda/Miniconda3-py312_${version}-0-Linux-${arch}.sh";
+-      inherit hash;
++      hash = selectSystem {
++        x86_64-linux = "sha256-Y2sgmwC2ZzRx+EZYGCnUuWucM3hnmSWlmlhCV8P+9aM=";
++        aarch64-linux = "sha256-kYCi8fq3mf126e+RRkMmnc9brZ1FViO5Bbh/XTmuFA8=";
++      };
+     };
+ 
+   conda = (
+@@ -70,7 +70,7 @@ let
+         zlib # libz.so.1
+       ];
+     in
+-    runCommand "conda-install"
++    runCommand "install-conda"
+       {
+         nativeBuildInputs = [ makeWrapper ];
+         buildInputs = [ zlib ];
+@@ -89,16 +89,18 @@ let
+ 
+         makeWrapper                            \
+           $out/bin/miniconda-installer.sh      \
+-          $out/bin/conda-install               \
++          $out/bin/install-conda               \
+           --add-flags "-p ${installationPath}" \
+           --add-flags "-b"                     \
+           --prefix "LD_LIBRARY_PATH" : "${libPath}"
+       ''
+   );
+ in
++
+ buildFHSEnv {
+   pname = "conda-shell";
+   inherit version;
++
+   targetPkgs =
+     pkgs:
+     (builtins.concatLists [
+@@ -106,6 +108,7 @@ buildFHSEnv {
+       condaDeps
+       extraPkgs
+     ]);
++
+   profile = ''
+     # Add conda to PATH
+     export PATH=${installationPath}/bin:$PATH
+@@ -119,7 +122,7 @@ buildFHSEnv {
+     # Allows `conda activate` to work properly
+     condaSh=${installationPath}/etc/profile.d/conda.sh
+     if [ ! -f $condaSh ]; then
+-      conda-install
++      install-conda
+     fi
+     source $condaSh
+   '';

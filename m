@@ -1,53 +1,69 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-01-17
-Date: Fri, 17 Jan 2025 20:12:26 +0000
-Message-ID: <374627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git: 2.47.1 -> 2.47.2
+Date: Fri, 17 Jan 2025 20:12:27 +0000
+Message-ID: <374626.patch.84ce9af4d208@nixpkgs.nixlore.dev>
+In-Reply-To: <374626@nixpkgs.nixlore.dev>
+References: <374626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374627
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374626/commits/84ce9af4d2081b946e729228fdf39629a9fc87f3
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://dl.xanmod.org/changelog/6.12/ChangeLog-6.12.10-xanmod1.gz
-https://dl.xanmod.org/changelog/6.6/ChangeLog-6.6.72-xanmod1.gz
+Fixes CVE-2024-50349 and CVE-2024-52006
 
-i'll assign the backport label, tho that will fail due to 6.6.70 not being backported (as it was not bulidable on our stable branch (which was the issue that 6.6.71 was released, tho xanmod never didnot rlease that)) [ref https://github.com/NixOS/nixpkgs/pull/373154]
+https://raw.githubusercontent.com/git/git/v2.47.2/Documentation/RelNotes/2.47.2.txt
 
-~still building lts on my end~
-lts lgtm
+```
+    - CVE-2024-50349:
 
-## Things done
+      Printing unsanitized URLs when asking for credentials makes the user
+      susceptible to crafted URLs (e.g. in recursive clones). These URLs
+      can mislead the user into typing in passwords for trusted sites that
+      would then be sent to untrusted sites instead.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+      A potential scenario of how this can be exploited is a recursive
+      clone where one of the submodules prompts for a password, pretending
+      to ask for a different host than the password will be sent to.
 
+    - CVE-2024-52006:
+
+      Git may pass on Carriage Returns via the credential protocol to
+      credential helpers which use line-reading functions that interpret
+      Carriage Returns as line endings, even though this is not what was
+      intended (but Git’s documentation did not clarify that "newline"
+      meant "Line Feed character").
+
+      This affected the popular .NET-based Git Credential Manager, which
+      has been updated accordingly in coordination with the Git project.
+```
+
+(cherry picked from commit 7e92703f04b1096df66822ea227d8ffeeca3013d)
 ---
+ pkgs/applications/version-management/git/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374627
-base-commit: 005b37d3af2f75763e7b4fabc27b906353e4bad0
+diff --git a/pkgs/applications/version-management/git/default.nix b/pkgs/applications/version-management/git/default.nix
+index 4ec161a89758..082b1c9f37aa 100644
+--- a/pkgs/applications/version-management/git/default.nix
++++ b/pkgs/applications/version-management/git/default.nix
+@@ -30,7 +30,7 @@ assert sendEmailSupport -> perlSupport;
+ assert svnSupport -> perlSupport;
+ 
+ let
+-  version = "2.47.1";
++  version = "2.47.2";
+   svn = subversionClient.override { perlBindings = perlSupport; };
+   gitwebPerlLibs = with perlPackages; [ CGI HTMLParser CGIFast FCGI FCGIProcManager HTMLTagCloud ];
+ in
+@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
+-    hash = "sha256-89j5uyOuOSN06RzZ05WXDavFucXucvOYhGE82Epu0xA=";
++    hash = "sha256-sZJovmtvFVa0ep3YNCcuFn06dXQM3NKDzzgS7f/jkw8=";
+   };
+ 
+   outputs = [ "out" ] ++ lib.optional withManual "doc";

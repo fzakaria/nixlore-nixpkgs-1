@@ -1,15 +1,20 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: peazip: remove/replace archiver dependency (CVE-2024-0406)
-Date: Fri, 17 Jan 2025 15:01:04 +0000
-Message-ID: <374507.c2598556045@nixpkgs.nixlore.dev>
-In-Reply-To: <374507@nixpkgs.nixlore.dev>
-References: <374507@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cargo-expand (aarch64-darwin)
+Date: Fri, 17 Jan 2025 15:05:10 +0000
+Message-ID: <374458.c2598564430@nixpkgs.nixlore.dev>
+In-Reply-To: <374458@nixpkgs.nixlore.dev>
+References: <374458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374507#issuecomment-2598556045
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374458#issuecomment-2598564430
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so uhm, just gonna remove the archiver package
+Of note, bat 0.25 is building without issue: 
+
+```
+$ nix run github:nixos/nixpkgs#bat -- --version
+bat 0.25.0
+```

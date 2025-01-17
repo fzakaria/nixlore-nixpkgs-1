@@ -1,15 +1,27 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mysql84 and mysql80 on ARM MacOS
-Date: Fri, 17 Jan 2025 12:31:34 +0000
-Message-ID: <371921.c2598266510@nixpkgs.nixlore.dev>
-In-Reply-To: <371921@nixpkgs.nixlore.dev>
-References: <371921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pygeocodio: init at 1.4.0
+Date: Fri, 17 Jan 2025 13:48:46 +0000
+Message-ID: <371964.rc1920219069@nixpkgs.nixlore.dev>
+In-Reply-To: <371964.rc1917936015@nixpkgs.nixlore.dev>
+References: <371964@nixpkgs.nixlore.dev> <371964.rc1917936015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371921#issuecomment-2598266510
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371964#discussion_r1920219069
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mysql80 seems to be a different error (https://hydra.nixos.org/build/283867178/log)
+> diff --git a/pkgs/development/python-modules/pygeocodio/default.nix b/pkgs/development/python-modules/pygeocodio/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "pygeocodio";
+> +  version = "1.4.0";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
+
+Most of the other packages I looked at use Pypi. I will use GitHub from now on.

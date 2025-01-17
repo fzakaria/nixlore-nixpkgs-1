@@ -1,34 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] linux_6_1: 6.1.124 -> 6.1.125
-Date: Fri, 17 Jan 2025 14:31:20 +0000
-Message-ID: <374557.patch.4fbd2274efcf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.11] Kernel updates for 2025-01-17
+Date: Fri, 17 Jan 2025 14:31:34 +0000
+Message-ID: <374557.merged.1737124294@nixpkgs.nixlore.dev>
 In-Reply-To: <374557@nixpkgs.nixlore.dev>
 References: <374557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374557/commits/4fbd2274efcf9af69237d73299561975f54ba19a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374557
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 907285b3a83202065c6160bcafcd46699df1832c)
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index f6b9c860b8f4..2907a1b06258 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -4,8 +4,8 @@
-         "hash": "sha256:12c9bd0ikppkdpqmvg7g2062s60ks9p0qxx1jis29wl9swr74120"
-     },
-     "6.1": {
--        "version": "6.1.124",
--        "hash": "sha256:09wqb2wqrbg62kqn1r4vj5694r701lkvb9vdzj0slvv2rkazckpz"
-+        "version": "6.1.125",
-+        "hash": "sha256:0g0b23dm8kzijh9j1g4rv7b3r2lzz53g26xmz4zgchkybxfkbwnr"
-     },
-     "5.15": {
-         "version": "5.15.176",
+Merged into release-24.11 as 335b7617455bf828aa2dc62e09f08d1e21b0c6be.

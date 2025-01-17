@@ -1,58 +1,71 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] stevenblack-blocklist-ipv6: init at 3.15.5
-Date: Fri, 17 Jan 2025 22:25:46 +0000
-Message-ID: <374656.patch.82c177e5805d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/stevenblack: use ipv6 hostfile when using ipv6
+Date: Fri, 17 Jan 2025 22:25:47 +0000
+Message-ID: <374656.patch.33a075f83a3f@nixpkgs.nixlore.dev>
 In-Reply-To: <374656@nixpkgs.nixlore.dev>
 References: <374656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374656/commits/82c177e5805d25388f32e8952b218ee699ff0f8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374656/commits/33a075f83a3ff08e28bd3343d99ae46ae0f7e4c8
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../st/stevenblack-blocklist-ipv6/package.nix | 33 +++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/st/stevenblack-blocklist-ipv6/package.nix
+ nixos/modules/config/stevenblack.nix | 30 ++++++++++++++++++++++++++--
+ 1 file changed, 28 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/st/stevenblack-blocklist-ipv6/package.nix b/pkgs/by-name/st/stevenblack-blocklist-ipv6/package.nix
-new file mode 100644
-index 000000000000..c9153282eb49
---- /dev/null
-+++ b/pkgs/by-name/st/stevenblack-blocklist-ipv6/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  stevenblack-blocklist,
-+}:
+diff --git a/nixos/modules/config/stevenblack.nix b/nixos/modules/config/stevenblack.nix
+index 95f6c9e73eb3..1ea4e93de9f7 100644
+--- a/nixos/modules/config/stevenblack.nix
++++ b/nixos/modules/config/stevenblack.nix
+@@ -16,12 +16,38 @@ let
+     ;
+ 
+   cfg = config.networking.stevenblack;
++  package =
++    cfg.package or (
++      if (config.networking.enableIPv6 or false) then
++        pkgs.stevenblack-blocklist-ipv6
++      else
++        pkgs.stevenblack-blocklist
++    );
+ in
+ {
+   options.networking.stevenblack = {
+     enable = mkEnableOption "the stevenblack hosts file blocklist";
+ 
+-    package = mkPackageOption pkgs "stevenblack-blocklist" { };
++    # What I want: See https://github.com/NixOS/nixpkgs/pull/375424
++    /*
++      package = mkPackageOption pkgs "stevenblack-blocklist" {
++        default =
++          if (config.networking.enableIPv6 or false) then
++            "stevenblack-blocklist-ipv6"
++          else
++            "stevenblack-blocklist";
++        defaultText = lib.literalExpression ''
++          if (config.networking.enableIPv6 or false) then
++            pkgs.stevenblack-blocklist-ipv6
++          else
++            pkgs.stevenblack-blocklist
++        '';
++      };
++    */
 +
-+stevenblack-blocklist.overrideAttrs (oldAttrs: {
-+  pname = "${oldAttrs.pname}-ipv6";
-+
-+  postPatch = ''
-+    # Add IPv6 hosts
-+    process_hosts_file() {
-+      local input_file="$1"
-+      local tmpfile=$(mktemp)
-+
-+      awk '
-+        /^#? ?0\.0\.0\.0/ {
-+          ipv6 = $0
-+          sub("0\\.0\\.0\\.0", "::", ipv6)
-+          print $0
-+          print ipv6
-+          next
-+        }
-+        { print $0 }
-+      ' "$input_file" > "$tmpfile"
-+      mv "$tmpfile" "$input_file"
-+    }
-+    process_hosts_file "hosts"
-+    for ext in alternates/*; do
-+      process_hosts_file "$ext/hosts"
-+    done
-+  '';
-+
-+  meta.description = "${oldAttrs.meta.description} with IPv6 support";
-+})
++    package = mkPackageOption pkgs "stevenblack-blocklist" {
++      default = null;
++    };
+ 
+     block = mkOption {
+       type = types.listOf (
+@@ -38,7 +64,7 @@ in
+   };
+ 
+   config = mkIf cfg.enable {
+-    networking.hostFiles = map (x: "${getOutput x cfg.package}/hosts") ([ "ads" ] ++ cfg.block);
++    networking.hostFiles = map (x: "${getOutput x package}/hosts") ([ "ads" ] ++ cfg.block);
+   };
+ 
+   meta.maintainers = with maintainers; [

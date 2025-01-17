@@ -1,30 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "JuneStepp" <JuneStepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python313Packages.approvaltests: skip failing test
-Date: Fri, 17 Jan 2025 22:57:27 +0000
-Message-ID: <374665.patch.aee5b623e012@nixpkgs.nixlore.dev>
-In-Reply-To: <374665@nixpkgs.nixlore.dev>
-References: <374665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/wireless: remove patch warning from allowAuxiliaryImperativeNetworks option
+Date: Fri, 17 Jan 2025 23:06:11 +0000
+Message-ID: <374666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374665/commits/aee5b623e0121a1899ea24b5246c2bd184c6273f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374666
+X-GitHub-Login: JuneStepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/approvaltests/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+The patch was removed in #330386.
 
-diff --git a/pkgs/development/python-modules/approvaltests/default.nix b/pkgs/development/python-modules/approvaltests/default.nix
-index d9dcf72644ea..759135574dd6 100644
---- a/pkgs/development/python-modules/approvaltests/default.nix
-+++ b/pkgs/development/python-modules/approvaltests/default.nix
-@@ -55,6 +55,7 @@ buildPythonPackage rec {
-   ];
- 
-   disabledTests = [
-+    "test_preceding_whitespace"
-     # Tests expect paths below ApprovalTests.Python directory
-     "test_received_filename"
-     "test_pytest_namer"
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374666
+base-commit: 9c734442576975dc3aadac4df97c43ccb3298e0b

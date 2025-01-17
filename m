@@ -1,27 +1,25 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "thomasfire" <thomasfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
-Date: Fri, 17 Jan 2025 09:42:25 +0000
-Message-ID: <373563.rc1919830868@nixpkgs.nixlore.dev>
-In-Reply-To: <373563.rc1919819182@nixpkgs.nixlore.dev>
-References: <373563@nixpkgs.nixlore.dev> <373563.rc1919819182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] network: make network setup service do not depend on udev, and fix typo with greTunnels
+Date: Fri, 17 Jan 2025 09:44:08 +0000
+Message-ID: <373931.c2597831450@nixpkgs.nixlore.dev>
+In-Reply-To: <373931@nixpkgs.nixlore.dev>
+References: <373931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#discussion_r1919830868
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373931#issuecomment-2597831450
+X-GitHub-Login: thomasfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/eth-hash/default.nix b/pkgs/development/python-modules/eth-hash/default.nix
-> @@ -1,52 +1,59 @@
-> [...]
-> -    # safe-pysha3 requires Python 3.9+ while pycryptodome does not.
-> -    # https://github.com/ethereum/eth-hash/issues/46#issuecomment-1314029211
-> -    ++ lib.optional (pythonAtLeast "3.9") optional-dependencies.pysha3;
-> +    # safe-pysha3 is not available on pypy
-> +    ++ lib.optional (!isPyPy) optional-dependencies.pysha3;
->  
-> +  # Backends need to be tested separatly and can not use hook
->    checkPhase =
+> but not why you're doing it
 
-makes sense, I will give it a try.
+In our original issue the workaround was like this: 
+```sh
+udevadm trigger
+systemctl start network-addresses-greTun.service
+```
+So it hinted that there is something strange with the udev.
+Then I saw that `netwrok-setup.service` depends on both `network-addresses-*` and `systemd-udevd.service`, while there is no indication that addresses should be after udevd, so it could happen in any order. But, since `network-addresses-*`  initially depends on the sys device `sys-subsystem-net-devices-testGreTun.device`, it would mean that  it can get reloaded while udevd is stopped, which gets the sys device timed out.
+
+TBH I'm also not sure if it's most proper solution to this maze

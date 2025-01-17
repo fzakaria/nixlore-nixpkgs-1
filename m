@@ -1,66 +1,52 @@
-From: "elratt0r" <6256988+elratt0r@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cockpit: extend test case to not use default port
-Date: Fri, 17 Jan 2025 23:10:05 +0000
-Message-ID: <374667.patch.442e818b52bd@nixpkgs.nixlore.dev>
-In-Reply-To: <374667@nixpkgs.nixlore.dev>
-References: <374667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] forgejo: 9.0.3 -> 10.0.0
+Date: Fri, 17 Jan 2025 23:16:05 +0000
+Message-ID: <374668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374667/commits/442e818b52bd9a1287c433d36383a08cac9682dc
-X-GitHub-Login: elratt0r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374668
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes: #371245
----
- nixos/tests/cockpit.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Note that our current nix-update-script args prevent a major upgrade without manual intervention. I added this arg to avoid getting the updates mixed up, but it even took me a minute to figure out why it wasn't updating.
 
-diff --git a/nixos/tests/cockpit.nix b/nixos/tests/cockpit.nix
-index 5236f5311f02..0433cebf3b56 100644
---- a/nixos/tests/cockpit.nix
-+++ b/nixos/tests/cockpit.nix
-@@ -21,10 +21,11 @@ import ./make-test-python.nix (
-           };
-           services.cockpit = {
-             enable = true;
-+            port = 7890;
-             openFirewall = true;
-             settings = {
-               WebService = {
--                Origins = "https://server:9090";
-+                Origins = "https://server:7890";
-               };
-             };
-           };
-@@ -65,7 +66,7 @@ import ./make-test-python.nix (
-                     driver.implicitly_wait(10)
- 
-                     log("Opening homepage")
--                    driver.get("https://server:9090")
-+                    driver.get("https://server:7890")
- 
- 
-                     def wait_elem(by, query, timeout=10):
-@@ -107,7 +108,7 @@ import ./make-test-python.nix (
-                     driver.find_element(By.CSS_SELECTOR, 'button#login-button').click()
- 
-                     # driver.implicitly_wait(1)
--                    # driver.get("https://server:9090/system")
-+                    # driver.get("https://server:7890/system")
- 
-                     log("Waiting dashboard to load")
-                     wait_title_contains("${user}@server")
-@@ -143,9 +144,9 @@ import ./make-test-python.nix (
-       start_all()
- 
-       server.wait_for_unit("sockets.target")
--      server.wait_for_open_port(9090)
-+      server.wait_for_open_port(7890)
- 
--      client.succeed("curl -k https://server:9090 -o /dev/stderr")
-+      client.succeed("curl -k https://server:7890 -o /dev/stderr")
-       print(client.succeed("whoami"))
-       client.succeed('PYTHONUNBUFFERED=1 selenium-script')
-     '';
+https://forgejo.org/2025-01-release-v10-0/
+https://codeberg.org/forgejo/forgejo/milestone/8377
+
+Also added myself as forgejo-runner maintainer since I notice it was recently updated.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374668
+base-commit: 7d5856e1fbacca23cca90549b81e5aacbc76e9c7

@@ -1,20 +1,36 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "Cobalt" <cobalt@cobalt.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.11] python3Packages.netbox-floorplan-plugin: init at 0.6.0
-Date: Fri, 17 Jan 2025 20:50:32 +0000
-Message-ID: <374635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add cobalt
+Date: Fri, 17 Jan 2025 20:50:33 +0000
+Message-ID: <374635.patch.9e822f898d2a@nixpkgs.nixlore.dev>
+In-Reply-To: <374635@nixpkgs.nixlore.dev>
+References: <374635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374635/commits/9e822f898d2ac745272688855e5f7fa336b949a7
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport to release-24.11, triggered by a label in https://github.com/NixOS/nixpkgs/pull/374618 didn't work, due to merge conflict, so I did it manually.
-
-- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-      - Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 80dec5fc1e0cb7cfde52881fa942c8ece9de339a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/374635
-base-commit: 87901ee0aadbb7162dffb4b558220791a3d231f6
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a027aa400c1f..b5ff7fb7b00b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4245,6 +4245,12 @@
+     github = "CnTeng";
+     githubId = 56501688;
+   };
++  cobalt = {
++    email = "cobalt@cobalt.rocks";
++    github = "Chaostheorie";
++    githubId = 42151227;
++    name = "Cobalt";
++  };
+   CobaltCause = {
+     name = "Charles Hall";
+     email = "charles@computer.surgery";

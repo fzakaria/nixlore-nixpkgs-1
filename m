@@ -1,15 +1,24 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild-ng: error when passing option
-Date: Fri, 17 Jan 2025 13:17:34 +0000
-Message-ID: <374050.closed.1737119854@nixpkgs.nixlore.dev>
-In-Reply-To: <374050@nixpkgs.nixlore.dev>
-References: <374050@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_gitkraken:_10.6.0_=E2=86=92_10.6.1?=
+Date: Fri, 17 Jan 2025 14:01:17 +0000
+Message-ID: <374005.rc1920235238@nixpkgs.nixlore.dev>
+In-Reply-To: <374005.rc1918143903@nixpkgs.nixlore.dev>
+References: <374005@nixpkgs.nixlore.dev> <374005.rc1918143903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374050
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374005#discussion_r1920235238
+X-GitHub-Login: Rishik-Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/gi/gitkraken/package.nix b/pkgs/by-name/gi/gitkraken/package.nix
+> @@ -91,6 +91,7 @@ let
+>        evanjs
+>        arkivm
+>        nicolas-goudry
+> +      Rishik-Y
+
+Ah I see!
+Its completely fine!
+No worries! Its nice of you to own up to your mistake 🤗

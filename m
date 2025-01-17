@@ -1,39 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hawkthorne-journey: init at 1.1.0
-Date: Fri, 17 Jan 2025 11:27:58 +0000
-Message-ID: <374513.c2598156716@nixpkgs.nixlore.dev>
-In-Reply-To: <374513@nixpkgs.nixlore.dev>
-References: <374513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: Update felbinger
+Date: Fri, 17 Jan 2025 11:36:46 +0000
+Message-ID: <374511.r2558800354@nixpkgs.nixlore.dev>
+In-Reply-To: <374511@nixpkgs.nixlore.dev>
+References: <374511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374513#issuecomment-2598156716
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374511#pullrequestreview-2558800354
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 374513`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hawkthorne-journey
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hawkthorne-journey
-
----
-### `x86_64-darwin`
-
----
-### `aarch64-darwin`
+Reviewed-by: Adda0 <Adda0@users.noreply.github.com>

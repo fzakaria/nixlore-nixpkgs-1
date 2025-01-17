@@ -1,47 +1,17 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lazygit: 0.45.0 -> 0.45.2
-Date: Fri, 17 Jan 2025 17:20:54 +0000
-Message-ID: <374580.c2598838479@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jan 2025 17:21:05 +0000
+Message-ID: <374580.r2559573318@nixpkgs.nixlore.dev>
 In-Reply-To: <374580@nixpkgs.nixlore.dev>
 References: <374580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374580#issuecomment-2598838479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374580#pullrequestreview-2559573318
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 374580`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lazygit
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lazygit
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- lazygit
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- lazygit
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>

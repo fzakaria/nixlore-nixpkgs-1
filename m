@@ -1,49 +1,15 @@
-From: "LucasFA" <LucasFA@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qc71_slimbook_laptop: init at 0-unstable-2025-02-17
-Date: Fri, 17 Jan 2025 01:28:29 +0000
-Message-ID: <371848.c2597243926@nixpkgs.nixlore.dev>
-In-Reply-To: <371848@nixpkgs.nixlore.dev>
-References: <371848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] openbsd: many new small packages
+Date: Fri, 17 Jan 2025 02:18:49 +0000
+Message-ID: <371699.merged.1737080329@nixpkgs.nixlore.dev>
+In-Reply-To: <371699@nixpkgs.nixlore.dev>
+References: <371699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371848#issuecomment-2597243926
-X-GitHub-Login: LucasFA
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371699
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 371848`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- linuxKernel.packages.linux_5_4_hardened.qc71_slimbook_laptop
-- linuxPackages_5_4_hardened.qc71_slimbook_laptop
-
-  :white_check_mark: 19 packages built:
-
-- linuxKernel.packages.linux_5_10.qc71_slimbook_laptop
-- linuxPackages_5_10_hardened.qc71_slimbook_laptop (linuxKernel.packages.linux_5_10_hardened.qc71_slimbook_laptop)
-- linuxKernel.packages.linux_5_15.qc71_slimbook_laptop
-- linuxPackages_5_15_hardened.qc71_slimbook_laptop (linuxKernel.packages.linux_5_15_hardened.qc71_slimbook_laptop)
-- linuxKernel.packages.linux_5_4.qc71_slimbook_laptop
-- linuxKernel.packages.linux_6_1.qc71_slimbook_laptop
-- linuxKernel.packages.linux_6_11.qc71_slimbook_laptop
-- linuxPackages_6_11_hardened.qc71_slimbook_laptop (linuxKernel.packages.linux_6_11_hardened.qc71_slimbook_laptop)
-- linuxPackages_latest.qc71_slimbook_laptop (linuxKernel.packages.linux_6_12.qc71_slimbook_laptop)
-- linuxPackages_6_12_hardened.qc71_slimbook_laptop (linuxKernel.packages.linux_6_12_hardened.qc71_slimbook_laptop)
-- linuxPackages_6_1_hardened.qc71_slimbook_laptop (linuxKernel.packages.linux_6_1_hardened.qc71_slimbook_laptop)
-- linuxPackages.qc71_slimbook_laptop (linuxKernel.packages.linux_6_6.qc71_slimbook_laptop)
-- linuxPackages_hardened.qc71_slimbook_laptop (linuxPackages_6_6_hardened.qc71_slimbook_laptop)
-- linuxPackages_latest-libre.qc71_slimbook_laptop (linuxKernel.packages.linux_latest_libre.qc71_slimbook_laptop)
-- linuxPackages-libre.qc71_slimbook_laptop (linuxKernel.packages.linux_libre.qc71_slimbook_laptop)
-- linuxPackages_lqx.qc71_slimbook_laptop (linuxKernel.packages.linux_lqx.qc71_slimbook_laptop)
-- linuxPackages_xanmod.qc71_slimbook_laptop (linuxKernel.packages.linux_xanmod.qc71_slimbook_laptop)
-- linuxPackages_xanmod_latest.qc71_slimbook_laptop (linuxKernel.packages.linux_xanmod_latest.qc71_slimbook_laptop ,linuxPackages_xanmod_stable.qc71_slimbook_laptop)
-- linuxPackages_zen.qc71_slimbook_laptop (linuxKernel.packages.linux_zen.qc71_slimbook_laptop)
+Merged into master as b7c35fce0f2d557e88e40b701b835f5850153a57.

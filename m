@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.napalm-ros: init at 1.2.6
-Date: Fri, 17 Jan 2025 20:03:45 +0000
-Message-ID: <374546.merged.1737144225@nixpkgs.nixlore.dev>
-In-Reply-To: <374546@nixpkgs.nixlore.dev>
-References: <374546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] coq: keep compiling with master
+Date: Fri, 17 Jan 2025 20:07:13 +0000
+Message-ID: <374554.merged.1737144433@nixpkgs.nixlore.dev>
+In-Reply-To: <374554@nixpkgs.nixlore.dev>
+References: <374554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374546
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374554
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 005b37d3af2f75763e7b4fabc27b906353e4bad0.
+Merged into release-24.11 as 932202fd2252758846fc24287aa250958fead580.

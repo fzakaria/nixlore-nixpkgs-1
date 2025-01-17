@@ -1,27 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-media-player: fix StartupWMClass/icon
-Date: Fri, 17 Jan 2025 11:46:51 +0000
-Message-ID: <373539.c2598189164@nixpkgs.nixlore.dev>
-In-Reply-To: <373539@nixpkgs.nixlore.dev>
-References: <373539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/nixpkgs: add option to specify Nixpkgs source path
+Date: Fri, 17 Jan 2025 12:15:29 +0000
+Message-ID: <373201.rc1920107338@nixpkgs.nixlore.dev>
+In-Reply-To: <373201.rc1920016274@nixpkgs.nixlore.dev>
+References: <373201@nixpkgs.nixlore.dev> <373201.rc1920016274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373539#issuecomment-2598189164
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373201#discussion_r1920107338
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> $ WAYLAND_DEBUG=1 jellyfinmediaplayer |& grep set_app_id
-> (no output)
-> ```
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
+> @@ -57,7 +58,30 @@ def to_attr(self, *attrs: str) -> str:
+> [...]
+> +                    f"""
+> +                      (import <nixpkgs/nixos> {{
+> +                        configuration = {{
+> +                          imports = [ {nixos_config} ];
+> +                          _module.check = false;
+> +                        }};
+> +                      }}).config.nixpkgs.source
+> +                    """,
 
-But forcing wayland, it the app id gets set:
-
-```
-$ WAYLAND_DEBUG=1 QT_QPA_PLATFORM=wayland ./result/bin/jellyfinmediaplayer |& grep app_id
-[1569261.892] {Default Queue}  -> xdg_toplevel#25.set_app_id("com.github.iwalton3.jellyfin-media-player")
-```
-
-(When run like this the icon is correct in the dash/dock.)
+Sure, I had noticed the "\n                           \n                 " in the debug log. Done.

@@ -1,20 +1,81 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] python312Packages.netbox-topology-views: init at 4.1.0
-Date: Fri, 17 Jan 2025 20:08:48 +0000
-Message-ID: <374623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.netbox-topology-views: init at 4.1.0
+Date: Fri, 17 Jan 2025 20:08:49 +0000
+Message-ID: <374623.patch.87aa74ccae6f@nixpkgs.nixlore.dev>
+In-Reply-To: <374623@nixpkgs.nixlore.dev>
+References: <374623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374623/commits/87aa74ccae6f29f8bfc254b83d7139b686668cc6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #374515.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 08e7b7b4134af41bd898adf42c457964e36d09d5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/374623
-base-commit: fbb902507ed8218a1f6bba108c1cc32953acbe50
+ .../netbox-topology-views/default.nix         | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/netbox-topology-views/default.nix
+
+diff --git a/pkgs/development/python-modules/netbox-topology-views/default.nix b/pkgs/development/python-modules/netbox-topology-views/default.nix
+new file mode 100644
+index 000000000000..cb00f63f6df7
+--- /dev/null
++++ b/pkgs/development/python-modules/netbox-topology-views/default.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  netbox,
++  pythonAtLeast,
++}:
++buildPythonPackage rec {
++  pname = "netbox-topology-views";
++  version = "4.1.0";
++  pyproject = true;
++
++  disabled = pythonAtLeast "3.13";
++
++  src = fetchFromGitHub {
++    owner = "netbox-community";
++    repo = "netbox-topology-views";
++    rev = "v${version}";
++    hash = "sha256-4ehIF6r4fCgBAaHImzofdQIywtD7ITQFP6DkHXHKMro=";
++  };
++
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [ netbox ];
++
++  preFixup = ''
++    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
++  '';
++
++  pythonImportsCheck = [ "netbox_topology_views" ];
++
++  meta = {
++    description = "Netbox plugin for generate topology views/maps from your devices";
++    homepage = "https://github.com/netbox-community/netbox-topology-views";
++    changelog = "https://github.com/netbox-community/netbox-topology-views/releases/tag/${src.rev}";
++    license = lib.licenses.asl20;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ felbinger ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b6570ba9e806..711fb393ced6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9035,6 +9035,8 @@ self: super: with self; {
+ 
+   netbox-reorder-rack = callPackage ../development/python-modules/netbox-reorder-rack { };
+ 
++  netbox-topology-views = callPackage ../development/python-modules/netbox-topology-views { };
++
+   netcdf4 = callPackage ../development/python-modules/netcdf4 { };
+ 
+   netdata = callPackage ../development/python-modules/netdata { };

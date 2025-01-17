@@ -1,39 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.lmdb: 1.5.1 -> 1.6.2
-Date: Fri, 17 Jan 2025 15:06:53 +0000
-Message-ID: <374571.patch.9e36ea2dc8dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.lmdb: switch to pypa builder
+Date: Fri, 17 Jan 2025 15:06:54 +0000
+Message-ID: <374571.patch.8c874fbdb4c6@nixpkgs.nixlore.dev>
 In-Reply-To: <374571@nixpkgs.nixlore.dev>
 References: <374571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374571/commits/9e36ea2dc8dd2cf8141c26049686b14b864ed282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374571/commits/8c874fbdb4c6e51fad17aa1be18366b8eaab2b86
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/lmdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/lmdb/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/lmdb/default.nix b/pkgs/development/python-modules/lmdb/default.nix
-index 35ceedccd0d8..d1d88ac46917 100644
+index d1d88ac46917..d298f53e4015 100644
 --- a/pkgs/development/python-modules/lmdb/default.nix
 +++ b/pkgs/development/python-modules/lmdb/default.nix
-@@ -10,14 +10,14 @@
- 
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
+   pytestCheckHook,
+   cffi,
+   lmdb,
+@@ -11,7 +12,7 @@
  buildPythonPackage rec {
    pname = "lmdb";
--  version = "1.5.1";
-+  version = "1.6.2";
-   format = "setuptools";
+   version = "1.6.2";
+-  format = "setuptools";
++  pyproject = true;
  
    disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-cXwlWCfTMeAvckK0QFGqBkZskPbXMuywezHt+x4Gxno=";
-+    hash = "sha256-0o4/pZk1/2iIWHYOxS8gLsuMEImj9o0fFi6jB40VHnM=";
+@@ -20,8 +21,12 @@ buildPythonPackage rec {
+     hash = "sha256-0o4/pZk1/2iIWHYOxS8gLsuMEImj9o0fFi6jB40VHnM=";
    };
  
++  build-system = [ setuptools ];
++
    buildInputs = [ lmdb ];
+ 
++  pythonImportsCheck = [ "lmdb" ];
++
+   nativeCheckInputs = [
+     cffi
+     pytestCheckHook
+@@ -29,12 +34,12 @@ buildPythonPackage rec {
+ 
+   LMDB_FORCE_SYSTEM = 1;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Universal Python binding for the LMDB 'Lightning' Database";
+     homepage = "https://github.com/dw/py-lmdb";
+     changelog = "https://github.com/jnwatson/py-lmdb/blob/py-lmdb_${version}/ChangeLog";
+-    license = licenses.openldap;
+-    maintainers = with maintainers; [
++    license = lib.licenses.openldap;
++    maintainers = with lib.maintainers; [
+       copumpkin
+       ivan
+     ];

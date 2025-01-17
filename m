@@ -1,33 +1,47 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.systems: introduce toolchain, cc, and bintools attributes
-Date: Thu, 16 Jan 2025 22:33:34 +0000
-Message-ID: <365057.rc1919324585@nixpkgs.nixlore.dev>
-In-Reply-To: <365057.rc1919268341@nixpkgs.nixlore.dev>
-References: <365057@nixpkgs.nixlore.dev> <365057.rc1919268341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dirsearch: enable tests & misc fixes
+Date: Fri, 17 Jan 2025 00:34:43 +0000
+Message-ID: <365128.c2597188258@nixpkgs.nixlore.dev>
+In-Reply-To: <365128@nixpkgs.nixlore.dev>
+References: <365128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365057#discussion_r1919324585
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365128#issuecomment-2597188258
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -91,7 +95,26 @@ let
-> [...]
->        isCompatible = _: throw "2022-05-23: isCompatible has been removed in favor of canExecute, refer to the 22.11 changelog for details";
->        # Derived meta-data
-> -      useLLVM = final.isFreeBSD || final.isOpenBSD;
-> +
-> +      toolchain =
-> +        /**/ if final.isDarwin then "apple"
-> +        else if final.isFreeBSD || final.isOpenBSD then "llvm"
-> +        else "gnu";
+## `nixpkgs-review` result
 
-But I agree with https://github.com/NixOS/nixpkgs/pull/365057#issuecomment-2563752131 that there is no such thing as “the entire toolchain”. The only way factoring out the components of what we currently gloss as *a GCC toolchain* or *an LLVM toolchain* or *an Apple toolchain* leads to a more consistent and flexible system is if we actually tease out the axes of difference. For instance, there is not really an “Apple” toolchain (at least not in Nixpkgs); Darwin uses a mostly LLVM toolchain with a few Apple components. You could want to build for Darwin using LLD (though that currently doesn’t work so well). You could want to build for Linux with Clang, libstdc++, and GNU binutils. Or for Linux with Clang, libc++, and mold.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-So my answer to
+Command: `nixpkgs-review pr 365128`
 
-> There's still cases where we cannot just check the C++ stdlib, CC, or the bintools.
+---
+### `x86_64-linux`
 
-is that we have to enumerate those cases, figure out what the conditionals actually care about, and make sure those are represented orthogonally in the systems. If the fields are not orthogonal – if there’s a reason some of them must be tightly coupled – then we don’t gain anything by allowing them to vary independently.
+  :white_check_mark: 4 packages built:
+
+- python311Packages.dirsearch
+- python311Packages.dirsearch.dist
+- python312Packages.dirsearch
+- python312Packages.dirsearch.dist
+
+pytest output:
+```
+dirsearch> ============================= test session starts ==============================
+dirsearch> platform linux -- Python 3.11.11, pytest-8.3.3, pluggy-1.5.0
+dirsearch> rootdir: /build/source
+dirsearch> collected 18 items / 1 deselected / 17 selected
+dirsearch>
+dirsearch> tests/connection/test_dns.py .                                           [  5%]
+dirsearch> tests/parse/test_headers.py ..                                           [ 17%]
+dirsearch> tests/parse/test_url.py ..                                               [ 29%]
+dirsearch> tests/utils/test_common.py ...                                           [ 47%]
+dirsearch> tests/utils/test_crawl.py ...                                            [ 64%]
+dirsearch> tests/utils/test_diff.py ..                                              [ 76%]
+dirsearch> tests/utils/test_mimetype.py ...                                         [ 94%]
+dirsearch> tests/utils/test_random.py .                                             [100%]
+dirsearch>
+dirsearch> ======================= 17 passed, 1 deselected in 0.13s =======================```

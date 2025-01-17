@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal-cli: remove deprecated tctl
-Date: Fri, 17 Jan 2025 13:57:01 +0000
-Message-ID: <370247.c2598423412@nixpkgs.nixlore.dev>
-In-Reply-To: <370247@nixpkgs.nixlore.dev>
-References: <370247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/automx2: multi-domain support, service improvements, configurability
+Date: Fri, 17 Jan 2025 13:58:35 +0000
+Message-ID: <370074.rc1920231803@nixpkgs.nixlore.dev>
+In-Reply-To: <370074.patch.89aa3123ed96@nixpkgs.nixlore.dev>
+References: <370074@nixpkgs.nixlore.dev> <370074.patch.89aa3123ed96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370247#issuecomment-2598423412
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370074#discussion_r1920231803
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/mail/automx2.nix b/nixos/modules/services/mail/automx2.nix
+> @@ -8,6 +8,64 @@
+>  let
+>    cfg = config.services.automx2;
+>    format = pkgs.formats.json { };
+> +  imapSmtpServerType = lib.types.mkOptionType {
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5100
+automx2 also support 'pop' as server type.

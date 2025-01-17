@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.140.2 -> 0.141.0
-Date: Fri, 17 Jan 2025 20:36:47 +0000
-Message-ID: <374447.merged.1737146207@nixpkgs.nixlore.dev>
-In-Reply-To: <374447@nixpkgs.nixlore.dev>
-References: <374447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] open62541: 1.4.6 -> 1.4.8
+Date: Fri, 17 Jan 2025 20:37:54 +0000
+Message-ID: <374440.merged.1737146274@nixpkgs.nixlore.dev>
+In-Reply-To: <374440@nixpkgs.nixlore.dev>
+References: <374440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374447
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374440
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3135c8b832e010434baeb389d04cdfc5ea9241d.
+Merged into release-24.11 as ea14e16b270ccb1c7f36e772a8ffba81545c4aac.

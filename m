@@ -1,15 +1,47 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.migen: unstable-2024-07-21 -> 0.9.2-unstable-2024-12-25
-Date: Fri, 17 Jan 2025 00:44:42 +0000
-Message-ID: <368875.merged.1737074682@nixpkgs.nixlore.dev>
-In-Reply-To: <368875@nixpkgs.nixlore.dev>
-References: <368875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immersed: 10.5.0 -> 10.6.0
+Date: Fri, 17 Jan 2025 15:17:58 +0000
+Message-ID: <368996.c2598591373@nixpkgs.nixlore.dev>
+In-Reply-To: <368996@nixpkgs.nixlore.dev>
+References: <368996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368875
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368996#issuecomment-2598591373
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 797a0c6f6e504c77ed049901d637927582e57dd5.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368996`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- immersed
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- immersed
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- immersed
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- immersed

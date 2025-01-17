@@ -1,79 +1,49 @@
-From: "Nico Felbinger" <nico@felbinger.eu>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.netbox-interface-synchronization: init at 4.1.4
-Date: Fri, 17 Jan 2025 20:08:26 +0000
-Message-ID: <374621.patch.8ebd463d0c21@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.netbox-interface-synchronization: fix build
+Date: Fri, 17 Jan 2025 20:08:27 +0000
+Message-ID: <374621.patch.09187059b20f@nixpkgs.nixlore.dev>
 In-Reply-To: <374621@nixpkgs.nixlore.dev>
 References: <374621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374621/commits/8ebd463d0c21c13a76700dcbf8520d0d23035ff5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374621/commits/09187059b20fd24710f66127a5ae2447c9931ca1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 03bab65ae5ae328c0c4b3b1f131b2324f3bc5d7f)
+(cherry picked from commit c6fa9074f313f1d1caf486a6ce954a74eec9d80e)
 ---
- .../default.nix                               | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/netbox-interface-synchronization/default.nix
+ .../netbox-interface-synchronization/default.nix      | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/netbox-interface-synchronization/default.nix b/pkgs/development/python-modules/netbox-interface-synchronization/default.nix
-new file mode 100644
-index 000000000000..de537ae3fdc2
---- /dev/null
+index de537ae3fdc2..cb3e55c503f6 100644
+--- a/pkgs/development/python-modules/netbox-interface-synchronization/default.nix
 +++ b/pkgs/development/python-modules/netbox-interface-synchronization/default.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
+@@ -2,8 +2,11 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  setuptools,
++  attrs,
++  django,
++  netaddr,
+   netbox,
 +  setuptools,
-+  netbox,
-+}:
-+buildPythonPackage rec {
-+  pname = "netbox-interface-synchronization";
-+  version = "4.1.4";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "NetTech2001";
-+    repo = "netbox-interface-synchronization";
-+    tag = version;
-+    hash = "sha256-ikorJa5kCaVfxXsr8PSzuBME3PUc+UM+VDcq82WtDVs=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  # netbox is required for the pythonImportsCheck; plugin does not provide unit tests
-+  nativeCheckInputs = [ netbox ];
-+
-+  preFixup = ''
-+    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
-+  '';
-+
-+  pythonImportsCheck = [ "netbox_interface_synchronization" ];
-+
-+  meta = {
-+    description = "Netbox plugin to compare and synchronize interfaces between devices and device types";
-+    homepage = "https://github.com/NetTech2001/netbox-interface-synchronization";
-+    changelog = "https://github.com/NetTech2001/netbox-interface-synchronization/releases/tag/${src.tag}";
-+    license = lib.licenses.gpl3Only;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ felbinger ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b6570ba9e806..fc227e34ee81 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9029,6 +9029,8 @@ self: super: with self; {
+ }:
+ buildPythonPackage rec {
+   pname = "netbox-interface-synchronization";
+@@ -19,6 +22,12 @@ buildPythonPackage rec {
  
-   netbox-documents = callPackage ../development/python-modules/netbox-documents { };
+   build-system = [ setuptools ];
  
-+  netbox-interface-synchronization = callPackage ../development/python-modules/netbox-interface-synchronization { };
++  dependencies = [
++    attrs
++    django
++    netaddr
++  ];
 +
-   netbox-plugin-prometheus-sd = callPackage ../development/python-modules/netbox-plugin-prometheus-sd { };
+   # netbox is required for the pythonImportsCheck; plugin does not provide unit tests
+   nativeCheckInputs = [ netbox ];
  
-   netbox-qrcode = callPackage ../development/python-modules/netbox-qrcode { };

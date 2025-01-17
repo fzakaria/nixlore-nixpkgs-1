@@ -1,49 +1,32 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Cross fixes
-Date: Fri, 17 Jan 2025 19:03:47 +0000
-Message-ID: <374611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] abuild: set proper pkg-config name
+Date: Fri, 17 Jan 2025 19:03:48 +0000
+Message-ID: <374611.patch.5c8bd5c69460@nixpkgs.nixlore.dev>
+In-Reply-To: <374611@nixpkgs.nixlore.dev>
+References: <374611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374611/commits/5c8bd5c69460b7b9c3174a6e907cfb5cfeabdc2f
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A few from https://github.com/NickCao/nixpkgs/commits/riscv/
-
-@NickCao I didn't include https://github.com/NickCao/nixpkgs/commit/6bc8a753fde82b00172c69b1ad8c502b6a92b01f because it didn't fix the build if `snmpSupport = true`
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ab/abuild/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374611
-base-commit: be1761c8690bd34207b143e013a7175fe2413e99
+diff --git a/pkgs/by-name/ab/abuild/package.nix b/pkgs/by-name/ab/abuild/package.nix
+index a6ad5b1f90bb..33d2495bbcab 100644
+--- a/pkgs/by-name/ab/abuild/package.nix
++++ b/pkgs/by-name/ab/abuild/package.nix
+@@ -53,7 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   patchPhase = ''
+     substituteInPlace ./Makefile \
+-      --replace 'chmod 4555' '#chmod 4555'
++      --replace 'chmod 4555' '#chmod 4555' \
++      --replace 'pkg-config' "$PKG_CONFIG"
+   '';
+ 
+   makeFlags = [

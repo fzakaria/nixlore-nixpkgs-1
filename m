@@ -1,19 +1,33 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cursor -> add platforms
-Date: Fri, 17 Jan 2025 20:46:25 +0000
-Message-ID: <373494.c2599161189@nixpkgs.nixlore.dev>
-In-Reply-To: <373494@nixpkgs.nixlore.dev>
-References: <373494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckstation: Fix build on aarch64-linux
+Date: Fri, 17 Jan 2025 20:54:38 +0000
+Message-ID: <373182.c2599177019@nixpkgs.nixlore.dev>
+In-Reply-To: <373182@nixpkgs.nixlore.dev>
+References: <373182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373494#issuecomment-2599161189
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373182#issuecomment-2599177019
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I discovered it wouldn't build on any platform and traced it down to the incorrect `stdenvNoCC.isDarwin`/`stdenvNoCC.isDarwin`. We need to get either the `hostPlatform` or the `buildPlatform` from stdenv before asking what it is. (My bad -- I suggested the short form to you.)
+## `nixpkgs-review` result
 
-Importing `buildPlatform` from `stdenvNoCC` makes the rest of the code tidier.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Also fixed a couple of stylistic nits.
+Command: `nixpkgs-review pr 373182`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- duckstation
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- duckstation

@@ -1,43 +1,29 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] mailmanPackages: pin older django-allauth
-Date: Fri, 17 Jan 2025 23:41:56 +0000
-Message-ID: <374674.patch.97d6186f94a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python313Packages.django-mailman3: mark broken with newer django-allauth
+Date: Fri, 17 Jan 2025 23:41:57 +0000
+Message-ID: <374674.patch.7e2f7cae9b18@nixpkgs.nixlore.dev>
 In-Reply-To: <374674@nixpkgs.nixlore.dev>
 References: <374674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374674/commits/97d6186f94a5b7a890bef0f9de5f2bbfe9deece7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374674/commits/7e2f7cae9b183450e78f6d7ce4ebcc3529693d2c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mail/mailman/python.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/django-mailman3/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/mail/mailman/python.nix b/pkgs/servers/mail/mailman/python.nix
-index dc7601afa8da..719f97dd4d12 100644
---- a/pkgs/servers/mail/mailman/python.nix
-+++ b/pkgs/servers/mail/mailman/python.nix
-@@ -1,4 +1,4 @@
--{ python3, fetchPypi, lib, overlay ? (_: _: {}) }:
-+{ python3, lib, overlay ? (_: _: {}) }:
- 
- lib.fix (self: python3.override {
-   inherit self;
-@@ -20,6 +20,14 @@ lib.fix (self: python3.override {
-         [2] f931bc81d63f5cfda55ac73d754c87b3fd63b291
-       */
- 
-+      django-allauth = super.django-allauth.overrideAttrs (new: { src, ... }: {
-+        version = "0.63.6";
-+        src = src.override {
-+          tag = new.version;
-+          hash = "sha256-13/QbA//wyHE9yMB7Jy/sJEyqPKxiMN+CZwSc4U6okU=";
-+        };
-+      });
-+
-       # the redis python library only supports hiredis 3+ from version 5.1.0 onwards
-       hiredis = super.hiredis.overrideAttrs (new: { src, ... }: {
-         version = "3.1.0";
+diff --git a/pkgs/development/python-modules/django-mailman3/default.nix b/pkgs/development/python-modules/django-mailman3/default.nix
+index 41daa67cecd6..ac40a0b9ca9e 100644
+--- a/pkgs/development/python-modules/django-mailman3/default.nix
++++ b/pkgs/development/python-modules/django-mailman3/default.nix
+@@ -65,5 +65,6 @@ buildPythonPackage rec {
+     homepage = "https://gitlab.com/mailman/django-mailman3";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ qyliss ];
++    broken = lib.versionAtLeast django-allauth.version "65.0.0";
+   };
+ }

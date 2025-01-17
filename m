@@ -1,15 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mitmproxy: 11.0.2 -> 11.1.3; python3Packages.mitmproxy-rs: 0.10.7 -> 0.11.5; python3Packages.mitmproxy-linux: init at 0.11.5
-Date: Fri, 17 Jan 2025 00:46:13 +0000
-Message-ID: <373425.c2597199861@nixpkgs.nixlore.dev>
-In-Reply-To: <373425@nixpkgs.nixlore.dev>
-References: <373425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.kornia: 0.7.4 -> 0.8.0
+Date: Fri, 17 Jan 2025 01:10:00 +0000
+Message-ID: <373313.c2597224679@nixpkgs.nixlore.dev>
+In-Reply-To: <373313@nixpkgs.nixlore.dev>
+References: <373313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373425#issuecomment-2597199861
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373313#issuecomment-2597224679
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried patching that out earlier but we should try it again more aggressively. If that doesn't work we just fetch it from nine source if possible
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373313`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.k-diffusion
+- python313Packages.k-diffusion.dist
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.k-diffusion
+- python312Packages.k-diffusion.dist
+- python312Packages.kornia
+- python312Packages.kornia.dist
+- python313Packages.kornia
+- python313Packages.kornia.dist
+- tts
+- tts.dist

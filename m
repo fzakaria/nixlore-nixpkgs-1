@@ -1,81 +1,47 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "njaremko" <njaremko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.qcelemental: 0.28.0 -> 0.29.0
-Date: Fri, 17 Jan 2025 14:31:39 +0000
-Message-ID: <374558.patch.e569aaa22fa4@nixpkgs.nixlore.dev>
-In-Reply-To: <374558@nixpkgs.nixlore.dev>
-References: <374558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gradle: do not include udev on Mac
+Date: Fri, 17 Jan 2025 14:33:51 +0000
+Message-ID: <374559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374558/commits/e569aaa22fa40f253a142e80a9cb26c141ed16b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374559
+X-GitHub-Login: njaremko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/MolSSI/QCElemental/blob/v0.29.0/docs/changelog.rst
----
- .../python-modules/qcelemental/default.nix    | 27 ++++++++++++++-----
- 1 file changed, 20 insertions(+), 7 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/qcelemental/default.nix b/pkgs/development/python-modules/qcelemental/default.nix
-index 71cfa490452b..36a258c0ff59 100644
---- a/pkgs/development/python-modules/qcelemental/default.nix
-+++ b/pkgs/development/python-modules/qcelemental/default.nix
-@@ -4,37 +4,50 @@
-   lib,
-   fetchPypi,
-   poetry-core,
-+  ipykernel,
-   networkx,
-   numpy,
-+  packaging,
-   pint,
-   pydantic,
-   pytestCheckHook,
-   pythonOlder,
-+  scipy,
- }:
- 
- buildPythonPackage rec {
-   pname = "qcelemental";
--  version = "0.28.0";
--
-+  version = "0.29.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-2pb924jBcB+BKyU2mmoWnTXy1URsN8YuhgSMsPGxaKI=";
-+    hash = "sha256-v2NO5lLn2V6QbikZiVEyJCM7HXBcJq/qyG5FHzFrPAQ=";
-   };
- 
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [
--    networkx
-+  dependencies = [
-     numpy
-+    packaging
-     pint
-     pydantic
-   ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  optional-dependencies = {
-+    viz = [
-+      # TODO: nglview
-+      ipykernel
-+    ];
-+    align = [
-+      networkx
-+      scipy
-+    ];
-+  };
-+
-+  nativeCheckInputs = [ pytestCheckHook ] ++ lib.flatten (lib.attrValues optional-dependencies);
- 
-   pythonImportsCheck = [ "qcelemental" ];
- 
+A recent change indiscriminately added `udev` to the derivation. This broke builds on MacOS. This PR fixes that.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374559
+base-commit: 69a173c8a032d0643f2e918a73b3e332085793d1

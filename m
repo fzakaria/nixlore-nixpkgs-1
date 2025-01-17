@@ -1,17 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "plebhash" <plebhash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.11] chromium,chromedriver: 131.0.6778.264 -> 132.0.6834.83, {rust,rustPackages}_1_83: init at 1.83.0
-Date: Fri, 17 Jan 2025 23:12:55 +0000
-Message-ID: <374107.c2599356381@nixpkgs.nixlore.dev>
-In-Reply-To: <374107@nixpkgs.nixlore.dev>
-References: <374107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lianad: 8.0 -> 9.0
+Date: Fri, 17 Jan 2025 23:26:01 +0000
+Message-ID: <374476.rc1920868942@nixpkgs.nixlore.dev>
+In-Reply-To: <374476.patch.bebf31e4d4b0@nixpkgs.nixlore.dev>
+References: <374476@nixpkgs.nixlore.dev> <374476.patch.bebf31e4d4b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374107#issuecomment-2599356381
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374476#discussion_r1920868942
+X-GitHub-Login: plebhash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still can't tell why this is happening on `release-24.11` but not `master` or `staging-next`.
+> diff --git a/pkgs/by-name/li/lianad/package.nix b/pkgs/by-name/li/lianad/package.nix
+> @@ -8,19 +8,22 @@
+> [...]
+>  
+> -  cargoHash = "sha256-/EkDAZPNka+vRWsAo4i/65lufUu8N/m8cfBsOInjaxQ=";
+> +  useFetchCargoVendor = true;
+> +  cargoHash = "sha256-nj7L4glbjevVd1ef6RUGPm4hpzeNdnsCLC01BOJj6kI=";
+>  
+>    buildInputs = [ udev ];
+>  
+> +  buildAndTestSubdir = "lianad";
 
-But I can fix the symptom for now and buy myself some time to find a proper fix after even more investigation.
+what's the motivation behind this new line?

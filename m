@@ -1,88 +1,47 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] haskellPackages.haskell-language-server: patch deps
-Date: Fri, 17 Jan 2025 02:22:34 +0000
-Message-ID: <374434.patch.e438cd9dd95c@nixpkgs.nixlore.dev>
-In-Reply-To: <374434@nixpkgs.nixlore.dev>
-References: <374434@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sleuthkit: enable on darwin
+Date: Fri, 17 Jan 2025 02:22:46 +0000
+Message-ID: <374435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374434/commits/e438cd9dd95cbe217da0e92e13792a3374bb7712
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374435
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-common.nix  | 45 +++++++++++++++++++
- 1 file changed, 45 insertions(+)
+This builds on Darwin without any changes.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index a2d4ecd284e7..69790840297f 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1705,6 +1705,12 @@ self: super: {
-     sha256 = "sha256-xsQbr/QIrgWR0uwDPtV0NRTbVvP0tR9bY9NMe1JzqOw=";
-   }) (doJailbreak super.monad-logger-extras);
- 
-+  # Support ansi-terminal 1.1: https://github.com/facebookincubator/retrie/pull/73
-+  retrie = appendPatch (fetchpatch {
-+    url = "https://github.com/facebookincubator/retrie/commit/b0df07178133b5b049e3e7764acba0e5e3fa57af.patch";
-+    sha256 = "sha256-Ea/u6PctSxy4h8VySjOwD2xW3TbwY1qE49dG9Av1SbQ=";
-+  }) super.retrie;
-+
-   # Fails with encoding problems, likely needs locale data.
-   # Test can be executed by adding which to testToolDepends and
-   # $PWD/dist/build/haskeline-examples-Test to $PATH.
-@@ -2476,6 +2482,15 @@ self: super: {
-     editedCabalFile = null;
-   }) super.relude);
- 
-+  # Support hedgehog 1.5: https://github.com/kowainik/stan/pull/581
-+  stan = appendPatch (fetchpatch {
-+    url = "https://github.com/kowainik/stan/pull/581/commits/3429e419b26b56f86dbebbb657106a7da5182d20.patch";
-+    sha256 = "sha256-CNWAuBryWMkd3yqDJ29OMZ+vXoiwprbyF2jNBD6qXIs=";
-+  })  super.stan;
-+
-+  # 2025-01-07: unreleased upstream supports hedgehog 1.5 but drifted quite a bit from hackage revisions so hard to patch
-+  hw-hspec-hedgehog = doJailbreak super.hw-hspec-hedgehog;
-+
-   # doJailbreak: too strict bounds on chell: https://github.com/fpco/haskell-filesystem/issues/24
-   # dontCheck:   tests don't typecheck after ghc 8.4 (possibly introduced by api change of unix library)
-   system-fileio = doJailbreak (dontCheck super.system-fileio);
-@@ -2693,6 +2708,36 @@ self: super: {
-       }))
-     ];
- 
-+  # Support tasty-quickcheck 0.11: https://github.com/nikita-volkov/deferred-folds/pull/8
-+  deferred-folds = appendPatch (fetchpatch {
-+    url = "https://github.com/nikita-volkov/deferred-folds/commit/27bd67d49f52d6826ea69c3a85e5297408266ad0.patch";
-+    sha256 = "sha256-4LUoAIX0e4VZrka6nIrlccBHDMTbd1hGQCtRoJDAl74=";
-+  }) super.deferred-folds;
-+
-+  # Support tasty-quickcheck 0.11: https://github.com/Bodigrim/mod/pull/26
-+  mod = appendPatch (fetchpatch {
-+    url = "https://github.com/Bodigrim/mod/commit/30596fb9d85b69ec23ecb05ef9a7c91d67901cfd.patch";
-+    sha256 = "sha256-9XuzIxEbepaw5bRoIOUka8fkiZBfturIybh/9nhGmWQ=";
-+  }) super.mod;
-+
-+  # Support tasty-quickcheck 0.11: https://github.com/nikita-volkov/primitive-extras/pull/9
-+  primitive-extras = appendPatch (fetchpatch {
-+    url = "https://github.com/nikita-volkov/primitive-extras/commit/ffc1304793c210a2624532c4f5c45ce7dea5cfbe.patch";
-+    sha256 = "sha256-AU+OeNjisquoXElZbydrgqElXc2Vwmb5qmG49fU+uj0=";
-+  }) super.primitive-extras;
-+
-+  # Fixes build of test suite: not yet released
-+  primitive-unlifted = appendPatch (fetchpatch {
-+    url = "https://github.com/haskell-primitive/primitive-unlifted/commit/26922952ef20c4771d857f3e96c9e710cb3c2df9.patch";
-+    sha256 = "sha256-Qk/o3bkwcgh/NROSFuWc2hN+VJG1W2E+UEncB+KRTuE=";
-+  }) (overrideCabal { editedCabalFile = null; revision = null; } super.primitive-unlifted);
-+
-+  # Support tasty-quickcheck 0.11: https://github.com/nikita-volkov/stm-hamt/pull/9
-+  stm-hamt = appendPatch (fetchpatch {
-+    url = "https://github.com/nikita-volkov/stm-hamt/commit/4f094ab328606ce7ab8592604cc7fc72eebe6b01.patch";
-+    sha256 = "sha256-y6/hK18YveyPhRtvrGvJ+Ho4fKoAeD7efXgkusyWfug=";
-+  }) super.stm-hamt;
-+
-   # composite-aeson <0.8, composite-base <0.8
-   compdoc = doJailbreak super.compdoc;
- 
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374435
+base-commit: 82b4147e39b24ca23312a529f532814c0b24ef65

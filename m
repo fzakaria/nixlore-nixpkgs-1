@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.openai: 1.59.3 -> 1.59.8
+Subject: Re: [PATCH 0/1] [Backport release-24.11] python3Packages.netbox-floorplan-plugin: init at 0.6.0
 Date: Fri, 17 Jan 2025 20:36:42 +0000
-Message-ID: <374610.merged.1737146202@nixpkgs.nixlore.dev>
-In-Reply-To: <374610@nixpkgs.nixlore.dev>
-References: <374610@nixpkgs.nixlore.dev>
+Message-ID: <374630.closed.1737146202@nixpkgs.nixlore.dev>
+In-Reply-To: <374630@nixpkgs.nixlore.dev>
+References: <374630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374610
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374630
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b8411affcc839d04538e1f53bba5ba091d5c742.
+Closed without merging.

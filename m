@@ -1,46 +1,92 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.mplcursors: init at 0.6
-Date: Fri, 17 Jan 2025 00:05:35 +0000
-Message-ID: <374406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.mplcursors: init at 0.6
+Date: Fri, 17 Jan 2025 00:05:36 +0000
+Message-ID: <374406.patch.034d7591ed30@nixpkgs.nixlore.dev>
+In-Reply-To: <374406@nixpkgs.nixlore.dev>
+References: <374406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374406/commits/034d7591ed30481dc0bc61fb254b685462370633
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/mplcursors/default.nix     | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mplcursors/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374406
-base-commit: 31f76a961ef7ebf3d4f97580308462994cedd833
+diff --git a/pkgs/development/python-modules/mplcursors/default.nix b/pkgs/development/python-modules/mplcursors/default.nix
+new file mode 100644
+index 000000000000..1a1c2dda4c4a
+--- /dev/null
++++ b/pkgs/development/python-modules/mplcursors/default.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  setuptools,
++  setuptools-scm,
++
++  # dependencies
++  matplotlib,
++
++  # tests
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "mplcursors";
++  version = "0.6";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "anntzer";
++    repo = "mplcursors";
++    rev = "v${version}";
++    hash = "sha256-L5pJqRpgPRQEsRDoP10+Pi8uzH5TQNBuGRx7hIL1x7s=";
++  };
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = [
++    matplotlib
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "mplcursors"
++  ];
++
++  meta = {
++    description = "Interactive data selection cursors for Matplotlib";
++    homepage = "https://github.com/anntzer/mplcursors";
++    changelog = "https://github.com/anntzer/mplcursors/blob/${src.rev}/CHANGELOG.rst";
++    license = lib.licenses.zlib;
++    maintainers = with lib.maintainers; [ doronbehar ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a6a004a1d6b3..184c55eac740 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8479,6 +8479,8 @@ self: super: with self; {
+ 
+   mpldatacursor = callPackage ../development/python-modules/mpldatacursor { };
+ 
++  mplcursors = callPackage ../development/python-modules/mplcursors { };
++
+   mplfinance = callPackage ../development/python-modules/mplfinance { };
+ 
+   mplhep = callPackage ../development/python-modules/mplhep { };

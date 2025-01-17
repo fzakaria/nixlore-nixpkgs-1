@@ -1,51 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.sphinx-codeautolink: refactor
-Date: Fri, 17 Jan 2025 15:04:54 +0000
-Message-ID: <374567.patch.5b043b36c7af@nixpkgs.nixlore.dev>
-In-Reply-To: <374567@nixpkgs.nixlore.dev>
-References: <374567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/{rippled,rippleDataApi}: drop
+Date: Fri, 17 Jan 2025 15:05:07 +0000
+Message-ID: <374568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374567/commits/5b043b36c7af2a903e84a891b2f8d4a7b9be13f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374568
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sphinx-codeautolink/default.nix         | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Both had their actual package already in #358864, so remove the now defunct service modules too.
 
-diff --git a/pkgs/development/python-modules/sphinx-codeautolink/default.nix b/pkgs/development/python-modules/sphinx-codeautolink/default.nix
-index 9c80e6caebef..d02867e3189a 100644
---- a/pkgs/development/python-modules/sphinx-codeautolink/default.nix
-+++ b/pkgs/development/python-modules/sphinx-codeautolink/default.nix
-@@ -18,7 +18,7 @@
- buildPythonPackage rec {
-   pname = "sphinx-codeautolink";
-   version = "0.16.2";
--  format = "pyproject";
-+  pyproject = true;
- 
-   outputs = [
-     "out"
-@@ -32,8 +32,9 @@ buildPythonPackage rec {
-     hash = "sha256-pHo7uA7TXmNdSU8CFRO0heI5rYBw+JeQ2NijmirhhHk=";
-   };
- 
-+  build-system = [ setuptools ];
-+
-   nativeBuildInputs = [
--    setuptools
-     sphinxHook
-     sphinx-rtd-theme
-     matplotlib
-@@ -42,7 +43,7 @@ buildPythonPackage rec {
- 
-   sphinxRoot = "docs/src";
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     sphinx
-     beautifulsoup4
-   ];
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374568
+base-commit: 0243fb86a6f43e506b24b4c0533bd0b0de211c19

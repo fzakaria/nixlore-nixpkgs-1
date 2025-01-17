@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable netkit
-Date: Fri, 17 Jan 2025 14:30:24 +0000
-Message-ID: <371252.merged.1737124224@nixpkgs.nixlore.dev>
-In-Reply-To: <371252@nixpkgs.nixlore.dev>
-References: <371252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.runstats: init at 2.0.0
+Date: Fri, 17 Jan 2025 14:48:04 +0000
+Message-ID: <371277.c2598529877@nixpkgs.nixlore.dev>
+In-Reply-To: <371277@nixpkgs.nixlore.dev>
+References: <371277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371252
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371277#issuecomment-2598529877
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f39b4c328768fd5909ddcadad62ab8cd7ab06c3.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5101

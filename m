@@ -1,50 +1,40 @@
-From: "Liamolucko" <Liamolucko@users.noreply.github.com>
+From: "Liam Murphy" <liampm32@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-expand: use fetchCargoVendor
-Date: Fri, 17 Jan 2025 10:45:21 +0000
-Message-ID: <374508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-expand: use fetchCargoVendor
+Date: Fri, 17 Jan 2025 10:45:22 +0000
+Message-ID: <374508.patch.4b6b497b4dd8@nixpkgs.nixlore.dev>
+In-Reply-To: <374508@nixpkgs.nixlore.dev>
+References: <374508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374508/commits/4b6b497b4dd8a161986970279a589d102e6b6e2c
 X-GitHub-Login: Liamolucko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`cargo-expand` is currently broken on macOS due to https://github.com/rust-lang/cargo/issues/13662. It's now using bat 0.25, which has a directory
-src/syntax_mapping/builtins/macos that's only kept around by a `.gitkeep` file, and when that's left out it causes the build to fail while attempting to open the directory.
+`cargo-expand` is currently broken on macOS due to https://github.com/rust-lang/cargo/issues/13662.
+It's now using bat 0.25, which has a directory
+src/syntax_mapping/builtins/macos that's only kept around by a
+`.gitkeep` file, and when that's left out it causes the build to fail
+while attempting to open the directory.
 
-`fetchCargoVendor` doesn't have that bug, so using it instead of the default fetcher works around the problem.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+`fetchCargoVendor` doesn't have that bug, so using it instead of the
+default fetcher works around the problem.
 ---
+ pkgs/by-name/ca/cargo-expand/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374508
-base-commit: 3f0dca17217163568893af94c36bb59766d78ae8
+diff --git a/pkgs/by-name/ca/cargo-expand/package.nix b/pkgs/by-name/ca/cargo-expand/package.nix
+index 22368dfa43e2..883f152ee86f 100644
+--- a/pkgs/by-name/ca/cargo-expand/package.nix
++++ b/pkgs/by-name/ca/cargo-expand/package.nix
+@@ -15,7 +15,8 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-nbzQmZ8hAiU8K+/VHwbEniTsioCgQhbADIxV9tL3M1k=";
+   };
+ 
+-  cargoHash = "sha256-sOxLRNGIHsUBNWWRUo2qyeewL06rU5paq4LbXpksMzg=";
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-aLHeGAIVm6hY+sRymQjQf2WwiwkIDKl+GSvI/D6JOCo=";
+ 
+   meta = with lib; {
+     description = "Cargo subcommand to show result of macro expansion";

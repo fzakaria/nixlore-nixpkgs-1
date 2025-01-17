@@ -2,14 +2,14 @@ From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.django-allauth: 0.61.1 -> 0.63.0
 Date: Fri, 17 Jan 2025 23:42:02 +0000
-Message-ID: <306556.c2599378655@nixpkgs.nixlore.dev>
+Message-ID: <306556.closed.1737157322@nixpkgs.nixlore.dev>
 In-Reply-To: <306556@nixpkgs.nixlore.dev>
 References: <306556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306556#issuecomment-2599378655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306556
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Continuing in #374674
+Closed without merging.

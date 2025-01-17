@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imsprog: 1.4.4 -> 1.4.5
-Date: Fri, 17 Jan 2025 13:23:40 +0000
-Message-ID: <374540.patch.e706f49a8c28@nixpkgs.nixlore.dev>
-In-Reply-To: <374540@nixpkgs.nixlore.dev>
-References: <374540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskellPackages: use upstream version for reflex-dom(-core)
+Date: Fri, 17 Jan 2025 13:24:40 +0000
+Message-ID: <374457.rc1920188354@nixpkgs.nixlore.dev>
+In-Reply-To: <374457.patch.e799aec1a509@nixpkgs.nixlore.dev>
+References: <374457@nixpkgs.nixlore.dev> <374457.patch.e799aec1a509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374540/commits/e706f49a8c287e50d9c05360dae2e4497bcff613
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374457#discussion_r1920188354
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/imsprog/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1601,48 +1601,32 @@ self: super: {
+> [...]
+> +      useUpstream = subdir: assert super.reflex-dom-core.version == "0.8.1.0" && super.reflex-dom.version == "0.6.3.1" ;
+> +        overrideSrc rec {
+> +          version = "0.8.1.1";
+> +          src = (pkgs.fetchFromGitHub {
+> +            owner = "reflex-frp";
+> +            repo = "reflex-dom";
+> +            rev = "reflex-dom-0.6.3.2";
+> +            hash = "sha256-n72NIoxxL/t4vbrZA2apo1ena0VzMDW1seoi1y1/qHY=";
 
-diff --git a/pkgs/by-name/im/imsprog/package.nix b/pkgs/by-name/im/imsprog/package.nix
-index d87cb99e7dc8..ada32024498b 100644
---- a/pkgs/by-name/im/imsprog/package.nix
-+++ b/pkgs/by-name/im/imsprog/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imsprog";
--  version = "1.4.4";
-+  version = "1.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "bigbigmdm";
-     repo = "IMSProg";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dhBg0f7pIbBS8IiUXd1UlAxgGrv6HapzooXafkHIEK8=";
-+    hash = "sha256-6UWCcHHHkZsbrhew1fI/1KaGdjRK/mlq9Q72WnU1lbU=";
-   };
- 
-   strictDeps = true;
+I'm getting a different hash here locally, maybe you have a stale store path?

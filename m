@@ -1,48 +1,20 @@
-From: =?utf-8?b?4punLTQ0MDcyOSBbc29waGllXQ==?= <sophie@999eagle.moe>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-signal: 0.7.4 -> 0.7.5
-Date: Fri, 17 Jan 2025 14:30:39 +0000
-Message-ID: <374556.patch.879bb03386e0@nixpkgs.nixlore.dev>
-In-Reply-To: <374556@nixpkgs.nixlore.dev>
-References: <374556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-24.11] Kernel updates for 2025-01-17
+Date: Fri, 17 Jan 2025 14:31:16 +0000
+Message-ID: <374557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374556/commits/879bb03386e058239e91eccb8b2fa057afb4ba9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374557
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4acc76736ec4733ea24b2c93503c81a6c0b1570e)
----
- pkgs/servers/mautrix-signal/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #374543.
 
-diff --git a/pkgs/servers/mautrix-signal/default.nix b/pkgs/servers/mautrix-signal/default.nix
-index 15951a628b39..3a295d272dab 100644
---- a/pkgs/servers/mautrix-signal/default.nix
-+++ b/pkgs/servers/mautrix-signal/default.nix
-@@ -16,13 +16,13 @@
- 
- buildGoModule rec {
-   pname = "mautrix-signal";
--  version = "0.7.4";
-+  version = "0.7.5";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "signal";
-     rev = "v${version}";
--    hash = "sha256-1UI2oYDnmwy9+URBMA2yTBMEoFsE8qnkhn7E0l/lOTs=";
-+    hash = "sha256-iBZoVfHec9g+W7xaBAAew/aY9h/errwLdC05biFaZ78=";
-   };
- 
-   buildInputs =
-@@ -38,7 +38,7 @@ buildGoModule rec {
- 
-   CGO_LDFLAGS = lib.optional withGoolm [ "-lstdc++" ];
- 
--  vendorHash = "sha256-ADuW6KMNUwJeGqFlQsJ8qSI0alPQpSAFx1zrhwsAmsI=";
-+  vendorHash = "sha256-RKBewWc98+WpdpXF4QA/ULyZXDR0CKym8KdyeSMd0KA=";
- 
-   doCheck = true;
-   preCheck =
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374557
+base-commit: 7b12d41769470b1483c04ee8a67b75c0c302c42f

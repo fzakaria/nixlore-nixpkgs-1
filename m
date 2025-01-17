@@ -1,29 +1,37 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rzls: init at 9.0.0-preview.25052.3
-Date: Fri, 17 Jan 2025 14:19:13 +0000
-Message-ID: <371569.rc1920261738@nixpkgs.nixlore.dev>
-In-Reply-To: <371569.rc1913728664@nixpkgs.nixlore.dev>
-References: <371569@nixpkgs.nixlore.dev> <371569.rc1913728664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.podgen: init at 1.1.0
+Date: Fri, 17 Jan 2025 14:37:11 +0000
+Message-ID: <371959.rc1920286870@nixpkgs.nixlore.dev>
+In-Reply-To: <371959.patch.1f95d5851082@nixpkgs.nixlore.dev>
+References: <371959@nixpkgs.nixlore.dev> <371959.patch.1f95d5851082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371569#discussion_r1920261738
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371959#discussion_r1920286870
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rz/rzls/package.nix b/pkgs/by-name/rz/rzls/package.nix
-> @@ -0,0 +1,73 @@
+> diff --git a/pkgs/development/python-modules/podgen/default.nix b/pkgs/development/python-modules/podgen/default.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> +  pname = "rzls";
-> +  dotnet-sdk =
-> +    with dotnetCorePackages;
-> +    sdk_9_0
-> +    // {
-> +      inherit
-> +        (combinePackages [
-> +          sdk_9_0
+> +    pytz
+> +    requests
+> +    tinytag
+> +  ];
+> +
+> +  pythonImportsCheck = [ "podgen" ];
+> +
+> +  meta = {
 
-Your last push adds all those `targetPackages` to deps.json: https://github.com/NixOS/nixpkgs/compare/7d570a942e9e0e0af1628ae8c65832804323eed7..142bff5519ad923f1a6462d8d5e89f6a5c329a0a
+```suggestion
+  pythonImportsCheck = [ "podgen" ];
 
-I think if you inherit `sdk_8_0.targetPackages` again (and run fetch-deps), those will go away.
+  nativeCheckInputs = [
+    pytestCheckHook
+  ];
+
+  meta = {
+```
+
+The package seems to ship tests.

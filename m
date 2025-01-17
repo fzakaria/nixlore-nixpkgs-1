@@ -1,57 +1,38 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] goocanvas3: switch to finalAttrs
-Date: Fri, 17 Jan 2025 01:57:09 +0000
-Message-ID: <374429.patch.604b05a9d53a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] goocanvas3: remove with lib
+Date: Fri, 17 Jan 2025 01:57:10 +0000
+Message-ID: <374429.patch.8dfd0e7c30da@nixpkgs.nixlore.dev>
 In-Reply-To: <374429@nixpkgs.nixlore.dev>
 References: <374429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374429/commits/604b05a9d53ab461097accfbd568febcac16640b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374429/commits/8dfd0e7c30da9aa2984d4749f1c15d817e55a7f2
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/goocanvas/3.x.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/goocanvas/3.x.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/libraries/goocanvas/3.x.nix b/pkgs/development/libraries/goocanvas/3.x.nix
-index 7b3ae357b478..0a2a615637ea 100644
+index 0a2a615637ea..0e316b874cb8 100644
 --- a/pkgs/development/libraries/goocanvas/3.x.nix
 +++ b/pkgs/development/libraries/goocanvas/3.x.nix
-@@ -14,7 +14,7 @@
-   gnome,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "goocanvas";
-   version = "3.0.0";
- 
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   src = fetchurl {
--    url = "mirror://gnome/sources/goocanvas/${lib.versions.majorMinor version}/goocanvas-${version}.tar.xz";
-+    url = "mirror://gnome/sources/goocanvas/${lib.versions.majorMinor finalAttrs.version}/goocanvas-${finalAttrs.version}.tar.xz";
-     sha256 = "06j05g2lmwvklmv51xsb7gm7rszcarhm01sal41jfp0qzrbpa2k7";
-   };
- 
-@@ -59,8 +59,8 @@ stdenv.mkDerivation rec {
- 
-   passthru = {
-     updateScript = gnome.updateScript {
--      attrPath = "${pname}${lib.versions.major version}";
--      packageName = pname;
-+      attrPath = "${finalAttrs.pname}${lib.versions.major finalAttrs.version}";
-+      packageName = finalAttrs.pname;
-       versionPolicy = "odd-unstable";
+@@ -65,11 +65,11 @@ stdenv.mkDerivation (finalAttrs: {
      };
    };
-@@ -72,4 +72,4 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ bobby285271 ];
-     platforms = platforms.unix;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Canvas widget for GTK based on the the Cairo 2D library";
+     homepage = "https://gitlab.gnome.org/Archive/goocanvas";
+-    license = licenses.lgpl2; # https://gitlab.gnome.org/GNOME/goocanvas/-/issues/12
+-    maintainers = with maintainers; [ bobby285271 ];
+-    platforms = platforms.unix;
++    license = lib.licenses.lgpl2; # https://gitlab.gnome.org/GNOME/goocanvas/-/issues/12
++    maintainers = with lib.maintainers; [ bobby285271 ];
++    platforms = lib.platforms.unix;
    };
--}
-+})
+ })

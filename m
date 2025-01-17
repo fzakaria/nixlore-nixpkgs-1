@@ -1,47 +1,92 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] {gpredict, goocanvas3}: modernize, gpredict-unstable: init at 2.4.0-unstable-2024-09-17
-Date: Fri, 17 Jan 2025 01:57:07 +0000
-Message-ID: <374429@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] goocanvas3: fix build for gcc 15
+Date: Fri, 17 Jan 2025 01:57:08 +0000
+Message-ID: <374429.patch.9b8838c51fc5@nixpkgs.nixlore.dev>
+In-Reply-To: <374429@nixpkgs.nixlore.dev>
+References: <374429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374429/commits/9b8838c51fc5ea66c7528ce2831050c82f9bce54
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/374414
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/goocanvas/3.x.nix  | 12 +++++++
+ .../libraries/goocanvas/gcc14-fix.patch       | 36 +++++++++++++++++++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/libraries/goocanvas/gcc14-fix.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374429
-base-commit: 3fce1195d189840d9b0cbf057dbaaf96c762b95e
+diff --git a/pkgs/development/libraries/goocanvas/3.x.nix b/pkgs/development/libraries/goocanvas/3.x.nix
+index d1f6aaee52a8..7b3ae357b478 100644
+--- a/pkgs/development/libraries/goocanvas/3.x.nix
++++ b/pkgs/development/libraries/goocanvas/3.x.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   pkg-config,
+   gettext,
+   gobject-introspection,
+@@ -28,6 +29,17 @@ stdenv.mkDerivation rec {
+     sha256 = "06j05g2lmwvklmv51xsb7gm7rszcarhm01sal41jfp0qzrbpa2k7";
+   };
+ 
++  patches = [
++    # This broke due to the introduction of anubis
++    /*
++      (fetchpatch {
++        url = "https://gitlab.gnome.org/Archive/goocanvas/-/commit/d025d0eeae1c5266063bdc1476dbdff121bcfa57.patch";
++        hash = "sha256-9uqqC1uKZF9TDz5dfDTKSRCmjEiuvqkLnZ9w6U+q2TI=";
++      })
++    */
++    ./gcc14-fix.patch
++  ];
++
+   nativeBuildInputs = [
+     pkg-config
+     gettext
+diff --git a/pkgs/development/libraries/goocanvas/gcc14-fix.patch b/pkgs/development/libraries/goocanvas/gcc14-fix.patch
+new file mode 100644
+index 000000000000..9745d83c421b
+--- /dev/null
++++ b/pkgs/development/libraries/goocanvas/gcc14-fix.patch
+@@ -0,0 +1,36 @@
++From d025d0eeae1c5266063bdc1476dbdff121bcfa57 Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?Petr=20P=C3=ADsa=C5=99?= <ppisar@redhat.com>
++Date: Wed, 31 Jan 2024 17:44:59 +0100
++Subject: [PATCH] Fix building with GCC 14
++
++GCC 14 becomes stricter regarging pointer types:
++
++goocanvasitemsimple.c: In function 'goo_canvas_item_simple_set_model':
++goocanvasitemsimple.c:1539:15: error: assignment to 'GooCanvasItemModelSimple *' {aka 'struct _GooCanvasItemModelSimple *'} from incompatible pointer type 'GooCanvasItemModel *' {aka 'struct _GooCanvasItemModel *'} [-Wincompatible-pointer-types]
++ 1539 |   item->model = g_object_ref (model);
++      |               ^
++make[3]: *** [Makefile:595: goocanvasitemsimple.lo] Error 1
++
++It looks like missing a pointer cast.
++
++<https://bugzilla.redhat.com/show_bug.cgi?id=2261209>
++---
++ src/goocanvasitemsimple.c | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/src/goocanvasitemsimple.c b/src/goocanvasitemsimple.c
++index 19b3424..28edc77 100644
++--- a/src/goocanvasitemsimple.c
+++++ b/src/goocanvasitemsimple.c
++@@ -1536,7 +1536,7 @@ goo_canvas_item_simple_set_model (GooCanvasItemSimple  *item,
++   goo_canvas_item_simple_free_data (item->simple_data);
++   g_slice_free (GooCanvasItemSimpleData, item->simple_data);
++ 
++-  item->model = g_object_ref (model);
+++  item->model = (GooCanvasItemModelSimple *) g_object_ref (model);
++   item->simple_data = &item->model->simple_data;
++ 
++   if (accessibility_enabled)
++-- 
++GitLab
++

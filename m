@@ -1,13 +1,13 @@
-From: "pirate" <pirate@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] WIP: archivebox: 0.7.2 -> 0.8.6rc3; nixos/archivebox: init
-Date: Fri, 17 Jan 2025 22:45:46 +0000
-Message-ID: <354836.rc1920841829@nixpkgs.nixlore.dev>
-In-Reply-To: <354836.patch.7fb073b9021a@nixpkgs.nixlore.dev>
-References: <354836@nixpkgs.nixlore.dev> <354836.patch.7fb073b9021a@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jan 2025 22:53:02 +0000
+Message-ID: <354836.rc1920846777@nixpkgs.nixlore.dev>
+In-Reply-To: <354836.rc1920841829@nixpkgs.nixlore.dev>
+References: <354836@nixpkgs.nixlore.dev> <354836.rc1920841829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836#discussion_r1920841829
-X-GitHub-Login: pirate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836#discussion_r1920846777
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  # So that it is easier to tell if dependencies are added/removed
 > +  dependencies =
 
-wow does nix really require redefining all these here, it cant just use some builtin to `pip install archivebox` and let the pip subsystem figure it out?
+Ideally, we wouldn't need to redefine all of this, however, there's not currently a mechanism in nix to autogenerate these, and due to the declarative nature of Nix(plus the inability to fetch things from the internet during builds), there's not a way to do this. I'm looking into a method to declare plugins that allows them to be automatically installed and then also pull their dependencies into the environment as well, but that would again need to be declared in Nix.
 
-I was trying to move away from homebrew/apt/nix/etc. releases having duplicated `pyproject.toml` contents, because the next phase of ArchiveBox's evolution is that we're going to start dynamically installing plugin pip dependencies at runtime using `abx-pkg` via `archivebox install` https://github.com/ArchiveBox/abx-pkg/. (like Home Assistant, Nextcloud, etc.)
+Also, as an aside, from a user's perspective, dynamically installing plugin dependencies at runtime would be non-ideal. That means unless every dependency is pinned to a specific version, there's no way to ensure that malicious versions of a package aren't pulled. That's part of what I like with Nix's approach, where everything is the same version every time because of the declarative and reproducible aspects of it.

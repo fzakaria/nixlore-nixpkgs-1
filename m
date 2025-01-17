@@ -1,27 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/nixpkgs: add option to specify Nixpkgs source path
-Date: Fri, 17 Jan 2025 12:15:29 +0000
-Message-ID: <373201.rc1920107338@nixpkgs.nixlore.dev>
-In-Reply-To: <373201.rc1920016274@nixpkgs.nixlore.dev>
-References: <373201@nixpkgs.nixlore.dev> <373201.rc1920016274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.5.4 -> 0.5.5
+Date: Fri, 17 Jan 2025 12:32:19 +0000
+Message-ID: <373234.c2598267818@nixpkgs.nixlore.dev>
+In-Reply-To: <373234@nixpkgs.nixlore.dev>
+References: <373234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373201#discussion_r1920107338
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373234#issuecomment-2598267818
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
-> @@ -57,7 +58,30 @@ def to_attr(self, *attrs: str) -> str:
-> [...]
-> +                    f"""
-> +                      (import <nixpkgs/nixos> {{
-> +                        configuration = {{
-> +                          imports = [ {nixos_config} ];
-> +                          _module.check = false;
-> +                        }};
-> +                      }}).config.nixpkgs.source
-> +                    """,
+> @GaetanLepage but why are the darwin build failures acceptable?
 
-Sure, I had noticed the "\n                           \n                 " in the debug log. Done.
+Yes, in particular, the `ollama` failure on `aarch64-darwin` does not occur when building outside of the sandbox. Also, it was not brought by this PR.

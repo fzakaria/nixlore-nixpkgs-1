@@ -1,15 +1,19 @@
-From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termius: 9.9.0 -> 9.12.0
-Date: Fri, 17 Jan 2025 07:44:56 +0000
-Message-ID: <374474.closed.1737099896@nixpkgs.nixlore.dev>
-In-Reply-To: <374474@nixpkgs.nixlore.dev>
-References: <374474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libspatialindex: fix on Darwin
+Date: Fri, 17 Jan 2025 07:47:31 +0000
+Message-ID: <374177.r2558173727@nixpkgs.nixlore.dev>
+In-Reply-To: <374177@nixpkgs.nixlore.dev>
+References: <374177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374474
-X-GitHub-Login: Rishik-Y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374177#pullrequestreview-2558173727
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+@booxter @paparodeo thanks for this fix. Looks good to me.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>

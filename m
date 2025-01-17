@@ -1,27 +1,15 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/{rippled,rippleDataApi}: drop
-Date: Fri, 17 Jan 2025 18:44:39 +0000
-Message-ID: <374568.rc1920609641@nixpkgs.nixlore.dev>
-In-Reply-To: <374568.rc1920581125@nixpkgs.nixlore.dev>
-References: <374568@nixpkgs.nixlore.dev> <374568.rc1920581125@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodejs-23.5.0
+Date: Fri, 17 Jan 2025 18:46:14 +0000
+Message-ID: <374608.c2598990171@nixpkgs.nixlore.dev>
+In-Reply-To: <374608@nixpkgs.nixlore.dev>
+References: <374608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374568#discussion_r1920609641
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374608#issuecomment-2598990171
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-> @@ -295,6 +295,12 @@ in
-> [...]
->        The corresponding package was broken and removed from nixpkgs.
->      '')
-> +    (mkRemovedOptionModule ["services" "rippled"] ''
-> +      The corresponding package was broken, abandoned upstream and thus removed from nixpkgs.
-> +    '')
-> +    (mkRemovedOptionModule ["services" "rippleDataApi"] ''
-> +      The corresponding package was broken, abandoned upstream and thus removed from nixpkgs.
-> +    '')
-
-Fixed, thanks!
+We probably need this patch: https://github.com/nodejs/node/commit/d0ff34f4b690ad49c86b6df8fd424f39d183e1a6

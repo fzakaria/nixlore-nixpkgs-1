@@ -1,17 +1,26 @@
-From: "al42and" <al42and@users.noreply.github.com>
+From: "amozeo" <amozeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: gromacs with HIP/SYCL/ACPP support
-Date: Fri, 17 Jan 2025 12:43:12 +0000
-Message-ID: <373465.c2598286604@nixpkgs.nixlore.dev>
-In-Reply-To: <373465@nixpkgs.nixlore.dev>
-References: <373465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/nixpkgs: add option to specify Nixpkgs source path
+Date: Fri, 17 Jan 2025 13:12:31 +0000
+Message-ID: <373201.rc1920171905@nixpkgs.nixlore.dev>
+In-Reply-To: <373201.rc1915689275@nixpkgs.nixlore.dev>
+References: <373201@nixpkgs.nixlore.dev> <373201.rc1915689275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373465#issuecomment-2598286604
-X-GitHub-Login: al42and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373201#discussion_r1920171905
+X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nit: `license: lgpl2.1+`
+> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+> @@ -218,6 +218,27 @@ runCmd() {
+>      "$@"
+>  }
+>  
+> +getNixpkgsPath() {
+> +    nixpkgsPath=
+> +
+> +    # Get NixOS configuration
+> +    NIXOS_CONFIG=${NIXOS_CONFIG:-$(runCmd nix-instantiate --find-file nixos-config)}
 
-This depends on #360893 (for SYCL/AdaptiveCpp route, NVIDIA and AMD GPU support) or #245031 (SYCL/DPC++ route, Intel GPU support, slightly worse NVIDIA and AMD GPU support). There is also native HIP support planned in the next GROMACS release, but SYCL/AdaptiveCpp will most likely remain the recommended way to use AMD GPUs.
+if $NIXOS_CONFIG is empty and getting nix-config from nix-path fails, don't execute code where $NIXOS_CONFIG is used.

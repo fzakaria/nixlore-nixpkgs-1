@@ -1,35 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kik4444" <kik4444@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] av1an: 0.4.3 -> 0.4.4
-Date: Fri, 17 Jan 2025 17:12:05 +0000
-Message-ID: <370509.rc1920501307@nixpkgs.nixlore.dev>
-In-Reply-To: <370509.patch.9546eca07967@nixpkgs.nixlore.dev>
-References: <370509@nixpkgs.nixlore.dev> <370509.patch.9546eca07967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vintagestory-preview: init at 1.20.0-rc.8
+Date: Fri, 17 Jan 2025 23:38:09 +0000
+Message-ID: <370522.c2599375940@nixpkgs.nixlore.dev>
+In-Reply-To: <370522@nixpkgs.nixlore.dev>
+References: <370522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370509#discussion_r1920501307
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370522#issuecomment-2599375940
+X-GitHub-Login: kik4444
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/av/av1an/package.nix b/pkgs/by-name/av/av1an/package.nix
-> @@ -65,11 +68,10 @@ symlinkJoin {
-> [...]
-> -    #tests.version = testers.testVersion {
-> -    #  package = av1an;
-> -    #  inherit (av1an-unwrapped) version;
-> -    #};
-> +    tests.version = testers.testVersion {
-> +      package = av1an;
-> +      inherit (av1an-unwrapped) version;
-> +    };
-
-Please use `versionCheckHook` instead. It runs at build time:
-
-```nix
-  nativeInstallCheckInputs = [
-    versionCheckHook
-  ];
-  versionCheckProgramArg = [ "--version" ];
-  doInstallCheck = true;
-```
+Version 1.20.0 stable is released as of today
+https://www.vintagestory.at/blog.html/news/v1200-lore-update-the-journey-r391/

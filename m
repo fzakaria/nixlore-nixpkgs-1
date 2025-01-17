@@ -1,81 +1,47 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paperless-ngx: 2.13.5 -> 2.14.4
-Date: Fri, 17 Jan 2025 22:24:16 +0000
-Message-ID: <374655.patch.34f826a66c38@nixpkgs.nixlore.dev>
-In-Reply-To: <374655@nixpkgs.nixlore.dev>
-References: <374655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] stevenblack-blocklist: add ipv6 support
+Date: Fri, 17 Jan 2025 22:25:44 +0000
+Message-ID: <374656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374655/commits/34f826a66c386477d9250b87a03051e2aafb6790
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374656
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/paperless-ngx/package.nix | 19 +++++--------------
- 1 file changed, 5 insertions(+), 14 deletions(-)
+See https://github.com/StevenBlack/hosts/issues/47
 
-diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-index a013bc8f608d..5e517c07bd74 100644
---- a/pkgs/by-name/pa/paperless-ngx/package.nix
-+++ b/pkgs/by-name/pa/paperless-ngx/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch2,
-   buildNpmPackage,
-   nodejs_20,
-   nixosTests,
-@@ -26,15 +25,14 @@
-   nltk-data,
-   xorg,
- }:
--
- let
--  version = "2.13.5";
-+  version = "2.14.4";
- 
-   src = fetchFromGitHub {
-     owner = "paperless-ngx";
-     repo = "paperless-ngx";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-AVfm5tC2+hTdEv0ildEj0El1M/sF7ftkEn3pUkG1O7Q=";
-+    tag = "v${version}";
-+    hash = "sha256-asjTRjEMnJcmyAZNZQ+VxXeyGc+j0j1JAAOrOaQ7ma4=";
-   };
- 
-   # subpath installation is broken with uvicorn >= 0.26
-@@ -88,7 +86,7 @@ let
-       cd src-ui
-     '';
- 
--    npmDepsHash = "sha256-pBCWcdCTQh0N4pRLBWLZXybuhpiat030xvPZ5z7CUJ0=";
-+    npmDepsHash = "sha256-JUmYSHHrNWpJNp01Er2zMgiVVIIOAC+QlKw1HAjD7/E=";
- 
-     nativeBuildInputs =
-       [
-@@ -138,14 +136,6 @@ python.pkgs.buildPythonApplication rec {
- 
-   inherit version src;
- 
--  patches = [
--    (fetchpatch2 {
--      name = "ocrmypdf-16.6-compat.patch";
--      url = "https://github.com/paperless-ngx/paperless-ngx/commit/d1f255a22ea53712cb9101277ec57ea1976f9c02.patch?full_index=1";
--      hash = "sha256-V2nnNeNCcfSrjOttQ5rgDj7gnxpfpBPVeDDnMea0C3U=";
--    })
--  ];
--
-   postPatch = ''
-     # pytest-xdist with to many threads makes the tests flaky
-     if (( $NIX_BUILD_CORES > 4)); then
-@@ -215,6 +205,7 @@ python.pkgs.buildPythonApplication rec {
-       whoosh
-       zxing-cpp
-     ]
-+    ++ django-allauth.optional-dependencies.mfa
-     ++ django-allauth.optional-dependencies.socialaccount
-     ++ redis.optional-dependencies.hiredis
-     ++ uvicorn.optional-dependencies.standard;
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374656
+base-commit: 252bfe3a84fc10d154371527e8d92d7ecfe30d16

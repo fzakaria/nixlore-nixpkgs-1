@@ -1,86 +1,47 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.python-octaviaclient: 3.8.0 -> 3.9.0; python312Packages.openstacksdk: 4.0.0 -> 4.2.0; python312Packages.python-neutronclient: 11.3.1 -> 11.4.0
-Date: Fri, 17 Jan 2025 18:25:43 +0000
-Message-ID: <374569.c2598952441@nixpkgs.nixlore.dev>
-In-Reply-To: <374569@nixpkgs.nixlore.dev>
-References: <374569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [haskell-updates] haskellPackages.libremidi: unbreak
+Date: Fri, 17 Jan 2025 18:27:20 +0000
+Message-ID: <374603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374569#issuecomment-2598952441
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374603
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Needs pipewire metadata to correctly propagate dependencies.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 374569`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 61 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- heatclient
-- heatclient.dist
-- ironicclient
-- ironicclient.dist
-- magnumclient
-- magnumclient.dist
-- manilaclient
-- manilaclient.dist
-- mistralclient
-- mistralclient.dist
-- openstackclient
-- openstackclient-full
-- openstackclient-full.dist
-- openstackclient.dist
-- python312Packages.openstacksdk
-- python312Packages.openstacksdk.dist
-- python312Packages.openstacksdk.man
-- python312Packages.os-client-config
-- python312Packages.os-client-config.dist
-- python312Packages.osc-lib
-- python312Packages.osc-lib.dist
-- python312Packages.osc-placement
-- python312Packages.osc-placement.dist
-- python312Packages.python-aodhclient
-- python312Packages.python-aodhclient.dist
-- python312Packages.python-designateclient
-- python312Packages.python-designateclient.dist
-- python312Packages.python-heatclient
-- python312Packages.python-heatclient.dist
-- python312Packages.python-ironicclient
-- python312Packages.python-ironicclient.dist
-- python312Packages.python-magnumclient
-- python312Packages.python-magnumclient.dist
-- python312Packages.python-manilaclient
-- python312Packages.python-manilaclient.dist
-- python312Packages.python-mistralclient
-- python312Packages.python-mistralclient.dist
-- python312Packages.python-neutronclient
-- python312Packages.python-neutronclient.dist
-- python312Packages.python-octaviaclient
-- python312Packages.python-octaviaclient.dist
-- python312Packages.python-openstackclient
-- python312Packages.python-openstackclient.dist
-- python312Packages.python-swiftclient
-- python312Packages.python-swiftclient.dist
-- python312Packages.python-troveclient
-- python312Packages.python-troveclient.dist
-- python312Packages.python-watcherclient
-- python312Packages.python-watcherclient.dist
-- python312Packages.python-zaqarclient
-- python312Packages.python-zaqarclient.dist
-- python312Packages.python-zunclient
-- python312Packages.python-zunclient.dist
-- swiftclient
-- swiftclient.dist
-- troveclient
-- troveclient.dist
-- watcherclient
-- watcherclient.dist
-- zunclient
-- zunclient.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374603
+base-commit: 2358667cb3d88cde1f4b3e7afafcc116b48d4d59

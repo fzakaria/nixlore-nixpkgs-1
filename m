@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trilium-next-{desktop,server}: init at 0.90.12
-Date: Wed, 15 Jan 2025 15:36:50 +0000
-Message-ID: <356930.c2593246142@nixpkgs.nixlore.dev>
-In-Reply-To: <356930@nixpkgs.nixlore.dev>
-References: <356930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xmpp-bridge, tinyemu, mindustry, glow-lang: mark broken
+Date: Fri, 17 Jan 2025 01:26:12 +0000
+Message-ID: <356820.c2597241744@nixpkgs.nixlore.dev>
+In-Reply-To: <356820@nixpkgs.nixlore.dev>
+References: <356820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356930#issuecomment-2593246142
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356820#issuecomment-2597241744
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #374087
+checked against hydra

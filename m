@@ -1,15 +1,26 @@
-From: "iluuu1994" <iluuu1994@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bindiff: 8-unstable-2024-11-11, binexport: 12-unstable-2024-11-01
-Date: Thu, 16 Jan 2025 23:13:34 +0000
-Message-ID: <355232.c2597096145@nixpkgs.nixlore.dev>
-In-Reply-To: <355232@nixpkgs.nixlore.dev>
-References: <355232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lego: 4.19.2 -> 4.20.2
+Date: Fri, 17 Jan 2025 01:52:29 +0000
+Message-ID: <355382.c2597267730@nixpkgs.nixlore.dev>
+In-Reply-To: <355382@nixpkgs.nixlore.dev>
+References: <355382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355232#issuecomment-2597096145
-X-GitHub-Login: iluuu1994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355382#issuecomment-2597267730
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nothing add, just: Thank you for working on this!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355382`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lego

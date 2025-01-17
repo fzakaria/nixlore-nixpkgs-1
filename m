@@ -1,21 +1,26 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xcrun breaks interactive applications
-Date: Fri, 17 Jan 2025 00:13:44 +0000
-Message-ID: <358795.c2597165105@nixpkgs.nixlore.dev>
-In-Reply-To: <358795@nixpkgs.nixlore.dev>
-References: <358795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graylog-5_2: 5.2.9 -> 5.2.12
+Date: Fri, 17 Jan 2025 01:45:52 +0000
+Message-ID: <358772.c2597261264@nixpkgs.nixlore.dev>
+In-Reply-To: <358772@nixpkgs.nixlore.dev>
+References: <358772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358795#issuecomment-2597165105
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358772#issuecomment-2597261264
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tharakadesilva Adding the following `shellHook` to your dev shell should remove nixpkgs’s `xcrun` from your `PATH`.
+## `nixpkgs-review` result
 
-```nix
-shellHook = ''
-  export PATH=''${PATH//'${pkgs.xcbuild.xcrun}/bin:'/}
-'';
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 358772`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- graylog-5_2

@@ -1,27 +1,16 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskellPackages: use upstream version for reflex-dom(-core)
-Date: Fri, 17 Jan 2025 20:08:52 +0000
-Message-ID: <374457.rc1920688634@nixpkgs.nixlore.dev>
-In-Reply-To: <374457.rc1920188354@nixpkgs.nixlore.dev>
-References: <374457@nixpkgs.nixlore.dev> <374457.rc1920188354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.napalm-ros: init at 1.2.6
+Date: Fri, 17 Jan 2025 20:09:07 +0000
+Message-ID: <374546.c2599112451@nixpkgs.nixlore.dev>
+In-Reply-To: <374546@nixpkgs.nixlore.dev>
+References: <374546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374457#discussion_r1920688634
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374546#issuecomment-2599112451
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1601,48 +1601,32 @@ self: super: {
-> [...]
-> +      useUpstream = subdir: assert super.reflex-dom-core.version == "0.8.1.0" && super.reflex-dom.version == "0.6.3.1" ;
-> +        overrideSrc rec {
-> +          version = "0.8.1.1";
-> +          src = (pkgs.fetchFromGitHub {
-> +            owner = "reflex-frp";
-> +            repo = "reflex-dom";
-> +            rev = "reflex-dom-0.6.3.2";
-> +            hash = "sha256-n72NIoxxL/t4vbrZA2apo1ena0VzMDW1seoi1y1/qHY=";
-
-Fixed
+Successfully created backport PR for `release-24.11`:
+- #374624

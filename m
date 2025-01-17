@@ -1,31 +1,31 @@
-From: =?utf-8?q?Ga=C3=ABl_James?= <gaeljames@gmail.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildDotnetModule: add support for installing pre-release tools
-Date: Fri, 17 Jan 2025 22:46:02 +0000
-Message-ID: <374663.patch.82eb5818d336@nixpkgs.nixlore.dev>
-In-Reply-To: <374663@nixpkgs.nixlore.dev>
-References: <374663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stevenblack-blocklist: add ipv6 support
+Date: Fri, 17 Jan 2025 22:50:12 +0000
+Message-ID: <374656.c2599336267@nixpkgs.nixlore.dev>
+In-Reply-To: <374656@nixpkgs.nixlore.dev>
+References: <374656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374663/commits/82eb5818d33645ffbd76422f6035e5b296a62f15
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374656#issuecomment-2599336267
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix b/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix
-index 206aea51f263..82137b30e24c 100644
---- a/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix
-+++ b/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix
-@@ -60,7 +60,7 @@ buildDotnetModule (
-       installPhase = ''
-         runHook preInstall
- 
--        dotnet tool install --tool-path $out/lib/${pname} ${nugetName}
-+        dotnet tool install --tool-path $out/lib/${pname} ${nugetName} --version ${version}
- 
-         # remove files that contain nix store paths to temp nuget sources we made
-         find $out -name 'project.assets.json' -delete
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374656`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- stevenblack-blocklist
+- stevenblack-blocklist.ads
+- stevenblack-blocklist.fakenews
+- stevenblack-blocklist.gambling
+- stevenblack-blocklist.porn
+- stevenblack-blocklist.social

@@ -1,17 +1,27 @@
-From: "flip-rossi" <flip-rossi@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mopidy-spotify: 5.0.0a2 -> 5.0.0a3
-Date: Fri, 17 Jan 2025 11:24:12 +0000
-Message-ID: <370521.c2598148094@nixpkgs.nixlore.dev>
-In-Reply-To: <370521@nixpkgs.nixlore.dev>
-References: <370521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: implement a secret vars store in nixpkgs
+Date: Fri, 17 Jan 2025 11:54:18 +0000
+Message-ID: <370444.rc1920085193@nixpkgs.nixlore.dev>
+In-Reply-To: <370444.patch.e8a6fef87516@nixpkgs.nixlore.dev>
+References: <370444@nixpkgs.nixlore.dev> <370444.patch.e8a6fef87516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370521#issuecomment-2598148094
-X-GitHub-Login: flip-rossi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370444#discussion_r1920085193
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just tested in my Mopidy setup (alongside Mopidy's YouTube and Iris extensions) and everything works as expected!
+> diff --git a/nixos/modules/system/vars/on-machine-backend.nix b/nixos/modules/system/vars/on-machine-backend.nix
+> @@ -0,0 +1,140 @@
+> [...]
+> +  };
+> +  config = lib.mkIf cfg.enable {
+> +    vars.settings.fileModule = file: {
+> +      path =
+> +        if file.config.secret then
+> +          "${cfg.fileLocation}/secret/${file.config.generator}/${file.config.name}"
+> +        else
+> +          "${cfg.fileLocation}/public/${file.config.generator}/${file.config.name}";
 
-Spotify has removed its "`username`,`password`" API (which is what mopidy-spotify v5.0.0a2 uses) in favor of "`client_id`,`client_secret`" (used by v5.0.0a3), so this update is needed for the package to be functional.
+Will we not run into the problem that we cannot read these?

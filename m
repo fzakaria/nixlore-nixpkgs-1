@@ -1,31 +1,15 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-player: init at unstable-2025-01-14
-Date: Fri, 17 Jan 2025 11:19:14 +0000
-Message-ID: <373897.rc1920033525@nixpkgs.nixlore.dev>
-In-Reply-To: <373897.rc1917570915@nixpkgs.nixlore.dev>
-References: <373897@nixpkgs.nixlore.dev> <373897.rc1917570915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyinstrument: 4.7.3 -> 5.0.0
+Date: Fri, 17 Jan 2025 11:22:29 +0000
+Message-ID: <373660.merged.1737112949@nixpkgs.nixlore.dev>
+In-Reply-To: <373660@nixpkgs.nixlore.dev>
+References: <373660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373897#discussion_r1920033525
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373660
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-player/package.nix b/pkgs/by-name/co/cosmic-player/package.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +  meta = with lib; {
-> +    homepage = "https://github.com/pop-os/cosmic-player";
-> +    description = "Media player for the COSMIC Desktop Environment";
-> +    license = licenses.gpl3Only;
-> +    maintainers = with maintainers; [ ahoneybun ];
-> +    platforms = platforms.linux;
-> +    mainProgram = "cosmic-player";
-> +  };
-
-```
-maintainers = with lib.maintainers; [ ahoneybun ];
-```
-
-Closely scoped is acceptable I believe.
+Merged into master as 745df266ff879f183607fa6a29b5260f1fa7a781.

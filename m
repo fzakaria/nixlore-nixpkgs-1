@@ -1,75 +1,191 @@
 From: "oddlama" <oddlama@oddlama.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] firezone-headless-client: init at 1.4.4
-Date: Fri, 17 Jan 2025 21:47:27 +0000
-Message-ID: <374647.patch.007ba54110a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] firezone-gui-client: init at 1.4.8
+Date: Fri, 17 Jan 2025 21:47:28 +0000
+Message-ID: <374647.patch.318f0b39816e@nixpkgs.nixlore.dev>
 In-Reply-To: <374647@nixpkgs.nixlore.dev>
 References: <374647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374647/commits/007ba54110a6c34fdda8e29cad9b2c3c98778d84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374647/commits/318f0b39816ece7a22bae384649fe9b4888b5efa
 X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../fi/firezone-headless-client/package.nix   | 50 +++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/fi/firezone-headless-client/package.nix
+ .../fi/firezone-gui-client/package.nix        | 166 ++++++++++++++++++
+ 1 file changed, 166 insertions(+)
+ create mode 100644 pkgs/by-name/fi/firezone-gui-client/package.nix
 
-diff --git a/pkgs/by-name/fi/firezone-headless-client/package.nix b/pkgs/by-name/fi/firezone-headless-client/package.nix
+diff --git a/pkgs/by-name/fi/firezone-gui-client/package.nix b/pkgs/by-name/fi/firezone-gui-client/package.nix
 new file mode 100644
-index 000000000000..fa8ad4e8718d
+index 000000000000..c708a417321b
 --- /dev/null
-+++ b/pkgs/by-name/fi/firezone-headless-client/package.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/by-name/fi/firezone-gui-client/package.nix
+@@ -0,0 +1,166 @@
 +{
 +  lib,
 +  rustPlatform,
 +  fetchFromGitHub,
 +  nix-update-script,
++  stdenvNoCC,
++  pkg-config,
++  openssl,
++  dbus,
++  zenity,
++  cargo-tauri,
++  gdk-pixbuf,
++  glib,
++  gobject-introspection,
++  gtk3,
++  kdePackages,
++  libsoup_3,
++  libayatana-appindicator,
++  webkitgtk_4_1,
++  wrapGAppsHook3,
++  pnpm_9,
++  nodejs,
++  makeDesktopItem,
++  copyDesktopItems,
 +}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "firezone-headless-client";
-+  version = "1.4.4";
++let
++  version = "1.4.8";
 +  src = fetchFromGitHub {
 +    owner = "firezone";
 +    repo = "firezone";
-+    tag = "headless-client-${version}";
-+    hash = "sha256-2MDQyMCQIqV1Kbem53jnE8DGUZ6SrZqp2LpGJXvLBgA=";
++    tag = "gui-client-${version}";
++    hash = "sha256-YaT/AdnBLDmoda8CGHG/Nc6RFAW8zqr4fOnTdeARlUA=";
 +  };
++
++  frontend = stdenvNoCC.mkDerivation rec {
++    pname = "firezone-gui-client-frontend";
++    inherit version src;
++
++    pnpmDeps = pnpm_9.fetchDeps {
++      inherit pname version;
++      src = "${src}/rust/gui-client";
++      hash = "sha256-9ywC920EF6UxkXHs+0WWaU8fr5J35/C+0nNGbSVHESE=";
++    };
++    pnpmRoot = "rust/gui-client";
++
++    nativeBuildInputs = [
++      pnpm_9.configHook
++      nodejs
++    ];
++
++    buildPhase = ''
++      runHook preBuild
++
++      cd $pnpmRoot
++      cp node_modules/flowbite/dist/flowbite.min.js src/
++      pnpm tailwindcss -i src/input.css -o src/output.css
++      node --max_old_space_size=1024000 ./node_modules/vite/bin/vite.js build
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      cp -r dist $out
++
++      runHook postInstall
++    '';
++  };
++in
++rustPlatform.buildRustPackage rec {
++  pname = "firezone-gui-client";
++  inherit version src;
 +
 +  useFetchCargoVendor = true;
 +  cargoHash = "sha256-Yz9xuH8Eph1pzv0siTpvdSXZLj/AjS5PR06CitK9NdE=";
 +  sourceRoot = "${src.name}/rust";
-+  buildAndTestSubdir = "headless-client";
++  buildAndTestSubdir = "gui-client";
 +  RUSTFLAGS = "--cfg system_certs";
++
++  nativeBuildInputs = [
++    cargo-tauri.hook
++    pkg-config
++    wrapGAppsHook3
++    copyDesktopItems
++  ];
++
++  buildInputs = [
++    openssl
++    dbus
++    gdk-pixbuf
++    glib
++    gobject-introspection
++    gtk3
++    libsoup_3
++
++    libayatana-appindicator
++    webkitgtk_4_1
++  ];
 +
 +  # Required to remove profiling arguments which conflict with this builder
 +  postPatch = ''
 +    rm .cargo/config.toml
++    ln -s ${frontend} gui-client/dist
 +  '';
 +
-+  # Required to run tests
-+  preCheck = ''
-+    export XDG_RUNTIME_DIR=$(mktemp -d)
++  # Tries to compile apple specific crates due to workspace dependencies,
++  # not sure if this can be worked around
++  doCheck = false;
++
++  desktopItems = [
++    # Additional desktop item to associate deep-links
++    (makeDesktopItem {
++      name = "firezone-client-gui-deep-link";
++      exec = "firezone-client-gui open-deep-link %U";
++      icon = "firezone-client-gui";
++      comment = meta.description;
++      desktopName = "Firezone GUI Client";
++      categories = [ "Network" ];
++      noDisplay = true;
++      mimeTypes = [
++        "x-scheme-handler/firezone-fd0020211111"
++      ];
++    })
++  ];
++
++  preFixup = ''
++    gappsWrapperArgs+=(
++      # Otherwise blank screen, see https://github.com/tauri-apps/tauri/issues/9304
++      --set WEBKIT_DISABLE_DMABUF_RENDERER 1
++      --prefix PATH ":" ${
++        lib.makeBinPath [
++          zenity
++          kdePackages.kdialog
++        ]
++      }
++      --prefix LD_LIBRARY_PATH ":" ${
++        lib.makeLibraryPath [
++          libayatana-appindicator
++        ]
++      }
++    )
 +  '';
 +
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "headless-client-(.*)"
-+    ];
++  passthru = {
++    inherit frontend;
++
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--version-regex"
++        "gui-client-(.*)"
++      ];
++    };
 +  };
 +
 +  meta = {
-+    description = "CLI client for the Firezone zero-trust access platform";
++    description = "GUI client for the Firezone zero-trust access platform";
 +    homepage = "https://github.com/firezone/firezone";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [
 +      oddlama
 +      patrickdag
 +    ];
-+    mainProgram = "firezone-headless-client";
++    mainProgram = "firezone-gui-client";
 +  };
 +}

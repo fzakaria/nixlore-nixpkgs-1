@@ -1,10 +1,12 @@
-From: "dunxen" <dunxen@users.noreply.github.com>
+From: "Duncan Dean" <git@dunxen.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] liana: 8.0 -> 9.0
-Date: Fri, 17 Jan 2025 06:59:22 +0000
-Message-ID: <374471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] liana: 8.0 -> 9.0
+Date: Fri, 17 Jan 2025 06:59:23 +0000
+Message-ID: <374471.patch.7154e9c82947@nixpkgs.nixlore.dev>
+In-Reply-To: <374471@nixpkgs.nixlore.dev>
+References: <374471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374471/commits/7154e9c829473990d077cafa971f196bcf70f084
 X-GitHub-Login: dunxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,46 @@ Content-Transfer-Encoding: 8bit
 Release Notes: https://github.com/wizardsardine/liana/releases/tag/v9.0
 
 Changes: https://github.com/wizardsardine/liana/compare/v8.0...v9.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/liana/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374471
-base-commit: 9caba2b8af2a1c597883a5eebc82b079e6e2c6b0
+diff --git a/pkgs/by-name/li/liana/package.nix b/pkgs/by-name/li/liana/package.nix
+index a1ab4a63c84a..229b1fff766d 100644
+--- a/pkgs/by-name/li/liana/package.nix
++++ b/pkgs/by-name/li/liana/package.nix
+@@ -39,17 +39,17 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "liana";
+-  version = "8.0"; # keep in sync with lianad
++  version = "9.0"; # keep in sync with lianad
+ 
+   src = fetchFromGitHub {
+     owner = "wizardsardine";
+     repo = "liana";
+-    rev = "v${version}";
+-    hash = "sha256-2aIaRZNIRgFdA+NVnzOkEE3kYA15CoNBrsNGBhIz0nU=";
++    tag = "v${version}";
++    hash = "sha256-RFlICvoePwSglpheqMb+820My//LElnSeMDPFmXyHz0=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-pjvJ+UNM/2g2BDLptjEs6XVukScBB5miDx55zwHJ/C4=";
++  cargoHash = "sha256-nj7L4glbjevVd1ef6RUGPm4hpzeNdnsCLC01BOJj6kI=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -63,10 +63,10 @@ rustPlatform.buildRustPackage rec {
+     udev
+   ];
+ 
+-  sourceRoot = "${src.name}/gui";
++  buildAndTestSubdir = "liana-gui";
+ 
+   postInstall = ''
+-    install -Dm0644 ./ui/static/logos/liana-app-icon.svg $out/share/icons/hicolor/scalable/apps/liana.svg
++    install -Dm0644 ./liana-ui/static/logos/liana-app-icon.svg $out/share/icons/hicolor/scalable/apps/liana.svg
+     wrapProgram $out/bin/liana-gui --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}"
+   '';
+ 

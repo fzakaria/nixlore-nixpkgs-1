@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rssguard: 4.5.3 -> 4.8.1
-Date: Thu, 16 Jan 2025 21:57:45 +0000
-Message-ID: <367224.merged.1737064665@nixpkgs.nixlore.dev>
-In-Reply-To: <367224@nixpkgs.nixlore.dev>
-References: <367224@nixpkgs.nixlore.dev>
+Subject: Re: Package request: tmuxPlugins.which-key
+Date: Fri, 17 Jan 2025 09:47:28 +0000
+Message-ID: <367462.closed.1737107248@nixpkgs.nixlore.dev>
+In-Reply-To: <367462@nixpkgs.nixlore.dev>
+References: <367462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367224
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367462
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4e40cc5f034047861292eeeb7b3a0c84ede9674.
+Closed.

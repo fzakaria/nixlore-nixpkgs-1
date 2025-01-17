@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.asf-search: 8.0.1 -> 8.1.1
-Date: Fri, 17 Jan 2025 21:42:39 +0000
-Message-ID: <374646.patch.c52138cc3bad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update pkgs/development/python-modules/asf-search/default.nix
+Date: Fri, 17 Jan 2025 21:42:40 +0000
+Message-ID: <374646.patch.a1442ce6b06b@nixpkgs.nixlore.dev>
 In-Reply-To: <374646@nixpkgs.nixlore.dev>
 References: <374646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374646/commits/c52138cc3bad9809c97f8eaa99e7cf8886a3071d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374646/commits/a1442ce6b06b41271dc60db6f7b55d431fcdcfe2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Nick Cao <nickcao@nichi.co>
 ---
- pkgs/development/python-modules/asf-search/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/asf-search/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/asf-search/default.nix b/pkgs/development/python-modules/asf-search/default.nix
-index 72db292342b5..382e3beb8529 100644
+index 382e3beb8529..5fa3f4f7cb2b 100644
 --- a/pkgs/development/python-modules/asf-search/default.nix
 +++ b/pkgs/development/python-modules/asf-search/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "asf-search";
--  version = "8.0.1";
-+  version = "8.1.1";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+   version = "8.1.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "asfadmin";
-     repo = "Discovery-asf_search";
-     tag = "v${version}";
--    hash = "sha256-mOhY64Csxdc/DYS1OlbstxYEodtpXTVyPwd4B1jrDK8=";
-+    hash = "sha256-9NyBDpCIsRBPN2965SR106h6hxwML7kXv6sY3YlPseA=";
-   };
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
  
-   pythonRelaxDeps = [ "tenacity" ];
+   src = fetchFromGitHub {
+     owner = "asfadmin";

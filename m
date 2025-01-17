@@ -1,15 +1,29 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hyperv-guest: drop fb_hyperv in favor of drm_hyperv
-Date: Fri, 17 Jan 2025 10:03:16 +0000
-Message-ID: <372743.c2597870401@nixpkgs.nixlore.dev>
-In-Reply-To: <372743@nixpkgs.nixlore.dev>
-References: <372743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/rustic: init module
+Date: Fri, 17 Jan 2025 10:26:48 +0000
+Message-ID: <373042.rc1919890345@nixpkgs.nixlore.dev>
+In-Reply-To: <373042.rc1919724615@nixpkgs.nixlore.dev>
+References: <373042@nixpkgs.nixlore.dev> <373042.rc1919724615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372743#issuecomment-2597870401
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373042#discussion_r1919890345
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, the machine I'm testing on has all the latest updates installed. winver identifies as "Version 24H2 (OS Build 26100.2894)".
+> diff --git a/nixos/modules/services/backup/rustic.nix b/nixos/modules/services/backup/rustic.nix
+> @@ -0,0 +1,445 @@
+> [...]
+> +            serviceConfig = {
+> +              Type = "oneshot";
+> +              User = "root";
+> +              ExecStart = "${
+> +                backupConfigToCmd k {
+> +                  command = v.postgres // {
+> +                    filename = "${v.postgres.prefix}/globals.sql";
+> +                    command = "${pkgs.sudo}/bin/sudo -u postgres ${config.services.postgresql.package}/bin/pg_dumpall --globals-only";
+
+> because the password to the backup repo will (should) be readable only by root.
+
+This sounds like a use for `LoadCredential` though.

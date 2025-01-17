@@ -1,70 +1,79 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] deepin.deepin-voice-note: remove
-Date: Fri, 17 Jan 2025 01:55:38 +0000
-Message-ID: <374427.patch.6ddb842a691f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] deepin.deepin-screen-recorder: remove
+Date: Fri, 17 Jan 2025 01:55:39 +0000
+Message-ID: <374427.patch.ecf338dbb4b4@nixpkgs.nixlore.dev>
 In-Reply-To: <374427@nixpkgs.nixlore.dev>
 References: <374427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374427/commits/6ddb842a691f7217d7e9abfeb65a3b4f963c1801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374427/commits/ecf338dbb4b4422d0f889eea2af5fa409d786be4
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../deepin/apps/deepin-voice-note/default.nix | 89 -------------------
- .../use_v23_dbus_interface.diff               | 13 ---
- pkgs/desktops/deepin/default.nix              |  2 +-
- 3 files changed, 1 insertion(+), 103 deletions(-)
- delete mode 100644 pkgs/desktops/deepin/apps/deepin-voice-note/default.nix
- delete mode 100644 pkgs/desktops/deepin/apps/deepin-voice-note/use_v23_dbus_interface.diff
+ .../apps/deepin-screen-recorder/default.nix   | 105 ------------------
+ .../dont_use_libPath.diff                     |  36 ------
+ pkgs/desktops/deepin/default.nix              |   2 +-
+ 3 files changed, 1 insertion(+), 142 deletions(-)
+ delete mode 100644 pkgs/desktops/deepin/apps/deepin-screen-recorder/default.nix
+ delete mode 100644 pkgs/desktops/deepin/apps/deepin-screen-recorder/dont_use_libPath.diff
 
-diff --git a/pkgs/desktops/deepin/apps/deepin-voice-note/default.nix b/pkgs/desktops/deepin/apps/deepin-voice-note/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-screen-recorder/default.nix b/pkgs/desktops/deepin/apps/deepin-screen-recorder/default.nix
 deleted file mode 100644
-index 46a35db365c2..000000000000
---- a/pkgs/desktops/deepin/apps/deepin-voice-note/default.nix
+index 33d514f48c25..000000000000
+--- a/pkgs/desktops/deepin/apps/deepin-screen-recorder/default.nix
 +++ /dev/null
-@@ -1,89 +0,0 @@
+@@ -1,105 +0,0 @@
 -{
 -  stdenv,
 -  lib,
 -  fetchFromGitHub,
--  cmake,
 -  pkg-config,
 -  libsForQt5,
 -  dtkwidget,
 -  qt5integration,
--  qt5platform-plugins,
 -  dde-qt-dbus-factory,
--  deepin-movie-reborn,
--  libvlc,
+-  image-editor,
+-  gsettings-qt,
+-  xorg,
+-  libusb1,
+-  libv4l,
+-  ffmpeg,
+-  ffmpegthumbnailer,
+-  portaudio,
+-  dwayland,
+-  udev,
 -  gst_all_1,
--  gtest,
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "deepin-voice-note";
--  version = "6.0.18";
+-  pname = "deepin-screen-recorder";
+-  version = "6.0.6";
 -
 -  src = fetchFromGitHub {
 -    owner = "linuxdeepin";
 -    repo = pname;
 -    rev = version;
--    hash = "sha256-GbSYXwJoNfbg+31454GjMbXRqrtk2bSZJCk18ILfAn4=";
+-    hash = "sha256-nE+axTUxWCcgrxQ5y2cjkVswW2rwv/We0m7XgB4shko=";
 -  };
 -
--  patches = [ ./use_v23_dbus_interface.diff ];
+-  patches = [ ./dont_use_libPath.diff ];
 -
+-  # disable dock plugins, it's part of dde-shell now
 -  postPatch = ''
--    substituteInPlace CMakeLists.txt \
--      --replace "/usr" "$out"
--    substituteInPlace src/common/audiowatcher.cpp \
--      --replace "/usr/share" "$out/share"
+-    substituteInPlace screen_shot_recorder.pro \
+-      --replace-fail " src/dde-dock-plugins" ""
+-    (
+-      shopt -s globstar
+-      substituteInPlace **/*.pro **/*.service **/*.desktop \
+-        --replace-quiet "/usr/" "$out/"
+-    )
 -  '';
 -
 -  nativeBuildInputs = [
--    cmake
+-    libsForQt5.qmake
 -    pkg-config
 -    libsForQt5.qttools
 -    libsForQt5.wrapQtAppsHook
@@ -72,32 +81,39 @@ index 46a35db365c2..000000000000
 -
 -  buildInputs =
 -    [
--      libsForQt5.qtbase
--      libsForQt5.qtsvg
 -      dtkwidget
--      qt5integration
--      qt5platform-plugins
 -      dde-qt-dbus-factory
--      deepin-movie-reborn
+-      qt5integration
+-      libsForQt5.qtbase
 -      libsForQt5.qtmultimedia
--      libsForQt5.qtwebengine
--      libvlc
--      gtest
+-      libsForQt5.qtx11extras
+-      image-editor
+-      gsettings-qt
+-      xorg.libXdmcp
+-      xorg.libXtst
+-      xorg.libXcursor
+-      libusb1
+-      libv4l
+-      ffmpeg
+-      ffmpegthumbnailer
+-      portaudio
+-      dwayland
+-      udev
 -    ]
 -    ++ (with gst_all_1; [
 -      gstreamer
 -      gst-plugins-base
+-      gst-plugins-good
 -    ]);
--
--  strictDeps = true;
--
--  cmakeFlags = [ "-DVERSION=${version}" ];
 -
 -  qtWrapperArgs = [
 -    "--prefix LD_LIBRARY_PATH : ${
 -      lib.makeLibraryPath [
+-        udev
 -        gst_all_1.gstreamer
--        gst_all_1.gst-plugins-base
+-        libv4l
+-        ffmpeg
+-        ffmpegthumbnailer
 -      ]
 -    }"
 -  ];
@@ -107,50 +123,73 @@ index 46a35db365c2..000000000000
 -  '';
 -
 -  meta = {
--    description = "Simple memo software with texts and voice recordings";
--    mainProgram = "deepin-voice-note";
--    homepage = "https://github.com/linuxdeepin/deepin-voice-note";
+-    description = "Screen recorder application for dde";
+-    homepage = "https://github.com/linuxdeepin/deepin-screen-recorder";
 -    license = lib.licenses.gpl3Plus;
 -    platforms = lib.platforms.linux;
 -    maintainers = lib.teams.deepin.members;
+-    broken = true;
 -  };
 -}
-diff --git a/pkgs/desktops/deepin/apps/deepin-voice-note/use_v23_dbus_interface.diff b/pkgs/desktops/deepin/apps/deepin-voice-note/use_v23_dbus_interface.diff
+diff --git a/pkgs/desktops/deepin/apps/deepin-screen-recorder/dont_use_libPath.diff b/pkgs/desktops/deepin/apps/deepin-screen-recorder/dont_use_libPath.diff
 deleted file mode 100644
-index 213b73e36b41..000000000000
---- a/pkgs/desktops/deepin/apps/deepin-voice-note/use_v23_dbus_interface.diff
+index be3ba3267cbf..000000000000
+--- a/pkgs/desktops/deepin/apps/deepin-screen-recorder/dont_use_libPath.diff
 +++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index e7bfb81..f56f11a 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -103,7 +103,7 @@ set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS}  -fstack-protector-all")
-- execute_process(COMMAND cat /etc/os-version OUTPUT_VARIABLE OS_INFO_STR)
-- string(REGEX MATCHALL "MajorVersion=[0-9]+" MAJOR_STR "${OS_INFO_STR}")
-- string(REGEX MATCH "[0-9]+" MAJOR_VERSION "${MAJOR_STR}")
---if (MAJOR_VERSION MATCHES "23")
--+if (TRUE)
--     message("--------------------- OS_BUILD_V23 on")
--     add_definitions(-DOS_BUILD_V23)
-- endif()
+@@ -1,36 +0,0 @@
+-diff --git a/src/gstrecord/gstinterface.cpp b/src/gstrecord/gstinterface.cpp
+-index 165a7ce..e1574a5 100644
+---- a/src/gstrecord/gstinterface.cpp
+-+++ b/src/gstrecord/gstinterface.cpp
+-@@ -49,6 +49,7 @@ gstInterface::gstInterface()
+- }
+- QString gstInterface::libPath(const QString &sLib)
+- {
+-+    return sLib;
+-     qInfo() << "gstreamer lib name is " << sLib;
+-     QDir dir;
+-     QString path  = QLibraryInfo::location(QLibraryInfo::LibrariesPath);
+-diff --git a/src/main_window.cpp b/src/main_window.cpp
+-index e0f6bc5..757abad 100755
+---- a/src/main_window.cpp
+-+++ b/src/main_window.cpp
+-@@ -559,6 +559,7 @@ void MainWindow::initDynamicLibPath()
+- }
+- QString MainWindow::libPath(const QString &strlib)
+- {
+-+    return strlib;
+-     QDir  dir;
+-     QString path  = QLibraryInfo::location(QLibraryInfo::LibrariesPath);
+-     dir.setPath(path);
+-diff --git a/src/waylandrecord/avlibinterface.cpp b/src/waylandrecord/avlibinterface.cpp
+-index b4145fa..97a3f5c 100644
+---- a/src/waylandrecord/avlibinterface.cpp
+-+++ b/src/waylandrecord/avlibinterface.cpp
+-@@ -105,6 +105,7 @@ avlibInterface::avlibInterface()
+- 
+- QString avlibInterface::libPath(const QString &sLib)
+- {
+-+    return sLib;
+-     QDir dir;
+-     QString path  = QLibraryInfo::location(QLibraryInfo::LibrariesPath);
+-     dir.setPath(path);
 diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index 9b442f50d282..1719ed127fc1 100644
+index 1719ed127fc1..918bc842c50b 100644
 --- a/pkgs/desktops/deepin/default.nix
 +++ b/pkgs/desktops/deepin/default.nix
-@@ -79,7 +79,6 @@ let
+@@ -74,7 +74,6 @@ let
+       deepin-image-viewer = callPackage ./apps/deepin-image-viewer { };
+       deepin-music = callPackage ./apps/deepin-music { };
+       deepin-picker = callPackage ./apps/deepin-picker { };
+-      deepin-screen-recorder = callPackage ./apps/deepin-screen-recorder { };
+       deepin-shortcut-viewer = callPackage ./apps/deepin-shortcut-viewer { };
        deepin-system-monitor = callPackage ./apps/deepin-system-monitor { };
        deepin-terminal = callPackage ./apps/deepin-terminal { };
-       deepin-reader = callPackage ./apps/deepin-reader { };
--      deepin-voice-note = callPackage ./apps/deepin-voice-note { };
-       deepin-screensaver = callPackage ./apps/deepin-screensaver { };
- 
-       #### Go Packages
 @@ -116,6 +115,7 @@ let
-       go-dbus-factory = throw "Then 'deepin.go-dbus-factory' package was removed, use 'go mod' to manage it"; # added 2024-05-31
        deepin-movie-reborn = throw "'deepin.deepin-movie-reborn' has been removed as it was broken and unmaintained in nixpkgs, Please use 'vlc' instead"; # added 2025-01-16;
        deepin-album = throw "'deepin.deepin-album' has been removed as it was broken and unmaintained in nixpkgs, Please use 'kdePackages.gwenview' instead"; # added 2025-01-16
-+      deepin-voice-note = throw "'deepin.deepin-voice-note' has been removed as it depending on deepin-movie-reborn which was broken"; # added 2025-01-16
+       deepin-voice-note = throw "'deepin.deepin-voice-note' has been removed as it depending on deepin-movie-reborn which was broken"; # added 2025-01-16
++      deepin-screen-recorder = throw "'deepin.deepin-screen-recorder' has been removed as it was broken and unmaintained in nixpkgs, Please use 'flameshot' or 'simplescreenrecorder' instead"; # added 2025-01-16
      };
  in
  lib.makeScope pkgs.newScope packages

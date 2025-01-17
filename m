@@ -1,12 +1,12 @@
 From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liblangtag: fix cross build
-Date: Fri, 17 Jan 2025 06:56:30 +0000
-Message-ID: <373968.r2558102043@nixpkgs.nixlore.dev>
-In-Reply-To: <373968@nixpkgs.nixlore.dev>
-References: <373968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liberation-sans-narrow: fix cross build
+Date: Fri, 17 Jan 2025 06:59:33 +0000
+Message-ID: <373965.r2558105732@nixpkgs.nixlore.dev>
+In-Reply-To: <373965@nixpkgs.nixlore.dev>
+References: <373965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373968#pullrequestreview-2558102043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373965#pullrequestreview-2558105732
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

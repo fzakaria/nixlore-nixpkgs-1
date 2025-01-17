@@ -1,47 +1,69 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clac: 0.3.3-unstable-2021-09-06 -> 0.3.4
-Date: Fri, 17 Jan 2025 15:53:43 +0000
-Message-ID: <374581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clac: 0.3.3-unstable-2021-09-06 -> 0.3.4
+Date: Fri, 17 Jan 2025 15:53:44 +0000
+Message-ID: <374581.patch.7707274b17bb@nixpkgs.nixlore.dev>
+In-Reply-To: <374581@nixpkgs.nixlore.dev>
+References: <374581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374581/commits/7707274b17bb3b6df32ab894b03158f1dca7e557
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/soveran/clac/releases/tag/0.3.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cl/clac/package.nix | 25 ++++++++++++++++---------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374581
-base-commit: 81571b321f2ae00cb99a846f81477556fa21bb5d
+diff --git a/pkgs/by-name/cl/clac/package.nix b/pkgs/by-name/cl/clac/package.nix
+index 515817e4189d..3f0402b4edb6 100644
+--- a/pkgs/by-name/cl/clac/package.nix
++++ b/pkgs/by-name/cl/clac/package.nix
+@@ -2,17 +2,18 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  nix-update-script,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "clac";
+-  version = "0.3.3-unstable-2021-09-06";
++  version = "0.3.4";
+ 
+   src = fetchFromGitHub {
+     owner = "soveran";
+     repo = "clac";
+-    rev = "beae8c4bc89912f4cd66bb875585fa471692cd54";
+-    sha256 = "XaULDkFF9OZW7Hbh60wbGgvCJ6L+3gZNGQ9uQv3G0zU=";
++    tag = finalAttrs.version;
++    hash = "sha256-DcW35jKIZQqkNa5Y6am2e5/TAEg3Fo2n+fHG3nOpNzM=";
+   };
+ 
+   makeFlags = [ "PREFIX=$(out)" ];
+@@ -22,12 +23,18 @@ stdenv.mkDerivation rec {
+     cp README* LICENSE "$out/share/doc/clac"
+   '';
+ 
+-  meta = with lib; {
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
+     description = "Interactive stack-based calculator";
+     homepage = "https://github.com/soveran/clac";
+-    license = licenses.bsd2;
+-    maintainers = with maintainers; [ raskin ];
+-    platforms = platforms.unix;
++    changelog = "https://github.com/soveran/clac/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [
++      gepbird
++      raskin
++    ];
++    platforms = lib.platforms.unix;
+     mainProgram = "clac";
+   };
+-}
++})

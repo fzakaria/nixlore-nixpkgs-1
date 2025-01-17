@@ -1,17 +1,19 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazygit: 0.45.0 -> 0.45.2
-Date: Fri, 17 Jan 2025 17:22:01 +0000
-Message-ID: <374580.r2559574968@nixpkgs.nixlore.dev>
-In-Reply-To: <374580@nixpkgs.nixlore.dev>
-References: <374580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradle: do not include udev on Mac
+Date: Fri, 17 Jan 2025 17:27:17 +0000
+Message-ID: <374559.r2559584442@nixpkgs.nixlore.dev>
+In-Reply-To: <374559@nixpkgs.nixlore.dev>
+References: <374559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374580#pullrequestreview-2559574968
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374559#pullrequestreview-2559584442
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: griffi-gh <griffi-gh@users.noreply.github.com>
+code-wise this looks good to me. I wonder how oshi works on macOS though. I don't have a mac to verify either. But this looks like it's correctly reverting the udev change for macOS only.
+
+Reviewed-by: britter <britter@users.noreply.github.com>

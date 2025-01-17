@@ -1,17 +1,15 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valkey: 8.0.1 -> 8.0.2
-Date: Fri, 17 Jan 2025 17:11:30 +0000
-Message-ID: <374481.c2598813752@nixpkgs.nixlore.dev>
-In-Reply-To: <374481@nixpkgs.nixlore.dev>
-References: <374481@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodejs on RISC-V (RV64GC)
+Date: Fri, 17 Jan 2025 17:15:52 +0000
+Message-ID: <374456.c2598825673@nixpkgs.nixlore.dev>
+In-Reply-To: <374456@nixpkgs.nixlore.dev>
+References: <374456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374481#issuecomment-2598813752
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374456#issuecomment-2598825673
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If it is building locally and still failing after you remove the cache please put the log to a paste bin and send it, for me to be able to see.
-
-here's the log: https://pastes.dev/lkrHezP9N4
+Looks like https://github.com/nodejs/node/issues/53115

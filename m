@@ -1,27 +1,27 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pygeocodio: init at 1.4.0
-Date: Fri, 17 Jan 2025 13:48:46 +0000
-Message-ID: <371964.rc1920219069@nixpkgs.nixlore.dev>
-In-Reply-To: <371964.rc1917936015@nixpkgs.nixlore.dev>
-References: <371964@nixpkgs.nixlore.dev> <371964.rc1917936015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.podgen: init at 1.1.0
+Date: Fri, 17 Jan 2025 13:49:40 +0000
+Message-ID: <371959.rc1920220309@nixpkgs.nixlore.dev>
+In-Reply-To: <371959.rc1917844661@nixpkgs.nixlore.dev>
+References: <371959@nixpkgs.nixlore.dev> <371959.rc1917844661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371964#discussion_r1920219069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371959#discussion_r1920220309
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pygeocodio/default.nix b/pkgs/development/python-modules/pygeocodio/default.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/development/python-modules/podgen/default.nix b/pkgs/development/python-modules/podgen/default.nix
+> @@ -0,0 +1,42 @@
 > [...]
+> +  tinytag,
+> +  requests,
 > +}:
 > +
 > +buildPythonPackage rec {
-> +  pname = "pygeocodio";
-> +  version = "1.4.0";
-> +  pyproject = true;
-> +
-> +  src = fetchPypi {
+> +  pname = "podgen";
+> +  version = "1.1.0";
+> +  format = "setuptools";
 
-Most of the other packages I looked at use Pypi. I will use GitHub from now on.
+This isn't a pyproject project.

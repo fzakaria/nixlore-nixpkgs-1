@@ -1,27 +1,27 @@
-From: "AJChapman" <AJChapman@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python312Packages.crewai: init at 0.80.0
-Date: Fri, 17 Jan 2025 01:05:12 +0000
-Message-ID: <359718.rc1919423002@nixpkgs.nixlore.dev>
-In-Reply-To: <359718.rc1869606239@nixpkgs.nixlore.dev>
-References: <359718@nixpkgs.nixlore.dev> <359718.rc1869606239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] docling: init at 2.17.0
+Date: Fri, 17 Jan 2025 04:42:46 +0000
+Message-ID: <359783.rc1919544455@nixpkgs.nixlore.dev>
+In-Reply-To: <359783.rc1896523005@nixpkgs.nixlore.dev>
+References: <359783@nixpkgs.nixlore.dev> <359783.rc1896523005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359718#discussion_r1919423002
-X-GitHub-Login: AJChapman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359783#discussion_r1919544455
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mem0ai/default.nix b/pkgs/development/python-modules/mem0ai/default.nix
-> @@ -0,0 +1,82 @@
+> diff --git a/pkgs/by-name/do/docling/package.nix b/pkgs/by-name/do/docling/package.nix
+> @@ -0,0 +1,75 @@
 > [...]
-> +  qdrant-client,
-> +  pydantic,
-> +  openai,
-> +  posthog,
-> +  pytz,
-> +  sqlalchemy,
+> +      tesserocr
+> +    ];
+> +  };
 > +
-> +  # runtime dependencies
+> +  pythonImportsCheck = [
+> +    "docling"
+> +  ];
+> +
 
-These are things that nixpkgs' runtime checks finds are dependencies, but which mem0 doesn't list as dependencies.
+I suspect some of you folks may want to check https://github.com/NixOS/nixpkgs/pull/374461 where I package pypdfium2. I need it for docling (which is needed for instructlab) too but decided not to boil an ocean in a single PR and post in pieces.

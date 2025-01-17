@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.netbox-napalm-plugin: init at 0.3.1
-Date: Fri, 17 Jan 2025 20:18:42 +0000
-Message-ID: <374534.c2599125397@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jan 2025 20:18:53 +0000
+Message-ID: <374534.c2599125654@nixpkgs.nixlore.dev>
 In-Reply-To: <374534@nixpkgs.nixlore.dev>
 References: <374534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374534#issuecomment-2599125397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374534#issuecomment-2599125654
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

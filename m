@@ -1,26 +1,38 @@
-From: "Nobody-alias-N" <Nobody-alias-N@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valkey: 8.0.1 -> 8.0.2
-Date: Fri, 17 Jan 2025 15:45:17 +0000
-Message-ID: <374481.c2598645404@nixpkgs.nixlore.dev>
-In-Reply-To: <374481@nixpkgs.nixlore.dev>
-References: <374481@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cargo-expand (aarch64-darwin)
+Date: Fri, 17 Jan 2025 15:45:54 +0000
+Message-ID: <374458.c2598646598@nixpkgs.nixlore.dev>
+In-Reply-To: <374458@nixpkgs.nixlore.dev>
+References: <374458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374481#issuecomment-2598645404
-X-GitHub-Login: Nobody-alias-N
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374458#issuecomment-2598646598
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The directory in question seems to exist on `crates.io`, and its manually downloaded hash matches:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```
+$ wget --content-disposition https://crates.io/api/v1/crates/bat/0.25.0/download
+$ sha256sum bat-0.25.0.crate
+2ab792c2ad113a666f08856c88cdec0a62d732559b1f3982eedf0142571e669a  bat-0.25.0.crate
+$ grep -B4 2ab792c2ad113a666f08856c88cdec0a62d732559b1f3982eedf0142571e669a Cargo.lock
+[[package]]
+name = "bat"
+version = "0.25.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2ab792c2ad113a666f08856c88cdec0a62d732559b1f3982eedf0142571e669a"
+$ tar -xzf bat-0.25.0.crate
+$ file bat-0.25.0/src/syntax_mapping/builtins/macos/
+bat-0.25.0/src/syntax_mapping/builtins/macos/: directory
+```
 
-Command: `nixpkgs-review pr 374481`
+Yet when I `cargo vendor` it is missing. Is `cargo vendor` pruning empty directories or something?
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- valkey
+```
+$ cargo vendor
+$ ls vendor/bat/src/syntax_mapping/builtins
+README.md  bsd-family  common  linux  unix-family
+```

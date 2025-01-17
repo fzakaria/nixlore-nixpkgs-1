@@ -1,49 +1,33 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu C." <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] neovim: enable autoconfigure by default
-Date: Fri, 17 Jan 2025 22:14:23 +0000
-Message-ID: <374653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] neovim: enable autoconfigure by default
+Date: Fri, 17 Jan 2025 22:14:24 +0000
+Message-ID: <374653.patch.c4aa5081f908@nixpkgs.nixlore.dev>
+In-Reply-To: <374653@nixpkgs.nixlore.dev>
+References: <374653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374653/commits/c4aa5081f908f20263503c25a8d4d253f3239a67
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was disabled before. You can still disable by using `neovim.overrideAttrs({  autoconfigure = false; }).` See the documentation at ...
-
-Dpeonds on https://github.com/NixOS/nixpkgs/pull/373805 that should be merged first
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It was disabled before. You can still disable by using neovim.overrideAttrs({  autoconfigure = false; }). See the documentation at
+https://nixos.org/manual/nixpkgs/unstable/#neovim-custom-configuration
 ---
+ pkgs/applications/editors/neovim/wrapper.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374653
-base-commit: 5e2aac6af75bc0efd7ed61d4541b4c34445075ca
+diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+index f8e5fc9ad1fd..4248f01ee800 100644
+--- a/pkgs/applications/editors/neovim/wrapper.nix
++++ b/pkgs/applications/editors/neovim/wrapper.nix
+@@ -23,7 +23,7 @@ let
+     # certain plugins need a custom configuration (available in passthru.initLua)
+     # to work with nix.
+     # if true, the wrapper automatically appends those snippets when necessary
+-    , autoconfigure ? false
++    , autoconfigure ? true
+ 
+     # append to PATH runtime deps of plugins
+     , autowrapRuntimeDeps ? false

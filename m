@@ -1,47 +1,54 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.coq-lsp-nvim: init at 2024-10-28
-Date: Fri, 17 Jan 2025 08:02:16 +0000
-Message-ID: <374479@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.coq-lsp-nvim: init at 2024-10-28
+Date: Fri, 17 Jan 2025 08:02:17 +0000
+Message-ID: <374479.patch.da39b977de21@nixpkgs.nixlore.dev>
+In-Reply-To: <374479@nixpkgs.nixlore.dev>
+References: <374479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374479/commits/da39b977de212d00fad8bba11f9a6bf00e645857
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [coq-lsp.nvim](https://github.com/tomtomjhj/coq-lsp.nvim), a Neovim client for [coq-lsp](https://github.com/ejgallego/coq-lsp/).
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374479
-base-commit: 4c2d83966d2869e70280b452dc1017436566f061
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index ff41c7c5c92f..f5e67658096a 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -2837,6 +2837,18 @@ final: prev:
+     meta.homepage = "https://github.com/ms-jpq/coq.artifacts/";
+   };
+ 
++  coq-lsp-nvim = buildVimPlugin {
++    pname = "coq-lsp.nvim";
++    version = "2024-10-28";
++    src = fetchFromGitHub {
++      owner = "tomtomjhj";
++      repo = "coq-lsp.nvim";
++      rev = "6135ed25fc2a1b4b1b6451ed206dc38b493ff1a2";
++      sha256 = "1vlz2kgc82rhycxp4qcz2bwssnzbv16wvr3gsigbl8b7rxjv5ivr";
++    };
++    meta.homepage = "https://github.com/tomtomjhj/coq-lsp.nvim/";
++  };
++
+   coq-thirdparty = buildVimPlugin {
+     pname = "coq.thirdparty";
+     version = "2024-12-01";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 9390c0fc83d7..3032214e0dfa 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -233,6 +233,7 @@ https://github.com/zbirenbaum/copilot-cmp/,HEAD,
+ https://github.com/AndreM222/copilot-lualine/,HEAD,
+ https://github.com/zbirenbaum/copilot.lua/,HEAD,
+ https://github.com/github/copilot.vim/,,
++https://github.com/tomtomjhj/coq-lsp.nvim/,HEAD,
+ https://github.com/ms-jpq/coq.artifacts/,HEAD,
+ https://github.com/ms-jpq/coq.thirdparty/,HEAD,
+ https://github.com/jvoorhis/coq.vim/,,

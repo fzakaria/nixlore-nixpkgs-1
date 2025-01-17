@@ -1,43 +1,29 @@
-From: "Youwen Wu" <youwenw@gmail.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprland: revert mesa -> libgbm
-Date: Fri, 17 Jan 2025 01:35:53 +0000
-Message-ID: <374422.patch.ecb348c90920@nixpkgs.nixlore.dev>
-In-Reply-To: <374422@nixpkgs.nixlore.dev>
-References: <374422@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_kitty:_0.38.1_=E2=86=92_0.39.0?=
+Date: Fri, 17 Jan 2025 01:39:10 +0000
+Message-ID: <374347.rc1919441716@nixpkgs.nixlore.dev>
+In-Reply-To: <374347.patch.7f28294ee5a0@nixpkgs.nixlore.dev>
+References: <374347@nixpkgs.nixlore.dev> <374347.patch.7f28294ee5a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374422/commits/ecb348c909207b16aa227bfb98f20d080b565051
-X-GitHub-Login: youwen5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374347#discussion_r1919441716
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverts changes made to Hyprland in
-d209d800b7df2d4b05ea1266b14a47cba5da129b leading to crashes on Asahi
-Linux systems.
----
- pkgs/by-name/hy/hyprland/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
+> @@ -245,19 +309,24 @@ buildPythonApplication rec {
+> [...]
+> -    updateScript = nix-update-script {};
+> +    updateScript = nix-update-script { };
+>    };
+>  
+>    meta = with lib; {
+>      homepage = "https://github.com/kovidgoyal/kitty";
+> -    description = "Modern, hackable, featureful, OpenGL based terminal emulator";
+> +    description = "The fast, feature-rich, GPU based terminal emulator";
 
-diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
-index ad06666d3237..44f1c42e6940 100644
---- a/pkgs/by-name/hy/hyprland/package.nix
-+++ b/pkgs/by-name/hy/hyprland/package.nix
-@@ -25,7 +25,7 @@
-   libinput,
-   libuuid,
-   libxkbcommon,
--  libgbm,
-+  mesa,
-   pango,
-   pciutils,
-   pkgconf,
-@@ -153,7 +153,7 @@ customStdenv.mkDerivation (finalAttrs: {
-       libinput
-       libuuid
-       libxkbcommon
--      libgbm
-+      mesa
-       pango
-       pciutils
-       re2
+https://github.com/NixOS/nixpkgs/tree/master/pkgs#meta-attributes
+
+Also prefer present tense for commit messages (i.e., `changed` -> `update`)

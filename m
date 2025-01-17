@@ -1,108 +1,49 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] cargo-tauri: 2.2.1 -> 2.2.2
-Date: Fri, 17 Jan 2025 07:09:06 +0000
-Message-ID: <374071.c2597575363@nixpkgs.nixlore.dev>
-In-Reply-To: <374071@nixpkgs.nixlore.dev>
-References: <374071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jjui: 0.1 -> 0.2
+Date: Fri, 17 Jan 2025 07:20:13 +0000
+Message-ID: <374472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374071#issuecomment-2597575363
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374472
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Update with new features as well as various fixes. [Changelog](https://github.com/idursun/jjui/releases/tag/v0.2).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Also use `tag` instead of `rev` in the package recipe.
 
-Command: `nixpkgs-review pr 374071`
+## Things done
 
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- gale
-- surrealist
-
-  :white_check_mark: 13 packages built:
-
-- alcom
-- alexandria
-- cargo-tauri
-- cargo-tauri_1
-- en-croissant
-- gitbutler
-- insulator2
-- modrinth-app
-- modrinth-app-unwrapped
-- mouse-actions-gui
-- pot
-- treedome
-- wealthfolio
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :fast_forward: 3 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- alcom
-- modrinth-app
-- modrinth-app-unwrapped
-
-  :x: 3 packages failed to build:
-
-- gale
-- gitbutler
-- surrealist
-
-  :white_check_mark: 7 packages built:
-
-- cargo-tauri
-- cargo-tauri_1
-- en-croissant
-- insulator2
-- mouse-actions-gui
-- pot
-- wealthfolio
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- alcom
-- insulator2
-
-  :x: 2 packages failed to build:
-
-- en-croissant
-- gitbutler
-
-  :white_check_mark: 4 packages built:
-
-- cargo-tauri
-- cargo-tauri_1
-- modrinth-app
-- modrinth-app-unwrapped
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- alcom
-- insulator2
-
-  :x: 1 package failed to build:
-
-- en-croissant
-
-  :white_check_mark: 5 packages built:
-
-- cargo-tauri
-- cargo-tauri_1
-- gitbutler
-- modrinth-app
-- modrinth-app-unwrapped
+GitHub: https://github.com/NixOS/nixpkgs/pull/374472
+base-commit: c97cbc1c98e3515de6e61cff429def14b05399de

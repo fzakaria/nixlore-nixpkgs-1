@@ -1,17 +1,27 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nodejs on RISC-V (RV64GC)
-Date: Fri, 17 Jan 2025 23:29:40 +0000
-Message-ID: <374456.c2599369625@nixpkgs.nixlore.dev>
-In-Reply-To: <374456@nixpkgs.nixlore.dev>
-References: <374456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] install-grub.pl: support bindmounts
+Date: Fri, 17 Jan 2025 23:54:26 +0000
+Message-ID: <374398.rc1920882187@nixpkgs.nixlore.dev>
+In-Reply-To: <374398.patch.986445f05604@nixpkgs.nixlore.dev>
+References: <374398@nixpkgs.nixlore.dev> <374398.patch.986445f05604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374456#issuecomment-2599369625
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374398#discussion_r1920882187
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unfortunately, after cherry-picking [#371908](https://github.com/NixOS/nixpkgs/pull/371908) on master the checkPhase fails
+> diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
+> @@ -217,30 +175,6 @@ sub GrubFs {
+> [...]
+> -                if ($#paths > 0) {
+> -                    die "Btrfs returned multiple paths for a single subvolume id, mountpoint @{[$fs->mount]}\n";
+> -                } elsif ($#paths != 0) {
+> -                    die "Btrfs did not return a path for the subvolume at @{[$fs->mount]}\n";
+> -                }
+> -                $path = "/$paths[0]$path";
+> -            }
+> -        }
 
-We probably need this patch: https://github.com/nodejs/node/commit/d0ff34f4b690ad49c86b6df8fd424f39d183e1a6
+Btrfs no longer needs to be treated specially here since `$fs->root` will contain the subvolume path and will be resolved the same way bind mounts are resolved.

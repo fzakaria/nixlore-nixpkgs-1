@@ -1,37 +1,30 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] forgejo: 9.0.3 -> 10.0.0
-Date: Fri, 17 Jan 2025 23:16:06 +0000
-Message-ID: <374668.patch.be2921fec6e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] forgejo-runner: add adamcstephens as maintainer
+Date: Fri, 17 Jan 2025 23:16:07 +0000
+Message-ID: <374668.patch.4be9a89a7f2b@nixpkgs.nixlore.dev>
 In-Reply-To: <374668@nixpkgs.nixlore.dev>
 References: <374668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374668/commits/be2921fec6e239028a958512b8c76d2503592817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374668/commits/4be9a89a7f2b2f6ac5f39c8ae24ac049288bd4c0
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://forgejo.org/2025-01-release-v10-0/
-https://codeberg.org/forgejo/forgejo/milestone/8377
 ---
- pkgs/by-name/fo/forgejo/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/fo/forgejo-runner/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/fo/forgejo/package.nix b/pkgs/by-name/fo/forgejo/package.nix
-index f4814467ee61..3d09cde6934a 100644
---- a/pkgs/by-name/fo/forgejo/package.nix
-+++ b/pkgs/by-name/fo/forgejo/package.nix
-@@ -1,8 +1,8 @@
- import ./generic.nix {
--  version = "9.0.3";
--  hash = "sha256-Ig4iz/ZoRj4lyod73GWY2oRV3E3tx3S4rNqQtsTonzQ=";
--  npmDepsHash = "sha256-yDNlD1l5xuLkkp6LbOlWj9OYHO+WtiAeiu9oIoQLFL8=";
--  vendorHash = "sha256-JLruZi8mXR1f+o9Olhbz44ieEXVGinUNmVi24VEYj28=";
-+  version = "10.0.0";
-+  hash = "sha256-FcXL+lF2B+EUUEbdD31b1pV7GWbYxk6ewljAXuiV8QY=";
-+  npmDepsHash = "sha256-YQDTw5CccnR7zJpvvEcmHZ2pLLNGYEg/mvncNYzcYY8=";
-+  vendorHash = "sha256-fqHwqpIetX2jTAWAonRWqF1tArL7Ik/XXURY51jGOn0=";
-   lts = false;
-   nixUpdateExtraArgs = [
-     "--override-filename"
+diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
+index 270ad38eabf2..46d9a2d653d3 100644
+--- a/pkgs/by-name/fo/forgejo-runner/package.nix
++++ b/pkgs/by-name/fo/forgejo-runner/package.nix
+@@ -57,6 +57,7 @@ buildGoModule rec {
+     changelog = "https://code.forgejo.org/forgejo/runner/src/tag/${src.rev}/RELEASE-NOTES.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [
++      adamcstephens
+       kranzes
+       emilylange
+       christoph-heiss

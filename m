@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vkdevicechooser: init at 1.1
-Date: Sat, 11 Jan 2025 14:39:53 +0000
-Message-ID: <332235.c2585289437@nixpkgs.nixlore.dev>
-In-Reply-To: <332235@nixpkgs.nixlore.dev>
-References: <332235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] openthread-border-router: init at unstable-2024-10-18
+Date: Fri, 17 Jan 2025 19:22:16 +0000
+Message-ID: <332296.c2599042902@nixpkgs.nixlore.dev>
+In-Reply-To: <332296@nixpkgs.nixlore.dev>
+References: <332296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332235#issuecomment-2585289437
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332296#issuecomment-2599042902
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By the way, if you add your git email to Github, the commits show up as yours. It applies retroactively too.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/thread-border-router-on-nixos/57909/3

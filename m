@@ -1,16 +1,20 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] discord: bump all versions
+Subject: [PATCH 0/1] [Backport release-24.11] discord: bump all versions
 Date: Fri, 17 Jan 2025 12:35:29 +0000
-Message-ID: <374510.c2598273148@nixpkgs.nixlore.dev>
-In-Reply-To: <374510@nixpkgs.nixlore.dev>
-References: <374510@nixpkgs.nixlore.dev>
+Message-ID: <374525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374510#issuecomment-2598273148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374525
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #374525
+Bot-based backport to `release-24.11`, triggered by a label in #374510.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374525
+base-commit: 7b12d41769470b1483c04ee8a67b75c0c302c42f

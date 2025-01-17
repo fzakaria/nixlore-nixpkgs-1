@@ -1,17 +1,19 @@
-From: "jpalharini" <jpalharini@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpng: 1.6.43 -> 1.6.46
-Date: Fri, 17 Jan 2025 00:02:54 +0000
-Message-ID: <373737.c2597153541@nixpkgs.nixlore.dev>
-In-Reply-To: <373737@nixpkgs.nixlore.dev>
-References: <373737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {buildRustCrate, defaultCrateOverrides}: remove
+Date: Fri, 17 Jan 2025 00:31:53 +0000
+Message-ID: <373744.c2597185457@nixpkgs.nixlore.dev>
+In-Reply-To: <373744@nixpkgs.nixlore.dev>
+References: <373744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373737#issuecomment-2597153541
-X-GitHub-Login: jpalharini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373744#issuecomment-2597185457
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm running `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"` now.
+The original premise was that this smelled like dead code of a builder that nobody within Nixpkgs uses for anything.
 
-It finished after almost 3 days. Can't find any results but seems like 800+ packages failed to build.
+If it's actively used in this way, I'd rather keep it in Nixpkgs too.
+
+This fact should be clearly documented though and I think the same people who maintain crate2nix should maintain that code.

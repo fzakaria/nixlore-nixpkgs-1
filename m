@@ -1,81 +1,47 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.netbox-topology-views: init at 4.1.0
-Date: Fri, 17 Jan 2025 11:23:45 +0000
-Message-ID: <374515.c2598146845@nixpkgs.nixlore.dev>
-In-Reply-To: <374515@nixpkgs.nixlore.dev>
-References: <374515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deno: 2.1.5 -> 2.1.6
+Date: Fri, 17 Jan 2025 11:27:05 +0000
+Message-ID: <374516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374515#issuecomment-2598146845
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374516
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/denoland/deno/releases/tag/v2.1.6
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- python313Packages.netbox-topology-views
-- python313Packages.netbox-topology-views.dist
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.netbox-topology-views
-- python312Packages.netbox-topology-views.dist
-```
-error: builder for '/nix/store/ra4dcr4xh4gk30mhsa91y4ajqw7smhdi-python3.13-netbox-topology-views-4.1.0.drv' failed with exit code 1;
-       last 25 log lines:
-       > Running phase: pythonRemoveBinBytecodePhase
-       > Running phase: pythonImportsCheckPhase
-       > Executing pythonImportsCheckPhase
-       > Check whether the following modules can be imported: netbox_topology_views
-       > Traceback (most recent call last):
-       >   File "<string>", line 1, in <module>
-       >     import sys; import importlib; list(map(lambda mod: importlib.import_module(mod), sys.argv[1:]))
-       >                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-       >   File "<string>", line 1, in <lambda>
-       >     import sys; import importlib; list(map(lambda mod: importlib.import_module(mod), sys.argv[1:]))
-       >                                                        ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
-       >   File "/nix/store/acxvfb890g9jawlxsj7zs8marxxvzrrs-python3-3.13.1/lib/python3.13/importlib/__init__.py", line 88, in import_module
-       >     return _bootstrap._gcd_import(name[level:], package, level)
-       >            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-       >   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
-       >   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-       >   File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-       >   File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-       >   File "<frozen importlib._bootstrap_external>", line 1026, in exec_module
-       >   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
-       >   File "/nix/store/riff192xqj2zw4s4gmakzg112hs6sih3-python3.13-netbox-topology-views-4.1.0/lib/python3.13/site-packages/netbox_topology_views/__init__.py", line 1, in <module>
-       >     from netbox.plugins import PluginConfig
-       >   File "/nix/store/ilnv7bqc4whj0smxl872w4wy3w8lzvrh-netbox-4.1.7/opt/netbox/netbox/netbox/plugins/__init__.py", line 4, in <module>
-       >     from django.apps import AppConfig
-       > ModuleNotFoundError: No module named 'django'
-       For full logs, run 'nix log /nix/store/ra4dcr4xh4gk30mhsa91y4ajqw7smhdi-python3.13-netbox-topology-views-4.1.0.drv'.
-error: 1 dependencies of derivation '/nix/store/mn76v02x38a6h320g8fav7bvzhmn33zb-review-shell.drv' failed to build
---------- Report for 'x86_64-linux' ---------
-2 packages failed to build:
-python313Packages.netbox-topology-views python313Packages.netbox-topology-views.dist
-```
-Due to the fact that the latest supported python version for netbox is currently 3.12 (https://netboxlabs.com/docs/netbox/en/stable/installation/3-netbox/), I disabled the plugin for future versions for now.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.netbox-topology-views
-- python312Packages.netbox-topology-views.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374516
+base-commit: 7442b7f8fa6740c98b2a88066b577bebbfbbdb2a

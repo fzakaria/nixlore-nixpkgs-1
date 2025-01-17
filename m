@@ -1,27 +1,26 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umu-launcher[-unwrapped]: init at 1.1.4
-Date: Fri, 17 Jan 2025 12:09:22 +0000
-Message-ID: <369259.c2598227821@nixpkgs.nixlore.dev>
-In-Reply-To: <369259@nixpkgs.nixlore.dev>
-References: <369259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metacubexd: 1.173.3 -> 1.176.1
+Date: Fri, 17 Jan 2025 14:29:42 +0000
+Message-ID: <369435.c2598492582@nixpkgs.nixlore.dev>
+In-Reply-To: <369435@nixpkgs.nixlore.dev>
+References: <369435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369259#issuecomment-2598227821
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369435#issuecomment-2598492582
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## `nixpkgs-review` result
 
-> > > Also, should I add you and @beh-10257 as maintainers to the package (assuming you're already in the maintainers list)?
-> >
-> > yes add me to the maintainers list
->
-> Added the 2 of you, but I couldn't find @beh-10257
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-It seems they aren't in the list. It'd be great to have them, but they'll have to do that themselves in a follow up PR.
+Command: `nixpkgs-review pr 369435`
 
-@beh-10257 see the relevant documentation:
-- [How to become a maintainer](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#how-to-become-a-maintainer)
-- comments at the top of [`maintainer-list.nix`](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix)
-- [Commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- metacubexd

@@ -1,15 +1,16 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "kajusnau" <kajusnau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] lrcget: 0.9.0 -> 0.9.1
-Date: Fri, 17 Jan 2025 12:26:55 +0000
-Message-ID: <374502.merged.1737116815@nixpkgs.nixlore.dev>
-In-Reply-To: <374502@nixpkgs.nixlore.dev>
-References: <374502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eww: 0.6.0-unstable-2024-07-05 -> 0.6.0-unstable-2025-01-14
+Date: Fri, 17 Jan 2025 12:27:59 +0000
+Message-ID: <374315.c2598260221@nixpkgs.nixlore.dev>
+In-Reply-To: <374315@nixpkgs.nixlore.dev>
+References: <374315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374502
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374315#issuecomment-2598260221
+X-GitHub-Login: kajusnau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 7b12d41769470b1483c04ee8a67b75c0c302c42f.
+Tested locally on `x86_64-linux` in https://github.com/tiiuae/ghaf.
+All functionality works as expected, new features are available.

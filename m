@@ -1,28 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hawkthorne-journey: init at 1.1.0
-Date: Fri, 17 Jan 2025 13:34:05 +0000
-Message-ID: <374513.rc1920200469@nixpkgs.nixlore.dev>
-In-Reply-To: <374513.patch.c7c6b372e94e@nixpkgs.nixlore.dev>
-References: <374513@nixpkgs.nixlore.dev> <374513.patch.c7c6b372e94e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mutter46:_46.7_=E2=86=92_46.8?=
+Date: Fri, 17 Jan 2025 13:35:00 +0000
+Message-ID: <374324.merged.1737120900@nixpkgs.nixlore.dev>
+In-Reply-To: <374324@nixpkgs.nixlore.dev>
+References: <374324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374513#discussion_r1920200469
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374324
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hawkthorne-journey/package.nix b/pkgs/by-name/ha/hawkthorne-journey/package.nix
-> @@ -0,0 +1,121 @@
-> [...]
-> +    buildPhase = ''
-> +      go build -mod=mod -o tmx2lua
-> +    '';
-> +
-> +    installPhase = ''
-> +      mkdir -p $out/bin
-> +      cp tmx2lua $out/bin/
-> +    '';
-
-Isn't that the default behavior of `buildGoModule` ?
-If it's not the case and you have to keep this, then add the `pre`/`post` hooks.
+Merged into master as 4a0178c67327094c876861bb7d099809a668e4f2.

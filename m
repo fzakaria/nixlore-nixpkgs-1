@@ -1,18 +1,26 @@
-From: "vale981" <vale981@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 1.123.0 -> 1.124.2
-Date: Fri, 17 Jan 2025 22:29:16 +0000
-Message-ID: <371942.c2599315976@nixpkgs.nixlore.dev>
-In-Reply-To: <371942@nixpkgs.nixlore.dev>
-References: <371942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.frigate-hass-card: init at 6.1.2
+Date: Fri, 17 Jan 2025 23:46:02 +0000
+Message-ID: <371860.rc1920878744@nixpkgs.nixlore.dev>
+In-Reply-To: <371860.patch.1c59dca4a0e0@nixpkgs.nixlore.dev>
+References: <371860@nixpkgs.nixlore.dev> <371860.patch.1c59dca4a0e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371942#issuecomment-2599315976
-X-GitHub-Login: vale981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371860#discussion_r1920878744
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I might have messed up on my end. Let me double check.
-EDIT: I've messed up indeed. Sorry for the noise...
+> diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/frigate-hass-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/frigate-hass-card/package.nix
+> @@ -0,0 +1,34 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchzip,
+> +}:
+> +stdenv.mkDerivation rec {
+> +  pname = "frigate-hass-card";
+> +  version = "6.1.2";
 
-the culprit seems to be https://github.com/immich-app/immich/blob/d5a9294eebcf303b63e585b4b668687f3146b471/server/package-lock.json#L11131
+6.3.4 is the latest release

@@ -1,15 +1,20 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libossp_uuid: remove invalid ac_cv_va_copy value; fix darwin
-Date: Fri, 17 Jan 2025 09:28:54 +0000
-Message-ID: <369649.c2597800657@nixpkgs.nixlore.dev>
-In-Reply-To: <369649@nixpkgs.nixlore.dev>
-References: <369649@nixpkgs.nixlore.dev>
+Subject: Re: Peertube: yt-dlp results in (code=killed, signal=SYS)
+Date: Fri, 17 Jan 2025 09:42:25 +0000
+Message-ID: <370027.c2597828266@nixpkgs.nixlore.dev>
+In-Reply-To: <370027@nixpkgs.nixlore.dev>
+References: <370027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369649#issuecomment-2597800657
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370027#issuecomment-2597828266
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @emilazy: need some help getting this one merged.
+Hi,
+
+Im go to look about this.
+Thank for your issue but yes im not a maintainer of this app.
+
+Best Regards

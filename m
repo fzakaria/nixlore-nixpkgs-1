@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gopeed: 1.6.6 -> 1.6.7
-Date: Fri, 17 Jan 2025 13:02:17 +0000
-Message-ID: <374535.patch.9aeced7e5969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopeed: 1.6.6 -> 1.6.7
+Date: Fri, 17 Jan 2025 13:03:48 +0000
+Message-ID: <374535.closed.1737119028@nixpkgs.nixlore.dev>
 In-Reply-To: <374535@nixpkgs.nixlore.dev>
 References: <374535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374535/commits/9aeced7e5969f70b8016887cd458e2d72e9fe708
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374535
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gopeed/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/go/gopeed/package.nix b/pkgs/by-name/go/gopeed/package.nix
-index c21588bd29fd..4c92a9bf5bf1 100644
---- a/pkgs/by-name/go/gopeed/package.nix
-+++ b/pkgs/by-name/go/gopeed/package.nix
-@@ -14,11 +14,11 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "gopeed";
--  version = "1.6.6";
-+  version = "1.6.7";
- 
-   src = fetchurl {
-     url = "https://github.com/GopeedLab/gopeed/releases/download/v${version}/Gopeed-v${version}-linux-amd64.deb";
--    hash = "sha256-Q2eCOah5Pz5kOiHjvB0CzC0iL8m4XAjAJzYxQ+YyBoY=";
-+    hash = "sha256-fLtbqZCW/q1coHPvPTTYa+dgTowhIFk54nyaGm/UE2g=";
-   };
- 
-   nativeBuildInputs = [
+Closed without merging.

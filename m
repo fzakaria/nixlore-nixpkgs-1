@@ -1,21 +1,27 @@
 From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
-Date: Fri, 17 Jan 2025 09:42:12 +0000
-Message-ID: <373563.c2597827842@nixpkgs.nixlore.dev>
-In-Reply-To: <373563@nixpkgs.nixlore.dev>
-References: <373563@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jan 2025 09:42:25 +0000
+Message-ID: <373563.rc1919830868@nixpkgs.nixlore.dev>
+In-Reply-To: <373563.rc1919819182@nixpkgs.nixlore.dev>
+References: <373563@nixpkgs.nixlore.dev> <373563.rc1919819182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#issuecomment-2597827842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#discussion_r1919830868
 X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks. A few more are still not applied. 
+> diff --git a/pkgs/development/python-modules/eth-hash/default.nix b/pkgs/development/python-modules/eth-hash/default.nix
+> @@ -1,52 +1,59 @@
+> [...]
+> -    # safe-pysha3 requires Python 3.9+ while pycryptodome does not.
+> -    # https://github.com/ethereum/eth-hash/issues/46#issuecomment-1314029211
+> -    ++ lib.optional (pythonAtLeast "3.9") optional-dependencies.pysha3;
+> +    # safe-pysha3 is not available on pypy
+> +    ++ lib.optional (!isPyPy) optional-dependencies.pysha3;
+>  
+> +  # Backends need to be tested separatly and can not use hook
+>    checkPhase =
 
-what are they?
-
-> Also, don't forget about re-ordering the derivation inputs ;)
-
-Okay, I will create a new TODO list.
+makes sense, I will give it a try.

@@ -1,39 +1,84 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jjpe" <jjpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.zconfig: refactor
-Date: Fri, 17 Jan 2025 09:57:06 +0000
-Message-ID: <374499.patch.ada7ef06b38f@nixpkgs.nixlore.dev>
-In-Reply-To: <374499@nixpkgs.nixlore.dev>
-References: <374499@nixpkgs.nixlore.dev>
+Subject: bat: error: failed to run custom build command for `bat v0.25.0`
+Date: Fri, 17 Jan 2025 10:01:27 +0000
+Message-ID: <374500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374499/commits/ada7ef06b38fcfa7784592c5b4e7fd5354694156
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374500
+X-GitHub-Login: jjpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zconfig/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/zconfig/default.nix b/pkgs/development/python-modules/zconfig/default.nix
-index 90c11141f83e..96fc13860e80 100644
---- a/pkgs/development/python-modules/zconfig/default.nix
-+++ b/pkgs/development/python-modules/zconfig/default.nix
-@@ -26,14 +26,14 @@ buildPythonPackage rec {
- 
-   patches = lib.optional stdenv.hostPlatform.isMusl ./remove-setlocale-test.patch;
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
-   buildInputs = [
-     docutils
-     manuel
-   ];
- 
--  propagatedBuildInputs = [ zope-testrunner ];
-+  dependencies = [ zope-testrunner ];
- 
-   nativeCheckInputs = [
-     pygments
+- Unstable (25.05)
+
+### Describe the bug
+
+I don't know why, but the derivation for `bat` fails to build on `nix-darwin`.
+
+### Steps to reproduce
+
+- Add `bat` to your pkgs configuration
+- Rebuild system
+
+### Expected behaviour
+
+I expected bat to build, as it did before.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```
+j@~❯ nix-shell -p nix-info --run "nix-info -m"                                                                                                                                                     11:00:16.024313000
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.6.0, macOS 14.6.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/73cnf2k7mji95fcflvay15pdw4skhhk5-source`
+```
+
+### Are you using nix-darwin?
+
+Yes, I am using nix-darwin.
+
+### Notify maintainers
+
+@SigmaSquadron
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/374500

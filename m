@@ -1,15 +1,15 @@
-From: "xerhaxs" <xerhaxs@users.noreply.github.com>
+From: "FalseDev" <FalseDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KMyMoney: webview broken under Wayland
-Date: Fri, 17 Jan 2025 13:26:51 +0000
-Message-ID: <347963.c2598367224@nixpkgs.nixlore.dev>
-In-Reply-To: <347963@nixpkgs.nixlore.dev>
-References: <347963@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_pandoc_3.1.11.1_=E2=86=92_3.5?=
+Date: Fri, 17 Jan 2025 16:14:48 +0000
+Message-ID: <348028.c2598703450@nixpkgs.nixlore.dev>
+In-Reply-To: <348028@nixpkgs.nixlore.dev>
+References: <348028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347963#issuecomment-2598367224
-X-GitHub-Login: xerhaxs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348028#issuecomment-2598703450
+X-GitHub-Login: FalseDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, it is not nvidia related. I have the same issue on amd.
+We can now use pandoc 3.5 using `haskellPackages.pandoc-cli_3_5` as stated in https://github.com/NixOS/nixpkgs/pull/357687#issuecomment-2489703058. Thought I'd mention it here since this issue is the first in searches.

@@ -1,31 +1,29 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "rafalb8" <rafalb8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/rustic: init module
-Date: Fri, 17 Jan 2025 09:55:20 +0000
-Message-ID: <373042.rc1919848547@nixpkgs.nixlore.dev>
-In-Reply-To: <373042.rc1919726139@nixpkgs.nixlore.dev>
-References: <373042@nixpkgs.nixlore.dev> <373042.rc1919726139@nixpkgs.nixlore.dev>
+Subject: Re: MangoHud not loading with MANGOHUD=1 environment variable
+Date: Fri, 17 Jan 2025 10:01:26 +0000
+Message-ID: <372906.c2597865184@nixpkgs.nixlore.dev>
+In-Reply-To: <372906@nixpkgs.nixlore.dev>
+References: <372906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373042#discussion_r1919848547
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372906#issuecomment-2597865184
+X-GitHub-Login: rafalb8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/rustic.nix b/nixos/modules/services/backup/rustic.nix
-> @@ -0,0 +1,445 @@
-> [...]
-> +      let
-> +        systemctl = "${config.systemd.package}/bin/systemctl";
-> +      in
-> +      pkgs.writeScript "rustic-postgres-starter-${k}" ''
-> +        #!${pkgs.bash}/bin/bash
-> +        set -euo pipefail
-> +
-> +        ${systemctl} start --no-block rustic-postgres-globals-${k}.service
+@kira-bruneau Yes, I'm using mangohud from unstable channel and rest of the system is on stable.
+```sh
+LD_DEBUG=libs MANGOHUD=1 vkgears 2>&1 | grep error
+      7231:	/nix/store/crg433v9r6cb68a9d08i7whm3hh3vf62-nvidia-x11-565.77-6.12.8/lib/libnvidia-glcore.so.565.77: error: symbol lookup error: undefined symbol: __malloc_hook (fatal)
+      7231:	/nix/store/crg433v9r6cb68a9d08i7whm3hh3vf62-nvidia-x11-565.77-6.12.8/lib/libnvidia-glcore.so.565.77: error: symbol lookup error: undefined symbol: __realloc_hook (fatal)
+      7231:	/nix/store/crg433v9r6cb68a9d08i7whm3hh3vf62-nvidia-x11-565.77-6.12.8/lib/libnvidia-glcore.so.565.77: error: symbol lookup error: undefined symbol: __free_hook (fatal)
+      7231:	/nix/store/crg433v9r6cb68a9d08i7whm3hh3vf62-nvidia-x11-565.77-6.12.8/lib/libnvidia-glcore.so.565.77: error: symbol lookup error: undefined symbol: __memalign_hook (fatal)
+      7231:	/nix/store/crg433v9r6cb68a9d08i7whm3hh3vf62-nvidia-x11-565.77-6.12.8/lib/libnvidia-glcore.so.565.77: error: symbol lookup error: undefined symbol: ErrorF (fatal)
+      7231:	/nix/store/ybjcla5bhj8g1y84998pn4a2drfxybkv-gcc-13.3.0-lib/lib/libstdc++.so.6: error: version lookup error: version `CXXABI_1.3.15' not found (required by /nix/store/izliy5ycacnyh940mvsjd48m448wp6cb-spdlog-1.14.1/lib/libspdlog.so.1.14) (fatal)
+      7231:	/nix/store/crg433v9r6cb68a9d08i7whm3hh3vf62-nvidia-x11-565.77-6.12.8/lib/libnvidia-glcore.so.565.77: error: symbol lookup error: undefined symbol: dbus_get (fatal)
+      7231:	/nix/store/141m63y55hh07jcry2lk5w2x5x5bg0b0-mesa-24.2.6-drivers/lib/libVkLayer_MESA_device_select.so: error: symbol lookup error: undefined symbol: vkGetDeviceProcAddr (fatal)
+```
 
-For the "give less permissions" part, I think I answered above.
-
-For `Wants` here, the only reason I did it this way here is for consistency with the rest of the `rustic-postgres-db-${k}@$db.service` deps — this way all the "deps" of `rustic-backup-${k}` are handled in the same way.
-
-Do you think it'd be better to handle the only static dep with `Wants`? If yes I'll be happy to switch to it!
+I also tried it on stable and it works properly.
+Thanks.

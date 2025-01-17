@@ -1,60 +1,108 @@
-From: "Duncan Dean" <git@dunxen.dev>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liana: 8.0 -> 9.0
-Date: Fri, 17 Jan 2025 06:59:23 +0000
-Message-ID: <374471.patch.7154e9c82947@nixpkgs.nixlore.dev>
-In-Reply-To: <374471@nixpkgs.nixlore.dev>
-References: <374471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] cargo-tauri: 2.2.1 -> 2.2.2
+Date: Fri, 17 Jan 2025 07:09:06 +0000
+Message-ID: <374071.c2597575363@nixpkgs.nixlore.dev>
+In-Reply-To: <374071@nixpkgs.nixlore.dev>
+References: <374071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374471/commits/7154e9c829473990d077cafa971f196bcf70f084
-X-GitHub-Login: dunxen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374071#issuecomment-2597575363
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release Notes: https://github.com/wizardsardine/liana/releases/tag/v9.0
+## `nixpkgs-review` result
 
-Changes: https://github.com/wizardsardine/liana/compare/v8.0...v9.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374071`
+
 ---
- pkgs/by-name/li/liana/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/li/liana/package.nix b/pkgs/by-name/li/liana/package.nix
-index a1ab4a63c84a..229b1fff766d 100644
---- a/pkgs/by-name/li/liana/package.nix
-+++ b/pkgs/by-name/li/liana/package.nix
-@@ -39,17 +39,17 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "liana";
--  version = "8.0"; # keep in sync with lianad
-+  version = "9.0"; # keep in sync with lianad
- 
-   src = fetchFromGitHub {
-     owner = "wizardsardine";
-     repo = "liana";
--    rev = "v${version}";
--    hash = "sha256-2aIaRZNIRgFdA+NVnzOkEE3kYA15CoNBrsNGBhIz0nU=";
-+    tag = "v${version}";
-+    hash = "sha256-RFlICvoePwSglpheqMb+820My//LElnSeMDPFmXyHz0=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-pjvJ+UNM/2g2BDLptjEs6XVukScBB5miDx55zwHJ/C4=";
-+  cargoHash = "sha256-nj7L4glbjevVd1ef6RUGPm4hpzeNdnsCLC01BOJj6kI=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -63,10 +63,10 @@ rustPlatform.buildRustPackage rec {
-     udev
-   ];
- 
--  sourceRoot = "${src.name}/gui";
-+  buildAndTestSubdir = "liana-gui";
- 
-   postInstall = ''
--    install -Dm0644 ./ui/static/logos/liana-app-icon.svg $out/share/icons/hicolor/scalable/apps/liana.svg
-+    install -Dm0644 ./liana-ui/static/logos/liana-app-icon.svg $out/share/icons/hicolor/scalable/apps/liana.svg
-     wrapProgram $out/bin/liana-gui --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}"
-   '';
- 
+  :x: 2 packages failed to build:
+
+- gale
+- surrealist
+
+  :white_check_mark: 13 packages built:
+
+- alcom
+- alexandria
+- cargo-tauri
+- cargo-tauri_1
+- en-croissant
+- gitbutler
+- insulator2
+- modrinth-app
+- modrinth-app-unwrapped
+- mouse-actions-gui
+- pot
+- treedome
+- wealthfolio
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- alcom
+- modrinth-app
+- modrinth-app-unwrapped
+
+  :x: 3 packages failed to build:
+
+- gale
+- gitbutler
+- surrealist
+
+  :white_check_mark: 7 packages built:
+
+- cargo-tauri
+- cargo-tauri_1
+- en-croissant
+- insulator2
+- mouse-actions-gui
+- pot
+- wealthfolio
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- alcom
+- insulator2
+
+  :x: 2 packages failed to build:
+
+- en-croissant
+- gitbutler
+
+  :white_check_mark: 4 packages built:
+
+- cargo-tauri
+- cargo-tauri_1
+- modrinth-app
+- modrinth-app-unwrapped
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- alcom
+- insulator2
+
+  :x: 1 package failed to build:
+
+- en-croissant
+
+  :white_check_mark: 5 packages built:
+
+- cargo-tauri
+- cargo-tauri_1
+- gitbutler
+- modrinth-app
+- modrinth-app-unwrapped

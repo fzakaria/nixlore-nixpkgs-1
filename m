@@ -1,17 +1,17 @@
-From: "motiejus" <motiejus@users.noreply.github.com>
+From: "cything" <cything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] nixos/headscale: remove much-loosened-up server_url check
-Date: Fri, 17 Jan 2025 19:23:02 +0000
-Message-ID: <374612.r2559810964@nixpkgs.nixlore.dev>
-In-Reply-To: <374612@nixpkgs.nixlore.dev>
-References: <374612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-auth: 4.2.4 -> 4.2.8
+Date: Fri, 17 Jan 2025 19:27:49 +0000
+Message-ID: <374609.c2599051089@nixpkgs.nixlore.dev>
+In-Reply-To: <374609@nixpkgs.nixlore.dev>
+References: <374609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374612#pullrequestreview-2559810964
-X-GitHub-Login: motiejus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374609#issuecomment-2599051089
+X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Is there any way you could more verbose logs? It works fine for me with 44 2FA tokens. I added them from my phone and they synced to my computer.
 
-Reviewed-by: motiejus <motiejus@users.noreply.github.com>
+EDIT: I'm guessing the log file `/home/gep/.local/share/io.ente.auth/logs/2025-1-17.txt` doesn't have anything more than what you see on stderr, but did you check just in case?

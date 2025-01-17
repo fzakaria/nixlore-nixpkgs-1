@@ -1,68 +1,49 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.lmdb: switch to pypa builder
-Date: Fri, 17 Jan 2025 15:06:54 +0000
-Message-ID: <374571.patch.8c874fbdb4c6@nixpkgs.nixlore.dev>
-In-Reply-To: <374571@nixpkgs.nixlore.dev>
-References: <374571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mailmanPackages.python.pkgs.hiredis: fix override
+Date: Fri, 17 Jan 2025 15:08:33 +0000
+Message-ID: <374572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374571/commits/8c874fbdb4c6e51fad17aa1be18366b8eaab2b86
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374572
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/lmdb/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+	error: fetchFromGitHub requires one of either `rev` or `tag` to be provided (not both).
 
-diff --git a/pkgs/development/python-modules/lmdb/default.nix b/pkgs/development/python-modules/lmdb/default.nix
-index d1d88ac46917..d298f53e4015 100644
---- a/pkgs/development/python-modules/lmdb/default.nix
-+++ b/pkgs/development/python-modules/lmdb/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
-   pytestCheckHook,
-   cffi,
-   lmdb,
-@@ -11,7 +12,7 @@
- buildPythonPackage rec {
-   pname = "lmdb";
-   version = "1.6.2";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -20,8 +21,12 @@ buildPythonPackage rec {
-     hash = "sha256-0o4/pZk1/2iIWHYOxS8gLsuMEImj9o0fFi6jB40VHnM=";
-   };
- 
-+  build-system = [ setuptools ];
-+
-   buildInputs = [ lmdb ];
- 
-+  pythonImportsCheck = [ "lmdb" ];
-+
-   nativeCheckInputs = [
-     cffi
-     pytestCheckHook
-@@ -29,12 +34,12 @@ buildPythonPackage rec {
- 
-   LMDB_FORCE_SYSTEM = 1;
- 
--  meta = with lib; {
-+  meta = {
-     description = "Universal Python binding for the LMDB 'Lightning' Database";
-     homepage = "https://github.com/dw/py-lmdb";
-     changelog = "https://github.com/jnwatson/py-lmdb/blob/py-lmdb_${version}/ChangeLog";
--    license = licenses.openldap;
--    maintainers = with maintainers; [
-+    license = lib.licenses.openldap;
-+    maintainers = with lib.maintainers; [
-       copumpkin
-       ivan
-     ];
+Since 0cd04d30366f ("treewide: migrate fetchgit `rev = "refs/tags/..."` to `tag`")
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374572
+base-commit: 331d32a6745de3f01a8c55647774a2c58efb81ad

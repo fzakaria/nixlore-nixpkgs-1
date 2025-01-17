@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pathob" <pathob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] omada-software-controller: init at 6.3.0.45
-Date: Fri, 17 Jan 2025 15:25:39 +0000
-Message-ID: <345652.rc1920354740@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jan 2025 16:49:04 +0000
+Message-ID: <345652.rc1920471350@nixpkgs.nixlore.dev>
 In-Reply-To: <345652.rc1784532017@nixpkgs.nixlore.dev>
 References: <345652@nixpkgs.nixlore.dev> <345652.rc1784532017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345652#discussion_r1920354740
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345652#discussion_r1920471350
+X-GitHub-Login: pathob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  # Java 17 is supported, pin to avoid unsupported dependency upgrades.
 > +  jre = openjdk17;
 
-jre is equal to jdk for newer versions. Not sure what I meant with the other. Just skip it.
+No worries, I'm already happy if you're still looking at this PR after that long time :D
+
+I will mark some conversations as resolved, but I'm not fully done yet. I will re-request review then. Thank you!

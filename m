@@ -1,100 +1,86 @@
 From: "fettgoenner" <paulmatti@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] scipopt-zimpl: init at 3.6.2
-Date: Fri, 17 Jan 2025 12:42:36 +0000
-Message-ID: <374527.patch.7046d4d07178@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] scipopt-scip: init at 9.2.1
+Date: Fri, 17 Jan 2025 12:42:37 +0000
+Message-ID: <374527.patch.ca8edebf6115@nixpkgs.nixlore.dev>
 In-Reply-To: <374527@nixpkgs.nixlore.dev>
 References: <374527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374527/commits/7046d4d071787b9b0e9d14a2f02c9f3dfd187d4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374527/commits/ca8edebf6115863bbd2f32bd7b0c7648ad68ed65
 X-GitHub-Login: pmeinhold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/scipopt-zimpl/package.nix | 75 +++++++++++++++++++++++
- 1 file changed, 75 insertions(+)
- create mode 100644 pkgs/by-name/sc/scipopt-zimpl/package.nix
+ pkgs/by-name/sc/scipopt-scip/package.nix | 61 ++++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/sc/scipopt-scip/package.nix
 
-diff --git a/pkgs/by-name/sc/scipopt-zimpl/package.nix b/pkgs/by-name/sc/scipopt-zimpl/package.nix
+diff --git a/pkgs/by-name/sc/scipopt-scip/package.nix b/pkgs/by-name/sc/scipopt-scip/package.nix
 new file mode 100644
-index 000000000000..d0e768b3e7ac
+index 000000000000..c4939120ae08
 --- /dev/null
-+++ b/pkgs/by-name/sc/scipopt-zimpl/package.nix
-@@ -0,0 +1,75 @@
++++ b/pkgs/by-name/sc/scipopt-scip/package.nix
+@@ -0,0 +1,61 @@
 +{
 +  lib,
 +  stdenv,
++  fetchzip,
 +  fetchFromGitHub,
 +  cmake,
-+  bison,
-+  flex,
-+  gmp,
 +  zlib,
++  readline,
++  gmp,
++  scipopt-soplex,
++  scipopt-papilo,
++  scipopt-zimpl,
++  ipopt,
++  tbb_2021_11,
++  boost,
++  gfortran,
++  criterion,
++  mpfr,
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "scipopt-zimpl";
-+  version = "362";
-+
-+  # To correlate scipVersion and version, check: https://scipopt.org/#news
-+  scipVersion = "9.2.1";
++  pname = "scipopt-scip";
++  version = "9.2.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "scipopt";
-+    repo = "zimpl";
-+    tag = "v${version}";
-+    sha256 = "juqAwzqBArsFXmz7L7RQaE78EhQdP5P51wQFlCoo7/o=";
++    repo = "scip";
++    tag = "v${lib.replaceStrings [ "." ] [ "" ] version}";
++    hash = "sha256-xYxbMZYYqFNInlct8Ju0SrksfJlwV9Q+AHjxq7xhfAs=";
 +  };
 +
-+  postPatch = ''
-+    chmod +x check/check.sh
-+  '';
-+
-+  nativeBuildInputs = [
-+    cmake
-+    bison
-+    flex
-+  ];
++  nativeBuildInputs = [ cmake ];
 +
 +  buildInputs = [
++    scipopt-soplex
++    scipopt-papilo
++    scipopt-zimpl
++    ipopt
 +    gmp
++    readline
 +    zlib
++    tbb_2021_11
++    boost
++    gfortran
++    criterion
++    mpfr # if not included, throws fatal error: mpfr.h not found
 +  ];
++
++  cmakeFlags = [ ];
++
 +  doCheck = true;
 +
-+  checkPhase = ''
-+    runHook preCheck
-+    pushd ../check
-+    ./check.sh ../build/bin/zimpl
-+    popd
-+    runHook postCheck
-+  '';
 +  meta = {
 +    maintainers = with lib.maintainers; [ fettgoenner ];
-+    changelog = "https://scipopt.org/doc-${scipVersion}/html/RN${lib.versions.major scipVersion}.php";
-+    description = "Zuse Institut Mathematical Programming Language";
-+    longDescription = ''
-+      ZIMPL is a little language to translate the mathematical model of a
-+      problem into a linear or (mixed-)integer mathematical program
-+      expressed in .lp or .mps file format which can be read by a LP or MIP
-+      solver.
-+
-+      If you use Zimpl for research and publish results, the best way
-+      to refer to Zimpl is to cite my Ph.d. thesis:
-+
-+      @PHDTHESIS{Koch2004,
-+         author      = "Thorsten Koch",
-+         title       = "Rapid Mathematical Programming",
-+         year        = "2004",
-+         school      = "Technische {Universit\"at} Berlin",
-+         url         = "http://www.zib.de/Publications/abstracts/ZR-04-58/",
-+         note        = "ZIB-Report 04-58",
-+      }
-+    '';
-+    license = lib.licenses.lgpl3Plus;
-+    homepage = "https://zimpl.zib.de";
-+    mainProgram = "zimpl";
++    changelog = "https://scipopt.org/doc-${version}/html/RN${lib.versions.major version}.php";
++    description = "Solving Constraint Integer Programs";
++    license = lib.licenses.asl20;
++    homepage = "https://github.com/scipopt/scip";
++    mainProgram = "scip";
 +  };
 +}

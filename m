@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ius" <ius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] mautrix-signal: 0.7.4 -> 0.7.5
-Date: Fri, 17 Jan 2025 15:54:35 +0000
-Message-ID: <374556.merged.1737129275@nixpkgs.nixlore.dev>
-In-Reply-To: <374556@nixpkgs.nixlore.dev>
-References: <374556@nixpkgs.nixlore.dev>
+Subject: zap-chip: apack.json missing
+Date: Fri, 17 Jan 2025 15:58:18 +0000
+Message-ID: <374582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374556
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374582
+X-GitHub-Login: ius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as f800c859bbc58671384bce5959cdf558b92e0021.
+Upstream ZAP releases contain a `apack.json` metadata file: https://github.com/project-chip/zap/blob/master/apack.json
+
+It's an 'adapter pack' metadata file used by Silabs tools such as [Silicon Labs Configurator](https://www.silabs.com/developer-tools/simplicity-studio/configurator-command-line-interface) for it to be able to call ZAP utilities when generating projects. Our zap-chip package doesn't provide this file - so it can't be used with SLC right now.
+
+`apack.json` contains a top-level `path` attribute which we should modify so it can find the tools (e.g. `zap`, `zap-cli`)
+
+Maintainer notification: @symphorien
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/374582

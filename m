@@ -1,19 +1,20 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/{rippled,rippleDataApi}: drop
-Date: Fri, 17 Jan 2025 19:20:48 +0000
-Message-ID: <374568.r2559807694@nixpkgs.nixlore.dev>
-In-Reply-To: <374568@nixpkgs.nixlore.dev>
-References: <374568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nixos/headscale: remove much-loosened-up server_url check
+Date: Fri, 17 Jan 2025 19:22:39 +0000
+Message-ID: <374612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374568#pullrequestreview-2559807694
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374612
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #374374.
 
-diff lgtm
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374612
+base-commit: 8be1843237fd7dcc5e5db4814ccf24dafc620ff9

@@ -1,50 +1,59 @@
-From: "cything" <cything@users.noreply.github.com>
+From: "cy" <cy@cy7.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] museum: 0.9.53 -> 0.9.81
-Date: Fri, 17 Jan 2025 18:14:55 +0000
-Message-ID: <374600@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] museum: 0.9.53 -> 0.9.81
+Date: Fri, 17 Jan 2025 18:14:56 +0000
+Message-ID: <374600.patch.b41bfbe21792@nixpkgs.nixlore.dev>
+In-Reply-To: <374600@nixpkgs.nixlore.dev>
+References: <374600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374600/commits/b41bfbe217920a6e445ac6ffbc46c6637391a3f4
 X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Changelog: https://github.com/ente-io/ente/releases/tag/photos-v0.9.81
-
-Resolves #374577 .
-
-Also added `nix-update-script` to `passthru.updateScript` to get auto-update to work. (Not sure how to test this please let me know).
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+changelog: https://github.com/ente-io/ente/releases/tag/photos-v0.9.81
 ---
+ pkgs/by-name/mu/museum/package.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374600
-base-commit: 2d99c7f729083f488efb1228e2129443f6fa6ebc
+diff --git a/pkgs/by-name/mu/museum/package.nix b/pkgs/by-name/mu/museum/package.nix
+index 994826d6d854..e1ef604a18b2 100644
+--- a/pkgs/by-name/mu/museum/package.nix
++++ b/pkgs/by-name/mu/museum/package.nix
+@@ -4,18 +4,19 @@
+   pkg-config,
+   libsodium,
+   buildGoModule,
++  nix-update-script,
+ }:
+ 
+ buildGoModule rec {
+   pname = "museum";
+-  version = "0.9.53";
++  version = "0.9.81";
+ 
+   src = fetchFromGitHub {
+     owner = "ente-io";
+     repo = "ente";
+     sparseCheckout = [ "server" ];
+     rev = "photos-v${version}";
+-    hash = "sha256-aczWqK6Zymvl46fHN6QXT0f5V2lpC+8kpSbEoTiP+7k=";
++    hash = "sha256-4vX3UWbYYCjNxtSNUAE9hg9NokeJFPTjLvHYTkQlB0w=";
+   };
+ 
+   vendorHash = "sha256-Vz9AodHoClSmo51ExdOS4bWH13i1Sug++LQMIsZY2xY=";
+@@ -40,6 +41,13 @@ buildGoModule rec {
+       $out/share/museum
+   '';
+ 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "photos-v(.*)"
++    ];
++  };
++
+   meta = {
+     description = "API server for ente.io";
+     homepage = "https://github.com/ente-io/ente/tree/main/server";

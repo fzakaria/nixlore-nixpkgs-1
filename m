@@ -1,42 +1,15 @@
-From: "Euan Kemp" <euank@euank.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icloudpd: 1.25.1 -> 1.26.0
-Date: Fri, 17 Jan 2025 16:17:51 +0000
-Message-ID: <374583.patch.3cd615ab4c28@nixpkgs.nixlore.dev>
-In-Reply-To: <374583@nixpkgs.nixlore.dev>
-References: <374583@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_cudatoolkit_12.4_=E2=86=92_12.6?=
+Date: Fri, 17 Jan 2025 16:19:19 +0000
+Message-ID: <374573.c2598711809@nixpkgs.nixlore.dev>
+In-Reply-To: <374573@nixpkgs.nixlore.dev>
+References: <374573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374583/commits/3cd615ab4c283917bfe24701ee17a4c3ca75a764
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374573#issuecomment-2598711809
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rote update.
-
-Changelog https://github.com/icloud-photos-downloader/icloud_photos_downloader/releases/tag/v1.26.0
----
- pkgs/by-name/ic/icloudpd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ic/icloudpd/package.nix b/pkgs/by-name/ic/icloudpd/package.nix
-index 5638815b133f..5a32a9059649 100644
---- a/pkgs/by-name/ic/icloudpd/package.nix
-+++ b/pkgs/by-name/ic/icloudpd/package.nix
-@@ -9,14 +9,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "icloudpd";
--  version = "1.25.1";
-+  version = "1.26.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "icloud-photos-downloader";
-     repo = "icloud_photos_downloader";
-     rev = "v${version}";
--    hash = "sha256-Wjei2hJpeVYVgShbbzikZk4yr71HoeP/caqU1ktDQbI=";
-+    hash = "sha256-tythfDw053UjxbiZsT0AqUA9ckzHy5XgJD3Q8B5QRDM=";
-   };
- 
-   pythonRelaxDeps = true;
+If you need CUDA 12.6 immediately, consider trying https://github.com/ConnorBaker/cuda-packages — it’s where I’ve been working on rewrites and improvements for the CUDA packaging. It’s nearing stability and I hope to get the functionality merged before 25.05.

@@ -1,19 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/Nvidia: Cant use GPU in a X session
-Date: Fri, 17 Jan 2025 05:01:47 +0000
-Message-ID: <374387.c2597439526@nixpkgs.nixlore.dev>
-In-Reply-To: <374387@nixpkgs.nixlore.dev>
-References: <374387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird-ui: 0.35.2 -> 0.36.1
+Date: Fri, 17 Jan 2025 05:04:09 +0000
+Message-ID: <374454.r2557973040@nixpkgs.nixlore.dev>
+In-Reply-To: <374454@nixpkgs.nixlore.dev>
+References: <374454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374387#issuecomment-2597439526
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374454#pullrequestreview-2557973040
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to rule out issues with the PCI ids as well, can you run the following and share output?
+Approved.
 
-```sh
-nix --experimental-features "flakes nix-command" run github:eclairevoyant/pcids
-```
+Reviewed-by: ghost <ghost@users.noreply.github.com>

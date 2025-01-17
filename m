@@ -1,49 +1,92 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redict: 7.3.0 -> 7.3.2
-Date: Fri, 17 Jan 2025 19:51:43 +0000
-Message-ID: <374619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redict: 7.3.0 -> 7.3.2
+Date: Fri, 17 Jan 2025 19:51:44 +0000
+Message-ID: <374619.patch.b4969bde3590@nixpkgs.nixlore.dev>
+In-Reply-To: <374619@nixpkgs.nixlore.dev>
+References: <374619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374619/commits/b4969bde35909466c8011d31ae2a507c7e9c6d6f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/redict/redict/releases/tag/7.3.2
-Fix CVE-2024-51741 / CVE-2024-46981 https://codeberg.org/redict/redict/issues/60
-Resolves #374384
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/re/redict/package.nix | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374619
-base-commit: e78a020befcfd9f64233d1cfe0bdfe9ab75ec3c1
+diff --git a/pkgs/by-name/re/redict/package.nix b/pkgs/by-name/re/redict/package.nix
+index 81b11efd31b8..5cc3d0f42615 100644
+--- a/pkgs/by-name/re/redict/package.nix
++++ b/pkgs/by-name/re/redict/package.nix
+@@ -25,14 +25,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "redict";
+-  version = "7.3.0";
++  version = "7.3.2";
+ 
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "redict";
+     repo = "redict";
+     rev = finalAttrs.version;
+-    hash = "sha256-vtDb+VqDAtrce6dpDRnPO6N9Z6dFfy8fUUqNeiZ+r5c=";
++    hash = "sha256-MY4OWoYQ4a5efqcUTN6lNL/kd1VrJ/OBqKw27cQ5WC8=";
+   };
+ 
+   patches = lib.optionals useSystemJemalloc [
+@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ++ lib.optionals tlsSupport [ openssl ];
+ 
+   preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    substituteInPlace src/Makefile --replace "-flto" ""
++    substituteInPlace src/Makefile --replace-fail "-flto" ""
+   '';
+ 
+   # More cross-compiling fixes.
+@@ -73,21 +73,23 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   # darwin currently lacks a pure `pgrep` which is extensively used here
+   doCheck = !stdenv.hostPlatform.isDarwin;
++
+   nativeCheckInputs = [
+     which
+     tcl
+     ps
+   ] ++ lib.optionals stdenv.hostPlatform.isStatic [ getconf ];
++
+   checkPhase = ''
+     runHook preCheck
+ 
+     # disable test "Connect multiple replicas at the same time": even
+     # upstream find this test too timing-sensitive
+     substituteInPlace tests/integration/replication.tcl \
+-      --replace 'foreach mdl {no yes}' 'foreach mdl {}'
++      --replace-fail "foreach mdl {no yes}" "foreach mdl {}"
+ 
+     substituteInPlace tests/support/server.tcl \
+-      --replace 'exec /usr/bin/env' 'exec env'
++      --replace-fail "exec /usr/bin/env" "exec env"
+ 
+     sed -i '/^proc wait_load_handlers_disconnected/{n ; s/wait_for_condition 50 100/wait_for_condition 50 500/; }' \
+       tests/support/util.tcl
+@@ -104,13 +106,13 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru.tests.redict = nixosTests.redict;
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://redict.io";
+     description = "Distributed key/value store";
+-    license = licenses.lgpl3Only;
+-    platforms = platforms.all;
++    license = lib.licenses.lgpl3Only;
++    platforms = lib.platforms.all;
+     changelog = "https://codeberg.org/redict/redict/releases/tag/${finalAttrs.version}";
+-    maintainers = with maintainers; [ yuka ];
++    maintainers = with lib.maintainers; [ yuka ];
+     mainProgram = "redict-cli";
+   };
+ })

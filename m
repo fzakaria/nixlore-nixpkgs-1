@@ -1,23 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] octopus: fix build
-Date: Fri, 17 Jan 2025 09:14:19 +0000
-Message-ID: <374380.rc1919792142@nixpkgs.nixlore.dev>
-In-Reply-To: <374380.rc1919592244@nixpkgs.nixlore.dev>
-References: <374380@nixpkgs.nixlore.dev> <374380.rc1919592244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valkey: 8.0.1 -> 8.0.2
+Date: Fri, 17 Jan 2025 09:16:02 +0000
+Message-ID: <374481.c2597775260@nixpkgs.nixlore.dev>
+In-Reply-To: <374481@nixpkgs.nixlore.dev>
+References: <374481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374380#discussion_r1919792142
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374481#issuecomment-2597775260
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scalapack/package.nix b/pkgs/by-name/sc/scalapack/package.nix
-> @@ -76,6 +85,15 @@ stdenv.mkDerivation rec {
->    # sometimes fail due to this
->    checkFlags = [ "ARGS=--timeout 10000" ];
->  
-> +  postFixup = ''
-> +    find $dev/
-
-Yep.
+Release Notes: https://github.com/valkey-io/valkey/releases/tag/8.0.2

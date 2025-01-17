@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sigboe" <sigboe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.keystoneauth1: 5.8.0 -> 5.9.1
-Date: Fri, 17 Jan 2025 14:12:18 +0000
-Message-ID: <368412.merged.1737123138@nixpkgs.nixlore.dev>
-In-Reply-To: <368412@nixpkgs.nixlore.dev>
-References: <368412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grayjay: init at 5
+Date: Fri, 17 Jan 2025 16:55:18 +0000
+Message-ID: <368427.c2598785010@nixpkgs.nixlore.dev>
+In-Reply-To: <368427@nixpkgs.nixlore.dev>
+References: <368427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368412
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368427#issuecomment-2598785010
+X-GitHub-Login: sigboe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 827e22b6d81e51f63c33972423b9aa3bea9f0102.
+There is a guy who has this built using buildDotnetModule in his custom NUR repo, he also has his build pushed to cachix, I haven't tried it as I haven't figured out how to run the program without editing my nix config
+
+https://github.com/NixOS/nixpkgs/issues/366543#issuecomment-2591424285
+https://codeberg.org/quasigod/nur

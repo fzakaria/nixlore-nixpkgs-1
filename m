@@ -1,22 +1,42 @@
-From: "ius" <ius@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zap-chip: apack.json missing
-Date: Fri, 17 Jan 2025 15:58:18 +0000
-Message-ID: <374582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] icloudpd: 1.25.1 -> 1.26.0
+Date: Fri, 17 Jan 2025 16:17:50 +0000
+Message-ID: <374583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374582
-X-GitHub-Login: ius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374583
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream ZAP releases contain a `apack.json` metadata file: https://github.com/project-chip/zap/blob/master/apack.json
+Rote update.
 
-It's an 'adapter pack' metadata file used by Silabs tools such as [Silicon Labs Configurator](https://www.silabs.com/developer-tools/simplicity-studio/configurator-command-line-interface) for it to be able to call ZAP utilities when generating projects. Our zap-chip package doesn't provide this file - so it can't be used with SLC right now.
+Changelog https://github.com/icloud-photos-downloader/icloud_photos_downloader/releases/tag/v1.26.0
 
-`apack.json` contains a top-level `path` attribute which we should modify so it can find the tools (e.g. `zap`, `zap-cli`)
+## Things done
 
-Maintainer notification: @symphorien
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/374582
+GitHub: https://github.com/NixOS/nixpkgs/pull/374583
+base-commit: eac67d5a7f01201fcb04d1dae0b32a3aadba70e8

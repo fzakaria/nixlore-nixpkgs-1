@@ -1,27 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Tochiaha" <Tochiaha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.marqo: init at 3.11.0
-Date: Sat, 11 Jan 2025 14:22:21 +0000
-Message-ID: <335519.rc1912058268@nixpkgs.nixlore.dev>
-In-Reply-To: <335519.patch.887a02ef6907@nixpkgs.nixlore.dev>
-References: <335519@nixpkgs.nixlore.dev> <335519.patch.887a02ef6907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.genson: init at 1.3.0
+Date: Fri, 17 Jan 2025 19:08:21 +0000
+Message-ID: <335221.rc1920634699@nixpkgs.nixlore.dev>
+In-Reply-To: <335221.rc1720751350@nixpkgs.nixlore.dev>
+References: <335221@nixpkgs.nixlore.dev> <335221.rc1720751350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335519#discussion_r1912058268
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335221#discussion_r1920634699
+X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/marqo/default.nix b/pkgs/development/python-modules/marqo/default.nix
-> @@ -0,0 +1,75 @@
+> diff --git a/pkgs/development/python-modules/genson/default.nix b/pkgs/development/python-modules/genson/default.nix
+> @@ -0,0 +1,49 @@
 > [...]
+> +    jsonschema
 > +  ];
 > +
-> +  dependencies = [
-> +    packaging
-> +    pydantic
-> +    requests
-> +    typing-extensions
-> +    requests-mock
+> +  nativeCheckInputs = [ pytestCheckHook ];
+> +
+> +  # Currently it's not possible to run the tests
+> +  # ModuleNotFoundError: No module named 'genson.schema'
+> +  doCheck = false;
 
-I think requests-mock should go in nativeCheckInputs. Unless it is really used at runtime?
+genson.schema is not in the setup tools so sourcing from python repo for better result.

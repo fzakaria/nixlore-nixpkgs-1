@@ -1,15 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: apply eventfd free patch
-Date: Fri, 17 Jan 2025 21:00:29 +0000
-Message-ID: <373692.c2599199036@nixpkgs.nixlore.dev>
-In-Reply-To: <373692@nixpkgs.nixlore.dev>
-References: <373692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] doc/neovim: better document the wrappers
+Date: Fri, 17 Jan 2025 21:23:31 +0000
+Message-ID: <373805.rc1920781551@nixpkgs.nixlore.dev>
+In-Reply-To: <373805.patch.3cfdac0f3258@nixpkgs.nixlore.dev>
+References: <373805@nixpkgs.nixlore.dev> <373805.patch.3cfdac0f3258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373692#issuecomment-2599199036
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373805#discussion_r1920781551
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current `-next` cycle became unexpectedly elongated so we’ve just rolled it into that one.
+> diff --git a/doc/languages-frameworks/neovim.section.md b/doc/languages-frameworks/neovim.section.md
+> @@ -33,7 +51,78 @@ neovim-qt.override {
+>  }
+>  ```
+>  
+> +You can use the new unstable wrapper but the interface may change:
+> +- `autoconfigure`: certain plugins need a custom configuration to work with nix.
+> +For instance, `sqlite-lua` needs `g:sqlite_clib_path` to be set to work. Nixpkgs historically patched these in the plugins with several drawbacks: harder maintenance and making upstream work harder. Per convention, these mandatory bits of configuration are bookmarked in nixpkgs in `passthru.initLua`. Enabling `autoconfigure` automatically adds the snippets required for the plugins to work.
+> +- `autowrapRuntimeDeps`: Appends plugin's runtime dependencies to `PATH`. For instance, `rest.nvim` requires `curl` to work. Enabling `autowrapRuntimeDeps` adds it to the `PATH` visible by your Neovim wrapper (but not your global `PATH`).
+> +  neovim wrapper.
+
+```suggestion
+```

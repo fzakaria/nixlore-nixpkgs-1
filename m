@@ -1,29 +1,15 @@
 From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] deepin.deepin-pdfium: fix strictDeps build
-Date: Fri, 17 Jan 2025 08:03:32 +0000
-Message-ID: <374478.rc1919707819@nixpkgs.nixlore.dev>
-In-Reply-To: <374478.patch.ebf16c9c616c@nixpkgs.nixlore.dev>
-References: <374478@nixpkgs.nixlore.dev> <374478.patch.ebf16c9c616c@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jan 2025 08:03:39 +0000
+Message-ID: <374478.r2558199854@nixpkgs.nixlore.dev>
+In-Reply-To: <374478@nixpkgs.nixlore.dev>
+References: <374478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374478#discussion_r1919707819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374478#pullrequestreview-2558199854
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/library/deepin-pdfium/default.nix b/pkgs/desktops/deepin/library/deepin-pdfium/default.nix
-> @@ -28,13 +31,16 @@ stdenv.mkDerivation rec {
-> [...]
-> +    libjpeg
->      lcms2
->      openjpeg
->    ];
->  
->    meta = with lib; {
-> -    description = "development library for pdf on deepin";
-> +    description = "Development library for PDF on Deepin";
-
-```suggestion
-    description = "Development library for PDF on deepin";
-```
+Changes requested.

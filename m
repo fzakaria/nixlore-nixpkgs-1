@@ -1,45 +1,209 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] gpredict: switch to finalAttrs
-Date: Fri, 17 Jan 2025 01:57:11 +0000
-Message-ID: <374429.patch.c7b946693a1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] gpredict: move to by-name
+Date: Fri, 17 Jan 2025 01:57:12 +0000
+Message-ID: <374429.patch.539ac842afac@nixpkgs.nixlore.dev>
 In-Reply-To: <374429@nixpkgs.nixlore.dev>
 References: <374429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374429/commits/c7b946693a1e15d54f98bc75912b1623be671171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374429/commits/539ac842afac3c0041fed41d4f36dbb06a011f58
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/astronomy/gpredict/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../science/astronomy/gpredict/default.nix    | 80 -------------------
+ pkgs/by-name/gp/gpredict/package.nix          | 80 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 -
+ 3 files changed, 80 insertions(+), 84 deletions(-)
+ delete mode 100644 pkgs/applications/science/astronomy/gpredict/default.nix
+ create mode 100644 pkgs/by-name/gp/gpredict/package.nix
 
 diff --git a/pkgs/applications/science/astronomy/gpredict/default.nix b/pkgs/applications/science/astronomy/gpredict/default.nix
-index 7f0e0836d9ca..11ef07572aed 100644
+deleted file mode 100644
+index 11ef07572aed..000000000000
 --- a/pkgs/applications/science/astronomy/gpredict/default.nix
-+++ b/pkgs/applications/science/astronomy/gpredict/default.nix
-@@ -15,14 +15,14 @@
-   wrapGAppsHook3,
- }:
- 
--stdenv.mkDerivation rec {
++++ /dev/null
+@@ -1,80 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  fetchpatch,
+-  pkg-config,
+-  intltool,
+-  autoreconfHook,
+-  gtk3,
+-  glib,
+-  curl,
+-  goocanvas2,
+-  gpsd,
+-  hamlib,
+-  wrapGAppsHook3,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "gpredict";
+-  version = "2.2.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "csete";
+-    repo = "gpredict";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-+hgjImfT3nWMBYwde7+KC/hzd84pwQbpoJvaJSNG4E8=";
+-  };
+-
+-  patches = [
+-    # Pull upstream fix for -fno-common toolchains:
+-    #   https://github.com/csete/gpredict/issues/195
+-    (fetchpatch {
+-      name = "fno-common.patch";
+-      url = "https://github.com/csete/gpredict/commit/c565bb3d48777bfe17114b5d01cd81150521f056.patch";
+-      sha256 = "1jhy9hpqlachq32bkij60q3dxkgi1kkr80rm29jjxqpmambf406a";
+-    })
+-    # Updates URLs for TLE files
+-    # https://github.com/csete/gpredict/pull/305
+-    (fetchpatch {
+-      name = "TLE-urls.patch";
+-      url = "https://github.com/csete/gpredict/commit/8f60f856921e8ee143cd6e2d34a9183778cb0fbf.patch";
+-      hash = "sha256-X/nKrqh5sjxDMLhA9LQek8AsJFqhvK/k8Ep3ug/0rMI=";
+-    })
+-
+-  ];
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    intltool
+-    wrapGAppsHook3
+-    autoreconfHook
+-  ];
+-  buildInputs = [
+-    curl
+-    glib
+-    gtk3
+-    goocanvas2
+-    gpsd
+-    hamlib
+-  ];
+-
+-  meta = {
+-    description = "Real time satellite tracking and orbit prediction";
+-    mainProgram = "gpredict";
+-    longDescription = ''
+-      Gpredict is a real time satellite tracking and orbit prediction program
+-      written using the GTK widgets. Gpredict is targetted mainly towards ham radio
+-      operators but others interested in satellite tracking may find it useful as
+-      well. Gpredict uses the SGP4/SDP4 algorithms, which are compatible with the
+-      NORAD Keplerian elements.
+-    '';
+-    license = lib.licenses.gpl2Only;
+-    platforms = lib.platforms.linux;
+-    homepage = "http://gpredict.oz9aec.net/";
+-    maintainers = with lib.maintainers; [
+-      markuskowa
+-      cmcdragonkai
+-    ];
+-  };
+-})
+diff --git a/pkgs/by-name/gp/gpredict/package.nix b/pkgs/by-name/gp/gpredict/package.nix
+new file mode 100644
+index 000000000000..26480eb9a0d1
+--- /dev/null
++++ b/pkgs/by-name/gp/gpredict/package.nix
+@@ -0,0 +1,80 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch,
++  pkg-config,
++  intltool,
++  autoreconfHook,
++  gtk3,
++  glib,
++  curl,
++  goocanvas2,
++  gpsd,
++  hamlib_4,
++  wrapGAppsHook3,
++}:
++
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "gpredict";
-   version = "2.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "csete";
-     repo = "gpredict";
--    rev = "v${version}";
++  pname = "gpredict";
++  version = "2.2.1";
++
++  src = fetchFromGitHub {
++    owner = "csete";
++    repo = "gpredict";
 +    rev = "v${finalAttrs.version}";
-     hash = "sha256-+hgjImfT3nWMBYwde7+KC/hzd84pwQbpoJvaJSNG4E8=";
++    hash = "sha256-+hgjImfT3nWMBYwde7+KC/hzd84pwQbpoJvaJSNG4E8=";
++  };
++
++  patches = [
++    # Pull upstream fix for -fno-common toolchains:
++    #   https://github.com/csete/gpredict/issues/195
++    (fetchpatch {
++      name = "fno-common.patch";
++      url = "https://github.com/csete/gpredict/commit/c565bb3d48777bfe17114b5d01cd81150521f056.patch";
++      sha256 = "1jhy9hpqlachq32bkij60q3dxkgi1kkr80rm29jjxqpmambf406a";
++    })
++    # Updates URLs for TLE files
++    # https://github.com/csete/gpredict/pull/305
++    (fetchpatch {
++      name = "TLE-urls.patch";
++      url = "https://github.com/csete/gpredict/commit/8f60f856921e8ee143cd6e2d34a9183778cb0fbf.patch";
++      hash = "sha256-X/nKrqh5sjxDMLhA9LQek8AsJFqhvK/k8Ep3ug/0rMI=";
++    })
++
++  ];
++
++  nativeBuildInputs = [
++    pkg-config
++    intltool
++    wrapGAppsHook3
++    autoreconfHook
++  ];
++  buildInputs = [
++    curl
++    glib
++    gtk3
++    goocanvas2
++    gpsd
++    hamlib_4
++  ];
++
++  meta = {
++    description = "Real time satellite tracking and orbit prediction";
++    mainProgram = "gpredict";
++    longDescription = ''
++      Gpredict is a real time satellite tracking and orbit prediction program
++      written using the GTK widgets. Gpredict is targetted mainly towards ham radio
++      operators but others interested in satellite tracking may find it useful as
++      well. Gpredict uses the SGP4/SDP4 algorithms, which are compatible with the
++      NORAD Keplerian elements.
++    '';
++    license = lib.licenses.gpl2Only;
++    platforms = lib.platforms.linux;
++    homepage = "http://gpredict.oz9aec.net/";
++    maintainers = with lib.maintainers; [
++      markuskowa
++      cmcdragonkai
++    ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b811f4842f5d..fa8303abcd2a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3666,10 +3666,6 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
    };
  
-@@ -77,4 +77,4 @@ stdenv.mkDerivation rec {
-       cmcdragonkai
-     ];
-   };
--}
-+})
+-  gpredict = callPackage ../applications/science/astronomy/gpredict {
+-    hamlib = hamlib_4;
+-  };
+-
+   gprof2dot = with python3Packages; toPythonApplication gprof2dot;
+ 
+   grails = callPackage ../development/web/grails { jdk = null; };

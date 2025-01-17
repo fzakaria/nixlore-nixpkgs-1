@@ -1,40 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "katrinafyi" <katrinafyi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.superqt: 0.7.0 -> 0.7.1
-Date: Fri, 17 Jan 2025 11:49:36 +0000
-Message-ID: <374520.patch.b9bdfe8b4609@nixpkgs.nixlore.dev>
-In-Reply-To: <374520@nixpkgs.nixlore.dev>
-References: <374520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.cohttp: manual update 5.3.1 -> 6.0.0, cohttp-eio, cohtt-http: init at 6.0.0
+Date: Fri, 17 Jan 2025 11:50:26 +0000
+Message-ID: <374509.c2598195332@nixpkgs.nixlore.dev>
+In-Reply-To: <374509@nixpkgs.nixlore.dev>
+References: <374509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374520/commits/b9bdfe8b46095a45b3acaf9473e5503fa59c1c16
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374509#issuecomment-2598195332
+X-GitHub-Login: katrinafyi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/superqt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/superqt/default.nix b/pkgs/development/python-modules/superqt/default.nix
-index b9450b505f78..05a541623d7c 100644
---- a/pkgs/development/python-modules/superqt/default.nix
-+++ b/pkgs/development/python-modules/superqt/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "superqt";
--  version = "0.7.0";
-+  version = "0.7.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "pyapp-kit";
-     repo = "superqt";
-     tag = "v${version}";
--    hash = "sha256-1GtkT3GqEBu1I9zZb5u3wIm5ygYe/unhn2cXvhnPkQc=";
-+    hash = "sha256-rKm4MUheQOJyaBggiZQ3U9J2kzOXrUcWpJnfPr4HzyU=";
-   };
- 
-   build-system = [
+  23 packages failed to build:
+
+- dune-release
+- ligo
+- ocamlPackages.async_rpc_websocket
+- ocamlPackages.bonsai
+- ocamlPackages.cohttp_async_websocket
+- ocamlPackages.cohttp_static_handler
+- ocamlPackages.curly
+- ocamlPackages.eliom
+- ocamlPackages.get-activity
+- ocamlPackages.get-activity-lib
+- ocamlPackages.graphql-cohttp
+- ocamlPackages.irmin-graphql
+- ocamlPackages.irmin-mirage-graphql
+- ocamlPackages.magic-trace
+- ocamlPackages.ocsigen-start
+- ocamlPackages.ocsigen-toolkit
+- ocamlPackages.ocsigen_server
+- ocamlPackages.ocsipersist
+- ocamlPackages.ocsipersist-pgsql
+- ocamlPackages.ocsipersist-sqlite
+- ocamlPackages.paf-cohttp
+- ocamlPackages.resto-cohttp-self-serving-client
+- ocamlPackages.resto-cohttp-server
+
+  24 packages built:
+
+- comby
+- gradescope-submit
+- ocamlPackages.cohttp
+- ocamlPackages.cohttp-async
+- ocamlPackages.cohttp-eio
+- ocamlPackages.cohttp-http
+- ocamlPackages.cohttp-lwt
+- ocamlPackages.cohttp-lwt-jsoo
+- ocamlPackages.cohttp-lwt-unix
+- ocamlPackages.cohttp-top
+- ocamlPackages.github
+- ocamlPackages.github-jsoo
+- ocamlPackages.github-unix
+- ocamlPackages.gitlab
+- ocamlPackages.gitlab-jsoo
+- ocamlPackages.gitlab-unix
+- ocamlPackages.irmin-git
+- ocamlPackages.irmin-mirage-git
+- ocamlPackages.letsencrypt-app
+- ocamlPackages.resto-cohttp
+- ocamlPackages.resto-cohttp-client
+- ocamlPackages.telegraml
+- ocamlPackages.webmachine
+- opam-publish

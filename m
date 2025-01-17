@@ -1,15 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nik4: init at 1.8
-Date: Thu, 16 Jan 2025 15:34:18 +0000
-Message-ID: <366194.c2596045444@nixpkgs.nixlore.dev>
-In-Reply-To: <366194@nixpkgs.nixlore.dev>
-References: <366194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system76{,-acpi}: add maintainer ahoneybun
+Date: Fri, 17 Jan 2025 01:06:25 +0000
+Message-ID: <366236.merged.1737075985@nixpkgs.nixlore.dev>
+In-Reply-To: <366236@nixpkgs.nixlore.dev>
+References: <366236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366194#issuecomment-2596045444
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366236
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made 2 remarks, but things are already looking good! Thanks for starting this work :-)
+Merged into master as 0019621da31427e2f14fe76e9bc9a4f57e3094e1.

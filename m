@@ -1,38 +1,75 @@
-From: "Richienb" <Richienb@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_conda_4.11.0_=E2=86=92_py312=5F24.11.1-0?=
-Date: Fri, 17 Jan 2025 09:52:40 +0000
-Message-ID: <374495.c2597848256@nixpkgs.nixlore.dev>
-In-Reply-To: <374495@nixpkgs.nixlore.dev>
-References: <374495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] swiftlint: 0.58.0 -> 0.58.2
+Date: Fri, 17 Jan 2025 09:53:21 +0000
+Message-ID: <374497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374495#issuecomment-2597848256
-X-GitHub-Login: Richienb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374497
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-MVP to use current version of conda:
+## Things done
 
-1. Copy the code from https://www.jaakkoluttinen.fi/blog/conda-on-nixos/ ([archived](https://web.archive.org/web/20250117082606/https://www.jaakkoluttinen.fi/blog/conda-on-nixos/)), and make replacements, saving as `conda.nix`:
+https://github.com/realm/SwiftLint/releases/tag/0.58.2
 
-```diff
--    name = "miniconda-${version}";
--    version = "4.3.11";
--    src = pkgs.fetchurl {
--      url = "https://repo.continuum.io/miniconda/Miniconda3-${version}-Linux-x86_64.sh";
--      sha256 = "1f2g8x1nh8xwcdh09xcra8vd15xqb5crjmpvmc2xza3ggg771zmr";
--    };
-+    name = "miniconda-${version}";
-+    version = "py312_24.11.1-0";
-+    src = pkgs.fetchurl {
-+      url = "https://repo.anaconda.com/miniconda/Miniconda3-${version}-Linux-x86_64.sh";
-+      sha256 = "636b209b00b6673471f846581829d4b96b9c3378679925a59a584257c3fef5a3";
-+    };
+Tested manually:
+```sh
+$ nix-build -A swiftlint
+/nix/store/931qm1jk9lxmqj8fnbjqx4ia9ppdkqm0-swiftlint-0.58.2
+$ echo "class test{}
+
+var a = 1" > test.swift
+$ ./result/bin/swiftlint test.swift
+Linting Swift files at paths test.swift
+Linting 'test.swift' (1/1)
+/Users/dimitar/Projects/nixpkgs/test.swift:3:5: error: Identifier Name Violation: Variable name 'a' should be between 3 and 40 characters long (identifier_name)
+/Users/dimitar/Projects/nixpkgs/test.swift:1:11: warning: Opening Brace Spacing Violation: Opening braces should be preceded by a single space and on the same line as the declaration (opening_brace)
+/Users/dimitar/Projects/nixpkgs/test.swift:1:7: error: Type Name Violation: Type name 'test' should start with an uppercase character (type_name)
+Done linting! Found 3 violations, 2 serious in 1 file.
 ```
+### `nixpkgs-review` result
 
-2. Run `nix-shell conda.nix`, then `conda-install`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-3. Finally, you can create environments with `conda create -n test1`
+Command: `nixpkgs-review`
 
-4. To activate an environment, use `source activate test1` (`conda activate` requests running `conda init`, which fails).
+---
+#### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- swiftlint
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374497
+base-commit: 284eaeb4502eba15ec89a8fc657f6989295869dc

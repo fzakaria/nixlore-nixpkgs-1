@@ -1,15 +1,15 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] metacubexd: 1.173.3 -> 1.176.1
-Date: Fri, 17 Jan 2025 14:31:33 +0000
-Message-ID: <369435.c2598496248@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jan 2025 14:31:44 +0000
+Message-ID: <369435.merged.1737124304@nixpkgs.nixlore.dev>
 In-Reply-To: <369435@nixpkgs.nixlore.dev>
 References: <369435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369435#issuecomment-2598496248
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369435
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 6301b9f5ddb397ff7a59963f54465c3f387e7a3d.

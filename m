@@ -1,20 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] open62541: 1.4.6 -> 1.4.8
-Date: Fri, 17 Jan 2025 02:33:35 +0000
-Message-ID: <374440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open62541: 1.4.6 -> 1.4.8
+Date: Fri, 17 Jan 2025 02:33:36 +0000
+Message-ID: <374440.patch.13b60bbe288f@nixpkgs.nixlore.dev>
+In-Reply-To: <374440@nixpkgs.nixlore.dev>
+References: <374440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374440/commits/13b60bbe288f7092d1e40cc1ab1c38e7e63534eb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #355845.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+https://github.com/open62541/open62541/releases/tag/v1.4.7
+https://github.com/open62541/open62541/releases/tag/v1.4.8
+(cherry picked from commit 603397045cad84eb1554b7cbc219cba078a2ec55)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/374440
-base-commit: 8be1843237fd7dcc5e5db4814ccf24dafc620ff9
+ pkgs/by-name/op/open62541/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/op/open62541/package.nix b/pkgs/by-name/op/open62541/package.nix
+index 62afb6eef95c..20402ae725cd 100644
+--- a/pkgs/by-name/op/open62541/package.nix
++++ b/pkgs/by-name/op/open62541/package.nix
+@@ -30,13 +30,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "open62541";
+-  version = "1.4.6";
++  version = "1.4.8";
+ 
+   src = fetchFromGitHub {
+     owner = "open62541";
+     repo = "open62541";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-9fbTOJWnjiOy7Ge5n9jfwHDzUicTAXN8VqelPr8mMDI=";
++    hash = "sha256-wPSsEM/vdsCvvbOmJRZMzvvUnWbGSMjWL/loQ2Lvn3s=";
+     fetchSubmodules = true;
+   };
+ 

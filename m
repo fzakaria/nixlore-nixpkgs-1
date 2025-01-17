@@ -1,20 +1,15 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cargo-expand (aarch64-darwin)
-Date: Fri, 17 Jan 2025 15:05:10 +0000
-Message-ID: <374458.c2598564430@nixpkgs.nixlore.dev>
-In-Reply-To: <374458@nixpkgs.nixlore.dev>
-References: <374458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbls: 1.79.4 -> 1.80.0
+Date: Fri, 17 Jan 2025 15:06:23 +0000
+Message-ID: <374531.merged.1737126383@nixpkgs.nixlore.dev>
+In-Reply-To: <374531@nixpkgs.nixlore.dev>
+References: <374531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374458#issuecomment-2598564430
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374531
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Of note, bat 0.25 is building without issue: 
-
-```
-$ nix run github:nixos/nixpkgs#bat -- --version
-bat 0.25.0
-```
+Merged into master as 331d32a6745de3f01a8c55647774a2c58efb81ad.

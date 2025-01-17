@@ -1,41 +1,29 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open62541: 1.4.6 -> 1.4.8
-Date: Fri, 17 Jan 2025 02:33:36 +0000
-Message-ID: <374440.patch.13b60bbe288f@nixpkgs.nixlore.dev>
-In-Reply-To: <374440@nixpkgs.nixlore.dev>
-References: <374440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sleuthkit: enable on darwin
+Date: Fri, 17 Jan 2025 02:33:57 +0000
+Message-ID: <374435.c2597308962@nixpkgs.nixlore.dev>
+In-Reply-To: <374435@nixpkgs.nixlore.dev>
+References: <374435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374440/commits/13b60bbe288f7092d1e40cc1ab1c38e7e63534eb
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374435#issuecomment-2597308962
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/open62541/open62541/releases/tag/v1.4.7
-https://github.com/open62541/open62541/releases/tag/v1.4.8
-(cherry picked from commit 603397045cad84eb1554b7cbc219cba078a2ec55)
----
- pkgs/by-name/op/open62541/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/open62541/package.nix b/pkgs/by-name/op/open62541/package.nix
-index 62afb6eef95c..20402ae725cd 100644
---- a/pkgs/by-name/op/open62541/package.nix
-+++ b/pkgs/by-name/op/open62541/package.nix
-@@ -30,13 +30,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "open62541";
--  version = "1.4.6";
-+  version = "1.4.8";
- 
-   src = fetchFromGitHub {
-     owner = "open62541";
-     repo = "open62541";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-9fbTOJWnjiOy7Ge5n9jfwHDzUicTAXN8VqelPr8mMDI=";
-+    hash = "sha256-wPSsEM/vdsCvvbOmJRZMzvvUnWbGSMjWL/loQ2Lvn3s=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374435`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- autopsy
+- binwalk
+- ghidra-extensions.ghidraninja-ghidra-scripts
+- sleuthkit

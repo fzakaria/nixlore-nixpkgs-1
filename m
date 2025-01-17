@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [Backport release-24.11] dotnet: january 2025 releases
-Date: Fri, 17 Jan 2025 14:24:29 +0000
-Message-ID: <374392.c2598481722@nixpkgs.nixlore.dev>
-In-Reply-To: <374392@nixpkgs.nixlore.dev>
-References: <374392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mollysocket: 1.5.5 -> 1.6.0
+Date: Fri, 17 Jan 2025 14:24:32 +0000
+Message-ID: <374417.merged.1737123872@nixpkgs.nixlore.dev>
+In-Reply-To: <374417@nixpkgs.nixlore.dev>
+References: <374417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374392#issuecomment-2598481722
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374417
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `jackett` failure seems to be pre-existing.
+Merged into master as 4ce4aacfb7da2b8be09ed2caf4c354a10612a548.

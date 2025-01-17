@@ -1,22 +1,19 @@
-From: "wintermute-cell" <wintermute-cell@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dam: init at 0-unstable-2024-11-10
-Date: Fri, 17 Jan 2025 11:55:11 +0000
-Message-ID: <369971.c2598203173@nixpkgs.nixlore.dev>
-In-Reply-To: <369971@nixpkgs.nixlore.dev>
-References: <369971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zed-editor: add remote_server
+Date: Fri, 17 Jan 2025 13:09:25 +0000
+Message-ID: <370017.r2558974602@nixpkgs.nixlore.dev>
+In-Reply-To: <370017@nixpkgs.nixlore.dev>
+References: <370017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369971#issuecomment-2598203173
-X-GitHub-Login: wintermute-cell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370017#pullrequestreview-2558974602
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure what's wrong now. It still seems to be a problem regarding the `meta.maintainters`, but only on the linux outpaths check:
-```
-error: evaluation aborted with the following error message: 'Failed to evaluate dam-0-unstable-2024-11-10: «unknown-meta»: has an invalid meta attrset:
-  - key 'meta.maintainers' has invalid value; expected listOf<attrsOf<any>>, got
-    [
-      "winterveil"
-    ]
-```
+Approved.
+
+LGTM
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

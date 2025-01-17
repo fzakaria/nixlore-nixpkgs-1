@@ -1,26 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ibmcloud-cli: 2.27.0 -> 2.30.0
-Date: Fri, 17 Jan 2025 01:36:54 +0000
-Message-ID: <357112.c2597252681@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jan 2025 01:37:02 +0000
+Message-ID: <357112.merged.1737077822@nixpkgs.nixlore.dev>
 In-Reply-To: <357112@nixpkgs.nixlore.dev>
 References: <357112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357112#issuecomment-2597252681
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357112
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 357112`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ibmcloud-cli
+Merged into master as 77b1381ae5aa24aecd3b6f357d86fb9e2d972d6b.

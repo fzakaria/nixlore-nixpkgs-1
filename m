@@ -1,88 +1,15 @@
-From: "Nico Felbinger" <nico@felbinger.eu>
+From: "artemislena" <artemislena@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.napalm-ros: init at 1.2.6
-Date: Fri, 17 Jan 2025 14:01:39 +0000
-Message-ID: <374546.patch.328fdd6e76f0@nixpkgs.nixlore.dev>
-In-Reply-To: <374546@nixpkgs.nixlore.dev>
-References: <374546@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_valkey_8.0.1_=E2=86=92_8.0.2?=
+Date: Fri, 17 Jan 2025 14:02:10 +0000
+Message-ID: <374386.c2598433553@nixpkgs.nixlore.dev>
+In-Reply-To: <374386@nixpkgs.nixlore.dev>
+References: <374386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374546/commits/328fdd6e76f0b910360c25d08daa7e538353b70f
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374386#issuecomment-2598433553
+X-GitHub-Login: artemislena
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/napalm/ros.nix | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/napalm/ros.nix
-
-diff --git a/pkgs/development/python-modules/napalm/ros.nix b/pkgs/development/python-modules/napalm/ros.nix
-new file mode 100644
-index 000000000000..6b37f5437995
---- /dev/null
-+++ b/pkgs/development/python-modules/napalm/ros.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  napalm,
-+  librouteros,
-+  pytestCheckHook,
-+  pythonAtLeast,
-+}:
-+buildPythonPackage rec {
-+  pname = "napalm-ros";
-+  version = "1.2.6";
-+  pyproject = true;
-+
-+  disabled = pythonAtLeast "3.13";
-+
-+  src = fetchFromGitHub {
-+    owner = "napalm-automation-community";
-+    repo = "napalm-ros";
-+    tag = version;
-+    hash = "sha256-Fv11Blx44vZZ8NuhQQIFpDr+dH2gDJtQP7b0kAk3U/s=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ librouteros ];
-+
-+  nativeCheckInputs = [
-+    napalm
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # AssertionError: Some methods vary.
-+    "test_method_signatures"
-+  ];
-+
-+  pythonImportsCheck = [ "napalm_ros" ];
-+
-+  meta = {
-+    description = "MikroTik RouterOS NAPALM driver";
-+    homepage = "https://github.com/napalm-automation-community/napalm-ros";
-+    changelog = "https://github.com/napalm-automation-community/napalm-ros/releases/tag/${src.tag}";
-+    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ felbinger ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9dbb671c5b2b..ac915ffbacb6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9058,6 +9058,8 @@ self: super: with self; {
- 
-   napalm-hp-procurve = callPackage ../development/python-modules/napalm/hp-procurve.nix { };
- 
-+  napalm-ros = callPackage ../development/python-modules/napalm/ros.nix { };
-+
-   napari = callPackage ../development/python-modules/napari {
-     inherit (pkgs.libsForQt5) mkDerivationWith wrapQtAppsHook;
-   };
+T.: Yeah, sorry, didn't mean't as a confrontational comment. But we dunno Nix well enough for maintaining this ourselves (or even opening PRs) n honestly we don'tve enough spoons n time for following all the releasesa all the software we're using n keeping on opening issues here'f they're not being updated within a day or two. So just wanteda know whether this was like, a one-time thing, or whether the maintainer actually doesn't feel up for doing this job anymore (which'd be totally fine n understandable!), in which case maybe someone else wanna become the long-term maintainer (n'f not, well, guess we gotta find a different solution other than running't from nixpkgs, e.g. run as a container or sth).

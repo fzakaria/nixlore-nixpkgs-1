@@ -1,22 +1,26 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.qiskit*: update qiskit and remove deprecated packages
-Date: Wed, 15 Jan 2025 12:00:47 +0000
-Message-ID: <357208.rc1916453443@nixpkgs.nixlore.dev>
-In-Reply-To: <357208.patch.27d5c0175fa1@nixpkgs.nixlore.dev>
-References: <357208@nixpkgs.nixlore.dev> <357208.patch.27d5c0175fa1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibmcloud-cli: 2.27.0 -> 2.30.0
+Date: Fri, 17 Jan 2025 01:36:54 +0000
+Message-ID: <357112.c2597252681@nixpkgs.nixlore.dev>
+In-Reply-To: <357112@nixpkgs.nixlore.dev>
+References: <357112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357208#discussion_r1916453443
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357112#issuecomment-2597252681
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qiskit-machine-learning/default.nix b/pkgs/development/python-modules/qiskit-machine-learning/default.nix
-> @@ -82,6 +82,7 @@ buildPythonPackage rec {
->    ];
->  
->    meta = with lib; {
-> +    broken = true;
+## `nixpkgs-review` result
 
-Please add a comment explaining why it is broken
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 357112`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ibmcloud-cli

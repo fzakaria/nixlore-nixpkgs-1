@@ -1,27 +1,27 @@
-From: "bretek" <bretek@users.noreply.github.com>
+From: "LucasFA" <LucasFA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rzls: init at 9.0.0-preview.25052.3
-Date: Fri, 17 Jan 2025 00:01:08 +0000
-Message-ID: <371569.rc1919384781@nixpkgs.nixlore.dev>
-In-Reply-To: <371569.rc1913728664@nixpkgs.nixlore.dev>
-References: <371569@nixpkgs.nixlore.dev> <371569.rc1913728664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keylight-cli: init at 1.0.0
+Date: Fri, 17 Jan 2025 01:02:24 +0000
+Message-ID: <371935.rc1919421472@nixpkgs.nixlore.dev>
+In-Reply-To: <371935.patch.f3b1b5902247@nixpkgs.nixlore.dev>
+References: <371935@nixpkgs.nixlore.dev> <371935.patch.f3b1b5902247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371569#discussion_r1919384781
-X-GitHub-Login: bretek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371935#discussion_r1919421472
+X-GitHub-Login: LucasFA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rz/rzls/package.nix b/pkgs/by-name/rz/rzls/package.nix
-> @@ -0,0 +1,73 @@
+> diff --git a/pkgs/by-name/ke/keylight-cli/package.nix b/pkgs/by-name/ke/keylight-cli/package.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +  pname = "rzls";
-> +  dotnet-sdk =
-> +    with dotnetCorePackages;
-> +    sdk_9_0
-> +    // {
-> +      inherit
-> +        (combinePackages [
-> +          sdk_9_0
+> +stdenv.mkDerivation rec {
+> +  pname = "keylight-cli";
+> +  version = "1.0.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "versality";
+> +    repo = "keylight-cli";
+> +    rev = "46ff8472f9544e16eea822bf274acf4a5cbedbe8";
 
-It is intentional, ```deps.json``` is the same with or without it, and everything builds OK, so I removed it.
+I just realised that the `rev` field in [fetchFromGithub](https://nixos.org/manual/nixpkgs/stable/#fetchfromgithub) can be a git tag, like `"v${version}"`, in this case.

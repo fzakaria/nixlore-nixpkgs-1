@@ -1,33 +1,33 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Nick1296" <Nick1296@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coredns: 1.11.3 -> 1.12.0, fix external plugin issue
-Date: Fri, 17 Jan 2025 01:47:24 +0000
-Message-ID: <359426.c2597262807@nixpkgs.nixlore.dev>
-In-Reply-To: <359426@nixpkgs.nixlore.dev>
-References: <359426@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us can't find xdg-desktop-portal
+Date: Fri, 17 Jan 2025 15:37:10 +0000
+Message-ID: <359533.c2598629190@nixpkgs.nixlore.dev>
+In-Reply-To: <359533@nixpkgs.nixlore.dev>
+References: <359533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359426#issuecomment-2597262807
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359533#issuecomment-2598629190
+X-GitHub-Login: Nick1296
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos tests pass, but aarch64-darwin breaks
+I tried both solutions and none of them work for me, I am on 24.11 with both kde and hyprland.
+In both cases zoom says it cannot find the kde desktop portal. My solution was to revert to the below version of zoom (6.0.2) or the flatpak version, until this issue will get fixed:
 
 ```
-coredns-aarch64-darwin> Running phase: checkPhase
-coredns-aarch64-darwin> ok      github.com/coredns/coredns/core/dnsserver       0.491s
-coredns-aarch64-darwin> ok      github.com/coredns/coredns/plugin       0.193s
-coredns-aarch64-darwin> ok      github.com/coredns/coredns/plugin/acl   0.252s
-coredns-aarch64-darwin> ok      github.com/coredns/coredns/plugin/any   0.239s
-coredns-aarch64-darwin> ok      github.com/coredns/coredns/plugin/auto  0.250s
-coredns-aarch64-darwin> ok      github.com/coredns/coredns/plugin/autopath      0.252s
-coredns-aarch64-darwin> ok      github.com/coredns/coredns/plugin/azure 0.256s
-coredns-aarch64-darwin> --- FAIL: TestSetup (0.00s)
-coredns-aarch64-darwin>     setup_test.go:38: Test 6 : expected the config's ListenHosts size to be 3, was 4
-coredns-aarch64-darwin>     setup_test.go:38: Test 7 : expected the config's ListenHosts size to be 1, was 2
-coredns-aarch64-darwin> FAIL
-coredns-aarch64-darwin> FAIL    github.com/coredns/coredns/plugin/bind  0.242s
-coredns-aarch64-darwin> FAIL
+let
+  pinnedZoomPkgs =
+    import
+      (builtins.fetchTarball {
+        url = "https://github.com/NixOS/nixpkgs/archive/0c19708cf035f50d28eb4b2b8e7a79d4dc52f6bb.tar.gz";
+        sha256 = "0ngw2shvl24swam5pzhcs9hvbwrgzsbcdlhpvzqc7nfk8lc28sp3";
+      })
+      {
+        system = "x86_64-linux";
+        config.allowUnfree = true;
+      };
+
+  pinnedZoom = pinnedZoomPkgs.zoom-us;
+in
 ```
-Any ideas?

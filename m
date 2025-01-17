@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Nobody-alias-N" <Nobody-alias-N@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_23: 1.23.4 -> 1.23.5
-Date: Fri, 17 Jan 2025 15:48:25 +0000
-Message-ID: <374491.r2559348338@nixpkgs.nixlore.dev>
-In-Reply-To: <374491@nixpkgs.nixlore.dev>
-References: <374491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valkey: 8.0.1 -> 8.0.2
+Date: Fri, 17 Jan 2025 15:48:28 +0000
+Message-ID: <374481.c2598651710@nixpkgs.nixlore.dev>
+In-Reply-To: <374481@nixpkgs.nixlore.dev>
+References: <374481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374491#pullrequestreview-2559348338
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374481#issuecomment-2598651710
+X-GitHub-Login: Nobody-alias-N
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+https://streamable.com/e/uqfaec

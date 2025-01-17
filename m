@@ -1,45 +1,121 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.proxmox-sdk: init at 0.0.15; python3Packages.netbox-sdk: init at 0.0.13; python3Packages.proxbox-api: init at 0.0.23.post2; netboxPlugins.netbox-proxbox: init at 0.0.27
-Date: Fri, 17 Jan 2025 11:45:29 +0000
-Message-ID: <374518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.proxmox-sdk: init at 0.0.15
+Date: Fri, 17 Jan 2025 11:45:30 +0000
+Message-ID: <374518.patch.c7c9659e58e1@nixpkgs.nixlore.dev>
+In-Reply-To: <374518@nixpkgs.nixlore.dev>
+References: <374518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374518/commits/c7c9659e58e1938d8cb345c84afe4cc2e989a1a5
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/proxmox-sdk/default.nix    | 82 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 84 insertions(+)
+ create mode 100644 pkgs/development/python-modules/proxmox-sdk/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374518
-base-commit: e2113362f466b1d6c0c1b06bdf1438d14cbc0cd2
+diff --git a/pkgs/development/python-modules/proxmox-sdk/default.nix b/pkgs/development/python-modules/proxmox-sdk/default.nix
+new file mode 100644
+index 000000000000..b6e72e69b009
+--- /dev/null
++++ b/pkgs/development/python-modules/proxmox-sdk/default.nix
+@@ -0,0 +1,82 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++
++  # dependencies
++  fastapi,
++  pydantic,
++  pyyaml,
++  aiohttp,
++  slowapi,
++
++  # check inputs
++  pytestCheckHook,
++  httpx,
++  httpx2,
++  playwright,
++  pytest-cov,
++  pytest-asyncio,
++  pytest-xdist,
++  pytest-timeout,
++  typer,
++  uvicorn,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "proxmox-sdk";
++  version = "0.0.15";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "emersonfelipesp";
++    repo = "proxmox-sdk";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-scOYPIrini8Aa2q+ncQl/uuv0Pn0QMq7brwXfkz9v5M=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    fastapi
++    pydantic
++    pyyaml
++    aiohttp
++    slowapi
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    httpx
++    httpx2
++    playwright
++    pytest-cov
++    pytest-asyncio
++    pytest-xdist
++    pytest-timeout
++    typer
++    uvicorn
++  ];
++
++  disabledTests = [
++    # requires internet
++    "test_public_checksum_probe_refuses_internal_redirect"
++  ];
++
++  disabledTestPaths = [
++    #requires playwright browsers.json
++    "tests/test_codegen_crawler_security.py"
++  ];
++
++  pythonImportsCheck = [ "proxmox_sdk" ];
++
++  meta = {
++    description = "Proxmox Async SDK";
++    homepage = "https://github.com/emersonfelipesp/proxmox-sdk";
++    changelog = "https://github.com/emersonfelipesp/proxmox-sdk/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ felbinger ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 38c9e74c71e9..6831ed83650f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14091,6 +14091,8 @@ self: super: with self; {
+ 
+   prox-tv = callPackage ../development/python-modules/prox-tv { };
+ 
++  proxmox-sdk = callPackage ../development/python-modules/proxmox-sdk { };
++
+   proxmoxer = callPackage ../development/python-modules/proxmoxer { };
+ 
+   proxsuite = toPythonModule (

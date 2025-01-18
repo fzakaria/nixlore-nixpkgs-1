@@ -1,31 +1,27 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xonsh: adding custom patches causes collision
-Date: Sat, 18 Jan 2025 17:41:44 +0000
-Message-ID: <374841.c2599804420@nixpkgs.nixlore.dev>
-In-Reply-To: <374841@nixpkgs.nixlore.dev>
-References: <374841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prusa-slicer: patch curl version checks
+Date: Sat, 18 Jan 2025 17:43:11 +0000
+Message-ID: <374850.c2599804821@nixpkgs.nixlore.dev>
+In-Reply-To: <374850@nixpkgs.nixlore.dev>
+References: <374850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374841#issuecomment-2599804420
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374850#issuecomment-2599804821
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose you need to override the python package set passed to xonsh wrapper.
+## `nixpkgs-review` result
 
-```nix
-xonsh.override {
-  python3 = python3.override {
-    packageOverrides = pyfinal: pyprev: {
-      xonsh = pyprev.xonsh.overrideAttrs (finalAttrs: {
-        patches = (finalAttrs.patches or []) ++ [
-          ./0001-my-patch.patch
-        ];
-      })
-    };
-  };
-}
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Does this work for you?
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- prusa-slicer
+- prusa-slicer.debug

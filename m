@@ -1,90 +1,47 @@
-From: "LordMZTE" <LordMZTE@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: librewolf with nativeMessagingHosts
-Date: Sat, 18 Jan 2025 20:23:49 +0000
-Message-ID: <374882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] waytrogen: init at 0.5.8
+Date: Sat, 18 Jan 2025 20:24:30 +0000
+Message-ID: <374883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374882
-X-GitHub-Login: LordMZTE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374883
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Closes #374777
+Add [waytrogen](https://github.com/nikolaizombie1/waytrogen) to nixpkgs.
+## Things done
 
-- Unstable (25.05)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Steps to reproduce
-
-Build `pkgs.librewolf.override { nativeMessagingHosts = [ pkgs.tridactyl-native ]; }`. I can also reproduce this with `ff2mpv` in place of `tridactyl-native`, so the specific nativeMessagingHost is likely irrelevant. I also don't think that this is an issue with the standard firefox wrapper function shared among various firefox forks, as the above snippet with firefox instead of librewolf also builds.
-
-Alternatively, this will also end up happening with the `packages.firefox` NixOS module, which ends up doing the same thing:
-```nix
-programs.firefox = {
-  enable = true;
-  package = pkgs.librewolf;
-  nativeMessagingHosts.packages = with pkgs; [ tridactyl-native ];
-};
-```
-
-### Can Hydra reproduce this build failure?
-
-No, Hydra cannot reproduce this build failure.
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-
-```console
-structuredAttrs is enabled
-
-Builder called die: makeWrapper doesn't understand the arg -p
-Backtrace:
-185 makeShellWrapper /nix/store/9cdcy8k4zp8zm03kpqf49xghfk1c451l-make-shell-wrapper-hook/nix-support/setup-hook
-37 makeWrapper /nix/store/9cdcy8k4zp8zm03kpqf49xghfk1c451l-make-shell-wrapper-hook/nix-support/setup-hook
-1818 genericBuild /nix/store/d0gfdcag8bxzvg7ww4s7px4lf8sxisyx-stdenv-linux/setup
-4 main /nix/store/v6x3cs394jgqfbi0a42pam708flxaphh-default-builder.sh
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.70, NixOS, 25.05 (Warbler), 25.05.20250110.e6752bc`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.25.3`
- - channels(root): `"nixos-24.05"`
- - nixpkgs: `/nix/store/2jv75ss8rza777xqgklzq4syx56xd9zc-source`
-
-Note: the above nixpkgs version is not what this has been reproduced on; I can reproduce this on nixos-unstable-small, currently at 09c71b16e6efc9e90edae7eb8b63348702ff9a85.
-
-### Notify maintainers
-
-@squalus
-@DominicWrege 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/374882
+GitHub: https://github.com/NixOS/nixpkgs/pull/374883
+base-commit: d3dacdf7ad504061b8cbf3f88487961ef15b67c9

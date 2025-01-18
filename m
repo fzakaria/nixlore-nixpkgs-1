@@ -1,45 +1,60 @@
-From: "boralg" <boralg@users.noreply.github.com>
+From: "boralg" <thinnrthinkr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] maintainers: rename thinnerthinker -> boralg
-Date: Sat, 18 Jan 2025 17:51:35 +0000
-Message-ID: <374853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: rename thinnerthinker -> boralg
+Date: Sat, 18 Jan 2025 17:51:36 +0000
+Message-ID: <374853.patch.b331d661de5d@nixpkgs.nixlore.dev>
+In-Reply-To: <374853@nixpkgs.nixlore.dev>
+References: <374853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374853/commits/b331d661de5d58572e44d388cd81895d1e645b94
 X-GitHub-Login: boralg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix     | 10 +++++-----
+ pkgs/by-name/re/repomix/package.nix |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374853
-base-commit: 58b02fee2f6e70d4f3fd3c68f8b8f6db7b9f45dc
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5b5634a67887..b24d1ca4e1aa 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3211,6 +3211,11 @@
+     matrix = "@boozedog:matrix.org";
+     name = "David A. Buser";
+   };
++  boralg = {
++    name = "boralg";
++    github = "boralg";
++    githubId = 144260188;
++  };
+   borisbabic = {
+     email = "boris.ivan.babic@gmail.com";
+     github = "borisbabic";
+@@ -22648,11 +22653,6 @@
+     github = "thilobillerbeck";
+     githubId = 7442383;
+   };
+-  thinnerthinker = {
+-    name = "thinnerthinker";
+-    github = "thinnerthinker";
+-    githubId = 144260188;
+-  };
+   thled = {
+     name = "Thomas Le Duc";
+     email = "dev@tleduc.de";
+diff --git a/pkgs/by-name/re/repomix/package.nix b/pkgs/by-name/re/repomix/package.nix
+index d5c5e01cab0c..70f9a692626d 100644
+--- a/pkgs/by-name/re/repomix/package.nix
++++ b/pkgs/by-name/re/repomix/package.nix
+@@ -37,7 +37,7 @@ buildNpmPackage rec {
+     homepage = "https://github.com/yamadashy/repomix";
+     changelog = "https://github.com/yamadashy/repomix/releases/tag/v${version}";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ thinnerthinker ];
++    maintainers = with lib.maintainers; [ boralg ];
+     mainProgram = "repomix";
+   };
+ }

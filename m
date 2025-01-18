@@ -1,26 +1,32 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
-Date: Sat, 18 Jan 2025 21:09:27 +0000
-Message-ID: <373563.rc1921175299@nixpkgs.nixlore.dev>
-In-Reply-To: <373563.rc1918198490@nixpkgs.nixlore.dev>
-References: <373563@nixpkgs.nixlore.dev> <373563.rc1918198490@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jan 2025 21:10:03 +0000
+Message-ID: <373563.rc1921175450@nixpkgs.nixlore.dev>
+In-Reply-To: <373563.patch.16b5545f9f51@nixpkgs.nixlore.dev>
+References: <373563@nixpkgs.nixlore.dev> <373563.patch.16b5545f9f51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#discussion_r1921175299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#discussion_r1921175450
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/eth-keyfile/default.nix b/pkgs/development/python-modules/eth-keyfile/default.nix
-> @@ -36,10 +35,11 @@ buildPythonPackage rec {
->  
->    pythonImportsCheck = [ "eth_keyfile" ];
+> diff --git a/pkgs/development/python-modules/eth-typing/default.nix b/pkgs/development/python-modules/eth-typing/default.nix
+> @@ -1,40 +1,45 @@
+> [...]
+> +    pytestCheckHook
+> +    pytest-xdist
+> +  ];
+> +
+>    pythonImportsCheck = [ "eth_typing" ];
 >  
 > -  meta = with lib; {
-> +  meta = {
-> +    changelog = "https://github.com/ethereum/eth-keyfile/blob/v${version}/CHANGELOG.rst";
->      description = "Tools for handling the encrypted keyfile format used to store private keys";
->      homepage = "https://github.com/ethereum/eth-keyfile";
+> +  disabledTests = [ "test_install_local_wheel" ];
 
-This one has to be handled.
+```suggestion
+  disabledTests = [
+    # side-effect: runs pip online check and is blocked by sandbox
+    "test_install_local_wheel"
+  ];
+```

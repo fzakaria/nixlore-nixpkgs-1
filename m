@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.zconfig: 4.1 -> 4.2
-Date: Sat, 18 Jan 2025 20:23:59 +0000
-Message-ID: <374499.merged.1737231839@nixpkgs.nixlore.dev>
-In-Reply-To: <374499@nixpkgs.nixlore.dev>
-References: <374499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdk: 5.0-20240619 -> 5.0-20250116
+Date: Sat, 18 Jan 2025 20:26:33 +0000
+Message-ID: <374529.c2599865853@nixpkgs.nixlore.dev>
+In-Reply-To: <374529@nixpkgs.nixlore.dev>
+References: <374529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374499
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374529#issuecomment-2599865853
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 475fe3d635c0f6ff5b48eb51bee42c2c19df33e0.
+@NixOS/nixpkgs-merge-bot merge

@@ -1,27 +1,15 @@
-From: "nealfennimore" <nealfennimore@users.noreply.github.com>
+From: "vale981" <vale981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant-custom-components.frigate: 5.3.0 -> 5.6.0
-Date: Sat, 18 Jan 2025 01:16:39 +0000
-Message-ID: <371866.rc1920918712@nixpkgs.nixlore.dev>
-In-Reply-To: <371866.rc1912084722@nixpkgs.nixlore.dev>
-References: <371866@nixpkgs.nixlore.dev> <371866.rc1912084722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 1.123.0 -> 1.124.2
+Date: Sat, 18 Jan 2025 01:21:15 +0000
+Message-ID: <371942.c2599448591@nixpkgs.nixlore.dev>
+In-Reply-To: <371942@nixpkgs.nixlore.dev>
+References: <371942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371866#discussion_r1920918712
-X-GitHub-Login: nealfennimore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371942#issuecomment-2599448591
+X-GitHub-Login: vale981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hass-web-proxy-lib/default.nix b/pkgs/development/python-modules/hass-web-proxy-lib/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    owner = "dermotduffy";
-> +    repo = "hass-web-proxy-lib";
-> +    rev = "f96dfdec6e24275dc83b462a3471d89509f3d42a";
-> +    sha256 = "sha256-RJ7XUkgutgnbwZnmV7jtt+Hit7ZM/08hNZWTTEARlNc=";
-> +  };
-> +
-> +  build-system = [ poetry-core ];
-> +
-
-I got close, but I need to create another package for `pytest_homeassistant_custom_component` it seems
+So, one issue seems to be that `npmConfigHook` already tries to install sharp which fails because the `package-lock.json` pins an old version of `node-addon-api`.

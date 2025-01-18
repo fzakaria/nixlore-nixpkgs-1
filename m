@@ -1,62 +1,17 @@
-From: =?utf-8?q?Gy=C3=B6rgy_Kurucz?= <me@kuruczgy.com>
+From: "xgroleau" <xgroleau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fex: fix and enable tests
-Date: Sat, 18 Jan 2025 01:24:01 +0000
-Message-ID: <374694.patch.0ce1f02b4077@nixpkgs.nixlore.dev>
-In-Reply-To: <374694@nixpkgs.nixlore.dev>
-References: <374694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] probe-rs-tools: 0.25.0 -> 0.26.0
+Date: Sat, 18 Jan 2025 01:29:49 +0000
+Message-ID: <374673.r2560233342@nixpkgs.nixlore.dev>
+In-Reply-To: <374673@nixpkgs.nixlore.dev>
+References: <374673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374694/commits/0ce1f02b4077b45965316141ddae5716ed46b7d8
-X-GitHub-Login: kuruczgy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374673#pullrequestreview-2560233342
+X-GitHub-Login: xgroleau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will still fail on Apple Silicon devices using 16K page size
-kernels, but such systems are not supported by upstream, so there is
-nothing we can do about that.
----
- pkgs/by-name/fe/fex/package.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/fe/fex/package.nix b/pkgs/by-name/fe/fex/package.nix
-index 4f28b83cbb64..7b9ff2ffdd2a 100644
---- a/pkgs/by-name/fe/fex/package.nix
-+++ b/pkgs/by-name/fe/fex/package.nix
-@@ -10,6 +10,7 @@
-   nix-update-script,
-   xxHash,
-   fmt,
-+  nasm,
- }:
- 
- llvmPackages.stdenv.mkDerivation (finalAttrs: {
-@@ -63,6 +64,8 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
-     ))
-   ];
- 
-+  nativeCheckInputs = [ nasm ];
-+
-   buildInputs =
-     [
-       xxHash
-@@ -85,7 +88,18 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   strictDeps = true;
--  doCheck = false; # broken on Apple silicon computers
-+
-+  # Unsupported on non-4K page size kernels (e.g. Apple Silicon)
-+  doCheck = true;
-+
-+  # List not exhaustive, e.g. because they depend on an x86 compiler or some
-+  # other difficult-to-build test binaries.
-+  checkTarget = lib.concatStringsSep " " [
-+    "asm_tests"
-+    "api_tests"
-+    "fexcore_apitests"
-+    "emitter_tests"
-+  ];
- 
-   # Avoid wrapping anything other than FEXConfig, since the wrapped executables
-   # don't seem to work when registered as binfmts.
+Reviewed-by: xgroleau <xgroleau@users.noreply.github.com>

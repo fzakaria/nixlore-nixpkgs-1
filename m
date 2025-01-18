@@ -1,47 +1,138 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh-poi: 0.12.0 -> 0.13.0
-Date: Sat, 18 Jan 2025 13:47:59 +0000
-Message-ID: <374808.patch.02ce6c579463@nixpkgs.nixlore.dev>
-In-Reply-To: <374808@nixpkgs.nixlore.dev>
-References: <374808@nixpkgs.nixlore.dev>
+Subject: Re: systemd: domainname.service failing to start at boot
+Date: Sat, 18 Jan 2025 13:48:02 +0000
+Message-ID: <374770.c2599724215@nixpkgs.nixlore.dev>
+In-Reply-To: <374770@nixpkgs.nixlore.dev>
+References: <374770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374808/commits/02ce6c579463a506772702e3fd7144fcdf55fac5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374770#issuecomment-2599724215
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/gh-poi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Can you get more logs with `journalctl -xeu domainname.service`?
 
-diff --git a/pkgs/by-name/gh/gh-poi/package.nix b/pkgs/by-name/gh/gh-poi/package.nix
-index 522d3431280f..c032eaf3c222 100644
---- a/pkgs/by-name/gh/gh-poi/package.nix
-+++ b/pkgs/by-name/gh/gh-poi/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "gh-poi";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "seachicken";
-     repo = "gh-poi";
-     rev = "v${version}";
--    hash = "sha256-GRTBYwphw5rpwFzLrBRpzz6z6udNCdPn3vanfMvBtGI=";
-+    hash = "sha256-foUv6+QIfPlYwgTwxFvEgGeOw/mpC80+ntHo29LQbB8=";
-   };
- 
-   ldflags = [
-@@ -23,7 +23,7 @@ buildGoModule rec {
-   vendorHash = "sha256-D/YZLwwGJWCekq9mpfCECzJyJ/xSlg7fC6leJh+e8i0=";
- 
-   # Skip checks because some of test suites require fixture.
--  # See: https://github.com/seachicken/gh-poi/blob/v0.12.0/.github/workflows/contract-test.yml#L28-L29
-+  # See: https://github.com/seachicken/gh-poi/blob/v0.13.0/.github/workflows/contract-test.yml#L28-L29
-   doCheck = false;
- 
-   meta = with lib; {
+For sure, but it doesn't look very illuminating:
+
+```
+Jan 18 10:23:47 sus systemd[1]: Starting domainname.service...
+░░ Subject: A start job for unit domainname.service has begun execution
+░░ Defined-By: systemd
+░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
+░░ 
+░░ A start job for unit domainname.service has begun execution.
+░░ 
+░░ The job identifier is 158.
+Jan 18 10:23:47 sus systemd[1]: domainname.service: Deactivated successfully.
+░░ Subject: Unit succeeded
+░░ Defined-By: systemd
+░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
+░░ 
+░░ The unit domainname.service has successfully entered the 'dead' state.
+Jan 18 10:23:47 sus systemd[1]: Finished domainname.service.
+░░ Subject: A start job for unit domainname.service has finished successfully
+░░ Defined-By: systemd
+░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
+░░ 
+░░ A start job for unit domainname.service has finished successfully.
+░░ 
+░░ The job identifier is 158.
+Jan 18 10:23:47 sus systemd[1]: Starting domainname.service...
+░░ Subject: A start job for unit domainname.service has begun execution
+░░ Defined-By: systemd
+░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
+░░ 
+░░ A start job for unit domainname.service has begun execution.
+░░ 
+░░ The job identifier is 342.
+Jan 18 10:23:47 sus systemd[1]: domainname.service: Deactivated successfully.
+░░ Subject: Unit succeeded
+░░ Defined-By: systemd
+░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
+░░ 
+░░ The unit domainname.service has successfully entered the 'dead' state.
+Jan 18 10:23:47 sus systemd[1]: Finished domainname.service.
+░░ Subject: A start job for unit domainname.service has finished successfully
+░░ Defined-By: systemd
+░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
+░░ 
+░░ A start job for unit domainname.service has finished successfully.
+░░ 
+░░ The job identifier is 342.
+Jan 18 10:23:47 sus systemd[1]: Starting domainname.service...
+░░ Subject: A start job for unit domainname.service has begun execution
+░░ Defined-By: systemd
+░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
+░░ 
+░░ A start job for unit domainname.service has begun execution.
+░░ 
+░░ The job identifier is 1133.
+Jan 18 10:23:47 sus systemd[1]: domainname.service: Deactivated successfully.
+░░ Subject: Unit succeeded
+░░ Defined-By: systemd
+░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
+░░ 
+░░ The unit domainname.service has successfully entered the 'dead' state.
+Jan 18 10:23:47 sus systemd[1]: Finished domainname.service.
+░░ Subject: A start job for unit domainname.service has finished successfully
+░░ Defined-By: systemd
+░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
+░░ 
+░░ A start job for unit domainname.service has finished successfully.
+░░ 
+░░ The job identifier is 1133.
+Jan 18 10:23:47 sus systemd[1]: Starting domainname.service...
+░░ Subject: A start job for unit domainname.service has begun execution
+░░ Defined-By: systemd
+░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
+░░ 
+░░ A start job for unit domainname.service has begun execution.
+░░ 
+░░ The job identifier is 1232.
+Jan 18 10:23:48 sus systemd[1]: domainname.service: Deactivated successfully.
+░░ Subject: Unit succeeded
+░░ Defined-By: systemd
+░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
+░░ 
+░░ The unit domainname.service has successfully entered the 'dead' state.
+Jan 18 10:23:48 sus systemd[1]: Finished domainname.service.
+░░ Subject: A start job for unit domainname.service has finished successfully
+░░ Defined-By: systemd
+░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
+░░ 
+░░ A start job for unit domainname.service has finished successfully.
+░░ 
+░░ The job identifier is 1232.
+Jan 18 10:23:48 sus systemd[1]: domainname.service: Start request repeated too quickly.
+Jan 18 10:23:48 sus systemd[1]: domainname.service: Failed with result 'start-limit-hit'.
+░░ Subject: Unit failed
+░░ Defined-By: systemd
+░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
+░░ 
+░░ The unit domainname.service has entered the 'failed' state with result 'start-limit-hit'.
+Jan 18 10:23:48 sus systemd[1]: Failed to start domainname.service.
+░░ Subject: A start job for unit domainname.service has failed
+░░ Defined-By: systemd
+░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
+░░ 
+░░ A start job for unit domainname.service has finished with a failure.
+░░ 
+░░ The job identifier is 1319 and the job result is failed.
+Jan 18 10:23:48 sus systemd[1]: domainname.service: Start request repeated too quickly.
+Jan 18 10:23:48 sus systemd[1]: domainname.service: Failed with result 'start-limit-hit'.
+░░ Subject: Unit failed
+░░ Defined-By: systemd
+░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
+░░ 
+░░ The unit domainname.service has entered the 'failed' state with result 'start-limit-hit'.
+Jan 18 10:23:48 sus systemd[1]: Failed to start domainname.service.
+░░ Subject: A start job for unit domainname.service has failed
+░░ Defined-By: systemd
+░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
+░░ 
+░░ A start job for unit domainname.service has finished with a failure.
+░░ 
+░░ The job identifier is 1420 and the job result is failed.
+```

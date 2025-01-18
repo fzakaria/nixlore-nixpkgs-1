@@ -1,53 +1,87 @@
-From: "cything" <cything@users.noreply.github.com>
+From: "cy" <cy@cy7.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] lact: 0.6.0 -> 0.7.4
-Date: Sat, 18 Jan 2025 10:36:49 +0000
-Message-ID: <374771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] lact: 0.6.0 -> 0.7.0
+Date: Sat, 18 Jan 2025 10:36:50 +0000
+Message-ID: <374771.patch.7655b38a7ee3@nixpkgs.nixlore.dev>
+In-Reply-To: <374771@nixpkgs.nixlore.dev>
+References: <374771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374771/commits/7655b38a7ee3079669bfcbbb71219b99a54cf27a
 X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Changelog for 0.7.0: https://github.com/ilya-zlobintsev/LACT/releases/tag/v0.7.0
-Changelog for 0.7.1: https://github.com/ilya-zlobintsev/LACT/releases/tag/v0.7.1
-Changelog for 0.7.2: https://github.com/ilya-zlobintsev/LACT/releases/tag/v0.7.2
-Changelog for 0.7.3: https://github.com/ilya-zlobintsev/LACT/releases/tag/v0.7.3
+changelog: https://github.com/ilya-zlobintsev/LACT/releases/tag/v0.7.0
 
-Also added `nix-update-script` to `passthru.updateScript` and tested that it works.
-
-Resolves #374358
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+also add nix-update-script to passthru.updateScript
 ---
+ pkgs/by-name/la/lact/package.nix | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374771
-base-commit: 63708ac2f55eb87845b117038485370d6cb7aa58
+diff --git a/pkgs/by-name/la/lact/package.nix b/pkgs/by-name/la/lact/package.nix
+index 85a5c338e4c9..e0e4e13d8b21 100644
+--- a/pkgs/by-name/la/lact/package.nix
++++ b/pkgs/by-name/la/lact/package.nix
+@@ -11,26 +11,28 @@
+   libdrm,
+   vulkan-loader,
+   coreutils,
++  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "lact";
+-  version = "0.6.0";
++  version = "0.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ilya-zlobintsev";
+     repo = "LACT";
+     rev = "v${version}";
+-    hash = "sha256-goNwLtVjNY3O/BhFrCcM3X11dtM34XgfHL6bh+YFoIY=";
++    hash = "sha256-9Enht9bwvk1jHYHRDPSUtwRxPGbPlU3V0hv0CuCOCls=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-rgpBmoGCNMU5nFVxzNtqsPaOn93mHW5P2isKgbP9UN4=";
++  cargoHash = "sha256-Tw3yOu1pZJxjbg5fpOgWA46qbigq4hTIKh9eOXjAtBU=";
+ 
+   nativeBuildInputs = [
+     blueprint-compiler
+     pkg-config
+     wrapGAppsHook4
++    rustPlatform.bindgenHook
+   ];
+ 
+   buildInputs = [
+@@ -43,6 +45,7 @@ rustPlatform.buildRustPackage rec {
+   checkFlags = [
+     # tries and fails to initialize gtk
+     "--skip=app::pages::thermals_page::fan_curve_frame::tests::set_get_curve"
++    "--skip=tests::snapshot_everything"
+   ];
+ 
+   postPatch = ''
+@@ -63,11 +66,19 @@ rustPlatform.buildRustPackage rec {
+   '';
+ 
+   postFixup = lib.optionalString stdenv.targetPlatform.isElf ''
+-    patchelf $out/bin/.lact-wrapped --add-needed libvulkan.so --add-rpath ${
+-      lib.makeLibraryPath [ vulkan-loader ]
++    patchelf $out/bin/.lact-wrapped \
++    --add-needed libvulkan.so \
++    --add-needed libdrm.so \
++    --add-rpath ${
++      lib.makeLibraryPath [
++        vulkan-loader
++        libdrm
++      ]
+     }
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Linux GPU Configuration Tool for AMD and NVIDIA";
+     homepage = "https://github.com/ilya-zlobintsev/LACT";

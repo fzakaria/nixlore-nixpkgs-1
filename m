@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhd: pin Boost 1.86
-Date: Sat, 18 Jan 2025 12:06:38 +0000
-Message-ID: <372944.merged.1737201998@nixpkgs.nixlore.dev>
-In-Reply-To: <372944@nixpkgs.nixlore.dev>
-References: <372944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresql: fix build if pythonSupport is enabled
+Date: Sat, 18 Jan 2025 13:45:40 +0000
+Message-ID: <372655.merged.1737207940@nixpkgs.nixlore.dev>
+In-Reply-To: <372655@nixpkgs.nixlore.dev>
+References: <372655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372944
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372655
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31754f4a92da34d644a29fa287396c9934b4a2c1.
+Merged into master as 2c7d7d13b61c16f0da9dc6d53cd4ee17004cc31f.

@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.ibm-cloud-sdk-core: 3.22.0 -> 3.22.1
-Date: Sat, 18 Jan 2025 08:16:24 +0000
-Message-ID: <374737.patch.607fccd304dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update pkgs/development/python-modules/ibm-cloud-sdk-core/default.nix
+Date: Sat, 18 Jan 2025 08:16:25 +0000
+Message-ID: <374737.patch.50a0cef71913@nixpkgs.nixlore.dev>
 In-Reply-To: <374737@nixpkgs.nixlore.dev>
 References: <374737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374737/commits/607fccd304dc3a321c21298575548429746eb917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374737/commits/50a0cef7191313d3e07fe9513ba14bb0f3b6de1d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Nick Cao <nickcao@nichi.co>
 ---
- .../development/python-modules/ibm-cloud-sdk-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ibm-cloud-sdk-core/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/ibm-cloud-sdk-core/default.nix b/pkgs/development/python-modules/ibm-cloud-sdk-core/default.nix
-index 37b9fd69df5a..89ef1897cfdc 100644
+index 89ef1897cfdc..a89c1d4c5271 100644
 --- a/pkgs/development/python-modules/ibm-cloud-sdk-core/default.nix
 +++ b/pkgs/development/python-modules/ibm-cloud-sdk-core/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "ibm-cloud-sdk-core";
--  version = "3.22.0";
-+  version = "3.22.1";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+   version = "3.22.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "IBM";
-     repo = "python-sdk-core";
-     tag = "v${version}";
--    hash = "sha256-gNEd79kOtDlFJg3Ji9kO6VGGsy/VGxd6GzC/cuen9M0=";
-+    hash = "sha256-wXffw+/esHvWxrNdlnYLTPflgOaRyIdf0hxI4M12Xdc=";
-   };
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
  
-   pythonRelaxDeps = [ "requests" ];
+   src = fetchFromGitHub {
+     owner = "IBM";

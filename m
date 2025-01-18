@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] umu-launcher[-unwrapped]: init at 1.1.4
-Date: Sat, 18 Jan 2025 09:15:42 +0000
-Message-ID: <369259.rc1921027392@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jan 2025 15:39:10 +0000
+Message-ID: <369259.rc1921093478@nixpkgs.nixlore.dev>
 In-Reply-To: <369259.rc1920026290@nixpkgs.nixlore.dev>
 References: <369259@nixpkgs.nixlore.dev> <369259.rc1920026290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369259#discussion_r1921027392
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369259#discussion_r1921093478
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,18 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  patches = [
 > +    ./makefile-installer-prefix.patch
 
-Reading up a little on `prefix` and `destdir`, my interpretation is:
-- `prefix` is where the package will be installed and ran from. On a FHS system this might be `/usr` or `/usr/local`, for us this is `$out`
-- `DESTDIR` should be where the files are installed to (e.g. a chroot, temp build dir, archive root, etc). This is a packaging detail.
-- The actual path where make writes files should be `DESTDIR/prefix/files`
-- The actual path where the app is run from should be `prefix/files`
-
-Are we patching this because the upstream package is mishandling DESTDIR/prefix, perhaps treating DESTDIR as if it is a prefix?
-
 > Because it doesn't work otherwise, simple as
 
-I don't think that adds much clarity.
-
-> HACK: I didn't look too far into the Python installer, but I couldn't find a way to get a proper output directory structure without a patch
-
-This does at least draw attention to the issue and clarify that we're unsure of the best approach, thanks for adding the comments :slightly_smiling_face:
+That's not helpful to anyone who comes by the code to further maintain the derivation. When you contribute to a large scale repository, you need to add comments and commit messages that give context to the decisions made to aid in maintaining it.

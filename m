@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trealla: 2.63.11 -> 2.63.15
-Date: Sat, 18 Jan 2025 20:26:36 +0000
-Message-ID: <374574.c2599865866@nixpkgs.nixlore.dev>
-In-Reply-To: <374574@nixpkgs.nixlore.dev>
-References: <374574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.11] mollysocket: 1.5.2 -> 1.6.0
+Date: Sat, 18 Jan 2025 20:30:16 +0000
+Message-ID: <374880.c2599866745@nixpkgs.nixlore.dev>
+In-Reply-To: <374880@nixpkgs.nixlore.dev>
+References: <374880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374574#issuecomment-2599865866
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374880#issuecomment-2599866745
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Please cherry-pick all commits required.

@@ -1,43 +1,57 @@
 From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] go-task: 3.40.1 -> 3.41.0
-Date: Sat, 18 Jan 2025 18:16:13 +0000
-Message-ID: <374858.patch.6a95f2856982@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] go-task: prefer versionCheckHook rather than testers.testVersion
+Date: Sat, 18 Jan 2025 18:16:14 +0000
+Message-ID: <374858.patch.80f22115321d@nixpkgs.nixlore.dev>
 In-Reply-To: <374858@nixpkgs.nixlore.dev>
 References: <374858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374858/commits/6a95f285698291fce7c3bcb325b388d609b372ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374858/commits/80f22115321d8848ada242b7e924a6c27f8fad8a
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/go-task/task/blob/v3.41.0/CHANGELOG.md?plain=1#L3-L27
+https://github.com/NixOS/nixpkgs/blob/bd352cd67834c983d69adf4080d225dbe28f99ba/doc/stdenv/passthru.chapter.md?plain=1#L84
 ---
- pkgs/by-name/go/go-task/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/go/go-task/package.nix | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/by-name/go/go-task/package.nix b/pkgs/by-name/go/go-task/package.nix
-index 662ab8d64db9..a9c55132e62b 100644
+index a9c55132e62b..e4d07822e385 100644
 --- a/pkgs/by-name/go/go-task/package.nix
 +++ b/pkgs/by-name/go/go-task/package.nix
-@@ -11,16 +11,16 @@
+@@ -4,9 +4,8 @@
+   buildGoModule,
+   fetchFromGitHub,
+   installShellFiles,
+-  testers,
+   nix-update-script,
+-  go-task,
++  versionCheckHook,
+ }:
  
  buildGoModule rec {
-   pname = "go-task";
--  version = "3.40.1";
-+  version = "3.41.0";
+@@ -47,15 +46,14 @@ buildGoModule rec {
+         --zsh <($out/bin/task --completion zsh)
+     '';
  
-   src = fetchFromGitHub {
-     owner = "go-task";
-     repo = "task";
-     tag = "v${version}";
--    hash = "sha256-jQKPTKEzTfzqPlNlKFMduaAhvDsogRv3vCGtZ4KP/O4=";
-+    hash = "sha256-yJ9XTCS0BK+pcQvcbGR2ixwPODJKdfQnHgB1QoTFhzA=";
-   };
+-  passthru = {
+-    tests = {
+-      version = testers.testVersion {
+-        package = go-task;
+-      };
+-    };
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  doInstallCheck = true;
++  versionCheckProgram = "${placeholder "out"}/bin/task";
++  versionCheckProgramArg = [ "--version" ];
  
--  vendorHash = "sha256-bw9NaJOMMKcKth0hRqNq8mqib/5zLpjComo0oj22A/U=";
-+  vendorHash = "sha256-DR9G+I6PYk8jrR0CZiPqtuULTMekATNSLjyHACOmlbk=";
+-    updateScript = nix-update-script { };
+-  };
++  passthru.updateScript = nix-update-script { };
  
-   doCheck = false;
- 
+   meta = with lib; {
+     homepage = "https://taskfile.dev/";

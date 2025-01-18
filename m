@@ -1,17 +1,21 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vala-panel-appmenu: init at 25.04
-Date: Sat, 18 Jan 2025 13:36:22 +0000
-Message-ID: <374302.c2599720972@nixpkgs.nixlore.dev>
-In-Reply-To: <374302@nixpkgs.nixlore.dev>
-References: <374302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ytdl-sub: 2024.12.27 -> 2025.01.15
+Date: Sat, 18 Jan 2025 13:47:56 +0000
+Message-ID: <374171.r2560427436@nixpkgs.nixlore.dev>
+In-Reply-To: <374171@nixpkgs.nixlore.dev>
+References: <374171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374302#issuecomment-2599720972
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374171#pullrequestreview-2560427436
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried doing something like https://github.com/NixOS/nixpkgs/blob/77b1381ae5aa24aecd3b6f357d86fb9e2d972d6b/pkgs/by-name/xa/xapp/package.nix#L97
+Approved.
 
-and the code only become messier. It also fails to build, and I don't want to debug it.
+Refactor LGTM.
+
+Update itself is not relevant for us, since we use our own yt-dlp.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

@@ -1,45 +1,75 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] coqPackages.stdlib: compile some reverse dependencies with Coq master
-Date: Sat, 18 Jan 2025 13:15:47 +0000
-Message-ID: <374801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Add missing mlPlugin
+Date: Sat, 18 Jan 2025 13:15:48 +0000
+Message-ID: <374801.patch.bc0b8af04a41@nixpkgs.nixlore.dev>
+In-Reply-To: <374801@nixpkgs.nixlore.dev>
+References: <374801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374801/commits/bc0b8af04a41ac4ff4359fcc2f9444809cd919e6
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+They now seem necessary with Coq master (future Rocq 9.0),
+maybe linked to the now mandatory use of ocamlfind to load plugins.
 ---
+ pkgs/development/coq-modules/CoLoR/default.nix        | 2 ++
+ pkgs/development/coq-modules/coqprime/default.nix     | 2 ++
+ pkgs/development/coq-modules/corn/default.nix         | 2 ++
+ pkgs/development/coq-modules/math-classes/default.nix | 2 ++
+ 4 files changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374801
-base-commit: 5223d4097bb2c9e89d133f61f898df611d5ea3ca
+diff --git a/pkgs/development/coq-modules/CoLoR/default.nix b/pkgs/development/coq-modules/CoLoR/default.nix
+index 3576fbe17270..3677f65625bb 100644
+--- a/pkgs/development/coq-modules/CoLoR/default.nix
++++ b/pkgs/development/coq-modules/CoLoR/default.nix
+@@ -47,6 +47,8 @@ mkCoqDerivation {
+   release."1.4.0".rev = "168c6b86c7d3f87ee51791f795a8828b1521589a";
+   release."1.4.0".sha256 = "1d2whsgs3kcg5wgampd6yaqagcpmzhgb6a0hp6qn4lbimck5dfmm";
+ 
++  mlPlugin = true;  /* uses coq-bignums.plugin */
++
+   propagatedBuildInputs = [ bignums ];
+   enableParallelBuilding = false;
+ 
+diff --git a/pkgs/development/coq-modules/coqprime/default.nix b/pkgs/development/coq-modules/coqprime/default.nix
+index 1373a05b00ec..16d89a49d412 100644
+--- a/pkgs/development/coq-modules/coqprime/default.nix
++++ b/pkgs/development/coq-modules/coqprime/default.nix
+@@ -46,6 +46,8 @@ mkCoqDerivation {
+   release."8.7.2".sha256 = "15zlcrx06qqxjy3nhh22wzy0rb4npc8l4nx2bbsfsvrisbq1qb7k";
+   releaseRev = v: "v${v}";
+ 
++  mlPlugin = true;  /* uses coq-bignums.plugin */
++
+   propagatedBuildInputs = [ bignums ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/development/coq-modules/corn/default.nix b/pkgs/development/coq-modules/corn/default.nix
+index 9689d4d5eaf2..d23217086622 100644
+--- a/pkgs/development/coq-modules/corn/default.nix
++++ b/pkgs/development/coq-modules/corn/default.nix
+@@ -46,6 +46,8 @@ mkCoqDerivation rec {
+   configureScript = "./configure.sh";
+   dontAddPrefix = true;
+ 
++  mlPlugin = true;  /* uses coq-bignums.plugin */
++
+   propagatedBuildInputs = [
+     bignums
+     math-classes
+diff --git a/pkgs/development/coq-modules/math-classes/default.nix b/pkgs/development/coq-modules/math-classes/default.nix
+index 246ac5c617ab..292b5fa5fdc3 100644
+--- a/pkgs/development/coq-modules/math-classes/default.nix
++++ b/pkgs/development/coq-modules/math-classes/default.nix
+@@ -37,6 +37,8 @@ mkCoqDerivation {
+   release."8.18.0".sha256 = "sha256-0WwPss8+Vr37zX616xeuS4TvtImtSbToFQkQostIjO8=";
+   release."8.19.0".sha256 = "sha256-rsV96W9MPFi/DKsepNPm1QnC2DMemio+uALIgzVYw0w=";
+ 
++  mlPlugin = true;  /* uses coq-bignums.plugin */
++
+   propagatedBuildInputs = [ bignums ];
+ 
+   meta = {

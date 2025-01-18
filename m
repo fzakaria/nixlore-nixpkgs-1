@@ -1,15 +1,26 @@
-From: "penzboti" <penzboti@users.noreply.github.com>
+From: "Nobody-alias-N" <Nobody-alias-N@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sddm-astronaut: not working even with config
-Date: Sat, 18 Jan 2025 18:27:37 +0000
-Message-ID: <374821.closed.1737224857@nixpkgs.nixlore.dev>
-In-Reply-To: <374821@nixpkgs.nixlore.dev>
-References: <374821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pharo: build fix
+Date: Sat, 18 Jan 2025 18:29:21 +0000
+Message-ID: <374859.c2599821040@nixpkgs.nixlore.dev>
+In-Reply-To: <374859@nixpkgs.nixlore.dev>
+References: <374859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374821
-X-GitHub-Login: penzboti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374859#issuecomment-2599821040
+X-GitHub-Login: Nobody-alias-N
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374859`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pharo

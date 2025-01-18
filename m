@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.globus-sdk: 3.49.0 -> 3.50.0
-Date: Sat, 18 Jan 2025 15:18:40 +0000
-Message-ID: <374797.merged.1737213520@nixpkgs.nixlore.dev>
-In-Reply-To: <374797@nixpkgs.nixlore.dev>
-References: <374797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] qq: 3.2.15-2024.12.24 -> 3.2.15-2025.1.10
+Date: Sat, 18 Jan 2025 15:18:42 +0000
+Message-ID: <374828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374797
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374828
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13b511449d504670a8c159957be93fc4f8efa380.
+Bot-based backport to `release-24.11`, triggered by a label in #374795.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374828
+base-commit: c387cc8d7f36f39c664ec4ebd31bbd599afee63a

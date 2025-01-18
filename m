@@ -1,73 +1,72 @@
-From: "lunik1" <ch.gpg@themaw.xyz>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] vimPlugins.agitator-nvim: init at 2024-12-02
-Date: Sat, 18 Jan 2025 19:16:46 +0000
-Message-ID: <374868.patch.d25e5a5f1d3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python312Packages.altcha: init at 0.1.7
+Date: Sat, 18 Jan 2025 19:16:47 +0000
+Message-ID: <374868.patch.490eb1401e60@nixpkgs.nixlore.dev>
 In-Reply-To: <374868@nixpkgs.nixlore.dev>
 References: <374868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/d25e5a5f1d3ac2d474731ae4d966575f0606d3bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/490eb1401e60f6deedbba5b348e70f52d6ba7d44
 X-GitHub-Login: jrhahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- pkgs/applications/editors/vim/plugins/overrides.nix  |  7 +++++++
- .../editors/vim/plugins/vim-plugin-names             |  1 +
- 3 files changed, 20 insertions(+)
+ .../python-modules/altcha/default.nix         | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/altcha/default.nix
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index f5e67658096a..c8a41ce8e821 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -581,6 +581,18 @@ final: prev:
-     meta.homepage = "https://github.com/derekelkins/agda-vim/";
-   };
- 
-+  agitator-nvim = buildVimPlugin {
-+    pname = "agitator.nvim";
-+    version = "2024-12-02";
-+    src = fetchFromGitHub {
-+      owner = "emmanueltouzery";
-+      repo = "agitator.nvim";
-+      rev = "dc2843869b8bb9e5096edf53583b1dee1e62aa6b";
-+      sha256 = "12d75hjc1vxwbd7imdn8s1d3gqkqk8xg1sdpxx262kk2c90grxpn";
-+    };
-+    meta.homepage = "https://github.com/emmanueltouzery/agitator.nvim/";
+diff --git a/pkgs/development/python-modules/altcha/default.nix b/pkgs/development/python-modules/altcha/default.nix
+new file mode 100644
+index 000000000000..29072d1f6392
+--- /dev/null
++++ b/pkgs/development/python-modules/altcha/default.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "altcha";
++  version = "0.1.7";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "altcha-org";
++    repo = "altcha-lib-py";
++    tag = "v${version}";
++    hash = "sha256-jQUzIriy7p43WfbJ2XtT/n3AQy+f2ByDl7zNBBAxZ4I=";
 +  };
 +
-   ai-vim = buildVimPlugin {
-     pname = "ai.vim";
-     version = "2023-10-03";
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 1e815d5343d8..1a78e3eb4793 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -143,6 +143,13 @@ in
-     ];
-   };
- 
-+  agitator-nvim = super.agitator-nvim.overrideAttrs {
-+    dependencies = with self; [
-+      telescope-nvim
-+      plenary-nvim
-+    ];
-+  };
++  build-system = [ setuptools ];
 +
-   astrocore = super.astrocore.overrideAttrs {
-     dependencies = [ self.lazy-nvim ];
-   };
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 3032214e0dfa..7a51279ed415 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -47,6 +47,7 @@ https://github.com/Mofiqul/adwaita.nvim/,HEAD,
- https://github.com/stevearc/aerial.nvim/,,
- https://github.com/Numkil/ag.nvim/,,
- https://github.com/derekelkins/agda-vim/,,
-+https://github.com/emmanueltouzery/agitator.nvim/,HEAD,
- https://github.com/aduros/ai.vim/,HEAD,
- https://github.com/joshuavial/aider.nvim/,HEAD,
- https://github.com/slashmili/alchemist.vim/,,
++  pythonImportsCheck = [ "altcha" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  meta = {
++    description = "Lightweight Python library for creating and verifying ALTCHA challenges";
++    homepage = "https://github.com/altcha-org/altcha-lib-py";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ erictapen ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c710c0f2d2fb..25358a50417e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -564,6 +564,8 @@ self: super: with self; {
+ 
+   altair = callPackage ../development/python-modules/altair { };
+ 
++  altcha = callPackage ../development/python-modules/altcha { };
++
+   altgraph = callPackage ../development/python-modules/altgraph { };
+ 
+   amarna = callPackage ../development/python-modules/amarna { };

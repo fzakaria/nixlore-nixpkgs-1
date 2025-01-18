@@ -1,15 +1,17 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] deepin desktop environment: remove packages I no longer maintain
-Date: Sat, 18 Jan 2025 13:09:03 +0000
-Message-ID: <374427.merged.1737205743@nixpkgs.nixlore.dev>
-In-Reply-To: <374427@nixpkgs.nixlore.dev>
-References: <374427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vala-panel-appmenu: init at 25.04
+Date: Sat, 18 Jan 2025 13:36:22 +0000
+Message-ID: <374302.c2599720972@nixpkgs.nixlore.dev>
+In-Reply-To: <374302@nixpkgs.nixlore.dev>
+References: <374302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374427
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374302#issuecomment-2599720972
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5223d4097bb2c9e89d133f61f898df611d5ea3ca.
+Tried doing something like https://github.com/NixOS/nixpkgs/blob/77b1381ae5aa24aecd3b6f357d86fb9e2d972d6b/pkgs/by-name/xa/xapp/package.nix#L97
+
+and the code only become messier. It also fails to build, and I don't want to debug it.

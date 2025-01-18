@@ -1,48 +1,63 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ayugram-desktop: 5.8.3 -> 5.10.3
-Date: Sat, 18 Jan 2025 12:25:03 +0000
-Message-ID: <374793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ayugram-desktop: 5.8.3 -> 5.10.3
+Date: Sat, 18 Jan 2025 12:25:04 +0000
+Message-ID: <374793.patch.0d04356b68b9@nixpkgs.nixlore.dev>
+In-Reply-To: <374793@nixpkgs.nixlore.dev>
+References: <374793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374793/commits/0d04356b68b91b5dad2fcd5338a7b31895cc8400
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/AyuGram/AyuGramDesktop/releases/tag/v5.10.3
-Delete the content in `postPatch` because the issues it addresses originate from a previous PR, which is several months old and cannot be reproduced in the GNOME desktop environment.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ay/ayugram-desktop/package.nix | 26 ++-------------------
+ 1 file changed, 2 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374793
-base-commit: f4c5b5563f4a46a1a2ff73698fe0822c5c67403a
+diff --git a/pkgs/by-name/ay/ayugram-desktop/package.nix b/pkgs/by-name/ay/ayugram-desktop/package.nix
+index 7cad7d59e3de..2aea6056eb40 100644
+--- a/pkgs/by-name/ay/ayugram-desktop/package.nix
++++ b/pkgs/by-name/ay/ayugram-desktop/package.nix
+@@ -12,38 +12,16 @@ telegram-desktop.override {
+   unwrapped = telegram-desktop.unwrapped.overrideAttrs (
+     finalAttrs: previousAttrs: {
+       pname = "ayugram-desktop-unwrapped";
+-      version = "5.8.3";
++      version = "5.10.3";
+ 
+       src = fetchFromGitHub {
+         owner = "AyuGram";
+         repo = "AyuGramDesktop";
+         tag = "v${finalAttrs.version}";
+-        hash = "sha256-bgfqYI77kxHmFZB6LCdLzeIFv6bfsXXJrrkbz5MD6Q0=";
++        hash = "sha256-ieHIBBm97ZZ+5EK4k3QTkhrazHnhiLNXpQoQFtzn8KY=";
+         fetchSubmodules = true;
+       };
+ 
+-      # Since the original .desktop file is for Flatpak, we need to fix it
+-      postPatch =
+-        (previousAttrs.postPatch or "")
+-        +
+-          lib.optionalString stdenv.hostPlatform.isLinux
+-            # Rudiment: related functionality is disabled by disabling the auto-updater
+-            # and it breaks the .desktop file in Aylur's Gtk Shell
+-            # (with it, it causes the application to not be seen by the app launcher)
+-            # https://github.com/AyuGram/AyuGramDesktop/blob/5566a8ca0abe448a7f1865222b64b68ed735ee07/Telegram/SourceFiles/platform/linux/specific_linux.cpp#L455
+-            ''
+-              substituteInPlace lib/xdg/com.ayugram.desktop.desktop \
+-                --replace-fail "DESKTOPINTEGRATION=1 " ""
+-            ''
+-        +
+-          # Since we aren't in Flatpak, "DBusActivatable" has no unit to
+-          # activate and it causes the .desktop file to show the error "Could not activate remote peer
+-          # 'com.ayugram.desktop': unit failed" (at least on KDE6)
+-          ''
+-            substituteInPlace lib/xdg/com.ayugram.desktop.desktop \
+-              --replace-fail "DBusActivatable=true" ""
+-          '';
+-
+       meta = previousAttrs.meta // {
+         mainProgram = if stdenv.hostPlatform.isLinux then "ayugram-desktop" else "AyuGram";
+         description = "Desktop Telegram client with good customization and Ghost mode";

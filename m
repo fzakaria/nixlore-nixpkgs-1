@@ -1,75 +1,42 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] python312Packages.jupyter-server: 2.14.2 -> 2.15.0
-Date: Sat, 18 Jan 2025 09:01:38 +0000
-Message-ID: <374760.patch.be1859bf9613@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] python312Packages.jupyterhub-ldapauthenticator: 2.0.1 -> 2.0.2
+Date: Sat, 18 Jan 2025 09:01:39 +0000
+Message-ID: <374760.patch.6d34e47c40e8@nixpkgs.nixlore.dev>
 In-Reply-To: <374760@nixpkgs.nixlore.dev>
 References: <374760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374760/commits/be1859bf9613c124d50a7c5ee2be8bc38af56a7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374760/commits/6d34e47c40e8032942ff9baf5b0723e8330595e6
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jupyter-server/jupyter_server/blob/v2.15.0/CHANGELOG.md
----
- .../python-modules/jupyter-server/default.nix    | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+Diff: https://github.com/jupyterhub/ldapauthenticator/compare/refs/tags/2.0.1...2.0.2
 
-diff --git a/pkgs/development/python-modules/jupyter-server/default.nix b/pkgs/development/python-modules/jupyter-server/default.nix
-index 071b3707225b..2809ca2e619e 100644
---- a/pkgs/development/python-modules/jupyter-server/default.nix
-+++ b/pkgs/development/python-modules/jupyter-server/default.nix
-@@ -35,22 +35,22 @@
+Changelog: https://github.com/jupyterhub/ldapauthenticator/blob/2.0.2/CHANGELOG.md
+---
+ .../python-modules/jupyterhub-ldapauthenticator/default.nix   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jupyterhub-ldapauthenticator/default.nix b/pkgs/development/python-modules/jupyterhub-ldapauthenticator/default.nix
+index 0121e2e6c2d3..114177120de6 100644
+--- a/pkgs/development/python-modules/jupyterhub-ldapauthenticator/default.nix
++++ b/pkgs/development/python-modules/jupyterhub-ldapauthenticator/default.nix
+@@ -12,14 +12,14 @@
  
  buildPythonPackage rec {
-   pname = "jupyter-server";
--  version = "2.14.2";
-+  version = "2.15.0";
+   pname = "jupyterhub-ldapauthenticator";
+-  version = "2.0.1";
++  version = "2.0.2";
    pyproject = true;
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.9";
  
-   src = fetchPypi {
-     pname = "jupyter_server";
-     inherit version;
--    hash = "sha256-ZglQIaqWOM7SdsJIsdgYYuTFDyktV1kgu+lg3hxWsSs=";
-+    hash = "sha256-nURrhpe09zN6G3zcrEB3i6vdk7phS21oqxwMkY8cQIQ=";
+   src = fetchFromGitHub {
+     owner = "jupyterhub";
+     repo = "ldapauthenticator";
+     tag = version;
+-    hash = "sha256-pb1d0dqu3VGCsuibpYgncbqCM9fz09yyoKGcKb14f4k=";
++    hash = "sha256-xixgry/++E6RimB8wo1NF8SsfzxKL1ZlNQVrlBhQ674=";
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     hatch-jupyter-builder
-     hatchling
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     argon2-cffi
-     jinja2
-     tornado
-@@ -74,6 +74,8 @@ buildPythonPackage rec {
-   # https://github.com/NixOS/nixpkgs/issues/299427
-   stripExclude = lib.optionals stdenv.hostPlatform.isDarwin [ "favicon.ico" ];
- 
-+  pythonImportsCheck = [ "jupyter_server" ];
-+
-   nativeCheckInputs = [
-     ipykernel
-     pytestCheckHook
-@@ -123,12 +125,12 @@ buildPythonPackage rec {
- 
-   __darwinAllowLocalNetworking = true;
- 
--  meta = with lib; {
-+  meta = {
-     changelog = "https://github.com/jupyter-server/jupyter_server/blob/v${version}/CHANGELOG.md";
-     description = "Backend—i.e. core services, APIs, and REST endpoints—to Jupyter web applications";
-     mainProgram = "jupyter-server";
-     homepage = "https://github.com/jupyter-server/jupyter_server";
--    license = licenses.bsdOriginal;
-+    license = lib.licenses.bsdOriginal;
-     maintainers = lib.teams.jupyter.members;
-   };
- }
+   build-system = [ setuptools ];

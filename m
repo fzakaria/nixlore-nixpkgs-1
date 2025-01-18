@@ -1,43 +1,48 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: =?utf-8?q?Federico_Dami=C3=A1n_Schonborn?= <federicoschonborn@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python312Packages.openai: 1.59.3 -> 1.59.8
-Date: Sat, 18 Jan 2025 19:16:11 +0000
-Message-ID: <374868.patch.dc3809fef720@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] hugo: 0.140.2 -> 0.141.0
+Date: Sat, 18 Jan 2025 19:16:12 +0000
+Message-ID: <374868.patch.a6fdc665d72b@nixpkgs.nixlore.dev>
 In-Reply-To: <374868@nixpkgs.nixlore.dev>
 References: <374868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/dc3809fef7203ecdb82f0b0fb7d70713317f71f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/a6fdc665d72b3455cbb1dd80dca44268accc87f8
 X-GitHub-Login: jrhahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openai/openai-python/compare/refs/tags/v1.59.3...v1.59.8
-
-Changelog: https://github.com/openai/openai-python/blob/v1.59.8/CHANGELOG.md
+Signed-off-by: Federico Damián Schonborn <federicoschonborn@disroot.org>
 ---
- pkgs/development/python-modules/openai/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/hu/hugo/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
-index 51cf9021c22c..53312c5fc25c 100644
---- a/pkgs/development/python-modules/openai/default.nix
-+++ b/pkgs/development/python-modules/openai/default.nix
-@@ -37,7 +37,7 @@
+diff --git a/pkgs/by-name/hu/hugo/package.nix b/pkgs/by-name/hu/hugo/package.nix
+index 0bdbc37ba1d5..c2920a11f96d 100644
+--- a/pkgs/by-name/hu/hugo/package.nix
++++ b/pkgs/by-name/hu/hugo/package.nix
+@@ -7,21 +7,20 @@
+   buildPackages,
+   versionCheckHook,
+   nix-update-script,
+-  hugo,
+ }:
  
- buildPythonPackage rec {
-   pname = "openai";
--  version = "1.59.3";
-+  version = "1.59.8";
-   pyproject = true;
+ buildGoModule rec {
+   pname = "hugo";
+-  version = "0.140.2";
++  version = "0.141.0";
  
-   disabled = pythonOlder "3.8";
-@@ -46,7 +46,7 @@ buildPythonPackage rec {
-     owner = "openai";
-     repo = "openai-python";
+   src = fetchFromGitHub {
+     owner = "gohugoio";
+     repo = "hugo";
      tag = "v${version}";
--    hash = "sha256-gMykGfNgpTlh8LiFXL2p5ECSpeYCfS0LTsgHIzT1c1I=";
-+    hash = "sha256-0NiueCUB5w4H1B5cXSyoO641DGB2J2rF2vGwPQSJJPM=";
+-    hash = "sha256-4W/iUJHVsmCrIR5z0qSQ/Fsa4qtiuSie6/cot6oYQNM=";
++    hash = "sha256-NjxHsS1VG/B1+rjmwTdoHOKraMh6z54pQqw8k9Nbuss=";
    };
  
-   build-system = [
+-  vendorHash = "sha256-gyXvxg1pKf0MYbwf2FTUnDLSBf0Bcb4uNZ5rDq/2QGY=";
++  vendorHash = "sha256-2OZajJZnbD3Ks3xq501Ta5ba+3jDnI1GFiI5u2Y/i3A=";
+ 
+   checkFlags =
+     let

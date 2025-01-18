@@ -1,42 +1,100 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] python312Packages.jupyterhub-ldapauthenticator: 2.0.1 -> 2.0.2
-Date: Sat, 18 Jan 2025 09:01:39 +0000
-Message-ID: <374760.patch.6d34e47c40e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] python312Packages.jupyterlab: 4.2.5 -> 4.3.4
+Date: Sat, 18 Jan 2025 09:01:40 +0000
+Message-ID: <374760.patch.1cf71b0533be@nixpkgs.nixlore.dev>
 In-Reply-To: <374760@nixpkgs.nixlore.dev>
 References: <374760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374760/commits/6d34e47c40e8032942ff9baf5b0723e8330595e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374760/commits/1cf71b0533be4cf57321fba81d333c38f5d47bdc
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jupyterhub/ldapauthenticator/compare/refs/tags/2.0.1...2.0.2
-
-Changelog: https://github.com/jupyterhub/ldapauthenticator/blob/2.0.2/CHANGELOG.md
+Changelog: https://github.com/jupyterlab/jupyterlab/blob/v4.3.4/CHANGELOG.md
 ---
- .../python-modules/jupyterhub-ldapauthenticator/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/jupyterlab/default.nix     | 46 +++++++++++--------
+ 1 file changed, 27 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyterhub-ldapauthenticator/default.nix b/pkgs/development/python-modules/jupyterhub-ldapauthenticator/default.nix
-index 0121e2e6c2d3..114177120de6 100644
---- a/pkgs/development/python-modules/jupyterhub-ldapauthenticator/default.nix
-+++ b/pkgs/development/python-modules/jupyterhub-ldapauthenticator/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/jupyterlab/default.nix b/pkgs/development/python-modules/jupyterlab/default.nix
+index 8105bf1ebc6f..119d1decc47b 100644
+--- a/pkgs/development/python-modules/jupyterlab/default.nix
++++ b/pkgs/development/python-modules/jupyterlab/default.nix
+@@ -6,29 +6,32 @@
+   hatchling,
+   async-lru,
+   httpx,
+-  packaging,
+-  tornado,
++  importlib-metadata,
+   ipykernel,
++  jinja2,
+   jupyter-core,
+   jupyter-lsp,
+-  jupyterlab-server,
+   jupyter-server,
++  jupyterlab-server,
+   notebook-shim,
+-  jinja2,
++  packaging,
++  setuptools,
+   tomli,
++  tornado,
++  traitlets,
+   pythonOlder,
+ }:
  
  buildPythonPackage rec {
-   pname = "jupyterhub-ldapauthenticator";
--  version = "2.0.1";
-+  version = "2.0.2";
+   pname = "jupyterlab";
+-  version = "4.2.5";
++  version = "4.3.4";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "jupyterhub";
-     repo = "ldapauthenticator";
-     tag = version;
--    hash = "sha256-pb1d0dqu3VGCsuibpYgncbqCM9fz09yyoKGcKb14f4k=";
-+    hash = "sha256-xixgry/++E6RimB8wo1NF8SsfzxKL1ZlNQVrlBhQ674=";
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-rn86G4y4i09VAJznn6fAb5nXDNY2Ae5KqRgV0FT0b3U=";
++    hash = "sha256-8LubCaBHZuNCPMzC/CMWmqL/7c34cT6eD7M8rAtoWdA=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [
+@@ -36,19 +39,24 @@ buildPythonPackage rec {
+     hatchling
+   ];
+ 
+-  dependencies = [
+-    async-lru
+-    httpx
+-    packaging
+-    tornado
+-    ipykernel
+-    jupyter-core
+-    jupyter-lsp
+-    jupyterlab-server
+-    jupyter-server
+-    notebook-shim
+-    jinja2
+-  ] ++ lib.optionals (pythonOlder "3.11") [ tomli ];
++  dependencies =
++    [
++      async-lru
++      httpx
++      ipykernel
++      jinja2
++      jupyter-core
++      jupyter-lsp
++      jupyter-server
++      jupyterlab-server
++      notebook-shim
++      packaging
++      setuptools
++      tornado
++      traitlets
++    ]
++    ++ lib.optionals (pythonOlder "3.11") [ tomli ]
++    ++ lib.optionals (pythonOlder "3.10") [ importlib-metadata ];
+ 
+   makeWrapperArgs = [
+     "--set"

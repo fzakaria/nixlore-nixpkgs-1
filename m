@@ -1,35 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] csharpier: 0.30.5 -> 0.30.6
-Date: Sat, 18 Jan 2025 16:13:51 +0000
-Message-ID: <374836.patch.a8c247f09a12@nixpkgs.nixlore.dev>
-In-Reply-To: <374836@nixpkgs.nixlore.dev>
-References: <374836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.python-roborock: 2.9.0 -> 2.9.1
+Date: Sat, 18 Jan 2025 16:14:36 +0000
+Message-ID: <374750.c2599773109@nixpkgs.nixlore.dev>
+In-Reply-To: <374750@nixpkgs.nixlore.dev>
+References: <374750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374836/commits/a8c247f09a121dde1c2cad8ce9f73227039fd172
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374750#issuecomment-2599773109
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cs/csharpier/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cs/csharpier/package.nix b/pkgs/by-name/cs/csharpier/package.nix
-index 426803998623..abab133cf716 100644
---- a/pkgs/by-name/cs/csharpier/package.nix
-+++ b/pkgs/by-name/cs/csharpier/package.nix
-@@ -2,10 +2,10 @@
- 
- buildDotnetGlobalTool {
-   pname = "csharpier";
--  version = "0.30.5";
-+  version = "0.30.6";
-   executables = "dotnet-csharpier";
- 
--  nugetHash = "sha256-8NuhwRhvEZtmPtgbLLNbTOLUoDAihtkKE8aw5UQ0O5A=";
-+  nugetHash = "sha256-A39F3ohTHZo8yYoyBOAUeW0bk98Za74Esz0Tx0tXgDI=";
- 
-   meta = with lib; {
-     description = "Opinionated code formatter for C#";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374750`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- home-assistant-component-tests.roborock
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.python-roborock
+- python312Packages.python-roborock.dist
+- python313Packages.python-roborock
+- python313Packages.python-roborock.dist

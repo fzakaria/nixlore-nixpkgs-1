@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ryanccn" <ryanccn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnscontrol: 4.15.3 -> 4.15.4
-Date: Sat, 18 Jan 2025 14:27:44 +0000
-Message-ID: <374637.merged.1737210464@nixpkgs.nixlore.dev>
-In-Reply-To: <374637@nixpkgs.nixlore.dev>
-References: <374637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxgw-wenkai: 1.501 -> 1.510
+Date: Sat, 18 Jan 2025 14:29:11 +0000
+Message-ID: <374811.c2599740372@nixpkgs.nixlore.dev>
+In-Reply-To: <374811@nixpkgs.nixlore.dev>
+References: <374811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374637
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374811#issuecomment-2599740372
+X-GitHub-Login: ryanccn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fca93fa5f21d3347da9639a59004db564444170e.
+@NixOS/nixpkgs-merge-bot merge

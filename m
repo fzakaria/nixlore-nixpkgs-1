@@ -1,15 +1,23 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.karousel: 0.10 -> 0.11
-Date: Sat, 18 Jan 2025 16:45:43 +0000
-Message-ID: <374814.merged.1737218743@nixpkgs.nixlore.dev>
-In-Reply-To: <374814@nixpkgs.nixlore.dev>
-References: <374814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] waypipe: add missing runtime dependencies
+Date: Sat, 18 Jan 2025 16:45:45 +0000
+Message-ID: <374838.rc1921104366@nixpkgs.nixlore.dev>
+In-Reply-To: <374838.rc1921104030@nixpkgs.nixlore.dev>
+References: <374838@nixpkgs.nixlore.dev> <374838.rc1921104030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374814
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374838#discussion_r1921104366
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7edd2d051d2929c59c200c529d77027e4b7be360.
+> diff --git a/pkgs/development/python-modules/cyclopts/default.nix b/pkgs/development/python-modules/cyclopts/default.nix
+> @@ -19,7 +19,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "cyclopts";
+> -  version = "3.2.0";
+> +  version = "3.2.1";
+
+Looks like it didn't even cause any rebuilds. Maybe this was just a missing rebase.

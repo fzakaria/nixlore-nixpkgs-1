@@ -1,46 +1,43 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "misilelab" <misileminecord@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] zenoh: add nixos test to tests
-Date: Sat, 18 Jan 2025 19:16:28 +0000
-Message-ID: <374868.patch.b6052edd5674@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] deno: 2.1.5 -> 2.1.6
+Date: Sat, 18 Jan 2025 19:16:29 +0000
+Message-ID: <374868.patch.8277a427a327@nixpkgs.nixlore.dev>
 In-Reply-To: <374868@nixpkgs.nixlore.dev>
 References: <374868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/b6052edd567418cdf475a6f116a4d31213a56a88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/8277a427a32711c9cc50b526477a2c4363b3d709
 X-GitHub-Login: jrhahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: misilelab <misileminecord@gmail.com>
 ---
- pkgs/by-name/ze/zenoh/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/by-name/de/deno/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ze/zenoh/package.nix b/pkgs/by-name/ze/zenoh/package.nix
-index 2824e414cd6d..622acf3e180e 100644
---- a/pkgs/by-name/ze/zenoh/package.nix
-+++ b/pkgs/by-name/ze/zenoh/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  nixosTests,
-   testers,
-   zenoh,
- }:
-@@ -33,9 +34,12 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
+index 338dba7ad7a2..b321b6ef16bf 100644
+--- a/pkgs/by-name/de/deno/package.nix
++++ b/pkgs/by-name/de/deno/package.nix
+@@ -18,16 +18,16 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "deno";
+-  version = "2.1.5";
++  version = "2.1.6";
  
-   doCheck = false;
- 
--  passthru.tests.version = testers.testVersion {
--    package = zenoh;
--    version = "v" + version;
-+  passthru.tests = {
-+    version = testers.testVersion {
-+      package = zenoh;
-+      version = "v" + version;
-+    };
-+    zenohd = nixosTests.zenohd;
+   src = fetchFromGitHub {
+     owner = "denoland";
+     repo = "deno";
+     tag = "v${version}";
+-    hash = "sha256-CeRMcMuwER6LnLGAheGS+v4FDw7KADefB3p5ve1HsfE=";
++    hash = "sha256-tJskyj9jbtnrGQ48SUJadTM/ZVmCMbQ+YH/XXtMeyaQ=";
    };
  
-   meta = {
+-  cargoHash = "sha256-m/cg5ElXf7vKNvUjrRbVAdYppqsAeHxlGw/bHafBgOg=";
++  cargoHash = "sha256-7hO2B0z4h1asWlAHdTNxo/dC8ZX/3XTrqMUft6Aads8=";
+ 
+   postPatch = ''
+     # upstream uses lld on aarch64-darwin for faster builds

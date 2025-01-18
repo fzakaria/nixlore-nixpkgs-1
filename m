@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ast-grep: 0.33.0 -> 0.33.1
-Date: Sat, 18 Jan 2025 13:52:52 +0000
-Message-ID: <374605.r2560428182@nixpkgs.nixlore.dev>
-In-Reply-To: <374605@nixpkgs.nixlore.dev>
-References: <374605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.jax: 0.4.38 -> 0.5.0
+Date: Sat, 18 Jan 2025 13:56:03 +0000
+Message-ID: <374810.c2599726690@nixpkgs.nixlore.dev>
+In-Reply-To: <374810@nixpkgs.nixlore.dev>
+References: <374810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374605#pullrequestreview-2560428182
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374810#issuecomment-2599726690
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Could you also update jax-cuda12-pjrt and jax-cuda12-plugin?

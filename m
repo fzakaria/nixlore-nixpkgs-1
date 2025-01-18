@@ -1,15 +1,23 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.modelcif: 1.2 -> 1.3
-Date: Sat, 18 Jan 2025 04:25:52 +0000
-Message-ID: <374713.merged.1737174352@nixpkgs.nixlore.dev>
-In-Reply-To: <374713@nixpkgs.nixlore.dev>
-References: <374713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.llama-cpp-python: enable for Darwin
+Date: Sat, 18 Jan 2025 04:28:03 +0000
+Message-ID: <374698.rc1920951063@nixpkgs.nixlore.dev>
+In-Reply-To: <374698.rc1920935910@nixpkgs.nixlore.dev>
+References: <374698@nixpkgs.nixlore.dev> <374698.rc1920935910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374713
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374698#discussion_r1920951063
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21645616f604279351551e7c97d26494e273a18c.
+> diff --git a/pkgs/development/python-modules/llama-cpp-python/default.nix b/pkgs/development/python-modules/llama-cpp-python/default.nix
+> @@ -99,7 +105,9 @@ buildPythonPackage rec {
+>  
+>    passthru = {
+>      updateScript = gitUpdater { rev-prefix = "v"; };
+> -    tests.llama-cpp-python = llama-cpp-python.override { cudaSupport = true; };
+> +    tests.llama-cpp-python = llama-cpp-python.override {
+
+There's no CUDA for Darwin, so what should we do here? Set passthru.tests only when it's not Darwin, otherwise leave unset?

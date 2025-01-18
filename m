@@ -1,17 +1,27 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sirula: 1.0.0-unstable -> 1.1.0
-Date: Sat, 18 Jan 2025 08:46:59 +0000
-Message-ID: <371977.r2560373283@nixpkgs.nixlore.dev>
-In-Reply-To: <371977@nixpkgs.nixlore.dev>
-References: <371977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpick: fix build with boost 1.86.0.
+Date: Sat, 18 Jan 2025 16:02:38 +0000
+Message-ID: <371989.rc1921097553@nixpkgs.nixlore.dev>
+In-Reply-To: <371989.patch.2f194c456a58@nixpkgs.nixlore.dev>
+References: <371989@nixpkgs.nixlore.dev> <371989.patch.2f194c456a58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371977#pullrequestreview-2560373283
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371989#discussion_r1921097553
+X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/gp/gpick/package.nix b/pkgs/by-name/gp/gpick/package.nix
+> @@ -2,11 +2,10 @@
+> [...]
+>    cmake,
+> -  wrapGAppsHook3,
+>    boost,
+> -  pkg-config,
+> -  gtk3,
+>    ragel,
+> +  pkg-config,
+> +  wrapGAppsHook3,
 
-Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
+Why move `pkg-config` and `wrapGAppsHook3` around? This could just be deleting `gtk3`.

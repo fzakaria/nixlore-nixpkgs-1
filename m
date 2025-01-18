@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conda: 24.9.2 -> 24.11.1
+Subject: Re: [PATCH 0/1] ayugram-desktop: 5.8.3 -> 5.10.3
 Date: Sat, 18 Jan 2025 22:13:33 +0000
-Message-ID: <374659.c2600179321@nixpkgs.nixlore.dev>
-In-Reply-To: <374659@nixpkgs.nixlore.dev>
-References: <374659@nixpkgs.nixlore.dev>
+Message-ID: <374793.c2600179325@nixpkgs.nixlore.dev>
+In-Reply-To: <374793@nixpkgs.nixlore.dev>
+References: <374793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374659#issuecomment-2600179321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374793#issuecomment-2600179325
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

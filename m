@@ -1,27 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "marcusnewton" <marcusnewton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-hass-agent: init at 11.1.2
-Date: Sat, 18 Jan 2025 00:38:05 +0000
-Message-ID: <374215.rc1920905682@nixpkgs.nixlore.dev>
-In-Reply-To: <374215.patch.3fae2f4a2797@nixpkgs.nixlore.dev>
-References: <374215@nixpkgs.nixlore.dev> <374215.patch.3fae2f4a2797@nixpkgs.nixlore.dev>
+Subject: Re: bat: error: failed to run custom build command for `bat v0.25.0`
+Date: Sat, 18 Jan 2025 01:00:37 +0000
+Message-ID: <374500.c2599437155@nixpkgs.nixlore.dev>
+In-Reply-To: <374500@nixpkgs.nixlore.dev>
+References: <374500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374215#discussion_r1920905682
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374500#issuecomment-2599437155
+X-GitHub-Login: marcusnewton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/go-hass-agent/package.nix b/pkgs/by-name/go/go-hass-agent/package.nix
-> @@ -0,0 +1,118 @@
-> [...]
-> +  glibc,
-> +  mage,
-> +  libglvnd,
-> +  xorg,
-> +}:
-> +let
-> +  mageArgs = "";
-> +in
-
-delete
+@jjpe I am also getting this with `cargo-expand`. Did you resolve this? For now I'm rolling back to `cargo-expand` version `1.0.96`

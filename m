@@ -1,45 +1,61 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] 3cpio: init at 0.8.0
-Date: Sat, 18 Jan 2025 21:44:37 +0000
-Message-ID: <374890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] 3cpio: init at 0.8.0
+Date: Sat, 18 Jan 2025 21:44:38 +0000
+Message-ID: <374890.patch.6ff813985964@nixpkgs.nixlore.dev>
+In-Reply-To: <374890@nixpkgs.nixlore.dev>
+References: <374890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374890/commits/6ff8139859648a7e585b5b36d092f2c5470149ad
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/_3/_3cpio/package.nix | 36 ++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/_3/_3cpio/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374890
-base-commit: dab3a6e781554f965bde3def0aa2fda4eb8f1708
+diff --git a/pkgs/by-name/_3/_3cpio/package.nix b/pkgs/by-name/_3/_3cpio/package.nix
+new file mode 100644
+index 000000000000..cd9020c80f60
+--- /dev/null
++++ b/pkgs/by-name/_3/_3cpio/package.nix
+@@ -0,0 +1,36 @@
++{
++  fetchFromGitHub,
++  lib,
++  lz4,
++  lzop,
++  nix-update-script,
++  rustPlatform,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "3cpio";
++  version = "0.8.0";
++
++  src = fetchFromGitHub {
++    owner = "bdrung";
++    repo = "3cpio";
++    tag = version;
++    hash = "sha256-1kdJSwe9v7ojdukj04/G/RDeEk0NVCXmiNoVaelqt4Y=";
++  };
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-axPghG1T5NZYzGRZBwtdBJ5tQh+h8/vep/EmL5ADCjE=";
++
++  # Tests attempt to access arbitrary filepaths
++  doCheck = false;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Manage initrd cpio archives";
++    homepage = "https://github.com/bdrung/3cpio";
++    license = lib.licenses.isc;
++    maintainers = [ lib.maintainers.jmbaur ];
++    mainProgram = "3cpio";
++  };
++}

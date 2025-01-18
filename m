@@ -1,29 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ld64: 951.9 -> 954.16
-Date: Sat, 18 Jan 2025 23:56:12 +0000
-Message-ID: <369988.rc1921283877@nixpkgs.nixlore.dev>
-In-Reply-To: <369988.rc1919170461@nixpkgs.nixlore.dev>
-References: <369988@nixpkgs.nixlore.dev> <369988.rc1919170461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ucc: CUDA fixups
+Date: Sat, 18 Jan 2025 23:56:38 +0000
+Message-ID: <369956.c2600305776@nixpkgs.nixlore.dev>
+In-Reply-To: <369956@nixpkgs.nixlore.dev>
+References: <369956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369988#discussion_r1921283877
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369956#issuecomment-2600305776
+X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ld/ld64/package.nix b/pkgs/by-name/ld/ld64/package.nix
-> @@ -84,84 +49,90 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      Symbol.h
-> +      Version.h
-> +      Version.inc.in
-> +      tapi.h
-> +    )
-> +    for header in "''${tapiHeaders[@]}"; do
-> +      cp ${libtapisrc}/include/tapi/$header subprojects/libtapi/tapi/$header
-> +    done
+👀 That looks like something with Python.. I hadn't updated in a week (the 9th to be exact), will give it a update later to see if I run into the same issues
 
-Alright. I personally think it would be simpler to just copy over the whole tree, but I don’t object to the way it’s done now. (I would probably have just `git subtree`d the entirety of `libtapi` into the repository too, anyway, so…)
+But this is what my flake's built against currently
+```
+❯ nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.8, NixOS, 25.05 (Warbler), 25.05.20250108.bffc22e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.25.3`
+ - nixpkgs: `/nix/store/v0g0bxsd5gw6k0jz2855f8h7l1218925-source`
 
-FWIW I would also be fine with pinning an exact `libtapi` commit in the file.
+```

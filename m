@@ -1,15 +1,33 @@
-From: "ser" <ser@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_peertube_6.3.3_=E2=86=92_7.0.1?=
-Date: Sat, 18 Jan 2025 09:38:18 +0000
-Message-ID: <374762.c2599648232@nixpkgs.nixlore.dev>
-In-Reply-To: <374762@nixpkgs.nixlore.dev>
-References: <374762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python313Packages.pylitterbot: 2023.5.1 -> 2024.0.0
+Date: Sat, 18 Jan 2025 09:49:21 +0000
+Message-ID: <374748.c2599651136@nixpkgs.nixlore.dev>
+In-Reply-To: <374748@nixpkgs.nixlore.dev>
+References: <374748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374762#issuecomment-2599648232
-X-GitHub-Login: ser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374748#issuecomment-2599651136
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, it took me a short while between checking the PRs and reporting an issue, but I hope it's not a big problem as it's not resolved.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374748`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- home-assistant-component-tests.litterrobot
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pylitterbot
+- python312Packages.pylitterbot.dist
+- python313Packages.pylitterbot
+- python313Packages.pylitterbot.dist

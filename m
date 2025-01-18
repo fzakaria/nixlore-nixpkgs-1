@@ -1,29 +1,28 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
-Date: Sat, 18 Jan 2025 15:33:07 +0000
-Message-ID: <373563.rc1921092703@nixpkgs.nixlore.dev>
-In-Reply-To: <373563.rc1918207756@nixpkgs.nixlore.dev>
-References: <373563@nixpkgs.nixlore.dev> <373563.rc1918207756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.traits: fix build
+Date: Sat, 18 Jan 2025 16:08:46 +0000
+Message-ID: <373698.rc1921098242@nixpkgs.nixlore.dev>
+In-Reply-To: <373698.patch.9f99c0e05ef3@nixpkgs.nixlore.dev>
+References: <373698@nixpkgs.nixlore.dev> <373698.patch.9f99c0e05ef3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#discussion_r1921092703
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373698#discussion_r1921098242
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyunormalize/default.nix b/pkgs/development/python-modules/pyunormalize/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/development/python-modules/traits/default.nix b/pkgs/development/python-modules/traits/default.nix
+> @@ -3,12 +3,15 @@
 > [...]
-> +  pname = "pyunormalize";
-> +  version = "16.0.0";
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "traits";
+>    version = "6.4.3";
+> -  format = "setuptools";
 > +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "mlodewijck";
-> +    repo = pname;
-> +    tag = "4b45c576567fb0293acb93a308c97cbaba3caa5f";
+> +  build-system = [ setuptools ];
 
-I force-pushed change for now.
-
-But there is still one pending thread on `eth-hash`, which I don't know yet how to resolve your comments.
+```suggestion
+```

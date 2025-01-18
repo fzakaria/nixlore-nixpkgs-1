@@ -1,47 +1,85 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "genga" <genga898@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waytrogen: init at 0.5.8
-Date: Sat, 18 Jan 2025 20:24:30 +0000
-Message-ID: <374883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waytrogen: init at 0.5.8
+Date: Sat, 18 Jan 2025 20:24:31 +0000
+Message-ID: <374883.patch.3473edffb04c@nixpkgs.nixlore.dev>
+In-Reply-To: <374883@nixpkgs.nixlore.dev>
+References: <374883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374883/commits/3473edffb04c189b6cb0223b6beef11465431365
 X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #374777
-Add [waytrogen](https://github.com/nikolaizombie1/waytrogen) to nixpkgs.
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+waytrogen: add platform
 ---
+ pkgs/by-name/wa/waytrogen/package.nix | 59 +++++++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/wa/waytrogen/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374883
-base-commit: d3dacdf7ad504061b8cbf3f88487961ef15b67c9
+diff --git a/pkgs/by-name/wa/waytrogen/package.nix b/pkgs/by-name/wa/waytrogen/package.nix
+new file mode 100644
+index 000000000000..561c5dbf55ab
+--- /dev/null
++++ b/pkgs/by-name/wa/waytrogen/package.nix
+@@ -0,0 +1,59 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  pkg-config,
++  wrapGAppsHook4,
++  glib,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "waytrogen";
++  version = "0.5.8";
++
++  src = fetchFromGitHub {
++    owner = "nikolaizombie1";
++    repo = "waytrogen";
++    tag = version;
++    hash = "sha256-tq5cC0Z0kmrYopOGbdoAERBHQXrAw799zWdQP06rTYw=";
++  };
++
++  cargoHash = "sha256-05YfQBezDbQ8KfNvl/4Av5vf/rxJU3Ej6RDgSnSfjtM=";
++
++  nativeBuildInputs = [
++    pkg-config
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    glib
++  ];
++
++  postBuild = ''
++    install -Dm644 org.Waytrogen.Waytrogen.gschema.xml -t $out/share/gsettings-schemas/$name/glib-2.0/schemas
++    glib-compile-schemas $out/share/gsettings-schemas/$name/glib-2.0/schemas
++  '';
++
++  postInstall = ''
++    install -Dm644 waytrogen.desktop $out/share/applications/waytrogen.desktop
++    install -Dm644 README-Assets/WaytrogenLogo.svg $out/share/icons/hicolor/scalable/apps/waytrogen.svg
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Lightning fast wallpaper setter for Wayland";
++    longDescription = ''
++      A GUI wallpaper setter for Wayland that is a spiritual successor
++      for the minimalistic wallpaper changer for X11 nitrogen. Written purely
++      in the Rust 🦀 programming language. Supports hyprpaper, swaybg, mpvpaper and swww wallpaper changers.
++    '';
++    homepage = "https://github.com/nikolaizombie1/waytrogen";
++    changelog = "https://github.com/nikolaizombie1/waytrogen/releases/tag/${version}";
++    license = lib.licenses.unlicense;
++    maintainers = with lib.maintainers; [ genga898 ];
++    mainProgram = "waytrogen";
++    platforms = lib.platforms.linux;
++  };
++}

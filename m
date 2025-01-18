@@ -1,47 +1,30 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] raycast: 1.88.4 -> 1.89.0
-Date: Sat, 18 Jan 2025 10:56:39 +0000
-Message-ID: <374774.patch.5d11bd587090@nixpkgs.nixlore.dev>
-In-Reply-To: <374774@nixpkgs.nixlore.dev>
-References: <374774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.llama-cpp-python: enable for Darwin
+Date: Sat, 18 Jan 2025 10:57:16 +0000
+Message-ID: <374698.rc1921044109@nixpkgs.nixlore.dev>
+In-Reply-To: <374698.rc1920935910@nixpkgs.nixlore.dev>
+References: <374698@nixpkgs.nixlore.dev> <374698.rc1920935910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374774/commits/5d11bd58709003af95eb6558cca900f46af90cf7
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374698#discussion_r1921044109
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.raycast.com/changelog/1-89-0
-(cherry picked from commit c8ba1d6fa042515d2f26bdf03fea613c6c7dcca9)
----
- pkgs/by-name/ra/raycast/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/llama-cpp-python/default.nix b/pkgs/development/python-modules/llama-cpp-python/default.nix
+> @@ -99,7 +105,9 @@ buildPythonPackage rec {
+>  
+>    passthru = {
+>      updateScript = gitUpdater { rev-prefix = "v"; };
+> -    tests.llama-cpp-python = llama-cpp-python.override { cudaSupport = true; };
+> +    tests.llama-cpp-python = llama-cpp-python.override {
 
-diff --git a/pkgs/by-name/ra/raycast/package.nix b/pkgs/by-name/ra/raycast/package.nix
-index 828ac219fd30..2e794fc3a8de 100644
---- a/pkgs/by-name/ra/raycast/package.nix
-+++ b/pkgs/by-name/ra/raycast/package.nix
-@@ -12,19 +12,19 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "raycast";
--  version = "1.88.4";
-+  version = "1.89.0";
- 
-   src =
-     {
-       aarch64-darwin = fetchurl {
-         name = "Raycast.dmg";
-         url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=arm";
--        hash = "sha256-q3pX/mOl/u9KMcAfvXm4giYKjnTB903N1ibubvaO9Uw=";
-+        hash = "sha256-v/0Sg7f/pf7wt7r0+ewSXGKgBqMFnOwldKQUwKQ8Fz0=";
-       };
-       x86_64-darwin = fetchurl {
-         name = "Raycast.dmg";
-         url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=x86_64";
--        hash = "sha256-l61AVKx+aYmgnVK8d+by2pKiu1cIAueLipRjOzCvib4=";
-+        hash = "sha256-UIdoFcnXeCpf1CSBTmdxkP5uKz+WoJt5u5u6MXCqnG4=";
-       };
-     }
-     .${stdenvNoCC.system} or (throw "raycast: ${stdenvNoCC.system} is unsupported.");
+Yes, you can set
+```nix
+tests = lib.optionalAttrs (stdenvTarget.hostPlatform.isLinux) {
+  withCuda = llama-cpp-python.override {
+    cudaSupport = true;
+  };
+};
+```

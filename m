@@ -1,15 +1,15 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "DCsunset" <DCsunset@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_libnvidia-container_1.9.0_=E2=86=92_1.16.1?=
-Date: Mon, 13 Jan 2025 18:13:40 +0000
-Message-ID: <340865.closed.1736792020@nixpkgs.nixlore.dev>
-In-Reply-To: <340865@nixpkgs.nixlore.dev>
-References: <340865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/soju: add option to overwrite generated configFile
+Date: Sat, 18 Jan 2025 00:42:57 +0000
+Message-ID: <340583.c2599423704@nixpkgs.nixlore.dev>
+In-Reply-To: <340583@nixpkgs.nixlore.dev>
+References: <340583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340865
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340583#issuecomment-2599423704
+X-GitHub-Login: DCsunset
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@malte-v Do you have any suggestions on this PR? (it has been here for a few months)

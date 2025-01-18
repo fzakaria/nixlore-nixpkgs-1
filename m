@@ -1,46 +1,26 @@
-From: "XYenon" <i@xyenon.bid>
+From: "kenranunderscore" <kenranunderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zug: add a patch to include algorithm
-Date: Sat, 18 Jan 2025 09:30:54 +0000
-Message-ID: <374765.patch.5a0d513116ae@nixpkgs.nixlore.dev>
-In-Reply-To: <374765@nixpkgs.nixlore.dev>
-References: <374765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcli: 2.2.0 -> 2.6.0
+Date: Sat, 18 Jan 2025 09:36:10 +0000
+Message-ID: <374763.c2599647671@nixpkgs.nixlore.dev>
+In-Reply-To: <374763@nixpkgs.nixlore.dev>
+References: <374763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374765/commits/5a0d513116ae47e63f9f9de41d64c975d2f2d90d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374763#issuecomment-2599647671
+X-GitHub-Login: kenranunderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix `error: 'sort' is not a member of 'std'; did you mean 'qsort'?`
+## `nixpkgs-review` result
 
-(cherry picked from commit 70515a57c4ca8d7aa3622f721f97877f41d3ca95)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374763`
+
 ---
- pkgs/by-name/zu/zug/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/zu/zug/package.nix b/pkgs/by-name/zu/zug/package.nix
-index 6f87be40e1e6..5b66fadc505b 100644
---- a/pkgs/by-name/zu/zug/package.nix
-+++ b/pkgs/by-name/zu/zug/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   cmake,
-   boost,
- }:
-@@ -15,6 +16,12 @@ stdenv.mkDerivation rec {
-     rev = "v${version}";
-     hash = "sha256-7xTMDhPIx1I1PiYNanGUsK8pdrWuemMWM7BW+NQs2BQ=";
-   };
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/arximboldi/zug/commit/c8c74ada30d931e40636c13763b892f20d3ce1ae.patch";
-+      hash = "sha256-0x+ScRnziBeyHWYJowcVb2zahkcK2qKrMVVk2twhtHA=";
-+    })
-+  ];
-   nativeBuildInputs = [
-     cmake
-   ];
+  :white_check_mark: 1 package built:
+
+- gcli

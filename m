@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/stdenv: accurately describe propagatedNativeBuildInputs
-Date: Sat, 18 Jan 2025 13:33:40 +0000
-Message-ID: <354341.merged.1737207220@nixpkgs.nixlore.dev>
-In-Reply-To: <354341@nixpkgs.nixlore.dev>
-References: <354341@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_wings_2.2.4_=E2=86=92_2.4.1?=
+Date: Sat, 18 Jan 2025 16:57:17 +0000
+Message-ID: <354245.c2599787719@nixpkgs.nixlore.dev>
+In-Reply-To: <354245@nixpkgs.nixlore.dev>
+References: <354245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354341
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354245#issuecomment-2599787719
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3838482c1ad14524f29aa2561b972aa0c3437a1.
+Updated ticket to v2.4.1

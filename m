@@ -1,19 +1,17 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [egl, nvidia] `osu-lazer` returns `libEGL warning: egl: failed to create dri2 screen`
-Date: Sat, 18 Jan 2025 11:31:24 +0000
-Message-ID: <372135.c2599680021@nixpkgs.nixlore.dev>
-In-Reply-To: <372135@nixpkgs.nixlore.dev>
-References: <372135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readest: init at 0.9.7
+Date: Sat, 18 Jan 2025 12:36:55 +0000
+Message-ID: <372249.r2560416277@nixpkgs.nixlore.dev>
+In-Reply-To: <372249@nixpkgs.nixlore.dev>
+References: <372249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372135#issuecomment-2599680021
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372249#pullrequestreview-2560416277
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hello again,
-would this in some way be related to egl-wayland? Is it not packaged correctly under nixpkgs somehow? I'm not sure exactly how it works but we could tag those maintainers if it may be related.
+Approved.
 
-edit:
-Can confirm multiple others on Nvidia also experiencing this issue. Might be a packaging issue somehow? Not sure.
+Reviewed-by: linsui <linsui@users.noreply.github.com>

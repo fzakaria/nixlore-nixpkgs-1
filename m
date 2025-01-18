@@ -1,49 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.hyrule: 0.7.0 -> 0.8.0
-Date: Sat, 18 Jan 2025 02:58:37 +0000
-Message-ID: <374705.patch.e59725c70b03@nixpkgs.nixlore.dev>
-In-Reply-To: <374705@nixpkgs.nixlore.dev>
-References: <374705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] python314: 3.14.0a2 -> 3.14.0a4
+Date: Sat, 18 Jan 2025 02:59:14 +0000
+Message-ID: <374679.c2599488774@nixpkgs.nixlore.dev>
+In-Reply-To: <374679@nixpkgs.nixlore.dev>
+References: <374679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374705/commits/e59725c70b037bc7113400ad65c264b0e7fc25b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374679#issuecomment-2599488774
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hylang/hyrule/releases/tag/0.8.0
----
- pkgs/development/python-modules/hyrule/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/hyrule/default.nix b/pkgs/development/python-modules/hyrule/default.nix
-index 5cb46020ff4b..3b5477200b69 100644
---- a/pkgs/development/python-modules/hyrule/default.nix
-+++ b/pkgs/development/python-modules/hyrule/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "hyrule";
--  version = "0.7.0";
-+  version = "0.8.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "hylang";
-     repo = "hyrule";
-     tag = version;
--    hash = "sha256-w1Q2w/P1bDt/F1+zTkUFi5PxycXXE3p0qadfBcyWElg=";
-+    hash = "sha256-FJ7iu+ohbe4nhADka2OC+JHAmwZkkJgFVLyHD0Fms1E=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Utility library for the Hy programming language";
-     homepage = "https://github.com/hylang/hyrule";
--    changelog = "https://github.com/hylang/hylure/releases/tag/${version}";
-+    changelog = "https://github.com/hylang/hyrule/releases/tag/${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ];
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374679`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python314
+- python314.debug
+- python314FreeThreading
+- python314FreeThreading.debug
+- python314Full
+- python314Full.debug
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python314
+- python314.debug
+- python314FreeThreading
+- python314FreeThreading.debug
+- python314Full
+- python314Full.debug
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- python314
+- python314FreeThreading
+- python314Full
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- python314
+- python314FreeThreading
+- python314Full

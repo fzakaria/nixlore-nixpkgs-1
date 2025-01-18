@@ -1,47 +1,55 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "Linus Karl" <linus@lotz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] linuxKernel.kernels.linux_zen: 6.12.2-zen1 -> 6.12.10-zen1; linuxKernel.kernels.linux_lqx: 6.12.2-lqx1 -> 6.12.10-lqx1
-Date: Sat, 18 Jan 2025 00:41:12 +0000
-Message-ID: <374687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] linuxKernel.kernels.linux_zen: fix update script
+Date: Sat, 18 Jan 2025 00:41:13 +0000
+Message-ID: <374687.patch.e5007e43b073@nixpkgs.nixlore.dev>
+In-Reply-To: <374687@nixpkgs.nixlore.dev>
+References: <374687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374687/commits/e5007e43b0733016f975bebce222f3918cf5131f
 X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed the zen kernel update script since it did no longer work after the formatting slightly changed from the global nixfmt change. I also updated zen and lqx kernels to their latest version
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/update-zen.py | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374687
-base-commit: 622926a4d0ee190a8f5cfce969a072c63a174904
+diff --git a/pkgs/os-specific/linux/kernel/update-zen.py b/pkgs/os-specific/linux/kernel/update-zen.py
+index a8a363761b10..5fe19ef8cb84 100755
+--- a/pkgs/os-specific/linux/kernel/update-zen.py
++++ b/pkgs/os-specific/linux/kernel/update-zen.py
+@@ -64,24 +64,24 @@ def update_file(relpath, variant, version, suffix, sha256):
+         for line in f:
+             result = line
+             result = re.sub(
+-                fr'^      version = ".+"; #{variant}',
+-                f'      version = "{version}"; #{variant}',
++                fr'^      version = ".+"; # {variant}',
++                f'      version = "{version}"; # {variant}',
+                 result)
+             result = re.sub(
+-                fr'^      suffix = ".+"; #{variant}',
+-                f'      suffix = "{suffix}"; #{variant}',
++                fr'^      suffix = ".+"; # {variant}',
++                f'      suffix = "{suffix}"; # {variant}',
+                 result)
+             result = re.sub(
+-                fr'^      sha256 = ".+"; #{variant}',
+-                f'      sha256 = "{sha256}"; #{variant}',
++                fr'^      sha256 = ".+"; # {variant}',
++                f'      sha256 = "{sha256}"; # {variant}',
+                 result)
+             print(result, end='')
+ 
+ 
+ def read_file(relpath, variant):
+     file_path = os.path.join(DIR, relpath)
+-    re_version = re.compile(fr'^\s*version = "(.+)"; #{variant}')
+-    re_suffix = re.compile(fr'^\s*suffix = "(.+)"; #{variant}')
++    re_version = re.compile(fr'^\s*version = "(.+)"; # {variant}')
++    re_suffix = re.compile(fr'^\s*suffix = "(.+)"; # {variant}')
+     version = None
+     suffix = None
+     with fileinput.FileInput(file_path, mode='r') as f:

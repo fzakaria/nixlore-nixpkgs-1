@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] simple-live-app: 1.7.5 -> 1.7.6
-Date: Sat, 18 Jan 2025 22:13:30 +0000
-Message-ID: <373760.c2600179286@nixpkgs.nixlore.dev>
-In-Reply-To: <373760@nixpkgs.nixlore.dev>
-References: <373760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gui-for-singbox: 1.9.0 -> 1.9.1
+Date: Sat, 18 Jan 2025 22:13:31 +0000
+Message-ID: <374018.c2600179299@nixpkgs.nixlore.dev>
+In-Reply-To: <374018@nixpkgs.nixlore.dev>
+References: <374018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373760#issuecomment-2600179286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374018#issuecomment-2600179299
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

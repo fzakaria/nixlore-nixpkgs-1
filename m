@@ -1,223 +1,49 @@
-From: "Chris Dombroski" <cdombroski@gmail.com>
+From: =?utf-8?q?Motiejus_Jak=C5=A1tys?= <motiejus@jakstys.lt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] nixos/zwave-js-ui: init module
-Date: Sat, 18 Jan 2025 19:15:52 +0000
-Message-ID: <374868.patch.7443b8661211@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] nixos/headscale: remove much-loosened-up server_url check
+Date: Sat, 18 Jan 2025 19:15:53 +0000
+Message-ID: <374868.patch.b9d7fc47cd01@nixpkgs.nixlore.dev>
 In-Reply-To: <374868@nixpkgs.nixlore.dev>
 References: <374868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/7443b8661211144b2d05c900635a1fb6b05e1c65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/b9d7fc47cd01e9279bd23ee6b2bad353c67f46ed
 X-GitHub-Login: jrhahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Provides systemd service and allows configuration of data directory
----
- .../manual/release-notes/rl-2505.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- .../services/home-automation/zwave-js-ui.nix  | 120 ++++++++++++++++++
- nixos/tests/all-tests.nix                     |   1 +
- nixos/tests/zwave-js-ui.nix                   |  31 +++++
- 5 files changed, 155 insertions(+)
- create mode 100644 nixos/modules/services/home-automation/zwave-js-ui.nix
- create mode 100644 nixos/tests/zwave-js-ui.nix
+server_url check [has been loosened upstream][1] and backported to
+NixOS[2]. The new, much looser check, is not practical to be implemented
+in Nix (you are welcome to give it a try; I've implemented the original
+one).
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index 9aa01ef0b4b7..b41b90be7b73 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -69,6 +69,8 @@
+Since the surface area is much smaller now (and the scenario much less
+common), I think we can remove this assertion altogether.
+
+[1]: https://github.com/juanfont/headscale/pull/2248
+[2]: https://github.com/NixOS/nixpkgs/pull/358255
+---
+ nixos/modules/services/networking/headscale.nix | 10 ----------
+ 1 file changed, 10 deletions(-)
+
+diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
+index 495dc6650e60..bca8493c867f 100644
+--- a/nixos/modules/services/networking/headscale.nix
++++ b/nixos/modules/services/networking/headscale.nix
+@@ -559,16 +559,6 @@ in
  
- - [crab-hole](https://github.com/LuckyTurtleDev/crab-hole), a cross platform Pi-hole clone written in Rust using hickory-dns/trust-dns. Available as [services.crab-hole](#opt-services.crab-hole.enable).
- 
-+- [zwave-js-ui](https://zwave-js.github.io/zwave-js-ui/), a full featured Z-Wave Control Panel and MQTT Gateway. Available as [services.zwave-js-ui](#opt-services.zwave-js-ui.enable).
-+
- - [Amazon CloudWatch Agent](https://github.com/aws/amazon-cloudwatch-agent), the official telemetry collector for AWS CloudWatch and AWS X-Ray. Available as [services.amazon-cloudwatch-agent](options.html#opt-services.amazon-cloudwatch-agent.enable).
- 
- - [Bat](https://github.com/sharkdp/bat), a {manpage}`cat(1)` clone with wings. Available as [programs.bat](options.html#opt-programs.bat).
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index f0700c5be267..c95cd32f5a58 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -668,6 +668,7 @@
-   ./services/home-automation/wyoming/satellite.nix
-   ./services/home-automation/zigbee2mqtt.nix
-   ./services/home-automation/zwave-js.nix
-+  ./services/home-automation/zwave-js-ui.nix
-   ./services/logging/SystemdJournal2Gelf.nix
-   ./services/logging/awstats.nix
-   ./services/logging/filebeat.nix
-diff --git a/nixos/modules/services/home-automation/zwave-js-ui.nix b/nixos/modules/services/home-automation/zwave-js-ui.nix
-new file mode 100644
-index 000000000000..631986510b4f
---- /dev/null
-+++ b/nixos/modules/services/home-automation/zwave-js-ui.nix
-@@ -0,0 +1,120 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+let
-+  inherit (lib)
-+    getExe
-+    mkIf
-+    mkEnableOption
-+    mkOption
-+    mkPackageOption
-+    types
-+    ;
-+  cfg = config.services.zwave-js-ui;
-+in
-+{
-+  options.services.zwave-js-ui = {
-+    enable = mkEnableOption "zwave-js-ui";
-+
-+    package = mkPackageOption pkgs "zwave-js-ui" { };
-+
-+    serialPort = mkOption {
-+      type = types.path;
-+      description = ''
-+        Serial port for the Z-Wave controller.
-+
-+        Only used to grant permissions to the device; must be additionally configured in the application
-+      '';
-+      example = "/dev/serial/by-id/usb-example";
-+    };
-+
-+    settings = mkOption {
-+      type = types.submodule {
-+        freeformType =
-+          with types;
-+          attrsOf (
-+            nullOr (oneOf [
-+              str
-+              path
-+              package
-+            ])
-+          );
-+
-+        options = {
-+          STORE_DIR = mkOption {
-+            type = types.str;
-+            default = "%S/zwave-js-ui";
-+            visible = false;
-+            readOnly = true;
-+          };
-+
-+          ZWAVEJS_EXTERNAL_CONFIG = mkOption {
-+            type = types.str;
-+            default = "%S/zwave-js-ui/.config-db";
-+            visible = false;
-+            readOnly = true;
-+          };
-+        };
-+      };
-+
-+      description = ''
-+        Extra environment variables passed to the zwave-js-ui process.
-+
-+        Check <https://zwave-js.github.io/zwave-js-ui/#/guide/env-vars> for possible options
-+      '';
-+      example = {
-+        HOST = "::";
-+        PORT = "8091";
-+      };
-+    };
-+  };
-+  config = mkIf cfg.enable {
-+    systemd.services.zwave-js-ui = {
-+      environment = cfg.settings;
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = {
-+        ExecStart = getExe cfg.package;
-+        RuntimeDirectory = "zwave-js-ui";
-+        StateDirectory = "zwave-js-ui";
-+        RootDirectory = "%t/zwave-js-ui";
-+        BindReadOnlyPaths = [
-+          "/nix/store"
-+        ];
-+        DeviceAllow = [ cfg.serialPort ];
-+        DynamicUser = true;
-+        SupplementaryGroups = [ "dialout" ];
-+        CapabilityBoundingSet = [ "" ];
-+        RestrictAddressFamilies = "AF_INET AF_INET6";
-+        DevicePolicy = "closed";
-+        LockPersonality = true;
-+        MemoryDenyWriteExecute = false;
-+        NoNewPrivileges = true;
-+        PrivateUsers = true;
-+        PrivateTmp = true;
-+        ProtectClock = true;
-+        ProtectControlGroups = true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernalTunables = true;
-+        ProtectProc = "invisible";
-+        ProcSubset = "pid";
-+        RemoveIPC = true;
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [
-+          "@system-service @pkey"
-+          "~@privileged @resources"
-+        ];
-+        UMask = "0077";
-+      };
-+    };
-+  };
-+  meta.maintainers = with lib.maintainers; [ cdombroski ];
-+}
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 985859cf20fb..622d43d4080b 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1204,4 +1204,5 @@ in {
-   zrepl = handleTest ./zrepl.nix {};
-   zsh-history = handleTest ./zsh-history.nix {};
-   zwave-js = handleTest ./zwave-js.nix {};
-+  zwave-js-ui = handleTest ./zwave-js-ui.nix {};
- }
-diff --git a/nixos/tests/zwave-js-ui.nix b/nixos/tests/zwave-js-ui.nix
-new file mode 100644
-index 000000000000..3aa90d75bb2e
---- /dev/null
-+++ b/nixos/tests/zwave-js-ui.nix
-@@ -0,0 +1,31 @@
-+import ./make-test-python.nix (
-+  { lib, ... }:
-+  {
-+    name = "zwave-js-ui";
-+    meta.maintainers = with lib.maintainers; [ cdombroski ];
-+
-+    nodes = {
-+      machine =
-+        { ... }:
-+        {
-+          services.zwave-js-ui = {
-+            enable = true;
-+            serialPort = "/dev/null";
-+            settings = {
-+              HOST = "::";
-+              PORT = "9999";
-+            };
-+          };
-+        };
-+    };
-+
-+    testScript = ''
-+      start_all()
-+
-+      machine.wait_for_unit("zwave-js-ui.service")
-+      machine.wait_for_open_port(9999)
-+      machine.wait_until_succeeds("journalctl --since -1m --unit zwave-js-ui --grep 'Listening on port 9999host :: protocol HTTP'")
-+      machine.wait_for_file("/var/lib/zwave-js-ui/nodes.json")
-+    '';
-+  }
-+)
+   config = lib.mkIf cfg.enable {
+     assertions = [
+-      {
+-        # This is stricter than it needs to be but is exactly what upstream does:
+-        # https://github.com/kradalby/headscale/blob/adc084f20f843d7963c999764fa83939668d2d2c/hscontrol/types/config.go#L799
+-        assertion =
+-          with cfg.settings;
+-          dns.use_username_in_magic_dns or false
+-          || dns.base_domain == ""
+-          || !lib.hasInfix dns.base_domain server_url;
+-        message = "server_url cannot contain the base_domain, this will cause the headscale server and embedded DERP to become unreachable from the Tailscale node.";
+-      }
+       {
+         assertion = with cfg.settings; dns.magic_dns -> dns.base_domain != "";
+         message = "dns.base_domain must be set when using MagicDNS";

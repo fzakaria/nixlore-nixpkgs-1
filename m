@@ -1,27 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "arikgrahl" <arikgrahl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepsearch-glm: init at 1.0.0
-Date: Sat, 18 Jan 2025 13:49:17 +0000
-Message-ID: <374670.rc1921068092@nixpkgs.nixlore.dev>
-In-Reply-To: <374670.patch.55400f8d3c63@nixpkgs.nixlore.dev>
-References: <374670@nixpkgs.nixlore.dev> <374670.patch.55400f8d3c63@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ingress2gateway: 0.3.0 -> 0.4.0
+Date: Sat, 18 Jan 2025 13:50:39 +0000
+Message-ID: <374796.r2560427905@nixpkgs.nixlore.dev>
+In-Reply-To: <374796@nixpkgs.nixlore.dev>
+References: <374796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374670#discussion_r1921068092
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374796#pullrequestreview-2560427905
+X-GitHub-Login: arikgrahl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/deepsearch-glm/default.nix b/pkgs/development/python-modules/deepsearch-glm/default.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +    pkg-config
-> +  ];
-> +
-> +  build-system = [ poetry-core ];
-> +
-> +  env = {
-> +    NIX_CFLAGS_COMPILE = "-I${lib.getDev utf8cpp}/include/utf8cpp";
-> +    USE_SYSTEM_DEPS = true;
+Approved.
 
-Is this environment variable a duplicate of cmakeFlags?
+Reviewed-by: arikgrahl <arikgrahl@users.noreply.github.com>

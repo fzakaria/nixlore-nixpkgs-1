@@ -1,37 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_11/13]_loupe:_47.2_=E2=86=92_47.4?=
-Date: Sat, 18 Jan 2025 03:30:14 +0000
-Message-ID: <374709.patch.7e9ee5bcbd6b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_12/13]_mutter:_47.3_=E2=86=92_47.4?=
+Date: Sat, 18 Jan 2025 03:30:15 +0000
+Message-ID: <374709.patch.8d1227438027@nixpkgs.nixlore.dev>
 In-Reply-To: <374709@nixpkgs.nixlore.dev>
 References: <374709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374709/commits/7e9ee5bcbd6b87b220cde6fa019f5eefbcbf7790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374709/commits/8d1227438027daa485637064fd1e288d22fe7742
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/loupe/-/compare/47.2...47.4
+https://gitlab.gnome.org/GNOME/mutter/-/compare/47.3...47.4
 ---
- pkgs/by-name/lo/loupe/package.nix | 4 ++--
+ pkgs/by-name/mu/mutter/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/lo/loupe/package.nix b/pkgs/by-name/lo/loupe/package.nix
-index 2dca4a4638c4..131214d8e5c0 100644
---- a/pkgs/by-name/lo/loupe/package.nix
-+++ b/pkgs/by-name/lo/loupe/package.nix
-@@ -23,11 +23,11 @@
+diff --git a/pkgs/by-name/mu/mutter/package.nix b/pkgs/by-name/mu/mutter/package.nix
+index 6ae910725240..e0fc11bb8223 100644
+--- a/pkgs/by-name/mu/mutter/package.nix
++++ b/pkgs/by-name/mu/mutter/package.nix
+@@ -68,7 +68,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "loupe";
--  version = "47.2";
+   pname = "mutter";
+-  version = "47.3";
 +  version = "47.4";
  
+   outputs = [
+     "out"
+@@ -79,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
    src = fetchurl {
-     url = "mirror://gnome/sources/loupe/${lib.versions.major finalAttrs.version}/loupe-${finalAttrs.version}.tar.xz";
--    hash = "sha256-bgRu/k965X7idI1S0dBzVsdEnSBKPTHQtCNnqAGXShU=";
-+    hash = "sha256-jckmgpqcM4gAyPQytaNHJG5ty9mtLdGiTEmOr90+ias=";
+     url = "mirror://gnome/sources/mutter/${lib.versions.major finalAttrs.version}/mutter-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-dkIa9vkFCc/fGrhR1e5YJx4n6Uqo99tSHVqgba6mxWA=";
++    hash = "sha256-9TH8AObsbbtXCzv5QrZJD3qT35HEwmepGLTSr+khG9o=";
    };
  
-   patches = [
+   mesonFlags = [

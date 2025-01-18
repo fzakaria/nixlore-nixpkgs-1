@@ -1,15 +1,30 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: unbreak build on aarch64-linux
-Date: Sat, 18 Jan 2025 01:49:42 +0000
-Message-ID: <374695.merged.1737164982@nixpkgs.nixlore.dev>
-In-Reply-To: <374695@nixpkgs.nixlore.dev>
-References: <374695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] python313Packages.pyeiscp: init at 0.0.7
+Date: Sat, 18 Jan 2025 01:50:24 +0000
+Message-ID: <374696.c2599462327@nixpkgs.nixlore.dev>
+In-Reply-To: <374696@nixpkgs.nixlore.dev>
+References: <374696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374695
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374696#issuecomment-2599462327
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as e81835fbd559d780d1928f00c009bde3c9e012fa.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374696`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.onkyo
+- python311Packages.pyeiscp
+- python311Packages.pyeiscp.dist
+- python312Packages.pyeiscp
+- python312Packages.pyeiscp.dist

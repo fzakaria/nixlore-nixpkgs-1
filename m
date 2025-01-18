@@ -1,50 +1,104 @@
-From: "cything" <cything@users.noreply.github.com>
+From: "cy" <cy@cy7.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] schismtracker: 20240809 -> 20241226
-Date: Sat, 18 Jan 2025 06:18:12 +0000
-Message-ID: <374726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] schismtracker: 20240809 -> 20241226
+Date: Sat, 18 Jan 2025 06:18:13 +0000
+Message-ID: <374726.patch.8e7f27259cc4@nixpkgs.nixlore.dev>
+In-Reply-To: <374726@nixpkgs.nixlore.dev>
+References: <374726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374726/commits/8e7f27259cc4f58a1326fde0a7eed6829575ffe4
 X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Changelog: https://github.com/schismtracker/schismtracker/releases/tag/20241226
-
-Also added `nix-update-script` and tested that it works
-
-Resolves #373016
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+changelog: https://github.com/schismtracker/schismtracker/releases/tag/20241226
 ---
+ .../audio/schismtracker/default.nix           | 45 +++++++++++++------
+ 1 file changed, 32 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374726
-base-commit: 0d201748401e344596909ccc5a77555be8a45f4d
+diff --git a/pkgs/applications/audio/schismtracker/default.nix b/pkgs/applications/audio/schismtracker/default.nix
+index faa298c06f63..b35fdd3013c7 100644
+--- a/pkgs/applications/audio/schismtracker/default.nix
++++ b/pkgs/applications/audio/schismtracker/default.nix
+@@ -9,17 +9,19 @@
+   SDL2,
+   libXext,
+   Cocoa,
++  utf8proc,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "schismtracker";
+-  version = "20240809";
++  version = "20241226";
+ 
+   src = fetchFromGitHub {
+-    owner = pname;
+-    repo = pname;
+-    rev = version;
+-    sha256 = "sha256-J4al7XU+vvehDnp2fRrVesWyUN4i63g5btUkjarpXbk=";
++    owner = "schismtracker";
++    repo = "schismtracker";
++    tag = version;
++    hash = "sha256-CZc5rIAgEydb8JhtkRSqEB9PI7TC58oJZg939GIEiMs=";
+   };
+ 
+   # If we let it try to get the version from git, it will fail and fall back
+@@ -30,9 +32,21 @@ stdenv.mkDerivation rec {
+       --replace-fail 'git log' 'echo ${version} #'
+   '';
+ 
+-  configureFlags = [
+-    "--enable-dependency-tracking"
+-  ] ++ lib.optional stdenv.hostPlatform.isDarwin "--disable-sdltest";
++  configureFlags =
++    [
++      (lib.enableFeature true "dependency-tracking")
++      (lib.withFeature true "sdl2")
++      (lib.enableFeature true "sdl2-linking")
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      (lib.enableFeature true "alsa")
++      (lib.enableFeature true "alsa-linking")
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      (lib.enableFeature false "sdltest")
++    ];
++
++  strictDeps = true;
+ 
+   nativeBuildInputs = [
+     autoreconfHook
+@@ -41,7 +55,10 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs =
+-    [ SDL2 ]
++    [
++      SDL2
++      utf8proc
++    ]
+     ++ lib.optionals stdenv.hostPlatform.isLinux [
+       alsa-lib
+       libXext
+@@ -56,12 +73,14 @@ stdenv.mkDerivation rec {
+       --replace '-lSDL2main' '-lSDL2'
+   '';
+ 
+-  meta = with lib; {
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
+     description = "Music tracker application, free reimplementation of Impulse Tracker";
+     homepage = "https://schismtracker.org/";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ ftrvxmtrx ];
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ ftrvxmtrx ];
+     mainProgram = "schismtracker";
+   };
+ }

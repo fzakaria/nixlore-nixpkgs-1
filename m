@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutris: 0.5.17 -> 0.5.18
-Date: Fri, 17 Jan 2025 21:51:31 +0000
-Message-ID: <361017.c2599274374@nixpkgs.nixlore.dev>
-In-Reply-To: <361017@nixpkgs.nixlore.dev>
-References: <361017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci: add github action to evaluate nixos options
+Date: Sat, 18 Jan 2025 15:50:19 +0000
+Message-ID: <360876.c2599765920@nixpkgs.nixlore.dev>
+In-Reply-To: <360876@nixpkgs.nixlore.dev>
+References: <360876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361017#issuecomment-2599274374
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360876#issuecomment-2599765920
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #374649
+Abandoned. Feel free to take over but maybe not so important. We usually don't change nixos option in staging.

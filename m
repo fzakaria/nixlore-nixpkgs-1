@@ -1,19 +1,20 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: rename thinnerthinker -> boralg
-Date: Sat, 18 Jan 2025 18:10:04 +0000
-Message-ID: <374853.r2560497028@nixpkgs.nixlore.dev>
-In-Reply-To: <374853@nixpkgs.nixlore.dev>
-References: <374853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] rcu: Fix running it
+Date: Sat, 18 Jan 2025 18:10:26 +0000
+Message-ID: <374856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374853#pullrequestreview-2560497028
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374856
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #371625.
 
-GitHub ID remains unchanged. Looks fine.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374856
+base-commit: ca120ed75ef5501f6d3f0c807517f0910d1e8b7a

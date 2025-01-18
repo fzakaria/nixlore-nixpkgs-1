@@ -1,79 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.lupa: 2.2 -> 2.4
-Date: Sat, 18 Jan 2025 04:53:35 +0000
-Message-ID: <374514.c2599527497@nixpkgs.nixlore.dev>
-In-Reply-To: <374514@nixpkgs.nixlore.dev>
-References: <374514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make gradle update script runnable on macos
+Date: Sat, 18 Jan 2025 04:56:51 +0000
+Message-ID: <374074.c2599528742@nixpkgs.nixlore.dev>
+In-Reply-To: <374074@nixpkgs.nixlore.dev>
+References: <374074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374514#issuecomment-2599527497
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374074#issuecomment-2599528742
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 374514`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.lupa
-- python312Packages.optuna
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-pipeline
-- python313Packages.lupa
-- python313Packages.optuna
-- python313Packages.pyannote-pipeline
-- whisper-ctranslate2
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- whisper-ctranslate2 <https://gist.github.com/natsukium/418376d76730a6c9043dd96c10249915>
-
-  :white_check_mark: 7 packages built:
-
-- python312Packages.lupa
-- python312Packages.optuna
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-pipeline
-- python313Packages.lupa
-- python313Packages.optuna
-- python313Packages.pyannote-pipeline
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.lupa
-- python312Packages.optuna
-- python312Packages.pyannote-pipeline
-- python313Packages.lupa
-- python313Packages.optuna
-- python313Packages.pyannote-pipeline
-
----
-### `aarch64-darwin`
-
-  :x: 2 packages failed to build:
-
-- python312Packages.pyannote-audio
-- whisper-ctranslate2
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.lupa
-- python312Packages.optuna
-- python312Packages.pyannote-pipeline
-- python313Packages.lupa
-- python313Packages.optuna
-- python313Packages.pyannote-pipeline
+Oh, I looked into this previously, but never bothered to make a PR. Another potential solution would be to add `-o pid` to the `ps` invocation.

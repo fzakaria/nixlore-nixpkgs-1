@@ -1,15 +1,30 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-24.11] electron_31-bin: mark as insecure because it's EOL, electron-source.electron_31: remove as it's EOL
-Date: Sat, 18 Jan 2025 18:58:06 +0000
-Message-ID: <374318.merged.1737226686@nixpkgs.nixlore.dev>
-In-Reply-To: <374318@nixpkgs.nixlore.dev>
-References: <374318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin-tui: init at v1.0.5
+Date: Sat, 18 Jan 2025 19:07:43 +0000
+Message-ID: <374176.rc1921135229@nixpkgs.nixlore.dev>
+In-Reply-To: <374176.patch.264c9db86d74@nixpkgs.nixlore.dev>
+References: <374176@nixpkgs.nixlore.dev> <374176.patch.264c9db86d74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374318
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374176#discussion_r1921135229
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as bf68d76e54ac5da0d77f82656a37552996195e80.
+> diff --git a/pkgs/by-name/je/jellyfin-tui/package.nix b/pkgs/by-name/je/jellyfin-tui/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "jellyfin-tui";
+> +  version = "v1.0.5";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "dhonus";
+> +    repo = pname;
+> +    rev = version;
+
+Use the modern version of specifying the version when fetching tags.
+```suggestion
+    tag = version;
+```

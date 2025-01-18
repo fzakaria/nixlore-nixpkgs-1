@@ -1,15 +1,22 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.agitator-nvim: init at 2024-03-17
-Date: Sat, 18 Jan 2025 00:30:01 +0000
-Message-ID: <322762.c2599413041@nixpkgs.nixlore.dev>
-In-Reply-To: <322762@nixpkgs.nixlore.dev>
-References: <322762@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jan 2025 00:31:25 +0000
+Message-ID: <322762.rc1920898068@nixpkgs.nixlore.dev>
+In-Reply-To: <322762.patch.4651197bba71@nixpkgs.nixlore.dev>
+References: <322762@nixpkgs.nixlore.dev> <322762.patch.4651197bba71@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322762#issuecomment-2599413041
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322762#discussion_r1920898068
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange, built ok locally. Done.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -118,6 +118,13 @@
+>  ,
+>  }: self: super:
+>  {
+> +  agitator-nvim = super.agitator-nvim.overrideAttrs {
+
+This file is alphabetically sorted.

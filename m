@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whisparr: 2.0.0.548 -> 2.0.0.787
-Date: Sat, 18 Jan 2025 10:38:48 +0000
-Message-ID: <374593.merged.1737196728@nixpkgs.nixlore.dev>
-In-Reply-To: <374593@nixpkgs.nixlore.dev>
-References: <374593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `buildDotnetModule`: add support for installing pre-release tools
+Date: Sat, 18 Jan 2025 10:39:01 +0000
+Message-ID: <374663.c2599664171@nixpkgs.nixlore.dev>
+In-Reply-To: <374663@nixpkgs.nixlore.dev>
+References: <374663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374593
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374663#issuecomment-2599664171
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3715e88187885648f46603a480cde3ec5f038315.
+You are absolutely correct, @corngood : replacing `--prerelease` with  `--version [...]` does the trick.
+
+I modified the regex in `install.sh`. I tested it by running the `curl` command in a terminal and it works as expected. Not sure how I could test the whole script though.
+
+All commits are now squashed.

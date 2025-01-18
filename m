@@ -1,15 +1,15 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] git: 2.47.2 -> 2.48.1
-Date: Sat, 18 Jan 2025 12:05:41 +0000
-Message-ID: <372784.c2599690599@nixpkgs.nixlore.dev>
-In-Reply-To: <372784@nixpkgs.nixlore.dev>
-References: <372784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhd: pin Boost 1.86
+Date: Sat, 18 Jan 2025 12:06:38 +0000
+Message-ID: <372944.merged.1737201998@nixpkgs.nixlore.dev>
+In-Reply-To: <372944@nixpkgs.nixlore.dev>
+References: <372944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372784#issuecomment-2599690599
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372944
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 done! Updated branch with updated commit message for the new version change.
+Merged into master as 31754f4a92da34d644a29fa287396c9934b4a2c1.

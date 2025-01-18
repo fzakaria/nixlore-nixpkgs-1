@@ -1,18 +1,15 @@
-From: "cything" <cything@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] lact: 0.6.0 -> 0.7.4
-Date: Sat, 18 Jan 2025 16:53:32 +0000
-Message-ID: <374771.c2599786336@nixpkgs.nixlore.dev>
-In-Reply-To: <374771@nixpkgs.nixlore.dev>
-References: <374771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] urbackup-server: init at 2.5.33; nixos/urbackup: init module
+Date: Sat, 18 Jan 2025 16:57:08 +0000
+Message-ID: <374743.c2599787679@nixpkgs.nixlore.dev>
+In-Reply-To: <374743@nixpkgs.nixlore.dev>
+References: <374743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374771#issuecomment-2599786336
-X-GitHub-Login: cything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374743#issuecomment-2599787679
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you described what you tested to be working?
-
-@Atemu 
-This upgrade was performed by the script. I had to skip the test and add a new hook to get it to pass, but I assume that's expected? Or should I remove it? (if the script is unlikely to work in the future).
+Can this service not run with a dynamic user and the right capabilities, to avoid needing to allocate static IDs? See also the comment on top of ids.nix

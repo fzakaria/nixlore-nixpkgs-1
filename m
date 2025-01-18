@@ -1,22 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "malte-v" <malte-v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-vm-tools: Fix PAM
-Date: Fri, 17 Jan 2025 21:57:44 +0000
-Message-ID: <365854.rc1920808966@nixpkgs.nixlore.dev>
-In-Reply-To: <365854.rc1920703549@nixpkgs.nixlore.dev>
-References: <365854@nixpkgs.nixlore.dev> <365854.rc1920703549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/soju: remove default db definition from generated config
+Date: Sat, 18 Jan 2025 01:34:28 +0000
+Message-ID: <366042.c2599455562@nixpkgs.nixlore.dev>
+In-Reply-To: <366042@nixpkgs.nixlore.dev>
+References: <366042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365854#discussion_r1920808966
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366042#issuecomment-2599455562
+X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/open-vm-tools/package.nix b/pkgs/by-name/op/open-vm-tools/package.nix
-> @@ -129,6 +129,8 @@ stdenv.mkDerivation (finalAttrs: {
->      "--with-fuse=fuse3"
->    ] ++ lib.optional (!withX) "--without-x";
->  
-> +  NIX_LDFLAGS = "-L${pam}/lib -lpam";
-
-For me is better than symlink
+Patience, from my experience (someone with commit access needs to approve and merge). You can post a link in https://discourse.nixos.org/t/prs-ready-for-review/3032/5100 if you want.

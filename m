@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libfreefare: fix build
-Date: Sat, 18 Jan 2025 12:37:12 +0000
-Message-ID: <371124.c2599699842@nixpkgs.nixlore.dev>
-In-Reply-To: <371124@nixpkgs.nixlore.dev>
-References: <371124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.mlxtend: fix build
+Date: Sat, 18 Jan 2025 16:38:24 +0000
+Message-ID: <371432.merged.1737218304@nixpkgs.nixlore.dev>
+In-Reply-To: <371432@nixpkgs.nixlore.dev>
+References: <371432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371124#issuecomment-2599699842
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371432
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5103
+Merged into master as b3fa7498e56f0c72f03e0e6bf6603b294812a44e.

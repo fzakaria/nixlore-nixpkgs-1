@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enpass: 6.10.1.1661 -> 6.11.6.1833
-Date: Sat, 18 Jan 2025 15:02:40 +0000
-Message-ID: <374704.merged.1737212560@nixpkgs.nixlore.dev>
-In-Reply-To: <374704@nixpkgs.nixlore.dev>
-References: <374704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtractor: 1.5.1 -> 1.5.2
+Date: Sat, 18 Jan 2025 15:03:53 +0000
+Message-ID: <374701.r2560454234@nixpkgs.nixlore.dev>
+In-Reply-To: <374701@nixpkgs.nixlore.dev>
+References: <374701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374701#pullrequestreview-2560454234
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c361a436cf208a02cd414fe2a8cfdef255c4fcd0.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,28 +1,31 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.22.13 -> 2.23.2
-Date: Sat, 18 Jan 2025 17:36:57 +0000
-Message-ID: <374852.c2599802902@nixpkgs.nixlore.dev>
-In-Reply-To: <374852@nixpkgs.nixlore.dev>
-References: <374852@nixpkgs.nixlore.dev>
+Subject: Re: xonsh: adding custom patches causes collision
+Date: Sat, 18 Jan 2025 17:41:44 +0000
+Message-ID: <374841.c2599804420@nixpkgs.nixlore.dev>
+In-Reply-To: <374841@nixpkgs.nixlore.dev>
+References: <374841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374852#issuecomment-2599802902
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374841#issuecomment-2599804420
+X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I suppose you need to override the python package set passed to xonsh wrapper.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```nix
+xonsh.override {
+  python3 = python3.override {
+    packageOverrides = pyfinal: pyprev: {
+      xonsh = pyprev.xonsh.overrideAttrs (finalAttrs: {
+        patches = (finalAttrs.patches or []) ++ [
+          ./0001-my-patch.patch
+        ];
+      })
+    };
+  };
+}
+```
 
-Command: `nixpkgs-review pr 374852`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- awscli2
-- awscli2.dist
-- liquidsoap
+Does this work for you?

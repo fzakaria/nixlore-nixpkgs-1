@@ -1,47 +1,60 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "isaacST08" <isaacST08@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.llama-cpp-python: fix darwin build w/o Metal devices
-Date: Sat, 18 Jan 2025 02:28:10 +0000
-Message-ID: <374698.patch.888795187e29@nixpkgs.nixlore.dev>
-In-Reply-To: <374698@nixpkgs.nixlore.dev>
-References: <374698@nixpkgs.nixlore.dev>
+Subject: Package request: blue
+Date: Sat, 18 Jan 2025 02:35:29 +0000
+Message-ID: <374699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374698/commits/888795187e29bba2f9d27563a0b3f1fd7b8a4746
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374699
+X-GitHub-Login: isaacST08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/llama-cpp-python/default.nix       | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/llama-cpp-python/default.nix b/pkgs/development/python-modules/llama-cpp-python/default.nix
-index ade74c97bef9..6c07005d4ddf 100644
---- a/pkgs/development/python-modules/llama-cpp-python/default.nix
-+++ b/pkgs/development/python-modules/llama-cpp-python/default.nix
-@@ -4,6 +4,7 @@
-   gcc13Stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch2,
- 
-   # nativeBuildInputs
-   cmake,
-@@ -51,6 +52,16 @@ buildPythonPackage rec {
-   };
-   # src = /home/gaetan/llama-cpp-python;
- 
-+  patches = [
-+    # fix segfault when running tests due to missing default Metal devices
-+    (fetchpatch2 {
-+      url = "https://github.com/ggerganov/llama.cpp/commit/acd38efee316f3a5ed2e6afcbc5814807c347053.patch?full_index=1";
-+      stripLen = 1;
-+      extraPrefix = "vendor/llama.cpp/";
-+      hash = "sha256-71+Lpg9z5KPlaQTX9D85KS2LXFWLQNJJ18TJyyq3/pU=";
-+    })
-+  ];
-+
-   dontUseCmakeConfigure = true;
-   SKBUILD_CMAKE_ARGS = lib.strings.concatStringsSep ";" (
-     lib.optionals cudaSupport [
+- Stable (24.11)
+
+### Describe the package
+
+`blue` is a variation on black, the python formatter that has a few nice changes
+
+### Upstream homepage
+
+_No response_
+
+### Source URL
+
+https://github.com/grantjenks/blue
+
+### License
+
+Apache License, Version 2.0
+
+### Platforms
+
+x86_64-linux, aarch64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/374699

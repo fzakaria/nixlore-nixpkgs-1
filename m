@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] capstone: 5.0.3 -> 5.0.5
-Date: Sat, 18 Jan 2025 13:39:35 +0000
-Message-ID: <374806.patch.15fc3812f5ae@nixpkgs.nixlore.dev>
-In-Reply-To: <374806@nixpkgs.nixlore.dev>
-References: <374806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mpl-typst: init at 0.1.0
+Date: Sat, 18 Jan 2025 13:43:38 +0000
+Message-ID: <374768.rc1921067141@nixpkgs.nixlore.dev>
+In-Reply-To: <374768.patch.fe5b3e767c63@nixpkgs.nixlore.dev>
+References: <374768@nixpkgs.nixlore.dev> <374768.patch.fe5b3e767c63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374806/commits/15fc3812f5ae4218a2d0edcf0cb8e4f405e82997
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374768#discussion_r1921067141
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/capstone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/mpl-typst/default.nix b/pkgs/development/python-modules/mpl-typst/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +
+> +  build-system = [
+> +    setuptools
+> +  ];
+> +
+> +  dependencies = [
+> +    matplotlib
+> +    numpy
 
-diff --git a/pkgs/development/libraries/capstone/default.nix b/pkgs/development/libraries/capstone/default.nix
-index d4490dce441e..154999badf58 100644
---- a/pkgs/development/libraries/capstone/default.nix
-+++ b/pkgs/development/libraries/capstone/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "capstone";
--  version = "5.0.3";
-+  version = "5.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "capstone-engine";
-     repo = "capstone";
-     rev = version;
--    hash = "sha256-LZ10czBn5oaKMHQ8xguC6VZa7wvEgPRu6oWt/22QaDs=";
-+    hash = "sha256-VGqqrixg7LaqRWTAEBzpC+gUTchncz3Oa2pSq8GLskI=";
-   };
- 
-   cmakeFlags =
+```suggestion
+```
+see https://github.com/daskol/mpl-typst/blob/cd019e18943bcdad8b82554e45959544c1421ca4/pyproject.toml#L36

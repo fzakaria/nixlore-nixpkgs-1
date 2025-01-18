@@ -1,15 +1,28 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zwave-js-ui: 9.27.8 -> 9.29.1
-Date: Sat, 18 Jan 2025 16:33:55 +0000
-Message-ID: <374830.merged.1737218035@nixpkgs.nixlore.dev>
-In-Reply-To: <374830@nixpkgs.nixlore.dev>
-References: <374830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] grub modernize
+Date: Sat, 18 Jan 2025 16:34:16 +0000
+Message-ID: <374844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374830
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374844
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57f70dff743a04f67516a203420dc1152580dd85.
+- **nixos/install-grub: use more modern make_path**
+- **nixos/install-grub: don't use bare file handles and 3 argument open**
+
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374844
+base-commit: 57f70dff743a04f67516a203420dc1152580dd85

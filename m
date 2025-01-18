@@ -1,15 +1,21 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rav1d: init at 1.0.0
-Date: Sat, 18 Jan 2025 02:10:08 +0000
-Message-ID: <374549.c2599472061@nixpkgs.nixlore.dev>
-In-Reply-To: <374549@nixpkgs.nixlore.dev>
-References: <374549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskellPackages: use upstream version for reflex-dom(-core)
+Date: Sat, 18 Jan 2025 02:27:40 +0000
+Message-ID: <374457.c2599478928@nixpkgs.nixlore.dev>
+In-Reply-To: <374457@nixpkgs.nixlore.dev>
+References: <374457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374549#issuecomment-2599472061
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374457#issuecomment-2599478928
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems like an upstream bug
+```
+$ nix-build -A haskellPackages.reflex-dom
+/nix/store/ab8pq0lz0j2pc6mc40i905b1v19yy7k3-reflex-dom-0.6.3.2
+
+$ nix-build -A pkgsCross.ghcjs.haskell.packages.ghc910.reflex-dom 
+/nix/store/9g4zy7n8g55w45mccyy34vq754gl4hw1-reflex-dom-0.6.3.2
+```

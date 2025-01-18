@@ -1,133 +1,63 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] firefox; wrapper: specify makeWrapperArgs as an attribute
-Date: Sat, 18 Jan 2025 19:15:41 +0000
-Message-ID: <374868.patch.dc1b61d4e1b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python314: 3.14.0a2 -> 3.14.0a3
+Date: Sat, 18 Jan 2025 19:15:42 +0000
+Message-ID: <374868.patch.ec1c04b30c67@nixpkgs.nixlore.dev>
 In-Reply-To: <374868@nixpkgs.nixlore.dev>
 References: <374868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/dc1b61d4e1b8802154592aa0c7a40b5336eca522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/ec1c04b30c67682a19d25230e6c7be0c8704db8b
 X-GitHub-Login: jrhahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Provide a way to override makeWrapperArgs
+https://docs.python.org/3.14/whatsnew/changelog.html#python-3-14-0-alpha-3
 ---
- .../networking/browsers/firefox/wrapper.nix   | 84 ++++++++++++++-----
- 1 file changed, 61 insertions(+), 23 deletions(-)
+ pkgs/development/interpreters/python/cpython/default.nix | 9 ++++++++-
+ pkgs/development/interpreters/python/default.nix         | 4 ++--
+ 2 files changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 2d90bca10c71..374d581855e1 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -180,7 +180,7 @@ let
-       #                           #
-       #############################
- 
--    in stdenv.mkDerivation {
-+    in stdenv.mkDerivation (finalAttrs: {
-       __structuredAttrs = true;
-       inherit pname version;
- 
-@@ -246,6 +246,62 @@ let
-       nativeBuildInputs = [ makeWrapper lndir jq ];
-       buildInputs = [ browser.gtk3 ];
- 
-+      makeWrapperArgs = [
-+        "--prefix"
-+        "LD_LIBRARY_PATH"
-+        ":"
-+        "${finalAttrs.libs}"
-+
-+        "--suffix"
-+        "GTK_PATH"
-+        ":"
-+        "${lib.concatStringsSep ":" finalAttrs.gtk_modules}"
-+
-+        "--suffix" "PATH"
-+        ":"
-+        "${placeholder "out"}/bin"
-+
-+        "--set"
-+        "MOZ_APP_LAUNCHER"
-+        launcherName
-+
-+        "--set"
-+        "MOZ_LEGACY_PROFILES"
-+        "1"
-+
-+        "--set"
-+        "MOZ_ALLOW_DOWNGRADE"
-+        "1"
-+
-+        "--suffix"
-+        "XDG_DATA_DIRS"
-+        ":"
-+        "${adwaita-icon-theme}/share"
-+
-+        "--set-default"
-+        "MOZ_ENABLE_WAYLAND"
-+        "1"
-+
-+      ] ++ lib.optionals (!xdg-utils.meta.broken) [
-+        # make xdg-open overrideable at runtime
-+        "--suffix"
-+        "PATH"
-+        ":"
-+        "${lib.makeBinPath [ xdg-utils ]}"
-+
-+      ] ++ lib.optionals hasMozSystemDirPatch [
-+        "--set"
-+        "MOZ_SYSTEM_DIR"
-+        "${placeholder "out"}/lib/mozilla"
-+
-+      ] ++ lib.optionals (!hasMozSystemDirPatch && allNativeMessagingHosts != [ ]) [
-+        "--run"
-+        ''mkdir -p ''${MOZ_HOME:-~/.mozilla}/native-messaging-hosts''
-+
-+      ] ++ lib.optionals (!hasMozSystemDirPatch) (lib.concatMap (ext: [
-+        "--run"
-+        ''ln -sfLt ''${MOZ_HOME:-~/.mozilla}/native-messaging-hosts ${ext}/lib/mozilla/native-messaging-hosts/*''
-+      ]) allNativeMessagingHosts);
- 
-       buildCommand = ''
-         if [ ! -x "${browser}/bin/${applicationName}" ]
-@@ -314,27 +370,9 @@ let
-           mv "$executablePath" "$oldExe"
-         fi
- 
--        # make xdg-open overrideable at runtime
--        makeWrapper "$oldExe" \
--          "''${executablePath}${nameSuffix}" \
--            --prefix LD_LIBRARY_PATH ':' "$libs" \
--            --suffix-each GTK_PATH ':' "$gtk_modules" \
--            ${lib.optionalString (!xdg-utils.meta.broken) "--suffix PATH ':' \"${xdg-utils}/bin\""} \
--            --suffix PATH ':' "$out/bin" \
--            --set MOZ_APP_LAUNCHER "${launcherName}" \
--        '' + lib.optionalString hasMozSystemDirPatch ''
--            --set MOZ_SYSTEM_DIR "$out/lib/mozilla" \
--        '' + ''
--            --set MOZ_LEGACY_PROFILES 1 \
--            --set MOZ_ALLOW_DOWNGRADE 1 \
--            --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH" \
--            --suffix XDG_DATA_DIRS : '${adwaita-icon-theme}/share' \
--            --set-default MOZ_ENABLE_WAYLAND 1 \
--        '' + lib.optionalString (!hasMozSystemDirPatch) ''
--            ${lib.optionalString (allNativeMessagingHosts != []) "--run \"mkdir -p \\\${MOZ_HOME:-~/.mozilla}/native-messaging-hosts\""} \
--            ${lib.concatMapStringsSep " " (ext: "--run \"ln -sfLt \\\${MOZ_HOME:-~/.mozilla}/native-messaging-hosts ${ext}/lib/mozilla/native-messaging-hosts/*\"") allNativeMessagingHosts} \
--        '' + ''
--            "''${oldWrapperArgs[@]}"
-+        appendToVar makeWrapperArgs --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
-+        concatTo makeWrapperArgs oldWrapperArgs
-+        makeWrapper "$oldExe" "''${executablePath}${nameSuffix}" ''${makeWrapperArgs[@]}
-         #############################
-         #                           #
-         #   END EXTRA PREF CHANGES  #
-@@ -432,5 +470,5 @@ let
-         hydraPlatforms = [];
-         priority = (browser.meta.priority or lib.meta.defaultPriority) - 1; # prefer wrapper over the package
-       };
--    };
-+    });
- in lib.makeOverridable wrapper
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index c5bb4b556432..d0cb05268d43 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -294,7 +294,7 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+   ] ++ optionals (pythonOlder "3.12") [
+     # https://github.com/python/cpython/issues/90656
+     ./loongarch-support.patch
+-  ] ++ optionals (pythonAtLeast "3.12") [
++  ] ++ optionals (pythonAtLeast "3.12" && pythonOlder "3.14") [
+     ./3.12/CVE-2024-12254.patch
+   ] ++ optionals (pythonAtLeast "3.11" && pythonOlder "3.13") [
+     # backport fix for https://github.com/python/cpython/issues/95855
+@@ -506,6 +506,13 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+     # This allows build Python to import host Python's sysconfigdata
+     mkdir -p "$out/${sitePackages}"
+     ln -s "$out/lib/${libPrefix}/"_sysconfigdata*.py "$out/${sitePackages}/"
++    '' + optionalString (pythonAtLeast "3.14") ''
++    # Get rid of retained dependencies on -dev packages, and remove from _sysconfig_vars*.json introduced with Python3.14
++    for i in $out/lib/${libPrefix}/_sysconfig_vars*.json; do
++       sed -i $i -e "s|$TMPDIR|/no-such-path|g"
++    done
++    find $out/lib -name '_sysconfig_vars*.json*' -print -exec nuke-refs ${keep-references} '{}' +
++    ln -s "$out/lib/${libPrefix}/"_sysconfig_vars*.json "$out/${sitePackages}/"
+     '' + optionalString stripConfig ''
+     rm -R $out/bin/python*-config $out/lib/python*/config-*
+     '' + optionalString stripIdlelib ''
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 9d0034091ffa..b9812e18ee00 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -100,9 +100,9 @@ in {
+       major = "3";
+       minor = "14";
+       patch = "0";
+-      suffix = "a2";
++      suffix = "a3";
+     };
+-    hash = "sha256-L/nhAUc0Kz79afXNnMBuxGJQ8qBGWHWZ0Y4srGnAWSA=";
++    hash = "sha256-lDSd8gdFaldaiGfCC0ykNPhw4ZINzcyP33l+GvSavpA=";
+     inherit passthruFun;
+   };
+   # Minimal versions of Python (built without optional dependencies)

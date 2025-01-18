@@ -1,88 +1,62 @@
-From: "Nico Felbinger" <nico@felbinger.eu>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python312Packages.netbox-napalm-plugin: init at 0.3.1
-Date: Sat, 18 Jan 2025 19:16:09 +0000
-Message-ID: <374868.patch.f6b7aeb610a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] home-assistant-custom-components.auth_oidc: init at 0.5.1-alpha
+Date: Sat, 18 Jan 2025 19:16:10 +0000
+Message-ID: <374868.patch.a0fb46d65f20@nixpkgs.nixlore.dev>
 In-Reply-To: <374868@nixpkgs.nixlore.dev>
 References: <374868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/f6b7aeb610a3e6dbbdfdec395484eb23c9048a80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/a0fb46d65f20757c2393952340f9c58891c1d43c
 X-GitHub-Login: jrhahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../netbox-napalm-plugin/default.nix          | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/netbox-napalm-plugin/default.nix
+ .../custom-components/auth_oidc/package.nix   | 37 +++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/auth_oidc/package.nix
 
-diff --git a/pkgs/development/python-modules/netbox-napalm-plugin/default.nix b/pkgs/development/python-modules/netbox-napalm-plugin/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/auth_oidc/package.nix b/pkgs/servers/home-assistant/custom-components/auth_oidc/package.nix
 new file mode 100644
-index 000000000000..d3b03558148e
+index 000000000000..b95ac46d9fca
 --- /dev/null
-+++ b/pkgs/development/python-modules/netbox-napalm-plugin/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/servers/home-assistant/custom-components/auth_oidc/package.nix
+@@ -0,0 +1,37 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  buildHomeAssistantComponent,
 +  fetchFromGitHub,
-+  setuptools,
-+  netbox,
-+  pythonAtLeast,
-+  napalm,
++  aiofiles,
++  bcrypt,
++  jinja2,
++  python-jose,
 +}:
-+buildPythonPackage rec {
-+  pname = "netbox-napalm-plugin";
-+  version = "0.3.1";
-+  pyproject = true;
 +
-+  disabled = pythonAtLeast "3.13";
++buildHomeAssistantComponent rec {
++  owner = "christaangoossens";
++  domain = "auth_oidc";
++  version = "0.5.1-alpha";
 +
 +  src = fetchFromGitHub {
-+    owner = "netbox-community";
-+    repo = "netbox-napalm-plugin";
-+    rev = "v${version}";
-+    hash = "sha256-nog6DymnnD0ABzG21jy00yNWhSTHfd7vJ4vo1DjsfKs=";
++    owner = "christiaangoossens";
++    repo = "hass-oidc-auth";
++    tag = "v${version}";
++    hash = "sha256-GT82LWzfZzmCACS51mJctT/NeCTckJsJGl3x+wCQGjs=";
 +  };
 +
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ napalm ];
-+
-+  nativeCheckInputs = [ netbox ];
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'napalm<5.0' 'napalm'
-+  '';
-+
-+  preFixup = ''
-+    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
-+  '';
-+
-+  pythonImportsCheck = [ "netbox_napalm_plugin" ];
++  dependencies = [
++    aiofiles
++    bcrypt
++    jinja2
++    python-jose
++  ];
 +
 +  meta = {
-+    description = "Netbox plugin for Napalm integration";
-+    homepage = "https://github.com/netbox-community/netbox-napalm-plugin";
-+    changelog = "https://github.com/netbox-community/netbox-napalm-plugin/releases/tag/${src.rev}";
-+    license = lib.licenses.asl20;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ felbinger ];
++    changelog = "https://github.com/christiaangoossens/hass-oidc-auth/releases/tag/v${version}";
++    description = "OpenID Connect authentication provider for Home Assistant";
++    homepage = "https://github.com/christiaangoossens/hass-oidc-auth";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ hexa ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c633dc5a92ec..c710c0f2d2fb 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9172,6 +9172,8 @@ self: super: with self; {
- 
-   netbox-interface-synchronization = callPackage ../development/python-modules/netbox-interface-synchronization { };
- 
-+  netbox-napalm-plugin = callPackage ../development/python-modules/netbox-napalm-plugin { };
-+
-   netbox-plugin-prometheus-sd = callPackage ../development/python-modules/netbox-plugin-prometheus-sd { };
- 
-   netbox-qrcode = callPackage ../development/python-modules/netbox-qrcode { };

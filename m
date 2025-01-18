@@ -1,38 +1,34 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/39] trdl-client: 0.7.0 -> 0.8.3
-Date: Sat, 18 Jan 2025 21:05:48 +0000
-Message-ID: <374888.patch.49453fc65b4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/39] pbm: 1.4.3 -> 1.4.4
+Date: Sat, 18 Jan 2025 21:05:49 +0000
+Message-ID: <374888.patch.86bef497391c@nixpkgs.nixlore.dev>
 In-Reply-To: <374888@nixpkgs.nixlore.dev>
 References: <374888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374888/commits/49453fc65b4ce1b2658a3578659f24895afd3936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374888/commits/86bef497391c6b67a6be8f6580cca42e60570f02
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tr/trdl-client/package.nix | 4 ++--
+ pkgs/by-name/pb/pbm/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/tr/trdl-client/package.nix b/pkgs/by-name/tr/trdl-client/package.nix
-index 4dc321795a2d..ba37d4b3e19e 100644
---- a/pkgs/by-name/tr/trdl-client/package.nix
-+++ b/pkgs/by-name/tr/trdl-client/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/pb/pbm/package.nix b/pkgs/by-name/pb/pbm/package.nix
+index b4d6f1325f9a..52b8f266a6e8 100644
+--- a/pkgs/by-name/pb/pbm/package.nix
++++ b/pkgs/by-name/pb/pbm/package.nix
+@@ -2,9 +2,9 @@
  
- buildGoModule rec {
-   pname = "trdl-client";
--  version = "0.7.0";
-+  version = "0.8.3";
+ buildDotnetGlobalTool {
+   pname = "pbm";
+-  version = "1.4.3";
++  version = "1.4.4";
  
-   src = fetchFromGitHub {
-     owner = "werf";
-     repo = "trdl";
-     rev = "v${version}";
--    hash = "sha256-umeoiEq+Cp/cKpiNxCnMDghubm3LPFPJA18ChuYmIVo=";
-+    hash = "sha256-7qhtn64nIcZLThXYLhrs/b5Z6k2mghJ77w6SyVcHmX4=";
-   };
+-  nugetHash = "sha256-R6dmF3HPI2BAcNGLCm6WwBlk4ev6T6jaiJUAWYKf2S4=";
++  nugetHash = "sha256-2MoIpgBDrjbi2nInGxivgjLSnS/iyv01y0Yia8R/Gyc=";
  
-   sourceRoot = "${src.name}/client";
+   meta = with lib; {
+     description = "CLI for managing Akka.NET applications and Akka.NET Clusters";

@@ -1,38 +1,63 @@
-From: "Jost Alemann" <jost_alemann@me.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] lazygit: 0.45.0 -> 0.45.2
-Date: Sat, 18 Jan 2025 19:16:15 +0000
-Message-ID: <374868.patch.e8e24e11ecac@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python312Packages.openstacksdk: 4.0.0 -> 4.2.0
+Date: Sat, 18 Jan 2025 19:16:16 +0000
+Message-ID: <374868.patch.739ca742d3c9@nixpkgs.nixlore.dev>
 In-Reply-To: <374868@nixpkgs.nixlore.dev>
 References: <374868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/e8e24e11ecac94afc99c70f7b75f2fefff7e2b5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/739ca742d3c91907182d76e2328ae6c1abba7069
 X-GitHub-Login: jrhahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/la/lazygit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/openstacksdk/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/la/lazygit/package.nix b/pkgs/by-name/la/lazygit/package.nix
-index 3567a2607a25..bd2ea5951233 100644
---- a/pkgs/by-name/la/lazygit/package.nix
-+++ b/pkgs/by-name/la/lazygit/package.nix
-@@ -8,13 +8,13 @@
- # Regression in go1.23 see https://github.com/jesseduffield/lazygit/issues/4002
- buildGo122Module rec {
-   pname = "lazygit";
--  version = "0.45.0";
-+  version = "0.45.2";
+diff --git a/pkgs/development/python-modules/openstacksdk/default.nix b/pkgs/development/python-modules/openstacksdk/default.nix
+index 121f64dd535b..db684def89bc 100644
+--- a/pkgs/development/python-modules/openstacksdk/default.nix
++++ b/pkgs/development/python-modules/openstacksdk/default.nix
+@@ -10,10 +10,10 @@
+   jsonpatch,
+   keystoneauth1,
+   munch,
+-  netifaces,
+   openstackdocstheme,
+   os-service-types,
+   pbr,
++  psutil,
+   pythonOlder,
+   pyyaml,
+   requestsexceptions,
+@@ -23,7 +23,7 @@
  
-   src = fetchFromGitHub {
-     owner = "jesseduffield";
-     repo = pname;
-     tag = "v${version}";
--    hash = "sha256-hGJDsx0klccbueP7h5HtcYioFLL4gf3W3lbOHIA36FA=";
-+    hash = "sha256-B8z0NqCFdCAYVZnujfDJ9Y4qFXuhy5A/RG51Qb2J4ts=";
+ buildPythonPackage rec {
+   pname = "openstacksdk";
+-  version = "4.0.0";
++  version = "4.2.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -35,7 +35,7 @@ buildPythonPackage rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-54YN2WtwUxMJI8EdVx0lgCuWjx4xOIRct8rHxrMzv0s=";
++    hash = "sha256-XLlFDczoBUosr4nYvp5VBX3fohmpVOeBAyJB6ykoBEU=";
    };
  
-   vendorHash = null;
+   postPatch = ''
+@@ -61,9 +61,9 @@ buildPythonPackage rec {
+     jsonpatch
+     keystoneauth1
+     munch
+-    netifaces
+     os-service-types
+     pbr
++    psutil
+     requestsexceptions
+     pyyaml
+   ];

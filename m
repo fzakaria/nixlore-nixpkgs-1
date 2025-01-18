@@ -1,15 +1,29 @@
-From: "malte-v" <malte-v@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/soju: remove default db definition from generated config
-Date: Sat, 18 Jan 2025 01:34:28 +0000
-Message-ID: <366042.c2599455562@nixpkgs.nixlore.dev>
-In-Reply-To: <366042@nixpkgs.nixlore.dev>
-References: <366042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tre: 0.8.0 -> 0.9.0
+Date: Sat, 18 Jan 2025 14:19:11 +0000
+Message-ID: <365785.rc1921076904@nixpkgs.nixlore.dev>
+In-Reply-To: <365785.patch.26f9a8662c21@nixpkgs.nixlore.dev>
+References: <365785@nixpkgs.nixlore.dev> <365785.patch.26f9a8662c21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366042#issuecomment-2599455562
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365785#discussion_r1921076904
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patience, from my experience (someone with commit access needs to approve and merge). You can post a link in https://discourse.nixos.org/t/prs-ready-for-review/3032/5100 if you want.
+> diff --git a/pkgs/by-name/tr/tre/package.nix b/pkgs/by-name/tr/tre/package.nix
+> @@ -1,30 +1,56 @@
+> [...]
+>    ];
+>  
+> +  buildInputs =
+> +    [
+> +      gettext
+> +    ]
+> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> +      darwin.apple_sdk.frameworks.CoreFoundation
+
+```suggestion
+```
+As far as I know this is automatically available. Did you get an error without it?

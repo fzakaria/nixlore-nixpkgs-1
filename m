@@ -1,23 +1,15 @@
-From: "av-gal" <av-gal@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rqbit: 7.0.1 -> 8.0.0
-Date: Sat, 18 Jan 2025 06:46:52 +0000
-Message-ID: <372777.c2599581567@nixpkgs.nixlore.dev>
-In-Reply-To: <372777@nixpkgs.nixlore.dev>
-References: <372777@nixpkgs.nixlore.dev>
+Subject: Re: Package request: JetBrains Fleet (pkgs.jetbrains.fleet)
+Date: Sat, 18 Jan 2025 08:55:48 +0000
+Message-ID: <373002.c2599635956@nixpkgs.nixlore.dev>
+In-Reply-To: <373002@nixpkgs.nixlore.dev>
+References: <373002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372777#issuecomment-2599581567
-X-GitHub-Login: av-gal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373002#issuecomment-2599635956
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could consider adding an update script like `nix-update`.
-
-```
-  passthru.updateScript = nix-update-script {
-    extraArgs = [
-      "--subpackage"
-      "webui"
-    ];
-  };```
+Duplicate of #242322.

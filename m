@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskellPackages: use upstream version for reflex-dom(-core)
-Date: Sat, 18 Jan 2025 21:58:55 +0000
-Message-ID: <374457.closed.1737237535@nixpkgs.nixlore.dev>
-In-Reply-To: <374457@nixpkgs.nixlore.dev>
-References: <374457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flips: unstable-2023-03-15 -> 189
+Date: Sat, 18 Jan 2025 22:13:31 +0000
+Message-ID: <374178.c2600179305@nixpkgs.nixlore.dev>
+In-Reply-To: <374178@nixpkgs.nixlore.dev>
+References: <374178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374457
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374178#issuecomment-2600179305
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5107

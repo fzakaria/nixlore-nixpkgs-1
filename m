@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.flaxlib: fix build
-Date: Sat, 18 Jan 2025 12:36:08 +0000
-Message-ID: <373159.c2599699486@nixpkgs.nixlore.dev>
-In-Reply-To: <373159@nixpkgs.nixlore.dev>
-References: <373159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lm_sensors: fix build, split outputs, modernize and remove perl from library closure
+Date: Sat, 18 Jan 2025 12:47:30 +0000
+Message-ID: <373242.r2560417773@nixpkgs.nixlore.dev>
+In-Reply-To: <373242@nixpkgs.nixlore.dev>
+References: <373242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373159#issuecomment-2599699486
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373242#pullrequestreview-2560417773
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5103
+Tested this and it seems to work well. Diff LGTM.
+
+@oxalica are we good to merge this?
+
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>

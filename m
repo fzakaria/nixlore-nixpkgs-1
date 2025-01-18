@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus-cpp: pin Boost 1.86
-Date: Sat, 18 Jan 2025 12:01:07 +0000
-Message-ID: <372767.merged.1737201667@nixpkgs.nixlore.dev>
-In-Reply-To: <372767@nixpkgs.nixlore.dev>
-References: <372767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] git: 2.47.2 -> 2.48.1
+Date: Sat, 18 Jan 2025 12:05:41 +0000
+Message-ID: <372784.c2599690599@nixpkgs.nixlore.dev>
+In-Reply-To: <372784@nixpkgs.nixlore.dev>
+References: <372784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372767
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372784#issuecomment-2599690599
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d82aa56c326052bb39831685b689cf51f26c8132.
+@SuperSandro2000 done! Updated branch with updated commit message for the new version change.

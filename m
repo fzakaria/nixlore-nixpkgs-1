@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.karousel: 0.10 -> 0.11
-Date: Sat, 18 Jan 2025 14:01:53 +0000
-Message-ID: <374814.patch.a9d65f88ff32@nixpkgs.nixlore.dev>
-In-Reply-To: <374814@nixpkgs.nixlore.dev>
-References: <374814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clac: 0.3.3-unstable-2021-09-06 -> 0.3.4
+Date: Sat, 18 Jan 2025 14:02:27 +0000
+Message-ID: <374581.rc1921070499@nixpkgs.nixlore.dev>
+In-Reply-To: <374581.patch.7707274b17bb@nixpkgs.nixlore.dev>
+References: <374581@nixpkgs.nixlore.dev> <374581.patch.7707274b17bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374814/commits/a9d65f88ff321d8ea44a3ac3657243e77f8ebc3e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374581#discussion_r1921070499
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/kde/third-party/karousel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/cl/clac/package.nix b/pkgs/by-name/cl/clac/package.nix
+> @@ -2,32 +2,39 @@
+> [...]
+> -    mkdir -p "$out/share/doc/clac"
+> -    cp README* LICENSE "$out/share/doc/clac"
+> +    mkdir -p $out/share/doc/clac
+> +    cp README* LICENSE $out/share/doc/clac
+>    '';
+>  
+> -  meta = with lib; {
+> +  passthru.updateScript = nix-update-script { };
 
-diff --git a/pkgs/kde/third-party/karousel/default.nix b/pkgs/kde/third-party/karousel/default.nix
-index d197dbcf5a60..66ae5758b0f8 100644
---- a/pkgs/kde/third-party/karousel/default.nix
-+++ b/pkgs/kde/third-party/karousel/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "karousel";
--  version = "0.10";
-+  version = "0.11";
- 
-   src = fetchFromGitHub {
-     owner = "peterfajdiga";
-     repo = "karousel";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-lI3VaCd4eYhWbnYLEIeFiB88SWjd/DF8CUGFmxEXDXo=";
-+    hash = "sha256-KAbOOOF8rMA6lwgn0gUQleh5EF7ISIvvi3OubuM/50w=";
-   };
- 
-   postPatch = ''
+The update bot can handle most cases without an explicitly added update script.

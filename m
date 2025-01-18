@@ -1,43 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.pysigma: 0.11.18 -> 0.11.19
-Date: Sat, 18 Jan 2025 08:25:58 +0000
-Message-ID: <374749.patch.5465a593dcf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.pysigma-backend-opensearch: 1.0.3 -> 1.0.4
+Date: Sat, 18 Jan 2025 08:25:59 +0000
+Message-ID: <374749.patch.83f5f7a38d9a@nixpkgs.nixlore.dev>
 In-Reply-To: <374749@nixpkgs.nixlore.dev>
 References: <374749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374749/commits/5465a593dcf83dacc3c8ca1df9faf447ca207af2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374749/commits/83f5f7a38d9a425cfad8b4cf7184fd27ead26f37
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SigmaHQ/pySigma/compare/refs/tags/v0.11.18...v0.11.19
+Diff: https://github.com/SigmaHQ/pySigma-backend-opensearch/compare/refs/tags/v1.0.3...v1.0.4
 
-Changelog: https://github.com/SigmaHQ/pySigma/releases/tag/v0.11.19
+Changelog: https://github.com/SigmaHQ/pySigma-backend-opensearch/releases/tag/v1.0.4
 ---
- pkgs/development/python-modules/pysigma/default.nix | 4 ++--
+ .../python-modules/pysigma-backend-opensearch/default.nix     | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysigma/default.nix b/pkgs/development/python-modules/pysigma/default.nix
-index ecdd45dc5800..0b99073fa5ab 100644
---- a/pkgs/development/python-modules/pysigma/default.nix
-+++ b/pkgs/development/python-modules/pysigma/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/pysigma-backend-opensearch/default.nix b/pkgs/development/python-modules/pysigma-backend-opensearch/default.nix
+index 2baa1ec2071a..a1c1c61fa108 100644
+--- a/pkgs/development/python-modules/pysigma-backend-opensearch/default.nix
++++ b/pkgs/development/python-modules/pysigma-backend-opensearch/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "pysigma";
--  version = "0.11.18";
-+  version = "0.11.19";
+   pname = "pysigma-backend-opensearch";
+-  version = "1.0.3";
++  version = "1.0.4";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
      owner = "SigmaHQ";
-     repo = "pySigma";
+     repo = "pySigma-backend-opensearch";
      tag = "v${version}";
--    hash = "sha256-AbGmDDJUBvGwZixNKY+iLTKUENSAXHOAdztmbIQIEKs=";
-+    hash = "sha256-Zji0idW4HkZjbZgbfABJ2W145y19a6no4t4oZUvi0Qs=";
+-    hash = "sha256-whAvUgjPdZ0ePt0LkREJxJnLacNyQDWupdAinK3kJww=";
++    hash = "sha256-VKDyXTvh0T/MKqsZo9lAlHyfhtiXzP5P+d0DSiLqS1o=";
    };
  
-   pythonRelaxDeps = [
+   postPatch = ''

@@ -1,15 +1,20 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-01-17
-Date: Sat, 18 Jan 2025 22:08:56 +0000
-Message-ID: <374627.c2600160887@nixpkgs.nixlore.dev>
-In-Reply-To: <374627@nixpkgs.nixlore.dev>
-References: <374627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] victoriametrics: 1.108.1 -> 1.109.0
+Date: Sat, 18 Jan 2025 22:09:38 +0000
+Message-ID: <374896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374627#issuecomment-2600160887
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374896
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it runs fine on unstable, I usually just run the test to see that basic functionality works. I have never booted xanmod on a stable system.
+Bot-based backport to `release-24.11`, triggered by a label in #373910.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374896
+base-commit: 51aa6fea893421a41069c1e3fb3262dd476c9563

@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-24.11] python313Packages.django_4: 4.2.17 -> 4.2.18
-Date: Sat, 18 Jan 2025 22:55:25 +0000
-Message-ID: <374067.merged.1737240925@nixpkgs.nixlore.dev>
-In-Reply-To: <374067@nixpkgs.nixlore.dev>
-References: <374067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.py4j: 0.10.9.8 -> 0.10.9.9
+Date: Sat, 18 Jan 2025 22:56:21 +0000
+Message-ID: <374285.merged.1737240981@nixpkgs.nixlore.dev>
+In-Reply-To: <374285@nixpkgs.nixlore.dev>
+References: <374285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374285
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.11 as a71464a13dab100368d6e287bc0095dbb48e46a2.
+Merged into master as 94921298c6ebbfd088ad4ea64fe8b2237b3febf3.

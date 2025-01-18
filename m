@@ -1,15 +1,29 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxgw-wenkai: 1.501 -> 1.510
-Date: Sat, 18 Jan 2025 14:29:21 +0000
-Message-ID: <374811.c2599740413@nixpkgs.nixlore.dev>
-In-Reply-To: <374811@nixpkgs.nixlore.dev>
-References: <374811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zenoh: 1.1.0 -> 1.1.1
+Date: Sat, 18 Jan 2025 14:32:25 +0000
+Message-ID: <374651.c2599741287@nixpkgs.nixlore.dev>
+In-Reply-To: <374651@nixpkgs.nixlore.dev>
+References: <374651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374811#issuecomment-2599740413
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374651#issuecomment-2599741287
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374651`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.zenoh
+- python312Packages.zenoh.dist
+- python313Packages.zenoh
+- python313Packages.zenoh.dist

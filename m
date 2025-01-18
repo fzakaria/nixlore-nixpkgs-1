@@ -1,20 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] pretix: fix tests after 2025-01-01
-Date: Sat, 18 Jan 2025 14:41:49 +0000
-Message-ID: <374822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pretix: fix tests after 2025-01-01
+Date: Sat, 18 Jan 2025 14:41:50 +0000
+Message-ID: <374822.patch.65de7227747b@nixpkgs.nixlore.dev>
+In-Reply-To: <374822@nixpkgs.nixlore.dev>
+References: <374822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374822/commits/65de7227747b365a9b3dc69e50156df81802b65b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #370913.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 1d5cb8a3330cbc7f323177591672fc6f1a31cae1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/374822
-base-commit: 689c13cd5c400a82a6b1e74b84bb642041223567
+ pkgs/by-name/pr/pretix/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
+index 3b3b6b884054..f4096d6c0c6f 100644
+--- a/pkgs/by-name/pr/pretix/package.nix
++++ b/pkgs/by-name/pr/pretix/package.nix
+@@ -3,6 +3,7 @@
+   buildNpmPackage,
+   fetchFromGitHub,
+   fetchPypi,
++  fetchpatch2,
+   nodejs,
+   python3,
+   gettext,
+@@ -88,6 +89,12 @@ python.pkgs.buildPythonApplication rec {
+     # Discover pretix.plugin entrypoints during build and add them into
+     # INSTALLED_APPS, so that their static files are collected.
+     ./plugin-build.patch
++
++    (fetchpatch2 {
++      # fix tests after 2025-01-01
++      url = "https://github.com/pretix/pretix/commit/5a5a551c21461d9ef36337480c9874d65a9fdba9.patch";
++      hash = "sha256-ZtSVI6nVlJtNrnBZ9ktIqFGtNf+oWtvNsgCWwOUwVug=";
++    })
+   ];
+ 
+   pythonRelaxDeps = [

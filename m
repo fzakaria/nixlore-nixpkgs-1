@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davis: 4.4.4 -> 5.0.2
-Date: Sat, 18 Jan 2025 12:05:42 +0000
-Message-ID: <374168.merged.1737201942@nixpkgs.nixlore.dev>
-In-Reply-To: <374168@nixpkgs.nixlore.dev>
-References: <374168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-verge-rev: 2.0.2 -> 2.0.3
+Date: Sat, 18 Jan 2025 12:35:26 +0000
+Message-ID: <374541.c2599699232@nixpkgs.nixlore.dev>
+In-Reply-To: <374541@nixpkgs.nixlore.dev>
+References: <374541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374168
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374541#issuecomment-2599699232
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3161bb4a1f3311779a69a744e142acefda16088.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5103

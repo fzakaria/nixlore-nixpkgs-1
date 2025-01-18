@@ -1,41 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_08/13]_libadwaita:_1.6.2_=E2=86=92_1.6.3?=
-Date: Sat, 18 Jan 2025 03:30:11 +0000
-Message-ID: <374709.patch.9d2a4b5d67f5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_09/13]_libgee:_0.20.6_=E2=86=92_0.20.8?=
+Date: Sat, 18 Jan 2025 03:30:12 +0000
+Message-ID: <374709.patch.33f7469c2c70@nixpkgs.nixlore.dev>
 In-Reply-To: <374709@nixpkgs.nixlore.dev>
 References: <374709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374709/commits/9d2a4b5d67f5361bc411101fe8be06cf387f4d7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374709/commits/33f7469c2c7091efc82096abf38984e70dfb3a61
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libadwaita/-/compare/1.6.2...1.6.3
+https://gitlab.gnome.org/GNOME/libgee/-/compare/0.20.6...0.20.8
 ---
- pkgs/development/libraries/libadwaita/default.nix | 4 ++--
+ pkgs/by-name/li/libgee/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libadwaita/default.nix b/pkgs/development/libraries/libadwaita/default.nix
-index c71dc03bc733..f34c14e79d27 100644
---- a/pkgs/development/libraries/libadwaita/default.nix
-+++ b/pkgs/development/libraries/libadwaita/default.nix
-@@ -25,7 +25,7 @@
+diff --git a/pkgs/by-name/li/libgee/package.nix b/pkgs/by-name/li/libgee/package.nix
+index ef7856de5efa..151abcac6771 100644
+--- a/pkgs/by-name/li/libgee/package.nix
++++ b/pkgs/by-name/li/libgee/package.nix
+@@ -12,7 +12,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libadwaita";
--  version = "1.6.2";
-+  version = "1.6.3";
+   pname = "libgee";
+-  version = "0.20.6";
++  version = "0.20.8";
  
    outputs = [
      "out"
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "GNOME";
-     repo = "libadwaita";
-     rev = finalAttrs.version;
--    hash = "sha256-HNj6gCQFs1ECjJETtQ7oWEVT02IqRssiEtbhg1dQmY8=";
-+    hash = "sha256-4rYiNI6Oj++iqbPIwe8KvwviGnh93sAZ9wp1cIPZcBA=";
+@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/libgee/${lib.versions.majorMinor finalAttrs.version}/libgee-${finalAttrs.version}.tar.xz";
+-    sha256 = "G/g09eENYMxhJNdO08HdONpkZ4f794ciILi0Bo5HbU0=";
++    sha256 = "GJgVrBQ9iYZxk7DFK33DHzqhCKFfBNa13KK2rfrQsO4=";
    };
  
-   depsBuildBuild = [
+   nativeBuildInputs = [

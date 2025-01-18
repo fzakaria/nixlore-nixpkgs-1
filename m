@@ -1,27 +1,17 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton9-22 -> GE-Proton9-23
-Date: Sat, 18 Jan 2025 22:12:53 +0000
-Message-ID: <374867.c2600178428@nixpkgs.nixlore.dev>
-In-Reply-To: <374867@nixpkgs.nixlore.dev>
-References: <374867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conda: 24.9.2 -> 24.11.1
+Date: Sat, 18 Jan 2025 22:13:33 +0000
+Message-ID: <374659.c2600179321@nixpkgs.nixlore.dev>
+In-Reply-To: <374659@nixpkgs.nixlore.dev>
+References: <374659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374867#issuecomment-2600178428
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374659#issuecomment-2600179321
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 374867`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- proton-ge-bin
-- proton-ge-bin.steamcompattool
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5107

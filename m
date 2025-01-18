@@ -1,26 +1,17 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traefik: 3.2.2 -> 3.3.2
-Date: Sat, 18 Jan 2025 17:51:55 +0000
-Message-ID: <374167.c2599807718@nixpkgs.nixlore.dev>
-In-Reply-To: <374167@nixpkgs.nixlore.dev>
-References: <374167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minizip-ng: fix darwin build
+Date: Sat, 18 Jan 2025 18:11:17 +0000
+Message-ID: <374521.c2599814490@nixpkgs.nixlore.dev>
+In-Reply-To: <374521@nixpkgs.nixlore.dev>
+References: <374521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374167#issuecomment-2599807718
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374521#issuecomment-2599814490
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 374167`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- traefik
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5106

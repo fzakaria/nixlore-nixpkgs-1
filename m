@@ -1,96 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kuruczgy" <kuruczgy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python313Packages.django-allauth: 0.61.1 -> 65.3.1
-Date: Sat, 18 Jan 2025 01:30:18 +0000
-Message-ID: <374674.c2599453274@nixpkgs.nixlore.dev>
-In-Reply-To: <374674@nixpkgs.nixlore.dev>
-References: <374674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fex: fix tests + minimize set of cloned submodules
+Date: Sat, 18 Jan 2025 01:31:26 +0000
+Message-ID: <374694.rc1920922233@nixpkgs.nixlore.dev>
+In-Reply-To: <374694.patch.0ce1f02b4077@nixpkgs.nixlore.dev>
+References: <374694@nixpkgs.nixlore.dev> <374694.patch.0ce1f02b4077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374674#issuecomment-2599453274
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374694#discussion_r1920922233
+X-GitHub-Login: kuruczgy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fe/fex/package.nix b/pkgs/by-name/fe/fex/package.nix
+> @@ -42,25 +69,66 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: rec {
+> [...]
+>      (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
+>    ];
+>  
+>    strictDeps = true;
+> -  doCheck = false; # broken on Apple silicon computers
+> +
+> +  # Unsupported on non-4K page size kernels (e.g. Apple Silicon)
+> +  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Unfortunately there is no way to check the kernel page size here, so people wishing to compile this on Apple Silicon will have to use `.overrideAttrs { doCheck = false; }`.
 
-Command: `nixpkgs-review pr 374674`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 12 packages marked as broken and skipped:
-
-- baserow
-- baserow.dist
-- froide
-- froide.dist
-- netbox_3_7
-- netbox_4_0
-- python312Packages.django-mailman3
-- python312Packages.django-mailman3.dist
-- python312Packages.froide
-- python312Packages.froide.dist
-- python313Packages.django-mailman3
-- python313Packages.django-mailman3.dist
-
-  :white_check_mark: 56 packages built:
-
-- authentik
-- mailman-web
-- mailman-web.dist
-- netbox (netbox_4_1)
-- paperless-ngx
-- peering-manager
-- python312Packages.dj-rest-auth
-- python312Packages.dj-rest-auth.dist
-- python312Packages.django-allauth
-- python312Packages.django-allauth-2fa
-- python312Packages.django-allauth-2fa.dist
-- python312Packages.django-allauth.dist
-- python312Packages.drf-spectacular
-- python312Packages.drf-spectacular.dist
-- python312Packages.netbox-bgp
-- python312Packages.netbox-bgp.dist
-- python312Packages.netbox-documents
-- python312Packages.netbox-documents.dist
-- python312Packages.netbox-floorplan-plugin
-- python312Packages.netbox-floorplan-plugin.dist
-- python312Packages.netbox-interface-synchronization
-- python312Packages.netbox-interface-synchronization.dist
-- python312Packages.netbox-napalm-plugin
-- python312Packages.netbox-napalm-plugin.dist
-- python312Packages.netbox-plugin-prometheus-sd
-- python312Packages.netbox-plugin-prometheus-sd.dist
-- python312Packages.netbox-qrcode
-- python312Packages.netbox-qrcode.dist
-- python312Packages.netbox-reorder-rack
-- python312Packages.netbox-reorder-rack.dist
-- python312Packages.netbox-topology-views
-- python312Packages.netbox-topology-views.dist
-- python313Packages.dj-rest-auth
-- python313Packages.dj-rest-auth.dist
-- python313Packages.django-allauth
-- python313Packages.django-allauth-2fa
-- python313Packages.django-allauth-2fa.dist
-- python313Packages.django-allauth.dist
-- python313Packages.drf-spectacular
-- python313Packages.drf-spectacular.dist
-- python313Packages.netbox-bgp
-- python313Packages.netbox-bgp.dist
-- python313Packages.netbox-documents
-- python313Packages.netbox-documents.dist
-- python313Packages.netbox-interface-synchronization
-- python313Packages.netbox-interface-synchronization.dist
-- python313Packages.netbox-plugin-prometheus-sd
-- python313Packages.netbox-plugin-prometheus-sd.dist
-- python313Packages.netbox-qrcode
-- python313Packages.netbox-qrcode.dist
-- python313Packages.netbox-reorder-rack
-- python313Packages.netbox-reorder-rack.dist
-- tandoor-recipes
-- weblate
-- weblate.dist
-- weblate.static
+I think this is the right thing to do, having Hydra run the tests is more valuable than being able to build this package without changes on AS. (Most users won't be impacted since they will just pull the package from the cache anyway. And if you are developing the package on AS, a temporary change to disable the tests should not be that big of a deal. I think this is preferable to requiring developers from every other platform to manually enable the tests instead.)

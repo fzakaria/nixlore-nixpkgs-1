@@ -1,27 +1,67 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clac: 0.3.3-unstable-2021-09-06 -> 0.3.4
-Date: Sat, 18 Jan 2025 14:22:23 +0000
-Message-ID: <374581.rc1921077331@nixpkgs.nixlore.dev>
-In-Reply-To: <374581.rc1921070499@nixpkgs.nixlore.dev>
-References: <374581@nixpkgs.nixlore.dev> <374581.rc1921070499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.globus-sdk: 3.49.0 -> 3.50.0
+Date: Sat, 18 Jan 2025 14:23:12 +0000
+Message-ID: <374797.c2599738695@nixpkgs.nixlore.dev>
+In-Reply-To: <374797@nixpkgs.nixlore.dev>
+References: <374797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374581#discussion_r1921077331
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374797#issuecomment-2599738695
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clac/package.nix b/pkgs/by-name/cl/clac/package.nix
-> @@ -2,32 +2,39 @@
-> [...]
-> -    mkdir -p "$out/share/doc/clac"
-> -    cp README* LICENSE "$out/share/doc/clac"
-> +    mkdir -p $out/share/doc/clac
-> +    cp README* LICENSE $out/share/doc/clac
->    '';
->  
-> -  meta = with lib; {
-> +  passthru.updateScript = nix-update-script { };
+# [nixpkgs-reviewd](https://github.com/Bot-wxt1221/nixpkgs-reviewd) workflow finished
 
-Yes, but manual updates would fail with `nix-shell maintainers/scripts/update.nix --argstr package clac`. I prefer keeping this but if you have a good reason I can remove it.
+**Status and logs**: https://github.com/Bot-wxt1221/nixpkgs-reviewd/actions/runs/12844313919
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374797`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.globus-sdk
+- python312Packages.globus-sdk.dist
+- python313Packages.globus-sdk
+- python313Packages.globus-sdk.dist
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374797`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- espflash
+- famistudio
+- python312Packages.globus-sdk
+- python312Packages.globus-sdk.dist
+- python313Packages.globus-sdk
+- python313Packages.globus-sdk.dist
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374797`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.globus-sdk
+- python312Packages.globus-sdk.dist
+- python313Packages.globus-sdk
+- python313Packages.globus-sdk.dist

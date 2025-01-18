@@ -1,39 +1,31 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] ktailctl: 0.19.0 -> 0.19.1
-Date: Sat, 18 Jan 2025 19:16:01 +0000
-Message-ID: <374868.patch.7a65d31a9d2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] maintainers: Update felbinger
+Date: Sat, 18 Jan 2025 19:16:02 +0000
+Message-ID: <374868.patch.91f1a03aa227@nixpkgs.nixlore.dev>
 In-Reply-To: <374868@nixpkgs.nixlore.dev>
 References: <374868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/7a65d31a9d2dd7481c46ff74ca16427be50c8be0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/91f1a03aa22704efcd0dfb85942c23847e1e72f6
 X-GitHub-Login: jrhahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/f-koehler/KTailctl/releases/tag/v0.19.1
 ---
- pkgs/applications/networking/ktailctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/ktailctl/default.nix b/pkgs/applications/networking/ktailctl/default.nix
-index ed6eecf8c50d..821fe67fee87 100644
---- a/pkgs/applications/networking/ktailctl/default.nix
-+++ b/pkgs/applications/networking/ktailctl/default.nix
-@@ -26,13 +26,13 @@
- }:
- 
- let
--  version = "0.19.0";
-+  version = "0.19.1";
- 
-   src = fetchFromGitHub {
-     owner = "f-koehler";
-     repo = "KTailctl";
-     rev = "v${version}";
--    hash = "sha256-tKdzTfqKCSRf/cPw3AcvpuZ3ETQYSKm98r5Py14aC9w=";
-+    hash = "sha256-UUxHLC35au4Valy/ArFdBjI5uGsIQ8aMdNLMPz0gSTs=";
-   };
- 
-   goDeps =
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e1e6d9d7cab9..67c42ae973c0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7426,7 +7426,7 @@
+   felbinger = {
+     name = "Nico Felbinger";
+     email = "nico@felbinger.eu";
+-    matrix = "@nico:felbinger.eu";
++    matrix = "@nicof2000:matrix.org";
+     github = "felbinger";
+     githubId = 26925347;
+     keys = [ { fingerprint = "0797 D238 9769 CA1E 57B7 2ED9 2BA7 8116 87C9 0DE4"; } ];

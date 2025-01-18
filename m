@@ -1,36 +1,58 @@
-From: "Thr0TT1e" <37178902+Thr0TT1e@users.noreply.github.com>
+From: "sysedwinistrator" <sysedwinistrator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Updating software versions yandex-browser...
-Date: Sat, 18 Jan 2025 16:14:57 +0000
-Message-ID: <374837.patch.72bbd4f83317@nixpkgs.nixlore.dev>
-In-Reply-To: <374837@nixpkgs.nixlore.dev>
-References: <374837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] waypipe: add missing runtime dependencies
+Date: Sat, 18 Jan 2025 16:15:19 +0000
+Message-ID: <374838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374837/commits/72bbd4f83317a07446dd34afa6f11874f0818d59
-X-GitHub-Login: Thr0TT1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374838
+X-GitHub-Login: sysedwinistrator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating software versions.
----
- pkgs/by-name/ya/yandex-browser/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Waypipe dynamically loads ffmpeg[^1] and libgbm[^2] at runtime, therefore their library paths need to be included in the binary's RUNPATH. libvulkan.so.1 also needs to be in the RUNPATH, because the ash Rust crate used by Waypipe loads it dynamically at runtime[^3].
 
-diff --git a/pkgs/by-name/ya/yandex-browser/package.nix b/pkgs/by-name/ya/yandex-browser/package.nix
-index 21469edcbca9..0ee140a84daf 100644
---- a/pkgs/by-name/ya/yandex-browser/package.nix
-+++ b/pkgs/by-name/ya/yandex-browser/package.nix
-@@ -54,9 +54,9 @@
- 
- let
-   version = {
--    corporate = "24.7.1.1195-1";
--    beta = "24.7.1.1124-1";
--    stable = "24.7.1.1120-1";
-+    corporate = "24.10.4.817-1";
-+    beta = "24.12.1.704-1";
-+    stable = "24.12.1.712-1";
-   }.${edition};
- 
-   hash = {
+https://github.com/NixOS/nixpkgs/pull/374615 removed all runtimeDependencies and the autoPatchelfHook that adds them to the RUNPATH.
+
+This commit readds the autoPatchelfHook and adds the three dynamically loaded libraries to the runtimeDependencies.
+In addition, it replaces the mesa buildInput with libgbm (which was used before https://github.com/NixOS/nixpkgs/pull/373212) because Waypipe depends only on libgbm.
+
+Resolves https://github.com/NixOS/nixpkgs/issues/374595
+
+[^1]: https://gitlab.freedesktop.org/mstoeckl/waypipe/-/blob/cb53f342af8a3009561e0566ed81962acbde6fc0/wrap-ffmpeg/build.rs#L110-111
+[^2]: https://gitlab.freedesktop.org/mstoeckl/waypipe/-/blob/cb53f342af8a3009561e0566ed81962acbde6fc0/wrap-gbm/build.rs#L76-77l
+[^3]: https://github.com/ash-rs/ash?tab=readme-ov-file#optional-linking
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374838
+base-commit: 0f8d77e73f00c7e74417b712dc104cdb0e2f2f23

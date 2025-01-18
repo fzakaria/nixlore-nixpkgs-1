@@ -1,42 +1,111 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weaviate: 1.28.2 -> 1.28.3
-Date: Sat, 18 Jan 2025 02:45:32 +0000
-Message-ID: <374702.patch.5d3e652ea536@nixpkgs.nixlore.dev>
-In-Reply-To: <374702@nixpkgs.nixlore.dev>
-References: <374702@nixpkgs.nixlore.dev>
+Subject: Build failure: ghidra
+Date: Sat, 18 Jan 2025 02:48:49 +0000
+Message-ID: <374703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374702/commits/5d3e652ea5361094ee4051476119e2e2dac4cd0b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374703
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/weaviate/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/we/weaviate/package.nix b/pkgs/by-name/we/weaviate/package.nix
-index 2eee886bc729..50177f296200 100644
---- a/pkgs/by-name/we/weaviate/package.nix
-+++ b/pkgs/by-name/we/weaviate/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "weaviate";
--  version = "1.28.2";
-+  version = "1.28.3";
- 
-   src = fetchFromGitHub {
-     owner = "weaviate";
-     repo = "weaviate";
-     rev = "v${version}";
--    hash = "sha256-yIa8AHyoT1z/M/tyPtlNtSMgOhU3XyWtw9OsqrDjO7A=";
-+    hash = "sha256-PV1KRPcxhGm0q4+g36MAsAPAV1IdcAD+MjOOkDcQn3Q=";
-   };
- 
--  vendorHash = "sha256-u1pfPsc1NuzONyuXPVNO5UcA6vekChnBkLT3MHa2xcc=";
-+  vendorHash = "sha256-OYLHHIOZWmkAxVethJNJfJOz3kDIXefu/aAUJ/rvxeQ=";
- 
-   subPackages = [ "cmd/weaviate-server" ];
- 
+- Unstable (25.05)
+
+### Steps to reproduce
+
+1. `nix build .#ghidra`
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/285561329
+
+### Relevant log output
+
+```console
+FAILURE: Build completed with 3 failures.
+
+1: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':Debugger-agent-dbgeng:buildPyPackage'.
+> A problem occurred starting process 'command 'python3''
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+2: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':Debugger-agent-lldb:buildPyPackage'.
+> A problem occurred starting process 'command 'python3''
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+3: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':Debugger-agent-gdb:buildPyPackage'.
+> A problem occurred starting process 'command 'python3''
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+==============================================================================
+```
+
+### Additional context
+
+Bisected to 44c6d23cf85268d6c795ac112693aa0b05111969, gradle: 8.10.2 -> 8.12 (#356109).
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.6, NixOS, 25.05 (Warbler), 25.05.20250111.376250f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(root): `"nixos"`
+ - channels(john): `""`
+ - nixpkgs: `/nix/store/6nc9674gxhjazfg8k76v4fn2d0pny1s5-source`
+
+### Notify maintainers
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/374703

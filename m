@@ -1,51 +1,48 @@
 From: "Christoph Hrdinka" <c.git@hrdinka.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] postgresql: fix build if pythonSupport is enabled
-Date: Sat, 18 Jan 2025 13:47:51 +0000
-Message-ID: <374807.patch.d1f578059ac7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] postgresql: add PYTHONPATH via wrapProgram
+Date: Sat, 18 Jan 2025 13:47:52 +0000
+Message-ID: <374807.patch.9ed87a1015ce@nixpkgs.nixlore.dev>
 In-Reply-To: <374807@nixpkgs.nixlore.dev>
 References: <374807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374807/commits/d1f578059ac7fedbdb4aecd36ea01cb30d4035b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374807/commits/9ed87a1015ce340bf2439bf95afea4097a97c781
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since https://github.com/NixOS/nixpkgs/commit/445371f309a62e9107ad78fb3c65fff768efb43c
-(which added `strictDeps = true;`) the build of PostgreSQL is broken if
-python support is enabled (via argument `pythonSupport = true`). The
-problem seems to be that PostgreSQL’s build system is unable to find
-the supplied Python installation.
+Currently `PYTHONPATH` is not set when building PostgreSQL. This results
+in Python modules not being available within `pl/python3u`.
 
-This commit fixes the build by setting the `PYTHON` environment variable
-within the build environment, as document here:
+This commit adds `PYTHONPATH` of the supplied `python3` via `wrapProgram`,
+which is especially useful when supplying a custom Python env.
 
-https://www.postgresql.org/docs/current/install-make.html#CONFIGURE-ENVVARS-PYTHON
-
-Closes #372333
-
-(cherry picked from commit 6af01120a6e861527d5a8a3e4fc3f875730ac1ea)
+(cherry picked from commit b6773ad79eb3bc735e3a8d6c230240b327d1254c)
 ---
- pkgs/servers/sql/postgresql/generic.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/servers/sql/postgresql/generic.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-index e521a6055603..6e23c0684b89 100644
+index 6e23c0684b89..02a0e6bf79d2 100644
 --- a/pkgs/servers/sql/postgresql/generic.nix
 +++ b/pkgs/servers/sql/postgresql/generic.nix
-@@ -185,9 +185,11 @@ let
-       # flags will remove unused sections from all shared libraries and binaries - including
-       # those paths. This avoids a lot of circular dependency problems with different outputs,
-       # and allows splitting them cleanly.
--      env.CFLAGS =
--        "-fdata-sections -ffunction-sections"
--        + (if stdenv'.cc.isClang then " -flto" else " -fmerge-constants -Wl,--gc-sections");
-+      env = {
-+        CFLAGS =
-+          "-fdata-sections -ffunction-sections"
-+          + (if stdenv'.cc.isClang then " -flto" else " -fmerge-constants -Wl,--gc-sections");
-+      } // lib.optionalAttrs pythonSupport { PYTHON = "${python3}/bin/python"; };
+@@ -301,10 +301,14 @@ let
+           remove-references-to -t ${llvmPackages.llvm.dev} "$out/lib/llvmjit${dlSuffix}"
+         '';
  
-       configureFlags =
-         [
+-      postFixup = lib.optionalString stdenv'.hostPlatform.isGnu ''
+-        # initdb needs access to "locale" command from glibc.
+-        wrapProgram $out/bin/initdb --prefix PATH ":" ${glibc.bin}/bin
+-      '';
++      postFixup =
++        lib.optionalString stdenv'.hostPlatform.isGnu ''
++          # initdb needs access to "locale" command from glibc.
++          wrapProgram $out/bin/initdb --prefix PATH ":" ${glibc.bin}/bin
++        ''
++        + lib.optionalString pythonSupport ''
++          wrapProgram "$out/bin/postgres" --set PYTHONPATH "${python3}/${python3.sitePackages}"
++        '';
+ 
+       doCheck = !stdenv'.hostPlatform.isDarwin;
+       # autodetection doesn't seem to able to find this, but it's there.

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "WeetHet" <WeetHet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] Single package fixpoint step 2: introduce `mkPackage`
-Date: Sun, 12 Jan 2025 17:07:48 +0000
-Message-ID: <296769.c2585836695@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jan 2025 17:49:15 +0000
+Message-ID: <296769.c2599806856@nixpkgs.nixlore.dev>
 In-Reply-To: <296769@nixpkgs.nixlore.dev>
 References: <296769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296769#issuecomment-2585836695
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296769#issuecomment-2599806856
+X-GitHub-Login: WeetHet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/whats-the-status-of-the-single-package-fixpoint-proposal/58692/2
+@roberth what is the plan for splicing? There are similar efforts to this in #371613 which seem to use pkgsOnHost/pkgsOnBuild

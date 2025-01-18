@@ -1,28 +1,53 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] jupyter updates 2025-01-18
-Date: Sat, 18 Jan 2025 14:03:44 +0000
-Message-ID: <374760.rc1921071294@nixpkgs.nixlore.dev>
-In-Reply-To: <374760.rc1921044695@nixpkgs.nixlore.dev>
-References: <374760@nixpkgs.nixlore.dev> <374760.rc1921044695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.skorch: 1.0.0 -> 1.1.0
+Date: Sat, 18 Jan 2025 14:05:53 +0000
+Message-ID: <374590.c2599730376@nixpkgs.nixlore.dev>
+In-Reply-To: <374590@nixpkgs.nixlore.dev>
+References: <374590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374760#discussion_r1921071294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374590#issuecomment-2599730376
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jupyter-events/default.nix b/pkgs/development/python-modules/jupyter-events/default.nix
-> @@ -26,25 +29,36 @@
-> [...]
->  buildPythonPackage rec {
->    pname = "jupyter-events";
-> -  version = "0.10.0";
-> +  version = "0.11.0";
->    pyproject = true;
->  
-> -  disabled = pythonOlder "3.8";
-> +  disabled = pythonOlder "3.9";
+## `nixpkgs-review` result
 
-removed in https://github.com/NixOS/nixpkgs/pull/374760/commits/65f44ca919186dcaa1c1d18157a890714a97732b
-Thanks.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374590`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.cleanlab
+- python312Packages.skorch
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.cleanlab
+- python312Packages.skorch
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- python312Packages.skorch
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- python312Packages.cleanlab
+
+  :white_check_mark: 1 package built:
+
+- python312Packages.skorch

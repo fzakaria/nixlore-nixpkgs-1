@@ -1,74 +1,39 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] fakechroot: fix cross / strictDeps build
-Date: Sat, 18 Jan 2025 19:17:03 +0000
-Message-ID: <374868.patch.40a67a9b8d65@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python312Packages.modelcif: 1.2 -> 1.3
+Date: Sat, 18 Jan 2025 19:17:04 +0000
+Message-ID: <374868.patch.dd5998b3a148@nixpkgs.nixlore.dev>
 In-Reply-To: <374868@nixpkgs.nixlore.dev>
 References: <374868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/40a67a9b8d65af23054c7fa483a3291237a69e40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/dd5998b3a1485b7283b352405f5d21fa37b285c4
 X-GitHub-Login: jrhahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fa/fakechroot/package.nix | 30 +++++++++++++++++++++++++-
- 1 file changed, 29 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/modelcif/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fa/fakechroot/package.nix b/pkgs/by-name/fa/fakechroot/package.nix
-index cb24c0c7816f..b129887ee346 100644
---- a/pkgs/by-name/fa/fakechroot/package.nix
-+++ b/pkgs/by-name/fa/fakechroot/package.nix
-@@ -4,6 +4,9 @@
-   fetchFromGitHub,
-   fetchpatch,
-   autoreconfHook,
-+  bash,
-+  buildPackages,
-+  coreutils,
-   nixosTests,
-   perl,
- }:
-@@ -54,8 +57,29 @@ stdenv.mkDerivation rec {
-     })
-   ];
+diff --git a/pkgs/development/python-modules/modelcif/default.nix b/pkgs/development/python-modules/modelcif/default.nix
+index 21573c1c65a1..e8b03321620f 100644
+--- a/pkgs/development/python-modules/modelcif/default.nix
++++ b/pkgs/development/python-modules/modelcif/default.nix
+@@ -9,14 +9,14 @@
  
-+  postPatch = ''
-+    for f in scripts/*; do
-+      substituteInPlace $f \
-+        --replace-quiet "@SHELL@" "${lib.getExe bash}" \
-+        --replace-quiet "@CHROOT@" "${lib.getExe' coreutils "chroot"}" \
-+        --replace-quiet "@ECHO@" "${lib.getExe' coreutils "echo"}" \
-+        --replace-quiet "@ENV@" "${lib.getExe' coreutils "env"}" \
-+        --replace-quiet "@MKFIFO@" "${lib.getExe' coreutils "mkfifo"}" \
-+        --replace-quiet "@SEQ@" "${lib.getExe' coreutils "seq"}"
-+    done
-+  '';
-+
-   nativeBuildInputs = [ autoreconfHook ];
--  buildInputs = [ perl ];
-+
-+  buildInputs = [
-+    bash
-+    perl
-+  ];
-+
-+  configureFlags = [
-+    # pass in correct pod2man when cross-compiling
-+    "ac_cv_path_POD2MAN=${lib.getExe' buildPackages.perl "pod2man"}"
-+  ];
+ buildPythonPackage rec {
+   pname = "modelcif";
+-  version = "1.2";
++  version = "1.3";
+   pyproject = true;
  
-   passthru = {
-     tests = {
-@@ -64,6 +88,10 @@ stdenv.mkDerivation rec {
-     };
+   src = fetchFromGitHub {
+     owner = "ihmwg";
+     repo = "python-modelcif";
+     tag = version;
+-    hash = "sha256-sduhRLtuJ/0BNsqmrhCr0lSrLMaOfE+TCWN4zj62aCQ=";
++    hash = "sha256-3wuKD6oQp3QdsWRpYsnC5IPpVRcQVDERSClEKJko3dg=";
    };
  
-+  preFixup = ''
-+    patchShebangs --host $out/bin
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://github.com/dex4er/fakechroot";
-     description = "Give a fake chroot environment through LD_PRELOAD";
+   build-system = [

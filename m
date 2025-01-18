@@ -1,31 +1,20 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cursor -> add platforms
-Date: Sat, 18 Jan 2025 00:17:30 +0000
-Message-ID: <373494.rc1920891710@nixpkgs.nixlore.dev>
-In-Reply-To: <373494.patch.794bcfa10244@nixpkgs.nixlore.dev>
-References: <373494@nixpkgs.nixlore.dev> <373494.patch.794bcfa10244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylette: init at 4.0.0
+Date: Sat, 18 Jan 2025 01:19:26 +0000
+Message-ID: <373544.c2599447650@nixpkgs.nixlore.dev>
+In-Reply-To: <373544@nixpkgs.nixlore.dev>
+References: <373544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373494#discussion_r1920891710
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373544#issuecomment-2599447650
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
-> @@ -54,41 +72,75 @@ let
-> [...]
-> +
-> +  dontBuild = buildPlatform.isDarwin;
-> 
-> -  nativeBuildInputs = [ makeWrapper ];
-> +  nativeBuildInputs = [ makeWrapper ] ++ lib.optional buildPlatform.isDarwin undmg;
-> 
-> -  installPhase = appimageInstall;
-> +  installPhase = if stdenvNoCC.isDarwin then darwinInstallPhase else appimageInstall;
+Result of `nixpkgs-review pr 373544` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  srcRoot = .;
-  
-  installPhase = if buildPlatform.isDarwin then darwinInstallPhase else appimageInstall;
-```
+  2 packages built:
+
+- python312Packages.pylette
+- python312Packages.pylette.dist

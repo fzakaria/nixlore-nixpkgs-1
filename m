@@ -1,41 +1,39 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] python312Packages.notebook: 7.2.2 -> 7.3.2
-Date: Sat, 18 Jan 2025 09:01:46 +0000
-Message-ID: <374760.patch.1552b6104ef2@nixpkgs.nixlore.dev>
-In-Reply-To: <374760@nixpkgs.nixlore.dev>
-References: <374760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.boto3-stubs: 1.36.0 -> 1.36.2, python313Packages.botocore-stubs: 1.36.0 -> 1.36.2
+Date: Sat, 18 Jan 2025 09:01:47 +0000
+Message-ID: <374741.c2599637700@nixpkgs.nixlore.dev>
+In-Reply-To: <374741@nixpkgs.nixlore.dev>
+References: <374741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374760/commits/1552b6104ef272ab47da591e213f42ddc1ffbf4d
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374741#issuecomment-2599637700
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jupyter/notebook/blob/v7.3.2/CHANGELOG.md
----
- pkgs/development/python-modules/notebook/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/notebook/default.nix b/pkgs/development/python-modules/notebook/default.nix
-index 9e796f6bf537..b86e529972f9 100644
---- a/pkgs/development/python-modules/notebook/default.nix
-+++ b/pkgs/development/python-modules/notebook/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "notebook";
--  version = "7.2.2";
-+  version = "7.3.2";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-LvB9QiBCFiOtP+iBGNaHvARQBVVwzdFggUpZzzocUW4=";
-+    hash = "sha256-cF6DoXhfRbODvz7hPLdmgLktJPVvsMfSE2/h2FDNPKg=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374741`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.botocore-stubs
+- python313Packages.botocore-stubs.dist
+- python313Packages.types-aiobotocore
+- python313Packages.types-aiobotocore.dist

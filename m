@@ -1,26 +1,15 @@
-From: "Nobody-alias-N" <Nobody-alias-N@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openarena: build fix
-Date: Sat, 18 Jan 2025 18:57:04 +0000
-Message-ID: <374277.c2599841070@nixpkgs.nixlore.dev>
-In-Reply-To: <374277@nixpkgs.nixlore.dev>
-References: <374277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.11] electron_31-bin: mark as insecure because it's EOL, electron-source.electron_31: remove as it's EOL
+Date: Sat, 18 Jan 2025 18:58:06 +0000
+Message-ID: <374318.merged.1737226686@nixpkgs.nixlore.dev>
+In-Reply-To: <374318@nixpkgs.nixlore.dev>
+References: <374318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374277#issuecomment-2599841070
-X-GitHub-Login: Nobody-alias-N
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374318
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 374277`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- openarena
+Merged into release-24.11 as bf68d76e54ac5da0d77f82656a37552996195e80.

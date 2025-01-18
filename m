@@ -1,20 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "XYenon" <i@xyenon.bid>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] zug: add a patch to include algorithm
-Date: Sat, 18 Jan 2025 09:30:53 +0000
-Message-ID: <374765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zug: add a patch to include algorithm
+Date: Sat, 18 Jan 2025 09:30:54 +0000
+Message-ID: <374765.patch.5a0d513116ae@nixpkgs.nixlore.dev>
+In-Reply-To: <374765@nixpkgs.nixlore.dev>
+References: <374765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374765/commits/5a0d513116ae47e63f9f9de41d64c975d2f2d90d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #368070.
+Fix `error: 'sort' is not a member of 'std'; did you mean 'qsort'?`
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 70515a57c4ca8d7aa3622f721f97877f41d3ca95)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/374765
-base-commit: 8773174492fc61571b578f34a59953baba46471a
+ pkgs/by-name/zu/zug/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/zu/zug/package.nix b/pkgs/by-name/zu/zug/package.nix
+index 6f87be40e1e6..5b66fadc505b 100644
+--- a/pkgs/by-name/zu/zug/package.nix
++++ b/pkgs/by-name/zu/zug/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+   boost,
+ }:
+@@ -15,6 +16,12 @@ stdenv.mkDerivation rec {
+     rev = "v${version}";
+     hash = "sha256-7xTMDhPIx1I1PiYNanGUsK8pdrWuemMWM7BW+NQs2BQ=";
+   };
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/arximboldi/zug/commit/c8c74ada30d931e40636c13763b892f20d3ce1ae.patch";
++      hash = "sha256-0x+ScRnziBeyHWYJowcVb2zahkcK2qKrMVVk2twhtHA=";
++    })
++  ];
+   nativeBuildInputs = [
+     cmake
+   ];

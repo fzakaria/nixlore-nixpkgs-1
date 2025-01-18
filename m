@@ -1,90 +1,92 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] python312Packages.nbclient: 0.10.0 -> 0.10.2
-Date: Sat, 18 Jan 2025 09:01:44 +0000
-Message-ID: <374760.patch.52ce6c287731@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] python312Packages.nbconvert: 7.16.4 -> 7.16.5
+Date: Sat, 18 Jan 2025 09:01:45 +0000
+Message-ID: <374760.patch.fe79c96ab486@nixpkgs.nixlore.dev>
 In-Reply-To: <374760@nixpkgs.nixlore.dev>
 References: <374760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374760/commits/52ce6c2877317a88d4827c0c9b9b511d467b1f9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374760/commits/fe79c96ab486cb238eda4e928fcf04c84b91ef7a
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jupyter/nbclient/compare/refs/tags/v0.10.0...v0.10.2
+Changelog: https://github.com/jupyter/nbconvert/blob/v7.16.5/CHANGELOG.md
 ---
- .../python-modules/nbclient/default.nix       | 26 +++++++++----------
- 1 file changed, 12 insertions(+), 14 deletions(-)
+ .../python-modules/nbconvert/default.nix      | 41 ++++++++++---------
+ 1 file changed, 21 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nbclient/default.nix b/pkgs/development/python-modules/nbclient/default.nix
-index 809b5af89c17..a6be3e24a047 100644
---- a/pkgs/development/python-modules/nbclient/default.nix
-+++ b/pkgs/development/python-modules/nbclient/default.nix
-@@ -1,15 +1,14 @@
- {
--  async-generator,
-   buildPythonPackage,
-   fetchFromGitHub,
-   hatchling,
-   ipykernel,
-   ipywidgets,
-   jupyter-client,
-+  jupyter-core,
-   lib,
-   nbconvert,
-   nbformat,
--  nest-asyncio,
-   pytest-asyncio,
-   pytestCheckHook,
-   pythonOlder,
-@@ -21,26 +20,25 @@
- let
-   nbclient = buildPythonPackage rec {
-     pname = "nbclient";
--    version = "0.10.0";
--    format = "pyproject";
-+    version = "0.10.2";
-+    pyproject = true;
+diff --git a/pkgs/development/python-modules/nbconvert/default.nix b/pkgs/development/python-modules/nbconvert/default.nix
+index d13414c12567..8b012a4100e1 100644
+--- a/pkgs/development/python-modules/nbconvert/default.nix
++++ b/pkgs/development/python-modules/nbconvert/default.nix
+@@ -17,7 +17,6 @@
+   packaging,
+   pandocfilters,
+   pygments,
+-  tinycss2,
+   traitlets,
+   importlib-metadata,
+   flaky,
+@@ -35,14 +34,14 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "nbconvert";
+-  version = "7.16.4";
++  version = "7.16.5";
+   pyproject = true;
  
--    disabled = pythonOlder "3.7";
-+    disabled = pythonOlder "3.9";
+   disabled = pythonOlder "3.8";
  
-     src = fetchFromGitHub {
-       owner = "jupyter";
-       repo = pname;
-       tag = "v${version}";
--      hash = "sha256-8OLkpwX4Gpam9VSFUtNS41Ypxe4+2yN3ng6iVY9DSqY=";
-+      hash = "sha256-+qSed6yy4YVZ25GigNTap+kMaoDiMYSJO85wurbzeDs=";
-     };
- 
--    nativeBuildInputs = [ hatchling ];
-+    build-system = [ hatchling ];
- 
--    propagatedBuildInputs = [
--      async-generator
--      traitlets
--      nbformat
--      nest-asyncio
-+    dependencies = [
-       jupyter-client
-+      jupyter-core
-+      nbformat
-+      traitlets
-     ];
- 
-     # circular dependencies if enabled by default
-@@ -66,11 +64,11 @@ let
-       });
-     };
- 
--    meta = with lib; {
-+    meta = {
-       homepage = "https://github.com/jupyter/nbclient";
-       description = "Client library for executing notebooks";
-       mainProgram = "jupyter-execute";
--      license = licenses.bsd3;
-+      license = lib.licenses.bsd3;
-       maintainers = [ ];
-     };
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-hsqRuiZrCkSNyW+mxbnZiv+r3ihns2MlhwNTaAf59/Q=";
++    hash = "sha256-yDRnu1d3/fqsXru46GTzALJ39oaS7MBNbaty8thEI0Q=";
    };
+ 
+   # Add $out/share/jupyter to the list of paths that are used to search for
+@@ -56,24 +55,26 @@ buildPythonPackage rec {
+     cp ${style-css} share/templates/classic/static/style.css
+   '';
+ 
+-  nativeBuildInputs = [ hatchling ];
++  build-system = [ hatchling ];
+ 
+-  propagatedBuildInputs = [
+-    beautifulsoup4
+-    bleach
+-    defusedxml
+-    jinja2
+-    jupyter-core
+-    jupyterlab-pygments
+-    markupsafe
+-    mistune
+-    nbclient
+-    packaging
+-    pandocfilters
+-    pygments
+-    tinycss2
+-    traitlets
+-  ] ++ lib.optionals (pythonOlder "3.10") [ importlib-metadata ];
++  dependencies =
++    [
++      beautifulsoup4
++      bleach
++      defusedxml
++      jinja2
++      jupyter-core
++      jupyterlab-pygments
++      markupsafe
++      mistune
++      nbclient
++      packaging
++      pandocfilters
++      pygments
++      traitlets
++    ]
++    ++ bleach.optional-dependencies.css
++    ++ lib.optionals (pythonOlder "3.10") [ importlib-metadata ];
+ 
+   preCheck = ''
+     export HOME=$(mktemp -d)

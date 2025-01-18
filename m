@@ -1,47 +1,54 @@
-From: "gopi487krishna" <gopi487krishna@users.noreply.github.com>
+From: "Gopi Krishna Menon" <krishnagopi487.github@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.pomo-nvim: init at 2024-07-30
-Date: Sat, 18 Jan 2025 07:01:15 +0000
-Message-ID: <374732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.pomo-nvim: init at 2024-07-30
+Date: Sat, 18 Jan 2025 07:01:16 +0000
+Message-ID: <374732.patch.72be6fa87530@nixpkgs.nixlore.dev>
+In-Reply-To: <374732@nixpkgs.nixlore.dev>
+References: <374732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374732/commits/72be6fa8753073cb67a814b084ff0ba0686cab19
 X-GitHub-Login: gopi487krishna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the [pomo.nvim](https://github.com/epwalsh/pomo.nvim) neovim plugin, provides a pomodoro timer inside neovim
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374732
-base-commit: 28b07079e9542aa79bdfb377a34b44cf397f5cdb
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index c8a41ce8e821..031e690ece6e 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -10771,6 +10771,18 @@ final: prev:
+     meta.homepage = "https://github.com/olivercederborg/poimandres.nvim/";
+   };
+ 
++  pomo-nvim = buildVimPlugin {
++    pname = "pomo.nvim";
++    version = "2024-07-30";
++    src = fetchFromGitHub {
++      owner = "epwalsh";
++      repo = "pomo.nvim";
++      rev = "aa8decc421d89be0f10b1fc6a602cdd269f350ff";
++      sha256 = "1drld6dmibkg4b35n181v98gwfi8yhshx1gfkg82k72a5apr77dl";
++    };
++    meta.homepage = "https://github.com/epwalsh/pomo.nvim/";
++  };
++
+   pony-vim-syntax = buildVimPlugin {
+     pname = "pony-vim-syntax";
+     version = "2017-09-26";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 7a51279ed415..0a373bd6064a 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -892,6 +892,7 @@ https://github.com/aklt/plantuml-syntax/,,
+ https://github.com/nvim-treesitter/playground/,,
+ https://github.com/nvim-lua/plenary.nvim/,,
+ https://github.com/olivercederborg/poimandres.nvim/,HEAD,
++https://github.com/epwalsh/pomo.nvim/,HEAD,
+ https://github.com/dleonard0/pony-vim-syntax/,,
+ https://github.com/RishabhRD/popfix/,,
+ https://github.com/nvim-lua/popup.nvim/,,

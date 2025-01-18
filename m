@@ -1,18 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.llama-cpp-python: enable for Darwin
-Date: Sat, 18 Jan 2025 21:22:27 +0000
-Message-ID: <374698.c2599994302@nixpkgs.nixlore.dev>
-In-Reply-To: <374698@nixpkgs.nixlore.dev>
-References: <374698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] ente-auth: 4.2.4 -> 4.2.8
+Date: Sat, 18 Jan 2025 21:25:56 +0000
+Message-ID: <374789.merged.1737235556@nixpkgs.nixlore.dev>
+In-Reply-To: <374789@nixpkgs.nixlore.dev>
+References: <374789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374698#issuecomment-2599994302
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374789
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the detailed feedback @booxter.
-I can still replicate the build errors when I build on the darwin community builder.
-
-Here are the complete logs: https://paste.glepage.com/raw/fish-bat-falcon
+Merged into release-24.11 as 51aa6fea893421a41069c1e3fb3262dd476c9563.

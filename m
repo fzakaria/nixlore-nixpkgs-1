@@ -1,15 +1,16 @@
-From: "rsadix" <rsadix@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mp3splt-gtk
-Date: Fri, 10 Jan 2025 19:50:51 +0000
-Message-ID: <299558.c2583851052@nixpkgs.nixlore.dev>
-In-Reply-To: <299558@nixpkgs.nixlore.dev>
-References: <299558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redict: init at 7.3.0
+Date: Sat, 18 Jan 2025 22:55:08 +0000
+Message-ID: <300049.c2600256031@nixpkgs.nixlore.dev>
+In-Reply-To: <300049@nixpkgs.nixlore.dev>
+References: <300049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299558#issuecomment-2583851052
-X-GitHub-Login: rsadix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300049#issuecomment-2600256031
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package (mp3splt-gtk) has been performing flawlessly for 4 plus years without the need for updates which is a good sign of quality code development, not an indicator that it is too 'old' or been abandoned. Please consider adding this necessary component to complete the mp3splt visual experience. mp3splt-gtk is found in current distribution repositories.
+Proposed the eval fix by dropping test as:
+- https://github.com/NixOS/nixpkgs/pull/374899

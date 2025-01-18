@@ -1,49 +1,34 @@
-From: =?utf-8?q?Motiejus_Jak=C5=A1tys?= <motiejus@jakstys.lt>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] nixos/headscale: remove much-loosened-up server_url check
-Date: Sat, 18 Jan 2025 19:15:53 +0000
-Message-ID: <374868.patch.b9d7fc47cd01@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python312Packages.coffea: disable flaky test
+Date: Sat, 18 Jan 2025 19:15:54 +0000
+Message-ID: <374868.patch.ebca0b23bc22@nixpkgs.nixlore.dev>
 In-Reply-To: <374868@nixpkgs.nixlore.dev>
 References: <374868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/b9d7fc47cd01e9279bd23ee6b2bad353c67f46ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/ebca0b23bc22860ff32952ec916d6909f4bb0652
 X-GitHub-Login: jrhahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-server_url check [has been loosened upstream][1] and backported to
-NixOS[2]. The new, much looser check, is not practical to be implemented
-in Nix (you are welcome to give it a try; I've implemented the original
-one).
-
-Since the surface area is much smaller now (and the scenario much less
-common), I think we can remove this assertion altogether.
-
-[1]: https://github.com/juanfont/headscale/pull/2248
-[2]: https://github.com/NixOS/nixpkgs/pull/358255
+https://github.com/scikit-hep/coffea/issues/1246
 ---
- nixos/modules/services/networking/headscale.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+ pkgs/development/python-modules/coffea/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
-index 495dc6650e60..bca8493c867f 100644
---- a/nixos/modules/services/networking/headscale.nix
-+++ b/nixos/modules/services/networking/headscale.nix
-@@ -559,16 +559,6 @@ in
+diff --git a/pkgs/development/python-modules/coffea/default.nix b/pkgs/development/python-modules/coffea/default.nix
+index ff4870e21a5f..870c9f3b950f 100644
+--- a/pkgs/development/python-modules/coffea/default.nix
++++ b/pkgs/development/python-modules/coffea/default.nix
+@@ -97,6 +97,10 @@ buildPythonPackage rec {
+     # Requires internet access
+     # https://github.com/CoffeaTeam/coffea/issues/1094
+     "test_lumimask"
++
++    # Flaky: FileNotFoundError: [Errno 2] No such file or directory: 'nminusone.npz'
++    # https://github.com/scikit-hep/coffea/issues/1246
++    "test_packed_selection_nminusone_dak"
+   ];
  
-   config = lib.mkIf cfg.enable {
-     assertions = [
--      {
--        # This is stricter than it needs to be but is exactly what upstream does:
--        # https://github.com/kradalby/headscale/blob/adc084f20f843d7963c999764fa83939668d2d2c/hscontrol/types/config.go#L799
--        assertion =
--          with cfg.settings;
--          dns.use_username_in_magic_dns or false
--          || dns.base_domain == ""
--          || !lib.hasInfix dns.base_domain server_url;
--        message = "server_url cannot contain the base_domain, this will cause the headscale server and embedded DERP to become unreachable from the Tailscale node.";
--      }
-       {
-         assertion = with cfg.settings; dns.magic_dns -> dns.base_domain != "";
-         message = "dns.base_domain must be set when using MagicDNS";
+   __darwinAllowLocalNetworking = true;

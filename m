@@ -1,31 +1,35 @@
-From: "a-kenji" <aks.kenji@protonmail.com>
+From: "osbm" <osmanfbayram@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] cosmic-store: Use `tag` in `fetchFromGitHub`
-Date: Sat, 18 Jan 2025 19:15:48 +0000
-Message-ID: <374868.patch.35a0c6e9e117@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] maintainers: add osbm
+Date: Sat, 18 Jan 2025 19:15:49 +0000
+Message-ID: <374868.patch.a67bc030a82d@nixpkgs.nixlore.dev>
 In-Reply-To: <374868@nixpkgs.nixlore.dev>
 References: <374868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/35a0c6e9e117314ef52246cd5b6f393abd498498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/a67bc030a82dfc5f90f0dbe5cd7f262b6bdcb0ab
 X-GitHub-Login: jrhahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-store/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/co/cosmic-store/package.nix b/pkgs/by-name/co/cosmic-store/package.nix
-index f49198525edb..9243b818a1c9 100644
---- a/pkgs/by-name/co/cosmic-store/package.nix
-+++ b/pkgs/by-name/co/cosmic-store/package.nix
-@@ -30,7 +30,7 @@ rustPlatform.buildRustPackage rec {
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-store";
--    rev = "epoch-${version}";
-+    tag = "epoch-${version}";
-     hash = "sha256-FK7faWiRNuQT8lIuRciP37U01csvtRGC9LyOXQCTjYk=";
-     fetchSubmodules = true;
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7caeb01b8984..e1e6d9d7cab9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17195,6 +17195,12 @@
+     githubId = 7820716;
+     name = "orthros";
    };
++  osbm = {
++    email = "osmanfbayram@gmail.com";
++    github = "osbm";
++    githubId = 74963545;
++    name = "Osman Bayram";
++  };
+   osener = {
+     email = "ozan@ozansener.com";
+     github = "ozanmakes";

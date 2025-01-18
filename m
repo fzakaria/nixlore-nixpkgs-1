@@ -1,71 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.jsonargparse: 4.35.0 -> 4.36.0
-Date: Sat, 18 Jan 2025 08:21:39 +0000
-Message-ID: <374746.patch.858a310831a4@nixpkgs.nixlore.dev>
-In-Reply-To: <374746@nixpkgs.nixlore.dev>
-References: <374746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.aioairzone: 0.9.7 -> 0.9.8
+Date: Sat, 18 Jan 2025 08:21:45 +0000
+Message-ID: <374747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374746/commits/858a310831a4fc26f83ef0d3a13d3ebfa2372af0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374747
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: omni-us/jsonargparse@refs/tags/v4.35.0...v4.36.0
+Diff: https://github.com/Noltari/aioairzone/compare/refs/tags/0.9.7...0.9.8
 
-Changelog: https://github.com/omni-us/jsonargparse/blob/v4.36.0/CHANGELOG.rst
+Changelog: https://github.com/Noltari/aioairzone/releases/tag/0.9.8
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/jsonargparse/default.nix            | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jsonargparse/default.nix b/pkgs/development/python-modules/jsonargparse/default.nix
-index cfb405845743..b02ad887e890 100644
---- a/pkgs/development/python-modules/jsonargparse/default.nix
-+++ b/pkgs/development/python-modules/jsonargparse/default.nix
-@@ -16,6 +16,7 @@
-   requests,
-   ruyaml,
-   setuptools,
-+  toml,
-   types-pyyaml,
-   types-requests,
-   typeshed-client,
-@@ -23,7 +24,7 @@
- 
- buildPythonPackage rec {
-   pname = "jsonargparse";
--  version = "4.35.0";
-+  version = "4.36.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -32,7 +33,7 @@ buildPythonPackage rec {
-     owner = "omni-us";
-     repo = "jsonargparse";
-     tag = "v${version}";
--    hash = "sha256-+gxwajChbdcsIa8Jp0iva3ik5vZeMRa38KuoQwIGNoU=";
-+    hash = "sha256-wtYE6DQ6EgTFJjzx3IdavnV6TUIGmvPM3PR/+9oeJAk=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -65,6 +66,7 @@ buildPythonPackage rec {
-       docstring-parser
-       typeshed-client
-     ];
-+    toml = [ toml ];
-     urls = [ requests ];
-   };
- 
-@@ -78,9 +80,9 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "jsonargparse" ];
- 
-   meta = with lib; {
--    description = "Module to mplement minimal boilerplate CLIs derived from various sources";
-+    description = "Module to implement minimal boilerplate CLIs derived from various sources";
-     homepage = "https://github.com/omni-us/jsonargparse";
--    changelog = "https://github.com/omni-us/jsonargparse/blob/${version}/CHANGELOG.rst";
-+    changelog = "https://github.com/omni-us/jsonargparse/blob/v${version}/CHANGELOG.rst";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374747
+base-commit: 0fdcadfdd348bf572a42206af9dff193d9ae515b

@@ -1,19 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Thr0TT1e" <Thr0TT1e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo: 9.0.3 -> 10.0.0
-Date: Sat, 18 Jan 2025 16:14:45 +0000
-Message-ID: <374668.c2599773157@nixpkgs.nixlore.dev>
-In-Reply-To: <374668@nixpkgs.nixlore.dev>
-References: <374668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Updating software versions yandex-browser...
+Date: Sat, 18 Jan 2025 16:14:56 +0000
+Message-ID: <374837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374668#issuecomment-2599773157
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374837
+X-GitHub-Login: Thr0TT1e
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IIRC we also want to backport this to `release-24.11`, right?
+The version has changed in the official repository of the manufacturer of the Yandex Browser program (https://repo.yandex.ru/yandex-browser/deb/pool/main/y/yandex-browser-stable/yandex-browser-stable_24.12.1.712-1_amd64.deb).
 
-The module defaults to the LTS release and opting into the non-LTS release via `services.forgejo.packages = pkgs.forgejo` is our way of breaking the stable channel guarantee and providing the latest version.
+In this regard, the installation in NixOS ends with an error.
 
-But maybe I am misremembering how we decided on that.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374837
+base-commit: e24b4c09e963677b1beea49d411cd315a024ad3a

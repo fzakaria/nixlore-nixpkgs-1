@@ -1,47 +1,92 @@
-From: "kuruczgy" <kuruczgy@users.noreply.github.com>
+From: =?utf-8?q?Gy=C3=B6rgy_Kurucz?= <me@kuruczgy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fex: fix tests + minimize set of cloned submodules
-Date: Sat, 18 Jan 2025 01:23:59 +0000
-Message-ID: <374694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fex: minimize set of cloned submodules
+Date: Sat, 18 Jan 2025 01:24:00 +0000
+Message-ID: <374694.patch.31cdf9db6fd7@nixpkgs.nixlore.dev>
+In-Reply-To: <374694@nixpkgs.nixlore.dev>
+References: <374694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374694/commits/31cdf9db6fd7d2eab0ab52a4322f8168c555bd8e
 X-GitHub-Login: kuruczgy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See the commit messages for more details.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This change also removes the submodules that contained prebuilt (test)
+binaries.
 ---
+ pkgs/by-name/fe/fex/package.nix | 47 +++++++++++++++++++++++++++------
+ 1 file changed, 39 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374694
-base-commit: 0b31a126185d4a2ed3bf59fd3b796d07979d4803
+diff --git a/pkgs/by-name/fe/fex/package.nix b/pkgs/by-name/fe/fex/package.nix
+index 90c2148746e9..4f28b83cbb64 100644
+--- a/pkgs/by-name/fe/fex/package.nix
++++ b/pkgs/by-name/fe/fex/package.nix
+@@ -8,6 +8,8 @@
+   qt5,
+   python3,
+   nix-update-script,
++  xxHash,
++  fmt,
+ }:
+ 
+ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+@@ -18,8 +20,32 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+     owner = "FEX-Emu";
+     repo = "FEX";
+     tag = "FEX-${finalAttrs.version}";
+-    hash = "sha256-tqUJBHYSRlEUaLI4WItzotIHGMUNbdjA7o9NjBYZmHw=";
+-    fetchSubmodules = true;
++
++    hash = "sha256-oXducy4uvf/3Ox6AadPWNl9450D9TiPIr53P91/qEvw=";
++
++    leaveDotGit = true;
++    postFetch = ''
++      cd $out
++      git reset
++
++      # Only fetch required submodules
++      git submodule update --init --depth 1 \
++        External/Vulkan-Headers \
++        External/drm-headers \
++        External/jemalloc \
++        External/jemalloc_glibc \
++        External/robin-map \
++        External/vixl \
++        Source/Common/cpp-optparse \
++        External/Catch2
++
++      find . -name .git -print0 | xargs -0 rm -rf
++
++      # Remove some more unnecessary directories
++      rm -r \
++        External/vixl/src/aarch32 \
++        External/vixl/test
++    '';
+   };
+ 
+   nativeBuildInputs = [
+@@ -37,12 +63,17 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+     ))
+   ];
+ 
+-  buildInputs = with qt5; [
+-    qtbase
+-    qtdeclarative
+-    qtquickcontrols
+-    qtquickcontrols2
+-  ];
++  buildInputs =
++    [
++      xxHash
++      fmt
++    ]
++    ++ (with qt5; [
++      qtbase
++      qtdeclarative
++      qtquickcontrols
++      qtquickcontrols2
++    ]);
+ 
+   cmakeFlags = [
+     (lib.cmakeFeature "CMAKE_BUILD_TYPE" "Release")

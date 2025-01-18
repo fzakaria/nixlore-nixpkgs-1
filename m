@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_22: 1.22.10 -> 1.22.11
-Date: Sat, 18 Jan 2025 00:28:19 +0000
-Message-ID: <374490.merged.1737160099@nixpkgs.nixlore.dev>
-In-Reply-To: <374490@nixpkgs.nixlore.dev>
-References: <374490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-hass-agent: init at 11.1.2
+Date: Sat, 18 Jan 2025 00:38:05 +0000
+Message-ID: <374215.rc1920905682@nixpkgs.nixlore.dev>
+In-Reply-To: <374215.patch.3fae2f4a2797@nixpkgs.nixlore.dev>
+References: <374215@nixpkgs.nixlore.dev> <374215.patch.3fae2f4a2797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374490
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374215#discussion_r1920905682
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 622926a4d0ee190a8f5cfce969a072c63a174904.
+> diff --git a/pkgs/by-name/go/go-hass-agent/package.nix b/pkgs/by-name/go/go-hass-agent/package.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +  glibc,
+> +  mage,
+> +  libglvnd,
+> +  xorg,
+> +}:
+> +let
+> +  mageArgs = "";
+> +in
+
+delete

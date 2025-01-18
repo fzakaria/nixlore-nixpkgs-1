@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glances: 4.2.1 -> 4.3.0.6
-Date: Sat, 18 Jan 2025 18:11:15 +0000
-Message-ID: <369699.c2599814483@nixpkgs.nixlore.dev>
-In-Reply-To: <369699@nixpkgs.nixlore.dev>
-References: <369699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwuzla: actually build with cryptominisat support
+Date: Sat, 18 Jan 2025 18:39:41 +0000
+Message-ID: <369786.c2599831615@nixpkgs.nixlore.dev>
+In-Reply-To: <369786@nixpkgs.nixlore.dev>
+References: <369786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369699#issuecomment-2599814483
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369786#issuecomment-2599831615
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Can you introduce this basic test as a checkPhase or passthru.tests?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5106
+done

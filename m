@@ -1,19 +1,17 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ucc: CUDA fixups
-Date: Sat, 18 Jan 2025 21:54:15 +0000
-Message-ID: <369956.c2600118645@nixpkgs.nixlore.dev>
-In-Reply-To: <369956@nixpkgs.nixlore.dev>
-References: <369956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-ci-ls: 0.22.2 -> 1.0.0
+Date: Sat, 18 Jan 2025 23:39:33 +0000
+Message-ID: <369790.r2560695837@nixpkgs.nixlore.dev>
+In-Reply-To: <369790@nixpkgs.nixlore.dev>
+References: <369790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369956#issuecomment-2600118645
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369790#pullrequestreview-2560695837
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This review took 8 hours.
+Approved.
 
-@NovaViper when i saw your comment the last hour i thought this PR would be merged right before anyone seeing the output 😂
-
-I think some of these broken packages i failed to build doesnt have issues open, should i open them in order to notify the maintainers?
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

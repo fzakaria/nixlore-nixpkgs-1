@@ -1,27 +1,32 @@
-From: "cything" <cything@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] lact: 0.6.0 -> 0.7.4
-Date: Sat, 18 Jan 2025 11:13:00 +0000
-Message-ID: <374771.rc1921046023@nixpkgs.nixlore.dev>
-In-Reply-To: <374771.patch.afb5559dbfca@nixpkgs.nixlore.dev>
-References: <374771@nixpkgs.nixlore.dev> <374771.patch.afb5559dbfca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redict: 7.3.0 -> 7.3.2
+Date: Sat, 18 Jan 2025 11:14:18 +0000
+Message-ID: <374619.r2560404545@nixpkgs.nixlore.dev>
+In-Reply-To: <374619@nixpkgs.nixlore.dev>
+References: <374619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374771#discussion_r1921046023
-X-GitHub-Login: cything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374619#pullrequestreview-2560404545
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/lact/package.nix b/pkgs/by-name/la/lact/package.nix
-> @@ -11,26 +11,29 @@
-> [...]
->    src = fetchFromGitHub {
->      owner = "ilya-zlobintsev";
->      repo = "LACT";
->      rev = "v${version}";
-> -    hash = "sha256-goNwLtVjNY3O/BhFrCcM3X11dtM34XgfHL6bh+YFoIY=";
-> +    hash = "sha256-9Enht9bwvk1jHYHRDPSUtwRxPGbPlU3V0hv0CuCOCls=";
->    };
-> +  passthru.updateScript = nix-update-script { };
+Approved.
 
-done! thanks for pointing out :)
+Looks okay, test succeeds.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374619`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- redict
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyscard: 2.2.0 -> 2.2.1
-Date: Sat, 18 Jan 2025 04:43:51 +0000
-Message-ID: <374719.patch.f9fbf377b2dd@nixpkgs.nixlore.dev>
-In-Reply-To: <374719@nixpkgs.nixlore.dev>
-References: <374719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icloudpd: 1.25.1 -> 1.26.0
+Date: Sat, 18 Jan 2025 04:44:13 +0000
+Message-ID: <374583.merged.1737175453@nixpkgs.nixlore.dev>
+In-Reply-To: <374583@nixpkgs.nixlore.dev>
+References: <374583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374719/commits/f9fbf377b2dd982759c74773dc28f030edb6695a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374583
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyscard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyscard/default.nix b/pkgs/development/python-modules/pyscard/default.nix
-index 7f8e0575e96f..8186c89b7b27 100644
---- a/pkgs/development/python-modules/pyscard/default.nix
-+++ b/pkgs/development/python-modules/pyscard/default.nix
-@@ -18,14 +18,14 @@ in
- 
- buildPythonPackage rec {
-   pname = "pyscard";
--  version = "2.2.0";
-+  version = "2.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "LudovicRousseau";
-     repo = "pyscard";
-     tag = version;
--    hash = "sha256-yZeP4Tcxnwb2My+XOsMtj+H8mNIf6JYf5tpOVUYjev0=";
-+    hash = "sha256-RXCz6Npb/MrykHxtUsYlghCPeTwjDC6s9258iLA7OKs=";
-   };
- 
-   build-system = [ setuptools ];
+Merged into master as 6b889f5d265db55020811b99189431288b2a655b.

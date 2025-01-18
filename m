@@ -1,19 +1,27 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] onnxruntime: 1.18.1 -> 1.20.1; eigen: 3.4.0 -> 3.4.0-unstable-2022-05-19
-Date: Sat, 18 Jan 2025 18:46:52 +0000
-Message-ID: <364362.rc1921129487@nixpkgs.nixlore.dev>
-In-Reply-To: <364362.rc1911969923@nixpkgs.nixlore.dev>
-References: <364362@nixpkgs.nixlore.dev> <364362.rc1911969923@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jan 2025 19:18:00 +0000
+Message-ID: <364362.rc1921136601@nixpkgs.nixlore.dev>
+In-Reply-To: <364362.rc1911973529@nixpkgs.nixlore.dev>
+References: <364362@nixpkgs.nixlore.dev> <364362.rc1911973529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364362#discussion_r1921129487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364362#discussion_r1921136601
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/cudnn-frontend/CMakeLists.txt b/pkgs/development/cuda-modules/cudnn-frontend/CMakeLists.txt
+> diff --git a/pkgs/development/cuda-modules/cudnn-frontend/default.nix b/pkgs/development/cuda-modules/cudnn-frontend/default.nix
+> @@ -0,0 +1,134 @@
+> [...]
+> +    ''
+> +      echo "patching source to use nlohmann_json from nixpkgs"
+> +      rm -rf include/cudnn_frontend/thirdparty/nlohmann
+> +      rmdir include/cudnn_frontend/thirdparty
+> +      substituteInPlace include/cudnn_frontend_utils.h \
+> +        --replace-fail \
+> +          '#include "cudnn_frontend/thirdparty/nlohmann/json.hpp"' \
+> +          '#include <nlohmann/json.hpp>'
 
-It is, with some simplifications and corrected to mark the headers as sources so they're properly found when exported, among other things.
-
-I guess ideally I'd just upstream it.
+Ideally yes, and it'd be configurable in CMake.

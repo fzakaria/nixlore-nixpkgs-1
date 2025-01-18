@@ -1,43 +1,17 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tzdata: 2024b -> 2025a
-Date: Sat, 18 Jan 2025 06:14:33 +0000
-Message-ID: <374725.patch.892f0edfb10f@nixpkgs.nixlore.dev>
-In-Reply-To: <374725@nixpkgs.nixlore.dev>
-References: <374725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepsearch-glm: init at 1.0.0
+Date: Sat, 18 Jan 2025 06:16:40 +0000
+Message-ID: <374670.r2560321904@nixpkgs.nixlore.dev>
+In-Reply-To: <374670@nixpkgs.nixlore.dev>
+References: <374670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374725/commits/892f0edfb10f1b74bc2bf6fa2b49eef170819b0f
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374670#pullrequestreview-2560321904
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/eggert/tz/blob/2025a/NEWS
----
- pkgs/by-name/tz/tzdata/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/tz/tzdata/package.nix b/pkgs/by-name/tz/tzdata/package.nix
-index 2ee4f60dc940..497b7e99364e 100644
---- a/pkgs/by-name/tz/tzdata/package.nix
-+++ b/pkgs/by-name/tz/tzdata/package.nix
-@@ -7,16 +7,16 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tzdata";
--  version = "2024b";
-+  version = "2025a";
- 
-   srcs = [
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzdata${finalAttrs.version}.tar.gz";
--      hash = "sha256-cOdU2xJqjQ2z0W1rTLX37B4E1fJhJV5FWKZ/6S055VA=";
-+      hash = "sha256-TV/Lxyx8RQ6/4LZZvQ8cAvv1L9f1F6nqE/5xwh618NA=";
-     })
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzcode${finalAttrs.version}.tar.gz";
--      hash = "sha256-XkOPxEliSQavFqGP9Fc3OfDNqYYuXsKNO8sZy67Q9nI=";
-+      hash = "sha256-EZZ51Z92SB614D09KkfXhw1ZLzmZVJrxidvTHy6/UGE=";
-     })
-   ];
- 
+Reviewed-by: drupol <drupol@users.noreply.github.com>

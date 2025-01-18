@@ -1,98 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "hehongbo" <hehongbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.django-dynamic-preferences: 1.15.0 -> 1.17.0
-Date: Sat, 18 Jan 2025 08:36:05 +0000
-Message-ID: <374752.patch.aa82cc1d5998@nixpkgs.nixlore.dev>
-In-Reply-To: <374752@nixpkgs.nixlore.dev>
-References: <374752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] grub2_pvgrub_image, grub: Refactor, add PVH support
+Date: Sat, 18 Jan 2025 08:44:20 +0000
+Message-ID: <374753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374752/commits/aa82cc1d59985aa96eeb5819f6adf382f0fd99b5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374753
+X-GitHub-Login: hehongbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/agateblue/django-dynamic-preferences/compare/refs/tags/1.15.0...1.17.0
+This one is revived from #121514 by @radhus, with the GRUB configuration files and memdisk stuff being reused from the `grub2_pvgrub_image` instead of duplicated, since the making of PvGrub and PvhGrub image shares the same logic.
 
-Changelog: https://github.com/agateblue/django-dynamic-preferences/blob/1.17.0/HISTORY.rst
+The result, is a new `grub2_pvhgrub_image` being provided along with the old `grub2_pvgrub_image`, which can be used to boot PVH guests. And this, hopefully, provides an upgrade path for PV guests since PV is old, and has performance overhead for historical reasons.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../django-dynamic-preferences/default.nix    | 38 +++++++++----------
- 1 file changed, 18 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-dynamic-preferences/default.nix b/pkgs/development/python-modules/django-dynamic-preferences/default.nix
-index 1efb444ef24b..d0bd44d36a4b 100644
---- a/pkgs/development/python-modules/django-dynamic-preferences/default.nix
-+++ b/pkgs/development/python-modules/django-dynamic-preferences/default.nix
-@@ -1,38 +1,39 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchFromGitHub,
--  pythonOlder,
--
--  # dependencies
-+  distutils,
-   django,
--  persisting-theory,
--  six,
--
--  # tests
-   djangorestframework,
-+  fetchFromGitHub,
-+  persisting-theory,
-   pytest-django,
-   pytestCheckHook,
-+  pythonOlder,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "django-dynamic-preferences";
--  version = "1.15.0";
--  format = "setuptools";
-+  version = "1.17.0";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "agateblue";
-     repo = "django-dynamic-preferences";
-     tag = version;
--    hash = "sha256-S0PAlSrMOQ68mX548pZzARfau/lytXWC4S5uVO1rUmo=";
-+    hash = "sha256-irnwoWqQQxPueglI86ZIOt8wZcEHneY3eyATBXOuk9Y=";
-   };
- 
-+  build-system = [
-+    setuptools
-+    distutils
-+  ];
-+
-   buildInputs = [ django ];
- 
--  propagatedBuildInputs = [
--    six
--    persisting-theory
--  ];
-+  dependencies = [ persisting-theory ];
- 
-   nativeCheckInputs = [
-     djangorestframework
-@@ -42,15 +43,12 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "dynamic_preferences" ];
- 
--  # Remove once https://github.com/agateblue/django-dynamic-preferences/issues/309 is fixed
--  doCheck = pythonOlder "3.12";
--
-   env.DJANGO_SETTINGS = "tests.settings";
- 
-   meta = with lib; {
--    changelog = "https://github.com/agateblue/django-dynamic-preferences/blob/${version}/HISTORY.rst";
--    homepage = "https://github.com/EliotBerriot/django-dynamic-preferences";
-     description = "Dynamic global and instance settings for your django project";
-+    changelog = "https://github.com/agateblue/django-dynamic-preferences/blob/${version}/HISTORY.rst";
-+    homepage = "https://github.com/agateblue/django-dynamic-preferences";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ mmai ];
-   };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374753
+base-commit: f7212540bdbcee96fe83171405f6aafa93857081

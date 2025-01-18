@@ -1,98 +1,75 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] python312Packages.jupyter-events: 0.10.0 -> 0.11.0
-Date: Sat, 18 Jan 2025 09:01:37 +0000
-Message-ID: <374760.patch.65f44ca91918@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] python312Packages.jupyter-server: 2.14.2 -> 2.15.0
+Date: Sat, 18 Jan 2025 09:01:38 +0000
+Message-ID: <374760.patch.be1859bf9613@nixpkgs.nixlore.dev>
 In-Reply-To: <374760@nixpkgs.nixlore.dev>
 References: <374760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374760/commits/65f44ca919186dcaa1c1d18157a890714a97732b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374760/commits/be1859bf9613c124d50a7c5ee2be8bc38af56a7d
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jupyter/jupyter_events/compare/refs/tags/v0.10.0...v0.11.0
-
-Changelog: https://github.com/jupyter/jupyter_events/releases/tag/v0.11.0
+Changelog: https://github.com/jupyter-server/jupyter_server/blob/v2.15.0/CHANGELOG.md
 ---
- .../python-modules/jupyter-events/default.nix | 28 +++++++++++++------
- 1 file changed, 20 insertions(+), 8 deletions(-)
+ .../python-modules/jupyter-server/default.nix    | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter-events/default.nix b/pkgs/development/python-modules/jupyter-events/default.nix
-index 93b6129e384b..0f7caeb8b45d 100644
---- a/pkgs/development/python-modules/jupyter-events/default.nix
-+++ b/pkgs/development/python-modules/jupyter-events/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch2,
-   pythonOlder,
- 
-   # build
-@@ -12,6 +13,8 @@
-   python-json-logger,
-   pyyaml,
-   referencing,
-+  rfc3339-validator,
-+  rfc3986-validator,
-   traitlets,
- 
-   # optionals
-@@ -26,25 +29,34 @@
+diff --git a/pkgs/development/python-modules/jupyter-server/default.nix b/pkgs/development/python-modules/jupyter-server/default.nix
+index 071b3707225b..2809ca2e619e 100644
+--- a/pkgs/development/python-modules/jupyter-server/default.nix
++++ b/pkgs/development/python-modules/jupyter-server/default.nix
+@@ -35,22 +35,22 @@
  
  buildPythonPackage rec {
-   pname = "jupyter-events";
--  version = "0.10.0";
-+  version = "0.11.0";
+   pname = "jupyter-server";
+-  version = "2.14.2";
++  version = "2.15.0";
    pyproject = true;
- 
 -  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "jupyter";
-     repo = "jupyter_events";
-     tag = "v${version}";
--    hash = "sha256-8aps8aNgXw+XbDgtCvWw+Ij1Cm1N0G+wcL35ySkofOk=";
-+    hash = "sha256-e+BxJc/i5lpljvv6Uwqwrog+nLJ4NOBSqd47Q7DELOE=";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchPypi {
+     pname = "jupyter_server";
+     inherit version;
+-    hash = "sha256-ZglQIaqWOM7SdsJIsdgYYuTFDyktV1kgu+lg3hxWsSs=";
++    hash = "sha256-nURrhpe09zN6G3zcrEB3i6vdk7phS21oqxwMkY8cQIQ=";
    };
  
--  nativeBuildInputs = [ hatchling ];
-+  patches = [
-+    # https://github.com/jupyter/jupyter_events/pull/110
-+    (fetchpatch2 {
-+      name = "python-json-logger-compatibility.patch";
-+      url = "https://github.com/jupyter/jupyter_events/commit/6704ea630522f44542d83608f750da0068e41443.patch";
-+      hash = "sha256-PfmOlbXRFdQxhM3SngjjUNsiueuUfCO7xlyLDGSnzj4=";
-+    })
-+  ];
-+
-+  build-system = [ hatchling ];
+-  nativeBuildInputs = [
++  build-system = [
+     hatch-jupyter-builder
+     hatchling
+   ];
  
 -  propagatedBuildInputs = [
 +  dependencies = [
-     jsonschema
-     python-json-logger
-     pyyaml
-     referencing
-+    rfc3339-validator
-+    rfc3986-validator
-     traitlets
-   ] ++ jsonschema.optional-dependencies.format-nongpl;
+     argon2-cffi
+     jinja2
+     tornado
+@@ -74,6 +74,8 @@ buildPythonPackage rec {
+   # https://github.com/NixOS/nixpkgs/issues/299427
+   stripExclude = lib.optionals stdenv.hostPlatform.isDarwin [ "favicon.ico" ];
  
-@@ -67,12 +79,12 @@ buildPythonPackage rec {
++  pythonImportsCheck = [ "jupyter_server" ];
++
+   nativeCheckInputs = [
+     ipykernel
+     pytestCheckHook
+@@ -123,12 +125,12 @@ buildPythonPackage rec {
  
-   pythonImportsCheck = [ "jupyter_events" ];
+   __darwinAllowLocalNetworking = true;
  
 -  meta = with lib; {
 +  meta = {
-     changelog = "https://github.com/jupyter/jupyter_events/releases/tag/v${version}";
-     description = "Configurable event system for Jupyter applications and extensions";
-     mainProgram = "jupyter-events";
-     homepage = "https://github.com/jupyter/jupyter_events";
--    license = licenses.bsd3;
-+    license = lib.licenses.bsd3;
-     maintainers = [ ];
+     changelog = "https://github.com/jupyter-server/jupyter_server/blob/v${version}/CHANGELOG.md";
+     description = "Backend—i.e. core services, APIs, and REST endpoints—to Jupyter web applications";
+     mainProgram = "jupyter-server";
+     homepage = "https://github.com/jupyter-server/jupyter_server";
+-    license = licenses.bsdOriginal;
++    license = lib.licenses.bsdOriginal;
+     maintainers = lib.teams.jupyter.members;
    };
  }

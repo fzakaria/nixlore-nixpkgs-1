@@ -1,24 +1,25 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "kagehisa" <kagehisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arc-browser: 1.77.0-57419 -> 1.78.1-57736
+Subject: [PATCH 0/2] usbip-ssh: init at 0-unstable-2024-10-09
 Date: Sat, 18 Jan 2025 18:53:32 +0000
-Message-ID: <374863@nixpkgs.nixlore.dev>
+Message-ID: <374864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374863
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374864
+X-GitHub-Login: kagehisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://arc.net/e/E2B34C7C-C203-4F67-8493-36F57E62D8E0
+Added the [usbip-ssh](https://github.com/turistu/usbip-ssh) package at version 0-unstable-2024-10-09 to nixpkgs.
 
+This script is using the kernel's USB/IP modules and the ssh's connection forwarding mechanism to import usb devices from another linux machine. It does not depend on the USB/IP's project userland components and does not require any extra software on either the local or the remote machine besides an openssh client/server and a base perl installation.
 ## Things done
 
 - Built on platform(s)
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
 - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
   - [ ] `sandbox = relaxed`
   - [ ] `sandbox = true`
@@ -43,5 +44,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/374863
-base-commit: d0ae1ca0aa981977968d781518d8213dc4ac981e
+GitHub: https://github.com/NixOS/nixpkgs/pull/374864
+base-commit: 65e1352a4a8d81b925dbc62f3088f20d9e1431f8

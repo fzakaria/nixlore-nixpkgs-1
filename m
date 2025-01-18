@@ -1,17 +1,27 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bilibili: 1.16.1-3 -> 1.16.2-2
-Date: Sat, 18 Jan 2025 14:51:54 +0000
-Message-ID: <373732.r2560451398@nixpkgs.nixlore.dev>
-In-Reply-To: <373732@nixpkgs.nixlore.dev>
-References: <373732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
+Date: Sat, 18 Jan 2025 15:30:24 +0000
+Message-ID: <373563.rc1921092288@nixpkgs.nixlore.dev>
+In-Reply-To: <373563.rc1918207756@nixpkgs.nixlore.dev>
+References: <373563@nixpkgs.nixlore.dev> <373563.rc1918207756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373732#pullrequestreview-2560451398
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#discussion_r1921092288
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pyunormalize/default.nix b/pkgs/development/python-modules/pyunormalize/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  pname = "pyunormalize";
+> +  version = "16.0.0";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "mlodewijck";
+> +    repo = pname;
+> +    tag = "4b45c576567fb0293acb93a308c97cbaba3caa5f";
 
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+okay.

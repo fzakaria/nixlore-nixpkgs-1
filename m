@@ -1,19 +1,18 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Microphone not working on NixOS 24.11
-Date: Sat, 18 Jan 2025 14:37:24 +0000
-Message-ID: <365577.c2599742853@nixpkgs.nixlore.dev>
-In-Reply-To: <365577@nixpkgs.nixlore.dev>
-References: <365577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] linuxManualConfig: forbid config errors on aarch64
+Date: Sat, 18 Jan 2025 17:10:19 +0000
+Message-ID: <366004.c2599792994@nixpkgs.nixlore.dev>
+In-Reply-To: <366004@nixpkgs.nixlore.dev>
+References: <366004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365577#issuecomment-2599742853
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366004#issuecomment-2599792994
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jasonkwh
+5.4 doesn't seem to pass and a few others:
+https://hydra.nixos.org/eval/1811099?filter=linuxKernel.kernels.linux_&compare=1811081#tabs-now-fail
 
-Since this issue is resolved and there seems to be no other users faced with this problem, please feel free to close this issue.
-
-Glad to see it worked out in the end.
+/cc the staging-next PR https://github.com/NixOS/nixpkgs/pull/371501

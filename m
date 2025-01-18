@@ -1,41 +1,32 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "cything" <cything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: regenerate component-packages
-Date: Sat, 18 Jan 2025 01:41:15 +0000
-Message-ID: <374696.patch.f15814178f85@nixpkgs.nixlore.dev>
-In-Reply-To: <374696@nixpkgs.nixlore.dev>
-References: <374696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] museum: 0.9.53 -> 0.9.81
+Date: Sat, 18 Jan 2025 01:44:53 +0000
+Message-ID: <374600.c2599460115@nixpkgs.nixlore.dev>
+In-Reply-To: <374600@nixpkgs.nixlore.dev>
+References: <374600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374696/commits/f15814178f8595395c9c7d836c03dc20a91eb59c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374600#issuecomment-2599460115
+X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 57f28371b16609bc21cea24ea08d845752dfea94)
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Used the same `nix-update-script` on the older version and the script could perform the upgrade (0.9.53 -> 0.9.81) just fine!
+```
+❯ nix-shell maintainers/scripts/update.nix --argstr package museum
+this derivation will be built:
+  /nix/store/2wsah7js43awhf6q3bad43d8b7avws14-packages.json.drv
+building '/nix/store/2wsah7js43awhf6q3bad43d8b7avws14-packages.json.drv'...
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 37ffcce652f9..295f3b6ee4d0 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -3868,7 +3868,8 @@
-       ];
-     "onkyo" =
-       ps: with ps; [
--      ]; # missing inputs: pyeiscp
-+        pyeiscp
-+      ];
-     "onvif" =
-       ps: with ps; [
-         ha-ffmpeg
-@@ -6908,6 +6909,7 @@
-     "oncue"
-     "ondilo_ico"
-     "onewire"
-+    "onkyo"
-     "onvif"
-     "open_meteo"
-     "openai_conversation"
+Going to be running update for following packages:
+ - museum-0.9.53
+
+Press Enter key to continue...
+
+Running update for:
+ - museum-0.9.53: UPDATING ...
+ - museum-0.9.53: DONE.
+
+Packages updated!
+```

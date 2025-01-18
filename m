@@ -1,46 +1,44 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] httpie-desktop: 2024.1.2 -> 2025.1.0
-Date: Sat, 18 Jan 2025 19:24:31 +0000
-Message-ID: <374870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] httpie-desktop: 2024.1.2 -> 2025.1.0
+Date: Sat, 18 Jan 2025 19:24:32 +0000
+Message-ID: <374870.patch.af91e03e44fc@nixpkgs.nixlore.dev>
+In-Reply-To: <374870@nixpkgs.nixlore.dev>
+References: <374870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374870/commits/af91e03e44fcf5eb928dce25e352e2bcbfbc745a
 X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Release notes](https://github.com/httpie/desktop/releases/tag/v2025.1.0)
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ht/httpie-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374870
-base-commit: 6054bf497d87f0973dbf88c97903499d552db3f2
+diff --git a/pkgs/by-name/ht/httpie-desktop/package.nix b/pkgs/by-name/ht/httpie-desktop/package.nix
+index 42e2395299c9..b383ab916a15 100644
+--- a/pkgs/by-name/ht/httpie-desktop/package.nix
++++ b/pkgs/by-name/ht/httpie-desktop/package.nix
+@@ -7,18 +7,18 @@
+ 
+ appimageTools.wrapType2 rec {
+   pname = "httpie-desktop";
+-  version = "2024.1.2";
++  version = "2025.1.0";
+ 
+   src =
+     if stdenv.hostPlatform.system == "aarch64-linux" then
+       fetchurl {
+         url = "https://github.com/httpie/desktop/releases/download/v${version}/HTTPie-${version}-arm64.AppImage";
+-        hash = "sha256-RhIyLakCkMUcXvu0sgl5MtV4YXXkqqH1UUS7bptUzww=";
++        hash = "sha256-YadVCoBNFFco4773COyJOGHtbFKW1zMzi5kazWqIGbY=";
+       }
+     else
+       fetchurl {
+         url = "https://github.com/httpie/desktop/releases/download/v${version}/HTTPie-${version}.AppImage";
+-        hash = "sha256-OOP1l7J2BgO3nOPSipxfwfN/lOUsl80UzYMBosyBHrM=";
++        hash = "sha256-8Ecamw+rmY3iun8ytMsJW3gGHLNcyuZ7VkOiNfiDEyk=";
+       };
+ 
+   extraInstallCommands =

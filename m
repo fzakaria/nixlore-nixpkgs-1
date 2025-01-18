@@ -1,27 +1,26 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] urbackup-server: init at 2.5.33; nixos/urbackup: init module
-Date: Sat, 18 Jan 2025 23:56:20 +0000
-Message-ID: <374743.rc1921283894@nixpkgs.nixlore.dev>
-In-Reply-To: <374743.patch.c130a4209716@nixpkgs.nixlore.dev>
-References: <374743@nixpkgs.nixlore.dev> <374743.patch.c130a4209716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] har-to-k6: init at 0.14.10
+Date: Sat, 18 Jan 2025 23:59:11 +0000
+Message-ID: <374901.c2600306764@nixpkgs.nixlore.dev>
+In-Reply-To: <374901@nixpkgs.nixlore.dev>
+References: <374901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374743#discussion_r1921283894
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374901#issuecomment-2600306764
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ur/urbackup-server/package.nix b/pkgs/by-name/ur/urbackup-server/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    zlib
-> +    sqlite
-> +    curl
-> +    fuse
-> +  ];
-> +
-> +  configureFlags = [
-> +    "--enable-embedded-cryptopp"
+## `nixpkgs-review` result
 
-Can we use cryptopp from nixpkgs, or is there an issue with it?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374901`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- har-to-k6

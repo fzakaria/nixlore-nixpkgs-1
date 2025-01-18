@@ -1,15 +1,26 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ucc: CUDA fixups
-Date: Sat, 18 Jan 2025 20:01:29 +0000
-Message-ID: <369956.c2599859575@nixpkgs.nixlore.dev>
-In-Reply-To: <369956@nixpkgs.nixlore.dev>
-References: <369956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwuzla: actually build with cryptominisat support
+Date: Sat, 18 Jan 2025 21:02:06 +0000
+Message-ID: <369786.c2599937415@nixpkgs.nixlore.dev>
+In-Reply-To: <369786@nixpkgs.nixlore.dev>
+References: <369786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369956#issuecomment-2599859575
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369786#issuecomment-2599937415
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey is there anything else that needs to be done in order for the PR to be merged? I've been using it for a bit now and the changes made has fixed all of the issues related with cuda failing with trying to build ucc
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369786`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bitwuzla

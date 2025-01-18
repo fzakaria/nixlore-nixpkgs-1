@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: esphome: call to esptool fails because of missing pyserial module so firmware.factory.bin doesn't get created
-Date: Sat, 18 Jan 2025 01:50:04 +0000
-Message-ID: <370611.c2599462167@nixpkgs.nixlore.dev>
-In-Reply-To: <370611@nixpkgs.nixlore.dev>
-References: <370611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fakechroot: fix cross / strictDeps build
+Date: Sat, 18 Jan 2025 02:58:21 +0000
+Message-ID: <370602.r2560252507@nixpkgs.nixlore.dev>
+In-Reply-To: <370602@nixpkgs.nixlore.dev>
+References: <370602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370611#issuecomment-2599462167
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370602#pullrequestreview-2560252507
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMO this issue is in platformio, not in esphome.
+Approved.
+
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>

@@ -1,17 +1,17 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ytdl-sub: 2024.12.27 -> 2025.01.15
-Date: Sat, 18 Jan 2025 14:41:19 +0000
-Message-ID: <374171.c2599744066@nixpkgs.nixlore.dev>
-In-Reply-To: <374171@nixpkgs.nixlore.dev>
-References: <374171@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_lact_0.6.0_=E2=86=92_0.7.0?=
+Date: Sat, 18 Jan 2025 14:55:03 +0000
+Message-ID: <374358.c2599749703@nixpkgs.nixlore.dev>
+In-Reply-To: <374358@nixpkgs.nixlore.dev>
+References: <374358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374171#issuecomment-2599744066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374358#issuecomment-2599749703
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Update itself is not relevant for us, since we use our own yt-dlp.
+Please test https://github.com/NixOS/nixpkgs/pull/374771
 
-Are you sure? yt-dlp is not an input to the drv.
+(Also please remember to post in the associated issue so the relevant people get pinged @cything.)

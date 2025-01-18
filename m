@@ -1,17 +1,27 @@
-From: "Harbiinger" <Harbiinger@users.noreply.github.com>
+From: "cything" <cything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankama-launcher: 3.12.28 -> 3.12.30
-Date: Sat, 18 Jan 2025 23:56:14 +0000
-Message-ID: <374809.r2560705903@nixpkgs.nixlore.dev>
-In-Reply-To: <374809@nixpkgs.nixlore.dev>
-References: <374809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] lact: 0.6.0 -> 0.7.4
+Date: Sat, 18 Jan 2025 23:56:16 +0000
+Message-ID: <374771.rc1921283889@nixpkgs.nixlore.dev>
+In-Reply-To: <374771.rc1921278954@nixpkgs.nixlore.dev>
+References: <374771@nixpkgs.nixlore.dev> <374771.rc1921278954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374809#pullrequestreview-2560705903
-X-GitHub-Login: Harbiinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374771#discussion_r1921283889
+X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/la/lact/package.nix b/pkgs/by-name/la/lact/package.nix
+> @@ -63,11 +66,23 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> -      lib.makeLibraryPath [ vulkan-loader ]
+> +    patchelf $out/bin/.lact-wrapped \
+> +    --add-needed ${vulkan-loader}/lib/libvulkan.so \
+> +    --add-needed ${libdrm}/lib/libdrm.so \
+> +    --add-needed ${libdrm}/lib/libdrm_intel.so \
+> +    --add-needed ${libdrm}/lib/libdrm_amdgpu.so \
+> +    --add-needed ${libdrm}/lib/libdrm_radeon.so \
+> +    --add-needed ${libdrm}/lib/libdrm_nouveau.so \
 
-Reviewed-by: Harbiinger <Harbiinger@users.noreply.github.com>
+sorry about that. done.

@@ -1,15 +1,15 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] various: make packages build with darwin sandbox
-Date: Sat, 18 Jan 2025 21:21:10 +0000
-Message-ID: <374888.closed.1737235270@nixpkgs.nixlore.dev>
-In-Reply-To: <374888@nixpkgs.nixlore.dev>
-References: <374888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless-ngx: 2.13.5 -> 2.14.4
+Date: Sat, 18 Jan 2025 21:21:19 +0000
+Message-ID: <374655.c2599989617@nixpkgs.nixlore.dev>
+In-Reply-To: <374655@nixpkgs.nixlore.dev>
+References: <374655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374888
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374655#issuecomment-2599989617
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Please rebase on the target branch

@@ -1,82 +1,57 @@
-From: "osbm" <osmanfbayram@gmail.com>
+From: "Chris Dombroski" <cdombroski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python312Packages.runstats: init at 2.0.0
-Date: Sat, 18 Jan 2025 19:15:50 +0000
-Message-ID: <374868.patch.4ba909a0ec60@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] zwave-js-ui: init at 9.27.8
+Date: Sat, 18 Jan 2025 19:15:51 +0000
+Message-ID: <374868.patch.0c8cc820de9b@nixpkgs.nixlore.dev>
 In-Reply-To: <374868@nixpkgs.nixlore.dev>
 References: <374868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/4ba909a0ec602516b0603e2bc18d11f182aaf03f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/0c8cc820de9bd025031000b01f6f1a6c99721472
 X-GitHub-Login: jrhahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Closes #230686
 ---
- .../python-modules/runstats/default.nix       | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/runstats/default.nix
+ pkgs/by-name/zw/zwave-js-ui/package.nix | 31 +++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/zw/zwave-js-ui/package.nix
 
-diff --git a/pkgs/development/python-modules/runstats/default.nix b/pkgs/development/python-modules/runstats/default.nix
+diff --git a/pkgs/by-name/zw/zwave-js-ui/package.nix b/pkgs/by-name/zw/zwave-js-ui/package.nix
 new file mode 100644
-index 000000000000..019039a3ec1f
+index 000000000000..7beef4bad52c
 --- /dev/null
-+++ b/pkgs/development/python-modules/runstats/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/by-name/zw/zwave-js-ui/package.nix
+@@ -0,0 +1,31 @@
 +{
 +  lib,
-+  setuptools,
-+  cython,
-+  buildPythonPackage,
++  buildNpmPackage,
 +  fetchFromGitHub,
-+  pytestCheckHook,
-+  pytest-cov-stub,
-+  pytest-xdist,
++  nixosTests,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "runstats";
-+  version = "2.0.0";
-+  pyproject = true;
++buildNpmPackage rec {
++  pname = "zwave-js-ui";
++  version = "9.27.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "grantjenks";
-+    repo = "python-runstats";
++    owner = "zwave-js";
++    repo = "zwave-js-ui";
 +    tag = "v${version}";
-+    hash = "sha256-YF6S5w/ccWM08nl9inWGbaLKJ8/ivW6c7A9Ny20fldU=";
++    hash = "sha256-6Twyzt2BMozph39GMG3JghA54LYi40c1+WfSbAAO2oM=";
 +  };
++  npmDepsHash = "sha256-2cDuRCxyn/wNgZks2Qg+iwqRX8CVRz8qVYh4ZlCR55I=";
 +
-+  build-system = [
-+    setuptools
-+    cython
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytest-cov-stub
-+    pytest-xdist
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "runstats" ];
++  passthru.tests.zwave-js-ui = nixosTests.zwave-js-ui;
 +
 +  meta = {
-+    description = "Python module for computing statistics and regression in a single pass";
-+    homepage = "https://github.com/grantjenks/python-runstats";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ osbm ];
++    description = "Full featured Z-Wave Control Panel and MQTT Gateway";
++    homepage = "https://zwave-js.github.io/zwave-js-ui/";
++    license = lib.licenses.mit;
++    downloadPage = "https://github.com/zwave-js/zwave-js-ui/releases";
++    changelog = "https://github.com/zwave-js/zwave-js-ui/blob/v${version}/CHANGELOG.md";
++    mainProgram = "zwave-js-ui";
++    maintainers = with lib.maintainers; [ cdombroski ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a830a7cc5a46..21642e831e12 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14362,6 +14362,8 @@ self: super: with self; {
- 
-   runs = callPackage ../development/python-modules/runs { };
- 
-+  runstats = callPackage ../development/python-modules/runstats { };
-+
-   ruuvitag-ble = callPackage ../development/python-modules/ruuvitag-ble { };
- 
-   ruyaml = callPackage ../development/python-modules/ruyaml { };

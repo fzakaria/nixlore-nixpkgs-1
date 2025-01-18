@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 7.0.3495.27 -> 7.0.3495.29
-Date: Sat, 18 Jan 2025 11:55:25 +0000
-Message-ID: <373156.c2599686852@nixpkgs.nixlore.dev>
-In-Reply-To: <373156@nixpkgs.nixlore.dev>
-References: <373156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.formencode: fix build
+Date: Sat, 18 Jan 2025 12:36:07 +0000
+Message-ID: <373164.c2599699480@nixpkgs.nixlore.dev>
+In-Reply-To: <373164@nixpkgs.nixlore.dev>
+References: <373164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373156#issuecomment-2599686852
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373164#issuecomment-2599699480
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-373156-to-release-24.11 origin/release-24.11
-cd .worktree/backport-373156-to-release-24.11
-git switch --create backport-373156-to-release-24.11
-git cherry-pick -x 6e7de8c242e82e5f6149833b354c65975bbdf4b9
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5103

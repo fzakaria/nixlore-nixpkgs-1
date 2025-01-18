@@ -1,19 +1,47 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskellPackages: use upstream version for reflex-dom(-core)
-Date: Sat, 18 Jan 2025 12:02:16 +0000
-Message-ID: <374457.r2560410163@nixpkgs.nixlore.dev>
-In-Reply-To: <374457@nixpkgs.nixlore.dev>
-References: <374457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davis: 4.4.4 -> 5.0.2
+Date: Sat, 18 Jan 2025 12:03:03 +0000
+Message-ID: <374168.c2599689771@nixpkgs.nixlore.dev>
+In-Reply-To: <374168@nixpkgs.nixlore.dev>
+References: <374168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374457#pullrequestreview-2560410163
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374168#issuecomment-2599689771
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Can you give the second reflex related commit a commit message with the `<attr path>: …` prefix as well?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I've already cherry picked f26afe09a9f471c7a185bc47b8918034b5a9bf68 onto haskell-updates.
+Command: `nixpkgs-review pr 374168`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- davis
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- davis
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- davis
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- davis

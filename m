@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JerrySM64" <JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.basedmypy: init at 2.8.1
-Date: Wed, 15 Jan 2025 19:45:07 +0000
-Message-ID: <364818.merged.1736970307@nixpkgs.nixlore.dev>
-In-Reply-To: <364818@nixpkgs.nixlore.dev>
-References: <364818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] linuxKernel.kernels.linux_zen: 6.12.2-zen1 -> 6.12.4-zen1 ; linuxKernel.kernels.linux_lqx: 6.12.2-lqx3 -> 6.12.4-lqx1
+Date: Sat, 18 Jan 2025 01:01:43 +0000
+Message-ID: <364752.closed.1737162103@nixpkgs.nixlore.dev>
+In-Reply-To: <364752@nixpkgs.nixlore.dev>
+References: <364752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364818
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364752
+X-GitHub-Login: JerrySM64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca4c4eef8e4e53086df1d326999f0280610496a4.
+Closed without merging.

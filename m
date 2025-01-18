@@ -1,27 +1,79 @@
-From: "dunxen" <dunxen@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lianad: 8.0 -> 9.0
-Date: Sat, 18 Jan 2025 03:59:37 +0000
-Message-ID: <374476.rc1920945272@nixpkgs.nixlore.dev>
-In-Reply-To: <374476.rc1920868942@nixpkgs.nixlore.dev>
-References: <374476@nixpkgs.nixlore.dev> <374476.rc1920868942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.lupa: 2.2 -> 2.4
+Date: Sat, 18 Jan 2025 04:53:35 +0000
+Message-ID: <374514.c2599527497@nixpkgs.nixlore.dev>
+In-Reply-To: <374514@nixpkgs.nixlore.dev>
+References: <374514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374476#discussion_r1920945272
-X-GitHub-Login: dunxen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374514#issuecomment-2599527497
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/lianad/package.nix b/pkgs/by-name/li/lianad/package.nix
-> @@ -8,19 +8,22 @@
-> [...]
->  
-> -  cargoHash = "sha256-/EkDAZPNka+vRWsAo4i/65lufUu8N/m8cfBsOInjaxQ=";
-> +  useFetchCargoVendor = true;
-> +  cargoHash = "sha256-nj7L4glbjevVd1ef6RUGPm4hpzeNdnsCLC01BOJj6kI=";
->  
->    buildInputs = [ udev ];
->  
-> +  buildAndTestSubdir = "lianad";
+## `nixpkgs-review` result
 
-The project moved to workspaces now so there’s only one lock file. This is how you build a workspace member.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374514`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.lupa
+- python312Packages.optuna
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-pipeline
+- python313Packages.lupa
+- python313Packages.optuna
+- python313Packages.pyannote-pipeline
+- whisper-ctranslate2
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- whisper-ctranslate2 <https://gist.github.com/natsukium/418376d76730a6c9043dd96c10249915>
+
+  :white_check_mark: 7 packages built:
+
+- python312Packages.lupa
+- python312Packages.optuna
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-pipeline
+- python313Packages.lupa
+- python313Packages.optuna
+- python313Packages.pyannote-pipeline
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.lupa
+- python312Packages.optuna
+- python312Packages.pyannote-pipeline
+- python313Packages.lupa
+- python313Packages.optuna
+- python313Packages.pyannote-pipeline
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- python312Packages.pyannote-audio
+- whisper-ctranslate2
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.lupa
+- python312Packages.optuna
+- python312Packages.pyannote-pipeline
+- python313Packages.lupa
+- python313Packages.optuna
+- python313Packages.pyannote-pipeline

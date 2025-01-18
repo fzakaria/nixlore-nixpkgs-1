@@ -1,55 +1,117 @@
-From: "aquifolly" <aquifolly@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_srb2_2.2.13_=E2=86=92_2.2.15?=
-Date: Sat, 18 Jan 2025 14:34:55 +0000
-Message-ID: <374818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openlinkhub: 0.4.5 -> 0.4.8
+Date: Sat, 18 Jan 2025 14:37:32 +0000
+Message-ID: <374799.c2599742895@nixpkgs.nixlore.dev>
+In-Reply-To: <374799@nixpkgs.nixlore.dev>
+References: <374799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374818
-X-GitHub-Login: aquifolly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374799#issuecomment-2599742895
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+# [nixpkgs-reviewd](https://github.com/Bot-wxt1221/nixpkgs-reviewd) workflow finished
 
-- Unstable (25.05)
+**Status and logs**: https://github.com/Bot-wxt1221/nixpkgs-reviewd/actions/runs/12844315696
 
-### Package name
+## `nixpkgs-review` result
 
-srb2
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Upstream version
-
-2.2.15
-
-### Nixpkgs version
-
-2.2.13
-
-### Changelog
-
-https://git.do.srb2.org/STJr/SRB2/-/wikis/Changelogs/2.2.15
-
-### Notify maintainers
-
+Command: `nixpkgs-review pr 374799`
 
 ---
+### `x86_64-darwin`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-@zeratax @donovanglover 
+  :white_check_mark: 12 packages built:
 
-### I assert that this issue is relevant for Nixpkgs
+- certbot-full
+- lexicon (python312Packages.dns-lexicon)
+- lexicon.dist (python312Packages.dns-lexicon.dist)
+- python312Packages.certbot-dns-ovh
+- python312Packages.certbot-dns-ovh.dist
+- python312Packages.softlayer
+- python312Packages.softlayer.dist
+- python313Packages.dns-lexicon
+- python313Packages.dns-lexicon.dist
+- python313Packages.softlayer
+- python313Packages.softlayer.dist
+- taskchampion-sync-server
 
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+## `nixpkgs-review` result
 
-### Is this issue important to you?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+Command: `nixpkgs-review pr 374799`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/374818
+### `aarch64-darwin`
+
+  :fast_forward: 8 packages marked as broken and skipped:
+
+- ki
+- ki.dist
+- python312Packages.k-diffusion
+- python312Packages.k-diffusion.dist
+- python313Packages.k-diffusion
+- python313Packages.k-diffusion.dist
+- tts
+- tts.dist
+
+  :x: 16 packages failed to build:
+
+- python312Packages.nptyping
+- python312Packages.nptyping.dist
+- python313Packages.beartype
+- python313Packages.beartype.dist
+- python313Packages.equinox
+- python313Packages.equinox.dist
+- python313Packages.lineax
+- python313Packages.lineax.dist
+- python313Packages.nptyping
+- python313Packages.nptyping.dist
+- python313Packages.optimistix
+- python313Packages.optimistix.dist
+- python313Packages.rotary-embedding-torch
+- python313Packages.rotary-embedding-torch.dist
+- python313Packages.spdx-tools
+- python313Packages.spdx-tools.dist
+
+  :white_check_mark: 21 packages built:
+
+- checkov
+- checkov.dist
+- espflash
+- famistudio
+- ingress2gateway
+- python312Packages.beartype
+- python312Packages.beartype.dist
+- python312Packages.equinox
+- python312Packages.equinox.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+- python312Packages.lineax
+- python312Packages.lineax.dist
+- python312Packages.optimistix
+- python312Packages.optimistix.dist
+- python312Packages.rotary-embedding-torch
+- python312Packages.rotary-embedding-torch.dist
+- python312Packages.spdx-tools
+- python312Packages.spdx-tools.dist
+- ytdl-sub
+- ytdl-sub.dist
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374799`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openlinkhub

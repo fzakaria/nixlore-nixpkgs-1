@@ -1,12 +1,12 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.lexilang: 1.0.2 -> 1.0.5
-Date: Sat, 18 Jan 2025 06:20:58 +0000
-Message-ID: <374570.c2599575071@nixpkgs.nixlore.dev>
-In-Reply-To: <374570@nixpkgs.nixlore.dev>
-References: <374570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.automx2: 2024.2 -> 2025.1.1
+Date: Sat, 18 Jan 2025 06:28:20 +0000
+Message-ID: <374616.c2599576896@nixpkgs.nixlore.dev>
+In-Reply-To: <374616@nixpkgs.nixlore.dev>
+References: <374616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374570#issuecomment-2599575071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374616#issuecomment-2599576896
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,48 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 374570`
+Command: `nixpkgs-review pr 374616`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 2 packages built:
 
-- libretranslate (python312Packages.libretranslate)
-- python312Packages.lexilang
-- python313Packages.lexilang
-- python313Packages.libretranslate
+- python312Packages.automx2
+- python313Packages.automx2
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 2 packages built:
 
-- libretranslate (python312Packages.libretranslate)
-- python312Packages.lexilang
-- python313Packages.lexilang
-- python313Packages.libretranslate
+- python312Packages.automx2
+- python313Packages.automx2
 
 ---
 ### `x86_64-darwin`
 
-  :fast_forward: 3 packages marked as broken and skipped:
-
-- libretranslate
-- python312Packages.libretranslate
-- python313Packages.libretranslate
-
   :white_check_mark: 2 packages built:
 
-- python312Packages.lexilang
-- python313Packages.lexilang
+- python312Packages.automx2
+- python313Packages.automx2
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 2 packages built:
 
-- libretranslate (python312Packages.libretranslate)
-- python312Packages.lexilang
-- python313Packages.lexilang
-- python313Packages.libretranslate
+- python312Packages.automx2
+- python313Packages.automx2

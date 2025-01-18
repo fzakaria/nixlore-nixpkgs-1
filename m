@@ -1,18 +1,14 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python313Packages.pylitterbot: 2023.5.1 -> 2024.0.0
-Date: Sat, 18 Jan 2025 08:25:32 +0000
-Message-ID: <374748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python313Packages.pysigma: 0.11.18 -> 0.11.19, python312Packages.pysigma-backend-opensearch: 1.0.3 -> 1.0.4
+Date: Sat, 18 Jan 2025 08:25:57 +0000
+Message-ID: <374749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374749
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Diff: https://github.com/natekspencer/pylitterbot/compare/refs/tags/v2023.5.1...v2024.0.0
-
-Changelog: https://github.com/natekspencer/pylitterbot/releases/tag/v2024.0.0
 
 ## Things done
 
@@ -45,5 +41,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/374748
-base-commit: 5dc139fa9eec617df56338715f1348d023ed5cc1
+GitHub: https://github.com/NixOS/nixpkgs/pull/374749
+base-commit: 0f8d77e73f00c7e74417b712dc104cdb0e2f2f23

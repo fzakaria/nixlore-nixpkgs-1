@@ -1,52 +1,52 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "DaGenix" <DaGenix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_13/13]_template-glib:_3.36.2_=E2=86=92_3.36.3?=
-Date: Sat, 18 Jan 2025 03:30:16 +0000
-Message-ID: <374709.patch.774b7db38bf5@nixpkgs.nixlore.dev>
-In-Reply-To: <374709@nixpkgs.nixlore.dev>
-References: <374709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] thrift: 0.18.1 -> 0.21.0
+Date: Sat, 18 Jan 2025 03:31:58 +0000
+Message-ID: <374710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374709/commits/774b7db38bf54717cd97235f61d7240a105b353a
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374710
+X-GitHub-Login: DaGenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/template-glib/-/compare/3.36.2...3.36.3
----
- pkgs/by-name/te/template-glib/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+I'm fetching from Github instead of the apache server since the release from apache.org appears to be missing the file
+"lib/cpp/test/Thrift5272.thrift". As such, it will not build. For reasons that are unclear, the mirror on github appears to have that file and will build.
 
-diff --git a/pkgs/by-name/te/template-glib/package.nix b/pkgs/by-name/te/template-glib/package.nix
-index cef7a7a34305..08de4d6aceeb 100644
---- a/pkgs/by-name/te/template-glib/package.nix
-+++ b/pkgs/by-name/te/template-glib/package.nix
-@@ -19,7 +19,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "template-glib";
--  version = "3.36.2";
-+  version = "3.36.3";
- 
-   outputs = [
-     "out"
-@@ -28,8 +28,8 @@ stdenv.mkDerivation rec {
-   ];
- 
-   src = fetchurl {
--    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    hash = "sha256-ACDzpAGIjOdjs6F1CML1jpGXKkg6DFR6/bfMviVhmUg=";
-+    url = "mirror://gnome/sources/template-glib/${lib.versions.majorMinor version}/template-glib-${version}.tar.xz";
-+    hash = "sha256-1SizWyz5Dgfa5Q4l4S+62w6wSPV/1RUc+fbpjM4d8g4=";
-   };
- 
-   nativeBuildInputs = [
-@@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
- 
-   passthru = {
-     updateScript = gnome.updateScript {
--      packageName = pname;
-+      packageName = "template-glib";
-       versionPolicy = "odd-unstable";
-     };
-   };
+I remove all the patches since it appears to build on aarch64-darwin without the patches.
+
+I removed the disabled tests since it appears to build on aarch64-darwin (sandbox = true) without those tests being disabled.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374710
+base-commit: 4b42fba7b9968df4292eeac29b739aa8089c9f49

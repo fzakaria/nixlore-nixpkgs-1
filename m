@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cockpit: fix listen port (#371245)
-Date: Sat, 18 Jan 2025 21:12:17 +0000
-Message-ID: <374667.c2599964003@nixpkgs.nixlore.dev>
-In-Reply-To: <374667@nixpkgs.nixlore.dev>
-References: <374667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] go-task: 3.40.1 -> 3.41.0 and refine checks
+Date: Sat, 18 Jan 2025 21:14:16 +0000
+Message-ID: <374858.merged.1737234856@nixpkgs.nixlore.dev>
+In-Reply-To: <374858@nixpkgs.nixlore.dev>
+References: <374858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374667#issuecomment-2599964003
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374858
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @GaetanLepage Sorry I don't know much about this module.
-
-No worry, it was more for double-checking. I'm confident that this change is ready.
+Merged into master as 9596c76c836366c98cfb2c680612fc02c54d7115.

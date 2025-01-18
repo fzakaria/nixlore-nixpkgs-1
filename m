@@ -1,47 +1,59 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ruff: skip some failing tests on darwin
-Date: Sat, 18 Jan 2025 02:05:27 +0000
-Message-ID: <374697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ruff: fix tests on darwin
+Date: Sat, 18 Jan 2025 02:05:28 +0000
+Message-ID: <374697.patch.ec9140645336@nixpkgs.nixlore.dev>
+In-Reply-To: <374697@nixpkgs.nixlore.dev>
+References: <374697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374697/commits/ec91406453369ab86d8feffdb2ed08b28691ef35
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix for https://github.com/NixOS/nixpkgs/pull/374335
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ru/ruff/package.nix | 28 ++++------------------------
+ 1 file changed, 4 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374697
-base-commit: d033c5a0d9a83bb2741e6d8a0d463a194fad5dae
+diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
+index aa97ab3e2553..353c57b25c4c 100644
+--- a/pkgs/by-name/ru/ruff/package.nix
++++ b/pkgs/by-name/ru/ruff/package.nix
+@@ -56,32 +56,12 @@ rustPlatform.buildRustPackage rec {
+     cargoCheckHook
+   '';
+ 
+-  # Failing on darwin for an unclear reason.
++  # Failing on darwin for an unclear reason, but probably due to sandbox.
+   # According to the maintainers, those tests are from an experimental crate that isn't actually
+   # used by ruff currently and can thus be safely skipped.
+-  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+-    "--skip=added_package"
+-    "--skip=add_search_path"
+-    "--skip=changed_file"
+-    "--skip=changed_versions_file"
+-    "--skip=deleted_file"
+-    "--skip=directory_deleted"
+-    "--skip=directory_moved_to_trash"
+-    "--skip=directory_moved_to_workspace"
+-    "--skip=directory_renamed"
+-    "--skip=hard_links_in_workspace"
+-    "--skip=hard_links_to_target_outside_workspace"
+-    "--skip=move_file_to_trash"
+-    "--skip=move_file_to_workspace"
+-    "--skip=nested_packages_delete_root"
+-    "--skip=new_file"
+-    "--skip=new_ignored_file"
+-    "--skip=removed_package"
+-    "--skip=rename_file"
+-    "--skip=search_path"
+-    "--skip=unix::changed_metadata"
+-    "--skip=unix::symlinked_module_search_path"
+-    "--skip=unix::symlink_inside_workspace"
++  cargoTestFlags = lib.optionals stdenv.hostPlatform.isDarwin [
++    "--workspace"
++    "--exclude=red_knot"
+   ];
+ 
+   nativeInstallCheckInputs = [

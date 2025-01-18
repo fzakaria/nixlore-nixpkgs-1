@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314: 3.14.0a2 -> 3.14.0a4
-Date: Sat, 18 Jan 2025 00:07:28 +0000
-Message-ID: <366127.c2599396549@nixpkgs.nixlore.dev>
-In-Reply-To: <366127@nixpkgs.nixlore.dev>
-References: <366127@nixpkgs.nixlore.dev>
+Subject: Re: package request: postgis_sfcgal postgresql/postgis extension
+Date: Sat, 18 Jan 2025 16:07:37 +0000
+Message-ID: <366467.c2599771174@nixpkgs.nixlore.dev>
+In-Reply-To: <366467@nixpkgs.nixlore.dev>
+References: <366467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366127#issuecomment-2599396549
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366467#issuecomment-2599771174
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #374679
+Fixed by #366650

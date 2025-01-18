@@ -1,15 +1,27 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
-Date: Sat, 18 Jan 2025 10:57:11 +0000
-Message-ID: <373563.c2599669856@nixpkgs.nixlore.dev>
-In-Reply-To: <373563@nixpkgs.nixlore.dev>
-References: <373563@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jan 2025 11:15:39 +0000
+Message-ID: <373563.rc1921046247@nixpkgs.nixlore.dev>
+In-Reply-To: <373563.rc1919819182@nixpkgs.nixlore.dev>
+References: <373563@nixpkgs.nixlore.dev> <373563.rc1919819182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#issuecomment-2599669856
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#discussion_r1921046247
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage I have tidied the code up. I also have fixed commit messages.
+> diff --git a/pkgs/development/python-modules/eth-hash/default.nix b/pkgs/development/python-modules/eth-hash/default.nix
+> @@ -1,52 +1,59 @@
+> [...]
+> -    # safe-pysha3 requires Python 3.9+ while pycryptodome does not.
+> -    # https://github.com/ethereum/eth-hash/issues/46#issuecomment-1314029211
+> -    ++ lib.optional (pythonAtLeast "3.9") optional-dependencies.pysha3;
+> +    # safe-pysha3 is not available on pypy
+> +    ++ lib.optional (!isPyPy) optional-dependencies.pysha3;
+>  
+> +  # Backends need to be tested separatly and can not use hook
+>    checkPhase =
+
+So, if I understand well, the `tests/backends/pysha3` tests are executed. Can you try commenting out the line that adds it to `pytestFlagsArray` ?

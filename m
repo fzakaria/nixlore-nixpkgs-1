@@ -1,20 +1,81 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.11] python313Packages.pyeiscp: init at 0.0.7
-Date: Sat, 18 Jan 2025 01:41:13 +0000
-Message-ID: <374696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.pyeiscp: init at 0.0.7
+Date: Sat, 18 Jan 2025 01:41:14 +0000
+Message-ID: <374696.patch.e1c67ff614a9@nixpkgs.nixlore.dev>
+In-Reply-To: <374696@nixpkgs.nixlore.dev>
+References: <374696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374696/commits/e1c67ff614a9d03bd9660992d80c922722ea33d0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #374693.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 1b6f324b9481af3c9c80e983323011bd30ab3ee0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/374696
-base-commit: e406743d5e0b2e40c53919aad5ece69af4ab54eb
+ .../python-modules/pyeiscp/default.nix        | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyeiscp/default.nix
+
+diff --git a/pkgs/development/python-modules/pyeiscp/default.nix b/pkgs/development/python-modules/pyeiscp/default.nix
+new file mode 100644
+index 000000000000..ea6138f3ed28
+--- /dev/null
++++ b/pkgs/development/python-modules/pyeiscp/default.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  netifaces,
++}:
++
++buildPythonPackage {
++  pname = "pyeiscp";
++  version = "0.0.7";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "winterscar";
++    repo = "python-eiscp";
++    rev = "5f9ab5428ffa27a813dbfb00d392a0f76055137a"; # this is 0.0.7; tags are weird and from the original project this was forked from
++    hash = "sha256-jmOPX0PnrKOs9kQZxlEpvp6Ck0kYXfWE6TgtKsOAHfs=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    netifaces
++  ];
++
++  doCheck = false; # no useful tests
++
++  pythonImportsCheck = [
++    "pyeiscp"
++  ];
++
++  meta = {
++    description = "Python asyncio module to interface with Anthem AVM and MRX receivers";
++    homepage = "https://github.com/winterscar/python-eiscp";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b6570ba9e806..831763959b1e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11477,6 +11477,8 @@ self: super: with self; {
+ 
+   pyeight = callPackage ../development/python-modules/pyeight { };
+ 
++  pyeiscp = callPackage ../development/python-modules/pyeiscp { };
++
+   pyelectra = callPackage ../development/python-modules/pyelectra { };
+ 
+   pyelftools = callPackage ../development/python-modules/pyelftools { };

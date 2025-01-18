@@ -1,43 +1,38 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python312Packages.mautrix: 0.20.6 -> 0.20.7
-Date: Sat, 18 Jan 2025 19:16:24 +0000
-Message-ID: <374868.patch.77bb7a03dd41@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] intel-compute-runtime: 24.48.31907.7 -> 24.52.32224.5
+Date: Sat, 18 Jan 2025 19:16:25 +0000
+Message-ID: <374868.patch.1c1a177f3249@nixpkgs.nixlore.dev>
 In-Reply-To: <374868@nixpkgs.nixlore.dev>
 References: <374868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/77bb7a03dd4188798ab9f288286e1c836891d436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/1c1a177f32494c7d90123bf13eb7ffcfca4861bd
 X-GitHub-Login: jrhahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mautrix/python/compare/refs/tags/v0.20.6...v0.20.7
-
-Changelog: https://github.com/mautrix/python/releases/tag/v0.20.7
 ---
- pkgs/development/python-modules/mautrix/default.nix | 4 ++--
+ pkgs/by-name/in/intel-compute-runtime/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mautrix/default.nix b/pkgs/development/python-modules/mautrix/default.nix
-index 444ea101c050..2c28eaabbf35 100644
---- a/pkgs/development/python-modules/mautrix/default.nix
-+++ b/pkgs/development/python-modules/mautrix/default.nix
-@@ -25,7 +25,7 @@
+diff --git a/pkgs/by-name/in/intel-compute-runtime/package.nix b/pkgs/by-name/in/intel-compute-runtime/package.nix
+index 94e34d40423d..e23cab5ffb20 100644
+--- a/pkgs/by-name/in/intel-compute-runtime/package.nix
++++ b/pkgs/by-name/in/intel-compute-runtime/package.nix
+@@ -12,13 +12,13 @@
  
- buildPythonPackage rec {
-   pname = "mautrix";
--  version = "0.20.6";
-+  version = "0.20.7";
-   pyproject = true;
+ stdenv.mkDerivation rec {
+   pname = "intel-compute-runtime";
+-  version = "24.48.31907.7";
++  version = "24.52.32224.5";
  
-   disabled = pythonOlder "3.10";
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
-     owner = "mautrix";
-     repo = "python";
-     tag = "v${version}";
--    hash = "sha256-g6y2u3ipSp5HoakHqd/ryPlyA+kR7zO6uY4AqfqbwiE=";
-+    hash = "sha256-tOX/KQrECeEV3/0q3tpO4brUdalmw6IincF6pHzsEE8=";
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "compute-runtime";
+     rev = version;
+-    hash = "sha256-1YWPCVvG4jjEIDrkAfljhnXYlW0TTiPBCp2mhInuOfY=";
++    hash = "sha256-Unoh33bZFsMCqJ2hWEYVEdMF2V/aSIDynThz1pUyM7Q=";
    };
  
-   build-system = [ setuptools ];
+   nativeBuildInputs = [

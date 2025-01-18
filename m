@@ -1,34 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pbm: 1.4.3 -> 1.4.4
-Date: Sat, 18 Jan 2025 16:01:30 +0000
-Message-ID: <374832.patch.86bef497391c@nixpkgs.nixlore.dev>
-In-Reply-To: <374832@nixpkgs.nixlore.dev>
-References: <374832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.marshmallow-sqlalchemy: 1.1.0 -> 1.3.0
+Date: Sat, 18 Jan 2025 16:01:46 +0000
+Message-ID: <374781.merged.1737216106@nixpkgs.nixlore.dev>
+In-Reply-To: <374781@nixpkgs.nixlore.dev>
+References: <374781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374832/commits/86bef497391c6b67a6be8f6580cca42e60570f02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374781
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pb/pbm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pb/pbm/package.nix b/pkgs/by-name/pb/pbm/package.nix
-index b4d6f1325f9a..52b8f266a6e8 100644
---- a/pkgs/by-name/pb/pbm/package.nix
-+++ b/pkgs/by-name/pb/pbm/package.nix
-@@ -2,9 +2,9 @@
- 
- buildDotnetGlobalTool {
-   pname = "pbm";
--  version = "1.4.3";
-+  version = "1.4.4";
- 
--  nugetHash = "sha256-R6dmF3HPI2BAcNGLCm6WwBlk4ev6T6jaiJUAWYKf2S4=";
-+  nugetHash = "sha256-2MoIpgBDrjbi2nInGxivgjLSnS/iyv01y0Yia8R/Gyc=";
- 
-   meta = with lib; {
-     description = "CLI for managing Akka.NET applications and Akka.NET Clusters";
+Merged into master as b6d3a89c5537693dd1a080f99189ee0e63dfa1cf.

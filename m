@@ -1,15 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] qq: 3.2.15-2024.12.24 -> 3.2.15-2025.1.10
-Date: Sat, 18 Jan 2025 20:32:40 +0000
-Message-ID: <374828.merged.1737232360@nixpkgs.nixlore.dev>
-In-Reply-To: <374828@nixpkgs.nixlore.dev>
-References: <374828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alt-tab-macos: 7.18.1 -> 7.19.1
+Date: Sat, 18 Jan 2025 20:35:14 +0000
+Message-ID: <374861.c2599867988@nixpkgs.nixlore.dev>
+In-Reply-To: <374861@nixpkgs.nixlore.dev>
+References: <374861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374828
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374861#issuecomment-2599867988
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 4d78a5c0af4a01c2715a1f42f55424d68652f1ba.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374861`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- alt-tab-macos

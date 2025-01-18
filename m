@@ -1,39 +1,27 @@
-From: "Nobody_alias_N" <165517462+Nobody-alias-N@users.noreply.github.com>
+From: "cything" <cything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] valkey: 8.0.1 -> 8.0.2
-Date: Sat, 18 Jan 2025 11:08:37 +0000
-Message-ID: <374778.patch.1b69089de831@nixpkgs.nixlore.dev>
-In-Reply-To: <374778@nixpkgs.nixlore.dev>
-References: <374778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] lact: 0.6.0 -> 0.7.4
+Date: Sat, 18 Jan 2025 11:13:00 +0000
+Message-ID: <374771.rc1921046023@nixpkgs.nixlore.dev>
+In-Reply-To: <374771.patch.afb5559dbfca@nixpkgs.nixlore.dev>
+References: <374771@nixpkgs.nixlore.dev> <374771.patch.afb5559dbfca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374778/commits/1b69089de831f07a5ed7c0f14843201db243e5cb
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374771#discussion_r1921046023
+X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d197fd2994a57c143cfb2d419ff1d1b029b357cd)
----
- pkgs/by-name/va/valkey/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/la/lact/package.nix b/pkgs/by-name/la/lact/package.nix
+> @@ -11,26 +11,29 @@
+> [...]
+>    src = fetchFromGitHub {
+>      owner = "ilya-zlobintsev";
+>      repo = "LACT";
+>      rev = "v${version}";
+> -    hash = "sha256-goNwLtVjNY3O/BhFrCcM3X11dtM34XgfHL6bh+YFoIY=";
+> +    hash = "sha256-9Enht9bwvk1jHYHRDPSUtwRxPGbPlU3V0hv0CuCOCls=";
+>    };
+> +  passthru.updateScript = nix-update-script { };
 
-diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
-index 8eca5d228869..463cec95f523 100644
---- a/pkgs/by-name/va/valkey/package.nix
-+++ b/pkgs/by-name/va/valkey/package.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "valkey";
--  version = "8.0.1";
-+  version = "8.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "valkey-io";
-     repo = "valkey";
-     rev = finalAttrs.version;
--    hash = "sha256-WB0blQLxQOTkK8UGsH6WISZAisUAtGIDfjoc4RnPSew=";
-+    hash = "sha256-05EuPjVokzfJxhrnvFHD7prwt5y7gPxemeDIkLML7lw=";
-   };
- 
-   patches = lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
+done! thanks for pointing out :)

@@ -1,24 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp: 0.8.0 -> 0.8.1
-Date: Sat, 18 Jan 2025 12:44:27 +0000
-Message-ID: <373905.c2599702282@nixpkgs.nixlore.dev>
-In-Reply-To: <373905@nixpkgs.nixlore.dev>
-References: <373905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-desktop: 2024.12.1 -> 2025.1.1
+Date: Sat, 18 Jan 2025 12:51:07 +0000
+Message-ID: <374021.rc1921059281@nixpkgs.nixlore.dev>
+In-Reply-To: <374021.patch.23c1d61b2b23@nixpkgs.nixlore.dev>
+References: <374021@nixpkgs.nixlore.dev> <374021.patch.23c1d61b2b23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373905#issuecomment-2599702282
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374021#discussion_r1921059281
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+> @@ -3,13 +3,13 @@
+> [...]
+> +  electron_33,
+>    fetchFromGitHub,
+>    glib,
+>    gnome-keyring,
+>    gtk3,
+>    jq,
+> -  libsecret,
+> +  oo7,
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-373905-to-release-24.11 origin/release-24.11
-cd .worktree/backport-373905-to-release-24.11
-git switch --create backport-373905-to-release-24.11
-git cherry-pick -x 903a0883ca0a4f23609e5fef782ab99ed689b9f0
-```
+Please keep this list alphabetized.
+
+Additionally, I don’t think `oo7` is needed at all (based on [the upstream change](https://github.com/bitwarden/clients/commit/80a898bd8c7ca14cd7e9d61723342ff1b92d4be9)) since it’s a Cargo dep and gets fetched that way.

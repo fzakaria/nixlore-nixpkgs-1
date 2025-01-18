@@ -1,39 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python312Packages.trytond: 7.4.2 -> 7.4.3
-Date: Sat, 18 Jan 2025 19:17:09 +0000
-Message-ID: <374868.patch.cc559dde4e96@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] google-clasp: 2.4.2 -> 2.5.0
+Date: Sat, 18 Jan 2025 19:17:10 +0000
+Message-ID: <374868.patch.4b79ec9c6757@nixpkgs.nixlore.dev>
 In-Reply-To: <374868@nixpkgs.nixlore.dev>
 References: <374868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/cc559dde4e96cae4578019edb68c716c1afbaa3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/4b79ec9c675712fa925e3d6ae1a34f724934c40e
 X-GitHub-Login: jrhahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/trytond/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/go/google-clasp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trytond/default.nix b/pkgs/development/python-modules/trytond/default.nix
-index f6a47adc7bcd..4d300485b8a7 100644
---- a/pkgs/development/python-modules/trytond/default.nix
-+++ b/pkgs/development/python-modules/trytond/default.nix
-@@ -27,14 +27,14 @@
+diff --git a/pkgs/by-name/go/google-clasp/package.nix b/pkgs/by-name/go/google-clasp/package.nix
+index b6c12c334236..dbeac439dc87 100644
+--- a/pkgs/by-name/go/google-clasp/package.nix
++++ b/pkgs/by-name/go/google-clasp/package.nix
+@@ -6,16 +6,16 @@
  
- buildPythonPackage rec {
-   pname = "trytond";
--  version = "7.4.2";
-+  version = "7.4.3";
-   pyproject = true;
+ buildNpmPackage rec {
+   pname = "clasp";
+-  version = "2.4.2";
++  version = "2.5.0";
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-4ThDDsAvy/9Md1bbOJatIZYzrhZQsMP4hbh/9MBUxgA=";
-+    hash = "sha256-vOaYdIrcpedpJEb0ILzILrEutqLmmVDDOV/UgnHgvuQ=";
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "clasp";
+     tag = "v${version}";
+-    hash = "sha256-Cnnqbxjfx7hlRYIDtbjSbDO0QBHqLsleIGrAUQDLaCw=";
++    hash = "sha256-Wt9caSgYNSx6yVUm3eg86GNdrheqHM5IYY8QohclHkQ=";
    };
  
-   build-system = [ setuptools ];
+-  npmDepsHash = "sha256-4oYpGBpk4WBVnE1HNYmRRGHZgcPgta2YQB00YyWvbiI=";
++  npmDepsHash = "sha256-iRC2iLNe/4ZP2liUDjIgyMNtlmjcXAGdSmhx3qFBjsA=";
+ 
+   # `npm run build` tries installing clasp globally
+   npmBuildScript = [ "compile" ];

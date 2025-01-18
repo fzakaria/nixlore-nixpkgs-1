@@ -1,35 +1,82 @@
 From: "osbm" <osmanfbayram@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] maintainers: add osbm
-Date: Sat, 18 Jan 2025 19:15:49 +0000
-Message-ID: <374868.patch.a67bc030a82d@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python312Packages.runstats: init at 2.0.0
+Date: Sat, 18 Jan 2025 19:15:50 +0000
+Message-ID: <374868.patch.4ba909a0ec60@nixpkgs.nixlore.dev>
 In-Reply-To: <374868@nixpkgs.nixlore.dev>
 References: <374868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/a67bc030a82dfc5f90f0dbe5cd7f262b6bdcb0ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/4ba909a0ec602516b0603e2bc18d11f182aaf03f
 X-GitHub-Login: jrhahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../python-modules/runstats/default.nix       | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/runstats/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7caeb01b8984..e1e6d9d7cab9 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -17195,6 +17195,12 @@
-     githubId = 7820716;
-     name = "orthros";
-   };
-+  osbm = {
-+    email = "osmanfbayram@gmail.com";
-+    github = "osbm";
-+    githubId = 74963545;
-+    name = "Osman Bayram";
+diff --git a/pkgs/development/python-modules/runstats/default.nix b/pkgs/development/python-modules/runstats/default.nix
+new file mode 100644
+index 000000000000..019039a3ec1f
+--- /dev/null
++++ b/pkgs/development/python-modules/runstats/default.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  setuptools,
++  cython,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pytestCheckHook,
++  pytest-cov-stub,
++  pytest-xdist,
++}:
++
++buildPythonPackage rec {
++  pname = "runstats";
++  version = "2.0.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "grantjenks";
++    repo = "python-runstats";
++    tag = "v${version}";
++    hash = "sha256-YF6S5w/ccWM08nl9inWGbaLKJ8/ivW6c7A9Ny20fldU=";
 +  };
-   osener = {
-     email = "ozan@ozansener.com";
-     github = "ozanmakes";
++
++  build-system = [
++    setuptools
++    cython
++  ];
++
++  nativeCheckInputs = [
++    pytest-cov-stub
++    pytest-xdist
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "runstats" ];
++
++  meta = {
++    description = "Python module for computing statistics and regression in a single pass";
++    homepage = "https://github.com/grantjenks/python-runstats";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ osbm ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a830a7cc5a46..21642e831e12 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14362,6 +14362,8 @@ self: super: with self; {
+ 
+   runs = callPackage ../development/python-modules/runs { };
+ 
++  runstats = callPackage ../development/python-modules/runstats { };
++
+   ruuvitag-ble = callPackage ../development/python-modules/ruuvitag-ble { };
+ 
+   ruyaml = callPackage ../development/python-modules/ruyaml { };

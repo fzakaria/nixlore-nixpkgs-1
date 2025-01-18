@@ -1,41 +1,51 @@
-From: "cy" <cy@cy7.sh>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ente-auth: 4.2.4 -> 4.2.8
-Date: Sat, 18 Jan 2025 12:02:50 +0000
-Message-ID: <374789.patch.a93d85c02231@nixpkgs.nixlore.dev>
-In-Reply-To: <374789@nixpkgs.nixlore.dev>
-References: <374789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.pomo-nvim: init at 2024-07-30
+Date: Sat, 18 Jan 2025 12:06:28 +0000
+Message-ID: <374732.c2599690843@nixpkgs.nixlore.dev>
+In-Reply-To: <374732@nixpkgs.nixlore.dev>
+References: <374732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374789/commits/a93d85c0223150884246930f97ff686be2a75156
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374732#issuecomment-2599690843
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/ente-io/ente/releases/tag/auth-v4.2.8
-(cherry picked from commit b4f2fc5c507a60d92503a2def27cfebdfb1942d5)
----
- pkgs/by-name/en/ente-auth/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/en/ente-auth/package.nix b/pkgs/by-name/en/ente-auth/package.nix
-index 4608b66c1d03..fcd66cc8f01f 100644
---- a/pkgs/by-name/en/ente-auth/package.nix
-+++ b/pkgs/by-name/en/ente-auth/package.nix
-@@ -18,14 +18,14 @@ let
- in
- flutter324.buildFlutterApplication rec {
-   pname = "ente-auth";
--  version = "4.2.4";
-+  version = "4.2.8";
- 
-   src = fetchFromGitHub {
-     owner = "ente-io";
-     repo = "ente";
-     sparseCheckout = [ "auth" ];
-     tag = "auth-v${version}";
--    hash = "sha256-bjFCmMPD983iY6X3lFSeQXmVArSMw80yAW5D6Viwofs=";
-+    hash = "sha256-1vIM2MrQF0DO+5SEzIAUeZxOks6PKs3kkTdc09aCk2A=";
-   };
- 
-   sourceRoot = "${src.name}/auth";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374732`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.pomo-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.pomo-nvim
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.pomo-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.pomo-nvim
+- vimPluginsUpdater

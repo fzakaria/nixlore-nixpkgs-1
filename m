@@ -1,29 +1,26 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Cross fixes
-Date: Sat, 18 Jan 2025 02:17:05 +0000
-Message-ID: <374611.rc1920930619@nixpkgs.nixlore.dev>
-In-Reply-To: <374611.patch.f1b5c37655f3@nixpkgs.nixlore.dev>
-References: <374611@nixpkgs.nixlore.dev> <374611.patch.f1b5c37655f3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blocky: 0.24 -> 0.25
+Date: Sat, 18 Jan 2025 02:20:34 +0000
+Message-ID: <374690.c2599475951@nixpkgs.nixlore.dev>
+In-Reply-To: <374690@nixpkgs.nixlore.dev>
+References: <374690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374611#discussion_r1920930619
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374690#issuecomment-2599475951
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/zabbix/proxy.nix b/pkgs/servers/monitoring/zabbix/proxy.nix
-> @@ -29,6 +30,23 @@ assert sqliteSupport -> !mysqlSupport && !postgresqlSupport;
-> [...]
-> +    if [[ "$1" == "--version" ]]; then
-> +      $PKG_CONFIG libpq --modversion
-> +    else
-> +      $PKG_CONFIG libpq --variable="''${1//--/}"
-> +    fi
-> +  '';
-> +
-> +  fake_mysql_config = buildPackages.writeShellScript "pg_config" ''
+## `nixpkgs-review` result
 
-```suggestion
-  fake_mysql_config = buildPackages.writeShellScript "mysql_config" ''
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374690`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.blocky

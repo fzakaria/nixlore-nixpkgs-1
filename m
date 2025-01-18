@@ -1,22 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] scipoptsuite: init at 9.2.1
-Date: Sat, 18 Jan 2025 07:52:34 +0000
-Message-ID: <374527.rc1921003077@nixpkgs.nixlore.dev>
-In-Reply-To: <374527.patch.7046d4d07178@nixpkgs.nixlore.dev>
-References: <374527@nixpkgs.nixlore.dev> <374527.patch.7046d4d07178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.deap: 1.4.1 -> 1.4.2
+Date: Sat, 18 Jan 2025 07:59:21 +0000
+Message-ID: <374383.c2599600715@nixpkgs.nixlore.dev>
+In-Reply-To: <374383@nixpkgs.nixlore.dev>
+References: <374383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374527#discussion_r1921003077
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374383#issuecomment-2599600715
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scipopt-zimpl/package.nix b/pkgs/by-name/sc/scipopt-zimpl/package.nix
-> @@ -0,0 +1,59 @@
-> +{
-> +  lib,
-> +  pkgs,
-
-```suggestion
-```
+Upstream must've deleted the tag, because it doesn't exist anywhere (though I see a commit referencing the new version). Closing this because even if they cut a new release, the hash would be different.

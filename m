@@ -1,93 +1,41 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] python312Packages.marimo: 0.10.9 -> 0.10.14
-Date: Sat, 18 Jan 2025 09:01:42 +0000
-Message-ID: <374760.patch.160d2cb80ab2@nixpkgs.nixlore.dev>
-In-Reply-To: <374760@nixpkgs.nixlore.dev>
-References: <374760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.mypy-boto3-*: updates
+Date: Sat, 18 Jan 2025 09:01:43 +0000
+Message-ID: <374738.c2599637668@nixpkgs.nixlore.dev>
+In-Reply-To: <374738@nixpkgs.nixlore.dev>
+References: <374738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374760/commits/160d2cb80ab21f82bff97fa3f6d6d7bcfc74c8e5
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374738#issuecomment-2599637668
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/marimo-team/marimo/releases/tag/0.10.14
----
- .../python-modules/marimo/default.nix         | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/marimo/default.nix b/pkgs/development/python-modules/marimo/default.nix
-index a2d391e263e7..75dddd820fd5 100644
---- a/pkgs/development/python-modules/marimo/default.nix
-+++ b/pkgs/development/python-modules/marimo/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  pythonOlder,
- 
-   # build-system
-   hatchling,
-@@ -15,14 +16,16 @@
-   narwhals,
-   packaging,
-   psutil,
-+  pycrdt,
-   pygments,
-   pymdown-extensions,
-+  pyyaml,
-   ruff,
-   starlette,
-   tomlkit,
-+  typing-extensions,
-   uvicorn,
-   websockets,
--  pyyaml,
- 
-   # tests
-   versionCheckHook,
-@@ -30,18 +33,21 @@
- 
- buildPythonPackage rec {
-   pname = "marimo";
--  version = "0.10.9";
-+  version = "0.10.14";
-   pyproject = true;
- 
-   # The github archive does not include the static assets
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-WoMfybvKlD8Gy2sc3/EhQZVN9WPh8eEVPlG5ksyjjGc=";
-+    hash = "sha256-Af8KNgKBhgm2AwCrCrSRYWutarm4Z+ftdt0mFgApcsk=";
-   };
- 
-   build-system = [ hatchling ];
- 
--  pythonRelaxDeps = [ "websockets" ];
-+  pythonRelaxDeps = [
-+    "pycrdt"
-+    "websockets"
-+  ];
- 
-   dependencies = [
-     click
-@@ -52,15 +58,16 @@ buildPythonPackage rec {
-     narwhals
-     packaging
-     psutil
-+    pycrdt
-     pygments
-     pymdown-extensions
-+    pyyaml
-     ruff
-     starlette
-     tomlkit
-     uvicorn
-     websockets
--    pyyaml
--  ];
-+  ] ++ lib.optionals (pythonOlder "3.11") [ typing-extensions ];
- 
-   pythonImportsCheck = [ "marimo" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374738`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.mypy-boto3-detective
+- python312Packages.mypy-boto3-detective.dist
+- python312Packages.mypy-boto3-ec2
+- python312Packages.mypy-boto3-ec2.dist
+- python312Packages.mypy-boto3-ecs
+- python312Packages.mypy-boto3-ecs.dist
+- python312Packages.mypy-boto3-sagemaker
+- python312Packages.mypy-boto3-sagemaker.dist
+- python313Packages.mypy-boto3-detective
+- python313Packages.mypy-boto3-detective.dist
+- python313Packages.mypy-boto3-ec2
+- python313Packages.mypy-boto3-ec2.dist
+- python313Packages.mypy-boto3-ecs
+- python313Packages.mypy-boto3-ecs.dist
+- python313Packages.mypy-boto3-sagemaker
+- python313Packages.mypy-boto3-sagemaker.dist

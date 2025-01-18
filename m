@@ -1,19 +1,15 @@
-From: "2dChan" <2dChan@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: librewolf: defaults to google search engine
-Date: Sat, 18 Jan 2025 11:13:26 +0000
-Message-ID: <344417.c2599675193@nixpkgs.nixlore.dev>
-In-Reply-To: <344417@nixpkgs.nixlore.dev>
-References: <344417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration-ng: add devshell
+Date: Sat, 18 Jan 2025 15:49:35 +0000
+Message-ID: <344127.merged.1737215375@nixpkgs.nixlore.dev>
+In-Reply-To: <344127@nixpkgs.nixlore.dev>
+References: <344127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344417#issuecomment-2599675193
-X-GitHub-Login: 2dChan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344127
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additional bug on this theme:
-1) Not only search engine was changed, but also some other settings(in librewolf by default  history must clearing after close, but now history saving).
-2) Some sites on librewolf works bad(lichess.org after start game has chance to infinity loading). But on librewolf 128.0 all sites works fine.
-
-Note: On unstable channel by default search bing.
+Merged into master as 5ffe7c08becfb221e46aedc9b91888f7825cb930.

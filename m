@@ -1,55 +1,34 @@
 From: "Linus Karl" <linus@lotz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] linuxKernel.kernels.linux_zen: fix update script
-Date: Sat, 18 Jan 2025 00:41:13 +0000
-Message-ID: <374687.patch.e5007e43b073@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] linuxKernel.kernels.linux_zen: 6.12.2 -> 6.12.10
+Date: Sat, 18 Jan 2025 00:41:14 +0000
+Message-ID: <374687.patch.43a7f6052924@nixpkgs.nixlore.dev>
 In-Reply-To: <374687@nixpkgs.nixlore.dev>
 References: <374687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374687/commits/e5007e43b0733016f975bebce222f3918cf5131f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374687/commits/43a7f6052924f235eab14b78d014e15cdcf20452
 X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/update-zen.py | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/update-zen.py b/pkgs/os-specific/linux/kernel/update-zen.py
-index a8a363761b10..5fe19ef8cb84 100755
---- a/pkgs/os-specific/linux/kernel/update-zen.py
-+++ b/pkgs/os-specific/linux/kernel/update-zen.py
-@@ -64,24 +64,24 @@ def update_file(relpath, variant, version, suffix, sha256):
-         for line in f:
-             result = line
-             result = re.sub(
--                fr'^      version = ".+"; #{variant}',
--                f'      version = "{version}"; #{variant}',
-+                fr'^      version = ".+"; # {variant}',
-+                f'      version = "{version}"; # {variant}',
-                 result)
-             result = re.sub(
--                fr'^      suffix = ".+"; #{variant}',
--                f'      suffix = "{suffix}"; #{variant}',
-+                fr'^      suffix = ".+"; # {variant}',
-+                f'      suffix = "{suffix}"; # {variant}',
-                 result)
-             result = re.sub(
--                fr'^      sha256 = ".+"; #{variant}',
--                f'      sha256 = "{sha256}"; #{variant}',
-+                fr'^      sha256 = ".+"; # {variant}',
-+                f'      sha256 = "{sha256}"; # {variant}',
-                 result)
-             print(result, end='')
- 
- 
- def read_file(relpath, variant):
-     file_path = os.path.join(DIR, relpath)
--    re_version = re.compile(fr'^\s*version = "(.+)"; #{variant}')
--    re_suffix = re.compile(fr'^\s*suffix = "(.+)"; #{variant}')
-+    re_version = re.compile(fr'^\s*version = "(.+)"; # {variant}')
-+    re_suffix = re.compile(fr'^\s*suffix = "(.+)"; # {variant}')
-     version = None
-     suffix = None
-     with fileinput.FileInput(file_path, mode='r') as f:
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+index 2b4a130467ea..b4c84bf3212f 100644
+--- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -12,9 +12,9 @@ let
+   variants = {
+     # ./update-zen.py zen
+     zen = {
+-      version = "6.12.2"; # zen
++      version = "6.12.10"; # zen
+       suffix = "zen1"; # zen
+-      sha256 = "0a6anmfm6495j6lwlywr62ghpwdvbdn54bl5baya5jz7vfqc1ghj"; # zen
++      sha256 = "1kd3bcnhlarnrpl87mrdb5r9k2jdq7m8607ai847dkmncw7q2d1q"; # zen
+       isLqx = false;
+     };
+     # ./update-zen.py lqx

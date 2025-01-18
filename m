@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mautrix-appservice: 0.20.6 -> 0.20.7
-Date: Fri, 17 Jan 2025 21:20:41 +0000
-Message-ID: <370619.closed.1737148841@nixpkgs.nixlore.dev>
-In-Reply-To: <370619@nixpkgs.nixlore.dev>
-References: <370619@nixpkgs.nixlore.dev>
+Subject: Re: esphome: call to esptool fails because of missing pyserial module so firmware.factory.bin doesn't get created
+Date: Sat, 18 Jan 2025 01:50:04 +0000
+Message-ID: <370611.c2599462167@nixpkgs.nixlore.dev>
+In-Reply-To: <370611@nixpkgs.nixlore.dev>
+References: <370611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370619
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370611#issuecomment-2599462167
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+IMO this issue is in platformio, not in esphome.

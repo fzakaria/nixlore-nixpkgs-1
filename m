@@ -1,38 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] intel-compute-runtime: 24.48.31907.7 -> 24.52.32224.5
-Date: Sat, 18 Jan 2025 19:16:25 +0000
-Message-ID: <374868.patch.1c1a177f3249@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] waypipe: cleanup dependencies
+Date: Sat, 18 Jan 2025 19:16:26 +0000
+Message-ID: <374868.patch.32b117d782a4@nixpkgs.nixlore.dev>
 In-Reply-To: <374868@nixpkgs.nixlore.dev>
 References: <374868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/1c1a177f32494c7d90123bf13eb7ffcfca4861bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/32b117d782a42d385ac88180e7019b8eec67f373
 X-GitHub-Login: jrhahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/in/intel-compute-runtime/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/wa/waypipe/package.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/in/intel-compute-runtime/package.nix b/pkgs/by-name/in/intel-compute-runtime/package.nix
-index 94e34d40423d..e23cab5ffb20 100644
---- a/pkgs/by-name/in/intel-compute-runtime/package.nix
-+++ b/pkgs/by-name/in/intel-compute-runtime/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "intel-compute-runtime";
--  version = "24.48.31907.7";
-+  version = "24.52.32224.5";
- 
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "compute-runtime";
-     rev = version;
--    hash = "sha256-1YWPCVvG4jjEIDrkAfljhnXYlW0TTiPBCp2mhInuOfY=";
-+    hash = "sha256-Unoh33bZFsMCqJ2hWEYVEdMF2V/aSIDynThz1pUyM7Q=";
-   };
- 
+diff --git a/pkgs/by-name/wa/waypipe/package.nix b/pkgs/by-name/wa/waypipe/package.nix
+index 3233a73cc792..0ed176805199 100644
+--- a/pkgs/by-name/wa/waypipe/package.nix
++++ b/pkgs/by-name/wa/waypipe/package.nix
+@@ -44,36 +44,27 @@ llvmPackages.stdenv.mkDerivation rec {
+   strictDeps = true;
+   LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
+   depsBuildBuild = [ pkg-config ];
++
    nativeBuildInputs = [
+     meson
+     ninja
+     pkg-config
+     scdoc
+     cargo
+-    git
+-    vulkan-headers
+-    vulkan-loader
+-    shaderc
++    shaderc # for glslc
+     rustc
+     wayland-scanner
+     rustPlatform.cargoSetupHook
+-    autoPatchelfHook
+     rust-bindgen
+   ];
++
+   buildInputs = [
+-    # Optional dependencies:
+     mesa
+     lz4
+     zstd
+     ffmpeg
+-    libva
+     vulkan-headers
+-  ];
+-  runtimeDependencies = [
+-    vulkan-tools
+     vulkan-loader
+-    wayland
+-    egl-wayland
+   ];
+ 
+   meta = with lib; {

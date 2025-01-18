@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.skrl: 1.3.0 -> 1.4.0
-Date: Sat, 18 Jan 2025 20:22:27 +0000
-Message-ID: <374729.merged.1737231747@nixpkgs.nixlore.dev>
-In-Reply-To: <374729@nixpkgs.nixlore.dev>
-References: <374729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doomretro: 5.6.1 -> 5.6.2
+Date: Sat, 18 Jan 2025 20:22:28 +0000
+Message-ID: <374820.c2599864924@nixpkgs.nixlore.dev>
+In-Reply-To: <374820@nixpkgs.nixlore.dev>
+References: <374820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374729
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374820#issuecomment-2599864924
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df7fa2bedb2518a013d271c1a0d724b216f1a816.
+GitHub API error (#371492):
+@AndersonTorres merge failed:
+```
+405 Method Not Allowed: {"message":"Base branch was modified. Review and try the merge again.","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"405"}
+```

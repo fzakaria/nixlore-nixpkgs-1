@@ -1,12 +1,12 @@
 From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bs-manager: init at 1.5.2
-Date: Sat, 18 Jan 2025 01:29:22 +0000
-Message-ID: <372403.rc1920921853@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jan 2025 01:33:59 +0000
+Message-ID: <372403.rc1920922827@nixpkgs.nixlore.dev>
 In-Reply-To: <372403.rc1915490048@nixpkgs.nixlore.dev>
 References: <372403@nixpkgs.nixlore.dev> <372403.rc1915490048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372403#discussion_r1920921853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372403#discussion_r1920922827
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ffmpeg
 > +    openssl.dev
 
-I don't actually remember why, that must have been added during my sleep deprived state of trying to get this working
+ah now I know, mesa is needed for some mesa libraries during the build. Removing mesa from the `nativebuildinputs` prevents the application from building

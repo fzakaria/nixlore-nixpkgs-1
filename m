@@ -1,38 +1,39 @@
-From: "Nobody_alias_N" <165517462+Nobody-alias-N@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] valkey: 8.0.1 -> 8.0.2
-Date: Sat, 18 Jan 2025 19:16:00 +0000
-Message-ID: <374868.patch.be2df598b03d@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] ktailctl: 0.19.0 -> 0.19.1
+Date: Sat, 18 Jan 2025 19:16:01 +0000
+Message-ID: <374868.patch.7a65d31a9d2d@nixpkgs.nixlore.dev>
 In-Reply-To: <374868@nixpkgs.nixlore.dev>
 References: <374868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/be2df598b03d6816100d6008674cc027f70d0a8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/7a65d31a9d2dd7481c46ff74ca16427be50c8be0
 X-GitHub-Login: jrhahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/f-koehler/KTailctl/releases/tag/v0.19.1
 ---
- pkgs/by-name/va/valkey/package.nix | 4 ++--
+ pkgs/applications/networking/ktailctl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
-index 8eca5d228869..463cec95f523 100644
---- a/pkgs/by-name/va/valkey/package.nix
-+++ b/pkgs/by-name/va/valkey/package.nix
-@@ -23,13 +23,13 @@
+diff --git a/pkgs/applications/networking/ktailctl/default.nix b/pkgs/applications/networking/ktailctl/default.nix
+index ed6eecf8c50d..821fe67fee87 100644
+--- a/pkgs/applications/networking/ktailctl/default.nix
++++ b/pkgs/applications/networking/ktailctl/default.nix
+@@ -26,13 +26,13 @@
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "valkey";
--  version = "8.0.1";
-+  version = "8.0.2";
+ let
+-  version = "0.19.0";
++  version = "0.19.1";
  
    src = fetchFromGitHub {
-     owner = "valkey-io";
-     repo = "valkey";
-     rev = finalAttrs.version;
--    hash = "sha256-WB0blQLxQOTkK8UGsH6WISZAisUAtGIDfjoc4RnPSew=";
-+    hash = "sha256-05EuPjVokzfJxhrnvFHD7prwt5y7gPxemeDIkLML7lw=";
+     owner = "f-koehler";
+     repo = "KTailctl";
+     rev = "v${version}";
+-    hash = "sha256-tKdzTfqKCSRf/cPw3AcvpuZ3ETQYSKm98r5Py14aC9w=";
++    hash = "sha256-UUxHLC35au4Valy/ArFdBjI5uGsIQ8aMdNLMPz0gSTs=";
    };
  
-   patches = lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
+   goDeps =

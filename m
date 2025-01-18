@@ -1,80 +1,88 @@
 From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python312Packages.netbox-topology-views: init at 4.1.0
-Date: Sat, 18 Jan 2025 19:16:05 +0000
-Message-ID: <374868.patch.613fe4026b59@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python312Packages.napalm-ros: init at 1.2.6
+Date: Sat, 18 Jan 2025 19:16:06 +0000
+Message-ID: <374868.patch.b096561eebd2@nixpkgs.nixlore.dev>
 In-Reply-To: <374868@nixpkgs.nixlore.dev>
 References: <374868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/613fe4026b5959f66bc0307c1b8d1fb7c0befcde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/b096561eebd20495209195e51fd2dd1652d95a5a
 X-GitHub-Login: jrhahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../netbox-topology-views/default.nix         | 41 +++++++++++++++++++
+ .../development/python-modules/napalm/ros.nix | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/netbox-topology-views/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/napalm/ros.nix
 
-diff --git a/pkgs/development/python-modules/netbox-topology-views/default.nix b/pkgs/development/python-modules/netbox-topology-views/default.nix
+diff --git a/pkgs/development/python-modules/napalm/ros.nix b/pkgs/development/python-modules/napalm/ros.nix
 new file mode 100644
-index 000000000000..cb00f63f6df7
+index 000000000000..6b37f5437995
 --- /dev/null
-+++ b/pkgs/development/python-modules/netbox-topology-views/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/napalm/ros.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  netbox,
++  napalm,
++  librouteros,
++  pytestCheckHook,
 +  pythonAtLeast,
 +}:
 +buildPythonPackage rec {
-+  pname = "netbox-topology-views";
-+  version = "4.1.0";
++  pname = "napalm-ros";
++  version = "1.2.6";
 +  pyproject = true;
 +
 +  disabled = pythonAtLeast "3.13";
 +
 +  src = fetchFromGitHub {
-+    owner = "netbox-community";
-+    repo = "netbox-topology-views";
-+    rev = "v${version}";
-+    hash = "sha256-4ehIF6r4fCgBAaHImzofdQIywtD7ITQFP6DkHXHKMro=";
++    owner = "napalm-automation-community";
++    repo = "napalm-ros";
++    tag = version;
++    hash = "sha256-Fv11Blx44vZZ8NuhQQIFpDr+dH2gDJtQP7b0kAk3U/s=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  nativeCheckInputs = [ netbox ];
++  dependencies = [ librouteros ];
 +
-+  preFixup = ''
-+    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
-+  '';
++  nativeCheckInputs = [
++    napalm
++    pytestCheckHook
++  ];
 +
-+  pythonImportsCheck = [ "netbox_topology_views" ];
++  disabledTests = [
++    # AssertionError: Some methods vary.
++    "test_method_signatures"
++  ];
++
++  pythonImportsCheck = [ "napalm_ros" ];
 +
 +  meta = {
-+    description = "Netbox plugin for generate topology views/maps from your devices";
-+    homepage = "https://github.com/netbox-community/netbox-topology-views";
-+    changelog = "https://github.com/netbox-community/netbox-topology-views/releases/tag/${src.rev}";
-+    license = lib.licenses.asl20;
++    description = "MikroTik RouterOS NAPALM driver";
++    homepage = "https://github.com/napalm-automation-community/napalm-ros";
++    changelog = "https://github.com/napalm-automation-community/napalm-ros/releases/tag/${src.tag}";
++    license = lib.licenses.gpl2Plus;
 +    platforms = lib.platforms.linux;
 +    maintainers = with lib.maintainers; [ felbinger ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d844d821d701..c46a8e120392 100644
+index c46a8e120392..b1e83873b52f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9174,6 +9174,8 @@ self: super: with self; {
+@@ -9060,6 +9060,8 @@ self: super: with self; {
  
-   netbox-reorder-rack = callPackage ../development/python-modules/netbox-reorder-rack { };
+   napalm-hp-procurve = callPackage ../development/python-modules/napalm/hp-procurve.nix { };
  
-+  netbox-topology-views = callPackage ../development/python-modules/netbox-topology-views { };
++  napalm-ros = callPackage ../development/python-modules/napalm/ros.nix { };
 +
-   netcdf4 = callPackage ../development/python-modules/netcdf4 { };
- 
-   netdata = callPackage ../development/python-modules/netdata { };
+   napari = callPackage ../development/python-modules/napari {
+     inherit (pkgs.libsForQt5) mkDerivationWith wrapQtAppsHook;
+   };

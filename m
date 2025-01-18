@@ -1,58 +1,89 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python312Packages.weblate-schemas: 2024.1 -> 2024.2
-Date: Sat, 18 Jan 2025 19:16:50 +0000
-Message-ID: <374868.patch.f9df26b99879@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python312Packages.translation-finder: 2.16 -> 2.19
+Date: Sat, 18 Jan 2025 19:16:51 +0000
+Message-ID: <374868.patch.f0fba524f65f@nixpkgs.nixlore.dev>
 In-Reply-To: <374868@nixpkgs.nixlore.dev>
 References: <374868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/f9df26b99879d995646c6d8553e2445752a28b21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374868/commits/f0fba524f65f51d1636af7c40c1c9a185bd5076b
 X-GitHub-Login: jrhahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/WeblateOrg/weblate_schemas/blob/2024.2/CHANGES.rst
+Changelog: https://github.com/WeblateOrg/translation-finder/blob/2.19/CHANGES.rst
 ---
- .../python-modules/weblate-schemas/default.nix         | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../translation-finder/default.nix            | 14 +++++------
+ .../translation-finder/fix_tests.patch        | 25 -------------------
+ 2 files changed, 7 insertions(+), 32 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/translation-finder/fix_tests.patch
 
-diff --git a/pkgs/development/python-modules/weblate-schemas/default.nix b/pkgs/development/python-modules/weblate-schemas/default.nix
-index 1fff774c1715..b08c60fe350d 100644
---- a/pkgs/development/python-modules/weblate-schemas/default.nix
-+++ b/pkgs/development/python-modules/weblate-schemas/default.nix
-@@ -7,19 +7,20 @@
-   jsonschema,
-   rfc3987,
-   strict-rfc3339,
-+  fedora-messaging,
-   pytestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/translation-finder/default.nix b/pkgs/development/python-modules/translation-finder/default.nix
+index 1341054331d8..bb9df2e38cf5 100644
+--- a/pkgs/development/python-modules/translation-finder/default.nix
++++ b/pkgs/development/python-modules/translation-finder/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   setuptools,
+   charset-normalizer,
+   ruamel-yaml,
+@@ -11,17 +11,17 @@
  
  buildPythonPackage rec {
-   pname = "weblate-schemas";
--  version = "2024.1";
-+  version = "2024.2";
+   pname = "translation-finder";
+-  version = "2.16";
++  version = "2.19";
  
    pyproject = true;
  
-   src = fetchPypi {
-     pname = "weblate_schemas";
-     inherit version;
--    hash = "sha256-nYPLD3VDO1Z97HI79J6Yjj3bWp1xKB79FWPCW146iz4=";
-+    hash = "sha256-Y7hWqfv1gZ2sT2fNbWLVDzwbVdB/1rT/oND9p/mkYAs=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-a1C+j4Zo0DJ9BWDn5Zsu4zAftcUixfPktAWdqiFJpiU=";
++  src = fetchFromGitHub {
++    owner = "WeblateOrg";
++    repo = "translation-finder";
++    tag = version;
++    hash = "sha256-Hc1KxmzlFqCLHSAgFF8cgxH0dTdUnBV/2T2ZkfzVvSw=";
    };
  
+-  patches = [ ./fix_tests.patch ];
+-
    build-system = [ setuptools ];
-@@ -31,7 +32,10 @@ buildPythonPackage rec {
-     strict-rfc3339
-   ];
  
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    fedora-messaging
-+    pytestCheckHook
-+  ] ++ jsonschema.optional-dependencies.format;
- 
-   pythonImportsCheck = [ "weblate_schemas" ];
- 
+   dependencies = [
+diff --git a/pkgs/development/python-modules/translation-finder/fix_tests.patch b/pkgs/development/python-modules/translation-finder/fix_tests.patch
+deleted file mode 100644
+index caf748a77130..000000000000
+--- a/pkgs/development/python-modules/translation-finder/fix_tests.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+-diff --git a/translation_finder/test_api.py b/translation_finder/test_api.py
+-index c3b020c..9be070d 100644
+---- a/translation_finder/test_api.py
+-+++ b/translation_finder/test_api.py
+-@@ -173,6 +173,7 @@ class APITest(DiscoveryTestCase):
+-                     "filemask": "json/gotext-*.json",
+-                     "template": "json/gotext-en.json",
+-                 },
+-+                {'filemask': 'linked/*.po', 'new_base': 'linked/messages.pot', 'file_format': 'po'},
+-             ],
+-         )
+- 
+-diff --git a/translation_finder/test_discovery.py b/translation_finder/test_discovery.py
+-index 1a0ca40..14caa4f 100644
+---- a/translation_finder/test_discovery.py
+-+++ b/translation_finder/test_discovery.py
+-@@ -945,6 +945,9 @@ class JSONDiscoveryTest(DiscoveryTestCase):
+-                     "file_format": "json-nested",
+-                     "template": "src/app/[locale]/_translations/en.json",
+-                 },
+-+                {'filemask': '*/app/[locale]/_translations/cs.json', 'file_format': 'json-nested'},
+-+                {'filemask': '*/app/[locale]/_translations/de.json', 'file_format': 'json-nested'},
+-+                {'filemask': '*/app/[locale]/_translations/en.json', 'file_format': 'json-nested'}
+-             ],
+-         )

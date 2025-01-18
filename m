@@ -1,12 +1,12 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/4]_gnome.updateScript:_Support_Gcr=E2=80=99s_new_versi?= =?utf-8?q?on_policy?=
-Date: Sat, 18 Jan 2025 14:33:25 +0000
-Message-ID: <374817.patch.5f58ef4c036e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] gcr_4: Switch to new version policy
+Date: Sat, 18 Jan 2025 14:33:26 +0000
+Message-ID: <374817.patch.b5dfe01c91a8@nixpkgs.nixlore.dev>
 In-Reply-To: <374817@nixpkgs.nixlore.dev>
 References: <374817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374817/commits/5f58ef4c036eb84fd32c6b4073d2ad04fa4e4f27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374817/commits/b5dfe01c91a8430410c621004797f425135b3d93
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,66 +16,29 @@ It uses SemVer with `micro >= 90` being considered unstable.
 
 https://gitlab.gnome.org/GNOME/gcr/-/tree/4.3.90.3#versions
 ---
- pkgs/desktops/gnome/find-latest-version.py | 42 ++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
+ pkgs/development/libraries/gcr/4.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/find-latest-version.py b/pkgs/desktops/gnome/find-latest-version.py
-index 93252f0765ae..06874d047614 100644
---- a/pkgs/desktops/gnome/find-latest-version.py
-+++ b/pkgs/desktops/gnome/find-latest-version.py
-@@ -122,6 +122,47 @@ def odd_unstable(version: Version) -> Stability:
-         return Stability.UNSTABLE
+diff --git a/pkgs/development/libraries/gcr/4.nix b/pkgs/development/libraries/gcr/4.nix
+index d534840887ee..7b3cd9a0f96b 100644
+--- a/pkgs/development/libraries/gcr/4.nix
++++ b/pkgs/development/libraries/gcr/4.nix
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+   ];
  
+   src = fetchurl {
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    url = "mirror://gnome/sources/gcr/${lib.versions.majorMinor version}/gcr-${version}.tar.xz";
+     hash = "sha256-w+6HKOQ2SwOX9DX6IPkvkBqxOdKyZPTgWdZ7PA9DzTY=";
+   };
  
-+def ninety_micro_unstable(version: Version) -> Stability:
-+    """
-+    <https://gitlab.gnome.org/GNOME/gcr/-/tree/4.3.90.3#versions>:
-+    > To denote unstable versions, the micro version number will correspond to 90 or
-+    > higher, e.g. 4.$MINOR.90.
-+
-+    >>> ninety_micro_unstable(Version("3.2.1"))
-+    Stability.STABLE
-+    >>> ninety_micro_unstable(Version("3.2.1.alpha"))
-+    Stability.UNSTABLE
-+    >>> ninety_micro_unstable(Version("3.2.1beta"))
-+    Stability.UNSTABLE
-+    >>> ninety_micro_unstable(Version("4.2.89"))
-+    Stability.STABLE
-+    >>> ninety_micro_unstable(Version("4.3.89"))
-+    Stability.STABLE
-+    >>> ninety_micro_unstable(Version("4.2.90"))
-+    Stability.UNSTABLE
-+    >>> ninety_micro_unstable(Version("4.2.89.3"))
-+    Stability.STABLE
-+    >>> ninety_micro_unstable(Version("4.2.90.3"))
-+    Stability.UNSTABLE
-+    >>> ninety_micro_unstable(Version("4.90.1"))
-+    Stability.STABLE
-+    """
-+    try:
-+        version_parts = version_to_list(version.value)
-+    except:
-+        # Failing to parse as a list of numbers likely means the version contains a string tag like “beta”, therefore it is not a stable release.
-+        return Stability.UNSTABLE
-+
-+    if len(version_parts) < 3:
-+        return Stability.STABLE
-+
-+    prerelease = version_parts[2] >= 90
-+    if prerelease:
-+        return Stability.UNSTABLE
-+    else:
-+        return Stability.STABLE
-+
-+
- def tagged(version: Version) -> Stability:
-     """
-     Considers only versions with explicit `alpha`, `beta` or `rc` tags unstable.
-@@ -166,6 +207,7 @@ class VersionPolicyKind(Enum):
-     # HACK: Using function as values directly would make Enum
-     # think they are methods and skip them.
-     ODD_UNSTABLE = VersionClassifierHolder(odd_unstable)
-+    NINETY_MICRO_UNSTABLE = VersionClassifierHolder(ninety_micro_unstable)
-     TAGGED = VersionClassifierHolder(tagged)
-     NONE = VersionClassifierHolder(no_policy)
+@@ -103,7 +103,8 @@ stdenv.mkDerivation rec {
+   passthru = {
+     updateScript = gnome.updateScript {
+       attrPath = "gcr_4";
+-      packageName = pname;
++      packageName = "gcr";
++      versionPolicy = "ninety-micro-unstable";
+     };
+   };
  

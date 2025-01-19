@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibcLocales: `i18n.supportedLocales = [ "all" ];` does not install all locales
-Date: Sun, 19 Jan 2025 15:39:48 +0000
-Message-ID: <374986.c2600915332@nixpkgs.nixlore.dev>
-In-Reply-To: <374986@nixpkgs.nixlore.dev>
-References: <374986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-frr-exporter: 1.3.2 -> 1.3.3
+Date: Sun, 19 Jan 2025 15:40:11 +0000
+Message-ID: <375000.r2561036745@nixpkgs.nixlore.dev>
+In-Reply-To: <375000@nixpkgs.nixlore.dev>
+References: <375000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374986#issuecomment-2600915332
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375000#pullrequestreview-2561036745
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not a maintainer of anything in nixpkgs, btw.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

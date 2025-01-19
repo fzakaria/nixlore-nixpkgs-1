@@ -1,39 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python3Packages.rollbar: 1.0.0 -> 1.1.1
-Date: Sun, 19 Jan 2025 20:23:42 +0000
-Message-ID: <375144.patch.704560741466@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python3Packages.rpdb: 0.1.6 -> 0.2.0
+Date: Sun, 19 Jan 2025 20:23:43 +0000
+Message-ID: <375144.patch.6cc89a77dc6f@nixpkgs.nixlore.dev>
 In-Reply-To: <375144@nixpkgs.nixlore.dev>
 References: <375144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/7045607414665f61c2cf7b492c7246709f076fdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/6cc89a77dc6fc8a06b94b97b8feddfc2b4b98c31
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rollbar/default.nix | 4 ++--
+ pkgs/development/python-modules/rpdb/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rollbar/default.nix b/pkgs/development/python-modules/rollbar/default.nix
-index cd71a84d6413..a1dac6a1dd73 100644
---- a/pkgs/development/python-modules/rollbar/default.nix
-+++ b/pkgs/development/python-modules/rollbar/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/rpdb/default.nix b/pkgs/development/python-modules/rpdb/default.nix
+index ae689da1474e..c0d751117336 100644
+--- a/pkgs/development/python-modules/rpdb/default.nix
++++ b/pkgs/development/python-modules/rpdb/default.nix
+@@ -6,12 +6,12 @@
  
  buildPythonPackage rec {
-   pname = "rollbar";
--  version = "1.0.0";
-+  version = "1.1.1";
+   pname = "rpdb";
+-  version = "0.1.6";
++  version = "0.2.0";
    format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-Y0e35J8i8ClvwoemrqddZCz2RJTS7hJwQqelk8l9868=";
-+    hash = "sha256-A3OD/BqNooglfc2irLJrsoaRck56caZ5c1Z8MdR6kUo=";
+-    sha256 = "5d1a1cee34378ab075879dc30fa6328d448a9f680a66c4e84cac7382ad92f15f";
++    sha256 = "sha256-g0bw3UmKHDB2ivPTUozf6AhtjAV8n8y1Qwta7DKuFqs=";
    };
  
-   propagatedBuildInputs = [
+   meta = with lib; {

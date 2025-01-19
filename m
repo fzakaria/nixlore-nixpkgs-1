@@ -1,68 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python3Packages.skia-pathops: 0.8.0.post1 -> 0.8.0.post2
-Date: Sun, 19 Jan 2025 20:24:08 +0000
-Message-ID: <375144.patch.bdbc7d6440fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python3Packages.skidl: 1.0.0 -> 2.0.1
+Date: Sun, 19 Jan 2025 20:24:09 +0000
+Message-ID: <375144.patch.0105dcf8f911@nixpkgs.nixlore.dev>
 In-Reply-To: <375144@nixpkgs.nixlore.dev>
 References: <375144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/bdbc7d6440fb3b7693ad957fe4ae065851e32002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/0105dcf8f91129574e746b6af2ed50ad79c32e3a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/skia-pathops/default.nix    | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/skidl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/skia-pathops/default.nix b/pkgs/development/python-modules/skia-pathops/default.nix
-index 308ecd70de06..147303c49881 100644
---- a/pkgs/development/python-modules/skia-pathops/default.nix
-+++ b/pkgs/development/python-modules/skia-pathops/default.nix
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/development/python-modules/skidl/default.nix b/pkgs/development/python-modules/skidl/default.nix
+index 06871bd07905..f7d4a032550b 100644
+--- a/pkgs/development/python-modules/skidl/default.nix
++++ b/pkgs/development/python-modules/skidl/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "skia-pathops";
--  version = "0.8.0.post1";
--  format = "setuptools";
-+  version = "0.8.0.post2";
-+  pyproject = true;
+   pname = "skidl";
+-  version = "1.0.0";
++  version = "2.0.1";
+   format = "setuptools";
  
-   src = fetchPypi {
--    pname = "skia-pathops";
-+    pname = "skia_pathops";
-     inherit version;
-     extension = "zip";
--    hash = "sha256-oFYkneL2H6VRFrnuVVE8aja4eK7gDJFFDkBNFgZIXLs=";
-+    hash = "sha256-niUs3rbE0WLoKYbTHb2JxnXRZ3y4AZwuE+YpXUpVcmk=";
+   src = fetchFromGitHub {
+     owner = "xesscorp";
+     repo = "skidl";
+-    rev = version;
+-    sha256 = "1m0hllvmr5nkl4zy8yyzfgw9zmbrrzd5pw87ahd2mq68fjpcaqq5";
++    tag = version;
++    sha256 = "sha256-EzKtXdQFB6kjaIuCYAsyFPlwmkefb5RJcnpFYCVHHb8=";
    };
  
-   postPatch =
-@@ -54,11 +54,15 @@ buildPythonPackage rec {
-           EOF
-         '';
- 
-+  build-system = [
-+    cython
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-   nativeBuildInputs =
-     [
--      cython
-       ninja
--      setuptools-scm
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       cctools.libtool
-@@ -70,8 +74,6 @@ buildPythonPackage rec {
-     OpenGL
-   ];
- 
--  propagatedBuildInputs = [ setuptools ];
--
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "pathops" ];
+   propagatedBuildInputs = [

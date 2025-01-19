@@ -1,47 +1,37 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "Artemis Tosini" <me@artem.ist>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mastodon: set supportedArchitectures in yarn cache
-Date: Sun, 19 Jan 2025 04:59:14 +0000
-Message-ID: <374960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mastodon: set supportedArchitectures in yarn cache
+Date: Sun, 19 Jan 2025 04:59:15 +0000
+Message-ID: <374960.patch.47faa307e5fe@nixpkgs.nixlore.dev>
+In-Reply-To: <374960@nixpkgs.nixlore.dev>
+References: <374960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374960/commits/47faa307e5fec39e7e8df10f971ce2c3615e51fb
 X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current main versions of mastodon and forks (e.g. glitch-soc) include architecture-specific prebuilts in their yarn.lock. This change forces yarn to download the x86_64-linux and aarch64-linux versions of the prebuilts on both platforms, keeping the output hash consistent.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Current main versions of mastodon and forks (e.g. glitch-soc)
+include architecture-specific prebuilts in their yarn.lock.
+This change forces yarn to download the x86_64-linux and aarch64-linux
+versions of the prebuilts on both platforms, keeping the output hash
+consistent.
 ---
+ pkgs/servers/mastodon/yarn.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/374960
-base-commit: 399326e6a5a069be69d61f808456e1f62e87f5dd
+diff --git a/pkgs/servers/mastodon/yarn.nix b/pkgs/servers/mastodon/yarn.nix
+index 3fb4018906d2..e38eb739737f 100644
+--- a/pkgs/servers/mastodon/yarn.nix
++++ b/pkgs/servers/mastodon/yarn.nix
+@@ -22,6 +22,9 @@ stdenvNoCC.mkDerivation {
+     export HOME=$(mktemp -d)
+     export YARN_ENABLE_TELEMETRY=0
+ 
++    yarn config set --json supportedArchitectures.os '[ "linux" ]'
++    yarn config set --json supportedArchitectures.cpu '[ "arm64", "x64", "ia32" ]'
++
+     cache="$(yarn config get cacheFolder)"
+     yarn install --immutable --mode skip-build
+ 

@@ -1,40 +1,53 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python3Packages.sphinxcontrib-serializinghtml: 1.1.10 -> 2.0.0
-Date: Sun, 19 Jan 2025 20:24:29 +0000
-Message-ID: <375144.patch.7c8a4fde817e@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python3Packages.sphinxcontrib-spelling: 8.0.0 -> 8.0.1
+Date: Sun, 19 Jan 2025 20:24:30 +0000
+Message-ID: <375144.patch.b8bfdf021902@nixpkgs.nixlore.dev>
 In-Reply-To: <375144@nixpkgs.nixlore.dev>
 References: <375144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/7c8a4fde817e77107b5ded43010ebcc660840084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/b8bfdf021902418a517b28d835c8369c7fb52ae1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/sphinx-contrib/spelling/blob/8.0.1/docs/source/history.rst
 ---
- .../python-modules/sphinxcontrib-serializinghtml/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../sphinxcontrib-spelling/default.nix               | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix b/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix
-index 99b4d5e5867f..952ade587f41 100644
---- a/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/sphinxcontrib-spelling/default.nix b/pkgs/development/python-modules/sphinxcontrib-spelling/default.nix
+index 6bff5f2fc6c7..fe9adf17db31 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-spelling/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-spelling/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   pythonOlder,
+   importlib-metadata,
+   sphinx,
+@@ -13,14 +13,16 @@
  
  buildPythonPackage rec {
-   pname = "sphinxcontrib-serializinghtml";
--  version = "1.1.10";
-+  version = "2.0.0";
-   pyproject = true;
+   pname = "sphinxcontrib-spelling";
+-  version = "8.0.0";
++  version = "8.0.1";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.9";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "sphinxcontrib_serializinghtml";
-     inherit version;
--    hash = "sha256-k/P13EWLkbGS/hDDl+Mk8mLPFj158ygsFY6ENqLEUR8=";
-+    hash = "sha256-6dkSgn+HLAKQF6U/DvIYCzJ8P3/SPIcin3qOi3ADHU0=";
+   disabled = pythonOlder "3.7";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-GZ0KFpAq2Aw4fClm3J6xD1ZbH7FczOFyEEAtt8JEPlw=";
++  src = fetchFromGitHub {
++    owner = "sphinx-contrib";
++    repo = "spelling";
++    tag = version;
++    hash = "sha256-gN+FkgIzk7wG/ni+DzaeiePjCiK9k7Jrn2IUDgy8DOg=";
    };
  
-   nativeBuildInputs = [ flit-core ];
+   nativeBuildInputs = [

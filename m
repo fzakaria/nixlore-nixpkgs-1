@@ -1,16 +1,15 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] init-script-builder fix build
-Date: Sun, 19 Jan 2025 21:46:35 +0000
-Message-ID: <375160.c2601033619@nixpkgs.nixlore.dev>
-In-Reply-To: <375160@nixpkgs.nixlore.dev>
-References: <375160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: update on 2025-01-19
+Date: Sun, 19 Jan 2025 21:52:39 +0000
+Message-ID: <375142.c2601035385@nixpkgs.nixlore.dev>
+In-Reply-To: <375142@nixpkgs.nixlore.dev>
+References: <375142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375160#issuecomment-2601033619
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375142#issuecomment-2601035385
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wolfgangwalther I pinged you, because your treewide refactor broke the build of the init-script builder. This is because there has always been some dead parts of the script with unreplaced variables, and through your refactor they have become an error.
-I doubt there is anyone else who "has knowledge" about this file, since it hasn't been touched much in the last ten years.
+@GaetanLepage Just skipping that check, for now. Need to write a specialized test for that, probably. It's also an optional feature.

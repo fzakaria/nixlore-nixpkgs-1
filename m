@@ -1,100 +1,112 @@
-From: "Victor Engmark" <victor@engmark.name>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: Fix locale archive path
-Date: Sun, 19 Jan 2025 13:44:34 +0000
-Message-ID: <375062.patch.6bb23b89018f@nixpkgs.nixlore.dev>
-In-Reply-To: <375062@nixpkgs.nixlore.dev>
-References: <375062@nixpkgs.nixlore.dev>
+Subject: Build failure: globalarrays
+Date: Sun, 19 Jan 2025 13:49:11 +0000
+Message-ID: <375063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375062/commits/6bb23b89018fe03d68b7ee056d786dd2fe9143ae
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375063
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #267101.
+### Nixpkgs version
 
-Original fix by @csarn
-<https://github.com/NixOS/nixpkgs/issues/267101#issuecomment-2284844496>.
+- Unstable (25.05)
+
+### Steps to reproduce
+
+$ nix build github:nixos/nixpkgs/nixpkgs-unstable#globalarrays
+
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/285842616
+
+### Relevant log output
+
+```console
+configure:                 NPROCS=4
+configure: 
+configurePhase completed in 46 seconds
+Running phase: buildPhase
+build flags: -j2 SHELL=/nix/store/4fvc5fm8bszmkydng1ivrvr5cbvr1g60-bash-5.2p37/bin/bash
+\
+/nix/store/v93bdqf52x2r2lqijv0f7x3yhylwy957-gnused-4.9/bin/sed -e "s/PAPI/WAPI/g" \
+       -e "s/pnga_/wnga_/g" \
+       -e "/typedef/d" \
+           ./global/src/ga-papi.h > global/src/ga-wapi.h
+\
+/nix/store/v93bdqf52x2r2lqijv0f7x3yhylwy957-gnused-4.9/bin/sed -e "s/PAPI/WAPIDEFS/g" \
+           -e "s/^.*p\(nga_.*\)(.*$/#define w\1 p\1/g" \
+           -e "/^ /d" \
+           -e "/^\/\*/d" \
+           -e "/^ \*/d" \
+       -e "/typedef/d" \
+           ./global/src/ga-papi.h > global/src/ga-wapidefs.h
+\
+/nix/store/v93bdqf52x2r2lqijv0f7x3yhylwy957-gnused-4.9/bin/sed "/^#/!d" config.h > config.fh
+make  all-recursive
+make[1]: Entering directory '/build/source'
+Making all in comex
+make[2]: Entering directory '/build/source/comex'
+make  all-am
+make[3]: Entering directory '/build/source/comex'
+/nix/store/4fvc5fm8bszmkydng1ivrvr5cbvr1g60-bash-5.2p37/bin/bash ./libtool  --tag=CC   --mode=compile mpicc -DHAVE_CONFIG_H -I.     -I./src-common        -I./src-mpi3     -g -O2 -c -o src-mpi3/comex.lo src-mpi3/comex.c
+/nix/store/4fvc5fm8bszmkydng1ivrvr5cbvr1g60-bash-5.2p37/bin/bash ./libtool  --tag=CC   --mode=compile mpicc -DHAVE_CONFIG_H -I.     -I./src-common        -I./src-mpi3     -g -O2 -c -o src-mpi3/groups.lo src-mpi3/groups.c
+libtool: compile:  mpicc -DHAVE_CONFIG_H -I. -I./src-common -I./src-mpi3 -g -O2 -c src-mpi3/comex.c -o src-mpi3/comex.o
+libtool: compile:  mpicc -DHAVE_CONFIG_H -I. -I./src-common -I./src-mpi3 -g -O2 -c src-mpi3/groups.c -o src-mpi3/groups.o
+src-mpi3/comex.c: In function 'comex_free':
+src-mpi3/comex.c:3504:20: error: assignment to 'void **' from incompatible pointer type 'long int **' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wincompatible-pointer-types-Wincompatible-pointer-types8;;]
+ 3504 |     allgather_ptrs = (long **)malloc(sizeof(void *) * comm_size);
+      |                    ^
+make[3]: *** [Makefile:1530: src-mpi3/comex.lo] Error 1
+make[3]: *** Waiting for unfinished jobs....
+make[3]: Leaving directory '/build/source/comex'
+make[2]: *** [Makefile:1007: all] Error 2
+make[2]: Leaving directory '/build/source/comex'
+make[1]: *** [Makefile:7417: all-recursive] Error 1
+make[1]: Leaving directory '/build/source'
+make: *** [Makefile:4461: all] Error 2
+```
+
+### Additional context
+
+Full build log: https://cache.nixos.org/log/xpv7hwxfi8qrvwys8506wpbxn9079xrw-globalarrays-5.8.2.drv
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.71, NixOS, 25.05 (Warbler), 25.05.20250116.5df4362`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - nixpkgs: `/nix/store/l9nb64iii15y0nr37qrs1cfm6rlpg6gh-source`
+
+### Notify maintainers
+
+@markuskowa 
 ---
- nixos/modules/config/i18n.nix | 10 ++++++++--
- nixos/tests/all-tests.nix     |  1 +
- nixos/tests/i18n.nix          | 34 ++++++++++++++++++++++++++++++++++
- 3 files changed, 43 insertions(+), 2 deletions(-)
- create mode 100644 nixos/tests/i18n.nix
 
-diff --git a/nixos/modules/config/i18n.nix b/nixos/modules/config/i18n.nix
-index 515805ef5b1b..09e63a77e043 100644
---- a/nixos/modules/config/i18n.nix
-+++ b/nixos/modules/config/i18n.nix
-@@ -95,10 +95,16 @@
-         LOCALE_ARCHIVE = "/run/current-system/sw/lib/locale/locale-archive";
-       } // config.i18n.extraLocaleSettings;
- 
--    systemd.globalEnvironment = lib.mkIf (config.i18n.supportedLocales != []) {
--      LOCALE_ARCHIVE = "${config.i18n.glibcLocales}/lib/locale/locale-archive";
-+    systemd = {
-+      globalEnvironment = lib.mkIf (config.i18n.supportedLocales != []) {
-+        LOCALE_ARCHIVE = "${config.i18n.glibcLocales}/lib/locale/locale-archive";
-+      };
-+      tmpfiles.rules = [
-+        "L /usr/lib/locale/locale-archive - - - - /run/current-system/sw/lib/locale/locale-archive"
-+      ];
-     };
- 
-+
-     # ‘/etc/locale.conf’ is used by systemd.
-     environment.etc."locale.conf".source = pkgs.writeText "locale.conf"
-       ''
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 622d43d4080b..ae85771ed1c3 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -460,6 +460,7 @@ in {
-   hound = handleTest ./hound.nix {};
-   hub = handleTest ./git/hub.nix {};
-   hydra = handleTest ./hydra {};
-+  i18n = handleTest ./i18n.nix {};
-   i3wm = handleTest ./i3wm.nix {};
-   icingaweb2 = handleTest ./icingaweb2.nix {};
-   ifm = handleTest ./ifm.nix {};
-diff --git a/nixos/tests/i18n.nix b/nixos/tests/i18n.nix
-new file mode 100644
-index 000000000000..c61ad79800f6
---- /dev/null
-+++ b/nixos/tests/i18n.nix
-@@ -0,0 +1,34 @@
-+import ./make-test-python.nix (
-+  { pkgs, ... }:
-+  let
-+    nodeName = "machine";
-+  in
-+  {
-+    name = "localectl-locale-list";
-+
-+    nodes.${nodeName} =
-+      {
-+        config,
-+        pkgs,
-+        options,
-+        ...
-+      }:
-+      {
-+        i18n.supportedLocales = options.i18n.supportedLocales.default ++ [ "nb_NO.UTF-8/UTF-8" ];
-+      };
-+
-+    testScript = ''
-+      start_all()
-+
-+      expected_locale_list = """C.UTF-8
-+      en_US.UTF-8
-+      nb_NO.UTF-8
-+      """
-+      actual_locale_list = ${nodeName}.succeed("localectl list-locales")
-+
-+      assert (
-+          expected_locale_list == actual_locale_list
-+      ), f"Expected locale list\n{expected_locale_list}\n, but got\n{actual_locale_list}"
-+    '';
-+  }
-+)
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/375063

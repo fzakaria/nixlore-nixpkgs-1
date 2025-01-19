@@ -1,26 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.11] gale: fix build, 0.8.11 -> 1.2.2
-Date: Sun, 19 Jan 2025 18:47:50 +0000
-Message-ID: <375104.c2600977902@nixpkgs.nixlore.dev>
-In-Reply-To: <375104@nixpkgs.nixlore.dev>
-References: <375104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] globulation2: fix strictDeps build, mark cross as broken
+Date: Sun, 19 Jan 2025 18:47:52 +0000
+Message-ID: <375070.merged.1737312472@nixpkgs.nixlore.dev>
+In-Reply-To: <375070@nixpkgs.nixlore.dev>
+References: <375070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375104#issuecomment-2600977902
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375070
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 375104`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gale
+Merged into master as 512432dc4dddaa71a131692b6e9a5492b20e25ff.

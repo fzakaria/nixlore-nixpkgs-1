@@ -1,44 +1,69 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] editline: apply patch to recognize alt-left & alt-right
-Date: Sun, 19 Jan 2025 11:45:00 +0000
-Message-ID: <375030.patch.f60c8364e289@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] editline: enable ANSI arrow keys and termcaps
+Date: Sun, 19 Jan 2025 11:45:01 +0000
+Message-ID: <375030.patch.4946d8dcea07@nixpkgs.nixlore.dev>
 In-Reply-To: <375030@nixpkgs.nixlore.dev>
 References: <375030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375030/commits/f60c8364e289f4a7b2ba74a1ba65fbf3d59588dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375030/commits/4946d8dcea07bd2c42868026061ebe60370a9da0
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is required in the upcoming release of Lix and will benefit the
-whole ecosystem of editline dependents.
+This gives a richer editline for dependents in exchange of a ncurses
+dependency.
 
-It's already merged upstream and pending a final release.
+This effectively makes editline not a replacement _without_ ncurses.
+This can be re-obtained at the cost of a conditional or a feature flag
+matrix like the kernel has.
 
-Change-Id: I85fcf283494891c28bb05973bacb83030d942a9a
+Change-Id: Ic28c815171745e0e1fce2ffb6399f70490b7c359
 Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
- pkgs/by-name/ed/editline/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/ed/editline/package.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ed/editline/package.nix b/pkgs/by-name/ed/editline/package.nix
-index c8f7558f62f7..fe1bd6a9968d 100644
+index fe1bd6a9968d..291cc68bd937 100644
 --- a/pkgs/by-name/ed/editline/package.nix
 +++ b/pkgs/by-name/ed/editline/package.nix
-@@ -31,6 +31,14 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/troglobit/editline/commit/f444a316f5178b8e20fe31e7b2d979e651da077e.patch";
-       hash = "sha256-m3jExTkPvE+ZBwHzf/A+ugzzfbLmeWYn726l7Po7f10=";
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   autoreconfHook,
++  ncurses,
+   nix-update-script,
+   fetchpatch,
+ }:
+@@ -41,10 +42,19 @@ stdenv.mkDerivation rec {
      })
-+
-+    # Pending editline new release:
-+    #   https://github.com/troglobit/editline/pull/70
-+    (fetchpatch {
-+      name = "alt-left-and-alt-right.patch";
-+      url = "https://github.com/troglobit/editline/commit/fb4d7268de024ed31ad2417f533cc0cbc2cd9b29.patch";
-+      hash = "sha256-MDFe24lRDXKxEchACQXvC+Sw4sG0wpzBYdfe6UHa+iY=";
-+    })
    ];
  
-   configureFlags = [ (lib.enableFeature true "sigstop") ];
+-  configureFlags = [ (lib.enableFeature true "sigstop") ];
++  configureFlags = [
++    # Enable SIGSTOP (Ctrl-Z) behavior.
++    (lib.enableFeature true "sigstop")
++    # Enable ANSI arrow keys.
++    (lib.enableFeature true "arrow-keys")
++    # Use termcap library to query terminal size.
++    (lib.enableFeature true "termcap")
++  ];
+ 
+   nativeBuildInputs = [ autoreconfHook ];
+ 
++  propagatedBuildInputs = [ ncurses ];
++
+   outputs = [
+     "out"
+     "dev"
+@@ -56,7 +66,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     homepage = "https://troglobit.com/projects/editline/";
+-    description = "Readline() replacement for UNIX without termcap (ncurses)";
++    description = "Readline() replacement for UNIX";
+     license = licenses.bsdOriginal;
+     maintainers = with maintainers; [ oxalica ];
+     platforms = platforms.all;

@@ -1,50 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python3Packages.rioxarray: 0.18.1 -> 0.18.2
-Date: Sun, 19 Jan 2025 20:23:37 +0000
-Message-ID: <375144.patch.f4acd0fcb313@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python3Packages.roadtools: 0.0.1 -> 0.0.2
+Date: Sun, 19 Jan 2025 20:23:38 +0000
+Message-ID: <375144.patch.32c6aad73522@nixpkgs.nixlore.dev>
 In-Reply-To: <375144@nixpkgs.nixlore.dev>
 References: <375144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/f4acd0fcb31331ff657485340a410b78df821f15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/32c6aad735221cdf490909d044a8dd0bf32f1f83
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/corteva/rioxarray/releases/tag/0.18.2
 ---
- pkgs/development/python-modules/rioxarray/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/roadtools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rioxarray/default.nix b/pkgs/development/python-modules/rioxarray/default.nix
-index 79130dea6410..21000c1241b0 100644
---- a/pkgs/development/python-modules/rioxarray/default.nix
-+++ b/pkgs/development/python-modules/rioxarray/default.nix
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/development/python-modules/roadtools/default.nix b/pkgs/development/python-modules/roadtools/default.nix
+index e1cdcf4001e4..23ac7be0e0a1 100644
+--- a/pkgs/development/python-modules/roadtools/default.nix
++++ b/pkgs/development/python-modules/roadtools/default.nix
+@@ -11,14 +11,14 @@
  
  buildPythonPackage rec {
-   pname = "rioxarray";
--  version = "0.18.1";
-+  version = "0.18.2";
+   pname = "roadtools";
+-  version = "0.0.1";
++  version = "0.0.2";
    pyproject = true;
-   disabled = pythonOlder "3.10";
  
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "corteva";
-     repo = "rioxarray";
-     tag = version;
--    hash = "sha256-0YsGu8JuYrb6lWuC3RQ4jCkulxxFpnd0eaRajCwtFHo=";
-+    hash = "sha256-HNtMLY83e6MQakIlmsJohmhjDWiM5/hqq25qSY1dPBw=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-Cqcd+bKkfYXCeJBXu6peMjBoA6gve2XBPdCAAuTKGEE=";
++    hash = "sha256-RxRbcT9uhQBYRDqq1asYDIwqrji14zi7dwRuQLXJiyQ=";
    };
  
-   patches = [
-@@ -72,7 +72,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "geospatial xarray extension powered by rasterio";
-     homepage = "https://corteva.github.io/rioxarray/";
--    changelog = "https://github.com/corteva/rioxarray/releases/tag/${version}";
-+    changelog = "https://github.com/corteva/rioxarray/releases/tag/${src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = lib.teams.geospatial.members;
-   };
+   nativeBuildInputs = [ setuptools ];

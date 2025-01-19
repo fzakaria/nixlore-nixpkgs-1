@@ -1,13 +1,13 @@
-From: "nvmd" <nvmd@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kodi: 21.1 -> 21.2
-Date: Sun, 19 Jan 2025 01:11:23 +0000
-Message-ID: <374919.rc1921306327@nixpkgs.nixlore.dev>
-In-Reply-To: <374919.patch.4bbd83f6d645@nixpkgs.nixlore.dev>
-References: <374919@nixpkgs.nixlore.dev> <374919.patch.4bbd83f6d645@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jan 2025 01:14:17 +0000
+Message-ID: <374919.rc1921306527@nixpkgs.nixlore.dev>
+In-Reply-To: <374919.rc1921306327@nixpkgs.nixlore.dev>
+References: <374919@nixpkgs.nixlore.dev> <374919.rc1921306327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374919#discussion_r1921306327
-X-GitHub-Login: nvmd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374919#discussion_r1921306527
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,6 @@ Content-Transfer-Encoding: 8bit
 >      patches = [
 >        ./no-python-lib.patch
 
-Do we still need this patch? I see in `git blame`, the only reason it was introduced is Python 3.12 support.
-Kodi builds fine without it now.
+great, thanks! this is why comments on patches are good 😊 
+
+i will remove, rebuild, and push

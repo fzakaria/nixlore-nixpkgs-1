@@ -1,30 +1,51 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/eval: support `"10.rebuild-${kernel}: 1"` labels
-Date: Sun, 19 Jan 2025 11:09:58 +0000
-Message-ID: <374922.rc1921528513@nixpkgs.nixlore.dev>
-In-Reply-To: <374922.patch.a226f13211ff@nixpkgs.nixlore.dev>
-References: <374922@nixpkgs.nixlore.dev> <374922.patch.a226f13211ff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pynitrokey: 0.7.1 -> 0.7.3
+Date: Sun, 19 Jan 2025 11:17:14 +0000
+Message-ID: <374956.c2600815241@nixpkgs.nixlore.dev>
+In-Reply-To: <374956@nixpkgs.nixlore.dev>
+References: <374956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374922#discussion_r1921528513
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374956#issuecomment-2600815241
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/compare/utils.nix b/ci/eval/compare/utils.nix
-> @@ -182,36 +182,45 @@ rec {
-> [...]
-> -          "5001+";
-> -
-> -    in
-> -    "10.rebuild-${kernel}: ${number}"
-> -  );
-> +  getLabels =
-> +    rebuildCountByKernel:
-> +    lib.flatten (
+## `nixpkgs-review` result
 
-```suggestion
-    lib.concatLists (
-```
-This one is not recursive which is enough for this case.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374956`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- nitrokey-fido2-firmware
+- pynitrokey (python312Packages.pynitrokey)
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- nitrokey-fido2-firmware
+- pynitrokey (python312Packages.pynitrokey)
+
+---
+### `x86_64-darwin`
+
+  :x: 2 packages failed to build:
+
+- nitrokey-fido2-firmware
+- pynitrokey (python312Packages.pynitrokey)
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- nitrokey-fido2-firmware
+- pynitrokey (python312Packages.pynitrokey)

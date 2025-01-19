@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mrustc: 0.10.1 -> 0.11.2
-Date: Sun, 19 Jan 2025 12:41:40 +0000
-Message-ID: <375039.patch.e2ad94bd4c45@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mrustc.bootstrap: update dont-download-rustc.patch
+Date: Sun, 19 Jan 2025 12:41:41 +0000
+Message-ID: <375039.patch.b4d09c4faf25@nixpkgs.nixlore.dev>
 In-Reply-To: <375039@nixpkgs.nixlore.dev>
 References: <375039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375039/commits/e2ad94bd4c45e2ec691acb682ed361cafdc56c0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375039/commits/b4d09c4faf255e0866003a1baa4e786bb4602cc0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/mrustc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../patches/0001-dont-download-rustc.patch    | 22 +++++++++----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/compilers/mrustc/default.nix b/pkgs/development/compilers/mrustc/default.nix
-index 4f11f37915fb..351f26aef5ff 100644
---- a/pkgs/development/compilers/mrustc/default.nix
-+++ b/pkgs/development/compilers/mrustc/default.nix
-@@ -6,7 +6,7 @@
- }:
+diff --git a/pkgs/development/compilers/mrustc/patches/0001-dont-download-rustc.patch b/pkgs/development/compilers/mrustc/patches/0001-dont-download-rustc.patch
+index 7b92958af498..a595e5b1c8e5 100644
+--- a/pkgs/development/compilers/mrustc/patches/0001-dont-download-rustc.patch
++++ b/pkgs/development/compilers/mrustc/patches/0001-dont-download-rustc.patch
+@@ -1,14 +1,14 @@
+ The $(RUSTC_SRC_DL) file already exists, but for some reason Make wants to rebuild
+ this target when it has $(RUSTC_SRC_TARBALL) as a dependency.
  
- let
--  version = "0.10.1";
-+  version = "0.11.2";
-   tag = "v${version}";
-   rev = "b6754f574f8846eb842feba4ccbeeecb10bdfacc";
- in
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-     owner = "thepowersgang";
-     repo = "mrustc";
-     rev = tag;
--    hash = "sha256-sYnx5dUTaQbK4ugnSzAJwIUwZKPUhThmNA+WlY+LEWc=";
-+    hash = "sha256-HW9+2mXri3ismeNeaDoTsCY6lxeH8AELegk+YbIn7Jw=";
-   };
- 
-   postPatch = ''
+---- a/minicargo.mk	2023-04-06 08:26:18.408817572 +0200
+-+++ b/minicargo.mk	2023-04-06 08:27:11.553536996 +0200
+-@@ -176,7 +176,7 @@
+- 	@echo [CURL] $@
+- 	@rm -f $@
+- 	@curl -sS https://static.rust-lang.org/dist/$@ -o $@
+--$(RUSTC_SRC_DL): $(RUSTC_SRC_TARBALL) rustc-$(RUSTC_VERSION)-src.patch
+-+$(RUSTC_SRC_DL): rustc-$(RUSTC_VERSION)-src.patch
+- 	tar -xf $(RUSTC_SRC_TARBALL)
+- 	cd $(RUSTCSRC) && patch -p0 < ../rustc-$(RUSTC_VERSION)-src.patch;
+- 	touch $(RUSTC_SRC_DL)
++--- a/minicargo.mk
+++++ b/minicargo.mk
++@@ -220,7 +220,7 @@ $(RUSTC_SRC_DL): rustc-$(RUSTC_VERSION)-src/extracted rustc-$(RUSTC_VERSION)-src
++ # - libstd, libpanic_unwind, libtest and libgetopts
++ # - libproc_macro (mrustc)
++ ifeq ($(USE_MERGED_BUILD),1)
++-$(RUSTCSRC)mrustc-stdlib/Cargo.toml: $(RUSTC_SRC_DL) minicargo.mk
+++$(RUSTCSRC)mrustc-stdlib/Cargo.toml: minicargo.mk
++ 	@mkdir -p $(dir $@)
++ 	@echo "#![no_core]" > $(dir $@)/lib.rs
++ 	@echo "[package]" > $@

@@ -1,27 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ags: 1.8.2 -> 2.2.1
-Date: Sun, 19 Jan 2025 17:24:44 +0000
-Message-ID: <373562.rc1921598427@nixpkgs.nixlore.dev>
-In-Reply-To: <373562.rc1920990601@nixpkgs.nixlore.dev>
-References: <373562@nixpkgs.nixlore.dev> <373562.rc1920990601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OWNERS: Change ownership of pkgs-lib
+Date: Sun, 19 Jan 2025 17:46:05 +0000
+Message-ID: <373558.merged.1737308765@nixpkgs.nixlore.dev>
+In-Reply-To: <373558@nixpkgs.nixlore.dev>
+References: <373558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373562#discussion_r1921598427
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373558
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ag/ags/package.nix b/pkgs/by-name/ag/ags/package.nix
-> @@ -0,0 +1,111 @@
-> [...]
-> +    writers.writeNu "datadirs"
-> +      # nu
-> +      ''
-> +        $env.XDG_DATA_DIRS
-> +        | split row ":"
-> +        | filter { $"($in)/gir-1.0" | path exists }
-> +        | str join ":"
-> +      '';
-
-@Aylur ^^^
+Merged into master as 766984593b14a1bb3b1c3b9bc321352ce5a3ac5c.

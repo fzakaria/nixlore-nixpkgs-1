@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.mozart-api: 4.1.1.116.4 -> 4.1.1.116.5
-Date: Sun, 19 Jan 2025 11:28:50 +0000
-Message-ID: <375026.patch.d9ad310cbd15@nixpkgs.nixlore.dev>
-In-Reply-To: <375026@nixpkgs.nixlore.dev>
-References: <375026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyp2mat: fix cross build
+Date: Sun, 19 Jan 2025 11:29:02 +0000
+Message-ID: <375019.rc1921531840@nixpkgs.nixlore.dev>
+In-Reply-To: <375019.rc1921531342@nixpkgs.nixlore.dev>
+References: <375019@nixpkgs.nixlore.dev> <375019.rc1921531342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375026/commits/d9ad310cbd151ab9b1f67c997580d0de82845e95
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375019#discussion_r1921531840
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mozart-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/hy/hyp2mat/package.nix b/pkgs/by-name/hy/hyp2mat/package.nix
+> @@ -25,20 +26,27 @@ stdenv.mkDerivation rec {
+> [...]
+>    ];
+> 
+>    buildInputs = [
+>      libharu
+>      libpng
+>      zlib
+> -    bison
+>      flex
 
-diff --git a/pkgs/development/python-modules/mozart-api/default.nix b/pkgs/development/python-modules/mozart-api/default.nix
-index 65421615d17e..02bfc83bca24 100644
---- a/pkgs/development/python-modules/mozart-api/default.nix
-+++ b/pkgs/development/python-modules/mozart-api/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "mozart-api";
--  version = "4.1.1.116.4";
-+  version = "4.1.1.116.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "mozart_api";
-     inherit version;
--    hash = "sha256-9yg02AQdHMR/Yz0dpjSb3umdNRNTo7S04Q2BY/vu7WQ=";
-+    hash = "sha256-4ALRG0yKCRwztQ9A6fMVaht6c8tDrMSh+CfsLRZbdcw=";
-   };
- 
-   build-system = [ poetry-core ];
+Apparently not. Sometimes it is required to find the header.

@@ -1,107 +1,37 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] workflows/labels: add a `sync-labels: false` step, migrate some rules
-Date: Sun, 19 Jan 2025 00:43:41 +0000
-Message-ID: <374921.patch.8ed4f7b5a62b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] .github/labeler-no-sync.yml: automatically add backport label for PRs touching `ci/`
+Date: Sun, 19 Jan 2025 00:43:42 +0000
+Message-ID: <374921.patch.15b3e2d0fed9@nixpkgs.nixlore.dev>
 In-Reply-To: <374921@nixpkgs.nixlore.dev>
 References: <374921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374921/commits/8ed4f7b5a62b2e41606eb66b4c5f6d142f46370b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374921/commits/15b3e2d0fed93b8659fc2f05003cc1ecebe5c7a6
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .github/labeler-no-sync.yml  | 21 +++++++++++++++++++++
- .github/labeler.yml          | 22 +++-------------------
- .github/workflows/labels.yml |  6 ++++++
- 3 files changed, 30 insertions(+), 19 deletions(-)
- create mode 100644 .github/labeler-no-sync.yml
+ .github/labeler-no-sync.yml | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/.github/labeler-no-sync.yml b/.github/labeler-no-sync.yml
-new file mode 100644
-index 000000000000..12080d64b134
---- /dev/null
+index 12080d64b134..95423cbf2d40 100644
+--- a/.github/labeler-no-sync.yml
 +++ b/.github/labeler-no-sync.yml
-@@ -0,0 +1,21 @@
-+# This file is used by .github/workflows/labels.yml
-+# This version uses `sync-labels: false`, meaning that a non-match will NOT remove the label
-+
-+"6.topic: policy discussion":
+@@ -1,6 +1,14 @@
+ # This file is used by .github/workflows/labels.yml
+ # This version uses `sync-labels: false`, meaning that a non-match will NOT remove the label
+ 
++"backport: release-24.11":
 +  - any:
 +    - changed-files:
 +      - any-glob-to-any-file:
-+        - .github/**/*
-+        - CONTRIBUTING.md
-+        - pkgs/README.md
-+        - nixos/README.md
-+        - maintainers/README.md
-+        - lib/README.md
-+        - doc/README.md
++        - .github/workflows/*
++        - ci/**/*
++        - "!ci/OWNERS"
 +
-+"8.has: documentation":
-+  - any:
-+    - changed-files:
-+      - any-glob-to-any-file:
-+        - doc/**/*
-+        - nixos/doc/**/*
-diff --git a/.github/labeler.yml b/.github/labeler.yml
-index cf00b6e3e4b6..90b46911e74a 100644
---- a/.github/labeler.yml
-+++ b/.github/labeler.yml
-@@ -1,3 +1,6 @@
-+# This file is used by .github/workflows/labels.yml
-+# This version uses `sync-labels: true`, meaning that a non-match will remove the label
-+
- # NOTE: bsd, darwin and cross-compilation labels are handled by ofborg
- "6.topic: agda":
-   - any:
-@@ -387,18 +390,6 @@
-         - pkgs/test/php/default.nix
-         - pkgs/top-level/php-packages.nix
- 
--"6.topic: policy discussion":
--  - any:
--    - changed-files:
--      - any-glob-to-any-file:
--        - .github/**/*
--        - CONTRIBUTING.md
--        - pkgs/README.md
--        - nixos/README.md
--        - maintainers/README.md
--        - lib/README.md
--        - doc/README.md
--
- "6.topic: printing":
+ "6.topic: policy discussion":
    - any:
      - changed-files:
-@@ -572,13 +563,6 @@
-       - any-glob-to-any-file:
-         - nixos/doc/manual/release-notes/**/*
- 
--"8.has: documentation":
--  - any:
--    - changed-files:
--      - any-glob-to-any-file:
--        - doc/**/*
--        - nixos/doc/**/*
--
- "8.has: module (update)":
-   - any:
-     - changed-files:
-diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-index 80a186bbfa62..0ae4ee09d5ca 100644
---- a/.github/workflows/labels.yml
-+++ b/.github/workflows/labels.yml
-@@ -22,4 +22,10 @@ jobs:
-       - uses: actions/labeler@8558fd74291d67161a8a78ce36a881fa63b766a9 # v5.0.0
-         with:
-           repo-token: ${{ secrets.GITHUB_TOKEN }}
-+          configuration-path: .github/labeler.yml # default
-           sync-labels: true
-+      - uses: actions/labeler@8558fd74291d67161a8a78ce36a881fa63b766a9 # v5.0.0
-+        with:
-+          repo-token: ${{ secrets.GITHUB_TOKEN }}
-+          configuration-path: .github/labeler-no-sync.yml
-+          sync-labels: false

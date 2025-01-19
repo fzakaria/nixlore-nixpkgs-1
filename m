@@ -1,22 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyp2mat: fix cross build
-Date: Sun, 19 Jan 2025 11:30:31 +0000
-Message-ID: <375019.rc1921532162@nixpkgs.nixlore.dev>
-In-Reply-To: <375019.rc1921531501@nixpkgs.nixlore.dev>
-References: <375019@nixpkgs.nixlore.dev> <375019.rc1921531501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wandb: unmark darwin as broken
+Date: Sun, 19 Jan 2025 11:31:15 +0000
+Message-ID: <374911.r2560981751@nixpkgs.nixlore.dev>
+In-Reply-To: <374911@nixpkgs.nixlore.dev>
+References: <374911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375019#discussion_r1921532162
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374911#pullrequestreview-2560981751
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hyp2mat/package.nix b/pkgs/by-name/hy/hyp2mat/package.nix
-> @@ -25,20 +26,27 @@ stdenv.mkDerivation rec {
->      sha256 = "03ibk51swxfl7pfrhcrfiffdi4mnf8kla0g1xj1lsrvrjwapfx03";
->    };
->  
-> +  postPatch = lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+Approved.
 
-Actually let me check. It might work.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

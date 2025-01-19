@@ -1,51 +1,55 @@
-From: "pitkling" <pitkling@users.noreply.github.com>
+From: "Peter Kling" <1018801+pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Packages.jaconv + python312Packages.macfsevents: fix data_files conflict
-Date: Sun, 19 Jan 2025 13:05:02 +0000
-Message-ID: <375046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312Packages.jaconv: do not include unnecessary files
+Date: Sun, 19 Jan 2025 13:05:03 +0000
+Message-ID: <375046.patch.06c74dc086dc@nixpkgs.nixlore.dev>
+In-Reply-To: <375046@nixpkgs.nixlore.dev>
+References: <375046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375046/commits/06c74dc086dc4777c8f41cd037aae6a527706715
 X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both jaconv and macfsevents python modules use `data_files` in `setup.py` to install some generic files (e.g., `CHANGES.rst`). This installs those files into Python's installation prefix, causing a collision if both python modules are included.
-
-It seems to me that the files installed via `data_files` should not really be part of the final packages, so I simply removed the corresponding lines. Alternatively, I assume one could pack those files into the corresponding module's directory (instead of the Python installation prefix).
-
-The last commit in this PR also slightly simplifies the macfsevents derivation by removing Apple SDK related build inputs that are no longer needed thanks to the [new Apple SDK integration](https://nixos.org/manual/nixpkgs/stable/#sec-darwin).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+`data_files` installs into Python's installation prefix (not into the directory of the python module), potentially causing collisions if other packages do the same (with such general files).
 ---
+ pkgs/development/python-modules/jaconv/default.nix   |  5 ++++-
+ .../python-modules/jaconv/fix-packaging.patch        | 12 ++++++++++++
+ 2 files changed, 16 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/jaconv/fix-packaging.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375046
-base-commit: f122272670a3d588c28787071afea18c632f3e46
+diff --git a/pkgs/development/python-modules/jaconv/default.nix b/pkgs/development/python-modules/jaconv/default.nix
+index 2ec947be0268..3304ed3e82fe 100644
+--- a/pkgs/development/python-modules/jaconv/default.nix
++++ b/pkgs/development/python-modules/jaconv/default.nix
+@@ -21,7 +21,10 @@ buildPythonPackage rec {
+     hash = "sha256-9ruhOLaYNESeKOwJs3IN6ct66fSq7My9DOyA7/cH3d0=";
+   };
+ 
+-  patches = [ ./use-pytest.patch ];
++  patches = [
++    ./fix-packaging.patch
++    ./use-pytest.patch
++  ];
+ 
+   build-system = [ setuptools ];
+ 
+diff --git a/pkgs/development/python-modules/jaconv/fix-packaging.patch b/pkgs/development/python-modules/jaconv/fix-packaging.patch
+new file mode 100644
+index 000000000000..f970b4e6c969
+--- /dev/null
++++ b/pkgs/development/python-modules/jaconv/fix-packaging.patch
+@@ -0,0 +1,12 @@
++diff --git a/setup.py b/setup.py
++index 297357b..12b861f 100644
++--- a/setup.py
+++++ b/setup.py
++@@ -39,7 +42,6 @@
++           'Programming Language :: Python :: 3.10',
++           'Programming Language :: Python :: 3.11', 'Topic :: Text Processing'
++       ],
++-      data_files=[('', ['README.rst', 'CHANGES.rst'])],
++       long_description='%s\n\n%s' %
++       (open('README.rst', encoding='utf8').read(),
++        open('CHANGES.rst', encoding='utf8').read()),

@@ -1,17 +1,19 @@
-From: "schonfinkel" <schonfinkel@users.noreply.github.com>
+From: "ProxyVT" <ProxyVT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tesserocr: enable for darwin
-Date: Sun, 19 Jan 2025 00:53:04 +0000
-Message-ID: <374906.r2560731242@nixpkgs.nixlore.dev>
-In-Reply-To: <374906@nixpkgs.nixlore.dev>
-References: <374906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peazip: removed insecure and redundant dependency
+Date: Sun, 19 Jan 2025 00:53:16 +0000
+Message-ID: <374566.r2560731249@nixpkgs.nixlore.dev>
+In-Reply-To: <374566@nixpkgs.nixlore.dev>
+References: <374566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374906#pullrequestreview-2560731242
-X-GitHub-Login: schonfinkel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374566#pullrequestreview-2560731249
+X-GitHub-Login: ProxyVT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: schonfinkel <schonfinkel@users.noreply.github.com>
+LGTM
+
+Reviewed-by: ProxyVT <ProxyVT@users.noreply.github.com>

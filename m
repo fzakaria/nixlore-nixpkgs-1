@@ -1,40 +1,60 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python3Packages.sphinxcontrib-devhelp: 1.0.6 -> 2.0.0
-Date: Sun, 19 Jan 2025 20:24:26 +0000
-Message-ID: <375144.patch.ecf96f191faa@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python3Packages.sphinxcontrib-programoutput: 0.17 -> 0.18
+Date: Sun, 19 Jan 2025 20:24:27 +0000
+Message-ID: <375144.patch.36a2c5703a12@nixpkgs.nixlore.dev>
 In-Reply-To: <375144@nixpkgs.nixlore.dev>
 References: <375144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/ecf96f191faa1422d1df7744aecfca408afb4892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/36a2c5703a129f878e0b0c220496af865fc368d6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinxcontrib-devhelp/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../sphinxcontrib-programoutput/default.nix   | 21 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-devhelp/default.nix b/pkgs/development/python-modules/sphinxcontrib-devhelp/default.nix
-index d2daaded5b90..753c4a55c38f 100644
---- a/pkgs/development/python-modules/sphinxcontrib-devhelp/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-devhelp/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/sphinxcontrib-programoutput/default.nix b/pkgs/development/python-modules/sphinxcontrib-programoutput/default.nix
+index 6a455531ab0d..28aae52a70cb 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-programoutput/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-programoutput/default.nix
+@@ -1,24 +1,29 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
++  setuptools,
+   sphinx,
++  pytestCheckHook,
+ }:
  
  buildPythonPackage rec {
-   pname = "sphinxcontrib-devhelp";
--  version = "1.0.6";
-+  version = "2.0.0";
-   pyproject = true;
+   pname = "sphinxcontrib-programoutput";
+-  version = "0.17";
+-  format = "setuptools";
++  version = "0.18";
++  pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "sphinxcontrib_devhelp";
-     inherit version;
--    hash = "sha256-mJP9P5BQa8S5e9uXfOuPvYI5ifQxayjDhB7BKFRDctM=";
-+    hash = "sha256-QR9dltRF0dc7tdUhMzd7QkjsedtceTzn2+WeB0tN0a0=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-MA7puMrug1XSXMdLTRx+/RLmCNKtFl4xQdMeb7wVK38=";
++  src = fetchFromGitHub {
++    owner = "NextThought";
++    repo = "sphinxcontrib-programoutput";
++    tag = version;
++    hash = "sha256-WI4R96G4cYYTxTwW4dKAayUNQyhVSrjhdWJyy8nZBUk=";
    };
  
-   nativeBuildInputs = [ flit-core ];
++  build-system = [ setuptools ];
++
+   buildInputs = [ sphinx ];
+ 
+-  # fails to import sphinxcontrib.serializinghtml
+-  doCheck = false;
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "sphinxcontrib.programoutput" ];
+ 

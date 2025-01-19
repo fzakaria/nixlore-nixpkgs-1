@@ -1,19 +1,20 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wat: 0.4.4 -> 0.5.0
-Date: Sun, 19 Jan 2025 11:34:36 +0000
-Message-ID: <374970.r2560982339@nixpkgs.nixlore.dev>
-In-Reply-To: <374970@nixpkgs.nixlore.dev>
-References: <374970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.11] redis: 7.2.6 -> 7.2.7
+Date: Sun, 19 Jan 2025 11:34:38 +0000
+Message-ID: <375028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374970#pullrequestreview-2560982339
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375028
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `staging-24.11`, triggered by a label in #374782.
 
-LGTM, thanks.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375028
+base-commit: 4a4919d65d85c9c028835fa0893eedc488536b60

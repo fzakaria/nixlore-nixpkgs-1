@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wrapFirefox: make `makeWrapperArgs` overridable
-Date: Sun, 19 Jan 2025 14:09:53 +0000
-Message-ID: <374270.c2600877634@nixpkgs.nixlore.dev>
-In-Reply-To: <374270@nixpkgs.nixlore.dev>
-References: <374270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nom: 2.7.2 -> 2.7.3
+Date: Sun, 19 Jan 2025 14:15:35 +0000
+Message-ID: <374522.r2561018579@nixpkgs.nixlore.dev>
+In-Reply-To: <374522@nixpkgs.nixlore.dev>
+References: <374522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374270#issuecomment-2600877634
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374522#pullrequestreview-2561018579
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ShamrockLee Can you resolve this quickly? If not we should probably revert for now.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

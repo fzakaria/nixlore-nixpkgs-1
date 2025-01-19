@@ -1,47 +1,77 @@
-From: "pitkling" <pitkling@users.noreply.github.com>
+From: "Peter Kling" <1018801+pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] speechd: 0.11.5 -> 0.12.1
-Date: Sun, 19 Jan 2025 12:48:02 +0000
-Message-ID: <375043@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_speechd:_0.11.5_=E2=86=92_0.12.1?=
+Date: Sun, 19 Jan 2025 12:48:03 +0000
+Message-ID: <375043.patch.5537661d0802@nixpkgs.nixlore.dev>
+In-Reply-To: <375043@nixpkgs.nixlore.dev>
+References: <375043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375043/commits/5537661d08024d4271ec9b5047c24997d50ff20c
 X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upgrade to `0.12.0-rc4` enables building `speechd-minimal` on Darwin (see the [upstream changelog](https://github.com/brailcom/speechd/releases/tag/0.12.0-rc4)).
+https://github.com/brailcom/speechd/releases/tag/0.12.0
+https://github.com/brailcom/speechd/releases/tag/0.12.1
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The upgrade to `0.12.0` enables building `speechd-minimal` on Darwin.
 ---
+ pkgs/by-name/sp/speechd/package.nix | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375043
-base-commit: 72fcf7d5a62d976313008f3ec21717e1ce859d1b
+diff --git a/pkgs/by-name/sp/speechd/package.nix b/pkgs/by-name/sp/speechd/package.nix
+index 2947cf31bdb7..90e700f2d77f 100644
+--- a/pkgs/by-name/sp/speechd/package.nix
++++ b/pkgs/by-name/sp/speechd/package.nix
+@@ -36,13 +36,13 @@
+ let
+   inherit (python3Packages) python pyxdg wrapPython;
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "speech-dispatcher";
+-  version = "0.11.5";
++  version = "0.12.1";
+ 
+   src = fetchurl {
+-    url = "https://github.com/brailcom/speechd/releases/download/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-HOR1n/q7rxrrQzpewHOb4Gdum9+66URKezvhsq8+wSs=";
++    url = "https://github.com/brailcom/speechd/releases/download/${finalAttrs.version}/speech-dispatcher-${finalAttrs.version}.tar.gz";
++    sha256 = "sha256-sUpSONKH0tzOTdQrvWbKZfoijn5oNwgmf3s0A297pLQ=";
+   };
+ 
+   patches =
+@@ -77,9 +77,11 @@ stdenv.mkDerivation rec {
+       libsndfile
+       libao
+       libpulseaudio
+-      alsa-lib
+       python
+     ]
++    ++ lib.optionals withAlsa [
++      alsa-lib
++    ]
+     ++ lib.optionals withEspeak [
+       espeak
+       sonic
+@@ -121,7 +123,7 @@ stdenv.mkDerivation rec {
+       "--with-pico"
+     ];
+ 
+-  postPatch = ''
++  postPatch = lib.optionalString withPico ''
+     substituteInPlace src/modules/pico.c --replace "/usr/share/pico/lang" "${svox}/share/pico/lang"
+   '';
+ 
+@@ -146,7 +148,8 @@ stdenv.mkDerivation rec {
+       berce
+       jtojnar
+     ];
+-    platforms = platforms.linux;
++    # TODO: remove checks for `withPico` once PR #375450 is merged
++    platforms = if withAlsa || withPico then platforms.linux else platforms.unix;
+     mainProgram = "speech-dispatcher";
+   };
+-}
++})

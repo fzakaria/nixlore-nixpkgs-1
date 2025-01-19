@@ -1,17 +1,47 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pcl: misc cleanups
-Date: Sun, 19 Jan 2025 20:34:42 +0000
-Message-ID: <373913.c2601012226@nixpkgs.nixlore.dev>
-In-Reply-To: <373913@nixpkgs.nixlore.dev>
-References: <373913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode-extensions.vadimcn.vscode-lldb: refactoring
+Date: Sun, 19 Jan 2025 20:44:26 +0000
+Message-ID: <373933.c2601015196@nixpkgs.nixlore.dev>
+In-Reply-To: <373933@nixpkgs.nixlore.dev>
+References: <373933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373913#issuecomment-2601012226
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373933#issuecomment-2601015196
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Support for Boost 1.87 was added in this PR: https://github.com/PointCloudLibrary/pcl/pull/6166
+## `nixpkgs-review` result
 
-I added it to `patches` and confirmed that `pcl` builds with `boost187`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373933`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.vadimcn.vscode-lldb
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.vadimcn.vscode-lldb
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.vadimcn.vscode-lldb
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.vadimcn.vscode-lldb

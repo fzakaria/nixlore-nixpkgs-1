@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci: Format `nixfmt` command prominently
-Date: Sun, 19 Jan 2025 09:49:14 +0000
-Message-ID: <373939.c2600784911@nixpkgs.nixlore.dev>
-In-Reply-To: <373939@nixpkgs.nixlore.dev>
-References: <373939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-desktop: 2024.12.1 -> 2025.1.1
+Date: Sun, 19 Jan 2025 10:27:38 +0000
+Message-ID: <374021.r2560969723@nixpkgs.nixlore.dev>
+In-Reply-To: <374021@nixpkgs.nixlore.dev>
+References: <374021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373939#issuecomment-2600784911
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374021#pullrequestreview-2560969723
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #374991
+Approved.
+
+Reviewed-by: patka-123 <patka-123@users.noreply.github.com>

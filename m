@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] nixos/headscale: remove much-loosened-up server_url check
-Date: Sun, 19 Jan 2025 17:49:48 +0000
-Message-ID: <374612.r2561059873@nixpkgs.nixlore.dev>
-In-Reply-To: <374612@nixpkgs.nixlore.dev>
-References: <374612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.visualization-pictureit: 20.2.0 -> 21.0.1
+Date: Sun, 19 Jan 2025 17:50:22 +0000
+Message-ID: <374914.merged.1737309022@nixpkgs.nixlore.dev>
+In-Reply-To: <374914@nixpkgs.nixlore.dev>
+References: <374914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374612#pullrequestreview-2561059873
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374914
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Blocking on https://github.com/NixOS/nixpkgs/pull/374374#issuecomment-2599117159 for now
+Merged into master as 6bc98d076f8282ee183cab80ca942f887dc98d6b.

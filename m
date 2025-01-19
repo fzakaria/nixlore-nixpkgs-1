@@ -1,15 +1,22 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pbzip2: fix clang-19 build
-Date: Sun, 19 Jan 2025 01:51:33 +0000
-Message-ID: <371515.c2600404503@nixpkgs.nixlore.dev>
-In-Reply-To: <371515@nixpkgs.nixlore.dev>
-References: <371515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] various: update homepages, vcprompt: move to maintained fork
+Date: Sun, 19 Jan 2025 02:10:41 +0000
+Message-ID: <371209.rc1921350756@nixpkgs.nixlore.dev>
+In-Reply-To: <371209@nixpkgs.nixlore.dev>
+References: <371209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371515#issuecomment-2600404503
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371209#discussion_r1921350756
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use same patch as freebsd https://github.com/freebsd/freebsd-ports/raw/974d3ff054965d2bd2ab884a0579ed06c5a08b07/archivers/pbzip2/files/
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1399,6 +1399,7 @@ mapAliases {
+>    vaultwarden-vault = vaultwarden.webvault; # Added 2022-12-13
+>    varnish74 = throw "varnish 7.4 is EOL. Either use the LTS or upgrade."; # Added 2024-10-31
+>    varnish74Packages = throw "varnish 7.4 is EOL. Either use the LTS or upgrade."; # Added 2024-10-31
+> +  vcprompt = throw "vcprompt has been removed since the source code and homepage are no longer online"; # Added 2025-01-05
+
+the aur package links to https://github.com/powerman/vcprompt

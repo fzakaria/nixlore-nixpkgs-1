@@ -1,31 +1,28 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "nvmd" <nvmd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] orbiton: update meta.homepage
-Date: Sun, 19 Jan 2025 01:07:46 +0000
-Message-ID: <374931.patch.ffec32e456b2@nixpkgs.nixlore.dev>
-In-Reply-To: <374931@nixpkgs.nixlore.dev>
-References: <374931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi: 21.1 -> 21.2
+Date: Sun, 19 Jan 2025 01:11:23 +0000
+Message-ID: <374919.rc1921306327@nixpkgs.nixlore.dev>
+In-Reply-To: <374919.patch.4bbd83f6d645@nixpkgs.nixlore.dev>
+References: <374919@nixpkgs.nixlore.dev> <374919.patch.4bbd83f6d645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374931/commits/ffec32e456b2d20068cb3141e2e76870781f8db2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374919#discussion_r1921306327
+X-GitHub-Login: nvmd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/or/orbiton/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
+> @@ -87,22 +87,18 @@ let
+> [...]
+>        repo  = "xbmc";
+>        rev   = "${finalAttrs.version}-${finalAttrs.kodiReleaseName}";
+> -      hash  = "sha256-NjId1T1cw9dl0Fx1QDsijiN1VUpuQ/EFl1kxWSESCR4=";
+> +      hash  = "sha256-RdTJcq6FPerQx05dU3r8iyaorT4L7162hg5RdywsA88=";
+>      };
+>  
+>      patches = [
+>        ./no-python-lib.patch
 
-diff --git a/pkgs/by-name/or/orbiton/package.nix b/pkgs/by-name/or/orbiton/package.nix
-index bd6b29b23808..936c090d6b4c 100644
---- a/pkgs/by-name/or/orbiton/package.nix
-+++ b/pkgs/by-name/or/orbiton/package.nix
-@@ -50,7 +50,7 @@ buildGoModule rec {
- 
-   meta = {
-     description = "Config-free text editor and IDE limited to VT100";
--    homepage = "https://orbiton.zip";
-+    homepage = "https://roboticoverlords.org/orbiton/";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ sikmir ];
-     mainProgram = "o";
+Do we still need this patch? I see in `git blame`, the only reason it was introduced is Python 3.12 support.
+Kodi builds fine without it now.

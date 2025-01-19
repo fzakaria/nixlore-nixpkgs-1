@@ -1,50 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python3Packages.strpdatetime: 0.3.0 -> 0.4.0
-Date: Sun, 19 Jan 2025 20:24:44 +0000
-Message-ID: <375144.patch.e5a658f9b88a@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python3Packages.structlog: 24.4.0 -> 25.1.0
+Date: Sun, 19 Jan 2025 20:24:45 +0000
+Message-ID: <375144.patch.f526e527cff9@nixpkgs.nixlore.dev>
 In-Reply-To: <375144@nixpkgs.nixlore.dev>
 References: <375144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/e5a658f9b88abc26d99c0e9086af4ae25b7f8729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/f526e527cff9a4106781e1fafe66637d29d8788d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/RhetTbull/strpdatetime/blob/v0.4.0/CHANGELOG.md
+https://github.com/hynek/structlog/blob/25.1.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/strpdatetime/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/structlog/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/strpdatetime/default.nix b/pkgs/development/python-modules/strpdatetime/default.nix
-index f7e758bd1c3f..a660acda9b8f 100644
---- a/pkgs/development/python-modules/strpdatetime/default.nix
-+++ b/pkgs/development/python-modules/strpdatetime/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/structlog/default.nix b/pkgs/development/python-modules/structlog/default.nix
+index 39de0afbf169..fcb9186cd4ed 100644
+--- a/pkgs/development/python-modules/structlog/default.nix
++++ b/pkgs/development/python-modules/structlog/default.nix
+@@ -15,7 +15,7 @@
  
  buildPythonPackage rec {
-   pname = "strpdatetime";
--  version = "0.3.0";
-+  version = "0.4.0";
+   pname = "structlog";
+-  version = "24.4.0";
++  version = "25.1.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "RhetTbull";
-     repo = "strpdatetime";
--    rev = "v${version}";
--    hash = "sha256-eb3KJCFRkEt9KEP1gMQYuP50qXqItrexJhKvtJDHl9o=";
-+    tag = "v${version}";
-+    hash = "sha256-a+KUM9gQAcNg3ju+YyQXafDlADYCV6B+Wy7EBtcO3S4=";
+   disabled = pythonOlder "3.8";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "hynek";
+     repo = "structlog";
+     tag = version;
+-    hash = "sha256-z3ecgsep/BQJ+Fv78rV4XiFU4+1aaUEfNEtIqy44KV4=";
++    hash = "sha256-zhIiDy+Wnt03WDc4BwQpSfiZorDf8BHiORCw8TotgJU=";
    };
  
-   build-system = [ poetry-core ];
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Parse strings into Python datetime objects";
-     license = lib.licenses.psfl;
--    changelog = "https://github.com/RhetTbull/strpdatetime/blob/${src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/RhetTbull/strpdatetime/blob/${src.tag}/CHANGELOG.md";
-     homepage = "https://github.com/RhetTbull/strpdatetime";
-     maintainers = with lib.maintainers; [ sigmanificient ];
+   build-system = [
+@@ -46,7 +46,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Painless structural logging";
+     homepage = "https://github.com/hynek/structlog";
+-    changelog = "https://github.com/hynek/structlog/blob/${version}/CHANGELOG.md";
++    changelog = "https://github.com/hynek/structlog/blob/${src.tag}/CHANGELOG.md";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ dotlambda ];
    };

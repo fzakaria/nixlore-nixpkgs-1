@@ -1,26 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.robotframework: 7.1.1 -> 7.2
-Date: Sun, 19 Jan 2025 13:18:38 +0000
-Message-ID: <375022.r2561004081@nixpkgs.nixlore.dev>
-In-Reply-To: <375022@nixpkgs.nixlore.dev>
-References: <375022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crusader: init at 0.3.2
+Date: Sun, 19 Jan 2025 13:18:45 +0000
+Message-ID: <374879.rc1921552465@nixpkgs.nixlore.dev>
+In-Reply-To: <374879.rc1921547110@nixpkgs.nixlore.dev>
+References: <374879@nixpkgs.nixlore.dev> <374879.rc1921547110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375022#pullrequestreview-2561004081
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374879#discussion_r1921552465
+X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/cr/crusader/package.nix b/pkgs/by-name/cr/crusader/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +    repo = "crusader";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-M5zMOOYDS91p0EuDSlQ3K6eiVQpbX6953q+cXBMix2s=";
+> +  };
+> +
+> +  sourceRoot = "${src.name}/src";
+> +
+> +  cargoDeps = rustPlatform.fetchCargoVendor {
 
-Out of the 12 build errors, two of them are regressions:
-
-* robotframework-tidy
-* robotframework-tidy.dist
-
-They start failing with this error:
-```
-Checking runtime dependencies for robotframework_tidy-4.15.0-py3-none-any.whl                                                                                                                                            
-   - robotframework<7.2,>=4.0 not satisfied by version 7.2                                                                                                                                                                
-```
+Isn't that what I'm doing by specifying `hash` to `rustPlatform.fetchCargoVendor`?

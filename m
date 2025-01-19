@@ -1,32 +1,15 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xwayland: fix building with llvm
-Date: Sun, 19 Jan 2025 03:04:35 +0000
-Message-ID: <374946.patch.fdfe5b9458a6@nixpkgs.nixlore.dev>
-In-Reply-To: <374946@nixpkgs.nixlore.dev>
-References: <374946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.11] mollysocket: 1.5.2 -> 1.6.0
+Date: Sun, 19 Jan 2025 03:05:04 +0000
+Message-ID: <374880.merged.1737255904@nixpkgs.nixlore.dev>
+In-Reply-To: <374880@nixpkgs.nixlore.dev>
+References: <374880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374946/commits/fdfe5b9458a6e579879e254a0490b68502926523
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374880
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/x11/xorg/xwayland.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/x11/xorg/xwayland.nix b/pkgs/servers/x11/xorg/xwayland.nix
-index eb46bb349a43..213251994f79 100644
---- a/pkgs/servers/x11/xorg/xwayland.nix
-+++ b/pkgs/servers/x11/xorg/xwayland.nix
-@@ -23,7 +23,8 @@
-   libXt,
-   libdrm,
-   libtirpc,
--  withLibunwind ? true,
-+  # Disable withLibunwind as LLVM's libunwind will conflict and does not support the right symbols.
-+  withLibunwind ? !(stdenv.hostPlatform.useLLVM or false),
-   libunwind,
-   libxcb,
-   libxkbfile,
+Merged into release-24.11 as eacdab35066b0bb1c9413c96898e326b76398a81.

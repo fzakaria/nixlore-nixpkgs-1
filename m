@@ -1,39 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python3Packages.seabreeze: 2.9.2 -> 2.10.0
-Date: Sun, 19 Jan 2025 20:23:57 +0000
-Message-ID: <375144.patch.562f90bc4335@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python3Packages.secure: 0.3.0 -> 1.0.1
+Date: Sun, 19 Jan 2025 20:23:58 +0000
+Message-ID: <375144.patch.c016c0ed3e3f@nixpkgs.nixlore.dev>
 In-Reply-To: <375144@nixpkgs.nixlore.dev>
 References: <375144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/562f90bc433508e93939ea046e92525c2de14fe4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/c016c0ed3e3ffd56bd98a393765b616c8c48d6e6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/seabreeze/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/secure/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/seabreeze/default.nix b/pkgs/development/python-modules/seabreeze/default.nix
-index 50d6846a902b..af7c85863eb5 100644
---- a/pkgs/development/python-modules/seabreeze/default.nix
-+++ b/pkgs/development/python-modules/seabreeze/default.nix
-@@ -30,14 +30,14 @@
+diff --git a/pkgs/development/python-modules/secure/default.nix b/pkgs/development/python-modules/secure/default.nix
+index f78cda89176c..1e4cd09e58b1 100644
+--- a/pkgs/development/python-modules/secure/default.nix
++++ b/pkgs/development/python-modules/secure/default.nix
+@@ -8,7 +8,7 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "seabreeze";
--  version = "2.9.2";
-+  version = "2.10.0";
-   pyproject = true;
- 
+-  version = "0.3.0";
++  version = "1.0.1";
+   format = "setuptools";
+   pname = "secure";
+   disabled = isPy27;
+@@ -16,8 +16,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "ap--";
-     repo = "python-seabreeze";
-     tag = "v${version}";
--    hash = "sha256-NzZ+ZRfJ97Ufp6hmqN6ziBFfdvJXpmWwh9A66od/8Hc=";
-+    hash = "sha256-HXcNXVziSscP532dSx35eS0ZHuJEPC6I9Nc95N90mVQ=";
-     leaveDotGit = true;
+     owner = "typeerror";
+     repo = "secure.py";
+-    rev = version;
+-    sha256 = "1ajz1nx0nnhsc80xbgbc42ib2h08qnccvsp5i583rd9b0f9pklwk";
++    tag = "v${version}";
++    sha256 = "sha256-lyosOejztFEINGKO0wAYv3PWBL7vpmAq+eQunwP9h5I=";
    };
  
+   propagatedBuildInputs = [

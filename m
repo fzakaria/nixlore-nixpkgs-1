@@ -1,23 +1,27 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dotnet: implement autoPatchcilHook
-Date: Sun, 19 Jan 2025 23:47:04 +0000
-Message-ID: <373107.rc1921661185@nixpkgs.nixlore.dev>
-In-Reply-To: <373107.patch.e2d963b9f681@nixpkgs.nixlore.dev>
-References: <373107@nixpkgs.nixlore.dev> <373107.patch.e2d963b9f681@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jan 2025 23:51:25 +0000
+Message-ID: <373107.rc1921662005@nixpkgs.nixlore.dev>
+In-Reply-To: <373107@nixpkgs.nixlore.dev>
+References: <373107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373107#discussion_r1921661185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373107#discussion_r1921662005
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/hooks/autopatchcil.section.md b/doc/hooks/autopatchcil.section.md
-> @@ -0,0 +1,17 @@
-> +# autoPatchcilHook {#setup-hook-autopatchcilhook}
+> diff --git a/pkgs/applications/misc/avalonia-ilspy/default.nix b/pkgs/applications/misc/avalonia-ilspy/default.nix
+> @@ -56,19 +59,43 @@ buildDotnetModule rec {
+> [...]
 > +
-> +This is a special setup hook which helps in packaging .NET assemblies/programs in that it automatically tries to find missing shared library dependencies of .NET assemblies based on the given `buildInputs` and `nativeBuildInputs`.
+> +  autoPatchcilIgnoreMissingDeps = [
+> +    # libc is loaded in a different way, but it works without patchcil
+> +    "c"
+> +    "libc"
 > +
-> +As the hook needs information for the host where the package will be ran on, there's a required environment variable called `autoPatchcilRuntimeId` which should be filled in with the RID (Runtime Identifier) of the machine where the output will be run on. If you're using `buildDotnetModule`, this will be automatically set to `if runtimeId != null then runtimeId else systemToDotnetRid stdenvNoCC.hostPlatform.system` for you if not provided.
+> +    # Windows libraries
+> +    "gdi32"
 
-I think we should try to make this work outside of `buildDotnetModule`, even if it means duplicating some logic in bash.
+This is pretty cumbersome?  Can we somehow make this easier on the package maintainer without losing important flexibility?

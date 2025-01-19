@@ -1,52 +1,59 @@
-From: "Morgan Jones" <me@numin.it>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solc: remove Z3 version hardcoding
-Date: Sun, 19 Jan 2025 01:03:51 +0000
-Message-ID: <374928.patch.ad6f48ca42fe@nixpkgs.nixlore.dev>
-In-Reply-To: <374928@nixpkgs.nixlore.dev>
-References: <374928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] z3: drop all but 4.14.x
+Date: Sun, 19 Jan 2025 01:04:02 +0000
+Message-ID: <374929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374928/commits/ad6f48ca42fe476206446564d6baffc956ef3f6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374929
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-solc compiles with the latest Z3.
----
- pkgs/by-name/so/solc/package.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+Remove things that take forever to compile and seem to benchmark GCC when no one depends on them.
 
-diff --git a/pkgs/by-name/so/solc/package.nix b/pkgs/by-name/so/solc/package.nix
-index 29ecc57ce2fd..84086cb8cc4c 100644
---- a/pkgs/by-name/so/solc/package.nix
-+++ b/pkgs/by-name/so/solc/package.nix
-@@ -10,7 +10,7 @@
-   python3,
-   versionCheckHook,
-   z3Support ? true,
--  z3_4_11 ? null,
-+  z3 ? null,
-   cvc4Support ? gccStdenv.hostPlatform.isLinux,
-   cvc4 ? null,
-   cln ? null,
-@@ -19,10 +19,6 @@
- 
- # compiling source/libsmtutil/CVC4Interface.cpp breaks on clang on Darwin,
- # general commandline tests fail at abiencoderv2_no_warning/ on clang on NixOS
--let
--  z3 = z3_4_11;
--in
--
- assert z3Support -> z3 != null && lib.versionAtLeast z3.version "4.11.0";
- assert cvc4Support -> cvc4 != null && cln != null && gmp != null;
- 
-@@ -125,6 +121,8 @@ let
-           ))
-         ]; # contextlib2 glob2 textwrap3 traceback2 urllib3
- 
-+        enableParallelBuilding = true;
-+
-         # tests take 60+ minutes to complete, only run as part of passthru tests
-         doCheck = false;
- 
+- `fstar` now maintains copies of z3 that simply override what nixpkgs tracks
+- `solc` works with the latest as well
+
+These take a long time to compile and were accruing lots of patches. After nixpkgs 25.05, we should drop them.
+
+Move to by-name while we're at it; it fits nicely. :-)
+
+----
+
+Depends-on: #374917
+Depends-on: #374928
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374929
+base-commit: 260e7661bfeba620600ae785823d0aa986b0b603

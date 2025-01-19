@@ -1,50 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python3Packages.scikit-image: 0.24.0 -> 0.25.0
-Date: Sun, 19 Jan 2025 20:23:53 +0000
-Message-ID: <375144.patch.b621084109f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python3Packages.scikit-learn: 1.5.2 -> 1.6.1
+Date: Sun, 19 Jan 2025 20:23:54 +0000
+Message-ID: <375144.patch.8c3cad3c1d00@nixpkgs.nixlore.dev>
 In-Reply-To: <375144@nixpkgs.nixlore.dev>
 References: <375144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/b621084109f6d630e9fbf76b56462bab96e30020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/8c3cad3c1d00044de0a96c1c87fa11a71c531b80
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/scikit-image/scikit-image/releases/tag/v0.25.0
+https://scikit-learn.org/stable/whats_new/v1.6.html#version-1-6-1
 ---
- pkgs/development/python-modules/scikit-image/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/scikit-learn/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikit-image/default.nix b/pkgs/development/python-modules/scikit-image/default.nix
-index 6c43b5380b92..5aca6b4dabc5 100644
---- a/pkgs/development/python-modules/scikit-image/default.nix
-+++ b/pkgs/development/python-modules/scikit-image/default.nix
-@@ -35,7 +35,7 @@ let
-   installedPackageRoot = "${builtins.placeholder "out"}/${python.sitePackages}";
-   self = buildPythonPackage rec {
-     pname = "scikit-image";
--    version = "0.24.0";
-+    version = "0.25.0";
-     format = "pyproject";
+diff --git a/pkgs/development/python-modules/scikit-learn/default.nix b/pkgs/development/python-modules/scikit-learn/default.nix
+index bec7644f688a..ac73ec1f4b9c 100644
+--- a/pkgs/development/python-modules/scikit-learn/default.nix
++++ b/pkgs/development/python-modules/scikit-learn/default.nix
+@@ -24,7 +24,7 @@
  
-     disabled = pythonOlder "3.8";
-@@ -44,7 +44,7 @@ let
-       owner = "scikit-image";
-       repo = "scikit-image";
-       tag = "v${version}";
--      hash = "sha256-zhW7P2ss7n9LXRXiBMsifxCGGKXgZFbGLl3K4u4xzfE=";
-+      hash = "sha256-v2bgazzx+7aoUgoOQvqhYJkSOzSJ5TWwEwBgHxRP318=";
-     };
+ buildPythonPackage rec {
+   pname = "scikit-learn";
+-  version = "1.5.2";
++  version = "1.6.1";
+   pyproject = true;
  
-     postPatch = ''
-@@ -160,7 +160,7 @@ let
-     meta = {
-       description = "Image processing routines for SciPy";
-       homepage = "https://scikit-image.org";
--      changelog = "https://github.com/scikit-image/scikit-image/releases/tag/v${version}";
-+      changelog = "https://github.com/scikit-image/scikit-image/releases/tag/${src.tag}";
-       license = lib.licenses.bsd3;
-       maintainers = with lib.maintainers; [ yl3dy ];
-     };
+   disabled = pythonOlder "3.9";
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "scikit_learn";
+     inherit version;
+-    hash = "sha256-tCN+17P90KSIJ5LmjvJUXVuqUKyju0WqffRoE4rY+U0=";
++    hash = "sha256-tPwlJeyixppZJg9YPFanVXxszfjer9um4GD5TBxZc44=";
+   };
+ 
+   postPatch = ''

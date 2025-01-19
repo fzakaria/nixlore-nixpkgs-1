@@ -1,12 +1,12 @@
 From: "Peter Kling" <1018801+pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.jaconv: do not include unnecessary files
-Date: Sun, 19 Jan 2025 13:05:03 +0000
-Message-ID: <375046.patch.06c74dc086dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.macfsevents: do not include unnecessary files
+Date: Sun, 19 Jan 2025 13:05:04 +0000
+Message-ID: <375046.patch.8f2084a6d085@nixpkgs.nixlore.dev>
 In-Reply-To: <375046@nixpkgs.nixlore.dev>
 References: <375046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375046/commits/06c74dc086dc4777c8f41cd037aae6a527706715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375046/commits/8f2084a6d0857e2d69b2bb6bc5eaa4abf5f47966
 X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,42 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 `data_files` installs into Python's installation prefix (not into the directory of the python module), potentially causing collisions if other packages do the same (with such general files).
 ---
- pkgs/development/python-modules/jaconv/default.nix   |  5 ++++-
- .../python-modules/jaconv/fix-packaging.patch        | 12 ++++++++++++
- 2 files changed, 16 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/jaconv/fix-packaging.patch
+ .../python-modules/macfsevents/default.nix       |  2 ++
+ .../macfsevents/fix-packaging.patch              | 16 ++++++++++++++++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/development/python-modules/macfsevents/fix-packaging.patch
 
-diff --git a/pkgs/development/python-modules/jaconv/default.nix b/pkgs/development/python-modules/jaconv/default.nix
-index 2ec947be0268..3304ed3e82fe 100644
---- a/pkgs/development/python-modules/jaconv/default.nix
-+++ b/pkgs/development/python-modules/jaconv/default.nix
-@@ -21,7 +21,10 @@ buildPythonPackage rec {
-     hash = "sha256-9ruhOLaYNESeKOwJs3IN6ct66fSq7My9DOyA7/cH3d0=";
+diff --git a/pkgs/development/python-modules/macfsevents/default.nix b/pkgs/development/python-modules/macfsevents/default.nix
+index 77e82746e77d..e240f96929d1 100644
+--- a/pkgs/development/python-modules/macfsevents/default.nix
++++ b/pkgs/development/python-modules/macfsevents/default.nix
+@@ -16,6 +16,8 @@ buildPythonPackage rec {
+     hash = "sha256-v3KD8dUXdkzNyBlbIWMdu6wcUGuSC/mo6ilWsxJ2Ucs=";
    };
  
--  patches = [ ./use-pytest.patch ];
-+  patches = [
-+    ./fix-packaging.patch
-+    ./use-pytest.patch
-+  ];
- 
-   build-system = [ setuptools ];
- 
-diff --git a/pkgs/development/python-modules/jaconv/fix-packaging.patch b/pkgs/development/python-modules/jaconv/fix-packaging.patch
++  patches = [ ./fix-packaging.patch ];
++
+   buildInputs = [
+     CoreFoundation
+     CoreServices
+diff --git a/pkgs/development/python-modules/macfsevents/fix-packaging.patch b/pkgs/development/python-modules/macfsevents/fix-packaging.patch
 new file mode 100644
-index 000000000000..f970b4e6c969
+index 000000000000..21569c63ade5
 --- /dev/null
-+++ b/pkgs/development/python-modules/jaconv/fix-packaging.patch
-@@ -0,0 +1,12 @@
++++ b/pkgs/development/python-modules/macfsevents/fix-packaging.patch
+@@ -0,0 +1,16 @@
 +diff --git a/setup.py b/setup.py
-+index 297357b..12b861f 100644
++index d7f9bb0..7707e38 100644
 +--- a/setup.py
 ++++ b/setup.py
-+@@ -39,7 +42,6 @@
-+           'Programming Language :: Python :: 3.10',
-+           'Programming Language :: Python :: 3.11', 'Topic :: Text Processing'
-+       ],
-+-      data_files=[('', ['README.rst', 'CHANGES.rst'])],
-+       long_description='%s\n\n%s' %
-+       (open('README.rst', encoding='utf8').read(),
-+        open('CHANGES.rst', encoding='utf8').read()),
++@@ -21,11 +21,6 @@ def read(fname):
++       description = "Thread-based interface to file system observation primitives.",
++       long_description = "\n\n".join((read('README.rst'), read('CHANGES.rst'))),
++       license = "BSD",
++-      data_files = [("", [
++-          "compat.h",
++-          "LICENSE.txt",
++-          "CHANGES.rst"
++-      ])],
++       author = "Malthe Borch",
++       author_email = "mborch@gmail.com",
++       url = 'https://github.com/malthe/macfsevents',

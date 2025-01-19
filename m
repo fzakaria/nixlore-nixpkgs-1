@@ -1,26 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crusader: init at 0.3.2
-Date: Sun, 19 Jan 2025 15:58:42 +0000
-Message-ID: <374879.c2600921866@nixpkgs.nixlore.dev>
-In-Reply-To: <374879@nixpkgs.nixlore.dev>
-References: <374879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] earbuds: disable updateScript
+Date: Sun, 19 Jan 2025 16:06:00 +0000
+Message-ID: <374592.r2561041502@nixpkgs.nixlore.dev>
+In-Reply-To: <374592@nixpkgs.nixlore.dev>
+References: <374592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374879#issuecomment-2600921866
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374592#pullrequestreview-2561041502
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 374879`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- crusader
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

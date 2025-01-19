@@ -1,16 +1,26 @@
-From: "Green-Sky" <Green-Sky@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3: init at 3.1.8
-Date: Sun, 19 Jan 2025 15:55:15 +0000
-Message-ID: <326699.c2600920769@nixpkgs.nixlore.dev>
-In-Reply-To: <326699@nixpkgs.nixlore.dev>
-References: <326699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whisky: init at 2.3.2
+Date: Sun, 19 Jan 2025 17:02:02 +0000
+Message-ID: <326659.c2600943697@nixpkgs.nixlore.dev>
+In-Reply-To: <326659@nixpkgs.nixlore.dev>
+References: <326659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326699#issuecomment-2600920769
-X-GitHub-Login: Green-Sky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326659#issuecomment-2600943697
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And another preview release :smile: . This time they are calling it the first release candidate.
-https://github.com/libsdl-org/SDL/releases/tag/prerelease-3.1.10
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 326659`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- whisky

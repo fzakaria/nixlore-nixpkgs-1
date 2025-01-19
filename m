@@ -1,15 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squawk: 1.4.0 -> 1.5.0
-Date: Sun, 19 Jan 2025 09:13:36 +0000
-Message-ID: <372683.merged.1737278016@nixpkgs.nixlore.dev>
-In-Reply-To: <372683@nixpkgs.nixlore.dev>
-References: <372683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: 9.1.0990 -> 9.1.1006
+Date: Sun, 19 Jan 2025 10:43:27 +0000
+Message-ID: <372980.merged.1737283407@nixpkgs.nixlore.dev>
+In-Reply-To: <372980@nixpkgs.nixlore.dev>
+References: <372980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372683
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372980
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9c619ae5a78eee716a5e5d980969f3fcf74dbb3.
+Merged into staging as 4b4bc6256f432dec9623168801d5b95054073bc5.

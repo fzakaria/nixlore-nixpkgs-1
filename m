@@ -1,15 +1,89 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] build(deps): bump actions/upload-artifact from 4.5.0 to 4.6.0
-Date: Sun, 19 Jan 2025 09:33:27 +0000
-Message-ID: <374985.merged.1737279207@nixpkgs.nixlore.dev>
-In-Reply-To: <374985@nixpkgs.nixlore.dev>
-References: <374985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruff: skip some failing tests on darwin
+Date: Sun, 19 Jan 2025 09:36:42 +0000
+Message-ID: <374697.c2600780345@nixpkgs.nixlore.dev>
+In-Reply-To: <374697@nixpkgs.nixlore.dev>
+References: <374697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374985
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374697#issuecomment-2600780345
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as dc1058f3c44b337641a603c3e1e774a6dbf0da0f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374697`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- nbqa
+- nbqa.dist
+- nixpkgs-openjdk-updater
+- nixpkgs-openjdk-updater.dist
+- ruff
+- tests.devShellTools.nixos
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- nbqa
+- nbqa.dist
+- nixpkgs-openjdk-updater
+- nixpkgs-openjdk-updater.dist
+- ruff
+- tests.devShellTools.nixos
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references
+
+---
+### `x86_64-darwin`
+
+  :x: 5 packages failed to build:
+
+- tests.devShellTools.nixos
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references
+
+  :white_check_mark: 5 packages built:
+
+- nbqa
+- nbqa.dist
+- nixpkgs-openjdk-updater
+- nixpkgs-openjdk-updater.dist
+- ruff
+
+---
+### `aarch64-darwin`
+
+  :x: 5 packages failed to build:
+
+- tests.devShellTools.nixos
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references
+
+  :white_check_mark: 5 packages built:
+
+- nbqa
+- nbqa.dist
+- nixpkgs-openjdk-updater
+- nixpkgs-openjdk-updater.dist
+- ruff

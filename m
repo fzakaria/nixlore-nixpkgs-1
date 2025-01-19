@@ -1,50 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python3Packages.tika-client: 0.8.1 -> 0.9.0
-Date: Sun, 19 Jan 2025 20:25:06 +0000
-Message-ID: <375144.patch.93aa74088027@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python3Packages.tiledb: 0.32.2 -> 0.33.2
+Date: Sun, 19 Jan 2025 20:25:07 +0000
+Message-ID: <375144.patch.8f2218b70530@nixpkgs.nixlore.dev>
 In-Reply-To: <375144@nixpkgs.nixlore.dev>
 References: <375144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/93aa740880270aa79db78e6888310d939197fea7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/8f2218b70530f5111d55193d9544adc01ca9a388
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/stumpylog/tika-client/blob/0.9.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/tika-client/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/tiledb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tika-client/default.nix b/pkgs/development/python-modules/tika-client/default.nix
-index 4b01da1d5551..f70747fef55b 100644
---- a/pkgs/development/python-modules/tika-client/default.nix
-+++ b/pkgs/development/python-modules/tika-client/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/tiledb/default.nix b/pkgs/development/python-modules/tiledb/default.nix
+index 29d8bb27c3f8..ca08af4ac055 100644
+--- a/pkgs/development/python-modules/tiledb/default.nix
++++ b/pkgs/development/python-modules/tiledb/default.nix
+@@ -16,14 +16,14 @@
  
  buildPythonPackage rec {
-   pname = "tika-client";
--  version = "0.8.1";
-+  version = "0.9.0";
-   pyproject = true;
+   pname = "tiledb";
+-  version = "0.32.2";
++  version = "0.33.2";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.9";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "stumpylog";
-     repo = "tika-client";
+   src = fetchFromGitHub {
+     owner = "TileDB-Inc";
+     repo = "TileDB-Py";
      tag = version;
--    hash = "sha256-UXd6GnwwFVUbBXhskBXDQaYlURQyrhgvMsncOwaLT1o=";
-+    hash = "sha256-lg6syUbEbPb70iBa4lw5fVN8cvfWY3bkG2jNGxxNLDo=";
+-    hash = "sha256-9UgT09KnCqQ7ip7sSp64Yy8Pstf1GCOVYOG0WM2P840=";
++    hash = "sha256-c7mEYgk+9sHvOI7z/jp/VI3mA7XOlNFik8X5rTyBclg=";
    };
  
-   build-system = [ hatchling ];
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Modern Python REST client for Apache Tika server";
-     homepage = "https://github.com/stumpylog/tika-client";
--    changelog = "https://github.com/stumpylog/tika-client/blob/${version}/CHANGELOG.md";
-+    changelog = "https://github.com/stumpylog/tika-client/blob/${src.tag}/CHANGELOG.md";
-     license = licenses.mpl20;
-     maintainers = with maintainers; [ e1mo ];
-   };
+   nativeBuildInputs = [

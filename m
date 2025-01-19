@@ -1,47 +1,44 @@
-From: "WeetHet" <WeetHet@users.noreply.github.com>
+From: "WeetHet" <stas.ale66@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zed-editor: add withGLES to passthru.tests
-Date: Sun, 19 Jan 2025 21:18:55 +0000
-Message-ID: <375156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zed-editor: add withGLES to passthru.tests
+Date: Sun, 19 Jan 2025 21:18:56 +0000
+Message-ID: <375156.patch.e28b76170310@nixpkgs.nixlore.dev>
+In-Reply-To: <375156@nixpkgs.nixlore.dev>
+References: <375156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375156/commits/e28b761703108a58dcf7b10d9221213cbad2cdc9
 X-GitHub-Login: WeetHet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Added `zed-editor.override { withGLES = true; }` to `passthru.tests` on linux. This makes it so nix users using it don't have to compile it from source, as most computers without vulkan are not that performant and building a rust package the size of zed might be a difficult task
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ze/zed-editor/package.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375156
-base-commit: 70ea2a504c961b6e5b6c91fd38e310f205a7a94f
+diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
+index 5394efcf7073..48a383965144 100644
+--- a/pkgs/by-name/ze/zed-editor/package.nix
++++ b/pkgs/by-name/ze/zed-editor/package.nix
+@@ -309,12 +309,16 @@ rustPlatform.buildRustPackage rec {
+     };
+     fhs = fhs { };
+     fhsWithPackages = f: fhs { additionalPkgs = f; };
+-    tests = {
+-      remoteServerVersion = testers.testVersion {
+-        package = zed-editor.remote_server;
+-        command = "zed-remote-server-stable-${version} version";
++    tests =
++      {
++        remoteServerVersion = testers.testVersion {
++          package = zed-editor.remote_server;
++          command = "zed-remote-server-stable-${version} version";
++        };
++      }
++      // lib.optionalAttrs stdenv.hostPlatform.isLinux {
++        withGles = zed-editor.override { withGLES = true; };
+       };
+-    };
+   };
+ 
+   meta = {

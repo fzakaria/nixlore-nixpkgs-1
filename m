@@ -1,26 +1,19 @@
 From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] paraview: 5.13.0 -> 5.13.2
-Date: Sun, 19 Jan 2025 17:28:00 +0000
-Message-ID: <373240.c2600952206@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jan 2025 17:29:14 +0000
+Message-ID: <373240.r2561056273@nixpkgs.nixlore.dev>
 In-Reply-To: <373240@nixpkgs.nixlore.dev>
 References: <373240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373240#issuecomment-2600952206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373240#pullrequestreview-2561056273
 X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM. Basic functionality (VTK meshes) works.
 
-Command: `nixpkgs-review pr 373240`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- paraview
+Reviewed-by: yl3dy <yl3dy@users.noreply.github.com>

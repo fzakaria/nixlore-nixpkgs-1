@@ -1,32 +1,32 @@
 From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] awscli2: make it build with darwin sandbox
-Date: Sun, 19 Jan 2025 09:00:27 +0000
-Message-ID: <374982.patch.a7bb9745cb0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages.pook: make it build with darwin sandbox
+Date: Sun, 19 Jan 2025 09:00:28 +0000
+Message-ID: <374982.patch.d0d2f479c2f5@nixpkgs.nixlore.dev>
 In-Reply-To: <374982@nixpkgs.nixlore.dev>
 References: <374982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374982/commits/a7bb9745cb0f543331c6b9b13c299e93510ea651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374982/commits/d0d2f479c2f5aad8fd0b25b5c8c40147d9f83f51
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/aw/awscli2/package.nix | 3 +++
+ pkgs/development/python-modules/pook/default.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/aw/awscli2/package.nix b/pkgs/by-name/aw/awscli2/package.nix
-index 24064b1668e1..a835aa5684e6 100644
---- a/pkgs/by-name/aw/awscli2/package.nix
-+++ b/pkgs/by-name/aw/awscli2/package.nix
-@@ -146,6 +146,9 @@ py.pkgs.buildPythonApplication rec {
-     rm $out/nix-support/propagated-build-inputs
-   '';
+diff --git a/pkgs/development/python-modules/pook/default.nix b/pkgs/development/python-modules/pook/default.nix
+index 9b704e6b2e77..f168ad2bba50 100644
+--- a/pkgs/development/python-modules/pook/default.nix
++++ b/pkgs/development/python-modules/pook/default.nix
+@@ -53,6 +53,9 @@ buildPythonPackage rec {
+     "tests/unit/interceptors/"
+   ];
  
-+  # tests/unit/customizations/sso/test_utils.py uses sockets
++  # Tests use sockets
 +  __darwinAllowLocalNetworking = true;
 +
-   pytestFlagsArray = [
-     "-Wignore::DeprecationWarning"
-   ];
+   meta = with lib; {
+     description = "HTTP traffic mocking and testing";
+     homepage = "https://github.com/h2non/pook";

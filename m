@@ -1,32 +1,21 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "hlad" <hlad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wrapFirefox: quote the makeWrapperArgs Bash array
-Date: Sun, 19 Jan 2025 18:07:05 +0000
-Message-ID: <375122.patch.561318249b46@nixpkgs.nixlore.dev>
-In-Reply-To: <375122@nixpkgs.nixlore.dev>
-References: <375122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/emulationstation: init module
+Date: Sun, 19 Jan 2025 18:09:08 +0000
+Message-ID: <375123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375122/commits/561318249b46a4f51520ef925ee1422e8b76479e
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375123
+X-GitHub-Login: hlad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the wrapper build failure caused by the missing quotes.
----
- pkgs/applications/networking/browsers/firefox/wrapper.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
 
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 374d581855e1..550685de16a3 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -372,7 +372,7 @@ let
- 
-         appendToVar makeWrapperArgs --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
-         concatTo makeWrapperArgs oldWrapperArgs
--        makeWrapper "$oldExe" "''${executablePath}${nameSuffix}" ''${makeWrapperArgs[@]}
-+        makeWrapper "$oldExe" "''${executablePath}${nameSuffix}" "''${makeWrapperArgs[@]}"
-         #############################
-         #                           #
-         #   END EXTRA PREF CHANGES  #
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375123
+base-commit: 4b5b5d19d2e2adca10ea1916cd4afaf6af57f5df

@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nitinkmr333" <nitinkmr333@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mongomock: 4.2.0.post1 -> 4.3.0
-Date: Sat, 18 Jan 2025 18:11:15 +0000
-Message-ID: <357582.c2599814481@nixpkgs.nixlore.dev>
-In-Reply-To: <357582@nixpkgs.nixlore.dev>
-References: <357582@nixpkgs.nixlore.dev>
+Subject: Re: Clevis does not decrypt non-root partitions using TPM2 at boot
+Date: Sun, 19 Jan 2025 12:17:26 +0000
+Message-ID: <357755.c2600835321@nixpkgs.nixlore.dev>
+In-Reply-To: <357755@nixpkgs.nixlore.dev>
+References: <357755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357582#issuecomment-2599814481
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357755#issuecomment-2600835321
+X-GitHub-Login: nitinkmr333
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5106
+@ElvishJerricco Thank you, `neededForBoot = true` indeed works (as the drive is now unlocked in stage 1), but only if I do not use `/run` folder.
+If I use some folder like `/mnt` then filesystem is unlocked and mounted correctly.
+If I use `/run/media/nitin/...`, then lsblk shows that filesystem is mounted, but the folder is empty (I guess `/run/..` gets superseded by another mount).
+Correct way is to not use `/run/...` folder and require `neededForBoot = true` for clevis.

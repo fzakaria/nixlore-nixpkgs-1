@@ -1,39 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python3Packages.sunpy: 5.1.5 -> 6.0.4
-Date: Sun, 19 Jan 2025 20:24:46 +0000
-Message-ID: <375144.patch.1986596b70d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] python3Packages.swisshydrodata: 0.2.2 -> 0.3.1
+Date: Sun, 19 Jan 2025 20:24:47 +0000
+Message-ID: <375144.patch.fbf17395cecd@nixpkgs.nixlore.dev>
 In-Reply-To: <375144@nixpkgs.nixlore.dev>
 References: <375144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/1986596b70d8016a5bef28a49f10137d6f50fe44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/fbf17395cecd3d7bdbb3ecb39f6e68b585d62ddd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/Bouni/swisshydrodata/releases/tag/0.3.1
 ---
- pkgs/development/python-modules/sunpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/swisshydrodata/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sunpy/default.nix b/pkgs/development/python-modules/sunpy/default.nix
-index cc7c01702c3d..74182b40ac5d 100644
---- a/pkgs/development/python-modules/sunpy/default.nix
-+++ b/pkgs/development/python-modules/sunpy/default.nix
-@@ -32,14 +32,14 @@
+diff --git a/pkgs/development/python-modules/swisshydrodata/default.nix b/pkgs/development/python-modules/swisshydrodata/default.nix
+index 36be0e125dc0..c805abb98a98 100644
+--- a/pkgs/development/python-modules/swisshydrodata/default.nix
++++ b/pkgs/development/python-modules/swisshydrodata/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "sunpy";
--  version = "5.1.5";
-+  version = "6.0.4";
-   format = "setuptools";
+   pname = "swisshydrodata";
+-  version = "0.2.2";
++  version = "0.3.1";
+   pyproject = true;
  
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-V8w+ErYVKoAPv6X3eh4rUZ5TKti9Z46A1JAdIjabs8k=";
-+    hash = "sha256-qq5j45S3/hMQHjWcOkgr7O3YuZp7Sjk/A6ASRBVPxfQ=";
+   disabled = pythonOlder "3.12";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "Bouni";
+     repo = "swisshydrodata";
+     tag = version;
+-    hash = "sha256-e3h/FStzhyaI//bRvT57lA6+06hVqhL2aztI115bsvU=";
++    hash = "sha256-Yy/sc/SKKftIsZLyIJabrgcgYwbBxZMXbhTaWSIKpM8=";
    };
  
-   nativeBuildInputs = [
+   build-system = [ setuptools ];
+@@ -37,7 +37,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python client to get data from the Swiss federal Office for Environment FEON";
+     homepage = "https://github.com/bouni/swisshydrodata";
+-    changelog = "https://github.com/Bouni/swisshydrodata/releases/tag/${version}";
++    changelog = "https://github.com/Bouni/swisshydrodata/releases/tag/${src.tag}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };

@@ -1,38 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python3Packages.rubymarshal: 1.2.7 -> 1.2.8
-Date: Sun, 19 Jan 2025 20:23:48 +0000
-Message-ID: <375144.patch.09c81479969e@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python3Packages.sacrebleu: 2.4.2 -> 2.5.0
+Date: Sun, 19 Jan 2025 20:23:49 +0000
+Message-ID: <375144.patch.37393b521c8e@nixpkgs.nixlore.dev>
 In-Reply-To: <375144@nixpkgs.nixlore.dev>
 References: <375144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/09c81479969e18867d6492ac7891e68767f02aad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/37393b521c8e55c1aec0a8e71a91716f756c9061
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/mjpost/sacrebleu/blob/v{version}/CHANGELOG.md
 ---
- pkgs/development/python-modules/rubymarshal/default.nix | 4 ++--
+ pkgs/development/python-modules/sacrebleu/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rubymarshal/default.nix b/pkgs/development/python-modules/rubymarshal/default.nix
-index d2b485ee4f06..0e2ada2d063c 100644
---- a/pkgs/development/python-modules/rubymarshal/default.nix
-+++ b/pkgs/development/python-modules/rubymarshal/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "rubymarshal";
--  version = "1.2.7";
-+  version = "1.2.8";
-   format = "setuptools";
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "94aa84fa42393f773c8215fab679bd3b72bbdb9f7931643d3672184cde9981d9";
-+    sha256 = "sha256-8+8KxCjsawlFXd1Bgq/8jY0TSB9l8UHaNMkcqfoz7hs=";
+diff --git a/pkgs/development/python-modules/sacrebleu/default.nix b/pkgs/development/python-modules/sacrebleu/default.nix
+index 602d635a2fe6..c9f167bbf2ee 100644
+--- a/pkgs/development/python-modules/sacrebleu/default.nix
++++ b/pkgs/development/python-modules/sacrebleu/default.nix
+@@ -16,7 +16,7 @@
+ }:
+ let
+   pname = "sacrebleu";
+-  version = "2.4.2";
++  version = "2.5.0";
+ in
+ buildPythonPackage {
+   inherit pname version;
+@@ -26,7 +26,7 @@ buildPythonPackage {
+     owner = "mjpost";
+     repo = pname;
+     tag = "v${version}";
+-    hash = "sha256-evSBHvDFOJlE2f9uM+NNCQeABY5lCc3Rs9dq11n7v5c=";
++    hash = "sha256-ErssNc8X376E26maGJo/P19CA7FDxZ4/h6mgRB+YNZc=";
    };
  
-   propagatedBuildInputs = [ hypothesis ];
+   # postPatch = ''

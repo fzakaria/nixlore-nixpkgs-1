@@ -1,29 +1,26 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
-Date: Sun, 19 Jan 2025 00:07:35 +0000
-Message-ID: <373563.rc1921285916@nixpkgs.nixlore.dev>
-In-Reply-To: <373563.rc1919819182@nixpkgs.nixlore.dev>
-References: <373563@nixpkgs.nixlore.dev> <373563.rc1919819182@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jan 2025 00:08:08 +0000
+Message-ID: <373563.rc1921286390@nixpkgs.nixlore.dev>
+In-Reply-To: <373563.rc1918198490@nixpkgs.nixlore.dev>
+References: <373563@nixpkgs.nixlore.dev> <373563.rc1918198490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#discussion_r1921285916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#discussion_r1921286390
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/eth-hash/default.nix b/pkgs/development/python-modules/eth-hash/default.nix
-> @@ -1,52 +1,59 @@
-> [...]
-> -    # safe-pysha3 requires Python 3.9+ while pycryptodome does not.
-> -    # https://github.com/ethereum/eth-hash/issues/46#issuecomment-1314029211
-> -    ++ lib.optional (pythonAtLeast "3.9") optional-dependencies.pysha3;
-> +    # safe-pysha3 is not available on pypy
-> +    ++ lib.optional (!isPyPy) optional-dependencies.pysha3;
+> diff --git a/pkgs/development/python-modules/eth-keyfile/default.nix b/pkgs/development/python-modules/eth-keyfile/default.nix
+> @@ -36,10 +35,11 @@ buildPythonPackage rec {
 >  
-> +  # Backends need to be tested separatly and can not use hook
->    checkPhase =
+>    pythonImportsCheck = [ "eth_keyfile" ];
+>  
+> -  meta = with lib; {
+> +  meta = {
+> +    changelog = "https://github.com/ethereum/eth-keyfile/blob/v${version}/CHANGELOG.rst";
+>      description = "Tools for handling the encrypted keyfile format used to store private keys";
+>      homepage = "https://github.com/ethereum/eth-keyfile";
 
-Ok I tried a bit and the issue is not that simple.
-It is caused by their `keccak_auto` fixture which can't get imported when using the hook.
-Let's just keep it like that.
+@hellwolf you have not applied this change.

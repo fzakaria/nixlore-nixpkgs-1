@@ -1,24 +1,26 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pycparser: fix tests for clang stdenv
-Date: Sun, 19 Jan 2025 16:03:03 +0000
-Message-ID: <373247.rc1921585148@nixpkgs.nixlore.dev>
-In-Reply-To: <373247.rc1921227304@nixpkgs.nixlore.dev>
-References: <373247@nixpkgs.nixlore.dev> <373247.rc1921227304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paraview: 5.13.0 -> 5.13.2
+Date: Sun, 19 Jan 2025 17:28:00 +0000
+Message-ID: <373240.c2600952206@nixpkgs.nixlore.dev>
+In-Reply-To: <373240@nixpkgs.nixlore.dev>
+References: <373240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373247#discussion_r1921585148
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373240#issuecomment-2600952206
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycparser/default.nix b/pkgs/development/python-modules/pycparser/default.nix
-> @@ -22,6 +23,10 @@ buildPythonPackage rec {
->    nativeCheckInputs = [ unittestCheckHook ];
->    disabled = pythonOlder "3.8";
->  
-> +  preCheck = lib.optionalString stdenv.cc.isClang ''
-> +    substituteInPlace examples/using_gcc_E_libc.py \
-> +      --replace-fail "'gcc'" "'clang'"
+## `nixpkgs-review` result
 
-Also built on macos 12 x86_64 successfully.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373240`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- paraview

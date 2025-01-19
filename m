@@ -1,17 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-ofi-nccl: new package at 1.13.2
-Date: Sun, 19 Jan 2025 03:44:07 +0000
-Message-ID: <374089.c2600580645@nixpkgs.nixlore.dev>
-In-Reply-To: <374089@nixpkgs.nixlore.dev>
-References: <374089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nixpkgs-flake: enable flakes in systems built from flakes, make ISO behave well
+Date: Sun, 19 Jan 2025 04:35:41 +0000
+Message-ID: <374460.rc1921415653@nixpkgs.nixlore.dev>
+In-Reply-To: <374460.patch.cee59bf4e3ff@nixpkgs.nixlore.dev>
+References: <374460@nixpkgs.nixlore.dev> <374460.patch.cee59bf4e3ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374089#issuecomment-2600580645
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374460#discussion_r1921415653
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, thanks for adding this here. There's an upstream PR for a flake here: https://github.com/aws/aws-ofi-nccl/pull/745
+> diff --git a/nixos/modules/misc/nixpkgs-flake.nix b/nixos/modules/misc/nixpkgs-flake.nix
 
-Please add my [personal account](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix#L21134-L21140) as a maintainer: @sielicki
+Couldn't we make the nixpkgs channel point to `config.nixpkgs.flake.source` directly instead of going through the registry?
+
+I've been using this in my [own configuration](https://github.com/getchoo/flake/commit/cd83178489bdc1990d071b1f9b1a9e35c1a2faac) for a bit, since it seems to also avoid some weird copying behavior in Nix 2.24 (though it could totally still be happening and it's not being logged in the same way, I've just never noticed a similar pause in use)

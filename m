@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/paperless: Support remote databases
-Date: Sun, 19 Jan 2025 13:05:48 +0000
-Message-ID: <368137.merged.1737291948@nixpkgs.nixlore.dev>
-In-Reply-To: <368137@nixpkgs.nixlore.dev>
-References: <368137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.solax_modbus: 2024.11.2 -> 2025.01.6
+Date: Sun, 19 Jan 2025 13:39:48 +0000
+Message-ID: <368108.c2600866393@nixpkgs.nixlore.dev>
+In-Reply-To: <368108@nixpkgs.nixlore.dev>
+References: <368108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368137
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368108#issuecomment-2600866393
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9dee4ae97ce8462378b52075bf939337c53ea798.
+@mweinelt do you happen to have some time to review this?

@@ -1,17 +1,27 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {shoko-webui,shoko,nixos/shoko}: init
-Date: Sat, 18 Jan 2025 05:12:02 +0000
-Message-ID: <350065.c2599535953@nixpkgs.nixlore.dev>
-In-Reply-To: <350065@nixpkgs.nixlore.dev>
-References: <350065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] daggerfall-unity: init at 1.1.1
+Date: Sun, 19 Jan 2025 15:45:04 +0000
+Message-ID: <350177.c2600917372@nixpkgs.nixlore.dev>
+In-Reply-To: <350177@nixpkgs.nixlore.dev>
+References: <350177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350065#issuecomment-2599535953
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350177#issuecomment-2600917372
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That should be most of the stuff, except
-- the test fail, which I have no clue why it exists, nor how to fix it
-- I'd rather not add a hacky update script to the main program
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 350177`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- daggerfall-unity
+- daggerfall-unity-unfree

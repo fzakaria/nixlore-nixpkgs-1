@@ -1,15 +1,27 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unionfs-fuse: 2.2 -> 3.6
-Date: Sun, 19 Jan 2025 15:29:14 +0000
-Message-ID: <371691.r2561034558@nixpkgs.nixlore.dev>
-In-Reply-To: <371691@nixpkgs.nixlore.dev>
-References: <371691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] loopwm: 1.1.1 -> 1.2.0
+Date: Sun, 19 Jan 2025 15:44:32 +0000
+Message-ID: <371732.rc1921582050@nixpkgs.nixlore.dev>
+In-Reply-To: <371732.patch.d5f1d13dc22b@nixpkgs.nixlore.dev>
+References: <371732@nixpkgs.nixlore.dev> <371732.patch.d5f1d13dc22b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371691#pullrequestreview-2561034558
-X-GitHub-Login: l1npengfih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371732#discussion_r1921582050
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/lo/loopwm/package.nix b/pkgs/by-name/lo/loopwm/package.nix
+> @@ -7,11 +7,11 @@
+> [...]
+> -  version = "1.1.1";
+> +  version = "1.2.0";
+>  
+>    src = fetchurl {
+>      url = "https://github.com/MrKai77/Loop/releases/download/${finalAttrs.version}/Loop.zip";
+> -    hash = "sha256-eF8B4rmkyTtT0vWTcjdaNaWCHWSlPfS4uVV29L+wXiM=";
+> +    hash = "sha256-MofFucp/GUquU7Bx4gePIWSSrAqFUf0q59IM8MgJIPs=";
+>    };
+
+why not fetchFromGitHub?

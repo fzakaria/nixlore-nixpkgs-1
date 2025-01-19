@@ -1,17 +1,19 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf: 134.0 -> 134.0.1
-Date: Sun, 19 Jan 2025 12:17:18 +0000
-Message-ID: <374948.r2560990712@nixpkgs.nixlore.dev>
-In-Reply-To: <374948@nixpkgs.nixlore.dev>
-References: <374948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] regolith: init at 1.5.1
+Date: Sun, 19 Jan 2025 12:21:31 +0000
+Message-ID: <374961.r2560991574@nixpkgs.nixlore.dev>
+In-Reply-To: <374961@nixpkgs.nixlore.dev>
+References: <374961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374948#pullrequestreview-2560990712
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374961#pullrequestreview-2560991574
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Looks great. Builds and runs. Cheers.
+
+Reviewed-by: Adda0 <Adda0@users.noreply.github.com>

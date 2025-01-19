@@ -1,40 +1,32 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3Packages.robotframework-databaselibrary: 1.4.4 -> 2.0.4
-Date: Sun, 19 Jan 2025 20:23:40 +0000
-Message-ID: <375144.patch.f3484d25c78f@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.robotframework-seleniumlibrary: 6.6.1 -> 6.7.0
+Date: Sun, 19 Jan 2025 20:23:41 +0000
+Message-ID: <375144.patch.abfc0a8ff80b@nixpkgs.nixlore.dev>
 In-Reply-To: <375144@nixpkgs.nixlore.dev>
 References: <375144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/f3484d25c78f7b0f4b2c76fc3e06ce1109bc5996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/abfc0a8ff80bd2ec9a7a14a870a74bd66532575e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/robotframework/SeleniumLibrary/blob/v6.7.0/docs/SeleniumLibrary-v6.7.0.rst
 ---
- .../robotframework-databaselibrary/default.nix              | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/robotframework-seleniumlibrary/default.nix   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/robotframework-databaselibrary/default.nix b/pkgs/development/python-modules/robotframework-databaselibrary/default.nix
-index 34a0e3c0a3ab..06982dfdded0 100644
---- a/pkgs/development/python-modules/robotframework-databaselibrary/default.nix
-+++ b/pkgs/development/python-modules/robotframework-databaselibrary/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix b/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix
+index d5f3a67b1f0b..e03cd0350d7c 100644
+--- a/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix
++++ b/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix
+@@ -49,7 +49,7 @@ buildPythonPackage rec {
+   __darwinAllowLocalNetworking = true;
  
- buildPythonPackage rec {
-   pname = "robotframework-databaselibrary";
--  version = "1.4.4";
-+  version = "2.0.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "MarketSquare";
-     repo = "Robotframework-Database-Library";
--    tag = "v${version}";
--    hash = "sha256-WTcB1jEfBm8tOuQgsGUhYD4FDqpEEKA4UOmbHS/hac0=";
-+    tag = "v.${version}";
-+    hash = "sha256-ixgKw5iZw81TlgvvbsJXI753OkHuyJHhSeNVqXtsY4w=";
-   };
- 
-   nativeBuildInputs = [
+   meta = {
+-    changelog = "https://github.com/robotframework/SeleniumLibrary/blob/${src.rev}/docs/SeleniumLibrary-${version}.rst";
++    changelog = "https://github.com/robotframework/SeleniumLibrary/blob/${src.tag}/docs/SeleniumLibrary-${src.tag}.rst";
+     description = "Web testing library for Robot Framework";
+     homepage = "https://github.com/robotframework/SeleniumLibrary";
+     license = lib.licenses.asl20;

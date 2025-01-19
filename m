@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kallisti-dev" <kallisti-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dillo: 3.1.1 -> 3.2.0
-Date: Sun, 19 Jan 2025 00:54:43 +0000
-Message-ID: <374924.patch.4924685d4abe@nixpkgs.nixlore.dev>
-In-Reply-To: <374924@nixpkgs.nixlore.dev>
-References: <374924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruff: skip some failing tests on darwin
+Date: Sun, 19 Jan 2025 00:55:37 +0000
+Message-ID: <374697.c2600373030@nixpkgs.nixlore.dev>
+In-Reply-To: <374697@nixpkgs.nixlore.dev>
+References: <374697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374924/commits/4924685d4abef488aded8d51cfc301c400ba4f44
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374697#issuecomment-2600373030
+X-GitHub-Login: kallisti-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/dillo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Removing all of the `--skip` flags works for me on darwin:
 
-diff --git a/pkgs/by-name/di/dillo/package.nix b/pkgs/by-name/di/dillo/package.nix
-index 2574e362fd7b..7b65c4fc9c1d 100644
---- a/pkgs/by-name/di/dillo/package.nix
-+++ b/pkgs/by-name/di/dillo/package.nix
-@@ -31,13 +31,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dillo";
--  version = "3.1.1";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "dillo-browser";
-     repo = "dillo";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-bGIOYONMtIN4IhSobOeSLiRDR13mo4W/DBX4kQ2S+hg=";
-+    hash = "sha256-9nJq20iW8/UI3GgXWje+46WDSu3/omd1PN/uTlYCOac=";
-   };
- 
-   nativeBuildInputs = [
+For example in the following overlay: 
+```nix
+self: super: {
+  ruff = super.ruff.overrideAttrs (oldAttrs: {
+    checkFlags = [];
+  });
+}
+```
+
+Perhaps these flags are no longer needed?
+
+
+### nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.6.0, macOS 14.6.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.25.3`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/l9nb64iii15y0nr37qrs1cfm6rlpg6gh-source`

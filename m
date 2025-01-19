@@ -1,24 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mattermostLatest: init at 10.4.1; mattermost: 9.11.6 -> 9.11.7
-Date: Sun, 19 Jan 2025 23:09:32 +0000
-Message-ID: <373113.c2601059609@nixpkgs.nixlore.dev>
-In-Reply-To: <373113@nixpkgs.nixlore.dev>
-References: <373113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet: implement autoPatchcilHook
+Date: Sun, 19 Jan 2025 23:47:04 +0000
+Message-ID: <373107.rc1921661185@nixpkgs.nixlore.dev>
+In-Reply-To: <373107.patch.e2d963b9f681@nixpkgs.nixlore.dev>
+References: <373107@nixpkgs.nixlore.dev> <373107.patch.e2d963b9f681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373113#issuecomment-2601059609
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373107#discussion_r1921661185
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/doc/hooks/autopatchcil.section.md b/doc/hooks/autopatchcil.section.md
+> @@ -0,0 +1,17 @@
+> +# autoPatchcilHook {#setup-hook-autopatchcilhook}
+> +
+> +This is a special setup hook which helps in packaging .NET assemblies/programs in that it automatically tries to find missing shared library dependencies of .NET assemblies based on the given `buildInputs` and `nativeBuildInputs`.
+> +
+> +As the hook needs information for the host where the package will be ran on, there's a required environment variable called `autoPatchcilRuntimeId` which should be filled in with the RID (Runtime Identifier) of the machine where the output will be run on. If you're using `buildDotnetModule`, this will be automatically set to `if runtimeId != null then runtimeId else systemToDotnetRid stdenvNoCC.hostPlatform.system` for you if not provided.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-373113-to-release-24.11 origin/release-24.11
-cd .worktree/backport-373113-to-release-24.11
-git switch --create backport-373113-to-release-24.11
-git cherry-pick -x 6572a7a52a95be7094e3beb8fae311272a53e99a 88ef3d9e3473064e5fcfb0fea4f6e04dfa42db47 cbd54cce90b2c780e91998080c4ac16cf2d380be 3a98e4ee47a034d87eefad32b99eedee0da29b6d 5a5938f361337ad9853e25005c2b3aca1ee2ef95
-```
+I think we should try to make this work outside of `buildDotnetModule`, even if it means duplicating some logic in bash.

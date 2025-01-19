@@ -1,15 +1,15 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] teleport_15: 15.4.21 -> 15.4.22, teleport_16: 16.4.6 -> 16.4.8, teleport_17: init at 17.0.1
-Date: Sun, 19 Jan 2025 16:56:37 +0000
-Message-ID: <358048.c2600941665@nixpkgs.nixlore.dev>
-In-Reply-To: <358048@nixpkgs.nixlore.dev>
-References: <358048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.json5: 0.9.25 -> 0.9.28
+Date: Sun, 19 Jan 2025 19:01:57 +0000
+Message-ID: <357875.merged.1737313317@nixpkgs.nixlore.dev>
+In-Reply-To: <357875@nixpkgs.nixlore.dev>
+References: <357875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358048#issuecomment-2600941665
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357875
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@techknowlogick, do you want to continue working on this PR? Otherwise I am willing to take on the updates of teleport{15,16} and the init of teleport17 in separate PRs as suggested.
+Merged into python-updates as 2dddb6f7f22e7b9f9b7fe595cd213b9815c72352.

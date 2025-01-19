@@ -1,27 +1,17 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] crusader: init at 0.3.2
-Date: Sun, 19 Jan 2025 00:29:46 +0000
-Message-ID: <374879.rc1921297374@nixpkgs.nixlore.dev>
-In-Reply-To: <374879.patch.c39acbfabae2@nixpkgs.nixlore.dev>
-References: <374879@nixpkgs.nixlore.dev> <374879.patch.c39acbfabae2@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jan 2025 00:32:57 +0000
+Message-ID: <374879.c2600358209@nixpkgs.nixlore.dev>
+In-Reply-To: <374879@nixpkgs.nixlore.dev>
+References: <374879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374879#discussion_r1921297374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374879#issuecomment-2600358209
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crusader/package.nix b/pkgs/by-name/cr/crusader/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "crusader";
-> +  version = "0.3.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Zoxc";
-> +    repo = "crusader";
-> +    rev = "v${version}";
+Please use fetchCargoDeps
 
-rev -> tag
+Example: https://github.com/NixOS/nixpkgs/pull/364125/files#diff-c143dc661373803583ca5fe448400037ae055bf6d2f75ef71f7a5cda16cb1b3cR29

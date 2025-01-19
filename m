@@ -1,15 +1,15 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umu-launcher[-unwrapped]: init at 1.1.4
-Date: Sun, 19 Jan 2025 16:20:34 +0000
-Message-ID: <369259.c2600929396@nixpkgs.nixlore.dev>
-In-Reply-To: <369259@nixpkgs.nixlore.dev>
-References: <369259@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ucc with CUDA on unstable-small
+Date: Sun, 19 Jan 2025 22:18:10 +0000
+Message-ID: <369226.closed.1737325090@nixpkgs.nixlore.dev>
+In-Reply-To: <369226@nixpkgs.nixlore.dev>
+References: <369226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369259#issuecomment-2600929396
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369226
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks
+Closed.

@@ -1,15 +1,29 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] go_1_22: 1.22.10 -> 1.22.11
-Date: Sun, 19 Jan 2025 09:46:26 +0000
-Message-ID: <374498.merged.1737279986@nixpkgs.nixlore.dev>
-In-Reply-To: <374498@nixpkgs.nixlore.dev>
-References: <374498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pypdfium2: init at 4.30.1
+Date: Sun, 19 Jan 2025 09:51:10 +0000
+Message-ID: <374461.rc1921514614@nixpkgs.nixlore.dev>
+In-Reply-To: <374461.patch.82ffb11a67fb@nixpkgs.nixlore.dev>
+References: <374461@nixpkgs.nixlore.dev> <374461.patch.82ffb11a67fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374498
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374461#discussion_r1921514614
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 714aa8a56a44c5334f3ccb6ec38c2ed6937b4af3.
+> diff --git a/pkgs/development/python-modules/pypdfium2/default.nix b/pkgs/development/python-modules/pypdfium2/default.nix
+> @@ -0,0 +1,136 @@
+> [...]
+> +
+> +  optional-dependencies = {
+> +    complete = [
+> +      numpy
+> +      pillow
+> +    ];
+> +  };
+> +
+
+```suggestion
+```
+`optional-dependencies` corresponds to `extra_requires` in setup.py, but there is no such field in https://github.com/pypdfium2-team/pypdfium2/blob/main/setup.py.

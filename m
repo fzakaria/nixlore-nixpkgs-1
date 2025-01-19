@@ -1,15 +1,15 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amnezia-vpn: 4.8.2.3 -> 4.8.3.1
-Date: Sun, 19 Jan 2025 20:58:44 +0000
-Message-ID: <374131.c2601019374@nixpkgs.nixlore.dev>
-In-Reply-To: <374131@nixpkgs.nixlore.dev>
-References: <374131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inconsolata: install variable font
+Date: Sun, 19 Jan 2025 23:06:21 +0000
+Message-ID: <374163.c2601058567@nixpkgs.nixlore.dev>
+In-Reply-To: <374163@nixpkgs.nixlore.dev>
+References: <374163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374131#issuecomment-2601019374
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374163#issuecomment-2601058567
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@getchoo so, there are no other reviews. ready to merge? :)
+Feels like OK to install like that to me. Have you checked that this change achieves the result you hoped for? (I am not sure which program would be a test case…)

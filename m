@@ -1,26 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nomad_1_9: 1.9.4 -> 1.9.5
-Date: Sun, 19 Jan 2025 00:13:50 +0000
-Message-ID: <373852.c2600333212@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jan 2025 00:14:04 +0000
+Message-ID: <373852.merged.1737245644@nixpkgs.nixlore.dev>
 In-Reply-To: <373852@nixpkgs.nixlore.dev>
 References: <373852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373852#issuecomment-2600333212
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373852
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 373852`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nomad_1_9
+Merged into master as a27f28c736fc7497962e385183c245e7c67703bf.

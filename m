@@ -1,17 +1,15 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-desktop: 2024.12.1 -> 2025.1.1
-Date: Sun, 19 Jan 2025 10:27:38 +0000
-Message-ID: <374021.r2560969723@nixpkgs.nixlore.dev>
-In-Reply-To: <374021@nixpkgs.nixlore.dev>
-References: <374021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjpeg: apply patches for CVE-2024-56826
+Date: Sun, 19 Jan 2025 10:47:45 +0000
+Message-ID: <373709.merged.1737283665@nixpkgs.nixlore.dev>
+In-Reply-To: <373709@nixpkgs.nixlore.dev>
+References: <373709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374021#pullrequestreview-2560969723
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373709
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: patka-123 <patka-123@users.noreply.github.com>
+Merged into staging as c11197c67689d11c8f71dd614e78bed57339732d.

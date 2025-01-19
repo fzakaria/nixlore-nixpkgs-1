@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixVersions.nix_2_25: 2.25.3 -> 2.25.4
-Date: Sun, 19 Jan 2025 08:04:37 +0000
-Message-ID: <374964.c2600748684@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jan 2025 08:04:59 +0000
+Message-ID: <374964.c2600748797@nixpkgs.nixlore.dev>
 In-Reply-To: <374964@nixpkgs.nixlore.dev>
 References: <374964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374964#issuecomment-2600748684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374964#issuecomment-2600748797
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

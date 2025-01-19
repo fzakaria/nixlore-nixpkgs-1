@@ -1,12 +1,12 @@
 From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] lib/types: types.nullOr deprecate functor.wrapped in favor of functor.payload.elemType
-Date: Sun, 19 Jan 2025 15:16:58 +0000
-Message-ID: <375084.patch.4fe25460e13e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] lib/types: types.functionTo deprecate functor.wrapped in favor of functor.payload.elemType
+Date: Sun, 19 Jan 2025 15:16:59 +0000
+Message-ID: <375084.patch.f6214eb786bf@nixpkgs.nixlore.dev>
 In-Reply-To: <375084@nixpkgs.nixlore.dev>
 References: <375084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375084/commits/4fe25460e13eeb6b78d41dabd5c95da024698d0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375084/commits/f6214eb786bffd05a17941bfe68cdecb0c0438af
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,97 +14,87 @@ Content-Transfer-Encoding: 8bit
 
 ---
  doc/release-notes/rl-2505.section.md     |  1 +
- lib/tests/modules.sh                     | 10 ++++++++--
+ lib/tests/modules.sh                     |  6 ++++++
  lib/tests/modules/deprecated-wrapped.nix | 11 +++++++++++
  lib/types.nix                            |  4 +++-
- 4 files changed, 23 insertions(+), 3 deletions(-)
+ 4 files changed, 21 insertions(+), 1 deletion(-)
 
 diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
-index 2a44045fecb3..c71ac169d78b 100644
+index c71ac169d78b..240cda17b1eb 100644
 --- a/doc/release-notes/rl-2505.section.md
 +++ b/doc/release-notes/rl-2505.section.md
-@@ -76,6 +76,7 @@
-     - `lib.types.attrsWith`
+@@ -77,6 +77,7 @@
      - `lib.types.listOf`
      - `lib.types.unique` and `lib.types.uniq`
-+    - `lib.types.nullOr`
+     - `lib.types.nullOr`
++    - `lib.types.functionTo`
  
  - Plasma 5 and Qt 5 based versions of associated software are deprecated in NixOS 25.05, and will be removed in NixOS 25.11. Users are encouraged to upgrade to Plasma 6.
  
 diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index dbbb92d4400d..5bdc6e983501 100755
+index 5bdc6e983501..ffdc1505f06d 100755
 --- a/lib/tests/modules.sh
 +++ b/lib/tests/modules.sh
-@@ -413,14 +413,20 @@ NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribu
- NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.listOf.type.functor.wrapped ./deprecated-wrapped.nix
- NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedListOf.type.functor.wrapped ./deprecated-wrapped.nix
+@@ -427,6 +427,12 @@ NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribu
  
--NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.unique.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
--NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedUnique.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
-+NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.listOf.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
-+NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedListOf.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
- # unique / uniq
- NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.unique.type.functor.wrapped ./deprecated-wrapped.nix
- NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedUnique.type.functor.wrapped ./deprecated-wrapped.nix
- 
- NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.unique.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
- NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedUnique.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
-+# nullOr
-+NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.nullOr.type.functor.wrapped ./deprecated-wrapped.nix
-+NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedNullOr.type.functor.wrapped ./deprecated-wrapped.nix
+ NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.nullOr.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
+ NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedNullOr.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
++# functionTo
++NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.functionTo.type.functor.wrapped ./deprecated-wrapped.nix
++NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedFunctionTo.type.functor.wrapped ./deprecated-wrapped.nix
 +
-+NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.nullOr.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
-+NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedNullOr.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
++NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.functionTo.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
++NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedFunctionTo.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
  
  # Even with multiple assignments, a type error should be thrown if any of them aren't valid
  checkConfigError 'A definition for option .* is not of type .*' \
 diff --git a/lib/tests/modules/deprecated-wrapped.nix b/lib/tests/modules/deprecated-wrapped.nix
-index dc9771ec38c1..fcdfef7dea71 100644
+index fcdfef7dea71..7db64edfcce3 100644
 --- a/lib/tests/modules/deprecated-wrapped.nix
 +++ b/lib/tests/modules/deprecated-wrapped.nix
-@@ -7,6 +7,7 @@ let
-     attrsOf
+@@ -8,6 +8,7 @@ let
      listOf
      unique
-+    nullOr
+     nullOr
++    functionTo
      ;
  in
  {
-@@ -34,6 +35,13 @@ in
-         options.mergedUnique = mkOption {
-           type = unique { message = ""; } (listOf types.str);
+@@ -42,6 +43,13 @@ in
+         options.mergedNullOr = mkOption {
+           type = nullOr (listOf types.str);
          };
 +        # nullOr
-+        options.nullOr = mkOption {
-+          type = nullOr (listOf types.str);
++        options.functionTo = mkOption {
++          type = functionTo (listOf types.str);
 +        };
-+        options.mergedNullOr = mkOption {
-+          type = nullOr (listOf types.str);
++        options.mergedFunctionTo = mkOption {
++          type = functionTo (listOf types.str);
 +        };
        }
      )
      # Module B
-@@ -49,6 +57,9 @@ in
-         options.mergedUnique = mkOption {
-           type = unique { message = ""; } (listOf types.str);
+@@ -60,6 +68,9 @@ in
+         options.mergedNullOr = mkOption {
+           type = nullOr (listOf types.str);
          };
-+        options.mergedNullOr = mkOption {
-+          type = nullOr (listOf types.str);
++        options.mergedFunctionTo = mkOption {
++          type = functionTo (listOf types.str);
 +        };
        }
      )
    ];
 diff --git a/lib/types.nix b/lib/types.nix
-index 62aa337c167a..f38f96c33786 100644
+index f38f96c33786..24d5192225a3 100644
 --- a/lib/types.nix
 +++ b/lib/types.nix
-@@ -866,7 +866,9 @@ rec {
-       getSubOptions = elemType.getSubOptions;
+@@ -887,7 +887,9 @@ rec {
+       getSubOptions = prefix: elemType.getSubOptions (prefix ++ [ "<function body>" ]);
        getSubModules = elemType.getSubModules;
-       substSubModules = m: nullOr (elemType.substSubModules m);
--      functor = (defaultFunctor name) // { wrapped = elemType; };
-+      functor = (elemTypeFunctor name { inherit elemType; }) // {
-+        type = payload: types.nullOr payload.elemType;
+       substSubModules = m: functionTo (elemType.substSubModules m);
+-      functor = (defaultFunctor "functionTo") // { wrapped = elemType; };
++      functor = (elemTypeFunctor "functionTo" { inherit elemType; }) // {
++        type = payload: types.functionTo payload.elemType;
 +      };
        nestedTypes.elemType = elemType;
      };

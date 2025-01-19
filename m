@@ -1,129 +1,138 @@
-From: "azahi" <azat@bahawi.net>
+From: "kr-nn" <kr-nn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] werf: 2.12.1 -> 2.19.0
-Date: Sun, 19 Jan 2025 22:02:55 +0000
-Message-ID: <375167.patch.8dac865314b5@nixpkgs.nixlore.dev>
-In-Reply-To: <375167@nixpkgs.nixlore.dev>
-References: <375167@nixpkgs.nixlore.dev>
+Subject: nixos/discourse: fails to start
+Date: Sun, 19 Jan 2025 22:04:38 +0000
+Message-ID: <375168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375167/commits/8dac865314b59659661e63fcb221b66c1e5ec846
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375168
+X-GitHub-Login: kr-nn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/werf/package.nix | 58 +++++++++++++++++---------------
- 1 file changed, 31 insertions(+), 27 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/we/werf/package.nix b/pkgs/by-name/we/werf/package.nix
-index d0a5f79a1da2..1864b34a499b 100644
---- a/pkgs/by-name/we/werf/package.nix
-+++ b/pkgs/by-name/we/werf/package.nix
-@@ -1,32 +1,34 @@
- {
--  lib,
--  stdenv,
-+  btrfs-progs,
-   buildGoModule,
-   fetchFromGitHub,
-   installShellFiles,
--  btrfs-progs,
--  testers,
--  werf,
-+  lib,
-+  stdenv,
-+  versionCheckHook,
- }:
- 
- buildGoModule rec {
-   pname = "werf";
--  version = "2.12.1";
-+  version = "2.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "werf";
-     repo = "werf";
-     rev = "v${version}";
--    hash = "sha256-EVFNUOvczsgU0t2hOfl4e5bFH4ByxmRsIk2idI+uquQ=";
-+    hash = "sha256-bNh2Rg77yWWBgXTnAo1IVU0RzieFOYtM5k0G1ltn3+Y=";
-   };
- 
--  vendorHash = "sha256-eJT3ROX/cAslWMNUdlFU6eQE8o2GlAFKrBaT//Pde1o=";
-+  vendorHash = "sha256-ICZneCPV858wRThUaSBmS9oApemKlUiA4SEWsH2sOak=";
- 
-   proxyVendor = true;
- 
-   subPackages = [ "cmd/werf" ];
- 
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [
-+    installShellFiles
-+    versionCheckHook
-+  ];
- 
-   buildInputs =
-     lib.optionals stdenv.hostPlatform.isLinux [ btrfs-progs ]
-@@ -64,13 +66,13 @@ buildGoModule rec {
- 
-   preCheck =
-     ''
--      # Test all targets.
-+      # Test all packages.
-       unset subPackages
- 
--      # Remove tests that require external services.
-+      # Remove tests that require external services, usually a Docker daemon.
-       rm -rf \
-         integration/suites \
--        pkg/true_git/*test.go \
-+        pkg/true_git/*_test.go \
-         test/e2e
-     ''
-     + lib.optionalString (env.CGO_ENABLED == 0) ''
-@@ -78,28 +80,30 @@ buildGoModule rec {
-       export USER=nixbld
-     '';
- 
-+  doInstallCheck = true;
-+
-+  versionCheckProgramArg = "version";
-+
-   postInstall = ''
--    installShellCompletion --cmd werf \
--      --bash <($out/bin/werf completion --shell=bash) \
--      --zsh <($out/bin/werf completion --shell=zsh)
-+    for shell in bash fish zsh; do
-+      installShellCompletion \
-+        --cmd werf \
-+        --$shell <($out/bin/werf completion --shell=$shell)
-+    done
-   '';
- 
--  passthru.tests.version = testers.testVersion {
--    package = werf;
--    command = "werf version";
--    version = src.rev;
--  };
--
--  meta = with lib; {
-+  meta = {
-     description = "GitOps delivery tool";
--    mainProgram = "werf";
-     longDescription = ''
--      The CLI tool gluing Git, Docker, Helm & Kubernetes with any CI system to
--      implement CI/CD and Giterminism.
-+      werf is a CNCF Sandbox CLI tool to implement full-cycle CI/CD to
-+      Kubernetes easily. werf integrates into your CI system and leverages
-+      familiar and reliable technologies, such as Git, Dockerfile, Helm, and
-+      Buildah.
-     '';
-     homepage = "https://werf.io";
-     changelog = "https://github.com/werf/werf/releases/tag/${src.rev}";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ azahi ];
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.azahi ];
-+    mainProgram = "werf";
-   };
- }
+- Stable (24.11)
+
+### Describe the bug
+
+databaseActuallyCreateLocally determines if we create discourse-postgresql.service but discourse.service still depends on it when host = null;
+```nix
+databaseActuallyCreateLocally = cfg.database.createLocally && cfg.database.host == null;
+...
+
+systemd.services.discourse-postgresql =
+      let
+        pgsql = config.services.postgresql;
+      in
+      lib.mkIf databaseActuallyCreateLocally {
+        after = [ "postgresql.service" ];
+        bindsTo = [ "postgresql.service" ];
+        wantedBy = [ "discourse.service" ];
+        partOf = [ "discourse.service" ];
+        path = [
+          pgsql.package
+        ];
+        script = ''
+          set -o errexit -o pipefail -o nounset -o errtrace
+          shopt -s inherit_errexit
+
+          psql -tAc "SELECT 1 FROM pg_database WHERE datname = 'discourse'" | grep -q 1 || psql -tAc 'CREATE DATABASE "discourse" OWNER "discourse"'
+          psql '${cfg.database.name}' -tAc "CREATE EXTENSION IF NOT EXISTS pg_trgm"
+          psql '${cfg.database.name}' -tAc "CREATE EXTENSION IF NOT EXISTS hstore"
+        '';
+
+        serviceConfig = {
+          User = pgsql.superUser;
+          Type = "oneshot";
+          RemainAfterExit = true;
+        };
+      };
+
+...
+
+systemd.services.discourse = {
+      wantedBy = [ "multi-user.target" ];
+      after = [
+        "redis-discourse.service"
+        "postgresql.service"
+        "discourse-postgresql.service" # < This is here even when createLocally = false;
+      ];
+
+...
+
+```
+This causes an issue when we want to connect to a postgresql service by socket but not have it managed by services.discourse.database
+
+### Steps to reproduce
+
+The below config is made so I can use discourse, but with my own postgres management
+This is so I can get around the services.postgresql.ensureUsers.*.passwordFile issue: https://github.com/NixOS/nixpkgs/pull/326306
+This is also in my opinion more secure since im not having to footgun a secret in a .drv
+```nix
+services.discourse.database = {
+  # Note the lack of a host = "Discourse"; because we want to use a socket
+  createLocally = false; # We want to manage the database with services.postgresql
+};
+services.postgresql = {
+  enable = true;
+  checkConfig = true;
+  ensureDatabases = [ "discourse" ];
+  ensureUsers = [
+    { name = "discourse"; ensureClauses.login = true; ensureDBOwnership = true;}
+  ];
+  authentication = ''
+    #type         database        DBuser          origin-address  auth-method
+    local         all             discourse                       trust         # for database usage
+    local         all             postgres                        trust         # for local superuser access
+  ''
+};
+```
+At runtime the discourse-progresql.service doesn't exist due to `lib.mkIf databaseActuallyCreateLocally {...}`
+
+### Expected behaviour
+
+databaseActuallyCreateLocally should only handle the ensureDatabases = [ "discourse" ]; equivalent of the module.
+
+### Screenshots
+
+service not started:
+![Image](https://github.com/user-attachments/assets/8b97308a-a1db-42dc-8c6a-fed99dbfdd9f)
+
+Failing to start:
+![Image](https://github.com/user-attachments/assets/d311b0ce-2384-49cd-8043-b04b276995c8)
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+Built with nixos-rebuild build-vm
+![Image](https://github.com/user-attachments/assets/d4e3eb39-a44b-4521-9a18-db8ffffae5af)
+
+### Notify maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/375168

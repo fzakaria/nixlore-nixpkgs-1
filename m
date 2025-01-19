@@ -1,31 +1,20 @@
-From: "LongHairedHacker" <LongHairedHacker@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] backport 364050: Update armv5 and armv6 bootstrap tools
-Date: Sun, 19 Jan 2025 12:47:22 +0000
-Message-ID: <373817.c2600846079@nixpkgs.nixlore.dev>
-In-Reply-To: <373817@nixpkgs.nixlore.dev>
-References: <373817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: replace substituteAll with replaceVars (part 3)
+Date: Sun, 19 Jan 2025 12:49:22 +0000
+Message-ID: <373659.r2560997438@nixpkgs.nixlore.dev>
+In-Reply-To: <373659@nixpkgs.nixlore.dev>
+References: <373659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373817#issuecomment-2600846079
-X-GitHub-Login: LongHairedHacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373659#pullrequestreview-2560997438
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have much time at the moment, but I gave it quick test on of my homelab machines:
-```
-$ nix-build "https://github.com/symphorien/nixpkgs/archive/refs/heads/update-armv56_bootstrap_tools_24.11.zip"  --quiet -A stdenv --system armv6l-linux --attr hello
+I was able to rebase on a merge-base between staging and master again, after the latest staging-next iteration merged, with much fewer builds. Hopefully this will not have a merge conflict again, let's see.
 
-[~12 hours later]
-
-/nix/store/i7hr8c231pa1j3jx7wz4gw82fqid4d5w-stdenv-linux
-/nix/store/9xw196ip7y571x1jv9p6zdpqkr0bnm8c-hello-2.12.1
-
-$ file /nix/store/9xw196ip7y571x1jv9p6zdpqkr0bnm8c-hello-2.12.1/bin/hello
-/nix/store/9xw196ip7y571x1jv9p6zdpqkr0bnm8c-hello-2.12.1/bin/hello: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /nix/store/7yhdqp096cgam4lqmji90ps597hrphay-glibc-2.40-36/lib/ld-linux-armhf.so.3, for GNU/Linux 3.10.0, not stripped
-
-$ /nix/store/9xw196ip7y571x1jv9p6zdpqkr0bnm8c-hello-2.12.1/bin/hello
-Hello, world!
-```
-
-Looks okay from here.
+Some packages need manual testing, because they are not caught by the test command in the PR description:
+- cmake has a darwin condition - confirmed the patch indeed builds fine there
+- iniparser needs a doCheck=true override - confirmed it works.
+- patchPpdFilesHook needs to test the passthrough tests - confirmed they pass.

@@ -1,50 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python3Packages.rq: 1.16.2 -> 2.1
-Date: Sun, 19 Jan 2025 20:23:44 +0000
-Message-ID: <375144.patch.36bb0626cb0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python3Packages.rtslib: 2.1.76 -> 2.2.0
+Date: Sun, 19 Jan 2025 20:23:45 +0000
+Message-ID: <375144.patch.b427fc325849@nixpkgs.nixlore.dev>
 In-Reply-To: <375144@nixpkgs.nixlore.dev>
 References: <375144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/36bb0626cb0b22211ea07939763f8c48bfa7ed6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/b427fc325849fb42f5ea08a7bc63f5751630f8a3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rq/rq/releases/tag/v2.1
 ---
- pkgs/development/python-modules/rq/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/rtslib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rq/default.nix b/pkgs/development/python-modules/rq/default.nix
-index 0774d4e05925..45a173bfad46 100644
---- a/pkgs/development/python-modules/rq/default.nix
-+++ b/pkgs/development/python-modules/rq/default.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/development/python-modules/rtslib/default.nix b/pkgs/development/python-modules/rtslib/default.nix
+index 9e7378d1ed8e..92011d627778 100644
+--- a/pkgs/development/python-modules/rtslib/default.nix
++++ b/pkgs/development/python-modules/rtslib/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "rq";
--  version = "1.16.2";
-+  version = "2.1";
-   pyproject = true;
+   pname = "rtslib";
+-  version = "2.1.76";
++  version = "2.2.0";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.7";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "rq";
-     repo = "rq";
+   src = fetchFromGitHub {
+     owner = "open-iscsi";
+     repo = "${pname}-fb";
      tag = "v${version}";
--    hash = "sha256-8uhCV4aJNbY273jOa9D5OlgEG1w3hXVncClKQTO9Pyk=";
-+    hash = "sha256-J3ftABqm+5lH37LiBskEXOb6MszvDKO2271s+CEk0ls=";
+-    hash = "sha256-z9fpSVyv96ZoJaP0ch2A3bX/o/K23ooEpxa/OAhY6Z4=";
++    hash = "sha256-lBYckQlnvIQ6lSENctYsMhzULi1MJAVUyF06Ul56LzA=";
    };
  
-   build-system = [ hatchling ];
-@@ -66,7 +66,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Library for creating background jobs and processing them";
-     homepage = "https://github.com/nvie/rq/";
--    changelog = "https://github.com/rq/rq/releases/tag/v${version}";
-+    changelog = "https://github.com/rq/rq/releases/tag/${src.tag}";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ mrmebelman ];
-   };
+   propagatedBuildInputs = [

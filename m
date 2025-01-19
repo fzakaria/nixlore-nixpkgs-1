@@ -1,50 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python3Packages.textual-dev: 1.5.1 -> 1.7.0
-Date: Sun, 19 Jan 2025 20:25:03 +0000
-Message-ID: <375144.patch.cd622d823877@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] python3Packages.thinc: 8.3.0 -> 9.1.1
+Date: Sun, 19 Jan 2025 20:25:04 +0000
+Message-ID: <375144.patch.ee7d776bcc76@nixpkgs.nixlore.dev>
 In-Reply-To: <375144@nixpkgs.nixlore.dev>
 References: <375144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/cd622d823877963d232cac535d513ca4ccf54f24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/ee7d776bcc76c420b78aa24d9b4719121f97ad30
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Textualize/textual-dev/releases/tag/v1.7.0
+https://github.com/explosion/thinc/releases/tag/v9.1.1
 ---
- pkgs/development/python-modules/textual-dev/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/thinc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/textual-dev/default.nix b/pkgs/development/python-modules/textual-dev/default.nix
-index 694612a3dee6..d1a78f756c99 100644
---- a/pkgs/development/python-modules/textual-dev/default.nix
-+++ b/pkgs/development/python-modules/textual-dev/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/thinc/default.nix b/pkgs/development/python-modules/thinc/default.nix
+index 99126084f28a..6d1935b7c591 100644
+--- a/pkgs/development/python-modules/thinc/default.nix
++++ b/pkgs/development/python-modules/thinc/default.nix
+@@ -28,14 +28,14 @@
  
  buildPythonPackage rec {
-   pname = "textual-dev";
--  version = "1.5.1";
-+  version = "1.7.0";
+   pname = "thinc";
+-  version = "8.3.0";
++  version = "9.1.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "Textualize";
-     repo = "textual-dev";
-     tag = "v${version}";
--    hash = "sha256-QnMKVt1WxnwGnZFNb7Gbus7xewGvyG5xJ0hIKKK5hug=";
-+    hash = "sha256-f/tceRELDLONzOVVpbbqa5eiXJ1QzYw3A47R/9EqEU4=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-6zvtVPXADsmt2qogjFHM+gWUg9cxQM1RWqMzc3Fcblk=";
++    hash = "sha256-IfrimG13d6bwULkEbcnqsRhS8cmpl9zJAy8+zCJ4Sko=";
    };
  
-   build-system = [ poetry-core ];
-@@ -43,7 +43,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Development tools for Textual";
-     homepage = "https://github.com/Textualize/textual-dev";
--    changelog = "https://github.com/Textualize/textual-dev/releases/tag/v${version}";
-+    changelog = "https://github.com/Textualize/textual-dev/releases/tag/${src.tag}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ yannip ];
-     mainProgram = "textual";
+   postPatch = ''

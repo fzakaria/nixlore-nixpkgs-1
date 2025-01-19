@@ -1,27 +1,19 @@
-From: "x123" <x123@users.noreply.github.com>
+From: "pitkling" <pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crusader: init at 0.3.2
-Date: Sun, 19 Jan 2025 13:17:28 +0000
-Message-ID: <374879.rc1921552179@nixpkgs.nixlore.dev>
-In-Reply-To: <374879.rc1921547189@nixpkgs.nixlore.dev>
-References: <374879@nixpkgs.nixlore.dev> <374879.rc1921547189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] speechd: 0.11.5 -> 0.12.1
+Date: Sun, 19 Jan 2025 13:17:51 +0000
+Message-ID: <375043.rc1921552256@nixpkgs.nixlore.dev>
+In-Reply-To: <375043.rc1921548669@nixpkgs.nixlore.dev>
+References: <375043@nixpkgs.nixlore.dev> <375043.rc1921548669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374879#discussion_r1921552179
-X-GitHub-Login: x123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375043#discussion_r1921552256
+X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crusader/package.nix b/pkgs/by-name/cr/crusader/package.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "crusader";
-> +  version = "0.3.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Zoxc";
-> +    repo = "crusader";
-> +    rev = "refs/tags/v${version}";
+> diff --git a/pkgs/by-name/sp/speechd/package.nix b/pkgs/by-name/sp/speechd/package.nix
 
-Done.
+Ah, I didn't look into the module code, since I require `speechd` merely as a dependency of another package.
+
+Not quite sure how to switch to socket activation here as requested by the comment. I'll have to take a look at the `speechd` docs first (will probably take a bit until I get to it).

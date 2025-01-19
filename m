@@ -1,13 +1,13 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.pycparser: fix tests for clang stdenv
-Date: Sun, 19 Jan 2025 22:41:19 +0000
-Message-ID: <373247.rc1921648738@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jan 2025 22:46:11 +0000
+Message-ID: <373247.rc1921649529@nixpkgs.nixlore.dev>
 In-Reply-To: <373247.rc1921226806@nixpkgs.nixlore.dev>
 References: <373247@nixpkgs.nixlore.dev> <373247.rc1921226806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373247#discussion_r1921648738
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373247#discussion_r1921649529
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  preCheck = lib.optionalString stdenv.cc.isClang ''
 
-This is aimed at staging, it will be rebuilt anyway.
+It doesn't need to if the `prePatch` is applied in an `optionalAttrs` case. I'd like to avoid pushing to staging as much as possible.

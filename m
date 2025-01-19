@@ -1,40 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.robotframework: 7.1.1 -> 7.2
-Date: Sun, 19 Jan 2025 11:05:57 +0000
-Message-ID: <375022.patch.e44f8406fde9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.robotframework: modernize
+Date: Sun, 19 Jan 2025 11:05:58 +0000
+Message-ID: <375022.patch.a5de10b29e45@nixpkgs.nixlore.dev>
 In-Reply-To: <375022@nixpkgs.nixlore.dev>
 References: <375022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375022/commits/e44f8406fde9d86eb6fdcb5cb5b200fc8f555fae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375022/commits/a5de10b29e45f8786c7c6ee90757c94fbea74dc1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/robotframework/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/robotframework/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/robotframework/default.nix b/pkgs/development/python-modules/robotframework/default.nix
-index 618499682282..2de0d9193b8a 100644
+index 2de0d9193b8a..b13c8e6ce301 100644
 --- a/pkgs/development/python-modules/robotframework/default.nix
 +++ b/pkgs/development/python-modules/robotframework/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "robotframework";
--  version = "7.1.1";
-+  version = "7.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "robotframework";
-     repo = "robotframework";
-     tag = "v${version}";
--    hash = "sha256-AJMJb8FN+KynxJXI7s7PwyM/+UpXCtWTcRK/fhCg+io=";
-+    hash = "sha256-G+mmSeTLr6h0e2YCJOpbYaRNZ5M6PXWBYXdn9xGitkM=";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     hash = "sha256-G+mmSeTLr6h0e2YCJOpbYaRNZ5M6PXWBYXdn9xGitkM=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+   nativeCheckInputs = [ jsonschema ];
+ 
+@@ -30,11 +30,11 @@ buildPythonPackage rec {
+     ${python.interpreter} utest/run.py
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     changelog = "https://github.com/robotframework/robotframework/blob/master/doc/releasenotes/rf-${version}.rst";
+     description = "Generic test automation framework";
+     homepage = "https://robotframework.org/";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ bjornfor ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ bjornfor ];
+   };
+ }

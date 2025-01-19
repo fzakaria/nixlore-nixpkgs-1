@@ -1,15 +1,26 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad_1_9: 1.9.4 -> 1.9.5
-Date: Sun, 19 Jan 2025 00:14:04 +0000
-Message-ID: <373852.merged.1737245644@nixpkgs.nixlore.dev>
-In-Reply-To: <373852@nixpkgs.nixlore.dev>
-References: <373852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python312Packages.web3: 6.5.0 -> 7.2.0
+Date: Sun, 19 Jan 2025 00:16:51 +0000
+Message-ID: <373563.rc1921289497@nixpkgs.nixlore.dev>
+In-Reply-To: <373563.rc1918198490@nixpkgs.nixlore.dev>
+References: <373563@nixpkgs.nixlore.dev> <373563.rc1918198490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373852
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373563#discussion_r1921289497
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a27f28c736fc7497962e385183c245e7c67703bf.
+> diff --git a/pkgs/development/python-modules/eth-keyfile/default.nix b/pkgs/development/python-modules/eth-keyfile/default.nix
+> @@ -36,10 +35,11 @@ buildPythonPackage rec {
+>  
+>    pythonImportsCheck = [ "eth_keyfile" ];
+>  
+> -  meta = with lib; {
+> +  meta = {
+> +    changelog = "https://github.com/ethereum/eth-keyfile/blob/v${version}/CHANGELOG.rst";
+>      description = "Tools for handling the encrypted keyfile format used to store private keys";
+>      homepage = "https://github.com/ethereum/eth-keyfile";
+
+done

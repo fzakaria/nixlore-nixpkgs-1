@@ -1,45 +1,255 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/profiles/hardened: add disable option
-Date: Sun, 19 Jan 2025 17:12:51 +0000
-Message-ID: <375114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/profiles/hardened: replace 'with' using inherit and add disable option
+Date: Sun, 19 Jan 2025 17:12:52 +0000
+Message-ID: <375114.patch.958d1fb821de@nixpkgs.nixlore.dev>
+In-Reply-To: <375114@nixpkgs.nixlore.dev>
+References: <375114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375114/commits/958d1fb821de35d0a5ff2e81a7e24728d77508bf
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/profiles/hardened.nix | 224 +++++++++++++++-------------
+ 1 file changed, 118 insertions(+), 106 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375114
-base-commit: 1428a5523b8e8e0f6e6cfa50efaab49cc49d24ce
+diff --git a/nixos/modules/profiles/hardened.nix b/nixos/modules/profiles/hardened.nix
+index 62a9bb90e747..dc3bf597cd4b 100644
+--- a/nixos/modules/profiles/hardened.nix
++++ b/nixos/modules/profiles/hardened.nix
+@@ -12,114 +12,126 @@
+   pkgs,
+   ...
+ }:
++let
++  inherit (lib)
++    mkDefault
++    mkOverride
++    mkEnableOption
++    mkIf
++    maintainers
++    ;
++in
++{
++  options.profiles.hardened = mkEnableOption "hardened" // {
++    default = true;
++    example = false;
++  };
++  config = mkIf config.profiles.hardened {
++    meta = {
++      maintainers = [
++        maintainers.joachifm
++        maintainers.emily
++      ];
++    };
+ 
+-with lib;
++    boot.kernelPackages = mkDefault pkgs.linuxPackages_hardened;
+ 
+-{
+-  meta = {
+-    maintainers = [
+-      maintainers.joachifm
+-      maintainers.emily
++    nix.settings.allowed-users = mkDefault [ "@users" ];
++
++    environment.memoryAllocator.provider = mkDefault "scudo";
++    environment.variables.SCUDO_OPTIONS = mkDefault "ZeroContents=1";
++
++    security.lockKernelModules = mkDefault true;
++
++    security.protectKernelImage = mkDefault true;
++
++    security.allowSimultaneousMultithreading = mkDefault false;
++
++    security.forcePageTableIsolation = mkDefault true;
++
++    # This is required by podman to run containers in rootless mode.
++    security.unprivilegedUsernsClone = mkDefault config.virtualisation.containers.enable;
++
++    security.virtualisation.flushL1DataCache = mkDefault "always";
++
++    security.apparmor.enable = mkDefault true;
++    security.apparmor.killUnconfinedConfinables = mkDefault true;
++
++    boot.kernelParams = [
++      # Don't merge slabs
++      "slab_nomerge"
++
++      # Overwrite free'd pages
++      "page_poison=1"
++
++      # Enable page allocator randomization
++      "page_alloc.shuffle=1"
++
++      # Disable debugfs
++      "debugfs=off"
++    ];
++
++    boot.blacklistedKernelModules = [
++      # Obscure network protocols
++      "ax25"
++      "netrom"
++      "rose"
++
++      # Old or rare or insufficiently audited filesystems
++      "adfs"
++      "affs"
++      "bfs"
++      "befs"
++      "cramfs"
++      "efs"
++      "erofs"
++      "exofs"
++      "freevxfs"
++      "f2fs"
++      "hfs"
++      "hpfs"
++      "jfs"
++      "minix"
++      "nilfs2"
++      "ntfs"
++      "omfs"
++      "qnx4"
++      "qnx6"
++      "sysv"
++      "ufs"
+     ];
+-  };
+ 
+-  boot.kernelPackages = mkDefault pkgs.linuxPackages_hardened;
+-
+-  nix.settings.allowed-users = mkDefault [ "@users" ];
+-
+-  environment.memoryAllocator.provider = mkDefault "scudo";
+-  environment.variables.SCUDO_OPTIONS = mkDefault "ZeroContents=1";
+-
+-  security.lockKernelModules = mkDefault true;
+-
+-  security.protectKernelImage = mkDefault true;
+-
+-  security.allowSimultaneousMultithreading = mkDefault false;
+-
+-  security.forcePageTableIsolation = mkDefault true;
+-
+-  # This is required by podman to run containers in rootless mode.
+-  security.unprivilegedUsernsClone = mkDefault config.virtualisation.containers.enable;
+-
+-  security.virtualisation.flushL1DataCache = mkDefault "always";
+-
+-  security.apparmor.enable = mkDefault true;
+-  security.apparmor.killUnconfinedConfinables = mkDefault true;
+-
+-  boot.kernelParams = [
+-    # Don't merge slabs
+-    "slab_nomerge"
+-
+-    # Overwrite free'd pages
+-    "page_poison=1"
+-
+-    # Enable page allocator randomization
+-    "page_alloc.shuffle=1"
+-
+-    # Disable debugfs
+-    "debugfs=off"
+-  ];
+-
+-  boot.blacklistedKernelModules = [
+-    # Obscure network protocols
+-    "ax25"
+-    "netrom"
+-    "rose"
+-
+-    # Old or rare or insufficiently audited filesystems
+-    "adfs"
+-    "affs"
+-    "bfs"
+-    "befs"
+-    "cramfs"
+-    "efs"
+-    "erofs"
+-    "exofs"
+-    "freevxfs"
+-    "f2fs"
+-    "hfs"
+-    "hpfs"
+-    "jfs"
+-    "minix"
+-    "nilfs2"
+-    "ntfs"
+-    "omfs"
+-    "qnx4"
+-    "qnx6"
+-    "sysv"
+-    "ufs"
+-  ];
+-
+-  # Hide kptrs even for processes with CAP_SYSLOG
+-  boot.kernel.sysctl."kernel.kptr_restrict" = mkOverride 500 2;
+-
+-  # Disable bpf() JIT (to eliminate spray attacks)
+-  boot.kernel.sysctl."net.core.bpf_jit_enable" = mkDefault false;
+-
+-  # Disable ftrace debugging
+-  boot.kernel.sysctl."kernel.ftrace_enabled" = mkDefault false;
+-
+-  # Enable strict reverse path filtering (that is, do not attempt to route
+-  # packets that "obviously" do not belong to the iface's network; dropped
+-  # packets are logged as martians).
+-  boot.kernel.sysctl."net.ipv4.conf.all.log_martians" = mkDefault true;
+-  boot.kernel.sysctl."net.ipv4.conf.all.rp_filter" = mkDefault "1";
+-  boot.kernel.sysctl."net.ipv4.conf.default.log_martians" = mkDefault true;
+-  boot.kernel.sysctl."net.ipv4.conf.default.rp_filter" = mkDefault "1";
+-
+-  # Ignore broadcast ICMP (mitigate SMURF)
+-  boot.kernel.sysctl."net.ipv4.icmp_echo_ignore_broadcasts" = mkDefault true;
+-
+-  # Ignore incoming ICMP redirects (note: default is needed to ensure that the
+-  # setting is applied to interfaces added after the sysctls are set)
+-  boot.kernel.sysctl."net.ipv4.conf.all.accept_redirects" = mkDefault false;
+-  boot.kernel.sysctl."net.ipv4.conf.all.secure_redirects" = mkDefault false;
+-  boot.kernel.sysctl."net.ipv4.conf.default.accept_redirects" = mkDefault false;
+-  boot.kernel.sysctl."net.ipv4.conf.default.secure_redirects" = mkDefault false;
+-  boot.kernel.sysctl."net.ipv6.conf.all.accept_redirects" = mkDefault false;
+-  boot.kernel.sysctl."net.ipv6.conf.default.accept_redirects" = mkDefault false;
+-
+-  # Ignore outgoing ICMP redirects (this is ipv4 only)
+-  boot.kernel.sysctl."net.ipv4.conf.all.send_redirects" = mkDefault false;
+-  boot.kernel.sysctl."net.ipv4.conf.default.send_redirects" = mkDefault false;
++    # Hide kptrs even for processes with CAP_SYSLOG
++    boot.kernel.sysctl."kernel.kptr_restrict" = mkOverride 500 2;
++
++    # Disable bpf() JIT (to eliminate spray attacks)
++    boot.kernel.sysctl."net.core.bpf_jit_enable" = mkDefault false;
++
++    # Disable ftrace debugging
++    boot.kernel.sysctl."kernel.ftrace_enabled" = mkDefault false;
++
++    # Enable strict reverse path filtering (that is, do not attempt to route
++    # packets that "obviously" do not belong to the iface's network; dropped
++    # packets are logged as martians).
++    boot.kernel.sysctl."net.ipv4.conf.all.log_martians" = mkDefault true;
++    boot.kernel.sysctl."net.ipv4.conf.all.rp_filter" = mkDefault "1";
++    boot.kernel.sysctl."net.ipv4.conf.default.log_martians" = mkDefault true;
++    boot.kernel.sysctl."net.ipv4.conf.default.rp_filter" = mkDefault "1";
++
++    # Ignore broadcast ICMP (mitigate SMURF)
++    boot.kernel.sysctl."net.ipv4.icmp_echo_ignore_broadcasts" = mkDefault true;
++
++    # Ignore incoming ICMP redirects (note: default is needed to ensure that the
++    # setting is applied to interfaces added after the sysctls are set)
++    boot.kernel.sysctl."net.ipv4.conf.all.accept_redirects" = mkDefault false;
++    boot.kernel.sysctl."net.ipv4.conf.all.secure_redirects" = mkDefault false;
++    boot.kernel.sysctl."net.ipv4.conf.default.accept_redirects" = mkDefault false;
++    boot.kernel.sysctl."net.ipv4.conf.default.secure_redirects" = mkDefault false;
++    boot.kernel.sysctl."net.ipv6.conf.all.accept_redirects" = mkDefault false;
++    boot.kernel.sysctl."net.ipv6.conf.default.accept_redirects" = mkDefault false;
++
++    # Ignore outgoing ICMP redirects (this is ipv4 only)
++    boot.kernel.sysctl."net.ipv4.conf.all.send_redirects" = mkDefault false;
++    boot.kernel.sysctl."net.ipv4.conf.default.send_redirects" = mkDefault false;
++  };
+ }

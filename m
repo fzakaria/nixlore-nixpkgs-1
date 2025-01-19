@@ -1,24 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] speechd: 0.11.5 -> 0.12.1
-Date: Sun, 19 Jan 2025 15:01:25 +0000
-Message-ID: <375043.rc1921573952@nixpkgs.nixlore.dev>
-In-Reply-To: <375043.patch.089fa2b54207@nixpkgs.nixlore.dev>
-References: <375043@nixpkgs.nixlore.dev> <375043.patch.089fa2b54207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mir: 2.19.2 -> 2.19.3
+Date: Sun, 19 Jan 2025 15:03:36 +0000
+Message-ID: <374857.c2600897290@nixpkgs.nixlore.dev>
+In-Reply-To: <374857@nixpkgs.nixlore.dev>
+References: <374857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375043#discussion_r1921573952
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374857#issuecomment-2600897290
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/speechd/package.nix b/pkgs/by-name/sp/speechd/package.nix
-> @@ -77,9 +77,11 @@ stdenv.mkDerivation rec {
->        libsndfile
->        libao
->        libpulseaudio
-> -      alsa-lib
->        python
->      ]
-
-Looks like it also needs `libsystemd` (`systemdMinimal` package should probably work).
+aarch64-linux VM tests work on my local aarch64-linux machine, failure also exists when OfBorg builds current version of `mir`. Seems to be an issue with the new OfBorg setup, hoping to address this over in #374873.

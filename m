@@ -1,17 +1,17 @@
-From: "lostmsu" <lostmsu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-ef: 9.0.0 -> 9.0.1
-Date: Sun, 19 Jan 2025 23:03:24 +0000
-Message-ID: <374945.r2561112641@nixpkgs.nixlore.dev>
-In-Reply-To: <374945@nixpkgs.nixlore.dev>
-References: <374945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.getopts: init at 1.0.0
+Date: Sun, 19 Jan 2025 23:24:12 +0000
+Message-ID: <374877.c2601064717@nixpkgs.nixlore.dev>
+In-Reply-To: <374877@nixpkgs.nixlore.dev>
+References: <374877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374945#pullrequestreview-2561112641
-X-GitHub-Login: lostmsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374877#issuecomment-2601064717
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: lostmsu <lostmsu@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5113

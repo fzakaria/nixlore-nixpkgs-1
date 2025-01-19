@@ -1,21 +1,46 @@
 From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin-tui: init at v1.0.5
-Date: Sun, 19 Jan 2025 15:07:34 +0000
-Message-ID: <374176.r2561030363@nixpkgs.nixlore.dev>
-In-Reply-To: <374176@nixpkgs.nixlore.dev>
-References: <374176@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_benchexec:_3.21_=E2=86=92_3.27?=
+Date: Sun, 19 Jan 2025 15:27:04 +0000
+Message-ID: <374278.c2600909338@nixpkgs.nixlore.dev>
+In-Reply-To: <374278@nixpkgs.nixlore.dev>
+References: <374278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374176#pullrequestreview-2561030363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374278#issuecomment-2600909338
 X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Looks good to me. Thank you for the contribution.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-No worries. That is exactly what you are supposed and actually required to do to have a clear and concise commit log and not pollute the nixpkgs commit log unnecessarily.
+Command: `nixpkgs-review pr 374278`
 
-Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- benchexec
+- benchexec.dist
+
+### Reviewed points
+
+  :white_check_mark: 14 | :red_circle: 0
+- [x] Package name [fits the guidelines](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming).
+  - [x] Package version [fits the guidelines](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning).
+  - [x] The commit text [fits the guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions).
+  - [x] Package maintainers are notified.
+    - The continuous integration system will make GitHub notify users based on the submitted changes, but it can happen that it misses some of the package maintainers.
+  - [x] `meta` field information [fits the guidelines](https://github.com/NixOS/nixpkgs/edit/master/pkgs/README.md#meta-attributes) and contain the correct information:
+    - [x] License can change with version updates, so it should be checked to match the upstream license.
+    - [x] If the package has no maintainer, a maintainer must be set. This can be the update submitter or a community member that accepts to take maintainership of the package.
+  - [x] The code contains no typos.
+  - [x] The package builds locally on x86_64-linux.
+  - [x] All executables run on x86_64-linux.
+  - [x] All executables tested on x86_64-linux.
+  - [x] All depending packages build.
+  - [x] Patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed.
+  - [x] Patches that are remotely available are fetched rather than vendored.

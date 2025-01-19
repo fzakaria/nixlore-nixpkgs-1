@@ -1,15 +1,55 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tinycc: 0.9.27-unstable-2022-07-15 -> 0.9.27-unstable-2025-01-06
-Date: Sun, 19 Jan 2025 11:20:25 +0000
-Message-ID: <374684.merged.1737285625@nixpkgs.nixlore.dev>
-In-Reply-To: <374684@nixpkgs.nixlore.dev>
-References: <374684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.setupmeta: 3.6.0 -> 3.6.1
+Date: Sun, 19 Jan 2025 11:20:52 +0000
+Message-ID: <375011.c2600816429@nixpkgs.nixlore.dev>
+In-Reply-To: <375011@nixpkgs.nixlore.dev>
+References: <375011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374684
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375011#issuecomment-2600816429
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 133940fb2ae1adffa4fb5d244103d4fdb9180e75.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375011`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python312Packages.setupmeta
+- python313Packages.setupmeta
+- stacs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python312Packages.setupmeta
+- python313Packages.setupmeta
+- stacs
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- python312Packages.setupmeta
+- python313Packages.setupmeta
+- stacs
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- python312Packages.setupmeta
+- python313Packages.setupmeta
+- stacs

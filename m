@@ -1,27 +1,30 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP sparkle: init at 2.6.4
-Date: Sun, 19 Jan 2025 07:53:24 +0000
-Message-ID: <374790.rc1921493342@nixpkgs.nixlore.dev>
-In-Reply-To: <374790.rc1921285787@nixpkgs.nixlore.dev>
-References: <374790@nixpkgs.nixlore.dev> <374790.rc1921285787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] regolith: init at 1.5.1
+Date: Sun, 19 Jan 2025 07:55:59 +0000
+Message-ID: <374961.rc1921493822@nixpkgs.nixlore.dev>
+In-Reply-To: <374961.patch.e48e51ee81b3@nixpkgs.nixlore.dev>
+References: <374961@nixpkgs.nixlore.dev> <374961.patch.e48e51ee81b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374790#discussion_r1921493342
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374961#discussion_r1921493822
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/sparkle/package.nix b/pkgs/by-name/sp/sparkle/package.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/by-name/re/regolith/package.nix b/pkgs/by-name/re/regolith/package.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +stdenvNoCC.mkDerivation (finalAttrs: {
-> +  pname = "sparkle";
-> +  version = "2.6.4";
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +}:
+> +buildGoModule rec {
+> +  pname = "regolith";
+> +  version = "1.5.1";
 > +
-> +  src = fetchurl {
-> +    url = "https://github.com/sparkle-project/Sparkle/releases/download/${finalAttrs.version}/Sparkle-${finalAttrs.version}.tar.xz";
-> +    hash = "sha256-UGEqBgOKvJMfFgEdeQO4Mmo2LBB02rzLcYQEzo5YXws=";
-> +  };
+> +  src = fetchFromGitHub {
 
-Because I am fetching the prebuilt binary from GH releases instead of building from source. I unfortunately couldn't get `xcodebuild` and `xcbuildHook` to work (`xcbuild` just segfaults, and I don't know a way to get normal `xcodebuild` in the sandbox 😕).
+Can we add an automatic package update script using `nix-update`? See [documentation](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#automatic-package-updates). Try to manually test it by first manually decreasing the version and running `nix-shell maintainers/scripts/update.nix --argstr package <package_name>`.
+```nix
+passthru.updateScript = nix-update-script { };
+```

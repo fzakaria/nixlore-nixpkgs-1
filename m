@@ -1,13 +1,13 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] loopwm: 1.1.1 -> 1.2.0
-Date: Sun, 19 Jan 2025 15:44:32 +0000
-Message-ID: <371732.rc1921582050@nixpkgs.nixlore.dev>
-In-Reply-To: <371732.patch.d5f1d13dc22b@nixpkgs.nixlore.dev>
-References: <371732@nixpkgs.nixlore.dev> <371732.patch.d5f1d13dc22b@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jan 2025 16:39:50 +0000
+Message-ID: <371732.rc1921591172@nixpkgs.nixlore.dev>
+In-Reply-To: <371732.rc1921582050@nixpkgs.nixlore.dev>
+References: <371732@nixpkgs.nixlore.dev> <371732.rc1921582050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371732#discussion_r1921582050
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371732#discussion_r1921591172
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-MofFucp/GUquU7Bx4gePIWSSrAqFUf0q59IM8MgJIPs=";
 >    };
 
-why not fetchFromGitHub?
+Do you mean fetching the source and compile it?
+
+It needs to be signed, and we have a very old Swift version here on nixpkgs, not sure it will work (not to mention the xcrun replacement that tends to break quite often...).
+The best solution imho is to fetch the pre-compiled (and signed) app and installed directly.
+
+Update: forgot also to mention the most important reason, we can't resort to Xcode to compile macOS apps because of its strict licensing.

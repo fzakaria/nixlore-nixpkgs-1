@@ -1,17 +1,17 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traefik: 3.2.2 -> 3.3.2
-Date: Sun, 19 Jan 2025 01:08:08 +0000
-Message-ID: <374167.r2560732335@nixpkgs.nixlore.dev>
-In-Reply-To: <374167@nixpkgs.nixlore.dev>
-References: <374167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitwatch: add missing runtime dependencies
+Date: Sun, 19 Jan 2025 01:18:41 +0000
+Message-ID: <374343.c2600377838@nixpkgs.nixlore.dev>
+In-Reply-To: <374343@nixpkgs.nixlore.dev>
+References: <374343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374167#pullrequestreview-2560732335
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374343#issuecomment-2600377838
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Thank you! Sorry for mistakes
 
-Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
+Not really your fault IMO, even `nix-shell --pure` will still add `stdenv` to the shell closure, which masks the problem

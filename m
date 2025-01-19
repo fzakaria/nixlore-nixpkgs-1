@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] neovim: enable autoconfigure by default
-Date: Sun, 19 Jan 2025 15:07:08 +0000
-Message-ID: <374653.c2600899085@nixpkgs.nixlore.dev>
-In-Reply-To: <374653@nixpkgs.nixlore.dev>
-References: <374653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] materialgram: 5.9.0.1 -> 5.10.3.1
+Date: Sun, 19 Jan 2025 15:07:21 +0000
+Message-ID: <374910.merged.1737299241@nixpkgs.nixlore.dev>
+In-Reply-To: <374910@nixpkgs.nixlore.dev>
+References: <374910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374653#issuecomment-2600899085
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374910
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-now that I think about it, this might need a mention in nixos release notes. I prefer to focus on some other issues for now but let's try to add some release notes before nixos 25.05
+Merged into master as 154e03e60ca039a1b33aaf826947c234ad144a99.

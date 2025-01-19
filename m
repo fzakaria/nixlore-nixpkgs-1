@@ -1,47 +1,45 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/test-driver: fix OCR
-Date: Sun, 19 Jan 2025 15:42:50 +0000
-Message-ID: <375091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/test-driver: fix OCR
+Date: Sun, 19 Jan 2025 15:42:51 +0000
+Message-ID: <375091.patch.84b216c2a6f4@nixpkgs.nixlore.dev>
+In-Reply-To: <375091@nixpkgs.nixlore.dev>
+References: <375091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375091/commits/84b216c2a6f459fd7008b2eb8abdaf98851a6b04
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know why it doesn't want to do TIFF now, but there's also absolutely no reason for it to be TIFF anyway, so let's just use an image format that is actually sane.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I don't know why it doesn't want to do TIFF now, but there's also
+absolutely no reason for it to be TIFF anyway, so let's just use
+an image format that is actually sane.
 ---
+ nixos/lib/test-driver/src/test_driver/machine.py | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375091
-base-commit: 101c250fba1c193b8df7bc30d7fe9a840f0c01ce
+diff --git a/nixos/lib/test-driver/src/test_driver/machine.py b/nixos/lib/test-driver/src/test_driver/machine.py
+index b554f7316779..7e335f7f1c56 100644
+--- a/nixos/lib/test-driver/src/test_driver/machine.py
++++ b/nixos/lib/test-driver/src/test_driver/machine.py
+@@ -105,14 +105,16 @@ def _perform_ocr_on_screenshot(
+ 
+     tess_args = "-c debug_file=/dev/null --psm 11"
+ 
+-    cmd = f"convert {magick_args} '{screenshot_path}' 'tiff:{screenshot_path}.tiff'"
++    cmd = f"magick convert {magick_args} '{screenshot_path}' '{screenshot_path}.png'"
+     ret = subprocess.run(cmd, shell=True, capture_output=True)
+     if ret.returncode != 0:
+-        raise Exception(f"TIFF conversion failed with exit code {ret.returncode}")
++        raise Exception(
++            f"Image processing failed with exit code {ret.returncode}, stdout: {ret.stdout.decode()}, stderr: {ret.stderr.decode()}"
++        )
+ 
+     model_results = []
+     for model_id in model_ids:
+-        cmd = f"tesseract '{screenshot_path}.tiff' - {tess_args} --oem '{model_id}'"
++        cmd = f"tesseract '{screenshot_path}.png' - {tess_args} --oem '{model_id}'"
+         ret = subprocess.run(cmd, shell=True, capture_output=True)
+         if ret.returncode != 0:
+             raise Exception(f"OCR failed with exit code {ret.returncode}")

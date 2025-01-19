@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.visualization-spectrum: 20.2.0 -> 21.0.2
-Date: Sun, 19 Jan 2025 17:53:29 +0000
-Message-ID: <374943.merged.1737309209@nixpkgs.nixlore.dev>
-In-Reply-To: <374943@nixpkgs.nixlore.dev>
-References: <374943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] python312Packages.netbox-interface-synchronization: init at 4.1.4
+Date: Sun, 19 Jan 2025 17:56:23 +0000
+Message-ID: <374621.c2600961000@nixpkgs.nixlore.dev>
+In-Reply-To: <374621@nixpkgs.nixlore.dev>
+References: <374621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374943
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374621#issuecomment-2600961000
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9aa816c85231202f2a5b6645434ba911df91c66.
+It builds fine for python 3.11 on master. But since this is a new package, a build failure here is not a regression either.
+
+It complains about a missing `attrs`, which is interesting in light of https://github.com/NixOS/nixpkgs/pull/374138#issuecomment-2596320874 @felbinger.

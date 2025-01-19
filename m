@@ -1,17 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add a reference to review threads in PR template
-Date: Sun, 19 Jan 2025 12:12:22 +0000
-Message-ID: <357528.c2600833513@nixpkgs.nixlore.dev>
-In-Reply-To: <357528@nixpkgs.nixlore.dev>
-References: <357528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] re2c: 3.1 -> 4.0.1
+Date: Sun, 19 Jan 2025 13:22:27 +0000
+Message-ID: <357342.c2600859680@nixpkgs.nixlore.dev>
+In-Reply-To: <357342@nixpkgs.nixlore.dev>
+References: <357342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357528#issuecomment-2600833513
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357342#issuecomment-2600859680
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am just trying to solve problem of people submitting PRs and not understanding, how to get attention to them. So just linking it in CONTRIBUTING.md won't do, cause nobody reads that tome. (imo that's a whole other issue)
+`4.0` Has no incompatible changes compared to `3.1` (/cc @skvadrik to keep me honest).
 
-Related: https://github.com/NixOS/nixpkgs/pull/353578#issuecomment-2590900816
+The only change is a bunch of warnings that were enabled by default. And at a glance the warnings look legitimate and don't seem to report build failures.
+
+Do you see the build failures in` nixpkgs` (or anywhere else)? Which attributes are unhappy?

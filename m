@@ -1,27 +1,33 @@
-From: "x123" <x123@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crusader: init at 0.3.2
-Date: Sun, 19 Jan 2025 13:18:45 +0000
-Message-ID: <374879.rc1921552465@nixpkgs.nixlore.dev>
-In-Reply-To: <374879.rc1921547110@nixpkgs.nixlore.dev>
-References: <374879@nixpkgs.nixlore.dev> <374879.rc1921547110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] regolith: init at 1.5.1
+Date: Sun, 19 Jan 2025 13:22:11 +0000
+Message-ID: <374961.rc1921553068@nixpkgs.nixlore.dev>
+In-Reply-To: <374961.patch.e48e51ee81b3@nixpkgs.nixlore.dev>
+References: <374961@nixpkgs.nixlore.dev> <374961.patch.e48e51ee81b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374879#discussion_r1921552465
-X-GitHub-Login: x123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374961#discussion_r1921553068
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crusader/package.nix b/pkgs/by-name/cr/crusader/package.nix
-> @@ -0,0 +1,65 @@
+> diff --git a/pkgs/by-name/re/regolith/package.nix b/pkgs/by-name/re/regolith/package.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> +    repo = "crusader";
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-M5zMOOYDS91p0EuDSlQ3K6eiVQpbX6953q+cXBMix2s=";
-> +  };
 > +
-> +  sourceRoot = "${src.name}/src";
+> +  vendorHash = "sha256-+4J4Z7lhbAphi6WUEJN9pzNXf6ROUKqN4NdKI2sQSW0=";
 > +
-> +  cargoDeps = rustPlatform.fetchCargoVendor {
+> +  ldflags = [
+> +    "-X main.buildSource=nix"
+> +    "-X main.version=${version}"
+> +  ];
+> +
 
-Isn't that what I'm doing by specifying `hash` to `rustPlatform.fetchCargoVendor`?
+```suggestion
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  versionCheckProgramArg = "--version";
+  doInstallCheck = true;
+
+```

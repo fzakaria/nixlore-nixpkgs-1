@@ -1,26 +1,29 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] upscayl: darwin support, add darwin maintainer
-Date: Sun, 19 Jan 2025 16:38:21 +0000
-Message-ID: <372657.c2600935448@nixpkgs.nixlore.dev>
-In-Reply-To: <372657@nixpkgs.nixlore.dev>
-References: <372657@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jan 2025 16:41:01 +0000
+Message-ID: <372657.rc1921591484@nixpkgs.nixlore.dev>
+In-Reply-To: <372657.rc1921581664@nixpkgs.nixlore.dev>
+References: <372657@nixpkgs.nixlore.dev> <372657.rc1921581664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372657#issuecomment-2600935448
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372657#discussion_r1921591484
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/up/upscayl/darwin.nix b/pkgs/by-name/up/upscayl/darwin.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  unzip,
+> +  makeWrapper,
+> +
+> +  pname,
+> +  version,
+> +  meta,
+> +  src,
+> +}:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Could you please elaborate on this?
 
-Command: `nixpkgs-review pr 372657`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- upscayl
+This is a common pattern to separate non-nixpkgs inputs

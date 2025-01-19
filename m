@@ -1,29 +1,26 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pbzip2: fix clang-19 build
-Date: Sun, 19 Jan 2025 15:39:00 +0000
-Message-ID: <371515.rc1921580955@nixpkgs.nixlore.dev>
-In-Reply-To: <371515.rc1921576444@nixpkgs.nixlore.dev>
-References: <371515@nixpkgs.nixlore.dev> <371515.rc1921576444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] archaeology: init at 1.4
+Date: Sun, 19 Jan 2025 16:54:32 +0000
+Message-ID: <371294.c2600940970@nixpkgs.nixlore.dev>
+In-Reply-To: <371294@nixpkgs.nixlore.dev>
+References: <371294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371515#discussion_r1921580955
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371294#issuecomment-2600940970
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pb/pbzip2/package.nix b/pkgs/by-name/pb/pbzip2/package.nix
-> @@ -18,13 +19,29 @@ stdenv.mkDerivation rec {
-> [...]
-> +      hash = "sha256-/twP8HyHP4cAVgb5cUPq0CgDxUgDYPdd9haH9wDOrz8=";
-> +    })
-> +  ];
->  
-> -  preBuild = "substituteInPlace Makefile --replace g++ c++";
-> +  postPatch = ''
-> +    substituteInPlace pbzip2.cpp \
-> +      --replace-fail '"PRIuMAX"' '" PRIuMAX "'
+## `nixpkgs-review` result
 
-eh freebsd does the same thing as us in their Makefile.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/freebsd/freebsd-ports/blob/974d3ff054965d2bd2ab884a0579ed06c5a08b07/archivers/pbzip2/Makefile#L18
+Command: `nixpkgs-review pr 371294`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- archaeology

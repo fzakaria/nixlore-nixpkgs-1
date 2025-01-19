@@ -1,41 +1,29 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] python312Packages.netbox-interface-synchronization: init at 4.1.4
-Date: Sun, 19 Jan 2025 11:49:19 +0000
-Message-ID: <374621.c2600825672@nixpkgs.nixlore.dev>
-In-Reply-To: <374621@nixpkgs.nixlore.dev>
-References: <374621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.astropy: disable flaky test
+Date: Sun, 19 Jan 2025 11:49:20 +0000
+Message-ID: <375032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374621#issuecomment-2600825672
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375032
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Previously failed: https://paste.fliegendewurst.eu/jOoXaa.log
+`Unreliable test timings! On an initial run, this test took 250.35ms, which exceeded the deadline of 200.00ms, but on a subsequent run it took 6.60 ms, which did not. If you expect this sort of variability in your test timings, consider turning deadlines off for this test by setting deadline=None.`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I don't see where to set `deadline=None`. I tried `--disable-deadlines` which did not work.
 
-Command: `nixpkgs-review pr 374621`
+## Things done
 
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- python311Packages.netbox-interface-synchronization <https://gist.github.com/natsukium/b49ec50dd37eb7957f7e03dedc3b58a4>
-
-  :white_check_mark: 1 package built:
-
-- python312Packages.netbox-interface-synchronization
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- python311Packages.netbox-interface-synchronization <https://gist.github.com/natsukium/e42590131cb071b59ddf5eb3d9cd213d>
-
-  :white_check_mark: 1 package built:
-
-- python312Packages.netbox-interface-synchronization
+GitHub: https://github.com/NixOS/nixpkgs/pull/375032
+base-commit: d8d3d5f5ded480b81e3760b169a029c2689d4335

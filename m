@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.albucore: 0.0.21 -> 0.0.23
-Date: Sat, 18 Jan 2025 21:03:22 +0000
-Message-ID: <366377.closed.1737234202@nixpkgs.nixlore.dev>
-In-Reply-To: <366377@nixpkgs.nixlore.dev>
-References: <366377@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: xpadneo
+Date: Sun, 19 Jan 2025 10:03:49 +0000
+Message-ID: <366090.c2600790682@nixpkgs.nixlore.dev>
+In-Reply-To: <366090@nixpkgs.nixlore.dev>
+References: <366090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366377
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366090#issuecomment-2600790682
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing since NixOS 24.05 is EOL and this isn't an issue in the latest supported versions of NixOS (24.11 & unstable).

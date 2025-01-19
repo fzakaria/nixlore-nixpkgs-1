@@ -1,19 +1,26 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.robotframework: 7.1.1 -> 7.2
-Date: Sun, 19 Jan 2025 15:56:07 +0000
-Message-ID: <375022.r2561039753@nixpkgs.nixlore.dev>
-In-Reply-To: <375022@nixpkgs.nixlore.dev>
-References: <375022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crusader: init at 0.3.2
+Date: Sun, 19 Jan 2025 15:58:42 +0000
+Message-ID: <374879.c2600921866@nixpkgs.nixlore.dev>
+In-Reply-To: <374879@nixpkgs.nixlore.dev>
+References: <374879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375022#pullrequestreview-2561039753
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374879#issuecomment-2600921866
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-The remaining build errors are not regressions.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Command: `nixpkgs-review pr 374879`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- crusader

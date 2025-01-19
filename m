@@ -1,72 +1,32 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgda: fix mysql
-Date: Sun, 19 Jan 2025 14:16:30 +0000
-Message-ID: <375044.c2600880213@nixpkgs.nixlore.dev>
-In-Reply-To: <375044@nixpkgs.nixlore.dev>
-References: <375044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson.setupHook: build test targets
+Date: Sun, 19 Jan 2025 14:20:11 +0000
+Message-ID: <374564.rc1921565570@nixpkgs.nixlore.dev>
+In-Reply-To: <374564.rc1921304550@nixpkgs.nixlore.dev>
+References: <374564@nixpkgs.nixlore.dev> <374564.rc1921304550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375044#issuecomment-2600880213
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374564#discussion_r1921565570
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# [nixpkgs-reviewd](https://github.com/Bot-wxt1221/nixpkgs-reviewd) workflow finished
+> diff --git a/pkgs/by-name/me/meson/setup-hook.sh b/pkgs/by-name/me/meson/setup-hook.sh
+> @@ -58,6 +58,14 @@ mesonCheckPhase() {
+>          flagsArray+=("--timeout-multiplier=0")
+>      fi
+>  
+> +    # Parallel building is enabled by default.
+> +    local buildCores=1
+> +    if [ "${enableParallelBuilding-1}" ]; then
 
-**Status and logs**: https://github.com/Bot-wxt1221/nixpkgs-reviewd/actions/runs/12854090852
+#TIL  
 
-## `nixpkgs-review` result
+ripgrepping through nixpkgs I found a few examples. This is not the only way out there but it's already used so fine by me (ACK?).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 375044`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- gtkd
-- libgda
-- planner
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 375044`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- gtkd
-- libgda
-- planner
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 375044`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 13 packages built:
-
-- glom
-- glom.dev
-- glom.devdoc
-- glom.doc
-- glom.lib
-- gnomeExtensions.pano
-- gtkd
-- libgda
-- libgdamm
-- libgdamm.dev
-- planner
-- sequeler
-- tilix
+there is also:
+- `if [[ -n "${enableParallelBuilding-}" ]]; then`
+- `if [[ -z ${enableParallelBuilding-} ]]; then`
+- `''${enableParallelBuilding:+-j$NIX_BUILD_CORES}"` which expands into a flag
+- `if [[ ! -v enableParallelBuilding || -n "${enableParallelBuilding-}" ]]; then`: which I found in haredo

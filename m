@@ -1,19 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "rodarima" <rodarima@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.astropy: disable flaky test
-Date: Sun, 19 Jan 2025 20:01:47 +0000
-Message-ID: <375032.c2601001768@nixpkgs.nixlore.dev>
-In-Reply-To: <375032@nixpkgs.nixlore.dev>
-References: <375032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dillo: 3.1.1 -> 3.2.0
+Date: Sun, 19 Jan 2025 20:03:02 +0000
+Message-ID: <374924.c2601002228@nixpkgs.nixlore.dev>
+In-Reply-To: <374924@nixpkgs.nixlore.dev>
+References: <374924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375032#issuecomment-2601001768
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374924#issuecomment-2601002228
+X-GitHub-Login: rodarima
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks again for another PR. I asked upstream for a better solution here:
-
-- https://github.com/astropy/astropy/issues/17649
-
-Let's give them a few days.
+You may want to add libwebp as dependecy too.

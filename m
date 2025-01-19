@@ -1,73 +1,15 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/tests/installer: introduce `lix-simple` variant
-Date: Sun, 19 Jan 2025 11:45:04 +0000
-Message-ID: <375030.patch.f09aabfa6745@nixpkgs.nixlore.dev>
-In-Reply-To: <375030@nixpkgs.nixlore.dev>
-References: <375030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp-utilities: 5.27.1 -> 5.27.2
+Date: Sun, 19 Jan 2025 11:46:19 +0000
+Message-ID: <374993.merged.1737287179@nixpkgs.nixlore.dev>
+In-Reply-To: <374993@nixpkgs.nixlore.dev>
+References: <374993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375030/commits/f09aabfa6745dc48078156958393cfe18999391e
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374993
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An installer tests exacerbates the distribution packaging but in the
-case of NixOS: the Nix package manager implementation.
-
-As part of our classical release management process, the Lix team tests
-whether a NixOS system installs just fine with Lix or not.
-
-To avoid bloating the CI needlessly and keeping it simple, we only
-introduce it on the simple variant and give a general way to pipe a Nix
-implementation inside of an installer test.
-
-Change-Id: I781da14475867dc2d946b740bad10af5de79ec5a
-Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
----
- nixos/tests/installer.nix                    | 5 +++++
- pkgs/tools/package-management/lix/common.nix | 1 +
- 2 files changed, 6 insertions(+)
-
-diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-index 6be3346d9850..db9fccaa2bb4 100644
---- a/nixos/tests/installer.nix
-+++ b/nixos/tests/installer.nix
-@@ -638,6 +638,7 @@ let
-       clevisTest ? false,
-       clevisFallbackTest ? false,
-       disableFileSystems ? false,
-+      selectNixPackage ? pkgs: pkgs.nixStable,
-     }:
-     let
-       isEfi = bootLoader == "systemd-boot" || (bootLoader == "grub" && grubUseEfi);
-@@ -701,6 +702,7 @@ let
-             virtualisation.rootDevice = "/dev/vdb";
- 
-             hardware.enableAllFirmware = mkForce false;
-+            nix.package = selectNixPackage pkgs;
- 
-             # The test cannot access the network, so any packages we
-             # need must be included in the VM.
-@@ -1101,6 +1103,9 @@ in
-   # The (almost) simplest partitioning scheme: a swap partition and
-   # one big filesystem partition.
-   simple = makeInstallerTest "simple" simple-test-config;
-+  lix-simple = makeInstallerTest "simple" simple-test-config // {
-+    selectNixPackage = pkgs: pkgs.lix;
-+  };
- 
-   switchToFlake = makeInstallerTest "switch-to-flake" simple-test-config-flake;
- 
-diff --git a/pkgs/tools/package-management/lix/common.nix b/pkgs/tools/package-management/lix/common.nix
-index f28dd734bd45..37ba3644564d 100644
---- a/pkgs/tools/package-management/lix/common.nix
-+++ b/pkgs/tools/package-management/lix/common.nix
-@@ -341,6 +341,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit aws-sdk-cpp boehmgc;
-     tests = {
-       misc = nixosTests.nix-misc.lix;
-+      installer = nixosTests.installer.lix-simple;
-     };
-   };
- 
+Merged into master as 97c3c86ec9b3db42ce2b014ec2b278d2b46fe8b1.

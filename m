@@ -1,12 +1,12 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.word2number: init at 1.1
-Date: Sun, 19 Jan 2025 18:16:22 +0000
-Message-ID: <375125.patch.33f5f7a0e5bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.tqdm-multiprocess: init at 0.0.11
+Date: Sun, 19 Jan 2025 18:16:23 +0000
+Message-ID: <375125.patch.3904ee40f63e@nixpkgs.nixlore.dev>
 In-Reply-To: <375125@nixpkgs.nixlore.dev>
 References: <375125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375125/commits/33f5f7a0e5bcc01e0d11ccefbd8456af23e08bef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375125/commits/3904ee40f63e4c75acc7b4772078611cf9e3abbb
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,36 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
 ---
- .../python-modules/word2number/default.nix    | 45 +++++++++++++++++++
+ .../tqdm-multiprocess/default.nix             | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/word2number/default.nix
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tqdm-multiprocess/default.nix
 
-diff --git a/pkgs/development/python-modules/word2number/default.nix b/pkgs/development/python-modules/word2number/default.nix
+diff --git a/pkgs/development/python-modules/tqdm-multiprocess/default.nix b/pkgs/development/python-modules/tqdm-multiprocess/default.nix
 new file mode 100644
-index 000000000000..fbfc25cf889f
+index 000000000000..812a694078d0
 --- /dev/null
-+++ b/pkgs/development/python-modules/word2number/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/tqdm-multiprocess/default.nix
+@@ -0,0 +1,41 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools-scm,
-+  future,
-+  python,
++  tqdm,
++  colorama,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "word2number";
-+  version = "1.1";
++buildPythonPackage {
++  pname = "tqdm-multiprocess";
++  version = "0.0.11";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "akshaynagpal";
-+    repo = "w2n";
-+    tag = version;
-+    hash = "sha256-dgHPEfieNDZnP6+YvywvN3ZzmeICav0WMYKkWDSJ/LE=";
++    owner = "EleutherAI";
++    repo = "tqdm-multiprocess";
++    rev = "fccefc473595055bf3a5e74bcf8a75b3a9517638";
++    hash = "sha256-nQeFPwF5OasOYrVs7kLG/Uz6pf1FKxar4ygggo8s4ZM=";
 +  };
 +
 +  build-system = [
@@ -51,35 +51,31 @@ index 000000000000..fbfc25cf889f
 +  ];
 +
 +  dependencies = [
-+    future
++    colorama
++    tqdm
 +  ];
 +
 +  pythonImportsCheck = [
-+    "word2number"
++    "tqdm_multiprocess"
 +  ];
 +
-+  checkPhase = ''
-+    ${lib.getExe python} unit_testing.py
-+  '';
-+
 +  meta = {
-+    changelog = "https://github.com/akshaynagpal/w2n/releases/tag/${version}";
-+    description = "Convert number words (eg. twenty one) to numeric digits (21)";
-+    homepage = "http://w2n.readthedocs.io/";
++    description = "Support multiple worker processes, each with multiple tqdm progress bars, displaying them cleanly through the main process";
++    homepage = "https://github.com/EleutherAI/tqdm-multiprocess";
 +    license = [ lib.licenses.mit ];
 +    maintainers = [ lib.maintainers.booxter ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 28a3a37924f0..bef5491866bc 100644
+index bef5491866bc..9f56f2c03415 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18152,6 +18152,8 @@ self: super: with self; {
+@@ -16401,6 +16401,8 @@ self: super: with self; {
  
-   woodblock = callPackage ../development/python-modules/woodblock { };
+   tqdm = callPackage ../development/python-modules/tqdm { };
  
-+  word2number = callPackage ../development/python-modules/word2number { };
++  tqdm-multiprocess = callPackage ../development/python-modules/tqdm-multiprocess { };
 +
-   wordcloud = callPackage ../development/python-modules/wordcloud { };
+   traceback2 = callPackage ../development/python-modules/traceback2 { };
  
-   wordfreq = callPackage ../development/python-modules/wordfreq { };
+   tracerite = callPackage ../development/python-modules/tracerite { };

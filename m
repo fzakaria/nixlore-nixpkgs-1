@@ -1,101 +1,23 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "ius" <ius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python313Packages.sigstore: 3.5.3 -> 3.6.1
-Date: Sun, 19 Jan 2025 11:07:22 +0000
-Message-ID: <374983.c2600812066@nixpkgs.nixlore.dev>
-In-Reply-To: <374983@nixpkgs.nixlore.dev>
-References: <374983@nixpkgs.nixlore.dev>
+Subject: Re: zap-chip: apack.json missing
+Date: Sun, 19 Jan 2025 11:09:42 +0000
+Message-ID: <374582.c2600812789@nixpkgs.nixlore.dev>
+In-Reply-To: <374582@nixpkgs.nixlore.dev>
+References: <374582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374983#issuecomment-2600812066
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374582#issuecomment-2600812789
+X-GitHub-Login: ius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# [nixpkgs-reviewd](https://github.com/Bot-wxt1221/nixpkgs-reviewd) workflow finished
+Just to clarify, the apack thing does not involve the ZAP GUI - at least not for me. My use case is just using it with the slc command line utility. Unfortunately that one isn't packaged in nixpkgs - I only have an [out-of-tree package](https://github.com/ius/zbminir2/blob/master/nix/slc.nix) for it.
 
-**Status and logs**: https://github.com/Bot-wxt1221/nixpkgs-reviewd/actions/runs/12852737200
+(Would be nice to have that in nixpkgs as well, if it wasn't for the fact that Silabs doesn't provide versioned downloads and updates it every few months)
 
-## `nixpkgs-review` result
+----
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+As for the GUI: just a little. It's the same GUI Silabs embeds in Simplicity Studio (i.e. their MCU IDE) for Zigbee cluster configuration.
 
-Command: `nixpkgs-review pr 374983`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 16 packages built:
-
-- python312Packages.betterproto
-- python312Packages.betterproto.dist
-- python312Packages.rfc3161-client
-- python312Packages.rfc3161-client.dist
-- python312Packages.sigstore
-- python312Packages.sigstore-protobuf-specs
-- python312Packages.sigstore-protobuf-specs.dist
-- python312Packages.sigstore.dist
-- python313Packages.betterproto
-- python313Packages.betterproto.dist
-- python313Packages.rfc3161-client
-- python313Packages.rfc3161-client.dist
-- python313Packages.sigstore
-- python313Packages.sigstore-protobuf-specs
-- python313Packages.sigstore-protobuf-specs.dist
-- python313Packages.sigstore.dist
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 374983`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 16 packages built:
-
-- python312Packages.betterproto
-- python312Packages.betterproto.dist
-- python312Packages.rfc3161-client
-- python312Packages.rfc3161-client.dist
-- python312Packages.sigstore
-- python312Packages.sigstore-protobuf-specs
-- python312Packages.sigstore-protobuf-specs.dist
-- python312Packages.sigstore.dist
-- python313Packages.betterproto
-- python313Packages.betterproto.dist
-- python313Packages.rfc3161-client
-- python313Packages.rfc3161-client.dist
-- python313Packages.sigstore
-- python313Packages.sigstore-protobuf-specs
-- python313Packages.sigstore-protobuf-specs.dist
-- python313Packages.sigstore.dist
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 374983`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- python312Packages.betterproto
-- python312Packages.betterproto.dist
-- python312Packages.rfc3161-client
-- python312Packages.rfc3161-client.dist
-- python312Packages.sigstore
-- python312Packages.sigstore-protobuf-specs
-- python312Packages.sigstore-protobuf-specs.dist
-- python312Packages.sigstore.dist
-- python313Packages.betterproto
-- python313Packages.betterproto.dist
-- python313Packages.rfc3161-client
-- python313Packages.rfc3161-client.dist
-- python313Packages.sigstore
-- python313Packages.sigstore-protobuf-specs
-- python313Packages.sigstore-protobuf-specs.dist
-- python313Packages.sigstore.dist
+To test that, you can load a `zcl_config.zap` file from their SDK, e.g. [zcl_config.zap](https://github.com/SiliconLabs/simplicity_sdk/blob/sisdk-2024.12/protocol/zigbee/app/projects/z3/zigbee_z3_light/config/zcl/zcl_config.zap) (passing it as a command line argument works). It does allow me to browse the cluster configuration, but it shows some errors and the 'generate' button doesn't do anything (afaik it's supposed to generate header files for inclusion in a C project).

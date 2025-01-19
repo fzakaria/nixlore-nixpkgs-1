@@ -1,26 +1,17 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sunshine: pin to boost186
-Date: Sun, 19 Jan 2025 14:58:03 +0000
-Message-ID: <375077.c2600895069@nixpkgs.nixlore.dev>
-In-Reply-To: <375077@nixpkgs.nixlore.dev>
-References: <375077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscontrol: 4.15.4 -> 4.15.5
+Date: Sun, 19 Jan 2025 14:59:53 +0000
+Message-ID: <375060.r2561028826@nixpkgs.nixlore.dev>
+In-Reply-To: <375060@nixpkgs.nixlore.dev>
+References: <375060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375077#issuecomment-2600895069
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375060#pullrequestreview-2561028826
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 375077`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sunshine
+Reviewed-by: momeemt <momeemt@users.noreply.github.com>

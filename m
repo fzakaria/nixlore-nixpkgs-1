@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] mastodon: 4.3.2 -> 4.3.3
-Date: Sun, 19 Jan 2025 20:01:21 +0000
-Message-ID: <374783.merged.1737316881@nixpkgs.nixlore.dev>
-In-Reply-To: <374783@nixpkgs.nixlore.dev>
-References: <374783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.astropy: disable flaky test
+Date: Sun, 19 Jan 2025 20:01:47 +0000
+Message-ID: <375032.c2601001768@nixpkgs.nixlore.dev>
+In-Reply-To: <375032@nixpkgs.nixlore.dev>
+References: <375032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374783
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375032#issuecomment-2601001768
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 08e9df6c6126655718a197f5f1274d00206d92cb.
+Thanks again for another PR. I asked upstream for a better solution here:
+
+- https://github.com/astropy/astropy/issues/17649
+
+Let's give them a few days.

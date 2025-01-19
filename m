@@ -1,27 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "corbinwunderlich" <corbinwunderlich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] boost: Split python module into separate derivation
-Date: Sun, 19 Jan 2025 18:57:50 +0000
-Message-ID: <370251.rc1921613523@nixpkgs.nixlore.dev>
-In-Reply-To: <370251.rc1921596471@nixpkgs.nixlore.dev>
-References: <370251@nixpkgs.nixlore.dev> <370251.rc1921596471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpraWithNvenc: add nvjpeg support
+Date: Sun, 19 Jan 2025 22:24:32 +0000
+Message-ID: <370396.c2601045389@nixpkgs.nixlore.dev>
+In-Reply-To: <370396@nixpkgs.nixlore.dev>
+References: <370396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370251#discussion_r1921613523
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370396#issuecomment-2601045389
+X-GitHub-Login: corbinwunderlich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fenics/default.nix b/pkgs/development/python-modules/fenics/default.nix
-> @@ -4,15 +4,15 @@
-> [...]
->    doxygen,
->    eigen,
->    hdf5,
->    lapack,
->    mpi,
->    mpi4py,
-> -  numpy,
-> +  numpy_1,
-
-Factored into https://github.com/NixOS/nixpkgs/pull/375132 now.
+@FliegendeWurst I think this is ready for merging, could you check it over?

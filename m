@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ack: 3.7.0 -> 3.8.0
-Date: Sun, 19 Jan 2025 12:27:49 +0000
-Message-ID: <367593.c2600838970@nixpkgs.nixlore.dev>
-In-Reply-To: <367593@nixpkgs.nixlore.dev>
-References: <367593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwbxml: fix build
+Date: Sun, 19 Jan 2025 16:31:34 +0000
+Message-ID: <367723.c2600933159@nixpkgs.nixlore.dev>
+In-Reply-To: <367723@nixpkgs.nixlore.dev>
+References: <367723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367593#issuecomment-2600838970
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367723#issuecomment-2600933159
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5112
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367723`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- libwbxml

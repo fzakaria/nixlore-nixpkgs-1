@@ -1,30 +1,19 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] multipass: 1.14.0 -> 1.15.0
-Date: Thu, 16 Jan 2025 21:50:28 +0000
-Message-ID: <363626.rc1919277650@nixpkgs.nixlore.dev>
-In-Reply-To: <363626.patch.e5fd403ad011@nixpkgs.nixlore.dev>
-References: <363626@nixpkgs.nixlore.dev> <363626.patch.e5fd403ad011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/shairport-sync: add freeform config
+Date: Sun, 19 Jan 2025 22:36:21 +0000
+Message-ID: <363739.r2561106378@nixpkgs.nixlore.dev>
+In-Reply-To: <363739@nixpkgs.nixlore.dev>
+References: <363739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363626#discussion_r1919277650
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363739#pullrequestreview-2561106378
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/multipass/gui.nix b/pkgs/by-name/mu/multipass/gui.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +  ];
-> +
-> +  preBuild = ''
-> +    mkdir -p lib/generated
-> +
-> +    # Generate the Dart gRPC code for the Multipass GUI.
-> +    protoc \
-> +      --plugin=protoc-gen-dart=${lib.getExe protoc-gen-dart} \
+Approved.
 
-I think as it is, this is broken for cross-compilation? And needs to use either:
+Tested -- worked well to set configuration options.
 
-* `$(which protoc-gen-dart)` in the shell to look up the `nativeBuildInputs`.
-* `${lib.getExe buildPackages.protoc-gen-dart}` in Nix to correctly use a build package, not a host package.
+Reviewed-by: devusb <devusb@users.noreply.github.com>

@@ -1,49 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python3Packages.shiny: 0.10.2 -> 1.2.1
-Date: Sun, 19 Jan 2025 20:24:04 +0000
-Message-ID: <375144.patch.69b4069af1b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python3Packages.sigstore-protobuf-specs: 0.3.2 -> 0.3.5
+Date: Sun, 19 Jan 2025 20:24:05 +0000
+Message-ID: <375144.patch.56845ed1cb60@nixpkgs.nixlore.dev>
 In-Reply-To: <375144@nixpkgs.nixlore.dev>
 References: <375144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/69b4069af1b20d4230cfb7b99f7759106b9e8f26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/56845ed1cb6028c86a14e35198141f8f7fc16acc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/posit-dev/py-shiny/blob/v1.2.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/shiny/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/sigstore-protobuf-specs/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/shiny/default.nix b/pkgs/development/python-modules/shiny/default.nix
-index 048eca1185f9..30aab3785a67 100644
---- a/pkgs/development/python-modules/shiny/default.nix
-+++ b/pkgs/development/python-modules/shiny/default.nix
-@@ -29,14 +29,14 @@
+diff --git a/pkgs/development/python-modules/sigstore-protobuf-specs/default.nix b/pkgs/development/python-modules/sigstore-protobuf-specs/default.nix
+index 043b47e24310..e3f8bb0f17d7 100644
+--- a/pkgs/development/python-modules/sigstore-protobuf-specs/default.nix
++++ b/pkgs/development/python-modules/sigstore-protobuf-specs/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "shiny";
--  version = "0.10.2";
-+  version = "1.2.1";
+   pname = "sigstore-protobuf-specs";
+-  version = "0.3.2";
++  version = "0.3.5";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "posit-dev";
-     repo = "py-shiny";
-     tag = "v${version}";
--    hash = "sha256-s1j9bMAapO0iRXsuNxiwlNaVv2EoWcl9U7WnHwQe9n8=";
-+    hash = "sha256-8bo2RHuIP7X7EaOlHd+2m4XU287owchAwiqPnpjKFjI=";
+   disabled = pythonOlder "3.8";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "sigstore_protobuf_specs";
+     inherit version;
+-    hash = "sha256-yuBBtAUCYAuKYz9DwldpXQIiqU76HlEQp+x62njDnZk=";
++    hash = "sha256-yl0XAXrefexbuaABweDkXa5G+L2lk+j6sG6mjurBzpw=";
    };
  
-   build-system = [ setuptools ];
-@@ -68,7 +68,7 @@ buildPythonPackage rec {
-   ];
- 
-   meta = {
--    changelog = "https://github.com/posit-dev/py-shiny/blob/${src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/posit-dev/py-shiny/blob/${src.tag}/CHANGELOG.md";
-     description = "Build fast, beautiful web applications in Python";
-     license = lib.licenses.mit;
-     homepage = "https://shiny.posit.co/py";
+   nativeBuildInputs = [ flit-core ];

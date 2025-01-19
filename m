@@ -1,54 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python3Packages.termcolor: 2.4.0 -> 2.5.0
-Date: Sun, 19 Jan 2025 20:25:01 +0000
-Message-ID: <375144.patch.438c0130418e@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python3Packages.teslemetry-stream: 0.6.3 -> 0.6.6
+Date: Sun, 19 Jan 2025 20:25:02 +0000
+Message-ID: <375144.patch.d82a3fde95bc@nixpkgs.nixlore.dev>
 In-Reply-To: <375144@nixpkgs.nixlore.dev>
 References: <375144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/438c0130418ef141f666403143ff4b66d7f83fc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/d82a3fde95bce1c3ac44bdc321a03fb0d0696b69
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/Teslemetry/python-teslemetry-stream/releases/tag/v0.6.6
 ---
- .../python-modules/termcolor/default.nix            | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ .../python-modules/teslemetry-stream/default.nix          | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/termcolor/default.nix b/pkgs/development/python-modules/termcolor/default.nix
-index 1755f671b3ee..625f12b1ad2e 100644
---- a/pkgs/development/python-modules/termcolor/default.nix
-+++ b/pkgs/development/python-modules/termcolor/default.nix
-@@ -9,15 +9,15 @@
+diff --git a/pkgs/development/python-modules/teslemetry-stream/default.nix b/pkgs/development/python-modules/teslemetry-stream/default.nix
+index f1c21d63c07f..6bf8c2e5c9d7 100644
+--- a/pkgs/development/python-modules/teslemetry-stream/default.nix
++++ b/pkgs/development/python-modules/teslemetry-stream/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage rec {
-   pname = "termcolor";
--  version = "2.4.0";
--  format = "pyproject";
-+  version = "2.5.0";
-+  pyproject = true;
+   pname = "teslemetry-stream";
+-  version = "0.6.3";
++  version = "0.6.6";
+   pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-qrnlYEfIrEHteY+jbYkqN6yms+kVnz4MJLxkqbOse3o=";
-+    hash = "sha256-mY2NJ9ptSEQujh8BYRkHa2kNliUHUx30iQ/NLbLvim8=";
+   src = fetchFromGitHub {
+     owner = "Teslemetry";
+     repo = "python-teslemetry-stream";
+-    rev = "v${version}";
+-    hash = "sha256-hKGYZYRfI4FikTPsf7Wy0gOA+dCiMdlpWtEb/Gn1y7s=";
++    tag = "v${version}";
++    hash = "sha256-6LecUx+5CUJybIHwA4OY57gu2odoE2xq02vp13vDYLk=";
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     hatch-vcs
-     hatchling
-   ];
-@@ -26,6 +26,11 @@ buildPythonPackage rec {
+   build-system = [ setuptools ];
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "teslemetry_stream" ];
  
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-+  preCheck = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail ".ini_options" ""
-+  '';
-+
-   meta = with lib; {
-     description = "ANSI color formatting for output in terminal";
-     homepage = "https://github.com/termcolor/termcolor";
+   meta = {
+-    changelog = "https://github.com/Teslemetry/python-teslemetry-stream/releases/tag/v${version}";
++    changelog = "https://github.com/Teslemetry/python-teslemetry-stream/releases/tag/${src.tag}";
+     description = "Python library for the Teslemetry Streaming API";
+     homepage = "https://github.com/Teslemetry/python-teslemetry-stream";
+     license = lib.licenses.asl20;

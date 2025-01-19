@@ -1,55 +1,105 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] lib/types: types deprecate functor.wrapped in favor of functor.payload.elemType for trivial cases
-Date: Sun, 19 Jan 2025 15:16:56 +0000
-Message-ID: <375084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lib/types: types.{unique,uniq} deprecate functor.wrapped in favor of functor.payload.elemType
+Date: Sun, 19 Jan 2025 15:16:57 +0000
+Message-ID: <375084.patch.05958f27e2b9@nixpkgs.nixlore.dev>
+In-Reply-To: <375084@nixpkgs.nixlore.dev>
+References: <375084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375084/commits/05958f27e2b9a99a058ef5db5f2be1d73c4afd96
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- As part of removing functor.wrapped in the long term. This PR deprecates it for some trivial cases
-- Added release notes
-
-The following types now use `functor.payload.elemType` acessing `functor.wrapped` will from now on show a warning.
-
-- `lib.types.unique` and `lib.types.uniq`
-- `lib.types.nullOr`
-- `lib.types.functionTo`
-- `lib.types.coercedTo`
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/release-notes/rl-2505.section.md     |  1 +
+ lib/tests/modules.sh                     | 10 ++++++++--
+ lib/tests/modules/deprecated-wrapped.nix | 11 +++++++++++
+ lib/types.nix                            |  4 +++-
+ 4 files changed, 23 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375084
-base-commit: 0c84b252cfa834ec699019f9123cc6601584af05
+diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
+index 58bb1371f1bc..2a44045fecb3 100644
+--- a/doc/release-notes/rl-2505.section.md
++++ b/doc/release-notes/rl-2505.section.md
+@@ -75,6 +75,7 @@
+   - `functor.wrapped` is now deprecated for some types and using it will give a warning with migration instructions. It is deprecated for these types:
+     - `lib.types.attrsWith`
+     - `lib.types.listOf`
++    - `lib.types.unique` and `lib.types.uniq`
+ 
+ - Plasma 5 and Qt 5 based versions of associated software are deprecated in NixOS 25.05, and will be removed in NixOS 25.11. Users are encouraged to upgrade to Plasma 6.
+ 
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 1505782547f5..dbbb92d4400d 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -413,8 +413,14 @@ NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribu
+ NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.listOf.type.functor.wrapped ./deprecated-wrapped.nix
+ NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedListOf.type.functor.wrapped ./deprecated-wrapped.nix
+ 
+-NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.listOf.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
+-NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedListOf.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
++NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.unique.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
++NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedUnique.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
++# unique / uniq
++NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.unique.type.functor.wrapped ./deprecated-wrapped.nix
++NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedUnique.type.functor.wrapped ./deprecated-wrapped.nix
++
++NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.unique.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
++NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedUnique.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
+ 
+ # Even with multiple assignments, a type error should be thrown if any of them aren't valid
+ checkConfigError 'A definition for option .* is not of type .*' \
+diff --git a/lib/tests/modules/deprecated-wrapped.nix b/lib/tests/modules/deprecated-wrapped.nix
+index 8d363a2ad344..dc9771ec38c1 100644
+--- a/lib/tests/modules/deprecated-wrapped.nix
++++ b/lib/tests/modules/deprecated-wrapped.nix
+@@ -6,6 +6,7 @@ let
+     # attrsOf uses attrsWith internally
+     attrsOf
+     listOf
++    unique
+     ;
+ in
+ {
+@@ -26,6 +27,13 @@ in
+         options.mergedListOf = mkOption {
+           type = listOf (listOf types.str);
+         };
++        # unique
++        options.unique = mkOption {
++          type = unique { message = ""; } (listOf types.str);
++        };
++        options.mergedUnique = mkOption {
++          type = unique { message = ""; } (listOf types.str);
++        };
+       }
+     )
+     # Module B
+@@ -38,6 +46,9 @@ in
+         options.mergedListOf = mkOption {
+           type = listOf (listOf types.str);
+         };
++        options.mergedUnique = mkOption {
++          type = unique { message = ""; } (listOf types.str);
++        };
+       }
+     )
+   ];
+diff --git a/lib/types.nix b/lib/types.nix
+index cdba500ae07f..62aa337c167a 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -844,7 +844,9 @@ rec {
+       getSubOptions = type.getSubOptions;
+       getSubModules = type.getSubModules;
+       substSubModules = m: uniq (type.substSubModules m);
+-      functor = (defaultFunctor name) // { wrapped = type; };
++      functor = elemTypeFunctor name { elemType = type; } // {
++        type = payload: types.unique { inherit message; } payload.elemType;
++      };
+       nestedTypes.elemType = type;
+     };
+ 

@@ -1,118 +1,45 @@
-From: "Marcus Ramberg" <marcus@means.no>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] google-cloud-sdk: update update.sh to generate nixfmt valid data.nix
-Date: Sun, 19 Jan 2025 20:01:12 +0000
-Message-ID: <375140.patch.610753a12377@nixpkgs.nixlore.dev>
-In-Reply-To: <375140@nixpkgs.nixlore.dev>
-References: <375140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: Fix typo in python docs (extras_requires -> extras_require)
+Date: Sun, 19 Jan 2025 20:14:20 +0000
+Message-ID: <375141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375140/commits/610753a12377a2c4b9f3793b69b77e7f136ed194
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375141
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/google-cloud-sdk/data.nix  | 45 +++++++++------------
- pkgs/tools/admin/google-cloud-sdk/update.sh | 18 ++++-----
- 2 files changed, 29 insertions(+), 34 deletions(-)
+## Things done
 
-diff --git a/pkgs/tools/admin/google-cloud-sdk/data.nix b/pkgs/tools/admin/google-cloud-sdk/data.nix
-index 709a9a6d8353..6f9630baec84 100644
---- a/pkgs/tools/admin/google-cloud-sdk/data.nix
-+++ b/pkgs/tools/admin/google-cloud-sdk/data.nix
-@@ -3,30 +3,25 @@
- {
-   version = "506.0.0";
-   googleCloudSdkPkgs = {
--    x86_64-linux =
--      {
--        url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-506.0.0-linux-x86_64.tar.gz";
--        sha256 = "0mc8mbqgg3mrid7xvyhhlcmwpi35d887fad3avbbffd4xf9l6spz";
--      };
--    x86_64-darwin =
--      {
--        url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-506.0.0-darwin-x86_64.tar.gz";
--        sha256 = "1mvhynl775jv1x59b60ka1bz8jnb3cr96mck678xc03wr8vqb1ds";
--      };
--    aarch64-linux =
--      {
--        url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-506.0.0-linux-arm.tar.gz";
--        sha256 = "16yg58ijb89hfn5sg7bdayh3dj9xcvv318r9bil3qy2g1h3m8373";
--      };
--    aarch64-darwin =
--      {
--        url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-506.0.0-darwin-arm.tar.gz";
--        sha256 = "0hpv0z4hg1rbgac8vpayxfgl2xxlp63yyk78b6qjfnwcnpv0v98m";
--      };
--    i686-linux =
--      {
--        url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-506.0.0-linux-x86.tar.gz";
--        sha256 = "1bbjvcg2smnh19985g9zc8cjgm6dnkpg5wvnspz7hvjdr1c5qqc8";
--      };
-+    x86_64-linux = {
-+      url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-506.0.0-linux-x86_64.tar.gz";
-+      sha256 = "0mc8mbqgg3mrid7xvyhhlcmwpi35d887fad3avbbffd4xf9l6spz";
-+    };
-+    x86_64-darwin = {
-+      url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-506.0.0-darwin-x86_64.tar.gz";
-+      sha256 = "1mvhynl775jv1x59b60ka1bz8jnb3cr96mck678xc03wr8vqb1ds";
-+    };
-+    aarch64-linux = {
-+      url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-506.0.0-linux-arm.tar.gz";
-+      sha256 = "16yg58ijb89hfn5sg7bdayh3dj9xcvv318r9bil3qy2g1h3m8373";
-+    };
-+    aarch64-darwin = {
-+      url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-506.0.0-darwin-arm.tar.gz";
-+      sha256 = "0hpv0z4hg1rbgac8vpayxfgl2xxlp63yyk78b6qjfnwcnpv0v98m";
-+    };
-+    i686-linux = {
-+      url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-506.0.0-linux-x86.tar.gz";
-+      sha256 = "1bbjvcg2smnh19985g9zc8cjgm6dnkpg5wvnspz7hvjdr1c5qqc8";
-+    };
-   };
- }
-diff --git a/pkgs/tools/admin/google-cloud-sdk/update.sh b/pkgs/tools/admin/google-cloud-sdk/update.sh
-index 5b400dba3348..e80974d3bf4a 100755
---- a/pkgs/tools/admin/google-cloud-sdk/update.sh
-+++ b/pkgs/tools/admin/google-cloud-sdk/update.sh
-@@ -12,10 +12,10 @@ function genMainSrc() {
-     local url="${BASE_URL}-${VERSION}-${1}-${2}.tar.gz"
-     local sha256
-     sha256=$(nix-prefetch-url "$url")
--    echo "      {"
--    echo "        url = \"${url}\";"
--    echo "        sha256 = \"${sha256}\";"
--    echo "      };"
-+    echo " {"
-+    echo "      url = \"${url}\";"
-+    echo "      sha256 = \"${sha256}\";"
-+    echo "    };"
- }
- 
- {
-@@ -27,19 +27,19 @@ function genMainSrc() {
-   googleCloudSdkPkgs = {
- EOF
- 
--    echo "    x86_64-linux ="
-+    echo -n "    x86_64-linux ="
-     genMainSrc "linux" "x86_64"
- 
--    echo "    x86_64-darwin ="
-+    echo -n "    x86_64-darwin ="
-     genMainSrc "darwin" "x86_64"
- 
--    echo "    aarch64-linux ="
-+    echo -n "    aarch64-linux ="
-     genMainSrc "linux" "arm"
- 
--    echo "    aarch64-darwin ="
-+    echo -n "    aarch64-darwin ="
-     genMainSrc "darwin" "arm"
- 
--    echo "    i686-linux ="
-+    echo -n "    i686-linux ="
-     genMainSrc "linux" "x86"
- 
-     echo "  };"
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375141
+base-commit: 20d2e6da70836953b778f6cd95e9312e65391ef9

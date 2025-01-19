@@ -1,15 +1,15 @@
-From: "corbinwunderlich" <corbinwunderlich@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xpraWithNvenc: add nvjpeg support
-Date: Sun, 19 Jan 2025 22:24:32 +0000
-Message-ID: <370396.c2601045389@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jan 2025 23:29:24 +0000
+Message-ID: <370396.c2601066649@nixpkgs.nixlore.dev>
 In-Reply-To: <370396@nixpkgs.nixlore.dev>
 References: <370396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370396#issuecomment-2601045389
-X-GitHub-Login: corbinwunderlich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370396#issuecomment-2601066649
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FliegendeWurst I think this is ready for merging, could you check it over?
+GH says there is a merge conflict. Change itself looks good. Will try it tomorrow.

@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] orbiton: 2.68.6 -> 2.68.7
-Date: Sun, 19 Jan 2025 01:07:45 +0000
-Message-ID: <374931.patch.f16a6540780b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] orbiton: update meta.homepage
+Date: Sun, 19 Jan 2025 01:07:46 +0000
+Message-ID: <374931.patch.ffec32e456b2@nixpkgs.nixlore.dev>
 In-Reply-To: <374931@nixpkgs.nixlore.dev>
 References: <374931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374931/commits/f16a6540780be439b0d6e1cf6a891ffa03076a65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374931/commits/ffec32e456b2d20068cb3141e2e76870781f8db2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/or/orbiton/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/or/orbiton/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/or/orbiton/package.nix b/pkgs/by-name/or/orbiton/package.nix
-index cf7e21798000..bd6b29b23808 100644
+index bd6b29b23808..936c090d6b4c 100644
 --- a/pkgs/by-name/or/orbiton/package.nix
 +++ b/pkgs/by-name/or/orbiton/package.nix
-@@ -12,13 +12,13 @@
+@@ -50,7 +50,7 @@ buildGoModule rec {
  
- buildGoModule rec {
-   pname = "orbiton";
--  version = "2.68.6";
-+  version = "2.68.7";
- 
-   src = fetchFromGitHub {
-     owner = "xyproto";
-     repo = "orbiton";
-     tag = "v${version}";
--    hash = "sha256-7h8U6Ye5Jyf0UmV/+6yHv9QBEtxYHlDBq+T09tmywnM=";
-+    hash = "sha256-x64sHd6d8zpOp9XWhjXkRfBqzyZWRC80QLZ8dYCgGjo=";
-   };
- 
-   vendorHash = null;
+   meta = {
+     description = "Config-free text editor and IDE limited to VT100";
+-    homepage = "https://orbiton.zip";
++    homepage = "https://roboticoverlords.org/orbiton/";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ sikmir ];
+     mainProgram = "o";

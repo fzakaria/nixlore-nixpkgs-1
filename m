@@ -1,29 +1,25 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "fooker" <fooker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nik4: init at 1.8
-Date: Sun, 19 Jan 2025 14:37:37 +0000
-Message-ID: <366194.rc1921568916@nixpkgs.nixlore.dev>
-In-Reply-To: <366194.rc1918768190@nixpkgs.nixlore.dev>
-References: <366194@nixpkgs.nixlore.dev> <366194.rc1918768190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/bird: rename bird2 to bird, switch to bird3 by default
+Date: Sun, 19 Jan 2025 15:52:36 +0000
+Message-ID: <366190.rc1921583341@nixpkgs.nixlore.dev>
+In-Reply-To: <366190.rc1915465166@nixpkgs.nixlore.dev>
+References: <366190@nixpkgs.nixlore.dev> <366190.rc1915465166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366194#discussion_r1921568916
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366190#discussion_r1921583341
+X-GitHub-Login: fooker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openstreetmap-carto/package.nix b/pkgs/by-name/op/openstreetmap-carto/package.nix
-> @@ -0,0 +1,211 @@
-> [...]
-> +        "${noto-fonts}/share/fonts/noto"
-> +        "${hanazono}/share/fonts/truetype"
-> +      ];
-> +    };
-> +
-> +    # The original get-fonts.sh is currently broken, see https://github.com/gravitystorm/openstreetmap-carto/issues/5013
-> +    # This original script also does not aim to be reproducible. It does not do any commit pinning or checksumming.
-> +    get-fonts = writeShellApplication {
+> diff --git a/nixos/modules/services/networking/bird.nix b/nixos/modules/services/networking/bird.nix
+> @@ -68,36 +69,38 @@ in
+>    };
+>  
+>    imports = [
+> -    (lib.mkRemovedOptionModule [ "services" "bird" ] "Use services.bird2 instead")
+> -    (lib.mkRemovedOptionModule [ "services" "bird6" ] "Use services.bird2 instead")
+> +    (lib.mkRemovedOptionModule [ "services" "bird2" ]
 
-Thanks for that insight. I didn't know it was possible to patch the OSM style to depend directly on the fonts. I thought you needed to pass the fonts to the rendering software separately (such as Nik4 or renderd).
-
-I removed the script.
+Using `mkRenamedOptionModule` is arguable but it can not give a custom user message.
+Depending on `stateVersion` is strange as the user has to handle the change anyways and the added `package` option seems to be enough.

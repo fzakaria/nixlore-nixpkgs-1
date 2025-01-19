@@ -1,17 +1,18 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pelikanade" <pelikanade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add a reference to review threads in PR template
-Date: Sun, 19 Jan 2025 01:14:58 +0000
-Message-ID: <357528.c2600377039@nixpkgs.nixlore.dev>
-In-Reply-To: <357528@nixpkgs.nixlore.dev>
-References: <357528@nixpkgs.nixlore.dev>
+Subject: Re: code-cursor: missing task bar icon on plasma wayland
+Date: Sun, 19 Jan 2025 08:17:47 +0000
+Message-ID: <357504.c2600753195@nixpkgs.nixlore.dev>
+In-Reply-To: <357504@nixpkgs.nixlore.dev>
+References: <357504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357528#issuecomment-2600377039
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357504#issuecomment-2600753195
+X-GitHub-Login: pelikanade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I not in favor of adding this to the PR template for the simple reason that I commonly search for PRs using these urls as a search terms. If they were to be added to the template then that search term would match all PRs. 
+![Image](https://github.com/user-attachments/assets/012b6098-ecfb-46aa-96db-964cdac139b1)
+The same thing happens in gnome too. 
 
-I think adding the links to CONTRIBUTING.md however could be a good idea
+Looks like the desktop entry file need to be tweaked, gonna take a stab on this

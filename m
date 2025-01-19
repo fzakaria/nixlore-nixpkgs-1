@@ -1,21 +1,47 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pcl: misc cleanups
-Date: Sun, 19 Jan 2025 10:54:24 +0000
-Message-ID: <373913.r2560974585@nixpkgs.nixlore.dev>
-In-Reply-To: <373913@nixpkgs.nixlore.dev>
-References: <373913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipenv-poetry-migrate: move from python3Packages
+Date: Sun, 19 Jan 2025 11:17:46 +0000
+Message-ID: <373681.c2600815409@nixpkgs.nixlore.dev>
+In-Reply-To: <373681@nixpkgs.nixlore.dev>
+References: <373681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373913#pullrequestreview-2560974585
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373681#issuecomment-2600815409
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Boost needs to be pinned to 1.86 due to use of `boost::asio::io_service`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I can do it in another PR or you can update it here.
+Command: `nixpkgs-review pr 373681`
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pipenv-poetry-migrate
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pipenv-poetry-migrate
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pipenv-poetry-migrate
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pipenv-poetry-migrate

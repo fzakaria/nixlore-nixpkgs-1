@@ -1,29 +1,32 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.astropy: disable flaky test
-Date: Sun, 19 Jan 2025 11:49:20 +0000
-Message-ID: <375032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.astropy: disable flaky test
+Date: Sun, 19 Jan 2025 11:49:21 +0000
+Message-ID: <375032.patch.a30e4d3907ce@nixpkgs.nixlore.dev>
+In-Reply-To: <375032@nixpkgs.nixlore.dev>
+References: <375032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375032/commits/a30e4d3907ce108fc229dc1dbe3ee52cd4cc6660
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously failed: https://paste.fliegendewurst.eu/jOoXaa.log
-`Unreliable test timings! On an initial run, this test took 250.35ms, which exceeded the deadline of 200.00ms, but on a subsequent run it took 6.60 ms, which did not. If you expect this sort of variability in your test timings, consider turning deadlines off for this test by setting deadline=None.`
-
-I don't see where to set `deadline=None`. I tried `--disable-deadlines` which did not work.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/375032
-base-commit: d8d3d5f5ded480b81e3760b169a029c2689d4335
+ pkgs/development/python-modules/astropy/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/astropy/default.nix b/pkgs/development/python-modules/astropy/default.nix
+index 4f5586f9aa21..52acf6862c81 100644
+--- a/pkgs/development/python-modules/astropy/default.nix
++++ b/pkgs/development/python-modules/astropy/default.nix
+@@ -160,6 +160,9 @@ buildPythonPackage rec {
+ 
+     # SAMPProxyError 1: 'Timeout expired!'
+     "TestStandardProfile.test_main"
++
++    # fails with timeout on slow builders
++    "test_group_stable_sort"
+   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ "test_sidereal_lat_independent" ];
+ 
+   meta = {

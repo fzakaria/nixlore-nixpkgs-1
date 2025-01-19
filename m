@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lvm2: put the profile scripts into `etc/profile.d`
-Date: Sun, 19 Jan 2025 14:56:05 +0000
-Message-ID: <373288.c2600894342@nixpkgs.nixlore.dev>
-In-Reply-To: <373288@nixpkgs.nixlore.dev>
-References: <373288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/public-inbox: fix test by creating Gitolite repositories
+Date: Sun, 19 Jan 2025 14:58:11 +0000
+Message-ID: <373522.c2600895114@nixpkgs.nixlore.dev>
+In-Reply-To: <373522@nixpkgs.nixlore.dev>
+References: <373522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373288#issuecomment-2600894342
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373522#issuecomment-2600895114
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Separated reformatting, fixed the reference to tests, asked the original reporter of the bug about how to check if the bug is fixed,
+Still failing…

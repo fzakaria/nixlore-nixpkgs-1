@@ -1,17 +1,30 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nom: 2.7.2 -> 2.7.3
-Date: Sun, 19 Jan 2025 16:22:01 +0000
-Message-ID: <374522.c2600929879@nixpkgs.nixlore.dev>
-In-Reply-To: <374522@nixpkgs.nixlore.dev>
-References: <374522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hawkthorne-journey: init at 1.1.0
+Date: Sun, 19 Jan 2025 17:17:55 +0000
+Message-ID: <374513.rc1921597242@nixpkgs.nixlore.dev>
+In-Reply-To: <374513.patch.c7c6b372e94e@nixpkgs.nixlore.dev>
+References: <374513@nixpkgs.nixlore.dev> <374513.patch.c7c6b372e94e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374522#issuecomment-2600929879
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374513#discussion_r1921597242
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @matthiasbeyer merge not permitted (#305350): CommitterPR: pr author is not committer R-Ryantm Maintainer merge: pr author is not r-ryantm
+> diff --git a/pkgs/by-name/ha/hawkthorne-journey/package.nix b/pkgs/by-name/ha/hawkthorne-journey/package.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +  ];
+> +
+> +  buildPhase = ''
+> +    runHook preBuild
+> +
+> +    # Convert TMX maps to Lua
+> +    for tmxfile in src/maps/*.tmx; do
+> +      ${tmx2lua}/bin/tmx2lua "$tmxfile"
 
-This is so annoying. :-1:
+```suggestion
+      tmx2lua "$tmxfile"
+```
+Please put tmx2lua in nativeBuildInputs

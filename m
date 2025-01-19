@@ -1,15 +1,26 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2025.101.0 -> 2025.118.2
-Date: Sun, 19 Jan 2025 19:12:05 +0000
-Message-ID: <374990.c2600985775@nixpkgs.nixlore.dev>
-In-Reply-To: <374990@nixpkgs.nixlore.dev>
-References: <374990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: add Darwin support, bump to 0.45.8
+Date: Sun, 19 Jan 2025 19:14:58 +0000
+Message-ID: <374944.c2600986605@nixpkgs.nixlore.dev>
+In-Reply-To: <374944@nixpkgs.nixlore.dev>
+References: <374944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374990#issuecomment-2600985775
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374944#issuecomment-2600986605
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hot fix: https://github.com/ppy/osu/releases/tag/2025.118.2
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374944`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- code-cursor

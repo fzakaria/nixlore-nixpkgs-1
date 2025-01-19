@@ -1,15 +1,15 @@
-From: "CrazyWolf13" <CrazyWolf13@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: protonvpn-gui: Unable to start on amd64
-Date: Sun, 19 Jan 2025 11:53:00 +0000
-Message-ID: <374645.c2600826727@nixpkgs.nixlore.dev>
-In-Reply-To: <374645@nixpkgs.nixlore.dev>
-References: <374645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] regolith: init at 1.5.1
+Date: Sun, 19 Jan 2025 11:54:36 +0000
+Message-ID: <374961.c2600827194@nixpkgs.nixlore.dev>
+In-Reply-To: <374961@nixpkgs.nixlore.dev>
+References: <374961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374645#issuecomment-2600826727
-X-GitHub-Login: CrazyWolf13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374961#issuecomment-2600827194
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Linking https://github.com/ProtonVPN/proton-vpn-gtk-app/issues/92 as it may be related.
+Now just squash all commits regarding the package into a single `... init at...` commit, and it looks good to me.

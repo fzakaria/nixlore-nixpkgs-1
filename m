@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wrapFirefox: make `makeWrapperArgs` overridable
-Date: Sun, 19 Jan 2025 18:02:29 +0000
-Message-ID: <374270.c2600963028@nixpkgs.nixlore.dev>
-In-Reply-To: <374270@nixpkgs.nixlore.dev>
-References: <374270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lrs: 7.2 -> 7.3
+Date: Sun, 19 Jan 2025 18:45:06 +0000
+Message-ID: <374305.merged.1737312306@nixpkgs.nixlore.dev>
+In-Reply-To: <374305@nixpkgs.nixlore.dev>
+References: <374305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374270#issuecomment-2600963028
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374305
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The wrapper should fail the same with any firefox build or fork.
+Merged into master as 7617a4dc5ef5ae2a30f9502775f52c8ed1f40c09.

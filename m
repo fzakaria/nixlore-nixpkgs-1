@@ -1,17 +1,37 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: add Darwin support, bump to 0.45.8
-Date: Sun, 19 Jan 2025 19:28:16 +0000
-Message-ID: <374944.c2600990811@nixpkgs.nixlore.dev>
-In-Reply-To: <374944@nixpkgs.nixlore.dev>
-References: <374944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crusader: init at 0.3.2
+Date: Sun, 19 Jan 2025 19:37:44 +0000
+Message-ID: <374879.rc1921619253@nixpkgs.nixlore.dev>
+In-Reply-To: <374879.patch.c39acbfabae2@nixpkgs.nixlore.dev>
+References: <374879@nixpkgs.nixlore.dev> <374879.patch.c39acbfabae2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374944#issuecomment-2600990811
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374879#discussion_r1921619253
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switching to draft for a moment while I figure out why launching via the command line isn't working. (It was working last night, so I'm puzzled)
+> diff --git a/pkgs/by-name/cr/crusader/package.nix b/pkgs/by-name/cr/crusader/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  buildInputs = [
+> +    fontconfig
+> +    libgcc
+> +    libxkbcommon
+> +    xorg.libX11
+> +    xorg.libXcursor
+> +    xorg.libXi
+> +  ];
 
-Edit: Reverting to the code before the `ln -s` as that worked. I'd patch the `code` launcher script, but the darn thing is signed. I may experiment with making a copy of the script into `$out/bin` and patching it later, but it's not enough to stop the PR.
+```suggestion
+  buildInputs = [
+    fontconfig
+    libgcc
+    libxkbcommon
+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    xorg.libX11
+    xorg.libXcursor
+    xorg.libXi
+  ];
+```

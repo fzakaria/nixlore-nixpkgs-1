@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remmina: fix darwin build for newer clang
-Date: Sat, 18 Jan 2025 18:11:16 +0000
-Message-ID: <372613.c2599814486@nixpkgs.nixlore.dev>
-In-Reply-To: <372613@nixpkgs.nixlore.dev>
-References: <372613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monit: 5.34.3 -> 5.34.4
+Date: Sun, 19 Jan 2025 01:26:53 +0000
+Message-ID: <372940.c2600379455@nixpkgs.nixlore.dev>
+In-Reply-To: <372940@nixpkgs.nixlore.dev>
+References: <372940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372613#issuecomment-2599814486
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372940#issuecomment-2600379455
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5106
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372940`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- monit
+- temporal-cli

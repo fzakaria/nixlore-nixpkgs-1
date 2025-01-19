@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] speechd: 0.11.5 -> 0.12.1
-Date: Sun, 19 Jan 2025 15:06:11 +0000
-Message-ID: <375043.rc1921574882@nixpkgs.nixlore.dev>
-In-Reply-To: <375043.patch.089fa2b54207@nixpkgs.nixlore.dev>
-References: <375043@nixpkgs.nixlore.dev> <375043.patch.089fa2b54207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neovim: enable autoconfigure by default
+Date: Sun, 19 Jan 2025 15:07:08 +0000
+Message-ID: <374653.c2600899085@nixpkgs.nixlore.dev>
+In-Reply-To: <374653@nixpkgs.nixlore.dev>
+References: <374653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375043#discussion_r1921574882
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374653#issuecomment-2600899085
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/speechd/package.nix b/pkgs/by-name/sp/speechd/package.nix
-
-`fix-paths.patch` should be adjusted to also patch https://github.com/brailcom/speechd/blob/2d9069d74fa72fcdad228e07b28cf6b483f5de96/speech-dispatcher.service.in#L23
+now that I think about it, this might need a mention in nixos release notes. I prefer to focus on some other issues for now but let's try to add some release notes before nixos 25.05

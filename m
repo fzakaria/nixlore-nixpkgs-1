@@ -1,104 +1,74 @@
 From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.pomegranate: 0.14.8 -> 1.1.0
-Date: Sun, 19 Jan 2025 18:34:06 +0000
-Message-ID: <375127.patch.c2947accf593@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.biopython: 1.83 -> 1.85
+Date: Sun, 19 Jan 2025 18:34:07 +0000
+Message-ID: <375127.patch.407dfe57fe1c@nixpkgs.nixlore.dev>
 In-Reply-To: <375127@nixpkgs.nixlore.dev>
 References: <375127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375127/commits/c2947accf5930b70ee2b5ddbb96280104e3c0cf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375127/commits/407dfe57fe1c4b422cc56895a9eda2df106f7ee5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jmschrei/pomegranate/releases/tag/v1.1.0
+https://github.com/biopython/biopython/releases/tag/biopython-185
 ---
- .../python-modules/pomegranate/default.nix    | 53 +++++++++++++------
- 1 file changed, 36 insertions(+), 17 deletions(-)
+ .../biopython/close_parser_on_time.patch       | 18 ------------------
+ .../python-modules/biopython/default.nix       | 10 ++--------
+ 2 files changed, 2 insertions(+), 26 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/biopython/close_parser_on_time.patch
 
-diff --git a/pkgs/development/python-modules/pomegranate/default.nix b/pkgs/development/python-modules/pomegranate/default.nix
-index 071c15c7e100..97388dbe0588 100644
---- a/pkgs/development/python-modules/pomegranate/default.nix
-+++ b/pkgs/development/python-modules/pomegranate/default.nix
-@@ -8,44 +8,63 @@
- 
-   # dependencies
-   numpy,
--  joblib,
-   networkx,
-   scipy,
--  pyyaml,
--  cython,
-+  scikit-learn,
-+  torch,
-+  apricot-select,
-+  pytestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/biopython/close_parser_on_time.patch b/pkgs/development/python-modules/biopython/close_parser_on_time.patch
+deleted file mode 100644
+index 05d22e22ed9e..000000000000
+--- a/pkgs/development/python-modules/biopython/close_parser_on_time.patch
++++ /dev/null
+@@ -1,18 +0,0 @@
+-diff --git a/Bio/SeqIO/SeqXmlIO.py b/Bio/SeqIO/SeqXmlIO.py
+-index 8fe75ebb728..6758317d05f 100644
+---- a/Bio/SeqIO/SeqXmlIO.py
+-+++ b/Bio/SeqIO/SeqXmlIO.py
+-@@ -498,11 +498,12 @@ def iterate(self, handle):
+-             if not text:
+-                 break
+-             parser.feed(text)
+-+        # Closing the parser ensures that all XML data fed into it are processed
+-+        parser.close()
+-         # We have reached the end of the XML file;
+-         # send out the remaining records
+-         yield from records
+-         records.clear()
+--        parser.close()
+- 
+- 
+- class SeqXmlWriter(SequenceWriter):
+diff --git a/pkgs/development/python-modules/biopython/default.nix b/pkgs/development/python-modules/biopython/default.nix
+index 051f66845dec..e4fbe51cbb5d 100644
+--- a/pkgs/development/python-modules/biopython/default.nix
++++ b/pkgs/development/python-modules/biopython/default.nix
+@@ -9,22 +9,16 @@
  
  buildPythonPackage rec {
-   pname = "pomegranate";
--  version = "0.14.8";
-+  version = "1.1.0";
+   pname = "biopython";
+-  version = "1.83";
++  version = "1.85";
    pyproject = true;
  
-   src = fetchFromGitHub {
--    repo = pname;
-     owner = "jmschrei";
--    # no tags for recent versions: https://github.com/jmschrei/pomegranate/issues/974
-+    repo = "pomegranate";
-     tag = "v${version}";
--    hash = "sha256-PoDAtNm/snq4isotkoCTVYUuwr9AKKwiXIojUFMH/YE=";
-+    hash = "sha256-p2Gn0FXnsAHvRUeAqx4M1KH0+XvDl3fmUZZ7MiMvPSs=";
+   disabled = pythonOlder "3.9";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-eOa/t43mMDQDev01/nfLbgqeW2Jwa+z3in2SKxbtg/c=";
++    hash = "sha256-Xa+rdAWd5OePSfa1aE7drm585G8Jz6BZwdEznoseoKY=";
    };
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
+-  patches = [
+-    # cherry-picked from https://github.com/biopython/biopython/commit/3f9bda7ef44f533dadbaa0de29ac21929bc0b2f1
+-    # fixes SeqXMLIO parser to process all data. remove on next update
+-    ./close_parser_on_time.patch
+-  ];
+-
+   build-system = [ setuptools ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     numpy
--    joblib
-     networkx
-     scipy
--    pyyaml
--    cython
-+    scikit-learn
-+    torch
-+    apricot-select
-   ];
- 
--  # https://github.com/etal/cnvkit/issues/815
--  passthru.skipBulkUpdate = true;
-+  pythonImportsCheck = [
-+    "pomegranate"
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pytestFlagsArray = [
-+    "tests/"
-+  ];
-+
-+  disabledTestPaths = [
-+    "tests/distributions/test_categorical.py" # Arrays are not almost equal to 6 decimals
-+    "tests/distributions/test_independent_component.py" # Arrays are not almost equal to 3 decimals
-+    "tests/distributions/test_joint_categorical.py" # Arrays are not almost equal to 3 decimals
-+    "tests/test_bayesian_network.py" # Arrays are not equal
-+    "tests/test_gmm.py" # Arrays are not almost equal to 3 decimals
-+    "tests/test_markov_chain.py" # Arrays are not almost equal to 6 decimals
-+  ];
- 
--  meta = with lib; {
-+  meta = {
-+    changelog = "https://github.com/jmschrei/pomegranate/releases/tag/${src.tag}";
-     description = "Probabilistic and graphical models for Python, implemented in cython for speed";
-     homepage = "https://github.com/jmschrei/pomegranate";
--    license = licenses.mit;
--    maintainers = with maintainers; [ rybern ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ rybern ];
-   };
- }
+   dependencies = [ numpy ];

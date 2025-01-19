@@ -1,27 +1,15 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nom: 2.7.2 -> 2.7.3
-Date: Sun, 19 Jan 2025 13:16:45 +0000
-Message-ID: <374522.rc1921552004@nixpkgs.nixlore.dev>
-In-Reply-To: <374522.rc1921304771@nixpkgs.nixlore.dev>
-References: <374522@nixpkgs.nixlore.dev> <374522.rc1921304771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signal-desktop: 7.37.0 -> 7.38.0; signal-desktop(darwin): 7.37.0 -> 7.38.0
+Date: Sun, 19 Jan 2025 13:33:23 +0000
+Message-ID: <374149.c2600863897@nixpkgs.nixlore.dev>
+In-Reply-To: <374149@nixpkgs.nixlore.dev>
+References: <374149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374522#discussion_r1921552004
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374149#issuecomment-2600863897
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/nom/package.nix b/pkgs/by-name/no/nom/package.nix
-> @@ -5,13 +5,13 @@
-> [...]
->    pname = "nom";
-> -  version = "2.7.2";
-> +  version = "2.7.3";
->  
->    src = fetchFromGitHub {
->      owner = "guyfedwards";
->      repo = "nom";
->      rev = "v${version}";
-
-Can do, but what's the reasoning behind that?
+Thanks for letting me know @SleepyForever, I've opened https://github.com/NixOS/nixpkgs/pull/375058 to fix this. Sorry about that.

@@ -1,27 +1,15 @@
-From: "Aylur" <Aylur@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ags: 1.8.2 -> 2.2.1
-Date: Sun, 19 Jan 2025 11:20:23 +0000
-Message-ID: <373562.rc1921530340@nixpkgs.nixlore.dev>
-In-Reply-To: <373562.rc1920990601@nixpkgs.nixlore.dev>
-References: <373562@nixpkgs.nixlore.dev> <373562.rc1920990601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liberation-sans-narrow: fix cross build
+Date: Sun, 19 Jan 2025 11:30:23 +0000
+Message-ID: <373965.merged.1737286223@nixpkgs.nixlore.dev>
+In-Reply-To: <373965@nixpkgs.nixlore.dev>
+References: <373965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373562#discussion_r1921530340
-X-GitHub-Login: Aylur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373965
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ag/ags/package.nix b/pkgs/by-name/ag/ags/package.nix
-> @@ -0,0 +1,111 @@
-> [...]
-> +    writers.writeNu "datadirs"
-> +      # nu
-> +      ''
-> +        $env.XDG_DATA_DIRS
-> +        | split row ":"
-> +        | filter { $"($in)/gir-1.0" | path exists }
-> +        | str join ":"
-> +      '';
-
-I meant the gjs runtime, it is used in go's runtime to generate types
+Merged into master as daf35fdd25d9efce79e2a364030c67d3e473950e.

@@ -1,39 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python3Packages.sphinx-rtd-theme: 2.0.0 -> 3.0.2
-Date: Sun, 19 Jan 2025 20:24:24 +0000
-Message-ID: <375144.patch.a1050af6e1e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python3Packages.sphinxcontrib-applehelp: 1.0.8 -> 2.0.0
+Date: Sun, 19 Jan 2025 20:24:25 +0000
+Message-ID: <375144.patch.f7c9eb64e146@nixpkgs.nixlore.dev>
 In-Reply-To: <375144@nixpkgs.nixlore.dev>
 References: <375144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/a1050af6e1e78d52458462877ccea91d3c41429b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/f7c9eb64e14631935b4ee7a11592924da691f921
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/readthedocs/sphinx_rtd_theme/blob/3.0.2/docs/changelog.rst
 ---
- pkgs/development/python-modules/sphinx-rtd-theme/default.nix | 4 ++--
+ .../python-modules/sphinxcontrib-applehelp/default.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinx-rtd-theme/default.nix b/pkgs/development/python-modules/sphinx-rtd-theme/default.nix
-index 80dd79d124e2..1b6df8d72c14 100644
---- a/pkgs/development/python-modules/sphinx-rtd-theme/default.nix
-+++ b/pkgs/development/python-modules/sphinx-rtd-theme/default.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/development/python-modules/sphinxcontrib-applehelp/default.nix b/pkgs/development/python-modules/sphinxcontrib-applehelp/default.nix
+index 9a9e1a2e0078..b2afb6071d4b 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-applehelp/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-applehelp/default.nix
+@@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
-   pname = "sphinx-rtd-theme";
--  version = "2.0.0";
-+  version = "3.0.2";
-   format = "setuptools";
+   pname = "sphinxcontrib-applehelp";
+-  version = "1.0.8";
++  version = "2.0.0";
+   pyproject = true;
  
+   disabled = pythonOlder "3.9";
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "sphinx_rtd_theme";
+     pname = "sphinxcontrib_applehelp";
      inherit version;
--    hash = "sha256-vV17gGIkBnYgc6BO+PrcX5FRJhVj1HAn3gmRDOA6/ms=";
-+    hash = "sha256-t0V7wl3acjsgsIamcLmVPIWeq2CioD7o6yuyPhduX4U=";
+-    hash = "sha256-xApPlvN3bEOT2TNBIFOWL6wrhPTJmnmCukLglXanBhk=";
++    hash = "sha256-LynvMxc1zpWO+kc0hz8ISUGXCJTGCQQIsHnGGy4cBtE=";
    };
  
-   preBuild = ''
+   nativeBuildInputs = [ flit-core ];

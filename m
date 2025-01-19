@@ -1,47 +1,49 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/wakapi: fix logical error in warning; minor grammatical improvements
-Date: Sun, 19 Jan 2025 10:58:26 +0000
-Message-ID: <375021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/wakapi: fix logical error in warning; minor grammatical improvements
+Date: Sun, 19 Jan 2025 10:58:27 +0000
+Message-ID: <375021.patch.f10143ec342c@nixpkgs.nixlore.dev>
+In-Reply-To: <375021@nixpkgs.nixlore.dev>
+References: <375021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375021/commits/f10143ec342c6d96ad925f6f31e5b07fdf1e4d95
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the logical error that would cause the warning to be thrown even while `database.createLocally` is set to false. Additionally, "fixes" wording in warnings and assertions.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-apps/wakapi.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375021
-base-commit: 47219a7b02165b559b29d4e86ee04e25c1a7b1ab
+diff --git a/nixos/modules/services/web-apps/wakapi.nix b/nixos/modules/services/web-apps/wakapi.nix
+index bec1c0e36e0c..6067fd35b790 100644
+--- a/nixos/modules/services/web-apps/wakapi.nix
++++ b/nixos/modules/services/web-apps/wakapi.nix
+@@ -193,11 +193,11 @@ in
+       }
+       {
+         assertion = !(cfg.passwordSalt != null && cfg.passwordSaltFile != null);
+-        message = "Both `services.wakapi.passwordSalt` `services.wakapi.passwordSaltFile` should not be set at the same time.";
++        message = "Both `services.wakapi.passwordSalt` and `services.wakapi.passwordSaltFile` should not be set at the same time.";
+       }
+       {
+         assertion = !(cfg.smtpPassword != null && cfg.smtpPasswordFile != null);
+-        message = "Both `services.wakapi.smtpPassword` `services.wakapi.smtpPasswordFile` should not be set at the same time.";
++        message = "Both `services.wakapi.smtpPassword` and `services.wakapi.smtpPasswordFile` should not be set at the same time.";
+       }
+       {
+         assertion = cfg.database.createLocally -> cfg.settings.db.dialect != null;
+@@ -206,10 +206,10 @@ in
+     ];
+ 
+     warnings = [
+-      (lib.optionalString (cfg.database.createLocally -> cfg.settings.db.dialect != "postgres") ''
++      (lib.optionalString (cfg.database.createLocally && cfg.settings.db.dialect != "postgres") ''
+         You have enabled automatic database configuration, but the database dialect is not set to "posgres".
+ 
+-        The Wakapi module only supports for PostgreSQL. Please set `services.wakapi.database.createLocally`
++        The Wakapi module only supports PostgreSQL. Please set `services.wakapi.database.createLocally`
+         to `false`, or switch to "postgres" as your database dialect.
+       '')
+     ];

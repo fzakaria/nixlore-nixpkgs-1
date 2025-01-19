@@ -1,19 +1,26 @@
-From: "pitkling" <pitkling@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] speechd: 0.11.5 -> 0.12.1
-Date: Sun, 19 Jan 2025 13:17:51 +0000
-Message-ID: <375043.rc1921552256@nixpkgs.nixlore.dev>
-In-Reply-To: <375043.rc1921548669@nixpkgs.nixlore.dev>
-References: <375043@nixpkgs.nixlore.dev> <375043.rc1921548669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.robotframework: 7.1.1 -> 7.2
+Date: Sun, 19 Jan 2025 13:18:38 +0000
+Message-ID: <375022.r2561004081@nixpkgs.nixlore.dev>
+In-Reply-To: <375022@nixpkgs.nixlore.dev>
+References: <375022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375043#discussion_r1921552256
-X-GitHub-Login: pitkling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375022#pullrequestreview-2561004081
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/speechd/package.nix b/pkgs/by-name/sp/speechd/package.nix
+Changes requested.
 
-Ah, I didn't look into the module code, since I require `speechd` merely as a dependency of another package.
+Out of the 12 build errors, two of them are regressions:
 
-Not quite sure how to switch to socket activation here as requested by the comment. I'll have to take a look at the `speechd` docs first (will probably take a bit until I get to it).
+* robotframework-tidy
+* robotframework-tidy.dist
+
+They start failing with this error:
+```
+Checking runtime dependencies for robotframework_tidy-4.15.0-py3-none-any.whl                                                                                                                                            
+   - robotframework<7.2,>=4.0 not satisfied by version 7.2                                                                                                                                                                
+```

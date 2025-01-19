@@ -1,17 +1,27 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibcLocales: `i18n.supportedLocales = [ "all" ];` does not install all locales
-Date: Sun, 19 Jan 2025 15:47:29 +0000
-Message-ID: <374986.c2600918306@nixpkgs.nixlore.dev>
-In-Reply-To: <374986@nixpkgs.nixlore.dev>
-References: <374986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crusader: init at 0.3.2
+Date: Sun, 19 Jan 2025 15:51:25 +0000
+Message-ID: <374879.rc1921583207@nixpkgs.nixlore.dev>
+In-Reply-To: <374879.rc1921547110@nixpkgs.nixlore.dev>
+References: <374879@nixpkgs.nixlore.dev> <374879.rc1921547110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374986#issuecomment-2600918306
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374879#discussion_r1921583207
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not a maintainer of anything in nixpkgs, btw.
+> diff --git a/pkgs/by-name/cr/crusader/package.nix b/pkgs/by-name/cr/crusader/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +    repo = "crusader";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-M5zMOOYDS91p0EuDSlQ3K6eiVQpbX6953q+cXBMix2s=";
+> +  };
+> +
+> +  sourceRoot = "${src.name}/src";
+> +
+> +  cargoDeps = rustPlatform.fetchCargoVendor {
 
-There doesn't seem to be a maintainer for this, so I just added people who had recently modified some relevant files.
+Yeah, but there is an argument where you just pass the hash and it becomes equivalent to this.

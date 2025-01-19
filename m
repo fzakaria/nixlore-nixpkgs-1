@@ -1,47 +1,76 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meritous: reenable stack protection and apply the proposed patch
-Date: Sun, 19 Jan 2025 16:25:40 +0000
-Message-ID: <375101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meritous: reenable stack protection and apply the proposed patch
+Date: Sun, 19 Jan 2025 16:25:41 +0000
+Message-ID: <375101.patch.1472953abb19@nixpkgs.nixlore.dev>
+In-Reply-To: <375101@nixpkgs.nixlore.dev>
+References: <375101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375101/commits/1472953abb19ebede30ae01f47a993165a9361c8
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of applying `sed` locally let's apply the patch pending upstream inclusion.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Instead of applying `sed` locally let's apply the patch pending upstream
+inclusion.
 ---
+ pkgs/by-name/me/meritous/package.nix | 23 +++++++++++++++--------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375101
-base-commit: 997dcad8d0bc3e80adfec3d0f2a808e8945a4547
+diff --git a/pkgs/by-name/me/meritous/package.nix b/pkgs/by-name/me/meritous/package.nix
+index 010e34bc23bb..33b088e91dee 100644
+--- a/pkgs/by-name/me/meritous/package.nix
++++ b/pkgs/by-name/me/meritous/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitLab,
++  fetchpatch,
+   SDL,
+   SDL_image,
+   SDL_mixer,
+@@ -19,13 +20,20 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-6KK2anjX+fPsYf4HSOHQ0EQBINqZiVbxo1RmBR6pslg=";
+   };
+ 
++  patches = [
++    # Fix stack overflow on too long files:
++    #   https://gitlab.com/meritous/meritous/-/merge_requests/5
++    (fetchpatch {
++      name = "fix-overflow.patch";
++      url = "https://gitlab.com/meritous/meritous/-/commit/68029f02ccaea86fb96d6dd01edb269ac3e6eff0.patch";
++      hash = "sha256-YRV0cEcn6nEJUdHF/cheezNbsgZmjy0rSUw0tuhUYf0=";
++    })
++  ];
++
+   prePatch = ''
+     substituteInPlace Makefile \
+       --replace "prefix=/usr/local" "prefix=$out" \
+       --replace sdl-config ${lib.getDev SDL}/bin/sdl-config
+-
+-    substituteInPlace src/audio.c \
+-      --replace "filename[64]" "filename[256]"
+   '';
+ 
+   buildInputs = [
+@@ -36,15 +44,14 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   installPhase = ''
++    runHook preInstall
++
+     install -m 555 -D meritous $out/bin/meritous
+     mkdir -p $out/share/meritous
+     cp -r dat/* $out/share/meritous/
+-  '';
+ 
+-  hardeningDisable = [
+-    "stackprotector"
+-    "fortify"
+-  ];
++    runHook postInstall
++  '';
+ 
+   meta = with lib; {
+     description = "Action-adventure dungeon crawl game";

@@ -1,17 +1,17 @@
-From: "chandradeepdey" <chandradeepdey@users.noreply.github.com>
+From: "Sk7Str1p3" <Sk7Str1p3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.vscoq-language-server: 2.1.7 -> 2.2.1
-Date: Fri, 17 Jan 2025 20:40:16 +0000
-Message-ID: <350287.c2599153470@nixpkgs.nixlore.dev>
-In-Reply-To: <350287@nixpkgs.nixlore.dev>
-References: <350287@nixpkgs.nixlore.dev>
+Subject: Re: Package request: hyprpanel
+Date: Sun, 19 Jan 2025 14:16:20 +0000
+Message-ID: <350324.c2600880149@nixpkgs.nixlore.dev>
+In-Reply-To: <350324@nixpkgs.nixlore.dev>
+References: <350324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350287#issuecomment-2599153470
-X-GitHub-Login: chandradeepdey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350324#issuecomment-2600880149
+X-GitHub-Login: Sk7Str1p3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cu1ch3n yes, those lines need updates too. vscoq-language-server version needs to match the VSCoq extension version, so it should always be the latest version. Currently installing Coq 8.18.0 and this package causes VSCoq to not work (unless downgraded).
+> It is finally here! Well, almost. I need #373562 before I can open a PR for hyprpanel, but you can try and use it already!
 
-Sorry for not opening a new issue, I currently don't have access to a working Nix installation.
+I think this PR should not override AGS since Aylur made there breaking changes. It'd be more comfortable to use smth like pkgs.ags-1 for legacy version, pkgs.ags-2 for latest and pkgs.astal.<module-name> for astal modules (as Aylur flake currently provides)

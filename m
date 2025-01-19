@@ -1,18 +1,15 @@
-From: "CrazyWolf13" <CrazyWolf13@users.noreply.github.com>
+From: "Elinvention" <Elinvention@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Modrinth doesn't launch on unstable channel
-Date: Sun, 19 Jan 2025 20:25:58 +0000
-Message-ID: <359820.c2601009287@nixpkgs.nixlore.dev>
-In-Reply-To: <359820@nixpkgs.nixlore.dev>
-References: <359820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/freshrss: fix empty extensions
+Date: Sun, 19 Jan 2025 21:54:47 +0000
+Message-ID: <359991.c2601036016@nixpkgs.nixlore.dev>
+In-Reply-To: <359991@nixpkgs.nixlore.dev>
+References: <359991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359820#issuecomment-2601009287
-X-GitHub-Login: CrazyWolf13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359991#issuecomment-2601036016
+X-GitHub-Login: Elinvention
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@getchoo  
-Is there any good way on adding this to my nixos config? Or even directly to the packagebuild?
-
-Applying GDK_Backend=x11 globally to my whole system is not really something that seems like a good idea to me.
+I tested this and it works. I'm going to close my other pr. Thanks.

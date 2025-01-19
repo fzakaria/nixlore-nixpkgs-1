@@ -1,41 +1,19 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.numpy: 2.2.0 -> 2.2.2
-Date: Sun, 19 Jan 2025 00:26:44 +0000
-Message-ID: <374915.patch.137980a2a8d8@nixpkgs.nixlore.dev>
-In-Reply-To: <374915@nixpkgs.nixlore.dev>
-References: <374915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fava: 1.29 -> 1.30
+Date: Sun, 19 Jan 2025 00:28:36 +0000
+Message-ID: <374904.c2600347970@nixpkgs.nixlore.dev>
+In-Reply-To: <374904@nixpkgs.nixlore.dev>
+References: <374904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374915/commits/137980a2a8d860c6e93478041d7aeccf5066f7dc
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374904#issuecomment-2600347970
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/numpy/numpy/releases/tag/v2.2.2
----
- pkgs/development/python-modules/numpy/2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/numpy/2.nix b/pkgs/development/python-modules/numpy/2.nix
-index 90f1fc68e3c0..d2dec4459d92 100644
---- a/pkgs/development/python-modules/numpy/2.nix
-+++ b/pkgs/development/python-modules/numpy/2.nix
-@@ -59,7 +59,7 @@ let
- in
- buildPythonPackage rec {
-   pname = "numpy";
--  version = "2.2.0";
-+  version = "2.2.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -67,7 +67,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit pname version;
-     extension = "tar.gz";
--    hash = "sha256-FA3YD/iYGlg6YJgL4aZVBo+K3r96RaBqaFjIc/zc1KA=";
-+    hash = "sha256-7WkG9hg01odzjSWYiuEXaDcFY2k2zGBb4LsgiyPfTY8=";
-   };
- 
-   patches = lib.optionals python.hasDistutilsCxxPatch [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374904`

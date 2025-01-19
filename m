@@ -1,43 +1,69 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.reflex-chakra: 0.6.2 -> 0.6.3
-Date: Sun, 19 Jan 2025 10:35:34 +0000
-Message-ID: <375013.patch.e193d9a61e3f@nixpkgs.nixlore.dev>
-In-Reply-To: <375013@nixpkgs.nixlore.dev>
-References: <375013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.moderngl-window: 3.1.0 -> 3.1.1
+Date: Sun, 19 Jan 2025 10:40:39 +0000
+Message-ID: <375004.c2600803858@nixpkgs.nixlore.dev>
+In-Reply-To: <375004@nixpkgs.nixlore.dev>
+References: <375004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375013/commits/e193d9a61e3f6d829ec33eb9c791f0b4a11f20c8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375004#issuecomment-2600803858
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/reflex-dev/reflex-chakra/compare/refs/tags/v0.6.2...v0.6.3
+## `nixpkgs-review` result
 
-Changelog: https://github.com/reflex-dev/reflex-chakra/releases/tag/v0.6.3
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375004`
+
 ---
- pkgs/development/python-modules/reflex-chakra/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/reflex-chakra/default.nix b/pkgs/development/python-modules/reflex-chakra/default.nix
-index 1ef521441ed6..c720d2bdc455 100644
---- a/pkgs/development/python-modules/reflex-chakra/default.nix
-+++ b/pkgs/development/python-modules/reflex-chakra/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "reflex-chakra";
--  version = "0.6.2";
-+  version = "0.6.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "reflex-dev";
-     repo = "reflex-chakra";
-     tag = "v${version}";
--    hash = "sha256-VMFCaJh7HA/bsOV1ONuPJCzhzpQrcppOnPIcIIpeaSs=";
-+    hash = "sha256-Smkpcy6jPYTUWskZwWKkL9V545Ji/riQ8RFjJXm44qM=";
-   };
- 
-   pythonRemoveDeps = [
+  :x: 4 packages failed to build:
+
+- python313Packages.manim
+- python313Packages.manim-slides
+- python313Packages.manim-slides.dist
+- python313Packages.manim.dist
+
+  :white_check_mark: 12 packages built:
+
+- git-sim
+- git-sim.dist
+- manim (python312Packages.manim)
+- manim-slides
+- manim-slides.dist
+- manim.dist (python312Packages.manim.dist)
+- python312Packages.manim-slides
+- python312Packages.manim-slides.dist
+- python312Packages.moderngl-window
+- python312Packages.moderngl-window.dist
+- python313Packages.moderngl-window
+- python313Packages.moderngl-window.dist
+
+---
+### `aarch64-linux`
+
+  :x: 4 packages failed to build:
+
+- python313Packages.manim
+- python313Packages.manim-slides
+- python313Packages.manim-slides.dist
+- python313Packages.manim.dist
+
+  :white_check_mark: 12 packages built:
+
+- git-sim
+- git-sim.dist
+- manim (python312Packages.manim)
+- manim-slides
+- manim-slides.dist
+- manim.dist (python312Packages.manim.dist)
+- python312Packages.manim-slides
+- python312Packages.manim-slides.dist
+- python312Packages.moderngl-window
+- python312Packages.moderngl-window.dist
+- python313Packages.moderngl-window
+- python313Packages.moderngl-window.dist

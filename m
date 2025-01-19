@@ -1,15 +1,15 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] regolith: init at 1.5.1
-Date: Sun, 19 Jan 2025 07:58:52 +0000
-Message-ID: <374961.r2560937356@nixpkgs.nixlore.dev>
-In-Reply-To: <374961@nixpkgs.nixlore.dev>
-References: <374961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailutils: 3.17 -> 3.18
+Date: Sun, 19 Jan 2025 08:00:00 +0000
+Message-ID: <374969.c2600747278@nixpkgs.nixlore.dev>
+In-Reply-To: <374969@nixpkgs.nixlore.dev>
+References: <374969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374961#pullrequestreview-2560937356
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374969#issuecomment-2600747278
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Wasn't expecting a mass rebuild…

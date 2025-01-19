@@ -1,20 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri.lomiri-ui-toolkit: 1.3.5100 -> 1.3.5110
-Date: Sun, 19 Jan 2025 08:03:31 +0000
-Message-ID: <373005.c2600748383@nixpkgs.nixlore.dev>
-In-Reply-To: <373005@nixpkgs.nixlore.dev>
-References: <373005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] local-ai: 2.24.2 -> 2.25.0
+Date: Sun, 19 Jan 2025 09:06:04 +0000
+Message-ID: <372926.merged.1737277564@nixpkgs.nixlore.dev>
+In-Reply-To: <372926@nixpkgs.nixlore.dev>
+References: <372926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373005#issuecomment-2600748383
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372926
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, it looks like this update broke the aarch64-linux build:
-https://hydra.nixos.org/job/nixpkgs/trunk/lomiri.lomiri-ui-toolkit.aarch64-linux
-I guess this is the fatal error?  (I don't know; just FYI)
-```
-Error: apicheck failed
-```
+Merged into master as 9b9f8bc57e741fed08c4810d71135856072aacea.

@@ -1,48 +1,113 @@
-From: "hetraeus" <hetraeus@users.noreply.github.com>
+From: "hetraeus" <fulmare90@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] leocad: 21.03 -> 23.03
-Date: Sun, 19 Jan 2025 11:52:24 +0000
-Message-ID: <375033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] leocad: 21.03 -> 23.03
+Date: Sun, 19 Jan 2025 11:52:25 +0000
+Message-ID: <375033.patch.45869faf89fb@nixpkgs.nixlore.dev>
+In-Reply-To: <375033@nixpkgs.nixlore.dev>
+References: <375033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375033/commits/45869faf89fb9f186cb299470c3771af2555189c
 X-GitHub-Login: hetraeus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://www.leocad.org/docs/history.html
-
-## Things done
-
-- Built on platform(s)
-  - [ x ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/leocad/default.nix | 47 +++++++++++++------
+ 1 file changed, 33 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375033
-base-commit: 85bf9cab0cadb6d27a1706d405cf0dc87db8c608
+diff --git a/pkgs/applications/graphics/leocad/default.nix b/pkgs/applications/graphics/leocad/default.nix
+index 5df01fd9052b..d9146852744d 100644
+--- a/pkgs/applications/graphics/leocad/default.nix
++++ b/pkgs/applications/graphics/leocad/default.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  mkDerivation,
++  stdenv,
+   fetchFromGitHub,
+   fetchurl,
+   povray,
+@@ -8,37 +8,45 @@
+   qttools,
+   replaceVars,
+   zlib,
++  testers,
++  wrapQtAppsHook,
++  nix-update-script,
++  libGL,
+ }:
+ 
+ /*
+-  To use aditional parts libraries
++  To use additional parts libraries
+   set the variable LEOCAD_LIB=/path/to/libs/ or use option -l /path/to/libs/
+ */
+ 
+ let
+   parts = fetchurl {
+-    url = "https://web.archive.org/web/20210705153544/https://www.ldraw.org/library/updates/complete.zip";
+-    sha256 = "sha256-PW3XCbFwRaNkx4EgCnl2rXH7QgmpNgjTi17kZ5bladA=";
++    url = "https://web.archive.org/web/20241230062818/https://library.ldraw.org/library/updates/complete.zip";
++    hash = "sha256-0RIJYEU+MpE4MSfxk2HK5hQd8IsiPn2xEGUFmItzlk8=";
+   };
+ 
+ in
+-mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "leocad";
+-  version = "21.06";
++  version = "23.03";
+ 
+   src = fetchFromGitHub {
+     owner = "leozide";
+     repo = "leocad";
+-    rev = "v${version}";
+-    sha256 = "1ifbxngkbmg6d8vv08amxbnfvlyjdwzykrjp98lbwvgb0b843ygq";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-IY9mr2gSMZL9pxiVTKH/f7rjsOvBDNgwVKpXA57oMGo=";
+   };
+ 
+   nativeBuildInputs = [
+     qmake
+     qttools
++    wrapQtAppsHook
+   ];
+ 
+-  buildInputs = [ zlib ];
++  buildInputs = [
++    zlib
++    libGL
++  ];
+ 
+   propagatedBuildInputs = [ povray ];
+ 
+@@ -57,12 +65,23 @@ mkDerivation rec {
+     "--set-default LEOCAD_LIB ${parts}"
+   ];
+ 
+-  meta = with lib; {
++  passthru = {
++    tests.version = testers.testVersion {
++      package = finalAttrs.finalPackage;
++      command = "env QT_QPA_PLATFORM=minimal ${lib.getExe finalAttrs.finalPackage} --version";
++    };
++    updateScript = nix-update-script { };
++  };
++
++  passthru = {
+     description = "CAD program for creating virtual LEGO models";
+     mainProgram = "leocad";
+     homepage = "https://www.leocad.org/";
+-    license = licenses.gpl2Only;
+-    maintainers = with maintainers; [ peterhoeg ];
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [
++      peterhoeg
++      hetraeus
++    ];
++    platforms = lib.platforms.linux;
+   };
+-}
++})

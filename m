@@ -1,15 +1,17 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "malt3" <malt3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Betterbird and local by flywheel
-Date: Sun, 19 Jan 2025 10:59:10 +0000
-Message-ID: <374952.c2600809314@nixpkgs.nixlore.dev>
-In-Reply-To: <374952@nixpkgs.nixlore.dev>
-References: <374952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keep-sorted: 0.5.1 -> 0.6.0
+Date: Sun, 19 Jan 2025 11:01:48 +0000
+Message-ID: <375017.r2560976065@nixpkgs.nixlore.dev>
+In-Reply-To: <375017@nixpkgs.nixlore.dev>
+References: <375017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374952#issuecomment-2600809314
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375017#pullrequestreview-2560976065
+X-GitHub-Login: malt3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Betterbird was previously included in nixpkgs but was [recently removed](https://github.com/NixOS/nixpkgs/pull/351205/) due to insufficient maintainer resources to address time-sensitive security updates.
+Approved.
+
+Reviewed-by: malt3 <malt3@users.noreply.github.com>

@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "cything" <cything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tinycc: 0.9.27-unstable-2022-07-15 -> 0.9.27-unstable-2025-01-06
-Date: Sun, 19 Jan 2025 01:35:39 +0000
-Message-ID: <374684.c2600381729@nixpkgs.nixlore.dev>
-In-Reply-To: <374684@nixpkgs.nixlore.dev>
-References: <374684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alvr: 20.11.1 -> 20.12.1
+Date: Sun, 19 Jan 2025 01:36:08 +0000
+Message-ID: <374869.rc1921308417@nixpkgs.nixlore.dev>
+In-Reply-To: <374869.rc1921308198@nixpkgs.nixlore.dev>
+References: <374869@nixpkgs.nixlore.dev> <374869.rc1921308198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374684#issuecomment-2600381729
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374869#discussion_r1921308417
+X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/al/alvr/package.nix b/pkgs/by-name/al/alvr/package.nix
+> @@ -130,7 +125,7 @@ rustPlatform.buildRustPackage rec {
+>  
+>    postInstall = ''
+>      install -Dm755 ${src}/alvr/xtask/resources/alvr.desktop $out/share/applications/alvr.desktop
+> -    install -Dm644 ${src}/resources/alvr.png $out/share/icons/hicolor/256x256/apps/alvr.png
+> +    install -Dm644 ${src}/resources/ALVR-Icon.svg $out/share/icons/hicolor/256x256/apps/ALVR-Icon.svg
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2200
+thanks for spotting!

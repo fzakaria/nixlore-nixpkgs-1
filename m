@@ -1,93 +1,94 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python313Packages.django-tree-queries: init at 0.19
-Date: Sun, 19 Jan 2025 20:24:40 +0000
-Message-ID: <375144.patch.3da4f090d056@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python3Packages.strawberry-django: 0.47.1 -> 0.55.0
+Date: Sun, 19 Jan 2025 20:24:41 +0000
+Message-ID: <375144.patch.59bbf4df6f4c@nixpkgs.nixlore.dev>
 In-Reply-To: <375144@nixpkgs.nixlore.dev>
 References: <375144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/3da4f090d05686ca30b7b4e002c699cdcd07f2dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/59bbf4df6f4c4db5cb822215e31df88190ca1ce6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New dependency for strawberry-django.
+https://github.com/strawberry-graphql/strawberry-django/blob/v0.55.0/CHANGELOG.md
 ---
- .../django-tree-queries/default.nix           | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-tree-queries/default.nix
+ .../strawberry-django/default.nix             | 27 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-tree-queries/default.nix b/pkgs/development/python-modules/django-tree-queries/default.nix
-new file mode 100644
-index 000000000000..36ffc5712e53
---- /dev/null
-+++ b/pkgs/development/python-modules/django-tree-queries/default.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  django,
-+  pytest-django,
-+  pytestCheckHook,
-+}:
+diff --git a/pkgs/development/python-modules/strawberry-django/default.nix b/pkgs/development/python-modules/strawberry-django/default.nix
+index ea6326714e57..d5a74275fc56 100644
+--- a/pkgs/development/python-modules/strawberry-django/default.nix
++++ b/pkgs/development/python-modules/strawberry-django/default.nix
+@@ -2,11 +2,18 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
 +
-+buildPythonPackage rec {
-+  pname = "django-tree-queries";
-+  version = "0.19";
-+  pyproject = true;
++  # build-system
+   poetry-core,
+   setuptools,
 +
-+  src = fetchFromGitHub {
-+    owner = "feincms";
-+    repo = "django-tree-queries";
-+    tag = version;
-+    hash = "sha256-0RSmwgyXaLCp2GcUZ0l7zkyofd5qemd/er+7KfGsoGM=";
++  # dependencies
+   asgiref,
+   django,
++  django-tree-queries,
+   strawberry-graphql,
++
++  # optional-dependencies
+   django-debug-toolbar,
+   django-choices-field,
+ 
+@@ -26,14 +33,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "strawberry-django";
+-  version = "0.47.1";
++  version = "0.55.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "strawberry-graphql";
+     repo = "strawberry-django";
+-    rev = "v${version}";
+-    hash = "sha256-N7/EJ1AQ2xUJCEX6/xtyH1o/CuDzlvrUtpoDLq+H1WU=";
++    tag = "v${version}";
++    hash = "sha256-Em6GEYSdVEFkoVa+qI+xN369FOLH9hpEXeMKn9xUCac=";
+   };
+ 
+   build-system = [
+@@ -44,9 +51,16 @@ buildPythonPackage rec {
+   dependencies = [
+     asgiref
+     django
++    django-tree-queries
+     strawberry-graphql
+   ];
+ 
++  optional-dependencies = {
++    debug-toolbar = [ django-debug-toolbar ];
++    enum = [ django-choices-field ];
 +  };
 +
-+  build-system = [
-+    hatchling
-+  ];
 +
-+  nativeCheckInputs = [
-+    django
-+    pytest-django
-+    pytestCheckHook
-+  ];
-+
-+  preCheck = ''
-+    pushd tests
-+    export DJANGO_SETTINGS_MODULE=testapp.settings
-+  '';
-+
-+  postCheck = ''
-+    popd
-+  '';
-+
-+  pythonImportsCheck = [
-+    "tree_queries"
-+  ];
-+
-+  meta = {
-+    description = "Adjacency-list trees for Django using recursive common table expressions. Supports PostgreSQL, sqlite, MySQL and MariaDB";
-+    homepage = "https://github.com/feincms/django-tree-queries";
-+    changelog = "https://github.com/feincms/django-tree-queries/blob/${src.tag}/CHANGELOG.rst";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7f6f09217d1f..79d4b840bca9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3705,6 +3705,8 @@ self: super: with self; {
+   nativeCheckInputs = [
+     pytestCheckHook
  
-   django-tinymce = callPackage ../development/python-modules/django-tinymce { };
+@@ -64,15 +78,10 @@ buildPythonPackage rec {
  
-+  django-tree-queries = callPackage ../development/python-modules/django-tree-queries { };
-+
-   django-treebeard = callPackage ../development/python-modules/django-treebeard { };
+   pythonImportsCheck = [ "strawberry_django" ];
  
-   django-two-factor-auth = callPackage ../development/python-modules/django-two-factor-auth { };
+-  optional-dependencies = {
+-    debug-toolbar = [ django-debug-toolbar ];
+-    enum = [ django-choices-field ];
+-  };
+-
+   meta = {
+     description = "Strawberry GraphQL Django extension";
+     homepage = "https://github.com/strawberry-graphql/strawberry-django";
+-    changelog = "https://github.com/strawberry-graphql/strawberry-django/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/strawberry-graphql/strawberry-django/blob/${src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ minijackson ];
+   };

@@ -1,63 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python3Packages.sqlobject: 3.11.0 -> 3.12.0
-Date: Sun, 19 Jan 2025 20:24:33 +0000
-Message-ID: <375144.patch.7b40c0dbc168@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] python3Packages.sqlparse: 0.5.2 -> 0.5.3
+Date: Sun, 19 Jan 2025 20:24:34 +0000
+Message-ID: <375144.patch.2bab0bbef65d@nixpkgs.nixlore.dev>
 In-Reply-To: <375144@nixpkgs.nixlore.dev>
 References: <375144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/7b40c0dbc168dcf3b4c531de758a55f7a17d243d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/2bab0bbef65d15b421607078dc99eaccf03693a6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sqlobject/sqlobject/blob/3.12.0/docs/News.rst
+https://github.com/andialbrecht/sqlparse/blob/0.5.3/CHANGELOG
 ---
- .../python-modules/sqlobject/default.nix      | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/sqlparse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlobject/default.nix b/pkgs/development/python-modules/sqlobject/default.nix
-index 75eccd5268eb..b8cfeb2a2b54 100644
---- a/pkgs/development/python-modules/sqlobject/default.nix
-+++ b/pkgs/development/python-modules/sqlobject/default.nix
-@@ -1,8 +1,9 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   pytestCheckHook,
-+  setuptools,
-   formencode,
-   pastedeploy,
-   paste,
-@@ -12,18 +13,21 @@
+diff --git a/pkgs/development/python-modules/sqlparse/default.nix b/pkgs/development/python-modules/sqlparse/default.nix
+index 29f50e5b4d92..08438babc21f 100644
+--- a/pkgs/development/python-modules/sqlparse/default.nix
++++ b/pkgs/development/python-modules/sqlparse/default.nix
+@@ -16,14 +16,14 @@
  
  buildPythonPackage rec {
-   pname = "sqlobject";
--  version = "3.11.0";
--  format = "setuptools";
-+  version = "3.12.0";
-+  pyproject = true;
+   pname = "sqlparse";
+-  version = "0.5.2";
++  version = "0.5.3";
+   pyproject = true;
  
-   disabled = pythonOlder "3.7";
+   disabled = pythonOlder "3.8";
  
--  src = fetchPypi {
--    pname = "SQLObject";
--    inherit version;
--    hash = "sha256-QrGyrM6e1cxCtF4GxoivXU/Gj2H8VnG7EFcgimLfdng=";
-+  src = fetchFromGitHub {
-+    owner = "sqlobject";
-+    repo = "sqlobject";
-+    tag = version;
-+    hash = "sha256-fxENuVTmp/EcDAdVqQWdtqtEW1mI+dfaImgWzGAaWfQ=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-njezXhbRzGUqJUXwmXwd6yPqKPofPu/mCe7jBjw7EF8=";
++    hash = "sha256-CfZ3h/VqCxbs294b/H9dnDNxymg8/qqOb/YLSAfsknI=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     formencode
-     paste
-     pastedeploy
+   build-system = [ hatchling ];

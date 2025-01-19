@@ -1,50 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python3Packages.teslemetry-stream: 0.6.3 -> 0.6.6
-Date: Sun, 19 Jan 2025 20:25:02 +0000
-Message-ID: <375144.patch.d82a3fde95bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python3Packages.textual-dev: 1.5.1 -> 1.7.0
+Date: Sun, 19 Jan 2025 20:25:03 +0000
+Message-ID: <375144.patch.cd622d823877@nixpkgs.nixlore.dev>
 In-Reply-To: <375144@nixpkgs.nixlore.dev>
 References: <375144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/d82a3fde95bce1c3ac44bdc321a03fb0d0696b69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144/commits/cd622d823877963d232cac535d513ca4ccf54f24
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Teslemetry/python-teslemetry-stream/releases/tag/v0.6.6
+https://github.com/Textualize/textual-dev/releases/tag/v1.7.0
 ---
- .../python-modules/teslemetry-stream/default.nix          | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/textual-dev/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/teslemetry-stream/default.nix b/pkgs/development/python-modules/teslemetry-stream/default.nix
-index f1c21d63c07f..6bf8c2e5c9d7 100644
---- a/pkgs/development/python-modules/teslemetry-stream/default.nix
-+++ b/pkgs/development/python-modules/teslemetry-stream/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/textual-dev/default.nix b/pkgs/development/python-modules/textual-dev/default.nix
+index 694612a3dee6..d1a78f756c99 100644
+--- a/pkgs/development/python-modules/textual-dev/default.nix
++++ b/pkgs/development/python-modules/textual-dev/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "teslemetry-stream";
--  version = "0.6.3";
-+  version = "0.6.6";
+   pname = "textual-dev";
+-  version = "1.5.1";
++  version = "1.7.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "Teslemetry";
-     repo = "python-teslemetry-stream";
--    rev = "v${version}";
--    hash = "sha256-hKGYZYRfI4FikTPsf7Wy0gOA+dCiMdlpWtEb/Gn1y7s=";
-+    tag = "v${version}";
-+    hash = "sha256-6LecUx+5CUJybIHwA4OY57gu2odoE2xq02vp13vDYLk=";
+   disabled = pythonOlder "3.8";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "Textualize";
+     repo = "textual-dev";
+     tag = "v${version}";
+-    hash = "sha256-QnMKVt1WxnwGnZFNb7Gbus7xewGvyG5xJ0hIKKK5hug=";
++    hash = "sha256-f/tceRELDLONzOVVpbbqa5eiXJ1QzYw3A47R/9EqEU4=";
    };
  
-   build-system = [ setuptools ];
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "teslemetry_stream" ];
- 
-   meta = {
--    changelog = "https://github.com/Teslemetry/python-teslemetry-stream/releases/tag/v${version}";
-+    changelog = "https://github.com/Teslemetry/python-teslemetry-stream/releases/tag/${src.tag}";
-     description = "Python library for the Teslemetry Streaming API";
-     homepage = "https://github.com/Teslemetry/python-teslemetry-stream";
-     license = lib.licenses.asl20;
+   build-system = [ poetry-core ];
+@@ -43,7 +43,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Development tools for Textual";
+     homepage = "https://github.com/Textualize/textual-dev";
+-    changelog = "https://github.com/Textualize/textual-dev/releases/tag/v${version}";
++    changelog = "https://github.com/Textualize/textual-dev/releases/tag/${src.tag}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ yannip ];
+     mainProgram = "textual";

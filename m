@@ -1,38 +1,15 @@
-From: "Alexander V. Nikolaev" <avn@avnik.info>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Add wineWow64Packages as acceptable test targets
-Date: Sun, 19 Jan 2025 18:36:18 +0000
-Message-ID: <375128.patch.2df9bf3523b6@nixpkgs.nixlore.dev>
-In-Reply-To: <375128@nixpkgs.nixlore.dev>
-References: <375128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] skeditor: 2.8.1 -> 2.8.3; iconConvtools: expand to unix platforms
+Date: Sun, 19 Jan 2025 18:38:31 +0000
+Message-ID: <375097.merged.1737311911@nixpkgs.nixlore.dev>
+In-Reply-To: <375097@nixpkgs.nixlore.dev>
+References: <375097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375128/commits/2df9bf3523b66dbe5a8af28263d6f3a37ca523e8
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375097
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Alexander V. Nikolaev <avn@avnik.info>
----
- nixos/tests/wine.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/nixos/tests/wine.nix b/nixos/tests/wine.nix
-index ab7fbf6a0713..321469f72e68 100644
---- a/nixos/tests/wine.nix
-+++ b/nixos/tests/wine.nix
-@@ -75,5 +75,14 @@ listToAttrs (
-       # This wayland combination times out after spending many hours.
-       # https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.wine.wineWowPackages-wayland.x86_64-linux
-       (pkgs.lib.remove "wayland" variants)
-+    ++
-+      map
-+        (makeWineTest "wineWow64Packages" [
-+          hello32
-+          hello64
-+        ])
-+        # This wayland combination times out after spending many hours.
-+        # https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.wine.wineWowPackages-wayland.x86_64-linux
-+        (pkgs.lib.remove "wayland" variants)
-   )
- )
+Merged into release-24.11 as ed48372e4598aab81db61d48db2658ae76a01eca.

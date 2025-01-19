@@ -1,15 +1,15 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] linuxKernel.kernels.linux_zen: 6.12.2-zen1 -> 6.12.4-zen1 ; linuxKernel.kernels.linux_lqx: 6.12.2-lqx3 -> 6.12.4-lqx1
-Date: Sat, 18 Jan 2025 01:01:43 +0000
-Message-ID: <364752.closed.1737162103@nixpkgs.nixlore.dev>
-In-Reply-To: <364752@nixpkgs.nixlore.dev>
-References: <364752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPluginsUpdater: run using @r-ryantm
+Date: Sun, 19 Jan 2025 03:43:19 +0000
+Message-ID: <364758.c2600580506@nixpkgs.nixlore.dev>
+In-Reply-To: <364758@nixpkgs.nixlore.dev>
+References: <364758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364752
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364758#issuecomment-2600580506
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Sorry, haven't got this working yet, want to fix this properly so it works for other packages rather than just adding an exemption but the bot code make some assumptions about commit handling.

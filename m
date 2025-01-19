@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: haskell.packages.ghc912.jailbreak-cabal
-Date: Sun, 19 Jan 2025 08:17:25 +0000
-Message-ID: <369161.closed.1737274645@nixpkgs.nixlore.dev>
-In-Reply-To: <369161@nixpkgs.nixlore.dev>
-References: <369161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umu-launcher[-unwrapped]: init at 1.1.4
+Date: Sun, 19 Jan 2025 09:04:48 +0000
+Message-ID: <369259.c2600768500@nixpkgs.nixlore.dev>
+In-Reply-To: <369259@nixpkgs.nixlore.dev>
+References: <369259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369161
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369259#issuecomment-2600768500
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+
+> > Oh yeah, the build fails because of #366359, I've been working on this with `doCheck = false` in hatch's package definition.
+> 
+> The fix (#371743) is currently in staging-next. Not sure how long until that'll be merged into master.
+
+#371743 has finally made it to master :tada:

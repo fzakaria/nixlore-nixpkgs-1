@@ -1,77 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongosh: tweak for autoupdate
-Date: Sun, 19 Jan 2025 00:51:39 +0000
-Message-ID: <374209.c2600372163@nixpkgs.nixlore.dev>
-In-Reply-To: <374209@nixpkgs.nixlore.dev>
-References: <374209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nom: 2.7.2 -> 2.7.3
+Date: Sun, 19 Jan 2025 00:55:47 +0000
+Message-ID: <374522.rc1921304771@nixpkgs.nixlore.dev>
+In-Reply-To: <374522.patch.4128ae7e609a@nixpkgs.nixlore.dev>
+References: <374522@nixpkgs.nixlore.dev> <374522.patch.4128ae7e609a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374209#issuecomment-2600372163
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374522#discussion_r1921304771
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It will work, I made my suggestion based on that log.
+> diff --git a/pkgs/by-name/no/nom/package.nix b/pkgs/by-name/no/nom/package.nix
+> @@ -5,13 +5,13 @@
+> [...]
+>    pname = "nom";
+> -  version = "2.7.2";
+> +  version = "2.7.3";
+>  
+>    src = fetchFromGitHub {
+>      owner = "guyfedwards";
+>      repo = "nom";
+>      rev = "v${version}";
 
-Offhand I'm not sure of the right args to pass to handle generating package-lock.json.
-```diff
-diff --git a/pkgs/by-name/mo/mongosh/package.nix b/pkgs/by-name/mo/mongosh/package.nix
-index 52248dc8e86e..f423738fe290 100644
---- a/pkgs/by-name/mo/mongosh/package.nix
-+++ b/pkgs/by-name/mo/mongosh/package.nix
-@@ -4,25 +4,23 @@
-   fetchurl,
-   testers,
-   mongosh,
-+  nix-update-script,
- }:
- 
--let
--  source = lib.importJSON ./source.json;
--in
--buildNpmPackage {
-+buildNpmPackage rec {
-   pname = "mongosh";
--  inherit (source) version;
-+  version = "2.3.7";
- 
-   src = fetchurl {
--    url = "https://registry.npmjs.org/mongosh/-/${source.filename}";
--    hash = source.integrity;
-+    url = "https://registry.npmjs.org/mongosh/-/mongosh-${version}.tgz";
-+    hash = "sha256-";
-   };
- 
-   postPatch = ''
-     ln -s ${./package-lock.json} package-lock.json
-   '';
- 
--  npmDepsHash = source.deps;
-+  npmDepsHash = "sha256-";
- 
-   makeCacheWritable = true;
-   dontNpmBuild = true;
-@@ -32,7 +30,7 @@ buildNpmPackage {
-     tests.version = testers.testVersion {
-       package = mongosh;
-     };
--    updateScript = ./update.sh;
-+    updateScript = nix-update-script {};
-   };
- 
-   meta = {
-diff --git a/pkgs/by-name/mo/mongosh/source.json b/pkgs/by-name/mo/mongosh/source.json
-deleted file mode 100644
-index eae2f3187d2b..000000000000
---- a/pkgs/by-name/mo/mongosh/source.json
-+++ /dev/null
-@@ -1,6 +0,0 @@
--{
--  "version": "2.3.7",
--  "integrity": "sha512-MahI3N2PZMjCTIquyTHq2vmX0pkfvdRqScl5os8/PzjdRannrdKVvGVs5uib3e90ybAjKH3PmHD3tpuMHvO7NA==",
--  "filename": "mongosh-2.3.7.tgz",
--  "deps": "sha256-KTmF6fOT/TS6/IkKJhr4f0JP5SKbI9LA+loUmGvZTkI="
--}
-
-```
+rev -> tag

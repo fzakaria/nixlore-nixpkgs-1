@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handheld-daemon: 3.9.0 -> 3.10.2
-Date: Sun, 19 Jan 2025 12:10:45 +0000
-Message-ID: <373678.c2600832964@nixpkgs.nixlore.dev>
-In-Reply-To: <373678@nixpkgs.nixlore.dev>
-References: <373678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtkspell2: fix cross build
+Date: Sun, 19 Jan 2025 12:15:27 +0000
+Message-ID: <374001.c2600834603@nixpkgs.nixlore.dev>
+In-Reply-To: <374001@nixpkgs.nixlore.dev>
+References: <374001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373678#issuecomment-2600832964
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374001#issuecomment-2600834603
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,20 +16,45 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 373678`
+Command: `nixpkgs-review pr 374001`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :fast_forward: 3 packages marked as broken and skipped:
 
-- handheld-daemon
-- handheld-daemon.dist
+- chatty
+- pidginPackages.purple-matrix
+- pidginPackages.tdlib-purple
 
----
-### `aarch64-linux`
+  :x: 3 packages failed to build:
 
-  :white_check_mark: 2 packages built:
+- pidginPackages.pidgin-sipe
+- pidginPackages.purple-signald
+- telepathy-haze
 
-- handheld-daemon
-- handheld-daemon.dist
+  :white_check_mark: 23 packages built:
+
+- gtkspell2
+- pidgin (pidginPackages.pidgin)
+- pidginPackages.pidgin-carbons
+- pidginPackages.pidgin-indicator
+- pidginPackages.pidgin-latex
+- pidginPackages.pidgin-mra
+- pidginPackages.pidgin-msn-pecan
+- pidginPackages.pidgin-opensteamworks
+- pidginPackages.pidgin-osd
+- pidginPackages.pidgin-otr
+- pidginPackages.pidgin-skypeweb
+- pidginPackages.pidgin-window-merge
+- pidginPackages.pidgin-xmpp-receipts
+- pidginPackages.purple-discord
+- pidginPackages.purple-facebook
+- pidginPackages.purple-googlechat
+- pidginPackages.purple-hangouts
+- pidginPackages.purple-lurch
+- pidginPackages.purple-mm-sms
+- pidginPackages.purple-plugin-pack
+- pidginPackages.purple-slack
+- pidginPackages.purple-vk-plugin
+- pidginPackages.purple-xmpp-http-upload

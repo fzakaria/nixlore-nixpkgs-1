@@ -1,27 +1,23 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyp2mat: fix cross build
-Date: Sun, 19 Jan 2025 11:29:02 +0000
-Message-ID: <375019.rc1921531840@nixpkgs.nixlore.dev>
-In-Reply-To: <375019.rc1921531342@nixpkgs.nixlore.dev>
-References: <375019@nixpkgs.nixlore.dev> <375019.rc1921531342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gollum: make preStart conditional
+Date: Sun, 19 Jan 2025 11:29:04 +0000
+Message-ID: <374981.rc1921531844@nixpkgs.nixlore.dev>
+In-Reply-To: <374981.patch.fc7723297f36@nixpkgs.nixlore.dev>
+References: <374981@nixpkgs.nixlore.dev> <374981.patch.fc7723297f36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375019#discussion_r1921531840
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374981#discussion_r1921531844
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hyp2mat/package.nix b/pkgs/by-name/hy/hyp2mat/package.nix
-> @@ -25,20 +26,27 @@ stdenv.mkDerivation rec {
-> [...]
->    ];
-> 
->    buildInputs = [
->      libharu
->      libpng
->      zlib
-> -    bison
->      flex
+> diff --git a/nixos/modules/services/misc/gollum.nix b/nixos/modules/services/misc/gollum.nix
+> @@ -165,7 +166,12 @@ in
+>              ${cfg.stateDir}
+>          '';
+>        };
+> -    };
+> +    } // (lib.optionalAttrs cfg.init {
 
-Apparently not. Sometimes it is required to find the header.
+This should use lib.mkIf

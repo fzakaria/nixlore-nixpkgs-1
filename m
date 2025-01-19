@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hanko: add updateScript
-Date: Sun, 19 Jan 2025 01:51:20 +0000
-Message-ID: <372233.merged.1737251480@nixpkgs.nixlore.dev>
-In-Reply-To: <372233@nixpkgs.nixlore.dev>
-References: <372233@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python313Packages.gevent
+Date: Sun, 19 Jan 2025 03:08:28 +0000
+Message-ID: <372323.c2600549651@nixpkgs.nixlore.dev>
+In-Reply-To: <372323@nixpkgs.nixlore.dev>
+References: <372323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372233
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372323#issuecomment-2600549651
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 376c1b206e038e195f1b7540df87a20309b48fd6.
+fixed by https://github.com/NixOS/nixpkgs/pull/370782

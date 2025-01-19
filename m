@@ -1,20 +1,17 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "DaniD3v" <DaniD3v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdb: 15.2 -> 16.1
-Date: Sun, 19 Jan 2025 12:09:48 +0000
-Message-ID: <375014.r2560989191@nixpkgs.nixlore.dev>
-In-Reply-To: <375014@nixpkgs.nixlore.dev>
-References: <375014@nixpkgs.nixlore.dev>
+Subject: Re: sddm-astronaut: not working even with config
+Date: Sun, 19 Jan 2025 12:09:53 +0000
+Message-ID: <374821.c2600832686@nixpkgs.nixlore.dev>
+In-Reply-To: <374821@nixpkgs.nixlore.dev>
+References: <374821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375014#pullrequestreview-2560989191
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374821#issuecomment-2600832686
+X-GitHub-Login: DaniD3v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Maybe we should keep this open? it should definitely work with the test-mode command.
 
-LGTM, thanks.
-Build and tested locally (both `gdb` and `gdbserver`).
-
-Reviewed-by: lsix <lsix@users.noreply.github.com>
+I'll look into this as soon as I have time.

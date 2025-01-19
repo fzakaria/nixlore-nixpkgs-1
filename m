@@ -1,15 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruff: skip some failing tests on darwin
-Date: Sun, 19 Jan 2025 09:47:01 +0000
-Message-ID: <374697.merged.1737280021@nixpkgs.nixlore.dev>
-In-Reply-To: <374697@nixpkgs.nixlore.dev>
-References: <374697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] ci: Format `nixfmt` command prominently
+Date: Sun, 19 Jan 2025 09:49:14 +0000
+Message-ID: <374991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374697
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374991
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 935af66a6edd5ccdd76f824943a39e8201f9ef94.
+Bot-based backport to `release-24.11`, triggered by a label in #373939.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/374991
+base-commit: 714aa8a56a44c5334f3ccb6ec38c2ed6937b4af3

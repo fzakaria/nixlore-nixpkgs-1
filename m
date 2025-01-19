@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.meminfo: unstable-2022-03-25 -> 1.1.1
-Date: Sun, 19 Jan 2025 07:45:23 +0000
-Message-ID: <374949.closed.1737272723@nixpkgs.nixlore.dev>
-In-Reply-To: <374949@nixpkgs.nixlore.dev>
-References: <374949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.vld: 0.18.0-unstable-2024-08-22 -> 0.18.0
+Date: Sun, 19 Jan 2025 07:45:53 +0000
+Message-ID: <374955.closed.1737272753@nixpkgs.nixlore.dev>
+In-Reply-To: <374955@nixpkgs.nixlore.dev>
+References: <374955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374955
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

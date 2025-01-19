@@ -1,22 +1,24 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pycparser: fix tests for clang stdenv
-Date: Sun, 19 Jan 2025 22:46:11 +0000
-Message-ID: <373247.rc1921649529@nixpkgs.nixlore.dev>
-In-Reply-To: <373247.rc1921226806@nixpkgs.nixlore.dev>
-References: <373247@nixpkgs.nixlore.dev> <373247.rc1921226806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mattermostLatest: init at 10.4.1; mattermost: 9.11.6 -> 9.11.7
+Date: Sun, 19 Jan 2025 23:09:32 +0000
+Message-ID: <373113.c2601059609@nixpkgs.nixlore.dev>
+In-Reply-To: <373113@nixpkgs.nixlore.dev>
+References: <373113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373247#discussion_r1921649529
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373113#issuecomment-2601059609
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycparser/default.nix b/pkgs/development/python-modules/pycparser/default.nix
-> @@ -22,6 +23,10 @@ buildPythonPackage rec {
->    nativeCheckInputs = [ unittestCheckHook ];
->    disabled = pythonOlder "3.8";
->  
-> +  preCheck = lib.optionalString stdenv.cc.isClang ''
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-It doesn't need to if the `prePatch` is applied in an `optionalAttrs` case. I'd like to avoid pushing to staging as much as possible.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-373113-to-release-24.11 origin/release-24.11
+cd .worktree/backport-373113-to-release-24.11
+git switch --create backport-373113-to-release-24.11
+git cherry-pick -x 6572a7a52a95be7094e3beb8fae311272a53e99a 88ef3d9e3473064e5fcfb0fea4f6e04dfa42db47 cbd54cce90b2c780e91998080c4ac16cf2d380be 3a98e4ee47a034d87eefad32b99eedee0da29b6d 5a5938f361337ad9853e25005c2b3aca1ee2ef95
+```

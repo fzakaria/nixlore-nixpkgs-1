@@ -1,23 +1,15 @@
-From: "jarrodsfarrell" <jarrodsfarrell@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wivrn: non-free exception for `cuda-merged` due to cmake flag even if not wanting `cudaSupport`
-Date: Sun, 19 Jan 2025 23:38:30 +0000
-Message-ID: <375191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyright: 1.1.391 -> 1.1.392
+Date: Sun, 19 Jan 2025 23:40:47 +0000
+Message-ID: <375180.merged.1737330047@nixpkgs.nixlore.dev>
+In-Reply-To: <375180@nixpkgs.nixlore.dev>
+References: <375180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375191
-X-GitHub-Login: jarrodsfarrell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375180
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/107d5ef05c0b1119749e381451389eded30fb0d5/pkgs/by-name/wi/wivrn/package.nix#L211
-Looks like it needs to be changed like so to prevent causing a non-free:
-```nix
-++ lib.optionals cudaSupport [
-  (lib.cmakeFeature "CUDA_TOOLKIT_ROOT_DIR" "${cudaPackages.cudatoolkit}") 
-];
-```
-Maintainer: @PassiveLemon
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/375191
+Merged into staging as 2ef2959ce274b0165776d5bf4c8dd19ae0daeeb6.

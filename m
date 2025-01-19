@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] skeditor: 2.8.1 -> 2.8.3; iconConvtools: expand to unix platforms
-Date: Sun, 19 Jan 2025 18:38:31 +0000
-Message-ID: <375097.merged.1737311911@nixpkgs.nixlore.dev>
-In-Reply-To: <375097@nixpkgs.nixlore.dev>
-References: <375097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sunshine: pin to boost186
+Date: Sun, 19 Jan 2025 18:38:57 +0000
+Message-ID: <375077.c2600975100@nixpkgs.nixlore.dev>
+In-Reply-To: <375077@nixpkgs.nixlore.dev>
+References: <375077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375097
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375077#issuecomment-2600975100
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as ed48372e4598aab81db61d48db2658ae76a01eca.
+Actually looks like there's already a new [stable release](https://github.com/LizardByte/Sunshine/releases/tag/v2025.118.151840) -- probably worth working on just bumping the package instead of pinning `boost`.

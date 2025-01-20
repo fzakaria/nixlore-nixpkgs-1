@@ -1,13 +1,13 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dotnet: implement autoPatchcilHook
-Date: Mon, 20 Jan 2025 20:30:43 +0000
-Message-ID: <373107.rc1922824792@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jan 2025 21:01:45 +0000
+Message-ID: <373107.rc1922842667@nixpkgs.nixlore.dev>
 In-Reply-To: <373107.rc1921665599@nixpkgs.nixlore.dev>
 References: <373107@nixpkgs.nixlore.dev> <373107.rc1921665599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373107#discussion_r1922824792
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373107#discussion_r1922842667
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,8 +23,8 @@ Content-Transfer-Encoding: 8bit
 > +    gtk3 # libglib-2.0.so.0 libgobject-2.0.so.0 libgtk-3.so.0 libgdk-3.so.0
 > +    libGL # libGL.so.1
 
-You're treating Avalonia as if it were a transitive dependency but it is a direct one.
-Magically adding transitive dependencies doesn't happen in nixpkgs.
+I don't see it that way.  I think Avalonia.X11 is the derivation that needs to patch its outputs so it can locate `libX11`.  I understand your argument, I just think we're better off abstracting the logic required to use certain nuget packages.
 
-The nixpkgs way would be to have an `avalonia` package that has `libX11` in its dependencies or at least `propagatedBuildInputs`.
-In the current method there's nothing like that, just an invisible 3rd party adding dependencies because it saw that a package has a given dependency.
+I also think that this is all sort of a tangent from the original point of this PR.  Patching IL to find libraries seems like a great idea, and currently the dependency on `libX11` is in overrides, so it should be possible to patch it there (instead of using `dotnetRuntimeDeps`).
+
+Edit: as it is, this PR would leave things in a weird state where runtime deps are still being set unnecessarily.

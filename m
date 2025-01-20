@@ -1,15 +1,60 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "rizal-mujahiddan" <rizal-mujahiddan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.jax: add missing cuda libraries
-Date: Mon, 20 Jan 2025 06:02:26 +0000
-Message-ID: <375186.c2601440067@nixpkgs.nixlore.dev>
-In-Reply-To: <375186@nixpkgs.nixlore.dev>
-References: <375186@nixpkgs.nixlore.dev>
+Subject: Package request: ivre
+Date: Mon, 20 Jan 2025 06:05:49 +0000
+Message-ID: <375245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375186#issuecomment-2601440067
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375245
+X-GitHub-Login: rizal-mujahiddan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The error I was getting was from accidentally leaving a copy of jax_cuda12_plugin in the working directory which overwrote the nix version... oops. cusolver working so this PR is ready for review.
+### Nixpkgs version
+
+- Unstable (25.05)
+
+### Describe the package
+
+For network recon, for cybersecurity
+
+### Upstream homepage
+
+https://ivre.rocks/
+
+### Source URL
+
+https://github.com/ivre/ivre
+
+### License
+
+GPL-3.0 license
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/375245

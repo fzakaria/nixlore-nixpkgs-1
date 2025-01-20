@@ -1,22 +1,15 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnvidia-container: fix cross-compilation for aarch64-linux
-Date: Mon, 20 Jan 2025 09:19:16 +0000
-Message-ID: <372148.c2601850686@nixpkgs.nixlore.dev>
-In-Reply-To: <372148@nixpkgs.nixlore.dev>
-References: <372148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud: Update logreader warning description
+Date: Mon, 20 Jan 2025 10:29:37 +0000
+Message-ID: <372187.c2602027915@nixpkgs.nixlore.dev>
+In-Reply-To: <372187@nixpkgs.nixlore.dev>
+References: <372187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372148#issuecomment-2601850686
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372187#issuecomment-2602027915
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I discovered now that this patch causes some dangling library symlinks in the output. Non-critical, but will fix.
-
-It's specifically the below lines causing it:
-```sh
-substituteInPlace mk/common.mk \
-  --replace-fail objcopy '$(OBJCOPY)' \
-  --replace-fail ldconfig true
-```
+Alternatively we can also keep the section, as the message is still shown, but only as info and not as an error anymore. Having the section might still be useful for some people to understand why this message appears.

@@ -1,50 +1,118 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.jax: clean python-packages.nix call
-Date: Mon, 20 Jan 2025 07:42:14 +0000
-Message-ID: <375269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.jax: remove unneeded IOKit from buildInputs
+Date: Mon, 20 Jan 2025 07:42:15 +0000
+Message-ID: <375269.patch.86d4957f5de8@nixpkgs.nixlore.dev>
+In-Reply-To: <375269@nixpkgs.nixlore.dev>
+References: <375269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375269/commits/86d4957f5de8f00709e971eb6ffcd828e8609782
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python312Packages.jax: remove unneeded IOKit from buildInputs**
-- **python312Packages.jax: remove unneeded cudaSupport in python-packages.nix**
-
-cc @SomeoneSerge @samuela @natsukium @stephen-huan
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/jaxlib/default.nix         | 51 +++++++++----------
+ pkgs/top-level/python-packages.nix            |  3 +-
+ 2 files changed, 25 insertions(+), 29 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375269
-base-commit: a4f3f6cb3140be2d89232e2c64ca0cb564dbee6f
+diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
+index de7fea0a26e8..137d9b39e510 100644
+--- a/pkgs/development/python-modules/jaxlib/default.nix
++++ b/pkgs/development/python-modules/jaxlib/default.nix
+@@ -15,7 +15,7 @@
+   cython,
+   fetchFromGitHub,
+   git,
+-  IOKit,
++  darwin,
+   jsoncpp,
+   nsync,
+   openssl,
+@@ -242,25 +242,22 @@ let
+       which
+     ] ++ lib.optionals effectiveStdenv.hostPlatform.isDarwin [ cctools ];
+ 
+-    buildInputs =
+-      [
+-        curl
+-        double-conversion
+-        giflib
+-        jsoncpp
+-        libjpeg_turbo
+-        numpy
+-        openssl
+-        pkgs.flatbuffers
+-        pkgs.protobuf
+-        pybind11
+-        scipy
+-        six
+-        snappy
+-        zlib
+-      ]
+-      ++ lib.optionals effectiveStdenv.hostPlatform.isDarwin [ IOKit ]
+-      ++ lib.optionals (!effectiveStdenv.hostPlatform.isDarwin) [ nsync ];
++    buildInputs = [
++      curl
++      double-conversion
++      giflib
++      jsoncpp
++      libjpeg_turbo
++      numpy
++      openssl
++      pkgs.flatbuffers
++      pkgs.protobuf
++      pybind11
++      scipy
++      six
++      snappy
++      zlib
++    ] ++ lib.optionals (!effectiveStdenv.hostPlatform.isDarwin) [ nsync ];
+ 
+     # We don't want to be quite so picky regarding bazel version
+     postPatch = ''
+@@ -393,12 +390,12 @@ let
+             }
+         ).${effectiveStdenv.system} or (throw "jaxlib: unsupported system: ${effectiveStdenv.system}");
+ 
+-        # Non-reproducible fetch https://github.com/NixOS/nixpkgs/issues/321920#issuecomment-2184940546
+-        preInstall = ''
+-          cat << \EOF > "$bazelOut/external/go_sdk/versions.json"
+-          []
+-          EOF
+-        '';
++      # Non-reproducible fetch https://github.com/NixOS/nixpkgs/issues/321920#issuecomment-2184940546
++      preInstall = ''
++        cat << \EOF > "$bazelOut/external/go_sdk/versions.json"
++        []
++        EOF
++      '';
+     };
+ 
+     buildAttrs = {
+@@ -415,7 +412,7 @@ let
+       # are not available yet. Framework search paths aren't added by bintools
+       # hook. See https://github.com/NixOS/nixpkgs/pull/41914.
+       preBuild = lib.optionalString effectiveStdenv.hostPlatform.isDarwin ''
+-        export NIX_LDFLAGS+=" -F${IOKit}/Library/Frameworks"
++        export NIX_LDFLAGS+=" -F${darwin.apple_sdk.frameworks.IOKit}/Library/Frameworks"
+         substituteInPlace ../output/external/rules_cc/cc/private/toolchain/osx_cc_wrapper.sh.tpl \
+           --replace "/usr/bin/install_name_tool" "${cctools}/bin/install_name_tool"
+         substituteInPlace ../output/external/rules_cc/cc/private/toolchain/unix_cc_configure.bzl \
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5a8874b6eeb7..954b98820193 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6596,10 +6596,9 @@ self: super: with self; {
+ 
+   jaxlib-bin = callPackage ../development/python-modules/jaxlib/bin.nix { };
+ 
+-  jaxlib-build = callPackage ../development/python-modules/jaxlib rec {
++  jaxlib-build = callPackage ../development/python-modules/jaxlib {
+     # Some platforms don't have `cudaSupport` defined, hence the need for 'or false'.
+     inherit (pkgs.config) cudaSupport;
+-    IOKit = pkgs.darwin.apple_sdk_11_0.IOKit;
+   };
+ 
+   jaxlib = jaxlib-bin;

@@ -1,54 +1,34 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] eb-garamond: build from source
-Date: Mon, 20 Jan 2025 12:22:48 +0000
-Message-ID: <375307.patch.a057246e1b16@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] eb-garamond: install TTF, OTF, WOFF
+Date: Mon, 20 Jan 2025 12:22:49 +0000
+Message-ID: <375307.patch.e0fc4bfe87c3@nixpkgs.nixlore.dev>
 In-Reply-To: <375307@nixpkgs.nixlore.dev>
 References: <375307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375307/commits/a057246e1b16344fe8839a5cd01fdb2413ec80d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375307/commits/e0fc4bfe87c3e471c1823b1a6a12b1dca0081da5
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/eb/eb-garamond/package.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ pkgs/by-name/eb/eb-garamond/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/eb/eb-garamond/package.nix b/pkgs/by-name/eb/eb-garamond/package.nix
-index 3191c17d8a7a..db37e621786d 100644
+index db37e621786d..ee7791129240 100644
 --- a/pkgs/by-name/eb/eb-garamond/package.nix
 +++ b/pkgs/by-name/eb/eb-garamond/package.nix
-@@ -2,6 +2,8 @@
-   lib,
-   stdenvNoCC,
-   fetchFromGitHub,
-+  python3,
-+  ttfautohint,
- }:
- stdenvNoCC.mkDerivation rec {
-   pname = "eb-garamond";
-@@ -14,6 +16,22 @@ stdenvNoCC.mkDerivation rec {
-     hash = "sha256-ajieKhTeH6yv2qiE2xqnHFoMS65//4ZKiccAlC2PXGQ=";
-   };
- 
-+  nativeBuildInputs = [
-+    (python3.withPackages (p: [ p.fontforge ]))
-+    ttfautohint
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace-fail "@\$(SFNTTOOL) -w \$< \$@"   "@fontforge -lang=ff -c 'Open(\$\$1); Generate(\$\$2)' \$< \$@"
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    make WEB=build EOT="" all
-+    runHook postBuild
-+  '';
-+
+@@ -35,7 +35,10 @@ stdenvNoCC.mkDerivation rec {
    installPhase = ''
      runHook preInstall
  
+-    install -Dm644 otf/*.otf                                 -t $out/share/fonts/opentype
++    install -Dm644 build/*.ttf  -t $out/share/fonts/truetype
++    install -Dm644 build/*.otf  -t $out/share/fonts/opentype
++    install -Dm644 build/*.woff -t $out/share/fonts/woff
++
+     install -Dm644 Changes README.markdown README.xelualatex -t $out/share/doc/${pname}-${version}
+ 
+     runHook postInstall

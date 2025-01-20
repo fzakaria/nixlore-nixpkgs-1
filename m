@@ -1,25 +1,24 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/waagent: init module
-Date: Mon, 20 Jan 2025 13:54:56 +0000
-Message-ID: <362101.c2602489687@nixpkgs.nixlore.dev>
-In-Reply-To: <362101@nixpkgs.nixlore.dev>
-References: <362101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_8: init at 8.1.1
+Date: Mon, 20 Jan 2025 18:41:06 +0000
+Message-ID: <362414.rc1922759067@nixpkgs.nixlore.dev>
+In-Reply-To: <362414@nixpkgs.nixlore.dev>
+References: <362414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362101#issuecomment-2602489687
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362414#discussion_r1922759067
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey there! We found that after this change, OpenSSL errors prevented new machines from completing their provisioning. The openssl binary was expected to be at `/usr/bin/openssl`.
-> 
-> The fix for us was to set:
-> 
-> ```
-> services.waagent.settings.OS.OpensslPath = "${pkgs.openssl}/bin/openssl";
-> ```
-> 
-> Not sure where the fix should go: perhaps a rewrite of `/usr/bin/openssl` paths, or this setting always applied to the config unless it's changed away from a default?
+> diff --git a/ci/OWNERS b/ci/OWNERS
+> @@ -302,6 +302,7 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
+>  
+>  # Bazel
+>  /pkgs/development/tools/build-managers/bazel @Profpatsch
+> +/pkgs/by-name/ba/bazel_8 @Profpatsch
 
-This is intended to be fixed with #359365, where a default value of `ervices.waagent.settings.OS.OpensslPath` would be added.
+Let's not burden people with more pings unless they confirm being okay with it. @Profpatsch do you even still want to help maintain Bazel? If not, you should probably be removed from here.
+
+And independent of whether @Profpatsch stays listed here, I'm suggesting you add yourself @boltzmannrain, since you've done so much great Bazel maintenance recently :D

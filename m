@@ -1,15 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging 24.11] vim: 9.1.0787 -> 9.1.1006
-Date: Mon, 20 Jan 2025 15:02:35 +0000
-Message-ID: <372981.c2602649729@nixpkgs.nixlore.dev>
-In-Reply-To: <372981@nixpkgs.nixlore.dev>
-References: <372981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elkhound, weidu: add darwin support
+Date: Mon, 20 Jan 2025 16:47:11 +0000
+Message-ID: <372808.c2602879682@nixpkgs.nixlore.dev>
+In-Reply-To: <372808@nixpkgs.nixlore.dev>
+References: <372808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372981#issuecomment-2602649729
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372808#issuecomment-2602879682
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could do the same with commits that aren't merged yet.  At least if you believe that they won't change hash (amend, rebase, etc.)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372808`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- weidu

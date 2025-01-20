@@ -1,20 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netbird: 0.35.2 -> 0.36.3
-Date: Mon, 20 Jan 2025 13:16:25 +0000
-Message-ID: <375002.c2602404344@nixpkgs.nixlore.dev>
-In-Reply-To: <375002@nixpkgs.nixlore.dev>
-References: <375002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crusader: init at 0.3.2
+Date: Mon, 20 Jan 2025 13:21:47 +0000
+Message-ID: <374879.r2562381587@nixpkgs.nixlore.dev>
+In-Reply-To: <374879@nixpkgs.nixlore.dev>
+References: <374879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375002#issuecomment-2602404344
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374879#pullrequestreview-2562381587
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hola :)
+Approved.
 
-I neither meant to be rude, I'm also pretty much a newbie. ^^
-Those were some things that were pointed out to me before. So I figured it could be helpful to you. :)
-
-It's still pretty much awkward for me to be a package maintainer. That's why I involved other people, of whom I think could be more firm with all the procedures. ^_^
+Reviewed-by: drupol <drupol@users.noreply.github.com>

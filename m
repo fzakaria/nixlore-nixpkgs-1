@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: update jopejoe1
-Date: Mon, 20 Jan 2025 10:23:39 +0000
-Message-ID: <370289.c2602008248@nixpkgs.nixlore.dev>
-In-Reply-To: <370289@nixpkgs.nixlore.dev>
-References: <370289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tt-rss-plugin-data-migration: init at unstable-2023-11-01
+Date: Mon, 20 Jan 2025 12:05:03 +0000
+Message-ID: <370519.r2562216542@nixpkgs.nixlore.dev>
+In-Reply-To: <370519@nixpkgs.nixlore.dev>
+References: <370519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370289#issuecomment-2602008248
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370519#pullrequestreview-2562216542
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #375299
+Approved.
+
+Reviewed-by: ShadowRZ <ShadowRZ@users.noreply.github.com>

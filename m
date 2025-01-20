@@ -1,119 +1,59 @@
-From: "j0hax" <j0hax@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/locate: nobody group not working for database updates
-Date: Mon, 20 Jan 2025 16:40:11 +0000
-Message-ID: <375343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sockstat: init at 1.1.0
+Date: Mon, 20 Jan 2025 16:47:03 +0000
+Message-ID: <375344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375343
-X-GitHub-Login: j0hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375344
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Things done
 
-- Unstable (25.05)
+Added [sockstat](https://github.com/mezantrop/sockstat)
 
-### Describe the bug
-
-`update-locatedb.service` fails with
-> bad group ID `65534' for user `nobody': Operation not permitted
-
-### Steps to reproduce
-
-Set `services.locate.enable = true;` in the NixOS Configuration.
-
-(Note: I haven't touched the other module options)
-
-### Expected behaviour
-
-The locate database is successfully updated periodically.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-Aug 20 06:05:25 kirby systemd[1]: Started Update Locate Database.
-Aug 20 06:05:25 kirby su[915]: Successful su for nobody by root
-Aug 20 06:05:25 kirby su[915]: pam_unix(su:session): session opened for user nobody(uid=65534) by (uid=0)
-Aug 20 06:05:25 kirby su[915]: pam_unix(su:session): session closed for user nobody
-Aug 20 06:05:25 kirby su[978]: Successful su for nobody by root
-Aug 20 06:05:25 kirby su[978]: pam_unix(su:session): session opened for user nobody(uid=65534) by (uid=0)
-Aug 20 06:05:25 kirby su[978]: pam_unix(su:session): session closed for user nobody
-Aug 20 06:05:25 kirby su[981]: Successful su for nobody by root
-Aug 20 06:05:25 kirby su[981]: pam_unix(su:session): session opened for user nobody(uid=65534) by (uid=0)
-Aug 20 06:05:26 kirby update-locatedb-start[983]: /nix/store/ajymwgc23snyw48wvkapw4qjggsi2vbw-findutils-4.10.0/bin/find: '/var/db/sudo': Permission denied
-Aug 20 06:05:26 kirby update-locatedb-start[983]: /nix/store/ajymwgc23snyw48wvkapw4qjggsi2vbw-findutils-4.10.0/bin/find: '/var/log/private': Permission denied
-Aug 20 06:05:26 kirby update-locatedb-start[983]: /nix/store/ajymwgc23snyw48wvkapw4qjggsi2vbw-findutils-4.10.0/bin/find: '/var/lib/portables': Permission denied
-Aug 20 06:05:26 kirby update-locatedb-start[983]: /nix/store/ajymwgc23snyw48wvkapw4qjggsi2vbw-findutils-4.10.0/bin/find: '/var/lib/machines': Permission denied
-Aug 20 06:05:26 kirby update-locatedb-start[983]: /nix/store/ajymwgc23snyw48wvkapw4qjggsi2vbw-findutils-4.10.0/bin/find: '/var/lib/private': Permission denied
-Aug 20 06:05:26 kirby update-locatedb-start[983]: /nix/store/ajymwgc23snyw48wvkapw4qjggsi2vbw-findutils-4.10.0/bin/find: '/var/lib/NetworkManager-fortisslvpn': Permissi>
-Aug 20 06:05:26 kirby update-locatedb-start[983]: /nix/store/ajymwgc23snyw48wvkapw4qjggsi2vbw-findutils-4.10.0/bin/find: '/var/lib/geoclue/.cache': Permission denied
-Aug 20 06:05:26 kirby update-locatedb-start[983]: /nix/store/ajymwgc23snyw48wvkapw4qjggsi2vbw-findutils-4.10.0/bin/find: '/root': Permission denied
-Aug 20 06:05:26 kirby update-locatedb-start[983]: /nix/store/ajymwgc23snyw48wvkapw4qjggsi2vbw-findutils-4.10.0/bin/find: '/etc/ipsec.d': Permission denied
-Aug 20 06:05:26 kirby update-locatedb-start[983]: /nix/store/ajymwgc23snyw48wvkapw4qjggsi2vbw-findutils-4.10.0/bin/find: '/etc/NetworkManager/system-connections': Permi>
-Aug 20 06:05:26 kirby update-locatedb-start[983]: /nix/store/ajymwgc23snyw48wvkapw4qjggsi2vbw-findutils-4.10.0/bin/find: '/home/johannes': Permission denied
-Aug 20 06:05:26 kirby update-locatedb-start[983]: /nix/store/ajymwgc23snyw48wvkapw4qjggsi2vbw-findutils-4.10.0/bin/find: '/lost+found': Permission denied
-Aug 20 06:05:26 kirby su[981]: pam_unix(su:session): session closed for user nobody
-Aug 20 06:05:26 kirby systemd[1]: update-locatedb.service: Deactivated successfully.
-...
-Jan 20 08:26:06 kirby systemd[1]: Started Update Locate Database.
-Jan 20 08:26:07 kirby su[1228]: Successful su for nobody by root
-Jan 20 08:26:07 kirby su[1228]: bad group ID `65534' for user `nobody': Operation not permitted
-Jan 20 08:26:07 kirby update-locatedb-start[1228]: setgid: Operation not permitted
-Jan 20 08:26:07 kirby su[1234]: Successful su for nobody by root
-Jan 20 08:26:07 kirby su[1234]: bad group ID `65534' for user `nobody': Operation not permitted
-Jan 20 08:26:07 kirby update-locatedb-start[1234]: setgid: Operation not permitted
-Jan 20 08:26:07 kirby su[1236]: Successful su for nobody by root
-Jan 20 08:26:07 kirby update-locatedb-start[1236]: setgid: Operation not permitted
-Jan 20 08:26:07 kirby su[1236]: bad group ID `65534' for user `nobody': Operation not permitted
-Jan 20 08:26:08 kirby systemd[1]: update-locatedb.service: Deactivated successfully.
-Jan 20 08:26:08 kirby systemd[1]: update-locatedb.service: Consumed 1.111s CPU time, 3.9M memory peak, 20.7M read from disk.
+Tested manually:
+```sh
+$ nix-build -A sockstat
+/nix/store/i26ffqdzq125w70ixfpdc0qvdra9sz6b-sockstat-1.1.0
+$ ./result/bin/sockstat
+USER                    PID     COMMAND                         FD      PROTO   LOCAL ADDRESS           REMOTE ADDRESS
+dimitar                 76344   ThemeWidgetControlViewService   3       unix    0xfac9ee47990de00f      /private//var/run/syslog
+dimitar                 75849   Google Chrome Helper            12      unix    0xfac9ee47990de00f      /private//var/run/syslog
+dimitar                 74844   Calendar                        4       unix    0xfac9ee47990de00f      /private//var/run/syslog
+dimitar                 74795   DocumentPopoverViewService      5       unix    0xfac9ee47990de00f      /private//var/run/syslog
+dimitar                 74788   QuickLookUIService              3       unix    0xfac9ee47990de00f      /private//var/run/syslog
 ```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Additional context
-
-Looking at old logs, the updates appeared to work as expected on my system in August. I'm not quite sure what went wrong.
-
-The `nobody` user appears to exist as well as `nogroup`:
-```console
-$ id nobody
-uid=65534(nobody) gid=65534(nogroup) groups=65534(nogroup)
-```
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.9, NixOS, 25.05 (Warbler), 25.05.20250119.aa6ae0a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - nixpkgs: `/nix/store/qj56cprlnvx9fqqsajb07yw6zc359jba-source`
-
-
-### Notify maintainers
-
-@SuperSandro2000 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/375343
+GitHub: https://github.com/NixOS/nixpkgs/pull/375344
+base-commit: 490913d52bfe5007fdd8931a669958a0c534790f

@@ -1,17 +1,17 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tt-rss-plugin-data-migration: init at unstable-2023-11-01
-Date: Mon, 20 Jan 2025 12:05:03 +0000
-Message-ID: <370519.r2562216542@nixpkgs.nixlore.dev>
-In-Reply-To: <370519@nixpkgs.nixlore.dev>
-References: <370519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages: 6.6 -> 6.12
+Date: Mon, 20 Jan 2025 13:14:18 +0000
+Message-ID: <370410.c2602399773@nixpkgs.nixlore.dev>
+In-Reply-To: <370410@nixpkgs.nixlore.dev>
+References: <370410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370519#pullrequestreview-2562216542
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370410#issuecomment-2602399773
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ShadowRZ <ShadowRZ@users.noreply.github.com>
+- [x] some channel blocker, apparently triggered by this:
+  https://hydra.nixos.org/build/286067798/nixlog/1/tail
+  https://github.com/NixOS/nixpkgs/pull/375355

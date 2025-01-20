@@ -1,32 +1,60 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envelope: init at 0-unstable-2025-01-17
-Date: Mon, 20 Jan 2025 11:03:35 +0000
-Message-ID: <375300.c2602115516@nixpkgs.nixlore.dev>
-In-Reply-To: <375300@nixpkgs.nixlore.dev>
-References: <375300@nixpkgs.nixlore.dev>
+Subject: Package request: FortiClient VPN
+Date: Mon, 20 Jan 2025 11:06:57 +0000
+Message-ID: <375302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375300#issuecomment-2602115516
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375302
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build currently fails with
-```
-       > error[E0658]: use of unstable library feature 'async_closure'
-       >    --> envelib/src/imap/session.rs:326:17
-       >     |
-       > 326 |         for<'a> <F as AsyncFnOnce<(&'a mut Client,)>>::CallOnceFuture: Send,
-       >     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-       >     |
-       >     = note: see issue #62290 <https://github.com/rust-lang/rust/issues/62290> for more information
-       >     = help: add `#![feature(async_closure)]` to the crate attributes to enable
-       >     = note: this compiler was built on 2024-11-26; consider upgrading it if it is out of date
-       >
-       > For more information about this error, try `rustc --explain E0658`.
-       > error: could not compile `envelib` (lib) due to 31 previous errors
-```
-I tried setting `env.RUSTC_BOOTSTRAP = 1;` but this doesn't seem to help in this case :(
+### Nixpkgs version
 
-Do you know how to fix this @lasandell?
+- Unstable (25.05)
+
+### Describe the package
+
+The VPN-only version of FortiClient offers SSL VPN and IPSecVPN, but does not include any support. 
+
+### Upstream homepage
+
+https://www.fortinet.com/support/product-downloads
+
+### Source URL
+
+https://links.fortinet.com/forticlient/deb/vpnagent
+
+### License
+
+unfree
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/375302

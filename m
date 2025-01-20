@@ -1,26 +1,20 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wofi-power-menu: 0.2.5 -> 0.2.6 and refactor
-Date: Mon, 20 Jan 2025 07:57:12 +0000
-Message-ID: <375270.c2601670548@nixpkgs.nixlore.dev>
-In-Reply-To: <375270@nixpkgs.nixlore.dev>
-References: <375270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] ocamlPackages.elpi: use correct version information
+Date: Mon, 20 Jan 2025 07:57:45 +0000
+Message-ID: <375275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375270#issuecomment-2601670548
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375275
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #375268.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 375270`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wofi-power-menu
+GitHub: https://github.com/NixOS/nixpkgs/pull/375275
+base-commit: de023c09d2bb6280e84f7d61829896f922fa8604

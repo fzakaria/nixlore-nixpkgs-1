@@ -1,15 +1,17 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] serd: 0.32.2 -> 0.32.4
-Date: Mon, 20 Jan 2025 22:53:32 +0000
-Message-ID: <375252.c2603329121@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jan 2025 22:53:42 +0000
+Message-ID: <375252.r2563215338@nixpkgs.nixlore.dev>
 In-Reply-To: <375252@nixpkgs.nixlore.dev>
 References: <375252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375252#issuecomment-2603329121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375252#pullrequestreview-2563215338
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. Can you squash the commits? Otherwise LGTM.
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

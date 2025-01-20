@@ -1,29 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vimPlugins.rocks-nvim:_add_initLua_for_a_workin?= =?utf-8?q?g_out_of_the_box_exper=E2=80=A6?=
-Date: Mon, 20 Jan 2025 23:07:53 +0000
-Message-ID: <375083.rc1922901502@nixpkgs.nixlore.dev>
-In-Reply-To: <375083.patch.efce9a3252f4@nixpkgs.nixlore.dev>
-References: <375083@nixpkgs.nixlore.dev> <375083.patch.efce9a3252f4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crc-reveng: init at 3.0.6
+Date: Mon, 20 Jan 2025 23:07:55 +0000
+Message-ID: <375220.r2563222852@nixpkgs.nixlore.dev>
+In-Reply-To: <375220@nixpkgs.nixlore.dev>
+References: <375220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375083#discussion_r1922901502
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375220#pullrequestreview-2563222852
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -2776,6 +2776,20 @@ in
-> [...]
-> +    # ["rocks_trees"] = {
-> +    #   {
-> +    #     ["name"] = "rocks.nvim",
-> +    #     ["root"] = "/home/teto/.local/share/nvim/rocks"
-> +    #   },
-> +
-> +    passthru.initLua = ''
-> +      vim.g.luarocks_binary = "${neovim-unwrapped.lua.pkgs.luarocks_bootstrap}/bin/luarocks"
+Approved.
 
-```suggestion
-      vim.g.luarocks_binary = "${lib.getExe neovim-unwrapped.lua.pkgs.luarocks_bootstrap}"
-```
+Reviewed-by: ghost <ghost@users.noreply.github.com>

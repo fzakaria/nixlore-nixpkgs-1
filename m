@@ -1,26 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] greetd.regreet: 0.1.3 -> 0.2.0
-Date: Mon, 20 Jan 2025 03:59:37 +0000
-Message-ID: <373184.c2601279260@nixpkgs.nixlore.dev>
-In-Reply-To: <373184@nixpkgs.nixlore.dev>
-References: <373184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/public-inbox: fix test by creating Gitolite repositories
+Date: Mon, 20 Jan 2025 08:17:22 +0000
+Message-ID: <373522.c2601711833@nixpkgs.nixlore.dev>
+In-Reply-To: <373522@nixpkgs.nixlore.dev>
+References: <373522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373184#issuecomment-2601279260
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373522#issuecomment-2601711833
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 373184`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- greetd.regreet
+It works for me on aarch64 locally, so I don't think it's architecture specific.  It must be a timing thing.

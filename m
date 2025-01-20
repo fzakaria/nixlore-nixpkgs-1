@@ -1,61 +1,106 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "Robert James Hernandez" <rob@sarcasticadmin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lpac: init at 2.2.1
-Date: Mon, 20 Jan 2025 19:43:43 +0000
-Message-ID: <375370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lpac: init at 2.2.1
+Date: Mon, 20 Jan 2025 19:43:44 +0000
+Message-ID: <375370.patch.a2247e78d5dd@nixpkgs.nixlore.dev>
+In-Reply-To: <375370@nixpkgs.nixlore.dev>
+References: <375370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375370/commits/a2247e78d5dda1ac0f1f5840d58f84b26395e84f
 X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-`lpac` is a cross-platform local profile agent program, compatible with [SGP.22 version 2.2.2](https://www.gsma.com/solutions-and-impact/technologies/esim/wp-content/uploads/2020/06/SGP.22-v2.2.2.pdf) (esim)
-
-Features:
-
-    Support Activation Code and Confirmation Code
-    Support Custom IMEI sent to server
-    Support Profile Discovery (SM-DS)
-    Profile management: list, enable, disable, delete and nickname
-    Notification management: list, send and delete
-    Lookup eUICC chip info
-    etc
-
-Originally packaged in NUR https://github.com/nix-community/nur-combined/tree/b7fe29a117aca44ef8ac15d0458cd87d81a56d78/repos/linyinfeng/pkgs/lpac by @linyinfeng
-
-This would be much more helpful to have in core nixpkgs.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Lin Yinfeng <lin.yinfeng@outlook.com>
 ---
+ pkgs/by-name/lp/lpac/lpac-version.patch | 13 ++++++
+ pkgs/by-name/lp/lpac/package.nix        | 59 +++++++++++++++++++++++++
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/by-name/lp/lpac/lpac-version.patch
+ create mode 100644 pkgs/by-name/lp/lpac/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375370
-base-commit: e8c30997398f48b0d31691b76a076ea2f0cb76fb
+diff --git a/pkgs/by-name/lp/lpac/lpac-version.patch b/pkgs/by-name/lp/lpac/lpac-version.patch
+new file mode 100644
+index 000000000000..880bffdde934
+--- /dev/null
++++ b/pkgs/by-name/lp/lpac/lpac-version.patch
+@@ -0,0 +1,13 @@
++diff --git a/cmake/git-version.cmake b/cmake/git-version.cmake
++index be226fd..1451ff6 100644
++--- a/cmake/git-version.cmake
+++++ b/cmake/git-version.cmake
++@@ -15,6 +15,8 @@ if(GIT_EXECUTABLE)
++   endif()
++ endif()
++ 
+++set(LPAC_VERSION "$ENV{LPAC_VERSION}")
+++
++ # Final fallback: Just use a bogus version string that is semantically older
++ # than anything else and spit out a warning to the developer.
++ if(NOT DEFINED LPAC_VERSION)
+diff --git a/pkgs/by-name/lp/lpac/package.nix b/pkgs/by-name/lp/lpac/package.nix
+new file mode 100644
+index 000000000000..630ba90a31ab
+--- /dev/null
++++ b/pkgs/by-name/lp/lpac/package.nix
+@@ -0,0 +1,59 @@
++{
++  stdenv,
++  fetchFromGitHub,
++  lib,
++  cmake,
++  pkg-config,
++  pcsclite,
++  curl,
++  withDrivers ? true,
++  withLibeuicc ? true,
++  nix-update-script,
++}:
++
++let
++  inherit (lib) optional;
++in
++stdenv.mkDerivation (finalAttrs: {
++
++  pname = "lpac";
++  version = "2.2.1";
++
++  src = fetchFromGitHub {
++    owner = "estkme-group";
++    repo = "lpac";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-dxoYuX3dNj4piXQBqU4w1ICeyOGid35c+6ZITQiN6wA=";
++  };
++
++  env.LPAC_VERSION = finalAttrs.version;
++
++  patches = [ ./lpac-version.patch ];
++
++  cmakeFlags =
++    optional withDrivers "-DLPAC_DYNAMIC_DRIVERS=on"
++    ++ optional withLibeuicc "-DLPAC_DYNAMIC_LIBEUICC=on";
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    curl
++    pcsclite
++  ];
++
++  passthru = {
++    updateScript = nix-update-script { attrPath = finalAttrs.pname; };
++  };
++
++  meta = {
++    description = "C-based eUICC LPA";
++    homepage = "https://github.com/estkme-group/lpac";
++    mainProgram = "lpac";
++    license = [ lib.licenses.agpl3Plus ] ++ optional withLibeuicc lib.licenses.lgpl21Plus;
++    maintainers = with lib.maintainers; [ sarcasticadmin ];
++    platforms = lib.platforms.all;
++  };
++})

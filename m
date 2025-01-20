@@ -1,17 +1,17 @@
-From: "thomaseizinger" <thomaseizinger@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/firezone: init module and packages
-Date: Mon, 20 Jan 2025 23:41:16 +0000
-Message-ID: <374647.c2603366860@nixpkgs.nixlore.dev>
-In-Reply-To: <374647@nixpkgs.nixlore.dev>
-References: <374647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stevenblack-blocklist: add ipv6 support
+Date: Mon, 20 Jan 2025 23:50:25 +0000
+Message-ID: <374656.c2603374038@nixpkgs.nixlore.dev>
+In-Reply-To: <374656@nixpkgs.nixlore.dev>
+References: <374656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374647#issuecomment-2603366860
-X-GitHub-Login: thomaseizinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374656#issuecomment-2603374038
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * firezone-relay: init at 1.4.2
+I think I know where you're going with this. Would you like me to add a toggleable flag?
 
-FYI: The relay doesn't follow semantic versioning.
+EDIT: I'll just add one anyway.

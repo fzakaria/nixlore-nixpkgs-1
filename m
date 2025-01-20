@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild output within nixos-enter is confusing
-Date: Mon, 20 Jan 2025 04:37:25 +0000
-Message-ID: <356432.c2601321078@nixpkgs.nixlore.dev>
-In-Reply-To: <356432@nixpkgs.nixlore.dev>
-References: <356432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages.tree-sitter-orgmode: init at 1.3.2-1, luaPackages.orgmode: init at 0.3.61-1
+Date: Mon, 20 Jan 2025 21:08:27 +0000
+Message-ID: <356517.c2603231300@nixpkgs.nixlore.dev>
+In-Reply-To: <356517@nixpkgs.nixlore.dev>
+References: <356517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356432#issuecomment-2601321078
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356517#issuecomment-2603231300
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+sry I missed your message.
 
-https://discourse.nixos.org/t/repairing-boot-menu/35217/7
+I like the idea of neovim plugins requiring lua modules without those needing to follow a flat (neovim-compatible) install.
+Your PR could be a temporary fix though (with the drawback that it adds more packages to the nix cache).
+
+> No C compiler found for installing tree-sitter grammar 
+
+I haven't looked yet but `:h treesitter` mentions `vim.treesitter.language.add('python', { path = "/path/to/python.so" })`, which we could add as a `passthru.initLua`. 
+I might need to revisit dependency handling to account for new home-manager changes so what I suggest is that we merge the first 2 commits to avoid future git conflicts and since we will need those packages anyway and we'll revisit the final conversion to `buildNeovimPlugin`  after.

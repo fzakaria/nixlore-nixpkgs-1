@@ -1,68 +1,140 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] llvmPackages.libc: fix infinite recursion
-Date: Mon, 20 Jan 2025 15:30:42 +0000
-Message-ID: <375330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llvmPackages.libc: fix infinite recursion
+Date: Mon, 20 Jan 2025 15:30:43 +0000
+Message-ID: <375330.patch.fc0828327a46@nixpkgs.nixlore.dev>
+In-Reply-To: <375330@nixpkgs.nixlore.dev>
+References: <375330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375330/commits/fc0828327a462fcd638c58477ffd3452510ce346
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fix https://github.com/nix-community/infra/issues/1676, still need to fix which comes from curl which comes from cmake:
-```
-       … in the right operand of the AND (&&) operator
-         at /nix/store/85v74j29midz064radxs2kcr1xzzgbq9-source/pkgs/development/libraries/openssl/default.nix:101:82:
-          100|       separateDebugInfo =
-          101|         !stdenv.hostPlatform.isDarwin && !(stdenv.hostPlatform.useLLVM or false) && stdenv.cc.isGNU;
-             |                                                                                  ^
-          102|
-
-       … while evaluating the attribute 'cc.isGNU'
-         at /nix/store/85v74j29midz064radxs2kcr1xzzgbq9-source/pkgs/stdenv/generic/default.nix:208:15:
-          207|
-          208|       inherit cc hasCC;
-             |               ^
-          209|
-
-       error: infinite recursion encountered
-       at /nix/store/85v74j29midz064radxs2kcr1xzzgbq9-source/pkgs/development/libraries/openssl/default.nix:101:85:
-          100|       separateDebugInfo =
-          101|         !stdenv.hostPlatform.isDarwin && !(stdenv.hostPlatform.useLLVM or false) && stdenv.cc.isGNU;
-             |                                                                                     ^
-          102
-```
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/cc-wrapper/default.nix     |  4 ++++
+ .../compilers/llvm/common/default.nix         | 19 ++++++++++---------
+ .../compilers/llvm/common/libc/default.nix    | 14 ++++++--------
+ pkgs/development/compilers/llvm/default.nix   |  1 +
+ 4 files changed, 21 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375330
-base-commit: 1abc3f734f3d3120651283a23e103f4be53bc039
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index d0e91615eb62..9119db7a04f9 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -144,6 +144,9 @@ let
+     && libcxx == null
+     && !targetPlatform.isDarwin
+     && !(targetPlatform.useLLVM or false)
++    # Should be using LLVM libc with the LLVM libc
++    # Also, prevent infinite recursion with this:
++    && !(targetPlatform.libc == "llvm")
+     && !(targetPlatform.useAndroidPrebuilt or false)
+     && !(targetPlatform.isiOS or false)
+     && gccForLibs != null;
+@@ -650,6 +653,7 @@ stdenvNoCC.mkDerivation {
+           && targetPlatform.isLinux
+           && !(targetPlatform.useAndroidPrebuilt or false)
+           && !(targetPlatform.useLLVM or false)
++          && !(targetPlatform.libc == "llvm")
+           && gccForLibs != null
+         )
+         (
+diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
+index 5de10bf97f0e..0bdfde222fa4 100644
+--- a/pkgs/development/compilers/llvm/common/default.nix
++++ b/pkgs/development/compilers/llvm/common/default.nix
+@@ -14,7 +14,7 @@
+   overrideCC,
+   wrapCCWith,
+   wrapBintoolsWith,
+-  buildPackages,
++  pkgsBuildBuild,
+   buildLlvmTools, # tools, but from the previous stage, for cross
+   targetLlvmLibraries, # libraries, but from the next stage, for cross
+   targetLlvm,
+@@ -29,6 +29,7 @@
+   monorepoSrc ? null,
+   version ? null,
+   patchesFn ? lib.id,
++  libxml2,
+   # Allows passthrough to packages via newScope. This makes it possible to
+   # do `(llvmPackages.override { <someLlvmDependency> = bar; }).clang` and get
+   # an llvmPackages whose packages are overridden in an internally consistent way.
+@@ -114,7 +115,14 @@ let
+   tools = lib.makeExtensible (
+     tools:
+     let
+-      callPackage = newScope (tools // args // metadata);
++      callPackage = newScope (
++        tools
++        // args
++        // metadata
++        // {
++          libxml2 = if stdenv.targetPlatform.libc == "llvm" then null else libxml2;
++        }
++      );
+       clangVersion = lib.versions.major metadata.release_version;
+       mkExtraBuildCommands0 =
+         cc:
+@@ -483,13 +491,6 @@ let
+           # Use clang due to "gnu::naked" not working on aarch64.
+           # Issue: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=77882
+           stdenv = overrideCC stdenv buildLlvmTools.clangNoLibcNoRt;
+-          cmake =
+-            if stdenv.targetPlatform.libc == "llvm" then buildPackages.cmakeMinimal else buildPackages.cmake;
+-          python3 =
+-            if stdenv.targetPlatform.libc == "llvm" then
+-              buildPackages.python3Minimal
+-            else
+-              buildPackages.python3;
+         };
+ 
+         libc = if stdenv.targetPlatform.libc == "llvm" then libraries.libc-full else libraries.libc-overlay;
+diff --git a/pkgs/development/compilers/llvm/common/libc/default.nix b/pkgs/development/compilers/llvm/common/libc/default.nix
+index d5f6b0b55e39..51df53f5bffe 100644
+--- a/pkgs/development/compilers/llvm/common/libc/default.nix
++++ b/pkgs/development/compilers/llvm/common/libc/default.nix
+@@ -7,11 +7,9 @@
+   version,
+   release_version,
+   runCommand,
+-  python3,
+-  python3Packages,
+   patches ? [ ],
+-  cmake,
+-  ninja,
++  pkgsBuildBuild,
++  buildPackages,
+   isFullBuild ? true,
+   linuxHeaders,
+ }:
+@@ -40,11 +38,11 @@ stdenv.mkDerivation (finalAttrs: {
+   sourceRoot = "${finalAttrs.src.name}/runtimes";
+ 
+   nativeBuildInputs = [
+-    cmake
+-    python3
+-    ninja
++    buildPackages.cmakeMinimal
++    pkgsBuildBuild.python3
+   ]
+-  ++ (lib.optional isFullBuild python3Packages.pyyaml);
++  ++ (lib.optional (lib.versionAtLeast release_version "15") pkgsBuildBuild.ninja)
++  ++ (lib.optional isFullBuild pkgsBuildBuild.python3.pkgs.pyyaml);
+ 
+   buildInputs = lib.optional isFullBuild linuxHeaders;
+ 
+diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
+index a508347ba23b..5a126c2693d1 100644
+--- a/pkgs/development/compilers/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   callPackage,
+   stdenvAdapters,
++  pkgsBuildBuild,
+   buildPackages,
+   targetPackages,
+   stdenv,

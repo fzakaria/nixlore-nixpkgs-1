@@ -1,47 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] certstream-server-go: init at 1.7.0
-Date: Mon, 20 Jan 2025 14:02:39 +0000
-Message-ID: <359739.c2602507318@nixpkgs.nixlore.dev>
-In-Reply-To: <359739@nixpkgs.nixlore.dev>
-References: <359739@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jan 2025 14:26:23 +0000
+Message-ID: <359739.rc1922485030@nixpkgs.nixlore.dev>
+In-Reply-To: <359739.rc1922429715@nixpkgs.nixlore.dev>
+References: <359739@nixpkgs.nixlore.dev> <359739.rc1922429715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359739#issuecomment-2602507318
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359739#discussion_r1922485030
+X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ce/certstream-server-go/package.nix b/pkgs/by-name/ce/certstream-server-go/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    hash = "sha256-iA4kwhGvAkRL0cMCfo0mdQYUZbWk3Y8xdb7jjjTaRFM=";
+> +  };
+> +
+> +  vendorHash = "sha256-S5uF+i5Qsgi3M7B7LbO7CDO2GkWXn4X8wK/hgSSedHo=";
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +  };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 359739`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- certstream-server-go
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- certstream-server-go
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- certstream-server-go
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- certstream-server-go
+Thanks. I've moved `passthru` to the right location in the latest force push.

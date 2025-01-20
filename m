@@ -1,19 +1,23 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] google-cloud-sdk: 501.0.0 -> 506.0.0
-Date: Mon, 20 Jan 2025 15:41:01 +0000
-Message-ID: <375140.r2562699408@nixpkgs.nixlore.dev>
-In-Reply-To: <375140@nixpkgs.nixlore.dev>
-References: <375140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plex-desktop: fix and enable strictDeps
+Date: Mon, 20 Jan 2025 15:41:45 +0000
+Message-ID: <375331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375140#pullrequestreview-2562699408
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375331
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Fixes regular strictDeps build, ref. #178468
 
-Changes looks good to me and the briefly tested the commands.
+## Things done
 
-Reviewed-by: terlar <terlar@users.noreply.github.com>
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375331
+base-commit: 27353325e33c0f0be80b20029cfa6f9a18a524c8

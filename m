@@ -1,48 +1,40 @@
-From: "cything" <cything@users.noreply.github.com>
+From: "cy" <cy@cy7.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vpnc: unstable-2021-11-04 -> unstable-2024-12-20
-Date: Mon, 20 Jan 2025 18:55:10 +0000
-Message-ID: <375356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vpnc: unstable-2021-11-04 -> unstable-2024-12-20
+Date: Mon, 20 Jan 2025 18:55:11 +0000
+Message-ID: <375356.patch.1f7b32cce34e@nixpkgs.nixlore.dev>
+In-Reply-To: <375356@nixpkgs.nixlore.dev>
+References: <375356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375356/commits/1f7b32cce34e4302aaf078e3785719cb495daf5f
 X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/streambinder/vpnc/commits/d58afaaafb6a43cb21bb08282b54480d7b2cc6ab/
-Resolves #375281
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+changelog: https://github.com/streambinder/vpnc/commits/d58afaaafb6a43cb21bb08282b54480d7b2cc6ab/
 ---
+ pkgs/by-name/vp/vpnc/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375356
-base-commit: 1e839b40c8facc91c014a42865fd249671f578cc
+diff --git a/pkgs/by-name/vp/vpnc/package.nix b/pkgs/by-name/vp/vpnc/package.nix
+index 3ffd36234aeb..4dcd434c04a2 100644
+--- a/pkgs/by-name/vp/vpnc/package.nix
++++ b/pkgs/by-name/vp/vpnc/package.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "vpnc";
+-  version = "unstable-2021-11-04";
++  version = "unstable-2024-12-20";
+ 
+   src = fetchFromGitHub {
+     owner = "streambinder";
+     repo = "vpnc";
+-    rev = "c8bb5371b881f8853f191c495e762f834c9def5d";
+-    sha256 = "1j1p83nfc2fpwczjcggsby0b44hk97ky0s6vns6md3awlbpgdn57";
++    rev = "d58afaaafb6a43cb21bb08282b54480d7b2cc6ab";
++    sha256 = "sha256-79DaK1s+YmROKbcWIXte+GZh0qq9LAQlSmczooR86H8=";
+     fetchSubmodules = true;
+   };
+ 

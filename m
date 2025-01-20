@@ -1,15 +1,21 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] .github/labeler.yml: automatically add backport label for PRs touching `ci/`
-Date: Mon, 20 Jan 2025 11:49:52 +0000
-Message-ID: <374921.c2602215125@nixpkgs.nixlore.dev>
-In-Reply-To: <374921@nixpkgs.nixlore.dev>
-References: <374921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.jax: 0.4.38 -> 0.5.0
+Date: Mon, 20 Jan 2025 11:51:16 +0000
+Message-ID: <374810.c2602217892@nixpkgs.nixlore.dev>
+In-Reply-To: <374810@nixpkgs.nixlore.dev>
+References: <374810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374921#issuecomment-2602215125
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374810#issuecomment-2602217892
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ci runs on my own fork seem to get [skipped](https://github.com/pbsds/nixpkgs/actions/runs/12867329162?pr=2) for some reason...
+> > Getting this failure on Darwin:
+> 
+> For `jax` itself ?
+
+Yes. They have some integration tests I think?
+
+I've also noticed that Jax test suite hogs a lot of memory (apparently my Linux builder with 20gb RAM is not enough) and swaps until it times out. I see this with the older version too. Perhaps on a related note, nanobind itself fails in test suite for me (on Darwin at least) because jaxlib leaks. Something is really wrong about jax/nanobind combination.

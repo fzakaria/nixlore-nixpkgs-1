@@ -1,26 +1,19 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ariang: 1.3.8 -> 1.3.9
-Date: Mon, 20 Jan 2025 21:55:12 +0000
-Message-ID: <375382.c2603278020@nixpkgs.nixlore.dev>
-In-Reply-To: <375382@nixpkgs.nixlore.dev>
-References: <375382@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_liquidsoap:_2.2.5_=E2=86=92_2.3.0?=
+Date: Mon, 20 Jan 2025 21:55:17 +0000
+Message-ID: <375280.c2603278086@nixpkgs.nixlore.dev>
+In-Reply-To: <375280@nixpkgs.nixlore.dev>
+References: <375280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375382#issuecomment-2603278020
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375280#issuecomment-2603278086
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I have an incomplete bump in a branch, which I've now posted in #375385 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I like how you just pulled in the patch for the saturn stuff, I was just going to wait for a liquidsoap minor release :sweat: 
 
-Command: `nixpkgs-review pr 375382`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ariang
+I think my branch here has some stuff we would want, and cleans up some of the dependencies, so what do you think about me just applying the patch like you do here and we continue with it instead?

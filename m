@@ -1,34 +1,47 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stage-2-init: fix false positives for RO Nix store mounts
-Date: Mon, 20 Jan 2025 08:23:35 +0000
-Message-ID: <375257.rc1921974445@nixpkgs.nixlore.dev>
-In-Reply-To: <375257.rc1921967301@nixpkgs.nixlore.dev>
-References: <375257@nixpkgs.nixlore.dev> <375257.rc1921967301@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_liquidsoap:_2.2.5_=E2=86=92_2.3.0?=
+Date: Mon, 20 Jan 2025 08:24:37 +0000
+Message-ID: <375280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375257#discussion_r1921974445
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375280
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
-> @@ -69,7 +69,8 @@ fi
->  chown -f 0:30000 /nix/store
->  chmod -f 1775 /nix/store
->  if [ -n "@readOnlyNixStore@" ]; then
-> -    if ! [[ "$(findmnt --noheadings --output OPTIONS /nix/store)" =~ ro(,|$) ]]; then
-> +    # #375257: Ensure that we pick the "top" (i.e. last) mount so we don't get a false positive for a lower mount.
-> +    if ! [[ "$(findmnt --noheadings --output OPTIONS /nix/store | tail -n1)" =~ (^|,)ro(,|$) ]]; then
+This subsumes #374563 and incorporates a commit from Mutsuha Asada (@momeemt).
 
-It isn't, in a case where (for instance) there is a RW backing layer mounted under a RO overlay, shadowing the RW mount. Consider this case from the test script:
+## Things done
 
-```
-machine # /dev/vdb on /nix/store type ext4 (rw,relatime,nodioread_nolock,nodelalloc,errors=remount-ro,data=journal)
-machine # nix-store on /nix/store/ro type 9p (rw,relatime,cache=f,access=client,msize=16384,trans=virtio)
-machine # overlay on /nix/store type overlay (rw,relatime,lowerdir=/mnt-root/nix/store/ro,upperdir=/mnt-root/nix/store/rw,workdir=/mnt-root/nix/store/work,uuid=on)
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
---first-only picks the /dev/vdb rw mount instead of the overlay. If that overlay were already readonly we would not want to create the bind mount on top of it. So we actually want the last one, not the first one.
+---
 
-Edit: `--first-only` with `--direction backward` works :-)
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375280
+base-commit: 73425503dd9e1109693fa63b70b91ad8b87f958b

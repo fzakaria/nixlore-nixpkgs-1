@@ -1,40 +1,16 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "TouriM" <TouriM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gurk-rs: 0.6.0 -> 0.6.1 and moved to pkgs/by-name
-Date: Mon, 20 Jan 2025 12:45:25 +0000
-Message-ID: <375301.c2602336898@nixpkgs.nixlore.dev>
-In-Reply-To: <375301@nixpkgs.nixlore.dev>
-References: <375301@nixpkgs.nixlore.dev>
+Subject: Re: Ruff 0.9.2: Build fails during checkPhase
+Date: Mon, 20 Jan 2025 12:48:13 +0000
+Message-ID: <375305.c2602343079@nixpkgs.nixlore.dev>
+In-Reply-To: <375305@nixpkgs.nixlore.dev>
+References: <375305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375301#issuecomment-2602336898
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375305#issuecomment-2602343079
+X-GitHub-Login: TouriM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 375301`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gurk-rs
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- gurk-rs
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- gurk-rs
+@GaetanLepage  thanks for your work! 
+In the future I'll check the pull requests as well.

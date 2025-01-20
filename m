@@ -1,56 +1,31 @@
-From: "abysssol" <abysssol@pm.me>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ollama: nixfmt
-Date: Mon, 20 Jan 2025 22:05:08 +0000
-Message-ID: <375388.patch.ad5309a80e00@nixpkgs.nixlore.dev>
-In-Reply-To: <375388@nixpkgs.nixlore.dev>
-References: <375388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goverter: init at 1.7.0
+Date: Mon, 20 Jan 2025 22:05:16 +0000
+Message-ID: <375368.rc1922875443@nixpkgs.nixlore.dev>
+In-Reply-To: <375368.patch.79ecd7eca4a7@nixpkgs.nixlore.dev>
+References: <375368@nixpkgs.nixlore.dev> <375368.patch.79ecd7eca4a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375388/commits/ad5309a80e00cf392242ccfcc00a1c2b62e1f731
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375368#discussion_r1922875443
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/ollama/package.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/by-name/go/goverter/package.nix b/pkgs/by-name/go/goverter/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  pname = "goverter";
+> +  version = "1.7.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "jmattheis";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-VgwmnB6FP7hlUrZpKun38T4K2YSDl9yYuMjdzsEhCF4=";
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index 816164549e3b..556e0c486c62 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -129,7 +129,10 @@ let
-   wrapperArgs = builtins.concatStringsSep " " wrapperOptions;
- 
-   goBuild =
--    if enableCuda then buildGoModule.override { stdenv = cudaPackages.backendStdenv; } else buildGoModule;
-+    if enableCuda then
-+      buildGoModule.override { stdenv = cudaPackages.backendStdenv; }
-+    else
-+      buildGoModule;
-   inherit (lib) licenses platforms maintainers;
- in
- goBuild {
-@@ -146,9 +149,7 @@ goBuild {
-       CLBlast_DIR = "${clblast}/lib/cmake/CLBlast";
-       HIP_PATH = rocmPath;
-     }
--    // lib.optionalAttrs enableCuda {
--      CUDA_PATH = cudaPath;
--    };
-+    // lib.optionalAttrs enableCuda { CUDA_PATH = cudaPath; };
- 
-   nativeBuildInputs =
-     [
-@@ -225,9 +226,7 @@ goBuild {
- 
-   __darwinAllowLocalNetworking = true;
- 
--  nativeInstallCheck = [
--    versionCheckHook
--  ];
-+  nativeInstallCheck = [ versionCheckHook ];
-   versionCheckProgramArg = [ "--version" ];
-   doInstallCheck = true;
- 
+```suggestion
+    repo = "goverter";
+    tag = "v${version}";
+    hash = "sha256-VgwmnB6FP7hlUrZpKun38T4K2YSDl9yYuMjdzsEhCF4=";
+```

@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/nixpkgs: add option to specify Nixpkgs source path
-Date: Mon, 20 Jan 2025 18:00:51 +0000
-Message-ID: <373201.rc1922731349@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jan 2025 18:07:07 +0000
+Message-ID: <373201.rc1922736029@nixpkgs.nixlore.dev>
 In-Reply-To: <373201.rc1922726784@nixpkgs.nixlore.dev>
 References: <373201@nixpkgs.nixlore.dev> <373201.rc1922726784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373201#discussion_r1922731349
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373201#discussion_r1922736029
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +       };
 > +     }).config.nixpkgs.source
 
-Agreed, I kinda think of the non Flakes way as legacy and so large changes specific for it shouldn't be made. Flakes is the direction a lot of things are going and just manages it a lot cleaner.
+I don't necessarily agree with that. I don't want people to have to buy into Flakes just to have an eval-reproducible system. It's very easy to make something similar work in traditional Nix, it's not a large change.

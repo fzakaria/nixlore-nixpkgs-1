@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goverter: init at 1.7.0
-Date: Mon, 20 Jan 2025 23:23:25 +0000
-Message-ID: <375368.r2563230895@nixpkgs.nixlore.dev>
-In-Reply-To: <375368@nixpkgs.nixlore.dev>
-References: <375368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.mitogen: 0.3.20 -> 0.3.21
+Date: Mon, 20 Jan 2025 23:23:33 +0000
+Message-ID: <375394.merged.1737415413@nixpkgs.nixlore.dev>
+In-Reply-To: <375394@nixpkgs.nixlore.dev>
+References: <375394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375368#pullrequestreview-2563230895
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375394
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-lgtm with changes made by defelo.
+Merged into master as 623cccb2c688bcd20a083121ebcfa49d2a21f0f8.

@@ -1,27 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fum: init at 0.4.3
+Subject: =?utf-8?q?[PATCH_37/67]_[Backport_staging-24.11]_qt6.qtwayland:_backport_?= =?utf-8?q?fix_for_qtwayland_co=E2=80=A6?=
 Date: Mon, 20 Jan 2025 17:59:28 +0000
-Message-ID: <375329.rc1922730335@nixpkgs.nixlore.dev>
-In-Reply-To: <375329.patch.036dea4e0d50@nixpkgs.nixlore.dev>
-References: <375329@nixpkgs.nixlore.dev> <375329.patch.036dea4e0d50@nixpkgs.nixlore.dev>
+Message-ID: <375351.patch.2e4b20ca8b78@nixpkgs.nixlore.dev>
+In-Reply-To: <375351@nixpkgs.nixlore.dev>
+References: <375351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375329#discussion_r1922730335
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375351/commits/2e4b20ca8b78ef5790d110493a908cb2aa1bf23d
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fu/fum/package.nix b/pkgs/by-name/fu/fum/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  doCheck = false;
-> +
-> +  meta = {
-> +    description = "Fully ricable tui-based music client";
-> +    homepage = "https://github.com/qxb3/fum";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ linuxmobile ];
-> +    platforms = lib.platforms.linux;
-
-Could be platforms.unix to include? I can test it if you change it.
+[nixlore: commit 2e4b20ca8b78ef5790d110493a908cb2aa1bf23d is a merge and has no patch of its own.]

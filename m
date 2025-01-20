@@ -1,52 +1,42 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] perf: don't apply dmesg patch on 6.13, remove 6.10 patches
-Date: Mon, 20 Jan 2025 06:28:15 +0000
-Message-ID: <375250.patch.e4d3693cd878@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/release-small: add latestKernel test
+Date: Mon, 20 Jan 2025 06:28:16 +0000
+Message-ID: <375250.patch.6a580ab6705f@nixpkgs.nixlore.dev>
 In-Reply-To: <375250@nixpkgs.nixlore.dev>
 References: <375250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375250/commits/e4d3693cd8784f4eccee167a6d2722cec2c1f519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375250/commits/6a580ab6705f535dc83982f84eeb35413dec4f0b
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../os-specific/linux/kernel/perf/default.nix | 23 ++++---------------
- 1 file changed, 5 insertions(+), 18 deletions(-)
+ nixos/release-small.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/kernel/perf/default.nix b/pkgs/os-specific/linux/kernel/perf/default.nix
-index b947a2650f2d..c74aa7f4285a 100644
---- a/pkgs/os-specific/linux/kernel/perf/default.nix
-+++ b/pkgs/os-specific/linux/kernel/perf/default.nix
-@@ -61,24 +61,11 @@ stdenv.mkDerivation {
-   inherit (kernel) version src;
- 
-   patches =
--    lib.optionals (lib.versionAtLeast kernel.version "5.10") [
--      # fix wrong path to dmesg
--      ./fix-dmesg-path.diff
--    ]
--    ++ lib.optionals (lib.versions.majorMinor kernel.version == "6.10") [
--      (fetchpatch {
--        url = "https://git.kernel.org/pub/scm/linux/kernel/git/perf/perf-tools-next.git/patch/?id=0f0e1f44569061e3dc590cd0b8cb74d8fd53706b";
--        hash = "sha256-9u/zhbsDgwOr4T4k9td/WJYRuSHIfbtfS+oNx8nbOlM=";
--      })
--      (fetchpatch {
--        url = "https://git.kernel.org/pub/scm/linux/kernel/git/perf/perf-tools-next.git/patch/?id=366e17409f1f17ad872259ce4a4f8a92beb4c4ee";
--        hash = "sha256-NZK1u40qvMwWcgkgJPGpEax2eMo9xHrCQxSYYOK0rbo=";
--      })
--      (fetchpatch {
--        url = "https://git.kernel.org/pub/scm/linux/kernel/git/perf/perf-tools-next.git/patch/?id=1d302f626c2a23e4fd05bb810eff300e8f2174fd";
--        hash = "sha256-KhCmof8LkyTcBBpfMEtolL3m3kmC5rukKzQvufVKCdI=";
--      })
--    ];
-+    lib.optionals (lib.versionAtLeast kernel.version "5.10" && lib.versionOlder kernel.version "6.13")
-+      [
-+        # fix wrong path to dmesg
-+        ./fix-dmesg-path.diff
-+      ];
- 
-   postPatch =
-     ''
+diff --git a/nixos/release-small.nix b/nixos/release-small.nix
+index d2dc59b8ebab..27857b0cdfd2 100644
+--- a/nixos/release-small.nix
++++ b/nixos/release-small.nix
+@@ -64,6 +64,11 @@ rec {
+         proxy
+         simple
+         ;
++      latestKernel = {
++        inherit (nixos'.tests.latestKernel)
++          login
++          ;
++      };
+       installer = {
+         inherit (nixos'.tests.installer)
+           lvm
+@@ -137,6 +142,7 @@ rec {
+           "nixos.tests.ipv6"
+           "nixos.tests.installer.simpleUefiSystemdBoot"
+           "nixos.tests.login"
++          "nixos.tests.latestKernel.login"
+           "nixos.tests.misc"
+           "nixos.tests.nat.firewall"
+           "nixos.tests.nat.standalone"

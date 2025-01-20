@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pkgs/readeck + nixos/readeck: init
-Date: Mon, 20 Jan 2025 21:15:07 +0000
-Message-ID: <370354.rc1922849773@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jan 2025 21:17:35 +0000
+Message-ID: <370354.rc1922851217@nixpkgs.nixlore.dev>
 In-Reply-To: <370354.rc1922849577@nixpkgs.nixlore.dev>
 References: <370354@nixpkgs.nixlore.dev> <370354.rc1922849577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370354#discussion_r1922849773
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370354#discussion_r1922851217
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "readeck";
 > +    rev = version;
 
-Oh wait. I don't know if this is working with `fetchFromGitea`!
+I think it does.

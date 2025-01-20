@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] .github/labeler.yml: automatically add backport label for PRs touching `ci/`
-Date: Mon, 20 Jan 2025 07:15:05 +0000
-Message-ID: <374921.c2601587639@nixpkgs.nixlore.dev>
-In-Reply-To: <374921@nixpkgs.nixlore.dev>
-References: <374921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] GNOME staging updates 2025-01-18
+Date: Mon, 20 Jan 2025 07:30:24 +0000
+Message-ID: <374714.c2601619578@nixpkgs.nixlore.dev>
+In-Reply-To: <374714@nixpkgs.nixlore.dev>
+References: <374714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374921#issuecomment-2601587639
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374714#issuecomment-2601619578
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For example if you add the backport label to a random PR that only touches `pkgs`, as soon as the labeler CI triggers will it now remove the label?
-
-Right, very good catch. We use `sync-labels: true` for that. Going through the docs, I think the only option for us is to call the labeler action twice, once with sync-labels, once without - and store the configuration for both in different files.
+pango 1.56.1 released: https://gitlab.gnome.org/GNOME/pango/-/compare/1.56.0...1.56.1

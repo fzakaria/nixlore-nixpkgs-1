@@ -1,42 +1,25 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ariang: 1.3.8 -> 1.3.9
-Date: Mon, 20 Jan 2025 21:41:08 +0000
-Message-ID: <375382.patch.3fe8be4b01b9@nixpkgs.nixlore.dev>
-In-Reply-To: <375382@nixpkgs.nixlore.dev>
-References: <375382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update vintagestory from 1.19.8 to 1.20.1 & added niraethm as maintainer
+Date: Mon, 20 Jan 2025 21:42:46 +0000
+Message-ID: <375235.c2603266337@nixpkgs.nixlore.dev>
+In-Reply-To: <375235@nixpkgs.nixlore.dev>
+References: <375235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375382/commits/3fe8be4b01b980e8b34ae9728b08fbc6c952035f
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375235#issuecomment-2603266337
+X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/ariang/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Just wanting to make sure I'm understanding, if I want to be a maintainer, I would just update the `package.nix` file for the particular package or in general add myself to the `maintainers-list.nix` file ?
+> 
+> I do greatly appreciate the link to SRI hashes.
 
-diff --git a/pkgs/by-name/ar/ariang/package.nix b/pkgs/by-name/ar/ariang/package.nix
-index 7e892ed82abc..783b7e67f18d 100644
---- a/pkgs/by-name/ar/ariang/package.nix
-+++ b/pkgs/by-name/ar/ariang/package.nix
-@@ -7,16 +7,16 @@
- 
- buildNpmPackage rec {
-   pname = "ariang";
--  version = "1.3.8";
-+  version = "1.3.9";
- 
-   src = fetchFromGitHub {
-     owner = "mayswind";
-     repo = "AriaNg";
-     rev = version;
--    hash = "sha256-B7gyBVryRn1SwUIqzxc1MYDS8l/mxMfJtE1/ZrBjC1E=";
-+    hash = "sha256-c3+iyw8LgdB29552jJQr4q5P2ZW80jC0aN+eaenEYFo=";
-   };
- 
--  npmDepsHash = "sha256-DmACToIdXfAqiXe13vevWrpWDY1YgRWVaTfdlk5uhPg=";
-+  npmDepsHash = "sha256-N7ZK6wthBYAt8tU8sJE0QChAYxWfJ1HG5P+AjXZfIiw=";
- 
-   makeCacheWritable = true;
- 
+@niraethm
+
+So you'd have to add yourself to the maintainers list (if not already on it), and that is one commit e.g.  `maintainers: add niraethm`.
+
+Then also add yourself to the maintainers in the `package.nix`. Usually this happens when you actually change something, like you were doing here. So you could just do it by itself. i.e. `vintagestory: add niraethm as maintainer`.
+
+I don't think you need to have actually modified anything to add yourself, and in this case you would have anyway.

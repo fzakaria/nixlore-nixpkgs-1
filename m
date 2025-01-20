@@ -1,37 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2025-01-08 -> 2025-01-20
-Date: Mon, 20 Jan 2025 17:45:27 +0000
-Message-ID: <375255.r2562934662@nixpkgs.nixlore.dev>
-In-Reply-To: <375255@nixpkgs.nixlore.dev>
-References: <375255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quirc: fix cross build
+Date: Mon, 20 Jan 2025 17:55:07 +0000
+Message-ID: <375345.merged.1737395707@nixpkgs.nixlore.dev>
+In-Reply-To: <375345@nixpkgs.nixlore.dev>
+References: <375345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375255#pullrequestreview-2562934662
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375345
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Tested with neovim/coc.nvim.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 375255`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- ra-multiplex
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vimPlugins.YouCompleteMe
-- vscode-extensions.rust-lang.rust-analyzer
-- ycmd
-
-Reviewed-by: oxalica <oxalica@users.noreply.github.com>
+Merged into master as 7e84a717046f866036c194b3b6b88b66ccb5716b.

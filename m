@@ -1,10 +1,12 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci/request-reviews: Don't fail when there's too many reviewers
-Date: Mon, 20 Jan 2025 18:47:23 +0000
-Message-ID: <375354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/request-reviews: Don't fail when there's too many reviewers
+Date: Mon, 20 Jan 2025 18:47:24 +0000
+Message-ID: <375354.patch.06ee6116190a@nixpkgs.nixlore.dev>
+In-Reply-To: <375354@nixpkgs.nixlore.dev>
+References: <375354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375354/commits/06ee6116190af961b278f3830352ced4971e1a41
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,13 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 It's better than getting failed CI and emails: https://github.com/NixOS/nixpkgs/pull/371528#issuecomment-2573926369
 
+And fix a shellcheck lint
 ---
+ ci/request-reviews/request-reviewers.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375354
-base-commit: 1be2382e836029373572ab0e4b536e74f5e771c2
+diff --git a/ci/request-reviews/request-reviewers.sh b/ci/request-reviews/request-reviewers.sh
+index ee5664f04cbb..1c105e385d28 100755
+--- a/ci/request-reviews/request-reviewers.sh
++++ b/ci/request-reviews/request-reviewers.sh
+@@ -69,8 +69,8 @@ for user in "${!users[@]}"; do
+ done
+ 
+ if [[ "${#users[@]}" -gt 10 ]]; then
+-    log "Too many reviewers (${!users[@]}), skipping review requests"
+-    exit 1
++    log "Too many reviewers (${!users[*]}), skipping review requests"
++    exit 0
+ fi
+ 
+ for user in "${!users[@]}"; do

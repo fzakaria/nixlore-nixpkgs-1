@@ -1,17 +1,17 @@
-From: "jolars" <jolars@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snakefmt: init at 0.10.2
-Date: Mon, 20 Jan 2025 11:57:49 +0000
-Message-ID: <371774.c2602231585@nixpkgs.nixlore.dev>
-In-Reply-To: <371774@nixpkgs.nixlore.dev>
-References: <371774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_23: 23.5.0 -> 23.6.0
+Date: Mon, 20 Jan 2025 14:09:28 +0000
+Message-ID: <371909.r2562489920@nixpkgs.nixlore.dev>
+In-Reply-To: <371909@nixpkgs.nixlore.dev>
+References: <371909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371774#issuecomment-2602231585
-X-GitHub-Login: jolars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371909#pullrequestreview-2562489920
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi all, can you merge it?
+Approved.
 
-I think we need more reviews. Perhaps you could add a review? :) And then post it here: https://discourse.nixos.org/t/prs-already-reviewed/2617
+Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>

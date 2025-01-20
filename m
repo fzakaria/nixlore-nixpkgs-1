@@ -1,15 +1,18 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-player: init at unstable-2025-01-14
-Date: Mon, 20 Jan 2025 05:34:40 +0000
-Message-ID: <373897.merged.1737351280@nixpkgs.nixlore.dev>
-In-Reply-To: <373897@nixpkgs.nixlore.dev>
-References: <373897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/k3s: add `autoDeployCharts` option and use systemd-tmpfiles for content activation
+Date: Mon, 20 Jan 2025 09:07:35 +0000
+Message-ID: <374017.c2601823745@nixpkgs.nixlore.dev>
+In-Reply-To: <374017@nixpkgs.nixlore.dev>
+References: <374017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373897
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374017#issuecomment-2601823745
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcbaac0f20edcc55e9e18a8a665f862a49971da9.
+@ofborg test k3s.auto-deploy-charts.k3s_1_29
+@ofborg test k3s.auto-deploy-charts.k3s_1_30
+@ofborg test k3s.auto-deploy-charts.k3s_1_31
+@ofborg test k3s.auto-deploy-charts.k3s_1_32

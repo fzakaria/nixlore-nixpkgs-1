@@ -1,45 +1,338 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] steam-lancache-prefill: init at 3.2.0
-Date: Mon, 20 Jan 2025 00:51:54 +0000
-Message-ID: <375202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steam-lancache-prefill: init at 3.2.0
+Date: Mon, 20 Jan 2025 00:51:55 +0000
+Message-ID: <375202.patch.9942b4c15fcb@nixpkgs.nixlore.dev>
+In-Reply-To: <375202@nixpkgs.nixlore.dev>
+References: <375202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375202/commits/9942b4c15fcb3be78abc0464e19b70c686195c73
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../current-dir-config.patch                  |  13 +
+ .../st/steam-lancache-prefill/deps.json       | 232 ++++++++++++++++++
+ .../st/steam-lancache-prefill/package.nix     |  52 ++++
+ 3 files changed, 297 insertions(+)
+ create mode 100644 pkgs/by-name/st/steam-lancache-prefill/current-dir-config.patch
+ create mode 100644 pkgs/by-name/st/steam-lancache-prefill/deps.json
+ create mode 100644 pkgs/by-name/st/steam-lancache-prefill/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375202
-base-commit: 55db0d0a0694345ffda6b54aca96ac14ccfe5454
+diff --git a/pkgs/by-name/st/steam-lancache-prefill/current-dir-config.patch b/pkgs/by-name/st/steam-lancache-prefill/current-dir-config.patch
+new file mode 100644
+index 000000000000..be780aa3b149
+--- /dev/null
++++ b/pkgs/by-name/st/steam-lancache-prefill/current-dir-config.patch
+@@ -0,0 +1,13 @@
++diff --git a/SteamPrefill/Settings/AppConfig.cs b/SteamPrefill/Settings/AppConfig.cs
++index 05215f9..394b13f 100644
++--- a/SteamPrefill/Settings/AppConfig.cs
+++++ b/SteamPrefill/Settings/AppConfig.cs
++@@ -36,7 +36,7 @@ namespace SteamPrefill.Settings
++         /// <summary>
++         /// Contains user configuration.  Should not be deleted, doing so will reset the app back to defaults.
++         /// </summary>
++-        private static readonly string ConfigDir = Path.Combine(AppContext.BaseDirectory, "Config");
+++        private static readonly string ConfigDir = Path.Combine(Directory.GetCurrentDirectory(), "Config");
++ 
++         #region Serialization file paths
++ 
+diff --git a/pkgs/by-name/st/steam-lancache-prefill/deps.json b/pkgs/by-name/st/steam-lancache-prefill/deps.json
+new file mode 100644
+index 000000000000..03ae8464bfbc
+--- /dev/null
++++ b/pkgs/by-name/st/steam-lancache-prefill/deps.json
+@@ -0,0 +1,232 @@
++[
++  {
++    "pname": "AsyncFixer",
++    "version": "1.6.0",
++    "hash": "sha256-8MWfDkTyotnouLwZASK27lM32NoGCLPLr4sBBqPkJFI="
++  },
++  {
++    "pname": "AutoMapper",
++    "version": "11.0.1",
++    "hash": "sha256-47l2b8IWIyaOKl5KTpVAPeEL6ZMGlzoFCWby2QIrPfw="
++  },
++  {
++    "pname": "ByteSize",
++    "version": "2.1.1",
++    "hash": "sha256-ZPiO0zdDX3F9QkQLWLbkyeicRZZoOGnS5vo55RttS2w="
++  },
++  {
++    "pname": "Devlooped.SponsorLink",
++    "version": "0.10.5",
++    "hash": "sha256-m+eCuL8ifD/PJkyA70okbWYIDcp8ZV6mtDvnbthz6DQ="
++  },
++  {
++    "pname": "ErrorProne.NET.Structs",
++    "version": "0.1.2",
++    "hash": "sha256-B0kzqe24j0+X96JCtQWXZK3aWfFAYKIYvhrMePMfgPI="
++  },
++  {
++    "pname": "HexMate",
++    "version": "0.0.3",
++    "hash": "sha256-pA/wUH3+1CIXNmvpwedOOtfGA5uEMeis3XbSArol8r4="
++  },
++  {
++    "pname": "Intellenum",
++    "version": "1.0.0-beta.3",
++    "hash": "sha256-FdLXSwxvQNyZWjFjJnUvuk1LAxPvuch557w0qHvmdfw="
++  },
++  {
++    "pname": "JetBrains.Annotations",
++    "version": "2022.1.0",
++    "hash": "sha256-AgCfhDvBb/xOLxNvFoZPYuiSBWEhXihHTBvYqLS+WFM="
++  },
++  {
++    "pname": "Microsoft.CodeAnalysis.BannedApiAnalyzers",
++    "version": "3.3.4",
++    "hash": "sha256-YPTHTZ8xRPMLADdcVYRO/eq3O9uZjsD+OsGRZE+0+e8="
++  },
++  {
++    "pname": "Microsoft.CSharp",
++    "version": "4.5.0",
++    "hash": "sha256-dAhj/CgXG5VIy2dop1xplUsLje7uBPFjxasz9rdFIgY="
++  },
++  {
++    "pname": "Microsoft.CSharp",
++    "version": "4.7.0",
++    "hash": "sha256-Enknv2RsFF68lEPdrf5M+BpV1kHoLTVRApKUwuk/pj0="
++  },
++  {
++    "pname": "Microsoft.IdentityModel.Abstractions",
++    "version": "6.34.0",
++    "hash": "sha256-Al1vWcfH//XZRKSg5JE2nEHMb8Z6kekMHccJEmYo9jU="
++  },
++  {
++    "pname": "Microsoft.IdentityModel.JsonWebTokens",
++    "version": "6.34.0",
++    "hash": "sha256-+h0uNBMx6zh/f96+WiSR6c89G1alBOCuTx+VpDxuATA="
++  },
++  {
++    "pname": "Microsoft.IdentityModel.Logging",
++    "version": "6.34.0",
++    "hash": "sha256-a0IPOjmYsIT2/HFAdhaN/32X3c8GYCFZ5sRiCGO2pDo="
++  },
++  {
++    "pname": "Microsoft.IdentityModel.Tokens",
++    "version": "6.34.0",
++    "hash": "sha256-lO/gLOFYkwCEm98Zn+4X20dXMwYoD+y4Urpx8n3mcu4="
++  },
++  {
++    "pname": "Microsoft.NETCore.Platforms",
++    "version": "1.1.0",
++    "hash": "sha256-FeM40ktcObQJk4nMYShB61H/E8B7tIKfl9ObJ0IOcCM="
++  },
++  {
++    "pname": "Microsoft.NETCore.Platforms",
++    "version": "5.0.0",
++    "hash": "sha256-LIcg1StDcQLPOABp4JRXIs837d7z0ia6+++3SF3jl1c="
++  },
++  {
++    "pname": "Microsoft.NETCore.Targets",
++    "version": "1.1.0",
++    "hash": "sha256-0AqQ2gMS8iNlYkrD+BxtIg7cXMnr9xZHtKAuN4bjfaQ="
++  },
++  {
++    "pname": "Microsoft.VisualStudio.Threading.Analyzers",
++    "version": "16.9.60",
++    "hash": "sha256-1ke2CCKndVws3lgfEuEhKgnm+h706XhfKcpBNyypcDU="
++  },
++  {
++    "pname": "Microsoft.Win32.Registry",
++    "version": "5.0.0",
++    "hash": "sha256-9kylPGfKZc58yFqNKa77stomcoNnMeERXozWJzDcUIA="
++  },
++  {
++    "pname": "NStack.Core",
++    "version": "0.17.1",
++    "hash": "sha256-sVuArQwL2dzytCei2fhCNg1Bcm4vntPb+PpXStk3rqM="
++  },
++  {
++    "pname": "protobuf-net",
++    "version": "3.2.30",
++    "hash": "sha256-keRy5OWT+/tlZt3D7x+9PEdjTvEJcZdYsf/i1ZBtciE="
++  },
++  {
++    "pname": "protobuf-net.Core",
++    "version": "3.2.30",
++    "hash": "sha256-GMpJNecoBfrV2VgpYOhcZnKZaLFDObNLcX2LBTThrwY="
++  },
++  {
++    "pname": "runtime.any.System.Runtime",
++    "version": "4.3.0",
++    "hash": "sha256-qwhNXBaJ1DtDkuRacgHwnZmOZ1u9q7N8j0cWOLYOELM="
++  },
++  {
++    "pname": "runtime.any.System.Text.Encoding",
++    "version": "4.3.0",
++    "hash": "sha256-Q18B9q26MkWZx68exUfQT30+0PGmpFlDgaF0TnaIGCs="
++  },
++  {
++    "pname": "runtime.native.System",
++    "version": "4.3.0",
++    "hash": "sha256-ZBZaodnjvLXATWpXXakFgcy6P+gjhshFXmglrL5xD5Y="
++  },
++  {
++    "pname": "runtime.unix.System.Private.Uri",
++    "version": "4.3.0",
++    "hash": "sha256-c5tXWhE/fYbJVl9rXs0uHh3pTsg44YD1dJvyOA0WoMs="
++  },
++  {
++    "pname": "Spectre.Console",
++    "version": "0.49.2-preview.0.67",
++    "hash": "sha256-e1BrfX8ME8Ob7ZVKx8VYExKNvLzHHxNJ1R+Yv2lVE3A="
++  },
++  {
++    "pname": "Spectre.Console.Analyzer",
++    "version": "1.0.0",
++    "hash": "sha256-Om2PRAfm4LoPImty4zpGo/uoqha6ZnuCU6iNcAvKiUE="
++  },
++  {
++    "pname": "SteamKit2",
++    "version": "3.0.0-beta.5",
++    "hash": "sha256-6AXrY3OYtF00FzP3yNWOdyFJE5jTqLegrlMh7hvDHJ8="
++  },
++  {
++    "pname": "System.Collections.Immutable",
++    "version": "7.0.0",
++    "hash": "sha256-9an2wbxue2qrtugYES9awshQg+KfJqajhnhs45kQIdk="
++  },
++  {
++    "pname": "System.IdentityModel.Tokens.Jwt",
++    "version": "6.34.0",
++    "hash": "sha256-nv+tAb/Gw2W026gBgoAT53Oj5LOonHYGG1UntQheHpQ="
++  },
++  {
++    "pname": "System.IO.Hashing",
++    "version": "8.0.0",
++    "hash": "sha256-szOGt0TNBo6dEdC3gf6H+e9YW3Nw0woa6UnCGGGK5cE="
++  },
++  {
++    "pname": "System.Private.Uri",
++    "version": "4.3.0",
++    "hash": "sha256-fVfgcoP4AVN1E5wHZbKBIOPYZ/xBeSIdsNF+bdukIRM="
++  },
++  {
++    "pname": "System.Runtime",
++    "version": "4.3.0",
++    "hash": "sha256-51813WXpBIsuA6fUtE5XaRQjcWdQ2/lmEokJt97u0Rg="
++  },
++  {
++    "pname": "System.Security.AccessControl",
++    "version": "5.0.0",
++    "hash": "sha256-ueSG+Yn82evxyGBnE49N4D+ngODDXgornlBtQ3Omw54="
++  },
++  {
++    "pname": "System.Security.Cryptography.Cng",
++    "version": "4.5.0",
++    "hash": "sha256-9llRbEcY1fHYuTn3vGZaCxsFxSAqXl4bDA6Rz9b0pN4="
++  },
++  {
++    "pname": "System.Security.Principal.Windows",
++    "version": "5.0.0",
++    "hash": "sha256-CBOQwl9veFkrKK2oU8JFFEiKIh/p+aJO+q9Tc2Q/89Y="
++  },
++  {
++    "pname": "System.Text.Encoding",
++    "version": "4.3.0",
++    "hash": "sha256-GctHVGLZAa/rqkBNhsBGnsiWdKyv6VDubYpGkuOkBLg="
++  },
++  {
++    "pname": "System.Text.Encodings.Web",
++    "version": "4.7.2",
++    "hash": "sha256-CUZOulSeRy1CGBm7mrNrTumA9od9peKiIDR/Nb1B4io="
++  },
++  {
++    "pname": "System.Text.Json",
++    "version": "4.7.2",
++    "hash": "sha256-xA8PZwxX9iOJvPbfdi7LWjM2RMVJ7hmtEqS9JvgNsoM="
++  },
++  {
++    "pname": "System.Threading.Tasks.Extensions",
++    "version": "4.5.4",
++    "hash": "sha256-owSpY8wHlsUXn5xrfYAiu847L6fAKethlvYx97Ri1ng="
++  },
++  {
++    "pname": "System.ValueTuple",
++    "version": "4.5.0",
++    "hash": "sha256-niH6l2fU52vAzuBlwdQMw0OEoRS/7E1w5smBFoqSaAI="
++  },
++  {
++    "pname": "Terminal.Gui",
++    "version": "1.7.2",
++    "hash": "sha256-qt42B0L8Na3kRCKkzmPru8IoLcjyn6nosEJL7nb67aA="
++  },
++  {
++    "pname": "ThisAssembly.AssemblyInfo",
++    "version": "1.2.14",
++    "hash": "sha256-Sx9lTx51Nt8XlzuB7FI/8MVRYNw4Mm2lfQECBf3TXJU="
++  },
++  {
++    "pname": "Wcwidth",
++    "version": "1.0.0",
++    "hash": "sha256-weNqGgpKcVMkTtaMV5npzbLRbCPyI0tgkN+qmzeqIwo="
++  }
++]
+diff --git a/pkgs/by-name/st/steam-lancache-prefill/package.nix b/pkgs/by-name/st/steam-lancache-prefill/package.nix
+new file mode 100644
+index 000000000000..6b25100681ea
+--- /dev/null
++++ b/pkgs/by-name/st/steam-lancache-prefill/package.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  buildDotnetModule,
++  dotnetCorePackages,
++  fetchFromGitHub,
++  curl,
++  jq,
++  unzip,
++}:
++
++buildDotnetModule rec {
++  pname = "steam-lancache-prefill";
++  version = "3.2.0";
++
++  src = fetchFromGitHub {
++    owner = "tpill90";
++    repo = "steam-lancache-prefill";
++    rev = "v${version}";
++    hash = "sha256-tXGJ91XacdB4RyGf5DmiYAvkCw1g5gD9n0wO/+1pjaI=";
++    fetchSubmodules = true;
++  };
++
++  projectFile = "SteamPrefill/SteamPrefill.csproj";
++  nugetDeps = ./deps.json;
++
++  dotnet-sdk = dotnetCorePackages.sdk_8_0;
++  dotnet-runtime = dotnetCorePackages.aspnetcore_8_0;
++
++  executables = [ "SteamPrefill" ];
++
++  patches = [ ./current-dir-config.patch ];
++
++  nativeBuildInputs = [
++    curl
++    jq
++    unzip
++  ];
++
++  postInstall = ''
++    rm -rf $out/lib/steam-lancache-prefill/update.sh
++  '';
++
++  meta = with lib; {
++    description = "Automatically fills a Lancache with games from Steam";
++    homepage = "https://github.com/tpill90/steam-lancache-prefill";
++    changelog = "https://github.com/tpill90/steam-lancache-prefill/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ rhoriguchi ];
++    mainProgram = "SteamPrefill";
++    platforms = platforms.all;
++  };
++}

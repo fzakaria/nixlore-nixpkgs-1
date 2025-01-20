@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Aylur" <Aylur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/guix: set proxy env vars for guix-daemon
-Date: Mon, 20 Jan 2025 16:36:58 +0000
-Message-ID: <373948.c2602859489@nixpkgs.nixlore.dev>
-In-Reply-To: <373948@nixpkgs.nixlore.dev>
-References: <373948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ags: 1.8.2 -> 2.2.1
+Date: Mon, 20 Jan 2025 16:39:53 +0000
+Message-ID: <373562.rc1922655170@nixpkgs.nixlore.dev>
+In-Reply-To: <373562.rc1920990601@nixpkgs.nixlore.dev>
+References: <373562@nixpkgs.nixlore.dev> <373562.rc1920990601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373948#issuecomment-2602859489
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373562#discussion_r1922655170
+X-GitHub-Login: Aylur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test guix
+> diff --git a/pkgs/by-name/ag/ags/package.nix b/pkgs/by-name/ag/ags/package.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +    writers.writeNu "datadirs"
+> +      # nu
+> +      ''
+> +        $env.XDG_DATA_DIRS
+> +        | split row ":"
+> +        | filter { $"($in)/gir-1.0" | path exists }
+> +        | str join ":"
+> +      '';
+
+https://github.com/Aylur/ags/pull/673

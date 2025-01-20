@@ -1,21 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.jax: 0.4.38 -> 0.5.0
-Date: Mon, 20 Jan 2025 11:51:16 +0000
-Message-ID: <374810.c2602217892@nixpkgs.nixlore.dev>
-In-Reply-To: <374810@nixpkgs.nixlore.dev>
-References: <374810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcodegen: bundle included settings presets
+Date: Mon, 20 Jan 2025 11:58:30 +0000
+Message-ID: <374925.merged.1737374310@nixpkgs.nixlore.dev>
+In-Reply-To: <374925@nixpkgs.nixlore.dev>
+References: <374925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374810#issuecomment-2602217892
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374925
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Getting this failure on Darwin:
-> 
-> For `jax` itself ?
-
-Yes. They have some integration tests I think?
-
-I've also noticed that Jax test suite hogs a lot of memory (apparently my Linux builder with 20gb RAM is not enough) and swaps until it times out. I see this with the older version too. Perhaps on a related note, nanobind itself fails in test suite for me (on Darwin at least) because jaxlib leaks. Something is really wrong about jax/nanobind combination.
+Merged into master as e6cb9d2c98e0ac2dcf9edb466e87b7b04d92b2a8.

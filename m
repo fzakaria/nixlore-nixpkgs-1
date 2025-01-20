@@ -1,17 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_liquidsoap:_2.2.5_=E2=86=92_2.3.0?=
-Date: Mon, 20 Jan 2025 08:37:07 +0000
-Message-ID: <375280.r2561684320@nixpkgs.nixlore.dev>
-In-Reply-To: <375280@nixpkgs.nixlore.dev>
-References: <375280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: mark broken for LLVM stdenv
+Date: Mon, 20 Jan 2025 08:41:46 +0000
+Message-ID: <375267.merged.1737362506@nixpkgs.nixlore.dev>
+In-Reply-To: <375267@nixpkgs.nixlore.dev>
+References: <375267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375280#pullrequestreview-2561684320
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375267
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+Merged into master as ebbcb003f9082e54f68d02c5da596811e56a142d.

@@ -1,27 +1,17 @@
-From: "Aylur" <Aylur@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ags: 1.8.2 -> 2.2.1
-Date: Mon, 20 Jan 2025 16:39:53 +0000
-Message-ID: <373562.rc1922655170@nixpkgs.nixlore.dev>
-In-Reply-To: <373562.rc1920990601@nixpkgs.nixlore.dev>
-References: <373562@nixpkgs.nixlore.dev> <373562.rc1920990601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci: Format `nixfmt` command prominently
+Date: Mon, 20 Jan 2025 21:00:46 +0000
+Message-ID: <373939.c2603223061@nixpkgs.nixlore.dev>
+In-Reply-To: <373939@nixpkgs.nixlore.dev>
+References: <373939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373562#discussion_r1922655170
-X-GitHub-Login: Aylur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373939#issuecomment-2603223061
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ag/ags/package.nix b/pkgs/by-name/ag/ags/package.nix
-> @@ -0,0 +1,111 @@
-> [...]
-> +    writers.writeNu "datadirs"
-> +      # nu
-> +      ''
-> +        $env.XDG_DATA_DIRS
-> +        | split row ":"
-> +        | filter { $"($in)/gir-1.0" | path exists }
-> +        | str join ":"
-> +      '';
+> Not my use case. I just want to format my own commits. It's not a rebase.
 
-https://github.com/Aylur/ags/pull/673
+Fair enough, I thought it would be similar enough to share the same code, but I guess not (or very little) :)

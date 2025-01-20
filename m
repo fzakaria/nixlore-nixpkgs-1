@@ -1,41 +1,24 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dcap: fix and enable strictDeps
-Date: Mon, 20 Jan 2025 07:21:01 +0000
-Message-ID: <375261.patch.70dfdded90a1@nixpkgs.nixlore.dev>
-In-Reply-To: <375261@nixpkgs.nixlore.dev>
-References: <375261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux_6_13: init
+Date: Mon, 20 Jan 2025 07:21:21 +0000
+Message-ID: <375250.c2601605670@nixpkgs.nixlore.dev>
+In-Reply-To: <375250@nixpkgs.nixlore.dev>
+References: <375250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375261/commits/70dfdded90a139c68530ba2d15af5aacde9e0361
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375250#issuecomment-2601605670
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dc/dcap/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/dc/dcap/package.nix b/pkgs/by-name/dc/dcap/package.nix
-index ad9697885c8f..1a1014d8e88b 100644
---- a/pkgs/by-name/dc/dcap/package.nix
-+++ b/pkgs/by-name/dc/dcap/package.nix
-@@ -30,14 +30,16 @@ stdenv.mkDerivation rec {
-     libxcrypt
-   ];
- 
-+  strictDeps = true;
-+
-   preConfigure = ''
--    patchShebangs bootstrap.sh
-+    patchShebangs --build bootstrap.sh
-     ./bootstrap.sh
-   '';
- 
-   doCheck = true;
- 
--  nativeCheckInputs = [ cunit ];
-+  checkInputs = [ cunit ];
- 
-   outputs = [
-     "bin"
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-375250-to-release-24.11 origin/release-24.11
+cd .worktree/backport-375250-to-release-24.11
+git switch --create backport-375250-to-release-24.11
+git cherry-pick -x d7356a72a6ecb1bca16317402854c698e0a14ad5 e4d3693cd8784f4eccee167a6d2722cec2c1f519 6a580ab6705f535dc83982f84eeb35413dec4f0b
+```

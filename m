@@ -1,15 +1,26 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux_6_13: init
-Date: Mon, 20 Jan 2025 07:20:35 +0000
-Message-ID: <375250.merged.1737357635@nixpkgs.nixlore.dev>
-In-Reply-To: <375250@nixpkgs.nixlore.dev>
-References: <375250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dcap: fix and enable strictDeps
+Date: Mon, 20 Jan 2025 07:21:00 +0000
+Message-ID: <375261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375250
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375261
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e02ff39e396fa6c4b794ddde17eb49aacec358ec.
+cunit is required to compile the tests, not as executable.
+
+Fixes regular strictDeps build, ref. #178468
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375261
+base-commit: 22d52eb36183414bc4e0dc17ed19955c4988d931

@@ -1,48 +1,46 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slimserver: 9.0.0 -> 9.0.1
-Date: Mon, 20 Jan 2025 22:54:42 +0000
-Message-ID: <375395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slimserver: 9.0.0 -> 9.0.1
+Date: Mon, 20 Jan 2025 22:54:43 +0000
+Message-ID: <375395.patch.0ffd9c8aca6c@nixpkgs.nixlore.dev>
+In-Reply-To: <375395@nixpkgs.nixlore.dev>
+References: <375395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375395/commits/0ffd9c8aca6c4c00c927af475bac087c71dd5e98
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/LMS-Community/slimserver/compare/9.0.0...9.0.1
-https://github.com/LMS-Community/slimserver/blob/9.0.1/Changelog9.html
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sl/slimserver/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375395
-base-commit: 4a75ef3d7157a5bdaae7c7fec4f0db76e4d7ff6a
+diff --git a/pkgs/by-name/sl/slimserver/package.nix b/pkgs/by-name/sl/slimserver/package.nix
+index 76fa07ba5106..3beb20677690 100644
+--- a/pkgs/by-name/sl/slimserver/package.nix
++++ b/pkgs/by-name/sl/slimserver/package.nix
+@@ -33,13 +33,13 @@ let
+ in
+ perlPackages.buildPerlPackage rec {
+   pname = "slimserver";
+-  version = "9.0.0";
++  version = "9.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "LMS-Community";
+     repo = "slimserver";
+     rev = version;
+-    hash = "sha256-Sd39J8YOywOOtVHxO3OPABULwRI5VGovS33tAj4TFkw=";
++    hash = "sha256-BIWTsF9SVGBkFaZF/QYFsgATglaORhnFT/2/qRe4emg=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -51,6 +51,7 @@ perlPackages.buildPerlPackage rec {
+       ArchiveZip
+       AsyncUtil
+       AudioScan
++      CarpAssert
+       CarpClan
+       CGI
+       ClassAccessor

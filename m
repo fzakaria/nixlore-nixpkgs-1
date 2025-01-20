@@ -1,43 +1,35 @@
-From: "K900" <me@0upti.me>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/release-small: add latestKernel test
-Date: Mon, 20 Jan 2025 07:25:16 +0000
-Message-ID: <375263.patch.9ccfdd3b3298@nixpkgs.nixlore.dev>
-In-Reply-To: <375263@nixpkgs.nixlore.dev>
-References: <375263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytdl-sub: 2025.01.15 -> 2025.01.17
+Date: Mon, 20 Jan 2025 07:25:27 +0000
+Message-ID: <375237.c2601611669@nixpkgs.nixlore.dev>
+In-Reply-To: <375237@nixpkgs.nixlore.dev>
+References: <375237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375263/commits/9ccfdd3b3298b3cd4ebd41ff20f3e50be831b2af
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375237#issuecomment-2601611669
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6a580ab6705f535dc83982f84eeb35413dec4f0b)
----
- nixos/release-small.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/release-small.nix b/nixos/release-small.nix
-index d2dc59b8ebab..27857b0cdfd2 100644
---- a/nixos/release-small.nix
-+++ b/nixos/release-small.nix
-@@ -64,6 +64,11 @@ rec {
-         proxy
-         simple
-         ;
-+      latestKernel = {
-+        inherit (nixos'.tests.latestKernel)
-+          login
-+          ;
-+      };
-       installer = {
-         inherit (nixos'.tests.installer)
-           lvm
-@@ -137,6 +142,7 @@ rec {
-           "nixos.tests.ipv6"
-           "nixos.tests.installer.simpleUefiSystemdBoot"
-           "nixos.tests.login"
-+          "nixos.tests.latestKernel.login"
-           "nixos.tests.misc"
-           "nixos.tests.nat.firewall"
-           "nixos.tests.nat.standalone"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375237`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ytdl-sub
+- ytdl-sub.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ytdl-sub
+- ytdl-sub.dist

@@ -1,42 +1,71 @@
-From: "linuxmobile" <linuxmobile@users.noreply.github.com>
+From: "Braian A. Diez" <bdiez19@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fum: init at 0.4.3
-Date: Mon, 20 Jan 2025 15:30:09 +0000
-Message-ID: <375329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fum: init at 0.4.3
+Date: Mon, 20 Jan 2025 15:30:10 +0000
+Message-ID: <375329.patch.036dea4e0d50@nixpkgs.nixlore.dev>
+In-Reply-To: <375329@nixpkgs.nixlore.dev>
+References: <375329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375329/commits/036dea4e0d50c1412e573090b2a3b0481b800264
 X-GitHub-Login: linuxmobile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fum: A fully ricable tui-based mpris music client.
-
-fum is a tui-based mpris music client designed to provide a simple and efficient way to display and control your music within a tui interface. 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/375329
-base-commit: 490913d52bfe5007fdd8931a669958a0c534790f
+ pkgs/by-name/fu/fum/package.nix | 46 +++++++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/fu/fum/package.nix
+
+diff --git a/pkgs/by-name/fu/fum/package.nix b/pkgs/by-name/fu/fum/package.nix
+new file mode 100644
+index 000000000000..88766c821601
+--- /dev/null
++++ b/pkgs/by-name/fu/fum/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  autoPatchelfHook,
++  stdenv,
++  openssl,
++  dbus,
++  pkg-config,
++  libgcc,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "fum";
++  version = "0.4.3";
++
++  src = fetchFromGitHub {
++    owner = "qxb3";
++    repo = "fum";
++    tag = "v${version}";
++    hash = "sha256-VRcQWwO80xFn5A21yjRsGqnnWkhWfsJxxEiw78NWJPM=";
++  };
++
++  cargoHash = "sha256-GW3/SqQlEUTMtvOgnMGhcREOHz/V2qtjtCAzFFKMNb4=";
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    pkg-config
++  ];
++
++  buildInputs = [
++    openssl
++    dbus
++    libgcc
++  ];
++
++  doCheck = false;
++
++  meta = {
++    description = "Fully ricable tui-based music client";
++    homepage = "https://github.com/qxb3/fum";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ linuxmobile ];
++    platforms = lib.platforms.linux;
++    mainProgram = "fum";
++  };
++}

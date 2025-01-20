@@ -1,59 +1,61 @@
-From: "crertel" <crertel@users.noreply.github.com>
+From: "crertel" <chris@kedagital.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lmstudio: 0.3.6 -> 0.3.7
-Date: Mon, 20 Jan 2025 19:58:12 +0000
-Message-ID: <375373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lmstudio: 0.3.6 -> 0.3.7
+Date: Mon, 20 Jan 2025 19:58:13 +0000
+Message-ID: <375373.patch.ec8b5cdc8dc4@nixpkgs.nixlore.dev>
+In-Reply-To: <375373@nixpkgs.nixlore.dev>
+References: <375373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375373/commits/ec8b5cdc8dc460680ab0b1615b3947314cee9dc4
 X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to 0.3.7:
-
-- New: Support for DeepSeek R1!  -> Requires also updating your llama.cpp engine to 1.9.2.
-- New: Hardware tab in Mission Control. Open with `Cmd/Ctrl + Shift + H`.
-- New: Added a server file logging mode option that gives you finer control over what gets logged in the log files.
-- New: KV Cache quantization for llama.cpp models (requires llama.cpp/1.9.0+ runtime)
-- Added support for nulls in Open AI compatible API server.
-- Fixed prediction queueing not working. (queued prediction will return empty results)
-- Show runtime update notifications only for currently used runtimes
-- Added a descriptive error when LM Studio fails to start due to lack of file system access.
-- Fixed a bug where sometimes JIT model loading can cause an error
-- Fixed a bug where engine extension's output had an extraneous new line in logs
-- Fixed a bug where sometimes two chats will be created for new users.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lm/lmstudio/darwin.nix  | 2 +-
+ pkgs/by-name/lm/lmstudio/linux.nix   | 2 +-
+ pkgs/by-name/lm/lmstudio/package.nix | 4 ++--
+ 3 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375373
-base-commit: b8fa6debc5635b0bac7edde861a0b0a208965224
+diff --git a/pkgs/by-name/lm/lmstudio/darwin.nix b/pkgs/by-name/lm/lmstudio/darwin.nix
+index 4f32b73f6f63..c1833957f935 100644
+--- a/pkgs/by-name/lm/lmstudio/darwin.nix
++++ b/pkgs/by-name/lm/lmstudio/darwin.nix
+@@ -12,7 +12,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://installers.lmstudio.ai/darwin/arm64/${version}-${rev}/LM-Studio-${version}-${rev}-arm64.dmg";
+-    hash = "sha256-x4IRT1PjBz9eafmwNRyLVq+4/Rkptz6RVWDFdRrGnGY=";
++    hash = "sha256-jpL03Je25k4BVi9OsSxl6ZuEJV7GbSPonO0xfoHcMvU=";
+   };
+ 
+   nativeBuildInputs = [ undmg ];
+diff --git a/pkgs/by-name/lm/lmstudio/linux.nix b/pkgs/by-name/lm/lmstudio/linux.nix
+index 35ec1655ed81..140291a29a03 100644
+--- a/pkgs/by-name/lm/lmstudio/linux.nix
++++ b/pkgs/by-name/lm/lmstudio/linux.nix
+@@ -9,7 +9,7 @@
+ let
+   src = fetchurl {
+     url = "https://installers.lmstudio.ai/linux/x64/${version}-${rev}/LM-Studio-${version}-${rev}-x64.AppImage";
+-    hash = "sha256-laROBUr1HLoaQT6rYhhhulR1KZuKczNomKbrXXkDANY=";
++    hash = "sha256-HOsko3wE4wt6+TdfPdaQj3A3UJ8AB9vHmHuDfyBlosY=";
+   };
+ 
+   appimageContents = appimageTools.extractType2 { inherit pname version src; };
+diff --git a/pkgs/by-name/lm/lmstudio/package.nix b/pkgs/by-name/lm/lmstudio/package.nix
+index b1f157ed8e46..e054b510131e 100644
+--- a/pkgs/by-name/lm/lmstudio/package.nix
++++ b/pkgs/by-name/lm/lmstudio/package.nix
+@@ -6,8 +6,8 @@
+ }:
+ let
+   pname = "lmstudio";
+-  version = "0.3.6";
+-  rev = "8";
++  version = "0.3.7";
++  rev = "2";
+   meta = {
+     description = "LM Studio is an easy to use desktop app for experimenting with local and open-source Large Language Models (LLMs)";
+     homepage = "https://lmstudio.ai/";

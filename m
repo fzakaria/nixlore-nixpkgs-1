@@ -1,91 +1,42 @@
-From: "Leon van Kammen" <leonvankammen@gmail.com>
+From: "linuxmobile" <linuxmobile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xrsh: init at 0-unstable-2025-02-28
-Date: Mon, 20 Jan 2025 15:29:32 +0000
-Message-ID: <375328.patch.75507ec6f8c4@nixpkgs.nixlore.dev>
-In-Reply-To: <375328@nixpkgs.nixlore.dev>
-References: <375328@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fum: init at 0.4.3
+Date: Mon, 20 Jan 2025 15:30:09 +0000
+Message-ID: <375329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375328/commits/75507ec6f8c49677e4eafa1185f993fdb85f812a
-X-GitHub-Login: coderofsalvation
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375329
+X-GitHub-Login: linuxmobile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: OPNA2608 <opna2608@protonmail.com>
----
- pkgs/by-name/xr/xrsh/package.nix | 65 ++++++++++++++++++++++++++++++++
- 1 file changed, 65 insertions(+)
- create mode 100644 pkgs/by-name/xr/xrsh/package.nix
+fum: A fully ricable tui-based mpris music client.
 
-diff --git a/pkgs/by-name/xr/xrsh/package.nix b/pkgs/by-name/xr/xrsh/package.nix
-new file mode 100644
-index 000000000000..35c75d034557
---- /dev/null
-+++ b/pkgs/by-name/xr/xrsh/package.nix
-@@ -0,0 +1,65 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitea,
-+  makeWrapper,
-+  unstableGitUpdater,
-+  writeShellApplication,
-+  python3Packages,
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "xrsh";
-+  version = "0-unstable-2025-02-28";
-+
-+  src = fetchFromGitea {
-+    fetchSubmodules = true;
-+    domain = "codeberg.org";
-+    owner = "xrsh";
-+    repo = "xrsh";
-+    rev = "5d6e9f4615e57f01ba0859000d90f4f162a06653";
-+    hash = "sha256-9I6c1GkO7XQZ242ZBCxPiPxkZaYYi/UDLoUvS6nE+M0=";
-+  };
-+
-+  dontBuild = true;
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ];
-+
-+  installPhase =
-+    let
-+      launcher = writeShellApplication {
-+        name = "xrsh";
-+        runtimeInputs = [ python3Packages.twisted ];
-+        text = ''
-+          XRSH_ROOT="''${1}"
-+          XRSH_PORT="''${XRSH_PORT-8080}"
-+
-+          exec twistd -n web --listen "tcp:''${XRSH_PORT}" --path "''${XRSH_ROOT}"
-+        '';
-+      };
-+    in
-+    ''
-+      runHook preInstall
-+
-+      mkdir -p $out/{bin,share/xrsh}
-+      cp -r -t $out/share/xrsh index.html src xrsh.js xrsh.ico xrsh.svg
-+
-+      makeWrapper ${lib.getExe launcher} $out/bin/xrsh \
-+        --add-flags "${placeholder "out"}/share/xrsh/src"
-+
-+      runHook postInstall
-+    '';
-+
-+  passthru.updateScript = unstableGitUpdater { };
-+
-+  meta = {
-+    mainProgram = "xrsh";
-+    description = "Terminal for WebXR to run REPLs & linux ISO";
-+    license = lib.licenses.gpl3Plus;
-+    homepage = "https://xrsh.isvery.ninja";
-+    maintainers = with lib.maintainers; [ coderofsalvation ];
-+    platforms = lib.platforms.all;
-+  };
-+}
+fum is a tui-based mpris music client designed to provide a simple and efficient way to display and control your music within a tui interface. 
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375329
+base-commit: 490913d52bfe5007fdd8931a669958a0c534790f

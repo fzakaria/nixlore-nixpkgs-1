@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "allrealmsoflife" <allrealmsoflife@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: apple_sdk's setup hook breaks /usr/bin/git in devshells
-Date: Sat, 18 Jan 2025 13:50:30 +0000
-Message-ID: <355486.c2599724857@nixpkgs.nixlore.dev>
-In-Reply-To: <355486@nixpkgs.nixlore.dev>
-References: <355486@nixpkgs.nixlore.dev>
+Subject: Re: nix help links mangled
+Date: Mon, 20 Jan 2025 17:58:35 +0000
+Message-ID: <355548.c2603000279@nixpkgs.nixlore.dev>
+In-Reply-To: <355548@nixpkgs.nixlore.dev>
+References: <355548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355486#issuecomment-2599724857
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355548#issuecomment-2603000279
+X-GitHub-Login: allrealmsoflife
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fix has not yet landed in master yet. The staging cycle that includes it is still in progress. It can be tracked at https://nixpkgs-tracker.ocfox.me/?pr=359721.
+The issue will be resolved with the Nix 2.24.12 release, which will be available on both the unstable and stable this week.

@@ -1,47 +1,15 @@
-From: =?utf-8?q?Ga=C3=ABl_James?= <gaeljames@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] oterm: 0.7.3 -> 0.8.0
-Date: Mon, 20 Jan 2025 19:39:01 +0000
-Message-ID: <375369.patch.db631daed770@nixpkgs.nixlore.dev>
-In-Reply-To: <375369@nixpkgs.nixlore.dev>
-References: <375369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: build with tsidp
+Date: Mon, 20 Jan 2025 19:40:50 +0000
+Message-ID: <375067.merged.1737402050@nixpkgs.nixlore.dev>
+In-Reply-To: <375067@nixpkgs.nixlore.dev>
+References: <375067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375369/commits/db631daed770018cf28c7b3e7ab3840dacb5e3f9
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375067
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ot/oterm/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ot/oterm/package.nix b/pkgs/by-name/ot/oterm/package.nix
-index bb998fba57ce..bfa58eeb2bbd 100644
---- a/pkgs/by-name/ot/oterm/package.nix
-+++ b/pkgs/by-name/ot/oterm/package.nix
-@@ -6,14 +6,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "oterm";
--  version = "0.7.3";
-+  version = "0.8.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ggozad";
-     repo = "oterm";
-     tag = version;
--    hash = "sha256-COIvnn6qDG9srv4ByWTBoRHfIva3a2dLS+yIZDguo+M=";
-+    hash = "sha256-YKzC7GzRMFQ3zuVrbsiKCW9o8iCAR3PzSYP1ufRspDQ=";
-   };
- 
-   pythonRelaxDeps = [
-@@ -33,6 +33,7 @@ python3Packages.buildPythonApplication rec {
-     aiosql
-     aiosqlite
-     httpx
-+    mcp
-     ollama
-     packaging
-     pillow
+Merged into master as 8e620b04bf61f76aaba34218985b23c562fb9817.

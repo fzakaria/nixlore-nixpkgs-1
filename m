@@ -1,15 +1,40 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dino: remove tomfitzhenry@ as maintainer
-Date: Mon, 20 Jan 2025 12:33:15 +0000
-Message-ID: <375296.merged.1737376395@nixpkgs.nixlore.dev>
-In-Reply-To: <375296@nixpkgs.nixlore.dev>
-References: <375296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gurk-rs: 0.6.0 -> 0.6.1 and moved to pkgs/by-name
+Date: Mon, 20 Jan 2025 12:45:25 +0000
+Message-ID: <375301.c2602336898@nixpkgs.nixlore.dev>
+In-Reply-To: <375301@nixpkgs.nixlore.dev>
+References: <375301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375296
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375301#issuecomment-2602336898
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5b5e4d69cb858b79bfbc300980b13b4218d5b01.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375301`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gurk-rs
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gurk-rs
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gurk-rs

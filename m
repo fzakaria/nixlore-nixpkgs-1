@@ -1,40 +1,31 @@
 From: "Mutsuha Asada" <me@momee.mt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.odoc-parser: 2.4.2 -> 2.4.4 Changelog: https://github.com/ocaml/odoc/releases/tag/2.4.4 Diff: https://github.com/ocaml/odoc/compare/2.4.2...2.4.4
-Date: Mon, 20 Jan 2025 14:57:34 +0000
-Message-ID: <375325.patch.7c093dbe4c7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.odoc-parser: add momeemt to maintainers
+Date: Mon, 20 Jan 2025 14:57:35 +0000
+Message-ID: <375325.patch.7d6eb3590441@nixpkgs.nixlore.dev>
 In-Reply-To: <375325@nixpkgs.nixlore.dev>
 References: <375325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375325/commits/7c093dbe4c7f682882507a0bd4e0cf78b6226ce1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375325/commits/7d6eb3590441940c028c524eb61ff8d573031d3d
 X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/odoc-parser/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/odoc-parser/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/ocaml-modules/odoc-parser/default.nix b/pkgs/development/ocaml-modules/odoc-parser/default.nix
-index 83f581896522..79fb3d496439 100644
+index 79fb3d496439..04c8c8c7c360 100644
 --- a/pkgs/development/ocaml-modules/odoc-parser/default.nix
 +++ b/pkgs/development/ocaml-modules/odoc-parser/default.nix
-@@ -6,14 +6,14 @@
-   astring,
-   result,
-   camlp-streams,
--  version ? "2.4.2",
-+  version ? "2.4.4",
- }:
- 
- let
-   param =
-     {
--      "2.4.2" = {
--        sha256 = "sha256-Vjz9uybsijDnN6nPKFoG4LuulT9I4lu7D2n3qZwrpAs=";
-+      "2.4.4" = {
-+        sha256 = "sha256-fiU6VbXI9hD54LSJQOza8hwBVTFDr5O0DJmMMEmeUfM=";
-       };
-       "2.0.0" = {
-         sha256 = "sha256-QHkZ+7DrlXYdb8bsZ3dijZSqGQc0O9ymeLGIC6+zOSI=";
+@@ -60,7 +60,7 @@ lib.throwIf (param ? max_version && lib.versionAtLeast ocaml.version param.max_v
+     meta = {
+       description = "Parser for Ocaml documentation comments";
+       license = lib.licenses.isc;
+-      maintainers = [ ];
++      maintainers = with lib.maintainers; [ momeemt ];
+       homepage = "https://github.com/ocaml-doc/odoc-parser";
+       changelog = "https://github.com/ocaml-doc/odoc-parser/raw/${version}/CHANGES.md";
+     };

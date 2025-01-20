@@ -1,30 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aioraven: 0.7.0 -> 0.7.1
-Date: Mon, 20 Jan 2025 23:14:44 +0000
-Message-ID: <375403.c2603346468@nixpkgs.nixlore.dev>
-In-Reply-To: <375403@nixpkgs.nixlore.dev>
-References: <375403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vigra: move to openexr_3
+Date: Mon, 20 Jan 2025 23:15:25 +0000
+Message-ID: <375389.c2603346953@nixpkgs.nixlore.dev>
+In-Reply-To: <375389@nixpkgs.nixlore.dev>
+References: <375389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375403#issuecomment-2603346468
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375389#issuecomment-2603346953
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 375403`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.rainforest_raven
-- python312Packages.aioraven
-- python312Packages.aioraven.dist
-- python313Packages.aioraven
-- python313Packages.aioraven.dist
+Looks like this will need a vigra update.

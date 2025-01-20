@@ -1,15 +1,15 @@
-From: "Tochiaha" <Tochiaha@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.datamodel-code-generator: init at 0.26.5
-Date: Mon, 20 Jan 2025 17:30:26 +0000
-Message-ID: <375348.c2602957160@nixpkgs.nixlore.dev>
-In-Reply-To: <375348@nixpkgs.nixlore.dev>
-References: <375348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages.libc: fix infinite recursion
+Date: Mon, 20 Jan 2025 17:37:46 +0000
+Message-ID: <375330.c2602968597@nixpkgs.nixlore.dev>
+In-Reply-To: <375330@nixpkgs.nixlore.dev>
+References: <375330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375348#issuecomment-2602957160
-X-GitHub-Login: Tochiaha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375330#issuecomment-2602968597
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 genson also needed here #335221
+How to reproduce the failure? `llvmPackages.libc` doesn't exist, and `llvmPackages_git.libc` doesn't inf rec.

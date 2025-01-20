@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gradle: (regression) Commit 8e25027f9900c7837450013bd34aa71ab297cd9f breaks macOS compatibility
-Date: Mon, 20 Jan 2025 16:12:15 +0000
-Message-ID: <375336.c2602808666@nixpkgs.nixlore.dev>
-In-Reply-To: <375336@nixpkgs.nixlore.dev>
-References: <375336@nixpkgs.nixlore.dev>
+Subject: Re: cryptsetup: can't load `libcryptsetup-token-systemd*.so`
+Date: Mon, 20 Jan 2025 16:12:21 +0000
+Message-ID: <375335.c2602808861@nixpkgs.nixlore.dev>
+In-Reply-To: <375335@nixpkgs.nixlore.dev>
+References: <375335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375336#issuecomment-2602808666
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375335#issuecomment-2602808861
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #374559
+this is extra annoying because `cryptsetup` usually is run with `sudo`, so I can't set `LD_LIBRARY_PATH` for it.

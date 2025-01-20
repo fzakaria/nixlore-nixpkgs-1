@@ -1,16 +1,20 @@
-From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update vintagestory from 1.19.8 to 1.20.1 & added niraethm as maintainer
-Date: Mon, 20 Jan 2025 21:48:38 +0000
-Message-ID: <375235.c2603271994@nixpkgs.nixlore.dev>
-In-Reply-To: <375235@nixpkgs.nixlore.dev>
-References: <375235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] serd: 0.32.2 -> 0.32.4
+Date: Mon, 20 Jan 2025 21:54:04 +0000
+Message-ID: <375252.rc1922870165@nixpkgs.nixlore.dev>
+In-Reply-To: <375252.rc1922733181@nixpkgs.nixlore.dev>
+References: <375252@nixpkgs.nixlore.dev> <375252.rc1922733181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375235#issuecomment-2603271994
-X-GitHub-Login: GiggleSquid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375252#discussion_r1922870165
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@niraethm 
-Oh, and fyi, you can do both of those in the same PR
+> diff --git a/pkgs/by-name/se/serd/package.nix b/pkgs/by-name/se/serd/package.nix
+> @@ -15,7 +15,7 @@
+>  
+>  stdenv.mkDerivation rec {
+
+Changed as [serd: access to version via finalAttrs](https://github.com/NixOS/nixpkgs/pull/375252/commits/95f46cf70bdc142b0b7eadfe91b2e8bf8c389aff)

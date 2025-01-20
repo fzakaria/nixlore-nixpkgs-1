@@ -1,13 +1,13 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dotnet: implement autoPatchcilHook
-Date: Mon, 20 Jan 2025 19:53:23 +0000
-Message-ID: <373107.rc1922803250@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jan 2025 19:59:05 +0000
+Message-ID: <373107.rc1922806581@nixpkgs.nixlore.dev>
 In-Reply-To: <373107.rc1921665599@nixpkgs.nixlore.dev>
 References: <373107@nixpkgs.nixlore.dev> <373107.rc1921665599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373107#discussion_r1922803250
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373107#discussion_r1922806581
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,7 +23,53 @@ Content-Transfer-Encoding: 8bit
 > +    gtk3 # libglib-2.0.so.0 libgobject-2.0.so.0 libgtk-3.so.0 libgdk-3.so.0
 > +    libGL # libGL.so.1
 
-> Could the overrides system be improved?  Probably.  But I don't think the answer is to duplicate all of that complexity across all of the dependent packages.
+I'd rather we did this:
 
-How would it duplicate any work? All the maintainer has to do is add the libraries pointed out by `autoPatchcil` just like how they'd do for `autoPatchelf`.
-That's not complex at all. I don't think it warrants keeping the overrides system in the face of its disadvantages.
+```patch
+diff --git a/pkgs/applications/misc/avalonia-ilspy/default.nix b/pkgs/applications/misc/avalonia-ilspy/default.nix
+index 69aeb11e2bbd..b6bedeb8821f 100644
+--- a/pkgs/applications/misc/avalonia-ilspy/default.nix
++++ b/pkgs/applications/misc/avalonia-ilspy/default.nix
+@@ -4,15 +4,6 @@
+   fetchFromGitHub,
+   buildDotnetModule,
+   dotnetCorePackages,
+-  libX11,
+-  libICE,
+-  libSM,
+-  libXi,
+-  libXcursor,
+-  libXext,
+-  libXrandr,
+-  fontconfig,
+-  glew,
+   makeDesktopItem,
+   copyDesktopItems,
+   icoutils,
+@@ -52,25 +43,6 @@ buildDotnetModule rec {
+       autoSignDarwinBinariesHook
+     ];
+ 
+-  buildInputs = [
+-    # Dependencies of nuget packages w/ native binaries
+-    (lib.getLib stdenv.cc.cc)
+-    fontconfig
+-  ];
+-
+-  runtimeDeps = [
+-    # Avalonia UI
+-    libX11
+-    libICE
+-    libSM
+-    libXi
+-    libXcursor
+-    libXext
+-    libXrandr
+-    fontconfig
+-    glew
+-  ];
+-
+   postInstall =
+     ''
+       icotool --icon -x ILSpy/ILSpy.ico
+```

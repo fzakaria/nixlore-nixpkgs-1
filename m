@@ -1,31 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2025-01-08 -> 2025-01-20
-Date: Mon, 20 Jan 2025 06:52:36 +0000
-Message-ID: <375255.c2601502501@nixpkgs.nixlore.dev>
-In-Reply-To: <375255@nixpkgs.nixlore.dev>
-References: <375255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halide: 18.0.0 -> 19.0.0
+Date: Mon, 20 Jan 2025 07:01:31 +0000
+Message-ID: <375175.rc1921884472@nixpkgs.nixlore.dev>
+In-Reply-To: <375175.patch.2fa5a892d927@nixpkgs.nixlore.dev>
+References: <375175@nixpkgs.nixlore.dev> <375175.patch.2fa5a892d927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375255#issuecomment-2601502501
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375175#discussion_r1921884472
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/compilers/halide/default.nix b/pkgs/development/compilers/halide/default.nix
+> @@ -22,37 +23,44 @@ assert blas.implementation == "openblas" && lapack.implementation == "openblas";
+> [...]
+>      # v16 release (See https://github.com/halide/Halide/commit/09c5d1d19ec8e6280ccbc01a8a12decfb27226ba)
+>      # These tests also fail to compile on Darwin because of some missing command line options...
+>      "-DWITH_TEST_FUZZ=OFF"
+>      # Disable FetchContent for flatbuffers and use the version from nixpkgs instead
+> -    "-DFLATBUFFERS_USE_FETCHCONTENT=OFF"
+> -    "-DPYBIND11_USE_FETCHCONTENT=OFF"
+> +    "-DHalide_USE_FETCHCONTENT=OFF"
+> +    "-DHalide_WASM_BACKEND=OFF"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 375255`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- ra-multiplex
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vimPlugins.YouCompleteMe
-- vscode-extensions.rust-lang.rust-analyzer
-- ycmd
+Could also add `wabt` to `buildInputs`, I think

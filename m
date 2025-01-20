@@ -1,36 +1,43 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Modrinth doesn't launch on unstable channel
-Date: Mon, 20 Jan 2025 00:43:29 +0000
-Message-ID: <359820.c2601110696@nixpkgs.nixlore.dev>
-In-Reply-To: <359820@nixpkgs.nixlore.dev>
-References: <359820@nixpkgs.nixlore.dev>
+Subject: Re: pyxel: No module named 'pyxel.cli'
+Date: Mon, 20 Jan 2025 04:54:31 +0000
+Message-ID: <359836.c2601365206@nixpkgs.nixlore.dev>
+In-Reply-To: <359836@nixpkgs.nixlore.dev>
+References: <359836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359820#issuecomment-2601110696
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359836#issuecomment-2601365206
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not tested, but I believe something like this should work
-
+I have this `shell.nix` that doesn't work (because of the titular error), but switching to unstable (commented out) fixes it (but I don't want unstable just for the maturin fix):
 ```nix
-{ pkgs, ... }:
-
 {
-  environment.systemPackages = [
-    (pkgs.modrinth-app.overrideAttrs (oldAttrs: {
-      buildCommand =
-        ''
-          gappsWrapperArgs+=(
-             --set GDK_BACKEND x11
-             --set OTHER_ENVVAR VALUE
-          )
-        ''
-        + oldAttrs.buildCommand;
-    }))
-  ];
+  pkgs ? import (fetchTarball "https://github.com/NixOS/nixpkgs/archive/nixos-24.11.tar.gz") { },
+  # pkgs ? import (fetchTarball "https://nixos.org/channels/nixos-unstable/nixexprs.tar.xz") { },
+}:
+pkgs.mkShell {
+  nativeBuildInputs = with pkgs.buildPackages; [ python313Full pyxel ];
 }
 ```
-
-(with `OTHER_ENVVAR` and `VALUE` being placeholders for anything else you may want to set)
+What's the current recommended way for using `pyxel` in `24.11`?
+---
+There's this workaround, but I'd prefer not to have a `venv`:
+```nix
+{
+  pkgs ? import (fetchTarball "https://github.com/NixOS/nixpkgs/archive/nixos-24.11.tar.gz") { },
+}:
+let
+  PYXEL_VERSION = "2.3.0";
+in
+pkgs.mkShell {
+  nativeBuildInputs = with pkgs.buildPackages; [ python313Full ];
+  shellHook = ''
+    python -m venv .venv
+    source .venv/bin/activate
+    pip install pyxel==${PYXEL_VERSION}
+  '';
+}
+```

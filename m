@@ -1,17 +1,17 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_freedv:_clean_up_and_add_pre=E2=80=90release_ve?= =?utf-8?q?rsion?=
-Date: Sun, 19 Jan 2025 18:14:18 +0000
-Message-ID: <353355.c2600967201@nixpkgs.nixlore.dev>
-In-Reply-To: <353355@nixpkgs.nixlore.dev>
-References: <353355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fider: init at 0.24.0
+Date: Mon, 20 Jan 2025 19:18:58 +0000
+Message-ID: <353346.r2563039969@nixpkgs.nixlore.dev>
+In-Reply-To: <353346@nixpkgs.nixlore.dev>
+References: <353346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353355#issuecomment-2600967201
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353346#pullrequestreview-2563039969
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Has anybody had any luck on that one?
+Approved.
 
-External RADE is unfortunately still an unsolved issue: https://github.com/drowe67/freedv-gui/blob/v2.0-dev/CMakeLists.txt#L329
+Reviewed-by: drupol <drupol@users.noreply.github.com>

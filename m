@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "juliendehos" <juliendehos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ode: 0.16.5 -> 0.16.6
-Date: Mon, 20 Jan 2025 16:29:41 +0000
-Message-ID: <374501.merged.1737390581@nixpkgs.nixlore.dev>
-In-Reply-To: <374501@nixpkgs.nixlore.dev>
-References: <374501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wt: 4.11.1 -> 4.11.3
+Date: Mon, 20 Jan 2025 16:33:23 +0000
+Message-ID: <374339.c2602852358@nixpkgs.nixlore.dev>
+In-Reply-To: <374339@nixpkgs.nixlore.dev>
+References: <374339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374501
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374339#issuecomment-2602852358
+X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 083d907e8f4b7a9502b6785ab26d96906c7671af.
+I can't build the package. Any idea why the hash doesn't match ?
+
+```
+unpacking source archive /build/4.11.2.tar.gz
+error: hash mismatch in fixed-output derivation '/nix/store/309cy3xvqf6axmqhm7bbs3mj829k0zrw-source.drv':
+         specified: sha256-3bz1aepk+CfcLJLg+8uVraQQzj4qy5ffixDVSw1snsA=
+            got:    sha256-382YhIAWdWoxGpwKPuD4PaPAW+erz0YWyZ/bb14uD7M=
+error: 1 dependencies of derivation '/nix/store/h662r2is1x4ix2d2nx62a3mpcf4m3g7z-wt-4.11.2.drv' failed to build
+```

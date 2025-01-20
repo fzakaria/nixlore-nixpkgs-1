@@ -1,15 +1,26 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] .github/labeler.yml: automatically add backport label for PRs touching `ci/`
-Date: Mon, 20 Jan 2025 01:36:45 +0000
-Message-ID: <374921.c2601151059@nixpkgs.nixlore.dev>
-In-Reply-To: <374921@nixpkgs.nixlore.dev>
-References: <374921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: add Darwin support, bump to 0.45.8
+Date: Mon, 20 Jan 2025 01:46:03 +0000
+Message-ID: <374944.c2601158489@nixpkgs.nixlore.dev>
+In-Reply-To: <374944@nixpkgs.nixlore.dev>
+References: <374944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374921#issuecomment-2601151059
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374944#issuecomment-2601158489
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the impression that this CI will **remove** labels that does **not** match the yml file (example: https://github.com/NixOS/nixpkgs/pull/375210) :thinking: For example if you add the backport label to a random PR that only touches `pkgs`, as soon as the labeler CI triggers will it now remove the label?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374944`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- code-cursor

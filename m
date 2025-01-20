@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] baikal: init at 0.10.1
-Date: Mon, 20 Jan 2025 08:57:13 +0000
-Message-ID: <370473.c2601799723@nixpkgs.nixlore.dev>
-In-Reply-To: <370473@nixpkgs.nixlore.dev>
-References: <370473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: update jopejoe1
+Date: Mon, 20 Jan 2025 10:23:39 +0000
+Message-ID: <370289.c2602008248@nixpkgs.nixlore.dev>
+In-Reply-To: <370289@nixpkgs.nixlore.dev>
+References: <370289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370473#issuecomment-2601799723
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370289#issuecomment-2602008248
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5116
+Successfully created backport PR for `release-24.11`:
+- #375299

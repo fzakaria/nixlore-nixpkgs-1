@@ -1,35 +1,17 @@
-From: "knightpp" <knightpp@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs/readeck + nixos/readeck: init
-Date: Mon, 20 Jan 2025 20:48:03 +0000
-Message-ID: <370354.rc1922834951@nixpkgs.nixlore.dev>
-In-Reply-To: <370354.patch.0be7395f95ef@nixpkgs.nixlore.dev>
-References: <370354@nixpkgs.nixlore.dev> <370354.patch.0be7395f95ef@nixpkgs.nixlore.dev>
+Subject: Re: `jemalloc` (`jemallocator`) C toolchain / compilation issues
+Date: Mon, 20 Jan 2025 20:53:53 +0000
+Message-ID: <370494.c2603215545@nixpkgs.nixlore.dev>
+In-Reply-To: <370494@nixpkgs.nixlore.dev>
+References: <370494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370354#discussion_r1922834951
-X-GitHub-Login: knightpp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370494#issuecomment-2603215545
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/readeck/package.nix b/pkgs/by-name/re/readeck/package.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +    "osusergo"
-> +    "sqlite_omit_load_extension"
-> +    "sqlite_foreign_keys"
-> +    "sqlite_json1"
-> +    "sqlite_fts5"
-> +    "sqlite_secure_delete"
-> +  ];
-> +
+> have been experiencing it with clang, some other user with gcc, but both of us are on NixOS, and problem doesn't repro on other distros as far as we can tell.
 
-I think you should include ldflags for version information
-
-```suggestion
-
-  ldflags = [
-    "-X"
-    "codeberg.org/readeck/readeck/configs.version=${version}"
-  ];
-```
+BTW, locally I could fix the issue by reverting the default gcc to gcc13.

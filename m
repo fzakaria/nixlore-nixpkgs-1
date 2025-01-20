@@ -1,13 +1,13 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cohere: 5.13.6 -> 5.13.8
-Date: Mon, 20 Jan 2025 01:51:58 +0000
-Message-ID: <375206.c2601163689@nixpkgs.nixlore.dev>
-In-Reply-To: <375206@nixpkgs.nixlore.dev>
-References: <375206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver-bin: 24.3.2 -> 24.3.3
+Date: Mon, 20 Jan 2025 01:56:02 +0000
+Message-ID: <375118.c2601166912@nixpkgs.nixlore.dev>
+In-Reply-To: <375118@nixpkgs.nixlore.dev>
+References: <375118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375206#issuecomment-2601163689
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375118#issuecomment-2601166912
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,56 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 375206`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- python313Packages.cohere
-- python313Packages.llmx
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.cohere
-- python312Packages.llmx
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- python313Packages.cohere
-- python313Packages.llmx
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.cohere
-- python312Packages.llmx
-
----
-### `x86_64-darwin`
-
-  :x: 2 packages failed to build:
-
-- python313Packages.cohere
-- python313Packages.llmx
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.cohere
-- python312Packages.llmx
+Command: `nixpkgs-review pr 375118`
 
 ---
 ### `aarch64-darwin`
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- python313Packages.cohere
-- python313Packages.llmx
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.cohere
-- python312Packages.llmx
+- dbeaver-bin

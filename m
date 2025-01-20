@@ -1,12 +1,12 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fedistar: init at 1.11.0
-Date: Mon, 20 Jan 2025 23:45:18 +0000
-Message-ID: <366043.rc1922915336@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jan 2025 23:50:40 +0000
+Message-ID: <366043.rc1922917359@nixpkgs.nixlore.dev>
 In-Reply-To: <366043.patch.7d568727cf97@nixpkgs.nixlore.dev>
 References: <366043@nixpkgs.nixlore.dev> <366043.patch.7d568727cf97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366043#discussion_r1922915336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366043#discussion_r1922917359
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,22 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/fe/fedistar/package.nix b/pkgs/by-name/fe/fedistar/package.nix
 > @@ -0,0 +1,90 @@
 > [...]
-> +      cp -r out/* $out/
-> +      runHook postInstall
-> +    '';
-> +  });
-> +
-> +in
-> +rustPlatform.buildRustPackage {
-> +  inherit version pname src;
+> +  src = fetchFromGitHub {
+> +    owner = "h3poteto";
+> +    repo = "fedistar";
+> +    tag = "v${version}";
+> +    hash = "sha256-x7PljFqxC3Zht3ZEAZTA6/BClZ0g7VH2HpQLGKqQ8qo=";
+> +  };
+> +  frontend-build = stdenvNoCC.mkDerivation (finalAttrs: {
+> +    pname = "fedistar-frontend";
 
-Add `frontend-build` for the update script
-Nit: split long inherits into multiple lines, pname before version
+This is more descriptive and matches the inner `pname`
 ```suggestion
-  inherit
-    pname
-    version
-    src
-    frontend-build
-    ;
+  fedistar-frontend = stdenvNoCC.mkDerivation (finalAttrs: {
+    pname = "fedistar-frontend";
 ```

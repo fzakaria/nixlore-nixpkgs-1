@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "choreutes" <choreutes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Android Studio with nixpkgs-provided SDK does not work
-Date: Mon, 20 Jan 2025 15:11:24 +0000
-Message-ID: <355045.c2602670534@nixpkgs.nixlore.dev>
-In-Reply-To: <355045@nixpkgs.nixlore.dev>
-References: <355045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.papis: 0.13 -> 0.14
+Date: Mon, 20 Jan 2025 21:45:30 +0000
+Message-ID: <354823.c2603268946@nixpkgs.nixlore.dev>
+In-Reply-To: <354823@nixpkgs.nixlore.dev>
+References: <354823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355045#issuecomment-2602670534
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354823#issuecomment-2603268946
+X-GitHub-Login: choreutes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Hey everyone, sorry for zombie bumping this, but I figured this might be the most appropriate place to ask: I just pulled the upgrade from unstable via an overlay (I'm on 24.11 stable otherwise) and afterwards papis started telling me that it is missing whoosh. And indeed I can see that the dependency on whoosh disappeared with the upgrade. I guess I can easily fix papis on my end by switching to the plain python cache. But I'm still curious if the removal was by design and if so what the reason was.
 
-https://discourse.nixos.org/t/fail-to-create-devices-in-android-studio/59107/1
+Apart from that, thanks for bringing the upgrade to nixpkgs, I really appreciate it!

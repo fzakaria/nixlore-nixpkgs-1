@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sillytavern: init at 1.13.0
+Subject: Re: [PATCH 0/2] baikal: init at 0.10.1
 Date: Mon, 20 Jan 2025 08:57:13 +0000
-Message-ID: <370468.c2601799748@nixpkgs.nixlore.dev>
-In-Reply-To: <370468@nixpkgs.nixlore.dev>
-References: <370468@nixpkgs.nixlore.dev>
+Message-ID: <370473.c2601799723@nixpkgs.nixlore.dev>
+In-Reply-To: <370473@nixpkgs.nixlore.dev>
+References: <370473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370468#issuecomment-2601799748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370473#issuecomment-2601799723
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

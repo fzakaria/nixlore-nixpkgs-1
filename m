@@ -1,17 +1,27 @@
-From: "aprilthepink" <aprilthepink@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/bird: rename bird2 to bird, switch to bird3 by default
-Date: Sun, 19 Jan 2025 15:55:58 +0000
-Message-ID: <366190.r2561039731@nixpkgs.nixlore.dev>
-In-Reply-To: <366190@nixpkgs.nixlore.dev>
-References: <366190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nik4: init at 1.8
+Date: Mon, 20 Jan 2025 09:04:33 +0000
+Message-ID: <366194.rc1922032707@nixpkgs.nixlore.dev>
+In-Reply-To: <366194.rc1900815950@nixpkgs.nixlore.dev>
+References: <366194@nixpkgs.nixlore.dev> <366194.rc1900815950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366190#pullrequestreview-2561039731
-X-GitHub-Login: aprilthepink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366194#discussion_r1922032707
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/op/openstreetmap-carto/package.nix b/pkgs/by-name/op/openstreetmap-carto/package.nix
+> @@ -0,0 +1,210 @@
+> [...]
+> +      --replace-fail \
+> +        '#!/usr/bin/env python3' \
+> +        '#!${lib.getExe generate_env}'
+> +  '';
+> +
+> +  outputs = [
+> +    "out"
+> +    "sql"
 
-Reviewed-by: aprilthepink <aprilthepink@users.noreply.github.com>
+Thank you !

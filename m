@@ -1,15 +1,26 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "muddessir" <muddessir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsd: 4.11.0 -> 4.11.1
-Date: Mon, 20 Jan 2025 08:49:40 +0000
-Message-ID: <375208.merged.1737362980@nixpkgs.nixlore.dev>
-In-Reply-To: <375208@nixpkgs.nixlore.dev>
-References: <375208@nixpkgs.nixlore.dev>
+Subject: Package request: debos
+Date: Mon, 20 Jan 2025 08:55:11 +0000
+Message-ID: <375285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375208
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375285
+X-GitHub-Login: muddessir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15884bd3a8c098b0232e52a7a652a3d0523c97df.
+### Package name
+
+debos
+
+### Repo
+
+https://github.com/go-debos/debos
+
+### Description
+
+debos is a tool to make the creation of various Debian-based OS images simpler. While most other tools focus on specific use-cases, debos is designed to be a toolchain making common actions trivial while providing enough rope to do whatever tweaking which might be required behind the scenes. debos expects a YAML file as input and runs the actions listed in the file sequentially. These actions should be self-contained and independent of each other.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/375285

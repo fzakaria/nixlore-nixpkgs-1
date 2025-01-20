@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] 2025-01-19: major updates
-Date: Mon, 20 Jan 2025 17:02:40 +0000
-Message-ID: <375144.c2602909110@nixpkgs.nixlore.dev>
-In-Reply-To: <375144@nixpkgs.nixlore.dev>
-References: <375144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpdocumentor: fix vendorHash
+Date: Mon, 20 Jan 2025 17:04:45 +0000
+Message-ID: <375340.c2602913497@nixpkgs.nixlore.dev>
+In-Reply-To: <375340@nixpkgs.nixlore.dev>
+References: <375340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144#issuecomment-2602909110
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375340#issuecomment-2602913497
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://shells.darmstadt.ccc.de/~hexa/586.html
+Yes because phpdocumentor was switched to use buildComposerProject2 here https://github.com/NixOS/nixpkgs/pull/372759

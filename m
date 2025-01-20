@@ -1,15 +1,19 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.picologging: fix build; python313Packages.psycopg: 3.2.3 -> 3.2.4 ; litestar: build for all python version
-Date: Mon, 20 Jan 2025 12:39:12 +0000
-Message-ID: <374977.c2602323205@nixpkgs.nixlore.dev>
-In-Reply-To: <374977@nixpkgs.nixlore.dev>
-References: <374977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `buildDotnetModule`: add support for installing pre-release tools
+Date: Mon, 20 Jan 2025 12:40:41 +0000
+Message-ID: <374663.r2562292619@nixpkgs.nixlore.dev>
+In-Reply-To: <374663@nixpkgs.nixlore.dev>
+References: <374663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374977#issuecomment-2602323205
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374663#pullrequestreview-2562292619
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@imincik Done.
+Approved.
+
+Looks good.  Thanks!
+
+Reviewed-by: corngood <corngood@users.noreply.github.com>

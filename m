@@ -1,49 +1,33 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] epson-escpr2: 1.2.24 - 1.2.25
-Date: Mon, 20 Jan 2025 20:16:30 +0000
-Message-ID: <375377.patch.f6f924f16877@nixpkgs.nixlore.dev>
-In-Reply-To: <375377@nixpkgs.nixlore.dev>
-References: <375377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dsda-doom: 0.28.2 -> 0.28.3
+Date: Mon, 20 Jan 2025 20:18:57 +0000
+Message-ID: <375158.c2603177163@nixpkgs.nixlore.dev>
+In-Reply-To: <375158@nixpkgs.nixlore.dev>
+References: <375158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375377/commits/f6f924f16877b80511ad470e84657e47415d2463
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375158#issuecomment-2603177163
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ep/epson-escpr2/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ep/epson-escpr2/package.nix b/pkgs/by-name/ep/epson-escpr2/package.nix
-index 88dffb9df345..13bcd4818c8f 100644
---- a/pkgs/by-name/ep/epson-escpr2/package.nix
-+++ b/pkgs/by-name/ep/epson-escpr2/package.nix
-@@ -10,14 +10,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "epson-inkjet-printer-escpr2";
--  version = "1.2.24";
-+  version = "1.2.25";
- 
-   src = fetchurl {
-     # To find the most recent version go to
-     # https://support.epson.net/linux/Printer/LSB_distribution_pages/en/escpr2.php
-     # and retreive the download link for source package for x86 CPU
--    url = "https://download3.ebz.epson.net/dsc/f/03/00/16/58/53/436aba09336f96ed31378f90848be6588a177439/epson-inkjet-printer-escpr2-1.2.24-1.src.rpm";
--    sha256 = "sha256-SI5vXdpxRu6/QdAMdgNpqgcTqyHntiS0zo38XPd4Xtg=";
-+    url = "https://download3.ebz.epson.net/dsc/f/03/00/16/60/34/8e2b40dc2a02ae67c82b2c55786159f07edf3f5a/epson-inkjet-printer-escpr2-1.2.25-1.src.rpm";
-+    sha256 = "sha256-rhNv6Ak83KG5SmdVUyu/2UXTB0BTj4yDyKRO++9q8WY=";
-   };
- 
-   unpackPhase = ''
-@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
-     # Fixes "implicit declaration of function" errors
-     # source of patch: https://aur.archlinux.org/packages/epson-inkjet-printer-escpr2
-     (fetchurl {
--      url = "https://aur.archlinux.org/cgit/aur.git/plain/bug_x86_64.patch?h=epson-inkjet-printer-escpr2";
-+      url = "https://aur.archlinux.org/cgit/aur.git/plain/bug_x86_64.patch?h=epson-inkjet-printer-escpr2&id=575d1b959063044f233cca099caceec8e6d5c02f";
-       sha256 = "sha256-G6/3oj25FUT+xv9aJ7qP5PBZWLfy+V8MCHUYucDhtzM=";
-     })
-   ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375158`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dsda-doom
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dsda-doom

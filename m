@@ -1,17 +1,24 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages.libc: fix infinite recursion
-Date: Mon, 20 Jan 2025 17:39:24 +0000
-Message-ID: <375330.c2602971131@nixpkgs.nixlore.dev>
-In-Reply-To: <375330@nixpkgs.nixlore.dev>
-References: <375330@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oxipng: re-enable tests
+Date: Mon, 20 Jan 2025 17:40:22 +0000
+Message-ID: <375349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375330#issuecomment-2602971131
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375349
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How to reproduce the failure?
+## Things done
 
-Very reproducible in `pkgsLLVMLibc.stdenv`.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375349
+base-commit: 70dab40f0ce459e3f6f799ca0c92264047238263

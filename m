@@ -1,21 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixosTests.lightdm hangs
-Date: Mon, 20 Jan 2025 13:10:48 +0000
-Message-ID: <375312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gurk-rs: 0.6.0 -> 0.6.1 and moved to pkgs/by-name
+Date: Mon, 20 Jan 2025 13:11:10 +0000
+Message-ID: <375301.r2562358763@nixpkgs.nixlore.dev>
+In-Reply-To: <375301@nixpkgs.nixlore.dev>
+References: <375301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375312
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375301#pullrequestreview-2562358763
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test hangs since [the last staging-next iteration](https://github.com/NixOS/nixpkgs/pull/371501), after the "TIFF conversion" error got fixed.  The nixos-unstable channel depends on this.
+Approved.
 
-https://hydra.nixos.org/build/286070596
-https://hydra.nixos.org/build/286067701
-
-`.meta.maintainers`: @aszlig
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/375312
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

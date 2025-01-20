@@ -1,17 +1,17 @@
-From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netbird: 0.35.2 -> 0.36.3
-Date: Mon, 20 Jan 2025 13:41:19 +0000
-Message-ID: <375002.c2602459001@nixpkgs.nixlore.dev>
-In-Reply-To: <375002@nixpkgs.nixlore.dev>
-References: <375002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ffmpeg: 1.1.11 -> 1.2.1
+Date: Mon, 20 Jan 2025 14:12:29 +0000
+Message-ID: <374563.c2602530349@nixpkgs.nixlore.dev>
+In-Reply-To: <374563@nixpkgs.nixlore.dev>
+References: <374563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375002#issuecomment-2602459001
-X-GitHub-Login: Rishik-Y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374563#issuecomment-2602530349
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heyy..
-You are basically same as me then!
-Even i am a package maintainer for some but its still awkward for me as well, so even i involve other people who have actually read contribution.md 😁
+@vbgl
+Thank you for catching up. I will close this Pull Request here.
+I have one question. How do you find the build failure being caused by the PR ? I ran `nix-shell -p nixpkgs-review --run “nixpkgs-review rev HEAD”` before sending this PR and it seemed to finish successfully.

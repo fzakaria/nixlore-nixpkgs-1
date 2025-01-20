@@ -1,15 +1,29 @@
-From: "coffeeispower" <coffeeispower@users.noreply.github.com>
+From: "Aylur" <Aylur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: php: `buildComposerProject2` does not work with Drupal projects
-Date: Mon, 20 Jan 2025 13:29:21 +0000
-Message-ID: <373626.c2602432316@nixpkgs.nixlore.dev>
-In-Reply-To: <373626@nixpkgs.nixlore.dev>
-References: <373626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ags: 1.8.2 -> 2.2.1
+Date: Mon, 20 Jan 2025 14:18:41 +0000
+Message-ID: <373562.rc1922474048@nixpkgs.nixlore.dev>
+In-Reply-To: <373562.rc1920990601@nixpkgs.nixlore.dev>
+References: <373562@nixpkgs.nixlore.dev> <373562.rc1920990601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373626#issuecomment-2602432316
-X-GitHub-Login: coffeeispower
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373562#discussion_r1922474048
+X-GitHub-Login: Aylur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just sent a pull request: https://github.com/NixOS/nixpkgs/pull/375311
+> diff --git a/pkgs/by-name/ag/ags/package.nix b/pkgs/by-name/ag/ags/package.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +    writers.writeNu "datadirs"
+> +      # nu
+> +      ''
+> +        $env.XDG_DATA_DIRS
+> +        | split row ":"
+> +        | filter { $"($in)/gir-1.0" | path exists }
+> +        | str join ":"
+> +      '';
+
+> Looks like `$XDG_DATA_DIRS` has `$out/share` in runtime of ags
+
+What do you mean by this?

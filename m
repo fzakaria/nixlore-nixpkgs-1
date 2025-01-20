@@ -1,51 +1,53 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] readeck: init at 0.17.1
-Date: Mon, 20 Jan 2025 01:40:22 +0000
-Message-ID: <375213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] file-compose: init at 0-unstable-2023-10-21
+Date: Mon, 20 Jan 2025 01:40:23 +0000
+Message-ID: <375213.patch.7ef6bfb6d284@nixpkgs.nixlore.dev>
+In-Reply-To: <375213@nixpkgs.nixlore.dev>
+References: <375213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375213/commits/7ef6bfb6d28414eac4652dda877b8944d5db5003
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Code drop for https://discourse.nixos.org/t/packaging-readeck/59079
-
-I don't currently have any intention to keep maintaining this. Ideally someone interested would volunteer for the maintainer role.
-
-The module was authored by @JulienMalka, the package was created by @patka-123 and I updated it for my own use.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fi/file-compose/package.nix | 28 ++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100644 pkgs/by-name/fi/file-compose/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375213
-base-commit: e65e23b593f38f57b7076e1e025f904c07d7b848
+diff --git a/pkgs/by-name/fi/file-compose/package.nix b/pkgs/by-name/fi/file-compose/package.nix
+new file mode 100644
+index 000000000000..55507d80ae90
+--- /dev/null
++++ b/pkgs/by-name/fi/file-compose/package.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitea,
++}:
++
++buildGoModule {
++  pname = "file-compose";
++  version = "0-unstable-2023-10-21";
++
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "readeck";
++    repo = "file-compose";
++    rev = "afa938655d412556a0db74b202f9bcc1c40d8579";
++    hash = "sha256-rMANRqUQRQ8ahlxuH1sWjlGpNvbReBOXIkmBim/wU2o=";
++  };
++
++  vendorHash = "sha256-Qwixx3Evbf+53OFeS3Zr7QCkRMfgqc9hUA4eqEBaY0c=";
++
++  meta = {
++    description = "Simple tool and go library to perform content composition with YAML and JSON files";
++    homepage = "https://codeberg.org/readeck/file-compose";
++    license = lib.licenses.agpl3Only;
++    mainProgram = "file-compose";
++    maintainers = with lib.maintainers; [ ];
++  };
++}

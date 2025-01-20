@@ -1,15 +1,32 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "CrazyWolf13" <CrazyWolf13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libpq: init at 17.2
-Date: Mon, 20 Jan 2025 16:05:15 +0000
-Message-ID: <359659.c2602793455@nixpkgs.nixlore.dev>
-In-Reply-To: <359659@nixpkgs.nixlore.dev>
-References: <359659@nixpkgs.nixlore.dev>
+Subject: Re: Modrinth doesn't launch on unstable channel
+Date: Mon, 20 Jan 2025 17:27:54 +0000
+Message-ID: <359820.c2602953171@nixpkgs.nixlore.dev>
+In-Reply-To: <359820@nixpkgs.nixlore.dev>
+References: <359820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359659#issuecomment-2602793455
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359820#issuecomment-2602953171
+X-GitHub-Login: CrazyWolf13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All of the postgresql nixos tests have the same pattern and should be fixed in #375292. Just merged that - can you check again?
+Thank you soooo much!
+This snippet worked for me:
+```
+	environment.systemPackages =  
+	with pkgs; [
+		(modrinth-app.overrideAttrs (oldAttrs: {
+			buildCommand = 
+				''
+					gappsWrapperArgs+=(
+						--set GDK_BACKEND x11
+						--set WEBKIT_DISABLE_DMABUF_RENDERER 1
+					)
+				''
+				+ oldAttrs.buildCommand;
+		}))
+
+	];
+```

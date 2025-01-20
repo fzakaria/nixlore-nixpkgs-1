@@ -1,33 +1,20 @@
-From: "Jared Baur" <jaredbaur@fastmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd-boot: strip newline from machine-id
-Date: Mon, 20 Jan 2025 10:19:06 +0000
-Message-ID: <375298.patch.3de7bccd4aea@nixpkgs.nixlore.dev>
-In-Reply-To: <375298@nixpkgs.nixlore.dev>
-References: <375298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] maintainers: update jopejoe1
+Date: Mon, 20 Jan 2025 10:23:38 +0000
+Message-ID: <375299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375298/commits/3de7bccd4aeaedebf5ae4217db989cc607e52dde
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375299
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To make each line in the entry file consistent, strip the newline from
-the machine-id content.
----
- .../system/boot/loader/systemd-boot/systemd-boot-builder.py     | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.11`, triggered by a label in #370289.
 
-diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-index 421fde5b07af..380ac69bdf7e 100644
---- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-+++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-@@ -277,7 +277,7 @@ def get_profiles() -> list[str]:
- def install_bootloader(args: argparse.Namespace) -> None:
-     try:
-         with open("/etc/machine-id") as machine_file:
--            machine_id = machine_file.readlines()[0]
-+            machine_id = machine_file.readlines()[0].strip()
-     except IOError as e:
-         if e.errno != errno.ENOENT:
-             raise
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375299
+base-commit: a0c81a1b21efc43ed29616648e9aa4d0068dac8d

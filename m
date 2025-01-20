@@ -1,25 +1,19 @@
-From: "shofel" <shofel@users.noreply.github.com>
+From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.xray: pass the settings file with systemd loadCredential
-Date: Mon, 20 Jan 2025 10:53:40 +0000
-Message-ID: <368763.rc1922206683@nixpkgs.nixlore.dev>
-In-Reply-To: <368763.rc1913727802@nixpkgs.nixlore.dev>
-References: <368763@nixpkgs.nixlore.dev> <368763.rc1913727802@nixpkgs.nixlore.dev>
+Subject: Re: Showing "No space left on device" even though clearly having enough space
+Date: Mon, 20 Jan 2025 19:14:26 +0000
+Message-ID: <368739.c2603101429@nixpkgs.nixlore.dev>
+In-Reply-To: <368739@nixpkgs.nixlore.dev>
+References: <368739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368763#discussion_r1922206683
-X-GitHub-Login: shofel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368739#issuecomment-2603101429
+X-GitHub-Login: Rishik-Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/xray.nix b/nixos/modules/services/networking/xray.nix
-> @@ -80,9 +80,12 @@ with lib;
->        description = "xray Daemon";
->        after = [ "network.target" ];
->        wantedBy = [ "multi-user.target" ];
-> +      script = ''
-> +        exec "${cfg.package}/bin/xray" -config "${CREDENTIALS_DIRECTORY}/config.json"
+I see, 
+but the need to add some symlinks are fine but it shouldn't take that much storage still right?
+I had 2gb worth of storage, and i don't think it would take 2gb worth of symlinks when the metadata itself was at max 1gb.
 
-Ok, now I see the difference it makes. `${CRE...}` is substituted by nix, but `$CRE...` is not.
-
-Fixed up
+I am actually considering to shift to ext4 for `/nix` but the thing is i happened to experience an issue in ext4 while using arch where the data got corrupted while upgrade for systemd on the other hand while using btrfs i didn't experience such issue at all, (Probably due to Cow) but its the only reason i prefer using btrfs in `/nix`

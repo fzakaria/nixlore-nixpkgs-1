@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytdl-sub: 2025.01.15 -> 2025.01.17
-Date: Mon, 20 Jan 2025 07:26:37 +0000
-Message-ID: <375237.c2601613386@nixpkgs.nixlore.dev>
-In-Reply-To: <375237@nixpkgs.nixlore.dev>
-References: <375237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "uhd: pin Boost 1.86"
+Date: Mon, 20 Jan 2025 07:26:43 +0000
+Message-ID: <375264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375237#issuecomment-2601613386
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375264
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Reverts NixOS/nixpkgs#372944 since #372087 was merged.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375264
+base-commit: 3b6f658130e5ed7a027593a6f24c1c1c700f2b89

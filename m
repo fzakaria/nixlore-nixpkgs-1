@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.asttokens: 2.4.1 -> 3.0.0
-Date: Sun, 19 Jan 2025 18:46:04 +0000
-Message-ID: <360580.merged.1737312364@nixpkgs.nixlore.dev>
-In-Reply-To: <360580@nixpkgs.nixlore.dev>
-References: <360580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treedome: 0.5.1 -> 0.5.4
+Date: Mon, 20 Jan 2025 13:47:34 +0000
+Message-ID: <360651.c2602472937@nixpkgs.nixlore.dev>
+In-Reply-To: <360651@nixpkgs.nixlore.dev>
+References: <360651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360580
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360651#issuecomment-2602472937
+X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-updates as 3ca2247ac0c1f37926ace46794104424d0fa37e5.
+Hello @getchoo, kindly bumping this PR :pray:

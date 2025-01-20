@@ -1,40 +1,47 @@
 From: =?utf-8?q?Ga=C3=ABl_James?= <gaeljames@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] pydantic-settings: 2.5.2 -> 2.7.1
-Date: Mon, 20 Jan 2025 19:39:00 +0000
-Message-ID: <375369.patch.afdfcfa27edc@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] oterm: 0.7.3 -> 0.8.0
+Date: Mon, 20 Jan 2025 19:39:01 +0000
+Message-ID: <375369.patch.db631daed770@nixpkgs.nixlore.dev>
 In-Reply-To: <375369@nixpkgs.nixlore.dev>
 References: <375369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375369/commits/afdfcfa27edcd3c987e198e5d1783fb3240115be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375369/commits/db631daed770018cf28c7b3e7ab3840dacb5e3f9
 X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pydantic-settings/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ot/oterm/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydantic-settings/default.nix b/pkgs/development/python-modules/pydantic-settings/default.nix
-index 8b2c48c1fb09..63d0e997fd7a 100644
---- a/pkgs/development/python-modules/pydantic-settings/default.nix
-+++ b/pkgs/development/python-modules/pydantic-settings/default.nix
-@@ -14,7 +14,7 @@
- let
-   self = buildPythonPackage rec {
-     pname = "pydantic-settings";
--    version = "2.5.2";
-+    version = "2.7.1";
-     pyproject = true;
+diff --git a/pkgs/by-name/ot/oterm/package.nix b/pkgs/by-name/ot/oterm/package.nix
+index bb998fba57ce..bfa58eeb2bbd 100644
+--- a/pkgs/by-name/ot/oterm/package.nix
++++ b/pkgs/by-name/ot/oterm/package.nix
+@@ -6,14 +6,14 @@
  
-     disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ let
-       owner = "pydantic";
-       repo = "pydantic-settings";
-       tag = "v${version}";
--      hash = "sha256-VkvkF7tJfFknYCXz7tq1578ebW79Ovx1tOFO8o8wK/I=";
-+      hash = "sha256-kxXH8GNBSF70pWXdALAAQ0Tg7Zx1VRO0Ej4xSncR0Mo=";
-     };
+ python3Packages.buildPythonApplication rec {
+   pname = "oterm";
+-  version = "0.7.3";
++  version = "0.8.0";
+   pyproject = true;
  
-     build-system = [ hatchling ];
+   src = fetchFromGitHub {
+     owner = "ggozad";
+     repo = "oterm";
+     tag = version;
+-    hash = "sha256-COIvnn6qDG9srv4ByWTBoRHfIva3a2dLS+yIZDguo+M=";
++    hash = "sha256-YKzC7GzRMFQ3zuVrbsiKCW9o8iCAR3PzSYP1ufRspDQ=";
+   };
+ 
+   pythonRelaxDeps = [
+@@ -33,6 +33,7 @@ python3Packages.buildPythonApplication rec {
+     aiosql
+     aiosqlite
+     httpx
++    mcp
+     ollama
+     packaging
+     pillow

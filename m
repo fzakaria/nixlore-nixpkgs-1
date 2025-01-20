@@ -1,27 +1,27 @@
-From: "mtlynch" <mtlynch@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fusion: init at 0.8.9
-Date: Sun, 19 Jan 2025 20:04:13 +0000
-Message-ID: <353616.rc1921623437@nixpkgs.nixlore.dev>
-In-Reply-To: <353616.patch.03138ec3a960@nixpkgs.nixlore.dev>
-References: <353616@nixpkgs.nixlore.dev> <353616.patch.03138ec3a960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nebula: add CAP_NET_BIND_SERVICE when lighthouse node serves DNS
+Date: Mon, 20 Jan 2025 00:03:17 +0000
+Message-ID: <353665.rc1921664471@nixpkgs.nixlore.dev>
+In-Reply-To: <353665.patch.40567b6b8ddc@nixpkgs.nixlore.dev>
+References: <353665@nixpkgs.nixlore.dev> <353665.patch.40567b6b8ddc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353616#discussion_r1921623437
-X-GitHub-Login: mtlynch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353665#discussion_r1921664471
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fu/fusion/package.nix b/pkgs/by-name/fu/fusion/package.nix
-> @@ -0,0 +1,75 @@
+> diff --git a/nixos/modules/services/networking/nebula.nix b/nixos/modules/services/networking/nebula.nix
+> @@ -84,6 +84,24 @@ in
 > [...]
+> +                type = lib.types.bool;
+> +                default = false;
+> +                description = "Whether this lighthouse node should serve DNS.";
+> +              };
 > +
-> +  subPackages = [ "cmd/server" ];
-> +
-> +  overrideModAttrs = prev: {
-> +    nativeBuildInputs = prev.nativeBuildInputs ++ [ mockgen ];
-> +
-> +    preBuild = ''
-> +      go generate ./...
+> +              lighthouse.dns.host = lib.mkOption {
+> +                type = lib.types.str;
+> +                default = "0.0.0.0";
 
-As of 0.8.11, this is no longer needed (see https://github.com/0x2E/fusion/commit/d6194e3fc72d3375b286500f33402e6e752d7c72)
+Better default is possibly localhost. This uses `dial` under the hood so it should work.

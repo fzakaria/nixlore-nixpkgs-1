@@ -1,17 +1,17 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vala-panel-appmenu: init at 25.04
-Date: Mon, 20 Jan 2025 13:54:19 +0000
-Message-ID: <374302.c2602488193@nixpkgs.nixlore.dev>
-In-Reply-To: <374302@nixpkgs.nixlore.dev>
-References: <374302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.graphrag: 1.0.0 -> 1.2.0
+Date: Mon, 20 Jan 2025 16:03:31 +0000
+Message-ID: <374151.c2602789539@nixpkgs.nixlore.dev>
+In-Reply-To: <374151@nixpkgs.nixlore.dev>
+References: <374151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374302#issuecomment-2602488193
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374151#issuecomment-2602789539
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Tested with hyprpanel, all `passthru.tests` build on x86_64-linux and aarch64-linux
+> Please update the dependencies.
 
-wait, it doesn't work...
+Which dependencies?

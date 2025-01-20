@@ -1,53 +1,154 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.postgresql.*: fix eval
-Date: Mon, 20 Jan 2025 09:32:43 +0000
-Message-ID: <375292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.postgresql.*: fix eval
+Date: Mon, 20 Jan 2025 09:32:44 +0000
+Message-ID: <375292.patch.7ab1e888334d@nixpkgs.nixlore.dev>
+In-Reply-To: <375292@nixpkgs.nixlore.dev>
+References: <375292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375292/commits/7ab1e888334ddc2745b285e3df0b0efd5839d0f8
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `libpq` attribute from `postgresqlVersions` doesn't have a `pkgs` attribute with extensions in it. Filtering for postgresql server packages only fixes the problem.
+The `libpq` attribute from `postgresqlVersions` doesn't have a `pkgs`
+attribute with extensions in it. Filtering for postgresql server
+packages only fixes the problem.
 
 Reported in https://github.com/NixOS/nixpkgs/pull/359659#issuecomment-2601045449
-
 ---
+ nixos/tests/postgresql/anonymizer.nix                 | 2 +-
+ nixos/tests/postgresql/pgjwt.nix                      | 2 +-
+ nixos/tests/postgresql/pgvecto-rs.nix                 | 2 +-
+ nixos/tests/postgresql/postgresql-tls-client-cert.nix | 4 +++-
+ nixos/tests/postgresql/postgresql-wal-receiver.nix    | 4 +++-
+ nixos/tests/postgresql/postgresql.nix                 | 4 +++-
+ nixos/tests/postgresql/timescaledb.nix                | 2 +-
+ nixos/tests/postgresql/tsja.nix                       | 2 +-
+ nixos/tests/postgresql/wal2json.nix                   | 2 +-
+ 9 files changed, 15 insertions(+), 9 deletions(-)
 
-cc @trofi
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375292
-base-commit: 1c845e17beeb0cf01373a8728b0a0dd965df05cb
+diff --git a/nixos/tests/postgresql/anonymizer.nix b/nixos/tests/postgresql/anonymizer.nix
+index b5bd1479890c..abbcd4890976 100644
+--- a/nixos/tests/postgresql/anonymizer.nix
++++ b/nixos/tests/postgresql/anonymizer.nix
+@@ -109,7 +109,7 @@ let
+ in
+ lib.recurseIntoAttrs (
+   lib.concatMapAttrs (n: p: { ${n} = makeTestFor p; }) (
+-    lib.filterAttrs (_: p: !p.pkgs.anonymizer.meta.broken) pkgs.postgresqlVersions
++    lib.filterAttrs (_: p: p ? pkgs && !p.pkgs.anonymizer.meta.broken) pkgs.postgresqlVersions
+   )
+   // {
+     passthru.override = p: makeTestFor p;
+diff --git a/nixos/tests/postgresql/pgjwt.nix b/nixos/tests/postgresql/pgjwt.nix
+index 2feb41d3366e..27033a1383b1 100644
+--- a/nixos/tests/postgresql/pgjwt.nix
++++ b/nixos/tests/postgresql/pgjwt.nix
+@@ -50,7 +50,7 @@ let
+ in
+ lib.recurseIntoAttrs (
+   lib.concatMapAttrs (n: p: { ${n} = makeTestFor p; }) (
+-    lib.filterAttrs (_: p: !p.pkgs.pgjwt.meta.broken) pkgs.postgresqlVersions
++    lib.filterAttrs (_: p: p ? pkgs && !p.pkgs.pgjwt.meta.broken) pkgs.postgresqlVersions
+   )
+   // {
+     passthru.override = p: makeTestFor p;
+diff --git a/nixos/tests/postgresql/pgvecto-rs.nix b/nixos/tests/postgresql/pgvecto-rs.nix
+index 93072a566dcf..98241ec48090 100644
+--- a/nixos/tests/postgresql/pgvecto-rs.nix
++++ b/nixos/tests/postgresql/pgvecto-rs.nix
+@@ -74,7 +74,7 @@ let
+ in
+ lib.recurseIntoAttrs (
+   lib.concatMapAttrs (n: p: { ${n} = makeTestFor p; }) (
+-    lib.filterAttrs (_: p: !p.pkgs.pgvecto-rs.meta.broken) pkgs.postgresqlVersions
++    lib.filterAttrs (_: p: p ? pkgs && !p.pkgs.pgvecto-rs.meta.broken) pkgs.postgresqlVersions
+   )
+   // {
+     passthru.override = p: makeTestFor p;
+diff --git a/nixos/tests/postgresql/postgresql-tls-client-cert.nix b/nixos/tests/postgresql/postgresql-tls-client-cert.nix
+index 0dcdaf98eaf7..0861416d6c40 100644
+--- a/nixos/tests/postgresql/postgresql-tls-client-cert.nix
++++ b/nixos/tests/postgresql/postgresql-tls-client-cert.nix
+@@ -129,7 +129,9 @@ let
+     };
+ in
+ lib.recurseIntoAttrs (
+-  lib.concatMapAttrs (n: p: { ${n} = makeTestFor p; }) pkgs.postgresqlVersions
++  lib.concatMapAttrs (n: p: { ${n} = makeTestFor p; }) (
++    lib.filterAttrs (_: p: p ? pkgs) pkgs.postgresqlVersions
++  )
+   // {
+     passthru.override = p: makeTestFor p;
+   }
+diff --git a/nixos/tests/postgresql/postgresql-wal-receiver.nix b/nixos/tests/postgresql/postgresql-wal-receiver.nix
+index eb7671430c98..eee6c0c14de1 100644
+--- a/nixos/tests/postgresql/postgresql-wal-receiver.nix
++++ b/nixos/tests/postgresql/postgresql-wal-receiver.nix
+@@ -109,7 +109,9 @@ let
+     };
+ in
+ lib.recurseIntoAttrs (
+-  lib.concatMapAttrs (n: p: { ${n} = makeTestFor p; }) pkgs.postgresqlVersions
++  lib.concatMapAttrs (n: p: { ${n} = makeTestFor p; }) (
++    lib.filterAttrs (_: p: p ? pkgs) pkgs.postgresqlVersions
++  )
+   // {
+     passthru.override = p: makeTestFor p;
+   }
+diff --git a/nixos/tests/postgresql/postgresql.nix b/nixos/tests/postgresql/postgresql.nix
+index 40c8e1146dae..0aa56330ce01 100644
+--- a/nixos/tests/postgresql/postgresql.nix
++++ b/nixos/tests/postgresql/postgresql.nix
+@@ -263,7 +263,9 @@ let
+     };
+ in
+ lib.recurseIntoAttrs (
+-  lib.concatMapAttrs (n: p: { ${n} = makeTestFor p; }) pkgs.postgresqlVersions
++  lib.concatMapAttrs (n: p: { ${n} = makeTestFor p; }) (
++    lib.filterAttrs (_: p: p ? pkgs) pkgs.postgresqlVersions
++  )
+   // {
+     passthru.override = p: makeTestFor p;
+   }
+diff --git a/nixos/tests/postgresql/timescaledb.nix b/nixos/tests/postgresql/timescaledb.nix
+index 864efd2b5718..acfe5ed7ecc6 100644
+--- a/nixos/tests/postgresql/timescaledb.nix
++++ b/nixos/tests/postgresql/timescaledb.nix
+@@ -93,7 +93,7 @@ in
+ #   NIXPKGS_ALLOW_UNFREE=1 nix-build -A nixosTests.postgresql.timescaledb
+ lib.dontRecurseIntoAttrs (
+   lib.concatMapAttrs (n: p: { ${n} = makeTestFor p; }) (
+-    lib.filterAttrs (_: p: !p.pkgs.timescaledb.meta.broken) pkgs.postgresqlVersions
++    lib.filterAttrs (_: p: p ? pkgs && !p.pkgs.timescaledb.meta.broken) pkgs.postgresqlVersions
+   )
+   // {
+     passthru.override = p: makeTestFor p;
+diff --git a/nixos/tests/postgresql/tsja.nix b/nixos/tests/postgresql/tsja.nix
+index d2e5e37e6ce0..34437068ae67 100644
+--- a/nixos/tests/postgresql/tsja.nix
++++ b/nixos/tests/postgresql/tsja.nix
+@@ -43,7 +43,7 @@ let
+ in
+ lib.recurseIntoAttrs (
+   lib.concatMapAttrs (n: p: { ${n} = makeTestFor p; }) (
+-    lib.filterAttrs (_: p: !p.pkgs.tsja.meta.broken) pkgs.postgresqlVersions
++    lib.filterAttrs (_: p: p ? pkgs && !p.pkgs.tsja.meta.broken) pkgs.postgresqlVersions
+   )
+   // {
+     passthru.override = p: makeTestFor p;
+diff --git a/nixos/tests/postgresql/wal2json.nix b/nixos/tests/postgresql/wal2json.nix
+index 174c8a8e50e8..644ade741d83 100644
+--- a/nixos/tests/postgresql/wal2json.nix
++++ b/nixos/tests/postgresql/wal2json.nix
+@@ -45,7 +45,7 @@ let
+ in
+ lib.recurseIntoAttrs (
+   lib.concatMapAttrs (n: p: { ${n} = makeTestFor p; }) (
+-    lib.filterAttrs (_: p: !p.pkgs.wal2json.meta.broken) pkgs.postgresqlVersions
++    lib.filterAttrs (_: p: p ? pkgs && !p.pkgs.wal2json.meta.broken) pkgs.postgresqlVersions
+   )
+   // {
+     passthru.override = p: makeTestFor p;

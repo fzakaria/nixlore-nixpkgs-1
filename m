@@ -1,15 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wire-desktop: linux 3.36.3462 -> 3.37.3607, mac 3.35.4861 -> 3.37.5164
-Date: Tue, 07 Jan 2025 13:35:05 +0000
-Message-ID: <348502.merged.1736256905@nixpkgs.nixlore.dev>
-In-Reply-To: <348502@nixpkgs.nixlore.dev>
-References: <348502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stp: 2.3.3 -> 2.3.4; fix tests; fix aarch64 compatibility; fix Python bindings; fix Darwin compatibility
+Date: Mon, 20 Jan 2025 01:52:55 +0000
+Message-ID: <348447.c2601164475@nixpkgs.nixlore.dev>
+In-Reply-To: <348447@nixpkgs.nixlore.dev>
+References: <348447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348502
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348447#issuecomment-2601164475
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef01f4e2e307874c00c047a75683c08ad1c660dc.
+Working with upstream on it, but found the source of the infinite loop in tests on aarch64 community builder.

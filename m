@@ -1,15 +1,19 @@
-From: "Conni2461" <Conni2461@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_22: 22.12.0 -> 22.13.1
-Date: Mon, 20 Jan 2025 14:22:56 +0000
-Message-ID: <371908.c2602555863@nixpkgs.nixlore.dev>
-In-Reply-To: <371908@nixpkgs.nixlore.dev>
-References: <371908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glog: disable broken test
+Date: Mon, 20 Jan 2025 18:41:12 +0000
+Message-ID: <371915.c2603057355@nixpkgs.nixlore.dev>
+In-Reply-To: <371915@nixpkgs.nixlore.dev>
+References: <371915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371908#issuecomment-2602555863
-X-GitHub-Login: Conni2461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371915#issuecomment-2603057355
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build nodejs_22
+> For reference, here are the broken packages I found so far.
+> 
+> [Mir & Lomiri things]
+
+Working on fixing these upstream & in Nixpkgs, feel free to ignore them.

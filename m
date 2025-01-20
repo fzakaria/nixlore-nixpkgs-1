@@ -1,17 +1,29 @@
-From: "71rd" <71rd@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/locate: nobody group not working for database updates
-Date: Mon, 20 Jan 2025 23:07:51 +0000
-Message-ID: <375343.c2603341087@nixpkgs.nixlore.dev>
-In-Reply-To: <375343@nixpkgs.nixlore.dev>
-References: <375343@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vimPlugins.rocks-nvim:_add_initLua_for_a_workin?= =?utf-8?q?g_out_of_the_box_exper=E2=80=A6?=
+Date: Mon, 20 Jan 2025 23:07:53 +0000
+Message-ID: <375083.rc1922901502@nixpkgs.nixlore.dev>
+In-Reply-To: <375083.patch.efce9a3252f4@nixpkgs.nixlore.dev>
+References: <375083@nixpkgs.nixlore.dev> <375083.patch.efce9a3252f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375343#issuecomment-2603341087
-X-GitHub-Login: 71rd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375083#discussion_r1922901502
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if you mean the `services.locate` module, i have been using it without any problems, but with `plocate` as my package.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -2776,6 +2776,20 @@ in
+> [...]
+> +    # ["rocks_trees"] = {
+> +    #   {
+> +    #     ["name"] = "rocks.nvim",
+> +    #     ["root"] = "/home/teto/.local/share/nvim/rocks"
+> +    #   },
+> +
+> +    passthru.initLua = ''
+> +      vim.g.luarocks_binary = "${neovim-unwrapped.lua.pkgs.luarocks_bootstrap}/bin/luarocks"
 
-its probably not the most popular module, but i'm not sure whether there is really nobody else that uses it, or whether the people that use it mostly replaced `locate` with the other packages, because it is known for being pretty slow and limited
+```suggestion
+      vim.g.luarocks_binary = "${lib.getExe neovim-unwrapped.lua.pkgs.luarocks_bootstrap}"
+```

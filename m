@@ -1,34 +1,31 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] eb-garamond: install TTF, OTF, WOFF
-Date: Mon, 20 Jan 2025 12:22:49 +0000
-Message-ID: <375307.patch.e0fc4bfe87c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] eb-garamond: remove metadata
+Date: Mon, 20 Jan 2025 12:22:50 +0000
+Message-ID: <375307.patch.a4d19e792934@nixpkgs.nixlore.dev>
 In-Reply-To: <375307@nixpkgs.nixlore.dev>
 References: <375307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375307/commits/e0fc4bfe87c3e471c1823b1a6a12b1dca0081da5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375307/commits/a4d19e7929345afed2383d3dfdfaf0e2433e0b83
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/eb/eb-garamond/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/eb/eb-garamond/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/by-name/eb/eb-garamond/package.nix b/pkgs/by-name/eb/eb-garamond/package.nix
-index db37e621786d..ee7791129240 100644
+index ee7791129240..ef42a95fd906 100644
 --- a/pkgs/by-name/eb/eb-garamond/package.nix
 +++ b/pkgs/by-name/eb/eb-garamond/package.nix
-@@ -35,7 +35,10 @@ stdenvNoCC.mkDerivation rec {
-   installPhase = ''
-     runHook preInstall
+@@ -39,8 +39,6 @@ stdenvNoCC.mkDerivation rec {
+     install -Dm644 build/*.otf  -t $out/share/fonts/opentype
+     install -Dm644 build/*.woff -t $out/share/fonts/woff
  
--    install -Dm644 otf/*.otf                                 -t $out/share/fonts/opentype
-+    install -Dm644 build/*.ttf  -t $out/share/fonts/truetype
-+    install -Dm644 build/*.otf  -t $out/share/fonts/opentype
-+    install -Dm644 build/*.woff -t $out/share/fonts/woff
-+
-     install -Dm644 Changes README.markdown README.xelualatex -t $out/share/doc/${pname}-${version}
- 
+-    install -Dm644 Changes README.markdown README.xelualatex -t $out/share/doc/${pname}-${version}
+-
      runHook postInstall
+   '';
+ 

@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mlt: 7.28.0 -> 7.30.0
-Date: Mon, 20 Jan 2025 01:59:52 +0000
-Message-ID: <375218.patch.eac29814d23d@nixpkgs.nixlore.dev>
-In-Reply-To: <375218@nixpkgs.nixlore.dev>
-References: <375218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uxn: 1.0-unstable-2025-01-04 -> 1.0-unstable-2025-01-19
+Date: Mon, 20 Jan 2025 02:05:12 +0000
+Message-ID: <375182.c2601176720@nixpkgs.nixlore.dev>
+In-Reply-To: <375182@nixpkgs.nixlore.dev>
+References: <375182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375218/commits/eac29814d23d0df24588b1e328995959793e77c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375182#issuecomment-2601176720
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mlt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/mlt/default.nix b/pkgs/development/libraries/mlt/default.nix
-index e4fe44e0ccea..75355eb4c4c9 100644
---- a/pkgs/development/libraries/mlt/default.nix
-+++ b/pkgs/development/libraries/mlt/default.nix
-@@ -42,13 +42,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mlt";
--  version = "7.28.0";
-+  version = "7.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "mltframework";
-     repo = "mlt";
-     rev = "v${version}";
--    hash = "sha256-rXxjHXXIFFggd2v9ZlNBs0XUDmvJxLvR2JfGkTxDYEA=";
-+    hash = "sha256-z1bW+hcVeMeibC1PUS5XNpbkNB+75YLoOWZC2zuDol4=";
-     # The submodule contains glaxnimate code, since MLT uses internally some functions defined in glaxnimate.
-     # Since glaxnimate is not available as a library upstream, we cannot remove for now this dependency on
-     # submodules until upstream exports glaxnimate as a library: https://gitlab.com/mattbas/glaxnimate/-/issues/545
+@NixOS/nixpkgs-merge-bot merge

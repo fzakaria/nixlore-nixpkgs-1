@@ -1,35 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 65/67] python312Packages.wandb: skip failing tests
-Date: Mon, 20 Jan 2025 17:59:56 +0000
-Message-ID: <375351.patch.18cd1b9484ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 66/67] Merge release-24.11 into staging-next-24.11
+Date: Mon, 20 Jan 2025 17:59:57 +0000
+Message-ID: <375351.patch.14405a3581c8@nixpkgs.nixlore.dev>
 In-Reply-To: <375351@nixpkgs.nixlore.dev>
 References: <375351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375351/commits/18cd1b9484ae394b3ce08bcbeab50895011f517c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375351/commits/14405a3581c8c28495ead721f629ef0072d59ffd
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0cba26e6364b519f2e3a6adde9d73b08ff965e1e)
----
- pkgs/development/python-modules/wandb/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
-index d7ed6a75f16b..5573e42d401a 100644
---- a/pkgs/development/python-modules/wandb/default.nix
-+++ b/pkgs/development/python-modules/wandb/default.nix
-@@ -299,6 +299,11 @@ buildPythonPackage rec {
-       # Error in the moviepy package:
-       # TypeError: must be real number, not NoneType
-       "test_video_numpy_mp4"
-+
-+      # AssertionError: assert not _IS_INTERNAL_PROCESS
-+      "test_disabled_can_pickle"
-+      "test_disabled_context_manager"
-+      "test_mode_disabled"
-     ]
-     ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
-       # AssertionError: assert not copy2_mock.called
+[nixlore: commit 14405a3581c8c28495ead721f629ef0072d59ffd is a merge and has no patch of its own.]

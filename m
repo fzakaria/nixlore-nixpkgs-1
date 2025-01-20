@@ -1,47 +1,56 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "stereomato" <stereomato@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] google-chrome: Fix Qt support
-Date: Mon, 20 Jan 2025 08:23:02 +0000
-Message-ID: <375279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] google-chrome: Fix QT support
+Date: Mon, 20 Jan 2025 08:23:03 +0000
+Message-ID: <375279.patch.ad370bf1906d@nixpkgs.nixlore.dev>
+In-Reply-To: <375279@nixpkgs.nixlore.dev>
+References: <375279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375279/commits/ad370bf1906d6e1cb78cd44dffdd884f901521b7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Basically, up until now Google Chrome simply wasn't capable of using the Qt engine support. Clicking on the "Use Qt" button on Appearance settings would do nothing.
+Up until now, the AllowQt feature and the "Use Qt" button on Chrome's settings simply did nothing, now, they work.
 
-## Things done
+Related to: https://github.com/NixOS/nixpkgs/issues/228751
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: stereomato <stereomato@proton.me>
 ---
+ pkgs/by-name/go/google-chrome/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375279
-base-commit: 1371a55a7959b1a30b2dd6d6f54893792ba8912c
+diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
+index e2f36205960d..e5284e697730 100644
+--- a/pkgs/by-name/go/google-chrome/package.nix
++++ b/pkgs/by-name/go/google-chrome/package.nix
+@@ -93,6 +93,9 @@
+   # For Vulkan support (--enable-features=Vulkan)
+   addDriverRunpath,
+   undmg,
++
++  # For QT support
++  qt6,
+ }:
+ 
+ let
+@@ -162,6 +165,8 @@ let
+     ++ [
+       gtk3
+       gtk4
++      qt6.qtbase
++      qt6.qtwayland
+     ];
+ 
+   linux = stdenv.mkDerivation (finalAttrs: {
+@@ -243,6 +248,9 @@ let
+ 
+       # "--simulate-outdated-no-au" disables auto updates and browser outdated popup
+       makeWrapper "$out/share/google/$appname/google-$appname" "$exe" \
++        --prefix QT_PLUGIN_PATH  : "${qt6.qtbase}/lib/qt-6/plugins" \
++        --prefix QT_PLUGIN_PATH  : "${qt6.qtwayland}/lib/qt-6/plugins" \
++        --prefix NIXPKGS_QT6_QML_IMPORT_PATH : "${qt6.qtwayland}/lib/qt-6/qml" \
+         --prefix LD_LIBRARY_PATH : "$rpath" \
+         --prefix PATH            : "$binpath" \
+         --suffix PATH            : "${lib.makeBinPath [ xdg-utils ]}" \

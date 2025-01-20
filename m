@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 1.123.0 -> 1.124.2
-Date: Mon, 20 Jan 2025 05:41:56 +0000
-Message-ID: <371942.merged.1737351716@nixpkgs.nixlore.dev>
-In-Reply-To: <371942@nixpkgs.nixlore.dev>
-References: <371942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] WIP: mkPackage: init
+Date: Mon, 20 Jan 2025 07:58:38 +0000
+Message-ID: <371613.c2601673126@nixpkgs.nixlore.dev>
+In-Reply-To: <371613@nixpkgs.nixlore.dev>
+References: <371613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371942
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371613#issuecomment-2601673126
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25d6e81e9ac6f546dff468a6aa6d344ddd8692fc.
+The "abstraction destroying" workaround (a bit over-dramatic, but valid) is mainly here
+https://github.com/NixOS/nixpkgs/blob/a90bc79d16f95b873ce942b9a3cb17ee50def454/lib/customisation.nix#L175-L177
+
+By guessing and repeating the lower layer's overriding attributes `.overrideAttrs` and `.overrideDerivation`, it fails to use derivations/packages as an abstraction, and if the package provides alternate overriding attributes, their result won't get a `.override`.
+If a user wants or needs `.override` anyway, they'd have to create their own ad hoc solution; the workaround has failed.

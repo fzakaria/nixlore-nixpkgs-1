@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.ihp-hsx: jailbreak
-Date: Mon, 20 Jan 2025 22:51:30 +0000
-Message-ID: <375139.c2603327439@nixpkgs.nixlore.dev>
-In-Reply-To: <375139@nixpkgs.nixlore.dev>
-References: <375139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] serd: 0.32.2 -> 0.32.4
+Date: Mon, 20 Jan 2025 22:53:32 +0000
+Message-ID: <375252.c2603329121@nixpkgs.nixlore.dev>
+In-Reply-To: <375252@nixpkgs.nixlore.dev>
+References: <375252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375139#issuecomment-2603327439
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375252#issuecomment-2603329121
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there any related upstream issues / PRs?
+Thanks. Can you squash the commits? Otherwise LGTM.

@@ -1,83 +1,47 @@
 From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] ocamlPackages.ffmpeg*: 1.1.11 -> 1.2.1
-Date: Mon, 20 Jan 2025 21:47:42 +0000
-Message-ID: <375385.patch.614253dbba34@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] ocamlPackages.magic: 0.7.3 -> 0.7.4, remove myself from maintainer
+Date: Mon, 20 Jan 2025 21:47:43 +0000
+Message-ID: <375385.patch.ef3ccc894dda@nixpkgs.nixlore.dev>
 In-Reply-To: <375385@nixpkgs.nixlore.dev>
 References: <375385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375385/commits/614253dbba344bf89c4d380232962085cbac9b3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375385/commits/ef3ccc894ddae43cb3618d02222a700856f075c3
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/ffmpeg/base.nix |  6 +++---
- pkgs/top-level/ocaml-packages.nix              | 14 +++++++-------
- 2 files changed, 10 insertions(+), 10 deletions(-)
+ pkgs/development/ocaml-modules/magic/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ffmpeg/base.nix b/pkgs/development/ocaml-modules/ffmpeg/base.nix
-index bf63c00378cc..366771d30680 100644
---- a/pkgs/development/ocaml-modules/ffmpeg/base.nix
-+++ b/pkgs/development/ocaml-modules/ffmpeg/base.nix
-@@ -1,13 +1,13 @@
- { lib, fetchFromGitHub }:
+diff --git a/pkgs/development/ocaml-modules/magic/default.nix b/pkgs/development/ocaml-modules/magic/default.nix
+index a6bd0eb2a033..da5415453fc9 100644
+--- a/pkgs/development/ocaml-modules/magic/default.nix
++++ b/pkgs/development/ocaml-modules/magic/default.nix
+@@ -10,13 +10,13 @@
  
- rec {
--  version = "1.1.11";
-+  version = "1.2.1";
+ stdenv.mkDerivation rec {
+   pname = "magic";
+-  version = "0.7.3";
++  version = "0.7.4";
  
    src = fetchFromGitHub {
-     owner = "savonet";
-     repo = "ocaml-ffmpeg";
--    rev = "refs/tags/v${version}";
--    sha256 = "sha256-Tr0YhoaaUSOlA7vlhAjPyFJI/iL7Z54oO27RnG7d+nA=";
+     owner = "Chris00";
+     repo = "ocaml-magic";
+-    rev = "510c473d222a3d3d900b8ae1892d13e0d49d08be"; # no tags in repo
+-    sha256 = "0qks3v51xvzxhidai414mbszxhcl8wg8g7zxd04qi260433g77yg";
 +    tag = "v${version}";
-+    sha256 = "sha256-Df+dU7Cd1rgsC/TelPzQ7wYlwsX9MGd8qcYsVN6dyMg=";
++    sha256 = "sha256-rsBMx68UDqmVVsyeZCxIS97A/0JCBM/JOgh60ly1uSs=";
    };
  
-   meta = with lib; {
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 5f19079cd129..634d5cbcc9a6 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -516,31 +516,31 @@ let
- 
-     ffmpeg = callPackage ../development/ocaml-modules/ffmpeg { };
-     ffmpeg-av = callPackage ../development/ocaml-modules/ffmpeg/ffmpeg-av.nix {
--      ffmpeg = pkgs.ffmpeg_6;
-+      inherit (pkgs) ffmpeg;
-       inherit (pkgs.darwin.apple_sdk.frameworks) AudioToolbox VideoToolbox;
-     };
-     ffmpeg-avcodec = callPackage ../development/ocaml-modules/ffmpeg/ffmpeg-avcodec.nix {
--      ffmpeg = pkgs.ffmpeg_6;
-+      inherit (pkgs) ffmpeg;
-       inherit (pkgs.darwin.apple_sdk.frameworks) AudioToolbox VideoToolbox;
-     };
-     ffmpeg-avdevice = callPackage ../development/ocaml-modules/ffmpeg/ffmpeg-avdevice.nix {
--      ffmpeg = pkgs.ffmpeg_6;
-+      inherit (pkgs) ffmpeg;
-       inherit (pkgs.darwin.apple_sdk.frameworks) AppKit AudioToolbox AVFoundation Cocoa CoreImage ForceFeedback OpenGL VideoToolbox;
-     };
-     ffmpeg-avfilter = callPackage ../development/ocaml-modules/ffmpeg/ffmpeg-avfilter.nix {
--      ffmpeg = pkgs.ffmpeg_6;
-+      inherit (pkgs) ffmpeg;
-       inherit (pkgs.darwin.apple_sdk.frameworks) AppKit CoreImage OpenGL VideoToolbox;
-     };
-     ffmpeg-avutil = callPackage ../development/ocaml-modules/ffmpeg/ffmpeg-avutil.nix {
--      ffmpeg = pkgs.ffmpeg_6;
-+      inherit (pkgs) ffmpeg;
-       inherit (pkgs.darwin.apple_sdk.frameworks) AudioToolbox VideoToolbox;
-     };
-     ffmpeg-swresample = callPackage ../development/ocaml-modules/ffmpeg/ffmpeg-swresample.nix {
--      ffmpeg = pkgs.ffmpeg_6;
-+      inherit (pkgs) ffmpeg;
-       inherit (pkgs.darwin.apple_sdk.frameworks) VideoToolbox;
-     };
-     ffmpeg-swscale = callPackage ../development/ocaml-modules/ffmpeg/ffmpeg-swscale.nix {
--      ffmpeg = pkgs.ffmpeg_6;
-+      inherit (pkgs) ffmpeg;
-       inherit (pkgs.darwin.apple_sdk.frameworks) VideoToolbox;
-     };
- 
+   createFindlibDestdir = true;
+@@ -32,6 +32,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/Chris00/ocaml-magic";
+     description = "Bindings for libmagic";
+     license = licenses.lgpl21Plus;
+-    maintainers = with maintainers; [ dandellion ];
++    maintainers = with maintainers; [ ];
+   };
+ }

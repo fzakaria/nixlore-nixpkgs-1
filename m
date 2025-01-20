@@ -1,40 +1,20 @@
-From: "cy" <cy@cy7.sh>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vpnc: unstable-2021-11-04 -> unstable-2024-12-20
-Date: Mon, 20 Jan 2025 18:55:11 +0000
-Message-ID: <375356.patch.1f7b32cce34e@nixpkgs.nixlore.dev>
-In-Reply-To: <375356@nixpkgs.nixlore.dev>
-References: <375356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] ci/request-reviews: Don't fail when there's too many reviewers
+Date: Mon, 20 Jan 2025 18:55:25 +0000
+Message-ID: <375357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375356/commits/1f7b32cce34e4302aaf078e3785719cb495daf5f
-X-GitHub-Login: cything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375357
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/streambinder/vpnc/commits/d58afaaafb6a43cb21bb08282b54480d7b2cc6ab/
----
- pkgs/by-name/vp/vpnc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #375354.
 
-diff --git a/pkgs/by-name/vp/vpnc/package.nix b/pkgs/by-name/vp/vpnc/package.nix
-index 3ffd36234aeb..4dcd434c04a2 100644
---- a/pkgs/by-name/vp/vpnc/package.nix
-+++ b/pkgs/by-name/vp/vpnc/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation {
-   pname = "vpnc";
--  version = "unstable-2021-11-04";
-+  version = "unstable-2024-12-20";
- 
-   src = fetchFromGitHub {
-     owner = "streambinder";
-     repo = "vpnc";
--    rev = "c8bb5371b881f8853f191c495e762f834c9def5d";
--    sha256 = "1j1p83nfc2fpwczjcggsby0b44hk97ky0s6vns6md3awlbpgdn57";
-+    rev = "d58afaaafb6a43cb21bb08282b54480d7b2cc6ab";
-+    sha256 = "sha256-79DaK1s+YmROKbcWIXte+GZh0qq9LAQlSmczooR86H8=";
-     fetchSubmodules = true;
-   };
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375357
+base-commit: d4c84c2a33a7ed55c6c4209b0ad3fed09fdd99f8

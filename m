@@ -1,27 +1,20 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] eb-garamond: add TTF and WOFF
-Date: Mon, 20 Jan 2025 13:14:34 +0000
-Message-ID: <375307.rc1922387643@nixpkgs.nixlore.dev>
-In-Reply-To: <375307.patch.e031d66483bb@nixpkgs.nixlore.dev>
-References: <375307@nixpkgs.nixlore.dev> <375307.patch.e031d66483bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] sdl3: init at 3.1.8
+Date: Mon, 20 Jan 2025 13:17:33 +0000
+Message-ID: <375314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375307#discussion_r1922387643
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375314
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/eb/eb-garamond/package.nix b/pkgs/by-name/eb/eb-garamond/package.nix
-> @@ -1,23 +1,40 @@
-> [...]
->    installPhase = ''
->      runHook preInstall
->  
-> -    install -Dm644 otf/*.otf                                 -t $out/share/fonts/opentype
-> -    install -Dm644 Changes README.markdown README.xelualatex -t $out/share/doc/${pname}-${version}
-> +    install -Dm644 build/*.ttf  -t $out/share/fonts/truetype/EBGaramond
-> +    install -Dm644 build/*.otf  -t $out/share/fonts/opentype/EBGaramond
-> +    install -Dm644 web/*.woff   -t $out/share/fonts/woff/EBGaramond
+Bot-based backport to `release-24.11`, triggered by a label in #326699.
 
-I think these should be without the additional `/EBGaramond` directory (cf. other font packages such as [dejavu](https://github.com/NixOS/nixpkgs/blob/107d5ef05c0b1119749e381451389eded30fb0d5/pkgs/data/fonts/iosevka/default.nix#L126-L128), [iosevka](https://github.com/NixOS/nixpkgs/blob/5df43628fdf08d642be8ba5b3625a6c70731c19c/pkgs/by-name/io/iosevka/package.nix#L129-L131), [garamond-libre](https://github.com/NixOS/nixpkgs/blob/5df43628fdf08d642be8ba5b3625a6c70731c19c/pkgs/by-name/ga/garamond-libre/package.nix#L20))
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375314
+base-commit: e37f6b55fd993afdc82075630fc3211466b2bdc3

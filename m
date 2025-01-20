@@ -1,40 +1,31 @@
 From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] mate.mate-session-manager: fix cross build
-Date: Mon, 20 Jan 2025 13:21:07 +0000
-Message-ID: <375316.patch.1831171212a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] mate.mate-tweak: fix cross build
+Date: Mon, 20 Jan 2025 13:21:08 +0000
+Message-ID: <375316.patch.1fb6a47ecc3f@nixpkgs.nixlore.dev>
 In-Reply-To: <375316@nixpkgs.nixlore.dev>
 References: <375316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375316/commits/1831171212a0d37de29d1978f09760b78819288d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375316/commits/1fb6a47ecc3f472140abe5c90ad7e0fc097a42f8
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/mate-session-manager/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/desktops/mate/mate-tweak/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/desktops/mate/mate-session-manager/default.nix b/pkgs/desktops/mate/mate-session-manager/default.nix
-index e71cc1b76ea4..9a3ea4de1077 100644
---- a/pkgs/desktops/mate/mate-session-manager/default.nix
-+++ b/pkgs/desktops/mate/mate-session-manager/default.nix
-@@ -40,8 +40,8 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [
-     pkg-config
-+    dbus-glib # dbus-binding-tool
-     gettext
--    xtrans
-     wrapGAppsHook3
+diff --git a/pkgs/desktops/mate/mate-tweak/default.nix b/pkgs/desktops/mate/mate-tweak/default.nix
+index a3b32f0ede77..f4e5114b5477 100644
+--- a/pkgs/desktops/mate/mate-tweak/default.nix
++++ b/pkgs/desktops/mate/mate-tweak/default.nix
+@@ -50,8 +50,6 @@ python3Packages.buildPythonApplication rec {
+     setproctitle
    ];
  
-@@ -56,6 +56,7 @@ stdenv.mkDerivation rec {
-     hicolor-icon-theme
-     libepoxy
-     polkit
-+    xtrans
-   ];
+-  strictDeps = false;
+-
+   dontWrapGApps = true;
  
-   enableParallelBuilding = true;
+   postPatch = ''

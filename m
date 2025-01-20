@@ -1,19 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero-cli, monero-gui: pin boost 1.86
-Date: Mon, 20 Jan 2025 13:34:43 +0000
-Message-ID: <375181.r2562410434@nixpkgs.nixlore.dev>
-In-Reply-To: <375181@nixpkgs.nixlore.dev>
-References: <375181@nixpkgs.nixlore.dev>
+Subject: Re: nixosTests.lightdm hangs
+Date: Mon, 20 Jan 2025 13:37:37 +0000
+Message-ID: <375312.c2602450872@nixpkgs.nixlore.dev>
+In-Reply-To: <375312@nixpkgs.nixlore.dev>
+References: <375312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375181#pullrequestreview-2562410434
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375312#issuecomment-2602450872
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> The test hangs since [the last staging-next iteration](https://github.com/NixOS/nixpkgs/pull/371501), after the "TIFF conversion" error got fixed.
 
-Tested it fixes the build. Thank you
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Did you bisect the commit already? If not, I'll do.

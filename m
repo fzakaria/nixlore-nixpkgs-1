@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sq: 0.48.4 -> 0.48.5
-Date: Mon, 20 Jan 2025 15:39:41 +0000
-Message-ID: <375224.merged.1737387581@nixpkgs.nixlore.dev>
-In-Reply-To: <375224@nixpkgs.nixlore.dev>
-References: <375224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] google-cloud-sdk: 501.0.0 -> 506.0.0
+Date: Mon, 20 Jan 2025 15:41:01 +0000
+Message-ID: <375140.r2562699408@nixpkgs.nixlore.dev>
+In-Reply-To: <375140@nixpkgs.nixlore.dev>
+References: <375140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375224
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375140#pullrequestreview-2562699408
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27353325e33c0f0be80b20029cfa6f9a18a524c8.
+Approved.
+
+Changes looks good to me and the briefly tested the commands.
+
+Reviewed-by: terlar <terlar@users.noreply.github.com>

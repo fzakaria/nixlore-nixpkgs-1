@@ -1,31 +1,18 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "eeedean" <eeedean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goverter: init at 1.7.0
-Date: Mon, 20 Jan 2025 22:05:16 +0000
-Message-ID: <375368.rc1922875443@nixpkgs.nixlore.dev>
-In-Reply-To: <375368.patch.79ecd7eca4a7@nixpkgs.nixlore.dev>
-References: <375368@nixpkgs.nixlore.dev> <375368.patch.79ecd7eca4a7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lmstudio: 0.3.6 -> 0.3.7
+Date: Mon, 20 Jan 2025 22:08:47 +0000
+Message-ID: <375373.c2603291003@nixpkgs.nixlore.dev>
+In-Reply-To: <375373@nixpkgs.nixlore.dev>
+References: <375373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375368#discussion_r1922875443
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375373#issuecomment-2603291003
+X-GitHub-Login: eeedean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/goverter/package.nix b/pkgs/by-name/go/goverter/package.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  pname = "goverter";
-> +  version = "1.7.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "jmattheis";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "sha256-VgwmnB6FP7hlUrZpKun38T4K2YSDl9yYuMjdzsEhCF4=";
+The build worked out just fine. However, looks like LM Studio doesn't want to be launched from the Nix Store anymore: 
+![image](https://github.com/user-attachments/assets/a4ddde7c-2370-45f5-be32-fa02950b45b3)
 
-```suggestion
-    repo = "goverter";
-    tag = "v${version}";
-    hash = "sha256-VgwmnB6FP7hlUrZpKun38T4K2YSDl9yYuMjdzsEhCF4=";
-```
+That's very unfortunate. I wrote a Mail at [LM Studios Team](mailto:team@lmstudio.ai) and hope for some solution. If there wont be a solution from LM Studio, we may be forced to remove the package from the repository.

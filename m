@@ -1,17 +1,19 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "Masrkai" <Masrkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: add Darwin support, bump to 0.45.8
-Date: Mon, 20 Jan 2025 02:27:49 +0000
-Message-ID: <374944.r2561202774@nixpkgs.nixlore.dev>
-In-Reply-To: <374944@nixpkgs.nixlore.dev>
-References: <374944@nixpkgs.nixlore.dev>
+Subject: Re: Package request: G-Helper
+Date: Mon, 20 Jan 2025 03:08:39 +0000
+Message-ID: <374965.c2601233096@nixpkgs.nixlore.dev>
+In-Reply-To: <374965@nixpkgs.nixlore.dev>
+References: <374965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374944#pullrequestreview-2561202774
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374965#issuecomment-2601233096
+X-GitHub-Login: Masrkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> G helper is a windows application
 
-Reviewed-by: Samasaur1 <Samasaur1@users.noreply.github.com>
+After some digging i can confirm this is true and i was confused between a windows UI and a KDE UI, sorry to make a fuss about it 
+
+thank you all for directing me the correct way @sjhaleprogrammer  @donovanglover

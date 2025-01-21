@@ -1,100 +1,47 @@
 From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] nixos/mongodb: replace option initialRootPassword with initialRootPasswordFile
-Date: Tue, 21 Jan 2025 16:47:31 +0000
-Message-ID: <375587.patch.2f8af3ea9341@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] nixos/mongodb: add pkgs.mongodb-ce as package option example
+Date: Tue, 21 Jan 2025 16:47:32 +0000
+Message-ID: <375587.patch.d223d3f15d6b@nixpkgs.nixlore.dev>
 In-Reply-To: <375587@nixpkgs.nixlore.dev>
 References: <375587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375587/commits/2f8af3ea9341d37e6203cb8ca4a8d5dcacbca5e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375587/commits/d223d3f15d6bf78a7d5a50a3738b30a671d43433
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2505.section.md   |  2 ++
- nixos/modules/services/databases/mongodb.nix  | 23 +++++++++++++------
- 2 files changed, 18 insertions(+), 7 deletions(-)
+ nixos/doc/manual/release-notes/rl-2505.section.md | 2 ++
+ nixos/modules/services/databases/mongodb.nix      | 4 +++-
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index 93612cee03f1..67283646c95c 100644
+index 67283646c95c..b53e59995ac0 100644
 --- a/nixos/doc/manual/release-notes/rl-2505.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -220,6 +220,8 @@
+@@ -380,6 +380,8 @@
  
- - `racket_7_9` has been removed, as it is insecure. It is recommended to use Racket 8 instead.
+ - GOverlay has been updated to 1.2, please check the [upstream changelog](https://github.com/benjamimgois/goverlay/releases) for more details.
  
-+- `services.mongodb.initialRootPassword` has been replaced with the more secure option [`services.mongodb.initialRootPasswordFile`](#opt-services.mongodb.initialRootPasswordFile)
++- [`services.mongodb`](#opt-services.mongodb.enable) is now compatible with the `mongodb-ce` binary package. To make use of it, set [`services.mongodb.package`](#opt-services.mongodb.package) to `pkgs.mongodb-ce`.
 +
- - `rofi` has been updated from 1.7.5 to 1.7.6 which introduces some breaking changes to binary plugins, and also contains a lot of new features and bug fixes. This is highlighted because the patch version bump does not indicate the volume of changes by itself. See the [upstream release notes](https://github.com/davatorium/rofi/releases/tag/1.7.6) for the full list of changes.
+ - [`services.jupyter`](#opt-services.jupyter.enable) is now compatible with `Jupyter Notebook 7`. See [the migration guide](https://jupyter-notebook.readthedocs.io/en/latest/migrate_to_notebook7.html) for details.
  
- - `ente-auth` now uses the name `enteauth` for its binary. The previous name was `ente_auth`.
+ - `networking.wireguard` now has an optional networkd backend. It is enabled by default when `networking.useNetworkd` is enabled, and it can be enabled alongside scripted networking with `networking.wireguard.useNetworkd`. Some `networking.wireguard` options have slightly different behavior with the networkd and script-based backends, documented in each option.
 diff --git a/nixos/modules/services/databases/mongodb.nix b/nixos/modules/services/databases/mongodb.nix
-index 206b076dab49..6ad00d3682c3 100644
+index 6ad00d3682c3..129b679d73f8 100644
 --- a/nixos/modules/services/databases/mongodb.nix
 +++ b/nixos/modules/services/databases/mongodb.nix
-@@ -27,6 +27,13 @@ let
- in
+@@ -43,7 +43,9 @@ in
  
- {
-+  imports = [
-+    (lib.mkRemovedOptionModule [
-+      "services"
-+      "mongodb"
-+      "initialRootPassword"
-+    ] "Use services.mongodb.initialRootPasswordFile to securely provide the initial root password.")
-+  ];
+       enable = lib.mkEnableOption "the MongoDB server";
  
-   ###### interface
+-      package = lib.mkPackageOption pkgs "mongodb" { };
++      package = lib.mkPackageOption pkgs "mongodb" {
++        example = "pkgs.mongodb-ce";
++      };
  
-@@ -64,10 +71,10 @@ in
-         description = "Enable client authentication. Creates a default superuser with username root!";
-       };
+       mongoshPackage = lib.mkPackageOption pkgs "mongosh" { };
  
--      initialRootPassword = lib.mkOption {
--        type = lib.types.nullOr lib.types.str;
-+      initialRootPasswordFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.path;
-         default = null;
--        description = "Password for the root user if auth is enabled.";
-+        description = "Path to the file containing the password for the root user if auth is enabled.";
-       };
- 
-       dbpath = lib.mkOption {
-@@ -116,8 +123,8 @@ in
-   config = lib.mkIf config.services.mongodb.enable {
-     assertions = [
-       {
--        assertion = !cfg.enableAuth || cfg.initialRootPassword != null;
--        message = "`enableAuth` requires `initialRootPassword` to be set.";
-+        assertion = !cfg.enableAuth || cfg.initialRootPasswordFile != null;
-+        message = "`enableAuth` requires `initialRootPasswordFile` to be set.";
-       }
-     ];
- 
-@@ -168,12 +175,13 @@ in
-             # wait for mongodb
-             while ! ${mongoshExe} --eval "db.version()" > /dev/null 2>&1; do sleep 0.1; done
- 
-+            initialRootPassword=$(<${cfg.initialRootPasswordFile})
-           ${mongoshExe} <<EOF
-             use admin;
-             db.createUser(
-               {
-                 user: "root",
--                pwd: "${cfg.initialRootPassword}",
-+                pwd: "$initialRootPassword",
-                 roles: [
-                   { role: "userAdminAnyDatabase", db: "admin" },
-                   { role: "dbAdminAnyDatabase", db: "admin" },
-@@ -189,7 +197,8 @@ in
-       postStart = ''
-         if test -e "${cfg.dbpath}/.first_startup"; then
-           ${lib.optionalString (cfg.initialScript != null) ''
--            ${mongoshExe} ${lib.optionalString (cfg.enableAuth) "-u root -p ${cfg.initialRootPassword}"} admin "${cfg.initialScript}"
-+            initialRootPassword=$(<${cfg.initialRootPasswordFile})
-+            ${mongoshExe} ${lib.optionalString (cfg.enableAuth) "-u root -p $initialRootPassword"} admin "${cfg.initialScript}"
-           ''}
-           rm -f "${cfg.dbpath}/.first_startup"
-         fi

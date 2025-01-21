@@ -1,15 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update umu-launcher: add attrs `extraLibraries` & `extraPkgs`
-Date: Tue, 21 Jan 2025 08:52:34 +0000
-Message-ID: <375423.c2604011362@nixpkgs.nixlore.dev>
-In-Reply-To: <375423@nixpkgs.nixlore.dev>
-References: <375423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird-dashboard: 2.8.2 -> 2.9.0
+Date: Tue, 21 Jan 2025 08:52:46 +0000
+Message-ID: <375469.r2563873795@nixpkgs.nixlore.dev>
+In-Reply-To: <375469@nixpkgs.nixlore.dev>
+References: <375469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375423#issuecomment-2604011362
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375469#pullrequestreview-2563873795
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@diniamo please don't :-1: without leaving a review explaining your position
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

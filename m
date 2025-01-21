@@ -1,24 +1,23 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "kilesduli" <kilesduli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] motif: fix and enable strictDeps, fix cross build
-Date: Tue, 21 Jan 2025 12:52:29 +0000
-Message-ID: <375381.rc1923675849@nixpkgs.nixlore.dev>
-In-Reply-To: <375381.rc1923664659@nixpkgs.nixlore.dev>
-References: <375381@nixpkgs.nixlore.dev> <375381.rc1923664659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: make cairo optional
+Date: Tue, 21 Jan 2025 12:54:00 +0000
+Message-ID: <375289.rc1923678943@nixpkgs.nixlore.dev>
+In-Reply-To: <375289.rc1923379610@nixpkgs.nixlore.dev>
+References: <375289@nixpkgs.nixlore.dev> <375289.rc1923379610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375381#discussion_r1923675849
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375289#discussion_r1923678943
+X-GitHub-Login: kilesduli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/motif/package.nix b/pkgs/by-name/mo/motif/package.nix
-> @@ -90,6 +99,11 @@ stdenv.mkDerivation rec {
->      })
->    ];
->  
-> +  # provide correct configure answers for cross builds
-> +  configureFlags = [
-> +    "ac_cv_func_setpgrp_void=yes"
+> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+> @@ -88,6 +89,8 @@
+>    withTreeSitter ? lib.versionAtLeast version "29",
+>    withWebP ? lib.versionAtLeast version "29",
+>    withX ? !(stdenv.hostPlatform.isDarwin || noGui || withPgtk),
+> +  withCairo ? withX && !withXft,
+> +  withXft ? false,
 
-Thank you so much!
+You are right, cairo make optional is better. I will push later.

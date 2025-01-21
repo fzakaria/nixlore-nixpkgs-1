@@ -1,22 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "networkException" <networkException@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/nextcloud: use LoadCredential to read secrets
-Date: Tue, 21 Jan 2025 12:08:03 +0000
-Message-ID: <367433.r2564414898@nixpkgs.nixlore.dev>
-In-Reply-To: <367433@nixpkgs.nixlore.dev>
-References: <367433@nixpkgs.nixlore.dev>
+Date: Tue, 21 Jan 2025 12:12:43 +0000
+Message-ID: <367433.rc1923609356@nixpkgs.nixlore.dev>
+In-Reply-To: <367433.rc1899162420@nixpkgs.nixlore.dev>
+References: <367433@nixpkgs.nixlore.dev> <367433.rc1899162420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367433#pullrequestreview-2564414898
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367433#discussion_r1923609356
+X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works as expected, thanks :+1: 
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -1020,19 +1052,29 @@ in {
+> [...]
+>            # On Nextcloud ≥ 26, it is not necessary to patch the database files to prevent
+>            # an automatic creation of the database user.
+>            environment.NC_setup_create_db_user = lib.mkIf (nextcloudGreaterOrEqualThan "26") "false";
+>          };
+>          nextcloud-cron = {
+>            after = [ "nextcloud-setup.service" ];
+> +          # FIXME: In contrast to the occ wrapper script running phpCli directly will not
+> +          #        set NEXTCLOUD_CONFIG_DIR correctly currently.
 
-No approval yet though because
-
-* I think a brief entry in the release notes makes sense (I'm probably not the only one with a heavily configured Nextcloud and I had to adjust some parts of my config. Doesn't need much detail in this case, but I'd like to see it mentioned nonetheless)
-* The notify_push thing I don't know much abotu is still unresolved (https://github.com/NixOS/nixpkgs/pull/367433/files#r1895052681): cc @SuperSandro2000 @dasj @helsinki-Jo 
-
-Also cc @britter @dotlambda you may also be interested in taking a look.
+Changed in https://github.com/NixOS/nixpkgs/compare/db42190f5e64dd4c8ce24b138d1195b3e307b1e3..e08ac4cf2a450205b8c7484139cb2d6989d16936

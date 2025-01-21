@@ -1,92 +1,58 @@
-From: "permezel" <permezel@users.noreply.github.com>
+From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libtorch-bin: missing aarch64-unknown-linux-gnu
-Date: Tue, 21 Jan 2025 05:03:21 +0000
-Message-ID: <375429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-rebuild: missing comma
+Date: Tue, 21 Jan 2025 05:06:23 +0000
+Message-ID: <375430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375429
-X-GitHub-Login: permezel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375430
+X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Things done
 
-- Unstable (25.05)
+The missing comma screws up the manpage formatting (`man nixos-rebuild`).
+```text
+       Builder options:
 
-### Describe the bug
-
-Unable to add `libtorch-bin` to my `Asahi NixOS` system.
-
-### Steps to reproduce
+       --verbose, -v, --quiet, --log-format, --no-build-output, -Q, --max-jobs,
+       -j,  --cores,  --keep-going,  -k,  --keep-failed,  -K,  --fallback,  -I,
+       --option--repair, --builders, --accept-flake-config, --print-build-logs,
+       -L, --show-trace, --refresh, --impure, --offline, --no-net
 ```
-%  NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1 nix profile install nixpkgs#libtorch-bin --impure
-error:
-       … while calling the 'derivationStrict' builtin
-         at <nix/derivation-internal.nix>:34:12:
-           33|
-           34|   strict = derivationStrict drvAttrs;
-             |            ^
-           35|
+Note the `--option--repair` instead of `--option, --repair`.
 
-       … while evaluating derivation 'libtorch-2.5.0'
-         whose name attribute is located at /nix/store/sy5yarz13a1zqfdf375l00z6gdwfhdh1-source/pkgs/stdenv/generic/make-derivation.nix:375:7
+cc @amozeo @Profpatsch @thiagokokada
 
-       … while evaluating attribute 'src' of derivation 'libtorch-2.5.0'
-         at /nix/store/sy5yarz13a1zqfdf375l00z6gdwfhdh1-source/pkgs/development/libraries/science/math/libtorch/bin.nix:33:3:
-           32|
-           33|   src = fetchzip srcs."${stdenv.hostPlatform.system}-${device}" or unavailable;
-             |   ^
-           34|
-
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: libtorch is not available for this platform
-```
-### Expected behaviour
-
-I expect it to be installed.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"aarch64-linux"`
- - host os: `Linux 6.12.4-asahi, NixOS, 25.05 (Warbler), 25.05beta738172.eb62e6aa39ea`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-### Notify maintainers
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/375429
+GitHub: https://github.com/NixOS/nixpkgs/pull/375430
+base-commit: 1371a55a7959b1a30b2dd6d6f54893792ba8912c

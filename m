@@ -1,36 +1,29 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyquaternion: Patch for numpy2 support
-Date: Tue, 21 Jan 2025 14:07:07 +0000
-Message-ID: <375540.c2604832763@nixpkgs.nixlore.dev>
-In-Reply-To: <375540@nixpkgs.nixlore.dev>
-References: <375540@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-client: freezes
+Date: Tue, 21 Jan 2025 14:09:42 +0000
+Message-ID: <375503.c2604839165@nixpkgs.nixlore.dev>
+In-Reply-To: <375503@nixpkgs.nixlore.dev>
+References: <375503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375540#issuecomment-2604832763
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375503#issuecomment-2604839165
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> If I manually move config from "/home/thatoo/.local/share/Nextcloud" to "/home/thatoo/.config/Nextcloud" before opening, then I don't get this logs but after rebooting the computer, then it comes back.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+That is a harmless but annoying upstream bug that they are not fixing. https://github.com/nextcloud/desktop/issues/6201
 
-Command: `nixpkgs-review pr 375540`
+> After sometime using nextcloud-client, it freezes and I have to close the process (kill) and reopen it.
 
----
-### `x86_64-linux`
+Cannot reproduce with normal usage on Plasma 6.
 
-  :x: 4 packages failed to build:
+> move between the different nexctcloud accounts and force sync (for example)
 
-- python312Packages.bbox
-- python312Packages.bbox.dist
-- python313Packages.bbox
-- python313Packages.bbox.dist
+Is that required? What if you just switch accounts or just force a sync?
 
-  :white_check_mark: 4 packages built:
+> I'm using Cosmic.
 
-- python312Packages.pyquaternion
-- python312Packages.pyquaternion.dist
-- python313Packages.pyquaternion
-- python313Packages.pyquaternion.dist
+Isn't that alpha?

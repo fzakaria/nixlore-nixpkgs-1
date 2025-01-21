@@ -1,15 +1,19 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.picologging: fix build; python313Packages.psycopg: 3.2.3 -> 3.2.4 ; litestar: build for all python version
-Date: Tue, 21 Jan 2025 10:00:24 +0000
-Message-ID: <374977.c2604226500@nixpkgs.nixlore.dev>
-In-Reply-To: <374977@nixpkgs.nixlore.dev>
-References: <374977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mbrola: 3.3 -> 3.3-unstable-2024-01-29
+Date: Tue, 21 Jan 2025 10:04:43 +0000
+Message-ID: <375038.r2564084083@nixpkgs.nixlore.dev>
+In-Reply-To: <375038@nixpkgs.nixlore.dev>
+References: <375038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374977#issuecomment-2604226500
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375038#pullrequestreview-2564084083
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many packages seemed to fail because selenium. Which is update on the python-update branch. Should we target this to 375144?
+Approved.
+
+Upstream diff looks okay: https://github.com/numediart/MBROLA/compare/3.3...bf17e9e1416a647979ac683657a536e8ca5d880e
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>

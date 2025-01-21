@@ -1,31 +1,15 @@
-From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: update DimitarNestorov
-Date: Tue, 21 Jan 2025 16:22:52 +0000
-Message-ID: <375582.patch.36e0294a0030@nixpkgs.nixlore.dev>
-In-Reply-To: <375582@nixpkgs.nixlore.dev>
-References: <375582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xan: init at 0.42.0
+Date: Tue, 21 Jan 2025 16:24:15 +0000
+Message-ID: <375564.c2605191465@nixpkgs.nixlore.dev>
+In-Reply-To: <375564@nixpkgs.nixlore.dev>
+References: <375564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375582/commits/36e0294a00307044ea28a99a21e730f4baf279a1
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375564#issuecomment-2605191465
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index be08ed0097e9..e926076bf285 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5821,6 +5821,8 @@
-   };
-   DimitarNestorov = {
-     name = "Dimitar Nestorov";
-+    email = "nix@dimitarnestorov.com";
-+    matrix = "@dimitarnestorov:matrix.org";
-     github = "DimitarNestorov";
-     githubId = 8790386;
-   };
+Copying what I said on Matrix: They have cut stable releases, but only on crates.io; see https://crates.io/crates/xan/versions. We should either fetch it from crates.io or identify the Git revision that corresponds to 0.41.0 and bump to that. (Ideally of course we convince upstream to start cutting Git tags.)

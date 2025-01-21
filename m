@@ -1,58 +1,31 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "Stephen Huan" <stephen.huan@cgdct.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-rebuild: missing comma
-Date: Tue, 21 Jan 2025 05:06:23 +0000
-Message-ID: <375430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-rebuild: missing comma
+Date: Tue, 21 Jan 2025 05:06:24 +0000
+Message-ID: <375430.patch.25ecf3dda78f@nixpkgs.nixlore.dev>
+In-Reply-To: <375430@nixpkgs.nixlore.dev>
+References: <375430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375430/commits/25ecf3dda78f16cef9c8dc980d6aae65cdc4e7d1
 X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-The missing comma screws up the manpage formatting (`man nixos-rebuild`).
-```text
-       Builder options:
-
-       --verbose, -v, --quiet, --log-format, --no-build-output, -Q, --max-jobs,
-       -j,  --cores,  --keep-going,  -k,  --keep-failed,  -K,  --fallback,  -I,
-       --option--repair, --builders, --accept-flake-config, --print-build-logs,
-       -L, --show-trace, --refresh, --impure, --offline, --no-net
-```
-Note the `--option--repair` instead of `--option, --repair`.
-
-cc @amozeo @Profpatsch @thiagokokada
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8 | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375430
-base-commit: 1371a55a7959b1a30b2dd6d6f54893792ba8912c
+diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8 b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8
+index a66f27892a1a..bd219998593c 100644
+--- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8
++++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8
+@@ -500,7 +500,7 @@ Builder options:
+ .Fl K Ns ,
+ .Fl -fallback Ns ,
+ .Fl I Ns ,
+-.Fl -option Ns
++.Fl -option Ns ,
+ .Fl -repair Ns ,
+ .Fl -builders Ns ,
+ .Fl -accept-flake-config Ns ,

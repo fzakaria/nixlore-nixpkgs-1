@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "riking" <riking@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dav1d: 1.5.0 -> 1.5.1
-Date: Tue, 21 Jan 2025 07:51:35 +0000
-Message-ID: <375453.patch.0662d80a4e13@nixpkgs.nixlore.dev>
-In-Reply-To: <375453@nixpkgs.nixlore.dev>
-References: <375453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: Fix factorio#113202
+Date: Tue, 21 Jan 2025 07:52:01 +0000
+Message-ID: <375414.rc1923218306@nixpkgs.nixlore.dev>
+In-Reply-To: <375414.rc1923123937@nixpkgs.nixlore.dev>
+References: <375414@nixpkgs.nixlore.dev> <375414.rc1923123937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375453/commits/0662d80a4e138906a4b707437194a16eda0ce36a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375414#discussion_r1923218306
+X-GitHub-Login: riking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/dav1d/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/st/steam/package.nix b/pkgs/by-name/st/steam/package.nix
+> @@ -89,6 +89,10 @@ let
+>        export LIBVA_DRIVERS_PATH=/run/opengl-driver/lib/dri:/run/opengl-driver-32/lib/dri
+>        export VDPAU_DRIVER_PATH=/run/opengl-driver/lib/vdpau:/run/opengl-driver-32/lib/vdpau
+>  
+> +      # This is needed on KDE Plasma + Wayland + SDL 2 Stable to find the cursors properly. Already fixed in SDL3 (cursor-shape-v1) and in Gnome.
+> +      # https://forums.factorio.com/113202
+> +      export XCURSOR_PATH=$(readlink -f /run/current-system/sw)/share/icons
 
-diff --git a/pkgs/by-name/da/dav1d/package.nix b/pkgs/by-name/da/dav1d/package.nix
-index a17e26b2981f..144bbe552a20 100644
---- a/pkgs/by-name/da/dav1d/package.nix
-+++ b/pkgs/by-name/da/dav1d/package.nix
-@@ -27,13 +27,13 @@ assert useVulkan -> withExamples;
- 
- stdenv.mkDerivation rec {
-   pname = "dav1d";
--  version = "1.5.0";
-+  version = "1.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "videolan";
-     repo = pname;
-     rev = version;
--    hash = "sha256-eOMQj88vlgoxguV+eK4iWXFjUPiXwqRTJlhehev+yGY=";
-+    hash = "sha256-qcs9QoZ/uWEQ8l1ChZ8nYctZnnWJ0VvCw1q2rEktC9g=";
-   };
- 
-   outputs = [
+My current understanding is that the readlink needs to happen before the game is launched into the FHS wrapped environment, because it sees a different `/run` but the same `/nix`.
+
+I would welcome help figuring out what would work here to not need the readlink.
+
+Just tested and setting it directly `XCURSOR_PATH=/run/current-system/sw/share/icons %command%` makes the bug return:
+![image](https://github.com/user-attachments/assets/1f565f11-62ab-40ac-9338-a521268858db)
+
+While using the `.override` steam with no launch options works properly:
+![image](https://github.com/user-attachments/assets/275a5f09-a89b-4259-8b1b-52da4ccdfef2)

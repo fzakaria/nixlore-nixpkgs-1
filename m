@@ -1,48 +1,72 @@
-From: "Morgan Helton" <mhelton@gmail.com>
+From: "ghpzin" <ghpzin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] sunshine: fix tray icon and menu links
-Date: Tue, 21 Jan 2025 13:18:37 +0000
-Message-ID: <375532.patch.3cbdad3791dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/tests/sunshine: fix test
+Date: Tue, 21 Jan 2025 13:18:38 +0000
+Message-ID: <375532.patch.1e194e0ffc16@nixpkgs.nixlore.dev>
 In-Reply-To: <375532@nixpkgs.nixlore.dev>
 References: <375532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375532/commits/3cbdad3791dd9d7dd4e3f021b1192538d7ba6b34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375532/commits/1e194e0ffc1683f7c8b104bb9595ee5ccd68c419
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f6262762b2bda19e1ea187d53af0e223d50619c3)
----
- nixos/modules/services/networking/sunshine.nix | 2 ++
- pkgs/top-level/all-packages.nix                | 4 +++-
- 2 files changed, 5 insertions(+), 1 deletion(-)
+- change text in `wait_for_console_text` to prevent sending curl with
+pairing response before moonlight can accept it
+- remove "close moonlight" step as next window stays on top in
+fullscreen, previous window with pairing result does not interfere
+with test. Otherwise it needs OCR or some other way to only do
+`send_key("kp_enter")` after "Pairing complete" window is visible.
+- add different ways to increase chances of successfull OCR: hide icewm
+panel, gxmessage window takes full screen without titlebar or buttons,
+black background, white foreground, consolas font,"ABC" text
+- add `wait_for_console_text` to only run OCR after window is visible
 
-diff --git a/nixos/modules/services/networking/sunshine.nix b/nixos/modules/services/networking/sunshine.nix
-index eaa769246add..2b723b74ce7b 100644
---- a/nixos/modules/services/networking/sunshine.nix
-+++ b/nixos/modules/services/networking/sunshine.nix
-@@ -177,6 +177,8 @@ in
-       startLimitIntervalSec = 500;
-       startLimitBurst = 5;
+(cherry picked from commit 46abca2b83640403d8e449080fbc16bb928f6815)
+---
+ nixos/tests/sunshine.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/tests/sunshine.nix b/nixos/tests/sunshine.nix
+index 96ba81d62068..14e213353871 100644
+--- a/nixos/tests/sunshine.nix
++++ b/nixos/tests/sunshine.nix
+@@ -6,6 +6,7 @@ import ./make-test-python.nix (
+       # test is flaky on aarch64
+       broken = pkgs.stdenv.hostPlatform.isAarch64;
+       maintainers = [ lib.maintainers.devusb ];
++      timeout = 600;
+     };
  
-+      environment.PATH = lib.mkForce null; # don't use default PATH, needed for tray icon menu links to work
-+
-       serviceConfig = {
-         # only add configFile if an application or a setting other than the default port is set to allow configuration from web UI
-         ExecStart = escapeSystemdExecArgs (
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e6b5698939b3..d700947bab97 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19042,7 +19042,9 @@ with pkgs;
+     nodes.sunshine =
+@@ -58,20 +59,23 @@ import ./make-test-python.nix (
  
-   sieveshell = with python3.pkgs; toPythonApplication managesieve;
+       # initiate pairing from moonlight
+       moonlight.execute("moonlight pair sunshine --pin 1234 >&2 & disown")
+-      moonlight.wait_for_console_text("Executing request")
++      moonlight.wait_for_console_text("Executing request.*pair")
  
--  sunshine = callPackage ../by-name/su/sunshine/package.nix { };
-+  sunshine = callPackage ../by-name/su/sunshine/package.nix {
-+    boost = boost185;
-+  };
+       # respond to pairing request from sunshine
+-      sunshine.succeed("curl --insecure -u sunshine:sunshine -d '{\"pin\": \"1234\"}' https://localhost:47990/api/pin")
++      sunshine.succeed("curl --fail --insecure -u sunshine:sunshine -d '{\"pin\": \"1234\"}' https://localhost:47990/api/pin")
  
-   jami = qt6Packages.callPackage ../applications/networking/instant-messengers/jami {
-     # TODO: remove once `udev` is `systemdMinimal` everywhere.
+-      # close moonlight once pairing complete
+-      moonlight.send_key("kp_enter")
++      # wait until pairing is complete
++      moonlight.wait_for_console_text("Executing request.*phrase=pairchallenge")
+ 
++      # hide icewm panel
++      sunshine.send_key("ctrl-alt-h")
+       # put words on the sunshine screen for moonlight to see
+-      sunshine.execute("gxmessage 'hello world' -center -font 'sans 75' >&2 & disown")
++      sunshine.execute("gxmessage ' ABC' -center -font 'consolas 100' -fg '#FFFFFF' -bg '#000000' -borderless -geometry '2000x2000' -buttons \"\" >&2 & disown")
+ 
+       # connect to sunshine from moonlight and look for the words
+       moonlight.execute("moonlight --video-decoder software stream sunshine 'Desktop' >&2 & disown")
+-      moonlight.wait_for_text("hello world")
++      moonlight.wait_for_console_text("Dropping window event during flush")
++      moonlight.wait_for_text("ABC")
+     '';
+   }
+ )

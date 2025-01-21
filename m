@@ -1,18 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules: drop findutils locate support
-Date: Tue, 21 Jan 2025 17:18:04 +0000
-Message-ID: <375544.c2605318905@nixpkgs.nixlore.dev>
-In-Reply-To: <375544@nixpkgs.nixlore.dev>
-References: <375544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] epsonscan2: 6.7.70.0 -> 6.7.70.0-01-2025, pin boost, minor refactor
+Date: Tue, 21 Jan 2025 17:21:24 +0000
+Message-ID: <375409.rc1924115122@nixpkgs.nixlore.dev>
+In-Reply-To: <375409.rc1923073635@nixpkgs.nixlore.dev>
+References: <375409@nixpkgs.nixlore.dev> <375409.rc1923073635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375544#issuecomment-2605318905
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375409#discussion_r1924115122
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would suggest switching to `plocate` as the default package, if there arent any specific reasons to prefer 'mlocate'.
-> It seems close to `mlocate` feature wise, but appears to be the fastest implementation and the one generally recommended nowadays.
+> diff --git a/pkgs/by-name/ep/epsonscan2/package.nix b/pkgs/by-name/ep/epsonscan2/package.nix
+> @@ -25,13 +25,17 @@
+> [...]
+>    pname = "epsonscan2";
+>    description = "Epson Scan 2 scanner driver for many modern Epson scanners and multifunction printers";
+> -  version = "6.7.70.0";
+> +  # Epson updates projects without changing their version numbers.
+> +  # There can be multiple different packages identified by the same
+> +  #version, so we also tag them with the month and year shown in
+> +  # the Epson download page.
+> +  version = "6.7.70.0-01-2025";
 
-I briefly thought about this too and since I couldn't come up with a reason against it, we are going with that 🎉
+Then we just just do what upstream does I guess

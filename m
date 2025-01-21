@@ -1,85 +1,157 @@
-From: "erichelgeson" <erichelgeson@users.noreply.github.com>
+From: "Eric Helgeson" <erichelgeson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] netatalk: 3.1.19 -> 4.1.1
-Date: Tue, 21 Jan 2025 00:31:45 +0000
-Message-ID: <375412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] netatalk: 3.1.19 -> 4.1.1
+Date: Tue, 21 Jan 2025 00:31:46 +0000
+Message-ID: <375412.patch.24652f6279e3@nixpkgs.nixlore.dev>
+In-Reply-To: <375412@nixpkgs.nixlore.dev>
+References: <375412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375412/commits/24652f6279e3b291351e3a71b2f6058d26e6a518
 X-GitHub-Login: erichelgeson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR upgrades netatalk 3.1.19 to 4.1.1. Changelog(s) are here https://github.com/Netatalk/netatalk/releases/tag/netatalk-4-1-1
-
-This upgrade is for the unstable channel. The 3.1.x line will be EoL May 2025 and 3.2.x in Sept 2025 - https://github.com/Netatalk/netatalk?tab=security-ov-file#supported-versions
-
-4.x supersedes 3.x and also re-incorporates 2.x features that were dropped.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I have been working with the netatalk maintainer @rdmark to update and configure the meson build and consulted him for the best defaults for this package.
-
-Tested by
-```bash
-$ cd results
-$ sudo bin/netatalk
-
-$ bin/asip-status localhost
-AFP reply from localhost:548 via IPv6
-Flags: 1  Cmd: 3  ID: 57005
-Reply: DSIGetStatus
-Request ID: 57005
-Machine type: Netatalk4.1.1
-AFP versions: AFP2.2,AFPX03,AFP3.1,AFP3.2,AFP3.3,AFP3.4
-UAMs: DHX2,DHCAST128
-Volume Icon & Mask: Yes
-Flags: 
-    SupportsCopyFile
-    SupportsServerMessages
-    SupportsServerSignature
-    SupportsTCP/IP
-    SupportsSrvrNotifications
-    SupportsOpenDirectory
-    SupportsUTF8Servername
-    SupportsUUIDs
-    SupportsExtSleep
-    SupportsSuperClient
-Server name: nixos
-Signature:
-2d 07 66 99 08 a6 d0 a6 e6 76 70 5e 79 d4 d2 25  -.f......vp^y..%
-                                                  
-Network address: 192.168.1.119 (IPv4 address)
-UTF8 Servername: nixos
-```
 ---
+ pkgs/by-name/ne/netatalk/000-no-suid.patch    | 11 ----
+ .../001-omit-localstatedir-creation.patch     | 19 -------
+ pkgs/by-name/ne/netatalk/package.nix          | 57 +++++++++++--------
+ 3 files changed, 32 insertions(+), 55 deletions(-)
+ delete mode 100644 pkgs/by-name/ne/netatalk/000-no-suid.patch
+ delete mode 100644 pkgs/by-name/ne/netatalk/001-omit-localstatedir-creation.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375412
-base-commit: 4ba8ed78e7bb6af17da138e39f92c87a41f277ce
+diff --git a/pkgs/by-name/ne/netatalk/000-no-suid.patch b/pkgs/by-name/ne/netatalk/000-no-suid.patch
+deleted file mode 100644
+index 194c1f5fac9f..000000000000
+--- a/pkgs/by-name/ne/netatalk/000-no-suid.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+-diff --git a/bin/afppasswd/Makefile.am b/bin/afppasswd/Makefile.am
+-index 578eac1..d17aa22 100644
+---- a/bin/afppasswd/Makefile.am
+-+++ b/bin/afppasswd/Makefile.am
+-@@ -16,5 +16,5 @@ AM_CFLAGS = @SSL_CFLAGS@ -I$(top_srcdir)/sys \
+- 
+- install-exec-hook:
+- if HAVE_OPENSSL
+--	chmod u+s $(DESTDIR)$(bindir)/afppasswd
+-+#	chmod u+s $(DESTDIR)$(bindir)/afppasswd
+- endif
+diff --git a/pkgs/by-name/ne/netatalk/001-omit-localstatedir-creation.patch b/pkgs/by-name/ne/netatalk/001-omit-localstatedir-creation.patch
+deleted file mode 100644
+index 01c4ee9ba478..000000000000
+--- a/pkgs/by-name/ne/netatalk/001-omit-localstatedir-creation.patch
++++ /dev/null
+@@ -1,19 +0,0 @@
+-diff --git a/config/Makefile.am b/config/Makefile.am
+-index c98a2ab..58b7f0a 100644
+---- a/config/Makefile.am
+-+++ b/config/Makefile.am
+-@@ -36,10 +36,10 @@ endif
+- #
+- 
+- install-data-local: install-config-files
+--	mkdir -pm 0755 $(DESTDIR)$(localstatedir)/netatalk/
+--	mkdir -pm 0755 $(DESTDIR)$(localstatedir)/netatalk/CNID/
+--	$(INSTALL_DATA) $(srcdir)/README $(DESTDIR)$(localstatedir)/netatalk/
+--	$(INSTALL_DATA) $(srcdir)/README $(DESTDIR)$(localstatedir)/netatalk/CNID/
+-+#	mkdir -pm 0755 $(DESTDIR)$(localstatedir)/netatalk/
+-+#	mkdir -pm 0755 $(DESTDIR)$(localstatedir)/netatalk/CNID/
+-+#	$(INSTALL_DATA) $(srcdir)/README $(DESTDIR)$(localstatedir)/netatalk/
+-+#	$(INSTALL_DATA) $(srcdir)/README $(DESTDIR)$(localstatedir)/netatalk/CNID/
+- 
+- uninstall-local:
+- 	@for f in $(CONFFILES) $(GENFILES); do \
+diff --git a/pkgs/by-name/ne/netatalk/package.nix b/pkgs/by-name/ne/netatalk/package.nix
+index b181486b9e49..d8a06bc01513 100644
+--- a/pkgs/by-name/ne/netatalk/package.nix
++++ b/pkgs/by-name/ne/netatalk/package.nix
+@@ -13,29 +13,31 @@
+   pam,
+   perl,
+   pkg-config,
+-  python3,
++  meson,
++  ninja,
++  file,
++  cracklib,
++  cups,
++  libtirpc,
++  openldap,
++  glib,
++  dbus,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "netatalk";
+-  version = "3.1.19";
++  version = "4.1.1";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/netatalk/netatalk/netatalk-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-p0pzHwnjNNWPsWRBflgaZB+ijMP5bF99TEdLs4mVKsI=";
++    url = "mirror://sourceforge/netatalk/netatalk/netatalk-${finalAttrs.version}.tar.xz";
++    hash = "sha256-LI0xIkWzmotzSsmo60URC8A94wiJKOV0MQqZDTuAAkE=";
+   };
+ 
+-  patches = [
+-    ./000-no-suid.patch
+-    ./001-omit-localstatedir-creation.patch
+-  ];
+-
+   nativeBuildInputs = [
+-    autoreconfHook
+     pkg-config
+-    perl
+-    python3
+-    python3.pkgs.wrapPython
++    meson
++    ninja
++    file
+   ];
+ 
+   buildInputs = [
+@@ -47,26 +49,31 @@ stdenv.mkDerivation (finalAttrs: {
+     libiconv
+     openssl
+     pam
++    cracklib
++    cups
++    libtirpc
++    openldap
++    glib
++    perl
++    dbus
+   ];
+ 
+-  configureFlags = [
+-    "--with-bdb=${db.dev}"
+-    "--with-ssl-dir=${openssl.dev}"
+-    "--with-lockfile=/run/lock/netatalk"
+-    "--localstatedir=/var/lib"
++  mesonFlags = [
++    "-Dwith-appletalk=true"
++    "-Dwith-bdb-path=${db.out}"
++    "-Dwith-bdb-include-path=${db.dev}/include"
++    "-Dwith-install-hooks=false"
++    "-Dwith-init-hooks=false"
++    "-Dwith-lockfile-path=/run/lock/"
++    "-Dwith-cracklib=true"
++    "-Dwith-cracklib-path=${cracklib.out}"
+   ];
+ 
+-  postInstall = ''
+-    sed -i -e "s%/usr/bin/env python%${python3}/bin/python3%" $out/bin/afpstats
+-    buildPythonPath ${python3.pkgs.dbus-python}
+-    patchPythonScript $out/bin/afpstats
+-  '';
+-
+   enableParallelBuilding = true;
+ 
+   meta = with lib; {
+     description = "Apple Filing Protocol Server";
+-    homepage = "http://netatalk.sourceforge.net/";
++    homepage = "https://netatalk.io/";
+     license = licenses.gpl2Plus;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ jcumming ];

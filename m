@@ -1,49 +1,115 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/earlyoom: fix desktop notification and add tests
-Date: Tue, 21 Jan 2025 22:05:57 +0000
-Message-ID: <375649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixosTests.earlyoom: migrate to runTest and set OOMScoreAdjust
+Date: Tue, 21 Jan 2025 22:05:58 +0000
+Message-ID: <375649.patch.992ce68d9353@nixpkgs.nixlore.dev>
+In-Reply-To: <375649@nixpkgs.nixlore.dev>
+References: <375649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375649/commits/992ce68d9353749f154208203de579aaafc6b7cb
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As in title. Fixes #374959
-
-Unresolved: The test produces a screenshot for manual assessment, but it is non-deterministic because the notification includes a PID. Should we keep or remove it?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix |  2 +-
+ nixos/tests/earlyoom.nix  | 71 +++++++++++++++++++--------------------
+ 2 files changed, 36 insertions(+), 37 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375649
-base-commit: 7f67e68fe69e4f79dfabfad674f451ccd0d6c358
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index dd117cca93b8..bf52a27addcd 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -291,7 +291,7 @@ in {
+   druid = handleTestOn [ "x86_64-linux" ] ./druid {};
+   drbd-driver = handleTest ./drbd-driver.nix {};
+   dublin-traceroute = handleTest ./dublin-traceroute.nix {};
+-  earlyoom = handleTestOn ["x86_64-linux"] ./earlyoom.nix {};
++  earlyoom = runTestOn ["x86_64-linux"] ./earlyoom.nix;
+   early-mount-options = handleTest ./early-mount-options.nix {};
+   ec2-config = (handleTestOn ["x86_64-linux"] ./ec2.nix {}).boot-ec2-config or {};
+   ec2-nixops = (handleTestOn ["x86_64-linux"] ./ec2.nix {}).boot-ec2-nixops or {};
+diff --git a/nixos/tests/earlyoom.nix b/nixos/tests/earlyoom.nix
+index 259fb5aa5d44..ef5f75db46e4 100644
+--- a/nixos/tests/earlyoom.nix
++++ b/nixos/tests/earlyoom.nix
+@@ -1,43 +1,42 @@
+-import ./make-test-python.nix (
+-  { lib, ... }:
+-  {
+-    name = "earlyoom";
+-    meta = {
+-      maintainers = with lib.maintainers; [
+-        ncfavier
+-        AndersonTorres
+-        oxalica
+-      ];
+-    };
++{ lib, ... }:
++{
++  name = "earlyoom";
++  meta = {
++    maintainers = with lib.maintainers; [
++      ncfavier
++      AndersonTorres
++      oxalica
++    ];
++  };
+ 
+-    nodes.machine =
+-      { pkgs, ... }:
+-      {
+-        # Limit VM resource usage.
+-        virtualisation.memorySize = 1024;
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      # Limit VM resource usage.
++      virtualisation.memorySize = 1024;
+ 
+-        services.earlyoom = {
+-          enable = true;
+-          # Use SIGKILL, or `tail` will catch SIGTERM and exit successfully.
+-          freeMemKillThreshold = 90;
+-        };
++      services.earlyoom = {
++        enable = true;
++        # Use SIGKILL, or `tail` will catch SIGTERM and exit successfully.
++        freeMemKillThreshold = 90;
++      };
+ 
+-        systemd.services.testbloat = {
+-          description = "Create a lot of memory pressure";
+-          serviceConfig = {
+-            ExecStart = "${pkgs.coreutils}/bin/tail /dev/zero";
+-          };
++      systemd.services.testbloat = {
++        description = "Create a lot of memory pressure";
++        serviceConfig = {
++          OOMScoreAdjust = 1000;
++          ExecStart = "${pkgs.coreutils}/bin/tail /dev/zero";
+         };
+       };
++    };
+ 
+-    testScript = ''
+-      machine.wait_for_unit("earlyoom.service")
++  testScript = ''
++    machine.wait_for_unit("earlyoom.service")
+ 
+-      with subtest("earlyoom should kill the bad service"):
+-          machine.fail("systemctl start --wait testbloat.service")
+-          assert machine.get_unit_info("testbloat.service")["Result"] == "signal"
+-          output = machine.succeed('journalctl -u earlyoom.service -b0')
+-          assert 'low memory! at or below SIGKILL limits' in output
+-    '';
+-  }
+-)
++    with subtest("earlyoom should kill the bad service"):
++        machine.fail("systemctl start --wait testbloat.service")
++        assert machine.get_unit_info("testbloat.service")["Result"] == "signal"
++        output = machine.succeed('journalctl -u earlyoom.service -b0')
++        assert 'low memory! at or below SIGKILL limits' in output
++  '';
++}

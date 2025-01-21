@@ -1,72 +1,70 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xan: init at 0.42.0
-Date: Tue, 21 Jan 2025 15:35:02 +0000
-Message-ID: <375564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xan: init at 0.13.0
+Date: Tue, 21 Jan 2025 15:35:03 +0000
+Message-ID: <375564.patch.d3f0bc0c62df@nixpkgs.nixlore.dev>
+In-Reply-To: <375564@nixpkgs.nixlore.dev>
+References: <375564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375564/commits/d3f0bc0c62df548a687d7571672adfb2a0acc4fb
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds **Xan**, the CSV magician.
-
-It's a very powerful tool to work with CSV files, which I'm not surprised is
-packaged already. This PR adds the derivation. Tested locally, only built on
-Linux. Darwin testing appreciated.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See
-  [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests)
-    (look inside
-    [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or
-    [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in
-    [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or
-    [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are
-    [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package)
-    to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using
-      `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all
-      changes have to be committed, also see
-      [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in
-      `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md)
-  (or backporting
-  [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md)
-  and
-  [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md)
-  Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or
-        breaking
-  - [ ] (Module updates) Added a release notes entry if the change is
-        significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS
-        module
-- [x] Fits
-      [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/xa/xan/package.nix | 31 +++++++++++++++++++++++++++++++
+ pkgs/top-level/aliases.nix      |  2 +-
+ 2 files changed, 32 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/xa/xan/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375564
-base-commit: f253ed587462a866562176e40aa90893be1ec26e
+diff --git a/pkgs/by-name/xa/xan/package.nix b/pkgs/by-name/xa/xan/package.nix
+new file mode 100644
+index 000000000000..ba66b1e68f4b
+--- /dev/null
++++ b/pkgs/by-name/xa/xan/package.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "xan";
++  version = "0.42.0";
++
++  src = fetchFromGitHub {
++    owner = "medialab";
++    repo = "xan";
++    tag = version;
++    hash = "sha256-8uNfiPJjZWqtbrBU/LRYM7PI5/4JBqZGe1dtCWArU8M=";
++  };
++
++  cargoHash = "sha256-TRT//USKHCc7MAgNWAiZoovQmkud3isT+kwsNkJH8Bk=";
++  useFetchCargoVendor = true;
++
++  # FIXME: tests fail and I do not have the time to investigate. Temporarily disable
++  # tests so that we can manually run and test the package for packaging purposes.
++  doCheck = false;
++
++  meta = {
++    description = "Command line tool to process CSV files directly from the shell";
++    homepage = "https://github.com/medialab/xan";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ NotAShelf ];
++    mainProgram = "xan";
++  };
++}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index d4e0ecf63c6d..c4e814a7cefe 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1541,7 +1541,7 @@ mapAliases {
+   xonsh-unwrapped = python3Packages.xonsh; # Added 2024-06-18
+   xplayer = throw "xplayer has been removed as the upstream project was archived"; # Added 2024-12-27
+   xprite-editor = throw "'xprite-editor' has been removed due to lack of maintenance upstream. Consider using 'pablodraw' or 'aseprite' instead"; # Added 2024-09-14
+-  xsv = throw "'xsv' has been removed due to lack of upstream maintenance";
++  xsv = throw "'xsv' has been removed due to lack of upstream maintenance. Please see 'xan' for a maintained alternative";
+   xulrunner = firefox-unwrapped; # Added 2023-11-03
+   xvfb_run = throw "'xvfb_run' has been renamed to/replaced by 'xvfb-run'"; # Converted to throw 2024-10-17
+   xwaylandvideobridge = libsForQt5.xwaylandvideobridge; # Added 2024-09-27

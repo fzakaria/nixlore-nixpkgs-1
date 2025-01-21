@@ -1,15 +1,21 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "thomaseizinger" <thomaseizinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: earlyoom: not notifying with enableNotifications
-Date: Tue, 21 Jan 2025 02:37:05 +0000
-Message-ID: <374959.c2603506442@nixpkgs.nixlore.dev>
-In-Reply-To: <374959@nixpkgs.nixlore.dev>
-References: <374959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/firezone: init module and packages
+Date: Tue, 21 Jan 2025 03:50:55 +0000
+Message-ID: <374647.c2603602170@nixpkgs.nixlore.dev>
+In-Reply-To: <374647@nixpkgs.nixlore.dev>
+References: <374647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374959#issuecomment-2603506442
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374647#issuecomment-2603602170
+X-GitHub-Login: thomaseizinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably an upstream issue then and not with the nixos module. Although, supposedly it works for someone on arch here: https://github.com/rfjakob/earlyoom/issues/270#issuecomment-2103150638. I'll leave this issue open to track until it's fixed in nixos.
+> * **firezone-server-api: init at unstable-2025-01-19**
+> * **firezone-server-domain: init at unstable-2025-01-19**
+> * **firezone-server-web: init at unstable-2025-01-19**
+
+We refer to these component as the "portal" and the "control plane (api)". Those are also the terms we use in our KB: https://www.firezone.dev/kb/architecture/core-components
+
+Might be worth sticking to the same terminology here :)

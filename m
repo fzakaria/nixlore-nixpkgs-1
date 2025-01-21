@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parca-debuginfo: 0.11.0 -> 0.12.0
-Date: Tue, 21 Jan 2025 16:04:18 +0000
-Message-ID: <375573.patch.a6aa96ebe17b@nixpkgs.nixlore.dev>
-In-Reply-To: <375573@nixpkgs.nixlore.dev>
-References: <375573@nixpkgs.nixlore.dev>
+Subject: Package request: magnetico-tgragnato
+Date: Tue, 21 Jan 2025 16:06:25 +0000
+Message-ID: <375574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375573/commits/a6aa96ebe17bf4d843630cff09cb344700764465
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375574
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/parca-debuginfo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/pa/parca-debuginfo/package.nix b/pkgs/by-name/pa/parca-debuginfo/package.nix
-index 1e54225374c1..f3a2a69fe3f2 100644
---- a/pkgs/by-name/pa/parca-debuginfo/package.nix
-+++ b/pkgs/by-name/pa/parca-debuginfo/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "parca-debuginfo";
--  version = "0.11.0";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "parca-dev";
-     repo = "parca-debuginfo";
-     tag = "v${version}";
--    hash = "sha256-gL1BgDtEf2Q7yxzpoiTJY+nsRlsWv3zYzLVvaVijMDM=";
-+    hash = "sha256-FXi/iLVDdzyfClRD1tk0FQ9oF5zxW2dfGl4JuDPyZQE=";
-   };
- 
--  vendorHash = "sha256-xtKkKhKQmZcCIFTOH+oM5a2cPlAWlJPRNQWfrAl2948=";
-+  vendorHash = "sha256-bH7Y1y9BDMQJGtYfEaSrq+sWVLnovvV/uGbutJUXV2w=";
- 
-   ldflags = [
-     "-X=main.version=${version}"
+- Unstable (25.05)
+
+### Describe the package
+
+A highly active and updated fork of Magnetico - A autonomous (self-hosted) BitTorrent DHT search engine suite.
+
+### Upstream homepage
+
+https://tgragnato.it/magnetico
+
+### Source URL
+
+https://github.com/tgragnato/magnetico
+
+### License
+
+agpl-3.0
+
+### Platforms
+
+aarch64-linux, x86_64-darwin, x86_64-linux, Exotic, aarch64-darwin
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/375574

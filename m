@@ -1,40 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wangle: 2025.01.06.00 -> 2025.01.27.00
-Date: Tue, 21 Jan 2025 14:12:34 +0000
-Message-ID: <375545.patch.bbae80ff6513@nixpkgs.nixlore.dev>
-In-Reply-To: <375545@nixpkgs.nixlore.dev>
-References: <375545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost: Fix compilation to 32-bit ARM with clang in downstream packages
+Date: Tue, 21 Jan 2025 14:13:39 +0000
+Message-ID: <375322.rc1923804998@nixpkgs.nixlore.dev>
+In-Reply-To: <375322.rc1922563121@nixpkgs.nixlore.dev>
+References: <375322@nixpkgs.nixlore.dev> <375322.rc1922563121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375545/commits/bbae80ff651353c44b9e70c714fcdb1e662e3822
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375322#discussion_r1923804998
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wangle/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
+> @@ -289,6 +289,20 @@ stdenv.mkDerivation {
+>        EOF
+>      '';
+>  
+> +  # Fix compilation to 32-bit ARM with clang in downstream packages
+> +  # https://github.com/ned14/outcome/pull/308
+> +  # https://github.com/boostorg/json/pull/1064
+> +  postPatch = lib.optionalString (lib.versionAtLeast version "1.87") ''
 
-diff --git a/pkgs/by-name/wa/wangle/package.nix b/pkgs/by-name/wa/wangle/package.nix
-index 5d1a723a1b82..ed13b75dd263 100644
---- a/pkgs/by-name/wa/wangle/package.nix
-+++ b/pkgs/by-name/wa/wangle/package.nix
-@@ -23,7 +23,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wangle";
--  version = "2025.01.06.00";
-+  version = "2025.01.27.00";
- 
-   outputs = [
-     "out"
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "facebook";
-     repo = "wangle";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-H10BwlKypOuxqrV8BpeJd7gWUqYrCaoW0HwV4I7nxu0=";
-+    hash = "sha256-aZnDqMQ2Xh/v5zhyvR8ovHgISjTy8eGoGXg69Ee3Ejk=";
-   };
- 
-   patches = [
+Sounds good to me, then. We can revisit once things land.

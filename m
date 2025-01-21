@@ -1,28 +1,33 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] libgit2: 1.8.4 -> 1.9.0 (also pygit2 update)
-Date: Tue, 21 Jan 2025 00:02:15 +0000
-Message-ID: <373096.c2603382752@nixpkgs.nixlore.dev>
-In-Reply-To: <373096@nixpkgs.nixlore.dev>
-References: <373096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nyan: init at 0.3.1
+Date: Tue, 21 Jan 2025 00:33:11 +0000
+Message-ID: <373312.c2603407619@nixpkgs.nixlore.dev>
+In-Reply-To: <373312@nixpkgs.nixlore.dev>
+References: <373312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373096#issuecomment-2603382752
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373312#issuecomment-2603407619
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FINALLY
+## `nixpkgs-review` result
 
---------- Report for 'x86_64-linux' ---------
-2 packages marked as broken and skipped:
-python312Packages.dvc-gdrive python312Packages.dvc-gdrive.dist
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-1 package blacklisted:
-nixos-install-tools
+Command: `nixpkgs-review pr 373312`
 
-153 packages failed to build:
-am2rlauncher appvm cabal2nix cachix cantor cargo-generate cargo-update charmcraft charmcraft.dist colmena darkradiant devenv dvc dvc-with-remotes dvc-with-remotes.dist dvc.dist edopro gcalcli gcalcli.dist gex git-annex-metadata-gui git-annex-metadata-gui.dist git-mit git-warp-time git-warp-time.dev git-warp-time.doc git-warp-time.man gitbutler gitg glamoroustoolkit gnome-builder gnome-builder.devdoc guile-git guix hci hercules-ci-agent hydra hydra.doc jami jujutsu justbuild kicad kicad-small kicad-testing kicad-testing-small kicad-unstable kicad-unstable-small kicadAddons.kikit kicadAddons.kikit-library kikit kikit.dist labplot latte-dock lazyjj libgit2-glib libgit2-glib.dev libgit2-glib.devdoc libsForQt5.kdeplasma-addons libsForQt5.kinfocenter libsForQt5.plasma-desktop luarocks-packages-updater luarocks-packages-updater.dist nil niv nix-eval-jobs nix-fast-build nix-fast-build.dist nix-init nix-prefetch-bzr nix-prefetch-scripts nix-serve-ng nix-update-source nix-update-source.dist nixStatic nixStatic.dev nixStatic.doc nixStatic.man nixVersions.git nixVersions.git.debug nixVersions.git.dev nixVersions.git.doc nixVersions.git.man nixVersions.latest nixVersions.latest.debug nixVersions.latest.dev nixVersions.latest.doc nixVersions.latest.man pantheon-tweaks pantheon.elementary-code pantheon.elementary-files pantheon.elementary-files.dev poac python312Packages.craft-application python312Packages.craft-application.dist python312Packages.dvc-hdfs python312Packages.dvc-hdfs.dist python312Packages.dvclive python312Packages.dvclive.dist python312Packages.gftools python312Packages.gftools.dist python312Packages.git-annex-adapter python312Packages.git-annex-adapter.dist python312Packages.gto python312Packages.gto.dist python312Packages.kicad python312Packages.mmcv python312Packages.mmcv.dist python312Packages.mmengine python312Packages.mmengine.dist python312Packages.nix-kernel python312Packages.nix-kernel.dist python312Packages.notobuilder python312Packages.notobuilder.dist python312Packages.pcbnewtransition python312Packages.pcbnewtransition.dist python312Packages.scmrepo python312Packages.scmrepo.dist python313Packages.craft-application python313Packages.craft-application.dist python313Packages.gftools python313Packages.gftools.dist python313Packages.git-annex-adapter python313Packages.git-annex-adapter.dist python313Packages.gto python313Packages.gto.dist python313Packages.kicad python313Packages.nix-kernel python313Packages.nix-kernel.dist python313Packages.notobuilder python313Packages.notobuilder.dist python313Packages.pcbnewtransition python313Packages.pcbnewtransition.dist python313Packages.scmrepo python313Packages.scmrepo.dist rockcraft rockcraft.dist sbomnix sbomnix.dist snapcraft snapcraft.dist sourcehut.gitsrht sourcehut.gitsrht.dist sourcehut.listssrht sourcehut.listssrht.dist sourcehut.mansrht sourcehut.mansrht.dist terminal-typeracer vala-language-server vulnix vulnix.dist vulnix.doc vulnix.man zon2nix
+---
+### `x86_64-linux`
 
-255 packages built:
-amarok amarok.doc amp attic-client attic-server biome bower2nix breath-theme broot bundix cached-nix-shell cargo-codspeed cargo-duplicates cargo-local-registry cargo-raze cargo-release cargo-ui cargo-unused-features chickenPackages_5.chickenEggs.git chirpstack-concentratord ciel cocogitto colloid-kde colloid-kde.sddm commafeed common-updater-scripts crate2nix criterion criterion.dev crystal2nix debase disko dub-to-nix dydisnix envision envision-unwrapped eureka-ideas felix-fm ffizer forgejo-cli fritzing fusionInventory fw gallia gallia.dist git-agecrypt git-dive git-igitt git-instafix git-series git-trim gitfs gitfs.dist gitless gitless.dist gitstatus gitu glpi-agent gnuastro gql graphite-kde-theme home-manager horizon-eda intelli-shell josh kbibtex kcl kdePackages.calligra kdePackages.calligra.debug kdePackages.calligra.dev kdePackages.calligra.devtools kdePackages.kup kdePackages.kup.debug kdePackages.kup.dev kdePackages.kup.devtools klayout kup l2md layan-kde libgit2 libgit2.dev libgit2.lib libnixxml libsForQt5.akregator libsForQt5.akregator.dev libsForQt5.applet-window-appmenu libsForQt5.bismuth libsForQt5.dolphin libsForQt5.dolphin-plugins libsForQt5.dolphin-plugins.dev libsForQt5.dolphin.dev libsForQt5.dragon libsForQt5.dragon.dev libsForQt5.kate libsForQt5.kde-cli-tools libsForQt5.kdepim-addons libsForQt5.kdev-php libsForQt5.kdev-python libsForQt5.kdevelop libsForQt5.kdevelop-unwrapped libsForQt5.khotkeys libsForQt5.khotkeys.bin libsForQt5.khotkeys.dev libsForQt5.kig libsForQt5.kmail libsForQt5.kmail-account-wizard libsForQt5.kmail.doc libsForQt5.kmenuedit libsForQt5.kompare libsForQt5.kompare.dev libsForQt5.kontact libsForQt5.krohnkite libsForQt5.ktexteditor libsForQt5.ktexteditor.bin libsForQt5.ktexteditor.dev libsForQt5.ktouch libsForQt5.kwin-dynamic-workspaces libsForQt5.kwin-tiling libsForQt5.kzones libsForQt5.parachute libsForQt5.pim-data-exporter libsForQt5.plasma-bigscreen libsForQt5.plasma-browser-integration libsForQt5.plasma-disks libsForQt5.plasma-disks.bin libsForQt5.plasma-disks.dev libsForQt5.plasma-mobile libsForQt5.plasma-remotecontrollers libsForQt5.plasma-sdk libsForQt5.plasma-workspace libsForQt5.plasma-workspace.dev libsForQt5.powerdevil libsForQt5.rocs libsForQt5.systemsettings libsForQt5.systemsettings.bin libsForQt5.systemsettings.dev libsForQt5.umbrello libsForQt5.xdg-desktop-portal-kde lightly-boehs lightly-qt lua51Packages.luarocks-nix lua52Packages.luarocks-nix lua53Packages.luarocks-nix lua54Packages.luarocks-nix luajitPackages.luarocks-nix mercurialFull nim_lk nix nix-binary-cache nix-bundle nix-direnv nix-du nix-forecast nix-index nix-inspect nix-pin nix-plugin-pijul nix-plugins nix-prefetch nix-prefetch-cvs nix-prefetch-docker nix-prefetch-git nix-prefetch-hg nix-prefetch-svn nix-required-mounts nix-required-mounts.dist nix-serve nix-template nix-unit nix-update nix-update.dist nix-visualize nix-visualize.dist nix-web nix.debug nix.dev nix.doc nix.man nixci nixd nixos-anywhere nixos-generators nixos-option nixos-rebuild nixos-rebuild-ng nixos-rebuild-ng.dist nixos-shell nixpkgs-hammering nixpkgs-manual nixpkgs-review nixpkgs-review.dist nixt nixt.dev nixtract node2nix nordic nordic.sddm npins nuget-to-json nuget-to-nix nurl nvfetcher outline oxide-rs panamax pharo pijul pixi plasticity powerline powerline-rs powerline.dist pragtical prefetch-yarn-deps projectable public-inbox public-inbox.devdoc public-inbox.sa_config python312Packages.horizon-eda python312Packages.pygit2 python312Packages.pygit2.dist python313Packages.horizon-eda python313Packages.powerline python313Packages.powerline.dist python313Packages.pygit2 python313Packages.pygit2.dist rustdesk sbclPackages.cl-git siketyan-ghr siril stagit subsurface swiftPackages.swiftpm2nix tartufo tartufo.dist terranix tinymist tui-journal turtle turtle.dist typescript-language-server update-nix-fetchgit update-python-libraries vimPlugins.fugit2-nvim vimPlugins.typescript-tools-nvim vimPlugins.typst-preview-nvim vimPlugins.vim-clap vimPluginsUpdater vscode-extensions.myriad-dreamin.tinymist wacomtablet wp4nix yarn2nix zed-editor zed-editor.remote_server zsh-powerlevel10k
+  :white_check_mark: 1 package built:
+
+- nyan
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nyan

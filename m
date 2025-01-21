@@ -1,30 +1,21 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "arbv" <arbv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fum: init at 0.4.3
-Date: Tue, 21 Jan 2025 14:48:07 +0000
-Message-ID: <375329.rc1923864484@nixpkgs.nixlore.dev>
-In-Reply-To: <375329.patch.036dea4e0d50@nixpkgs.nixlore.dev>
-References: <375329@nixpkgs.nixlore.dev> <375329.patch.036dea4e0d50@nixpkgs.nixlore.dev>
+Subject: Re: ollama-rocm: Ollama-rocm 0.5.4 is broken (at least for me on RX 7900 XTX), while 0.5.1 still works
+Date: Tue, 21 Jan 2025 14:57:42 +0000
+Message-ID: <375359.c2604964158@nixpkgs.nixlore.dev>
+In-Reply-To: <375359@nixpkgs.nixlore.dev>
+References: <375359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375329#discussion_r1923864484
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375359#issuecomment-2604964158
+X-GitHub-Login: arbv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fu/fum/package.nix b/pkgs/by-name/fu/fum/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  ];
-> +
-> +  doCheck = false;
-> +
-> +  meta = {
-> +    description = "Fully ricable tui-based music client";
-> +    homepage = "https://github.com/qxb3/fum";
-> +    license = lib.licenses.mit;
+> Think this was already fixed in https://github.com/NixOS/nixpkgs/pull/373234
+> 
+> PR tracker: https://nixpk.gs/pr-tracker.html?pr=373234
 
-```suggestion
-    license = lib.licenses.mit;
-    mainProgram = "fum";
-```
+Thanks! Glad yo hear that!
+
+Waiting for it to arrive to unstable.

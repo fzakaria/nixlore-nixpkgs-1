@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] juju: 3.6.1 -> 3.6.2
-Date: Tue, 21 Jan 2025 18:26:14 +0000
-Message-ID: <375612.patch.de25b6a94bbb@nixpkgs.nixlore.dev>
-In-Reply-To: <375612@nixpkgs.nixlore.dev>
-References: <375612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] displayplacer: init at 1.4.0
+Date: Tue, 21 Jan 2025 18:27:35 +0000
+Message-ID: <375601.rc1924194847@nixpkgs.nixlore.dev>
+In-Reply-To: <375601.patch.e39bdd259885@nixpkgs.nixlore.dev>
+References: <375601@nixpkgs.nixlore.dev> <375601.patch.e39bdd259885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375612/commits/de25b6a94bbb593763d7be3b1ded151720addf2a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375601#discussion_r1924194847
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ju/juju/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/di/displayplacer/package.nix b/pkgs/by-name/di/displayplacer/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  pname = "displayplacer";
+> +  version = "1.4.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "jakehilborn";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-BYq8lrS8yE9ARCdAvZxiuC/2vRv6uha++WwKfM37gC0=";
 
-diff --git a/pkgs/by-name/ju/juju/package.nix b/pkgs/by-name/ju/juju/package.nix
-index e54327fee545..9394c7823218 100644
---- a/pkgs/by-name/ju/juju/package.nix
-+++ b/pkgs/by-name/ju/juju/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "juju";
--  version = "3.6.1";
-+  version = "3.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "juju";
-     repo = "juju";
-     rev = "v${version}";
--    hash = "sha256-eq7C3F/OJWF/HWMO9I+yTlXeskO1xuTKGhmoNNGQcyM=";
-+    hash = "sha256-qARy8c24VLE+Gmsszkvlwkh5Oo+sozoptjMIa4OiBfc=";
-   };
- 
--  vendorHash = "sha256-+2MeUq+r0/2I8C/8IVZTxrKIZTS36P/9XHM2X41AZPE=";
-+  vendorHash = "sha256-O7EGhy5bmTeUvlxpX0cv2kmeKDvPzilZxk0mTuyJCP8=";
- 
-   subPackages = [
-     "cmd/juju"
+```suggestion
+    repo = "displayplacer";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-BYq8lrS8yE9ARCdAvZxiuC/2vRv6uha++WwKfM37gC0=";
+```

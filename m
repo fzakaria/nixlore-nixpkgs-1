@@ -1,17 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taglib: 1.13.1 -> 2.0.2, taglib_1: init at 1.13.1
-Date: Tue, 21 Jan 2025 14:24:45 +0000
-Message-ID: <373837.c2604878809@nixpkgs.nixlore.dev>
-In-Reply-To: <373837@nixpkgs.nixlore.dev>
-References: <373837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ags: 1.8.2 -> 2.2.1
+Date: Tue, 21 Jan 2025 16:27:40 +0000
+Message-ID: <373562.rc1924032718@nixpkgs.nixlore.dev>
+In-Reply-To: <373562.rc1920990601@nixpkgs.nixlore.dev>
+References: <373562@nixpkgs.nixlore.dev> <373562.rc1920990601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373837#issuecomment-2604878809
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373562#discussion_r1924032718
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Doing a proper review for the bump was not possible for me, fetching all the deps & rebuilding everything that relies on gst-plugins-good is too much for my drive. I've instead just grepped for taglib, identified & built the derivations as best as I could, and fixed them / pinned them to the older taglib as needed.
+> diff --git a/pkgs/by-name/ag/ags/package.nix b/pkgs/by-name/ag/ags/package.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +    writers.writeNu "datadirs"
+> +      # nu
+> +      ''
+> +        $env.XDG_DATA_DIRS
+> +        | split row ":"
+> +        | filter { $"($in)/gir-1.0" | path exists }
+> +        | str join ":"
+> +      '';
 
-FWIW, I have included the taglib 2.x update in my local checkout for about a month already, and the only failure I noticed thus far is the libvlc one you already fix here. I think just checking all direct dependents of taglib will already uncover >90% of breakage. Certainly good enough for then merging into `staging`.
+At this point I am tempted to @jtojnar  for intel.

@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacectl: 1.8.0 -> 1.9.0
-Date: Tue, 21 Jan 2025 20:09:23 +0000
-Message-ID: <375599.merged.1737490163@nixpkgs.nixlore.dev>
-In-Reply-To: <375599@nixpkgs.nixlore.dev>
-References: <375599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshs: 4.5.1 -> 4.7.2
+Date: Tue, 21 Jan 2025 20:09:52 +0000
+Message-ID: <375598.c2605641634@nixpkgs.nixlore.dev>
+In-Reply-To: <375598@nixpkgs.nixlore.dev>
+References: <375598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375598#issuecomment-2605641634
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26ef8c7b73ba75712c968aa97df6d14381199ab3.
+Version test is failing.

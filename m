@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pygame-sdl2: 2.1.0 -> 8.3.1.24090601; modernize derivation
-Date: Tue, 21 Jan 2025 10:32:32 +0000
-Message-ID: <374642.c2604333489@nixpkgs.nixlore.dev>
-In-Reply-To: <374642@nixpkgs.nixlore.dev>
-References: <374642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.picologging: fix build; python313Packages.psycopg: 3.2.3 -> 3.2.4 ; litestar: build for all python version
+Date: Tue, 21 Jan 2025 10:33:36 +0000
+Message-ID: <374977.c2604336095@nixpkgs.nixlore.dev>
+In-Reply-To: <374977@nixpkgs.nixlore.dev>
+References: <374977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374642#issuecomment-2604333489
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374977#issuecomment-2604336095
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`isPy27` is true for Python2 (PyPy2 will probably be supported longer than any CPython3 versions fully-language compatible with the currently existing ones) and false for Python3 (CPython3 and PyPy3).
-
-In general, this derivation is supposed to be called via its python-packages reference, so `python3Packages.pygame_sdl2` (for the default version of python3).
+@autra I'm not sure what you said for numpy. propagatedBuildInputs and dependencies are the same according to https://github.com/NixOS/nixpkgs/blob/d9e47de23efc3fbc57c79a5cfa4726fb4ca6424d/pkgs/development/interpreters/python/mk-python-derivation.nix#L365-L370

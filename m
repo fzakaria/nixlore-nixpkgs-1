@@ -1,17 +1,27 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] eb-garamond: add TTF and WOFF
-Date: Tue, 21 Jan 2025 12:36:52 +0000
-Message-ID: <375307.r2564500117@nixpkgs.nixlore.dev>
-In-Reply-To: <375307@nixpkgs.nixlore.dev>
-References: <375307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/authentik: init
+Date: Tue, 21 Jan 2025 12:37:27 +0000
+Message-ID: <375509.rc1923654289@nixpkgs.nixlore.dev>
+In-Reply-To: <375509.patch.eeaf6f21b488@nixpkgs.nixlore.dev>
+References: <375509@nixpkgs.nixlore.dev> <375509.patch.eeaf6f21b488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375307#pullrequestreview-2564500117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375509#discussion_r1923654289
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/authentik.nix b/nixos/modules/services/web-apps/authentik.nix
+> @@ -0,0 +1,579 @@
+> [...]
+> +    // lib.optionalAttrs (cfg.bootstrap.email != null) {
+> +      AUTHENTIK_BOOTSTRAP_EMAIL = cfg.bootstrap.email;
+> +    }
+> +    # Extra environment variables:
+> +    // cfg.extraEnv;
+> +
+> +  defaultServiceConfig = {
+> +    User = cfg.user;
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Can't we use `DynamicUser` ?

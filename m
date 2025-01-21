@@ -1,24 +1,21 @@
-From: "riking" <riking@users.noreply.github.com>
+From: "evenbrenden" <evenbrenden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: Fix factorio#113202
-Date: Tue, 21 Jan 2025 07:58:09 +0000
-Message-ID: <375414.rc1923225692@nixpkgs.nixlore.dev>
-In-Reply-To: <375414.rc1923123937@nixpkgs.nixlore.dev>
-References: <375414@nixpkgs.nixlore.dev> <375414.rc1923123937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unleash-client-haskell-core: Jailbreak
+Date: Tue, 21 Jan 2025 08:02:48 +0000
+Message-ID: <375324.c2603903978@nixpkgs.nixlore.dev>
+In-Reply-To: <375324@nixpkgs.nixlore.dev>
+References: <375324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375414#discussion_r1923225692
-X-GitHub-Login: riking
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375324#issuecomment-2603903978
+X-GitHub-Login: evenbrenden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/steam/package.nix b/pkgs/by-name/st/steam/package.nix
-> @@ -89,6 +89,10 @@ let
->        export LIBVA_DRIVERS_PATH=/run/opengl-driver/lib/dri:/run/opengl-driver-32/lib/dri
->        export VDPAU_DRIVER_PATH=/run/opengl-driver/lib/vdpau:/run/opengl-driver-32/lib/vdpau
->  
-> +      # This is needed on KDE Plasma + Wayland + SDL 2 Stable to find the cursors properly. Already fixed in SDL3 (cursor-shape-v1) and in Gnome.
-> +      # https://forums.factorio.com/113202
-> +      export XCURSOR_PATH=$(readlink -f /run/current-system/sw)/share/icons
+>Ideally your commit message begin with an actual attribute path, i.e. in this case haskellPackages.unleah-client-haskell-core: … (hopefully everything still fits in a commit message).
 
-Actually, that draws me to a simple realization: we can just add this folder into what gets copied into the FHS `/run`, right? Where is that?
+Done.
+
+> Can you open an issue upstream about the bounds and link it in a comment above the override. That way we know when the override can be cleaned up.
+
+Done. The bounds are already fixed upstream, it's just not released to Hackage yet.

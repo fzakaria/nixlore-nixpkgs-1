@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tandoor-recipes: 1.5.27 -> 1.5.29
-Date: Tue, 21 Jan 2025 20:31:01 +0000
-Message-ID: <375518.merged.1737491461@nixpkgs.nixlore.dev>
-In-Reply-To: <375518@nixpkgs.nixlore.dev>
-References: <375518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lune: use new darwin sdk pattern, fix x86_64-darwin build
+Date: Tue, 21 Jan 2025 20:33:19 +0000
+Message-ID: <375508.r2565637567@nixpkgs.nixlore.dev>
+In-Reply-To: <375508@nixpkgs.nixlore.dev>
+References: <375508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375508#pullrequestreview-2565637567
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7357f04415f8e62bc622a3fb0f1e47339a96b82.
+Try raising the darwin sdk version, this might fix it.

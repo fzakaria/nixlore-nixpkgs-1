@@ -1,15 +1,24 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] refinery-cli: update time crate
-Date: Tue, 21 Jan 2025 12:42:39 +0000
-Message-ID: <375082.merged.1737463359@nixpkgs.nixlore.dev>
-In-Reply-To: <375082@nixpkgs.nixlore.dev>
-References: <375082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] motif: fix and enable strictDeps, fix cross build
+Date: Tue, 21 Jan 2025 12:44:49 +0000
+Message-ID: <375381.rc1923664659@nixpkgs.nixlore.dev>
+In-Reply-To: <375381.patch.1cac613ddd1b@nixpkgs.nixlore.dev>
+References: <375381@nixpkgs.nixlore.dev> <375381.patch.1cac613ddd1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375381#discussion_r1923664659
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as da32b83f4072047e95b9999dfac80630836e43e7.
+> diff --git a/pkgs/by-name/mo/motif/package.nix b/pkgs/by-name/mo/motif/package.nix
+> @@ -90,6 +99,11 @@ stdenv.mkDerivation rec {
+>      })
+>    ];
+>  
+> +  # provide correct configure answers for cross builds
+> +  configureFlags = [
+> +    "ac_cv_func_setpgrp_void=yes"
+
+This would be wrong for BSD, right?

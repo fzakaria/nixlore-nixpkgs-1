@@ -1,32 +1,27 @@
-From: "wxt" <3264117476@qq.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.accelerate: disable
-Date: Tue, 21 Jan 2025 12:45:59 +0000
-Message-ID: <375523.patch.6f469b960f28@nixpkgs.nixlore.dev>
-In-Reply-To: <375523@nixpkgs.nixlore.dev>
-References: <375523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lldb: fix cross-compile
+Date: Tue, 21 Jan 2025 12:47:02 +0000
+Message-ID: <375484.rc1923667934@nixpkgs.nixlore.dev>
+In-Reply-To: <375484.patch.8481b13c0b79@nixpkgs.nixlore.dev>
+References: <375484@nixpkgs.nixlore.dev> <375484.patch.8481b13c0b79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375523/commits/6f469b960f28613b20122161531b1004722e022d
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375484#discussion_r1923667934
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/accelerate/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/development/compilers/llvm/common/lldb/fix-cross-python.patch b/pkgs/development/compilers/llvm/common/lldb/fix-cross-python.patch
+> @@ -0,0 +1,28 @@
+> [...]
+> ++    if(DEFINED ENV{_PYTHON_HOST_PLATFORM} and DEFINED ENV{_PYTHON_SYSCONFIGDATA_NAME})
+> ++      set(LLDB_USE_HOST_PYTHON TRUE)
+> ++    endif()
+> ++  endif()
+> ++
+> +   foreach(var LLDB_PYTHON_RELATIVE_PATH LLDB_PYTHON_EXE_RELATIVE_PATH LLDB_PYTHON_EXT_SUFFIX)
+> +-    if(NOT DEFINED ${var} AND NOT CMAKE_CROSSCOMPILING)
+> ++    if(NOT DEFINED ${var} AND LLDB_USE_HOST_PYTHON)
 
-diff --git a/pkgs/development/python-modules/accelerate/default.nix b/pkgs/development/python-modules/accelerate/default.nix
-index ca17eda23dcb..94dbd89af302 100644
---- a/pkgs/development/python-modules/accelerate/default.nix
-+++ b/pkgs/development/python-modules/accelerate/default.nix
-@@ -34,6 +34,9 @@ buildPythonPackage rec {
-   version = "1.3.0";
-   pyproject = true;
- 
-+  # Dynamo is not supported on Python 3.13+
-+  disabled = pythonAtLeast "3.13";
-+
-   src = fetchFromGitHub {
-     owner = "huggingface";
-     repo = "accelerate";
+Can this be upstreamed?

@@ -1,55 +1,38 @@
 From: "alexanderkjeldaas" <alexanderkjeldaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_aider-chat_0.71_=E2=86=92_0.72.1?=
-Date: Tue, 21 Jan 2025 12:13:03 +0000
-Message-ID: <375515@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_aider-chat_0.71_=E2=86=92_0.72.1?=
+Date: Tue, 21 Jan 2025 12:13:40 +0000
+Message-ID: <375515.c2604562475@nixpkgs.nixlore.dev>
+In-Reply-To: <375515@nixpkgs.nixlore.dev>
+References: <375515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375515#issuecomment-2604562475
 X-GitHub-Login: alexanderkjeldaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+This release adds support for deepseek r1 which is the SOTA model for price / performance as of yesterday.  Thus this upgrade is important.
 
-- Unstable (25.05)
+Aider v0.72.1
 
-### Package name
+    Fix model metadata for openrouter/deepseek/deepseek-r1
 
-aider-chat
+Aider v0.72.0
 
-### Upstream version
+    Support for DeepSeek R1.
+        Use shortcut: --model r1
+        Also via OpenRouter: --model openrouter/deepseek/deepseek-r1
+    Added Kotlin syntax support to repo map, by Paul Walker.
+    Added --line-endings for file writing, by Titusz Pan.
+    Added examples_as_sys_msg=True for GPT-4o models, improves benchmark scores.
+    Bumped all dependencies, to pick up litellm support for o1 system messages.
+    Bugfix for turn taking when reflecting lint/test errors.
+    Aider wrote 52% of the code in this release.
 
-0.72.1
+Aider v0.71.1
 
-### Nixpkgs version
-
-0.71.0
-
-### Changelog
-
-https://github.com/Aider-AI/aider/blob/main/HISTORY.md
-
-### Notify maintainers
-
-@taha-yassine 
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/375515
+    Fix permissions issue in Docker images.
+    Added read-only file announcements.
+    Bugfix: ASCII fallback for unicode errors.
+    Bugfix: integer indices for list slicing in repomap calculations.

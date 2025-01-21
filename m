@@ -1,27 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.manim: 0.18.1 -> 0.19.0
-Date: Tue, 21 Jan 2025 18:00:55 +0000
-Message-ID: <375320.rc1924164546@nixpkgs.nixlore.dev>
-In-Reply-To: <375320.rc1924089089@nixpkgs.nixlore.dev>
-References: <375320@nixpkgs.nixlore.dev> <375320.rc1924089089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update umu-launcher: add attrs `extraLibraries` & `extraPkgs`
+Date: Tue, 21 Jan 2025 18:08:41 +0000
+Message-ID: <375423.r2565372740@nixpkgs.nixlore.dev>
+In-Reply-To: <375423@nixpkgs.nixlore.dev>
+References: <375423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375320#discussion_r1924164546
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375423#pullrequestreview-2565372740
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/manim/default.nix b/pkgs/development/python-modules/manim/default.nix
-> @@ -175,41 +176,31 @@ in
-> [...]
->  
->    postPatch = ''
->      substituteInPlace pyproject.toml \
-> -      --replace "--no-cov-on-fail --cov=manim --cov-report xml --cov-report term" ""
-> -
-> -    substituteInPlace manim/_config/default.cfg \
-> -      --replace "ffmpeg_executable = ffmpeg" "ffmpeg_executable = ${lib.getExe ffmpeg}"
-> +      --replace-fail "--no-cov-on-fail --cov=manim --cov-report xml --cov-report term" ""
+Changes requested.
 
-Indeed, done.
+Nit: the commit message (& pr title, I guess) should be formatted as ``pkg-name: changes``
+
+e.g. ``umu-launcher: add `extraLibraries` and `extraPkgs` args``
+
+EDIT: also, this conflicts with the recently merged #375588, so it needs rebasing (sorry)

@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.demetriek: 1.1.1 -> 1.2.0
-Date: Mon, 20 Jan 2025 23:59:08 +0000
-Message-ID: <374363.closed.1737417548@nixpkgs.nixlore.dev>
-In-Reply-To: <374363@nixpkgs.nixlore.dev>
-References: <374363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongosh: tweak for autoupdate
+Date: Tue, 21 Jan 2025 00:59:16 +0000
+Message-ID: <374209.c2603426143@nixpkgs.nixlore.dev>
+In-Reply-To: <374209@nixpkgs.nixlore.dev>
+References: <374209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374363
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374209#issuecomment-2603426143
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Duly noted. Thanks.

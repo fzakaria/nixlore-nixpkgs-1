@@ -1,15 +1,29 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] litmusctl: 1.13.0 -> 1.14.0
-Date: Tue, 21 Jan 2025 18:22:00 +0000
-Message-ID: <375575.c2605446134@nixpkgs.nixlore.dev>
-In-Reply-To: <375575@nixpkgs.nixlore.dev>
-References: <375575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] displayplacer: init at 1.4.0
+Date: Tue, 21 Jan 2025 18:23:57 +0000
+Message-ID: <375601.rc1924190462@nixpkgs.nixlore.dev>
+In-Reply-To: <375601.patch.e39bdd259885@nixpkgs.nixlore.dev>
+References: <375601@nixpkgs.nixlore.dev> <375601.patch.e39bdd259885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375575#issuecomment-2605446134
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375601#discussion_r1924190462
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/by-name/di/displayplacer/package.nix b/pkgs/by-name/di/displayplacer/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  makeWrapper,
+> +  darwin,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```

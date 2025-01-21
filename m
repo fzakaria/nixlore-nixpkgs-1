@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostunnel: 1.8.3 -> 1.8.4
-Date: Tue, 21 Jan 2025 16:50:46 +0000
-Message-ID: <375529.merged.1737478246@nixpkgs.nixlore.dev>
-In-Reply-To: <375529@nixpkgs.nixlore.dev>
-References: <375529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ckdl: init at 1.0
+Date: Tue, 21 Jan 2025 16:51:53 +0000
+Message-ID: <375516.merged.1737478313@nixpkgs.nixlore.dev>
+In-Reply-To: <375516@nixpkgs.nixlore.dev>
+References: <375516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375529
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375516
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a5af2a2d22a505dddf3182ba6d948afc675a91c.
+Merged into master as 9782af551a539535d3e708ddc4a47044feb0242a.

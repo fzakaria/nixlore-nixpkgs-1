@@ -1,13 +1,13 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update aider
-Date: Tue, 21 Jan 2025 21:24:48 +0000
-Message-ID: <375634.c2605769662@nixpkgs.nixlore.dev>
-In-Reply-To: <375634@nixpkgs.nixlore.dev>
-References: <375634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.169.2 -> 0.169.3
+Date: Tue, 21 Jan 2025 21:30:10 +0000
+Message-ID: <375618.c2605778229@nixpkgs.nixlore.dev>
+In-Reply-To: <375618@nixpkgs.nixlore.dev>
+References: <375618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375634#issuecomment-2605769662
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375618#issuecomment-2605778229
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,31 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 375634`
+Command: `nixpkgs-review pr 375618`
 
 ---
-### `x86_64-darwin`
+### `aarch64-darwin`
 
-  :fast_forward: 6 packages marked as broken and skipped:
+  :white_check_mark: 2 packages built:
 
-- open-interpreter
-- open-interpreter.dist
-- python312Packages.open-interpreter
-- python312Packages.open-interpreter.dist
-- python313Packages.open-interpreter
-- python313Packages.open-interpreter.dist
-
-  :x: 2 packages failed to build:
-
-- python312Packages.txtai
-- python312Packages.txtai.dist
-
-  :white_check_mark: 7 packages built:
-
-- aider-chat (python312Packages.aider-chat)
-- aider-chat.dist (python312Packages.aider-chat.dist)
-- python312Packages.litellm
-- python312Packages.litellm.dist
-- python313Packages.litellm
-- python313Packages.litellm.dist
-- vimPlugins.aider-nvim
+- zed-editor
+- zed-editor.remote_server

@@ -1,31 +1,31 @@
-From: "Stephen Huan" <stephen.huan@cgdct.moe>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-rebuild: missing comma
-Date: Tue, 21 Jan 2025 05:06:24 +0000
-Message-ID: <375430.patch.25ecf3dda78f@nixpkgs.nixlore.dev>
-In-Reply-To: <375430@nixpkgs.nixlore.dev>
-References: <375430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] epsonscan2: 6.7.70.0 -> 6.7.70.0-01-2025, pin boost, minor refactor
+Date: Tue, 21 Jan 2025 05:08:10 +0000
+Message-ID: <375409.rc1923077654@nixpkgs.nixlore.dev>
+In-Reply-To: <375409.patch.432c7e10d722@nixpkgs.nixlore.dev>
+References: <375409@nixpkgs.nixlore.dev> <375409.patch.432c7e10d722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375430/commits/25ecf3dda78f16cef9c8dc980d6aae65cdc4e7d1
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375409#discussion_r1923077654
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8 | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ep/epsonscan2/package.nix b/pkgs/by-name/ep/epsonscan2/package.nix
+> @@ -25,13 +25,17 @@
+> [...]
+> +  # Epson updates projects without changing their version numbers.
+> +  # There can be multiple different packages identified by the same
+> +  #version, so we also tag them with the month and year shown in
+> +  # the Epson download page.
+> +  version = "6.7.70.0-01-2025";
+>  
+> -  system = stdenv.hostPlatform.system;
+> +  system = stdenv.buildPlatform.system;
 
-diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8 b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8
-index a66f27892a1a..bd219998593c 100644
---- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8
-+++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8
-@@ -500,7 +500,7 @@ Builder options:
- .Fl K Ns ,
- .Fl -fallback Ns ,
- .Fl I Ns ,
--.Fl -option Ns
-+.Fl -option Ns ,
- .Fl -repair Ns ,
- .Fl -builders Ns ,
- .Fl -accept-flake-config Ns ,
+Just as double check as I am still getting confused by the plattforms. We are selecting here which tarballs we want to use for the non free bundles.
+
+Doesnt build platform specify where we are currently building and in the case we are crosscompiling then target the wrong architecture?
+
+I guess at the end it should not make a lot difference as long as no one crosscompiles from aarch to x86, as it's x86 only anyways, but I assume that this is the reason why it was host platform before

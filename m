@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hexpatch: 1.9.4 -> 1.9.5
-Date: Tue, 21 Jan 2025 20:44:47 +0000
-Message-ID: <375438.merged.1737492287@nixpkgs.nixlore.dev>
-In-Reply-To: <375438@nixpkgs.nixlore.dev>
-References: <375438@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_aider-chat_0.71_=E2=86=92_0.72.1?=
+Date: Tue, 21 Jan 2025 20:47:22 +0000
+Message-ID: <375515.c2605706018@nixpkgs.nixlore.dev>
+In-Reply-To: <375515@nixpkgs.nixlore.dev>
+References: <375515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375438
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375515#issuecomment-2605706018
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdb5d501a74e87a9bf107848480f193145f95800.
+opened https://github.com/NixOS/nixpkgs/pull/375634 that should fix both issues, feel free to run a nixpkgs review on linux if you can , to check for regression.
+I only have an old darwin machine at hand.

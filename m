@@ -1,41 +1,60 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "muddessir" <muddessir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_xdg-desktop-portal:_1.19.1_=E2=86=92_1.19.2?=
-Date: Tue, 21 Jan 2025 10:48:30 +0000
-Message-ID: <375498.patch.26eed1a7883e@nixpkgs.nixlore.dev>
-In-Reply-To: <375498@nixpkgs.nixlore.dev>
-References: <375498@nixpkgs.nixlore.dev>
+Subject: Package request: debos
+Date: Tue, 21 Jan 2025 10:49:06 +0000
+Message-ID: <375499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375498/commits/26eed1a7883eb92b9372935f6d6fda36693a694f
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375499
+X-GitHub-Login: muddessir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/flatpak/xdg-desktop-portal/compare/1.19.1...1.19.2
----
- pkgs/development/libraries/xdg-desktop-portal/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-index 3cecb909bcad..66fa13008d84 100644
---- a/pkgs/development/libraries/xdg-desktop-portal/default.nix
-+++ b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-@@ -40,7 +40,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xdg-desktop-portal";
--  version = "1.19.1";
-+  version = "1.19.2";
- 
-   outputs = [
-     "out"
-@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "flatpak";
-     repo = "xdg-desktop-portal";
-     tag = finalAttrs.version;
--    hash = "sha256-FPSgeQd8NGvX9xn+UxN9CjGrwha/zASNp+y4dW6SRlg=";
-+    hash = "sha256-LV9+t8VAA+gdUKzPMALP9q6EE0Y2hJe/i8zfh7Zgmu4=";
-   };
- 
-   patches = [
+- Stable (24.11)
+
+### Describe the package
+
+debos is a tool to make the creation of various Debian-based OS images simpler. While most other tools focus on specific use-cases, debos is designed to be a toolchain making common actions trivial while providing enough rope to do whatever tweaking which might be required behind the scenes.
+
+### Upstream homepage
+
+https://pkg.go.dev/github.com/go-debos/debos/actions
+
+### Source URL
+
+https://github.com/go-debos/debos
+
+### License
+
+ Apache-2.0 license 
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+debos is a tool to make the creation of various Debian-based OS images simpler. While most other tools focus on specific use-cases, debos is designed to be a toolchain making common actions trivial while providing enough rope to do whatever tweaking which might be required behind the scenes.
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/375499

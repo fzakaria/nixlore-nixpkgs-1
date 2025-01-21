@@ -1,39 +1,139 @@
-From: "XYenon" <i@xyenon.bid>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bpftune: 0-unstable-2024-10-25 -> 0-unstable-2025-01-17
-Date: Tue, 21 Jan 2025 07:53:59 +0000
-Message-ID: <375454.patch.842fe953f01e@nixpkgs.nixlore.dev>
-In-Reply-To: <375454@nixpkgs.nixlore.dev>
-References: <375454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.pynvml: 11.5.3 -> 12.0.0
+Date: Tue, 21 Jan 2025 07:54:28 +0000
+Message-ID: <375418.c2603890052@nixpkgs.nixlore.dev>
+In-Reply-To: <375418@nixpkgs.nixlore.dev>
+References: <375418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375454/commits/842fe953f01eca82071fa0a7a23aa5f049f21832
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375418#issuecomment-2603890052
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bp/bpftune/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bp/bpftune/package.nix b/pkgs/by-name/bp/bpftune/package.nix
-index b06f5785fd2f..d89f392807fc 100644
---- a/pkgs/by-name/bp/bpftune/package.nix
-+++ b/pkgs/by-name/bp/bpftune/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bpftune";
--  version = "0-unstable-2024-10-25";
-+  version = "0-unstable-2025-01-17";
- 
-   src = fetchFromGitHub {
-     owner = "oracle";
-     repo = "bpftune";
--    rev = "6a50f5ff619caeea6f04d889e3a60de6c12feb76";
--    hash = "sha256-yol6VFelqQiPKLg1UUeP+r/+XO4fjYeDbIeI29gZ7j4=";
-+    rev = "3c6ce4fc0c963610b7bada0ad6bac31c43eaab2e";
-+    hash = "sha256-0f9cbJgZqGlatMSCKjNsT1NniyrteRANHR1Fj8o4J0c=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375418`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- xpraWithNvenc
+- xpraWithNvenc.dist
+
+  :white_check_mark: 19 packages built:
+
+- gwe
+- python312Packages.dvclive
+- python312Packages.dvclive.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.pynvml
+- python312Packages.pynvml.dist
+- python312Packages.pytorch-bench
+- python312Packages.pytorch-bench.dist
+- scalene (python312Packages.scalene)
+- scalene.dist (python312Packages.scalene.dist)
+- python313Packages.pynvml
+- python313Packages.pynvml.dist
+- python313Packages.pytorch-bench
+- python313Packages.pytorch-bench.dist
+- python313Packages.scalene
+- python313Packages.scalene.dist
+
+---
+### `aarch64-linux`
+
+  :x: 3 packages failed to build:
+
+- gwe
+- xpraWithNvenc
+- xpraWithNvenc.dist
+
+  :white_check_mark: 18 packages built:
+
+- python312Packages.dvclive
+- python312Packages.dvclive.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.pynvml
+- python312Packages.pynvml.dist
+- python312Packages.pytorch-bench
+- python312Packages.pytorch-bench.dist
+- scalene (python312Packages.scalene)
+- scalene.dist (python312Packages.scalene.dist)
+- python313Packages.pynvml
+- python313Packages.pynvml.dist
+- python313Packages.pytorch-bench
+- python313Packages.pytorch-bench.dist
+- python313Packages.scalene
+- python313Packages.scalene.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+
+  :x: 4 packages failed to build:
+
+- scalene (python312Packages.scalene)
+- scalene.dist (python312Packages.scalene.dist)
+- python313Packages.scalene
+- python313Packages.scalene.dist
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.dvclive
+- python312Packages.dvclive.dist
+- python312Packages.pynvml
+- python312Packages.pynvml.dist
+- python312Packages.pytorch-bench
+- python312Packages.pytorch-bench.dist
+- python313Packages.pynvml
+- python313Packages.pynvml.dist
+- python313Packages.pytorch-bench
+- python313Packages.pytorch-bench.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+
+  :x: 4 packages failed to build:
+
+- scalene (python312Packages.scalene)
+- scalene.dist (python312Packages.scalene.dist)
+- python313Packages.scalene
+- python313Packages.scalene.dist
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.dvclive
+- python312Packages.dvclive.dist
+- python312Packages.pynvml
+- python312Packages.pynvml.dist
+- python312Packages.pytorch-bench
+- python312Packages.pytorch-bench.dist
+- python313Packages.pynvml
+- python313Packages.pynvml.dist
+- python313Packages.pytorch-bench
+- python313Packages.pytorch-bench.dist

@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Saeverix" <Saeverix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] matomo: refactor, matomo-beta: remove
-Date: Tue, 21 Jan 2025 10:44:43 +0000
-Message-ID: <374022.c2604363122@nixpkgs.nixlore.dev>
-In-Reply-To: <374022@nixpkgs.nixlore.dev>
-References: <374022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-desktop: 2024.12.1 -> 2025.1.1
+Date: Tue, 21 Jan 2025 11:35:22 +0000
+Message-ID: <374021.c2604479625@nixpkgs.nixlore.dev>
+In-Reply-To: <374021@nixpkgs.nixlore.dev>
+References: <374021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374022#issuecomment-2604363122
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374021#issuecomment-2604479625
+X-GitHub-Login: Saeverix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@leona-ya Are we still waiting for feedback from other maintainers or can this be merged?
+@amarshall a friendly reminder

@@ -1,22 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] llvmPackages.bolt: add experimental bolt hook
-Date: Tue, 21 Jan 2025 15:03:32 +0000
-Message-ID: <375435.rc1923890205@nixpkgs.nixlore.dev>
-In-Reply-To: <375435.rc1923669744@nixpkgs.nixlore.dev>
-References: <375435@nixpkgs.nixlore.dev> <375435.rc1923669744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloop: 2.0.7 -> 2.0.8
+Date: Tue, 21 Jan 2025 15:04:38 +0000
+Message-ID: <375542.r2564909349@nixpkgs.nixlore.dev>
+In-Reply-To: <375542@nixpkgs.nixlore.dev>
+References: <375542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375435#discussion_r1923890205
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375542#pullrequestreview-2564909349
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-> @@ -211,6 +211,20 @@ let
->        };
->      };
->  
-> +    pkgsBolt = nixpkgsFun {
+Approved.
 
-We can drop it before merging but for the purposes of testing this PR, I added it in.
+Reviewed-by: kubukoz <kubukoz@users.noreply.github.com>

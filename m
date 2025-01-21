@@ -1,19 +1,27 @@
 From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python313Packages.picologging: fix build; python313Packages.psycopg: 3.2.3 -> 3.2.4 ; litestar: build for all python version
-Date: Tue, 21 Jan 2025 10:40:18 +0000
-Message-ID: <374977.c2604352204@nixpkgs.nixlore.dev>
-In-Reply-To: <374977@nixpkgs.nixlore.dev>
-References: <374977@nixpkgs.nixlore.dev>
+Date: Tue, 21 Jan 2025 10:41:09 +0000
+Message-ID: <374977.rc1923486026@nixpkgs.nixlore.dev>
+In-Reply-To: <374977.rc1923407071@nixpkgs.nixlore.dev>
+References: <374977@nixpkgs.nixlore.dev> <374977.rc1923407071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374977#issuecomment-2604352204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374977#discussion_r1923486026
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @autra I'm not sure what you said for numpy. propagatedBuildInputs and dependencies are the same according to
-> 
-> https://github.com/NixOS/nixpkgs/blob/d9e47de23efc3fbc57c79a5cfa4726fb4ca6424d/pkgs/development/interpreters/python/mk-python-derivation.nix#L365-L370
+> diff --git a/pkgs/development/python-modules/shapely/default.nix b/pkgs/development/python-modules/shapely/default.nix
+> @@ -68,11 +68,11 @@ buildPythonPackage rec {
+> [...]
+> +  meta = {
+>      changelog = "https://github.com/shapely/shapely/blob/${version}/CHANGES.txt";
+>      description = "Manipulation and analysis of geometric objects";
+>      homepage = "https://github.com/shapely/shapely";
+> -    license = licenses.bsd3;
+> -    maintainers = teams.geospatial.members;
+> +    license = lib.licenses.bsd3;
+> +    maintainers = lib.teams.geospatial.members;
 
-yes. It may not be this. There are a few errors about numpy and type mismatch. The other possibility would be because the package get a wrong python version because it is not defined in python-packages. But that is just my intuition, I'm not sure.
+Thanks for the heads-up!

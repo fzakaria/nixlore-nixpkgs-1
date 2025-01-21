@@ -1,48 +1,37 @@
 From: "uncenter" <47499684+uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lune: use new darwin sdk pattern
-Date: Tue, 21 Jan 2025 11:48:57 +0000
-Message-ID: <375508.patch.323827b6bf32@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lune: fix build on x86_64-darwin
+Date: Tue, 21 Jan 2025 11:48:58 +0000
+Message-ID: <375508.patch.878685f103d0@nixpkgs.nixlore.dev>
 In-Reply-To: <375508@nixpkgs.nixlore.dev>
 References: <375508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375508/commits/323827b6bf32f14ba44a9e9ce1f10c5fbdfdf693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375508/commits/878685f103d02e15c1929758cb64e6e2fc0e7fde
 X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lu/lune/package.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+ pkgs/by-name/lu/lune/package.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/by-name/lu/lune/package.nix b/pkgs/by-name/lu/lune/package.nix
-index 698bc92994e2..f7bdc03cf466 100644
+index f7bdc03cf466..601d866fffb7 100644
 --- a/pkgs/by-name/lu/lune/package.nix
 +++ b/pkgs/by-name/lu/lune/package.nix
-@@ -4,13 +4,8 @@
+@@ -1,6 +1,5 @@
+ {
+   lib,
+-  stdenv,
    rustPlatform,
    fetchFromGitHub,
    pkg-config,
--  darwin,
-   cmake,
- }:
--
--let
--  inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
--in
- rustPlatform.buildRustPackage rec {
-   pname = "lune";
-   version = "0.8.9";
-@@ -30,11 +25,6 @@ rustPlatform.buildRustPackage rec {
-     cmake # required for libz-ng-sys
-   ];
- 
--  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
--    Security
--    SystemConfiguration
--  ];
--
-   # error: linker `aarch64-linux-gnu-gcc` not found
-   postPatch = ''
-     rm .cargo/config.toml
+@@ -54,7 +53,5 @@ rustPlatform.buildRustPackage rec {
+     changelog = "https://github.com/lune-org/lune/blob/${src.rev}/CHANGELOG.md";
+     license = licenses.mpl20;
+     maintainers = with maintainers; [ lammermann ];
+-    # note: Undefined symbols for architecture x86_64
+-    broken = stdenv.hostPlatform.isDarwin;
+   };
+ }

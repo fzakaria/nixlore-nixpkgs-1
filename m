@@ -1,23 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lvm2: put the profile scripts into `etc/profile.d`
-Date: Tue, 21 Jan 2025 20:02:32 +0000
-Message-ID: <373288.r2565585698@nixpkgs.nixlore.dev>
-In-Reply-To: <373288@nixpkgs.nixlore.dev>
-References: <373288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] libgit2: 1.8.4 -> 1.9.0 (also pygit2 update)
+Date: Tue, 21 Jan 2025 20:02:56 +0000
+Message-ID: <373096.r2565586387@nixpkgs.nixlore.dev>
+In-Reply-To: <373096@nixpkgs.nixlore.dev>
+References: <373096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373288#pullrequestreview-2565585698
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373096#pullrequestreview-2565586387
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-> The following is broken on master but works here:
+Nix side looks good to me.
 
-Confirmed. The resulting `-test-fhsenv-rootfs` folder structure seems better with profile.d than only with profile.
-
-I did a stupid `rg 'etc/profile' -C1000 | rg lvm2` and didn't get any matches. Not a proof, but at least an indication.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>

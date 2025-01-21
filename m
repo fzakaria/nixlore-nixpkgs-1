@@ -1,95 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] python313Packages.deebot-client: 10.1.0 -> 11.0.0
-Date: Tue, 21 Jan 2025 00:10:16 +0000
-Message-ID: <375408.patch.51f08bc0c7b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] python313Packages.demetriek: 1.1.1 -> 1.2.0
+Date: Tue, 21 Jan 2025 00:10:17 +0000
+Message-ID: <375408.patch.e16610afbfa6@nixpkgs.nixlore.dev>
 In-Reply-To: <375408@nixpkgs.nixlore.dev>
 References: <375408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375408/commits/51f08bc0c7b1a6bffa31dd08eb51a497ce4809d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375408/commits/e16610afbfa6f17b2033cb81bfd2823d42ffed5d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/DeebotUniverse/client.py/releases/tag/11.0.0
+https://github.com/frenck/python-demetriek/releases/tag/v1.2.0
 ---
- .../python-modules/deebot-client/default.nix  | 32 +++++++++++++++----
- 1 file changed, 25 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/demetriek/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
-index 93aaad9c0d7b..2260e5ce30a7 100644
---- a/pkgs/development/python-modules/deebot-client/default.nix
-+++ b/pkgs/development/python-modules/deebot-client/default.nix
-@@ -7,21 +7,22 @@
-   defusedxml,
-   docker,
-   fetchFromGitHub,
--  hatch-vcs,
--  hatchling,
-   numpy,
-   pillow,
-+  pkg-config,
-   pycountry,
-   pytest-asyncio,
-   pytestCheckHook,
-   pythonOlder,
-+  rustPlatform,
-   svg-py,
-   testfixtures,
-+  xz,
- }:
+diff --git a/pkgs/development/python-modules/demetriek/default.nix b/pkgs/development/python-modules/demetriek/default.nix
+index 4a4a6ebd0c02..b8e79c10286d 100644
+--- a/pkgs/development/python-modules/demetriek/default.nix
++++ b/pkgs/development/python-modules/demetriek/default.nix
+@@ -18,7 +18,7 @@
  
  buildPythonPackage rec {
-   pname = "deebot-client";
--  version = "10.1.0";
-+  version = "11.0.0";
+   pname = "demetriek";
+-  version = "1.1.1";
++  version = "1.2.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -30,7 +31,12 @@ buildPythonPackage rec {
-     owner = "DeebotUniverse";
-     repo = "client.py";
-     tag = version;
--    hash = "sha256-qnXDr8+e13/VMFhFBbQJPdct5MjHwcBkLl+fo8xaEgY=";
-+    hash = "sha256-G8NLirz81+b2YJBvxmfCEPpy2M9MMvs3n6JmdXR+3oc=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit pname version src;
-+    hash = "sha256-9rXd5FFR+Ma0LJfKXwkDqZp096PA34V7TzPe/tahE7c=";
+   disabled = pythonOlder "3.11";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "frenck";
+     repo = "python-demetriek";
+     tag = "v${version}";
+-    hash = "sha256-OTYQFw3Jy+sRGoPYVp5VKgCAzv9Gy2Fn2GjTGdsKjak=";
++    hash = "sha256-KqLkct4Kd8wa5eKYJJq1y/5z5PbO0XaK0aGzs3bm8fs=";
    };
  
-   pythonRelaxDeps = [
-@@ -38,9 +44,17 @@ buildPythonPackage rec {
-     "defusedxml"
-   ];
- 
--  build-system = [
--    hatch-vcs
--    hatchling
-+  build-system = with rustPlatform; [
-+    cargoSetupHook
-+    maturinBuildHook
-+  ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    xz
-   ];
- 
-   dependencies = [
-@@ -61,6 +75,10 @@ buildPythonPackage rec {
-     testfixtures
-   ];
- 
-+  preCheck = ''
-+    rm -rf deebot_client
-+  '';
-+
-   pythonImportsCheck = [ "deebot_client" ];
- 
-   disabledTests = [
+   postPatch = ''

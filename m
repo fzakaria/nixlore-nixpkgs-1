@@ -1,20 +1,55 @@
-From: "eeedean" <eeedean@users.noreply.github.com>
+From: "ScharadaValcta" <ScharadaValcta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lmstudio: 0.3.6 -> 0.3.7
-Date: Tue, 21 Jan 2025 09:17:34 +0000
-Message-ID: <375373.c2604124807@nixpkgs.nixlore.dev>
-In-Reply-To: <375373@nixpkgs.nixlore.dev>
-References: <375373@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_audiobookshelf:_2.17.7_=E2=86=92_2.18.1?=
+Date: Tue, 21 Jan 2025 09:18:10 +0000
+Message-ID: <375474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375373#issuecomment-2604124807
-X-GitHub-Login: eeedean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375474
+X-GitHub-Login: ScharadaValcta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, Mac Apps do Mac App-Things sometimes (all the time 😄 )..
-Anyway: I got an answer and they will be loosening the check a little. Objective was to avoid launch from the dmg image. I asked, if we were to await a revision or if it will be fixed in the next release. 
+### Nixpkgs version
 
-As soon as I get new information, I'll inform you promptly. 
+- Unstable (25.05)
 
-Linux users can leverage an overlay to get the most recent release of the app. I think, we should therefore wait for at least the answer from the LM Studio-Team.
+### Package name
+
+audiobookshelf
+
+### Upstream version
+
+ 2.18.1
+
+### Nixpkgs version
+
+ 2.17.7
+
+### Changelog
+
+https://github.com/advplyr/audiobookshelf/releases
+
+### Notify maintainers
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/375474

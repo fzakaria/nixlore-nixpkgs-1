@@ -1,50 +1,46 @@
-From: "LovingMelody" <LovingMelody@users.noreply.github.com>
+From: "Melody Renata" <me@lovingmelody.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] update umu-launcher: add attrs `extraLibraries` & `extraPkgs`
-Date: Tue, 21 Jan 2025 02:01:53 +0000
-Message-ID: <375423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] umu-launcher: add `extraLibraries` and `extraPkgs` args
+Date: Tue, 21 Jan 2025 02:01:54 +0000
+Message-ID: <375423.patch.c8f36994b714@nixpkgs.nixlore.dev>
+In-Reply-To: <375423@nixpkgs.nixlore.dev>
+References: <375423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375423/commits/c8f36994b7144addeba6429741c020100644f70e
 X-GitHub-Login: LovingMelody
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `extraLibraries` & `extraPkgs` to package attrs to allow passing graphical libs. This is needed for dxvk-nvapi to work on NVIDIA cards.
-
-Example from Steam of this being used:
-https://github.com/NixOS/nixpkgs/blob/9588b8422b088930bd2330cc03338ba272a27062/nixos/modules/programs/steam.nix#L51-L57
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/um/umu-launcher/package.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375423
-base-commit: af1b23a6c44e51201222f5681d96cd63f3e540d1
+diff --git a/pkgs/by-name/um/umu-launcher/package.nix b/pkgs/by-name/um/umu-launcher/package.nix
+index b51066e18a8a..ec120b8a23d2 100644
+--- a/pkgs/by-name/um/umu-launcher/package.nix
++++ b/pkgs/by-name/um/umu-launcher/package.nix
+@@ -2,13 +2,21 @@
+   buildFHSEnv,
+   lib,
+   umu-launcher-unwrapped,
++  extraPkgs ? pkgs: [ ],
++  extraLibraries ? pkgs: [ ],
+ }:
+ buildFHSEnv {
+   pname = "umu-launcher";
+   inherit (umu-launcher-unwrapped) version meta;
+ 
+-  # Use umu-launcher-unwrapped from the package args, to simplify overriding
+-  targetPkgs = _: [ umu-launcher-unwrapped ];
++  targetPkgs =
++    pkgs:
++    [
++      # Use umu-launcher-unwrapped from the package args, to support overriding
++      umu-launcher-unwrapped
++    ]
++    ++ extraPkgs pkgs;
++  multiPkgs = extraLibraries;
+ 
+   executableName = umu-launcher-unwrapped.meta.mainProgram;
+   runScript = lib.getExe umu-launcher-unwrapped;

@@ -1,47 +1,49 @@
-From: "emilylange" <git@emilylange.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miniflux: 2.2.4 -> 2.2.5
-Date: Tue, 21 Jan 2025 15:12:29 +0000
-Message-ID: <375557.patch.6cd77b04e58e@nixpkgs.nixlore.dev>
-In-Reply-To: <375557@nixpkgs.nixlore.dev>
-References: <375557@nixpkgs.nixlore.dev>
+Subject: Module Request: nixos/notesnook-server
+Date: Tue, 21 Jan 2025 15:13:15 +0000
+Message-ID: <375558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375557/commits/6cd77b04e58e3b7f7a3c49f56125e2177beaae41
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375558
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://miniflux.app/releases/2.2.5.html
-https://github.com/miniflux/v2/releases/tag/2.2.5
+### Nixpkgs version
 
-diff: https://github.com/miniflux/v2/compare/2.2.4...2.2.5
-(cherry picked from commit 2018ca0c26991cc78e3ddc4e107ba75538463caa)
+- Unstable (25.05)
+
+### Describe the proposed module
+
+Notesnook is a e2ee notes app. Recently the sync server was made open source, allowing users to self-host the service.
+
+There are instructions over at [streetwriters/notesnook-sync-server](https://github.com/streetwriters/notesnook-sync-server)
+
+There is also a docker compose https://github.com/streetwriters/notesnook-sync-server/blob/master/docker-compose.yml
+
+I am not nix-savvy enough to know how to implement the different containers as systemd modules and have them talk to each other -- so I am making this request in case anyone has the time/knowledge for it. thanks
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
- pkgs/by-name/mi/miniflux/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/mi/miniflux/package.nix b/pkgs/by-name/mi/miniflux/package.nix
-index 1eb421f1ad5f..aac494dea0de 100644
---- a/pkgs/by-name/mi/miniflux/package.nix
-+++ b/pkgs/by-name/mi/miniflux/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "miniflux";
--  version = "2.2.4";
-+  version = "2.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "miniflux";
-     repo = "v2";
-     tag = version;
--    hash = "sha256-h5bOZPaYu5DlN4trwf+iMafzfcyXemNdssTYpM6NCZY=";
-+    hash = "sha256-jyGkuLGdf+nZnjSXHdq/tUX1SmnJ/6RNzDMeqA7BoHs=";
-   };
- 
--  vendorHash = "sha256-UR1nxza+rZtiSpY5hwAdCU4yiLm8weOCkrZHTqXQEpQ=";
-+  vendorHash = "sha256-clqYjf7aObHaUmjX81czF+DJd5Ka0ZXHvw37f0mzA1I=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/375558

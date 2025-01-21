@@ -1,15 +1,17 @@
-From: "Sudokamikaze" <Sudokamikaze@users.noreply.github.com>
+From: "SyntaxualSugar" <SyntaxualSugar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/victoriametrics: Add ability to pass basicAuthPassword file
-Date: Mon, 20 Jan 2025 12:47:21 +0000
-Message-ID: <370996.c2602341216@nixpkgs.nixlore.dev>
-In-Reply-To: <370996@nixpkgs.nixlore.dev>
-References: <370996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stl-thumb: init at 0.5.0
+Date: Tue, 21 Jan 2025 00:18:40 +0000
+Message-ID: <370942.c2603396253@nixpkgs.nixlore.dev>
+In-Reply-To: <370942@nixpkgs.nixlore.dev>
+References: <370942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370996#issuecomment-2602341216
-X-GitHub-Login: Sudokamikaze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370942#issuecomment-2603396253
+X-GitHub-Login: SyntaxualSugar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@leona-ya Hey could you please take a look on this PR when you have time? Thanks
+> the maintainers commit has a weird diff
+
+This has been fixed. I think I had used the wrong nix fmt tool. I should have caught it before pushing.

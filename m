@@ -1,32 +1,22 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] glibc: fix builds with bolt
-Date: Tue, 21 Jan 2025 06:09:04 +0000
-Message-ID: <375435.patch.ebe6bca005de@nixpkgs.nixlore.dev>
-In-Reply-To: <375435@nixpkgs.nixlore.dev>
-References: <375435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: Fix Qt support
+Date: Tue, 21 Jan 2025 06:11:58 +0000
+Message-ID: <375279.rc1923123656@nixpkgs.nixlore.dev>
+In-Reply-To: <375279.patch.ad370bf1906d@nixpkgs.nixlore.dev>
+References: <375279@nixpkgs.nixlore.dev> <375279.patch.ad370bf1906d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375435/commits/ebe6bca005de2904a3cb4a30a8a8827175a1d1a2
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375279#discussion_r1923123656
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/glibc/common.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
+> @@ -243,6 +248,9 @@ let
+>  
+>        # "--simulate-outdated-no-au" disables auto updates and browser outdated popup
+>        makeWrapper "$out/share/google/$appname/google-$appname" "$exe" \
+> +        --set QT_PLUGIN_PATH  "${qt6.qtbase}/lib/qt-6/plugins" \
 
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-index 5117d420463b..c37cf2bf1758 100644
---- a/pkgs/development/libraries/glibc/common.nix
-+++ b/pkgs/development/libraries/glibc/common.nix
-@@ -64,6 +64,9 @@ stdenv.mkDerivation (
- 
-     enableParallelBuilding = true;
- 
-+    # Bolt works best with clang
-+    dontUseBolt = stdenv.cc.isGNU;
-+
-     patches =
-       [
-         /*
+These should really all be `--prefix`.

@@ -1,19 +1,29 @@
-From: "anton-dessiatov" <anton-dessiatov@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilt: add completions
-Date: Tue, 21 Jan 2025 10:43:04 +0000
-Message-ID: <374349.r2564207991@nixpkgs.nixlore.dev>
-In-Reply-To: <374349@nixpkgs.nixlore.dev>
-References: <374349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin-tui: init at v1.0.5
+Date: Tue, 21 Jan 2025 10:43:41 +0000
+Message-ID: <374176.rc1923489498@nixpkgs.nixlore.dev>
+In-Reply-To: <374176.patch.264c9db86d74@nixpkgs.nixlore.dev>
+References: <374176@nixpkgs.nixlore.dev> <374176.patch.264c9db86d74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374349#pullrequestreview-2564207991
-X-GitHub-Login: anton-dessiatov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374176#discussion_r1923489498
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/je/jellyfin-tui/package.nix b/pkgs/by-name/je/jellyfin-tui/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Jellyfin music streaming client for the terminal";
+> +    mainProgram = "jellyfin-tui";
+> +    homepage = "https://github.com/dhonus/jellyfin-tui";
+> +    license = lib.licenses.gpl3;
 
-Thanks a lot! Tested it locally on NixOS with zsh and it works as a charm :+1:
-
-Reviewed-by: anton-dessiatov <anton-dessiatov@users.noreply.github.com>
+```suggestion
+    license = lib.licenses.gpl3Only;
+```

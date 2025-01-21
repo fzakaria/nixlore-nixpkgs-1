@@ -1,21 +1,19 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "diniamo" <diniamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] woodpecker-{agent,cli,server}: 2.8.3 -> 3.0.1, invert deprecation wrapper for woodpecker-cli
-Date: Tue, 21 Jan 2025 18:31:17 +0000
-Message-ID: <375606.c2605463854@nixpkgs.nixlore.dev>
-In-Reply-To: <375606@nixpkgs.nixlore.dev>
-References: <375606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umu-launcher: fix overriding umu-launcher-unwrapped arg
+Date: Tue, 21 Jan 2025 18:35:40 +0000
+Message-ID: <375588.c2605471829@nixpkgs.nixlore.dev>
+In-Reply-To: <375588@nixpkgs.nixlore.dev>
+References: <375588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375606#issuecomment-2605463854
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375588#issuecomment-2605471829
+X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is upstream just indecisive
+> so I think the benefits of the pkgs arg here are more for out-of-tree and nixos-module usage
 
-Flip-flopping between using the Debian/Fedora name or the one in their own release artifacts.
+I don't see how that makes sense.
 
-> Given that most people use the tarball or other means of installation, it should likely be `woodpecker-cli` instead of `woodpecker` unless this should be breaking change then.
-
-EDIT: sorry @emilylange didn't see you respond before I did.
+But either way, I'm not qualified to approve this, and I definitely don't have the patience to look into it far enough.

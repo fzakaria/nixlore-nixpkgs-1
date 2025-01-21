@@ -1,15 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wordpress: Use https by default for caddy
-Date: Tue, 21 Jan 2025 11:11:05 +0000
-Message-ID: <375375.c2604426320@nixpkgs.nixlore.dev>
-In-Reply-To: <375375@nixpkgs.nixlore.dev>
-References: <375375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: missing comma
+Date: Tue, 21 Jan 2025 11:11:53 +0000
+Message-ID: <375430.r2564291891@nixpkgs.nixlore.dev>
+In-Reply-To: <375430@nixpkgs.nixlore.dev>
+References: <375430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375375#issuecomment-2604426320
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375430#pullrequestreview-2564291891
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, this is great :) An entry to the release notes like here https://github.com/NixOS/nixpkgs/pull/327743 would be nice :+1:
+Approved.
+
+LGTM!
+
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>

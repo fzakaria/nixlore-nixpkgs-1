@@ -1,18 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "twesterhout" <twesterhout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] woodpecker-{agent,cli,server}: 2.8.3 -> 3.0.1, invert deprecation wrapper for woodpecker-cli
-Date: Tue, 21 Jan 2025 18:39:53 +0000
-Message-ID: <375606.c2605479878@nixpkgs.nixlore.dev>
-In-Reply-To: <375606@nixpkgs.nixlore.dev>
-References: <375606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halide: 18.0.0 -> 19.0.0
+Date: Tue, 21 Jan 2025 18:47:38 +0000
+Message-ID: <375604.c2605493893@nixpkgs.nixlore.dev>
+In-Reply-To: <375604@nixpkgs.nixlore.dev>
+References: <375604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375606#issuecomment-2605479878
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375604#issuecomment-2605493893
+X-GitHub-Login: twesterhout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have this HEAD deployed and had hoped it would fix some flaky behavior, but it didn't.
-But that's likely on me.
-
-`woodpecker-server` and `woodpecker-agent` appear to work :)
+Hey @GaetanLepage this is already being worked on in https://github.com/NixOS/nixpkgs/pull/375175 :)

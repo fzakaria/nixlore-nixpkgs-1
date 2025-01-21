@@ -1,17 +1,17 @@
-From: "jecaro" <jecaro@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slimserver: 9.0.0 -> 9.0.1
-Date: Tue, 21 Jan 2025 07:47:53 +0000
-Message-ID: <375395.r2563709139@nixpkgs.nixlore.dev>
-In-Reply-To: <375395@nixpkgs.nixlore.dev>
-References: <375395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jfrog-cli: 2.72.5 -> 2.73.0
+Date: Tue, 21 Jan 2025 07:50:30 +0000
+Message-ID: <375066.r2563713701@nixpkgs.nixlore.dev>
+In-Reply-To: <375066@nixpkgs.nixlore.dev>
+References: <375066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375395#pullrequestreview-2563709139
-X-GitHub-Login: jecaro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375066#pullrequestreview-2563713701
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: jecaro <jecaro@users.noreply.github.com>
+Reviewed-by: aidalgol <aidalgol@users.noreply.github.com>

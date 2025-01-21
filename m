@@ -1,52 +1,29 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] androidenv.emulateApp: add meta.mainProgram
-Date: Tue, 21 Jan 2025 10:12:26 +0000
-Message-ID: <375483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] androidenv.emulateApp: add meta.mainProgram
+Date: Tue, 21 Jan 2025 10:12:27 +0000
+Message-ID: <375483.patch.bca581271636@nixpkgs.nixlore.dev>
+In-Reply-To: <375483@nixpkgs.nixlore.dev>
+References: <375483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375483/commits/bca581271636675d7c741d44ec5f4f3b2f479d1e
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adds meta.mainProgram to the emulator script produced by androidenv.emulateApp.
-
-## Things done
-```shell
-nix-instantiate \
-  --eval \
-  --expr \
-  'with (import ./. { config = { allowUnfree = true; android_sdk.accept_license = true; }; } ); lib.getExe (androidenv.emulateApp { name = "test"; platformVersion = "35"; abiVersion = "x86_64"; systemImageType = "google_apis"; })'
-```
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/mobile/androidenv/emulate-app.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375483
-base-commit: a1a54943ff304d0536f941d498821cd0d41fd72f
+diff --git a/pkgs/development/mobile/androidenv/emulate-app.nix b/pkgs/development/mobile/androidenv/emulate-app.nix
+index 9d568a765d3a..e215d4981af7 100644
+--- a/pkgs/development/mobile/androidenv/emulate-app.nix
++++ b/pkgs/development/mobile/androidenv/emulate-app.nix
+@@ -194,4 +194,6 @@ stdenv.mkDerivation {
+     EOF
+     chmod +x $out/bin/run-test-emulator
+   '';
++
++  meta.mainProgram = "run-test-emulator";
+ }

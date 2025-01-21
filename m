@@ -1,57 +1,29 @@
-From: "stereomato" <stereomato@proton.me>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: Fix QT support
-Date: Tue, 21 Jan 2025 09:32:19 +0000
-Message-ID: <375477.patch.d1e8401cf43a@nixpkgs.nixlore.dev>
-In-Reply-To: <375477@nixpkgs.nixlore.dev>
-References: <375477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: make cairo optional
+Date: Tue, 21 Jan 2025 09:39:49 +0000
+Message-ID: <375289.rc1923379610@nixpkgs.nixlore.dev>
+In-Reply-To: <375289.patch.4fc79e674c33@nixpkgs.nixlore.dev>
+References: <375289@nixpkgs.nixlore.dev> <375289.patch.4fc79e674c33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375477/commits/d1e8401cf43a25af8df0f1d65eb4285eb558a1a1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375289#discussion_r1923379610
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Up until now, the AllowQt feature and the "Use Qt" button on Chrome's settings simply did nothing, now, they work.
+> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+> @@ -88,6 +89,8 @@
+>    withTreeSitter ? lib.versionAtLeast version "29",
+>    withWebP ? lib.versionAtLeast version "29",
+>    withX ? !(stdenv.hostPlatform.isDarwin || noGui || withPgtk),
+> +  withCairo ? withX && !withXft,
+> +  withXft ? false,
 
-Related to: https://github.com/NixOS/nixpkgs/issues/228751
+What is the motivation of adding `withXft`?
 
-Signed-off-by: stereomato <stereomato@proton.me>
-(cherry picked from commit ad370bf1906d6e1cb78cd44dffdd884f901521b7)
----
- pkgs/by-name/go/google-chrome/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+https://github.com/emacs-mirror/emacs/blob/64d314e0f6495de6fcf4f4c51e710b597a237e4f/configure.ac#L8077-L8083
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index 63ddf7123859..f8c82106721d 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -93,6 +93,9 @@
-   # For Vulkan support (--enable-features=Vulkan)
-   addDriverRunpath,
-   undmg,
-+
-+  # For QT support
-+  qt6,
- }:
- 
- let
-@@ -162,6 +165,8 @@ let
-     ++ [
-       gtk3
-       gtk4
-+      qt6.qtbase
-+      qt6.qtwayland
-     ];
- 
-   linux = stdenv.mkDerivation (finalAttrs: {
-@@ -243,6 +248,9 @@ let
- 
-       # "--simulate-outdated-no-au" disables auto updates and browser outdated popup
-       makeWrapper "$out/share/google/$appname/google-$appname" "$exe" \
-+        --prefix QT_PLUGIN_PATH  : "${qt6.qtbase}/lib/qt-6/plugins" \
-+        --prefix QT_PLUGIN_PATH  : "${qt6.qtwayland}/lib/qt-6/plugins" \
-+        --prefix NIXPKGS_QT6_QML_IMPORT_PATH : "${qt6.qtwayland}/lib/qt-6/qml" \
-         --prefix LD_LIBRARY_PATH : "$rpath" \
-         --prefix PATH            : "$binpath" \
-         --suffix PATH            : "${lib.makeBinPath [ xdg-utils ]}" \
+> Emacs with libxft ... has a number of font rendering issues, and is being considered for removal in the next release of Emacs
+
+After cairo becomes optional, users can use libxft without `withXft`.

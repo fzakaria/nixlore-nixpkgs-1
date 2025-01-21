@@ -1,19 +1,26 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] libgit2: 1.8.4 -> 1.9.0 (also pygit2 update)
-Date: Tue, 21 Jan 2025 20:02:56 +0000
-Message-ID: <373096.r2565586387@nixpkgs.nixlore.dev>
-In-Reply-To: <373096@nixpkgs.nixlore.dev>
-References: <373096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] positron-bin: 2024.11.0-116 -> 2025.02.0-137
+Date: Tue, 21 Jan 2025 20:13:19 +0000
+Message-ID: <373551.c2605647625@nixpkgs.nixlore.dev>
+In-Reply-To: <373551@nixpkgs.nixlore.dev>
+References: <373551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373096#pullrequestreview-2565586387
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373551#issuecomment-2605647625
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Nix side looks good to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
+Command: `nixpkgs-review pr 373551`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- positron-bin

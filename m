@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgbackrest: 2.54.1 -> 2.54.2
-Date: Tue, 21 Jan 2025 08:14:32 +0000
-Message-ID: <375461.patch.c7ca6dccbfc1@nixpkgs.nixlore.dev>
-In-Reply-To: <375461@nixpkgs.nixlore.dev>
-References: <375461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wesnoth: pin to boost-1.86.0
+Date: Tue, 21 Jan 2025 08:16:38 +0000
+Message-ID: <375266.r2563772293@nixpkgs.nixlore.dev>
+In-Reply-To: <375266@nixpkgs.nixlore.dev>
+References: <375266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375461/commits/c7ca6dccbfc108681d9bd15b641e32f27fd3ea57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375266#pullrequestreview-2563772293
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pg/pgbackrest/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/pg/pgbackrest/package.nix b/pkgs/by-name/pg/pgbackrest/package.nix
-index 8ea691c0d4e3..e970fd79605c 100644
---- a/pkgs/by-name/pg/pgbackrest/package.nix
-+++ b/pkgs/by-name/pg/pgbackrest/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pgbackrest";
--  version = "2.54.1";
-+  version = "2.54.2";
- 
-   src = fetchFromGitHub {
-     owner = "pgbackrest";
-     repo = "pgbackrest";
-     rev = "release/${version}";
--    sha256 = "sha256-kzFTWKzBQ0Jfew8oV+iaNAEx4lQncySyAI2VAgNu42s=";
-+    sha256 = "sha256-Q0WZLbtn+qJLs2jop5S92NFC6QBtCQnU3AEEcm6MSVI=";
-   };
- 
-   strictDeps = true;
+Reviewed-by: tobim <tobim@users.noreply.github.com>

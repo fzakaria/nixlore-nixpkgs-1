@@ -1,78 +1,56 @@
-From: "Stephen Huan" <stephen.huan@cgdct.moe>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python312Packages.jaxopt: add string escape patch
-Date: Tue, 21 Jan 2025 03:58:21 +0000
-Message-ID: <375428.patch.9e701f602012@nixpkgs.nixlore.dev>
-In-Reply-To: <375428@nixpkgs.nixlore.dev>
-References: <375428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages.libc: fix infinite recursion
+Date: Tue, 21 Jan 2025 04:28:32 +0000
+Message-ID: <375330.c2603632240@nixpkgs.nixlore.dev>
+In-Reply-To: <375330@nixpkgs.nixlore.dev>
+References: <375330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375428/commits/9e701f602012810e39d05961492bedd2a7bf044c
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375330#issuecomment-2603632240
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/jaxopt/default.nix         | 39 +++++++++++--------
- 1 file changed, 22 insertions(+), 17 deletions(-)
-
-diff --git a/pkgs/development/python-modules/jaxopt/default.nix b/pkgs/development/python-modules/jaxopt/default.nix
-index 341fc1880e69..dbab34993a5c 100644
---- a/pkgs/development/python-modules/jaxopt/default.nix
-+++ b/pkgs/development/python-modules/jaxopt/default.nix
-@@ -42,6 +42,12 @@ buildPythonPackage rec {
-       url = "https://github.com/google/jaxopt/commit/48b09dc4cc93b6bc7e6764ed5d333f9b57f3493b.patch";
-       hash = "sha256-v+617W7AhxA1Dzz+DBtljA4HHl89bRTuGi1QfatobNY=";
-     })
-+    # fix invalid string escape sequences
-+    (fetchpatch {
-+      name = "fix-escape-sequences.patch";
-+      url = "https://github.com/google/jaxopt/commit/f5bb530f5f000d0739c9b26eee2d32211eb99f40.patch";
-+      hash = "sha256-E0ZXIfzWxKHuiBn4lAWf7AjNtll7OJU/NGZm6PTmhzo=";
-+    })
-   ];
+This PR + #365057 and this patch applied has the effect of fixing the problem:
+```diff
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index f6022fb2258a..96babb27e2b1 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -99,7 +99,7 @@ let
+       setOutputFlags = false;
+       separateDebugInfo =
+         # Using "cc.isClang" causes infinite recursion.
+-        !stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.cc != "clang" && stdenv.cc.isGNU;
++        !stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.cc != "clang" && stdenv.hostPlatform.cc != "gcc";
  
-   build-system = [ setuptools ];
-@@ -70,26 +76,25 @@ buildPythonPackage rec {
-     "jaxopt.tree_util"
-   ];
- 
--  disabledTests =
--    [
--      # https://github.com/google/jaxopt/issues/592
--      "test_solve_sparse"
-+  disabledTests = [
-+    # https://github.com/google/jaxopt/issues/592
-+    "test_solve_sparse"
- 
--      # https://github.com/google/jaxopt/issues/593
--      # Makes the test suite crash
--      "test_dtype_consistency"
-+    # https://github.com/google/jaxopt/issues/593
-+    # Makes the test suite crash
-+    "test_dtype_consistency"
- 
--      # AssertionError: Not equal to tolerance rtol=1e-06, atol=1e-06
--      # https://github.com/google/jaxopt/issues/618
--      "test_binary_logit_log_likelihood"
-+    # AssertionError: Not equal to tolerance rtol=1e-06, atol=1e-06
-+    # https://github.com/google/jaxopt/issues/618
-+    "test_binary_logit_log_likelihood"
- 
--      # AssertionError (flaky numerical tests)
--      "test_logreg_with_intercept_manual_loop3"
--      "test_inv_hessian_product_pytree3"
--      "test_multiclass_logreg6"
--      "test_Rosenbrock2"
--      "test_Rosenbrock5"
--    ];
-+    # AssertionError (flaky numerical tests)
-+    "test_logreg_with_intercept_manual_loop3"
-+    "test_inv_hessian_product_pytree3"
-+    "test_multiclass_logreg6"
-+    "test_Rosenbrock2"
-+    "test_Rosenbrock5"
-+  ];
- 
-   meta = {
-     homepage = "https://jaxopt.github.io";
+       nativeBuildInputs =
+         lib.optional (!stdenv.hostPlatform.isWindows) makeBinaryWrapper
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e8d96d53214a..e429b6730338 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9051,18 +9051,18 @@ with pkgs;
+   glibcLocales =
+     if stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isGnu
+     then callPackage ../development/libraries/glibc/locales.nix {
+-      stdenv = if (!stdenv.cc.isGNU) then
++      stdenv = if (stdenv.hostPlatform.cc != "gcc") then
+         gccStdenv
+       else stdenv;
+-      withLinuxHeaders = !stdenv.cc.isGNU;
++      withLinuxHeaders = stdenv.hostPlatform.cc != "gcc";
+     } else null;
+   glibcLocalesUtf8 =
+     if stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isGnu
+     then callPackage ../development/libraries/glibc/locales.nix {
+-      stdenv = if (!stdenv.cc.isGNU) then
++      stdenv = if (stdenv.hostPlatform.cc != "gcc") then
+         gccStdenv
+       else stdenv;
+-      withLinuxHeaders = !stdenv.cc.isGNU;
++      withLinuxHeaders = stdenv.hostPlatform.cc != "gcc";
+       allLocales = false;
+     } else null;
+```

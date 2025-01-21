@@ -1,18 +1,17 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/bird: rename bird2 to bird, switch to bird3 by default
-Date: Mon, 20 Jan 2025 12:32:48 +0000
-Message-ID: <366190.c2602309207@nixpkgs.nixlore.dev>
-In-Reply-To: <366190@nixpkgs.nixlore.dev>
-References: <366190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishy: init at 0.2.1
+Date: Tue, 21 Jan 2025 08:33:56 +0000
+Message-ID: <366546.c2603969399@nixpkgs.nixlore.dev>
+In-Reply-To: <366546@nixpkgs.nixlore.dev>
+References: <366546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366190#issuecomment-2602309207
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366546#issuecomment-2603969399
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @snaakey Having a check requiring Users to set the package option when checkConfig is set to false sounds like an intersting idea. I'll look into it.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I thought about it again and i think for now we don't need such a check. It's added complexity and during debugging it is sometimes quite helpful to disable it shortly. But since i don't expect the "bird3" default to change anytime soon again it seems unncesary to enforce setting it now already.
-But i think if there ever is another major change (bird4 or whatever) it's worth considering to introducing something along those lines then.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5120

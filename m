@@ -1,29 +1,27 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "anton-dessiatov" <anton-dessiatov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin-tui: init at v1.0.5
-Date: Tue, 21 Jan 2025 10:43:41 +0000
-Message-ID: <374176.rc1923489498@nixpkgs.nixlore.dev>
-In-Reply-To: <374176.patch.264c9db86d74@nixpkgs.nixlore.dev>
-References: <374176@nixpkgs.nixlore.dev> <374176.patch.264c9db86d74@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tilt: add completions
+Date: Tue, 21 Jan 2025 10:46:18 +0000
+Message-ID: <374349.rc1923493372@nixpkgs.nixlore.dev>
+In-Reply-To: <374349.rc1918971774@nixpkgs.nixlore.dev>
+References: <374349@nixpkgs.nixlore.dev> <374349.rc1918971774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374176#discussion_r1923489498
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374349#discussion_r1923493372
+X-GitHub-Login: anton-dessiatov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/je/jellyfin-tui/package.nix b/pkgs/by-name/je/jellyfin-tui/package.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/pkgs/by-name/ti/tilt/binary.nix b/pkgs/by-name/ti/tilt/binary.nix
+> @@ -21,16 +23,30 @@ buildGoModule rec {
 > [...]
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Jellyfin music streaming client for the terminal";
-> +    mainProgram = "jellyfin-tui";
-> +    homepage = "https://github.com/dhonus/jellyfin-tui";
-> +    license = lib.licenses.gpl3;
+>      homepage = "https://tilt.dev/";
+>      license = lib.licenses.asl20;
+>      maintainers = with lib.maintainers; [ anton-dessiatov ];
+>    };
+> -}
+> +}).overrideAttrs
+> +  (old: {
+> +    postInstall =
 
-```suggestion
-    license = lib.licenses.gpl3Only;
-```
+I think that's perfectly fine. As for the `canExecute` thing - I cannot imagine this to not be true for any platform one would run `tilt` at, so I think it's good as it is.

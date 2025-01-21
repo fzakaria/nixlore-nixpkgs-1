@@ -1,43 +1,24 @@
-From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <greyrol@kiosc.com>
+From: "riking" <riking@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.opentelemetry: 1.1.0 -> 1.1.1
-Date: Tue, 21 Jan 2025 07:57:12 +0000
-Message-ID: <375456.patch.13fba9000360@nixpkgs.nixlore.dev>
-In-Reply-To: <375456@nixpkgs.nixlore.dev>
-References: <375456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: Fix factorio#113202
+Date: Tue, 21 Jan 2025 07:58:09 +0000
+Message-ID: <375414.rc1923225692@nixpkgs.nixlore.dev>
+In-Reply-To: <375414.rc1923123937@nixpkgs.nixlore.dev>
+References: <375414@nixpkgs.nixlore.dev> <375414.rc1923123937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375456/commits/13fba90003609eeab99fc96620776810c157fad7
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375414#discussion_r1923225692
+X-GitHub-Login: riking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/open-telemetry/opentelemetry-php-instrumentation/compare/1.1.0...1.1.1
+> diff --git a/pkgs/by-name/st/steam/package.nix b/pkgs/by-name/st/steam/package.nix
+> @@ -89,6 +89,10 @@ let
+>        export LIBVA_DRIVERS_PATH=/run/opengl-driver/lib/dri:/run/opengl-driver-32/lib/dri
+>        export VDPAU_DRIVER_PATH=/run/opengl-driver/lib/vdpau:/run/opengl-driver-32/lib/vdpau
+>  
+> +      # This is needed on KDE Plasma + Wayland + SDL 2 Stable to find the cursors properly. Already fixed in SDL3 (cursor-shape-v1) and in Gnome.
+> +      # https://forums.factorio.com/113202
+> +      export XCURSOR_PATH=$(readlink -f /run/current-system/sw)/share/icons
 
-Changelog: https://github.com/open-telemetry/opentelemetry-php-instrumentation/releases/tag/1.1.1
----
- pkgs/development/php-packages/opentelemetry/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/php-packages/opentelemetry/default.nix b/pkgs/development/php-packages/opentelemetry/default.nix
-index 8ce92a6781f1..647935f17946 100644
---- a/pkgs/development/php-packages/opentelemetry/default.nix
-+++ b/pkgs/development/php-packages/opentelemetry/default.nix
-@@ -5,7 +5,7 @@
- }:
- 
- let
--  version = "1.1.0";
-+  version = "1.1.1";
- in
- buildPecl rec {
-   inherit version;
-@@ -15,7 +15,7 @@ buildPecl rec {
-     owner = "open-telemetry";
-     repo = "opentelemetry-php-instrumentation";
-     rev = version;
--    hash = "sha256-X3rGzKDI16W21O9BaCuvVCreuce6is+URFSa1FNcznM=";
-+    hash = "sha256-/6Sr3gLzAVzzqF3fkxI4LMDAfA4tu5DiIgdVrfHSA3w=";
-   };
- 
-   sourceRoot = "${src.name}/ext";
+Actually, that draws me to a simple realization: we can just add this folder into what gets copied into the FHS `/run`, right? Where is that?

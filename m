@@ -1,47 +1,111 @@
-From: "ametzger" <ametzger@users.noreply.github.com>
+From: "Alex Metzger" <asm@asm.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] displayplacer: init at 1.4.0
-Date: Tue, 21 Jan 2025 17:39:00 +0000
-Message-ID: <375601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] displayplacer: init at 1.4.0
+Date: Tue, 21 Jan 2025 17:39:01 +0000
+Message-ID: <375601.patch.e39bdd259885@nixpkgs.nixlore.dev>
+In-Reply-To: <375601@nixpkgs.nixlore.dev>
+References: <375601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375601/commits/e39bdd2598851a037dec7c1bf2ab0c20cd3face0
 X-GitHub-Login: ametzger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add package for [displayplacer](https://github.com/jakehilborn/displayplacer) at version 1.4.0.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix           |  6 ++
+ pkgs/by-name/di/displayplacer/package.nix | 68 +++++++++++++++++++++++
+ 2 files changed, 74 insertions(+)
+ create mode 100644 pkgs/by-name/di/displayplacer/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375601
-base-commit: 300ad9b48d4aca7a4b75326dbc97187898cd9ff9
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 18032c354f0c..b2fbd0def146 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1333,6 +1333,12 @@
+     githubId = 90799677;
+     keys = [ { fingerprint = "7931 EB4E 4712 D7BE 04F8  6D34 07EE 1FFC A58A 11C5"; } ];
+   };
++  ametzger = {
++    email = "asm@asm.io";
++    name = "Alex Metzger";
++    github = "ametzger";
++    githubId = 1249020;
++  };
+   amfl = {
+     email = "amfl@none.none";
+     github = "amfl";
+diff --git a/pkgs/by-name/di/displayplacer/package.nix b/pkgs/by-name/di/displayplacer/package.nix
+new file mode 100644
+index 000000000000..6b3323de8fb1
+--- /dev/null
++++ b/pkgs/by-name/di/displayplacer/package.nix
+@@ -0,0 +1,68 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  versionCheckHook,
++  makeWrapper,
++  darwin,
++  apple-sdk,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "displayplacer";
++  version = "1.4.0";
++
++  src = fetchFromGitHub {
++    owner = "jakehilborn";
++    repo = "displayplacer";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-BYq8lrS8yE9ARCdAvZxiuC/2vRv6uha++WwKfM37gC0=";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  buildInputs = [
++    apple-sdk.privateFrameworksHook
++    darwin.apple_sdk.frameworks.ApplicationServices
++    darwin.apple_sdk.frameworks.CoreDisplay
++    darwin.apple_sdk.frameworks.DisplayServices
++    darwin.apple_sdk.frameworks.Foundation
++    darwin.apple_sdk.frameworks.IOKit
++    darwin.apple_sdk.frameworks.SkyLight
++    darwin.apple_sdk.frameworks.System
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    make -C src displayplacer
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    cp src/displayplacer $out/bin/
++
++    runHook postInstall
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Command-line utility for macOS to configure multi-display resolutions and arrangements";
++    homepage = "https://github.com/jakehilborn/displayplacer";
++    changelog = "https://github.com/jakehilborn/displayplacer/releases/tag/v${finalAttrs.version}";
++    mainProgram = "displayplacer";
++    platforms = lib.platforms.darwin;
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ ametzger ];
++  };
++})

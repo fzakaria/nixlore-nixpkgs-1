@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/automx2: multi-domain support, service improvements, configurability
-Date: Tue, 21 Jan 2025 14:41:22 +0000
-Message-ID: <370074.rc1923853205@nixpkgs.nixlore.dev>
-In-Reply-To: <370074.patch.8e5e7e2202e4@nixpkgs.nixlore.dev>
-References: <370074@nixpkgs.nixlore.dev> <370074.patch.8e5e7e2202e4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csound: 6.18.1 -> 6.18.1-unstable-2024-07-02
+Date: Tue, 21 Jan 2025 14:54:48 +0000
+Message-ID: <370273.merged.1737471288@nixpkgs.nixlore.dev>
+In-Reply-To: <370273@nixpkgs.nixlore.dev>
+References: <370273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370074#discussion_r1923853205
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370273
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/automx2/default.nix b/pkgs/development/python-modules/automx2/default.nix
-> @@ -7,12 +7,13 @@
->    ldap3,
->    pytestCheckHook,
->    pythonOlder,
-> +  pythonPackages,
-
-```suggestion
-```
+Merged into master as 0ffd1a643c2abad78473680cc916d2e163aa3c16.

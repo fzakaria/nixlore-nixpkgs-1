@@ -1,21 +1,35 @@
-From: "arbv" <arbv@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ollama-rocm: Ollama-rocm 0.5.4 is broken (at least for me on RX 7900 XTX), while 0.5.1 still works
-Date: Tue, 21 Jan 2025 14:57:42 +0000
-Message-ID: <375359.c2604964158@nixpkgs.nixlore.dev>
-In-Reply-To: <375359@nixpkgs.nixlore.dev>
-References: <375359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Firefox: 134.0.1 -> 134.0.2
+Date: Tue, 21 Jan 2025 14:59:16 +0000
+Message-ID: <375537.c2604968276@nixpkgs.nixlore.dev>
+In-Reply-To: <375537@nixpkgs.nixlore.dev>
+References: <375537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375359#issuecomment-2604964158
-X-GitHub-Login: arbv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375537#issuecomment-2604968276
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Think this was already fixed in https://github.com/NixOS/nixpkgs/pull/373234
-> 
-> PR tracker: https://nixpk.gs/pr-tracker.html?pr=373234
+## `nixpkgs-review` result
 
-Thanks! Glad yo hear that!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Waiting for it to arrive to unstable.
+Command: `nixpkgs-review pr 375537`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- adoptopenjdk-icedtea-web
+- dropbox
+- dropbox-cli
+- dropbox-cli.nautilusExtension
+- firefox-unwrapped
+- firefox-unwrapped.debug
+- firefox-unwrapped.symbols
+- firefoxpwa
+- mate.caja-dropbox
+- sitespeed-io

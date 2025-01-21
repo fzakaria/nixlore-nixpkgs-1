@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3: init at 3.1.8
-Date: Mon, 20 Jan 2025 13:17:34 +0000
-Message-ID: <326699.c2602406780@nixpkgs.nixlore.dev>
-In-Reply-To: <326699@nixpkgs.nixlore.dev>
-References: <326699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] drumkv1: 0.9.23 -> 1.0.0 (+fix LV2 Qt UI issues)
+Date: Tue, 21 Jan 2025 17:22:29 +0000
+Message-ID: <326887.r2565278164@nixpkgs.nixlore.dev>
+In-Reply-To: <326887@nixpkgs.nixlore.dev>
+References: <326887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326699#issuecomment-2602406780
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326887#pullrequestreview-2565278164
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #375314
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

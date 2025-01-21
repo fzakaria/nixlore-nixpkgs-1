@@ -1,27 +1,160 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xrsh: init at 0.143
-Date: Tue, 21 Jan 2025 08:48:07 +0000
-Message-ID: <375328.rc1923299795@nixpkgs.nixlore.dev>
-In-Reply-To: <375328.patch.75507ec6f8c4@nixpkgs.nixlore.dev>
-References: <375328@nixpkgs.nixlore.dev> <375328.patch.75507ec6f8c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.treescope: 0.1.7 -> 0.1.8
+Date: Tue, 21 Jan 2025 08:49:27 +0000
+Message-ID: <375457.c2604004533@nixpkgs.nixlore.dev>
+In-Reply-To: <375457@nixpkgs.nixlore.dev>
+References: <375457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375328#discussion_r1923299795
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375457#issuecomment-2604004533
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xr/xrsh/package.nix b/pkgs/by-name/xr/xrsh/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    url = "https://codeberg.org/xrsh/xrsh.git";
-> +    rev = "12f84e4cf72bf1e1268a6a4120594a825a8f66a7";
-> +    sha256 = "sha256-0MBBlqL2TWgN94ErI2Joub0Aub5XBxGWXILPDAfiNpc=";
-> +  };
-> +
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
+## `nixpkgs-review` result
 
-Don't forget runHooks
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375457`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 12 packages marked as broken and skipped:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+
+  :white_check_mark: 34 packages built:
+
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.treescope
+- python312Packages.treescope.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python313Packages.treescope
+- python313Packages.treescope.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 12 packages marked as broken and skipped:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+
+  :white_check_mark: 34 packages built:
+
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.treescope
+- python312Packages.treescope.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python313Packages.treescope
+- python313Packages.treescope.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.treescope
+- python312Packages.treescope.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python313Packages.treescope
+- python313Packages.treescope.dist

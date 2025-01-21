@@ -1,47 +1,65 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] caddy: 2.9.0 -> 2.9.1
-Date: Tue, 21 Jan 2025 22:31:02 +0000
-Message-ID: <375655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] caddy: 2.9.0 -> 2.9.1
+Date: Tue, 21 Jan 2025 22:31:03 +0000
+Message-ID: <375655.patch.4ae25041b2c1@nixpkgs.nixlore.dev>
+In-Reply-To: <375655@nixpkgs.nixlore.dev>
+References: <375655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375655/commits/4ae25041b2c187c0f696b6fc39c196677fb41112
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-supersedes #372172
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by:: techknowlogick <techknowlogick@gitea.com>
 ---
+ nixos/tests/caddy.nix             | 2 +-
+ pkgs/by-name/ca/caddy/package.nix | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375655
-base-commit: 78c03868ef9f43a3612003bfea203e84dbb3aa55
+diff --git a/nixos/tests/caddy.nix b/nixos/tests/caddy.nix
+index 71d73465d088..500c9d7d94d1 100644
+--- a/nixos/tests/caddy.nix
++++ b/nixos/tests/caddy.nix
+@@ -75,7 +75,7 @@ import ./make-test-python.nix (
+             services.caddy = {
+               package = pkgs.caddy.withPlugins {
+                 plugins = [ "github.com/caddyserver/replace-response@v0.0.0-20241211194404-3865845790a7" ];
+-                hash = "sha256-BorJJWICgAWU7DrpDZJWifMnIYtGWldt/4S1VELwGJI=";
++                hash = "sha256-WPmJPnyOrAnuJxvn3ywswqvLGV8SZzzn3gU1Tbtpao4=";
+               };
+               configFile = pkgs.writeText "Caddyfile" ''
+                 {
+diff --git a/pkgs/by-name/ca/caddy/package.nix b/pkgs/by-name/ca/caddy/package.nix
+index 760ec1d8e7ae..daf5c824799f 100644
+--- a/pkgs/by-name/ca/caddy/package.nix
++++ b/pkgs/by-name/ca/caddy/package.nix
+@@ -10,12 +10,12 @@
+   stdenv,
+ }:
+ let
+-  version = "2.9.0";
++  version = "2.9.1";
+   dist = fetchFromGitHub {
+     owner = "caddyserver";
+     repo = "dist";
+     tag = "v${version}";
+-    hash = "sha256-3QcpmPUhZZ8oN/CUbCh/A1D0B59o1RxWPyMbA/WoRcU=";
++    hash = "sha256-28ahonJ0qeynoqf02gws0LstaL4E08dywSJ8s3tgEDI=";
+   };
+ in
+ buildGoModule {
+@@ -26,10 +26,10 @@ buildGoModule {
+     owner = "caddyserver";
+     repo = "caddy";
+     tag = "v${version}";
+-    hash = "sha256-ea1Cch0LOGVGO9CVvS61EHVwJule4HZRizpQYP1QA2w=";
++    hash = "sha256-XW1cBW7mk/aO/3IPQK29s4a6ArSKjo7/64koJuzp07I=";
+   };
+ 
+-  vendorHash = "sha256-HEQCNOv4vO5QsbmoT0acRoaJ4sB0dzF1zcR38778nBI=";
++  vendorHash = "sha256-qrlpuqTnFn/9oMTMovswpS1eAI7P9gvesoMpsIWKcY8=";
+ 
+   subPackages = [ "cmd/caddy" ];
+ 

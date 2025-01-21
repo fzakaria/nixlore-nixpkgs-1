@@ -1,39 +1,21 @@
-From: "Rebecca Turner" <rbt@sent.as>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fourmolu: init at 0.14.0.0
-Date: Tue, 21 Jan 2025 18:04:17 +0000
-Message-ID: <375608.patch.ece1ffd894d9@nixpkgs.nixlore.dev>
-In-Reply-To: <375608@nixpkgs.nixlore.dev>
-References: <375608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umu-launcher: fix overriding umu-launcher-unwrapped arg
+Date: Tue, 21 Jan 2025 18:04:59 +0000
+Message-ID: <375588.c2605413574@nixpkgs.nixlore.dev>
+In-Reply-To: <375588@nixpkgs.nixlore.dev>
+References: <375588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375608/commits/ece1ffd894d994d79dacc50cd872787d72933d7f
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375588#issuecomment-2605413574
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`fourmolu` is a configurable fork of `ormolu`, and it's one of the more
-common Haskell formatters (used by `cabal-install` among other
-projects). This adds a top-level derivation for it.
----
- pkgs/by-name/fo/fourmolu/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
- create mode 100644 pkgs/by-name/fo/fourmolu/package.nix
+> There's a good reason there is a pkgs argument (pretty sure it's for handling cross-platform stuff correctly), and I doubt this is something we can afford to do.
 
-diff --git a/pkgs/by-name/fo/fourmolu/package.nix b/pkgs/by-name/fo/fourmolu/package.nix
-new file mode 100644
-index 000000000000..fb0f938944df
---- /dev/null
-+++ b/pkgs/by-name/fo/fourmolu/package.nix
-@@ -0,0 +1,11 @@
-+{
-+  haskellPackages,
-+  haskell,
-+}:
-+
-+let
-+  inherit (haskell.lib.compose)
-+    justStaticExecutables
-+    ;
-+in
-+justStaticExecutables haskellPackages.fourmolu
+`callPackage` is _also_ supposed to handle cross-comp scenarios correctly, so I think the benefits of the `pkgs` arg here are more for out-of-tree and nixos-module usage.
+
+This package already directly depends on the umu-launcher-unwrapped from the args, so if depending on inputs from the package's args was an issue, then we're already affected.
+
+It's a far bigger issue that half the package uses umu-launcher-unwrapped from the args and the other half of the package uses a potentially different umu-launcher-unwrapped.

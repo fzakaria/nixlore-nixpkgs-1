@@ -1,15 +1,25 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencsg: 1.6.0 -> 1.7.0
-Date: Tue, 21 Jan 2025 21:32:55 +0000
-Message-ID: <375441.merged.1737495175@nixpkgs.nixlore.dev>
-In-Reply-To: <375441@nixpkgs.nixlore.dev>
-References: <375441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.manim: 0.18.1 -> 0.19.0
+Date: Tue, 21 Jan 2025 21:36:29 +0000
+Message-ID: <375320.rc1924393471@nixpkgs.nixlore.dev>
+In-Reply-To: <375320.patch.12c287be6c43@nixpkgs.nixlore.dev>
+References: <375320@nixpkgs.nixlore.dev> <375320.patch.12c287be6c43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375441
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375320#discussion_r1924393471
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0de79760cc93610cd196375467f88d6087c1cc2.
+> diff --git a/pkgs/development/python-modules/manim/default.nix b/pkgs/development/python-modules/manim/default.nix
+> @@ -257,25 +253,29 @@ buildPythonPackage rec {
+>    nativeCheckInputs = [
+>      ffmpeg
+>      manim-tinytex
+> +    pytest-cov-stub
+>      pytest-xdist
+>      pytestCheckHook
+> +    versionCheckHook
+
+`versionCheckHook` should be in `nativeInstallCheckInputs`, and `doInstallCheck` should be set.

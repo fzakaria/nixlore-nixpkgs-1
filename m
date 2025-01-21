@@ -1,13 +1,13 @@
-From: "Nobody-alias-N" <Nobody-alias-N@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] softether: fix build for GCC 14
-Date: Tue, 21 Jan 2025 22:45:27 +0000
-Message-ID: <375656.c2605893598@nixpkgs.nixlore.dev>
-In-Reply-To: <375656@nixpkgs.nixlore.dev>
-References: <375656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caddy: 2.9.0 -> 2.9.1
+Date: Tue, 21 Jan 2025 22:45:49 +0000
+Message-ID: <375655.c2605894137@nixpkgs.nixlore.dev>
+In-Reply-To: <375655@nixpkgs.nixlore.dev>
+References: <375655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375656#issuecomment-2605893598
-X-GitHub-Login: Nobody-alias-N
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375655#issuecomment-2605894137
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,17 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 375656`
+Command: `nixpkgs-review pr 375655`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
+
+  :x: 3 packages failed to build:
+
+- styx
+- styx.lib
+- styx.themes
 
   :white_check_mark: 1 package built:
 
-- softether
+- caddy

@@ -1,15 +1,26 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make gradle update script runnable on macos
-Date: Tue, 21 Jan 2025 11:47:16 +0000
-Message-ID: <374074.merged.1737460036@nixpkgs.nixlore.dev>
-In-Reply-To: <374074@nixpkgs.nixlore.dev>
-References: <374074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woof-doom: 15.0.1 -> 15.1.0
+Date: Tue, 21 Jan 2025 12:18:33 +0000
+Message-ID: <374544.c2604575130@nixpkgs.nixlore.dev>
+In-Reply-To: <374544@nixpkgs.nixlore.dev>
+References: <374544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374074
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374544#issuecomment-2604575130
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 759cb9ce57cdf8a66900b015f93bc711c2847fb5.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374544`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- woof-doom

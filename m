@@ -1,17 +1,23 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] localsend: fix autostart and refactor
-Date: Tue, 21 Jan 2025 14:38:06 +0000
-Message-ID: <375505.r2564833830@nixpkgs.nixlore.dev>
-In-Reply-To: <375505@nixpkgs.nixlore.dev>
-References: <375505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: Include all NixOS systemd tests in the package's test output
+Date: Tue, 21 Jan 2025 14:38:15 +0000
+Message-ID: <375480.rc1923848001@nixpkgs.nixlore.dev>
+In-Reply-To: <375480.patch.8c94abc70ba0@nixpkgs.nixlore.dev>
+References: <375480@nixpkgs.nixlore.dev> <375480.patch.8c94abc70ba0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375505#pullrequestreview-2564833830
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375480#discussion_r1923848001
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -880,10 +880,66 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>      tests = {
+>        inherit (nixosTests)
+> +        fsck-systemd-stage-1
+> +        hibernate-systemd-stage-1
 
-Reviewed-by: linsui <linsui@users.noreply.github.com>
+consider also `installer-systemd-stage-1`, which also has a bunch.

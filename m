@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "m1dugh" <m1dugh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vieb: 12.1.0 -> 12.2.0
-Date: Tue, 21 Jan 2025 09:24:44 +0000
-Message-ID: <375455.c2604141114@nixpkgs.nixlore.dev>
-In-Reply-To: <375455@nixpkgs.nixlore.dev>
-References: <375455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpauth: 2.4.1 -> 2.4.6
+Date: Tue, 21 Jan 2025 09:29:05 +0000
+Message-ID: <375472.r2563986478@nixpkgs.nixlore.dev>
+In-Reply-To: <375472@nixpkgs.nixlore.dev>
+References: <375472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375455#issuecomment-2604141114
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375472#pullrequestreview-2563986478
+X-GitHub-Login: m1dugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: m1dugh <m1dugh@users.noreply.github.com>

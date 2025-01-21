@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests: fix bonding test
-Date: Tue, 21 Jan 2025 11:37:56 +0000
-Message-ID: <375496.c2604484551@nixpkgs.nixlore.dev>
-In-Reply-To: <375496@nixpkgs.nixlore.dev>
-References: <375496@nixpkgs.nixlore.dev>
+Subject: Re: unar: unable to extract pdf files
+Date: Tue, 21 Jan 2025 11:41:03 +0000
+Message-ID: <375507.c2604491200@nixpkgs.nixlore.dev>
+In-Reply-To: <375507@nixpkgs.nixlore.dev>
+References: <375507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375496#issuecomment-2604484551
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375507#issuecomment-2604491200
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm ran this at one of the Hydra's builders and it doesn't look good yet, I'm afraid.   Log: https://termbin.com/jobg
+As an alternative, you could try [`pdfimages`](https://search.nixos.org/packages?channel=unstable&size=50&sort=relevance&type=packages&query=pdfimages) from poppler_utils.

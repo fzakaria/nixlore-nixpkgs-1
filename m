@@ -1,47 +1,48 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "uncenter" <47499684+uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lune: use new darwin sdk pattern, fix x86_64-darwin build
-Date: Tue, 21 Jan 2025 11:48:56 +0000
-Message-ID: <375508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lune: use new darwin sdk pattern
+Date: Tue, 21 Jan 2025 11:48:57 +0000
+Message-ID: <375508.patch.323827b6bf32@nixpkgs.nixlore.dev>
+In-Reply-To: <375508@nixpkgs.nixlore.dev>
+References: <375508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375508/commits/323827b6bf32f14ba44a9e9ce1f10c5fbdfdf693
 X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As per the comment above the line where `meta.broken` is set, the issue only affects x86_64 architectures and not the entirety of darwin. Also removed the now unecessary darwin SDK stuff that is provided by default now.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lu/lune/package.nix | 10 ----------
+ 1 file changed, 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375508
-base-commit: 79ade21b8e26f875deb621de8f34a494e2e51bef
+diff --git a/pkgs/by-name/lu/lune/package.nix b/pkgs/by-name/lu/lune/package.nix
+index 698bc92994e2..f7bdc03cf466 100644
+--- a/pkgs/by-name/lu/lune/package.nix
++++ b/pkgs/by-name/lu/lune/package.nix
+@@ -4,13 +4,8 @@
+   rustPlatform,
+   fetchFromGitHub,
+   pkg-config,
+-  darwin,
+   cmake,
+ }:
+-
+-let
+-  inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
+-in
+ rustPlatform.buildRustPackage rec {
+   pname = "lune";
+   version = "0.8.9";
+@@ -30,11 +25,6 @@ rustPlatform.buildRustPackage rec {
+     cmake # required for libz-ng-sys
+   ];
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+-    Security
+-    SystemConfiguration
+-  ];
+-
+   # error: linker `aarch64-linux-gnu-gcc` not found
+   postPatch = ''
+     rm .cargo/config.toml

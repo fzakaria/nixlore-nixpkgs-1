@@ -1,21 +1,24 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "breakingflower" <breakingflower@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] stdenv: add no-broken-symlinks hook
-Date: Tue, 21 Jan 2025 13:32:39 +0000
-Message-ID: <370750.c2604749531@nixpkgs.nixlore.dev>
-In-Reply-To: <370750@nixpkgs.nixlore.dev>
-References: <370750@nixpkgs.nixlore.dev>
+Subject: Re: syncoid service not working out of the box
+Date: Tue, 21 Jan 2025 20:18:42 +0000
+Message-ID: <370689.c2605656672@nixpkgs.nixlore.dev>
+In-Reply-To: <370689@nixpkgs.nixlore.dev>
+References: <370689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370750#issuecomment-2604749531
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370689#issuecomment-2605656672
+X-GitHub-Login: breakingflower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As with @K900, this looks good to me in theory and I support the idea that a dangling or reflexive symlink is more often than not a bug.
+For future reference, the temp user e.g. `syncoid` might have created known_hosts that existed with a different name. 
 
-I'd love a test. Could you write a few using `testBuildFailure`, showing:
-
-1. Reflexive symlink fails
-2. Dangling symlink fails
-3. They don't fail if `dontCheckForBrokenSymlinks` is specified.
+A workaround could be to remove the offending host from the known_hosts file, but this did not seem to work. Instead, I've disabled host key checking as follows: 
+A workaround is to use 
+```
+        extraArgs = [
+          "--sshoption=StrictHostKeyChecking=off"
+        ];
+``` 
+although use it at your own peril

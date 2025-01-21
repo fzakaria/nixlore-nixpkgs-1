@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python312Packages.pastedeploy: fix hash
-Date: Tue, 21 Jan 2025 23:35:33 +0000
-Message-ID: <368915.r2565899097@nixpkgs.nixlore.dev>
-In-Reply-To: <368915@nixpkgs.nixlore.dev>
-References: <368915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] haskellPackages.gogol{,*}: unbreak
+Date: Tue, 21 Jan 2025 23:44:06 +0000
+Message-ID: <368578.c2605967746@nixpkgs.nixlore.dev>
+In-Reply-To: <368578@nixpkgs.nixlore.dev>
+References: <368578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368915#pullrequestreview-2565899097
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368578#issuecomment-2605967746
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please rebase and target staging
+Ah, sorry @mpscholten, I am sure there examples for version asserts in our common.nix

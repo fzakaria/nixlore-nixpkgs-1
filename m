@@ -1,23 +1,17 @@
-From: "kilesduli" <kilesduli@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: make cairo optional
-Date: Tue, 21 Jan 2025 06:25:07 +0000
-Message-ID: <375289.rc1923134416@nixpkgs.nixlore.dev>
-In-Reply-To: <375289.rc1922887896@nixpkgs.nixlore.dev>
-References: <375289@nixpkgs.nixlore.dev> <375289.rc1922887896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] home-assistant: 2025.1.2 -> 2025.1.3
+Date: Tue, 21 Jan 2025 06:31:55 +0000
+Message-ID: <375408.c2603771689@nixpkgs.nixlore.dev>
+In-Reply-To: <375408@nixpkgs.nixlore.dev>
+References: <375408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375289#discussion_r1923134416
-X-GitHub-Login: kilesduli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375408#issuecomment-2603771689
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
-> @@ -88,6 +89,8 @@
->    withTreeSitter ? lib.versionAtLeast version "29",
->    withWebP ? lib.versionAtLeast version "29",
->    withX ? !(stdenv.hostPlatform.isDarwin || noGui || withPgtk),
-> +  withCairo ? withX && !withXft,
-> +  withXft ? false,
+> home-assistant-component-tests.stream crashes my python interpreter 🫣
 
-So should we use withXft = true or withCairo = false?
+Same

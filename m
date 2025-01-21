@@ -1,15 +1,27 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: androidenv: extras;google;auto not found
-Date: Tue, 21 Jan 2025 17:31:29 +0000
-Message-ID: <373785.c2605348168@nixpkgs.nixlore.dev>
-In-Reply-To: <373785@nixpkgs.nixlore.dev>
-References: <373785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-conventional-commits: init at 2.7.2
+Date: Tue, 21 Jan 2025 17:48:40 +0000
+Message-ID: <373930.rc1924149875@nixpkgs.nixlore.dev>
+In-Reply-To: <373930.patch.2206f31a0daf@nixpkgs.nixlore.dev>
+References: <373930@nixpkgs.nixlore.dev> <373930.patch.2206f31a0daf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373785#issuecomment-2605348168
-X-GitHub-Login: hadilq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373930#discussion_r1924149875
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @daniel-naegele! It's a valuable feedback. I am also on Wayland, and I can reproduce the problem, so let me try it again with the information you provided.
+> diff --git a/pkgs/by-name/gi/git-conventional-commits/package.nix b/pkgs/by-name/gi/git-conventional-commits/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/{bin,share/git-conventional-commits}
+> +    cp cli.js git-conventional-commits.default.yaml commit-msg.sh $out/share/git-conventional-commits
+> +    cp -r lib/ node_modules/ $out/share/git-conventional-commits
+> +    ln -s $out/share/git-conventional-commits/cli.js $out/bin/git-conventional-commits
+
+Ideally `installPhase` wouldn't be needed and `buildNpmPackage` would handle this.

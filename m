@@ -1,27 +1,42 @@
-From: "rober-m" <rober-m@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: protonvpn-gui: Unable to start on amd64
-Date: Tue, 21 Jan 2025 12:55:09 +0000
-Message-ID: <374645.c2604660124@nixpkgs.nixlore.dev>
-In-Reply-To: <374645@nixpkgs.nixlore.dev>
-References: <374645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mir,mir_2_15: Fix builds, modernise & fix VM tests
+Date: Tue, 21 Jan 2025 13:28:36 +0000
+Message-ID: <374873.c2604739405@nixpkgs.nixlore.dev>
+In-Reply-To: <374873@nixpkgs.nixlore.dev>
+References: <374873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374645#issuecomment-2604660124
-X-GitHub-Login: rober-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374873#issuecomment-2604739405
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've contacted their support, they told me while they don't directly support nixos and any non-official package, they have the following steps I can try:
-> 
-> ```
-> cd ~/.cache/Proton && rm -rf VPN
-> cd ~/.config/Proton && rm -rf VPN
-> ```
-> 
-> And those actually solved my issues, they GUI is back!!
+## `nixpkgs-review` result
 
-It didn't work for me :(
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-**Edit:**
-I can't explain why, but it worked after restarting the laptop
+Command: `nixpkgs-review pr 374873`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- lomiri.lomiri
+- lomiri.lomiri-session
+
+  :white_check_mark: 8 packages built:
+
+- lomiri.qtmir
+- lomiri.qtmir.dev
+- mir
+- mir.dev
+- mir_2_15
+- mir_2_15.dev
+- miracle-wm
+- miriway
+
+---
+
+`lomiri.lomiri` has dependencies that are FTBFS on master, `lomiri.lomiri-session` depends on `lomiri.lomiri`. Going ahead with merging this already, since it's blocking running reviews for most Lomiri packages.

@@ -1,30 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update umu-launcher: add attrs `extraLibraries` & `extraPkgs`
-Date: Tue, 21 Jan 2025 08:55:59 +0000
-Message-ID: <375423.rc1923311706@nixpkgs.nixlore.dev>
-In-Reply-To: <375423.patch.c8f36994b714@nixpkgs.nixlore.dev>
-References: <375423@nixpkgs.nixlore.dev> <375423.patch.c8f36994b714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx-greemdev: rename to ryubing, 1.2.78 -> 1.2.80
+Date: Tue, 21 Jan 2025 08:56:15 +0000
+Message-ID: <375297.r2563887597@nixpkgs.nixlore.dev>
+In-Reply-To: <375297@nixpkgs.nixlore.dev>
+References: <375297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375423#discussion_r1923311706
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375297#pullrequestreview-2563887597
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/um/umu-launcher/package.nix b/pkgs/by-name/um/umu-launcher/package.nix
-> @@ -2,12 +2,15 @@
-> [...]
->  }:
->  buildFHSEnv {
->    pname = "umu-launcher";
->    inherit (umu-launcher-unwrapped) version meta;
->  
-> -  targetPkgs = pkgs: [ pkgs.umu-launcher-unwrapped ];
-> +  targetPkgs = pkgs: [ pkgs.umu-launcher-unwrapped ] ++ extraPkgs pkgs;
-> +  multiPkgs = pkgs: extraLibraries pkgs;
+Approved.
 
-Nit: this can be simplified:
-```suggestion
-  multiPkgs = extraLibraries;
-```
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

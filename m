@@ -1,129 +1,62 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "edwardnihal" <edwardnihal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] various: remove AndersonTorres from pkgs maintainership
-Date: Tue, 21 Jan 2025 01:27:43 +0000
-Message-ID: <375416.patch.8f540635780d@nixpkgs.nixlore.dev>
-In-Reply-To: <375416@nixpkgs.nixlore.dev>
-References: <375416@nixpkgs.nixlore.dev>
+Subject: Package request: Betterbird
+Date: Tue, 21 Jan 2025 01:31:53 +0000
+Message-ID: <375417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375416/commits/8f540635780dd2c7ee0ea41e78c7510615d2a789
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375417
+X-GitHub-Login: edwardnihal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those outside by-name.
----
- pkgs/applications/emulators/yabause/default.nix               | 2 +-
- pkgs/applications/networking/browsers/netsurf/buildsystem.nix | 2 +-
- pkgs/applications/networking/ftp/gftp/default.nix             | 2 +-
- pkgs/development/interpreters/bqn/cbqn/default.nix            | 1 -
- pkgs/development/interpreters/dzaima-apl/default.nix          | 2 +-
- pkgs/development/libraries/unqlite/default.nix                | 2 +-
- pkgs/games/npush/default.nix                                  | 2 +-
- pkgs/tools/misc/dialogbox/default.nix                         | 2 +-
- 8 files changed, 7 insertions(+), 8 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/emulators/yabause/default.nix b/pkgs/applications/emulators/yabause/default.nix
-index 1016d00fbaae..ec42e6779e4f 100644
---- a/pkgs/applications/emulators/yabause/default.nix
-+++ b/pkgs/applications/emulators/yabause/default.nix
-@@ -54,7 +54,7 @@ mkDerivation rec {
-     mainProgram = "yabause";
-     homepage = "https://yabause.org/";
-     license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ AndersonTorres ];
-+    maintainers = with maintainers; [ ];
-     platforms = platforms.linux;
-   };
- }
-diff --git a/pkgs/applications/networking/browsers/netsurf/buildsystem.nix b/pkgs/applications/networking/browsers/netsurf/buildsystem.nix
-index 12ce586c4de7..3aa6ed08e41c 100644
---- a/pkgs/applications/networking/browsers/netsurf/buildsystem.nix
-+++ b/pkgs/applications/networking/browsers/netsurf/buildsystem.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://www.netsurf-browser.org/";
-     description = "NetSurf browser shared build system";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ AndersonTorres ];
-+    maintainers = with lib.maintainers; [ ];
-     platforms = lib.platforms.unix;
-   };
- })
-diff --git a/pkgs/applications/networking/ftp/gftp/default.nix b/pkgs/applications/networking/ftp/gftp/default.nix
-index 94299b5fc0a1..361abf88c2d8 100644
---- a/pkgs/applications/networking/ftp/gftp/default.nix
-+++ b/pkgs/applications/networking/ftp/gftp/default.nix
-@@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/masneyb/gftp";
-     description = "GTK-based multithreaded FTP client for *nix-based machines";
-     license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ AndersonTorres ];
-+    maintainers = with maintainers; [ ];
-     platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/development/interpreters/bqn/cbqn/default.nix b/pkgs/development/interpreters/bqn/cbqn/default.nix
-index 1c7a394a0431..d5fe8880bdf2 100644
---- a/pkgs/development/interpreters/bqn/cbqn/default.nix
-+++ b/pkgs/development/interpreters/bqn/cbqn/default.nix
-@@ -146,7 +146,6 @@ stdenv.mkDerivation rec {
-     ];
-     mainProgram = "cbqn";
-     maintainers = with lib.maintainers; [
--      AndersonTorres
-       detegr
-       shnarazk
-       sternenseemann
-diff --git a/pkgs/development/interpreters/dzaima-apl/default.nix b/pkgs/development/interpreters/dzaima-apl/default.nix
-index 1921c3554cb9..0b28a6f44c02 100644
---- a/pkgs/development/interpreters/dzaima-apl/default.nix
-+++ b/pkgs/development/interpreters/dzaima-apl/default.nix
-@@ -75,7 +75,7 @@ stdenv.mkDerivation rec {
-     description =
-       "APL implementation in Java" + lib.optionalString buildNativeImage ", compiled as a native image";
-     license = licenses.mit;
--    maintainers = with maintainers; [ AndersonTorres ];
-+    maintainers = with maintainers; [ ];
-     inherit (jdk.meta) platforms;
-     broken = stdenv.hostPlatform.isDarwin; # never built on Hydra https://hydra.nixos.org/job/nixpkgs/staging-next/dapl-native.x86_64-darwin
-   };
-diff --git a/pkgs/development/libraries/unqlite/default.nix b/pkgs/development/libraries/unqlite/default.nix
-index 471cbcc347f0..4d93dec6f352 100644
---- a/pkgs/development/libraries/unqlite/default.nix
-+++ b/pkgs/development/libraries/unqlite/default.nix
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-       freely copy a database between 32-bit and 64-bit systems or between
-       big-endian and little-endian architectures.
-     '';
--    maintainers = with maintainers; [ AndersonTorres ];
-+    maintainers = with maintainers; [ ];
-     license = licenses.bsd2;
-   };
- }
-diff --git a/pkgs/games/npush/default.nix b/pkgs/games/npush/default.nix
-index f8a5b732c066..f6fd0d5efe86 100644
---- a/pkgs/games/npush/default.nix
-+++ b/pkgs/games/npush/default.nix
-@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
-     description = "Sokoban-like game";
-     mainProgram = "npush";
-     license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ AndersonTorres ];
-+    maintainers = with maintainers; [ ];
-     platforms = with platforms; unix;
-   };
- }
-diff --git a/pkgs/tools/misc/dialogbox/default.nix b/pkgs/tools/misc/dialogbox/default.nix
-index 6287ed999ab2..a440b4d9c858 100644
---- a/pkgs/tools/misc/dialogbox/default.nix
-+++ b/pkgs/tools/misc/dialogbox/default.nix
-@@ -42,7 +42,7 @@ mkDerivation rec {
-     homepage = "https://github.com/martynets/dialogbox/";
-     description = "Qt-based scriptable engine providing GUI dialog boxes";
-     license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ AndersonTorres ];
-+    maintainers = with maintainers; [ ];
-     platforms = platforms.unix;
-     mainProgram = "dialogbox";
-   };
+- Unstable (25.05)
+
+### Describe the package
+
+It's a Thunderbird fork
+
+
+
+### Upstream homepage
+
+https://www.betterbird.eu/
+
+### Source URL
+
+https://www.betterbird.eu/downloads/index.php
+
+### License
+
+https://www.betterbird.eu/
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+Can you add this app
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/375417

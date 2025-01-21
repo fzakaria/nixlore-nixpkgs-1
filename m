@@ -1,17 +1,17 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authentik: sentry-sdk -> sentry-sdk_2
-Date: Tue, 21 Jan 2025 19:00:46 +0000
-Message-ID: <374345.r2565471034@nixpkgs.nixlore.dev>
-In-Reply-To: <374345@nixpkgs.nixlore.dev>
-References: <374345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.Tk: fix cross build
+Date: Tue, 21 Jan 2025 19:05:49 +0000
+Message-ID: <374088.r2565480753@nixpkgs.nixlore.dev>
+In-Reply-To: <374088@nixpkgs.nixlore.dev>
+References: <374088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374345#pullrequestreview-2565471034
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374088#pullrequestreview-2565480753
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: jvanbruegge <jvanbruegge@users.noreply.github.com>
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

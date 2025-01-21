@@ -1,40 +1,44 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] woodpecker-{agent,cli,server}: 2.8.3 -> 3.0.1, invert deprecation wrapper for woodpecker-cli
-Date: Tue, 21 Jan 2025 17:59:48 +0000
-Message-ID: <375606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] woodpecker-{agent,cli,server}: 2.8.3 -> 3.0.0
+Date: Tue, 21 Jan 2025 17:59:49 +0000
+Message-ID: <375606.patch.d9e092292351@nixpkgs.nixlore.dev>
+In-Reply-To: <375606@nixpkgs.nixlore.dev>
+References: <375606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375606/commits/d9e0922923517278ab684f992b72dc97d317ca58
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please refer to the commits messages for details.
+https://github.com/woodpecker-ci/woodpecker/releases/tag/v3.0.0
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+diff: https://github.com/woodpecker-ci/woodpecker/compare/v2.8.3...v3.0.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/375606
-base-commit: eca7c9bba81687dc5bf882015549d95cf21b8bd7
+ .../tools/continuous-integration/woodpecker/common.nix      | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/continuous-integration/woodpecker/common.nix b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
+index 22d8adaf2454..24b3384e792a 100644
+--- a/pkgs/development/tools/continuous-integration/woodpecker/common.nix
++++ b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
+@@ -1,7 +1,7 @@
+ { lib, fetchzip }:
+ let
+-  version = "2.8.3";
+-  srcHash = "sha256-/Ozzibz2BhVSxQeH9tg3cC5uVl0gEA/Hw2AMOELW/I8=";
++  version = "3.0.0";
++  srcHash = "sha256-AM+qMTbvlLOLtuADJGWKRmeqwK+ssV7YxydOsx+L8Nc=";
+   # The tarball contains vendored dependencies
+   vendorHash = null;
+ in
+@@ -37,7 +37,7 @@ in
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X go.woodpecker-ci.org/woodpecker/v2/version.Version=${version}"
++    "-X go.woodpecker-ci.org/woodpecker/v3/version.Version=${version}"
+   ];
+ 
+   meta = with lib; {

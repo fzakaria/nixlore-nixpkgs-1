@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] awsume: install correct Zsh autocompletion
-Date: Tue, 21 Jan 2025 21:22:35 +0000
-Message-ID: <373140.c2605766082@nixpkgs.nixlore.dev>
-In-Reply-To: <373140@nixpkgs.nixlore.dev>
-References: <373140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] libgit2: 1.8.4 -> 1.9.0 (also pygit2 update)
+Date: Tue, 21 Jan 2025 22:10:16 +0000
+Message-ID: <373096.rc1924426918@nixpkgs.nixlore.dev>
+In-Reply-To: <373096.patch.8d1b72de7e15@nixpkgs.nixlore.dev>
+References: <373096@nixpkgs.nixlore.dev> <373096.patch.8d1b72de7e15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373140#issuecomment-2605766082
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373096#discussion_r1924426918
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/libraries/libgit2/default.nix b/pkgs/development/libraries/libgit2/default.nix
+> @@ -44,11 +45,14 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    # openbsd headers fail with default c90
+> +    "-DCMAKE_C_STANDARD=99"
+>    ];
+>  
+>    nativeBuildInputs = [ cmake python3 pkg-config ];
+>  
+> -  buildInputs = [ zlib libssh2 openssl pcre2 llhttp ]
+> +  buildInputs = [ zlib libssh2 openssl pcre2 llhttp http-parser ]
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-373140-to-release-24.11 origin/release-24.11
-cd .worktree/backport-373140-to-release-24.11
-git switch --create backport-373140-to-release-24.11
-git cherry-pick -x 92371eb1be5e392cfeaa9054db7de1f9058a9033 795cbd1a76100c637500289fd64c079feec70f9b
-```
+For USE_HTTP_PARSER we need either llhttp or http-parser. I would drop llhttp

@@ -1,48 +1,47 @@
-From: "Eric Helgeson" <erichelgeson@gmail.com>
+From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] netatalk4: add man pages to build
-Date: Tue, 21 Jan 2025 00:31:47 +0000
-Message-ID: <375412.patch.d6ac52440b52@nixpkgs.nixlore.dev>
-In-Reply-To: <375412@nixpkgs.nixlore.dev>
-References: <375412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tlp: expose package
+Date: Tue, 21 Jan 2025 00:33:28 +0000
+Message-ID: <375413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375412/commits/d6ac52440b527769081e27024bb0b4e8f55e9e54
-X-GitHub-Login: erichelgeson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375413
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netatalk/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+This allows viewing and/or modifying the tlp package used by the module, which is especially important since it might be different from `pkgs.tlp` due to RDW.
 
-diff --git a/pkgs/by-name/ne/netatalk/package.nix b/pkgs/by-name/ne/netatalk/package.nix
-index d8a06bc01513..d39fb5fe6810 100644
---- a/pkgs/by-name/ne/netatalk/package.nix
-+++ b/pkgs/by-name/ne/netatalk/package.nix
-@@ -22,6 +22,8 @@
-   openldap,
-   glib,
-   dbus,
-+  docbook-xsl-nons,
-+  libxslt,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -56,6 +58,8 @@ stdenv.mkDerivation (finalAttrs: {
-     glib
-     perl
-     dbus
-+    docbook-xsl-nons
-+    libxslt
-   ];
- 
-   mesonFlags = [
-@@ -67,6 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "-Dwith-lockfile-path=/run/lock/"
-     "-Dwith-cracklib=true"
-     "-Dwith-cracklib-path=${cracklib.out}"
-+    "-Dwith-docbook-path=${docbook-xsl-nons.out}/share/xml/docbook-xsl-nons/"
-   ];
- 
-   enableParallelBuilding = true;
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375413
+base-commit: 798f303659efb53429111689c9389edc46193b99

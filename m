@@ -1,47 +1,145 @@
 From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] nixos/mongodb: add pkgs.mongodb-ce as package option example
-Date: Tue, 21 Jan 2025 16:47:32 +0000
-Message-ID: <375587.patch.d223d3f15d6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nixosTests.mongodb: migrate from handleTest to runTest
+Date: Tue, 21 Jan 2025 16:47:33 +0000
+Message-ID: <375587.patch.fd348f435439@nixpkgs.nixlore.dev>
 In-Reply-To: <375587@nixpkgs.nixlore.dev>
 References: <375587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375587/commits/d223d3f15d6bf78a7d5a50a3738b30a671d43433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375587/commits/fd348f4354390ae87836e879730d4465449cd239
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2505.section.md | 2 ++
- nixos/modules/services/databases/mongodb.nix      | 4 +++-
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ nixos/tests/all-tests.nix |   2 +-
+ nixos/tests/mongodb.nix   | 101 ++++++++++++++++++--------------------
+ 2 files changed, 50 insertions(+), 53 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index 67283646c95c..b53e59995ac0 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -380,6 +380,8 @@
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index a8c334f62b84..467263d37dc4 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -622,7 +622,7 @@ in {
+   monado = handleTest ./monado.nix {};
+   monetdb = handleTest ./monetdb.nix {};
+   monica = handleTest ./web-apps/monica.nix {};
+-  mongodb = handleTest ./mongodb.nix {};
++  mongodb = runTest ./mongodb.nix;
+   moodle = handleTest ./moodle.nix {};
+   moonraker = handleTest ./moonraker.nix {};
+   mopidy = handleTest ./mopidy.nix {};
+diff --git a/nixos/tests/mongodb.nix b/nixos/tests/mongodb.nix
+index a42ba0abf423..c1dac415234f 100644
+--- a/nixos/tests/mongodb.nix
++++ b/nixos/tests/mongodb.nix
+@@ -1,59 +1,56 @@
+ # This test start mongodb, runs a query using mongo shell
++{ pkgs, ... }:
++let
++  testQuery = pkgs.writeScript "nixtest.js" ''
++    db.greetings.insert({ "greeting": "hello" });
++    print(db.greetings.findOne().greeting);
++  '';
  
- - GOverlay has been updated to 1.2, please check the [upstream changelog](https://github.com/benjamimgois/goverlay/releases) for more details.
+-import ./make-test-python.nix (
+-  { pkgs, ... }:
+-  let
+-    testQuery = pkgs.writeScript "nixtest.js" ''
+-      db.greetings.insert({ "greeting": "hello" });
+-      print(db.greetings.findOne().greeting);
+-    '';
+-
+-    runMongoDBTest = pkg: ''
+-      node.execute("(rm -rf data || true) && mkdir data")
+-      node.execute(
+-          "${pkg}/bin/mongod --fork --logpath logs --dbpath data"
+-      )
+-      node.wait_for_open_port(27017)
++  runMongoDBTest = pkg: ''
++    node.execute("(rm -rf data || true) && mkdir data")
++    node.execute(
++        "${pkg}/bin/mongod --fork --logpath logs --dbpath data"
++    )
++    node.wait_for_open_port(27017)
  
-+- [`services.mongodb`](#opt-services.mongodb.enable) is now compatible with the `mongodb-ce` binary package. To make use of it, set [`services.mongodb.package`](#opt-services.mongodb.package) to `pkgs.mongodb-ce`.
-+
- - [`services.jupyter`](#opt-services.jupyter.enable) is now compatible with `Jupyter Notebook 7`. See [the migration guide](https://jupyter-notebook.readthedocs.io/en/latest/migrate_to_notebook7.html) for details.
+-      assert "hello" in node.succeed(
+-          "${pkg}/bin/mongo ${testQuery}"
+-      )
++    assert "hello" in node.succeed(
++        "${pkg}/bin/mongo ${testQuery}"
++    )
  
- - `networking.wireguard` now has an optional networkd backend. It is enabled by default when `networking.useNetworkd` is enabled, and it can be enabled alongside scripted networking with `networking.wireguard.useNetworkd`. Some `networking.wireguard` options have slightly different behavior with the networkd and script-based backends, documented in each option.
-diff --git a/nixos/modules/services/databases/mongodb.nix b/nixos/modules/services/databases/mongodb.nix
-index 6ad00d3682c3..129b679d73f8 100644
---- a/nixos/modules/services/databases/mongodb.nix
-+++ b/nixos/modules/services/databases/mongodb.nix
-@@ -43,7 +43,9 @@ in
+-      node.execute(
+-          "${pkg}/bin/mongod --shutdown --dbpath data"
+-      )
+-      node.wait_for_closed_port(27017)
+-    '';
++    node.execute(
++        "${pkg}/bin/mongod --shutdown --dbpath data"
++    )
++    node.wait_for_closed_port(27017)
++  '';
  
-       enable = lib.mkEnableOption "the MongoDB server";
+-  in
+-  {
+-    name = "mongodb";
+-    meta = with pkgs.lib.maintainers; {
+-      maintainers = [
+-        bluescreen303
+-        offline
+-        phile314
+-      ];
+-    };
++in
++{
++  name = "mongodb";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [
++      bluescreen303
++      offline
++      phile314
++    ];
++  };
  
--      package = lib.mkPackageOption pkgs "mongodb" { };
-+      package = lib.mkPackageOption pkgs "mongodb" {
-+        example = "pkgs.mongodb-ce";
+-    nodes = {
+-      node =
+-        { ... }:
+-        {
+-          environment.systemPackages = with pkgs; [
+-            # remember to update mongodb.passthru.tests if you change this
+-            mongodb-7_0
+-          ];
+-        };
+-    };
++  nodes = {
++    node =
++      { ... }:
++      {
++        environment.systemPackages = with pkgs; [
++          # remember to update mongodb.passthru.tests if you change this
++          mongodb-7_0
++        ];
 +      };
++  };
  
-       mongoshPackage = lib.mkPackageOption pkgs "mongosh" { };
- 
+-    testScript =
+-      ''
+-        node.start()
+-      ''
+-      + runMongoDBTest pkgs.mongodb-7_0
+-      + ''
+-        node.shutdown()
+-      '';
+-  }
+-)
++  testScript =
++    ''
++      node.start()
++    ''
++    + runMongoDBTest pkgs.mongodb-7_0
++    + ''
++      node.shutdown()
++    '';
++}

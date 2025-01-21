@@ -1,47 +1,110 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dstat: drop
-Date: Tue, 21 Jan 2025 18:48:02 +0000
-Message-ID: <375615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dstat: drop
+Date: Tue, 21 Jan 2025 18:48:03 +0000
+Message-ID: <375615.patch.d5350856f32a@nixpkgs.nixlore.dev>
+In-Reply-To: <375615@nixpkgs.nixlore.dev>
+References: <375615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375615/commits/d5350856f32a84cb289702f5815b4526c3599e85
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 dstat is unmaintained since 2020 and dool is there as a replacement.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ds/dstat/fix_pluginpath.patch | 15 -------
+ pkgs/by-name/ds/dstat/package.nix          | 48 ----------------------
+ pkgs/top-level/aliases.nix                 |  1 +
+ 3 files changed, 1 insertion(+), 63 deletions(-)
+ delete mode 100644 pkgs/by-name/ds/dstat/fix_pluginpath.patch
+ delete mode 100644 pkgs/by-name/ds/dstat/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375615
-base-commit: bbe8109b528365cf3fd3a93c931dd86d57c3bd5a
+diff --git a/pkgs/by-name/ds/dstat/fix_pluginpath.patch b/pkgs/by-name/ds/dstat/fix_pluginpath.patch
+deleted file mode 100644
+index 06d7793da47e..000000000000
+--- a/pkgs/by-name/ds/dstat/fix_pluginpath.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+-diff --git a/dstat b/dstat
+-index 3ac7087..c5f089d 100755
+---- a/dstat
+-+++ b/dstat
+-@@ -66,9 +66,7 @@ if sys.version_info < (2, 3):
+- 
+- pluginpath = [
+-     os.path.expanduser('~/.dstat/'),                                # home + /.dstat/
+--    os.path.abspath(os.path.dirname(sys.argv[0])) + '/plugins/',    # binary path + /plugins/
+--    '/usr/share/dstat/',
+--    '/usr/local/share/dstat/',
+-+    os.path.abspath(os.path.dirname(sys.argv[0])) + '/../share/dstat/', # binary path + /../share/dstat/
+- ]
+- 
+- class Options:
+diff --git a/pkgs/by-name/ds/dstat/package.nix b/pkgs/by-name/ds/dstat/package.nix
+deleted file mode 100644
+index 124590934026..000000000000
+--- a/pkgs/by-name/ds/dstat/package.nix
++++ /dev/null
+@@ -1,48 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  fetchpatch,
+-  python3Packages,
+-}:
+-
+-python3Packages.buildPythonApplication rec {
+-  pname = "dstat";
+-  format = "other";
+-  version = "0.7.4";
+-
+-  src = fetchFromGitHub {
+-    owner = "dstat-real";
+-    repo = "dstat";
+-    rev = "v${version}";
+-    sha256 = "1qnmkhqmjd1m3if05jj29dvr5hn6kayq9bkkkh881w472c0zhp8v";
+-  };
+-
+-  propagatedBuildInputs = with python3Packages; [ six ];
+-
+-  patches = [
+-    ./fix_pluginpath.patch
+-    # this fixes another bug with python3
+-    (fetchpatch {
+-      url = "https://github.com/efexgee/dstat/commit/220a785321b13b6df92a536080aca6ef1cb644ad.patch";
+-      sha256 = "08kcz3yxvl35m55y7g1pr73x3bjcqnv0qlswxqyq8cqxg9zd64cn";
+-    })
+-  ];
+-
+-  makeFlags = [ "prefix=$(out)" ];
+-
+-  # remove deprecation warnings
+-  preFixup = ''
+-    sed -i "s/import collections/import collections.abc/g" $out/share/dstat/dstat.py $out/bin/dstat
+-    sed -i "s/collections.Sequence/collections.abc.Sequence/g" "$out"/bin/dstat
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "http://dag.wieers.com/home-made/dstat/";
+-    description = "Versatile resource statistics tool";
+-    mainProgram = "dstat";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
+-    maintainers = [ ];
+-    changelog = "https://github.com/dstat-real/dstat/blob/v${version}/ChangeLog";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index f331974c7000..4ac92be89aeb 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -315,6 +315,7 @@ mapAliases {
+   dotnet-sdk_2 = throw "'dotnet-sdk_2' has been renamed to/replaced by 'dotnetCorePackages.sdk_2_1'"; # Converted to throw 2024-10-17
+   dotnet-sdk_3 = throw "'dotnet-sdk_3' has been renamed to/replaced by 'dotnetCorePackages.sdk_3_1'"; # Converted to throw 2024-10-17
+   dotnet-sdk_5 = throw "'dotnet-sdk_5' has been renamed to/replaced by 'dotnetCorePackages.sdk_5_0'"; # Converted to throw 2024-10-17
++  dstat = throw "'dstat' has been removed because it has been unmaintained since 2020. Use 'dool' instead."; # Added 2025-01-21
+   drush = throw "drush as a standalone package has been removed because it's no longer supported as a standalone tool";
+   dtv-scan-tables_linuxtv = dtv-scan-tables; # Added 2023-03-03
+   dtv-scan-tables_tvheadend = dtv-scan-tables; # Added 2023-03-03

@@ -1,92 +1,49 @@
-From: "awwpotato" <awwpotato@voidq.com>
+From: "patryk4815" <patryk4815@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] slacky: init at 0.0.5
-Date: Tue, 21 Jan 2025 22:23:41 +0000
-Message-ID: <375653.patch.8780a0227347@nixpkgs.nixlore.dev>
-In-Reply-To: <375653@nixpkgs.nixlore.dev>
-References: <375653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages.tblgen: add missing lldb-tblgen
+Date: Tue, 21 Jan 2025 22:29:38 +0000
+Message-ID: <375654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375653/commits/8780a02273476a53029ae17accdab666caba88f7
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375654
+X-GitHub-Login: patryk4815
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slacky/package.nix | 67 ++++++++++++++++++++++++++++++
- 1 file changed, 67 insertions(+)
- create mode 100644 pkgs/by-name/sl/slacky/package.nix
+`lldb-tblgen` was missed in PR https://github.com/NixOS/nixpkgs/pull/362384 ( https://github.com/NixOS/nixpkgs/pull/375484#issuecomment-2605828490 )
+`lldb-tblgen` is needed for cross compilation lldb - https://github.com/NixOS/nixpkgs/pull/375484
+Because of mass rebuild, I use `staging` branch
 
-diff --git a/pkgs/by-name/sl/slacky/package.nix b/pkgs/by-name/sl/slacky/package.nix
-new file mode 100644
-index 000000000000..873b2154aa2e
---- /dev/null
-+++ b/pkgs/by-name/sl/slacky/package.nix
-@@ -0,0 +1,67 @@
-+{
-+  lib,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  electron,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+  nix-update-script,
-+}:
-+buildNpmPackage rec {
-+  pname = "slacky";
-+  version = "0.0.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "andirsun";
-+    repo = "Slacky";
-+    tag = "v${version}";
-+    hash = "sha256-nDxmzZqi7xEe4hnY6iXJg+613lSKElWxvF3w8bRDW90=";
-+  };
-+
-+  npmDepsHash = "sha256-9+4cxeQw2Elug+xIgzNvpaSMgDVlBFz/+TW1jJwDm40=";
-+
-+  npmPackFlags = [ "--ignore-scripts" ];
-+
-+  nativeBuildInputs = [
-+    electron
-+    copyDesktopItems
-+  ];
-+
-+  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-+
-+  postInstall = ''
-+    mkdir -p $out/share/icons
-+    ln -s $out/lib/node_modules/slacky/build/icons/icon.png $out/share/icons/slacky.png
-+    makeWrapper ${electron}/bin/electron $out/bin/slacky \
-+      --add-flags $out/lib/node_modules/slacky/
-+  '';
-+
-+  desktopItems = lib.singleton (makeDesktopItem {
-+    name = "slacky";
-+    exec = "slacky %u";
-+    icon = "slacky";
-+    desktopName = "Slacky";
-+    comment = "An unofficial Slack desktop client for arm64 Linux";
-+    startupWMClass = "com.andersonlaverde.slacky";
-+    type = "Application";
-+    categories = [
-+      "Network"
-+      "InstantMessaging"
-+    ];
-+    mimeTypes = [
-+      "x-scheme-handler/slack"
-+    ];
-+  });
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Unofficial Slack desktop client for arm64 Linux";
-+    homepage = "https://github.com/andirsun/Slacky";
-+    changelog = "https://github.com/andirsun/Slacky/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ awwpotato ];
-+    platforms = [ "aarch64-linux" ];
-+    mainProgram = "slacky";
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375654
+base-commit: f06293ebeabe1369e29f52bd995eace066604c47

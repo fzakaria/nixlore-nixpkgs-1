@@ -1,15 +1,46 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exo: 0.0.9-alpha -> 0.0.10-alpha
-Date: Tue, 21 Jan 2025 21:24:03 +0000
-Message-ID: <375597.merged.1737494643@nixpkgs.nixlore.dev>
-In-Reply-To: <375597@nixpkgs.nixlore.dev>
-References: <375597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update aider
+Date: Tue, 21 Jan 2025 21:24:48 +0000
+Message-ID: <375634.c2605769662@nixpkgs.nixlore.dev>
+In-Reply-To: <375634@nixpkgs.nixlore.dev>
+References: <375634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375597
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375634#issuecomment-2605769662
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30ee8cfe2ba9e45b830d9fb8abceb0f13b62daa8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375634`
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- open-interpreter
+- open-interpreter.dist
+- python312Packages.open-interpreter
+- python312Packages.open-interpreter.dist
+- python313Packages.open-interpreter
+- python313Packages.open-interpreter.dist
+
+  :x: 2 packages failed to build:
+
+- python312Packages.txtai
+- python312Packages.txtai.dist
+
+  :white_check_mark: 7 packages built:
+
+- aider-chat (python312Packages.aider-chat)
+- aider-chat.dist (python312Packages.aider-chat.dist)
+- python312Packages.litellm
+- python312Packages.litellm.dist
+- python313Packages.litellm
+- python313Packages.litellm.dist
+- vimPlugins.aider-nvim

@@ -1,15 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nodejs-23.5.0
-Date: Tue, 21 Jan 2025 11:22:50 +0000
-Message-ID: <374608.c2604453801@nixpkgs.nixlore.dev>
-In-Reply-To: <374608@nixpkgs.nixlore.dev>
-References: <374608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cpython: unbreak
+Date: Tue, 21 Jan 2025 11:58:34 +0000
+Message-ID: <375050.merged.1737460714@nixpkgs.nixlore.dev>
+In-Reply-To: <375050@nixpkgs.nixlore.dev>
+References: <375050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374608#issuecomment-2604453801
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375050
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be fixed by https://github.com/NixOS/nixpkgs/pull/375494
+Merged into haskell-updates as 7245f047807d03381e0193438b580ac36aa8e166.

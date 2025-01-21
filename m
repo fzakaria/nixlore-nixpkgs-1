@@ -1,27 +1,17 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] epsonscan2: 6.7.70.0 -> 6.7.70.0-01-2025, pin boost, minor refactor
-Date: Tue, 21 Jan 2025 17:21:24 +0000
-Message-ID: <375409.rc1924115122@nixpkgs.nixlore.dev>
-In-Reply-To: <375409.rc1923073635@nixpkgs.nixlore.dev>
-References: <375409@nixpkgs.nixlore.dev> <375409.rc1923073635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goverter: init at 1.7.0
+Date: Tue, 21 Jan 2025 17:23:24 +0000
+Message-ID: <375368.c2605331421@nixpkgs.nixlore.dev>
+In-Reply-To: <375368@nixpkgs.nixlore.dev>
+References: <375368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375409#discussion_r1924115122
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375368#issuecomment-2605331421
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ep/epsonscan2/package.nix b/pkgs/by-name/ep/epsonscan2/package.nix
-> @@ -25,13 +25,17 @@
-> [...]
->    pname = "epsonscan2";
->    description = "Epson Scan 2 scanner driver for many modern Epson scanners and multifunction printers";
-> -  version = "6.7.70.0";
-> +  # Epson updates projects without changing their version numbers.
-> +  # There can be multiple different packages identified by the same
-> +  #version, so we also tag them with the month and year shown in
-> +  # the Epson download page.
-> +  version = "6.7.70.0-01-2025";
+This is the only documentation I'm aware of: https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/go.section.md
 
-Then we just just do what upstream does I guess
+However, it is out of date. There may not be any documentation. That is a severe weakness of nixos/nixpkgs.

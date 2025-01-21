@@ -1,28 +1,28 @@
 From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] systemd-network-generator-hcloud: init at 1.0
-Date: Tue, 21 Jan 2025 14:42:36 +0000
-Message-ID: <375551.patch.40e66f8aea9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] hcloud-upload-image: init at 1.3.0
+Date: Tue, 21 Jan 2025 14:42:37 +0000
+Message-ID: <375551.patch.7e91237dc848@nixpkgs.nixlore.dev>
 In-Reply-To: <375551@nixpkgs.nixlore.dev>
 References: <375551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375551/commits/40e66f8aea9a8be1441187d011ecaaad4a7ab934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375551/commits/7e91237dc84820a6e1c45ad17163c076ad9a4569
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../package.nix                               | 40 +++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/sy/systemd-network-generator-hcloud/package.nix
+ .../hc/hcloud-upload-image/package.nix        | 34 +++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/hc/hcloud-upload-image/package.nix
 
-diff --git a/pkgs/by-name/sy/systemd-network-generator-hcloud/package.nix b/pkgs/by-name/sy/systemd-network-generator-hcloud/package.nix
+diff --git a/pkgs/by-name/hc/hcloud-upload-image/package.nix b/pkgs/by-name/hc/hcloud-upload-image/package.nix
 new file mode 100644
-index 000000000000..ae55787ba532
+index 000000000000..c58c1d65a937
 --- /dev/null
-+++ b/pkgs/by-name/sy/systemd-network-generator-hcloud/package.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/by-name/hc/hcloud-upload-image/package.nix
+@@ -0,0 +1,34 @@
 +{
 +  lib,
 +  fetchFromGitHub,
@@ -30,36 +30,30 @@ index 000000000000..ae55787ba532
 +}:
 +
 +let
-+  version = "1.0";
++  version = "1.3.0";
 +in
 +
 +buildGoModule {
-+  pname = "systemd-network-generator-hcloud";
++  pname = "hcloud-upload-image";
 +  inherit version;
 +
 +  src = fetchFromGitHub {
-+    owner = "stephank";
-+    repo = "systemd-network-generator-hcloud";
-+    rev = "v${version}";
-+    sha256 = "sha256-yzaEc0N7bXuZxqs4/D0pP6VNtVoMe2LwPGBjw5hzbXo=";
++    owner = "apricote";
++    repo = "hcloud-upload-image";
++    tag = "v${version}";
++    hash = "sha256-1u9tpzciYjB/EgBI81pg9w0kez7hHZON7+AHvfKW7k0=";
 +  };
 +
-+  vendorHash = "sha256-l3uOzNt6e9gQvjXa/+rxfaLER2AOsWVXwgZgBqHzquU=";
++  proxyVendor = true;
++  vendorHash = "sha256-Xz2oOM/mhcA3OgbMaE9N6Bx3Gz1QlNVBTfGEox8Yc7A=";
++  subPackages = [ "." ];
 +
-+  postInstall = ''
-+    mkdir -p $out/lib/systemd/system
-+    substitute \
-+      systemd-network-generator-hcloud.service.in \
-+      $out/lib/systemd/system/systemd-network-generator-hcloud.service \
-+      --replace-fail '{{LIBEXECDIR}}' "$out/bin"
-+  '';
-+
-+  meta = with lib; {
-+    description = "Generate network units from Hetzner Cloud server metadata";
-+    homepage = "https://github.com/stephank/systemd-network-generator-hcloud";
-+    license = licenses.lgpl21Plus;
-+    maintainers = with maintainers; [ stephank ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "systemd-network-generator-hcloud";
++  meta = {
++    description = "Quickly upload any raw disk images into your Hetzner Cloud projects";
++    homepage = "https://github.com/apricote/hcloud-upload-image";
++    changelog = "https://github.com/apricote/hcloud-upload-image/releases";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ stephank ];
++    mainProgram = "hcloud-upload-image";
 +  };
 +}

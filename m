@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slimserver: 9.0.0 -> 9.0.1
-Date: Tue, 21 Jan 2025 18:18:23 +0000
-Message-ID: <375395.merged.1737483503@nixpkgs.nixlore.dev>
-In-Reply-To: <375395@nixpkgs.nixlore.dev>
-References: <375395@nixpkgs.nixlore.dev>
+Subject: Re: pay-respects: Fails to build on macOS
+Date: Tue, 21 Jan 2025 18:29:11 +0000
+Message-ID: <375485.c2605459927@nixpkgs.nixlore.dev>
+In-Reply-To: <375485@nixpkgs.nixlore.dev>
+References: <375485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375395
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375485#issuecomment-2605459927
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a52c21ed84c7f9c6e820e74a756cb49d69fd5bad.
+There's https://github.com/NixOS/nixpkgs/pull/375054 for the .11 bump. Iff is incredibly diligent with updates, so for this package specifically I'll wait for a tag if it there's already a commit that fixes the darwin build.

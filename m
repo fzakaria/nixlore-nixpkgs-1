@@ -1,15 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "coderofsalvation" <coderofsalvation@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update umu-launcher: add attrs `extraLibraries` & `extraPkgs`
-Date: Tue, 21 Jan 2025 08:56:44 +0000
-Message-ID: <375423.r2563885320@nixpkgs.nixlore.dev>
-In-Reply-To: <375423@nixpkgs.nixlore.dev>
-References: <375423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xrsh: init at 0.143
+Date: Tue, 21 Jan 2025 08:58:38 +0000
+Message-ID: <375328.rc1923316176@nixpkgs.nixlore.dev>
+In-Reply-To: <375328.rc1923298950@nixpkgs.nixlore.dev>
+References: <375328@nixpkgs.nixlore.dev> <375328.rc1923298950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375423#pullrequestreview-2563885320
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375328#discussion_r1923316176
+X-GitHub-Login: coderofsalvation
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No issues from me
+> diff --git a/pkgs/by-name/xr/xrsh/package.nix b/pkgs/by-name/xr/xrsh/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  installPhase = ''
+> +    mkdir $out
+> +    cp -r $src/{index.html,src,xrsh.ico,xrsh.svg} $out/.
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "XR shell which runs a linux ISO in WebXR";
+> +    license = "GPL3";
+
+done

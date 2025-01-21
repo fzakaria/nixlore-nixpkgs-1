@@ -1,136 +1,55 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "pitkling" <pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] valhalla: 3.4.0 -> 3.5.1
-Date: Tue, 21 Jan 2025 07:42:08 +0000
-Message-ID: <375449.patch.afc3d4a3d324@nixpkgs.nixlore.dev>
-In-Reply-To: <375449@nixpkgs.nixlore.dev>
-References: <375449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] svox: 2018-02-14 -> 2021-05-06 + darwin fix
+Date: Tue, 21 Jan 2025 07:46:05 +0000
+Message-ID: <375450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375449/commits/afc3d4a3d324b223a4a327d7107fb214aafec954
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375450
+X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Gaétan Lepage <33058747+GaetanLepage@users.noreply.github.com>
----
- .../libraries/valhalla/default.nix            | 59 ++++++++-----------
- 1 file changed, 23 insertions(+), 36 deletions(-)
+This updates `svox` to the latest commit (fixing compilation on FreeBSD) and applies a PR (fixing compilation on Darwin).
 
-diff --git a/pkgs/development/libraries/valhalla/default.nix b/pkgs/development/libraries/valhalla/default.nix
-index 387362906e2e..ec9360729fcd 100644
---- a/pkgs/development/libraries/valhalla/default.nix
-+++ b/pkgs/development/libraries/valhalla/default.nix
-@@ -2,17 +2,20 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   cmake,
-   pkg-config,
-   boost,
-   curl,
-+  cxxopts,
-+  gdal,
-   geos,
-   libspatialite,
-   luajit,
-+  lz4,
-   prime-server,
-   protobuf,
-   python3,
-+  rapidjson,
-   sqlite,
-   zeromq,
-   zlib,
-@@ -21,35 +24,21 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "valhalla";
--  version = "3.4.0";
-+  version = "3.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "valhalla";
-     repo = "valhalla";
--    rev = finalAttrs.version;
--    hash = "sha256-1X9vsWsgnzmXn7bCMhN2PNwtfV0RRdzRFZIrQN2PLfA=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-v/EwoJA1j8PuF9jOsmxQL6i+MT0rXbyLUE4HvBHUWDo=";
-     fetchSubmodules = true;
-   };
- 
--  patches = [
--    # Fix build
--    (fetchpatch {
--      url = "https://github.com/valhalla/valhalla/commit/e4845b68e8ef8de9eabb359b23bf34c879e21f2b.patch";
--      hash = "sha256-xCufmXHGj1JxaMwm64JT9FPY+o0+x4glfJSYLdvHI8U=";
--    })
--
--    # Fix gcc-13 build:
--    #   https://github.com/valhalla/valhalla/pull/4154
--    (fetchpatch {
--      name = "gcc-13.patch";
--      url = "https://github.com/valhalla/valhalla/commit/ed93f30272377cc6803533a1bb94fe81d14af81c.patch";
--      hash = "sha256-w4pnOqk/Jj3unVuesE64QSecrUIVSqwK69t9xNVc4GA=";
--    })
--  ];
--
-   postPatch = ''
-     substituteInPlace src/bindings/python/CMakeLists.txt \
--      --replace "\''${Python_SITEARCH}" "${placeholder "out"}/${python3.sitePackages}"
-+      --replace-fail "\''${Python_SITEARCH}" "${placeholder "out"}/${python3.sitePackages}"
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "rapidjson_include_dir rapidjson" "rapidjson_include_dir RapidJSON"
-   '';
- 
-   nativeBuildInputs = [
-@@ -58,35 +47,33 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   cmakeFlags = [
--    "-DENABLE_TESTS=OFF"
--    "-DENABLE_BENCHMARKS=OFF"
--  ];
--
--  env.NIX_CFLAGS_COMPILE = toString [
--    # Needed for date submodule with GCC 12 https://github.com/HowardHinnant/date/issues/750
--    "-Wno-error=stringop-overflow"
-+    (lib.cmakeBool "BUILD_SHARED_LIBS" true)
-+    (lib.cmakeBool "ENABLE_TESTS" false)
-+    (lib.cmakeBool "ENABLE_SINGLE_FILES_WERROR" false)
-+    (lib.cmakeBool "PREFER_EXTERNAL_DEPS" true)
-   ];
- 
-   buildInputs = [
-     boost
-+    cxxopts
-+    lz4
-+    (python3.withPackages (ps: [ ps.pybind11 ]))
-+    rapidjson
-+    zeromq
-+  ];
-+
-+  propagatedBuildInputs = [
-     curl
-+    gdal
-     geos
-     libspatialite
-     luajit
-     prime-server
-     protobuf
--    python3
-     sqlite
--    zeromq
-     zlib
-   ];
- 
--  postFixup = ''
--    substituteInPlace "$out"/lib/pkgconfig/libvalhalla.pc \
--      --replace '=''${prefix}//' '=/' \
--      --replace '=''${exec_prefix}//' '=/'
--  '';
--
-   passthru.tests = {
-     pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-   };
+The specific changes of the new versions are:
+* naggety/picotts@269a02a: minor fix ("Replaced wildcard unsupported by autotools")
+* naggety/picotts@8e73e30: FreeBSD support
+* naggety/picotts@21089d2: minor cleanup
+
+The change of the PR to svox  (by myself) that is applied:
+* naggety/picotts#14: Darwin support (very similar to how the second commit above added FreeBSD support)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375450
+base-commit: d8123a9e242790f0f94c7881bd69254bf6f439dc

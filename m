@@ -1,22 +1,22 @@
-From: "pitkling" <pitkling@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] onnxruntime: 1.18.1 -> 1.20.1; eigen: 3.4.0 -> 3.4.0-unstable-2022-05-19
-Date: Tue, 21 Jan 2025 16:11:53 +0000
-Message-ID: <364362.rc1924007321@nixpkgs.nixlore.dev>
-In-Reply-To: <364362@nixpkgs.nixlore.dev>
-References: <364362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pico-sdk: 2.0.0 -> 2.1.0
+Date: Tue, 21 Jan 2025 16:19:39 +0000
+Message-ID: <364401.rc1924019802@nixpkgs.nixlore.dev>
+In-Reply-To: <364401.patch.ca228f3532a6@nixpkgs.nixlore.dev>
+References: <364401@nixpkgs.nixlore.dev> <364401.patch.ca228f3532a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364362#discussion_r1924007321
-X-GitHub-Login: pitkling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364401#discussion_r1924019802
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/mbrola/default.nix b/pkgs/applications/audio/mbrola/default.nix
-> @@ -44,6 +44,7 @@ let
->      '';
->  
->      meta = meta // {
-> +      broken = stdenv.isDarwin; # https://github.com/numediart/MBROLA/issues/9
+> diff --git a/pkgs/by-name/pi/pico-sdk/package.nix b/pkgs/by-name/pi/pico-sdk/package.nix
+> @@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
+>        if (withSubmodules) then
+>          "sha256-fVSpBVmjeP5pwkSPhhSCfBaEr/FEtA82mQOe/cHFh0A="
 
-As a heads up: The linked issue has been fixed in a non-release commit of MBROLA. I submitted PR #375038 to update MBROLA in nixpkgs accordingly. If/when that is merged, this can be unbroken.
+```suggestion
+        "sha256-nLn6H/P79Jbk3/TIowH2WqmHFCXKEy7lgs7ZqhqJwDM="
+```

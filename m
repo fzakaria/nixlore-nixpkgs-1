@@ -1,15 +1,17 @@
-From: "ob7" <ob7@users.noreply.github.com>
+From: "HuzaifaTP" <HuzaifaTP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: lmstudio-cuda / lmstudio-rocm
-Date: Mon, 20 Jan 2025 19:36:21 +0000
-Message-ID: <340346.c2603127218@nixpkgs.nixlore.dev>
+Date: Tue, 21 Jan 2025 06:18:32 +0000
+Message-ID: <340346.c2603754082@nixpkgs.nixlore.dev>
 In-Reply-To: <340346@nixpkgs.nixlore.dev>
 References: <340346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340346#issuecomment-2603127218
-X-GitHub-Login: ob7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340346#issuecomment-2603754082
+X-GitHub-Login: HuzaifaTP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-how do you get Vulcan driver's working?  I was running rocm.  Had to go back to 24.05 I think for it to compile, but switching to unstable afterward somehow worked... for vega frontier card however
+@ob7 nothing at all really for getting vulkan, lmstudio automatically on startup detected vulkan runtime and I was able to select and load it, with 7900XT graphics its a little strange as ROCM is stated as being incompatible but yet upon selecting it and using its run time to load and query a model it is functioning fine by which I deduce that rocm works on lmstudio but that is specifically for 7900XT, tried the same on 5700XT but it ROCM runtime failed. Vulkan worked for both cards
+
+      hardware.amdgpu.amdvlk.enable = true;

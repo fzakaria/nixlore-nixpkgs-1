@@ -1,19 +1,17 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suitesparse: use effectiveStdenv pattern for cudaSupport
-Date: Tue, 21 Jan 2025 06:20:41 +0000
-Message-ID: <371640.r2563573296@nixpkgs.nixlore.dev>
-In-Reply-To: <371640@nixpkgs.nixlore.dev>
-References: <371640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-remote-ssh: Use $VSCODE_AGENT_FOLDER instead of ~/.vscode-server to unbreak insiders
+Date: Tue, 21 Jan 2025 07:44:39 +0000
+Message-ID: <371839.c2603873809@nixpkgs.nixlore.dev>
+In-Reply-To: <371839@nixpkgs.nixlore.dev>
+References: <371839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371640#pullrequestreview-2563573296
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371839#issuecomment-2603873809
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thank you for the details.
 
-Built with `cudaSupport = true`. Didn't test suitesparse directly, but (possibly) indirectly through jaxopt's tests (-> cvxpy -> cvxopt -> suitesparse) (not sure if it was actually exercised).
-
-Reviewed-by: stephen-huan <stephen-huan@users.noreply.github.com>
+I've got a question, how sure can you be that the variable `$VSCODE_AGENT_FOLDER` exist? What if it does not?

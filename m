@@ -1,15 +1,29 @@
-From: "jetjinser" <jetjinser@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] guile-hoot: init at 0.5.0
-Date: Tue, 21 Jan 2025 08:54:31 +0000
-Message-ID: <366103.c2604019814@nixpkgs.nixlore.dev>
-In-Reply-To: <366103@nixpkgs.nixlore.dev>
-References: <366103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishy: init at 0.2.1
+Date: Tue, 21 Jan 2025 10:27:40 +0000
+Message-ID: <366546.rc1923466016@nixpkgs.nixlore.dev>
+In-Reply-To: <366546.patch.52653625a7d7@nixpkgs.nixlore.dev>
+References: <366546@nixpkgs.nixlore.dev> <366546.patch.52653625a7d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366103#issuecomment-2604019814
-X-GitHub-Login: jetjinser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366546#discussion_r1923466016
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! @FliegendeWurst Please take a look :)
+> diff --git a/pkgs/by-name/fi/fishy/package.nix b/pkgs/by-name/fi/fishy/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "fishy";
+> +  version = "0.2.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "p2panda";
+> +    repo = pname;
+
+```suggestion
+    repo = "fishy";
+```

@@ -1,57 +1,47 @@
-From: "Patryk Sondej" <patryk.sondej@grupawp.pl>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages.tblgen: add missing lldb-tblgen
-Date: Tue, 21 Jan 2025 22:29:39 +0000
-Message-ID: <375654.patch.cc733c844a37@nixpkgs.nixlore.dev>
-In-Reply-To: <375654@nixpkgs.nixlore.dev>
-References: <375654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] caddy: 2.9.0 -> 2.9.1
+Date: Tue, 21 Jan 2025 22:31:02 +0000
+Message-ID: <375655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375654/commits/cc733c844a37caf7a813b79c839d32ed2be43178
-X-GitHub-Login: patryk4815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375655
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/common/tblgen.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+supersedes #372172
 
-diff --git a/pkgs/development/compilers/llvm/common/tblgen.nix b/pkgs/development/compilers/llvm/common/tblgen.nix
-index 49cbcb0af2ca..3ff4fbdb5624 100644
---- a/pkgs/development/compilers/llvm/common/tblgen.nix
-+++ b/pkgs/development/compilers/llvm/common/tblgen.nix
-@@ -50,6 +50,7 @@ let
-           cp -r ${monorepoSrc}/clang "$out"
-           cp -r ${monorepoSrc}/clang-tools-extra "$out"
-           cp -r ${monorepoSrc}/mlir "$out"
-+          cp -r ${monorepoSrc}/lldb "$out"
-         ''
-       )
-     else
-@@ -86,6 +87,7 @@ let
-             "llvm"
-             "clang"
-             "clang-tools-extra"
-+            "lldb"
-           ]
-           ++ lib.optionals (lib.versionAtLeast release_version "16") [
-             "mlir"
-@@ -99,6 +101,7 @@ let
-       [
-         "clang-tblgen"
-         "llvm-tblgen"
-+        "lldb-tblgen"
-       ]
-       ++ lib.optionals (lib.versionAtLeast release_version "15") [
-         "clang-tidy-confusable-chars-gen"
-@@ -114,6 +117,10 @@ let
- 
-     installPhase = ''
-       mkdir -p $out
-+
-+      # Remove useless files
-+      rm -f bin/{lldb-dotest,lldb-repro,llvm-lit,update_core_linalg_named_ops.sh}
-+
-       cp -ar bin $out/bin
-     '';
-   });
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375655
+base-commit: 78c03868ef9f43a3612003bfea203e84dbb3aa55

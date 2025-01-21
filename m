@@ -1,19 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mbrola: 3.3 -> 3.3-unstable-2024-01-29
-Date: Tue, 21 Jan 2025 10:04:43 +0000
-Message-ID: <375038.r2564084083@nixpkgs.nixlore.dev>
-In-Reply-To: <375038@nixpkgs.nixlore.dev>
-References: <375038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.picologging: fix build; python313Packages.psycopg: 3.2.3 -> 3.2.4 ; litestar: build for all python version
+Date: Tue, 21 Jan 2025 10:08:48 +0000
+Message-ID: <374977.rc1923426898@nixpkgs.nixlore.dev>
+In-Reply-To: <374977.patch.ab15e3b7e847@nixpkgs.nixlore.dev>
+References: <374977@nixpkgs.nixlore.dev> <374977.patch.ab15e3b7e847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375038#pullrequestreview-2564084083
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374977#discussion_r1923426898
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -7552,6 +7552,10 @@ self: super: with self; {
+>  
+>    litemapy = callPackage ../development/python-modules/litemapy { };
+>  
+> +  litestar = toPythonModule (pkgs.litestar.override {
+> +    python3Packages = pythonPackages;
 
-Upstream diff looks okay: https://github.com/numediart/MBROLA/compare/3.3...bf17e9e1416a647979ac683657a536e8ca5d880e
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Shouldn'ts litestar be moved under `pkgs/development/python-modules` instead and this be added to `python-packages.nix`? I'm pretty sure this is the convention for python packages.

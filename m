@@ -1,46 +1,51 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "Daniel Fahey" <daniel.fahey@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snapcast: 0.29.0 -> 0.30.0
-Date: Tue, 21 Jan 2025 08:31:25 +0000
-Message-ID: <375465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snapcast: 0.29.0 -> 0.30.0
+Date: Tue, 21 Jan 2025 08:31:26 +0000
+Message-ID: <375465.patch.055f56037e6e@nixpkgs.nixlore.dev>
+In-Reply-To: <375465@nixpkgs.nixlore.dev>
+References: <375465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375465/commits/055f56037e6ed70bbbfe9a2be8c107deac0cc69f
 X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-[Snapcast v0.30.0](https://github.com/badaix/snapcast/releases/tag/v0.30.0) now [supports SSL](https://github.com/badaix/snapcast/issues/1322) 🎉, so it's Nixpkgs derivation needs `openssl` as a dependency.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/snapcast/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375465
-base-commit: 547beff605afdf91dfe582fefc5d90ec7c6a5895
+diff --git a/pkgs/applications/audio/snapcast/default.nix b/pkgs/applications/audio/snapcast/default.nix
+index 883ea94bf29c..f6cbf58d8954 100644
+--- a/pkgs/applications/audio/snapcast/default.nix
++++ b/pkgs/applications/audio/snapcast/default.nix
+@@ -20,17 +20,18 @@
+   pulseaudioSupport ? false,
+   libpulseaudio,
+   nixosTests,
++  openssl,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "snapcast";
+-  version = "0.29.0";
++  version = "0.30.0";
+ 
+   src = fetchFromGitHub {
+     owner = "badaix";
+     repo = "snapcast";
+     rev = "v${version}";
+-    hash = "sha256-FWOGBXYWLHHZhvC5/BpkDd70ZupzALZ3ks3qTcrtwKQ=";
++    hash = "sha256-EJgpZz4PnXfge0rkVH1F7cah+i9AvDJVSUVqL7qChDM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -51,6 +52,7 @@ stdenv.mkDerivation rec {
+       aixlog
+       popl
+       soxr
++      openssl
+     ]
+     ++ lib.optional pulseaudioSupport libpulseaudio
+     ++ lib.optional stdenv.hostPlatform.isLinux alsa-lib

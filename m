@@ -1,15 +1,15 @@
-From: "crertel" <crertel@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lmstudio: 0.3.6 -> 0.3.7
-Date: Tue, 21 Jan 2025 17:45:59 +0000
-Message-ID: <375373.c2605376912@nixpkgs.nixlore.dev>
-In-Reply-To: <375373@nixpkgs.nixlore.dev>
-References: <375373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 1.12.5 -> 1.12.6
+Date: Tue, 21 Jan 2025 17:46:03 +0000
+Message-ID: <375555.c2605377077@nixpkgs.nixlore.dev>
+In-Reply-To: <375555@nixpkgs.nixlore.dev>
+References: <375555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375373#issuecomment-2605376912
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375555#issuecomment-2605377077
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eeedean Sounds good to me--I'm even lazier and am just using `appimage-run` in the meantime. :sweat_smile: I'll leave this up and once we hear back I'll update the revision.
+aarch64 dependency of electron build failure. not related to this bump

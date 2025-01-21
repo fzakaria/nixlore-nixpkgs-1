@@ -1,42 +1,74 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/calibre-web: restore compatibility with old dataDir values
-Date: Tue, 21 Jan 2025 13:43:29 +0000
-Message-ID: <375539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/calibre-web: restore compatibility with old dataDir values
+Date: Tue, 21 Jan 2025 13:43:30 +0000
+Message-ID: <375539.patch.d1f4d27b335d@nixpkgs.nixlore.dev>
+In-Reply-To: <375539@nixpkgs.nixlore.dev>
+References: <375539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375539/commits/d1f4d27b335d25163ccca61331e6d26d04fd4fa7
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows users to either specify a directory below /var/lib or an absolute path. See #350617
-
-cc @zehauser
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/375539
-base-commit: 14b04af9f4776ffd94078a320ba7b68748586f0f
+ .../modules/services/web-apps/calibre-web.nix | 20 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/calibre-web.nix b/nixos/modules/services/web-apps/calibre-web.nix
+index c0fdbaa23435..8f61a8ac9e97 100644
+--- a/nixos/modules/services/web-apps/calibre-web.nix
++++ b/nixos/modules/services/web-apps/calibre-web.nix
+@@ -2,6 +2,7 @@
+ 
+ let
+   cfg = config.services.calibre-web;
++  dataDir = if lib.hasPrefix "/" cfg.dataDir then cfg.dataDir else "/var/lib/${cfg.dataDir}";
+ 
+   inherit (lib) concatStringsSep mkEnableOption mkIf mkOption optional optionalString types;
+ in
+@@ -32,9 +33,10 @@ in
+ 
+       dataDir = mkOption {
+         type = types.str;
+-        default = "/var/lib/calibre-web";
++        default = "calibre-web";
+         description = ''
+-          The directory where Calibre-Web stores its data.
++          Where Calibre-Web stores its data.
++          Either an absolute path, or the directory name below {file}`/var/lib`.
+         '';
+       };
+ 
+@@ -107,14 +109,16 @@ in
+   };
+ 
+   config = mkIf cfg.enable {
+-    systemd.tmpfiles.settings."10-calibre-web".${cfg.dataDir}.d = {
+-      inherit (cfg) user group;
+-      mode = "0700";
++    systemd.tmpfiles.settings = lib.optionalAttrs (lib.hasPrefix "/" cfg.dataDir) {
++      "10-calibre-web".${dataDir}.d = {
++        inherit (cfg) user group;
++        mode = "0700";
++      };
+     };
+ 
+     systemd.services.calibre-web = let
+-      appDb = "${cfg.dataDir}/app.db";
+-      gdriveDb = "${cfg.dataDir}/gdrive.db";
++      appDb = "${dataDir}/app.db";
++      gdriveDb = "${dataDir}/gdrive.db";
+       calibreWebCmd = "${cfg.package}/bin/calibre-web -p ${appDb} -g ${gdriveDb}";
+ 
+       settings = concatStringsSep ", " (
+@@ -151,6 +155,8 @@ in
+ 
+           ExecStart = "${calibreWebCmd} -i ${cfg.listen.ip}";
+           Restart = "on-failure";
++        } // lib.optionalAttrs (!(lib.hasPrefix "/" cfg.dataDir)) {
++          StateDirectory = cfg.dataDir;
+         };
+       };
+ 

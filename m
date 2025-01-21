@@ -1,13 +1,13 @@
-From: "forgetful-functor" <forgetful-functor@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloop: 2.0.7 -> 2.0.8
-Date: Tue, 21 Jan 2025 14:05:36 +0000
-Message-ID: <375542.c2604828953@nixpkgs.nixlore.dev>
-In-Reply-To: <375542@nixpkgs.nixlore.dev>
-References: <375542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyquaternion: Patch for numpy2 support
+Date: Tue, 21 Jan 2025 14:07:07 +0000
+Message-ID: <375540.c2604832763@nixpkgs.nixlore.dev>
+In-Reply-To: <375540@nixpkgs.nixlore.dev>
+References: <375540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375542#issuecomment-2604828953
-X-GitHub-Login: forgetful-functor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375540#issuecomment-2604832763
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,21 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 375542`
+Command: `nixpkgs-review pr 375540`
 
 ---
-### `x86_64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 4 packages failed to build:
 
-- bloop
+- python312Packages.bbox
+- python312Packages.bbox.dist
+- python313Packages.bbox
+- python313Packages.bbox.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pyquaternion
+- python312Packages.pyquaternion.dist
+- python313Packages.pyquaternion
+- python313Packages.pyquaternion.dist

@@ -1,21 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediawiki: 1.42.3 -> 1.42.4
-Date: Tue, 21 Jan 2025 01:13:25 +0000
-Message-ID: <367094.c2603436547@nixpkgs.nixlore.dev>
-In-Reply-To: <367094@nixpkgs.nixlore.dev>
-References: <367094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/nextcloud: use LoadCredential to read secrets
+Date: Tue, 21 Jan 2025 10:48:57 +0000
+Message-ID: <367433.rc1923496986@nixpkgs.nixlore.dev>
+In-Reply-To: <367433.rc1899633909@nixpkgs.nixlore.dev>
+References: <367433@nixpkgs.nixlore.dev> <367433.rc1899633909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367094#issuecomment-2603436547
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367433#discussion_r1923496986
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This bump broke the mediawiki-init.service for us
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -1009,57 +1039,94 @@ in {
+> [...]
+>            after = [ "nextcloud-setup.service" ];
+> +          # FIXME: In contrast to the occ wrapper script running phpCli directly will not
+> +          #        set NEXTCLOUD_CONFIG_DIR correctly currently.
+>            environment.NEXTCLOUD_CONFIG_DIR = "${datadir}/config";
+> +          script = ''
+> +            # NOTE: This early returns the script when nextcloud is in maintenance mode
+> +            #       or needs `occ upgrade`. Using ExecCondition= is not possible here
+> +            #       because it doesn't work with systemd credentials.
 
-```
-mediawiki-init-start[2379893]: Deprecated: Use of wfGetDB was deprecated in MediaWiki 1.39. [Called from eval in /nix/store/97ykdwznxv1cflx2gdiiq82dlrg08rbs-mediawiki-full-1.42.4/share/mediawiki/maintenance/eval.php(126) : eval()'d code at line 1] in /nix/store/97ykdwznxv1cflx2gdiiq82dlrg08rbs-mediawiki-full-1.42.4/share/mediawiki/includes/debug/MWDebug.php on line 379
-mediawiki-init-start[2379917]: MediaWiki 1.42.4 Updater
-mediawiki-init-start[2379917]: wikimedia/parsoid: 0.19.1 installed, 0.19.0 required.
-mediawiki-init-start[2379917]: Error: your composer.lock file is not up to date. Run "composer update --no-dev" to install newer dependencies
+Resolving. You successfully sniped me into trying this, I just need to find a bit of time and regardless of that, this shouldn't block this change.

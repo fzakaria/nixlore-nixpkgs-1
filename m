@@ -1,63 +1,38 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swiftformat: 0.55.4 -> 0.55.5
-Date: Tue, 21 Jan 2025 16:02:44 +0000
-Message-ID: <375572@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swiftformat: 0.55.4 -> 0.55.5
+Date: Tue, 21 Jan 2025 16:02:45 +0000
+Message-ID: <375572.patch.e85f73a7a9a2@nixpkgs.nixlore.dev>
+In-Reply-To: <375572@nixpkgs.nixlore.dev>
+References: <375572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375572/commits/e85f73a7a9a237e69774b4939a9b1393c6b95a73
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Updated https://github.com/nicklockwood/SwiftFormat/releases/tag/0.55.5
-
-Tested manually, works well:
-```sh
-$ nix-build -A swiftformat
-/nix/store/2m2pq2x7rrxc4249yhxvg2h8pv4lbn9h-swiftformat-0.55.5
-$ echo "class test{}" > test.swift
-$ ./result/bin/swiftformat --swiftversion 5.8 test.swift
-Running SwiftFormat...
-SwiftFormat completed in 0.01s.
-1/1 files formatted.
-$ cat test.swift
-class test {}
-$ ./result/bin/swiftformat --swiftversion 5.8 test.swift
-Running SwiftFormat...
-SwiftFormat completed in 0s.
-0/1 files formatted.
-```
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sw/swiftformat/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375572
-base-commit: 490913d52bfe5007fdd8931a669958a0c534790f
+diff --git a/pkgs/by-name/sw/swiftformat/package.nix b/pkgs/by-name/sw/swiftformat/package.nix
+index fa4c303ae66a..da95f8af7998 100644
+--- a/pkgs/by-name/sw/swiftformat/package.nix
++++ b/pkgs/by-name/sw/swiftformat/package.nix
+@@ -12,13 +12,13 @@
+ 
+ swift.stdenv.mkDerivation rec {
+   pname = "swiftformat";
+-  version = "0.55.4";
++  version = "0.55.5";
+ 
+   src = fetchFromGitHub {
+     owner = "nicklockwood";
+     repo = "SwiftFormat";
+     rev = version;
+-    sha256 = "sha256-0Dk2SgfPozgbdhyQa74NZkd/kA6JleSfpHDn4NuQdEo=";
++    sha256 = "sha256-AZAQSwmGNHN6ykh9ufeQLC1dEXvTt32X24MPTDh6bI8=";
+   };
+ 
+   nativeBuildInputs = [

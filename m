@@ -1,15 +1,27 @@
-From: "jue89" <jue89@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: screen when cross-compiling x86_64-linux -> aarch64-linux
-Date: Tue, 21 Jan 2025 13:12:01 +0000
-Message-ID: <371238.c2604698868@nixpkgs.nixlore.dev>
-In-Reply-To: <371238@nixpkgs.nixlore.dev>
-References: <371238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.py2bit: 0.3.0 -> 0.3.3
+Date: Tue, 21 Jan 2025 15:45:43 +0000
+Message-ID: <371196.rc1923963996@nixpkgs.nixlore.dev>
+In-Reply-To: <371196.rc1903591808@nixpkgs.nixlore.dev>
+References: <371196@nixpkgs.nixlore.dev> <371196.rc1903591808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371238#issuecomment-2604698868
-X-GitHub-Login: jue89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371196#discussion_r1923963996
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm running into the same problem when cross-compiling for armv6l (Raspberry Pi).
+> diff --git a/pkgs/development/python-modules/py2bit/default.nix b/pkgs/development/python-modules/py2bit/default.nix
+> @@ -1,29 +1,40 @@
+> [...]
+> +  ];
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +  ];
+> +
+> +  pytestFlagsArray = [ "py2bitTest/test.py" ];
+> +
+
+Resolved, upstream fixed their release process :)

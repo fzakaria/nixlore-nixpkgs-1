@@ -1,47 +1,45 @@
-From: "RaphaelNeubert" <RaphaelNeubert@users.noreply.github.com>
+From: "Raphael Neubert" <raphi.neubert@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix OLA build failure with C++20 by applying upstream patch
-Date: Tue, 21 Jan 2025 20:10:11 +0000
-Message-ID: <375629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ola: fix error: template-id not allowed for constructor in C++20
+Date: Tue, 21 Jan 2025 20:10:12 +0000
+Message-ID: <375629.patch.9b3f7971376c@nixpkgs.nixlore.dev>
+In-Reply-To: <375629@nixpkgs.nixlore.dev>
+References: <375629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375629/commits/9b3f7971376c0e09702578724a1989df0a07c5c5
 X-GitHub-Login: RaphaelNeubert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR updates the ola package to apply an upstream patch that resolves a build failure caused by stricter C++20 rules regarding template-id usage in constructors. The patch doesn't alter the logic or behavior of the code.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/ola/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375629
-base-commit: c84697b27af0275b1fb3dca15b074cbdbb3f20b9
+diff --git a/pkgs/applications/misc/ola/default.nix b/pkgs/applications/misc/ola/default.nix
+index e8642f86ded2..1ac44a057d09 100644
+--- a/pkgs/applications/misc/ola/default.nix
++++ b/pkgs/applications/misc/ola/default.nix
+@@ -15,6 +15,7 @@
+   libmicrohttpd,
+   perl,
+   python3,
++  fetchpatch,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -27,7 +28,13 @@ stdenv.mkDerivation rec {
+     tag = version;
+     hash = "sha256-8w8ZT3D/+8Pxl9z2KTXeydVxE5xiPjxZevgmMFgrblU=";
+   };
+-
++  patches = [
++    # Fix build error with GCC 14 due to stricter C++20 compliance (template-id in constructors)
++    (fetchpatch {
++      url = "https://github.com/OpenLightingProject/ola/commit/d9b9c78645c578adb7c07b692842e841c48310be.patch";
++      hash = "sha256-BplSqQv8ztWMpiX/M3/3wvf6LsPTBglh48gHlUoM6rw=";
++    })
++  ];
+   nativeBuildInputs = [
+     autoreconfHook
+     bison

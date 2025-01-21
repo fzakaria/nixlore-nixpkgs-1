@@ -1,15 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperless-ngx: 2.13.5 -> 2.14.4
-Date: Tue, 21 Jan 2025 16:42:08 +0000
-Message-ID: <374655.merged.1737477728@nixpkgs.nixlore.dev>
-In-Reply-To: <374655@nixpkgs.nixlore.dev>
-References: <374655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gawkextlib.{errno,gd,haru,lmdb,select}: fix (cross) build
+Date: Tue, 21 Jan 2025 17:33:54 +0000
+Message-ID: <375045.c2605353063@nixpkgs.nixlore.dev>
+In-Reply-To: <375045@nixpkgs.nixlore.dev>
+References: <375045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374655
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375045#issuecomment-2605353063
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 250f76fd638e0b7689293d16b5032ddf91bcaaef.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375045`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- gawk-with-extensions
+- gawkextlib.errno
+- gawkextlib.gd
+- gawkextlib.haru
+- gawkextlib.lmdb
+- gawkextlib.select

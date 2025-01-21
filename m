@@ -1,15 +1,51 @@
-From: "dvaerum" <dvaerum@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] cobang: 0.14.1 -> 0.15.0
-Date: Tue, 21 Jan 2025 23:08:05 +0000
-Message-ID: <375662.c2605924393@nixpkgs.nixlore.dev>
-In-Reply-To: <375662@nixpkgs.nixlore.dev>
-References: <375662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.169.2 -> 0.169.3
+Date: Tue, 21 Jan 2025 23:09:06 +0000
+Message-ID: <375618.c2605925820@nixpkgs.nixlore.dev>
+In-Reply-To: <375618@nixpkgs.nixlore.dev>
+References: <375618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375662#issuecomment-2605924393
-X-GitHub-Login: dvaerum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375618#issuecomment-2605925820
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tested this on both my desktop (x86_64-linux) and my laptop (aarch64-linux)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375618`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server

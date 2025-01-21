@@ -1,111 +1,196 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] various: remove AndersonTorres from modules maintainership
-Date: Tue, 21 Jan 2025 01:27:40 +0000
-Message-ID: <375416.patch.bc8011450279@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] various: remove AndersonTorres from elisp maintainership
+Date: Tue, 21 Jan 2025 01:27:41 +0000
+Message-ID: <375416.patch.078bf9dfd631@nixpkgs.nixlore.dev>
 In-Reply-To: <375416@nixpkgs.nixlore.dev>
 References: <375416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375416/commits/bc80114502791eede3c1bf037dc40c660f2c2cf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375416/commits/078bf9dfd631572741f85b8c47c479253ab7acb2
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/programs/wayland/cardboard.nix  | 2 +-
- nixos/modules/programs/wayland/labwc.nix      | 2 +-
- nixos/modules/services/networking/connman.nix | 2 +-
- nixos/modules/services/system/earlyoom.nix    | 2 +-
- nixos/modules/services/x11/xscreensaver.nix   | 1 -
- nixos/tests/earlyoom.nix                      | 1 -
- nixos/tests/xscreensaver.nix                  | 1 -
- 7 files changed, 4 insertions(+), 7 deletions(-)
+ .../emacs/elisp-packages/manual-packages/cask/package.nix    | 2 +-
+ .../manual-packages/color-theme-solarized/package.nix        | 2 +-
+ .../elisp-packages/manual-packages/elisp-ffi/package.nix     | 2 +-
+ .../manual-packages/font-lock-plus/package.nix               | 2 +-
+ .../emacs/elisp-packages/manual-packages/grid/package.nix    | 2 +-
+ .../emacs/elisp-packages/manual-packages/icicles/package.nix | 2 +-
+ .../elisp-packages/manual-packages/idris2-mode/package.nix   | 5 +----
+ .../elisp-packages/manual-packages/isearch-plus/package.nix  | 5 +----
+ .../elisp-packages/manual-packages/isearch-prop/package.nix  | 5 +----
+ .../emacs/elisp-packages/manual-packages/lspce/module.nix    | 2 +-
+ .../elisp-packages/manual-packages/rect-mark/package.nix     | 2 +-
+ .../manual-packages/sunrise-commander/package.nix            | 2 +-
+ .../elisp-packages/manual-packages/voicemacs/package.nix     | 2 +-
+ 13 files changed, 13 insertions(+), 22 deletions(-)
 
-diff --git a/nixos/modules/programs/wayland/cardboard.nix b/nixos/modules/programs/wayland/cardboard.nix
-index 5d05fc3d96bc..84fe878dc1f8 100644
---- a/nixos/modules/programs/wayland/cardboard.nix
-+++ b/nixos/modules/programs/wayland/cardboard.nix
-@@ -9,7 +9,7 @@ let
-   cfg = config.programs.cardboard;
- in
- {
--  meta.maintainers = with lib.maintainers; [ AndersonTorres ];
-+  meta.maintainers = with lib.maintainers; [ ];
- 
-   options.programs.cardboard = {
-     enable = lib.mkEnableOption "cardboard";
-diff --git a/nixos/modules/programs/wayland/labwc.nix b/nixos/modules/programs/wayland/labwc.nix
-index 247b6b43a73f..abbcfad19c6e 100644
---- a/nixos/modules/programs/wayland/labwc.nix
-+++ b/nixos/modules/programs/wayland/labwc.nix
-@@ -9,7 +9,7 @@ let
-   cfg = config.programs.labwc;
- in
- {
--  meta.maintainers = with lib.maintainers; [ AndersonTorres ];
-+  meta.maintainers = with lib.maintainers; [ ];
- 
-   options.programs.labwc = {
-     enable = lib.mkEnableOption "labwc";
-diff --git a/nixos/modules/services/networking/connman.nix b/nixos/modules/services/networking/connman.nix
-index 427b9c409c92..a59a494f6337 100644
---- a/nixos/modules/services/networking/connman.nix
-+++ b/nixos/modules/services/networking/connman.nix
-@@ -16,7 +16,7 @@ let
-   enableIwd = cfg.wifi.backend == "iwd";
- in
- {
--  meta.maintainers = with lib.maintainers; [ AndersonTorres ];
-+  meta.maintainers = with lib.maintainers; [ ];
- 
-   imports = [
-     (lib.mkRenamedOptionModule [ "networking" "connman" ] [ "services" "connman" ])
-diff --git a/nixos/modules/services/system/earlyoom.nix b/nixos/modules/services/system/earlyoom.nix
-index 532c8c75076f..b8fc71db0476 100644
---- a/nixos/modules/services/system/earlyoom.nix
-+++ b/nixos/modules/services/system/earlyoom.nix
-@@ -23,7 +23,7 @@ let
- in
- {
-   meta = {
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix
+index 654c26074529..049ce788abe8 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix
+@@ -73,6 +73,6 @@ melpaBuild (finalAttrs: {
+     '';
+     license = lib.licenses.gpl3Plus;
+     mainProgram = "cask";
 -    maintainers = with lib.maintainers; [ AndersonTorres ];
 +    maintainers = with lib.maintainers; [ ];
    };
- 
-   options.services.earlyoom = {
-diff --git a/nixos/modules/services/x11/xscreensaver.nix b/nixos/modules/services/x11/xscreensaver.nix
-index 2e2853eb066e..3d9312e3e6b8 100644
---- a/nixos/modules/services/x11/xscreensaver.nix
-+++ b/nixos/modules/services/x11/xscreensaver.nix
-@@ -43,6 +43,5 @@ in
- 
-   meta.maintainers = with lib.maintainers; [
-     vancluever
--    AndersonTorres
-   ];
+ })
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/color-theme-solarized/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/color-theme-solarized/package.nix
+index 13d06e451dcd..5da333a1ef43 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/color-theme-solarized/package.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/color-theme-solarized/package.nix
+@@ -25,6 +25,6 @@ melpaBuild {
+     homepage = "http://ethanschoonover.com/solarized";
+     description = "Precision colors for machines and people; Emacs implementation";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ AndersonTorres ];
++    maintainers = with lib.maintainers; [ ];
+   };
  }
-diff --git a/nixos/tests/earlyoom.nix b/nixos/tests/earlyoom.nix
-index 259fb5aa5d44..874634bb2229 100644
---- a/nixos/tests/earlyoom.nix
-+++ b/nixos/tests/earlyoom.nix
-@@ -5,7 +5,6 @@ import ./make-test-python.nix (
-     meta = {
-       maintainers = with lib.maintainers; [
-         ncfavier
--        AndersonTorres
-         oxalica
-       ];
-     };
-diff --git a/nixos/tests/xscreensaver.nix b/nixos/tests/xscreensaver.nix
-index 70eed6034498..a8ac81e08fd6 100644
---- a/nixos/tests/xscreensaver.nix
-+++ b/nixos/tests/xscreensaver.nix
-@@ -4,7 +4,6 @@ import ./make-test-python.nix (
-     name = "pass-secret-service";
-     meta.maintainers = with lib.maintainers; [
-       vancluever
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elisp-ffi/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elisp-ffi/package.nix
+index 1289b1effde3..1e194cfb432a 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elisp-ffi/package.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elisp-ffi/package.nix
+@@ -41,6 +41,6 @@ melpaBuild {
+       values on to Emacs.
+     '';
+     license = lib.licenses.unlicense;
+-    maintainers = with lib.maintainers; [ AndersonTorres ];
++    maintainers = with lib.maintainers; [ ];
+   };
+ }
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/font-lock-plus/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/font-lock-plus/package.nix
+index 93d963a09e08..2155f3c781ea 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/font-lock-plus/package.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/font-lock-plus/package.nix
+@@ -23,6 +23,6 @@ melpaBuild {
+     homepage = "https://github.com/emacsmirror/font-lock-plus";
+     description = "Enhancements to standard library font-lock.el";
+     license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ AndersonTorres ];
++    maintainers = with lib.maintainers; [ ];
+   };
+ }
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/grid/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/grid/package.nix
+index 0b8b5108043c..a46d166f487a 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/grid/package.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/grid/package.nix
+@@ -22,6 +22,6 @@ melpaBuild {
+     homepage = "https://github.com/ichernyshovvv/grid.el";
+     description = "Library to put text data into boxes and manipulate them";
+     license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [ AndersonTorres ];
++    maintainers = with lib.maintainers; [ ];
+   };
+ }
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/icicles/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/icicles/package.nix
+index 74f0b3bfeee8..511272c4a33d 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/icicles/package.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/icicles/package.nix
+@@ -22,6 +22,6 @@ melpaBuild {
+     homepage = "https://emacswiki.org/emacs/Icicles";
+     description = "Emacs library that enhances minibuffer completion";
+     license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ AndersonTorres ];
++    maintainers = with lib.maintainers; [ ];
+   };
+ }
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/idris2-mode/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/idris2-mode/package.nix
+index 52f82935717d..3901b4afcc17 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/idris2-mode/package.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/idris2-mode/package.nix
+@@ -30,9 +30,6 @@ melpaBuild {
+     homepage = "https://github.com/idris-community/idris2-mode";
+     description = "Emacs mode for editing Idris 2 code";
+     license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [
+-      wuyoli
 -      AndersonTorres
-     ];
- 
-     nodes = {
+-    ];
++    maintainers = with lib.maintainers; [ wuyoli ];
+   };
+ }
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-plus/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-plus/package.nix
+index fa7891645607..be301f6a04ec 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-plus/package.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-plus/package.nix
+@@ -23,9 +23,6 @@ melpaBuild {
+     homepage = "https://www.emacswiki.org/emacs/IsearchPlus";
+     description = "Extensions to isearch";
+     license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [
+-      leungbk
+-      AndersonTorres
+-    ];
++    maintainers = with lib.maintainers; [ leungbk ];
+   };
+ }
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-prop/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-prop/package.nix
+index 4b893e5b98fd..99c08e57ecca 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-prop/package.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-prop/package.nix
+@@ -22,9 +22,6 @@ melpaBuild {
+     homepage = "https://www.emacswiki.org/emacs/IsearchPlus";
+     description = "Search text- or overlay-property contexts";
+     license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [
+-      leungbk
+-      AndersonTorres
+-    ];
++    maintainers = with lib.maintainers; [ leungbk ];
+   };
+ }
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lspce/module.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lspce/module.nix
+index c3d6a1634970..f818fc2a795d 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lspce/module.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lspce/module.nix
+@@ -34,6 +34,6 @@ rustPlatform.buildRustPackage {
+     homepage = "https://github.com/zbelial/lspce";
+     description = "LSP Client for Emacs implemented as a module using Rust";
+     license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [ AndersonTorres ];
++    maintainers = with lib.maintainers; [ ];
+   };
+ }
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/rect-mark/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/rect-mark/package.nix
+index aee5c8ba2dbf..2fc868feb353 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/rect-mark/package.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/rect-mark/package.nix
+@@ -25,6 +25,6 @@ melpaBuild {
+     homepage = "http://emacswiki.org/emacs/RectangleMark";
+     description = "Mark a rectangle of text with highlighting";
+     license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ AndersonTorres ];
++    maintainers = with lib.maintainers; [ ];
+   };
+ }
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/sunrise-commander/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/sunrise-commander/package.nix
+index 7cf5a63f4b6c..f003ba3766fc 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/sunrise-commander/package.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/sunrise-commander/package.nix
+@@ -23,7 +23,7 @@ melpaBuild {
+     homepage = "https://github.com/sunrise-commander/sunrise-commander/";
+     description = "Orthodox (two-pane) file manager for Emacs";
+     license = lib.licenses.gpl3Plus;
+-    maintainers = [ lib.maintainers.AndersonTorres ];
++    maintainers = [ ];
+     platforms = lib.platforms.all;
+   };
+ }
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/voicemacs/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/voicemacs/package.nix
+index d6c86c0a7b84..2581fa041afe 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/voicemacs/package.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/voicemacs/package.nix
+@@ -55,6 +55,6 @@ melpaBuild {
+     homepage = "https://github.com/jcaw/voicemacs/";
+     description = "Set of utilities for controlling Emacs by voice";
+     license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [ AndersonTorres ];
++    maintainers = with lib.maintainers; [ ];
+   };
+ }

@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud-whiteboard-server: 1.0.4 -> 1.0.5
-Date: Tue, 21 Jan 2025 15:51:28 +0000
-Message-ID: <375570.patch.497d17bffde1@nixpkgs.nixlore.dev>
-In-Reply-To: <375570@nixpkgs.nixlore.dev>
-References: <375570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gmic: fix cross build
+Date: Tue, 21 Jan 2025 16:00:47 +0000
+Message-ID: <375571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375570/commits/497d17bffde144177b84e325ad7b3a07b6176de3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375571
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nextcloud-whiteboard-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ne/nextcloud-whiteboard-server/package.nix b/pkgs/by-name/ne/nextcloud-whiteboard-server/package.nix
-index e778332cee35..ae82effae616 100644
---- a/pkgs/by-name/ne/nextcloud-whiteboard-server/package.nix
-+++ b/pkgs/by-name/ne/nextcloud-whiteboard-server/package.nix
-@@ -8,16 +8,16 @@
- }:
- buildNpmPackage rec {
-   pname = "nextcloud-whiteboard-server";
--  version = "1.0.4";
-+  version = "1.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "nextcloud";
-     repo = "whiteboard";
-     tag = "v${version}";
--    hash = "sha256-27w8FZz9PbVdYV7yR5iRXi5edw7U/3bLVYfdRa8yPzo=";
-+    hash = "sha256-WdaAMSID8MekVL6nA8YRWUiiI+pi1WgC0nN3dDAJHf8=";
-   };
- 
--  npmDepsHash = "sha256-SwFQRDRo7Q8+0zYWx5szahJzDSoxkkJDPQ3qEdNLVaE=";
-+  npmDepsHash = "sha256-T27oZdvITj9ZCEvd13fDZE3CS35XezgVmQ4iCeN75UA=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+- Built on platform(s)
+  - [x] x86_64-linux: and cross to aarch64
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375571
+base-commit: 490913d52bfe5007fdd8931a669958a0c534790f

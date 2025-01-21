@@ -1,15 +1,25 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "pitkling" <pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.picologging: fix build; python313Packages.psycopg: 3.2.3 -> 3.2.4 ; litestar: build for all python version
-Date: Tue, 21 Jan 2025 10:33:36 +0000
-Message-ID: <374977.c2604336095@nixpkgs.nixlore.dev>
-In-Reply-To: <374977@nixpkgs.nixlore.dev>
-References: <374977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] speechd: 0.11.5 -> 0.12.1
+Date: Tue, 21 Jan 2025 10:36:35 +0000
+Message-ID: <375043.rc1923478984@nixpkgs.nixlore.dev>
+In-Reply-To: <375043.rc1923387628@nixpkgs.nixlore.dev>
+References: <375043@nixpkgs.nixlore.dev> <375043.rc1923387628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374977#issuecomment-2604336095
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375043#discussion_r1923478984
+X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@autra I'm not sure what you said for numpy. propagatedBuildInputs and dependencies are the same according to https://github.com/NixOS/nixpkgs/blob/d9e47de23efc3fbc57c79a5cfa4726fb4ca6424d/pkgs/development/interpreters/python/mk-python-derivation.nix#L365-L370
+> diff --git a/pkgs/by-name/sp/speechd/package.nix b/pkgs/by-name/sp/speechd/package.nix
+> @@ -146,7 +153,7 @@ stdenv.mkDerivation rec {
+>        berce
+>        jtojnar
+>      ];
+> -    platforms = platforms.linux;
+> +    platforms = platforms.unix;
+
+That makes sense, thanks! Done.
+
+Edit: I also added TODOs to remove the corresponding checks once the respective PRs are merged.

@@ -1,19 +1,27 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] libgda5: Clean ups
-Date: Tue, 21 Jan 2025 04:31:42 +0000
-Message-ID: <375415.r2563453644@nixpkgs.nixlore.dev>
-In-Reply-To: <375415@nixpkgs.nixlore.dev>
-References: <375415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-dap-view: init at 2025-01-19
+Date: Tue, 21 Jan 2025 04:34:24 +0000
+Message-ID: <375427.c2603636926@nixpkgs.nixlore.dev>
+In-Reply-To: <375427@nixpkgs.nixlore.dev>
+References: <375427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375415#pullrequestreview-2563453644
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375427#issuecomment-2603636926
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-OK.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
+Command: `nixpkgs-review pr 375427`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.nvim-dap-view
+- vimPluginsUpdater

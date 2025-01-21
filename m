@@ -1,38 +1,37 @@
 From: "Nobody_alias_N" <165517462+Nobody-alias-N@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Add bash to buildInputs
-Date: Tue, 21 Jan 2025 22:31:23 +0000
-Message-ID: <375656.patch.0048371cce36@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Remove trailing whitespace
+Date: Tue, 21 Jan 2025 22:31:24 +0000
+Message-ID: <375656.patch.4fe3ab148f02@nixpkgs.nixlore.dev>
 In-Reply-To: <375656@nixpkgs.nixlore.dev>
 References: <375656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375656/commits/0048371cce3694e7122050c4fb962126c3b5d39c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375656/commits/4fe3ab148f0228fcdf8b6e0a7a7723fd66842e71
 X-GitHub-Login: Nobody-alias-N
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/so/softether/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/so/softether/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/so/softether/package.nix b/pkgs/by-name/so/softether/package.nix
-index b6b7312cc6fd..bf850b4a8afb 100644
+index bf850b4a8afb..46afca4d89e5 100644
 --- a/pkgs/by-name/so/softether/package.nix
 +++ b/pkgs/by-name/so/softether/package.nix
-@@ -6,6 +6,7 @@
-   readline,
-   ncurses,
-   zlib,
-+  bash,
-   dataDir ? "/var/lib/softether",
- }:
+@@ -44,10 +44,10 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
  
-@@ -25,6 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
-     readline
-     ncurses
-     zlib
-+    bash
-   ];
+   postInstall = ''
+-    substituteInPlace $out/bin/vpnbridge --replace-fail /var/lib/softether/vpnbridge/vpnbridge $out/var/lib/softether/vpnbridge/vpnbridge 
+-    substituteInPlace $out/bin/vpnclient --replace-fail /var/lib/softether/vpnclient/vpnclient $out/var/lib/softether/vpnclient/vpnclient 
+-    substituteInPlace $out/bin/vpncmd --replace-fail /var/lib/softether/vpncmd/vpncmd $out/var/lib/softether/vpncmd/vpncmd 
+-    substituteInPlace $out/bin/vpnserver --replace-fail /var/lib/softether/vpnserver/vpnserver $out/var/lib/softether/vpnserver/vpnserver 
++    substituteInPlace $out/bin/vpnbridge --replace-fail /var/lib/softether/vpnbridge/vpnbridge $out/var/lib/softether/vpnbridge/vpnbridge
++    substituteInPlace $out/bin/vpnclient --replace-fail /var/lib/softether/vpnclient/vpnclient $out/var/lib/softether/vpnclient/vpnclient
++    substituteInPlace $out/bin/vpncmd --replace-fail /var/lib/softether/vpncmd/vpncmd $out/var/lib/softether/vpncmd/vpncmd
++    substituteInPlace $out/bin/vpnserver --replace-fail /var/lib/softether/vpnserver/vpnserver $out/var/lib/softether/vpnserver/vpnserver
+   '';
  
-   preConfigure = ''
+   env.NIX_CFLAGS_COMPILE = toString [

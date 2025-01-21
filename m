@@ -1,28 +1,27 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bold: init at 0.1.0
-Date: Tue, 21 Jan 2025 19:28:22 +0000
-Message-ID: <373289.c2605566868@nixpkgs.nixlore.dev>
-In-Reply-To: <373289@nixpkgs.nixlore.dev>
-References: <373289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lm_sensors: fix build, split outputs, modernize and remove perl from library closure
+Date: Tue, 21 Jan 2025 19:35:26 +0000
+Message-ID: <373242.rc1924269121@nixpkgs.nixlore.dev>
+In-Reply-To: <373242.rc1924256548@nixpkgs.nixlore.dev>
+References: <373242@nixpkgs.nixlore.dev> <373242.rc1924256548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373289#issuecomment-2605566868
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373242#discussion_r1924269121
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ethancedwards8 can you try again? I tried it on a fresh VM with no Xcode Command Line Tools and it's still working fine for me.
+> diff --git a/pkgs/by-name/lm/lm_sensors/package.nix b/pkgs/by-name/lm/lm_sensors/package.nix
+> @@ -2,41 +2,63 @@
+> [...]
+>    sensord ? false,
+> -  rrdtool ? null,
+>  }:
+>  
+> -assert sensord -> rrdtool != null;
+> +let
+> +  version = "3.6.0";
+> +  tag = lib.replaceStrings [ "." ] [ "-" ] version;
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- bold
+Thanks for the catch! Filed #375622

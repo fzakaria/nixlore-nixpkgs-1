@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] woodpecker-{agent,cli,server}: 2.8.3 -> 3.0.1, invert deprecation wrapper for woodpecker-cli
-Date: Tue, 21 Jan 2025 18:59:54 +0000
-Message-ID: <375606.merged.1737485994@nixpkgs.nixlore.dev>
-In-Reply-To: <375606@nixpkgs.nixlore.dev>
-References: <375606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meta information update of shadow
+Date: Tue, 21 Jan 2025 19:03:06 +0000
+Message-ID: <375611.c2605522278@nixpkgs.nixlore.dev>
+In-Reply-To: <375611@nixpkgs.nixlore.dev>
+References: <375611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375606
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375611#issuecomment-2605522278
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03d12a601a3693ea356804d867a94f612aaf8e03.
+Not 100% sure it's the prevailing opinion, but I'd rather see it written there, not `${pname}`.  For example, for me it's much easier to use such a link when editing the file.

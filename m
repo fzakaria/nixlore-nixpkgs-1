@@ -1,15 +1,27 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "scd31" <scd31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backort release-24.11] osu-lazer{,-bin}: 2024.1009.1 -> 2025.101.0
-Date: Tue, 21 Jan 2025 15:06:54 +0000
-Message-ID: <374362.merged.1737472014@nixpkgs.nixlore.dev>
-In-Reply-To: <374362@nixpkgs.nixlore.dev>
-References: <374362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-gg: init at 0.1.1
+Date: Tue, 21 Jan 2025 15:10:03 +0000
+Message-ID: <374196.rc1923900607@nixpkgs.nixlore.dev>
+In-Reply-To: <374196.rc1922997916@nixpkgs.nixlore.dev>
+References: <374196@nixpkgs.nixlore.dev> <374196.rc1922997916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374362
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374196#discussion_r1923900607
+X-GitHub-Login: scd31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 534f9c2349f418cb55de285f41cc49628b374cd2.
+> diff --git a/pkgs/by-name/ca/cargo-gg/package.nix b/pkgs/by-name/ca/cargo-gg/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  version = "0.1.1";
+> +
+> +  src = fetchCrate {
+> +    inherit version;
+> +    pname = "cargo-gg";
+> +    hash = "sha256-O8RwD3M7MGLyTIRqWRfKoDmaaT+ylxM4e4PcayyrA+c=";
+> +  };
+> +
+
+Updated!

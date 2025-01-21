@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.15.5 -> 3.15.8
-Date: Tue, 21 Jan 2025 01:47:20 +0000
-Message-ID: <372042.c2603462914@nixpkgs.nixlore.dev>
-In-Reply-To: <372042@nixpkgs.nixlore.dev>
-References: <372042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] suitesparse: use effectiveStdenv pattern for cudaSupport
+Date: Tue, 21 Jan 2025 06:20:41 +0000
+Message-ID: <371640.r2563573296@nixpkgs.nixlore.dev>
+In-Reply-To: <371640@nixpkgs.nixlore.dev>
+References: <371640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372042#issuecomment-2603462914
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371640#pullrequestreview-2563573296
+X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Built with `cudaSupport = true`. Didn't test suitesparse directly, but (possibly) indirectly through jaxopt's tests (-> cvxpy -> cvxopt -> suitesparse) (not sure if it was actually exercised).
+
+Reviewed-by: stephen-huan <stephen-huan@users.noreply.github.com>

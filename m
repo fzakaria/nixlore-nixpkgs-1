@@ -1,46 +1,26 @@
-From: "Melody Renata" <me@lovingmelody.io>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] umu-launcher: add `extraLibraries` and `extraPkgs` args
-Date: Tue, 21 Jan 2025 02:01:54 +0000
-Message-ID: <375423.patch.c8f36994b714@nixpkgs.nixlore.dev>
-In-Reply-To: <375423@nixpkgs.nixlore.dev>
-References: <375423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.http2-client: fix bounds
+Date: Tue, 21 Jan 2025 02:02:12 +0000
+Message-ID: <375138.rc1922973731@nixpkgs.nixlore.dev>
+In-Reply-To: <375138.rc1922894898@nixpkgs.nixlore.dev>
+References: <375138@nixpkgs.nixlore.dev> <375138.rc1922894898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375423/commits/c8f36994b7144addeba6429741c020100644f70e
-X-GitHub-Login: LovingMelody
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375138#discussion_r1922973731
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/um/umu-launcher/package.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -3069,4 +3069,14 @@ self: super: {
+>      "--extra-include-dirs=${lib.getDev pkgs.opencascade-occt}/include/opencascade"
+>    ] super.opencascade-hs;
+>  
+> +  # https://github.com/haskell-grpc-native/http2-client/pull/96
+> +  http2-client = overrideCabal (drv: {
+> +    patches = drv.patches or [ ] ++ [
+> +      (pkgs.fetchpatch {
+> +        url = "https://patch-diff.githubusercontent.com/raw/haskell-grpc-native/http2-client/pull/96.patch";
 
-diff --git a/pkgs/by-name/um/umu-launcher/package.nix b/pkgs/by-name/um/umu-launcher/package.nix
-index b51066e18a8a..ec120b8a23d2 100644
---- a/pkgs/by-name/um/umu-launcher/package.nix
-+++ b/pkgs/by-name/um/umu-launcher/package.nix
-@@ -2,13 +2,21 @@
-   buildFHSEnv,
-   lib,
-   umu-launcher-unwrapped,
-+  extraPkgs ? pkgs: [ ],
-+  extraLibraries ? pkgs: [ ],
- }:
- buildFHSEnv {
-   pname = "umu-launcher";
-   inherit (umu-launcher-unwrapped) version meta;
- 
--  # Use umu-launcher-unwrapped from the package args, to simplify overriding
--  targetPkgs = _: [ umu-launcher-unwrapped ];
-+  targetPkgs =
-+    pkgs:
-+    [
-+      # Use umu-launcher-unwrapped from the package args, to support overriding
-+      umu-launcher-unwrapped
-+    ]
-+    ++ extraPkgs pkgs;
-+  multiPkgs = extraLibraries;
- 
-   executableName = umu-launcher-unwrapped.meta.mainProgram;
-   runScript = lib.getExe umu-launcher-unwrapped;
+thanks, good points, just fixed :+1:

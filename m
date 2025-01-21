@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "viperML" <viperML@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] talosctl: 1.9.1 -> 1.9.2
-Date: Tue, 21 Jan 2025 12:32:39 +0000
-Message-ID: <374443.merged.1737462759@nixpkgs.nixlore.dev>
-In-Reply-To: <374443@nixpkgs.nixlore.dev>
-References: <374443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geteduroam-cli: init at 0.4
+Date: Tue, 21 Jan 2025 13:42:36 +0000
+Message-ID: <374524.c2604773556@nixpkgs.nixlore.dev>
+In-Reply-To: <374524@nixpkgs.nixlore.dev>
+References: <374524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374443
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374524#issuecomment-2604773556
+X-GitHub-Login: viperML
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a15334ca6ed0068e558c1d72bfc965cba6ad865.
+@GaetanLepage I'll limit the scope of this PR to the CLI, as I don't have the bandwidth atm to look into the GUI thing

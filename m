@@ -1,98 +1,83 @@
 From: "Gary Guo" <gary@garyguo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/clamav: add ClamAV on-access scanner support
-Date: Tue, 21 Jan 2025 20:57:02 +0000
-Message-ID: <375635.patch.25a78835858f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/clamav: add a test
+Date: Tue, 21 Jan 2025 20:57:03 +0000
+Message-ID: <375635.patch.ab9fb88c9df7@nixpkgs.nixlore.dev>
 In-Reply-To: <375635@nixpkgs.nixlore.dev>
 References: <375635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375635/commits/25a78835858fd35239ea6e1c8db53eb22d2ba001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375635/commits/ab9fb88c9df7ff41dd09c9c0b8f7eff46aea97eb
 X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/security/clamav.nix | 48 ++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/clamav.nix    | 45 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 nixos/tests/clamav.nix
 
-diff --git a/nixos/modules/services/security/clamav.nix b/nixos/modules/services/security/clamav.nix
-index 37f7db11e43e..009ac8267014 100644
---- a/nixos/modules/services/security/clamav.nix
-+++ b/nixos/modules/services/security/clamav.nix
-@@ -65,6 +65,34 @@ in
-           '';
-         };
-       };
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 0216ea9d9bd5..d6f08cbe5bce 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -345,6 +345,7 @@ in
+   cinnamon = runTest ./cinnamon.nix;
+   cinnamon-wayland = runTest ./cinnamon-wayland.nix;
+   cjdns = runTest ./cjdns.nix;
++  clamav = runTest ./clamav.nix;
+   clatd = runTest ./clatd.nix;
+   clickhouse = import ./clickhouse {
+     inherit runTest;
+diff --git a/nixos/tests/clamav.nix b/nixos/tests/clamav.nix
+new file mode 100644
+index 000000000000..b84a195747e7
+--- /dev/null
++++ b/nixos/tests/clamav.nix
+@@ -0,0 +1,45 @@
++# Test ClamAV.
 +
-+      clamonacc = {
-+        enable = lib.mkOption {
-+          default = false;
-+          example = true;
-+          description = ''
-+            Whether to enable ClamAV on-access scanner.
++{ lib, pkgs, ... }:
++{
++  name = "clamav";
++  nodes = {
++    machine = {
++      services.clamav = {
++        daemon.enable = true;
++        clamonacc.enable = true;
 +
-+            The settings for ClamAV's on-access scanner is configured in `clamd.conf` via `services.clamav.daemon.settings`.
-+            Refer to <https://docs.clamav.net/manual/OnAccess.html> on how to configure it.
-+
-+            Example to scan `/home/foo/Downloads` (and block access until scanning is completed) would be:
-+            ```
-+            services.clamav = {
-+              daemon.enable = true;
-+              clamonacc.enable = true;
-+
-+              daemon.settings = {
-+                OnAccessPrevention = true;
-+                OnAccessIncludePath = "/home/foo/Downloads";
-+              };
-+            };
-+            ```
-+          '';
-+          type = lib.types.bool;
++        daemon.settings = {
++          OnAccessPrevention = true;
++          OnAccessIncludePath = "/opt";
 +        };
 +      };
 +
-       updater = {
-         enable = lib.mkEnableOption "ClamAV freshclam updater";
- 
-@@ -177,6 +205,10 @@ in
-         assertion = cfg.scanner.enable -> cfg.daemon.enable;
-         message = "ClamAV scanner requires ClamAV daemon to operate";
-       }
-+      {
-+        assertion = cfg.clamonacc.enable -> cfg.daemon.enable;
-+        message = "ClamAV on-access scanner requires ClamAV daemon to operate";
-+      }
-     ];
- 
-     environment.systemPackages = [ cfg.package ];
-@@ -198,6 +230,8 @@ in
-       PidFile = "/run/clamav/clamd.pid";
-       User = clamavUser;
-       Foreground = true;
-+      # Prevent infinite recursion in scanning
-+      OnAccessExcludeUname = clamavUser;
-     };
- 
-     services.clamav.updater.settings = {
-@@ -258,6 +292,20 @@ in
-       };
-     };
- 
-+    systemd.services.clamav-clamonacc = lib.mkIf cfg.clamonacc.enable {
-+      description = "ClamAV on-access scanner (clamonacc)";
-+      after = [ "clamav-daemon.socket" ];
-+      requires = [ "clamav-daemon.socket" ];
-+      wantedBy = [ "multi-user.target" ];
-+      restartTriggers = [ clamdConfigFile ];
++      # Add the definition for our test file.
++      # We cannot download definitions from Internet using freshclam in sandboxed test.
++      systemd.tmpfiles.settings."10-eicar"."/var/lib/clamav/test.hdb".L.argument = "${pkgs.runCommand
++        "test.hdb"
++        { }
++        ''
++          echo CLAMAVTEST > testfile
++          ${lib.getExe' pkgs.clamav "sigtool"} --sha256 testfile > $out
++        ''
++      }";
 +
-+      # This unit must start as root to be able to use fanotify.
-+      serviceConfig = {
-+        ExecStart = "${cfg.package}/bin/clamonacc -F --fdpass";
-+        Slice = "system-clamav.slice";
-+      };
++      # Test using /opt as the ClamAV on-access scanner-protected directory.
++      systemd.tmpfiles.settings."10-testdir"."/opt".d = { };
 +    };
++  };
 +
-     systemd.timers.clamav-freshclam = lib.mkIf cfg.updater.enable {
-       description = "Timer for ClamAV virus database updater (freshclam)";
-       wantedBy = [ "timers.target" ];
++  testScript = ''
++    start_all()
++
++    machine.wait_for_unit("default.target")
++
++    # Write test file into the test directory.
++    # This won't trigger ClamAV as it scans on file open.
++    machine.succeed("echo CLAMAVTEST > /opt/testfile")
++
++    machine.fail("cat /opt/testfile")
++  '';
++}

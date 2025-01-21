@@ -1,17 +1,15 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "Ziqi-Yang" <Ziqi-Yang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update umu-launcher: add attrs `extraLibraries` & `extraPkgs`
-Date: Tue, 21 Jan 2025 12:59:54 +0000
-Message-ID: <375423.c2604672231@nixpkgs.nixlore.dev>
-In-Reply-To: <375423@nixpkgs.nixlore.dev>
-References: <375423@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_aider-chat_0.71_=E2=86=92_0.72.1?=
+Date: Tue, 21 Jan 2025 13:01:40 +0000
+Message-ID: <375515.c2604676064@nixpkgs.nixlore.dev>
+In-Reply-To: <375515@nixpkgs.nixlore.dev>
+References: <375515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375423#issuecomment-2604672231
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375515#issuecomment-2604676064
+X-GitHub-Login: Ziqi-Yang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> if we occasionally need extra packages anyway
-
-This is the exact reason `overrideAttrs` exists.
+Do you want me to make a pr?

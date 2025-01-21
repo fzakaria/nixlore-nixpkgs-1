@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "pitkling" <pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.odoc-parser: 2.4.2 -> 2.4.4
-Date: Tue, 21 Jan 2025 10:37:29 +0000
-Message-ID: <375325.merged.1737455849@nixpkgs.nixlore.dev>
-In-Reply-To: <375325@nixpkgs.nixlore.dev>
-References: <375325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svox: 2018-02-14 -> 2021-05-06 + darwin fix
+Date: Tue, 21 Jan 2025 10:38:30 +0000
+Message-ID: <375450.rc1923481623@nixpkgs.nixlore.dev>
+In-Reply-To: <375450.rc1923415111@nixpkgs.nixlore.dev>
+References: <375450@nixpkgs.nixlore.dev> <375450.rc1923415111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375325
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375450#discussion_r1923481623
+X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d21198f27deb4142053434d0bed74d8ab4aaa4fd.
+> diff --git a/pkgs/by-name/sv/svox/package.nix b/pkgs/by-name/sv/svox/package.nix
+> @@ -2,22 +2,31 @@
+> [...]
+> +    rev = "21089d223e177ba3cb7e385db8613a093dff74b5";
+> +    hash = "sha256-NmmYa3mVUSMsLC1blFAET3zLY66anGY2ff6ZQ424h1s=";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "darwin-byte-order.patch";
+> +      url = "https://patch-diff.githubusercontent.com/raw/ihuguet/picotts/pull/14.patch";
+
+Done.

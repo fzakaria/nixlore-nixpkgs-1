@@ -1,75 +1,66 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] llvmPackages.bolt: add hook
-Date: Tue, 21 Jan 2025 06:09:01 +0000
-Message-ID: <375435.patch.7ce253fab230@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] stdenv: use bolt hook
+Date: Tue, 21 Jan 2025 06:09:02 +0000
+Message-ID: <375435.patch.402049d1a6e2@nixpkgs.nixlore.dev>
 In-Reply-To: <375435@nixpkgs.nixlore.dev>
 References: <375435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375435/commits/7ce253fab2302c3927a0c67febf662c6506989b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375435/commits/402049d1a6e26ca8bb492bc9ba7f9205823a9d62
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/llvm/common/bolt/default.nix       |  8 ++++++++
- .../compilers/llvm/common/bolt/setup-hook.sh.in  | 16 ++++++++++++++++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/compilers/llvm/common/bolt/setup-hook.sh.in
+ lib/systems/default.nix                   | 2 ++
+ pkgs/build-support/cc-wrapper/default.nix | 8 ++++++++
+ pkgs/stdenv/cross/default.nix             | 3 +++
+ 3 files changed, 13 insertions(+)
 
-diff --git a/pkgs/development/compilers/llvm/common/bolt/default.nix b/pkgs/development/compilers/llvm/common/bolt/default.nix
-index 716331738a51..b771080d48ac 100644
---- a/pkgs/development/compilers/llvm/common/bolt/default.nix
-+++ b/pkgs/development/compilers/llvm/common/bolt/default.nix
-@@ -16,6 +16,7 @@
-   patches ? [ ],
-   devExtraCmakeFlags ? [ ],
-   fetchpatch,
-+  replaceVars,
- }:
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index ce257d5307b6..d46722701a5b 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -104,6 +104,8 @@ let
+           # Derived meta-data
+           useLLVM = final.isFreeBSD || final.isOpenBSD;
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -83,6 +84,9 @@ stdenv.mkDerivation (finalAttrs: {
-   postInstall = ''
-     mkdir -p $dev/lib
-     mv $out/lib/libLLVMBOLT*.a $dev/lib
++          useBolt = false;
 +
-+    mkdir -p $out/nix-support
-+    cp $setupHook $out/nix-support/setup-hook
-   '';
+           libc =
+             if final.isDarwin then
+               "libSystem"
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 3138498e3682..b7744f311704 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -845,6 +845,14 @@ stdenvNoCC.mkDerivation {
+       substituteAll ${./add-clang-cc-cflags-before.sh} $out/nix-support/add-local-cc-cflags-before.sh
+     ''
  
-   outputs = [
-@@ -90,6 +94,10 @@ stdenv.mkDerivation (finalAttrs: {
-     "dev"
-   ];
- 
-+  setupHook = replaceVars ./setup-hook.sh.in {
-+    readelf = lib.getExe' libllvm "llvm-readelf";
-+  };
++    ###
++    ### Bolt support
++    ### Binaries need to be linked with relocations.
++    ###
++    + optionalString targetPlatform.useBolt ''
++      echo " --emit-relocs" >> $out/nix-support/cc-ldflags
++    ''
 +
-   meta = llvm_meta // {
-     homepage = "https://github.com/llvm/llvm-project/tree/main/bolt";
-     description = "LLVM post-link optimizer.";
-diff --git a/pkgs/development/compilers/llvm/common/bolt/setup-hook.sh.in b/pkgs/development/compilers/llvm/common/bolt/setup-hook.sh.in
-new file mode 100644
-index 000000000000..93fc04a80e12
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/common/bolt/setup-hook.sh.in
-@@ -0,0 +1,16 @@
-+# shellcheck shell=bash
-+
-+boltFixupPhase() {
-+  local i
-+  while IFS= read -r -d $'\0' i; do
-+    if ! isELF "$i"; then continue; fi
-+    if ! @readelf@ --program-headers "$i" | grep -q LOAD; then continue; fi
-+
-+    llvm-bolt "$i" -o $(dirname "$i")/.bolt-$(basename "$i") "${boltFlags[@]-}"
-+    mv $(dirname "$i")/.bolt-$(basename "$i") "$i"
-+  done < <(find "$prefix" -type f -print0)
-+}
-+
-+if [ -z "${dontUseBolt-}" ]; then
-+    appendToVar preFixupPhases boltFixupPhase
-+fi
+     ##
+     ## Extra custom steps
+     ##
+diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
+index 69ea14be5c83..eace479b806a 100644
+--- a/pkgs/stdenv/cross/default.nix
++++ b/pkgs/stdenv/cross/default.nix
+@@ -69,6 +69,9 @@ lib.init bootStages
+           extraNativeBuildInputs =
+             old.extraNativeBuildInputs
+             ++ lib.optionals (hostPlatform.isLinux && !buildPlatform.isLinux) [ buildPackages.patchelf ]
++            ++ lib.optionals hostPlatform.useBolt [
++              buildPackages.llvmPackages.bolt
++            ]
+             ++ lib.optional (
+               let
+                 f =

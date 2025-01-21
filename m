@@ -1,26 +1,17 @@
 From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] eb-garamond: add TTF and WOFF
-Date: Tue, 21 Jan 2025 11:00:10 +0000
-Message-ID: <375307.c2604401504@nixpkgs.nixlore.dev>
+Date: Tue, 21 Jan 2025 11:00:15 +0000
+Message-ID: <375307.r2564260456@nixpkgs.nixlore.dev>
 In-Reply-To: <375307@nixpkgs.nixlore.dev>
 References: <375307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375307#issuecomment-2604401504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375307#pullrequestreview-2564260456
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 375307`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- eb-garamond
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>

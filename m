@@ -1,48 +1,58 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] dsda-launcher: 1.3.1-hotfix -> 1.4
-Date: Tue, 21 Jan 2025 12:06:21 +0000
-Message-ID: <375513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] dsda-launcher: 1.3.1-hotfix -> 1.4
+Date: Tue, 21 Jan 2025 12:06:22 +0000
+Message-ID: <375513.patch.fc0c53123858@nixpkgs.nixlore.dev>
+In-Reply-To: <375513@nixpkgs.nixlore.dev>
+References: <375513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375513/commits/fc0c53123858c033ed9ae2e77fa184db78f74fbf
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Pedro-Beirao/dsda-launcher/releases/tag/v1.4
-Diff: https://github.com/Pedro-Beirao/dsda-launcher/compare/v1.3.1-hotfix...v1.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ds/dsda-launcher/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375513
-base-commit: c80e750b527cf62437402ab0663f50cd0a3d159d
+diff --git a/pkgs/by-name/ds/dsda-launcher/package.nix b/pkgs/by-name/ds/dsda-launcher/package.nix
+index b384911a9c35..b037e5f5d218 100644
+--- a/pkgs/by-name/ds/dsda-launcher/package.nix
++++ b/pkgs/by-name/ds/dsda-launcher/package.nix
+@@ -6,13 +6,13 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "dsda-launcher";
+-  version = "1.3.1-hotfix";
++  version = "1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "Pedro-Beirao";
+     repo = "dsda-launcher";
+-    rev = "v${version}";
+-    hash = "sha256-V6VLUl148L47LjKnPe5MZCuhZSMtI0wd18i8b+7jCvk=";
++    tag = "v${version}";
++    hash = "sha256-OMgxhb+9GdLK00nl/df9QiYYewr+YEjdX2KjQWvu1mk=";
+   };
+ 
+   nativeBuildInputs = [ qt6.wrapQtAppsHook ];
+@@ -24,8 +24,8 @@ stdenv.mkDerivation rec {
+ 
+   buildPhase = ''
+     runHook preBuild
+-    mkdir -p "./dsda-launcher/build"
+-    cd "./dsda-launcher/build"
++    mkdir -p "./src/build"
++    cd "./src/build"
+     qmake6 ..
+     make
+     runHook postBuild
+@@ -35,7 +35,6 @@ stdenv.mkDerivation rec {
+     runHook preInstall
+     mkdir -p $out/bin
+     cp ./dsda-launcher $out/bin
+-
+     install -Dm444 ../icons/dsda-Launcher.desktop $out/share/applications/dsda-Launcher.desktop
+     install -Dm444 ../icons/dsda-launcher.png $out/share/pixmaps/dsda-launcher.png
+     runHook postInstall

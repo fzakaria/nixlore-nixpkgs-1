@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] eb-garamond: add TTF and WOFF
-Date: Tue, 21 Jan 2025 10:36:37 +0000
-Message-ID: <375307.r2564188814@nixpkgs.nixlore.dev>
-In-Reply-To: <375307@nixpkgs.nixlore.dev>
-References: <375307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.odoc-parser: 2.4.2 -> 2.4.4
+Date: Tue, 21 Jan 2025 10:37:29 +0000
+Message-ID: <375325.merged.1737455849@nixpkgs.nixlore.dev>
+In-Reply-To: <375325@nixpkgs.nixlore.dev>
+References: <375325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375307#pullrequestreview-2564188814
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375325
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as d21198f27deb4142053434d0bed74d8ab4aaa4fd.

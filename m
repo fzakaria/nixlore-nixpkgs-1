@@ -1,36 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plemoljp-nf: 2.0.2 -> 2.0.3
-Date: Tue, 21 Jan 2025 23:04:49 +0000
-Message-ID: <375666.patch.ee76dc3aeee0@nixpkgs.nixlore.dev>
-In-Reply-To: <375666@nixpkgs.nixlore.dev>
-References: <375666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/earlyoom: fix desktop notification and add tests
+Date: Tue, 21 Jan 2025 23:07:22 +0000
+Message-ID: <375649.rc1924473064@nixpkgs.nixlore.dev>
+In-Reply-To: <375649.patch.f1e8fef25404@nixpkgs.nixlore.dev>
+References: <375649@nixpkgs.nixlore.dev> <375649.patch.f1e8fef25404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375666/commits/ee76dc3aeee07359bf4ddbe0831382232d7fb0e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375649#discussion_r1924473064
+X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plemoljp-nf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/system/earlyoom.nix b/nixos/modules/services/system/earlyoom.nix
+> @@ -178,6 +178,11 @@ in
+>        # from /etc/default/earlyoom.
+>        serviceConfig.EnvironmentFile = "";
+>  
+> +      # Workaround: Upstream DynamicUser=true prevents notifications being sent to D-Bus.
+> +      # - earlyoom: https://github.com/NixOS/nixpkgs/issues/374959
+> +      # - systemd: https://github.com/systemd/systemd/issues/22737
+> +      serviceConfig.DynamicUser = mkDefault (!cfg.enableNotifications);
 
-diff --git a/pkgs/by-name/pl/plemoljp-nf/package.nix b/pkgs/by-name/pl/plemoljp-nf/package.nix
-index bac1ed0f708f..5976d2aee318 100644
---- a/pkgs/by-name/pl/plemoljp-nf/package.nix
-+++ b/pkgs/by-name/pl/plemoljp-nf/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "plemoljp-nf";
--  version = "2.0.2";
-+  version = "2.0.3";
- 
-   src = fetchzip {
-     url = "https://github.com/yuru7/PlemolJP/releases/download/v${version}/PlemolJP_NF_v${version}.zip";
--    hash = "sha256-dYkxKDUBldzW77R8/+MdkQopcanFfaKP0VbQDCIUqz0=";
-+    hash = "sha256-FPWA85z0IjVk1Pa/pwsj510sKAZa8i8vgEvrKRu9GGI=";
-   };
- 
-   installPhase = ''
+After reading https://github.com/systemd/systemd/issues/22737, I can confirm notifications work with broker enabled.
+
+```suggestion
+      serviceConfig.DynamicUser = mkDefault (
+        !cfg.enableNotifications || config.services.dbus.implementation != "dbus"
+      );
+```
+
+Whether you go with `config.services.dbus.implementation != "dbus"` or `config.services.dbus.implementation == "broker"` is whether you believe the bug is specific to dbus or a fix specific to broker. Currently there's only two possibilities for `config.services.dbus.implementation` so they're the same. I guess I would be optimistic and hope that future implementations won't have this problem. And you could add a test that it works with broker, at least. And maybe add a little note on this workaround in the description of `enableNotifications`?

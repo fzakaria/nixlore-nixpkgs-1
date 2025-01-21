@@ -1,23 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: Include all NixOS systemd tests in the package's test output
-Date: Tue, 21 Jan 2025 14:38:15 +0000
-Message-ID: <375480.rc1923848001@nixpkgs.nixlore.dev>
-In-Reply-To: <375480.patch.8c94abc70ba0@nixpkgs.nixlore.dev>
-References: <375480@nixpkgs.nixlore.dev> <375480.patch.8c94abc70ba0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.jaxopt: disable more failing tests, add patch
+Date: Tue, 21 Jan 2025 14:38:34 +0000
+Message-ID: <375428.r2564835097@nixpkgs.nixlore.dev>
+In-Reply-To: <375428@nixpkgs.nixlore.dev>
+References: <375428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375480#discussion_r1923848001
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375428#pullrequestreview-2564835097
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -880,10 +880,66 @@ stdenv.mkDerivation (finalAttrs: {
->  
->      tests = {
->        inherit (nixosTests)
-> +        fsck-systemd-stage-1
-> +        hibernate-systemd-stage-1
+Approved.
 
-consider also `installer-systemd-stage-1`, which also has a bunch.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

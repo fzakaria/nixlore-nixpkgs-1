@@ -1,47 +1,144 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adr-tools: init at 3.0.0
-Date: Tue, 21 Jan 2025 21:04:07 +0000
-Message-ID: <375637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adr-tools: init at 3.0.0
+Date: Tue, 21 Jan 2025 21:04:08 +0000
+Message-ID: <375637.patch.33966a22f385@nixpkgs.nixlore.dev>
+In-Reply-To: <375637@nixpkgs.nixlore.dev>
+References: <375637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375637/commits/33966a22f3853ce2b70146aa014121ea6c5dec58
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/npryce/adr-tools
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ad/adr-tools/package.nix | 118 ++++++++++++++++++++++++++
+ 1 file changed, 118 insertions(+)
+ create mode 100644 pkgs/by-name/ad/adr-tools/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375637
-base-commit: 9de42eb59be797d54d0c53fe6b3fd6d2a9c58ae8
+diff --git a/pkgs/by-name/ad/adr-tools/package.nix b/pkgs/by-name/ad/adr-tools/package.nix
+new file mode 100644
+index 000000000000..7092ce9353ea
+--- /dev/null
++++ b/pkgs/by-name/ad/adr-tools/package.nix
+@@ -0,0 +1,118 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  installShellFiles,
++  makeWrapper,
++  nix-update-script,
++
++  bash,
++  bashInteractive,
++  coreutils,
++  findutils,
++  gawk,
++  getopt,
++  gnugrep,
++  gnused,
++
++  # tests
++  adr-tools,
++  runCommand,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "adr-tools";
++  version = "3.0.0";
++
++  src = fetchFromGitHub {
++    owner = "npryce";
++    repo = "adr-tools";
++    tag = version;
++    hash = "sha256-JEwLn+SY6XcaQ9VhN8ARQaZc1zolgAJKfIqPggzV+sU=";
++  };
++
++  nativeBuildInputs = [
++    installShellFiles
++    makeWrapper
++  ];
++
++  buildInputs = [
++    # need an interactive interpreter for compgen
++    bashInteractive
++  ];
++
++  checkInputs = [ getopt ];
++
++  dontConfigure = true;
++  dontBuild = true;
++  doCheck = true;
++
++  # patch makefile and shebangs so checks can run
++  patchPhase = ''
++    substituteInPlace Makefile --replace-fail '/bin:/usr/bin' '$${HOST_PATH}'
++    patchShebangs src/
++    patchShebangs approve
++  '';
++
++  checkPhase = ''
++    make check
++  '';
++
++  installPhase = ''
++    mkdir -p $out/bin/ $out/libexec
++    cp src/* $out/libexec
++
++    makeWrapper $out/libexec/adr $out/bin/adr --prefix PATH : ${
++      lib.makeBinPath [
++        coreutils
++        findutils
++        gawk
++        getopt
++        gnugrep
++        gnused
++      ]
++    }
++    # avoid having two bash dependencies in output
++    substituteInPlace $out/bin/adr --replace-fail "${lib.getExe bash}" "${lib.getExe bashInteractive}"
++
++    installShellCompletion --bash autocomplete/adr
++  '';
++
++  passthru = {
++    tests.default = runCommand "adr-tools-test" { } ''
++      set -euo pipefail
++      export PATH=$PATH:${
++        lib.makeBinPath [
++          adr-tools
++          gnugrep
++        ]
++      }
++
++      mkdir $out
++      cd $out
++
++      adr init
++      test -e doc/adr/0001-record-architecture-decisions.md
++
++      EDITOR= adr new blah
++      test -e doc/adr/0002-blah.md
++
++      adr generate toc | grep 0002-blah.md
++      adr list | grep 0002-blah.md
++
++      adr link 2 Amends 1 "TESTED AMEND"
++      grep 'TESTED AMEND' doc/adr/0001-record-architecture-decisions.md | grep 0002-blah.md
++    '';
++
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Command-line tools for working with Architecture Decision Records";
++    homepage = "https://github.com/npryce/adr-tools";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ adamcstephens ];
++    mainProgram = "adr";
++    platforms = lib.platforms.all;
++  };
++}

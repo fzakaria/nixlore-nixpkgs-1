@@ -1,15 +1,27 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 2.6.0 -> 2.6.1
-Date: Wed, 22 Jan 2025 16:35:19 +0000
-Message-ID: <375851.c2607722265@nixpkgs.nixlore.dev>
-In-Reply-To: <375851@nixpkgs.nixlore.dev>
-References: <375851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ghidra: init
+Date: Wed, 22 Jan 2025 16:36:31 +0000
+Message-ID: <375831.rc1925632250@nixpkgs.nixlore.dev>
+In-Reply-To: <375831.patch.6a3f025e54d8@nixpkgs.nixlore.dev>
+References: <375831@nixpkgs.nixlore.dev> <375831.patch.6a3f025e54d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375851#issuecomment-2607722265
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375831#discussion_r1925632250
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case other reviews need, the changelog can be found here: https://github.com/goreleaser/goreleaser/releases/tag/v2.6.1
+> diff --git a/nixos/modules/programs/ghidra.nix b/nixos/modules/programs/ghidra.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +          [sys.path.append(p) for p in "${
+> +            (makePythonPath [
+> +              psutil
+> +              protobuf
+> +            ])
+> +          }".split(":")]
+> +          end
+> +        '';
+
+Would it make sense to create an option to allow adding more python modules to this list? Or would that be useless?

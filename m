@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "misilelab" <misileminecord@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python312Packages.llama-cloud: 0.1.9 -> 0.1.11
-Date: Wed, 22 Jan 2025 21:29:34 +0000
-Message-ID: <375938.patch.4f26f5d1e061@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] gitleaks: 8.23.2 -> 8.23.3
+Date: Wed, 22 Jan 2025 21:29:35 +0000
+Message-ID: <375938.patch.4e88075ea1d3@nixpkgs.nixlore.dev>
 In-Reply-To: <375938@nixpkgs.nixlore.dev>
 References: <375938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938/commits/4f26f5d1e061acfc56cb2d3fd467dedd1d63a080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938/commits/4e88075ea1d37270e6d163d5b977b185fba97672
 X-GitHub-Login: nadiaholmquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: misilelab <misileminecord@gmail.com>
 ---
- pkgs/development/python-modules/llama-cloud/default.nix | 4 ++--
+ pkgs/by-name/gi/gitleaks/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-cloud/default.nix b/pkgs/development/python-modules/llama-cloud/default.nix
-index 533367d32d46..5f1e6e7ad2e7 100644
---- a/pkgs/development/python-modules/llama-cloud/default.nix
-+++ b/pkgs/development/python-modules/llama-cloud/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/by-name/gi/gitleaks/package.nix b/pkgs/by-name/gi/gitleaks/package.nix
+index df35284fc381..6847c1d82fda 100644
+--- a/pkgs/by-name/gi/gitleaks/package.nix
++++ b/pkgs/by-name/gi/gitleaks/package.nix
+@@ -10,13 +10,13 @@
  
- buildPythonPackage rec {
-   pname = "llama-cloud";
--  version = "0.1.9";
-+  version = "0.1.11";
-   pyproject = true;
+ buildGoModule rec {
+   pname = "gitleaks";
+-  version = "8.23.2";
++  version = "8.23.3";
  
-   disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "llama_cloud";
-     inherit version;
--    hash = "sha256-/AO9M4odoEt2B6RNgqYrPrF42ArwWlNlPoAdb4u2ffc=";
-+    hash = "sha256-1L5bSGWf2f4WmHJ74lcmmiLX8nM6LtEbznBldo65TL4=";
+   src = fetchFromGitHub {
+     owner = "zricethezav";
+     repo = "gitleaks";
+     tag = "v${version}";
+-    hash = "sha256-lwjGoDMNRgYDHI+8IjOD8sWJMUgv/Bg3pUzrUrcYiR4=";
++    hash = "sha256-K1TjgpV6e3R5QJGglU47G/eNRDexIpPcy0x5+XmkqrQ=";
    };
  
-   build-system = [ poetry-core ];
+   vendorHash = "sha256-hq3v//fhCUOvKPBZ/+YrLIc4nDLxR9Yc+MeIXY7TArA=";

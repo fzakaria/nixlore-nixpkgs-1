@@ -1,15 +1,20 @@
-From: "DanNixon" <DanNixon@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-plz: 0.3.112 -> 0.3.113
-Date: Wed, 22 Jan 2025 18:32:21 +0000
-Message-ID: <375826.c2607983313@nixpkgs.nixlore.dev>
-In-Reply-To: <375826@nixpkgs.nixlore.dev>
-References: <375826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vigra: unstable-2022-01-11 -> 1.12.1
+Date: Wed, 22 Jan 2025 18:32:26 +0000
+Message-ID: <375773.r2567987871@nixpkgs.nixlore.dev>
+In-Reply-To: <375773@nixpkgs.nixlore.dev>
+References: <375773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375826#issuecomment-2607983313
-X-GitHub-Login: DanNixon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375773#pullrequestreview-2567987871
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+- Hash checked via `nix-prefetch-github`.
+- Checks run via #375853
+
+Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>

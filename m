@@ -1,27 +1,23 @@
-From: "DaRacci" <DaRacci@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boxflat: init at 1.27.1
-Date: Wed, 22 Jan 2025 03:36:28 +0000
-Message-ID: <375229.c2606216388@nixpkgs.nixlore.dev>
-In-Reply-To: <375229@nixpkgs.nixlore.dev>
-References: <375229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] various: remove AndersonTorres from maintainership
+Date: Wed, 22 Jan 2025 03:45:24 +0000
+Message-ID: <375416.rc1924653733@nixpkgs.nixlore.dev>
+In-Reply-To: <375416.patch.078bf9dfd631@nixpkgs.nixlore.dev>
+References: <375416@nixpkgs.nixlore.dev> <375416.patch.078bf9dfd631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375229#issuecomment-2606216388
-X-GitHub-Login: DaRacci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375416#discussion_r1924653733
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lspce/module.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lspce/module.nix
+> @@ -34,6 +34,6 @@ rustPlatform.buildRustPackage {
+>      homepage = "https://github.com/zbelial/lspce";
+>      description = "LSP Client for Emacs implemented as a module using Rust";
+>      license = lib.licenses.gpl3Only;
+> -    maintainers = with lib.maintainers; [ AndersonTorres ];
+> +    maintainers = with lib.maintainers; [ ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 375229`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- boxflat
-- boxflat.dist
+There is an update script in `package.nix`.  Could you remove that?

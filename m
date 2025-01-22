@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] charasay: 3.2.0 -> 3.3.0
-Date: Wed, 22 Jan 2025 22:27:40 +0000
-Message-ID: <375819.merged.1737584860@nixpkgs.nixlore.dev>
-In-Reply-To: <375819@nixpkgs.nixlore.dev>
-References: <375819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mediawiki: Ignore composer dependencies when calling update.php
+Date: Wed, 22 Jan 2025 22:29:40 +0000
+Message-ID: <375658.r2568429173@nixpkgs.nixlore.dev>
+In-Reply-To: <375658@nixpkgs.nixlore.dev>
+References: <375658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375819
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375658#pullrequestreview-2568429173
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cca56a3310640ff5fa89e82b29cbd789e19f5ed.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>

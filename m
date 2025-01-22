@@ -1,17 +1,27 @@
-From: "JasmineLowen" <JasmineLowen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rerun: support `web_viewer` and `nasm` feature
-Date: Wed, 22 Jan 2025 20:56:42 +0000
-Message-ID: <373461.c2608246460@nixpkgs.nixlore.dev>
-In-Reply-To: <373461@nixpkgs.nixlore.dev>
-References: <373461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] libgit2: 1.8.4 -> 1.9.0 (also pygit2 update)
+Date: Wed, 22 Jan 2025 21:15:40 +0000
+Message-ID: <373096.rc1925978282@nixpkgs.nixlore.dev>
+In-Reply-To: <373096.rc1924426918@nixpkgs.nixlore.dev>
+References: <373096@nixpkgs.nixlore.dev> <373096.rc1924426918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373461#issuecomment-2608246460
-X-GitHub-Login: JasmineLowen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373096#discussion_r1925978282
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The web experience in my firefox is also a bit broken. Chrome is fine. It would be nice if someone else could try out if it's just not working on my machine.
+> diff --git a/pkgs/development/libraries/libgit2/default.nix b/pkgs/development/libraries/libgit2/default.nix
+> @@ -44,11 +45,14 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    # openbsd headers fail with default c90
+> +    "-DCMAKE_C_STANDARD=99"
+>    ];
+>  
+>    nativeBuildInputs = [ cmake python3 pkg-config ];
+>  
+> -  buildInputs = [ zlib libssh2 openssl pcre2 llhttp ]
+> +  buildInputs = [ zlib libssh2 openssl pcre2 llhttp http-parser ]
 
-Details: It's zoomed in very much and it seems like the pointer position is 2x in the UI of the original pointer position. If my pointer is at (100,100) I can hover a button at (200,200) and so on.
+Messed that up 😅 thanks for taking care for that

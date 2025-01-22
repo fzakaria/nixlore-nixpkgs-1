@@ -1,15 +1,37 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mediawiki: Ignore composer dependencies when calling update.php
-Date: Wed, 22 Jan 2025 22:29:45 +0000
-Message-ID: <375658.merged.1737584985@nixpkgs.nixlore.dev>
-In-Reply-To: <375658@nixpkgs.nixlore.dev>
-References: <375658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.imap-tools: 1.9.0 -> 1.9.1, paperless-ngx: 2.14.5 -> 2.14.6
+Date: Wed, 22 Jan 2025 22:29:50 +0000
+Message-ID: <375682.c2608401185@nixpkgs.nixlore.dev>
+In-Reply-To: <375682@nixpkgs.nixlore.dev>
+References: <375682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375658
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375682#issuecomment-2608401185
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f265377b4d005df35e3bd755a6d7ed9537e9d600.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375682`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- paperless-ngx
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.deltachat
+- python312Packages.deltachat.dist
+- python312Packages.imap-tools
+- python312Packages.imap-tools.dist
+- python313Packages.deltachat
+- python313Packages.deltachat.dist
+- python313Packages.imap-tools
+- python313Packages.imap-tools.dist

@@ -1,51 +1,34 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] brlaser: Formatting improvements
-Date: Wed, 22 Jan 2025 21:28:08 +0000
-Message-ID: <375938.patch.6c20366c60d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] brlaser: Fix cross compilation
+Date: Wed, 22 Jan 2025 21:28:09 +0000
+Message-ID: <375938.patch.3c9386697c59@nixpkgs.nixlore.dev>
 In-Reply-To: <375938@nixpkgs.nixlore.dev>
 References: <375938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938/commits/6c20366c60d5813fae50f35c896b999c32b41241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938/commits/3c9386697c595fc92b563781a0700764dc047fed
 X-GitHub-Login: nadiaholmquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/br/brlaser/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/by-name/br/brlaser/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/br/brlaser/package.nix b/pkgs/by-name/br/brlaser/package.nix
-index fff6673a9cf8..52fa1d766db4 100644
+index 52fa1d766db4..deeda18924ec 100644
 --- a/pkgs/by-name/br/brlaser/package.nix
 +++ b/pkgs/by-name/br/brlaser/package.nix
-@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
+@@ -18,7 +18,10 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-1fvO9F7ifbYQHAy54mOx052XutfKXSK6iT/zj4Mhbww=";
    };
  
-   nativeBuildInputs = [ cmake ];
-+
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [
++    cmake
++    cups
++  ];
+ 
    buildInputs = [
      zlib
-     cups
-@@ -29,7 +30,7 @@ stdenv.mkDerivation rec {
-     "-DCUPS_DATA_DIR=share/cups"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "CUPS driver for Brother laser printers";
-     longDescription = ''
-       Although most Brother printers support a standard printer language such as PCL or PostScript, not all do. If you have a monochrome Brother laser printer (or multi-function device) and the other open source drivers don't work, this one might help.
-@@ -68,8 +69,8 @@ stdenv.mkDerivation rec {
-           Lenovo M7605D
-     '';
-     homepage = "https://github.com/pdewacht/brlaser";
--    license = licenses.gpl2Plus;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ StijnDW ];
-+    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ StijnDW ];
-   };
- }

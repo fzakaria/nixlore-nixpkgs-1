@@ -1,47 +1,58 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lomiri.lomiri-schemas: 0.1.6 -> 0.1.7
-Date: Wed, 22 Jan 2025 19:17:21 +0000
-Message-ID: <375909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lomiri.lomiri-schemas: 0.1.6 -> 0.1.7
+Date: Wed, 22 Jan 2025 19:17:22 +0000
+Message-ID: <375909.patch.2e814e77d8db@nixpkgs.nixlore.dev>
+In-Reply-To: <375909@nixpkgs.nixlore.dev>
+References: <375909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375909/commits/2e814e77d8db04352aa6ebdbb0b0717a9d8b9ef1
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/ubports/development/core/lomiri-schemas/-/blob/0.1.7/ChangeLog
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../lomiri/data/lomiri-schemas/default.nix       | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375909
-base-commit: d2b0771b8fccbdb4ed98f0309b7b82a061dc91a7
+diff --git a/pkgs/desktops/lomiri/data/lomiri-schemas/default.nix b/pkgs/desktops/lomiri/data/lomiri-schemas/default.nix
+index 11a16f224d83..dcbc3b3233da 100644
+--- a/pkgs/desktops/lomiri/data/lomiri-schemas/default.nix
++++ b/pkgs/desktops/lomiri/data/lomiri-schemas/default.nix
+@@ -2,7 +2,6 @@
+   stdenvNoCC,
+   lib,
+   fetchFromGitLab,
+-  fetchpatch,
+   gitUpdater,
+   testers,
+   cmake,
+@@ -15,24 +14,15 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "lomiri-schemas";
+-  version = "0.1.6";
++  version = "0.1.7";
+ 
+   src = fetchFromGitLab {
+     owner = "ubports";
+     repo = "development/core/lomiri-schemas";
+-    rev = finalAttrs.version;
+-    hash = "sha256-hCKsjZ2xW+Jimm8IT6E6ZaPGwXydiNTxyaHxY0gOEpg=";
++    tag = finalAttrs.version;
++    hash = "sha256-AI/tpTzhnzKygG/zgszQAmvbaM8VdU+Chs9bjd9Jx9A=";
+   };
+ 
+-  patches = [
+-    # Remove when version > 0.1.6
+-    (fetchpatch {
+-      name = "0001-lomiri-schemas-Declare-no-compilers-needed.patch";
+-      url = "https://gitlab.com/ubports/development/core/lomiri-schemas/-/commit/6eec0513d2348dcfe49ce5969a091584888a79e5.patch";
+-      hash = "sha256-pbHNeP28WQ9wDdRkgsS8WY24ZKLS3G3h4gEd22DPuH8=";
+-    })
+-  ];
+-
+   strictDeps = true;
+ 
+   nativeBuildInputs = [

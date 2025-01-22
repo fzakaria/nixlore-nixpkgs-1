@@ -1,43 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python313Packages.rapidfuzz: 3.11.0 -> 3.12.0
-Date: Wed, 22 Jan 2025 01:08:42 +0000
-Message-ID: <375696.patch.e8f6d10c0bf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] taskflow: 3.8.0 -> 3.9.0
+Date: Wed, 22 Jan 2025 01:08:43 +0000
+Message-ID: <375696.patch.309aeece3262@nixpkgs.nixlore.dev>
 In-Reply-To: <375696@nixpkgs.nixlore.dev>
 References: <375696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375696/commits/e8f6d10c0bf3f21b9edd9cd1d8d97214c02285af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375696/commits/309aeece3262b92e3dfea1ab59f6cc4ea917d083
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/maxbachmann/RapidFuzz/compare/refs/tags/v3.11.0...v3.12.0
+Diff: https://github.com/taskflow/taskflow/compare/v3.8.0...v3.9.0
 
-Changelog: https://github.com/maxbachmann/RapidFuzz/blob/refs/tags/v3.12.0/CHANGELOG.rst
+Changelog: https://taskflow.github.io/taskflow/release-3-9-0.html
 ---
- pkgs/development/python-modules/rapidfuzz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ta/taskflow/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rapidfuzz/default.nix b/pkgs/development/python-modules/rapidfuzz/default.nix
-index f8a03c1c131b..0918970a9ead 100644
---- a/pkgs/development/python-modules/rapidfuzz/default.nix
-+++ b/pkgs/development/python-modules/rapidfuzz/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/by-name/ta/taskflow/package.nix b/pkgs/by-name/ta/taskflow/package.nix
+index 1a110fe0885a..b445c0f03bc0 100644
+--- a/pkgs/by-name/ta/taskflow/package.nix
++++ b/pkgs/by-name/ta/taskflow/package.nix
+@@ -9,13 +9,13 @@
  
- buildPythonPackage rec {
-   pname = "rapidfuzz";
--  version = "3.11.0";
-+  version = "3.12.0";
-   pyproject = true;
+ stdenv.mkDerivation rec {
+   pname = "taskflow";
+-  version = "3.8.0";
++  version = "3.9.0";
  
-   disabled = pythonOlder "3.9";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "maxbachmann";
-     repo = "RapidFuzz";
-     tag = "v${version}";
--    hash = "sha256-wsY0JCY8unLIMs01SLgQMOu9RQ0qTdPAZ71e6TigTVQ=";
-+    hash = "sha256-BNhdN6nKAIIA2PXrpvdy35udklotoBAu2ghQFNwGvWE=";
+   src = fetchFromGitHub {
+     owner = "taskflow";
+     repo = "taskflow";
+-    rev = "v${version}";
+-    hash = "sha256-gim1QQKtzMXz8BmNg5YeN4mcveiid5MrS8IrTaTtZ1Y=";
++    tag = "v${version}";
++    hash = "sha256-omon02xgf4vV7JzpLFtHgf2MXxR6JowI+pDyAswXMUY=";
    };
  
-   postPatch = ''
+   patches = [

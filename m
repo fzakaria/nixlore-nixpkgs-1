@@ -1,40 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python3Packages.rio-tiler: 7.2.2 -> 7.3.0
-Date: Wed, 22 Jan 2025 11:43:41 +0000
-Message-ID: <375797.patch.6cc1b767aa96@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python3Packages.rioxarray: 0.18.1 -> 0.18.2
+Date: Wed, 22 Jan 2025 11:43:42 +0000
+Message-ID: <375797.patch.d3fb87c23e1f@nixpkgs.nixlore.dev>
 In-Reply-To: <375797@nixpkgs.nixlore.dev>
 References: <375797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375797/commits/6cc1b767aa961c8cb239b64002405ede78957c55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375797/commits/d3fb87c23e1fc81abf0c6e573385fb007e648ee0
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/corteva/rioxarray/releases/tag/0.18.2
 ---
- pkgs/development/python-modules/rio-tiler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/rioxarray/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rio-tiler/default.nix b/pkgs/development/python-modules/rio-tiler/default.nix
-index 9ee3f8d1acca..937d3308eb92 100644
---- a/pkgs/development/python-modules/rio-tiler/default.nix
-+++ b/pkgs/development/python-modules/rio-tiler/default.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/development/python-modules/rioxarray/default.nix b/pkgs/development/python-modules/rioxarray/default.nix
+index 79130dea6410..21000c1241b0 100644
+--- a/pkgs/development/python-modules/rioxarray/default.nix
++++ b/pkgs/development/python-modules/rioxarray/default.nix
+@@ -22,7 +22,7 @@
  
  buildPythonPackage rec {
-   pname = "rio-tiler";
--  version = "7.2.2";
-+  version = "7.3.0";
+   pname = "rioxarray";
+-  version = "0.18.1";
++  version = "0.18.2";
    pyproject = true;
-   disabled = pythonOlder "3.8";
+   disabled = pythonOlder "3.10";
  
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "cogeotiff";
-     repo = "rio-tiler";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     owner = "corteva";
+     repo = "rioxarray";
      tag = version;
--    hash = "sha256-uVLizNkUL7wGF0vFjPXb2iW9ILVkJcbDssXtp3E8ubE=";
-+    hash = "sha256-8Ly1QKKFzct0CPAN/54/kzNUE2FPiwvM+EqmX1utboU=";
+-    hash = "sha256-0YsGu8JuYrb6lWuC3RQ4jCkulxxFpnd0eaRajCwtFHo=";
++    hash = "sha256-HNtMLY83e6MQakIlmsJohmhjDWiM5/hqq25qSY1dPBw=";
    };
  
-   build-system = [ hatchling ];
+   patches = [
+@@ -72,7 +72,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "geospatial xarray extension powered by rasterio";
+     homepage = "https://corteva.github.io/rioxarray/";
+-    changelog = "https://github.com/corteva/rioxarray/releases/tag/${version}";
++    changelog = "https://github.com/corteva/rioxarray/releases/tag/${src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = lib.teams.geospatial.members;
+   };

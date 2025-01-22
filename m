@@ -1,56 +1,20 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: julia_111: 1.11.2 -> 1.11.3
-Date: Wed, 22 Jan 2025 18:13:52 +0000
-Message-ID: <375897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] python3.pkgs.w3lib: fix build with python 3.9 and 3.10
+Date: Wed, 22 Jan 2025 18:14:04 +0000
+Message-ID: <375898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375897
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375898
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Bot-based backport to `release-24.11`, triggered by a label in #375511.
 
-- Unstable (25.05)
-
-### Package name
-
-julia_111
-
-### Upstream version
-
-1.11.3
-
-### Nixpkgs version
-
-1.11.2
-
-### Changelog
-
-https://github.com/JuliaLang/julia/compare/v1.11.2...v1.11.3
-
-### Notify maintainers
-
-@NickCao @joshniemela @thomasjm 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/375897
+GitHub: https://github.com/NixOS/nixpkgs/pull/375898
+base-commit: 47addd76727f42d351590c905d9d1905ca895b82

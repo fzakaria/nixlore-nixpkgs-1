@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxcrypt: 4.4.36 -> 4.4.38
-Date: Wed, 22 Jan 2025 01:24:27 +0000
-Message-ID: <373796.merged.1737509067@nixpkgs.nixlore.dev>
-In-Reply-To: <373796@nixpkgs.nixlore.dev>
-References: <373796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-conventional-commits: init at 2.7.2
+Date: Wed, 22 Jan 2025 03:33:20 +0000
+Message-ID: <373930.rc1924645562@nixpkgs.nixlore.dev>
+In-Reply-To: <373930.rc1924149875@nixpkgs.nixlore.dev>
+References: <373930@nixpkgs.nixlore.dev> <373930.rc1924149875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373796
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373930#discussion_r1924645562
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a1a57d8d1660b90315efd058b693df0a7ce27f23.
+> diff --git a/pkgs/by-name/gi/git-conventional-commits/package.nix b/pkgs/by-name/gi/git-conventional-commits/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/{bin,share/git-conventional-commits}
+> +    cp cli.js git-conventional-commits.default.yaml commit-msg.sh $out/share/git-conventional-commits
+> +    cp -r lib/ node_modules/ $out/share/git-conventional-commits
+> +    ln -s $out/share/git-conventional-commits/cli.js $out/bin/git-conventional-commits
+
+You are right. it still works after removing `installPhase`. I really appreciate all the work done by the toolchain developers!

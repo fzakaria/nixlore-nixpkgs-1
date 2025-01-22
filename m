@@ -1,50 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python3Packages.snitun: 0.39.1 -> 0.40.0
-Date: Wed, 22 Jan 2025 11:44:22 +0000
-Message-ID: <375797.patch.305c32e08ed9@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python3Packages.snowflake-sqlalchemy: 1.6.1 -> 1.7.3
+Date: Wed, 22 Jan 2025 11:44:23 +0000
+Message-ID: <375797.patch.9654ae766c52@nixpkgs.nixlore.dev>
 In-Reply-To: <375797@nixpkgs.nixlore.dev>
 References: <375797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375797/commits/305c32e08ed9062c4fefc1dedc045221ff74273c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375797/commits/9654ae766c528e5b8f8473c45473da702ace5484
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NabuCasa/snitun/releases/tag/0.40.0
+https://github.com/snowflakedb/snowflake-sqlalchemy/blob/v1.7.3/DESCRIPTION.md
 ---
- pkgs/development/python-modules/snitun/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/snowflake-sqlalchemy/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/snitun/default.nix b/pkgs/development/python-modules/snitun/default.nix
-index 8909ef30fd4b..d451e38ee8bd 100644
---- a/pkgs/development/python-modules/snitun/default.nix
-+++ b/pkgs/development/python-modules/snitun/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix b/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
+index 3e94b4c31d3c..5baa0346a3ea 100644
+--- a/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
++++ b/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "snitun";
--  version = "0.39.1";
-+  version = "0.40.0";
-   pyproject = true;
+   pname = "snowflake-sqlalchemy";
+-  version = "1.6.1";
++  version = "1.7.3";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.10";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "NabuCasa";
-     repo = "snitun";
-     tag = version;
--    hash = "sha256-jewDQqvLUh/066BSEADXkCvjLFRnodKtUPKfvi0KUpI=";
-+    hash = "sha256-wit0GVuWFMl1u+VC7Aw+dPcvqLGyviSz/DVUKXvSvAs=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-eSzekowNHTBxS4iwQE3oHtKXp3RcvMJT3NqXP2V1k4I=";
++    hash = "sha256-LtmTsdAAQhxjaTj4qCUlFsvuTPn64S6jT9cFIxaNjZg=";
    };
  
-   build-system = [ setuptools ];
-@@ -78,7 +78,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "SNI proxy with TCP multiplexer";
--    changelog = "https://github.com/NabuCasa/snitun/releases/tag/${version}";
-+    changelog = "https://github.com/NabuCasa/snitun/releases/tag/${src.tag}";
-     homepage = "https://github.com/nabucasa/snitun";
-     license = licenses.gpl3Only;
-     maintainers = with maintainers; [ Scriptkiddi ];
+   propagatedBuildInputs = [

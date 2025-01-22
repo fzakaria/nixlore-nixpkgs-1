@@ -1,77 +1,70 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages_latest.v4l2loopback: fix build
-Date: Wed, 22 Jan 2025 15:28:26 +0000
-Message-ID: <375833.c2607553598@nixpkgs.nixlore.dev>
-In-Reply-To: <375833@nixpkgs.nixlore.dev>
-References: <375833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kio-extras, kio-extras-kf5: switch to openexr_3
+Date: Wed, 22 Jan 2025 15:30:10 +0000
+Message-ID: <375854.c2607558329@nixpkgs.nixlore.dev>
+In-Reply-To: <375854@nixpkgs.nixlore.dev>
+References: <375854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375833#issuecomment-2607553598
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375854#issuecomment-2607558329
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-# [nixpkgs-reviewd](https://github.com/Bot-wxt1221/nixpkgs-reviewd) workflow finished
-
-**Status and logs**: https://github.com/Bot-wxt1221/nixpkgs-reviewd/actions/runs/12911191701
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 375833`
+Command: `nixpkgs-review pr 375854`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+  :white_check_mark: 45 packages built:
 
-- linuxKernel.packages.linux_5_4_hardened.v4l2loopback
-- linuxKernel.packages.linux_5_4_hardened.v4l2loopback.bin
-
-  :x: 2 packages failed to build:
-
-- linuxKernel.packages.linux_latest_libre.v4l2loopback
-- linuxKernel.packages.linux_latest_libre.v4l2loopback.bin
-
-  :white_check_mark: 38 packages built:
-
-- linuxKernel.packages.linux_5_10.v4l2loopback
-- linuxKernel.packages.linux_5_10.v4l2loopback.bin
-- linuxKernel.packages.linux_5_10_hardened.v4l2loopback
-- linuxKernel.packages.linux_5_10_hardened.v4l2loopback.bin
-- linuxKernel.packages.linux_5_15.v4l2loopback
-- linuxKernel.packages.linux_5_15.v4l2loopback.bin
-- linuxKernel.packages.linux_5_15_hardened.v4l2loopback
-- linuxKernel.packages.linux_5_15_hardened.v4l2loopback.bin
-- linuxKernel.packages.linux_5_4.v4l2loopback
-- linuxKernel.packages.linux_5_4.v4l2loopback.bin
-- linuxKernel.packages.linux_6_1.v4l2loopback
-- linuxKernel.packages.linux_6_1.v4l2loopback.bin
-- linuxKernel.packages.linux_6_11.v4l2loopback
-- linuxKernel.packages.linux_6_11.v4l2loopback.bin
-- linuxKernel.packages.linux_6_11_hardened.v4l2loopback
-- linuxKernel.packages.linux_6_11_hardened.v4l2loopback.bin
-- linuxKernel.packages.linux_6_12.v4l2loopback
-- linuxKernel.packages.linux_6_12.v4l2loopback.bin
-- linuxKernel.packages.linux_hardened.v4l2loopback (linuxKernel.packages.linux_6_12_hardened.v4l2loopback)
-- linuxKernel.packages.linux_hardened.v4l2loopback.bin (linuxKernel.packages.linux_6_12_hardened.v4l2loopback.bin)
-- linuxKernel.packages.linux_6_13.v4l2loopback
-- linuxKernel.packages.linux_6_13.v4l2loopback.bin
-- linuxKernel.packages.linux_6_1_hardened.v4l2loopback
-- linuxKernel.packages.linux_6_1_hardened.v4l2loopback.bin
-- linuxKernel.packages.linux_6_6.v4l2loopback
-- linuxKernel.packages.linux_6_6.v4l2loopback.bin
-- linuxKernel.packages.linux_6_6_hardened.v4l2loopback
-- linuxKernel.packages.linux_6_6_hardened.v4l2loopback.bin
-- linuxKernel.packages.linux_libre.v4l2loopback
-- linuxKernel.packages.linux_libre.v4l2loopback.bin
-- linuxKernel.packages.linux_lqx.v4l2loopback
-- linuxKernel.packages.linux_lqx.v4l2loopback.bin
-- linuxKernel.packages.linux_xanmod.v4l2loopback
-- linuxKernel.packages.linux_xanmod.v4l2loopback.bin
-- linuxKernel.packages.linux_xanmod_latest.v4l2loopback (linuxKernel.packages.linux_xanmod_stable.v4l2loopback)
-- linuxKernel.packages.linux_xanmod_latest.v4l2loopback.bin (linuxKernel.packages.linux_xanmod_stable.v4l2loopback.bin)
-- linuxKernel.packages.linux_zen.v4l2loopback
-- linuxKernel.packages.linux_zen.v4l2loopback.bin
+- kdePackages.dolphin
+- kdePackages.dolphin-plugins
+- kdePackages.dolphin-plugins.debug
+- kdePackages.dolphin-plugins.dev
+- kdePackages.dolphin-plugins.devtools
+- kdePackages.dolphin.debug
+- kdePackages.dolphin.dev
+- kdePackages.dolphin.devtools
+- kdePackages.kdeplasma-addons
+- kdePackages.kdeplasma-addons.debug
+- kdePackages.kdeplasma-addons.dev
+- kdePackages.kdeplasma-addons.devtools
+- kdePackages.kio-extras
+- kdePackages.kio-extras-kf5
+- kdePackages.kio-extras.debug
+- kdePackages.kio-extras.dev
+- kdePackages.kio-extras.devtools
+- kdePackages.plasma-browser-integration
+- kdePackages.plasma-browser-integration.debug
+- kdePackages.plasma-browser-integration.dev
+- kdePackages.plasma-browser-integration.devtools
+- kdePackages.plasma-desktop
+- kdePackages.plasma-desktop.debug
+- kdePackages.plasma-desktop.dev
+- kdePackages.plasma-desktop.devtools
+- kdePackages.plasma-mobile
+- kdePackages.plasma-mobile.debug
+- kdePackages.plasma-mobile.dev
+- kdePackages.plasma-mobile.devtools
+- kdePackages.plasma-pa
+- kdePackages.plasma-pa.debug
+- kdePackages.plasma-pa.dev
+- kdePackages.plasma-pa.devtools
+- kdePackages.plasma-workspace
+- kdePackages.plasma-workspace.debug
+- kdePackages.plasma-workspace.dev
+- kdePackages.plasma-workspace.devtools
+- kdePackages.powerdevil
+- kdePackages.powerdevil.debug
+- kdePackages.powerdevil.dev
+- kdePackages.powerdevil.devtools
+- libsForQt5.kio-extras
+- plasma-panel-colorizer
+- plasma-panel-spacer-extended
+- utterly-nord-plasma

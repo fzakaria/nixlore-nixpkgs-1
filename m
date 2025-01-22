@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Lyndeno" <Lyndeno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkBinaryCache: improve performance by processing items in parallel
-Date: Wed, 22 Jan 2025 17:10:38 +0000
-Message-ID: <371082.c2607805950@nixpkgs.nixlore.dev>
-In-Reply-To: <371082@nixpkgs.nixlore.dev>
-References: <371082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lubelogger: init
+Date: Wed, 22 Jan 2025 17:38:34 +0000
+Message-ID: <371458.c2607866468@nixpkgs.nixlore.dev>
+In-Reply-To: <371458@nixpkgs.nixlore.dev>
+References: <371458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371082#issuecomment-2607805950
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371458#issuecomment-2607866468
+X-GitHub-Login: Lyndeno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm planning on merging this after giving @thomasjm a chance to respond.
+> Putting this on hold until 1.4.3 comes out - it's going to remove the need to mix read-only and read-write paths.
+
+Check out #375887 and let me know what you think

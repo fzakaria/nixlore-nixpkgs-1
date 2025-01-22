@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espanso: fix darwin build failure due to vendored wx
-Date: Wed, 22 Jan 2025 14:18:58 +0000
-Message-ID: <374409.c2607373241@nixpkgs.nixlore.dev>
-In-Reply-To: <374409@nixpkgs.nixlore.dev>
-References: <374409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tellico: 4.0.1 -> 4.1
+Date: Wed, 22 Jan 2025 16:02:39 +0000
+Message-ID: <374195.merged.1737561759@nixpkgs.nixlore.dev>
+In-Reply-To: <374195@nixpkgs.nixlore.dev>
+References: <374195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374409#issuecomment-2607373241
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374195
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5123
+Merged into master as aa5fef8146db60d71f4a5e2afdffa775e5966421.

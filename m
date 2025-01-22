@@ -1,84 +1,42 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "skabber" <skabber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] nixVersions.nix_2_26: Drop libgit2-thin-packfile override
-Date: Wed, 22 Jan 2025 14:59:08 +0000
-Message-ID: <375856.patch.ae7447170667@nixpkgs.nixlore.dev>
-In-Reply-To: <375856@nixpkgs.nixlore.dev>
-References: <375856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-shuttle: 0.50.0 -> 0.51.0
+Date: Wed, 22 Jan 2025 15:01:11 +0000
+Message-ID: <375857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375856/commits/ae7447170667497a992c9333bafe731691b46aba
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375857
+X-GitHub-Login: skabber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix/2_26/componentized.nix | 2 --
- pkgs/tools/package-management/nix/2_26/dependencies.nix  | 4 ----
- pkgs/tools/package-management/nix/default.nix            | 4 +---
- 3 files changed, 1 insertion(+), 9 deletions(-)
+## Things done
 
-diff --git a/pkgs/tools/package-management/nix/2_26/componentized.nix b/pkgs/tools/package-management/nix/2_26/componentized.nix
-index 9dbf54392fb4..48f2d052d36f 100644
---- a/pkgs/tools/package-management/nix/2_26/componentized.nix
-+++ b/pkgs/tools/package-management/nix/2_26/componentized.nix
-@@ -6,7 +6,6 @@
-   newScope,
-   pkgs,
-   stdenv,
--  libgit2-thin-packfile,
-   ...
- }:
- let
-@@ -44,7 +43,6 @@ let
-           inherit pkgs;
-           inherit stdenv;
-           inherit src;
--          inherit libgit2-thin-packfile;
-         };
-       };
- in
-diff --git a/pkgs/tools/package-management/nix/2_26/dependencies.nix b/pkgs/tools/package-management/nix/2_26/dependencies.nix
-index fddcf228e7cb..73739e2edcc5 100644
---- a/pkgs/tools/package-management/nix/2_26/dependencies.nix
-+++ b/pkgs/tools/package-management/nix/2_26/dependencies.nix
-@@ -7,7 +7,6 @@
-   pkgs,
- 
-   stdenv,
--  libgit2-thin-packfile,
- }:
- 
- let
-@@ -139,7 +138,6 @@ let
- in
- scope: {
-   inherit stdenv;
--  inherit libgit2-thin-packfile;
- 
-   aws-sdk-cpp =
-     (pkgs.aws-sdk-cpp.override {
-@@ -159,8 +157,6 @@ scope: {
-     enableLargeConfig = true;
-   };
- 
--  libgit2 = libgit2-thin-packfile;
--
-   inherit resolvePath filesetToSource;
- 
-   mkMesonDerivation = mkPackageBuilder [
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 53cee6fcb819..23b11f1c6285 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -164,9 +164,7 @@ in lib.makeExtensible (self: ({
-     self_attribute_name = "nix_2_25";
-   };
- 
--  nix_2_26 = (callPackage ./2_26/componentized.nix {
--    inherit libgit2-thin-packfile;
--  }).overrideAttrs (this: old: {
-+  nix_2_26 = (callPackage ./2_26/componentized.nix { }).overrideAttrs (this: old: {
-     passthru = old.passthru or {} // {
-       tests =
-         old.passthru.tests or {}
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375857
+base-commit: 606996d74f6e2a12635d41c1bf58bfc7ea3bb5ec

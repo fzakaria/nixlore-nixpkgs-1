@@ -1,40 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python3Packages.srsly: 2.5.0 -> 2.5.1
-Date: Wed, 22 Jan 2025 11:44:41 +0000
-Message-ID: <375797.patch.24217ab9243a@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python3Packages.sse-starlette: 2.1.3 -> 2.2.1
+Date: Wed, 22 Jan 2025 11:44:42 +0000
+Message-ID: <375797.patch.74b7aed38550@nixpkgs.nixlore.dev>
 In-Reply-To: <375797@nixpkgs.nixlore.dev>
 References: <375797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375797/commits/24217ab9243af9a685c78d002bf0551379e567e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375797/commits/74b7aed38550e14c687534c5559390125868904f
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/explosion/srsly/releases/tag/v2.5.1
+https://github.com/sysid/sse-starlette/blob/v2.2.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/srsly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sse-starlette/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/srsly/default.nix b/pkgs/development/python-modules/srsly/default.nix
-index 4576ff637508..41d052471810 100644
---- a/pkgs/development/python-modules/srsly/default.nix
-+++ b/pkgs/development/python-modules/srsly/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/sse-starlette/default.nix b/pkgs/development/python-modules/sse-starlette/default.nix
+index 28412c71bc49..83af8a9a29f9 100644
+--- a/pkgs/development/python-modules/sse-starlette/default.nix
++++ b/pkgs/development/python-modules/sse-starlette/default.nix
+@@ -18,7 +18,7 @@
  
  buildPythonPackage rec {
-   pname = "srsly";
--  version = "2.5.0";
-+  version = "2.5.1";
-   format = "pyproject";
+   pname = "sse-starlette";
+-  version = "2.1.3";
++  version = "2.2.1";
+   pyproject = true;
  
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-J3Z1LNsUJ1ygHpp7epwEfM8x2xfwB25zNDz8yajfbL0=";
-+    hash = "sha256-qxtL9s8+Kdoj2uBJPdFRf7eHB1IGUSNRQhuJtPwnx34=";
+   disabled = pythonOlder "3.8";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "sysid";
+     repo = "sse-starlette";
+     tag = "v${version}";
+-    hash = "sha256-cnUx3wYawyqt/m/FB6abxknMbc64k09a1kAJoA4yN6w=";
++    hash = "sha256-gBwr4WHJXlh/G3qGbZUPD3pKeX1CI1iTlrI91MVmnJY=";
    };
  
-   nativeBuildInputs = [
+   build-system = [ pdm-backend ];
+@@ -59,7 +59,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Server Sent Events for Starlette and FastAPI";
+     homepage = "https://github.com/sysid/sse-starlette";
+-    changelog = "https://github.com/sysid/sse-starlette/blob/${version}/CHANGELOG.md";
++    changelog = "https://github.com/sysid/sse-starlette/blob/${src.tag}/CHANGELOG.md";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ fab ];
+   };

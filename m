@@ -1,35 +1,72 @@
 From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] graalvmPackages.graalvm-oracle_22: add alias for removed version
-Date: Wed, 22 Jan 2025 14:08:04 +0000
-Message-ID: <375848.patch.8836df079e80@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] graalvmPackages: format
+Date: Wed, 22 Jan 2025 14:08:05 +0000
+Message-ID: <375848.patch.9c30566d89e6@nixpkgs.nixlore.dev>
 In-Reply-To: <375848@nixpkgs.nixlore.dev>
 References: <375848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375848/commits/8836df079e80676722a647720e1e6f503cc8e9d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375848/commits/9c30566d89e617043a1ffd442606121fc1673051
 X-GitHub-Login: SirYwell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/graalvm/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../development/compilers/graalvm/default.nix | 40 +++++++++++--------
+ 1 file changed, 24 insertions(+), 16 deletions(-)
 
 diff --git a/pkgs/development/compilers/graalvm/default.nix b/pkgs/development/compilers/graalvm/default.nix
-index ad9fec4f9237..768a318a6d94 100644
+index 768a318a6d94..543ffceee8dc 100644
 --- a/pkgs/development/compilers/graalvm/default.nix
 +++ b/pkgs/development/compilers/graalvm/default.nix
-@@ -1,4 +1,4 @@
--{ lib, pkgs }:
-+{ lib, pkgs, config }:
+@@ -1,25 +1,33 @@
+-{ lib, pkgs, config }:
++{
++  lib,
++  pkgs,
++  config,
++}:
  
- lib.makeScope pkgs.newScope (self: {
-   buildGraalvm = self.callPackage ./community-edition/buildGraalvm.nix;
-@@ -20,4 +20,6 @@ lib.makeScope pkgs.newScope (self: {
-   graalvm-oracle_23 = self.callPackage ./graalvm-oracle { version = "23"; };
-   graalvm-oracle_17 = self.callPackage ./graalvm-oracle { version = "17"; };
-   graalvm-oracle = self.graalvm-oracle_23;
-+} // lib.optionalAttrs config.allowAliases {
-+  graalvm-oracle_22 = throw "GraalVM 22 is EOL, use a newer version instead";
- })
+-lib.makeScope pkgs.newScope (self: {
+-  buildGraalvm = self.callPackage ./community-edition/buildGraalvm.nix;
++lib.makeScope pkgs.newScope (
++  self:
++  {
++    buildGraalvm = self.callPackage ./community-edition/buildGraalvm.nix;
+ 
+-  buildGraalvmProduct = self.callPackage ./community-edition/buildGraalvmProduct.nix;
++    buildGraalvmProduct = self.callPackage ./community-edition/buildGraalvmProduct.nix;
+ 
+-  graalvm-ce = self.callPackage ./community-edition/graalvm-ce { };
++    graalvm-ce = self.callPackage ./community-edition/graalvm-ce { };
+ 
+-  graalvm-ce-musl = self.callPackage ./community-edition/graalvm-ce { useMusl = true; };
++    graalvm-ce-musl = self.callPackage ./community-edition/graalvm-ce { useMusl = true; };
+ 
+-  graaljs = self.callPackage ./community-edition/graaljs { };
++    graaljs = self.callPackage ./community-edition/graaljs { };
+ 
+-  graalnodejs = self.callPackage ./community-edition/graalnodejs { };
++    graalnodejs = self.callPackage ./community-edition/graalnodejs { };
+ 
+-  graalpy = self.callPackage ./community-edition/graalpy { };
++    graalpy = self.callPackage ./community-edition/graalpy { };
+ 
+-  truffleruby = self.callPackage ./community-edition/truffleruby { };
++    truffleruby = self.callPackage ./community-edition/truffleruby { };
+ 
+-  graalvm-oracle_23 = self.callPackage ./graalvm-oracle { version = "23"; };
+-  graalvm-oracle_17 = self.callPackage ./graalvm-oracle { version = "17"; };
+-  graalvm-oracle = self.graalvm-oracle_23;
+-} // lib.optionalAttrs config.allowAliases {
+-  graalvm-oracle_22 = throw "GraalVM 22 is EOL, use a newer version instead";
+-})
++    graalvm-oracle_23 = self.callPackage ./graalvm-oracle { version = "23"; };
++    graalvm-oracle_17 = self.callPackage ./graalvm-oracle { version = "17"; };
++    graalvm-oracle = self.graalvm-oracle_23;
++  }
++  // lib.optionalAttrs config.allowAliases {
++    graalvm-oracle_22 = throw "GraalVM 22 is EOL, use a newer version instead";
++  }
++)

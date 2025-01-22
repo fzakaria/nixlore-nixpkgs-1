@@ -1,16 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redict: init at 7.3.0
-Date: Sat, 18 Jan 2025 22:55:08 +0000
-Message-ID: <300049.c2600256031@nixpkgs.nixlore.dev>
-In-Reply-To: <300049@nixpkgs.nixlore.dev>
-References: <300049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blockstream-electrs: init at 0.4.1
+Date: Wed, 22 Jan 2025 18:55:16 +0000
+Message-ID: <299761.closed.1737572116@nixpkgs.nixlore.dev>
+In-Reply-To: <299761@nixpkgs.nixlore.dev>
+References: <299761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300049#issuecomment-2600256031
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299761
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed the eval fix by dropping test as:
-- https://github.com/NixOS/nixpkgs/pull/374899
+Closed without merging.

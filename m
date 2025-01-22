@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clorinde: init at 0.11.2
-Date: Wed, 22 Jan 2025 13:29:24 +0000
-Message-ID: <375170.c2607254362@nixpkgs.nixlore.dev>
-In-Reply-To: <375170@nixpkgs.nixlore.dev>
-References: <375170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] breakpointHook: several improvements
+Date: Wed, 22 Jan 2025 13:47:23 +0000
+Message-ID: <375225.rc1925351755@nixpkgs.nixlore.dev>
+In-Reply-To: <375225.rc1921934190@nixpkgs.nixlore.dev>
+References: <375225@nixpkgs.nixlore.dev> <375225.rc1921934190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375170#issuecomment-2607254362
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375225#discussion_r1925351755
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/br/breakpointHook/attach.sh b/pkgs/by-name/br/breakpointHook/attach.sh
+> @@ -35,12 +66,16 @@ debugShell="$(getVar debugShell)"
+>  pwd="$(readlink /proc/$pid/cwd)"
+>  
+>  # enter the namespace of the failed build
+> +# bash needs to be executed with --init-file /build/env-vars to include the bash native
+> +#   variables like ones declared via `declare -a`.
+> +# If another shell is chosen via `debugShell`, it will only have simple env vars avaialable.
+>  exec nsenter --mount --net --target "$pid" "$bashInteractive" -c "
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2210
+applied, tested, works

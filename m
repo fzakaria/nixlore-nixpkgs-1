@@ -1,40 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python312Packages.llama-index-graph-stores-neo4j: 0.4.5 -> 0.4.6
-Date: Wed, 22 Jan 2025 21:29:19 +0000
-Message-ID: <375938.patch.13e16c8ad110@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] distrobox: 1.8.0 -> 1.8.1
+Date: Wed, 22 Jan 2025 21:29:20 +0000
+Message-ID: <375938.patch.aca531ca9ca3@nixpkgs.nixlore.dev>
 In-Reply-To: <375938@nixpkgs.nixlore.dev>
 References: <375938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938/commits/13e16c8ad11019b4fda6b6cac3960df4182415db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938/commits/aca531ca9ca3037f9e7e85222df9ff697e43700c
 X-GitHub-Login: nadiaholmquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llama-index-graph-stores-neo4j/default.nix | 4 ++--
+ pkgs/by-name/di/distrobox/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-graph-stores-neo4j/default.nix b/pkgs/development/python-modules/llama-index-graph-stores-neo4j/default.nix
-index 81a888cad69c..0c253982aa61 100644
---- a/pkgs/development/python-modules/llama-index-graph-stores-neo4j/default.nix
-+++ b/pkgs/development/python-modules/llama-index-graph-stores-neo4j/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/by-name/di/distrobox/package.nix b/pkgs/by-name/di/distrobox/package.nix
+index cac3dd04da6b..74b87fda311c 100644
+--- a/pkgs/by-name/di/distrobox/package.nix
++++ b/pkgs/by-name/di/distrobox/package.nix
+@@ -8,13 +8,13 @@
  
- buildPythonPackage rec {
-   pname = "llama-index-graph-stores-neo4j";
--  version = "0.4.5";
-+  version = "0.4.6";
-   pyproject = true;
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "distrobox";
+-  version = "1.8.0";
++  version = "1.8.1";
  
-   disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "llama_index_graph_stores_neo4j";
-     inherit version;
--    hash = "sha256-PF2Dacn7DhoI6pLWJCh3idKhwc0VM9jgaBzmW8uSg6E=";
-+    hash = "sha256-wTmLGWu/Wnrs1sXqs4LFigJVR+/iAGWxUv6oTFGfLBQ=";
+   src = fetchFromGitHub {
+     owner = "89luca89";
+     repo = "distrobox";
+     rev = finalAttrs.version;
+-    hash = "sha256-e9oSTk+UlkrkRSipqjjMqwtxEvEZffVBmlSTmsIT7cU=";
++    hash = "sha256-SwSb3UETvimRtbcmD9f6A57MpnHP6p9trW+OBQW5ZyY=";
    };
  
-   build-system = [ poetry-core ];
+   dontConfigure = true;

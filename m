@@ -1,32 +1,27 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hot-resize: init
-Date: Wed, 22 Jan 2025 09:36:05 +0000
-Message-ID: <357523.rc1924998984@nixpkgs.nixlore.dev>
-In-Reply-To: <357523.rc1885718787@nixpkgs.nixlore.dev>
-References: <357523@nixpkgs.nixlore.dev> <357523.rc1885718787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.outlines: 0.0.46 -> 0.1.4
+Date: Wed, 22 Jan 2025 13:38:17 +0000
+Message-ID: <357313.rc1925337712@nixpkgs.nixlore.dev>
+In-Reply-To: <357313.rc1923804453@nixpkgs.nixlore.dev>
+References: <357313@nixpkgs.nixlore.dev> <357313.rc1923804453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357523#discussion_r1924998984
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357313#discussion_r1925337712
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/hot-resize.nix b/nixos/modules/services/system/hot-resize.nix
-> @@ -0,0 +1,143 @@
+> diff --git a/pkgs/development/python-modules/outlines/default.nix b/pkgs/development/python-modules/outlines/default.nix
+> @@ -4,56 +4,60 @@
 > [...]
-> +                "xfs"
-> +                "btrfs"
-> +              ];
-> +              default = "ext4";
-> +              description = "Filesystem type (supported: ext4, xfs, btrfs)";
-> +            };
-> +
-> +            mountPoint = lib.mkOption {
+> -    repo = pname;
+> +    repo = "outlines";
+>      tag = version;
+> -    hash = "sha256-6VH9BcMRVRf2xvLcK3GNA1pGgAOs95UOlFQ6KxHXwKo=";
+> +    hash = "sha256-HuJqLbBHyoyY5ChQQi+9ftvPjLuh63Guk2w6KSZxq6s=";
+>    };
+>  
+>    nativeBuildInputs = [
 
-Hi,
-
-The goal is to not depend on disko in this project.
-Since this is a very specific task I don't see the point of importing disko for this.
-
-Best Regards
+Thanks, fixed!

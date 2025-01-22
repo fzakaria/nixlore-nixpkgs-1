@@ -1,27 +1,27 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] stevenblack-blocklist: add ipv6 support
-Date: Tue, 21 Jan 2025 23:56:41 +0000
-Message-ID: <374656.c2605981891@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jan 2025 00:52:09 +0000
+Message-ID: <374656.c2606046421@nixpkgs.nixlore.dev>
 In-Reply-To: <374656@nixpkgs.nixlore.dev>
 References: <374656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374656#issuecomment-2605981891
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374656#issuecomment-2606046421
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> An additional set of benefits to doing it this way would be that we can still support the cfg.package changing. With your current PR, if I wanted to "pin" the package via setting networking.stevenblack.package = someOlderVersionOfTheDrv;, I would subsequently be unable to make use of the networking.stevenblack.enableIPv6 flag, since your current code prioritizes the package and will not attempt to override it. The alternative way I have suggested would still allow for this behaviour.
+I thought I'd already mentioned that adding `networking.stevenblack.enableIPv6` would be good, hence why I was commenting on it as if it had already been added. Nonetheless, I also agree that it'd be a good idea to add. Whether it should be enabled by default or not is definitely subject to more opinions. Considering `networking.enableIPv6` already defaults to `true`, we'd already be loading the IPv6 patched files for almost all NixOS users who use this module as the PR stands, so if you're against the idea of globally assuming IPv6 to be true, then I suggest adding the additional module option as above and keeping it as `false` by default.
 
-There is no `networking.stevenblack.enableIPv6` flag. You're thinking of my upstream PR. Since the mechanism for adding the hosts there is different, it makes sense to do it that way there.
+> I also really dislike the `.override` pattern; I believe it should be reserved only for overriding dependencies, behavioral changes (like the builtin `mkDerivation` ones!) belong in `.overrideAttrs`
 
-This way, if you want to pin an older drv, you pin the ipv6 version of it. I'm hesitant to make the ipv6 version the default; it's a pretty major change. I also really dislike the `.override` pattern; I believe it should be reserved **only** for overriding dependencies, behavioral changes (like the builtin `mkDerivation` ones!) belong in `.overrideAttrs`. This is how I originally had it, but I got feedback that it didn't look particularly good and was less maintainable. Ergo, the second package.
+Fair enough, I only say that because that's how I tend to see feature-flag behaviour in Nix derivations. There are numerous examples of this way which is why I preferred going about it that way as well.
 
-> On a different note, I'm also thinking that maybe we can enable IPv6 by default, just to match networking.enableIPv6 also being default enabled. As adoption for IPv6 grows in the future, most people will probably expect it to just work without actively scouring the NixOS modules to enable every little flag. This would be a perfect choice for future compatibility, whilst still allowing the user to toggle it off should they want to save on closure size.
+> as I know from experience that this tends to create hidden build failures and other nasty non-easily reproducible stuff.
 
-Again, there is no `networking.stevenblack.enableIPv6` flag. Right now, as this PR currently stands, if this were merged, the IPv6 rules would take effect for all IPv6-enabled systems unless they overrode the package to the non-ipv6 version. I'm hesitant to add an option that modifies the derivation, as I know from experience that this tends to create hidden build failures and other nasty non-easily reproducible stuff. Also, what if it was already pinned to an older package that didn't have that option? That would cause an eval error, making this a breaking change. I'd like to avoid that if possible.
+Fair point, most people don't report their configs when reporting build failures, which does make things harder to reproduce.
 
-> I'm not sure if these changes constitute adding a release-note, but if it's acceptable I think that should be added as well, just to note on the fact that enableIPv6 is an option now and that it's enabled by default, so that users are aware of such a change.
+I suppose with all that being said the second package can stay, it seems to be the cleaner way to go about things at this point. My only concern is the fact that now we expose a `.package` option that is a) mutated internally based on `networking.enableIPv6`, which then b) conflicts with re-defining the `.package` value. This also results in the same concern over reproducibility, given that in _some_ cases the package used is modified according to IPv6 and not in others. To me, this means that we should either forgo allowing `.package` to be mutated, or we should use the module system to assign the package if `enableIPv6` is true, which would then force an evaluation warning for conflicting priorities, forcing the user to choose one or the other.
 
-Again, there is no `networking.stevenblack.enableIPv6` flag. I think that mentioning that `networking.stevenblack` supports IPv6 now is a good idea, however.
+Either way, we would need a minor addition to the release notes regarding this module. I don't see a way to keep the NixOS module exactly as-is, whilst also adding IPv6 support for it (unless we simply force users to use `.package = pkgs.stevenblack-blocklist-ipv6` rather than `.enableIPv6` in the module system).

@@ -1,45 +1,49 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] vigra: use fixed-point arguments
-Date: Wed, 22 Jan 2025 14:29:17 +0000
-Message-ID: <375853.patch.2522475db095@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] vigra: run upstream tests as tests.check
+Date: Wed, 22 Jan 2025 14:29:18 +0000
+Message-ID: <375853.patch.4d356df875ab@nixpkgs.nixlore.dev>
 In-Reply-To: <375853@nixpkgs.nixlore.dev>
 References: <375853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375853/commits/2522475db0951082e3151263bc367175cab39b86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375853/commits/4d356df875abb0be8cd7297773d48933bc26186d
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/vigra/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/vigra/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/pkgs/development/libraries/vigra/default.nix b/pkgs/development/libraries/vigra/default.nix
-index f68029b42855..d500cc7579d7 100644
+index d500cc7579d7..b3b4ef750890 100644
 --- a/pkgs/development/libraries/vigra/default.nix
 +++ b/pkgs/development/libraries/vigra/default.nix
-@@ -17,14 +17,14 @@
- let
-   python = python3.withPackages (py: with py; [ numpy ]);
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "vigra";
-   version = "1.12.1";
+@@ -41,6 +41,11 @@ stdenv.mkDerivation (finalAttrs: {
+     python
+   ];
  
-   src = fetchFromGitHub {
-     owner = "ukoethe";
-     repo = "vigra";
--    tag = "Version-${lib.replaceStrings [ "." ] [ "-" ] version}";
-+    tag = "Version-${lib.replaceStrings [ "." ] [ "-" ] finalAttrs.version}";
-     hash = "sha256-ZmHj1BSyoMBCuxI5hrRiBEb5pDUsGzis+T5FSX27UN8=";
-   };
++  postPatch = ''
++    chmod +x config/run_test.sh.in
++    patchShebangs --build config/run_test.sh.in
++  '';
++
+   cmakeFlags =
+     [
+       "-DWITH_OPENEXR=1"
+@@ -53,6 +58,14 @@ stdenv.mkDerivation (finalAttrs: {
  
-@@ -61,4 +61,4 @@ stdenv.mkDerivation rec {
-     maintainers = [ ];
-     platforms = platforms.unix;
-   };
--}
-+})
+   enableParallelBuilding = true;
+ 
++  passthru = {
++    tests = {
++      check = finalAttrs.finalPackage.overrideAttrs (previousAttrs: {
++        doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++      });
++    };
++  };
++
+   meta = with lib; {
+     description = "Novel computer vision C++ library with customizable algorithms and data structures";
+     mainProgram = "vigra-config";

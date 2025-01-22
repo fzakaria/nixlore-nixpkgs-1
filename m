@@ -1,45 +1,93 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "ners" <ners@gmx.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] console-setup: init at 1.234
-Date: Wed, 22 Jan 2025 20:50:55 +0000
-Message-ID: <375929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] unifont: install bdf font
+Date: Wed, 22 Jan 2025 20:50:56 +0000
+Message-ID: <375929.patch.b2739281c048@nixpkgs.nixlore.dev>
+In-Reply-To: <375929@nixpkgs.nixlore.dev>
+References: <375929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375929/commits/b2739281c0484554b28bb2fcd55b7147747d88b5
 X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/un/unifont/package.nix | 30 +++++++++++++++++++++--------
+ 1 file changed, 22 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375929
-base-commit: 0e1b2ec408695718f64d9cddd2e155be9f429151
+diff --git a/pkgs/by-name/un/unifont/package.nix b/pkgs/by-name/un/unifont/package.nix
+index eca11713c139..ba12316c0a2c 100644
+--- a/pkgs/by-name/un/unifont/package.nix
++++ b/pkgs/by-name/un/unifont/package.nix
+@@ -6,20 +6,25 @@
+   libfaketime,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "unifont";
+   version = "16.0.02";
+ 
+   otf = fetchurl {
+-    url = "mirror://gnu/unifont/${pname}-${version}/${pname}-${version}.otf";
++    url = "mirror://gnu/unifont/unifont-${finalAttrs.version}/unifont-${finalAttrs.version}.otf";
+     hash = "sha256-3oI6EOZeIkOt56mK+CuC68a71c89CqPjjtTMzTa8qzM=";
+   };
+ 
+   pcf = fetchurl {
+-    url = "mirror://gnu/unifont/${pname}-${version}/${pname}-${version}.pcf.gz";
++    url = "mirror://gnu/unifont/unifont-${finalAttrs.version}/unifont-${finalAttrs.version}.pcf.gz";
+     hash = "sha256-AqP+EZlNPNrx1L1dK2tglzXmgj4BdkroO3BOAuwvZA0=";
+   };
+ 
++  bdf = fetchurl {
++    url = "mirror://gnu/unifont/unifont-${finalAttrs.version}/unifont-${finalAttrs.version}.bdf.gz";
++    hash = "sha256-Uh8rkui2vU6hkM6gSaA53eNZpuLK6UWORdaWAI+mmX8=";
++  };
++
+   nativeBuildInputs = [
+     libfaketime
+     xorg.fonttosfnt
+@@ -29,22 +34,31 @@ stdenv.mkDerivation rec {
+   dontUnpack = true;
+ 
+   buildPhase = ''
++    runHook preBuild
++
+     # convert pcf font to otb
+     faketime -f "1970-01-01 00:00:01" \
+-    fonttosfnt -g 2 -m 2 -v -o "unifont.otb" "${pcf}"
++    fonttosfnt -g 2 -m 2 -v -o "unifont.otb" "${finalAttrs.pcf}"
++
++    runHook postBuild
+   '';
+ 
+   installPhase = ''
++    runHook preInstall
++
+     # install otb fonts
+     install -m 644 -D unifont.otb "$out/share/fonts/unifont.otb"
+     mkfontdir "$out/share/fonts"
+ 
+-    # install pcf and otf fonts
+-    install -m 644 -D ${pcf} $out/share/fonts/unifont.pcf.gz
+-    install -m 644 -D ${otf} $out/share/fonts/opentype/unifont.otf
++    # install pcf, otf, and bdf fonts
++    install -m 644 -D ${finalAttrs.pcf} $out/share/fonts/unifont.pcf.gz
++    install -m 644 -D ${finalAttrs.otf} $out/share/fonts/opentype/unifont.otf
++    gunzip -c ${finalAttrs.bdf} > $out/share/fonts/unifont.bdf
+     cd "$out/share/fonts"
+     mkfontdir
+     mkfontscale
++
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
+@@ -56,4 +70,4 @@ stdenv.mkDerivation rec {
+     maintainers = [ maintainers.rycee ];
+     platforms = platforms.all;
+   };
+-}
++})

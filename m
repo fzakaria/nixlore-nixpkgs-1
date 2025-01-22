@@ -1,17 +1,27 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "GovanifY" <GovanifY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vigra: unstable-2022-01-11 -> 1.12.1
-Date: Wed, 22 Jan 2025 16:13:57 +0000
-Message-ID: <375773.c2607669771@nixpkgs.nixlore.dev>
-In-Reply-To: <375773@nixpkgs.nixlore.dev>
-References: <375773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ghidra: init
+Date: Wed, 22 Jan 2025 16:14:20 +0000
+Message-ID: <375831.rc1925597360@nixpkgs.nixlore.dev>
+In-Reply-To: <375831.rc1925591236@nixpkgs.nixlore.dev>
+References: <375831@nixpkgs.nixlore.dev> <375831.rc1925591236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375773#issuecomment-2607669771
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375831#discussion_r1925597360
+X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there any reason blocking the tests to run for this package? It would be easier for reviewers to approve a change with the checks.
+> diff --git a/nixos/modules/programs/ghidra.nix b/nixos/modules/programs/ghidra.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +}:
+> +
+> +let
+> +  cfg = config.programs.ghidra;
+> +in
+> +{
+> +  options.programs.ghidra = {
+> +    enable = lib.mkEnableOption "Software reverse engineering (SRE) suite of tools";
 
-I don't know :-) This package is affected by the switch from openexr 2 to 3. We were packaging an unstable version and apparently nobody has significantly touched this since 2022... I'll address your comments and will try dependent project to see if they seems to work correctly.
+commited the change, thanks!

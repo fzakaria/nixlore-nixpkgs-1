@@ -1,27 +1,15 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Hetzner Cloud image builder
-Date: Wed, 22 Jan 2025 07:54:18 +0000
-Message-ID: <375551.rc1924848260@nixpkgs.nixlore.dev>
-In-Reply-To: <375551.rc1924457261@nixpkgs.nixlore.dev>
-References: <375551@nixpkgs.nixlore.dev> <375551.rc1924457261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wesnoth: pin to boost-1.86.0
+Date: Wed, 22 Jan 2025 08:48:29 +0000
+Message-ID: <375266.merged.1737535709@nixpkgs.nixlore.dev>
+In-Reply-To: <375266@nixpkgs.nixlore.dev>
+References: <375266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375551#discussion_r1924848260
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375266
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/hcloud-config.nix b/nixos/modules/virtualisation/hcloud-config.nix
-> @@ -0,0 +1,131 @@
-> [...]
-> +  ];
-> +
-> +  options = {
-> +    hcloud = {
-> +      efi = lib.mkOption {
-> +        default = pkgs.stdenv.hostPlatform.isAarch64;
-> +        defaultText = lib.literalExpression "pkgs.stdenv.hostPlatform.isAarch64";
-> +        internal = true;
-
-Unfortunately not. They only seem to do legacy bios boot.
+Merged into master as 39b6023e957debf282a941217f8b750d61957958.

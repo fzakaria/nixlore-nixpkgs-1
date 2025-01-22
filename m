@@ -1,17 +1,15 @@
 From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dstat: drop
-Date: Wed, 22 Jan 2025 18:44:11 +0000
-Message-ID: <375615.r2568010736@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jan 2025 18:44:27 +0000
+Message-ID: <375615.merged.1737571467@nixpkgs.nixlore.dev>
 In-Reply-To: <375615@nixpkgs.nixlore.dev>
 References: <375615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375615#pullrequestreview-2568010736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375615
 X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: msanft <msanft@users.noreply.github.com>
+Merged into master as 513e4e8bb1237867aa2e9a393eb8d24cc78fb821.

@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "yboettcher" <yboettcher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.bellows: 0.42.5 -> 0.42.6
-Date: Wed, 22 Jan 2025 14:54:45 +0000
-Message-ID: <360579.closed.1737557685@nixpkgs.nixlore.dev>
-In-Reply-To: <360579@nixpkgs.nixlore.dev>
-References: <360579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] adaptivecpp: init at 24.06.0
+Date: Wed, 22 Jan 2025 20:26:51 +0000
+Message-ID: <360893.c2608197547@nixpkgs.nixlore.dev>
+In-Reply-To: <360893@nixpkgs.nixlore.dev>
+References: <360893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360579
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360893#issuecomment-2608197547
+X-GitHub-Login: yboettcher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Sorry for the delay, but I finally got around to trying out the updated rocm version with adaptivecpp and it worked like a charm!

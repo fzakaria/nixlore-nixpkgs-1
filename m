@@ -1,19 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: move to openexr_3
-Date: Wed, 22 Jan 2025 10:15:37 +0000
-Message-ID: <375163.c2606825606@nixpkgs.nixlore.dev>
-In-Reply-To: <375163@nixpkgs.nixlore.dev>
-References: <375163@nixpkgs.nixlore.dev>
+Subject: Re: Binaries built from nixpkgs can't access local network outside of GUI or SSH sessions on macOS 15
+Date: Wed, 22 Jan 2025 11:14:09 +0000
+Message-ID: <375072.c2606959316@nixpkgs.nixlore.dev>
+In-Reply-To: <375072@nixpkgs.nixlore.dev>
+References: <375072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375163#issuecomment-2606825606
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375072#issuecomment-2606959316
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Should we be moving on #367406?
-> 
-> Yeah, I kinda started to split it in multiple patches because it makes things easier to test and we cannot update `openexr` alias on stable. `openexr_2` is still a bit too big to be tagged with `knownVulnerabilities`, it will break a bunch of things including pretty standard desktop environment.
-
-:+1: I'm the author or https://github.com/NixOS/nixpkgs/pull/367406 and I've started to do the same for other packages. As long as we tag this PR, we'll be able to track things down. Once everything is switched, I'll rebase with just the alias removal.
+I think this is the same issue as what I found with the Nix-installed [Localsend](https://localsend.org/) app. It can't discover other devices on the network when running on Sequoia, meanwhile the manually installed app works.

@@ -1,15 +1,15 @@
-From: "ezynda3" <ezynda3@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvidia-x11-565.77-6.13
-Date: Wed, 22 Jan 2025 12:30:51 +0000
-Message-ID: <375730.c2607125167@nixpkgs.nixlore.dev>
-In-Reply-To: <375730@nixpkgs.nixlore.dev>
-References: <375730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.unstructured-inference: 0.8.1 -> 0.8.5
+Date: Wed, 22 Jan 2025 12:32:51 +0000
+Message-ID: <375761.merged.1737549171@nixpkgs.nixlore.dev>
+In-Reply-To: <375761@nixpkgs.nixlore.dev>
+References: <375761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375730#issuecomment-2607125167
-X-GitHub-Login: ezynda3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375761
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyone know how I can use this patch manually in my local config while we wait for a fix to in the nixpkgs repo?
+Merged into master as 678e3c8ed454f8eb2b8efde76dff6a6392ab7a53.

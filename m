@@ -1,13 +1,13 @@
-From: "acuteaangle" <acuteaangle@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pineflash: init at 0.5.5
-Date: Wed, 22 Jan 2025 19:29:23 +0000
-Message-ID: <369458.rc1925857211@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jan 2025 19:38:43 +0000
+Message-ID: <369458.rc1925867343@nixpkgs.nixlore.dev>
 In-Reply-To: <369458.rc1925703558@nixpkgs.nixlore.dev>
 References: <369458@nixpkgs.nixlore.dev> <369458.rc1925703558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369458#discussion_r1925857211
-X-GitHub-Login: acuteaangle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369458#discussion_r1925867343
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    ./fix_pkexec_path.patch
 > +  ];
 
-Perhaps it’s just a personal preference, but I perceive the patches as more durable / likely to fail loudly if they no longer apply as intended. I couldn’t (practically) use a patch for the executable paths, since it needed string interpolation.
-Of course, it would be easy to use `substituteInPlace` for this as well, if consistency is preferred.
+I think that this is up to you.
+My personal feeling is that with `--replace-fail`, `substituteInPlace` is less likely to fail silently.
+I'm fine with both approaches :)

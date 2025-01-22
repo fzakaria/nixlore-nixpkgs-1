@@ -1,45 +1,52 @@
-From: "Conni2461" <Conni2461@users.noreply.github.com>
+From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mysqltuner: 1.8.3 -> 2.6.0
-Date: Wed, 22 Jan 2025 08:42:11 +0000
-Message-ID: <375769@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mysqltuner: 1.8.3 -> 2.6.0
+Date: Wed, 22 Jan 2025 08:42:12 +0000
+Message-ID: <375769.patch.a5197d4bead8@nixpkgs.nixlore.dev>
+In-Reply-To: <375769@nixpkgs.nixlore.dev>
+References: <375769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375769/commits/a5197d4bead8857cc65489881152bbea641436ec
 X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/my/mysqltuner/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375769
-base-commit: 5da57f4a9802b490f51a0a90c4db7c42665e2592
+diff --git a/pkgs/by-name/my/mysqltuner/package.nix b/pkgs/by-name/my/mysqltuner/package.nix
+index ebda96763c01..0b67c9066dff 100644
+--- a/pkgs/by-name/my/mysqltuner/package.nix
++++ b/pkgs/by-name/my/mysqltuner/package.nix
+@@ -4,24 +4,24 @@
+   fetchFromGitHub,
+   perl,
+ }:
+-
+ stdenv.mkDerivation rec {
+   pname = "mysqltuner";
+-  version = "1.8.3";
++  version = "2.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "major";
+     repo = "MySQLTuner-perl";
+-    rev = version;
+-    sha256 = "sha256-ezF0zjQB/KWD5rUcbXx2uwiNLsIJ7ZKMoqkclP7oc98=";
++    rev = "v${version}";
++    hash = "sha256-JIO/auY8E6at9OCIqgKbBz9OhOeZMtQvUoUYPMEVtCg=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace mysqltuner.pl \
+-      --replace '/usr/share' "$out/share"
++      --replace-fail '/usr/share' "$out/share"
+   '';
+ 
+   buildInputs = [ perl ];
++  dontBuild = true;
+ 
+   installPhase = ''
+     runHook preInstall

@@ -1,15 +1,16 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "skabber" <skabber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/ollama rocm broken for RX 6900 XT.
-Date: Wed, 22 Jan 2025 19:42:35 +0000
-Message-ID: <375910.c2608117965@nixpkgs.nixlore.dev>
-In-Reply-To: <375910@nixpkgs.nixlore.dev>
-References: <375910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-shuttle: 0.50.0 -> 0.51.0
+Date: Wed, 22 Jan 2025 19:45:56 +0000
+Message-ID: <375857.c2608123971@nixpkgs.nixlore.dev>
+In-Reply-To: <375857@nixpkgs.nixlore.dev>
+References: <375857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375910#issuecomment-2608117965
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375857#issuecomment-2608123971
+X-GitHub-Login: skabber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try adding `services.ollama.environmentVariables.HSA_OVERRIDE_GFX_VERSION = "10.3.0";` to your system configuration. I have a `RX 6800 XT`, so you may need to adjust the GFX version.
+@SigmaSquadron no worries at all. I'm glad it got updated. I had the PR ready, just didn't submit in time. 
+Maybe next time :)

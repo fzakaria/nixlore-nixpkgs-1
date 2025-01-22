@@ -1,132 +1,104 @@
-From: "Philipp Riegger" <philipp@riegger.name>
+From: "h7lv2" <h7lv2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] factorio, factorio-experimental: 2.0.28 -> 2.0.32
-Date: Wed, 22 Jan 2025 11:59:30 +0000
-Message-ID: <375804.patch.ab224822391f@nixpkgs.nixlore.dev>
-In-Reply-To: <375804@nixpkgs.nixlore.dev>
-References: <375804@nixpkgs.nixlore.dev>
+Subject: Build failure: electron-cash
+Date: Wed, 22 Jan 2025 11:59:57 +0000
+Message-ID: <375805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375804/commits/ab224822391f803e3b58c65f753162361e769075
-X-GitHub-Login: priegger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375805
+X-GitHub-Login: h7lv2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/factorio/versions.json | 64 +++++++++++++-------------
- 1 file changed, 32 insertions(+), 32 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/fa/factorio/versions.json b/pkgs/by-name/fa/factorio/versions.json
-index a276ded9f049..7e1681792dd1 100644
---- a/pkgs/by-name/fa/factorio/versions.json
-+++ b/pkgs/by-name/fa/factorio/versions.json
-@@ -3,25 +3,25 @@
-     "alpha": {
-       "experimental": {
-         "candidateHashFilenames": [
--          "factorio_linux_2.0.28.tar.xz"
-+          "factorio_linux_2.0.32.tar.xz"
-         ],
--        "name": "factorio_alpha_x64-2.0.28.tar.xz",
-+        "name": "factorio_alpha_x64-2.0.32.tar.xz",
-         "needsAuth": true,
--        "sha256": "d3acf17e4ca56e3332e920a015d5ca53aea73088460c8b2f67e04b04e7b912bb",
-+        "sha256": "4c3434986bbe7d10e02b742d36ecad36f13b7c125204bf2ad34f17b804cf611f",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.28/alpha/linux64",
--        "version": "2.0.28"
-+        "url": "https://factorio.com/get-download/2.0.32/alpha/linux64",
-+        "version": "2.0.32"
-       },
-       "stable": {
-         "candidateHashFilenames": [
--          "factorio_linux_2.0.28.tar.xz"
-+          "factorio_linux_2.0.32.tar.xz"
-         ],
--        "name": "factorio_alpha_x64-2.0.28.tar.xz",
-+        "name": "factorio_alpha_x64-2.0.32.tar.xz",
-         "needsAuth": true,
--        "sha256": "d3acf17e4ca56e3332e920a015d5ca53aea73088460c8b2f67e04b04e7b912bb",
-+        "sha256": "4c3434986bbe7d10e02b742d36ecad36f13b7c125204bf2ad34f17b804cf611f",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.28/alpha/linux64",
--        "version": "2.0.28"
-+        "url": "https://factorio.com/get-download/2.0.32/alpha/linux64",
-+        "version": "2.0.32"
-       }
-     },
-     "demo": {
-@@ -50,51 +50,51 @@
-     "expansion": {
-       "experimental": {
-         "candidateHashFilenames": [
--          "factorio-space-age_linux_2.0.28.tar.xz"
-+          "factorio-space-age_linux_2.0.32.tar.xz"
-         ],
--        "name": "factorio_expansion_x64-2.0.28.tar.xz",
-+        "name": "factorio_expansion_x64-2.0.32.tar.xz",
-         "needsAuth": true,
--        "sha256": "e3eee33c439abaffa305dd5c86edea97fbaa2a2b34c368cae3595c1d5d22739e",
-+        "sha256": "51b1cad9d665015e200ea0f69619454ebf0f60557d1f78c857c4526dad2e3d77",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.28/expansion/linux64",
--        "version": "2.0.28"
-+        "url": "https://factorio.com/get-download/2.0.32/expansion/linux64",
-+        "version": "2.0.32"
-       },
-       "stable": {
-         "candidateHashFilenames": [
--          "factorio-space-age_linux_2.0.28.tar.xz"
-+          "factorio-space-age_linux_2.0.32.tar.xz"
-         ],
--        "name": "factorio_expansion_x64-2.0.28.tar.xz",
-+        "name": "factorio_expansion_x64-2.0.32.tar.xz",
-         "needsAuth": true,
--        "sha256": "e3eee33c439abaffa305dd5c86edea97fbaa2a2b34c368cae3595c1d5d22739e",
-+        "sha256": "51b1cad9d665015e200ea0f69619454ebf0f60557d1f78c857c4526dad2e3d77",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.28/expansion/linux64",
--        "version": "2.0.28"
-+        "url": "https://factorio.com/get-download/2.0.32/expansion/linux64",
-+        "version": "2.0.32"
-       }
-     },
-     "headless": {
-       "experimental": {
-         "candidateHashFilenames": [
--          "factorio-headless_linux_2.0.28.tar.xz",
--          "factorio_headless_x64_2.0.28.tar.xz"
-+          "factorio-headless_linux_2.0.32.tar.xz",
-+          "factorio_headless_x64_2.0.32.tar.xz"
-         ],
--        "name": "factorio_headless_x64-2.0.28.tar.xz",
-+        "name": "factorio_headless_x64-2.0.32.tar.xz",
-         "needsAuth": false,
--        "sha256": "ea9937b6adc7a18e17a4e1e64992ec389407497b36e68280bb14fcdd4c884dd3",
-+        "sha256": "2a6102ae42dcc5e8fe923bd68bcd326a569e35912acde121301e5d4d2d856417",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.28/headless/linux64",
--        "version": "2.0.28"
-+        "url": "https://factorio.com/get-download/2.0.32/headless/linux64",
-+        "version": "2.0.32"
-       },
-       "stable": {
-         "candidateHashFilenames": [
--          "factorio-headless_linux_2.0.28.tar.xz",
--          "factorio_headless_x64_2.0.28.tar.xz"
-+          "factorio-headless_linux_2.0.32.tar.xz",
-+          "factorio_headless_x64_2.0.32.tar.xz"
-         ],
--        "name": "factorio_headless_x64-2.0.28.tar.xz",
-+        "name": "factorio_headless_x64-2.0.32.tar.xz",
-         "needsAuth": false,
--        "sha256": "ea9937b6adc7a18e17a4e1e64992ec389407497b36e68280bb14fcdd4c884dd3",
-+        "sha256": "2a6102ae42dcc5e8fe923bd68bcd326a569e35912acde121301e5d4d2d856417",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.28/headless/linux64",
--        "version": "2.0.28"
-+        "url": "https://factorio.com/get-download/2.0.32/headless/linux64",
-+        "version": "2.0.32"
-       }
-     }
-   }
+- Unstable (25.05)
+
+### Steps to reproduce
+
+- Try using the derivation in any way, such as `nix run nixpkgs#electron-cash` or with home-manager packages.
+- Build phase fails
+
+### Can Hydra reproduce this build failure?
+
+Hydra is currently rebuilding this package.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+```console
+Sourcing python-remove-tests-dir-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing python-remove-bin-bytecode-hook.sh
+Sourcing setuptools-build-hook
+Using setuptoolsBuildPhase
+Sourcing pypa-install-hook
+Using pypaInstallPhase
+Sourcing python-imports-check-hook.sh
+Using pythonImportsCheckPhase
+Sourcing python-namespaces-hook
+Sourcing python-catch-conflicts-hook.sh
+Running phase: qtPreHook
+@nix { "action": "setPhase", "phase": "qtPreHook" }
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/in8jfw225g9rq2ldvjalil5km65y4s7y-source
+source root is source
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/tox.ini"
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+substituteStream() in derivation electron-cash-4.3.1: WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}. (file 'contrib/requirements/requirements.txt')
+substituteStream() in derivation electron-cash-4.3.1: WARNING: pattern qdarkstyle==2.6.8 doesn't match anything in file 'contrib/requirements/requirements.txt'
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+Executing setuptoolsBuildPhase
+Traceback (most recent call last):
+  File "/build/source/nix_run_setup", line 8, in <module>
+    exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))
+  File "setup.py", line 10, in <module>
+    import imp
+ModuleNotFoundError: No module named 'imp'
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.68, NixOS, 25.05 (Warbler), 25.05.20250121.9e4d519`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - nixpkgs: `/nix/store/irknf7niks2djxz4csh7sr44wwrs082y-source`
+
+### Notify maintainers
+
+@Lassulus @nyanloutre @oxalica
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/375805

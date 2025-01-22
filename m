@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] okms-cli: 0.2.0 -> 0.2.1
-Date: Wed, 22 Jan 2025 22:17:25 +0000
-Message-ID: <375755.merged.1737584245@nixpkgs.nixlore.dev>
-In-Reply-To: <375755@nixpkgs.nixlore.dev>
-References: <375755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coder: 2.18.2 -> 2.18.3
+Date: Wed, 22 Jan 2025 22:17:46 +0000
+Message-ID: <375753.r2568413010@nixpkgs.nixlore.dev>
+In-Reply-To: <375753@nixpkgs.nixlore.dev>
+References: <375753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375753#pullrequestreview-2568413010
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c511fd743911b857f939281ad8753fad9d8ece67.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

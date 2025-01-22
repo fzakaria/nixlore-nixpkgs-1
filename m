@@ -1,19 +1,26 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] stdenv: add no-broken-symlinks hook
-Date: Wed, 22 Jan 2025 19:32:18 +0000
-Message-ID: <370750.c2608099561@nixpkgs.nixlore.dev>
-In-Reply-To: <370750@nixpkgs.nixlore.dev>
-References: <370750@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jan 2025 20:02:55 +0000
+Message-ID: <370750.rc1925894260@nixpkgs.nixlore.dev>
+In-Reply-To: <370750.rc1925317833@nixpkgs.nixlore.dev>
+References: <370750@nixpkgs.nixlore.dev> <370750.rc1925317833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370750#issuecomment-2608099561
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370750#discussion_r1925894260
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quick tip for testing:
+> diff --git a/pkgs/build-support/setup-hooks/no-broken-symlinks.sh b/pkgs/build-support/setup-hooks/no-broken-symlinks.sh
+> @@ -0,0 +1,93 @@
+> +# shellcheck shell=bash
+> +
+> +# Guard against double inclusion.
+> +if (("${noBrokenSymlinksHookInstalled:-0}" > 0)); then
+> +  nixInfoLog "skipping because the hook has been propagated more than once"
+> +  return 0
+> +fi
+> +declare -ig noBrokenSymlinksHookInstalled=1
 
-```
-( PREFIX="$PWD#legacyPackages.x86_64-linux.tests.stdenv.hooks.no-broken-symlinks"; nix eval --json "$PREFIX" | jq --arg prefix "$PREFIX" -cr 'paths(strings) | join(".") | $prefix + "." + .' | nix build --keep-going --no-link --print-out-paths --stdin )
-```
+I'll add it to the "reviewing nixpkgs stdenv hooks" page in my notebook.

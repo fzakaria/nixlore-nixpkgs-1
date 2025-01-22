@@ -1,40 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python3Packages.sphinx-autobuild: 2024.09.19 -> 2024.10.03
-Date: Wed, 22 Jan 2025 11:44:28 +0000
-Message-ID: <375797.patch.df03dc9ab8fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python3Packages.sphinx-autodoc-typehints: 2.5.0 -> 3.0.1
+Date: Wed, 22 Jan 2025 11:44:29 +0000
+Message-ID: <375797.patch.db93c291d24c@nixpkgs.nixlore.dev>
 In-Reply-To: <375797@nixpkgs.nixlore.dev>
 References: <375797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375797/commits/df03dc9ab8fd435def4eb6c6f3f3913bbc1b7700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375797/commits/db93c291d24cc74d286939a96055b29240972198
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/tox-dev/sphinx-autodoc-typehints/releases/tag/3.0.1
 ---
- .../development/python-modules/sphinx-autobuild/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/sphinx-autodoc-typehints/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinx-autobuild/default.nix b/pkgs/development/python-modules/sphinx-autobuild/default.nix
-index 33314d868f6d..982ba4de208b 100644
---- a/pkgs/development/python-modules/sphinx-autobuild/default.nix
-+++ b/pkgs/development/python-modules/sphinx-autobuild/default.nix
-@@ -21,14 +21,14 @@
+diff --git a/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix b/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
+index 51f67fb4a0ad..827a9dc29813 100644
+--- a/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
++++ b/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
+@@ -11,7 +11,7 @@
  
- buildPythonPackage rec {
-   pname = "sphinx-autobuild";
--  version = "2024.09.19";
-+  version = "2024.10.03";
-   pyproject = true;
+ let
+   pname = "sphinx-autodoc-typehints";
+-  version = "2.5.0";
++  version = "3.0.1";
+ in
  
-   src = fetchFromGitHub {
-     owner = "sphinx-doc";
-     repo = "sphinx-autobuild";
--    rev = "refs/tags/${version}";
--    hash = "sha256-azSQ524iXWeW7D1NgpWErFL4K0TBZ8ib6lRr1J246h4=";
-+    tag = version;
-+    hash = "sha256-RUPyOI0DYmpbemSIA2pNjlE5T4PEAE84yvWbcula0qs=";
+ buildPythonPackage {
+@@ -23,7 +23,7 @@ buildPythonPackage {
+   src = fetchPypi {
+     pname = "sphinx_autodoc_typehints";
+     inherit version;
+-    hash = "sha256-JZ4QJrIY1WPXJ0P0F/zCWQapYUiX/jf5G9jX1Y90jDs=";
++    hash = "sha256-ubQN0V3uVPb4EMkk+GP5zxxU+fMmXElRQOoBvn9E+lU=";
    };
  
-   build-system = [ flit-core ];
+   pythonRelaxDeps = [ "sphinx" ];

@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] charasay: 3.2.0 -> 3.3.0
-Date: Wed, 22 Jan 2025 12:45:17 +0000
-Message-ID: <375819.patch.639c4dfd113d@nixpkgs.nixlore.dev>
-In-Reply-To: <375819@nixpkgs.nixlore.dev>
-References: <375819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perl: 5.40.0 -> 5.40.1; perl538: 5.38.2 -> 5.38.3
+Date: Wed, 22 Jan 2025 12:50:59 +0000
+Message-ID: <375815.c2607167203@nixpkgs.nixlore.dev>
+In-Reply-To: <375815@nixpkgs.nixlore.dev>
+References: <375815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375819/commits/639c4dfd113d54ca01f0b8a1b974616090b37e08
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375815#issuecomment-2607167203
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/charasay/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hey, great initiative to update `perl` :)
 
-diff --git a/pkgs/by-name/ch/charasay/package.nix b/pkgs/by-name/ch/charasay/package.nix
-index 067d009c0fbb..4ca0e2e78546 100644
---- a/pkgs/by-name/ch/charasay/package.nix
-+++ b/pkgs/by-name/ch/charasay/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "charasay";
--  version = "3.2.0";
-+  version = "3.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "latipun7";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-7z5+7yrx5X5rdBMNj9oWBZ2IX0s88c1SLhgz2IDDEn8=";
-+    hash = "sha256-NB2GDDFH9IW/c0acMojYHuzPrx0J3tjlDqjQa6ZRbN4=";
-   };
- 
--  cargoHash = "sha256-5htNU8l+amh+C8EL1K4UcXzf5Pbhhjd5RhxrucJoj/M=";
-+  cargoHash = "sha256-K6roydkLHvs+xg2LjrSHw8IcYEyOFcrsh4u6Fz7yYKQ=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Keep in mind that perl bumps also needs to:
+- Bump perl-cross to a version that supports 5.40.1, and test cross builds
+- Bump perl538 as well (although I have a commit pending that removes it, keeping only one perl)
+
+PS: I'm thinking to look at some housekeeping for `perl` soon, so we could also cherry pick in your commit to the `perl-updates` branch that has its own hydra jobsets and stuff.

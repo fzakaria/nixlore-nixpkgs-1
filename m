@@ -1,94 +1,33 @@
-From: "Augustin Trancart" <augustin.trancart@gmail.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kio-extras, kio-extras-kf5: switch to openexr_3
-Date: Wed, 22 Jan 2025 14:42:18 +0000
-Message-ID: <375854.patch.ab8ef860868b@nixpkgs.nixlore.dev>
-In-Reply-To: <375854@nixpkgs.nixlore.dev>
-References: <375854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_25: 2.25.4 -> 2.25.5
+Date: Wed, 22 Jan 2025 14:43:59 +0000
+Message-ID: <375825.c2607436802@nixpkgs.nixlore.dev>
+In-Reply-To: <375825@nixpkgs.nixlore.dev>
+References: <375825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375854/commits/ab8ef860868be691c6c3ae966a22dcd3827fbbae
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375825#issuecomment-2607436802
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/kde/kio-extras.nix     | 6 ++----
- pkgs/kde/gear/kio-extras/default.nix     | 4 ++--
- pkgs/kde/misc/kio-extras-kf5/default.nix | 4 ++--
- 3 files changed, 6 insertions(+), 8 deletions(-)
+Relevant Nix PRs included in this release:
 
-diff --git a/pkgs/applications/kde/kio-extras.nix b/pkgs/applications/kde/kio-extras.nix
-index 21738a1ac142..91d80677bb16 100644
---- a/pkgs/applications/kde/kio-extras.nix
-+++ b/pkgs/applications/kde/kio-extras.nix
-@@ -24,9 +24,8 @@
-   syntax-highlighting,
-   libmtp,
-   libssh,
--  openexr,
-+  openexr_3,
-   libtirpc,
--  ilmbase,
-   phonon,
-   qtsvg,
-   samba,
-@@ -72,7 +71,7 @@ mkDerivation {
-     syntax-highlighting
-     libmtp
-     libssh
--    openexr
-+    openexr_3
-     libtirpc
-     phonon
-     qtsvg
-@@ -90,5 +89,4 @@ mkDerivation {
-       --replace Exec=$out Exec=${kio}
-   '';
- 
--  CXXFLAGS = [ "-I${ilmbase.dev}/include/OpenEXR" ];
- }
-diff --git a/pkgs/kde/gear/kio-extras/default.nix b/pkgs/kde/gear/kio-extras/default.nix
-index 2260feeac62c..0e3702ce7360 100644
---- a/pkgs/kde/gear/kio-extras/default.nix
-+++ b/pkgs/kde/gear/kio-extras/default.nix
-@@ -9,7 +9,7 @@
-   libimobiledevice,
-   gperf,
-   libtirpc,
--  openexr,
-+  openexr_3,
-   taglib,
-   shared-mime-info,
-   libappimage,
-@@ -34,7 +34,7 @@ mkKdeDerivation {
-     libimobiledevice
-     gperf
-     libtirpc
--    openexr
-+    openexr_3
-     taglib
-     libappimage
-     xorg.libXcursor
-diff --git a/pkgs/kde/misc/kio-extras-kf5/default.nix b/pkgs/kde/misc/kio-extras-kf5/default.nix
-index 886ae1a62777..add6b08de399 100644
---- a/pkgs/kde/misc/kio-extras-kf5/default.nix
-+++ b/pkgs/kde/misc/kio-extras-kf5/default.nix
-@@ -10,7 +10,7 @@
-   libimobiledevice,
-   gperf,
-   libtirpc,
--  openexr,
-+  openexr_3,
-   taglib,
-   libappimage,
- }:
-@@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
-     libimobiledevice
-     gperf
-     libtirpc
--    openexr
-+    openexr_3
-     taglib
-     libappimage
-   ];
+- https://github.com/NixOS/nix/pull/12247
+- https://github.com/NixOS/nix/pull/12260
+- https://github.com/NixOS/nix/pull/12266
+- https://github.com/NixOS/nix/pull/12269
+- https://github.com/NixOS/nix/pull/12280
+- https://github.com/NixOS/nix/pull/12300
+- https://github.com/NixOS/nix/pull/12310
+- https://github.com/NixOS/nix/pull/12319
+
+Relevant Nix issues included in this release:
+
+- https://github.com/NixOS/nix/issues/9708
+- https://github.com/NixOS/nix/issues/12248
+- https://github.com/NixOS/nix/issues/12273#issuecomment-2596069519
+- https://github.com/NixOS/nix/issues/7359
+
+There might be more -- this is just a quick scan of the commit log.

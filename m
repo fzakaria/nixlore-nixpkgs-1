@@ -1,19 +1,20 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] charasay: 3.2.0 -> 3.3.0
-Date: Wed, 22 Jan 2025 13:51:31 +0000
-Message-ID: <375819.r2567271444@nixpkgs.nixlore.dev>
-In-Reply-To: <375819@nixpkgs.nixlore.dev>
-References: <375819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orca-slicer v2.2.0-unstable-2025-01-06 -> v2.2.0-unstable-2025-01-23
+Date: Wed, 22 Jan 2025 13:51:54 +0000
+Message-ID: <375802.c2607306281@nixpkgs.nixlore.dev>
+In-Reply-To: <375802@nixpkgs.nixlore.dev>
+References: <375802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375819#pullrequestreview-2567271444
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375802#issuecomment-2607306281
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Builds and looks good to me
 
-works for me on x86_64-linux
+Hi,
+Please try to run app if you have time ?
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Best Regards

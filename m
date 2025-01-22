@@ -1,66 +1,74 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] python312Packages.langchain-aws: 0.2.1 -> 0.2.11
-Date: Wed, 22 Jan 2025 12:28:18 +0000
-Message-ID: <375812.patch.7cd51d70956c@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] python312Packages.langchain-chroma: 0.1.4 -> 0.2.0
+Date: Wed, 22 Jan 2025 12:28:19 +0000
+Message-ID: <375812.patch.028911329113@nixpkgs.nixlore.dev>
 In-Reply-To: <375812@nixpkgs.nixlore.dev>
 References: <375812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375812/commits/7cd51d70956c16e348d6765cd8726a08a083e448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375812/commits/0289113291133d2fed64dc545dd3ebd04e352a36
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/langchain-ai/langchain-aws/compare/refs/tags/v0.2.1...0.2.11
+Diff: https://github.com/langchain-ai/langchain/compare/refs/tags/langchain-chroma==0.1.4...langchain-chroma==0.2.0
 
-Changelog: https://github.com/langchain-ai/langchain-aws/releases/tag/v0.2.11
+Changelog: https://github.com/langchain-ai/langchain/releases/tag/langchain-chroma==0.2.0
 ---
- pkgs/development/python-modules/langchain-aws/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../python-modules/langchain-chroma/default.nix     | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-aws/default.nix b/pkgs/development/python-modules/langchain-aws/default.nix
-index 640cf8884099..f0e5eeecb711 100644
---- a/pkgs/development/python-modules/langchain-aws/default.nix
-+++ b/pkgs/development/python-modules/langchain-aws/default.nix
-@@ -10,6 +10,7 @@
-   boto3,
+diff --git a/pkgs/development/python-modules/langchain-chroma/default.nix b/pkgs/development/python-modules/langchain-chroma/default.nix
+index 21ba3040692f..a9edede538b5 100644
+--- a/pkgs/development/python-modules/langchain-chroma/default.nix
++++ b/pkgs/development/python-modules/langchain-chroma/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   chromadb,
    langchain-core,
++  langchain-tests,
    numpy,
-+  pydantic,
- 
-   # tests
-   langchain-standard-tests,
-@@ -19,20 +20,22 @@
+   poetry-core,
+   pytestCheckHook,
+@@ -12,14 +13,14 @@
  
  buildPythonPackage rec {
-   pname = "langchain-aws";
--  version = "0.2.1";
-+  version = "0.2.11";
+   pname = "langchain-chroma";
+-  version = "0.1.4";
++  version = "0.2.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
-     repo = "langchain-aws";
-     tag = "v${version}";
--    hash = "sha256-LHhyEkgu1sjOk4E4WMy4vYGyikqdVD3WvRPjoAP1CfA=";
-+    hash = "sha256-tEkwa+rpitGxstci754JH5HCqD7+WX0No6ielJJnbxk=";
+     repo = "langchain";
+     tag = "langchain-chroma==${version}";
+-    hash = "sha256-pU7H8OYXa+JjdkSO36xESPI6r3xA+9cFXxeJnfpYuHc=";
++    hash = "sha256-9YxWLc8SaxTl7LwbK0FGzl2WtkWJzTHxm3VRYFGB5To=";
    };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail "--snapshot-warn-unused" "" \
-       --replace-fail "--cov=langchain_aws" ""
-+    substituteInPlace tests/unit_tests/{test_standard.py,chat_models/test_bedrock_converse.py} \
-+      --replace-fail "langchain_standard_tests" "langchain_tests"
-   '';
+   sourceRoot = "${src.name}/libs/partners/chroma";
+@@ -28,20 +29,18 @@ buildPythonPackage rec {
  
-   sourceRoot = "${src.name}/libs/aws";
-@@ -43,6 +46,7 @@ buildPythonPackage rec {
-     boto3
-     langchain-core
+   build-system = [ poetry-core ];
+ 
+-  pythonRelaxDeps = [
+-    "chromadb"
+-    "numpy"
+-  ];
++  pythonRelaxDeps = [ "numpy" ];
+ 
+   dependencies = [
+-    langchain-core
+     chromadb
++    langchain-core
      numpy
-+    pydantic
    ];
  
-   pythonRelaxDeps = [
+   pythonImportsCheck = [ "langchain_chroma" ];
+ 
+   nativeCheckInputs = [
++    langchain-tests
+     pytest-asyncio
+     pytestCheckHook
+   ];

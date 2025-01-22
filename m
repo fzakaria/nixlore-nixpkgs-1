@@ -1,17 +1,23 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.picologging: fix build; python313Packages.psycopg: 3.2.3 -> 3.2.4 ; litestar: build for all python version
-Date: Wed, 22 Jan 2025 14:47:31 +0000
-Message-ID: <374977.c2607446043@nixpkgs.nixlore.dev>
-In-Reply-To: <374977@nixpkgs.nixlore.dev>
-References: <374977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless: paperless-scheduler PrivateNetwork=false
+Date: Wed, 22 Jan 2025 15:17:52 +0000
+Message-ID: <374662.rc1925504347@nixpkgs.nixlore.dev>
+In-Reply-To: <374662.patch.6cafed9cf23a@nixpkgs.nixlore.dev>
+References: <374662@nixpkgs.nixlore.dev> <374662.patch.6cafed9cf23a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374977#issuecomment-2607446043
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374662#discussion_r1925504347
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Many packages seemed to fail because selenium. Which is update on the python-update branch. Should we target this to 375144?
+> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+> @@ -331,6 +331,8 @@ in
+>          ExecStart = "${cfg.package}/bin/celery --app paperless beat --loglevel INFO";
+>          Restart = "on-failure";
+>          LoadCredential = lib.optionalString (cfg.passwordFile != null) "PAPERLESS_ADMIN_PASSWORD:${cfg.passwordFile}";
+> +        # Needs to talk to redis server for scheduling
+> +        PrivateNetwork = false;
 
-Yes, the packaging issue should be fixed in latest selenium release - https://github.com/SeleniumHQ/selenium/pull/14823
+By default we use unix sockets, so this is not required. We should probably add a option to skip the local setup and let people freely configure whatever redis.

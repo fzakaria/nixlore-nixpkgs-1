@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] element-desktop.seshat: useFetchCargoVendor
-Date: Wed, 22 Jan 2025 21:28:58 +0000
-Message-ID: <375938.patch.fa6ddd093e5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] matrix-synapse: fetchCargoTarball -> fetchCargoVendor
+Date: Wed, 22 Jan 2025 21:28:59 +0000
+Message-ID: <375938.patch.4c2849973404@nixpkgs.nixlore.dev>
 In-Reply-To: <375938@nixpkgs.nixlore.dev>
 References: <375938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938/commits/fa6ddd093e5cbb915bff04c82044f1d5f0887a42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938/commits/4c2849973404c4ecb2cafd8a11e1e2be828f49b5
 X-GitHub-Login: nadiaholmquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,31 +18,23 @@ time to fix this once and for all, switching across the board to
 fetchCargoVendor, which is not dependent on cargo vendor's output
 format.
 ---
- pkgs/by-name/el/element-desktop/seshat/default.nix | 2 ++
- pkgs/by-name/el/element-desktop/seshat/pin.json    | 2 +-
- 2 files changed, 3 insertions(+), 1 deletion(-)
+ pkgs/servers/matrix-synapse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/el/element-desktop/seshat/default.nix b/pkgs/by-name/el/element-desktop/seshat/default.nix
-index 5e3bb3f0aa07..cafc33f1eaf8 100644
---- a/pkgs/by-name/el/element-desktop/seshat/default.nix
-+++ b/pkgs/by-name/el/element-desktop/seshat/default.nix
-@@ -29,6 +29,8 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index 0335af7ab50b..c305b363602d 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -28,10 +28,10 @@ python3.pkgs.buildPythonApplication rec {
+     hash = "sha256-pucGVKEjQNihlHmFxhgJSiX7sxpQYrCpSwhZByBtbe8=";
+   };
  
-   sourceRoot = "${src.name}/seshat-node/native";
+-  cargoDeps = rustPlatform.fetchCargoTarball {
++  cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-AZi3QIPHqfxfCGcZAAD0rzmzLH6tUxhuq+Tc38qdUKc=";
++    hash = "sha256-1BFVW89+1js5mn/EPxkuHaUfkFn/dNlMlH1pN2lDcwE=";
+   };
  
-+  useFetchCargoVendor = true;
-+
-   nativeBuildInputs = [
-     nodejs
-     python3
-diff --git a/pkgs/by-name/el/element-desktop/seshat/pin.json b/pkgs/by-name/el/element-desktop/seshat/pin.json
-index f0648d11f2e0..aacdffa1ddd2 100644
---- a/pkgs/by-name/el/element-desktop/seshat/pin.json
-+++ b/pkgs/by-name/el/element-desktop/seshat/pin.json
-@@ -2,5 +2,5 @@
-   "version": "2.3.3",
-   "srcHash": "sha256-HmKHWFoO8TQ9S/RcJnJ3h85/2uSkqGrgLnX82hkux4Q=",
-   "yarnHash": "1cbkv8ap7f8vxl5brzqb86d2dyxg555sz67cldrp0vgnk8sq6ibp",
--  "cargoHash": "sha256-WsgTbQ91aZZV5sIuFVjsccdiXivjtAUC1Zs/4uNk1zU="
-+  "cargoHash": "sha256-klrFk0gpqQu/9MzLEYMNqEBETZMXtZJX67Sm5ZqyHfE=="
- }
+   postPatch = ''

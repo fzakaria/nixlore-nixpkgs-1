@@ -1,66 +1,49 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openxray: 2188-november-2023-rc1 -> 2921-january-2025-rc1
-Date: Wed, 22 Jan 2025 20:48:23 +0000
-Message-ID: <375925.patch.925e96bb2322@nixpkgs.nixlore.dev>
-In-Reply-To: <375925@nixpkgs.nixlore.dev>
-References: <375925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] telegram-desktop: 5.10.3 -> 5.10.4
+Date: Wed, 22 Jan 2025 20:48:52 +0000
+Message-ID: <375926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375925/commits/925e96bb232214a5a6a766e13c60b484632c510a
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375926
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/openxray/default.nix | 23 ++++++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+Diff: https://github.com/telegramdesktop/tdesktop/compare/v5.10.3...v5.10.4
 
-diff --git a/pkgs/games/openxray/default.nix b/pkgs/games/openxray/default.nix
-index 5d761fbf7f71..340e1bbf68b0 100644
---- a/pkgs/games/openxray/default.nix
-+++ b/pkgs/games/openxray/default.nix
-@@ -18,16 +18,23 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openxray";
--  version = "2188-november-2023-rc1";
-+  version = "2921-january-2025-rc1";
- 
-   src = fetchFromGitHub {
-     owner = "OpenXRay";
-     repo = "xray-16";
--    rev = finalAttrs.version;
-+    tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-rRxw/uThACmT2qI8NUwJU+WbJ3BWUss6CH13R5aaHco=";
-+    hash = "sha256-PYRC1t4gjT2d41ZZOZJF4u3vc0Pq7DpivEnnfbcSQYk=";
-   };
- 
-+  # Don't force-override these please
-+  postPatch = ''
-+    substituteInPlace Externals/LuaJIT-proj/CMakeLists.txt \
-+      --replace-fail 'set(CMAKE_OSX_SYSROOT' '#set(CMAKE_OSX_SYSROOT' \
-+      --replace-fail 'set(ENV{SDKROOT}' '#set(ENV{SDKROOT}'
-+  '';
-+
-   strictDeps = true;
- 
-   nativeBuildInputs = [
-@@ -47,6 +54,16 @@ stdenv.mkDerivation (finalAttrs: {
-     pcre
-   ];
- 
-+  cmakeFlags =
-+    [
-+      # Breaks on Darwin
-+      (lib.cmakeBool "USE_LTO" (!stdenv.hostPlatform.isDarwin))
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      # This seemingly only gets set properly by CMake when using the XCode generator
-+      (lib.cmakeFeature "CMAKE_OSX_DEPLOYMENT_TARGET" "${stdenv.hostPlatform.darwinMinVersion}")
-+    ];
-+
-   # Crashes can happen, we'd like them to be reasonably debuggable
-   cmakeBuildType = "RelWithDebInfo";
-   dontStrip = true;
+Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v5.10.4
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375926
+base-commit: 81dcfeef771d77f0bc5cd8bfe01def33e7839fa9

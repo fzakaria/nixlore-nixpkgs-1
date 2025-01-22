@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python312Packages.mypy-boto3-ec2: 1.36.5 -> 1.36.8
-Date: Wed, 22 Jan 2025 21:29:41 +0000
-Message-ID: <375938.patch.a9b6017b3c64@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python312Packages.mypy-boto3-ecr: 1.36.0 -> 1.36.9
+Date: Wed, 22 Jan 2025 21:29:42 +0000
+Message-ID: <375938.patch.04eb3039d4cf@nixpkgs.nixlore.dev>
 In-Reply-To: <375938@nixpkgs.nixlore.dev>
 References: <375938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938/commits/a9b6017b3c648e0dba38d816a6daf8eebf661071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938/commits/04eb3039d4cf26d4c7a12240ed7b855003c1484e
 X-GitHub-Login: nadiaholmquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index cb4ba24aab52..cd81e1347a76 100644
+index cd81e1347a76..66fff726a208 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -446,8 +446,8 @@ rec {
-       "sha256-YrzTW5fEsZPDu4p84jhY4avS/wM01XybrvGCOtF48cQ=";
+@@ -454,8 +454,8 @@ rec {
+       "sha256-q6u1MssNxk38vE2Gy/508A5bhdUrqxH/Mq3DeBFVfqA=";
  
-   mypy-boto3-ec2 =
--    buildMypyBoto3Package "ec2" "1.36.5"
--      "sha256-BKeub+Y+DKAAMTtps97o9nMVHpcPA+QF10sRAIH5VE8=";
-+    buildMypyBoto3Package "ec2" "1.36.8"
-+      "sha256-r63ya2QLeI3N0onajpBwq98ikz4pv6VlS5GVYpOoXyA=";
+   mypy-boto3-ecr =
+-    buildMypyBoto3Package "ecr" "1.36.0"
+-      "sha256-ZCGpMLVliE01R1c+qomlyo4TELGfWZuSICdMeVvFxL4=";
++    buildMypyBoto3Package "ecr" "1.36.9"
++      "sha256-fcK3kDTHtZ1wsCJ1LL3kd3+tz0ukEejeW/badxJQvBg=";
  
-   mypy-boto3-ec2-instance-connect =
-     buildMypyBoto3Package "ec2-instance-connect" "1.36.0"
+   mypy-boto3-ecr-public =
+     buildMypyBoto3Package "ecr-public" "1.36.0"

@@ -1,19 +1,23 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nexusmods-app: 0.7.1 -> 0.7.2
-Date: Wed, 22 Jan 2025 13:39:18 +0000
-Message-ID: <375824.c2607277345@nixpkgs.nixlore.dev>
-In-Reply-To: <375824@nixpkgs.nixlore.dev>
-References: <375824@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rocmPackages.llvm.libcxx
+Date: Wed, 22 Jan 2025 13:40:38 +0000
+Message-ID: <375745.c2607280657@nixpkgs.nixlore.dev>
+In-Reply-To: <375745@nixpkgs.nixlore.dev>
+References: <375745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375824#issuecomment-2607277345
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375745#issuecomment-2607280657
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> unless you mean one like https://github.com/NixOS/nixpkgs/pull/329592
+I found out that warning was introduced in https://github.com/NixOS/nixpkgs/pull/323869 (commit fc590fdd053b8eee03385d4cff4d71ead4c71547).
 
-Yeah, like that.  Someone pointed me at where the logs live: https://r.ryantm.com/log/nexusmods-app/, and it looks like it's only run every couple weeks or so?
+I tried reverting that commit, and that actually fixes the failing test.
 
-Thanks for checking.
+So now we can either go into the direction of
+* just reverting that commit or
+* finding out what the actual issue is that the commit causes and addressing it.
+
+If what's going wrong only happens in the tests, then disabling the one test might also be an option.

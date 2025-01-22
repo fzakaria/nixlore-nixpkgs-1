@@ -1,17 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Anillc" <Anillc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nebula: add CAP_NET_BIND_SERVICE when lighthouse node serves DNS
-Date: Mon, 20 Jan 2025 07:34:35 +0000
-Message-ID: <353665.r2561542419@nixpkgs.nixlore.dev>
-In-Reply-To: <353665@nixpkgs.nixlore.dev>
-References: <353665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.gjs-osk: init at unstable-2024-09-24
+Date: Wed, 22 Jan 2025 14:00:13 +0000
+Message-ID: <353698.c2607326088@nixpkgs.nixlore.dev>
+In-Reply-To: <353698@nixpkgs.nixlore.dev>
+References: <353698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353665#pullrequestreview-2561542419
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353698#issuecomment-2607326088
+X-GitHub-Login: Anillc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This extension don't extract files to store at runtime anymore, closing.
 
-Reviewed-by: numinit <numinit@users.noreply.github.com>
+https://github.com/Vishram1123/gjs-osk/issues/85

@@ -1,96 +1,249 @@
-From: "636D" <636D@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxKernel.packages.linux_6_13.acpi_call.aarch64-linux
-Date: Wed, 22 Jan 2025 17:26:27 +0000
-Message-ID: <375641.c2607840512@nixpkgs.nixlore.dev>
-In-Reply-To: <375641@nixpkgs.nixlore.dev>
-References: <375641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages_latest.nvidiaPackages.{stable,latest,beta}: fix build
+Date: Wed, 22 Jan 2025 17:27:17 +0000
+Message-ID: <375838.c2607842379@nixpkgs.nixlore.dev>
+In-Reply-To: <375838@nixpkgs.nixlore.dev>
+References: <375838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375641#issuecomment-2607840512
-X-GitHub-Login: 636D
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375838#issuecomment-2607842379
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm on hardware running unstable. Here's my build error:
-**Kernel 6.12.9, NixOS 25.05**
+# [nixpkgs-reviewd](https://github.com/Bot-wxt1221/nixpkgs-reviewd) workflow finished
 
+**Status and logs**: https://github.com/Bot-wxt1221/nixpkgs-reviewd/actions/runs/12911194299
 
-**nixos-rebuild switch**
-error: builder for '/nix/store/siail9gziv7jrbnlvvij52bv1csmj0wr-acpi-call-1.2.2-6.13.drv' failed with exit code 2;
-       last 25 log lines:
-       > mkdir: cannot create directory '.tmp_78': Permission denied
-       > mkdir: cannot create directory '.tmp_81': Permission denied
-       > mkdir: cannot create directory '.tmp_84': Permission denied
-       > mkdir: cannot create directory '.tmp_87': Permission denied
-       > mkdir: cannot create directory '.tmp_90': Permission denied
-       > mkdir: cannot create directory '.tmp_93': Permission denied
-       > mkdir: cannot create directory '.tmp_96': Permission denied
-       > mkdir: cannot create directory '.tmp_99': Permission denied
-       > mkdir: cannot create directory '.tmp_102': Permission denied
-       > mkdir: cannot create directory '.tmp_105': Permission denied
-       > mkdir: cannot create directory '.tmp_108': Permission denied
-       > mkdir: cannot create directory '.tmp_111': Permission denied
-       > mkdir: cannot create directory '.tmp_114': Permission denied
-       > mkdir: cannot create directory '.tmp_117': Permission denied
-       > mkdir: cannot create directory '.tmp_120': Permission denied
-       > mkdir: cannot create directory '.tmp_123': Permission denied
-       > mkdir: cannot create directory '.tmp_126': Permission denied
-       > mkdir: cannot create directory '.tmp_129': Permission denied
-       > mkdir: cannot create directory '.tmp_132': Permission denied
-       > mkdir: cannot create directory '.tmp_135': Permission denied
-       > mkdir: cannot create directory '.tmp_138': Permission denied
-       > /nix/store/6b9j17qfxdvyh9kmi9fjgh6zg0ix8if5-linux-6.13-dev/lib/modules/6.13.0/source/Makefile:777: /nix/store/6b9j17qfxdvyh9kmi9fjgh6zg0ix8if5-linux-6.13-dev/lib/modules/6.13.0/source/include/config/auto.conf: No such file or directory
-       > make[1]: *** [/nix/store/6b9j17qfxdvyh9kmi9fjgh6zg0ix8if5-linux-6.13-dev/lib/modules/6.13.0/source/Makefile:251: __sub-make] Error 2
-       > make[1]: Leaving directory '/nix/store/6b9j17qfxdvyh9kmi9fjgh6zg0ix8if5-linux-6.13-dev/lib/modules/6.13.0/build'
-       > make: *** [Makefile:8: default] Error 2
-       For full logs, run 'nix log /nix/store/siail9gziv7jrbnlvvij52bv1csmj0wr-acpi-call-1.2.2-6.13.drv'.
-error: 1 dependencies of derivation '/nix/store/dc3xga3jscmni90wbvvswx9dsa0cxy3x-linux-6.13-modules.drv' failed to build
+## `nixpkgs-review` result
 
-**nix log /nix/store/siail9gziv7jrbnlvvij52bv1csmj0wr-acpi-call-1.2.2-6.13.drv**
-Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking source archive /nix/store/p03in1vj4azm5245whqv7c1zkw4ypwqr-source
-source root is source
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { "action": "setPhase", "phase": "buildPhase" }
-build flags: SHELL=/nix/store/4fvc5fm8bszmkydng1ivrvr5cbvr1g60-bash-5.2p37/bin/bash O=\$\(buildRoot\) ARCH=x86_64 CROSS_COMPILE= KDIR=/nix/store/6b9j17qfxdvyh9kmi9fjgh6zg0ix8if5-linux-6.13-dev/lib/modules/6.13.0/build
-make -C /nix/store/6b9j17qfxdvyh9kmi9fjgh6zg0ix8if5-linux-6.13-dev/lib/modules/6.13.0/build M=/build/source modules
-make[1]: Entering directory '/nix/store/6b9j17qfxdvyh9kmi9fjgh6zg0ix8if5-linux-6.13-dev/lib/modules/6.13.0/build'
-mkdir: cannot create directory '.tmp_63': Permission denied
-mkdir: cannot create directory '.tmp_66': Permission denied
-mkdir: cannot create directory '.tmp_69': Permission denied
-mkdir: cannot create directory '.tmp_72': Permission denied
-mkdir: cannot create directory '.tmp_75': Permission denied
-mkdir: cannot create directory '.tmp_78': Permission denied
-mkdir: cannot create directory '.tmp_81': Permission denied
-mkdir: cannot create directory '.tmp_84': Permission denied
-mkdir: cannot create directory '.tmp_87': Permission denied
-mkdir: cannot create directory '.tmp_90': Permission denied
-mkdir: cannot create directory '.tmp_93': Permission denied
-mkdir: cannot create directory '.tmp_96': Permission denied
-mkdir: cannot create directory '.tmp_99': Permission denied
-mkdir: cannot create directory '.tmp_102': Permission denied
-mkdir: cannot create directory '.tmp_105': Permission denied
-mkdir: cannot create directory '.tmp_108': Permission denied
-mkdir: cannot create directory '.tmp_111': Permission denied
-mkdir: cannot create directory '.tmp_114': Permission denied
-mkdir: cannot create directory '.tmp_117': Permission denied
-mkdir: cannot create directory '.tmp_120': Permission denied
-mkdir: cannot create directory '.tmp_123': Permission denied
-mkdir: cannot create directory '.tmp_126': Permission denied
-mkdir: cannot create directory '.tmp_129': Permission denied
-mkdir: cannot create directory '.tmp_132': Permission denied
-mkdir: cannot create directory '.tmp_135': Permission denied
-mkdir: cannot create directory '.tmp_138': Permission denied
-/nix/store/6b9j17qfxdvyh9kmi9fjgh6zg0ix8if5-linux-6.13-dev/lib/modules/6.13.0/source/Makefile:777: /nix/store/6b9j17qfxdvyh9kmi9fjgh6zg0ix8if5-linux-6.13-dev/lib/modules/6.13.0/source/include/config/auto.conf: No such file or directory
-make[1]: *** [/nix/store/6b9j17qfxdvyh9kmi9fjgh6zg0ix8if5-linux-6.13-dev/lib/modules/6.13.0/source/Makefile:251: __sub-make] Error 2
-make[1]: Leaving directory '/nix/store/6b9j17qfxdvyh9kmi9fjgh6zg0ix8if5-linux-6.13-dev/lib/modules/6.13.0/build'
-make: *** [Makefile:8: default] Error 2
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375838`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 10 packages marked as broken and skipped:
+
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_beta
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production_open
+
+  :x: 115 packages failed to build:
+
+- gwe
+- linuxKernel.packages.linux_5_10.nvidia_x11
+- linuxKernel.packages.linux_5_10.nvidia_x11.bin
+- linuxKernel.packages.linux_5_10.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_10.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_10.nvidia_x11_production_open
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production_open
+- linuxKernel.packages.linux_5_15.nvidia_x11
+- linuxKernel.packages.linux_5_15.nvidia_x11.bin
+- linuxKernel.packages.linux_5_15.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_15.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_15.nvidia_x11_production_open
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production_open
+- linuxKernel.packages.linux_5_4.nvidia_x11
+- linuxKernel.packages.linux_5_4.nvidia_x11.bin
+- linuxKernel.packages.linux_5_4.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_4.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_4.nvidia_x11_beta
+- linuxKernel.packages.linux_5_4.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_5_4.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_5_4.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_5_4.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_4.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_1.nvidia_x11
+- linuxKernel.packages.linux_6_1.nvidia_x11.bin
+- linuxKernel.packages.linux_6_1.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_1.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_1.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_11.nvidia_x11
+- linuxKernel.packages.linux_6_11.nvidia_x11.bin
+- linuxKernel.packages.linux_6_11.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_11.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_11.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_11_hardened.nvidia_x11
+- linuxKernel.packages.linux_6_11_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_6_11_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_11_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_11_hardened.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_12.nvidia_x11
+- linuxKernel.packages.linux_6_12.nvidia_x11.bin
+- linuxKernel.packages.linux_6_12.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_12.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_12.nvidia_x11_production_open
+- linuxKernel.packages.linux_hardened.nvidia_x11 (linuxKernel.packages.linux_6_12_hardened.nvidia_x11)
+- linuxKernel.packages.linux_hardened.nvidia_x11.bin (linuxKernel.packages.linux_6_12_hardened.nvidia_x11.bin)
+- linuxKernel.packages.linux_hardened.nvidia_x11.firmware (linuxKernel.packages.linux_6_12_hardened.nvidia_x11.firmware)
+- linuxKernel.packages.linux_hardened.nvidia_x11.lib32 (linuxKernel.packages.linux_6_12_hardened.nvidia_x11.lib32)
+- linuxKernel.packages.linux_hardened.nvidia_x11_production_open (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_production_open)
+- linuxKernel.packages.linux_6_13.nvidia_x11
+- linuxKernel.packages.linux_6_13.nvidia_x11.bin
+- linuxKernel.packages.linux_6_13.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_13.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_13.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_13.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_6.nvidia_x11
+- linuxKernel.packages.linux_6_6.nvidia_x11.bin
+- linuxKernel.packages.linux_6_6.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_6.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_6.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_production_open
+- linuxKernel.packages.linux_latest_libre.nvidia_x11
+- linuxKernel.packages.linux_latest_libre.nvidia_x11.bin
+- linuxKernel.packages.linux_latest_libre.nvidia_x11.firmware
+- linuxKernel.packages.linux_latest_libre.nvidia_x11.lib32
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_beta
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_beta_open
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_production_open
+- linuxKernel.packages.linux_libre.nvidia_x11
+- linuxKernel.packages.linux_libre.nvidia_x11.bin
+- linuxKernel.packages.linux_libre.nvidia_x11.firmware
+- linuxKernel.packages.linux_libre.nvidia_x11.lib32
+- linuxKernel.packages.linux_libre.nvidia_x11_production_open
+- linuxKernel.packages.linux_lqx.nvidia_x11
+- linuxKernel.packages.linux_lqx.nvidia_x11.bin
+- linuxKernel.packages.linux_lqx.nvidia_x11.firmware
+- linuxKernel.packages.linux_lqx.nvidia_x11.lib32
+- linuxKernel.packages.linux_lqx.nvidia_x11_production_open
+- linuxKernel.packages.linux_xanmod.nvidia_x11
+- linuxKernel.packages.linux_xanmod.nvidia_x11.bin
+- linuxKernel.packages.linux_xanmod.nvidia_x11.firmware
+- linuxKernel.packages.linux_xanmod.nvidia_x11.lib32
+- linuxKernel.packages.linux_xanmod.nvidia_x11_production_open
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.bin)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.firmware (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.firmware)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.lib32)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_production_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_production_open)
+- linuxKernel.packages.linux_zen.nvidia_x11
+- linuxKernel.packages.linux_zen.nvidia_x11.bin
+- linuxKernel.packages.linux_zen.nvidia_x11.firmware
+- linuxKernel.packages.linux_zen.nvidia_x11.lib32
+- linuxKernel.packages.linux_zen.nvidia_x11_production_open
+- tuxclocker
+- tuxclocker-nvidia-plugin
+- tuxclocker-plugins-with-unfree
+
+  :white_check_mark: 89 packages built:
+
+- linuxKernel.packages.linux_5_10.nvidia_x11_beta
+- linuxKernel.packages.linux_5_10.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_5_10.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_5_10.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_5_10.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_beta
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_15.nvidia_x11_beta
+- linuxKernel.packages.linux_5_15.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_5_15.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_5_15.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_5_15.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_beta
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_1.nvidia_x11_beta
+- linuxKernel.packages.linux_6_1.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_6_1.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_6_1.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_6_1.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_11.nvidia_x11_beta
+- linuxKernel.packages.linux_6_11.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_6_11.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_6_11.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_6_11.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_11_hardened.nvidia_x11_beta
+- linuxKernel.packages.linux_6_11_hardened.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_6_11_hardened.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_6_11_hardened.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_6_11_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_12.nvidia_x11_beta
+- linuxKernel.packages.linux_6_12.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_6_12.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_6_12.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_6_12.nvidia_x11_beta_open
+- linuxKernel.packages.linux_hardened.nvidia_x11_beta (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_beta)
+- linuxKernel.packages.linux_hardened.nvidia_x11_beta.bin (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_beta.bin)
+- linuxKernel.packages.linux_hardened.nvidia_x11_beta.firmware (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_beta.firmware)
+- linuxKernel.packages.linux_hardened.nvidia_x11_beta.lib32 (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_beta.lib32)
+- linuxKernel.packages.linux_hardened.nvidia_x11_beta_open (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_beta_open)
+- linuxKernel.packages.linux_6_13.nvidia_x11_beta
+- linuxKernel.packages.linux_6_13.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_6_13.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_6_13.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_beta
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_6.nvidia_x11_beta
+- linuxKernel.packages.linux_6_6.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_6_6.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_6_6.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_6_6.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_beta
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_libre.nvidia_x11_beta
+- linuxKernel.packages.linux_libre.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_libre.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_libre.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_libre.nvidia_x11_beta_open
+- linuxKernel.packages.linux_lqx.nvidia_x11_beta
+- linuxKernel.packages.linux_lqx.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_lqx.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_lqx.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_lqx.nvidia_x11_beta_open
+- linuxKernel.packages.linux_xanmod.nvidia_x11_beta
+- linuxKernel.packages.linux_xanmod.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_xanmod.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_xanmod.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_xanmod.nvidia_x11_beta_open
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_beta)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_beta.bin)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta.firmware (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_beta.firmware)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_beta.lib32)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_beta_open)
+- linuxKernel.packages.linux_zen.nvidia_x11_beta
+- linuxKernel.packages.linux_zen.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_zen.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_zen.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_zen.nvidia_x11_beta_open

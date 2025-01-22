@@ -1,19 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/nextcloud: use LoadCredential to read secrets
-Date: Tue, 21 Jan 2025 20:30:34 +0000
-Message-ID: <367433.c2605677545@nixpkgs.nixlore.dev>
-In-Reply-To: <367433@nixpkgs.nixlore.dev>
-References: <367433@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_dash-mpd-cli:_0.2.23_=E2=86=92_0.2.24?=
+Date: Wed, 22 Jan 2025 10:50:57 +0000
+Message-ID: <367525.rc1925110922@nixpkgs.nixlore.dev>
+In-Reply-To: <367525.rc1921189042@nixpkgs.nixlore.dev>
+References: <367525@nixpkgs.nixlore.dev> <367525.rc1921189042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367433#issuecomment-2605677545
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367525#discussion_r1925110922
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What did you need to change?
+> diff --git a/pkgs/by-name/da/dash-mpd-cli/package.nix b/pkgs/by-name/da/dash-mpd-cli/package.nix
+> @@ -1,33 +1,63 @@
+> [...]
+> +  shaka-packager-wrapped = stdenvNoCC.mkDerivation {
+> +    name = "shaka-packager-wrapped";
+> +    phases = [ "installPhase" ];
+> +    installPhase = ''
+> +      mkdir -p $out/bin
+> +      ln -s ${lib.getExe shaka-packager} $out/bin/shaka-packager
+> +    '';
+> +  };
 
-`adminpassFile` was set to a `/run/credentials/...` path already and this broke `nextcloud-setup` in the credentials setup phase.
-
-Also, I had another service for generating previews for new images as a systemd timer and inherited `ExecCOndition` from nextcloud-setup which broke evaluation.
+We can also add the symlink directly to the package. But I don't have any objections to renaming the binary to shaka-packager either, I think it's more ergonomic that way anyway.

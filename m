@@ -1,15 +1,15 @@
-From: "yboettcher" <yboettcher@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] adaptivecpp: init at 24.06.0
-Date: Wed, 22 Jan 2025 20:26:51 +0000
-Message-ID: <360893.c2608197547@nixpkgs.nixlore.dev>
-In-Reply-To: <360893@nixpkgs.nixlore.dev>
-References: <360893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-rs: 0.3.2 -> 0.3.4
+Date: Wed, 22 Jan 2025 22:06:15 +0000
+Message-ID: <360763.c2608368745@nixpkgs.nixlore.dev>
+In-Reply-To: <360763@nixpkgs.nixlore.dev>
+References: <360763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360893#issuecomment-2608197547
-X-GitHub-Login: yboettcher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360763#issuecomment-2608368745
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the delay, but I finally got around to trying out the updated rocm version with adaptivecpp and it worked like a charm!
+Opened https://github.com/NixOS/nixpkgs/pull/375942

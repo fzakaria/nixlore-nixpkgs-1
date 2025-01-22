@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "DavSanchez" <DavSanchez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri.lomiri-filemanager-app: 1.1.2 -> 1.1.3
-Date: Wed, 22 Jan 2025 22:33:22 +0000
-Message-ID: <375916.merged.1737585202@nixpkgs.nixlore.dev>
-In-Reply-To: <375916@nixpkgs.nixlore.dev>
-References: <375916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infrastructure-agent: 1.59.0 -> 1.60.1
+Date: Wed, 22 Jan 2025 22:35:24 +0000
+Message-ID: <375794.c2608408316@nixpkgs.nixlore.dev>
+In-Reply-To: <375794@nixpkgs.nixlore.dev>
+References: <375794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375916
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375794#issuecomment-2608408316
+X-GitHub-Login: DavSanchez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 583425b0581d3dbd44a5c775e75421193c9a4cb8.
+Builds and runs on `aarch64-darwin`.
+
+@NixOS/nixpkgs-merge-bot merge

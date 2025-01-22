@@ -1,31 +1,17 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kubeshark: fix meta.changelog
-Date: Wed, 22 Jan 2025 07:55:11 +0000
-Message-ID: <375764.patch.d7955ef56930@nixpkgs.nixlore.dev>
-In-Reply-To: <375764@nixpkgs.nixlore.dev>
-References: <375764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] softether: fix build for GCC 14
+Date: Wed, 22 Jan 2025 07:56:16 +0000
+Message-ID: <375656.c2606525913@nixpkgs.nixlore.dev>
+In-Reply-To: <375656@nixpkgs.nixlore.dev>
+References: <375656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375764/commits/d7955ef56930118d03a79e3e6d6dedaca31f507f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375656#issuecomment-2606525913
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubeshark/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Alright, I would recommend: putting `bash` in buildInputs, so the scripts get a proper shebang.
 
-diff --git a/pkgs/by-name/ku/kubeshark/package.nix b/pkgs/by-name/ku/kubeshark/package.nix
-index 4eb9a9cf1e20..105fdfd62593 100644
---- a/pkgs/by-name/ku/kubeshark/package.nix
-+++ b/pkgs/by-name/ku/kubeshark/package.nix
-@@ -60,7 +60,7 @@ buildGoModule rec {
-   };
- 
-   meta = with lib; {
--    changelog = "https://github.com/kubeshark/kubeshark/releases/tag/${version}";
-+    changelog = "https://github.com/kubeshark/kubeshark/releases/tag/v${version}";
-     description = "API Traffic Viewer for Kubernetes";
-     mainProgram = "kubeshark";
-     homepage = "https://kubeshark.co/";
+Adding `substituteInPlace "$out/bin/vpnclient" --replace-fail /var/lib/softether/vpnclient "$out/bin"` and similar in `postInstall`.

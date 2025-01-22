@@ -1,47 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "jcaesar" <jcaesar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shader-slang: 2025.2 -> 2025.3
-Date: Wed, 22 Jan 2025 13:15:33 +0000
-Message-ID: <375780.c2607223301@nixpkgs.nixlore.dev>
-In-Reply-To: <375780@nixpkgs.nixlore.dev>
-References: <375780@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: opensubdiv on CUDA
+Date: Wed, 22 Jan 2025 13:16:35 +0000
+Message-ID: <375740.c2607225605@nixpkgs.nixlore.dev>
+In-Reply-To: <375740@nixpkgs.nixlore.dev>
+References: <375740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375780#issuecomment-2607223301
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375740#issuecomment-2607225605
+X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 375780`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- shader-slang
-- shader-slang.debug
-- shader-slang.dev
-- shader-slang.doc
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- shader-slang
-- shader-slang.dev
-- shader-slang.doc
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- shader-slang
-- shader-slang.dev
-- shader-slang.doc
+❌❌✅✅✅✅.  Ryzen 7 3700X 8-core. On the first try, I was also building with `-j3 --cores 12`, so below the current `maxBuildCores`. On the first two tries (the failing ones), the machine was fairly busy with other builds. Trying to recreate that situation with `stress-ng --vm-bytes 40G -m 24` didn't get me anywhere, so I'll assume I was /very/ unlucky (though it's possible that this was caused by disk business, which I haven't tested).

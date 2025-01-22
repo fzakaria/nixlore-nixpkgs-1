@@ -1,93 +1,81 @@
 From: "ners" <ners@gmx.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] unifont: install bdf font
-Date: Wed, 22 Jan 2025 20:50:56 +0000
-Message-ID: <375929.patch.b2739281c048@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] console-setup: init at 1.234
+Date: Wed, 22 Jan 2025 20:50:57 +0000
+Message-ID: <375929.patch.025dd66b8724@nixpkgs.nixlore.dev>
 In-Reply-To: <375929@nixpkgs.nixlore.dev>
 References: <375929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375929/commits/b2739281c0484554b28bb2fcd55b7147747d88b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375929/commits/025dd66b8724b793f030ae101f7c7e49bec6d878
 X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/un/unifont/package.nix | 30 +++++++++++++++++++++--------
- 1 file changed, 22 insertions(+), 8 deletions(-)
+ pkgs/by-name/co/console-setup/package.nix | 56 +++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/co/console-setup/package.nix
 
-diff --git a/pkgs/by-name/un/unifont/package.nix b/pkgs/by-name/un/unifont/package.nix
-index eca11713c139..ba12316c0a2c 100644
---- a/pkgs/by-name/un/unifont/package.nix
-+++ b/pkgs/by-name/un/unifont/package.nix
-@@ -6,20 +6,25 @@
-   libfaketime,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "unifont";
-   version = "16.0.02";
- 
-   otf = fetchurl {
--    url = "mirror://gnu/unifont/${pname}-${version}/${pname}-${version}.otf";
-+    url = "mirror://gnu/unifont/unifont-${finalAttrs.version}/unifont-${finalAttrs.version}.otf";
-     hash = "sha256-3oI6EOZeIkOt56mK+CuC68a71c89CqPjjtTMzTa8qzM=";
-   };
- 
-   pcf = fetchurl {
--    url = "mirror://gnu/unifont/${pname}-${version}/${pname}-${version}.pcf.gz";
-+    url = "mirror://gnu/unifont/unifont-${finalAttrs.version}/unifont-${finalAttrs.version}.pcf.gz";
-     hash = "sha256-AqP+EZlNPNrx1L1dK2tglzXmgj4BdkroO3BOAuwvZA0=";
-   };
- 
-+  bdf = fetchurl {
-+    url = "mirror://gnu/unifont/unifont-${finalAttrs.version}/unifont-${finalAttrs.version}.bdf.gz";
-+    hash = "sha256-Uh8rkui2vU6hkM6gSaA53eNZpuLK6UWORdaWAI+mmX8=";
+diff --git a/pkgs/by-name/co/console-setup/package.nix b/pkgs/by-name/co/console-setup/package.nix
+new file mode 100644
+index 000000000000..cf5c554e54cc
+--- /dev/null
++++ b/pkgs/by-name/co/console-setup/package.nix
+@@ -0,0 +1,56 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitLab,
++  bdfresize,
++  perl,
++  unifont,
++  dejavu_fonts,
++  otf2bdf,
++  gitUpdater,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "console-setup";
++  version = "1.234";
++
++  src = fetchFromGitLab {
++    domain = "salsa.debian.org";
++    owner = "installer-team";
++    repo = "console-setup";
++    tag = finalAttrs.version;
++    hash = "sha256-Sd2/bSBv7kb7CiPYGdK/3AkZQtIY0bCVSN7pGZzyvfM=";
 +  };
 +
-   nativeBuildInputs = [
-     libfaketime
-     xorg.fonttosfnt
-@@ -29,22 +34,31 @@ stdenv.mkDerivation rec {
-   dontUnpack = true;
- 
-   buildPhase = ''
-+    runHook preBuild
++  buildInputs = [
++    bdfresize
++    otf2bdf
++    perl
++  ];
 +
-     # convert pcf font to otb
-     faketime -f "1970-01-01 00:00:01" \
--    fonttosfnt -g 2 -m 2 -v -o "unifont.otb" "${pcf}"
-+    fonttosfnt -g 2 -m 2 -v -o "unifont.otb" "${finalAttrs.pcf}"
++  makeFlags = [ "prefix=${placeholder "out"}" ];
 +
-+    runHook postBuild
-   '';
- 
-   installPhase = ''
-+    runHook preInstall
++  enableParallelBuilding = true;
 +
-     # install otb fonts
-     install -m 644 -D unifont.otb "$out/share/fonts/unifont.otb"
-     mkfontdir "$out/share/fonts"
- 
--    # install pcf and otf fonts
--    install -m 644 -D ${pcf} $out/share/fonts/unifont.pcf.gz
--    install -m 644 -D ${otf} $out/share/fonts/opentype/unifont.otf
-+    # install pcf, otf, and bdf fonts
-+    install -m 644 -D ${finalAttrs.pcf} $out/share/fonts/unifont.pcf.gz
-+    install -m 644 -D ${finalAttrs.otf} $out/share/fonts/opentype/unifont.otf
-+    gunzip -c ${finalAttrs.bdf} > $out/share/fonts/unifont.bdf
-     cd "$out/share/fonts"
-     mkfontdir
-     mkfontscale
++  postPatch = ''
++    patchShebangs .
++    substituteInPlace Fonts/Makefile --replace-fail '/usr/share/fonts/truetype/dejavu/' '${dejavu_fonts}/share/fonts/truetype/'
++    ln -s ${unifont}/share/fonts/unifont.bdf Fonts/bdf
++    substituteInPlace Fonts/Makefile --replace-fail 'rm -f $(fntdir)/bdf/unifont.bdf' ""
++  '';
 +
-+    runHook postInstall
-   '';
- 
-   meta = with lib; {
-@@ -56,4 +70,4 @@ stdenv.mkDerivation rec {
-     maintainers = [ maintainers.rycee ];
-     platforms = platforms.all;
-   };
--}
++  preBuild = "make -j$NIX_BUILD_CORES bdf";
++
++  installTargets = [ "install-linux" ];
++
++  passthru.updateScript = gitUpdater { };
++
++  meta = {
++    description = "Console font and keymap setup program";
++    homepage = "https://salsa.debian.org/installer-team/console-setup";
++    license = lib.licenses.gpl2Only;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ ners ];
++    mainProgram = "setupcon";
++  };
 +})

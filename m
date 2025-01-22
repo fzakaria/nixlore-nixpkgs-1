@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infrastructure-agent: 1.59.0 -> 1.60.1
-Date: Wed, 22 Jan 2025 22:35:34 +0000
-Message-ID: <375794.c2608408554@nixpkgs.nixlore.dev>
-In-Reply-To: <375794@nixpkgs.nixlore.dev>
-References: <375794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri.lomiri-schemas: 0.1.6 -> 0.1.7
+Date: Wed, 22 Jan 2025 22:35:46 +0000
+Message-ID: <375909.r2568437007@nixpkgs.nixlore.dev>
+In-Reply-To: <375909@nixpkgs.nixlore.dev>
+References: <375909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375794#issuecomment-2608408554
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375909#pullrequestreview-2568437007
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Diff: https://gitlab.com/ubports/development/core/lomiri-schemas/-/compare/0.1.6...0.1.7
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

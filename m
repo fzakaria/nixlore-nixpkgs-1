@@ -1,40 +1,33 @@
-From: "simon-bueler" <simon.bueeler@icloud.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] updates electron version of feishin to 33
-Date: Wed, 22 Jan 2025 16:43:14 +0000
-Message-ID: <375870.patch.7d10f0cc958f@nixpkgs.nixlore.dev>
-In-Reply-To: <375870@nixpkgs.nixlore.dev>
-References: <375870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubikey-touch-detector: 1.12.4 -> 1.12.5
+Date: Wed, 22 Jan 2025 16:44:08 +0000
+Message-ID: <375781.c2607744701@nixpkgs.nixlore.dev>
+In-Reply-To: <375781@nixpkgs.nixlore.dev>
+References: <375781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375870/commits/7d10f0cc958fdbf618fe14b596c07a67a56d8f30
-X-GitHub-Login: simon-bueler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375781#issuecomment-2607744701
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fe/feishin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fe/feishin/package.nix b/pkgs/by-name/fe/feishin/package.nix
-index dd6cd95f1837..bbf8f7cad2cb 100644
---- a/pkgs/by-name/fe/feishin/package.nix
-+++ b/pkgs/by-name/fe/feishin/package.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   buildNpmPackage,
-   fetchFromGitHub,
--  electron_31,
-+  electron_33,
-   darwin,
-   copyDesktopItems,
-   makeDesktopItem,
-@@ -20,7 +20,7 @@ let
-     hash = "sha256-UpNtRZhAqRq/sRVkgg/RbLUWNXvHkAyGhu29zWE6Lk0=";
-   };
- 
--  electron = electron_31;
-+  electron = electron_33;
- in
- buildNpmPackage {
-   inherit pname version;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375781`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yubikey-touch-detector
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yubikey-touch-detector

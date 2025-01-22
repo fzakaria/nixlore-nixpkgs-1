@@ -1,23 +1,19 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rke2: passthru images archives
-Date: Wed, 22 Jan 2025 10:58:42 +0000
-Message-ID: <375607.c2606924722@nixpkgs.nixlore.dev>
-In-Reply-To: <375607@nixpkgs.nixlore.dev>
-References: <375607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nodejs_22: 22.12.0 -> 22.13.1
+Date: Wed, 22 Jan 2025 11:01:09 +0000
+Message-ID: <375788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375607#issuecomment-2606924722
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375788
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests time out on `aarch64-linux`. The aarch64 machine seems really slow, just the image import takes much longer as on x86_64
+(cherry picked from commit a9eac74572da24c4c1d670e1d69055c5603870d1 / PR https://github.com/NixOS/nixpkgs/pull/371908)
 
-aarch64: `level=info msg="Imported images from /var/lib/rancher/rke2/agent/images/rke2-images-canal.tar.zst in 6m31.297369156s"` 
+N.B.: this is not targeting `staging` because https://github.com/NixOS/nixpkgs/commit/1e99bcac6f2b2bb2caee862c34976474280ea924 has not landed on 24.11, so it shouldn't cause any mass rebuild
 
-vs 
-
-x86_64: `level=info msg="Imported images from /var/lib/rancher/rke2/agent/images/rke2-images-canal.tar.zst in 21.971778254s""`
-
-When I run the tests on a private aarch64-linux machine, the import takes only ~ 30 seconds and the tests complete successfully.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375788
+base-commit: ba21689a4501e8f61578a6872578d281db5c177a

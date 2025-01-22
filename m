@@ -1,87 +1,49 @@
-From: "cything" <cything@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: connman-gtk
-Date: Wed, 22 Jan 2025 00:13:15 +0000
-Message-ID: <375681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python313Packages.imap-tools: 1.9.0 -> 1.9.1, paperless-ngx: 2.14.5 -> 2.14.6
+Date: Wed, 22 Jan 2025 00:13:24 +0000
+Message-ID: <375682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375681
-X-GitHub-Login: cything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375682
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Diff: https://github.com/ikvk/imap_tools/compare/refs/tags/v1.9.0...v1.9.1
 
-- Unstable (25.05)
+Changelog: https://github.com/ikvk/imap_tools/blob/v1.9.1/docs/release_notes.rst
 
-### Steps to reproduce
+## Things done
 
-```
-nix-repl> :lf github:nixos/nixpkgs/a213bf831ea4791803dc4d0d01a812acdb09f126            
-Added 16 variables.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-nix-repl> :b legacyPackages.x86_64-linux.connman-gtk
-```
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/286031301
-
-### Relevant log output
-
-```console
-src/status.c: In function 'status_menu':
-src/status.c:122:42: error: passing argument 1 of 'gtk_widget_set_sensitive' from incompatible pointer type [-Wincompatible-pointer-types]
-  122 |                 gtk_widget_set_sensitive(item, has_items);
-      |                                          ^~~~
-      |                                          |
-      |                                          GtkMenuItem * {aka struct _GtkMenuItem *}
-In file included from /nix/store/5432m2b9nzij5g0lb2v8i6rj9g1hywdx-gtk+3-3.24.43-dev/include/gtk-3.0/gtk/gtkapplication.h:27,
-                 from /nix/store/5432m2b9nzij5g0lb2v8i6rj9g1hywdx-gtk+3-3.24.43-dev/include/gtk-3.0/gtk/gtkwindow.h:33,
-                 from /nix/store/5432m2b9nzij5g0lb2v8i6rj9g1hywdx-gtk+3-3.24.43-dev/include/gtk-3.0/gtk/gtkdialog.h:32,
-                 from /nix/store/5432m2b9nzij5g0lb2v8i6rj9g1hywdx-gtk+3-3.24.43-dev/include/gtk-3.0/gtk/gtkaboutdialog.h:30,
-                 from /nix/store/5432m2b9nzij5g0lb2v8i6rj9g1hywdx-gtk+3-3.24.43-dev/include/gtk-3.0/gtk/gtk.h:31,
-                 from src/status.c:21:
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.2-zen1, NixOS, 25.05 (Warbler), 25.05.20250120.7ceed4f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - nixpkgs: `/nix/store/x46a0a227r8y8bqvld0d4hhxazlwsf3x-source`
-
-
-### Notify maintainers
-
-@romildo 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/375681
+GitHub: https://github.com/NixOS/nixpkgs/pull/375682
+base-commit: 7ff6b28e89219f745087e234513a0e0665feb0fd

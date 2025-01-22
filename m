@@ -1,38 +1,49 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python3Packages.smpplib: 2.2.3 -> 2.2.4
-Date: Wed, 22 Jan 2025 11:44:20 +0000
-Message-ID: <375797.patch.cbf51ccca71c@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python3Packages.snakemake-interface-executor-plugins: 9.3.2 -> 9.3.3
+Date: Wed, 22 Jan 2025 11:44:21 +0000
+Message-ID: <375797.patch.fb84be694df3@nixpkgs.nixlore.dev>
 In-Reply-To: <375797@nixpkgs.nixlore.dev>
 References: <375797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375797/commits/cbf51ccca71c59ee7d9d33226138e71c3f16df93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375797/commits/fb84be694df3c3f356cc550c47f9270616fb08ed
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python-smpplib/python-smpplib/releases/tag/2.2.4
+https://github.com/snakemake/snakemake-interface-executor-plugins/blob/v9.3.3/CHANGELOG.md
 ---
- pkgs/development/python-modules/smpplib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../snakemake-interface-executor-plugins/default.nix        | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/smpplib/default.nix b/pkgs/development/python-modules/smpplib/default.nix
-index 4a1753d7a7ae..9db4eef1fb65 100644
---- a/pkgs/development/python-modules/smpplib/default.nix
-+++ b/pkgs/development/python-modules/smpplib/default.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/development/python-modules/snakemake-interface-executor-plugins/default.nix b/pkgs/development/python-modules/snakemake-interface-executor-plugins/default.nix
+index f432966a9367..48c8eb4bab56 100644
+--- a/pkgs/development/python-modules/snakemake-interface-executor-plugins/default.nix
++++ b/pkgs/development/python-modules/snakemake-interface-executor-plugins/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "smpplib";
--  version = "2.2.3";
-+  version = "2.2.4";
-   format = "setuptools";
+   pname = "snakemake-interface-executor-plugins";
+-  version = "9.3.2";
++  version = "9.3.3";
+   pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-UhWpWwU40m8YlgDgmCsx2oKB90U81uKGLFsh4+EAIzE=";
-+    hash = "sha256-bzsDb8smQ8G3oyibtaxMmnIK8b9z5XLicp22tdgAwnM=";
+   src = fetchFromGitHub {
+     owner = "snakemake";
+     repo = "snakemake-interface-executor-plugins";
+     tag = "v${version}";
+-    hash = "sha256-3XdsEnL+kuYhNOeAxkAsjTJ2R6NOtq97zPhQg9kdFkI=";
++    hash = "sha256-1QmpL+YhpH7CmMKI9C60GnpVBveq9IPM2mrlMOdjUs4=";
    };
  
-   propagatedBuildInputs = [ six ];
+   build-system = [ poetry-core ];
+@@ -33,7 +33,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "This package provides a stable interface for interactions between Snakemake and its executor plugins";
+     homepage = "https://github.com/snakemake/snakemake-interface-executor-plugins";
+-    changelog = "https://github.com/snakemake/snakemake-interface-executor-plugins/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/snakemake/snakemake-interface-executor-plugins/blob/${src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ veprbl ];
+   };

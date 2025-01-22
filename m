@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nexusmods-app: 0.7.1 -> 0.7.2
-Date: Wed, 22 Jan 2025 16:22:53 +0000
-Message-ID: <375824.c2607692312@nixpkgs.nixlore.dev>
-In-Reply-To: <375824@nixpkgs.nixlore.dev>
-References: <375824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kio-extras, kio-extras-kf5: switch to openexr_3
+Date: Wed, 22 Jan 2025 16:23:19 +0000
+Message-ID: <375854.r2567695640@nixpkgs.nixlore.dev>
+In-Reply-To: <375854@nixpkgs.nixlore.dev>
+References: <375854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375824#issuecomment-2607692312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375854#pullrequestreview-2567695640
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand why ofborg is failing to build the package
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

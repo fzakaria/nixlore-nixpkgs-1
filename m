@@ -1,27 +1,21 @@
-From: "nullcubee" <nullcubee@users.noreply.github.com>
+From: "baduhai" <baduhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orca-slicer v2.2.0-unstable-2025-01-06 -> v2.2.0-unstable-2025-01-23
-Date: Wed, 22 Jan 2025 13:02:07 +0000
-Message-ID: <375802.c2607191818@nixpkgs.nixlore.dev>
-In-Reply-To: <375802@nixpkgs.nixlore.dev>
-References: <375802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cemu: Fix building against Boost 1.87.0
+Date: Wed, 22 Jan 2025 13:04:55 +0000
+Message-ID: <375803.r2567154742@nixpkgs.nixlore.dev>
+In-Reply-To: <375803@nixpkgs.nixlore.dev>
+References: <375803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375802#issuecomment-2607191818
-X-GitHub-Login: nullcubee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375803#pullrequestreview-2567154742
+X-GitHub-Login: baduhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Prioritising this over #375332, as this is the path upstream is taking.
 
-Command: `nixpkgs-review pr 375802`
+LGTM
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- orca-slicer
-- orca-slicer.debug
+Reviewed-by: baduhai <baduhai@users.noreply.github.com>

@@ -1,81 +1,45 @@
-From: "ners" <ners@gmx.ch>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] console-setup: init at 1.234
-Date: Wed, 22 Jan 2025 20:50:57 +0000
-Message-ID: <375929.patch.025dd66b8724@nixpkgs.nixlore.dev>
-In-Reply-To: <375929@nixpkgs.nixlore.dev>
-References: <375929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] julia_111{,-bin}: 1.11.2 -> 1.11.3
+Date: Wed, 22 Jan 2025 20:52:46 +0000
+Message-ID: <375930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375929/commits/025dd66b8724b793f030ae101f7c7e49bec6d878
-X-GitHub-Login: ners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375930
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/console-setup/package.nix | 56 +++++++++++++++++++++++
- 1 file changed, 56 insertions(+)
- create mode 100644 pkgs/by-name/co/console-setup/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/co/console-setup/package.nix b/pkgs/by-name/co/console-setup/package.nix
-new file mode 100644
-index 000000000000..cf5c554e54cc
---- /dev/null
-+++ b/pkgs/by-name/co/console-setup/package.nix
-@@ -0,0 +1,56 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitLab,
-+  bdfresize,
-+  perl,
-+  unifont,
-+  dejavu_fonts,
-+  otf2bdf,
-+  gitUpdater,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "console-setup";
-+  version = "1.234";
-+
-+  src = fetchFromGitLab {
-+    domain = "salsa.debian.org";
-+    owner = "installer-team";
-+    repo = "console-setup";
-+    tag = finalAttrs.version;
-+    hash = "sha256-Sd2/bSBv7kb7CiPYGdK/3AkZQtIY0bCVSN7pGZzyvfM=";
-+  };
-+
-+  buildInputs = [
-+    bdfresize
-+    otf2bdf
-+    perl
-+  ];
-+
-+  makeFlags = [ "prefix=${placeholder "out"}" ];
-+
-+  enableParallelBuilding = true;
-+
-+  postPatch = ''
-+    patchShebangs .
-+    substituteInPlace Fonts/Makefile --replace-fail '/usr/share/fonts/truetype/dejavu/' '${dejavu_fonts}/share/fonts/truetype/'
-+    ln -s ${unifont}/share/fonts/unifont.bdf Fonts/bdf
-+    substituteInPlace Fonts/Makefile --replace-fail 'rm -f $(fntdir)/bdf/unifont.bdf' ""
-+  '';
-+
-+  preBuild = "make -j$NIX_BUILD_CORES bdf";
-+
-+  installTargets = [ "install-linux" ];
-+
-+  passthru.updateScript = gitUpdater { };
-+
-+  meta = {
-+    description = "Console font and keymap setup program";
-+    homepage = "https://salsa.debian.org/installer-team/console-setup";
-+    license = lib.licenses.gpl2Only;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ ners ];
-+    mainProgram = "setupcon";
-+  };
-+})
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375930
+base-commit: 81dcfeef771d77f0bc5cd8bfe01def33e7839fa9

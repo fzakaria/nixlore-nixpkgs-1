@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] charasay: 3.2.0 -> 3.3.0
-Date: Wed, 22 Jan 2025 22:27:35 +0000
-Message-ID: <375819.r2568426425@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jan 2025 22:27:40 +0000
+Message-ID: <375819.merged.1737584860@nixpkgs.nixlore.dev>
 In-Reply-To: <375819@nixpkgs.nixlore.dev>
 References: <375819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375819#pullrequestreview-2568426425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375819
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 9cca56a3310640ff5fa89e82b29cbd789e19f5ed.

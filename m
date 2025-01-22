@@ -1,15 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "kylecarbs" <kylecarbs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] nodejs_22: 22.12.0 -> 22.13.1
-Date: Wed, 22 Jan 2025 18:01:06 +0000
-Message-ID: <375788.merged.1737568866@nixpkgs.nixlore.dev>
-In-Reply-To: <375788@nixpkgs.nixlore.dev>
-References: <375788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coder: 2.18.2 -> 2.18.3
+Date: Wed, 22 Jan 2025 18:04:39 +0000
+Message-ID: <375753.r2567926892@nixpkgs.nixlore.dev>
+In-Reply-To: <375753@nixpkgs.nixlore.dev>
+References: <375753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375788
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375753#pullrequestreview-2567926892
+X-GitHub-Login: kylecarbs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 6e147e7593aa077cb1879fbf9febd14909e5563b.
+Approved.
+
+Reviewed-by: kylecarbs <kylecarbs@users.noreply.github.com>

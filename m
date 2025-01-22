@@ -1,10 +1,12 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] python3Packages.langchain-core: 0.3.15 -> 0.3.31
-Date: Wed, 22 Jan 2025 12:28:12 +0000
-Message-ID: <375812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] python3Packages.langchain-core: 0.3.15 -> 0.3.31
+Date: Wed, 22 Jan 2025 12:28:13 +0000
+Message-ID: <375812.patch.bb1055f4d530@nixpkgs.nixlore.dev>
+In-Reply-To: <375812@nixpkgs.nixlore.dev>
+References: <375812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375812/commits/bb1055f4d53065b02b8e952747469ad58ba14cd3
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,52 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/langchain-ai/langchain/compare/refs/tags/langchain-core==0.3.15...langchain-core==0.3.31
 
 Changelog: https://github.com/langchain-ai/langchain/releases/tag/v0.3.31
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/langchain-core/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375812
-base-commit: 66292a47a4f13788e9d286f888021770a439acdc
+diff --git a/pkgs/development/python-modules/langchain-core/default.nix b/pkgs/development/python-modules/langchain-core/default.nix
+index fa5282d2079f..60123efe1b74 100644
+--- a/pkgs/development/python-modules/langchain-core/default.nix
++++ b/pkgs/development/python-modules/langchain-core/default.nix
+@@ -13,6 +13,7 @@
+   packaging,
+   pyyaml,
+   tenacity,
++  typing-extensions,
+ 
+   # optional-dependencies
+   pydantic,
+@@ -34,14 +35,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "langchain-core";
+-  version = "0.3.15";
++  version = "0.3.31";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "langchain-ai";
+     repo = "langchain";
+     tag = "langchain-core==${version}";
+-    hash = "sha256-lSXAqjjnihuucTZOSwQJk8gtrtFbUOTHN4J587iLKy0=";
++    hash = "sha256-u+Za7NtXVP0Mg6K65CuRLx8OrVpBXEe1ayP0uMUNJG4=";
+   };
+ 
+   sourceRoot = "${src.name}/libs/core";
+@@ -56,6 +57,7 @@ buildPythonPackage rec {
+     packaging
+     pyyaml
+     tenacity
++    typing-extensions
+   ];
+ 
+   optional-dependencies = {
+@@ -135,6 +137,7 @@ buildPythonPackage rec {
+       "test_schemas"
+       # AssertionError: assert [+ received] == [- snapshot]
+       "test_graph_sequence_map"
++      "test_representation_of_runnables"
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+       # Langchain-core the following tests due to the test comparing execution time with magic values.

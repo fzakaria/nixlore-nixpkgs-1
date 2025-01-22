@@ -1,73 +1,297 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] sweethome3d: add darwin support
-Date: Wed, 22 Jan 2025 06:57:46 +0000
-Message-ID: <375760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sweethome3d: rename `default.nix` to `linux.nix`
+Date: Wed, 22 Jan 2025 06:57:47 +0000
+Message-ID: <375760.patch.13d30d31a976@nixpkgs.nixlore.dev>
+In-Reply-To: <375760@nixpkgs.nixlore.dev>
+References: <375760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375760/commits/13d30d31a976fba3aadd2afb5a7ade4221c9431f
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Made a derivation for Darwin that runs `ant macosxBundle` which produces a macOS compatible application. Added wrapper to allow for `nix run`.
-
-Closes #359837
-
-https://github.com/user-attachments/assets/d44972f6-b029-46cf-b814-50f61037e79b
-
-### `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 375760`
-
 ---
-#### `x86_64-linux`
+ .../applications/misc/sweethome3d/default.nix | 132 ------------------
+ pkgs/applications/misc/sweethome3d/linux.nix  | 132 ++++++++++++++++++
+ 2 files changed, 132 insertions(+), 132 deletions(-)
+ delete mode 100644 pkgs/applications/misc/sweethome3d/default.nix
+ create mode 100644 pkgs/applications/misc/sweethome3d/linux.nix
 
-  :white_check_mark: 3 packages built:
-
-- sweethome3d.application
-- sweethome3d.furniture-editor
-- sweethome3d.textures-editor
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- sweethome3d.application
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375760
-base-commit: 57eeea13be1064e24f2a41b57ff1224861ae1747
+diff --git a/pkgs/applications/misc/sweethome3d/default.nix b/pkgs/applications/misc/sweethome3d/default.nix
+deleted file mode 100644
+index 0016e7ab4fec..000000000000
+--- a/pkgs/applications/misc/sweethome3d/default.nix
++++ /dev/null
+@@ -1,132 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchzip
+-, fetchurl
+-, makeWrapper
+-, makeDesktopItem
+-, jdk
+-, ant
+-, stripJavaArchivesHook
+-, gtk3
+-, gsettings-desktop-schemas
+-, p7zip
+-, autoPatchelfHook
+-, libXxf86vm
+-, libGL
+-}:
+-
+-let
+-
+-  # TODO: Should we move this to `lib`? Seems like its would be useful in many cases.
+-  extensionOf = filePath:
+-    lib.concatStringsSep "." (lib.tail (lib.splitString "." (builtins.baseNameOf filePath)));
+-
+-  installIcons = iconName: icons: lib.concatStringsSep "\n" (lib.mapAttrsToList (size: iconFile: ''
+-    mkdir -p "$out/share/icons/hicolor/${size}/apps"
+-    ln -s -T "${iconFile}" "$out/share/icons/hicolor/${size}/apps/${iconName}.${extensionOf iconFile}"
+-  '') icons);
+-
+-  mkSweetHome3D =
+-  { pname, module, version, src, license, description, desktopName, icons }:
+-
+-  stdenv.mkDerivation rec {
+-    inherit pname version src description;
+-    exec = lib.toLower module;
+-    sweethome3dItem = makeDesktopItem {
+-      inherit exec desktopName;
+-      name = pname;
+-      icon = pname;
+-      comment =  description;
+-      genericName = "Computer Aided (Interior) Design";
+-      categories = [ "Graphics" "2DGraphics" "3DGraphics" ];
+-    };
+-
+-    postPatch = ''
+-      addAutoPatchelfSearchPath ${jdk}/lib/openjdk/lib/
+-      autoPatchelf lib
+-
+-      # Nix cannot see the runtime references to the paths we just patched in
+-      # once they've been compressed into the .jar. Scan for and remember them
+-      # as plain text so they don't get overlooked.
+-      find . -name '*.so' | xargs strings | { grep '/nix/store' || :; } >> ./.jar-paths
+-    '';
+-
+-    nativeBuildInputs = [ makeWrapper autoPatchelfHook stripJavaArchivesHook ];
+-    buildInputs = [ ant jdk p7zip gtk3 gsettings-desktop-schemas libXxf86vm ];
+-
+-    # upstream targets Java 7 by default
+-    env.ANT_ARGS = "-DappletClassSource=8 -DappletClassTarget=8 -DclassSource=8 -DclassTarget=8";
+-
+-    buildPhase = ''
+-      runHook preBuild
+-
+-      ant furniture textures help
+-      mkdir -p $out/share/{java,applications}
+-      mv "build/"*.jar $out/share/java/.
+-      ant
+-
+-      runHook postBuild
+-    '';
+-
+-    installPhase = ''
+-      runHook preInstall
+-
+-      mkdir -p $out/bin
+-      cp install/${module}-${version}.jar $out/share/java/.
+-
+-      ${installIcons pname icons}
+-
+-      cp "${sweethome3dItem}/share/applications/"* $out/share/applications
+-
+-      makeWrapper ${jdk}/bin/java $out/bin/$exec \
+-        --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS:${gtk3.out}/share:${gsettings-desktop-schemas}/share:$out/share:$GSETTINGS_SCHEMAS_PATH" \
+-        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libGL ]}" \
+-        --add-flags "-Dsun.java2d.opengl=true -jar $out/share/java/${module}-${version}.jar -cp $out/share/java/Furniture.jar:$out/share/java/Textures.jar:$out/share/java/Help.jar -d${toString stdenv.hostPlatform.parsed.cpu.bits}"
+-
+-
+-      # remember the store paths found inside the .jar libraries. note that
+-      # which file they are in does not matter in particular, just that some
+-      # file somewhere lists them in plain-text
+-      mkdir -p $out/nix-support
+-      cp .jar-paths $out/nix-support/depends
+-
+-      runHook postInstall
+-    '';
+-
+-    dontStrip = true;
+-
+-    meta = {
+-      homepage = "http://www.sweethome3d.com/index.jsp";
+-      inherit description;
+-      inherit license;
+-      maintainers = [ lib.maintainers.edwtjo ];
+-      platforms = lib.platforms.linux;
+-      mainProgram = exec;
+-    };
+-  };
+-in {
+-
+-  application = mkSweetHome3D rec {
+-    pname = lib.toLower module + "-application";
+-    version = "7.5";
+-    module = "SweetHome3D";
+-    description = "Design and visualize your future home";
+-    license = lib.licenses.gpl2Plus;
+-    src = fetchzip {
+-      url = "mirror://sourceforge/sweethome3d/${module}-${version}-src.zip";
+-      hash = "sha256-+rAhq5sFXC34AMYCcdAYZzrUa3LDy4S5Zid4DlEVvTQ=";
+-    };
+-    desktopName = "Sweet Home 3D";
+-    icons = {
+-      "32x32" = fetchurl {
+-        url = "http://sweethome3d.cvs.sourceforge.net/viewvc/sweethome3d/SweetHome3D/deploy/SweetHome3DIcon32x32.png";
+-        sha256 = "1r2fhfg27mx00nfv0qj66rhf719s2g1vhdis7bdc9mqk9x0mb0ir";
+-      };
+-      "48x48" = fetchurl {
+-        url = "http://sweethome3d.cvs.sourceforge.net/viewvc/sweethome3d/SweetHome3D/deploy/SweetHome3DIcon48x48.png";
+-        sha256 = "1ap6d75dyqqvx21wddvn8vw2apq3v803vmbxdriwd0dw9rq3zn4g";
+-      };
+-    };
+-  };
+-
+-}
+diff --git a/pkgs/applications/misc/sweethome3d/linux.nix b/pkgs/applications/misc/sweethome3d/linux.nix
+new file mode 100644
+index 000000000000..0016e7ab4fec
+--- /dev/null
++++ b/pkgs/applications/misc/sweethome3d/linux.nix
+@@ -0,0 +1,132 @@
++{ lib
++, stdenv
++, fetchzip
++, fetchurl
++, makeWrapper
++, makeDesktopItem
++, jdk
++, ant
++, stripJavaArchivesHook
++, gtk3
++, gsettings-desktop-schemas
++, p7zip
++, autoPatchelfHook
++, libXxf86vm
++, libGL
++}:
++
++let
++
++  # TODO: Should we move this to `lib`? Seems like its would be useful in many cases.
++  extensionOf = filePath:
++    lib.concatStringsSep "." (lib.tail (lib.splitString "." (builtins.baseNameOf filePath)));
++
++  installIcons = iconName: icons: lib.concatStringsSep "\n" (lib.mapAttrsToList (size: iconFile: ''
++    mkdir -p "$out/share/icons/hicolor/${size}/apps"
++    ln -s -T "${iconFile}" "$out/share/icons/hicolor/${size}/apps/${iconName}.${extensionOf iconFile}"
++  '') icons);
++
++  mkSweetHome3D =
++  { pname, module, version, src, license, description, desktopName, icons }:
++
++  stdenv.mkDerivation rec {
++    inherit pname version src description;
++    exec = lib.toLower module;
++    sweethome3dItem = makeDesktopItem {
++      inherit exec desktopName;
++      name = pname;
++      icon = pname;
++      comment =  description;
++      genericName = "Computer Aided (Interior) Design";
++      categories = [ "Graphics" "2DGraphics" "3DGraphics" ];
++    };
++
++    postPatch = ''
++      addAutoPatchelfSearchPath ${jdk}/lib/openjdk/lib/
++      autoPatchelf lib
++
++      # Nix cannot see the runtime references to the paths we just patched in
++      # once they've been compressed into the .jar. Scan for and remember them
++      # as plain text so they don't get overlooked.
++      find . -name '*.so' | xargs strings | { grep '/nix/store' || :; } >> ./.jar-paths
++    '';
++
++    nativeBuildInputs = [ makeWrapper autoPatchelfHook stripJavaArchivesHook ];
++    buildInputs = [ ant jdk p7zip gtk3 gsettings-desktop-schemas libXxf86vm ];
++
++    # upstream targets Java 7 by default
++    env.ANT_ARGS = "-DappletClassSource=8 -DappletClassTarget=8 -DclassSource=8 -DclassTarget=8";
++
++    buildPhase = ''
++      runHook preBuild
++
++      ant furniture textures help
++      mkdir -p $out/share/{java,applications}
++      mv "build/"*.jar $out/share/java/.
++      ant
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out/bin
++      cp install/${module}-${version}.jar $out/share/java/.
++
++      ${installIcons pname icons}
++
++      cp "${sweethome3dItem}/share/applications/"* $out/share/applications
++
++      makeWrapper ${jdk}/bin/java $out/bin/$exec \
++        --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS:${gtk3.out}/share:${gsettings-desktop-schemas}/share:$out/share:$GSETTINGS_SCHEMAS_PATH" \
++        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libGL ]}" \
++        --add-flags "-Dsun.java2d.opengl=true -jar $out/share/java/${module}-${version}.jar -cp $out/share/java/Furniture.jar:$out/share/java/Textures.jar:$out/share/java/Help.jar -d${toString stdenv.hostPlatform.parsed.cpu.bits}"
++
++
++      # remember the store paths found inside the .jar libraries. note that
++      # which file they are in does not matter in particular, just that some
++      # file somewhere lists them in plain-text
++      mkdir -p $out/nix-support
++      cp .jar-paths $out/nix-support/depends
++
++      runHook postInstall
++    '';
++
++    dontStrip = true;
++
++    meta = {
++      homepage = "http://www.sweethome3d.com/index.jsp";
++      inherit description;
++      inherit license;
++      maintainers = [ lib.maintainers.edwtjo ];
++      platforms = lib.platforms.linux;
++      mainProgram = exec;
++    };
++  };
++in {
++
++  application = mkSweetHome3D rec {
++    pname = lib.toLower module + "-application";
++    version = "7.5";
++    module = "SweetHome3D";
++    description = "Design and visualize your future home";
++    license = lib.licenses.gpl2Plus;
++    src = fetchzip {
++      url = "mirror://sourceforge/sweethome3d/${module}-${version}-src.zip";
++      hash = "sha256-+rAhq5sFXC34AMYCcdAYZzrUa3LDy4S5Zid4DlEVvTQ=";
++    };
++    desktopName = "Sweet Home 3D";
++    icons = {
++      "32x32" = fetchurl {
++        url = "http://sweethome3d.cvs.sourceforge.net/viewvc/sweethome3d/SweetHome3D/deploy/SweetHome3DIcon32x32.png";
++        sha256 = "1r2fhfg27mx00nfv0qj66rhf719s2g1vhdis7bdc9mqk9x0mb0ir";
++      };
++      "48x48" = fetchurl {
++        url = "http://sweethome3d.cvs.sourceforge.net/viewvc/sweethome3d/SweetHome3D/deploy/SweetHome3DIcon48x48.png";
++        sha256 = "1ap6d75dyqqvx21wddvn8vw2apq3v803vmbxdriwd0dw9rq3zn4g";
++      };
++    };
++  };
++
++}

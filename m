@@ -1,49 +1,31 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "wuyoli" <wuyoli@tilde.team>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] gg-jj: fetchCargoTarball -> fetchCargoVendor
-Date: Wed, 22 Jan 2025 21:28:33 +0000
-Message-ID: <375938.patch.1c20ce41fbe9@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] elmerfem: fix build
+Date: Wed, 22 Jan 2025 21:28:34 +0000
+Message-ID: <375938.patch.9d6d377ddc59@nixpkgs.nixlore.dev>
 In-Reply-To: <375938@nixpkgs.nixlore.dev>
 References: <375938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938/commits/1c20ce41fbe991cf25c7e175b4b72b06fd43a896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938/commits/9d6d377ddc59b586461c6b3fd9a4e494fbdebe3a
 X-GitHub-Login: nadiaholmquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cargo 1.84.0 seems to have changed the output format of cargo vendor
-again, once again invalidating fetchCargoTarball FOD hashes.  It's
-time to fix this once and for all, switching across the board to
-fetchCargoVendor, which is not dependent on cargo vendor's output
-format.
 ---
- pkgs/by-name/gg/gg-jj/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/by-name/el/elmerfem/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/gg/gg-jj/package.nix b/pkgs/by-name/gg/gg-jj/package.nix
-index 40b4f551ff1f..ff2c5240a4bc 100644
---- a/pkgs/by-name/gg/gg-jj/package.nix
-+++ b/pkgs/by-name/gg/gg-jj/package.nix
-@@ -37,13 +37,18 @@ stdenv.mkDerivation (finalAttrs: {
-   buildAndTestSubdir = "src-tauri";
+diff --git a/pkgs/by-name/el/elmerfem/package.nix b/pkgs/by-name/el/elmerfem/package.nix
+index 820781d98759..6c467fc19761 100644
+--- a/pkgs/by-name/el/elmerfem/package.nix
++++ b/pkgs/by-name/el/elmerfem/package.nix
+@@ -58,6 +58,8 @@ stdenv.mkDerivation rec {
  
-   # FIXME: Switch back to cargoHash when https://github.com/NixOS/nixpkgs/issues/356811 is fixed
--  cargoDeps = rustPlatform.fetchCargoTarball {
--    inherit (finalAttrs) pname version src patches;
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs)
-+      pname
-+      version
-+      src
-+      patches
-+      ;
-     # Tries to apply patches inside cargoRoot.
-     prePatch = "pushd ..";
-     postPatch = "popd";
-     sourceRoot = "${finalAttrs.src.name}/${finalAttrs.cargoRoot}";
--    hash = "sha256-inwETdMRKmJklkdjkcGuJuHaXwa5GyJEk7zo2r2li+M=";
-+    hash = "sha256-zEYU5l57VxVKKhoGfa77kT05vwoLyAu9eyt7C9dhAGM=";
-   };
+   storepath = placeholder "out";
  
-   npmDeps = fetchNpmDeps {
++  NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
++
+   cmakeFlags = [
+     "-DELMER_INSTALL_LIB_DIR=${storepath}/lib"
+     "-DWITH_OpenMP:BOOLEAN=TRUE"

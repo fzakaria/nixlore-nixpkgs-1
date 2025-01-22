@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wyoming-faster-whisper: set mainProgram
-Date: Wed, 22 Jan 2025 12:02:38 +0000
-Message-ID: <375798.merged.1737547358@nixpkgs.nixlore.dev>
-In-Reply-To: <375798@nixpkgs.nixlore.dev>
-References: <375798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] diebahn: 2.7.1 -> 2.7.2
+Date: Wed, 22 Jan 2025 12:03:14 +0000
+Message-ID: <375807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375798
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375807
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66292a47a4f13788e9d286f888021770a439acdc.
+Bot-based backport to `release-24.11`, triggered by a label in #375679.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375807
+base-commit: 9b6cdf829fdef63efed466cf537c838dc685da41

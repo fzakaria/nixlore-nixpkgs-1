@@ -1,27 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita: switch to openexr_3
-Date: Wed, 22 Jan 2025 13:25:02 +0000
-Message-ID: <375828.c2607244710@nixpkgs.nixlore.dev>
-In-Reply-To: <375828@nixpkgs.nixlore.dev>
-References: <375828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.molecule: 24.12.0 -> 25.1.0
+Date: Wed, 22 Jan 2025 13:26:16 +0000
+Message-ID: <375697.merged.1737552376@nixpkgs.nixlore.dev>
+In-Reply-To: <375697@nixpkgs.nixlore.dev>
+References: <375697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375828#issuecomment-2607244710
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375697
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 375828`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- krita
-- krita-plugin-gmic
+Merged into master as a910ca0ea5b9ae5079d689e641a368d819f2b710.

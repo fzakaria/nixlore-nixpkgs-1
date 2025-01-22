@@ -1,41 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] python3Packages.std-uritemplate: 1.0.6 -> 2.0.1
-Date: Wed, 22 Jan 2025 11:44:45 +0000
-Message-ID: <375797.patch.9fb5889873bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] python3Packages.strawberry-django: 0.47.1 -> 0.55.0
+Date: Wed, 22 Jan 2025 11:44:46 +0000
+Message-ID: <375797.patch.ed314a8530a7@nixpkgs.nixlore.dev>
 In-Reply-To: <375797@nixpkgs.nixlore.dev>
 References: <375797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375797/commits/9fb5889873bf051fce9ffa6d5d518485b7e71007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375797/commits/ed314a8530a7a86eb76335b3757e2aa530c28f4d
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/std-uritemplate/std-uritemplate/releases/tag/2.0.1
+https://github.com/strawberry-graphql/strawberry-django/blob/v0.55.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/std-uritemplate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/strawberry-django/default.nix          | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/std-uritemplate/default.nix b/pkgs/development/python-modules/std-uritemplate/default.nix
-index b6c195ebf9d4..873aca0aa29c 100644
---- a/pkgs/development/python-modules/std-uritemplate/default.nix
-+++ b/pkgs/development/python-modules/std-uritemplate/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/strawberry-django/default.nix b/pkgs/development/python-modules/strawberry-django/default.nix
+index ea6326714e57..55d300101f5f 100644
+--- a/pkgs/development/python-modules/strawberry-django/default.nix
++++ b/pkgs/development/python-modules/strawberry-django/default.nix
+@@ -26,14 +26,14 @@
  
  buildPythonPackage rec {
-   pname = "std-uritemplate";
--  version = "1.0.6";
-+  version = "2.0.1";
+   pname = "strawberry-django";
+-  version = "0.47.1";
++  version = "0.55.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "std_uritemplate";
-     inherit version;
--    hash = "sha256-m+1iEgSp27R/ieqVjJfEY9FfKLzLyAGquMmw11cZ7GI=";
-+    hash = "sha256-9GhK4FAWfiN+1YGUIxOYk+C1t/CNxrdGe7o/3WRgi+g=";
+   src = fetchFromGitHub {
+     owner = "strawberry-graphql";
+     repo = "strawberry-django";
+-    rev = "v${version}";
+-    hash = "sha256-N7/EJ1AQ2xUJCEX6/xtyH1o/CuDzlvrUtpoDLq+H1WU=";
++    tag = "v${version}";
++    hash = "sha256-Em6GEYSdVEFkoVa+qI+xN369FOLH9hpEXeMKn9xUCac=";
    };
  
-   build-system = [ poetry-core ];
+   build-system = [
+@@ -72,7 +72,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Strawberry GraphQL Django extension";
+     homepage = "https://github.com/strawberry-graphql/strawberry-django";
+-    changelog = "https://github.com/strawberry-graphql/strawberry-django/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/strawberry-graphql/strawberry-django/blob/${src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ minijackson ];
+   };

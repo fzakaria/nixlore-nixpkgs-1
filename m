@@ -1,17 +1,17 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "TheColorman" <TheColorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: 9.5 -> 9.6
-Date: Wed, 22 Jan 2025 09:36:33 +0000
-Message-ID: <375757.r2566676090@nixpkgs.nixlore.dev>
-In-Reply-To: <375757@nixpkgs.nixlore.dev>
-References: <375757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yafc-ce: 2.5.0 -> 2.6.0
+Date: Wed, 22 Jan 2025 09:37:28 +0000
+Message-ID: <375683.c2606732128@nixpkgs.nixlore.dev>
+In-Reply-To: <375683@nixpkgs.nixlore.dev>
+References: <375683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375757#pullrequestreview-2566676090
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375683#issuecomment-2606732128
+X-GitHub-Login: TheColorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Successfully built and tested, all tested functionality works.
 
-Reviewed-by: dasJ <dasJ@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

@@ -1,45 +1,78 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.pydub: fix build
-Date: Wed, 22 Jan 2025 02:20:40 +0000
-Message-ID: <375715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.pydub: fix build
+Date: Wed, 22 Jan 2025 02:20:41 +0000
+Message-ID: <375715.patch.9bd11382cefc@nixpkgs.nixlore.dev>
+In-Reply-To: <375715@nixpkgs.nixlore.dev>
+References: <375715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375715/commits/9bd11382cefcd0b35fde6104f9ed2045938ce748
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pydub/default.nix          | 23 +++++++++++++------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375715
-base-commit: 32dd05c15752b3b1757f7b8f8fe3488130a339bf
+diff --git a/pkgs/development/python-modules/pydub/default.nix b/pkgs/development/python-modules/pydub/default.nix
+index 868173a6c4bd..2dbd1ab1a39c 100644
+--- a/pkgs/development/python-modules/pydub/default.nix
++++ b/pkgs/development/python-modules/pydub/default.nix
+@@ -3,10 +3,10 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   fetchpatch,
++  audioop-lts,
+   ffmpeg-full,
+   pytestCheckHook,
+-  pythonOlder,
+-  setuptools,
++  setuptools-scm,
+   substituteAll,
+ }:
+ 
+@@ -15,8 +15,6 @@ buildPythonPackage rec {
+   version = "0.25.1";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchFromGitHub {
+     owner = "jiaaro";
+     repo = "pydub";
+@@ -40,7 +38,18 @@ buildPythonPackage rec {
+     })
+   ];
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [
++    setuptools-scm
++  ];
++
++  dependencies = [
++    # in-tree re-implementation has a bug in import statement:
++    # https://github.com/jiaaro/pydub/issues/815
++    # Note: even if import is fixed, there are reports that the in-tree code
++    # has additional problems in how it parses audio files. Hence, using the
++    # external audioop-lts package instead.
++    audioop-lts
++  ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+@@ -54,11 +63,11 @@ buildPythonPackage rec {
+ 
+   pytestFlagsArray = [ "test/test.py" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Manipulate audio with a simple and easy high level interface";
+     homepage = "http://pydub.com";
+     changelog = "https://github.com/jiaaro/pydub/blob/v${version}/CHANGELOG.md";
+-    license = licenses.mit;
++    license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+ }

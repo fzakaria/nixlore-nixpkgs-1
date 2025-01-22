@@ -1,38 +1,27 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python313Packages.sigstore: 3.5.3 -> 3.6.1
-Date: Wed, 22 Jan 2025 17:27:56 +0000
-Message-ID: <374983.rc1925705308@nixpkgs.nixlore.dev>
-In-Reply-To: <374983.patch.a1009efabf31@nixpkgs.nixlore.dev>
-References: <374983@nixpkgs.nixlore.dev> <374983.patch.a1009efabf31@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waytrogen: init at 0.5.8
+Date: Wed, 22 Jan 2025 17:28:55 +0000
+Message-ID: <374883.rc1925706599@nixpkgs.nixlore.dev>
+In-Reply-To: <374883.patch.3473edffb04c@nixpkgs.nixlore.dev>
+References: <374883@nixpkgs.nixlore.dev> <374883.patch.3473edffb04c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374983#discussion_r1925705308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374883#discussion_r1925706599
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rfc3161-client/default.nix b/pkgs/development/python-modules/rfc3161-client/default.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/by-name/wa/waytrogen/package.nix b/pkgs/by-name/wa/waytrogen/package.nix
+> @@ -0,0 +1,58 @@
 > [...]
 > +
-> +  src = fetchPypi {
-> +    pname = "rfc3161_client";
-> +    inherit version;
-> +    hash = "sha256-YmYZ0SFUx5PANPxy/bBQQ7actMonjNsLiJGU6Hr3Fys=";
-> +  };
+> +  postBuild = ''
+> +    install -Dm644 org.Waytrogen.Waytrogen.gschema.xml -t $out/share/gsettings-schemas/$name/glib-2.0/schemas
+> +    glib-compile-schemas $out/share/gsettings-schemas/$name/glib-2.0/schemas
+> +  '';
 > +
-> +  pyproject = true;
+> +  postInstall = ''
+> +    install -Dm644 waytrogen.desktop $out/share/applications/waytrogen.desktop
 
-```suggestion
-  version = "1.0.0";
-  pyproject = true;
-
-  src = fetchPypi {
-    pname = "rfc3161_client";
-    inherit version;
-    hash = "sha256-YmYZ0SFUx5PANPxy/bBQQ7actMonjNsLiJGU6Hr3Fys=";
-  };
-
-```
-Any reason for not using `fetchFromGitHub` ?
+Shouldn't this be done only if `stdenv.hostPlatform.isLinux` ?

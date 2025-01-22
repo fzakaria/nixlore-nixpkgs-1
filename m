@@ -1,17 +1,47 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1306 -> 3.0.1308
+Subject: Re: [PATCH 0/1] mistral-rs: 0.3.2 -> 0.4.0
 Date: Wed, 22 Jan 2025 22:30:39 +0000
-Message-ID: <375881.r2568430456@nixpkgs.nixlore.dev>
-In-Reply-To: <375881@nixpkgs.nixlore.dev>
-References: <375881@nixpkgs.nixlore.dev>
+Message-ID: <375942.c2608402320@nixpkgs.nixlore.dev>
+In-Reply-To: <375942@nixpkgs.nixlore.dev>
+References: <375942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375881#pullrequestreview-2568430456
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375942#issuecomment-2608402320
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375942`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mistral-rs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mistral-rs
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mistral-rs
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mistral-rs

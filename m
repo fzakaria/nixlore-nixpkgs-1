@@ -1,12 +1,12 @@
 From: "misilelaboratory" <misileminecord@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] perl: 5.40.0 -> 5.40.1
-Date: Wed, 22 Jan 2025 12:39:21 +0000
-Message-ID: <375815.patch.702d03842740@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] perl538: 5.38.2 -> 5.38.3
+Date: Wed, 22 Jan 2025 12:39:22 +0000
+Message-ID: <375815.patch.f5bc15e44959@nixpkgs.nixlore.dev>
 In-Reply-To: <375815@nixpkgs.nixlore.dev>
 References: <375815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375815/commits/702d03842740b572ee77bfb3d949ef0929a756d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375815/commits/f5bc15e449594009d67dbb5b02103e1d9c018252
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,17 +18,17 @@ Signed-off-by: misilelaboratory <misileminecord@gmail.com>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
-index 8fd99172be10..3c27f488b361 100644
+index 3c27f488b361..5c9034a0472a 100644
 --- a/pkgs/development/interpreters/perl/default.nix
 +++ b/pkgs/development/interpreters/perl/default.nix
-@@ -65,8 +65,8 @@ in rec {
+@@ -57,8 +57,8 @@ in rec {
    # Maint version
-   perl540 = callPackage ./interpreter.nix {
-     self = perl540;
--    version = "5.40.0";
--    sha256 = "sha256-x0A0jzVzljJ6l5XT6DI7r9D+ilx4NfwcuroMyN/nFh8=";
-+    version = "5.40.1";
-+    sha256 = "sha256-AvjEW7N57Qw951FPrUjHFP1Gvo8LU2v9UyAFAWWh7iY=";
+   perl538 = callPackage ./interpreter.nix {
+     self = perl538;
+-    version = "5.38.2";
+-    sha256 = "sha256-oKMVNEUet7g8fWWUpJdUOlTUiLyQygD140diV39AZV4=";
++    version = "5.38.3";
++    sha256 = "sha256-ioAzhZ3R116wyRWO7dc4TfGva0aipOhQc7B+bMfFuHM=";
      inherit passthruFun;
    };
- }
+ 

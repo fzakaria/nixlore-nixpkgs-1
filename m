@@ -1,17 +1,26 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.astropy: Use 'ci' hypothesis-profile & reenable flaky tests
-Date: Wed, 22 Jan 2025 15:24:48 +0000
-Message-ID: <375791.r2567537291@nixpkgs.nixlore.dev>
-In-Reply-To: <375791@nixpkgs.nixlore.dev>
-References: <375791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scala-cli: 1.5.4 -> 1.6.1
+Date: Wed, 22 Jan 2025 15:26:42 +0000
+Message-ID: <375861.c2607549043@nixpkgs.nixlore.dev>
+In-Reply-To: <375861@nixpkgs.nixlore.dev>
+References: <375861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375791#pullrequestreview-2567537291
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375861#issuecomment-2607549043
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would also set `disabled = pythonOlder "3.11";` while we are here. (astropy uses datetime.UTC)
+## `nixpkgs-review` result
 
-LGTM otherwise, thank you for investigating.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375861`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- scala-cli

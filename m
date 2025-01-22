@@ -1,45 +1,51 @@
-From: "Mika Tammi" <mikatammi@gmail.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python3Packages.diffusers: 0.30.3 -> 0.31.0
-Date: Wed, 22 Jan 2025 21:28:07 +0000
-Message-ID: <375938.patch.b05ea29bd8a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] brlaser: Formatting improvements
+Date: Wed, 22 Jan 2025 21:28:08 +0000
+Message-ID: <375938.patch.6c20366c60d5@nixpkgs.nixlore.dev>
 In-Reply-To: <375938@nixpkgs.nixlore.dev>
 References: <375938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938/commits/b05ea29bd8a5ef251c372f0d2dbcb4d83cc1fc75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938/commits/6c20366c60d5813fae50f35c896b999c32b41241
 X-GitHub-Login: nadiaholmquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/diffusers/compare/refs/tags/v0.30.3...v0.31.0
-
-Changelog: https://github.com/huggingface/diffusers/releases/tag/v0.31.0
-
-Signed-off-by: Mika Tammi <mikatammi@gmail.com>
 ---
- pkgs/development/python-modules/diffusers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/br/brlaser/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/diffusers/default.nix b/pkgs/development/python-modules/diffusers/default.nix
-index 1c042fef1c92..5d71a3b96d37 100644
---- a/pkgs/development/python-modules/diffusers/default.nix
-+++ b/pkgs/development/python-modules/diffusers/default.nix
-@@ -40,7 +40,7 @@
- 
- buildPythonPackage rec {
-   pname = "diffusers";
--  version = "0.30.3";
-+  version = "0.31.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -49,7 +49,7 @@ buildPythonPackage rec {
-     owner = "huggingface";
-     repo = "diffusers";
-     tag = "v${version}";
--    hash = "sha256-/3lHJdsNblKb6xX03OluSCApMK3EXJbRLboBk8CjobE=";
-+    hash = "sha256-5Kav5ZcSYLYH2ojGRFAGyyK7NC8Ny99odVPSpVI4atU=";
+diff --git a/pkgs/by-name/br/brlaser/package.nix b/pkgs/by-name/br/brlaser/package.nix
+index fff6673a9cf8..52fa1d766db4 100644
+--- a/pkgs/by-name/br/brlaser/package.nix
++++ b/pkgs/by-name/br/brlaser/package.nix
+@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
    };
  
-   build-system = [ setuptools ];
+   nativeBuildInputs = [ cmake ];
++
+   buildInputs = [
+     zlib
+     cups
+@@ -29,7 +30,7 @@ stdenv.mkDerivation rec {
+     "-DCUPS_DATA_DIR=share/cups"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "CUPS driver for Brother laser printers";
+     longDescription = ''
+       Although most Brother printers support a standard printer language such as PCL or PostScript, not all do. If you have a monochrome Brother laser printer (or multi-function device) and the other open source drivers don't work, this one might help.
+@@ -68,8 +69,8 @@ stdenv.mkDerivation rec {
+           Lenovo M7605D
+     '';
+     homepage = "https://github.com/pdewacht/brlaser";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ StijnDW ];
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ StijnDW ];
+   };
+ }

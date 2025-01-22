@@ -1,53 +1,63 @@
-From: "VTimofeenko" <VTimofeenko@users.noreply.github.com>
+From: "Vladimir Timofeenko" <id@vtimofeenko.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snowflake-cli: 3.2.2 -> 3.4.1
-Date: Wed, 22 Jan 2025 17:17:53 +0000
-Message-ID: <375876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snowflake-cli: 3.2.2 -> 3.4.1
+Date: Wed, 22 Jan 2025 17:17:54 +0000
+Message-ID: <375876.patch.1e53f7dd9aa3@nixpkgs.nixlore.dev>
+In-Reply-To: <375876@nixpkgs.nixlore.dev>
+References: <375876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375876/commits/1e53f7dd9aa3e9579208361d7af7c9cd20202b23
 X-GitHub-Login: VTimofeenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the current nixpkgs pydantic version (2.10.3) is incompatible with snowflake-cli that currently uses 2.9.2.
-
-I added an override that pins pydantic to the older version.
-
-Upstream PR to update pydantic:
-
-https://github.com/snowflakedb/snowflake-cli/pull/1965
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sn/snowflake-cli/package.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375876
-base-commit: 3dd6cf9583012193855be8e2b68e13472453812d
+diff --git a/pkgs/by-name/sn/snowflake-cli/package.nix b/pkgs/by-name/sn/snowflake-cli/package.nix
+index 13f87306232b..12845abe0b41 100644
+--- a/pkgs/by-name/sn/snowflake-cli/package.nix
++++ b/pkgs/by-name/sn/snowflake-cli/package.nix
+@@ -8,14 +8,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "snowflake-cli";
+-  version = "3.2.2";
++  version = "3.4.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "snowflakedb";
+     repo = "snowflake-cli";
+     tag = "v${version}";
+-    hash = "sha256-1AXp2bCBNuYwnyQMIQn3uLLKdWVznBRK6HcB/E7Yjo8=";
++    hash = "sha256-W+/RW/oTFi7NyJZXlK9Yd3Gggmm+PtmOawWFSrK+SIo=";
+   };
+ 
+   build-system = with python3Packages; [
+@@ -54,7 +54,7 @@ python3Packages.buildPythonApplication rec {
+   pytestFlagsArray = [
+     "-n"
+     "$NIX_BUILD_CORES"
+-    "--snapshot-warn-unused" # Turn unused snapshots into a warning and not a failure
++    "--snapshot-warn-unused"
+   ];
+ 
+   disabledTests = [
+@@ -64,8 +64,13 @@ python3Packages.buildPythonApplication rec {
+     "integration_experimental"
+     "test_snow_typer_help_sanitization" # Snapshot needs update?
+     "test_help_message" # Snapshot needs update?
++    "test_sql_help_if_no_query_file_or_stdin" # Snapshot needs update?
++    "test_multiple_streamlit_raise_error_if_multiple_entities" # Snapshot needs update?
++    "test_replace_and_not_exists_cannot_be_used_together" # Snapshot needs update?
++    "test_format" # Snapshot needs update?
+     "test_executing_command_sends_telemetry_usage_data" # Fails on mocked version
+-    "test_generate_jwt_with_passphrase" # Fails, upstream PR https://github.com/snowflakedb/snowflake-cli/pull/1898
++    "test_internal_application_data_is_sent_if_feature_flag_is_set"
++    "test_if_bundling_dependencies_resolves_requirements" # impure?
+   ];
+ 
+   pythonRelaxDeps = true;

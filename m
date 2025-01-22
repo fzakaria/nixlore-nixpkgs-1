@@ -1,15 +1,20 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freebsd.ports: fetchzip -> fetchgit
-Date: Wed, 22 Jan 2025 21:21:26 +0000
-Message-ID: <375894.merged.1737580886@nixpkgs.nixlore.dev>
-In-Reply-To: <375894@nixpkgs.nixlore.dev>
-References: <375894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] freebsd.ports: fetchzip -> fetchgit
+Date: Wed, 22 Jan 2025 21:22:03 +0000
+Message-ID: <375936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375894
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375936
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9bac65246d51a3c55f9f50c97b3231ef4b0a17cd.
+Bot-based backport to `release-24.11`, triggered by a label in #375894.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375936
+base-commit: bc381b122c6fb548fbfaafeb0b0f6f633dcc892a

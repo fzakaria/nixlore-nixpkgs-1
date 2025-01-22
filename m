@@ -1,33 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_25: 2.25.4 -> 2.25.5
-Date: Wed, 22 Jan 2025 14:43:59 +0000
-Message-ID: <375825.c2607436802@nixpkgs.nixlore.dev>
-In-Reply-To: <375825@nixpkgs.nixlore.dev>
-References: <375825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luminance-hdr: switch to openexr_3
+Date: Wed, 22 Jan 2025 14:44:46 +0000
+Message-ID: <375839.c2607438841@nixpkgs.nixlore.dev>
+In-Reply-To: <375839@nixpkgs.nixlore.dev>
+References: <375839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375825#issuecomment-2607436802
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375839#issuecomment-2607438841
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relevant Nix PRs included in this release:
-
-- https://github.com/NixOS/nix/pull/12247
-- https://github.com/NixOS/nix/pull/12260
-- https://github.com/NixOS/nix/pull/12266
-- https://github.com/NixOS/nix/pull/12269
-- https://github.com/NixOS/nix/pull/12280
-- https://github.com/NixOS/nix/pull/12300
-- https://github.com/NixOS/nix/pull/12310
-- https://github.com/NixOS/nix/pull/12319
-
-Relevant Nix issues included in this release:
-
-- https://github.com/NixOS/nix/issues/9708
-- https://github.com/NixOS/nix/issues/12248
-- https://github.com/NixOS/nix/issues/12273#issuecomment-2596069519
-- https://github.com/NixOS/nix/issues/7359
-
-There might be more -- this is just a quick scan of the commit log.
+upstream does not support openexr_3 yet: https://github.com/LuminanceHDR/LuminanceHDR/issues/244. This doesn't look good, although there is a patch to try if we want to keep it alive a bit longer.

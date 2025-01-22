@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/19] wgpu-native: 24.0.0.1 -> 24.0.0.2
-Date: Wed, 22 Jan 2025 00:20:12 +0000
-Message-ID: <375685.patch.9588ecc42984@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/19] bosh-cli: 7.9.3 -> 7.9.4
+Date: Wed, 22 Jan 2025 00:20:13 +0000
+Message-ID: <375685.patch.62e3894de93d@nixpkgs.nixlore.dev>
 In-Reply-To: <375685@nixpkgs.nixlore.dev>
 References: <375685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375685/commits/9588ecc42984b527cec578d6c18230d2449e376e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375685/commits/62e3894de93d928f363844a729e95208926f85c8
 X-GitHub-Login: nelzblooket
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wg/wgpu-native/package.nix | 4 ++--
+ pkgs/by-name/bo/bosh-cli/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wg/wgpu-native/package.nix b/pkgs/by-name/wg/wgpu-native/package.nix
-index a0675ea486de..696b4ac4afdf 100644
---- a/pkgs/by-name/wg/wgpu-native/package.nix
-+++ b/pkgs/by-name/wg/wgpu-native/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/by-name/bo/bosh-cli/package.nix b/pkgs/by-name/bo/bosh-cli/package.nix
+index a83123aa3367..65e30e9c8014 100644
+--- a/pkgs/by-name/bo/bosh-cli/package.nix
++++ b/pkgs/by-name/bo/bosh-cli/package.nix
+@@ -9,13 +9,13 @@
+ buildGoModule rec {
+   pname = "bosh-cli";
  
- rustPlatform.buildRustPackage rec {
-   pname = "wgpu-native";
--  version = "24.0.0.1";
-+  version = "24.0.0.2";
+-  version = "7.9.3";
++  version = "7.9.4";
  
    src = fetchFromGitHub {
-     owner = "gfx-rs";
-     repo = "wgpu-native";
-     tag = "v${version}";
--    hash = "sha256-hCGLOMsX83VxgNIhkBouN551XgH9Vd/ndaIZP0SY+kc=";
-+    hash = "sha256-3Z9LBmFBVZD8e65OwBuzg1S/q/5Qq9Zu0tjiWPm2inc=";
-     fetchSubmodules = true;
+     owner = "cloudfoundry";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-ESM0DpCW97ulo5U/RCEaiKz1C5FeXflB7f/OlJaRwIQ=";
++    sha256 = "sha256-GTxl0lsM1BMWTUAQfNYkJupDUCnXWavTnRZrkaCRpPc=";
    };
+   vendorHash = null;
  

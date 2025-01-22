@@ -1,19 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildPython*: restructure in preparation for fixed-point argument support and `overridePythonAttrs` deprecation
-Date: Wed, 22 Jan 2025 21:44:05 +0000
-Message-ID: <375921.c2608332695@nixpkgs.nixlore.dev>
-In-Reply-To: <375921@nixpkgs.nixlore.dev>
-References: <375921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opcr-policy: 0.2.19 -> 0.2.22
+Date: Wed, 22 Jan 2025 21:53:38 +0000
+Message-ID: <375633.r2568375314@nixpkgs.nixlore.dev>
+In-Reply-To: <375633@nixpkgs.nixlore.dev>
+References: <375633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375921#issuecomment-2608332695
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375633#pullrequestreview-2568375314
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 375921`
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

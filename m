@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "acuteaangle" <acuteaangle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pineflash: init at 0.5.5
-Date: Wed, 22 Jan 2025 17:26:40 +0000
-Message-ID: <369458.rc1925703558@nixpkgs.nixlore.dev>
-In-Reply-To: <369458.patch.06489c0fa2b6@nixpkgs.nixlore.dev>
-References: <369458@nixpkgs.nixlore.dev> <369458.patch.06489c0fa2b6@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jan 2025 19:29:23 +0000
+Message-ID: <369458.rc1925857211@nixpkgs.nixlore.dev>
+In-Reply-To: <369458.rc1925703558@nixpkgs.nixlore.dev>
+References: <369458@nixpkgs.nixlore.dev> <369458.rc1925703558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369458#discussion_r1925703558
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369458#discussion_r1925857211
+X-GitHub-Login: acuteaangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    ./fix_pkexec_path.patch
 > +  ];
 
-Why not using `substituteInPlace` for this too ?
+Perhaps it’s just a personal preference, but I perceive the patches as more durable / likely to fail loudly if they no longer apply as intended. I couldn’t (practically) use a patch for the executable paths, since it needed string interpolation.
+Of course, it would be easy to use `substituteInPlace` for this as well, if consistency is preferred.

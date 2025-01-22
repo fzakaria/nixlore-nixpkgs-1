@@ -1,15 +1,19 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.http2-client: fix bounds
-Date: Wed, 22 Jan 2025 09:38:24 +0000
-Message-ID: <375138.merged.1737538704@nixpkgs.nixlore.dev>
-In-Reply-To: <375138@nixpkgs.nixlore.dev>
-References: <375138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] nodejs_23: 23.5.0 -> 23.6.0
+Date: Wed, 22 Jan 2025 09:38:37 +0000
+Message-ID: <375494.r2566681223@nixpkgs.nixlore.dev>
+In-Reply-To: <375494@nixpkgs.nixlore.dev>
+References: <375494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375138
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375494#pullrequestreview-2566681223
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 5b5bda32f67901a3905099ce5c570a691437cfa4.
+Approved.
+
+LGTM
+
+Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>

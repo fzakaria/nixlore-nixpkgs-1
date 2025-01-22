@@ -1,19 +1,69 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 4525 -> 4529
-Date: Wed, 22 Jan 2025 19:18:16 +0000
-Message-ID: <375906.r2568076405@nixpkgs.nixlore.dev>
-In-Reply-To: <375906@nixpkgs.nixlore.dev>
-References: <375906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 2.1.6 -> 2.1.7
+Date: Wed, 22 Jan 2025 19:19:36 +0000
+Message-ID: <375830.c2608075927@nixpkgs.nixlore.dev>
+In-Reply-To: <375830@nixpkgs.nixlore.dev>
+References: <375830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375906#pullrequestreview-2568076405
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375830#issuecomment-2608075927
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Sure.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Command: `nixpkgs-review pr 375830`
+
+---
+### `x86_64-darwin`
+
+  :x: 2 packages failed to build:
+
+- quarto
+- quartoMinimal
+
+  :white_check_mark: 14 packages built:
+
+- deno
+- era
+- silverbullet
+- vimPlugins.ddc-filter-matcher_head
+- vimPlugins.ddc-filter-sorter_rank
+- vimPlugins.ddc-fuzzy
+- vimPlugins.ddc-source-around
+- vimPlugins.ddc-source-file
+- vimPlugins.ddc-source-lsp
+- vimPlugins.ddc-ui-native
+- vimPlugins.ddc-ui-pum
+- vimPlugins.ddc-vim
+- vimPlugins.denops-vim
+- vimPlugins.vim-pluto
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- quarto
+- quartoMinimal
+
+  :white_check_mark: 14 packages built:
+
+- deno
+- era
+- silverbullet
+- vimPlugins.ddc-filter-matcher_head
+- vimPlugins.ddc-filter-sorter_rank
+- vimPlugins.ddc-fuzzy
+- vimPlugins.ddc-source-around
+- vimPlugins.ddc-source-file
+- vimPlugins.ddc-source-lsp
+- vimPlugins.ddc-ui-native
+- vimPlugins.ddc-ui-pum
+- vimPlugins.ddc-vim
+- vimPlugins.denops-vim
+- vimPlugins.vim-pluto

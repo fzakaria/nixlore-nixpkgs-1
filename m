@@ -1,46 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefoxpwa: 2.13.2 -> 2.13.3
-Date: Wed, 22 Jan 2025 16:47:46 +0000
-Message-ID: <375871.patch.8ac79566f83d@nixpkgs.nixlore.dev>
-In-Reply-To: <375871@nixpkgs.nixlore.dev>
-References: <375871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_latest.openrazer: fix build
+Date: Wed, 22 Jan 2025 16:52:27 +0000
+Message-ID: <375843.c2607764296@nixpkgs.nixlore.dev>
+In-Reply-To: <375843@nixpkgs.nixlore.dev>
+References: <375843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375871/commits/8ac79566f83d8b26b7329d1edfbcf8b6c6a9e508
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375843#issuecomment-2607764296
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firefoxpwa/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+# [nixpkgs-reviewd](https://github.com/Bot-wxt1221/nixpkgs-reviewd) workflow finished
 
-diff --git a/pkgs/by-name/fi/firefoxpwa/package.nix b/pkgs/by-name/fi/firefoxpwa/package.nix
-index 831980a63bd8..f6471f3ceaf3 100644
---- a/pkgs/by-name/fi/firefoxpwa/package.nix
-+++ b/pkgs/by-name/fi/firefoxpwa/package.nix
-@@ -28,20 +28,20 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "firefoxpwa";
--  version = "2.13.2";
-+  version = "2.13.3";
- 
-   src = fetchFromGitHub {
-     owner = "filips123";
-     repo = "PWAsForFirefox";
-     rev = "v${version}";
--    hash = "sha256-0VHuS507uQXaRRYjaJ9uPh1bhPrxA6PQa/x5o4IE78U=";
-+    hash = "sha256-u6zKB5+P/f3qM5Sqmhk2ts1AhgRN8Oq877uKQuJ6Uao=";
-   };
- 
-   sourceRoot = "${src.name}/native";
-   buildFeatures = [ "immutable-runtime" ];
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-UxUXXF13YyS+ViEsjjfuNinq7n4W28J+fZsy/WeV6Dc=";
-+  cargoHash = "sha256-23XTb+gAN0D67llZj8Er43cFfhLSdEA6X6V6Ds1rvV8=";
- 
-   preConfigure = ''
-     sed -i 's;version = "0.0.0";version = "${version}";' Cargo.toml
+**Status and logs**: https://github.com/Bot-wxt1221/nixpkgs-reviewd/actions/runs/12911198557
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375843`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- linuxKernel.packages.linux_5_4_hardened.openrazer
+
+  :x: 9 packages failed to build:
+
+- discourse
+- discourseAllPlugins
+- linuxKernel.packages.linux_latest_libre.openrazer
+- quarto
+- quartoMinimal
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+
+  :white_check_mark: 29 packages built:
+
+- dart-sass
+- dart-sass.pubcache
+- gitlab
+- gitlab-ee
+- homer
+- jekyll
+- jsonnet
+- jsonnet.doc
+- linuxKernel.packages.linux_5_10.openrazer
+- linuxKernel.packages.linux_5_10_hardened.openrazer
+- linuxKernel.packages.linux_5_15.openrazer
+- linuxKernel.packages.linux_5_15_hardened.openrazer
+- linuxKernel.packages.linux_5_4.openrazer
+- linuxKernel.packages.linux_6_1.openrazer
+- linuxKernel.packages.linux_6_11.openrazer
+- linuxKernel.packages.linux_6_11_hardened.openrazer
+- linuxKernel.packages.linux_6_12.openrazer
+- linuxKernel.packages.linux_hardened.openrazer (linuxKernel.packages.linux_6_12_hardened.openrazer)
+- linuxKernel.packages.linux_6_13.openrazer
+- linuxKernel.packages.linux_6_1_hardened.openrazer
+- linuxKernel.packages.linux_6_6.openrazer
+- linuxKernel.packages.linux_6_6_hardened.openrazer
+- linuxKernel.packages.linux_libre.openrazer
+- linuxKernel.packages.linux_lqx.openrazer
+- linuxKernel.packages.linux_xanmod.openrazer
+- linuxKernel.packages.linux_xanmod_latest.openrazer (linuxKernel.packages.linux_xanmod_stable.openrazer)
+- linuxKernel.packages.linux_zen.openrazer
+- shopware-cli
+- voicevox

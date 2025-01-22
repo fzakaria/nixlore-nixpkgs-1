@@ -1,15 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: llvmPackages should be more easily overridable
-Date: Wed, 22 Jan 2025 19:42:44 +0000
-Message-ID: <375431.c2608118242@nixpkgs.nixlore.dev>
-In-Reply-To: <375431@nixpkgs.nixlore.dev>
-References: <375431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: move to openexr_3
+Date: Wed, 22 Jan 2025 19:49:49 +0000
+Message-ID: <375163.r2568135043@nixpkgs.nixlore.dev>
+In-Reply-To: <375163@nixpkgs.nixlore.dev>
+References: <375163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375431#issuecomment-2608118242
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375163#pullrequestreview-2568135043
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RossComputerGuy do you have a vague idea when you expect to get to this? I could give it a try if you don't anticipate getting to it for a long time.
+Approved.
+
+Reviewed-by: rhendric <rhendric@users.noreply.github.com>

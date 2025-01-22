@@ -1,41 +1,51 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nexusmods-app: 0.7.1 -> 0.7.2
-Date: Wed, 22 Jan 2025 13:29:30 +0000
-Message-ID: <375824.c2607254562@nixpkgs.nixlore.dev>
-In-Reply-To: <375824@nixpkgs.nixlore.dev>
-References: <375824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deno: 2.1.6 -> 2.1.7
+Date: Wed, 22 Jan 2025 13:29:36 +0000
+Message-ID: <375830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375824#issuecomment-2607254562
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375830
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Out of curiosity, did the update script work?
 
-I ran `./pkgs/by-name/ne/nexusmods-app/update.bash`, out of habbit...
+## Things done
 
-Testing again on master:
-```
-$ nix-shell maintainers/scripts/update.nix --argstr package nexusmods-app
+Update deno to 2.1.7
 
-Going to be running update for following packages:
- - nexusmods-app-0.7.1
+The update scripts are broken, updating from `--rev` to `--tag` fixes one issue but then for some reason has a problem with ninja.
+Moving away from prefetch-nix to another method may be best.
 
-Press Enter key to continue...
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Running update for:
- - nexusmods-app-0.7.1: UPDATING ...
- - nexusmods-app-0.7.1: DONE.
+---
 
-Packages updated!
-```
+Add a :+1: [reaction] to [pull requests you find important].
 
-I noticed that unlike running `update.bash` manually, the update script sits on `UPDATING ...` for ages without printing any output from the underlying script. A little frustrating to not see any feedback.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-But after waiting several minutes, it did complete successfully.
-
-> I take it you didn't get an automatic update PR from the bot?
-
-I haven't seen one (not sure what it'd look like, unless you mean one like #329592). This release only came out yesterday though, so maybe the bot hasn't had chance to check for updates yet?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375830
+base-commit: a910ca0ea5b9ae5079d689e641a368d819f2b710

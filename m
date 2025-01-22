@@ -1,15 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snowflake-cli: fix hash mismatch
-Date: Wed, 22 Jan 2025 06:32:29 +0000
-Message-ID: <375754.closed.1737527549@nixpkgs.nixlore.dev>
-In-Reply-To: <375754@nixpkgs.nixlore.dev>
-References: <375754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] softether: fix build for GCC 14
+Date: Wed, 22 Jan 2025 06:36:38 +0000
+Message-ID: <375656.c2606411767@nixpkgs.nixlore.dev>
+In-Reply-To: <375656@nixpkgs.nixlore.dev>
+References: <375656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375754
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375656#issuecomment-2606411767
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Usually the result should be usable without copying it somewhere else.

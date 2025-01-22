@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.blackfire: 1.92.30 -> 1.92.32
-Date: Wed, 22 Jan 2025 16:11:10 +0000
-Message-ID: <374954.merged.1737562270@nixpkgs.nixlore.dev>
-In-Reply-To: <374954@nixpkgs.nixlore.dev>
-References: <374954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless: paperless-scheduler PrivateNetwork=false
+Date: Wed, 22 Jan 2025 16:22:18 +0000
+Message-ID: <374662.closed.1737562938@nixpkgs.nixlore.dev>
+In-Reply-To: <374662@nixpkgs.nixlore.dev>
+References: <374662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374954
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374662
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88c923d4aeb11a9002f3f712b4e787f0ff4b8083.
+Closed without merging.

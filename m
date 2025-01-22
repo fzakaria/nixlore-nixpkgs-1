@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "TheRealKeto" <TheRealKeto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tre: 0.8.0 -> 0.9.0
-Date: Tue, 21 Jan 2025 14:42:26 +0000
-Message-ID: <365785.r2564834465@nixpkgs.nixlore.dev>
-In-Reply-To: <365785@nixpkgs.nixlore.dev>
-References: <365785@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jan 2025 02:35:18 +0000
+Message-ID: <365785.rc1924612056@nixpkgs.nixlore.dev>
+In-Reply-To: <365785.rc1923848521@nixpkgs.nixlore.dev>
+References: <365785@nixpkgs.nixlore.dev> <365785.rc1923848521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365785#pullrequestreview-2564834465
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365785#discussion_r1924612056
+X-GitHub-Login: TheRealKeto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM. Some suggestions to follow best practices.
+> diff --git a/pkgs/by-name/tr/tre/package.nix b/pkgs/by-name/tr/tre/package.nix
+> @@ -1,30 +1,57 @@
+> [...]
+> +      libiconv
+> +    ];
+> +
+> +  autoreconfPhase = ''
+> +    runHook preAutoreconf
+> +    ./utils/autogen.sh
+> +    runHook postAutoreconf
+> +  '';
+
+This breaks the build. `autoconf` must be present since the build fails as `autom4te` is not present when building with this suggested change. I won't accept this suggestion since it breaks building.

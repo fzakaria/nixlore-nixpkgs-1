@@ -1,56 +1,70 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "computerscience-person" <computerscience-person@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages_latest.rtl8821ce: fix build
-Date: Wed, 22 Jan 2025 15:46:15 +0000
-Message-ID: <375844.c2607598709@nixpkgs.nixlore.dev>
-In-Reply-To: <375844@nixpkgs.nixlore.dev>
-References: <375844@nixpkgs.nixlore.dev>
+Subject: `uv`: fish shell completions don't work.
+Date: Wed, 22 Jan 2025 15:49:48 +0000
+Message-ID: <375867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375844#issuecomment-2607598709
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375867
+X-GitHub-Login: computerscience-person
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# [nixpkgs-reviewd](https://github.com/Bot-wxt1221/nixpkgs-reviewd) workflow finished
+### Nixpkgs version
 
-**Status and logs**: https://github.com/Bot-wxt1221/nixpkgs-reviewd/actions/runs/12911200695
+- Unstable (25.05)
 
-## `nixpkgs-review` result
+### Describe the bug
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`uv` fish shell completions don't work.
 
-Command: `nixpkgs-review pr 375844`
+### Steps to reproduce
+
+`nix shell nixpkgs#uv` inside fish shell.
+
+### Expected behaviour
+
+Suggestion and completion on tab when typing in `uv <subcommand>`
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+Bash shell completions do work, but I'm not sure if it is an issue in upstream since there's yet to be seen an issue there.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.9, NixOS, 25.05 (Warbler), 25.05.20250114.eb62e6a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.91.1
+
+### Notify maintainers
+
+@GaetanLepage
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- linuxKernel.packages.linux_5_4_hardened.rtl8821ce
-
-  :x: 1 package failed to build:
-
-- linuxKernel.packages.linux_latest_libre.rtl8821ce
-
-  :white_check_mark: 19 packages built:
-
-- linuxKernel.packages.linux_5_10.rtl8821ce
-- linuxKernel.packages.linux_5_10_hardened.rtl8821ce
-- linuxKernel.packages.linux_5_15.rtl8821ce
-- linuxKernel.packages.linux_5_15_hardened.rtl8821ce
-- linuxKernel.packages.linux_5_4.rtl8821ce
-- linuxKernel.packages.linux_6_1.rtl8821ce
-- linuxKernel.packages.linux_6_11.rtl8821ce
-- linuxKernel.packages.linux_6_11_hardened.rtl8821ce
-- linuxKernel.packages.linux_6_12.rtl8821ce
-- linuxKernel.packages.linux_hardened.rtl8821ce (linuxKernel.packages.linux_6_12_hardened.rtl8821ce)
-- linuxKernel.packages.linux_6_13.rtl8821ce
-- linuxKernel.packages.linux_6_1_hardened.rtl8821ce
-- linuxKernel.packages.linux_6_6.rtl8821ce
-- linuxKernel.packages.linux_6_6_hardened.rtl8821ce
-- linuxKernel.packages.linux_libre.rtl8821ce
-- linuxKernel.packages.linux_lqx.rtl8821ce
-- linuxKernel.packages.linux_xanmod.rtl8821ce
-- linuxKernel.packages.linux_xanmod_latest.rtl8821ce (linuxKernel.packages.linux_xanmod_stable.rtl8821ce)
-- linuxKernel.packages.linux_zen.rtl8821ce
+GitHub: https://github.com/NixOS/nixpkgs/issues/375867

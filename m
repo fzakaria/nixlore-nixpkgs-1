@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diebahn: 2.7.1 -> 2.7.2
-Date: Wed, 22 Jan 2025 00:05:47 +0000
-Message-ID: <375679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diebahn: 2.7.1 -> 2.7.2
+Date: Wed, 22 Jan 2025 00:05:48 +0000
+Message-ID: <375679.patch.543cb13ec33e@nixpkgs.nixlore.dev>
+In-Reply-To: <375679@nixpkgs.nixlore.dev>
+References: <375679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375679/commits/543cb13ec33eeee0b1bc75e919e179a9fc236c4e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,52 @@ Content-Transfer-Encoding: 8bit
 Diff: https://gitlab.com/schmiddi-on-mobile/railway/-/compare/2.7.1...2.7.2
 
 Changelog: https://gitlab.com/schmiddi-on-mobile/railway/-/blob/2.7.2/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/di/diebahn/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375679
-base-commit: a213bf831ea4791803dc4d0d01a812acdb09f126
+diff --git a/pkgs/by-name/di/diebahn/package.nix b/pkgs/by-name/di/diebahn/package.nix
+index 158879695c4b..b658d952e376 100644
+--- a/pkgs/by-name/di/diebahn/package.nix
++++ b/pkgs/by-name/di/diebahn/package.nix
+@@ -14,6 +14,7 @@
+   gdk-pixbuf,
+   glib,
+   gtk4,
++  openssl,
+   libadwaita,
+   pango,
+   gettext,
+@@ -24,19 +25,18 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "diebahn";
+-  version = "2.7.1";
++  version = "2.7.2";
+ 
+   src = fetchFromGitLab {
+     owner = "schmiddi-on-mobile";
+     repo = "railway";
+-    rev = version;
+-    hash = "sha256-SLZJiCkHUS2p7cNk3i3yO2c3tWR4T4ch+zJ1iYEkS6E=";
++    tag = version;
++    hash = "sha256-jk2Pn/kqjMx5reMkIL8nLMWMZylwdoVq4FmnzaohnjU=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+-    name = "${pname}-${src}";
+-    inherit src;
+-    hash = "sha256-XYlRm8yqQr9ZNV7jQeuR8kvqFNudUjJlzE6h9X0zq0Y=";
++    inherit pname version src;
++    hash = "sha256-UE+N6cvcWVJTxE8m4hHmBLyd5RBecDQy1kR4zDzPyf0=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -58,6 +58,7 @@ stdenv.mkDerivation rec {
+       glib
+       gtk4
+       libadwaita
++      openssl
+       pango
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin (

@@ -1,26 +1,17 @@
 From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wasm-tools: 1.223.0 -> 1.224.0
-Date: Wed, 22 Jan 2025 13:01:07 +0000
-Message-ID: <375790.c2607189391@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jan 2025 13:01:30 +0000
+Message-ID: <375790.r2567147103@nixpkgs.nixlore.dev>
 In-Reply-To: <375790@nixpkgs.nixlore.dev>
 References: <375790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375790#issuecomment-2607189391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375790#pullrequestreview-2567147103
 X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 375790`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wasm-tools
+Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>

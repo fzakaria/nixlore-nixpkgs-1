@@ -1,15 +1,15 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imsprog: 1.4.4 -> 1.4.5
-Date: Wed, 22 Jan 2025 16:28:02 +0000
-Message-ID: <374540.merged.1737563282@nixpkgs.nixlore.dev>
-In-Reply-To: <374540@nixpkgs.nixlore.dev>
-References: <374540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang-uml: 0.5.6 -> 0.6.0
+Date: Wed, 22 Jan 2025 16:30:19 +0000
+Message-ID: <374296.merged.1737563419@nixpkgs.nixlore.dev>
+In-Reply-To: <374296@nixpkgs.nixlore.dev>
+References: <374296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374296
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66097c021dc95f6937e52a98b2808b1ddb8bfce2.
+Merged into master as ebc10142841321d8c73105d28ceb9426783f5665.

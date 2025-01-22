@@ -1,118 +1,63 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] crosvm.updateScript: update to latest git commit
-Date: Wed, 22 Jan 2025 18:35:26 +0000
-Message-ID: <375901.patch.3d73e60e813d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] crosvm: 130.0 -> 0-unstable-2025-01-21
+Date: Wed, 22 Jan 2025 18:35:27 +0000
+Message-ID: <375901.patch.fc9ba4766f6b@nixpkgs.nixlore.dev>
 In-Reply-To: <375901@nixpkgs.nixlore.dev>
 References: <375901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375901/commits/3d73e60e813d5c6fb7347ea4975645dd5413f93f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375901/commits/fc9ba4766f6bdcf3d116c249b2c50100d34b37ed
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-crosvm upstream have advised that we do this rather than tracking
-Chrome OS.
-
-Link: https://chromium-review.googlesource.com/c/crosvm/crosvm/+/5921156/1#message-900e2002e62f3f0d0aeeab996bf14ccf17f9d1c9
+Following the new update policy established in the previous commit.
 ---
- .../virtualization/crosvm/default.nix         | 13 ++++-
- .../virtualization/crosvm/update.py           | 57 -------------------
- 2 files changed, 12 insertions(+), 58 deletions(-)
- delete mode 100755 pkgs/applications/virtualization/crosvm/update.py
+ .../virtualization/crosvm/default.nix          | 18 ++++--------------
+ 1 file changed, 4 insertions(+), 14 deletions(-)
 
 diff --git a/pkgs/applications/virtualization/crosvm/default.nix b/pkgs/applications/virtualization/crosvm/default.nix
-index c74c24050c10..f30c0ff5298e 100644
+index f30c0ff5298e..e20378e0938c 100644
 --- a/pkgs/applications/virtualization/crosvm/default.nix
 +++ b/pkgs/applications/virtualization/crosvm/default.nix
-@@ -14,6 +14,9 @@
-   virglrenderer,
-   wayland,
-   wayland-protocols,
-+  writeShellScript,
-+  unstableGitUpdater,
-+  nix-update,
-   pkgsCross,
- }:
+@@ -2,7 +2,6 @@
+   lib,
+   rustPlatform,
+   fetchgit,
+-  fetchpatch,
+   pkg-config,
+   protobuf,
+   python3,
+@@ -22,27 +21,18 @@
  
-@@ -69,7 +72,15 @@ rustPlatform.buildRustPackage rec {
-   buildFeatures = [ "virgl_renderer" ];
+ rustPlatform.buildRustPackage rec {
+   pname = "crosvm";
+-  version = "130.0";
++  version = "0-unstable-2025-01-21";
  
-   passthru = {
--    updateScript = ./update.py;
-+    updateScript = writeShellScript "update-crosvm.sh" ''
-+      set -ue
-+      ${lib.escapeShellArgs (unstableGitUpdater {
-+        url = "https://chromium.googlesource.com/crosvm/crosvm.git";
-+        hardcodeZeroVersion = true;
-+      })}
-+      exec ${lib.getExe nix-update} --version=skip
-+    '';
-+
-     tests = {
-       musl = pkgsCross.musl64.crosvm;
-     };
-diff --git a/pkgs/applications/virtualization/crosvm/update.py b/pkgs/applications/virtualization/crosvm/update.py
-deleted file mode 100755
-index 92444d287478..000000000000
---- a/pkgs/applications/virtualization/crosvm/update.py
-+++ /dev/null
-@@ -1,57 +0,0 @@
--#! /usr/bin/env nix-shell
--#! nix-shell -p common-updater-scripts nix-update python3
--#! nix-shell -i python
+   src = fetchgit {
+     url = "https://chromium.googlesource.com/chromiumos/platform/crosvm";
+-    rev = "9d42f918373f962b7d035ff52a1629e184cb496e";
+-    hash = "sha256-h8nAZ4kTidblKNvugEEZUorBthjGi0FmImcBwYy4EHQ=";
++    rev = "c93c22f1da264919ba551db84d43d4a11ea55d8d";
++    hash = "sha256-edhg1ZtlbzsqvmeVO/AddMfmFBcicxTWV5VvZZ25v6U=";
+     fetchSubmodules = true;
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "cross-domain.patch";
+-      url = "https://chromium.googlesource.com/chromiumos/platform/crosvm/+/60053cdf0b360a03084292b39120365fff65d410%5E%21/?format=TEXT";
+-      decode = "base64 -d";
+-      hash = "sha256-U5eOxuAtVLjJ+8h16lmbJYNxsP/AOEv/1ec4WlUxP2E=";
+-    })
+-  ];
 -
--import csv
--import json
--import re
--import shlex
--import subprocess
--from os.path import abspath, dirname, splitext
--from urllib.request import urlopen
--
--# CrOS version numbers look like this:
--# [<chrome-major-version>.]<tip-build>.<branch-build>.<branch-branch-build>
--#
--# As far as I can tell, branches are where internal Google
--# modifications are added to turn Chromium OS into Chrome OS, and
--# branch branches are used for fixes for specific devices.  So for
--# Chromium OS they will always be 0.  This is a best guess, and is not
--# documented.
--with urlopen('https://chromiumdash.appspot.com/cros/download_serving_builds_csv?deviceCategory=ChromeOS') as resp:
--    reader = csv.reader(map(bytes.decode, resp))
--    header = reader.__next__()
--    cr_stable_index = header.index('cr_stable')
--    cros_stable_index = header.index('cros_stable')
--    chrome_version = []
--    platform_version = []
--
--    for line in reader:
--        if line[cr_stable_index] == "no update":
--            continue
--        this_chrome_version = list(map(int, line[cr_stable_index].split('.')))
--        this_platform_version = list(map(int, line[cros_stable_index].split('.')))
--        chrome_version = max(chrome_version, this_chrome_version)
--        platform_version = max(platform_version, this_platform_version)
--
--chrome_major_version = chrome_version[0]
--chromeos_tip_build = platform_version[0]
--release_branch = f'release-R{chrome_major_version}-{chromeos_tip_build}.B'
--
--# Determine the git revision.
--with urlopen(f'https://chromium.googlesource.com/chromiumos/platform/crosvm/+/refs/heads/{release_branch}?format=JSON') as resp:
--    resp.readline() # Remove )]}' header
--    rev = json.load(resp)['commit']
--
--# Determine the patch version by counting the commits that have been
--# added to the release branch since it forked off the chromeos branch.
--with urlopen(f'https://chromium.googlesource.com/chromiumos/platform/crosvm/+log/refs/heads/chromeos..{rev}?format=JSON') as resp:
--    resp.readline() # Remove )]}' header
--    branch_commits = json.load(resp)['log']
--    version = f'{chrome_major_version}.{len(branch_commits)}'
--
--# Update the version, git revision, and hash in crosvm's default.nix.
--subprocess.run(['update-source-version', 'crosvm', f'--rev={rev}', version])
--
--# Update cargoHash.
--subprocess.run(['nix-update', '--version=skip', 'crosvm'])
+   separateDebugInfo = true;
+ 
+-  cargoHash = "sha256-FvDJhmrSBShxRTpc23C0jEk9YRbtGyYgC1Z8ekxNnb8=";
++  cargoHash = "sha256-6n9KhLcTSdv2iwFNHvghxOl7G1ht7Ngm3Vw3L9cM6E0=";
+ 
+   nativeBuildInputs = [
+     pkg-config

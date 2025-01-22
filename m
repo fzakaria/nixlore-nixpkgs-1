@@ -1,40 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python3Packages.spectral-cube: 0.6.5 -> 0.6.6
-Date: Wed, 22 Jan 2025 11:44:25 +0000
-Message-ID: <375797.patch.afa5e0532464@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python3Packages.speechrecognition: 3.12.0 -> 3.14.0
+Date: Wed, 22 Jan 2025 11:44:26 +0000
+Message-ID: <375797.patch.71f0e2a0c267@nixpkgs.nixlore.dev>
 In-Reply-To: <375797@nixpkgs.nixlore.dev>
 References: <375797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375797/commits/afa5e0532464d34c44fd5d52c94810fe9363212e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375797/commits/71f0e2a0c267b2515083e7c30de3e328ab279f6c
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/radio-astro-tools/spectral-cube/releases/tag/v0.6.6
+https://github.com/Uberi/speech_recognition/releases/tag/3.14.0
 ---
- pkgs/development/python-modules/spectral-cube/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/speechrecognition/default.nix            | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/spectral-cube/default.nix b/pkgs/development/python-modules/spectral-cube/default.nix
-index d9c3e6466143..63889875708b 100644
---- a/pkgs/development/python-modules/spectral-cube/default.nix
-+++ b/pkgs/development/python-modules/spectral-cube/default.nix
-@@ -24,14 +24,14 @@
+diff --git a/pkgs/development/python-modules/speechrecognition/default.nix b/pkgs/development/python-modules/speechrecognition/default.nix
+index 0e22d72e9799..5821ee05a010 100644
+--- a/pkgs/development/python-modules/speechrecognition/default.nix
++++ b/pkgs/development/python-modules/speechrecognition/default.nix
+@@ -20,7 +20,7 @@
  
  buildPythonPackage rec {
-   pname = "spectral-cube";
--  version = "0.6.5";
-+  version = "0.6.6";
+   pname = "speechrecognition";
+-  version = "3.12.0";
++  version = "3.14.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-gJzrr3+/FsQN/HHDERxf/NECArwOaTqFwmI/Q2Z9HTM=";
-+    hash = "sha256-bjBghr5WrfC4NH5cyiy9RUiCmJSUHBtyD61bd1i/4kM=";
+   disabled = pythonOlder "3.9";
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
+     owner = "Uberi";
+     repo = "speech_recognition";
+     tag = version;
+-    hash = "sha256-2yc5hztPBOysHxUQcS76ioCXmqNqjid6QUF4qPlIt24=";
++    hash = "sha256-1tZ3w77VYPO7BK6y572MwY1BV2+UeSwEL1E3mpdkqJg=";
    };
  
-   patches = [ ./distutils-looseversion.patch ];
+   postPatch = ''
+@@ -80,7 +80,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Speech recognition module for Python, supporting several engines and APIs, online and offline";
+     homepage = "https://github.com/Uberi/speech_recognition";
+-    changelog = "https://github.com/Uberi/speech_recognition/releases/tag/${version}";
++    changelog = "https://github.com/Uberi/speech_recognition/releases/tag/${src.tag}";
+     license = with licenses; [
+       gpl2Only
+       bsd3

@@ -1,21 +1,17 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftrace: remove llvm version patch
-Date: Wed, 22 Jan 2025 09:34:32 +0000
-Message-ID: <375768.r2566671233@nixpkgs.nixlore.dev>
-In-Reply-To: <375768@nixpkgs.nixlore.dev>
-References: <375768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils: 9.5 -> 9.6
+Date: Wed, 22 Jan 2025 09:36:33 +0000
+Message-ID: <375757.r2566676090@nixpkgs.nixlore.dev>
+In-Reply-To: <375757@nixpkgs.nixlore.dev>
+References: <375757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375768#pullrequestreview-2566671233
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375757#pullrequestreview-2566676090
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Indeed, thanks!
-
-I had forgotten about it already...
-
-Reviewed-by: martinetd <martinetd@users.noreply.github.com>
+Reviewed-by: dasJ <dasJ@users.noreply.github.com>

@@ -1,43 +1,47 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] systemd-netlogd: 1.4.3 -> 1.4.4
-Date: Wed, 22 Jan 2025 21:28:49 +0000
-Message-ID: <375938.patch.2ef89d5ddc3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] systemd-netlogd: add version test
+Date: Wed, 22 Jan 2025 21:28:50 +0000
+Message-ID: <375938.patch.ccbc5aa3958a@nixpkgs.nixlore.dev>
 In-Reply-To: <375938@nixpkgs.nixlore.dev>
 References: <375938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938/commits/2ef89d5ddc3fa1b0da687c534910c21f607c931f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938/commits/ccbc5aa3958aecc81079a71be75524577e012c0c
 X-GitHub-Login: nadiaholmquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/systemd/systemd-netlogd/compare/v1.4.3...v1.4.4
-
-Changelog: https://github.com/systemd/systemd-netlogd/releases/tag/v1.4.4
 ---
- pkgs/by-name/sy/systemd-netlogd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sy/systemd-netlogd/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/sy/systemd-netlogd/package.nix b/pkgs/by-name/sy/systemd-netlogd/package.nix
-index 65853d5cfddf..48df0f9dc0ba 100644
+index 48df0f9dc0ba..6c5a67893114 100644
 --- a/pkgs/by-name/sy/systemd-netlogd/package.nix
 +++ b/pkgs/by-name/sy/systemd-netlogd/package.nix
-@@ -18,7 +18,7 @@
+@@ -13,6 +13,7 @@
+   sphinx,
+   systemd,
+   systemdLibs,
++  testers,
+   opensslSupport ? true,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "systemd-netlogd";
--  version = "1.4.3";
-+  version = "1.4.4";
+@@ -69,9 +70,13 @@ stdenv.mkDerivation (finalAttrs: {
  
-   outputs = [
-     "out"
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "systemd";
-     repo = "systemd-netlogd";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NwDmNrq2rLing5BQrSXoNDErcLK0Q8go9TN9zLSW5rE=";
-+    hash = "sha256-Kgr6KZp2SSLG8xnqXNWsDgIa9rNnBGcN+TkuAbr+yAA=";
+   passthru = {
+     # Make sure x86_64-linux -> aarch64-linux cross compilation works
+-    tests = lib.optionalAttrs (stdenv.buildPlatform.system == "x86_64-linux") {
+-      aarch64-cross = pkgsCross.aarch64-multiplatform.systemd-netlogd;
+-    };
++    tests =
++      {
++        version = testers.testVersion { package = finalAttrs.finalPackage; };
++      }
++      // lib.optionalAttrs (stdenv.buildPlatform.system == "x86_64-linux") {
++        aarch64-cross = pkgsCross.aarch64-multiplatform.systemd-netlogd;
++      };
+ 
+     updateScript = nix-update-script { };
    };
- 
-   # Fixup a few installation paths

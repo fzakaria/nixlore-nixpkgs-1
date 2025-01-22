@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] libgit2: 1.8.4 -> 1.9.0 (also pygit2 update)
-Date: Wed, 22 Jan 2025 21:15:40 +0000
-Message-ID: <373096.rc1925978282@nixpkgs.nixlore.dev>
-In-Reply-To: <373096.rc1924426918@nixpkgs.nixlore.dev>
-References: <373096@nixpkgs.nixlore.dev> <373096.rc1924426918@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jan 2025 21:56:31 +0000
+Message-ID: <373096.c2608352923@nixpkgs.nixlore.dev>
+In-Reply-To: <373096@nixpkgs.nixlore.dev>
+References: <373096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373096#discussion_r1925978282
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373096#issuecomment-2608352923
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgit2/default.nix b/pkgs/development/libraries/libgit2/default.nix
-> @@ -44,11 +45,14 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    # openbsd headers fail with default c90
-> +    "-DCMAKE_C_STANDARD=99"
->    ];
->  
->    nativeBuildInputs = [ cmake python3 pkg-config ];
->  
-> -  buildInputs = [ zlib libssh2 openssl pcre2 llhttp ]
-> +  buildInputs = [ zlib libssh2 openssl pcre2 llhttp http-parser ]
-
-Messed that up 😅 thanks for taking care for that
+https://github.com/edo9300/edopro/issues/284 legitimate failure from upstream with no patch available for `edopro-application`.

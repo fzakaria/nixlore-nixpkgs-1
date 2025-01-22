@@ -1,63 +1,49 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] crosvm: 130.0 -> 0-unstable-2025-01-21
-Date: Wed, 22 Jan 2025 18:35:27 +0000
-Message-ID: <375901.patch.fc9ba4766f6b@nixpkgs.nixlore.dev>
-In-Reply-To: <375901@nixpkgs.nixlore.dev>
-References: <375901@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signalbackup-tools: 20250113-1 -> 20250122
+Date: Wed, 22 Jan 2025 18:40:13 +0000
+Message-ID: <375902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375901/commits/fc9ba4766f6bdcf3d116c249b2c50100d34b37ed
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375902
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Following the new update policy established in the previous commit.
----
- .../virtualization/crosvm/default.nix          | 18 ++++--------------
- 1 file changed, 4 insertions(+), 14 deletions(-)
+Update to latest version. No changes that effect build.
 
-diff --git a/pkgs/applications/virtualization/crosvm/default.nix b/pkgs/applications/virtualization/crosvm/default.nix
-index f30c0ff5298e..e20378e0938c 100644
---- a/pkgs/applications/virtualization/crosvm/default.nix
-+++ b/pkgs/applications/virtualization/crosvm/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   rustPlatform,
-   fetchgit,
--  fetchpatch,
-   pkg-config,
-   protobuf,
-   python3,
-@@ -22,27 +21,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "crosvm";
--  version = "130.0";
-+  version = "0-unstable-2025-01-21";
- 
-   src = fetchgit {
-     url = "https://chromium.googlesource.com/chromiumos/platform/crosvm";
--    rev = "9d42f918373f962b7d035ff52a1629e184cb496e";
--    hash = "sha256-h8nAZ4kTidblKNvugEEZUorBthjGi0FmImcBwYy4EHQ=";
-+    rev = "c93c22f1da264919ba551db84d43d4a11ea55d8d";
-+    hash = "sha256-edhg1ZtlbzsqvmeVO/AddMfmFBcicxTWV5VvZZ25v6U=";
-     fetchSubmodules = true;
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "cross-domain.patch";
--      url = "https://chromium.googlesource.com/chromiumos/platform/crosvm/+/60053cdf0b360a03084292b39120365fff65d410%5E%21/?format=TEXT";
--      decode = "base64 -d";
--      hash = "sha256-U5eOxuAtVLjJ+8h16lmbJYNxsP/AOEv/1ec4WlUxP2E=";
--    })
--  ];
--
-   separateDebugInfo = true;
- 
--  cargoHash = "sha256-FvDJhmrSBShxRTpc23C0jEk9YRbtGyYgC1Z8ekxNnb8=";
-+  cargoHash = "sha256-6n9KhLcTSdv2iwFNHvghxOl7G1ht7Ngm3Vw3L9cM6E0=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Diff: https://github.com/bepaald/signalbackup-tools/compare/20250113-1...20250122
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375902
+base-commit: 7046248e4f0acb90b47cc4336203eb810293e147

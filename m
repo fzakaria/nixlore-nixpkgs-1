@@ -1,15 +1,21 @@
-From: "mjm" <mjm@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lldap: pin wasm-bindgen-cli to 0.2.95
-Date: Wed, 22 Jan 2025 17:40:36 +0000
-Message-ID: <374179.c2607870707@nixpkgs.nixlore.dev>
-In-Reply-To: <374179@nixpkgs.nixlore.dev>
-References: <374179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.1.43 -> 1.1.44
+Date: Wed, 22 Jan 2025 18:36:22 +0000
+Message-ID: <374468.c2607990819@nixpkgs.nixlore.dev>
+In-Reply-To: <374468@nixpkgs.nixlore.dev>
+References: <374468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374179#issuecomment-2607870707
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374468#issuecomment-2607990819
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What revision of nixpkgs are you on? That error is the exact problem that this PR was solving, and it should be in all of the unstable branches now.
+Bun 1.2 is released!
+
+### All blogs:
+
+https://bun.sh/blog/bun-v1.1.44
+https://bun.sh/blog/bun-v1.1.45
+https://bun.sh/blog/bun-v1.2

@@ -1,41 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python3Packages.sphinx-autodoc-typehints: 2.5.0 -> 3.0.1
-Date: Wed, 22 Jan 2025 11:44:29 +0000
-Message-ID: <375797.patch.db93c291d24c@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python3Packages.sphinx-rtd-theme: 2.0.0 -> 3.0.2
+Date: Wed, 22 Jan 2025 11:44:30 +0000
+Message-ID: <375797.patch.0dac36f90632@nixpkgs.nixlore.dev>
 In-Reply-To: <375797@nixpkgs.nixlore.dev>
 References: <375797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375797/commits/db93c291d24cc74d286939a96055b29240972198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375797/commits/0dac36f906323e9412ed6296482b084173a28c0e
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tox-dev/sphinx-autodoc-typehints/releases/tag/3.0.1
+https://github.com/readthedocs/sphinx_rtd_theme/blob/3.0.2/docs/changelog.rst
 ---
- .../python-modules/sphinx-autodoc-typehints/default.nix       | 4 ++--
+ pkgs/development/python-modules/sphinx-rtd-theme/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix b/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
-index 51f67fb4a0ad..827a9dc29813 100644
---- a/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
-+++ b/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/sphinx-rtd-theme/default.nix b/pkgs/development/python-modules/sphinx-rtd-theme/default.nix
+index 80dd79d124e2..1b6df8d72c14 100644
+--- a/pkgs/development/python-modules/sphinx-rtd-theme/default.nix
++++ b/pkgs/development/python-modules/sphinx-rtd-theme/default.nix
+@@ -11,13 +11,13 @@
  
- let
-   pname = "sphinx-autodoc-typehints";
--  version = "2.5.0";
-+  version = "3.0.1";
- in
+ buildPythonPackage rec {
+   pname = "sphinx-rtd-theme";
+-  version = "2.0.0";
++  version = "3.0.2";
+   format = "setuptools";
  
- buildPythonPackage {
-@@ -23,7 +23,7 @@ buildPythonPackage {
    src = fetchPypi {
-     pname = "sphinx_autodoc_typehints";
+     pname = "sphinx_rtd_theme";
      inherit version;
--    hash = "sha256-JZ4QJrIY1WPXJ0P0F/zCWQapYUiX/jf5G9jX1Y90jDs=";
-+    hash = "sha256-ubQN0V3uVPb4EMkk+GP5zxxU+fMmXElRQOoBvn9E+lU=";
+-    hash = "sha256-vV17gGIkBnYgc6BO+PrcX5FRJhVj1HAn3gmRDOA6/ms=";
++    hash = "sha256-t0V7wl3acjsgsIamcLmVPIWeq2CioD7o6yuyPhduX4U=";
    };
  
-   pythonRelaxDeps = [ "sphinx" ];
+   preBuild = ''

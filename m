@@ -1,29 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wyoming-faster-whisper: set mainProgram
-Date: Wed, 22 Jan 2025 11:43:52 +0000
-Message-ID: <375798.patch.dfc2a0f2a8f0@nixpkgs.nixlore.dev>
-In-Reply-To: <375798@nixpkgs.nixlore.dev>
-References: <375798@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python3Packages.rubymarshal: 1.2.7 -> 1.2.8
+Date: Wed, 22 Jan 2025 11:43:53 +0000
+Message-ID: <375797.patch.338c033c69a8@nixpkgs.nixlore.dev>
+In-Reply-To: <375797@nixpkgs.nixlore.dev>
+References: <375797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375798/commits/dfc2a0f2a8f04502f40c051bebdbea165db44ee8
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375797/commits/338c033c69a88c18224fdac77111febff151c90a
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wy/wyoming-faster-whisper/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/rubymarshal/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wy/wyoming-faster-whisper/package.nix b/pkgs/by-name/wy/wyoming-faster-whisper/package.nix
-index 745eb67313de..eed7fed90f28 100644
---- a/pkgs/by-name/wy/wyoming-faster-whisper/package.nix
-+++ b/pkgs/by-name/wy/wyoming-faster-whisper/package.nix
-@@ -43,5 +43,6 @@ python3Packages.buildPythonApplication rec {
-     homepage = "https://github.com/rhasspy/wyoming-faster-whisper";
-     license = licenses.mit;
-     maintainers = with maintainers; [ hexa ];
-+    mainProgram = "wyoming-faster-whisper";
+diff --git a/pkgs/development/python-modules/rubymarshal/default.nix b/pkgs/development/python-modules/rubymarshal/default.nix
+index d2b485ee4f06..0e2ada2d063c 100644
+--- a/pkgs/development/python-modules/rubymarshal/default.nix
++++ b/pkgs/development/python-modules/rubymarshal/default.nix
+@@ -8,13 +8,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "rubymarshal";
+-  version = "1.2.7";
++  version = "1.2.8";
+   format = "setuptools";
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "94aa84fa42393f773c8215fab679bd3b72bbdb9f7931643d3672184cde9981d9";
++    sha256 = "sha256-8+8KxCjsawlFXd1Bgq/8jY0TSB9l8UHaNMkcqfoz7hs=";
    };
- }
+ 
+   propagatedBuildInputs = [ hypothesis ];

@@ -1,49 +1,31 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vigra: run upstream tests as tests.check
-Date: Wed, 22 Jan 2025 14:29:18 +0000
-Message-ID: <375853.patch.4d356df875ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] vigra: add ShamrockLee as a maintainer
+Date: Wed, 22 Jan 2025 14:29:19 +0000
+Message-ID: <375853.patch.fd78733bc5ee@nixpkgs.nixlore.dev>
 In-Reply-To: <375853@nixpkgs.nixlore.dev>
 References: <375853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375853/commits/4d356df875abb0be8cd7297773d48933bc26186d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375853/commits/fd78733bc5ee3371f4f239f2b232b48b62ae5f01
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/vigra/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/development/libraries/vigra/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/vigra/default.nix b/pkgs/development/libraries/vigra/default.nix
-index d500cc7579d7..b3b4ef750890 100644
+index b3b4ef750890..18cb383651cf 100644
 --- a/pkgs/development/libraries/vigra/default.nix
 +++ b/pkgs/development/libraries/vigra/default.nix
-@@ -41,6 +41,11 @@ stdenv.mkDerivation (finalAttrs: {
-     python
-   ];
- 
-+  postPatch = ''
-+    chmod +x config/run_test.sh.in
-+    patchShebangs --build config/run_test.sh.in
-+  '';
-+
-   cmakeFlags =
-     [
-       "-DWITH_OPENEXR=1"
-@@ -53,6 +58,14 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
- 
-+  passthru = {
-+    tests = {
-+      check = finalAttrs.finalPackage.overrideAttrs (previousAttrs: {
-+        doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+      });
-+    };
-+  };
-+
-   meta = with lib; {
-     description = "Novel computer vision C++ library with customizable algorithms and data structures";
+@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
      mainProgram = "vigra-config";
+     homepage = "https://hci.iwr.uni-heidelberg.de/vigra";
+     license = licenses.mit;
+-    maintainers = [ ];
++    maintainers = with maintainers; [ ShamrockLee ];
+     platforms = platforms.unix;
+   };
+ })

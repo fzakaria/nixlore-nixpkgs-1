@@ -1,17 +1,15 @@
-From: "svrana" <svrana@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctlptl: 0.8.37 -> 0.8.38
-Date: Wed, 22 Jan 2025 17:02:58 +0000
-Message-ID: <375708.r2567796166@nixpkgs.nixlore.dev>
-In-Reply-To: <375708@nixpkgs.nixlore.dev>
-References: <375708@nixpkgs.nixlore.dev>
+Subject: Re: Tracking Issue: out-of-tree modules failing to build on Linux 6.13
+Date: Wed, 22 Jan 2025 17:03:41 +0000
+Message-ID: <375605.c2607790411@nixpkgs.nixlore.dev>
+In-Reply-To: <375605@nixpkgs.nixlore.dev>
+References: <375605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375708#pullrequestreview-2567796166
-X-GitHub-Login: svrana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375605#issuecomment-2607790411
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: svrana <svrana@users.noreply.github.com>
+cc @K900

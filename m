@@ -1,39 +1,40 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] gitleaks: 8.23.2 -> 8.23.3
-Date: Wed, 22 Jan 2025 21:29:35 +0000
-Message-ID: <375938.patch.4e88075ea1d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python312Packages.griffe: 1.5.5 -> 1.5.6
+Date: Wed, 22 Jan 2025 21:29:36 +0000
+Message-ID: <375938.patch.a8fd7c773a82@nixpkgs.nixlore.dev>
 In-Reply-To: <375938@nixpkgs.nixlore.dev>
 References: <375938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938/commits/4e88075ea1d37270e6d163d5b977b185fba97672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938/commits/a8fd7c773a82bdbbfad2b4818db99aba37484abc
 X-GitHub-Login: nadiaholmquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
 ---
- pkgs/by-name/gi/gitleaks/package.nix | 4 ++--
+ pkgs/development/python-modules/griffe/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gi/gitleaks/package.nix b/pkgs/by-name/gi/gitleaks/package.nix
-index df35284fc381..6847c1d82fda 100644
---- a/pkgs/by-name/gi/gitleaks/package.nix
-+++ b/pkgs/by-name/gi/gitleaks/package.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/development/python-modules/griffe/default.nix b/pkgs/development/python-modules/griffe/default.nix
+index 76f2cfd98b6e..846e9c506755 100644
+--- a/pkgs/development/python-modules/griffe/default.nix
++++ b/pkgs/development/python-modules/griffe/default.nix
+@@ -14,7 +14,7 @@
  
- buildGoModule rec {
-   pname = "gitleaks";
--  version = "8.23.2";
-+  version = "8.23.3";
+ buildPythonPackage rec {
+   pname = "griffe";
+-  version = "1.5.5";
++  version = "1.5.6";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "zricethezav";
-     repo = "gitleaks";
-     tag = "v${version}";
--    hash = "sha256-lwjGoDMNRgYDHI+8IjOD8sWJMUgv/Bg3pUzrUrcYiR4=";
-+    hash = "sha256-K1TjgpV6e3R5QJGglU47G/eNRDexIpPcy0x5+XmkqrQ=";
+   disabled = pythonOlder "3.8";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "mkdocstrings";
+     repo = "griffe";
+     tag = version;
+-    hash = "sha256-SyyyNBhJVVKAzPl288B7E2PoqNd9Pp9VmSJASYez6Gs=";
++    hash = "sha256-TQSQ+gW79GV3lkdPAYsJb2stvVY4CktjjS3yO7S8o2E=";
    };
  
-   vendorHash = "sha256-hq3v//fhCUOvKPBZ/+YrLIc4nDLxR9Yc+MeIXY7TArA=";
+   build-system = [ pdm-backend ];

@@ -1,26 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] stdenv: add no-broken-symlinks hook
-Date: Wed, 22 Jan 2025 20:02:55 +0000
-Message-ID: <370750.rc1925894260@nixpkgs.nixlore.dev>
-In-Reply-To: <370750.rc1925317833@nixpkgs.nixlore.dev>
-References: <370750@nixpkgs.nixlore.dev> <370750.rc1925317833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cabinpkg: 0.10.1 -> 0.11.0, renamed from poac
+Date: Wed, 22 Jan 2025 23:42:20 +0000
+Message-ID: <371042.c2608491288@nixpkgs.nixlore.dev>
+In-Reply-To: <371042@nixpkgs.nixlore.dev>
+References: <371042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370750#discussion_r1925894260
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371042#issuecomment-2608491288
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/no-broken-symlinks.sh b/pkgs/build-support/setup-hooks/no-broken-symlinks.sh
-> @@ -0,0 +1,93 @@
-> +# shellcheck shell=bash
-> +
-> +# Guard against double inclusion.
-> +if (("${noBrokenSymlinksHookInstalled:-0}" > 0)); then
-> +  nixInfoLog "skipping because the hook has been propagated more than once"
-> +  return 0
-> +fi
-> +declare -ig noBrokenSymlinksHookInstalled=1
+Names in the nixpkgs top level namespace are generally first-come-first-serve, so it's not appropriate for you to evict another project using a name because you changed your project to that name.
 
-I'll add it to the "reviewing nixpkgs stdenv hooks" page in my notebook.
+Would you be okay with updating this PR to use the name `cabinpkg`?

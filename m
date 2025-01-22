@@ -1,17 +1,17 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nexusmods-app: 0.7.1 -> 0.7.2
-Date: Wed, 22 Jan 2025 16:58:47 +0000
-Message-ID: <375824.r2567785999@nixpkgs.nixlore.dev>
-In-Reply-To: <375824@nixpkgs.nixlore.dev>
-References: <375824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_latest.openrazer: fix build
+Date: Wed, 22 Jan 2025 16:58:54 +0000
+Message-ID: <375843.r2567786285@nixpkgs.nixlore.dev>
+In-Reply-To: <375843@nixpkgs.nixlore.dev>
+References: <375843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375824#pullrequestreview-2567785999
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375843#pullrequestreview-2567786285
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

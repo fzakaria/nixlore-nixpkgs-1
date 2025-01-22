@@ -1,57 +1,46 @@
-From: "frederickjjoubert" <frederickjjoubert@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Blender 4.3.2 crashes under certain conditions
-Date: Wed, 22 Jan 2025 03:49:38 +0000
-Message-ID: <369850.c2606227813@nixpkgs.nixlore.dev>
-In-Reply-To: <369850@nixpkgs.nixlore.dev>
-References: <369850@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ceph
+Date: Wed, 22 Jan 2025 10:23:17 +0000
+Message-ID: <369777.c2606843434@nixpkgs.nixlore.dev>
+In-Reply-To: <369777@nixpkgs.nixlore.dev>
+References: <369777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369850#issuecomment-2606227813
-X-GitHub-Login: frederickjjoubert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369777#issuecomment-2606843434
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to add blender to my `flake.nix`:
+hi @emilazy @arachnist
+
+`ceph` build is broken again this morning on nixpkgs-unstable (I have it as a dependency of `samba4full`):
 ```
-environment.systemPackages =
-        [ 
-          pkgs.blender
-        ];
+error: builder for '/nix/store/lmnvsg49akzmvwj417zgm7gk5qnzs458-ceph-19.2.0.drv' failed with exit code 2;ild.Tasks.Git-1.1.0-beta-20206-02
+       last 25 log lines:
+       >                  from /build/ceph-19.2.0/src/common/debug.h:18,
+       >                  from /build/ceph-19.2.0/src/tools/rbd_mirror/image_sync/SyncPointPruneRequest.cc:5:
+       > /build/ceph-19.2.0/src/common/ceph_context.h: In member function 'void ceph::common::CephContext::set_mon_addrs(const std::vector<entity_addrvec_t>&)':
+       > /build/ceph-19.2.0/src/common/ceph_context.h:285:26: warning: 'void std::atomic_store_explicit(shared_ptr<_Tp>*, shared_ptr<_Tp>, memory_order) [with _Tp = vector<entity_addrvec_t>]' is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations8;;]
+       >   285 |     atomic_store_explicit(&_mon_addrs, std::move(ptr), std::memory_order_relaxed);
+       >       |     ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       > In file included from /nix/store/gnf3mv68i5g6jmabnbbncsar3kbg13zd-gcc-14-20241116/include/c++/14-20241116/memory:81,
+       >                  from /build/ceph-19.2.0/src/include/buffer.h:44,
+       >                  from /build/ceph-19.2.0/src/cls/rbd/cls_rbd_types.h:8,
+       >                  from /build/ceph-19.2.0/src/tools/rbd_mirror/image_sync/Types.h:7,
+       >                  from /build/ceph-19.2.0/src/tools/rbd_mirror/image_sync/SyncPointPruneRequest.h:7,
+       >                  from /build/ceph-19.2.0/src/tools/rbd_mirror/image_sync/SyncPointPruneRequest.cc:4:
+       > /nix/store/gnf3mv68i5g6jmabnbbncsar3kbg13zd-gcc-14-20241116/include/c++/14-20241116/bits/shared_ptr_atomic.h:173:5: note: declared here
+       >   173 |     atomic_store_explicit(shared_ptr<_Tp>* __p, shared_ptr<_Tp> __r,
+       >       |     ^~~~~~~~~~~~~~~~~~~~~
+       > /build/ceph-19.2.0/src/common/ceph_context.h: In member function 'std::shared_ptr<std::vector<entity_addrvec_t> > ceph::common::CephContext::get_mon_addrs() const':
+       > /build/ceph-19.2.0/src/common/ceph_context.h:288:36: warning: 'std::shared_ptr<_Tp> std::atomic_load_explicit(const shared_ptr<_Tp>*, memory_order) [with _Tp = vector<entity_addrvec_t>]' is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations8;;]
+       >   288 |     auto ptr = atomic_load_explicit(&_mon_addrs, std::memory_order_relaxed);
+       >       |                ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       > /nix/store/gnf3mv68i5g6jmabnbbncsar3kbg13zd-gcc-14-20241116/include/c++/14-20241116/bits/shared_ptr_atomic.h:133:5: note: declared here
+       >   133 |     atomic_load_explicit(const shared_ptr<_Tp>* __p, memory_order)
+       >       |     ^~~~~~~~~~~~~~~~~~~~
+       > [ 34%] Linking CXX static library ../../../lib/librbd_mirror_internal.a
+       > [ 34%] Built target rbd_mirror_internal
+       > make: *** [Makefile:146: all] Error 2
 ```
-I get this error when I build:
-```
-error: interrupted by the user
-jacques@JJ-MBP:~/.config/nix-darwin/ > darwin-rebuild switch --flake ~/.config/nix-darwin#JJ-MBP
-building the system configuration...
-error:
-       … while calling the 'derivationStrict' builtin
-         at <nix/derivation-internal.nix>:34:12:
-           33|
-           34|   strict = derivationStrict drvAttrs;
-             |            ^
-           35|
-
-       … while evaluating derivation 'darwin-system-24.11.cae8d1c'
-         whose name attribute is located at /nix/store/wqmgzfz49ava6nxzbsnvxczzp0v8vh30-source/pkgs/stdenv/generic/make-derivation.nix:336:7
-
-       … while evaluating attribute 'activationScript' of derivation 'darwin-system-24.11.cae8d1c'
-         at /nix/store/9r8mld5icj42q90pqilk3p3hfwcdfair-source/modules/system/default.nix:97:7:
-           96|
-           97|       activationScript = cfg.activationScripts.script.text;
-             |       ^
-           98|       activationUserScript = cfg.activationScripts.userScript.text;
-
-       … while evaluating the option `system.activationScripts.script.text':
-
-       … while evaluating definitions from `/nix/store/9r8mld5icj42q90pqilk3p3hfwcdfair-source/modules/system/activation-scripts.nix':
-
-       … while evaluating the option `system.activationScripts.applications.text':
-
-       … while evaluating definitions from `/nix/store/9r8mld5icj42q90pqilk3p3hfwcdfair-source/modules/system/applications.nix':
-
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: Package ‘blender-4.2.3’ in /nix/store/wqmgzfz49ava6nxzbsnvxczzp0v8vh30-source/pkgs/applications/misc/blender/default.nix:439 is marked as broken, refusing to evaluate.
-```
-Is this related to this current open issue or should I make a new issue?

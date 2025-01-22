@@ -1,15 +1,15 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shader-slang: init at v2025.1
-Date: Wed, 22 Jan 2025 19:50:35 +0000
-Message-ID: <370147.closed.1737575435@nixpkgs.nixlore.dev>
-In-Reply-To: <370147@nixpkgs.nixlore.dev>
-References: <370147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPython*: allow providing a finalAttrs function
+Date: Wed, 22 Jan 2025 19:52:57 +0000
+Message-ID: <370232.c2608136354@nixpkgs.nixlore.dev>
+In-Reply-To: <370232@nixpkgs.nixlore.dev>
+References: <370232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370147
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370232#issuecomment-2608136354
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/271387

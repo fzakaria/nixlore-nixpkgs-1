@@ -1,72 +1,47 @@
-From: "Augustin Trancart" <augustin.trancart@gmail.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vigra: unstable-2022-01-11 -> 1.12.1
-Date: Wed, 22 Jan 2025 18:33:49 +0000
-Message-ID: <375899.patch.6fb6149698d5@nixpkgs.nixlore.dev>
-In-Reply-To: <375899@nixpkgs.nixlore.dev>
-References: <375899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.netbox-interface-synchronization: 4.1.4 -> 4.1.5
+Date: Wed, 22 Jan 2025 18:35:16 +0000
+Message-ID: <375900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375899/commits/6fb6149698d5e6a99561682705d8dd5a5d2538aa
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375900
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 29a144076ebfa1cf7523963d528240cf4a9e414c)
----
- pkgs/development/libraries/vigra/default.nix | 10 +++-------
- pkgs/top-level/all-packages.nix              |  1 +
- 2 files changed, 4 insertions(+), 7 deletions(-)
+see https://github.com/NetTech2001/netbox-interface-synchronization/issues/12 and https://github.com/NetTech2001/netbox-interface-synchronization/pull/14
 
-diff --git a/pkgs/development/libraries/vigra/default.nix b/pkgs/development/libraries/vigra/default.nix
-index 34bd608de8e2..b988daafaa39 100644
---- a/pkgs/development/libraries/vigra/default.nix
-+++ b/pkgs/development/libraries/vigra/default.nix
-@@ -7,7 +7,6 @@
-   fftw,
-   fftwSinglePrec,
-   hdf5,
--  ilmbase,
-   libjpeg,
-   libpng,
-   libtiff,
-@@ -20,24 +19,21 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "vigra";
--  version = "unstable-2022-01-11";
-+  version = "1.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "ukoethe";
-     repo = "vigra";
--    rev = "093d57d15c8c237adf1704d96daa6393158ce299";
--    sha256 = "sha256-pFANoT00Wkh1/Dyd2x75IVTfyaoVA7S86tafUSr29Og=";
-+    tag = "Version-${lib.replaceStrings [ "." ] [ "-" ] version}";
-+    hash = "sha256-ZmHj1BSyoMBCuxI5hrRiBEb5pDUsGzis+T5FSX27UN8=";
-   };
- 
--  env.NIX_CFLAGS_COMPILE = "-I${ilmbase.dev}/include/OpenEXR";
--
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [
-     boost
-     fftw
-     fftwSinglePrec
-     hdf5
--    ilmbase
-     libjpeg
-     libpng
-     libtiff
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 35759e1b450b..b3952909ac0b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11112,6 +11112,7 @@ with pkgs;
- 
-   vigra = callPackage ../development/libraries/vigra {
-     hdf5 = hdf5.override { usev110Api = true; };
-+    openexr = openexr_3;
-   };
- 
-   vte-gtk4 = vte.override {
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375900
+base-commit: 7046248e4f0acb90b47cc4336203eb810293e147

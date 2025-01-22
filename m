@@ -1,15 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.outlines: 0.0.46 -> 0.1.4
-Date: Tue, 21 Jan 2025 14:13:57 +0000
-Message-ID: <357313.r2564761214@nixpkgs.nixlore.dev>
-In-Reply-To: <357313@nixpkgs.nixlore.dev>
-References: <357313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hot-resize: init
+Date: Wed, 22 Jan 2025 09:36:05 +0000
+Message-ID: <357523.rc1924998984@nixpkgs.nixlore.dev>
+In-Reply-To: <357523.rc1885718787@nixpkgs.nixlore.dev>
+References: <357523@nixpkgs.nixlore.dev> <357523.rc1885718787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357313#pullrequestreview-2564761214
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357523#discussion_r1924998984
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise LGTM
+> diff --git a/nixos/modules/services/system/hot-resize.nix b/nixos/modules/services/system/hot-resize.nix
+> @@ -0,0 +1,143 @@
+> [...]
+> +                "xfs"
+> +                "btrfs"
+> +              ];
+> +              default = "ext4";
+> +              description = "Filesystem type (supported: ext4, xfs, btrfs)";
+> +            };
+> +
+> +            mountPoint = lib.mkOption {
+
+Hi,
+
+The goal is to not depend on disko in this project.
+Since this is a very specific task I don't see the point of importing disko for this.
+
+Best Regards

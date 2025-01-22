@@ -1,15 +1,17 @@
-From: "bct" <bct@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lubelogger: 1.4.2 -> 1.4.3
-Date: Wed, 22 Jan 2025 21:08:13 +0000
-Message-ID: <375887.c2608273175@nixpkgs.nixlore.dev>
-In-Reply-To: <375887@nixpkgs.nixlore.dev>
-References: <375887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vikunja: fix frontend build after nodejs update to 22.12
+Date: Wed, 22 Jan 2025 21:09:18 +0000
+Message-ID: <375667.r2568285780@nixpkgs.nixlore.dev>
+In-Reply-To: <375667@nixpkgs.nixlore.dev>
+References: <375667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375887#issuecomment-2608273175
-X-GitHub-Login: bct
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375667#pullrequestreview-2568285780
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update alone is sufficient to close https://github.com/NixOS/nixpkgs/issues/333954 .
+Approved.
+
+Reviewed-by: pinpox <pinpox@users.noreply.github.com>

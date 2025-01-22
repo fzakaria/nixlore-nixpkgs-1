@@ -1,69 +1,42 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/19] htop: 3.3.0 -> 3.4.0
-Date: Wed, 22 Jan 2025 00:20:14 +0000
-Message-ID: <375685.patch.ffe90e9f1f7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/19] syncthing-discovery: 1.29.2 -> 1.29.3
+Date: Wed, 22 Jan 2025 00:20:15 +0000
+Message-ID: <375685.patch.aa684a5b53c7@nixpkgs.nixlore.dev>
 In-Reply-To: <375685@nixpkgs.nixlore.dev>
 References: <375685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375685/commits/ffe90e9f1f7a71d1a7b11637e9af121cef37184e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375685/commits/aa684a5b53c7503f0c9f2c83e4864502f0e3d0a9
 X-GitHub-Login: nelzblooket
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/htop/default.nix | 26 ++++++++++++++------------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+ pkgs/applications/networking/syncthing/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/system/htop/default.nix b/pkgs/tools/system/htop/default.nix
-index f962fb9f9eb6..2fe34e2e5511 100644
---- a/pkgs/tools/system/htop/default.nix
-+++ b/pkgs/tools/system/htop/default.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   fetchFromGitHub,
--  fetchpatch2,
-   stdenv,
-   autoreconfHook,
-   pkg-config,
-@@ -19,24 +18,27 @@ assert systemdSupport -> stdenv.hostPlatform.isLinux;
+diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+index f67c408a8f59..481e1d2b6069 100644
+--- a/pkgs/applications/networking/syncthing/default.nix
++++ b/pkgs/applications/networking/syncthing/default.nix
+@@ -13,16 +13,16 @@ let
+   common = { stname, target, postInstall ? "" }:
+     buildGoModule rec {
+       pname = stname;
+-      version = "1.29.2";
++      version = "1.29.3";
  
- stdenv.mkDerivation rec {
-   pname = "htop";
--  version = "3.3.0";
-+  version = "3.4.0";
+       src = fetchFromGitHub {
+         owner = "syncthing";
+         repo = "syncthing";
+         tag = "v${version}";
+-        hash = "sha256-1IQdwnP4nUcDtSeqrnTF8OtlIZTnPlgP1NLnLJnOAbk=";
++        hash = "sha256-dTDrKLAUfZ+12JX6P6cWRs1ArWnDRmfhNAh0ZTTWpYU=";
+       };
  
-   src = fetchFromGitHub {
-     owner = "htop-dev";
-     repo = pname;
-     rev = version;
--    hash = "sha256-qDhQkzY2zj2yxbgFUXwE0MGEgAFOsAhnapUuetO9WTw=";
-+    hash = "sha256-4M2Kzy/tTpIZzpyubnXWywQh7Np5InT4sYkVG2v6wWs=";
-   };
+-      vendorHash = "sha256-eLUHYpAjq+viRwNiqC+42FKswdItBA0QriHn3JK1B5M=";
++      vendorHash = "sha256-/t+TIW66A6jKZvDtp/WcldqdkP5PtC6eP/R4Fspywxc=";
  
--  patches = [
--    # See https://github.com/htop-dev/htop/pull/1412
--    # Remove when updating to 3.4.0
--    (fetchpatch2 {
--      name = "htop-resolve-configuration-path.patch";
--      url = "https://github.com/htop-dev/htop/commit/0dac8e7d38ec3aeae901a987717b5177986197e4.patch";
--      hash = "sha256-Er1d/yV1fioYfEmXNlLO5ayAyXkyy+IaGSx1KWXvlv0=";
--    })
--  ];
-+  # upstream removed pkg-config support and uses dlopen now
-+  postPatch =
-+    let
-+      libnlPath = lib.getLib libnl;
-+    in
-+    ''
-+      substituteInPlace configure.ac \
-+        --replace-fail /usr/include/libnl3 ${lib.getDev libnl}/include/libnl3
-+      substituteInPlace linux/LibNl.c \
-+        --replace-fail libnl-3.so ${libnlPath}/lib/libnl-3.so \
-+        --replace-fail libnl-genl-3.so ${libnlPath}/lib/libnl-genl-3.so
-+    '';
- 
-   nativeBuildInputs = [ autoreconfHook ] ++ lib.optional stdenv.hostPlatform.isLinux pkg-config;
- 
+       nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+         # Recent versions of macOS seem to require binaries to be signed when

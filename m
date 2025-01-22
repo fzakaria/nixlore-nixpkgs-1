@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python3Packages.sqlparse: 0.5.2 -> 0.5.3
-Date: Wed, 22 Jan 2025 11:44:40 +0000
-Message-ID: <375797.patch.f59905d7c5f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] python3Packages.srsly: 2.5.0 -> 2.5.1
+Date: Wed, 22 Jan 2025 11:44:41 +0000
+Message-ID: <375797.patch.24217ab9243a@nixpkgs.nixlore.dev>
 In-Reply-To: <375797@nixpkgs.nixlore.dev>
 References: <375797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375797/commits/f59905d7c5f673a3b89cfa429875499990ac9d7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375797/commits/24217ab9243af9a685c78d002bf0551379e567e5
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/andialbrecht/sqlparse/blob/0.5.3/CHANGELOG
+https://github.com/explosion/srsly/releases/tag/v2.5.1
 ---
- pkgs/development/python-modules/sqlparse/default.nix | 4 ++--
+ pkgs/development/python-modules/srsly/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlparse/default.nix b/pkgs/development/python-modules/sqlparse/default.nix
-index 29f50e5b4d92..08438babc21f 100644
---- a/pkgs/development/python-modules/sqlparse/default.nix
-+++ b/pkgs/development/python-modules/sqlparse/default.nix
+diff --git a/pkgs/development/python-modules/srsly/default.nix b/pkgs/development/python-modules/srsly/default.nix
+index 4576ff637508..41d052471810 100644
+--- a/pkgs/development/python-modules/srsly/default.nix
++++ b/pkgs/development/python-modules/srsly/default.nix
 @@ -16,14 +16,14 @@
  
  buildPythonPackage rec {
-   pname = "sqlparse";
--  version = "0.5.2";
-+  version = "0.5.3";
-   pyproject = true;
+   pname = "srsly";
+-  version = "2.5.0";
++  version = "2.5.1";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.8";
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-njezXhbRzGUqJUXwmXwd6yPqKPofPu/mCe7jBjw7EF8=";
-+    hash = "sha256-CfZ3h/VqCxbs294b/H9dnDNxymg8/qqOb/YLSAfsknI=";
+-    hash = "sha256-J3Z1LNsUJ1ygHpp7epwEfM8x2xfwB25zNDz8yajfbL0=";
++    hash = "sha256-qxtL9s8+Kdoj2uBJPdFRf7eHB1IGUSNRQhuJtPwnx34=";
    };
  
-   build-system = [ hatchling ];
+   nativeBuildInputs = [

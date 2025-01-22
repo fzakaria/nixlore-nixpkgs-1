@@ -1,15 +1,21 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 4525 -> 4529
-Date: Wed, 22 Jan 2025 19:58:12 +0000
-Message-ID: <375906.merged.1737575892@nixpkgs.nixlore.dev>
-In-Reply-To: <375906@nixpkgs.nixlore.dev>
-References: <375906@nixpkgs.nixlore.dev>
+Subject: Re: nixos/ollama rocm broken for RX 6900 XT.
+Date: Wed, 22 Jan 2025 19:58:27 +0000
+Message-ID: <375910.c2608146559@nixpkgs.nixlore.dev>
+In-Reply-To: <375910@nixpkgs.nixlore.dev>
+References: <375910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375906
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375910#issuecomment-2608146559
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1745c298d4f7fcf22432d4268b89462716d73e02.
+![Image](https://github.com/user-attachments/assets/476012d3-57a5-47db-b62f-aece34f20249)
+
+https://rocm.docs.amd.com/projects/install-on-linux/en/latest/reference/system-requirements.html
+
+6900XT isn't currently supported
+
+Refer to https://github.com/ROCm/ROCm/discussions/4276

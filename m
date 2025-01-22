@@ -1,63 +1,50 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] luaPackages: fetchCargoTarball -> fetchCargoVendor
-Date: Wed, 22 Jan 2025 21:28:37 +0000
-Message-ID: <375938.patch.aa21f55cd696@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] roogle: 0.1.4 -> 1.0.2
+Date: Wed, 22 Jan 2025 21:28:38 +0000
+Message-ID: <375938.patch.26e8a16e89c5@nixpkgs.nixlore.dev>
 In-Reply-To: <375938@nixpkgs.nixlore.dev>
 References: <375938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938/commits/aa21f55cd696f92a35e4dd112c54738de43ea6da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938/commits/26e8a16e89c5c7995c9b33e90bf74a95b8361204
 X-GitHub-Login: nadiaholmquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cargo 1.84.0 seems to have changed the output format of cargo vendor
-again, once again invalidating fetchCargoTarball FOD hashes.  It's
-time to fix this once and for all, switching across the board to
-fetchCargoVendor, which is not dependent on cargo vendor's output
-format.
+Untested but the old tag no longer exists.  Based on the changes to
+the README, I /think/ it's no longer necessary to manually install the
+assets.
 ---
- pkgs/development/lua-modules/overrides.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/ro/roogle/package.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index 56586eb0de90..ec2644026d20 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -505,9 +505,9 @@ in
+diff --git a/pkgs/by-name/ro/roogle/package.nix b/pkgs/by-name/ro/roogle/package.nix
+index 26cb21501157..bc3f2b12b1c5 100644
+--- a/pkgs/by-name/ro/roogle/package.nix
++++ b/pkgs/by-name/ro/roogle/package.nix
+@@ -6,21 +6,16 @@
  
-   lua-rtoml = prev.lua-rtoml.overrideAttrs (oa: {
+ rustPlatform.buildRustPackage rec {
+   pname = "roogle";
+-  version = "0.1.4";
++  version = "1.0.2";
  
--    cargoDeps = rustPlatform.fetchCargoTarball {
-+    cargoDeps = rustPlatform.fetchCargoVendor {
-       src = oa.src;
--      hash = "sha256-EcP4eYsuOVeEol+kMqzsVHd8F2KoBdLzf6K0KsYToUY=";
-+      hash = "sha256-7mFn4dLgaxfAxtPFCc3VzcBx2HuywcZTYqCGTbaGS0k=";
-     };
+   src = fetchFromGitHub {
+     owner = "hkmatsumoto";
+     repo = pname;
+     rev = version;
+-    sha256 = "1h0agialbvhhiijkdnr47y7babq432limdl6ag2rmjfs7yishn4r";
++    sha256 = "sha256-oeQwRcDn4X/CL+O4APmGv9T19c9oD5tCBRz4K41K1Zg=";
+   };
  
-     propagatedBuildInputs = oa.propagatedBuildInputs ++ [ cargo rustPlatform.cargoSetupHook ];
-@@ -831,9 +831,9 @@ in
-   });
+-  cargoHash = "sha256-CzFfFKTmBUAafk8PkkWmUkRIyO+yEhmCfN1zsLRq4Iw=";
+-
+-  postInstall = ''
+-    mkdir -p $out/share/roogle
+-    cp -r assets $out/share/roogle
+-  '';
++  cargoHash = "sha256-x5OHZEr4TI7PXvRKQVWxwsrgbIvUjo7fq8zj1DL9slc=";
  
-   tiktoken_core = prev.tiktoken_core.overrideAttrs (oa: {
--    cargoDeps = rustPlatform.fetchCargoTarball {
-+    cargoDeps = rustPlatform.fetchCargoVendor {
-       src = oa.src;
--      hash = "sha256-pKqG8aiV8BvvDO6RE6J3HEA/S4E4QunbO4WBpV5jUYk=";
-+      hash = "sha256-sO2q4cmkJc6T4iyJUWpBfr2ISycS1cXAIO0ibMfzyIE=";
-     };
-     nativeBuildInputs = oa.nativeBuildInputs ++ [ cargo rustPlatform.cargoSetupHook ];
-   });
-@@ -846,9 +846,9 @@ in
- 
-   toml-edit = prev.toml-edit.overrideAttrs (oa: {
- 
--    cargoDeps = rustPlatform.fetchCargoTarball {
-+    cargoDeps = rustPlatform.fetchCargoVendor {
-       src = oa.src;
--      hash = "sha256-lguGj8fDqztrvqvEYVcJLmiuxPDaCpXU8aztInKjF+E=";
-+      hash = "sha256-ow0zefFFrU91Q2PJww2jtd6nqUjwXUtfQzjkzl/AXuo=";
-     };
- 
-     NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin
+   meta = with lib; {
+     description = "Rust API search engine which allows you to search functions by names and type signatures";

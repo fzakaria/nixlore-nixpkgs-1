@@ -1,40 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python312Packages.resend: 2.5.1 -> 2.6.0
-Date: Wed, 22 Jan 2025 21:29:27 +0000
-Message-ID: <375938.patch.75edabbf5514@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] petsc: 3.21.3 -> 3.21.4
+Date: Wed, 22 Jan 2025 21:29:28 +0000
+Message-ID: <375938.patch.f674c4d3b9b3@nixpkgs.nixlore.dev>
 In-Reply-To: <375938@nixpkgs.nixlore.dev>
 References: <375938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938/commits/75edabbf551424238173093e5ef3ca848ec84320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938/commits/f674c4d3b9b39a77b38fbaa2fef2411f6a563f84
 X-GitHub-Login: nadiaholmquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/resend/default.nix | 4 ++--
+ pkgs/by-name/pe/petsc/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/resend/default.nix b/pkgs/development/python-modules/resend/default.nix
-index 517f380fd6a1..bd49a7a1ded7 100644
---- a/pkgs/development/python-modules/resend/default.nix
-+++ b/pkgs/development/python-modules/resend/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/by-name/pe/petsc/package.nix b/pkgs/by-name/pe/petsc/package.nix
+index ebe5564441ca..3db7a522fff6 100644
+--- a/pkgs/by-name/pe/petsc/package.nix
++++ b/pkgs/by-name/pe/petsc/package.nix
+@@ -29,11 +29,11 @@ assert petsc-withp4est -> p4est.mpiSupport;
  
- buildPythonPackage rec {
-   pname = "resend";
--  version = "2.5.1";
-+  version = "2.6.0";
-   pyproject = true;
+ stdenv.mkDerivation rec {
+   pname = "petsc";
+-  version = "3.21.3";
++  version = "3.21.4";
  
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "resend";
-     repo = "resend-python";
-     tag = "v${version}";
--    hash = "sha256-KOZJiJYqUdQYJPyxoNJ8sMUR1gIZF8+i9m+cAQokByI=";
-+    hash = "sha256-Sxe1TS/MahzKObPpo4+Iq+jbIuw4H1NJ3oU74MXZByQ=";
+   src = fetchzip {
+     url = "https://web.cels.anl.gov/projects/petsc/download/release-snapshots/petsc-${version}.tar.gz";
+-    hash = "sha256-dxHa8JUJCN4zRIXMCx7gcvbzFH2SPtkJ377ssIevjgU=";
++    hash = "sha256-l7v+ASBL9FLbBmBGTRWDwBihjwLe3uLz+GwXtn8u7e0=";
    };
  
-   build-system = [ setuptools ];
+   strictDeps = true;

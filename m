@@ -1,17 +1,19 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Nobody-alias-N" <Nobody-alias-N@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] sdl2-compat: init at 2.30.51
-Date: Wed, 22 Jan 2025 21:37:58 +0000
-Message-ID: <375938.r2568338733@nixpkgs.nixlore.dev>
-In-Reply-To: <375938@nixpkgs.nixlore.dev>
-References: <375938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] softether: fix build for GCC 14
+Date: Wed, 22 Jan 2025 21:38:21 +0000
+Message-ID: <375656.c2608323811@nixpkgs.nixlore.dev>
+In-Reply-To: <375656@nixpkgs.nixlore.dev>
+References: <375656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938#pullrequestreview-2568338733
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375656#issuecomment-2608323811
+X-GitHub-Login: Nobody-alias-N
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not *super* familiar with how sdl2-compat works, but from a quick look, I'd assume all the dlopen shenanigans from sdl3 will propagate correctly 👍 
+> Yes it only mattered before, when you did not have `bash` in buildInputs.
+> 
+> #!/bin/sh (or similar) is what is provided upstream, we patch it to use our bash.
 
-Only other suggestion I would have is to override a current SDL2 package with this one in `passthru.tests` in order to make sure it does work as a drop-in replacement -- maybe launch it in a VM test as well
+Thank you soo much!

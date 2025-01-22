@@ -1,19 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-01-17
-Date: Wed, 22 Jan 2025 21:45:36 +0000
-Message-ID: <374627.r2568354520@nixpkgs.nixlore.dev>
-In-Reply-To: <374627@nixpkgs.nixlore.dev>
-References: <374627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloud: remove 28, update apps
+Date: Wed, 22 Jan 2025 22:05:24 +0000
+Message-ID: <374902.c2608367284@nixpkgs.nixlore.dev>
+In-Reply-To: <374902@nixpkgs.nixlore.dev>
+References: <374902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374627#pullrequestreview-2568354520
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374902#issuecomment-2608367284
+X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Main LGTM
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+I just pulled the latest updates and it works again, thanks everybody for the quick reaction :)

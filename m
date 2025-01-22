@@ -1,27 +1,19 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grub2_pvgrub_image, grub: Refactor, add PVH support
-Date: Wed, 22 Jan 2025 18:18:51 +0000
-Message-ID: <374753.rc1925770174@nixpkgs.nixlore.dev>
-In-Reply-To: <374753@nixpkgs.nixlore.dev>
-References: <374753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alvr: 20.11.1 -> 20.12.1
+Date: Wed, 22 Jan 2025 19:53:27 +0000
+Message-ID: <374869.r2568142287@nixpkgs.nixlore.dev>
+In-Reply-To: <374869@nixpkgs.nixlore.dev>
+References: <374869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374753#discussion_r1925770174
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374869#pullrequestreview-2568142287
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grub2-xen-images/package.nix b/pkgs/by-name/gr/grub2-xen-images/package.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +        Paravirtualized (PV) or Paravirtualized Hardware (PVH) Xen guests
-> +      '';
-> +
-> +      maintainers = lib.teams.xen.members;
-> +      platforms = lib.platforms.linux;
-> +    };
-> +  })
-> +)
+Approved.
 
-Those parenthesis seem useless?
+Tested and works without any issues. I was able to open Half-Life: Alyx and look around + Steam Home.
+
+Reviewed-by: eyJhb <eyJhb@users.noreply.github.com>

@@ -1,42 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goflow: 3.4.5 -> 3.5.0
-Date: Wed, 22 Jan 2025 01:16:53 +0000
-Message-ID: <375701.patch.6f9e39c52814@nixpkgs.nixlore.dev>
-In-Reply-To: <375701@nixpkgs.nixlore.dev>
-References: <375701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plemoljp-hs: 2.0.2 -> 2.0.3
+Date: Wed, 22 Jan 2025 01:17:40 +0000
+Message-ID: <375664.r2565993050@nixpkgs.nixlore.dev>
+In-Reply-To: <375664@nixpkgs.nixlore.dev>
+References: <375664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375701/commits/6f9e39c528143151c3e08b6ce01260cfde31d1fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375664#pullrequestreview-2565993050
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goflow/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/go/goflow/package.nix b/pkgs/by-name/go/goflow/package.nix
-index 04937583cc30..fa1ffe01aeb2 100644
---- a/pkgs/by-name/go/goflow/package.nix
-+++ b/pkgs/by-name/go/goflow/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "goflow";
--  version = "3.4.5";
-+  version = "3.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "cloudflare";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-2tQADlAajuiNtygdu2SCu2EF3NAuloQL0ROBMUZudZU=";
-+    sha256 = "sha256-dNu/z48wzUExGsfpKSWmLwhtqbs/Xi+4PFKRjTxt9DI=";
-   };
- 
--  vendorHash = "sha256-fOlfVI8v7KqNSRhAPlZBSHKfZRlCbCgjnMV/6bsqDhg=";
-+  vendorHash = "sha256-8Vz6zNxFAFjg6VGYaoYbFEp+fJXu3jrC7HJFxdQRkjw=";
- 
-   meta = with lib; {
-     description = "NetFlow/IPFIX/sFlow collector in Go";
+@NixOS/nixpkgs-merge-bot merge
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375664`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- plemoljp-hs
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- plemoljp-hs
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- plemoljp-hs
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>

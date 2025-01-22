@@ -1,38 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] distrobox: 1.8.0 -> 1.8.1
-Date: Wed, 22 Jan 2025 21:29:20 +0000
-Message-ID: <375938.patch.aca531ca9ca3@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] python312Packages.gvm-tools: 25.1.0 -> 25.1.1
+Date: Wed, 22 Jan 2025 21:29:21 +0000
+Message-ID: <375938.patch.552189143cfc@nixpkgs.nixlore.dev>
 In-Reply-To: <375938@nixpkgs.nixlore.dev>
 References: <375938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938/commits/aca531ca9ca3037f9e7e85222df9ff697e43700c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938/commits/552189143cfc3ef0be754077e84e63bdeb7d470d
 X-GitHub-Login: nadiaholmquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/di/distrobox/package.nix | 4 ++--
+ pkgs/development/python-modules/gvm-tools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/di/distrobox/package.nix b/pkgs/by-name/di/distrobox/package.nix
-index cac3dd04da6b..74b87fda311c 100644
---- a/pkgs/by-name/di/distrobox/package.nix
-+++ b/pkgs/by-name/di/distrobox/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/python-modules/gvm-tools/default.nix b/pkgs/development/python-modules/gvm-tools/default.nix
+index f1e2cbbed7b9..5ceb8a4729c4 100644
+--- a/pkgs/development/python-modules/gvm-tools/default.nix
++++ b/pkgs/development/python-modules/gvm-tools/default.nix
+@@ -11,7 +11,7 @@
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "distrobox";
--  version = "1.8.0";
-+  version = "1.8.1";
+ buildPythonPackage rec {
+   pname = "gvm-tools";
+-  version = "25.1.0";
++  version = "25.1.1";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "89luca89";
-     repo = "distrobox";
-     rev = finalAttrs.version;
--    hash = "sha256-e9oSTk+UlkrkRSipqjjMqwtxEvEZffVBmlSTmsIT7cU=";
-+    hash = "sha256-SwSb3UETvimRtbcmD9f6A57MpnHP6p9trW+OBQW5ZyY=";
+   disabled = pythonOlder "3.9";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "greenbone";
+     repo = "gvm-tools";
+     tag = "v${version}";
+-    hash = "sha256-+2GoWsGDMrsKyTbDB3MVWRtgqyEZuSWznCW8eUmYVFE=";
++    hash = "sha256-2IE2Nxz0EBWlbL09XgA/AtfFi9gOE/VSMZmb5Op+clY=";
    };
  
-   dontConfigure = true;
+   __darwinAllowLocalNetworking = true;

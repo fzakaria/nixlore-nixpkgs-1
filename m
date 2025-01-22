@@ -1,49 +1,81 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.w3lib: fix build with python 3.9 and 3.10
-Date: Wed, 22 Jan 2025 18:14:05 +0000
-Message-ID: <375898.patch.61e1e4727002@nixpkgs.nixlore.dev>
-In-Reply-To: <375898@nixpkgs.nixlore.dev>
-References: <375898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_latest.xpadneo: fix build
+Date: Wed, 22 Jan 2025 18:31:12 +0000
+Message-ID: <375845.c2607980895@nixpkgs.nixlore.dev>
+In-Reply-To: <375845@nixpkgs.nixlore.dev>
+References: <375845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375898/commits/61e1e472700241628b47617a7879860334156c57
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375845#issuecomment-2607980895
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fix for python/cpython#103848 /
-CVE-2024-11168 also got backported to python 3.9.21 and 3.10.16, which
-is why the testsuite started failing.
+# [nixpkgs-reviewd](https://github.com/Bot-wxt1221/nixpkgs-reviewd) workflow finished
 
-(cherry picked from commit e7b341065ec07a31ee89afeaf4f2ac0225514f60)
+**Status and logs**: https://github.com/Bot-wxt1221/nixpkgs-reviewd/actions/runs/12911203283
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375845`
+
 ---
- pkgs/development/python-modules/w3lib/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/w3lib/default.nix b/pkgs/development/python-modules/w3lib/default.nix
-index 96314e37ca7c..99a336319abc 100644
---- a/pkgs/development/python-modules/w3lib/default.nix
-+++ b/pkgs/development/python-modules/w3lib/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
-+  fetchpatch,
-   fetchPypi,
-   pytestCheckHook,
-   pythonOlder,
-@@ -19,6 +20,13 @@ buildPythonPackage rec {
-     hash = "sha256-dW/y2Uxk5ByNfAxZ/qEqXQvFXjOlMceYi0oWPeubB90=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/scrapy/w3lib/commit/44dcf9160c3f207658d6ce808307c80c9ca835a2.patch";
-+      hash = "sha256-fUQ2oWpAJeslgemt+EUxKLH3Ywpg441FCOBLFJCZ+Ac=";
-+    })
-+  ];
-+
-   build-system = [ setuptools ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
+  :fast_forward: 1 package marked as broken and skipped:
+
+- linuxKernel.packages.linux_5_4_hardened.xpadneo
+
+  :fast_forward: 1 package blacklisted:
+
+- nixos-install-tools
+
+  :x: 9 packages failed to build:
+
+- discourse
+- discourseAllPlugins
+- linuxKernel.packages.linux_latest_libre.xpadneo
+- quarto
+- quartoMinimal
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+
+  :white_check_mark: 32 packages built:
+
+- dart-sass
+- dart-sass.pubcache
+- eksctl
+- gitlab
+- gitlab-ee
+- homer
+- jekyll
+- jsonnet
+- jsonnet.doc
+- linuxKernel.packages.linux_5_10.xpadneo
+- linuxKernel.packages.linux_5_10_hardened.xpadneo
+- linuxKernel.packages.linux_5_15.xpadneo
+- linuxKernel.packages.linux_5_15_hardened.xpadneo
+- linuxKernel.packages.linux_5_4.xpadneo
+- linuxKernel.packages.linux_6_1.xpadneo
+- linuxKernel.packages.linux_6_11.xpadneo
+- linuxKernel.packages.linux_6_11_hardened.xpadneo
+- linuxKernel.packages.linux_6_12.xpadneo
+- linuxKernel.packages.linux_hardened.xpadneo (linuxKernel.packages.linux_6_12_hardened.xpadneo)
+- linuxKernel.packages.linux_6_13.xpadneo
+- linuxKernel.packages.linux_6_1_hardened.xpadneo
+- linuxKernel.packages.linux_6_6.xpadneo
+- linuxKernel.packages.linux_6_6_hardened.xpadneo
+- linuxKernel.packages.linux_libre.xpadneo
+- linuxKernel.packages.linux_lqx.xpadneo
+- linuxKernel.packages.linux_xanmod.xpadneo
+- linuxKernel.packages.linux_xanmod_latest.xpadneo (linuxKernel.packages.linux_xanmod_stable.xpadneo)
+- linuxKernel.packages.linux_zen.xpadneo
+- nuv
+- ollama-cuda
+- shopware-cli
+- voicevox

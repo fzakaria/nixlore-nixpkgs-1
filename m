@@ -1,33 +1,19 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pineflash: init at 0.5.5
-Date: Wed, 22 Jan 2025 21:53:44 +0000
-Message-ID: <369458.c2608348712@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jan 2025 22:02:12 +0000
+Message-ID: <369458.r2568390878@nixpkgs.nixlore.dev>
 In-Reply-To: <369458@nixpkgs.nixlore.dev>
 References: <369458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369458#issuecomment-2608348712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369458#pullrequestreview-2568390878
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Well done, this is a great first PR :)
 
-Command: `nixpkgs-review pr 369458`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pineflash
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pineflash
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

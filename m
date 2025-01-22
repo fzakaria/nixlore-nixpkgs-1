@@ -1,17 +1,17 @@
-From: "HuzaifaTP" <HuzaifaTP@users.noreply.github.com>
+From: "nobodyinperson" <nobodyinperson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: lmstudio-cuda / lmstudio-rocm
-Date: Tue, 21 Jan 2025 06:18:32 +0000
-Message-ID: <340346.c2603754082@nixpkgs.nixlore.dev>
-In-Reply-To: <340346@nixpkgs.nixlore.dev>
-References: <340346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acme: add TLS ALPN challenge
+Date: Wed, 22 Jan 2025 11:57:55 +0000
+Message-ID: <340136.c2607052980@nixpkgs.nixlore.dev>
+In-Reply-To: <340136@nixpkgs.nixlore.dev>
+References: <340136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340346#issuecomment-2603754082
-X-GitHub-Login: HuzaifaTP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340136#issuecomment-2607052980
+X-GitHub-Login: nobodyinperson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ob7 nothing at all really for getting vulkan, lmstudio automatically on startup detected vulkan runtime and I was able to select and load it, with 7900XT graphics its a little strange as ROCM is stated as being incompatible but yet upon selecting it and using its run time to load and query a model it is functioning fine by which I deduce that rocm works on lmstudio but that is specifically for 7900XT, tried the same on 5700XT but it ROCM runtime failed. Vulkan worked for both cards
+I rebased onto latest `master` and added more changes to integrate better with nginx. One of those changes prevents a systemd service ordering deadlock I ran into (nginx wanting to start after acme, but acme wanting to start after nginx). The other changes make nginx's enableACME option tlsMode-agnostic, so no webroot is uselessly set, etc.
 
-      hardware.amdgpu.amdvlk.enable = true;
+I still didn't manage to write any NixOS tests, feels overwhelmingly complicated here, idk... I am running this rebased onto nixos-24.11, which works fine.

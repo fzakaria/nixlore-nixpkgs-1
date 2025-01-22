@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xephem: init at 4.2.0
-Date: Wed, 22 Jan 2025 08:35:12 +0000
-Message-ID: <294622.rc1924904239@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jan 2025 08:44:37 +0000
+Message-ID: <294622.rc1924922920@nixpkgs.nixlore.dev>
 In-Reply-To: <294622.rc1924842357@nixpkgs.nixlore.dev>
 References: <294622@nixpkgs.nixlore.dev> <294622.rc1924842357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294622#discussion_r1924904239
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294622#discussion_r1924922920
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +gcc13Stdenv.mkDerivation rec {
 
-```c
-sunmenu.c: In function 'readSOHOImage':
-sunmenu.c:922:17: error: implicit declaration of function 'strptime'; did you mean 'strftime'? [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-function-declaration-Wimplicit-function-declaration8;;]
-  922 |                 strptime(buf+20, "%d %b %Y %H:%M:%S %Z", &tm);
-      |                 ^~~~~~~~
-      |                 strftime
-```
+Simple, that fix is not in the released version 4.2.0 https://github.com/XEphem/XEphem/commit/30e14f685ede015fcd8985cd83ee6510f93f0073
 
-Do you understand why this error occurs?
-sunmenu.c already has `#define _XOPEN_SOURCE`. I tried using `#define _XOPEN_SOURCE 500`, `#define _XOPEN_SOURCE 600`, `#define _XOPEN_SOURCE 700` and `#define _XOPEN_SOURCE 800` instead, but nothing works.
+Add `patches = [ (fetchpatch { url = "https://github.com/XEphem/XEphem/commit/30e14f685ede015fcd8985cd83ee6510f93f0073.patch"; hash = ""; }) ]`. (Build and copy the hash you get.)

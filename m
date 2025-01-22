@@ -1,151 +1,47 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "nadiaholmquist" <nadiaholmquist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] orca-slicer v2.2.0-unstable-2025-01-06 -> v2.2.0-unstable-2025-01-23
-Date: Wed, 22 Jan 2025 11:50:27 +0000
-Message-ID: <375802.patch.13eb9ce5b5c0@nixpkgs.nixlore.dev>
-In-Reply-To: <375802@nixpkgs.nixlore.dev>
-References: <375802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cemu: Fix building against Boost 1.87.0
+Date: Wed, 22 Jan 2025 11:52:44 +0000
+Message-ID: <375803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375802/commits/13eb9ce5b5c051be0fa1d0ff073ea8db6dc14d54
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375803
+X-GitHub-Login: nadiaholmquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/or/orca-slicer/package.nix       | 15 +++--
- .../or/orca-slicer/patches/fix-boost.patch    | 60 -------------------
- 2 files changed, 7 insertions(+), 68 deletions(-)
- delete mode 100644 pkgs/by-name/or/orca-slicer/patches/fix-boost.patch
+Backports upstream https://github.com/cemu-project/Cemu/pull/1455
 
-diff --git a/pkgs/by-name/or/orca-slicer/package.nix b/pkgs/by-name/or/orca-slicer/package.nix
-index 73ed55bb1a79..faa025a797f0 100644
---- a/pkgs/by-name/or/orca-slicer/package.nix
-+++ b/pkgs/by-name/or/orca-slicer/package.nix
-@@ -6,7 +6,7 @@
-   cmake,
-   pkg-config,
-   wrapGAppsHook3,
--  boost,
-+  boost186,
-   cereal,
-   cgal,
-   curl,
-@@ -56,13 +56,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "orca-slicer";
--  version = "v2.2.0-unstable-2025-01-06";
-+  version = "v2.2.0-unstable-2025-01-23";
- 
-   src = fetchFromGitHub {
-     owner = "SoftFever";
-     repo = "OrcaSlicer";
--    rev = "99a0facfb3a5c9b4e661e536825c08393053cb53";
--    hash = "sha256-XWM04Vx65q+Vc+s3YLucS63IhGVw8ODhL2m+47nZKs8=";
-+    rev = "1b1288c4353afca44edee323061bdd5c87fcafb9";
-+    hash = "sha256-IPdKusP2cB5jgr6JjQVu8ZjJ2kiG6mfmfZtDVSlAFNg=";
-   };
- 
-   nativeBuildInputs = [
-@@ -75,7 +75,7 @@ stdenv.mkDerivation rec {
-   buildInputs =
-     [
-       binutils
--      (boost.override {
-+      (boost186.override {
-         enableShared = true;
-         enableStatic = false;
-         extraFeatures = [
-@@ -84,7 +84,7 @@ stdenv.mkDerivation rec {
-           "filesystem"
-         ];
-       })
--      boost.dev
-+      boost186.dev
-       cereal
-       cgal
-       curl
-@@ -127,7 +127,6 @@ stdenv.mkDerivation rec {
-     # Fix for webkitgtk linking
-     ./patches/0001-not-for-upstream-CMakeLists-Link-against-webkit2gtk-.patch
-     ./patches/dont-link-opencv-world-orca.patch
--    ./patches/fix-boost.patch
-   ];
- 
-   doCheck = true;
-@@ -163,7 +162,7 @@ stdenv.mkDerivation rec {
-     (lib.optionalString withSystemd "-ludev")
-     "-L${mesa.osmesa}/lib"
-     "-L${mesa.drivers}/lib"
--    "-L${boost}/lib"
-+    "-L${boost186}/lib"
-     "-lboost_log"
-     "-lboost_log_setup"
-   ];
-diff --git a/pkgs/by-name/or/orca-slicer/patches/fix-boost.patch b/pkgs/by-name/or/orca-slicer/patches/fix-boost.patch
-deleted file mode 100644
-index aaced2fe79e5..000000000000
---- a/pkgs/by-name/or/orca-slicer/patches/fix-boost.patch
-+++ /dev/null
-@@ -1,60 +0,0 @@
--diff --git a/src/libslic3r/PrintBase.cpp b/src/libslic3r/PrintBase.cpp
--index 25b282c7b..81ee858c2 100644
----- a/src/libslic3r/PrintBase.cpp
--+++ b/src/libslic3r/PrintBase.cpp
--@@ -79,7 +79,7 @@ std::string PrintBase::output_filename(const std::string &format, const std::str
-- 			cfg.opt_string("input_filename_base") + default_ext :
-- 			this->placeholder_parser().process(format, 0, &cfg);
--         if (filename.extension().empty())
---            filename = boost::filesystem::change_extension(filename, default_ext);
--+            filename.replace_extension(default_ext);
--         return filename.string();
--     } catch (std::runtime_error &err) {
--         throw Slic3r::PlaceholderParserError(L("Failed processing of the filename_format template.") + "\n" + err.what());
--diff --git a/src/slic3r/GUI/AuxiliaryDataViewModel.cpp b/src/slic3r/GUI/AuxiliaryDataViewModel.cpp
--index 50368b854..cad5cf545 100644
----- a/src/slic3r/GUI/AuxiliaryDataViewModel.cpp
--+++ b/src/slic3r/GUI/AuxiliaryDataViewModel.cpp
--@@ -337,7 +337,7 @@ wxDataViewItemArray AuxiliaryModel::ImportFile(AuxiliaryModelNode* sel, wxArrayS
--         dir_path += "\\" + src_bfs_path.filename().generic_wstring();
-- 
--         boost::system::error_code ec;
---        if (!fs::copy_file(src_bfs_path, fs::path(dir_path.ToStdWstring()), fs::copy_option::overwrite_if_exists, ec))
--+        if (!fs::copy_file(src_bfs_path, fs::path(dir_path.ToStdWstring()), fs::copy_options::overwrite_existing, ec))
--             continue;
-- 
--         // Update model data
--diff --git a/src/slic3r/GUI/Plater.cpp b/src/slic3r/GUI/Plater.cpp
--index f3782be14..e12f0c321 100644
----- a/src/slic3r/GUI/Plater.cpp
--+++ b/src/slic3r/GUI/Plater.cpp
--@@ -10265,7 +10265,7 @@ bool Plater::preview_zip_archive(const boost::filesystem::path& archive_path)
--                             std::replace(name.begin(), name.end(), '\\', '/');
--                             // rename if file exists
--                             std::string filename = path.filename().string();
---                            std::string extension = boost::filesystem::extension(path);
--+                            std::string extension = path.extension().string();
--                             std::string just_filename = filename.substr(0, filename.size() - extension.size());
--                             std::string final_filename = just_filename;
-- 
--diff --git a/src/slic3r/GUI/RemovableDriveManager.cpp b/src/slic3r/GUI/RemovableDriveManager.cpp
--index a26e13448..83ec4695c 100644
----- a/src/slic3r/GUI/RemovableDriveManager.cpp
--+++ b/src/slic3r/GUI/RemovableDriveManager.cpp
--@@ -22,7 +22,6 @@
-- #include <pwd.h>
-- #include <boost/filesystem.hpp>
-- #include <boost/system/error_code.hpp>
---#include <boost/filesystem/convenience.hpp>
-- #include <boost/process.hpp>
-- #endif
-- 
--@@ -202,7 +201,7 @@ namespace search_for_drives_internal
-- 				stat(path.c_str(), &buf);
-- 				uid_t uid = buf.st_uid;
-- 				if (getuid() == uid)
---					out.emplace_back(DriveData{ boost::filesystem::basename(boost::filesystem::path(path)), path });
--+					out.emplace_back(DriveData{ boost::filesystem::path(path).stem().string(), path });
-- 			}
-- 		}
-- 	}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375803
+base-commit: 21808d22b1cda1898b71cf1a1beb524a97add2c4

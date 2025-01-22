@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] garage: useFetchCargoVendor
-Date: Wed, 22 Jan 2025 21:28:57 +0000
-Message-ID: <375938.patch.09cc350cfe46@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] element-desktop.seshat: useFetchCargoVendor
+Date: Wed, 22 Jan 2025 21:28:58 +0000
+Message-ID: <375938.patch.fa6ddd093e5c@nixpkgs.nixlore.dev>
 In-Reply-To: <375938@nixpkgs.nixlore.dev>
 References: <375938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938/commits/09cc350cfe463685b0d7a9db3ed79b318497127b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938/commits/fa6ddd093e5cbb915bff04c82044f1d5f0887a42
 X-GitHub-Login: nadiaholmquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,45 +18,31 @@ time to fix this once and for all, switching across the board to
 fetchCargoVendor, which is not dependent on cargo vendor's output
 format.
 ---
- pkgs/tools/filesystems/garage/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/el/element-desktop/seshat/default.nix | 2 ++
+ pkgs/by-name/el/element-desktop/seshat/pin.json    | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
-index 0afd39c0f4fe..a157107b6a1e 100644
---- a/pkgs/tools/filesystems/garage/default.nix
-+++ b/pkgs/tools/filesystems/garage/default.nix
-@@ -38,6 +38,7 @@ let
-         rm .cargo/config.toml || true
-       '';
+diff --git a/pkgs/by-name/el/element-desktop/seshat/default.nix b/pkgs/by-name/el/element-desktop/seshat/default.nix
+index 5e3bb3f0aa07..cafc33f1eaf8 100644
+--- a/pkgs/by-name/el/element-desktop/seshat/default.nix
++++ b/pkgs/by-name/el/element-desktop/seshat/default.nix
+@@ -29,6 +29,8 @@ rustPlatform.buildRustPackage rec {
  
-+      useFetchCargoVendor = true;
-       inherit cargoHash cargoPatches;
+   sourceRoot = "${src.name}/seshat-node/native";
  
-       nativeBuildInputs = [
-@@ -119,7 +120,7 @@ rec {
-   garage_0_8_7 = generic {
-     version = "0.8.7";
-     hash = "sha256-2QGbR6YvMQeMxN3n1MMJ5qfBcEJ5hjXARUOfEn+m4Jc=";
--    cargoHash = "sha256-1cGlJP/RRgxt3GGMN1c+7Y5lLHJyvHEnpLsR35R5FfI=";
-+    cargoHash = "sha256-NmeAkm35Su4o5JEn75pZmxhVHh+VMwKwULKY0eCVlYo=";
-     cargoPatches = [ ./update-time-0.8.patch ];
-     broken = stdenv.hostPlatform.isDarwin;
-   };
-@@ -127,7 +128,7 @@ rec {
-   garage_0_9_4 = generic {
-     version = "0.9.4";
-     hash = "sha256-2ZaxenwaVGYYUjUJaGgnGpZNQprQV9+Jns2sXM6cowk=";
--    cargoHash = "sha256-1Hrip4R5dr31czOcFMGW4ZvVfVwvdd7LkwukwNpS3o4=";
-+    cargoHash = "sha256-ittesFz1GUGipQecsmMA+GEaVoUY+C9DtEvsO0HFNCc=";
-     cargoPatches = [ ./update-time.patch ];
-     broken = stdenv.hostPlatform.isDarwin;
-   };
-@@ -135,7 +136,7 @@ rec {
-   garage_1_0_1 = generic {
-     version = "1.0.1";
-     hash = "sha256-f6N2asycN04I6U5XQ5LEAqYu/v5jYZiFCxZ8YQ32XyM=";
--    cargoHash = "sha256-jpc/vaygC5WNSkVA3P01mCRk9Nx/CUumE893tHWoe34=";
-+    cargoHash = "sha256-DX20Uv4g8JO3PlRsTbvr8nF4g9aw1/hW0bfQm6zGBd4=";
-     broken = stdenv.hostPlatform.isDarwin;
-   };
- 
++  useFetchCargoVendor = true;
++
+   nativeBuildInputs = [
+     nodejs
+     python3
+diff --git a/pkgs/by-name/el/element-desktop/seshat/pin.json b/pkgs/by-name/el/element-desktop/seshat/pin.json
+index f0648d11f2e0..aacdffa1ddd2 100644
+--- a/pkgs/by-name/el/element-desktop/seshat/pin.json
++++ b/pkgs/by-name/el/element-desktop/seshat/pin.json
+@@ -2,5 +2,5 @@
+   "version": "2.3.3",
+   "srcHash": "sha256-HmKHWFoO8TQ9S/RcJnJ3h85/2uSkqGrgLnX82hkux4Q=",
+   "yarnHash": "1cbkv8ap7f8vxl5brzqb86d2dyxg555sz67cldrp0vgnk8sq6ibp",
+-  "cargoHash": "sha256-WsgTbQ91aZZV5sIuFVjsccdiXivjtAUC1Zs/4uNk1zU="
++  "cargoHash": "sha256-klrFk0gpqQu/9MzLEYMNqEBETZMXtZJX67Sm5ZqyHfE=="
+ }

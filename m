@@ -1,41 +1,30 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] paperless-ngx: 2.14.5 -> 2.14.6
-Date: Wed, 22 Jan 2025 00:13:26 +0000
-Message-ID: <375682.patch.1f5382b0010a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] paperless-ngx: disable flaky test
+Date: Wed, 22 Jan 2025 00:13:27 +0000
+Message-ID: <375682.patch.af7b39ad6eae@nixpkgs.nixlore.dev>
 In-Reply-To: <375682@nixpkgs.nixlore.dev>
 References: <375682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375682/commits/1f5382b0010ad12d76dcce9d9f3115def8bdef3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375682/commits/af7b39ad6eae1b9b82ce8ee51eb5bcea5cbeab8e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/paperless-ngx/paperless-ngx/compare/refs/tags/v2.14.5...v2.14.6
-
-Changelog: https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.14.6
 ---
- pkgs/by-name/pa/paperless-ngx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pa/paperless-ngx/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-index 1f91494028a5..6d780b6c3da0 100644
+index 6d780b6c3da0..a6b2ed8aec17 100644
 --- a/pkgs/by-name/pa/paperless-ngx/package.nix
 +++ b/pkgs/by-name/pa/paperless-ngx/package.nix
-@@ -26,13 +26,13 @@
-   xorg,
- }:
- let
--  version = "2.14.5";
-+  version = "2.14.6";
- 
-   src = fetchFromGitHub {
-     owner = "paperless-ngx";
-     repo = "paperless-ngx";
-     tag = "v${version}";
--    hash = "sha256-ML38TErINQPjBGweCY673zFlGEjTjgJcYJTJUbTov+4=";
-+    hash = "sha256-wBm4+ohM9v25n6zEUAeaVU6mAmB3GR8n1kDYyTBlnjM=";
-   };
- 
-   # subpath installation is broken with uvicorn >= 0.26
+@@ -283,6 +283,7 @@ python.pkgs.buildPythonApplication rec {
+     # FileNotFoundError(2, 'No such file or directory'): /build/tmp...
+     "test_script_with_output"
+     "test_script_exit_non_zero"
++    "testDocumentPageCountMigrated"
+     # AssertionError: 10 != 4 (timezone/time issue)
+     # Due to getting local time from modification date in test_consumer.py
+     "testNormalOperation"

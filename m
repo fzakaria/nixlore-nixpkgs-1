@@ -1,50 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python3Packages.structlog: 24.4.0 -> 25.1.0
-Date: Wed, 22 Jan 2025 11:44:50 +0000
-Message-ID: <375797.patch.bf6ab502bbca@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python3Packages.sunpy: 5.1.5 -> 6.0.4
+Date: Wed, 22 Jan 2025 11:44:51 +0000
+Message-ID: <375797.patch.26fb06aad7ea@nixpkgs.nixlore.dev>
 In-Reply-To: <375797@nixpkgs.nixlore.dev>
 References: <375797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375797/commits/bf6ab502bbca810e41aae426d1d364fd3e0996fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375797/commits/26fb06aad7ea954741423d4f351b5eae7d95e2e1
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hynek/structlog/blob/25.1.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/structlog/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/sunpy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/structlog/default.nix b/pkgs/development/python-modules/structlog/default.nix
-index 39de0afbf169..fcb9186cd4ed 100644
---- a/pkgs/development/python-modules/structlog/default.nix
-+++ b/pkgs/development/python-modules/structlog/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/sunpy/default.nix b/pkgs/development/python-modules/sunpy/default.nix
+index cc7c01702c3d..74182b40ac5d 100644
+--- a/pkgs/development/python-modules/sunpy/default.nix
++++ b/pkgs/development/python-modules/sunpy/default.nix
+@@ -32,14 +32,14 @@
  
  buildPythonPackage rec {
-   pname = "structlog";
--  version = "24.4.0";
-+  version = "25.1.0";
-   pyproject = true;
+   pname = "sunpy";
+-  version = "5.1.5";
++  version = "6.0.4";
+   format = "setuptools";
  
    disabled = pythonOlder "3.8";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "hynek";
-     repo = "structlog";
-     tag = version;
--    hash = "sha256-z3ecgsep/BQJ+Fv78rV4XiFU4+1aaUEfNEtIqy44KV4=";
-+    hash = "sha256-zhIiDy+Wnt03WDc4BwQpSfiZorDf8BHiORCw8TotgJU=";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-V8w+ErYVKoAPv6X3eh4rUZ5TKti9Z46A1JAdIjabs8k=";
++    hash = "sha256-qq5j45S3/hMQHjWcOkgr7O3YuZp7Sjk/A6ASRBVPxfQ=";
    };
  
-   build-system = [
-@@ -46,7 +46,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Painless structural logging";
-     homepage = "https://github.com/hynek/structlog";
--    changelog = "https://github.com/hynek/structlog/blob/${version}/CHANGELOG.md";
-+    changelog = "https://github.com/hynek/structlog/blob/${src.tag}/CHANGELOG.md";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ dotlambda ];
-   };
+   nativeBuildInputs = [

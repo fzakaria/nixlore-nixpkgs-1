@@ -1,44 +1,27 @@
-From: "Nadia Holmquist Pedersen" <nadia@nhp.sh>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sdl3: add vulkan-headers/loader to dlopenPropagatedBuildInputs
-Date: Wed, 22 Jan 2025 13:24:36 +0000
-Message-ID: <375829.patch.f5b54a08fee3@nixpkgs.nixlore.dev>
-In-Reply-To: <375829@nixpkgs.nixlore.dev>
-References: <375829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krita: switch to openexr_3
+Date: Wed, 22 Jan 2025 13:25:02 +0000
+Message-ID: <375828.c2607244710@nixpkgs.nixlore.dev>
+In-Reply-To: <375828@nixpkgs.nixlore.dev>
+References: <375828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375829/commits/f5b54a08fee334820638418c610e72afedf5dac4
-X-GitHub-Login: nadiaholmquist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375828#issuecomment-2607244710
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sdl3/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
-index feaf44783728..9d61925873ad 100644
---- a/pkgs/by-name/sd/sdl3/package.nix
-+++ b/pkgs/by-name/sd/sdl3/package.nix
-@@ -28,6 +28,8 @@
-   systemdLibs,
-   testers,
-   validatePkgConfig,
-+  vulkan-headers,
-+  vulkan-loader,
-   wayland,
-   wayland-scanner,
-   xorg,
-@@ -136,7 +138,11 @@ stdenv.mkDerivation (finalAttrs: {
-   propagatedBuildInputs = finalAttrs.dlopenPropagatedBuildInputs;
- 
-   dlopenPropagatedBuildInputs =
--    lib.optional (openglSupport && !stdenv.hostPlatform.isDarwin) libGL
-+    [
-+      vulkan-headers
-+      vulkan-loader
-+    ]
-+    ++ lib.optional (openglSupport && !stdenv.hostPlatform.isDarwin) libGL
-     ++ lib.optional x11Support xorg.libX11;
- 
-   cmakeFlags = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375828`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- krita
+- krita-plugin-gmic

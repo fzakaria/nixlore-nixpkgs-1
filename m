@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kio-extras, kio-extras-kf5: switch to openexr_3
-Date: Wed, 22 Jan 2025 16:23:19 +0000
-Message-ID: <375854.r2567695640@nixpkgs.nixlore.dev>
-In-Reply-To: <375854@nixpkgs.nixlore.dev>
-References: <375854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ghidra: init
+Date: Wed, 22 Jan 2025 16:24:12 +0000
+Message-ID: <375831.rc1925613042@nixpkgs.nixlore.dev>
+In-Reply-To: <375831.patch.6a3f025e54d8@nixpkgs.nixlore.dev>
+References: <375831@nixpkgs.nixlore.dev> <375831.patch.6a3f025e54d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375854#pullrequestreview-2567695640
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375831#discussion_r1925613042
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/programs/ghidra.nix b/nixos/modules/programs/ghidra.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  ...
+> +}:
+> +
+> +let
+> +  cfg = config.programs.ghidra;
+> +in
+> +{
+> +  options.programs.ghidra = {
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+no `meta.maintainers`?

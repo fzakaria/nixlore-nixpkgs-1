@@ -1,50 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python3Packages.tempora: 5.7.0 -> 5.8.0
-Date: Wed, 22 Jan 2025 11:45:03 +0000
-Message-ID: <375797.patch.a41adf01eae0@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python3Packages.tensordict: 0.5.0 -> 0.6.2
+Date: Wed, 22 Jan 2025 11:45:04 +0000
+Message-ID: <375797.patch.97de4a669278@nixpkgs.nixlore.dev>
 In-Reply-To: <375797@nixpkgs.nixlore.dev>
 References: <375797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375797/commits/a41adf01eae09bd2f0277e15b94757d7054bdb29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375797/commits/97de4a66927814d45ca553e11e33cabb01718d27
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jaraco/tempora/blob/v5.8.0/NEWS.rst
+https://github.com/pytorch/tensordict/releases/tag/v0.6.2
 ---
- pkgs/development/python-modules/tempora/default.nix | 6 +++---
+ pkgs/development/python-modules/tensordict/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tempora/default.nix b/pkgs/development/python-modules/tempora/default.nix
-index 53adcdff522f..070a3637b803 100644
---- a/pkgs/development/python-modules/tempora/default.nix
-+++ b/pkgs/development/python-modules/tempora/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/tensordict/default.nix b/pkgs/development/python-modules/tensordict/default.nix
+index 759c3ccd89ed..2f68c637ede6 100644
+--- a/pkgs/development/python-modules/tensordict/default.nix
++++ b/pkgs/development/python-modules/tensordict/default.nix
+@@ -23,7 +23,7 @@
  
  buildPythonPackage rec {
-   pname = "tempora";
--  version = "5.7.0";
-+  version = "5.8.0";
+   pname = "tensordict";
+-  version = "0.5.0";
++  version = "0.6.2";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "jaraco";
-     repo = "tempora";
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+     owner = "pytorch";
+     repo = "tensordict";
      tag = "v${version}";
--    hash = "sha256-M6nWKYvgn4tk2diiTDAYb1uQdP8H1M8yqhsFLJ9H7HU=";
-+    hash = "sha256-ojllPOmz+laxFMCobLcDnCVMvo1354vS5nBnO1mxokM=";
+-    hash = "sha256-jnRlN9gefR77pioIXf0qM1CP6EtpeQkBvVIecGkb/pw=";
++    hash = "sha256-dsbpk0O5Gs5WUfi3ENqHdpy4rWoBjm1i44+ycp0jDJ0=";
    };
  
-   build-system = [ setuptools-scm ];
-@@ -47,7 +47,7 @@ buildPythonPackage rec {
-     description = "Objects and routines pertaining to date and time";
-     mainProgram = "calc-prorate";
-     homepage = "https://github.com/jaraco/tempora";
--    changelog = "https://github.com/jaraco/tempora/blob/v${version}/NEWS.rst";
-+    changelog = "https://github.com/jaraco/tempora/blob/${src.tag}/NEWS.rst";
-     license = licenses.mit;
-     maintainers = [ ];
-   };
+   build-system = [
+@@ -97,7 +97,7 @@ buildPythonPackage rec {
+ 
+   meta = {
+     description = "Pytorch dedicated tensor container";
+-    changelog = "https://github.com/pytorch/tensordict/releases/tag/v${version}";
++    changelog = "https://github.com/pytorch/tensordict/releases/tag/${src.tag}";
+     homepage = "https://github.com/pytorch/tensordict";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ GaetanLepage ];

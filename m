@@ -1,50 +1,117 @@
-From: "darwincereska" <darwincereska@users.noreply.github.com>
+From: "Darwin Cereska" <157426553+darwincereska@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] ttymer: init at 1.0.1
-Date: Wed, 22 Jan 2025 20:21:35 +0000
-Message-ID: <375920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] maintainers: add darwincereska
+Date: Wed, 22 Jan 2025 20:21:36 +0000
+Message-ID: <375920.patch.2c55eb3be148@nixpkgs.nixlore.dev>
+In-Reply-To: <375920@nixpkgs.nixlore.dev>
+References: <375920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375920/commits/2c55eb3be148a81273c237ecbb07f3d1af6daeac
 X-GitHub-Login: darwincereska
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added ttymer to nixpkgs
-
-A cli timer app written in go with an optional tui
-Homepage: [https://github.com/darwincereska/ttymer](https://github.com/darwincereska/ttymer)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 41 ++++++---------------------------
+ 1 file changed, 7 insertions(+), 34 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375920
-base-commit: 25bda5eaf6747f6466dcf2c8ef1fc7da820534de
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 28638237ad9a..15feffcee348 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2792,12 +2792,6 @@
+     githubId = 29384538;
+     keys = [ { fingerprint = "D35E C9CE E631 638F F1D8  B401 6F0E 410D C3EE D02"; } ];
+   };
+-  bengsparks = {
+-    email = "benjamin.sparks@protonmail.com";
+-    github = "bengsparks";
+-    githubId = 4313548;
+-    name = "Ben Sparks";
+-  };
+   benhiemer = {
+     name = "Benedikt Hiemer";
+     email = "ben.email@posteo.de";
+@@ -5172,6 +5166,12 @@
+     github = "Daru-san";
+     githubId = 135046711;
+   };
++  darwincereska = {
++    name = "Darwin Cereska";
++    email = "darwin@durrstudios.dev";
++    github = "darwincereska";
++    githubId = 157426553;
++  };
+   das-g = {
+     email = "nixpkgs@raphael.dasgupta.ch";
+     github = "das-g";
+@@ -5377,12 +5377,6 @@
+     githubId = 175485311;
+     name = "D. Brasher";
+   };
+-  dbreyfogle = {
+-    email = "dnbyfg@proton.me";
+-    github = "dbreyfogle";
+-    githubId = 27653146;
+-    name = "Danny Breyfogle";
+-  };
+   dbrgn = {
+     email = "nix@dbrgn.ch";
+     github = "dbrgn";
+@@ -5833,8 +5827,6 @@
+   };
+   DimitarNestorov = {
+     name = "Dimitar Nestorov";
+-    email = "nix@dimitarnestorov.com";
+-    matrix = "@dimitarnestorov:matrix.org";
+     github = "DimitarNestorov";
+     githubId = 8790386;
+   };
+@@ -8501,12 +8493,6 @@
+     githubId = 60962839;
+     name = "Mazen Zahr";
+   };
+-  GKHWB = {
+-    github = "GKHWB";
+-    githubId = 68881230;
+-    name = "GKHWB";
+-    email = "kingdomg@tuta.com";
+-  };
+   gkleen = {
+     name = "Gregor Kleen";
+     email = "xpnfr@bouncy.email";
+@@ -10812,12 +10798,6 @@
+     githubId = 1476865;
+     name = "jigglycrumb";
+   };
+-  jinser = {
+-    name = "Jinser Kafka";
+-    email = "aimer@purejs.icu";
+-    github = "jetjinser";
+-    githubId = 46820840;
+-  };
+   jiriks74 = {
+     name = "Jiří Štefka";
+     email = "jiri@stefka.eu";
+@@ -22935,13 +22915,6 @@
+     name = "Rouven Seifert";
+     keys = [ { fingerprint = "1169 87A8 DD3F 78FF 8601  BF4D B95E 8FE6 B11C 4D09"; } ];
+   };
+-  theredstonedev = {
+-    email = "theredstonedev@devellight.space";
+-    matrix = "@theredstonedev_de:matrix.devellight.space";
+-    github = "TheRedstoneDEV-DE";
+-    githubId = 75328096;
+-    name = "Robert Richter";
+-  };
+   therishidesai = {
+     email = "desai.rishi1@gmail.com";
+     github = "therishidesai";
+@@ -25843,4 +25816,4 @@
+     name = "Mathias Zhang";
+   };
+ }
+-# Keep the list alphabetically sorted.
++# Keep the list alphabetically sorted.
+\ No newline at end of file

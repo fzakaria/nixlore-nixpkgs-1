@@ -1,12 +1,12 @@
 From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scala-cli: add agilesteel as maintainer
-Date: Wed, 22 Jan 2025 17:00:45 +0000
-Message-ID: <375863.c2607783753@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jan 2025 17:02:08 +0000
+Message-ID: <375863.c2607786957@nixpkgs.nixlore.dev>
 In-Reply-To: <375863@nixpkgs.nixlore.dev>
 References: <375863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375863#issuecomment-2607783753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375863#issuecomment-2607786957
 X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

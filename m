@@ -1,41 +1,22 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Nobody-alias-N" <Nobody-alias-N@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant-custom-components.homematicip_local: 1.79.0 -> 1.79.1
-Date: Wed, 22 Jan 2025 21:40:51 +0000
-Message-ID: <375941.patch.173ff869ac4a@nixpkgs.nixlore.dev>
-In-Reply-To: <375941@nixpkgs.nixlore.dev>
-References: <375941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] softether: fix build for GCC 14
+Date: Wed, 22 Jan 2025 21:41:44 +0000
+Message-ID: <375656.c2608328947@nixpkgs.nixlore.dev>
+In-Reply-To: <375656@nixpkgs.nixlore.dev>
+References: <375656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375941/commits/173ff869ac4a39e9c2ad6007306f70752d2fe9de
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375656#issuecomment-2608328947
+X-GitHub-Login: Nobody-alias-N
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SukramJ/custom_homematic/compare/refs/tags/1.79.0...1.79.1
+> cross is broken for different reasons. If you want, you can include:
 
-Changelog: https://github.com/SukramJ/custom_homematic/blob/1.79.1/changelog.md
----
- .../custom-components/homematicip_local/package.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Otherwise I will take care of it in another PR.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-index da56ac16eea4..6b9e34c13e0d 100644
---- a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-@@ -9,13 +9,13 @@
- buildHomeAssistantComponent rec {
-   owner = "SukramJ";
-   domain = "homematicip_local";
--  version = "1.79.0";
-+  version = "1.79.1";
- 
-   src = fetchFromGitHub {
-     owner = "SukramJ";
-     repo = "custom_homematic";
-     tag = version;
--    hash = "sha256-kVYyc1froOwqu1s/RWstJr82Ffp+wj5hx7brq8u4zdg=";
-+    hash = "sha256-kkUN7orPs9Xdq23VPwVp+AxqkWXMLiDcYRFNWeVlVpM=";
-   };
- 
-   postPatch = ''
+You already helped me so much I don't want to take away the opportunity from you to get another pr in :)
+Thank you, but I will let you have it :)
+
+I can't thank you enough for being so patient with me, so thank you again :)

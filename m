@@ -1,30 +1,26 @@
-From: "Darwin Cereska" <157426553+darwincereska@users.noreply.github.com>
+From: "Nobody-alias-N" <Nobody-alias-N@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] Update pkgs/by-name/tt/ttymer/package.nix
-Date: Wed, 22 Jan 2025 20:21:43 +0000
-Message-ID: <375920.patch.7e4a5561a590@nixpkgs.nixlore.dev>
-In-Reply-To: <375920@nixpkgs.nixlore.dev>
-References: <375920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] softether: fix build for GCC 14
+Date: Wed, 22 Jan 2025 20:25:33 +0000
+Message-ID: <375656.c2608195472@nixpkgs.nixlore.dev>
+In-Reply-To: <375656@nixpkgs.nixlore.dev>
+References: <375656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375920/commits/7e4a5561a590303e85a81d8d386ddf2992a5a149
-X-GitHub-Login: darwincereska
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375656#issuecomment-2608195472
+X-GitHub-Login: Nobody-alias-N
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Felix Bargfeldt <41747605+Defelo@users.noreply.github.com>
----
- pkgs/by-name/tt/ttymer/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Thank you for your explanation.
+I tried setting strictDeps to true, but that did not change the output for me.
+I also tried to cross compile but I was not successful.
 
-diff --git a/pkgs/by-name/tt/ttymer/package.nix b/pkgs/by-name/tt/ttymer/package.nix
-index 75f10097f23e..6bede2259386 100644
---- a/pkgs/by-name/tt/ttymer/package.nix
-+++ b/pkgs/by-name/tt/ttymer/package.nix
-@@ -24,5 +24,6 @@ buildGoModule rec {
-     changelog = "https://github.com/darwincereska/ttymer/releases/tag/v${version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ darwincereska ];
-+    mainProgram = "ttymer";
-   };
- }
+I say don't worry about it, it is probably just something on my end, don't waste your time on this.
+I just want to make sure I don't misunderstand the part:
+in the bash scripts I am supposed to see something like 
+`#!/bin/sh` instead of 
+`#!/nix/store/4fvc5fm8bszmkydng1ivrvr5cbvr1g60-bash-5.2p37/bin/sh` ?
+
+or is `#!/nix/store/4fvc5fm8bszmkydng1ivrvr5cbvr1g60-bash-5.2p37/bin/sh`
+the correct format I should get, and I just had it from the start?

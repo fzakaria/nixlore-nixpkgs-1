@@ -1,27 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "lzcunt" <lzcunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] stdenv: add no-broken-symlinks hook
-Date: Wed, 22 Jan 2025 19:16:34 +0000
-Message-ID: <370750.rc1925842288@nixpkgs.nixlore.dev>
-In-Reply-To: <370750.rc1925311210@nixpkgs.nixlore.dev>
-References: <370750@nixpkgs.nixlore.dev> <370750.rc1925311210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gccWithoutTargetLibc: enable langCC
+Date: Wed, 22 Jan 2025 19:17:46 +0000
+Message-ID: <370683.c2608072772@nixpkgs.nixlore.dev>
+In-Reply-To: <370683@nixpkgs.nixlore.dev>
+References: <370683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370750#discussion_r1925842288
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370683#issuecomment-2608072772
+X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/stdenv/no-broken-symlinks.nix b/pkgs/test/stdenv/no-broken-symlinks.nix
-> @@ -0,0 +1,123 @@
-> [...]
-> +
-> +  mkDanglingSymlink = ''
-> +    ln -sr "$out/dangling" "$out/dangling-symlink"
-> +  '';
-> +
-> +  mkReflexiveSymlink = ''
-> +    ln -sr "$out/reflexive-symlink" "$out/reflexive-symlink"
-> +  '';
-
-Fixed in 51b2764e9fcd4ef768de7590ce796d619ef82cd2
+This PR is closed in favour of #371092

@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Stirling-PDF OCR not working
-Date: Tue, 21 Jan 2025 10:17:16 +0000
-Message-ID: <368222.closed.1737454636@nixpkgs.nixlore.dev>
-In-Reply-To: <368222@nixpkgs.nixlore.dev>
-References: <368222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nekoray: 3.26 -> 4.0.1
+Date: Wed, 22 Jan 2025 14:22:12 +0000
+Message-ID: <368385.r2567355557@nixpkgs.nixlore.dev>
+In-Reply-To: <368385@nixpkgs.nixlore.dev>
+References: <368385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368222
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368385#pullrequestreview-2567355557
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

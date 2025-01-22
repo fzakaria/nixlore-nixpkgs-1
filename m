@@ -1,138 +1,129 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mistral-rs: 0.3.2 -> 0.4.0
-Date: Wed, 22 Jan 2025 22:05:15 +0000
-Message-ID: <375942.patch.950d12c253b7@nixpkgs.nixlore.dev>
-In-Reply-To: <375942@nixpkgs.nixlore.dev>
-References: <375942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.llvm.libcxx: fix build by disabling test
+Date: Wed, 22 Jan 2025 22:06:27 +0000
+Message-ID: <375850.c2608369022@nixpkgs.nixlore.dev>
+In-Reply-To: <375850@nixpkgs.nixlore.dev>
+References: <375850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375942/commits/950d12c253b7201b4d766111a14ab4f00fb03e42
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375850#issuecomment-2608369022
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/EricLBuehler/mistral.rs/compare/refs/tags/v0.3.2...v0.4.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/EricLBuehler/mistral.rs/releases/tag/v0.4.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375850`
+
 ---
- pkgs/by-name/mi/mistral-rs/package.nix | 56 +++++++++-----------------
- 1 file changed, 20 insertions(+), 36 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/mi/mistral-rs/package.nix b/pkgs/by-name/mi/mistral-rs/package.nix
-index f432f03702f5..9d643eb54e65 100644
---- a/pkgs/by-name/mi/mistral-rs/package.nix
-+++ b/pkgs/by-name/mi/mistral-rs/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   rustPlatform,
-   fetchFromGitHub,
- 
-@@ -11,8 +12,6 @@
-   oniguruma,
-   openssl,
-   mkl,
--  stdenv,
--  darwin,
- 
-   # env
-   fetchurl,
-@@ -68,32 +67,26 @@ let
-     (acceleration == "metal")
-     || (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64 && (acceleration == null));
- 
--  darwinBuildInputs =
--    with darwin.apple_sdk.frameworks;
--    [
--      Accelerate
--      CoreVideo
--      CoreGraphics
--    ]
--    ++ lib.optionals metalSupport [
--      MetalKit
--      MetalPerformanceShaders
--    ];
- in
--
- rustPlatform.buildRustPackage rec {
-   pname = "mistral-rs";
--  version = "0.3.2";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "EricLBuehler";
-     repo = "mistral.rs";
-     tag = "v${version}";
--    hash = "sha256-aflzpJZ48AFBqNTssZl2KxkspQb662nGkEU6COIluxk=";
-+    hash = "sha256-dsqW0XpZN2FGZlmNKgAEYGcdY5iGvRwNUko2OuU87Gw=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-USp8siEXVjtkPoCHfQjDYPtgLfNHcy02LSUNdwDbxgs=";
-+  cargoHash = "sha256-Fp/5xQ1ib2TTBSayxR5EDKkk7G+5c1QdnVW+kzcE5Jo=";
-+
-+  # Otherwise, fails with
-+  # failed to get `anyhow` as a dependency of package
-+  postPatch = ''
-+    rm "$cargoDepsCopy"/llguidance-*/build.rs
-+  '';
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -111,19 +104,12 @@ rustPlatform.buildRustPackage rec {
-       cudaPackages.libcublas
-       cudaPackages.libcurand
-     ]
--    ++ lib.optionals mklSupport [ mkl ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin darwinBuildInputs;
-+    ++ lib.optionals mklSupport [ mkl ];
- 
--  cargoBuildFlags =
--    [
--      # This disables the plotly crate which fails to build because of the kaleido feature requiring
--      # network access at build-time.
--      # See https://github.com/NixOS/nixpkgs/pull/323788#issuecomment-2206085825
--      "--no-default-features"
--    ]
--    ++ lib.optionals cudaSupport [ "--features=cuda" ]
--    ++ lib.optionals mklSupport [ "--features=mkl" ]
--    ++ lib.optionals (stdenv.hostPlatform.isDarwin && metalSupport) [ "--features=metal" ];
-+  buildFeatures =
-+    lib.optionals cudaSupport [ "cuda" ]
-+    ++ lib.optionals mklSupport [ "mkl" ]
-+    ++ lib.optionals (stdenv.hostPlatform.isDarwin && metalSupport) [ "metal" ];
- 
-   env =
-     {
-@@ -163,16 +149,15 @@ rustPlatform.buildRustPackage rec {
-     rm -rf target/${stdenv.hostPlatform.config}/release/build/
-   '';
- 
-+  # Prevent checkFeatures from inheriting buildFeatures because
-+  # - `cargo check ... --features=cuda` requires access to a real GPU
-+  # - `cargo check ... --features=metal` (on darwin) requires the sandbox to be completely disabled
-+  checkFeatures = [ ];
-+
-   # Try to access internet
-   checkFlags = [
--    "--skip=gguf::gguf_tokenizer::tests::test_decode_gpt2"
--    "--skip=gguf::gguf_tokenizer::tests::test_decode_llama"
-     "--skip=gguf::gguf_tokenizer::tests::test_encode_decode_gpt2"
-     "--skip=gguf::gguf_tokenizer::tests::test_encode_decode_llama"
--    "--skip=gguf::gguf_tokenizer::tests::test_encode_gpt2"
--    "--skip=gguf::gguf_tokenizer::tests::test_encode_llama"
--    "--skip=sampler::tests::test_argmax"
--    "--skip=sampler::tests::test_gumbel_speculative"
-     "--skip=util::tests::test_parse_image_url"
-   ];
- 
-@@ -187,7 +172,6 @@ rustPlatform.buildRustPackage rec {
-     tests = {
-       version = testers.testVersion { package = mistral-rs; };
- 
--      # TODO: uncomment when mkl support will be fixed
-       withMkl = lib.optionalAttrs (stdenv.hostPlatform == "x86_64-linux") (
-         mistral-rs.override { acceleration = "mkl"; }
-       );
+  :fast_forward: 13 packages marked as broken and skipped:
+
+- python312Packages.vllm
+- python312Packages.vllm.dist
+- rocmPackages.llvm.flang
+- rocmPackages.llvm.flang.doc
+- rocmPackages.llvm.flang.info
+- rocmPackages.llvm.flang.man
+- rocmPackages.llvm.libclc
+- rocmPackages.migraphx
+- rocmPackages.mivisionx
+- rocmPackages.mivisionx-cpu
+- rocmPackages.mivisionx-hip
+- rocmPackages.rdc
+- rocmPackages.rdc.doc
+
+  :x: 12 packages failed to build:
+
+- ollama-rocm
+- rocmPackages.hipblas
+- rocmPackages.hipsolver
+- rocmPackages.miopen
+- rocmPackages.rocalution
+- rocmPackages.rocblas
+- rocmPackages.rocmlir
+- rocmPackages.rocmlir-rock
+- rocmPackages.rocmlir.external
+- rocmPackages.rocprofiler
+- rocmPackages.rocsolver
+- zluda
+
+  :white_check_mark: 63 packages built:
+
+- blender-hip
+- btop-rocm
+- rocmPackages.clang-ocl
+- rocmPackages.clr
+- rocmPackages.clr.icd
+- rocmPackages.composable_kernel
+- rocmPackages.half
+- rocmPackages.hip-common
+- rocmPackages.hipcc
+- rocmPackages.hipcub
+- rocmPackages.hipfft
+- rocmPackages.hipfort
+- rocmPackages.hipify
+- rocmPackages.hiprand
+- rocmPackages.hipsparse
+- rocmPackages.hsa-amd-aqlprofile-bin
+- rocmPackages.llvm.clang
+- rocmPackages.llvm.clang-tools-extra
+- rocmPackages.llvm.clang-tools-extra.doc
+- rocmPackages.llvm.clang-tools-extra.info
+- rocmPackages.llvm.clang-tools-extra.man
+- rocmPackages.llvm.libcxx
+- rocmPackages.llvm.libcxx.doc
+- rocmPackages.llvm.lldb
+- rocmPackages.llvm.lldb.doc
+- rocmPackages.llvm.lldb.info
+- rocmPackages.llvm.lldb.man
+- rocmPackages.llvm.mlir
+- rocmPackages.llvm.openmp
+- rocmPackages.llvm.openmp.doc
+- rocmPackages.llvm.openmp.info
+- rocmPackages.llvm.openmp.man
+- rocmPackages.llvm.polly
+- rocmPackages.llvm.polly.doc
+- rocmPackages.llvm.polly.info
+- rocmPackages.llvm.polly.man
+- rocmPackages.llvm.pstl
+- rocmPackages.llvm.rocmClangStdenv
+- rocmPackages.rccl
+- rocmPackages.rocdbgapi
+- rocmPackages.rocdbgapi.doc
+- rocmPackages.rocfft
+- rocmPackages.rocgdb
+- rocmPackages.rocm-cmake
+- rocmPackages.rocm-comgr
+- rocmPackages.rocm-core
+- rocmPackages.rocm-device-libs
+- rocmPackages.rocm-runtime
+- rocmPackages.rocm-smi
+- rocmPackages.rocm-thunk
+- rocmPackages.rocminfo
+- rocmPackages.rocprim
+- rocmPackages.rocr-debug-agent
+- rocmPackages.rocrand
+- rocmPackages.rocsparse
+- rocmPackages.rocthrust
+- rocmPackages.roctracer
+- rocmPackages.rocwmma
+- rocmPackages.rpp (rocmPackages.rpp-hip)
+- rocmPackages.rpp-cpu
+- rocmPackages.rpp-opencl
+- rocmPackages.tensile
+- rocmPackages.tensile.dist
+
+The key thing that still seems to be failing to build now is `rocblas`.
+
+`ollama-rocm`, `hipblas`, `hipsolver`, `rocalution`,`rocsolver` were fine before this issue came up, but are downstream from `rocblas`.
+
+The others were already broken, and should maybe be marked as such, or not, since 6.3 seems to be coming up anyways.
+
+I have attached the build log for `rocblas` here: [rocmPackages.rocblas-x86_64-linux.log](https://github.com/user-attachments/files/18512134/rocmPackages.rocblas-x86_64-linux.log).
+
+I'm still not sure yet if skipping that test is the right fix. Adding a mechanism to bypass the warning would be another possibility.

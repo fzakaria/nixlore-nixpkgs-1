@@ -1,21 +1,21 @@
-From: "FrostKiwi" <FrostKiwi@users.noreply.github.com>
+From: "maxammann" <maxammann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update http_proxy_connect_module_generic to allow HTTP CONNECT in NGINX v1.26 & v1.27
-Date: Tue, 14 Jan 2025 03:07:31 +0000
-Message-ID: <351880.c2588819596@nixpkgs.nixlore.dev>
-In-Reply-To: <351880@nixpkgs.nixlore.dev>
-References: <351880@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cargo-llvm-cov in aarch64-darwin
+Date: Wed, 22 Jan 2025 13:42:10 +0000
+Message-ID: <351574.c2607284059@nixpkgs.nixlore.dev>
+In-Reply-To: <351574@nixpkgs.nixlore.dev>
+References: <351574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351880#issuecomment-2588819596
-X-GitHub-Login: FrostKiwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351574#issuecomment-2607284059
+X-GitHub-Login: maxammann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> CONTRIBUTING.md
+It's definitely still broken:
 
-I'll align with those instructions 👍
-
-> Did you test the new version with Nginx 1.24 up to 1.27?
-
-Some, not all of them. The patch didn't change a single letter since `1.21.4` so I didn't due the due diligence of checking all of them.
+```
+error[E0463]: can't find crate for `profiler_builtins`
+  |
+  = note: the compiler may have been built without the profiler runtime
+```

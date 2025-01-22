@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wesnoth: pin to boost-1.86.0
-Date: Wed, 22 Jan 2025 08:48:29 +0000
-Message-ID: <375266.merged.1737535709@nixpkgs.nixlore.dev>
-In-Reply-To: <375266@nixpkgs.nixlore.dev>
-References: <375266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add Hetzner Cloud image builder
+Date: Wed, 22 Jan 2025 08:51:03 +0000
+Message-ID: <375551.rc1924932104@nixpkgs.nixlore.dev>
+In-Reply-To: <375551.rc1924456619@nixpkgs.nixlore.dev>
+References: <375551@nixpkgs.nixlore.dev> <375551.rc1924456619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375266
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375551#discussion_r1924932104
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39b6023e957debf282a941217f8b750d61957958.
+> diff --git a/nixos/modules/virtualisation/hcloud-config.nix b/nixos/modules/virtualisation/hcloud-config.nix
+> @@ -0,0 +1,131 @@
+> [...]
+> +        ''}
+> +
+> +        if [[ -e /run/hcloud-public-keys ]]; then
+> +          echo "configuring root ssh authorized keys..."
+> +          install -o root -g root -m 0700 -d /root/.ssh/
+> +          mv /run/hcloud-public-keys /root/.ssh/authorized_keys
+> +        fi
+> +      '';
+
+Note that nixfmt styled this slightly different.

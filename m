@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qjoly" <qjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] juicefs: 1.2.2 -> 1.2.3
-Date: Wed, 22 Jan 2025 13:54:23 +0000
-Message-ID: <375840.patch.a6a5fdadd229@nixpkgs.nixlore.dev>
-In-Reply-To: <375840@nixpkgs.nixlore.dev>
-References: <375840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k0sctl: 0.21.0 -> 0.22.0
+Date: Wed, 22 Jan 2025 13:54:38 +0000
+Message-ID: <375837.r2567279828@nixpkgs.nixlore.dev>
+In-Reply-To: <375837@nixpkgs.nixlore.dev>
+References: <375837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375840/commits/a6a5fdadd229ab3448bbb15def059dad0245ad7d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375837#pullrequestreview-2567279828
+X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ju/juicefs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ju/juicefs/package.nix b/pkgs/by-name/ju/juicefs/package.nix
-index 17e20bdcc2af..ed05bc42ad40 100644
---- a/pkgs/by-name/ju/juicefs/package.nix
-+++ b/pkgs/by-name/ju/juicefs/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "juicefs";
--  version = "1.2.2";
-+  version = "1.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "juicedata";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-DQ3JdP1HKWORPkcP4HJ32eg6aaockZfG+FQhBJnZCFQ=";
-+    hash = "sha256-qe8uhSSLeOsr0FmgoOVeZeIpP4Bv5/Viz5N90PGdc9o=";
-   };
- 
--  vendorHash = "sha256-fHmLTAn4W8KMtZ1Ov4gBQTUpzHqQnipGSQs5hr1MD3w=";
-+  vendorHash = "sha256-TIcxqMMsihV3Rf8WpQM/Ct9CNs3gBKBIx6myXHfca+s=";
- 
-   excludedPackages = [ "sdk/java/libjfs" ];
- 
+Reviewed-by: qjoly <qjoly@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri.lomiri-thumbnailer: 3.0.3 -> 3.0.4
-Date: Thu, 23 Jan 2025 21:36:04 +0000
-Message-ID: <374342.merged.1737668164@nixpkgs.nixlore.dev>
-In-Reply-To: <374342@nixpkgs.nixlore.dev>
-References: <374342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libremidi: 4.4.0 -> 4.5.0
+Date: Thu, 23 Jan 2025 23:30:32 +0000
+Message-ID: <374469.merged.1737675032@nixpkgs.nixlore.dev>
+In-Reply-To: <374469@nixpkgs.nixlore.dev>
+References: <374469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374342
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374469
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f20a6e839f6d7d1e967dc7bd0e683f148807c78a.
+Merged into master as 550cff48ed6d163196cec6ed380a1abcaf494bb5.

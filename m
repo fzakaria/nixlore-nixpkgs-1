@@ -1,19 +1,15 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlauncher: 3.4.38.1 -> 3.4.38.2
-Date: Thu, 23 Jan 2025 17:05:42 +0000
-Message-ID: <375818.r2570494212@nixpkgs.nixlore.dev>
-In-Reply-To: <375818@nixpkgs.nixlore.dev>
-References: <375818@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxPackages_6_13.xpadneo
+Date: Thu, 23 Jan 2025 17:06:35 +0000
+Message-ID: <375591.c2610440876@nixpkgs.nixlore.dev>
+In-Reply-To: <375591@nixpkgs.nixlore.dev>
+References: <375591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375818#pullrequestreview-2570494212
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375591#issuecomment-2610440876
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-No feature addition, only fixes; LGTM
-
-Reviewed-by: GetPsyched <GetPsyched@users.noreply.github.com>
+Closing because the parent tracking issue was resolved.

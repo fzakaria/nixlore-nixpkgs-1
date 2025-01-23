@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.highdicom: 0.22.0 -> 0.23.1
-Date: Thu, 23 Jan 2025 22:40:52 +0000
-Message-ID: <373214.merged.1737672052@nixpkgs.nixlore.dev>
-In-Reply-To: <373214@nixpkgs.nixlore.dev>
-References: <373214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] level-zero: 1.19.2 -> 1.20.0
+Date: Thu, 23 Jan 2025 23:08:11 +0000
+Message-ID: <373189.merged.1737673691@nixpkgs.nixlore.dev>
+In-Reply-To: <373189@nixpkgs.nixlore.dev>
+References: <373189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373214
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373189
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5e92a21c919e75000dbe12e645e5d4a80f28c2e.
+Merged into master as 27b29863c5bcd8537f9199bab22634c216fe4f19.

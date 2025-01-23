@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scap-security-guide: init at 0.1.75
-Date: Thu, 23 Jan 2025 19:20:51 +0000
-Message-ID: <375627.merged.1737660051@nixpkgs.nixlore.dev>
-In-Reply-To: <375627@nixpkgs.nixlore.dev>
-References: <375627@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxPackages_6_13.xpadneo
+Date: Thu, 23 Jan 2025 19:24:15 +0000
+Message-ID: <375591.c2610834189@nixpkgs.nixlore.dev>
+In-Reply-To: <375591@nixpkgs.nixlore.dev>
+References: <375591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375627
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375591#issuecomment-2610834189
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0dca0c4b0e08f43a563b8c7c97114757bdcdf7f3.
+As I see it, this tracker is for Nixpkgs developers. If an issue is no longer actionable (i.e. because a PR already fixed it on a development branch), then there's nothing we can do, so we should close it and move on to the next issue. I really don't see any benefit in leaving this open when users can easily track the channel status using https://nixpk.gs and https://status.nixos.org.
+
+Also, I run `master` on my machines, so from my perspective the fix is already available. :P

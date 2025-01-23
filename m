@@ -1,19 +1,47 @@
-From: "RadxaYuntian" <RadxaYuntian@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uboot: 2024.10 -> 2025.01
-Date: Thu, 23 Jan 2025 02:32:55 +0000
-Message-ID: <374482.c2608719954@nixpkgs.nixlore.dev>
-In-Reply-To: <374482@nixpkgs.nixlore.dev>
-References: <374482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] repomix: 0.2.15 -> 0.2.24
+Date: Thu, 23 Jan 2025 02:56:51 +0000
+Message-ID: <374229.c2608741495@nixpkgs.nixlore.dev>
+In-Reply-To: <374229@nixpkgs.nixlore.dev>
+References: <374229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374482#issuecomment-2608719954
-X-GitHub-Login: RadxaYuntian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374229#issuecomment-2608741495
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I suspect upstream would be fine with accepting that patch; I can submit it if you want.
+## `nixpkgs-review` result
 
-I'm lacking knowledge in this field so I'm not sure what other archs are out there. In nixpkgs alone there is `armv6m` in `lib/systems/parse.nix`, we just happen to not build any U-Boot for this target.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-If there are a lot of them, a proper fix might need some kind of regex to handle those.
+Command: `nixpkgs-review pr 374229`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- repomix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- repomix
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- repomix <https://gist.github.com/natsukium/0956d5090d84b75cad58df03b6921bb4>
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- repomix <https://gist.github.com/natsukium/d4d2d3e6d6acd2ca874c04474c4fec56>

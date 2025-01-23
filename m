@@ -1,27 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecapture: 0.9.2 -> 0.9.3
-Date: Thu, 23 Jan 2025 22:21:52 +0000
-Message-ID: <375315.rc1927758729@nixpkgs.nixlore.dev>
-In-Reply-To: <375315.patch.a22a31150802@nixpkgs.nixlore.dev>
-References: <375315@nixpkgs.nixlore.dev> <375315.patch.a22a31150802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] tone: 0.2.3 -> 0.2.4
+Date: Thu, 23 Jan 2025 22:23:33 +0000
+Message-ID: <375339.c2611138481@nixpkgs.nixlore.dev>
+In-Reply-To: <375339@nixpkgs.nixlore.dev>
+References: <375339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375315#discussion_r1927758729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375339#issuecomment-2611138481
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ec/ecapture/package.nix b/pkgs/by-name/ec/ecapture/package.nix
-> @@ -16,18 +16,19 @@
-> [...]
-> +  version = "0.9.3";
->  
->    src = fetchFromGitHub {
->      owner = "gojue";
->      repo = "ecapture";
-> -    tag = "v${version}";
-> -    hash = "sha256-UPWREeyB2YLYU3B4Rxr5oPoOfksL/lnllWyaFxhAe/0=";
-> +    rev = "v${version}";
-
-why is this changed to a rev?
+wrong pr, backport of https://github.com/NixOS/nixpkgs/pull/370252

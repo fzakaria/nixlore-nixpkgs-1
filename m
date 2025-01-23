@@ -1,17 +1,19 @@
-From: "jue89" <jue89@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] screen: 4.9.1 -> 5.0.0
-Date: Thu, 23 Jan 2025 17:05:38 +0000
-Message-ID: <375953.c2610438551@nixpkgs.nixlore.dev>
-In-Reply-To: <375953@nixpkgs.nixlore.dev>
-References: <375953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlauncher: 3.4.38.1 -> 3.4.38.2
+Date: Thu, 23 Jan 2025 17:05:42 +0000
+Message-ID: <375818.r2570494212@nixpkgs.nixlore.dev>
+In-Reply-To: <375818@nixpkgs.nixlore.dev>
+References: <375818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375953#issuecomment-2610438551
-X-GitHub-Login: jue89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375818#pullrequestreview-2570494212
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes #371238 \o/
+Approved.
 
-`nix build github:TanelDettenborn/nixpkgs/4fd304c580d3704b4f3a9955b354148b4f1d73b1#pkgsCross.raspberryPi.screen`
+No feature addition, only fixes; LGTM
+
+Reviewed-by: GetPsyched <GetPsyched@users.noreply.github.com>

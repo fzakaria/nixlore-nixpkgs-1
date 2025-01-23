@@ -1,17 +1,17 @@
-From: "twesterhout" <twesterhout@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] halide: 18.0.0 -> 19.0.0
-Date: Thu, 23 Jan 2025 09:24:00 +0000
-Message-ID: <375175.c2609291837@nixpkgs.nixlore.dev>
-In-Reply-To: <375175@nixpkgs.nixlore.dev>
-References: <375175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri.mediascanner2: Pin Boost to 1.86
+Date: Thu, 23 Jan 2025 09:24:28 +0000
+Message-ID: <375365.r2569305131@nixpkgs.nixlore.dev>
+In-Reply-To: <375365@nixpkgs.nixlore.dev>
+References: <375365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375175#issuecomment-2609291837
-X-GitHub-Login: twesterhout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375365#pullrequestreview-2569305131
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe we should simply skip it...
+Approved.
 
-Agreed. Done.
+Reviewed-by: wineee <wineee@users.noreply.github.com>

@@ -1,27 +1,17 @@
-From: "PigeonF" <PigeonF@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parse-changelog: init at 0.6.17
-Date: Thu, 23 Jan 2025 19:35:59 +0000
-Message-ID: <376169.rc1927583451@nixpkgs.nixlore.dev>
-In-Reply-To: <376169.rc1927568266@nixpkgs.nixlore.dev>
-References: <376169@nixpkgs.nixlore.dev> <376169.rc1927568266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] odin: remove myself from maintainers
+Date: Thu, 23 Jan 2025 19:36:13 +0000
+Message-ID: <376173.r2570850205@nixpkgs.nixlore.dev>
+In-Reply-To: <376173@nixpkgs.nixlore.dev>
+References: <376173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376169#discussion_r1927583451
-X-GitHub-Login: PigeonF
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376173#pullrequestreview-2570850205
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/parse-changelog/package.nix b/pkgs/by-name/pa/parse-changelog/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  };
-> +
-> +  cargoHash = "sha256-VfwUga2cmRIFB2wsejqpzgCr/gXzNXwF2tjcyP06KFc=";
-> +
-> +  passthru = {
-> +    tests.version = testers.testVersion { package = parse-changelog; };
-> +    updateScript = nix-update-script { };
-> +  };
+Approved.
 
-Nice, I have not seen `versionCheckHook` before 👍
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

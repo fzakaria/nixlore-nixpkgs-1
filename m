@@ -1,30 +1,19 @@
-From: "Marc Scholten" <marc@digitallyinduced.com>
+From: "Scandiravian" <Scandiravian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskellPackages.warp-systemd: set maintainer to mpscholten
-Date: Thu, 23 Jan 2025 18:04:06 +0000
-Message-ID: <376183.patch.ce5904d2d6df@nixpkgs.nixlore.dev>
-In-Reply-To: <376183@nixpkgs.nixlore.dev>
-References: <376183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Init grist core at 1.5.1
+Date: Thu, 23 Jan 2025 18:04:22 +0000
+Message-ID: <376176.c2610601204@nixpkgs.nixlore.dev>
+In-Reply-To: <376176@nixpkgs.nixlore.dev>
+References: <376176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376183/commits/ce5904d2d6df776dfc49bf00122a564ef4e11f97
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376176#issuecomment-2610601204
+X-GitHub-Login: Scandiravian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/main.yaml          | 1 +
- 1 file changed, 1 insertion(+)
+> I do not want my work to be used in an open source project that collaborates with weapon makers and fascists, that's all.
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index b53bedadfd3b..aa539aaee588 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -667,6 +667,7 @@ package-maintainers:
-     - minio-hs
-     - smtp-mail
-     - pdftotext
-+    - warp-systemd
-   wolfgangwalther:
-     - postgrest
- 
+@soyouzpanda I hear what you're saying. I don't want to get into a big discussion, but suffice to say that I understand your point of view and where you're coming from.
+
+I can remove the commits that I cherry-picked from your PR and rewrite those parts myself. I can't guarantee that it won't be somewhat similar to the work you made, since there's a limited number of ways to configure things in Nix, but it will remove your association from the history. Would that be acceptable to you?

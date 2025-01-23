@@ -1,46 +1,46 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libkrunfw: 4.5.1 -> 4.7.1, libkrun: 1.9.8 -> 1.10.1
-Date: Thu, 23 Jan 2025 02:52:21 +0000
-Message-ID: <375983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libkrunfw: 4.5.1 -> 4.7.1
+Date: Thu, 23 Jan 2025 02:52:22 +0000
+Message-ID: <375983.patch.f3939738d80d@nixpkgs.nixlore.dev>
+In-Reply-To: <375983@nixpkgs.nixlore.dev>
+References: <375983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375983/commits/f3939738d80dfbf092adcf318d348d6f8f852909
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested with krunvm.
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/containers/libkrunfw/compare/refs/tags/v4.5.1...v4.7.1
 ---
+ pkgs/by-name/li/libkrunfw/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375983
-base-commit: affff94d36dba9e9b7a9cb9ad1f776b295a5c71c
+diff --git a/pkgs/by-name/li/libkrunfw/package.nix b/pkgs/by-name/li/libkrunfw/package.nix
+index 5a70ea441b91..98cf7e5e4981 100644
+--- a/pkgs/by-name/li/libkrunfw/package.nix
++++ b/pkgs/by-name/li/libkrunfw/package.nix
+@@ -15,18 +15,18 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libkrunfw";
+-  version = "4.5.1";
++  version = "4.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = "libkrunfw";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GFfBiGMOyBwMKjpD1kj3vRpvjR0ydji3QNDyoOQoQsw=";
++    hash = "sha256-s1kfNvKMVwRckyalPao9f5BX9RO+SsIEFvv2XTo9DhM=";
+   };
+ 
+   kernelSrc = fetchurl {
+-    url = "mirror://kernel/linux/kernel/v6.x/linux-6.6.59.tar.xz";
+-    hash = "sha256-I2FoCNjAjxKBX/iY9O20wROXorKEPQKe5iRS0hgzp20=";
++    url = "mirror://kernel/linux/kernel/v6.x/linux-6.12.3.tar.xz";
++    hash = "sha256-yJgJzHd9UPHqSEoRhjAoGiY4Nweg51LJb9g09udl3q4=";
+   };
+ 
+   postPatch = ''

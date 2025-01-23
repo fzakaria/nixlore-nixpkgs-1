@@ -1,19 +1,27 @@
-From: "fazo96" <fazo96@users.noreply.github.com>
+From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/ollama rocm broken for RX 6900 XT.
-Date: Thu, 23 Jan 2025 10:02:31 +0000
-Message-ID: <375910.c2609380256@nixpkgs.nixlore.dev>
-In-Reply-To: <375910@nixpkgs.nixlore.dev>
-References: <375910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qemu: add u2f support
+Date: Thu, 23 Jan 2025 10:10:48 +0000
+Message-ID: <375966.rc1926712921@nixpkgs.nixlore.dev>
+In-Reply-To: <375966.rc1926544879@nixpkgs.nixlore.dev>
+References: <375966@nixpkgs.nixlore.dev> <375966.rc1926544879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375910#issuecomment-2609380256
-X-GitHub-Login: fazo96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375966#discussion_r1926712921
+X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue with the same GPU. This used to work and has broken at some point with a nixpkgs update.
+> diff --git a/pkgs/by-name/u2/u2f-emulated/package.nix b/pkgs/by-name/u2/u2f-emulated/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    owner = "Agnoctopus";
+> +    repo = "u2f-emulated";
+> +    rev = "b371044b7a1fa2bc0e4f2d0ee3a6b7482d24041d";
+> +    hash = "sha256-ndKxplsniO6ECePHp9/OnxFcYqRlO/poGpLR3pPahSk=";
+> +  };
+> +
+> +  patches = [
+> +    ./stdlib.patch
 
-I am using `services.ollama.package = pkgs.ollama-rocm`. If I set `acceleration = "rocm"` instead, it tries to compile, but it fails due to #375745 
-
-I am going to try that again once #375745 is fixed.
+You're right, we don't need it for the qemu patch. I'll split it out to a new PR.

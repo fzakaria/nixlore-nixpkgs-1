@@ -1,23 +1,19 @@
-From: "liammcdermott" <liammcdermott@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/build-support/php/builders/v2: copy installer-paths to the output
-Date: Thu, 23 Jan 2025 16:10:32 +0000
-Message-ID: <375311.c2610251888@nixpkgs.nixlore.dev>
-In-Reply-To: <375311@nixpkgs.nixlore.dev>
-References: <375311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnquery: 11.36.0 -> 11.37.1
+Date: Thu, 23 Jan 2025 16:22:44 +0000
+Message-ID: <375189.r2570376230@nixpkgs.nixlore.dev>
+In-Reply-To: <375189@nixpkgs.nixlore.dev>
+References: <375189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375311#issuecomment-2610251888
-X-GitHub-Login: liammcdermott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375189#pullrequestreview-2570376230
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Is this supposed to be taken in account by the `composer/installers` plugin? Are we ignoring it somehow?
-> 
-> It installs to the build directory, not the output, so we do need to copy all packages to the output
+Approved.
 
-Yeah, it's basically doing the same thing as this [existing code that copies the contents of `vendor` into `$out`](https://github.com/NixOS/nixpkgs/pull/375311/files#diff-46c1968dfc7464095069c9e93e963ae59edf2374ef6435c2948ee6645c6a4c18R98).
+Change looks good to me.
 
-Sorry for the naive question, but are `web/{modules,themes,profiles}/contrib` included in the calculation of the vendor hash Nix uses to ensure the build is reproducible?
-
-Edit: Maybe they don't need to be, if the modules are installed into `vendor` as well as those directories?
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

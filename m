@@ -1,15 +1,15 @@
-From: "linuxissuper" <linuxissuper@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sirikali: 1.8.0 -> 1.8.1
-Date: Thu, 23 Jan 2025 19:59:10 +0000
-Message-ID: <375999.c2610901869@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jan 2025 19:59:19 +0000
+Message-ID: <375999.merged.1737662359@nixpkgs.nixlore.dev>
 In-Reply-To: <375999@nixpkgs.nixlore.dev>
 References: <375999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375999#issuecomment-2610901869
-X-GitHub-Login: linuxissuper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375999
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as bda54423cf0e260a9bac6c8f1bbd1e1806e59a16.

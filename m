@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vikunja: fix frontend build after nodejs update to 22.12
-Date: Thu, 23 Jan 2025 22:04:21 +0000
-Message-ID: <375667.merged.1737669861@nixpkgs.nixlore.dev>
-In-Reply-To: <375667@nixpkgs.nixlore.dev>
-References: <375667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infisical: 0.33.1 -> 0.34.1
+Date: Thu, 23 Jan 2025 22:14:17 +0000
+Message-ID: <375751.merged.1737670457@nixpkgs.nixlore.dev>
+In-Reply-To: <375751@nixpkgs.nixlore.dev>
+References: <375751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375667
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375751
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77a51c84590db1ca1bc11d56f2d01efbb71d7681.
+Merged into master as fc8c3711b7786e821b721d68de9380fd4201cc6b.

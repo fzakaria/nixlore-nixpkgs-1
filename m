@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Darwin Cereska" <157426553+darwincereska@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cozy-drive: 3.41.0 -> 3.42.0
-Date: Thu, 23 Jan 2025 02:52:14 +0000
-Message-ID: <375982.patch.c81bee5136d4@nixpkgs.nixlore.dev>
-In-Reply-To: <375982@nixpkgs.nixlore.dev>
-References: <375982@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] Update package.nix spelling mistake
+Date: Thu, 23 Jan 2025 02:52:15 +0000
+Message-ID: <375981.patch.83286bcd31f7@nixpkgs.nixlore.dev>
+In-Reply-To: <375981@nixpkgs.nixlore.dev>
+References: <375981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375982/commits/c81bee5136d4ea2d1b5c1cbc3291022c809bd577
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375981/commits/83286bcd31f73c997df585283d860ddca54bdfe3
+X-GitHub-Login: darwincereska
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cozy-drive/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ca/cast-text/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/co/cozy-drive/package.nix b/pkgs/by-name/co/cozy-drive/package.nix
-index 732356fdf543..78d40c796651 100644
---- a/pkgs/by-name/co/cozy-drive/package.nix
-+++ b/pkgs/by-name/co/cozy-drive/package.nix
-@@ -6,11 +6,11 @@
- 
- let
-   pname = "cozydrive";
--  version = "3.41.0";
-+  version = "3.42.0";
- 
-   src = fetchurl {
-     url = "https://github.com/cozy-labs/cozy-desktop/releases/download/v${version}/Cozy-Drive-${version}-x86_64.AppImage";
--    sha256 = "sha256-cNjr6QpzugVSSS1QrL+KwU5V0KAcupezZZIIQuHBIC8=";
-+    sha256 = "sha256-1MsRxLp+IZAoj9yqo5n0N1kfRYmYR2tjIjnlbRPrKH4=";
+diff --git a/pkgs/by-name/ca/cast-text/package.nix b/pkgs/by-name/ca/cast-text/package.nix
+index 5be3e948307c..193a3451cfb1 100644
+--- a/pkgs/by-name/ca/cast-text/package.nix
++++ b/pkgs/by-name/ca/cast-text/package.nix
+@@ -19,6 +19,6 @@ buildGoModule rec {
+     description = "Zero latency, easy-to-use full-text news terminal reader";
+     homepage = "https://github.com/piqoni/cast-text";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ darwincereskax ];
++    maintainers = with lib.maintainers; [ darwincereska ];
    };
-   appimageContents = appimageTools.extract { inherit pname version src; };
- 
+ }

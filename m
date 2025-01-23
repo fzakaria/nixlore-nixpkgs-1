@@ -1,91 +1,86 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python312Packages.sklearn-compat: init at 0.1.3
-Date: Thu, 23 Jan 2025 17:05:06 +0000
-Message-ID: <376175.patch.52270a875498@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] WIP: python312Packages.imbalanced-learn: 0.12.4 -> 0.13.0
+Date: Thu, 23 Jan 2025 17:05:07 +0000
+Message-ID: <376175.patch.0517fa4645fb@nixpkgs.nixlore.dev>
 In-Reply-To: <376175@nixpkgs.nixlore.dev>
 References: <376175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376175/commits/52270a87549818b860e02148225cf2a08a7dd622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376175/commits/0517fa4645fbc6a31cf0236987fd0c30fd728a40
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sklearn-compat/default.nix | 52 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/sklearn-compat/default.nix
+ .../imbalanced-learn/default.nix              | 24 ++++++++++++++-----
+ 1 file changed, 18 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sklearn-compat/default.nix b/pkgs/development/python-modules/sklearn-compat/default.nix
-new file mode 100644
-index 000000000000..d9ed891bcd1a
---- /dev/null
-+++ b/pkgs/development/python-modules/sklearn-compat/default.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  buildPythonPackage,
+diff --git a/pkgs/development/python-modules/imbalanced-learn/default.nix b/pkgs/development/python-modules/imbalanced-learn/default.nix
+index 09ebc40b7abb..66770ee616ad 100644
+--- a/pkgs/development/python-modules/imbalanced-learn/default.nix
++++ b/pkgs/development/python-modules/imbalanced-learn/default.nix
+@@ -1,38 +1,47 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
 +  fetchFromGitHub,
-+  hatchling,
-+  scikit-learn,
-+  pandas,
-+  pytestCheckHook,
-+  pytest-cov,
-+  pytest-xdist,
-+  pytz,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "sklearn-compat";
-+  version = "0.1.3";
-+  pyproject = true;
-+
+   pythonOlder,
+   setuptools,
++  setuptools-scm,
+   joblib,
+   keras,
+   numpy,
+   pandas,
+   scikit-learn,
++  sklearn-compat,
+   scipy,
+   tensorflow,
+   threadpoolctl,
+   pytestCheckHook,
++  python,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "imbalanced-learn";
+-  version = "0.12.4";
++  version = "0.13.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-gVO6OF0pawfZfgkBomJKhsBrSMlML5LaOlNUgnaXt6M=";
 +  src = fetchFromGitHub {
-+    owner = "sklearn-compat";
-+    repo = "sklearn-compat";
++    owner = "scikit-learn-contrib";
++    repo = "imbalanced-learn";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-9Py5VKDej7xDMdWVujkS/ooxOkEcjPJNlBHkbe/rycE=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+  ];
-+
-+  dependencies = [
-+    scikit-learn
-+  ];
-+
-+  nativeCheckInputs = [
-+    pandas
-+    pytestCheckHook
-+    pytest-cov
-+    pytest-xdist
-+    pytz
-+  ];
-+
-+  pythonImportsCheck = [
-+    "sklearn_compat"
-+  ];
-+
-+  meta = {
-+    description = "Ease multi-version support for scikit-learn compatible library";
-+    homepage = "https://github.com/sklearn-compat/sklearn-compat";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ doronbehar ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 54ea65a96643..d8a135329866 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14933,6 +14933,8 @@ self: super: with self; {
++    hash = "sha256-osmALi5vTV+3kgldY/VhYkNvpXX11KwJ/dIX/5E7Uhc=";
+   };
  
-   sklearn-deap = callPackage ../development/python-modules/sklearn-deap { };
+-  nativeBuildInputs = [ setuptools ];
++  nativeBuildInputs = [
++    setuptools
++    setuptools-scm
++  ];
  
-+  sklearn-compat = callPackage ../development/python-modules/sklearn-compat { };
-+
-   skodaconnect = callPackage ../development/python-modules/skodaconnect { };
+   propagatedBuildInputs = [
+     joblib
+     numpy
+     scikit-learn
++    sklearn-compat
+     scipy
+     threadpoolctl
+   ];
+@@ -54,6 +63,9 @@ buildPythonPackage rec {
  
-   skops = callPackage ../development/python-modules/skops { };
+   preCheck = ''
+     export HOME=$TMPDIR
++    # The GitHub source contains too many files picked up by pytest like
++    # examples and documentation files which can't pass.
++    cd $out/${python.sitePackages}
+   '';
+ 
+   disabledTestPaths = [

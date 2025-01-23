@@ -1,22 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/user-groups: add a toggle for user account creation
-Date: Wed, 22 Jan 2025 09:37:28 +0000
-Message-ID: <358646.rc1925001088@nixpkgs.nixlore.dev>
-In-Reply-To: <358646.rc1924392668@nixpkgs.nixlore.dev>
-References: <358646@nixpkgs.nixlore.dev> <358646.rc1924392668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Playwright 1.50.1
+Date: Thu, 23 Jan 2025 09:07:36 +0000
+Message-ID: <358638.c2609230596@nixpkgs.nixlore.dev>
+In-Reply-To: <358638@nixpkgs.nixlore.dev>
+References: <358638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358646#discussion_r1925001088
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358638#issuecomment-2609230596
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-> @@ -403,6 +403,8 @@
-> 
->  - `gerbera` now has wavpack support.
-> 
-> +- A toggle has been added under the `users.users.<name>.enable` to allow toggling individual users conditionally. If set to false, the user account will not be created.
-
-Done.
+@ofborg test playwright-python

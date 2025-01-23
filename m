@@ -1,15 +1,15 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.whey: follow contributing guidelines
-Date: Thu, 23 Jan 2025 15:52:18 +0000
-Message-ID: <375956.c2610184635@nixpkgs.nixlore.dev>
-In-Reply-To: <375956@nixpkgs.nixlore.dev>
-References: <375956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.rns: 0.9.0 -> 0.9.1
+Date: Thu, 23 Jan 2025 15:59:36 +0000
+Message-ID: <376041.merged.1737647976@nixpkgs.nixlore.dev>
+In-Reply-To: <376041@nixpkgs.nixlore.dev>
+References: <376041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375956#issuecomment-2610184635
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376041
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Your tone in both the linked PR (that is half a year old) and in the description of this one
+Merged into master as e934d5ea2a54cadfe43ac04189f74b791fa7167e.

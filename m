@@ -1,27 +1,19 @@
-From: "nullcubee" <nullcubee@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hatch: skip more hatch test failures on darwin
-Date: Thu, 23 Jan 2025 03:48:26 +0000
-Message-ID: <375934.rc1926321786@nixpkgs.nixlore.dev>
-In-Reply-To: <375934.patch.a0b581b98526@nixpkgs.nixlore.dev>
-References: <375934@nixpkgs.nixlore.dev> <375934.patch.a0b581b98526@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [24.11] linux_latest: pin to 6.12, out of tree modules are broken
+Date: Thu, 23 Jan 2025 03:51:20 +0000
+Message-ID: <376000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375934#discussion_r1926321786
-X-GitHub-Login: nullcubee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376000
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hatch/package.nix b/pkgs/by-name/ha/hatch/package.nix
-> @@ -74,18 +74,31 @@ python3Packages.buildPythonApplication rec {
-> [...]
-> +      "--deselect=tests/cli/run/test_run.py::test_sync_project_features"
-> +      "--deselect=tests/cli/run/test_run.py::test_dependency_hash_checking"
-> +      "--deselect=tests/cli/env/test_create.py::test_sync_dependencies_uv"
-> +      "--deselect=tests/cli/env/test_create.py::test_sync_dependencies_pip"
-> +      "--deselect=tests/cli/run/test_run.py::TestScriptRunner::test_dependencies"
-> +      "--deselect=tests/cli/run/test_run.py::TestScriptRunner::test_dependencies_from_tool_config"
-> +      "--deselect=tests/cli/project/test_metadata.py::TestBuildDependenciesMissing::test_no_compatibility_check_if_exists"
-> +    ];
+This shouldn't have been backported to 24.11 without proper testing in #375263.
 
-Could you add a comment linking to the upstream issue and/or describe why these tests are being skipped?
+/cc #375605 @K900
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376000
+base-commit: f7b572b004be8e60c6727b3856a13efe17323212

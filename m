@@ -1,41 +1,46 @@
-From: =?utf-8?q?Viorel-C=C4=83t=C4=83lin_R=C4=83pi=C8=9Beanu?= <rapiteanu.catalin@gmail.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] lutris: 0.5.17 -> 0.5.18
-Date: Thu, 23 Jan 2025 11:41:07 +0000
-Message-ID: <376083.patch.71657170b47c@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] palemoon-bin: 33.5.0 -> 33.5.1
+Date: Thu, 23 Jan 2025 11:41:08 +0000
+Message-ID: <376083.patch.647355e77e5f@nixpkgs.nixlore.dev>
 In-Reply-To: <376083@nixpkgs.nixlore.dev>
 References: <376083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376083/commits/71657170b47c76f802ef0b55e0ca8e8548d5fd5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376083/commits/647355e77e5f5d8ec873984bebfda5540fa3d883
 X-GitHub-Login: ascyii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the package to the latest version.
-
-(cherry picked from commit ba3f758e65512abec53fd5dbe47e63bf0abc4d97)
+(cherry picked from commit f31fc522bd514abeb3759f4b4199488e9cbb2315)
 ---
- pkgs/applications/misc/lutris/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/browsers/palemoon/bin.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/lutris/default.nix b/pkgs/applications/misc/lutris/default.nix
-index dc1cb4d7a08e..9a5c53abec53 100644
---- a/pkgs/applications/misc/lutris/default.nix
-+++ b/pkgs/applications/misc/lutris/default.nix
-@@ -76,13 +76,13 @@ let
- in
- buildPythonApplication rec {
-   pname = "lutris-unwrapped";
--  version = "0.5.17";
-+  version = "0.5.18";
+diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
+index 637672bef595..a6f5ef942fa0 100644
+--- a/pkgs/applications/networking/browsers/palemoon/bin.nix
++++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
+@@ -21,7 +21,7 @@
  
-   src = fetchFromGitHub {
-     owner = "lutris";
-     repo = "lutris";
-     rev = "v${version}";
--    hash = "sha256-Tr5k5LU0s75+1B17oK8tlgA6SlS1SHyyLS6UBKadUmw=";
-+    hash = "sha256-dI5hqWBWrOGYUEM9Mfm7bTh7BEc4e+T9gJeiZ3BiqmE=";
-   };
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "palemoon-bin";
+-  version = "33.5.0";
++  version = "33.5.1";
  
-   nativeBuildInputs = [
+   src = finalAttrs.passthru.sources."gtk${if withGTK3 then "3" else "2"}";
+ 
+@@ -172,11 +172,11 @@ stdenv.mkDerivation (finalAttrs: {
+       {
+         gtk3 = fetchzip {
+           urls = urlRegionVariants "gtk3";
+-          hash = "sha256-TlmDsZKHolTS+y+1BymyY49+AvqUv8zmUXCGNHCRPL0=";
++          hash = "sha256-N3z03c4DsEG/L3T4BjOSx7XOGT988ZDshYhgl9TuOQM=";
+         };
+         gtk2 = fetchzip {
+           urls = urlRegionVariants "gtk2";
+-          hash = "sha256-f6vLHbpmvVfkjZr7x0DiCFoGGvfxHfFZ3KTagq2Mwp4=";
++          hash = "sha256-L+SgmjzilFFK8FcutINVac4MCAPvgJ3OqpwBaQqNlCI=";
+         };
+       };
+ 

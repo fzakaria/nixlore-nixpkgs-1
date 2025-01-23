@@ -1,26 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polypane: 22.1.1 -> 23.0.0
-Date: Thu, 23 Jan 2025 04:45:17 +0000
-Message-ID: <374313.c2608845915@nixpkgs.nixlore.dev>
-In-Reply-To: <374313@nixpkgs.nixlore.dev>
-References: <374313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uboot: 2024.10 -> 2025.01
+Date: Thu, 23 Jan 2025 04:52:47 +0000
+Message-ID: <374482.r2568858376@nixpkgs.nixlore.dev>
+In-Reply-To: <374482@nixpkgs.nixlore.dev>
+References: <374482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374313#issuecomment-2608845915
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374482#pullrequestreview-2568858376
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 374313`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- polypane
+Reviewed-by: thefossguy <thefossguy@users.noreply.github.com>

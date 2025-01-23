@@ -1,15 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidStudioPackages.beta: 2024.2.2.12 -> 2024.3.1.10
-Date: Thu, 23 Jan 2025 13:34:04 +0000
-Message-ID: <376018.merged.1737639244@nixpkgs.nixlore.dev>
-In-Reply-To: <376018@nixpkgs.nixlore.dev>
-References: <376018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qemu: add u2f support
+Date: Thu, 23 Jan 2025 13:44:50 +0000
+Message-ID: <375966.rc1927002788@nixpkgs.nixlore.dev>
+In-Reply-To: <375966.patch.ed66bce5a016@nixpkgs.nixlore.dev>
+References: <375966@nixpkgs.nixlore.dev> <375966.patch.ed66bce5a016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376018
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375966#discussion_r1927002788
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f163aecafcdc9b3522af9eca2df868cd746e8a5d.
+> diff --git a/pkgs/by-name/li/libu2f-emu/package.nix b/pkgs/by-name/li/libu2f-emu/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    autoreconfHook
+> +    autoconf-archive
+> +    pkg-config
+> +  ];
+> +
+> +  buildInputs = [
+> +    openssl.dev
+
+Does the dev output really need to be manually selected? That's a bit odd.

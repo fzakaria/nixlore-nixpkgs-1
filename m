@@ -1,39 +1,47 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stract: 0-unstable-2024-09-14 -> 0-unstable-2024-12-11
-Date: Thu, 23 Jan 2025 20:16:32 +0000
-Message-ID: <376162.c2610931720@nixpkgs.nixlore.dev>
-In-Reply-To: <376162@nixpkgs.nixlore.dev>
-References: <376162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] taler-wallet-core: fix build
+Date: Thu, 23 Jan 2025 20:18:38 +0000
+Message-ID: <376207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376162#issuecomment-2610931720
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376207
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be the correct package this time 😁
-```
-Usage: stract <COMMAND>
+Found in https://github.com/ngi-nix/ngipkgs/pull/478.
 
-Commands:
-  indexer               Build an index
-  centrality            Calculate centrality metrics that estimates a websites importance. These metrics are used to rank search results
-  webgraph              Webgraph specific commands
-  search-server         Deploy the search server
-  entity-search-server  Deploy the entity search server
-  api                   Deploy the json http api. The api interacts with the search servers, webgraph servers etc. to provide the necesarry functionality
-  crawler               Deploy the crawler
-  safety-classifier     Train or run inference on the classifier that predicts if a webpage is NSFW or SFW
-  configure             Setup dev environment
-  live-index            Commands for the live index
-  web-spell             Build spell correction model
-  site-stats            Compute statistics for sites
-  ampc                  Commands to compute distributed graph algorithms
-  admin                 Commands for the admin interface to manage stract
-  help                  Print this message or the help of the given subcommand(s)
+## Things done
 
-Options:
-  -h, --help     Print help
-  -V, --version  Print version
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376207
+base-commit: a37ebead1785777bed04c56a029f099b85c957d2

@@ -1,43 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "C138" <C138@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flake-checker: 0.2.1 -> 0.2.4
-Date: Thu, 23 Jan 2025 17:59:05 +0000
-Message-ID: <376180.patch.39aab3ec0efc@nixpkgs.nixlore.dev>
-In-Reply-To: <376180@nixpkgs.nixlore.dev>
-References: <376180@nixpkgs.nixlore.dev>
+Subject: Package request: regexxer
+Date: Thu, 23 Jan 2025 18:01:13 +0000
+Message-ID: <376181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376180/commits/39aab3ec0efc77886b223873354854af6411cd35
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376181
+X-GitHub-Login: C138
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 08845d5eab463c0f64e69a3aa8910b8e2f1d62e8)
----
- pkgs/by-name/fl/flake-checker/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/fl/flake-checker/package.nix b/pkgs/by-name/fl/flake-checker/package.nix
-index 0025e55c56d1..b3b7eb211a60 100644
---- a/pkgs/by-name/fl/flake-checker/package.nix
-+++ b/pkgs/by-name/fl/flake-checker/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "flake-checker";
--  version = "0.2.1";
-+  version = "0.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "DeterminateSystems";
-     repo = "flake-checker";
-     rev = "v${version}";
--    hash = "sha256-Uc3Fycn4SBYo2XWoAn4egAtjKt0XxBcyS0uN5a3bRKk=";
-+    hash = "sha256-K5E1sarWIUl4QavHBoS8sPr5Cp8ZndWjLYDLm++d7v0=";
-   };
- 
--  cargoHash = "sha256-Muajqf7jcr10DLythl/hlFM2qG83i81Q3eGk3mg/4GU=";
-+  cargoHash = "sha256-TPF4usEIhgkGUJ16pxq0OhQoJJHLzeRXNQvbP8isWM4=";
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin (with darwin.apple_sdk.frameworks; [
-     Security
+- Unstable (25.05)
+
+### Describe the package
+
+
+regexxer is a nifty GUI search/replace tool featuring Perl-style regular expressions. If you need project-wide substitution and you're tired of hacking sed command lines together, then you should definitely give regexxer a try.
+
+See also https://openhub.net/p/regexxer
+
+### Upstream homepage
+
+https://sourceforge.net/projects/regexxer/
+
+### Source URL
+
+https://sourceforge.net/projects/regexxer/files/regexxer/0.10/
+
+### License
+
+ GNU General Public License v2.0 or later
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/376181

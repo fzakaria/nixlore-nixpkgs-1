@@ -1,27 +1,39 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nat" <nat@nekopon.pl>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stract: 0-unstable-2024-09-14 -> 0-unstable-2024-12-11
+Subject: [PATCH 1/1] feather: pin to boost186
 Date: Thu, 23 Jan 2025 22:20:23 +0000
-Message-ID: <376162.rc1927757524@nixpkgs.nixlore.dev>
-In-Reply-To: <376162.rc1927721236@nixpkgs.nixlore.dev>
-References: <376162@nixpkgs.nixlore.dev> <376162.rc1927721236@nixpkgs.nixlore.dev>
+Message-ID: <376241.patch.a0457110fb17@nixpkgs.nixlore.dev>
+In-Reply-To: <376241@nixpkgs.nixlore.dev>
+References: <376241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376162#discussion_r1927757524
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376241/commits/a0457110fb17b3deb0ade5e16f1e667318f9189f
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stract/package.nix b/pkgs/by-name/st/stract/package.nix
-> @@ -1,36 +1,71 @@
-> [...]
-> -  cargoHash = "sha256-7Skbeeev/xBAhlcyOsYpDJB9LnZpT66D0Fu1I/jIBso=";
-> +  cargoHash = "sha256-UArPGrcEfFZBOZ4Tv7NraqPzdMtyJXVFsfUM32eSGic=";
-> +  useFetchCargoVendor = true;
->  
->    cargoDepsName = "stract";
-> -  nativeBuildInputs = [ pkg-config ];
-> +  nativeBuildInputs = [
-> +    curl
+---
+ pkgs/by-name/fe/feather/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Don't know how that got there, thanks.
+diff --git a/pkgs/by-name/fe/feather/package.nix b/pkgs/by-name/fe/feather/package.nix
+index ae567d8ffa18..ce2be604fff4 100644
+--- a/pkgs/by-name/fe/feather/package.nix
++++ b/pkgs/by-name/fe/feather/package.nix
+@@ -1,6 +1,6 @@
+ {
+   bc-ur,
+-  boost,
++  boost186,
+   cmake,
+   fetchFromGitHub,
+   hidapi,
+@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs =
+     [
+       bc-ur
+-      boost
++      boost186
+       hidapi
+       libsodium
+       libusb1

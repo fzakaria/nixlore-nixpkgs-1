@@ -1,51 +1,39 @@
-From: "deftdawg" <deftdawg@users.noreply.github.com>
+From: "deftdawg" <deftdawg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Bump exo from 0.0.9-alpha -> 0.0.12-alpha
-Date: Thu, 23 Jan 2025 07:39:16 +0000
-Message-ID: <376032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Bump exo from 0.0.9-alpha -> 0.0.12-alpha
+Date: Thu, 23 Jan 2025 07:39:17 +0000
+Message-ID: <376032.patch.1075cafae753@nixpkgs.nixlore.dev>
+In-Reply-To: <376032@nixpkgs.nixlore.dev>
+References: <376032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376032/commits/1075cafae75330c93111c3c0a6a75207925d93d9
 X-GitHub-Login: deftdawg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a draft because:
-1. for some reason until I ran `PYTHONTZPATH=${TZDIR}  exo`  I was erroring out with `env_var = sysconfig.get_config_var("TZPATH")` error messages...   I don't know why that was the case, but after running that no longer appears to be an issue (this was also happening for me with 0.0.9 as well or even simply trying to run Python3 with 'from zoneinfo import ZoneInfo' until it stopped)
-2. `rocmSupport = true` causes this to fail because `'rocmPackages.hipblaslt' is unpackaged. (2024-06-09)`  (https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/python-modules/torch/default.nix#L227); this is puzzling as I did previously get 2024-12-05 running with `AMD=1 exo`
-
-@GaetanLepage
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ex/exo/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376032
-base-commit: 4eae2c1170e18b51150e8bede7c1ea0dc2b05d1a
+diff --git a/pkgs/by-name/ex/exo/package.nix b/pkgs/by-name/ex/exo/package.nix
+index 9931d0fa15ee..42c5ccc96da9 100644
+--- a/pkgs/by-name/ex/exo/package.nix
++++ b/pkgs/by-name/ex/exo/package.nix
+@@ -7,14 +7,14 @@
+ }:
+ python3Packages.buildPythonApplication rec {
+   pname = "exo";
+-  version = "0.0.10-alpha";
++  version = "0.0.12-alpha";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "exo-explore";
+     repo = "exo";
+     tag = "v${version}";
+-    hash = "sha256-JJGjr9RLiJ23mPpSsx6exs8hXx/ZkL5rl8i6Xg1vFhY=";
++    hash = "sha256-4rymaTqk5uZpi3uknb+DcWFgJdJdNA14bO9zAsUl9E4=";
+   };
+ 
+   build-system = with python3Packages; [ setuptools ];

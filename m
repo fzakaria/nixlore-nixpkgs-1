@@ -1,61 +1,22 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chglog: init at 0.6.2
-Date: Thu, 23 Jan 2025 10:38:27 +0000
-Message-ID: <376074.patch.3f53891ab3f7@nixpkgs.nixlore.dev>
-In-Reply-To: <376074@nixpkgs.nixlore.dev>
-References: <376074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] aerc: 0.18.2 -> 0.19.0
+Date: Thu, 23 Jan 2025 10:38:54 +0000
+Message-ID: <376073.c2609461072@nixpkgs.nixlore.dev>
+In-Reply-To: <376073@nixpkgs.nixlore.dev>
+References: <376073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376074/commits/3f53891ab3f7a6ed04532afbff57867a382f27fe
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376073#issuecomment-2609461072
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chglog/package.nix | 36 ++++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
- create mode 100644 pkgs/by-name/ch/chglog/package.nix
-
-diff --git a/pkgs/by-name/ch/chglog/package.nix b/pkgs/by-name/ch/chglog/package.nix
-new file mode 100644
-index 000000000000..468ac4b66711
---- /dev/null
-+++ b/pkgs/by-name/ch/chglog/package.nix
-@@ -0,0 +1,36 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+
-+buildGoModule rec {
-+  pname = "chglog";
-+  version = "0.6.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "goreleaser";
-+    repo = "chglog";
-+    tag = "v${version}";
-+    hash = "sha256-A6PqsyYfhIu3DF1smD5NRLRwISUB806hMQNtDq0G/8Y=";
-+  };
-+
-+  vendorHash = "sha256-CbpSlAQLHRyT5Uo9rY/gr+F2jAcqA9M8E8+l3PncdXE=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X=main.version=${version}"
-+    "-X=main.builtBy=nixpkgs"
-+  ];
-+
-+  meta = {
-+    description = "Changelog management library and tool";
-+    homepage = "https://github.com/goreleaser/chglog";
-+    changelog = "https://github.com/goreleaser/chglog/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ rewine ];
-+    mainProgram = "chglog";
-+  };
-+}
+The PR's base branch is set to master, but 5181 commits from the release-24.11 branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the release-24.11 branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to release-24.11
+- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-24.11 HEAD)
+  git rebase --onto 1d95cb5fa7a38717172e090d54338ca8daef8a86 d075248e4db179dd0b4fecf80c1aaa1de8954ddc
+  git push --force-with-lease
+  ```

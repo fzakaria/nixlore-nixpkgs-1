@@ -1,76 +1,81 @@
 From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] python312Packages.netbox-plugin-dns: init at 1.1.7
-Date: Thu, 23 Jan 2025 11:41:01 +0000
-Message-ID: <376083.patch.63860d583449@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] python312Packages.netbox-topology-views: init at 4.1.0
+Date: Thu, 23 Jan 2025 11:41:02 +0000
+Message-ID: <376083.patch.87aa74ccae6f@nixpkgs.nixlore.dev>
 In-Reply-To: <376083@nixpkgs.nixlore.dev>
 References: <376083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376083/commits/63860d5834492da3e6440624b79ab35eb9c8e356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376083/commits/87aa74ccae6f29f8bfc254b83d7139b686668cc6
 X-GitHub-Login: ascyii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0a9077e4cad041649125045b4c124237e8a94812)
+(cherry picked from commit 08e7b7b4134af41bd898adf42c457964e36d09d5)
 ---
- .../python-modules/netbox-dns/default.nix     | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/netbox-dns/default.nix
+ .../netbox-topology-views/default.nix         | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/netbox-topology-views/default.nix
 
-diff --git a/pkgs/development/python-modules/netbox-dns/default.nix b/pkgs/development/python-modules/netbox-dns/default.nix
+diff --git a/pkgs/development/python-modules/netbox-topology-views/default.nix b/pkgs/development/python-modules/netbox-topology-views/default.nix
 new file mode 100644
-index 000000000000..b08b3a845198
+index 000000000000..cb00f63f6df7
 --- /dev/null
-+++ b/pkgs/development/python-modules/netbox-dns/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/netbox-topology-views/default.nix
+@@ -0,0 +1,41 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  dnspython,
++  netbox,
++  pythonAtLeast,
 +}:
 +buildPythonPackage rec {
-+  pname = "netbox-plugin-dns";
-+  version = "1.1.7";
++  pname = "netbox-topology-views";
++  version = "4.1.0";
 +  pyproject = true;
 +
++  disabled = pythonAtLeast "3.13";
++
 +  src = fetchFromGitHub {
-+    owner = "peteeckel";
-+    repo = "netbox-plugin-dns";
-+    tag = version;
-+    hash = "sha256-wrVTsVKjGPJCIoSo6uuWtorJBjn4Kh2kYkBXxM88kCo";
++    owner = "netbox-community";
++    repo = "netbox-topology-views";
++    rev = "v${version}";
++    hash = "sha256-4ehIF6r4fCgBAaHImzofdQIywtD7ITQFP6DkHXHKMro=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [
-+    dnspython
-+  ];
++  nativeCheckInputs = [ netbox ];
 +
-+  # pythonImportsCheck fails due to improperly configured django app
++  preFixup = ''
++    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
++  '';
++
++  pythonImportsCheck = [ "netbox_topology_views" ];
 +
 +  meta = {
-+    description = "Netbox plugin for managing DNS data";
-+    homepage = "https://github.com/peteeckel/netbox-plugin-dns";
-+    changelog = "https://github.com/peteeckel/netbox-plugin-dns/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
++    description = "Netbox plugin for generate topology views/maps from your devices";
++    homepage = "https://github.com/netbox-community/netbox-topology-views";
++    changelog = "https://github.com/netbox-community/netbox-topology-views/releases/tag/${src.rev}";
++    license = lib.licenses.asl20;
 +    platforms = lib.platforms.linux;
 +    maintainers = with lib.maintainers; [ felbinger ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b6570ba9e806..13f7c803df7c 100644
+index b6570ba9e806..711fb393ced6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9027,6 +9027,8 @@ self: super: with self; {
+@@ -9035,6 +9035,8 @@ self: super: with self; {
  
-   netbox-bgp = callPackage ../development/python-modules/netbox-bgp { };
+   netbox-reorder-rack = callPackage ../development/python-modules/netbox-reorder-rack { };
  
-+  netbox-dns = callPackage ../development/python-modules/netbox-dns { };
++  netbox-topology-views = callPackage ../development/python-modules/netbox-topology-views { };
 +
-   netbox-documents = callPackage ../development/python-modules/netbox-documents { };
+   netcdf4 = callPackage ../development/python-modules/netcdf4 { };
  
-   netbox-plugin-prometheus-sd = callPackage ../development/python-modules/netbox-plugin-prometheus-sd { };
+   netdata = callPackage ../development/python-modules/netdata { };

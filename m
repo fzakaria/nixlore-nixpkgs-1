@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python313Packages.bluetooth-adapters: 0.20.2 -> 0.21.1
-Date: Thu, 23 Jan 2025 12:21:11 +0000
-Message-ID: <376093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.led-ble: 1.1.1 -> 1.1.4
+Date: Thu, 23 Jan 2025 12:21:33 +0000
+Message-ID: <376094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376094
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/bluetooth-adapters/compare/refs/tags/v0.20.2...v0.21.1
+Diff: https://github.com/Bluetooth-Devices/led-ble/compare/refs/tags/v1.1.1...v1.1.4
 
-Changelog: https://github.com/bluetooth-devices/bluetooth-adapters/blob/v0.21.1/CHANGELOG.md
+Changelog: https://github.com/Bluetooth-Devices/led-ble/blob/v1.1.4/CHANGELOG.md
 
 ## Things done
 
@@ -45,5 +45,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/376093
-base-commit: 2771895a77f50d2830b18da85338ddbba5f8fbf9
+GitHub: https://github.com/NixOS/nixpkgs/pull/376094
+base-commit: f6d31ad30ed620b3dd31f4fb5762a6d825487932

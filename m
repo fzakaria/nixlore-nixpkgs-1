@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "twesterhout" <twesterhout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] 2025-01-19: major updates
-Date: Thu, 23 Jan 2025 21:07:05 +0000
-Message-ID: <375144.c2611018797@nixpkgs.nixlore.dev>
-In-Reply-To: <375144@nixpkgs.nixlore.dev>
-References: <375144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halide: 18.0.0 -> 19.0.0
+Date: Thu, 23 Jan 2025 21:14:17 +0000
+Message-ID: <375175.c2611030811@nixpkgs.nixlore.dev>
+In-Reply-To: <375175@nixpkgs.nixlore.dev>
+References: <375175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144#issuecomment-2611018797
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375175#issuecomment-2611030811
+X-GitHub-Login: twesterhout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://shells.darmstadt.ccc.de/~hexa/605.html
+Could you give it another go @GaetanLepage ? I think I fixed it. Searching for `mullapudi2016_reorder` here https://logs.ofborg.org/?key=nixos/nixpkgs.375175&attempt_id=62e707db-63ad-481e-846a-aa2eebe9908e shows that it's compiled but not run which is what we want.

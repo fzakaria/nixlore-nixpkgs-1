@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ares-rs: update hashes and fix build
-Date: Thu, 23 Jan 2025 16:05:55 +0000
-Message-ID: <376080.c2610237314@nixpkgs.nixlore.dev>
-In-Reply-To: <376080@nixpkgs.nixlore.dev>
-References: <376080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] affine: 0.18.1 -> 0.19.6
+Date: Thu, 23 Jan 2025 16:07:44 +0000
+Message-ID: <376156.c2610244362@nixpkgs.nixlore.dev>
+In-Reply-To: <376156@nixpkgs.nixlore.dev>
+References: <376156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376080#issuecomment-2610237314
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376156#issuecomment-2610244362
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 376080`
+Command: `nixpkgs-review pr 376156`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- ares-rs
+- affine

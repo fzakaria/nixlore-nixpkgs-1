@@ -1,36 +1,39 @@
-From: "foundationkitty" <45774850+foundationkitty@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ticktick: 6.0.20 -> 6.0.21
-Date: Thu, 23 Jan 2025 20:15:40 +0000
-Message-ID: <376206.patch.bd21306f1a06@nixpkgs.nixlore.dev>
-In-Reply-To: <376206@nixpkgs.nixlore.dev>
-References: <376206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stract: 0-unstable-2024-09-14 -> 0-unstable-2024-12-11
+Date: Thu, 23 Jan 2025 20:16:32 +0000
+Message-ID: <376162.c2610931720@nixpkgs.nixlore.dev>
+In-Reply-To: <376162@nixpkgs.nixlore.dev>
+References: <376162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376206/commits/bd21306f1a06522c38b9e8701907067f7029701e
-X-GitHub-Login: foundationkitty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376162#issuecomment-2610931720
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/ticktick/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Seems to be the correct package this time 😁
+```
+Usage: stract <COMMAND>
 
-diff --git a/pkgs/by-name/ti/ticktick/package.nix b/pkgs/by-name/ti/ticktick/package.nix
-index d54dcdb2e53e..188aee8e1783 100644
---- a/pkgs/by-name/ti/ticktick/package.nix
-+++ b/pkgs/by-name/ti/ticktick/package.nix
-@@ -16,11 +16,11 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ticktick";
--  version = "6.0.20";
-+  version = "6.0.21";
- 
-   src = fetchurl {
-     url = "https://d2atcrkye2ik4e.cloudfront.net/download/linux/linux_deb_x64/ticktick-${finalAttrs.version}-amd64.deb";
--    hash = "sha256-aKUK0/9Y/ac9ISYJnWDUdwmvN8UYKzTY0f94nd8ofGw=";
-+    hash = "sha256-e5N20FL2c6XdkDax0SMGigLuatXKZxb9c53sqQ5XVtM=";
-   };
- 
-   nativeBuildInputs = [
+Commands:
+  indexer               Build an index
+  centrality            Calculate centrality metrics that estimates a websites importance. These metrics are used to rank search results
+  webgraph              Webgraph specific commands
+  search-server         Deploy the search server
+  entity-search-server  Deploy the entity search server
+  api                   Deploy the json http api. The api interacts with the search servers, webgraph servers etc. to provide the necesarry functionality
+  crawler               Deploy the crawler
+  safety-classifier     Train or run inference on the classifier that predicts if a webpage is NSFW or SFW
+  configure             Setup dev environment
+  live-index            Commands for the live index
+  web-spell             Build spell correction model
+  site-stats            Compute statistics for sites
+  ampc                  Commands to compute distributed graph algorithms
+  admin                 Commands for the admin interface to manage stract
+  help                  Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+```

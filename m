@@ -1,63 +1,105 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildPython*: pass check-related args whenever specified
-Date: Thu, 23 Jan 2025 09:30:10 +0000
-Message-ID: <376060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildPython*: pass check-related args whenever specified
+Date: Thu, 23 Jan 2025 09:30:11 +0000
+Message-ID: <376060.patch.67564e09a539@nixpkgs.nixlore.dev>
+In-Reply-To: <376060@nixpkgs.nixlore.dev>
+References: <376060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376060/commits/67564e09a539eeb63fde4197ad24c441e8408b73
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Pass
-
-- `disabledTestMarks`
-- `disabledTestPaths`
-- `disabledTests`
-- `enabledTestMarks`
-- `enabledTestPaths`
-- `enabledTests`
-- `pytestFlags`
-- `pytestFlagsArray`
-- `unittestFlags`
-- `unittestFlagsArray`
+- disabledTestMarks
+- disabledTestPaths
+- disabledTests
+- enabledTestMarks
+- enabledTestPaths
+- enabledTests
+- pytestFlags
+- pytestFlagsArray
+- unittestFlags
+- unittestFlagsArray
 
 whenever they are specified,
 no matter if doCheck is true or if they are empty lists.
 
-This PR simplifies the buildPython* argument handling and brings us closer to deprecating `overridePythonAttrs` and adopting fixed-point arguments.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Simplify the buildPython* argument handling
+and bring us closer to the deprecation of overridePythonAttrs
+and the adoption of fixed-point arguments.
 ---
+ .../python/mk-python-derivation.nix           | 51 ++++++-------------
+ 1 file changed, 15 insertions(+), 36 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376060
-base-commit: c0231d5ca7aedc2585e9a6f5b3d97d6a3c0f8acf
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index b5aa006ba212..5f7c3b03ca26 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -106,16 +106,6 @@ let
+     "doInstallCheck"
+     "pyproject"
+     "format"
+-    "disabledTestMarks"
+-    "disabledTestPaths"
+-    "disabledTests"
+-    "enabledTestMarks"
+-    "enabledTestPaths"
+-    "enabledTests"
+-    "pytestFlags"
+-    "pytestFlagsArray"
+-    "unittestFlags"
+-    "unittestFlagsArray"
+     "outputs"
+     "stdenv"
+     "dependencies"
+@@ -441,32 +431,21 @@ let
+       # Longer-term we should get rid of `checkPhase` and use `installCheckPhase`.
+       installCheckPhase = attrs.checkPhase;
+     }
+-    // optionalAttrs (attrs.doCheck or true) (
+-      getOptionalAttrs [
+-        "disabledTestMarks"
+-        "disabledTestPaths"
+-        "disabledTests"
+-        "pytestFlags"
+-        "pytestFlagsArray"
+-        "unittestFlags"
+-        "unittestFlagsArray"
+-      ] attrs
+-      //
+-        lib.mapAttrs
+-          (
+-            name: value:
+-            lib.throwIf (
+-              attrs.${name} == [ ]
+-            ) "${lib.getName finalAttrs}: ${name} must be unspecified, null or a non-empty list." attrs.${name}
+-          )
+-          (
+-            getOptionalAttrs [
+-              "enabledTestMarks"
+-              "enabledTestPaths"
+-              "enabledTests"
+-            ] attrs
+-          )
+-    )
++    //
++      lib.mapAttrs
++        (
++          name: value:
++          lib.throwIf (
++            attrs.${name} == [ ]
++          ) "${lib.getName finalAttrs}: ${name} must be unspecified, null or a non-empty list." attrs.${name}
++        )
++        (
++          getOptionalAttrs [
++            "enabledTestMarks"
++            "enabledTestPaths"
++            "enabledTests"
++          ] attrs
++        )
+   );
+ 
+   # This derivation transformation function must be independent to `attrs`

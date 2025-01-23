@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lianad: 8.0 -> 9.0
-Date: Wed, 22 Jan 2025 22:33:05 +0000
-Message-ID: <374476.merged.1737585185@nixpkgs.nixlore.dev>
-In-Reply-To: <374476@nixpkgs.nixlore.dev>
-References: <374476@nixpkgs.nixlore.dev>
+Subject: Re: ols: Illegal hardware instruction (core dumped)
+Date: Thu, 23 Jan 2025 00:15:25 +0000
+Message-ID: <374371.c2608544311@nixpkgs.nixlore.dev>
+In-Reply-To: <374371@nixpkgs.nixlore.dev>
+References: <374371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374476
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374371#issuecomment-2608544311
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 862e5bf230254688fb70b8506a6e1895cb97ed6f.
+Please test https://github.com/NixOS/nixpkgs/pull/375958

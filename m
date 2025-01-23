@@ -1,36 +1,45 @@
 From: "Robert Rose" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] foundationdb: fix missing bindingtester dependency
-Date: Thu, 23 Jan 2025 21:30:14 +0000
-Message-ID: <376230.patch.4b60f67148bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] foundationdb: mark cross-compiling as broken
+Date: Thu, 23 Jan 2025 21:30:15 +0000
+Message-ID: <376230.patch.3701d859ae33@nixpkgs.nixlore.dev>
 In-Reply-To: <376230@nixpkgs.nixlore.dev>
 References: <376230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376230/commits/4b60f67148bbdb072bf4c20338a17fcbee9b80e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376230/commits/3701d859ae33c0eeb435f9f48fa8df782cb523d5
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/apple/foundationdb/pull/11859
 ---
- pkgs/servers/foundationdb/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ nixos/modules/services/databases/foundationdb.md | 2 +-
+ pkgs/servers/foundationdb/cmake.nix              | 2 ++
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/foundationdb/default.nix b/pkgs/servers/foundationdb/default.nix
-index 3d350075cd0a..591e45485aea 100644
---- a/pkgs/servers/foundationdb/default.nix
-+++ b/pkgs/servers/foundationdb/default.nix
-@@ -38,6 +38,12 @@ in
-         url = "https://github.com/apple/foundationdb/commit/c35a23d3f6b65698c3b888d76de2d93a725bff9c.patch";
-         hash = "sha256-bneRoZvCzJp0Hp/G0SzAyUyuDrWErSpzv+ickZQJR5w=";
-       })
-+      # Add a dependency that prevents bindingtester to run before the python bindings are generated
-+      # https://github.com/apple/foundationdb/pull/11859
-+      (fetchpatch {
-+        url = "https://github.com/apple/foundationdb/commit/8d04c97a74c6b83dd8aa6ff5af67587044c2a572.patch";
-+        hash = "sha256-ZLIcmcfirm1+96DtTIr53HfM5z38uTLZrRNHAmZL6rc=";
-+      })
-     ];
-   };
+diff --git a/nixos/modules/services/databases/foundationdb.md b/nixos/modules/services/databases/foundationdb.md
+index 3cf17f1e6362..5e31497ae3cd 100644
+--- a/nixos/modules/services/databases/foundationdb.md
++++ b/nixos/modules/services/databases/foundationdb.md
+@@ -18,7 +18,7 @@ To enable FoundationDB, add the following to your
+ ```nix
+ {
+   services.foundationdb.enable = true;
+-  services.foundationdb.package = pkgs.foundationdb73; # FoundationDB 7.r3.x
++  services.foundationdb.package = pkgs.foundationdb73; # FoundationDB 7.3.x
  }
+ ```
+ 
+diff --git a/pkgs/servers/foundationdb/cmake.nix b/pkgs/servers/foundationdb/cmake.nix
+index 2d88687b00cc..b1d925c6a8bf 100644
+--- a/pkgs/servers/foundationdb/cmake.nix
++++ b/pkgs/servers/foundationdb/cmake.nix
+@@ -135,6 +135,8 @@ let
+           license     = licenses.asl20;
+           platforms   = [ "x86_64-linux" ]
+             ++ lib.optionals (!(avxEnabled version)) [ "aarch64-linux" ];
++          # Fails when cross-compiling with "/bin/sh: gcc-ar: not found"
++          broken = stdenv.buildPlatform != stdenv.hostPlatform;
+           maintainers = with maintainers; [ thoughtpolice lostnet ];
+        };
+     };

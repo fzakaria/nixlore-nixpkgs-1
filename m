@@ -1,27 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harlequin: 1.25.2-unstable-2024-12-30 -> 2.0.0
-Date: Thu, 23 Jan 2025 22:18:33 +0000
-Message-ID: <376079.rc1927755841@nixpkgs.nixlore.dev>
-In-Reply-To: <376079.patch.bd713ce01bf2@nixpkgs.nixlore.dev>
-References: <376079@nixpkgs.nixlore.dev> <376079.patch.bd713ce01bf2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {ungoogled-,}chromium,chromedriver: 132.0.6834.83 -> 132.0.6834.110
+Date: Thu, 23 Jan 2025 22:18:57 +0000
+Message-ID: <376131.c2611132316@nixpkgs.nixlore.dev>
+In-Reply-To: <376131@nixpkgs.nixlore.dev>
+References: <376131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376079#discussion_r1927755841
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376131#issuecomment-2611132316
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/harlequin/package.nix b/pkgs/by-name/ha/harlequin/package.nix
-> @@ -65,15 +66,11 @@ python3Packages.buildPythonApplication rec {
-> [...]
-> -    ++ (with python3Packages; [
-> -      pytest-asyncio
-> -      pytestCheckHook
-> -    ]);
-> +  nativeCheckInputs = with python3Packages; [
-> +    pytest-asyncio
-> +    pytestCheckHook
-> +    versionCheckHook
-
-please move versionCheckHook to nativeInstallCheckInputs and enable that phase
+`nixpkgs-review` on `x86_64-linux` passes with no new breakages. `chromium` runs on `x86_64-linux` under wayland/sway and the VM test, which is X11-based, passes.

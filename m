@@ -1,37 +1,37 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] stract: update meta.description
-Date: Thu, 23 Jan 2025 15:50:51 +0000
-Message-ID: <376162.patch.5add3285936d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stract: 0-unstable-2024-09-14 -> 0-unstable-2024-12-11
+Date: Thu, 23 Jan 2025 15:51:53 +0000
+Message-ID: <376162.c2610183249@nixpkgs.nixlore.dev>
 In-Reply-To: <376162@nixpkgs.nixlore.dev>
 References: <376162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376162/commits/5add3285936d694cd16e790391b8bdc038474568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376162#issuecomment-2610183249
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove trailing period and move information to a long description for
-better clarity.
----
- pkgs/by-name/st/stract/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+This currently fails to build with:
 
-diff --git a/pkgs/by-name/st/stract/package.nix b/pkgs/by-name/st/stract/package.nix
-index 671028ddc5fa..bcd2b0fedfe7 100644
---- a/pkgs/by-name/st/stract/package.nix
-+++ b/pkgs/by-name/st/stract/package.nix
-@@ -62,7 +62,11 @@ rustPlatform.buildRustPackage {
-   passthru.updateScript = unstableGitUpdater { };
- 
-   meta = {
--    description = "Open source web search engine hosted at stract.com targeted towards tinkerers and developers.";
-+    description = "Open source web search engine";
-+    longDescription = ''
-+      Stract is an open source web search engine targeted towards tinkerers and
-+      developers, with an official instance hosted at stract.com
-+    '';
-     homepage = "https://github.com/StractOrg/stract";
-     license = lib.licenses.agpl3Only;
-     maintainers =
+```
+error: failed to run custom build command for `utoipa-swagger-ui v8.0.3`
+
+Caused by:
+  process didn't exit successfully: `/build/source/target/release/build/utoipa-swagger-ui-b244f3caaea01521/build-script-build` (exit status: 101)
+  --- stdout
+  OUT_DIR: /build/source/target/x86_64-unknown-linux-gnu/release/build/utoipa-swagger-ui-eda506390aa385cb/out
+  SWAGGER_UI_DOWNLOAD_URL: file:///nix/store/s6w503szg7zk40zm12wdfc7m1d1a2hkx-v5.17.14.zip
+  cargo:rerun-if-changed="/nix/store/s6w503szg7zk40zm12wdfc7m1d1a2hkx-v5.17.14.zip"
+  start copy to : "/build/source/target/x86_64-unknown-linux-gnu/release/build/utoipa-swagger-ui-eda506390aa385cb/out/s6w503szg7zk40zm12wdfc7m1d1a2hkx-v5.17.14.zip"
+
+  --- stderr
+  thread 'main' panicked at /build/stract-vendor/utoipa-swagger-ui-8.0.3/build.rs:168:47:
+  called `Result::unwrap()` on an `Err` value: Os { code: 13, kind: PermissionDenied, message: "Permission denied" }
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+warning: build failed, waiting for other jobs to finish...
+```
+
+**Edit:** Fixed from:
+
+https://github.com/NixOS/nixpkgs/blob/2765fc620fbe9d0e2f3af6c1252ee78077309c93/pkgs/by-name/mi/mistral-rs/package.nix#L160-L164

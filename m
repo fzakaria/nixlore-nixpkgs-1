@@ -1,30 +1,34 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glibc: 2.40-36 -> 2.40-66
-Date: Thu, 23 Jan 2025 22:34:08 +0000
-Message-ID: <376245.patch.49f4abf458f2@nixpkgs.nixlore.dev>
-In-Reply-To: <376245@nixpkgs.nixlore.dev>
-References: <376245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-hookshot: 6.0.1 -> 6.0.2
+Date: Thu, 23 Jan 2025 22:36:26 +0000
+Message-ID: <376057.r2571173425@nixpkgs.nixlore.dev>
+In-Reply-To: <376057@nixpkgs.nixlore.dev>
+References: <376057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376245/commits/49f4abf458f298bea17a5bf97aedc7da219e2369
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376057#pullrequestreview-2571173425
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-0395 / GLIBC-SA-2025-0001
-https://sourceware.org/git/?p=glibc.git;a=blob;f=advisories/GLIBC-SA-2025-0001;h=45f8b8f181fa024611452518ca0147ede1b88c47;hb=d9dcfe766eb9adcf9b1143112b569ac34ea9a9e6
-https://www.openwall.com/lists/oss-security/2025/01/22/4
+Approved.
 
-(cherry picked from commit ca851b6f124ce5aabee2653afeeb31389245c608)
+It builds fine, service starts.
+
+Security issue appears to be GitHub related https://github.com/matrix-org/matrix-hookshot/commit/e51d8210233ac759e7f7dfebc2c4f1bf6ce94802
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376057`
+
 ---
- .../libraries/glibc/2.40-master.patch         | 21091 ++++++++++++++++
- pkgs/development/libraries/glibc/common.nix   |     6 +-
- 2 files changed, 21094 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-[nixlore: this patch is 609289 bytes, so its hunks are left out. The file headers below are complete.]
+  :white_check_mark: 1 package built:
 
-diff --git a/pkgs/development/libraries/glibc/2.40-master.patch b/pkgs/development/libraries/glibc/2.40-master.patch
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
+- matrix-hookshot
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/49f4abf458f298bea17a5bf97aedc7da219e2369.patch
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

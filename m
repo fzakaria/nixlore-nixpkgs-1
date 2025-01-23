@@ -1,17 +1,37 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocsigen_server: fix for conduit 7.1.0
-Date: Thu, 23 Jan 2025 13:55:28 +0000
-Message-ID: <375770.r2569933580@nixpkgs.nixlore.dev>
-In-Reply-To: <375770@nixpkgs.nixlore.dev>
-References: <375770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.rns: 0.9.0 -> 0.9.1
+Date: Thu, 23 Jan 2025 13:59:48 +0000
+Message-ID: <376041.c2609882336@nixpkgs.nixlore.dev>
+In-Reply-To: <376041@nixpkgs.nixlore.dev>
+References: <376041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375770#pullrequestreview-2569933580
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376041#issuecomment-2609882336
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376041`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.lxmf
+- python312Packages.lxmf.dist
+- python312Packages.nomadnet
+- python312Packages.nomadnet.dist
+- python312Packages.rns
+- python312Packages.rns.dist
+- python313Packages.lxmf
+- python313Packages.lxmf.dist
+- python313Packages.nomadnet
+- python313Packages.nomadnet.dist
+- python313Packages.rns
+- python313Packages.rns.dist

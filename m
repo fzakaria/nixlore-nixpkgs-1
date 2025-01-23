@@ -1,46 +1,70 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "ners" <ners@gmx.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qemu: add u2f support
-Date: Thu, 23 Jan 2025 01:35:40 +0000
-Message-ID: <375966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libu2f-emu: init at 0.1.0
+Date: Thu, 23 Jan 2025 01:35:41 +0000
+Message-ID: <375966.patch.ed66bce5a016@nixpkgs.nixlore.dev>
+In-Reply-To: <375966@nixpkgs.nixlore.dev>
+References: <375966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375966/commits/ed66bce5a0164e948dabf6b666d122d78d6365c3
 X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libu2f-emu/package.nix | 45 ++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/li/libu2f-emu/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/375966
-base-commit: fd4b8f2bf05cbb1763e81a4475f95f3278f6ebe0
+diff --git a/pkgs/by-name/li/libu2f-emu/package.nix b/pkgs/by-name/li/libu2f-emu/package.nix
+new file mode 100644
+index 000000000000..786a36261d64
+--- /dev/null
++++ b/pkgs/by-name/li/libu2f-emu/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  autoreconfHook,
++  autoconf-archive,
++  pkg-config,
++  openssl,
++  gtest,
++  gitUpdater,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "libu2f-emu";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "eveldun";
++    repo = "libu2f-emu";
++    tag = version;
++    hash = "sha256-VExtT1AFJUTNlZ+MdnwpbnY8lMaAtg7q5fD9inVdgK4=";
++  };
++
++  nativeBuildInputs = [
++    autoreconfHook
++    autoconf-archive
++    pkg-config
++  ];
++
++  buildInputs = [ openssl ];
++
++  checkInputs = [ gtest ];
++
++  env.NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
++
++  passthru.updateScript = gitUpdater { };
++
++  meta = {
++    description = "Universal 2nd Factor (U2F) Emulation C Library";
++    homepage = "https://github.com/eveldun/libu2f-emu";
++    license = lib.licenses.gpl2Only;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ ners ];
++  };
++}

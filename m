@@ -1,19 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPython*: pass check-related args whenever specified
-Date: Thu, 23 Jan 2025 09:50:00 +0000
-Message-ID: <376060.c2609351991@nixpkgs.nixlore.dev>
-In-Reply-To: <376060@nixpkgs.nixlore.dev>
-References: <376060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-hookshot: 6.0.1 -> 6.0.2
+Date: Thu, 23 Jan 2025 10:05:09 +0000
+Message-ID: <376057.c2609386223@nixpkgs.nixlore.dev>
+In-Reply-To: <376057@nixpkgs.nixlore.dev>
+References: <376057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376060#issuecomment-2609351991
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376057#issuecomment-2609386223
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> To achieve the effect, wouldn't we need to guard this on `separateChecks` somehow?
-
-The original PR was an initial effort for #272177, but it was unfortunately closed due to author burnout.
-
-It is more practical to re-work the guard if someone wants to pick up the automatic-passthru-test work.
+I deployed this to my server, works as expected.

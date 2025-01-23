@@ -1,53 +1,36 @@
-From: "Darwin Cereska" <157426553+darwincereska@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] cast-text: nixfmt
+Subject: [PATCH 1/1] cozy-drive: 3.41.0 -> 3.42.0
 Date: Thu, 23 Jan 2025 02:52:14 +0000
-Message-ID: <375981.patch.407f54c86498@nixpkgs.nixlore.dev>
-In-Reply-To: <375981@nixpkgs.nixlore.dev>
-References: <375981@nixpkgs.nixlore.dev>
+Message-ID: <375982.patch.c81bee5136d4@nixpkgs.nixlore.dev>
+In-Reply-To: <375982@nixpkgs.nixlore.dev>
+References: <375982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375981/commits/407f54c86498dede5094a85874519d44177a7325
-X-GitHub-Login: darwincereska
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375982/commits/c81bee5136d4ea2d1b5c1cbc3291022c809bd577
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cast-text/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/co/cozy-drive/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cast-text/package.nix b/pkgs/by-name/ca/cast-text/package.nix
-index 4bb0eed6603e..5be3e948307c 100644
---- a/pkgs/by-name/ca/cast-text/package.nix
-+++ b/pkgs/by-name/ca/cast-text/package.nix
-@@ -1,24 +1,24 @@
- {
-   lib,
-   fetchFromGitHub,
--  buildGoModule
-+  buildGoModule,
- }:
- buildGoModule rec {
-   pname = "cast-text";
-   version = "0.1.3";
-   src = fetchFromGitHub {
--    owner ="piqoni";
-+    owner = "piqoni";
-     repo = "cast-text";
-     tag = "v${version}";
-     hash = "sha256-PU0haunPF2iAHehRT76wHXsdv5oWiBH7xVJUkQbr4QU=";
+diff --git a/pkgs/by-name/co/cozy-drive/package.nix b/pkgs/by-name/co/cozy-drive/package.nix
+index 732356fdf543..78d40c796651 100644
+--- a/pkgs/by-name/co/cozy-drive/package.nix
++++ b/pkgs/by-name/co/cozy-drive/package.nix
+@@ -6,11 +6,11 @@
+ 
+ let
+   pname = "cozydrive";
+-  version = "3.41.0";
++  version = "3.42.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/cozy-labs/cozy-desktop/releases/download/v${version}/Cozy-Drive-${version}-x86_64.AppImage";
+-    sha256 = "sha256-cNjr6QpzugVSSS1QrL+KwU5V0KAcupezZZIIQuHBIC8=";
++    sha256 = "sha256-1MsRxLp+IZAoj9yqo5n0N1kfRYmYR2tjIjnlbRPrKH4=";
    };
--  
-+
-   vendorHash = "sha256-rTrV8qzGHNNC8wTLJVerOHwFjjCGQmVuHOnBJxuYMAk=";
--  
-+
-   meta = {
-     description = "Zero latency, easy-to-use full-text news terminal reader";
-     homepage = "https://github.com/piqoni/cast-text";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ darwincereskax ];
-   };
--}
-\ No newline at end of file
-+}
+   appimageContents = appimageTools.extract { inherit pname version src; };
+ 

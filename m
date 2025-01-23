@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tideways-daemon: 1.9.30 -> 1.9.32
-Date: Thu, 23 Jan 2025 16:54:58 +0000
-Message-ID: <376158.c2610414106@nixpkgs.nixlore.dev>
-In-Reply-To: <376158@nixpkgs.nixlore.dev>
-References: <376158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] eza: 0.20.17 -> 0.20.18
+Date: Thu, 23 Jan 2025 16:59:33 +0000
+Message-ID: <376174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376158#issuecomment-2610414106
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376174
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Bot-based backport to `release-24.11`, triggered by a label in #376022.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376174
+base-commit: c1b1d405873fb8faff039e279bca710a00fc9710

@@ -1,15 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "RadxaYuntian" <RadxaYuntian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tarpaulin: 0.31.4 -> 0.31.5
-Date: Thu, 23 Jan 2025 02:06:33 +0000
-Message-ID: <374453.merged.1737597993@nixpkgs.nixlore.dev>
-In-Reply-To: <374453@nixpkgs.nixlore.dev>
-References: <374453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uboot: 2024.10 -> 2025.01
+Date: Thu, 23 Jan 2025 02:32:55 +0000
+Message-ID: <374482.c2608719954@nixpkgs.nixlore.dev>
+In-Reply-To: <374482@nixpkgs.nixlore.dev>
+References: <374482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374453
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374482#issuecomment-2608719954
+X-GitHub-Login: RadxaYuntian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0bb4699177f691c8e558b32b3bdc38bc112f76f.
+> I suspect upstream would be fine with accepting that patch; I can submit it if you want.
+
+I'm lacking knowledge in this field so I'm not sure what other archs are out there. In nixpkgs alone there is `armv6m` in `lib/systems/parse.nix`, we just happen to not build any U-Boot for this target.
+
+If there are a lot of them, a proper fix might need some kind of regex to handle those.

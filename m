@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workshop-runner: 0.1.5 -> 0.2.2
-Date: Thu, 23 Jan 2025 05:19:56 +0000
-Message-ID: <376013.patch.7ae60fd33293@nixpkgs.nixlore.dev>
-In-Reply-To: <376013@nixpkgs.nixlore.dev>
-References: <376013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubikey-touch-detector: 1.12.4 -> 1.12.5
+Date: Thu, 23 Jan 2025 05:23:11 +0000
+Message-ID: <375781.r2568887948@nixpkgs.nixlore.dev>
+In-Reply-To: <375781@nixpkgs.nixlore.dev>
+References: <375781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376013/commits/7ae60fd33293f70a14cb3ea8bf9257e04ab73cb2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375781#pullrequestreview-2568887948
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/workshop-runner/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/wo/workshop-runner/package.nix b/pkgs/by-name/wo/workshop-runner/package.nix
-index 82f2eccb5053..579301859eaa 100644
---- a/pkgs/by-name/wo/workshop-runner/package.nix
-+++ b/pkgs/by-name/wo/workshop-runner/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "workshop-runner";
--  version = "0.1.5";
-+  version = "0.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "mainmatter";
-     repo = "rust-workshop-runner";
-     rev = "v${version}";
--    hash = "sha256-2lt4RloIRnFvWZ+HeZx7M2cg/wHb1/j0qDmhUhOoF+M=";
-+    hash = "sha256-8Qq3kXFR4z9k7I6b9hN1JKOGNkzydo/wA99/X17iSkk=";
-   };
- 
--  cargoHash = "sha256-VoIAwPrkhrRl48czXtKWmLTktsZ/U4TVV924wx0DL+A=";
-+  cargoHash = "sha256-pvcIN2nxLTt4nDEviJBdlX69xPtLZMyH2nVveOpD1R0=";
- 
-   meta = {
-     description = "CLI tool to drive test-driven Rust workshops";
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375781`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yubikey-touch-detector
+
+Reviewed-by: sumnerevans <sumnerevans@users.noreply.github.com>

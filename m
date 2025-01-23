@@ -1,33 +1,19 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "Scandiravian" <Scandiravian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] grist-core: init package and module
-Date: Tue, 21 Jan 2025 14:58:10 +0000
-Message-ID: <322633.c2604965367@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jan 2025 17:22:02 +0000
+Message-ID: <322633.c2610479148@nixpkgs.nixlore.dev>
 In-Reply-To: <322633@nixpkgs.nixlore.dev>
 References: <322633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322633#issuecomment-2604965367
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322633#issuecomment-2610479148
+X-GitHub-Login: Scandiravian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @Scandiravian,
+@bendlas Thanks for taking the time to reply to me. I've created a new PR that combines yours and the one you referenced. If you have time, I'd be happy if you could take a look and see if you're happy with the changes (and that your work is correctly attributed). Any help you can offer would also be greatly appreciated!
 
-thanks for offering. I am definitely available for doing code reviews and I'd be willing to help with maintenance once completed.
+There's some failing tests in my PR that I'll try to get fixed tomorrow.
 
-I am also interested in finishing the implementation (because I want it for my [pet project](https://host-shell.tech)), but that's far from the top of my priorities, right now, though I am available for consulting if your org would like to put it there.
-
-Of course, contributed working hours are welcome with NixOS. I could see myself providing some guidance on top of just reviews, if you want to go that route, depending on how much is needed.
-
-As to what's missing (not necessarily blocking):
-
-- [sandboxing](https://support.getgrist.com/self-managed/#how-do-i-sandbox-documents): AFAICT that's the most severe blocker for getting this in
-- A NixOS module
-- Tests
-- An updateScript
-- Nginx integration
-- Database integration
-- ... probably more for production usage
-
-Be aware of this parallel effort here: https://github.com/NixOS/nixpkgs/pull/305019, which seems to have resolved the first two issues already, from a quick glance. That seems to be a lot further ahead than my PR here, and I'd probably start with comparing and joining PRs.
+P.S. Your pet project looks super cool. I'll try to look through it more thoroughly when I have the time :smile:

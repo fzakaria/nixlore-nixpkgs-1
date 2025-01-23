@@ -1,81 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python313Packages.pyeiscp: init at 0.0.7
-Date: Thu, 23 Jan 2025 11:41:15 +0000
-Message-ID: <376083.patch.e1c67ff614a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] home-assistant: regenerate component-packages
+Date: Thu, 23 Jan 2025 11:41:16 +0000
+Message-ID: <376083.patch.f15814178f85@nixpkgs.nixlore.dev>
 In-Reply-To: <376083@nixpkgs.nixlore.dev>
 References: <376083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376083/commits/e1c67ff614a9d03bd9660992d80c922722ea33d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376083/commits/f15814178f8595395c9c7d836c03dc20a91eb59c
 X-GitHub-Login: ascyii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1b6f324b9481af3c9c80e983323011bd30ab3ee0)
+(cherry picked from commit 57f28371b16609bc21cea24ea08d845752dfea94)
 ---
- .../python-modules/pyeiscp/default.nix        | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyeiscp/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyeiscp/default.nix b/pkgs/development/python-modules/pyeiscp/default.nix
-new file mode 100644
-index 000000000000..ea6138f3ed28
---- /dev/null
-+++ b/pkgs/development/python-modules/pyeiscp/default.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  netifaces,
-+}:
-+
-+buildPythonPackage {
-+  pname = "pyeiscp";
-+  version = "0.0.7";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "winterscar";
-+    repo = "python-eiscp";
-+    rev = "5f9ab5428ffa27a813dbfb00d392a0f76055137a"; # this is 0.0.7; tags are weird and from the original project this was forked from
-+    hash = "sha256-jmOPX0PnrKOs9kQZxlEpvp6Ck0kYXfWE6TgtKsOAHfs=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    netifaces
-+  ];
-+
-+  doCheck = false; # no useful tests
-+
-+  pythonImportsCheck = [
-+    "pyeiscp"
-+  ];
-+
-+  meta = {
-+    description = "Python asyncio module to interface with Anthem AVM and MRX receivers";
-+    homepage = "https://github.com/winterscar/python-eiscp";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b6570ba9e806..831763959b1e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11477,6 +11477,8 @@ self: super: with self; {
- 
-   pyeight = callPackage ../development/python-modules/pyeight { };
- 
-+  pyeiscp = callPackage ../development/python-modules/pyeiscp { };
-+
-   pyelectra = callPackage ../development/python-modules/pyelectra { };
- 
-   pyelftools = callPackage ../development/python-modules/pyelftools { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 37ffcce652f9..295f3b6ee4d0 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -3868,7 +3868,8 @@
+       ];
+     "onkyo" =
+       ps: with ps; [
+-      ]; # missing inputs: pyeiscp
++        pyeiscp
++      ];
+     "onvif" =
+       ps: with ps; [
+         ha-ffmpeg
+@@ -6908,6 +6909,7 @@
+     "oncue"
+     "ondilo_ico"
+     "onewire"
++    "onkyo"
+     "onvif"
+     "open_meteo"
+     "openai_conversation"

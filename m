@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: 2.40-36 -> 2.40-66
-Date: Thu, 23 Jan 2025 22:28:34 +0000
-Message-ID: <376209.merged.1737671314@nixpkgs.nixlore.dev>
-In-Reply-To: <376209@nixpkgs.nixlore.dev>
-References: <376209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stract: 0-unstable-2024-09-14 -> 0-unstable-2024-12-11
+Date: Thu, 23 Jan 2025 22:28:41 +0000
+Message-ID: <376162.c2611145488@nixpkgs.nixlore.dev>
+In-Reply-To: <376162@nixpkgs.nixlore.dev>
+References: <376162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376209
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376162#issuecomment-2611145488
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4d5e2e604a1e678d91bb9722f05010be6c1ab362.
+Would be good if the first commit message mentioned something about how it wasn't actually a stract package before, and if the third explained why the change was being made.

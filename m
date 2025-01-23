@@ -1,15 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "PigeonF" <PigeonF@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swayfx-unwrapped: backport fix to support updated libinput
-Date: Thu, 23 Jan 2025 19:32:02 +0000
-Message-ID: <376189.c2610848350@nixpkgs.nixlore.dev>
-In-Reply-To: <376189@nixpkgs.nixlore.dev>
-References: <376189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parse-changelog: init at 0.6.17
+Date: Thu, 23 Jan 2025 19:35:59 +0000
+Message-ID: <376169.rc1927583451@nixpkgs.nixlore.dev>
+In-Reply-To: <376169.rc1927568266@nixpkgs.nixlore.dev>
+References: <376169@nixpkgs.nixlore.dev> <376169.rc1927568266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376189#issuecomment-2610848350
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376169#discussion_r1927583451
+X-GitHub-Login: PigeonF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not at a machine atm, I was just reading the code lol. I'm not familiar with why the first change was made, so my approval isn't including that.
+> diff --git a/pkgs/by-name/pa/parse-changelog/package.nix b/pkgs/by-name/pa/parse-changelog/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  };
+> +
+> +  cargoHash = "sha256-VfwUga2cmRIFB2wsejqpzgCr/gXzNXwF2tjcyP06KFc=";
+> +
+> +  passthru = {
+> +    tests.version = testers.testVersion { package = parse-changelog; };
+> +    updateScript = nix-update-script { };
+> +  };
+
+Nice, I have not seen `versionCheckHook` before 👍

@@ -1,17 +1,15 @@
 From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpris-timer: 2.0.5 -> 2.1.1
-Date: Thu, 23 Jan 2025 22:53:28 +0000
-Message-ID: <376231.r2571196483@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jan 2025 22:53:30 +0000
+Message-ID: <376231.merged.1737672810@nixpkgs.nixlore.dev>
 In-Reply-To: <376231@nixpkgs.nixlore.dev>
 References: <376231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376231#pullrequestreview-2571196483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376231
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Stunkymonkey <Stunkymonkey@users.noreply.github.com>
+Merged into master as eff2d7f67c9f97944aa83d43433387249332c21e.

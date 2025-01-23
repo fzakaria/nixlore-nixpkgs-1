@@ -1,17 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.9.2 -> 0.9.3
-Date: Thu, 23 Jan 2025 21:04:44 +0000
-Message-ID: <376216.r2571009402@nixpkgs.nixlore.dev>
-In-Reply-To: <376216@nixpkgs.nixlore.dev>
-References: <376216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazyjournal: 0.6.0 -> 0.7.1
+Date: Thu, 23 Jan 2025 21:05:23 +0000
+Message-ID: <376219.r2571010721@nixpkgs.nixlore.dev>
+In-Reply-To: <376219@nixpkgs.nixlore.dev>
+References: <376219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376216#pullrequestreview-2571009402
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376219#pullrequestreview-2571010721
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+works for me on x86_64-linux
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

@@ -1,17 +1,15 @@
-From: "ilpianista" <ilpianista@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] aerc: 0.18.2 -> 0.19.0
-Date: Thu, 23 Jan 2025 14:41:34 +0000
-Message-ID: <376073.c2609987062@nixpkgs.nixlore.dev>
-In-Reply-To: <376073@nixpkgs.nixlore.dev>
-References: <376073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torcheval: init at 0.0.7
+Date: Thu, 23 Jan 2025 14:42:35 +0000
+Message-ID: <376129.c2609989455@nixpkgs.nixlore.dev>
+In-Reply-To: <376129@nixpkgs.nixlore.dev>
+References: <376129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376073#issuecomment-2609987062
-X-GitHub-Login: ilpianista
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376129#issuecomment-2609989455
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Isn't this a breaking change per https://git.sr.ht/~rjarry/aerc/refs/0.19.0?
-
-Oh, I don't know. Is it?
+Fixes: #376031

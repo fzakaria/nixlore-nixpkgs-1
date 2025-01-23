@@ -1,39 +1,20 @@
-From: "nat" <nat@nekopon.pl>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feather: pin to boost186
-Date: Thu, 23 Jan 2025 22:20:23 +0000
-Message-ID: <376241.patch.a0457110fb17@nixpkgs.nixlore.dev>
-In-Reply-To: <376241@nixpkgs.nixlore.dev>
-References: <376241@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] {ungoogled-,}chromium,chromedriver: 132.0.6834.83 -> 132.0.6834.110
+Date: Thu, 23 Jan 2025 22:20:29 +0000
+Message-ID: <376242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376241/commits/a0457110fb17b3deb0ade5e16f1e667318f9189f
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376242
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fe/feather/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #376131.
 
-diff --git a/pkgs/by-name/fe/feather/package.nix b/pkgs/by-name/fe/feather/package.nix
-index ae567d8ffa18..ce2be604fff4 100644
---- a/pkgs/by-name/fe/feather/package.nix
-+++ b/pkgs/by-name/fe/feather/package.nix
-@@ -1,6 +1,6 @@
- {
-   bc-ur,
--  boost,
-+  boost186,
-   cmake,
-   fetchFromGitHub,
-   hidapi,
-@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs =
-     [
-       bc-ur
--      boost
-+      boost186
-       hidapi
-       libsodium
-       libusb1
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376242
+base-commit: c87f6eefb71ddde46ecc7fb128dd3f86e48ae69c

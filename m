@@ -1,15 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sourcemapper: init at 0-unstable-2024-03-22
-Date: Fri, 17 Jan 2025 01:34:41 +0000
-Message-ID: <358070.merged.1737077681@nixpkgs.nixlore.dev>
-In-Reply-To: <358070@nixpkgs.nixlore.dev>
-References: <358070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.home-assistant-chip-wheels: 2024.9.0 -> 2024.11.0
+Date: Thu, 23 Jan 2025 00:02:34 +0000
+Message-ID: <358293.closed.1737590554@nixpkgs.nixlore.dev>
+In-Reply-To: <358293@nixpkgs.nixlore.dev>
+References: <358293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358070
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358293
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40c3182a8fed0da94355df33d02966615ebb45a6.
+Closed without merging.

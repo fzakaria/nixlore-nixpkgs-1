@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sirikali: 1.8.0 -> 1.8.1
-Date: Thu, 23 Jan 2025 03:43:59 +0000
-Message-ID: <375999.patch.6f1d018034ee@nixpkgs.nixlore.dev>
-In-Reply-To: <375999@nixpkgs.nixlore.dev>
-References: <375999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hatch: skip more hatch test failures on darwin
+Date: Thu, 23 Jan 2025 03:48:26 +0000
+Message-ID: <375934.rc1926321786@nixpkgs.nixlore.dev>
+In-Reply-To: <375934.patch.a0b581b98526@nixpkgs.nixlore.dev>
+References: <375934@nixpkgs.nixlore.dev> <375934.patch.a0b581b98526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375999/commits/6f1d018034eeb16216e755878e1a5382b7a85f95
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375934#discussion_r1926321786
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sirikali/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ha/hatch/package.nix b/pkgs/by-name/ha/hatch/package.nix
+> @@ -74,18 +74,31 @@ python3Packages.buildPythonApplication rec {
+> [...]
+> +      "--deselect=tests/cli/run/test_run.py::test_sync_project_features"
+> +      "--deselect=tests/cli/run/test_run.py::test_dependency_hash_checking"
+> +      "--deselect=tests/cli/env/test_create.py::test_sync_dependencies_uv"
+> +      "--deselect=tests/cli/env/test_create.py::test_sync_dependencies_pip"
+> +      "--deselect=tests/cli/run/test_run.py::TestScriptRunner::test_dependencies"
+> +      "--deselect=tests/cli/run/test_run.py::TestScriptRunner::test_dependencies_from_tool_config"
+> +      "--deselect=tests/cli/project/test_metadata.py::TestBuildDependenciesMissing::test_no_compatibility_check_if_exists"
+> +    ];
 
-diff --git a/pkgs/by-name/si/sirikali/package.nix b/pkgs/by-name/si/sirikali/package.nix
-index 692a27cdb4d8..76ebeae80949 100644
---- a/pkgs/by-name/si/sirikali/package.nix
-+++ b/pkgs/by-name/si/sirikali/package.nix
-@@ -22,13 +22,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sirikali";
--  version = "1.8.0";
-+  version = "1.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "mhogomchungu";
-     repo = "sirikali";
-     rev = version;
--    hash = "sha256-zEiX0eAsmfWDXehxetkqXbdXhB53DE5LDyglMBijckI=";
-+    hash = "sha256-YGMmDatTKjhORTisX9kTVrpIWo6j0YkxZsDLJXga6ho=";
-   };
- 
-   buildInputs =
+Could you add a comment linking to the upstream issue and/or describe why these tests are being skipped?

@@ -1,31 +1,17 @@
-From: "Alexander Olzem" <olzemal@pm.me>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] bump version to 0.48.1
-Date: Thu, 23 Jan 2025 16:15:49 +0000
-Message-ID: <376168.patch.ce9d4cdb391f@nixpkgs.nixlore.dev>
-In-Reply-To: <376168@nixpkgs.nixlore.dev>
-References: <376168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] affine: 0.18.1 -> 0.19.6
+Date: Thu, 23 Jan 2025 16:16:03 +0000
+Message-ID: <376156.r2570350634@nixpkgs.nixlore.dev>
+In-Reply-To: <376156@nixpkgs.nixlore.dev>
+References: <376156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376168/commits/ce9d4cdb391f4e8d2ebafc116f3c452ccaa3208b
-X-GitHub-Login: olzemal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376156#pullrequestreview-2570350634
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/za/zarf/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+builds and works fine on x86_64-linux
 
-diff --git a/pkgs/by-name/za/zarf/package.nix b/pkgs/by-name/za/zarf/package.nix
-index 048ccd1584ed..81d38c84a14f 100644
---- a/pkgs/by-name/za/zarf/package.nix
-+++ b/pkgs/by-name/za/zarf/package.nix
-@@ -8,7 +8,7 @@
- 
- buildGoModule rec {
-   pname = "zarf";
--  version = "0.48.0";
-+  version = "0.48.1";
- 
-   src = fetchFromGitHub {
-     owner = "zarf-dev";
+I made a comment about the license meta information, so not approving just yet

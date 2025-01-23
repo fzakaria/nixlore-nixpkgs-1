@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlauncher: 3.4.38.1 -> 3.4.38.2
-Date: Thu, 23 Jan 2025 17:07:43 +0000
-Message-ID: <375818.c2610443477@nixpkgs.nixlore.dev>
-In-Reply-To: <375818@nixpkgs.nixlore.dev>
-References: <375818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.whey: follow contributing guidelines
+Date: Thu, 23 Jan 2025 17:20:34 +0000
+Message-ID: <375956.c2610475949@nixpkgs.nixlore.dev>
+In-Reply-To: <375956@nixpkgs.nixlore.dev>
+References: <375956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375818#issuecomment-2610443477
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375956#issuecomment-2610475949
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@TyberiusPrime Is whey used anywhere? If not I suggest we drop the package completely. In my [original PR](https://github.com/NixOS/nixpkgs/pull/325516), which you should have searched for before opening yours, I explain why I'd rather not have these packages.

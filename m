@@ -1,15 +1,20 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Kernel updates for 2025-01-23
-Date: Thu, 23 Jan 2025 21:52:10 +0000
-Message-ID: <376177.merged.1737669130@nixpkgs.nixlore.dev>
-In-Reply-To: <376177@nixpkgs.nixlore.dev>
-References: <376177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-24.11] Kernel updates for 2025-01-23
+Date: Thu, 23 Jan 2025 21:53:41 +0000
+Message-ID: <376233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376177
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376233
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b34fdbdaf5cfd5393bd1cf88acc3de3763c3de9.
+Bot-based backport to `release-24.11`, triggered by a label in #376177.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376233
+base-commit: c87f6eefb71ddde46ecc7fb128dd3f86e48ae69c

@@ -1,47 +1,84 @@
-From: "Scandiravian" <Scandiravian@users.noreply.github.com>
+From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Init grist core at 1.5.1
-Date: Thu, 23 Jan 2025 17:07:30 +0000
-Message-ID: <376176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackages.friendly-traceback: init
+Date: Thu, 23 Jan 2025 17:07:31 +0000
+Message-ID: <376176.patch.067b299cf976@nixpkgs.nixlore.dev>
+In-Reply-To: <376176@nixpkgs.nixlore.dev>
+References: <376176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376176/commits/067b299cf976fb57dcd82204941e2023bac00d7b
 X-GitHub-Login: Scandiravian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is based on the work done in ~~#305019 and~~ #322633. I've added some additional changes to the service and changed the `buildPhase` to bring the output size down with a few hundred MiB.
+needed for grist-core
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: phaer <hello@phaer.org>
 ---
+ .../friendly-traceback/default.nix            | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/friendly-traceback/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376176
-base-commit: fa00805f78d896d1a33493ae6c01ad71355c225f
+diff --git a/pkgs/development/python-modules/friendly-traceback/default.nix b/pkgs/development/python-modules/friendly-traceback/default.nix
+new file mode 100644
+index 000000000000..1018787f6992
+--- /dev/null
++++ b/pkgs/development/python-modules/friendly-traceback/default.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  asttokens,
++  executing,
++  pure-eval,
++  stack-data,
++  setuptools,
++  six,
++}:
++buildPythonPackage rec {
++  pname = "friendly-traceback";
++  version = "0.7.61";
++
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-jKFJ6k7/oRSp1DVAeNAlLbxT4pHNzGPyPjS4+2W6FfM=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    asttokens
++    executing
++    pure-eval
++    stack-data
++    six
++  ];
++
++  doCheck = false;
++  pythonImportsCheck = [ "friendly_traceback" ];
++
++  meta = {
++    description = "Friendlier Python tracebacks";
++    homepage = "https://github.com/friendly-traceback/friendly-traceback";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ bendlas ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0eb9ac8bfdb4..af177956fc5a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5251,6 +5251,8 @@ self: super: with self; {
+ 
+   frida-python = callPackage ../development/python-modules/frida-python { };
+ 
++  friendly-traceback = callPackage ../development/python-modules/friendly-traceback { };
++
+   frigidaire = callPackage ../development/python-modules/frigidaire { };
+ 
+   frilouz = callPackage ../development/python-modules/frilouz { };

@@ -1,49 +1,57 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "Marc Scholten" <marc@digitallyinduced.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Unbreak haskellPackages.warp-systemd
-Date: Thu, 23 Jan 2025 18:04:04 +0000
-Message-ID: <376183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.warp-systemd: jailbreak
+Date: Thu, 23 Jan 2025 18:04:05 +0000
+Message-ID: <376183.patch.3127c7499081@nixpkgs.nixlore.dev>
+In-Reply-To: <376183@nixpkgs.nixlore.dev>
+References: <376183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376183/commits/3127c7499081ae7c2399c0ce179a2c34a0968dba
 X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fixes `warp-systemd`. I also added myself as a maintainer.
-
-Upstream issue at https://github.com/hercules-ci/warp-systemd/issues/9
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix       | 2 ++
+ .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
+ 3 files changed, 2 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376183
-base-commit: 230d01bf7bf32f34f839019eeb9af9636bdcd8d0
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index c7600c168903..f7c3a7524667 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -3086,4 +3086,6 @@ self: super: {
+       sha256 = "1q0n7338rjz7zl6xpw51lljp7xw1gl128s1d5877kfil3fc23npp";
+     }) super.http2-client;
+ 
++    # 2025-01-23: jailbreak to allow base >= 4.17
++    warp-systemd = doJailbreak super.warp-systemd;
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index d1a7b7fe0f30..ce0d14775cdf 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -6574,7 +6574,6 @@ broken-packages:
+   - warc # failure in job https://hydra.nixos.org/build/233215734 at 2023-09-02
+   - warp-dynamic # failure in job https://hydra.nixos.org/build/233220479 at 2023-09-02
+   - warp-static # failure in job https://hydra.nixos.org/build/233239581 at 2023-09-02
+-  - warp-systemd # failure in job https://hydra.nixos.org/build/233215956 at 2023-09-02
+   - warp-tls-uid # failure in job https://hydra.nixos.org/build/252725883 at 2024-03-16
+   - wasm # failure in job https://hydra.nixos.org/build/233249877 at 2023-09-02
+   - watcher # failure in job https://hydra.nixos.org/build/233245056 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 0ec374498840..94043f0a2874 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -327828,9 +327828,7 @@ self: {
+        executableHaskellDepends = [ base http-types wai warp ];
+        description = "Socket activation and other systemd integration for the Warp web server (WAI)";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+        mainProgram = "warp-systemd-example";
+-       broken = true;
+      }) {};
+ 
+   "warp-tls" = callPackage

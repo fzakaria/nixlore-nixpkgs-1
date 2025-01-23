@@ -1,38 +1,83 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ovn: 24.09.1 -> 24.09.2
-Date: Thu, 23 Jan 2025 14:53:06 +0000
-Message-ID: <376143.patch.d947ea33e6c8@nixpkgs.nixlore.dev>
-In-Reply-To: <376143@nixpkgs.nixlore.dev>
-References: <376143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: 7.1.4 -> 7.1.6a
+Date: Thu, 23 Jan 2025 14:54:13 +0000
+Message-ID: <376135.c2610024249@nixpkgs.nixlore.dev>
+In-Reply-To: <376135@nixpkgs.nixlore.dev>
+References: <376135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376143/commits/d947ea33e6c845bc21e185b71a157bd5502f7d77
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376135#issuecomment-2610024249
+X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ov/ovn/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ov/ovn/package.nix b/pkgs/by-name/ov/ovn/package.nix
-index 8408f9301b3c..4cfe1abf7965 100644
---- a/pkgs/by-name/ov/ovn/package.nix
-+++ b/pkgs/by-name/ov/ovn/package.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ovn";
--  version = "24.09.1";
-+  version = "24.09.2";
- 
-   src = fetchFromGitHub {
-     owner = "ovn-org";
-     repo = "ovn";
-     tag = "v${version}";
--    hash = "sha256-Fz/YNEbMZ2mB4Fv1nKE3H3XrihehYP7j0N3clnTJ5x8=";
-+    hash = "sha256-MKwta7XRIFpcNWu6duuNaLarlWm0B8+gph1R0qS29wI=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376135`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- linuxKernel.packages.linux_5_4_hardened.virtualbox
+- linuxKernel.packages.linux_5_4_hardened.virtualboxGuestAdditions
+
+  :x: 3 packages failed to build:
+
+- linuxKernel.packages.linux_latest_libre.virtualbox
+- linuxKernel.packages.linux_latest_libre.virtualboxGuestAdditions
+- virtualboxKvm
+
+  :white_check_mark: 47 packages built:
+
+- linuxKernel.packages.linux_5_10.virtualbox
+- linuxKernel.packages.linux_5_10.virtualboxGuestAdditions
+- linuxKernel.packages.linux_5_10_hardened.virtualbox
+- linuxKernel.packages.linux_5_10_hardened.virtualboxGuestAdditions
+- linuxKernel.packages.linux_5_15.virtualbox
+- linuxKernel.packages.linux_5_15.virtualboxGuestAdditions
+- linuxKernel.packages.linux_5_15_hardened.virtualbox
+- linuxKernel.packages.linux_5_15_hardened.virtualboxGuestAdditions
+- linuxKernel.packages.linux_5_4.virtualbox
+- linuxKernel.packages.linux_5_4.virtualboxGuestAdditions
+- linuxKernel.packages.linux_6_1.virtualbox
+- linuxKernel.packages.linux_6_1.virtualboxGuestAdditions
+- linuxKernel.packages.linux_6_11.virtualbox
+- linuxKernel.packages.linux_6_11.virtualboxGuestAdditions
+- linuxKernel.packages.linux_6_11_hardened.virtualbox
+- linuxKernel.packages.linux_6_11_hardened.virtualboxGuestAdditions
+- linuxKernel.packages.linux_6_12.virtualbox
+- linuxKernel.packages.linux_6_12.virtualboxGuestAdditions
+- linuxKernel.packages.linux_hardened.virtualbox (linuxKernel.packages.linux_6_12_hardened.virtualbox)
+- linuxKernel.packages.linux_hardened.virtualboxGuestAdditions (linuxKernel.packages.linux_6_12_hardened.virtualboxGuestAdditions)
+- linuxKernel.packages.linux_6_13.virtualbox
+- linuxKernel.packages.linux_6_13.virtualboxGuestAdditions
+- linuxKernel.packages.linux_6_1_hardened.virtualbox
+- linuxKernel.packages.linux_6_1_hardened.virtualboxGuestAdditions
+- linuxKernel.packages.linux_6_6.virtualbox
+- linuxKernel.packages.linux_6_6.virtualboxGuestAdditions
+- linuxKernel.packages.linux_6_6_hardened.virtualbox
+- linuxKernel.packages.linux_6_6_hardened.virtualboxGuestAdditions
+- linuxKernel.packages.linux_libre.virtualbox
+- linuxKernel.packages.linux_libre.virtualboxGuestAdditions
+- linuxKernel.packages.linux_lqx.virtualbox
+- linuxKernel.packages.linux_lqx.virtualboxGuestAdditions
+- linuxKernel.packages.linux_xanmod.virtualbox
+- linuxKernel.packages.linux_xanmod.virtualboxGuestAdditions
+- linuxKernel.packages.linux_xanmod_latest.virtualbox (linuxKernel.packages.linux_xanmod_stable.virtualbox)
+- linuxKernel.packages.linux_xanmod_latest.virtualboxGuestAdditions (linuxKernel.packages.linux_xanmod_stable.virtualboxGuestAdditions)
+- linuxKernel.packages.linux_zen.virtualbox
+- linuxKernel.packages.linux_zen.virtualboxGuestAdditions
+- virtualbox
+- virtualbox.modsrc
+- virtualboxExtpack
+- virtualboxHardened
+- virtualboxHardened.modsrc
+- virtualboxHeadless
+- virtualboxHeadless.modsrc
+- virtualboxWithExtpack
+- virtualboxWithExtpack.modsrc

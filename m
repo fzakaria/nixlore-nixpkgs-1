@@ -1,15 +1,27 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dayon: 15.0.1 -> 15.0.2
-Date: Thu, 23 Jan 2025 22:18:28 +0000
-Message-ID: <376076.merged.1737670708@nixpkgs.nixlore.dev>
-In-Reply-To: <376076@nixpkgs.nixlore.dev>
-References: <376076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harlequin: 1.25.2-unstable-2024-12-30 -> 2.0.0
+Date: Thu, 23 Jan 2025 22:18:33 +0000
+Message-ID: <376079.rc1927755841@nixpkgs.nixlore.dev>
+In-Reply-To: <376079.patch.bd713ce01bf2@nixpkgs.nixlore.dev>
+References: <376079@nixpkgs.nixlore.dev> <376079.patch.bd713ce01bf2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376076
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376079#discussion_r1927755841
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f207c424e659c8812599bf56da88d6621ac84255.
+> diff --git a/pkgs/by-name/ha/harlequin/package.nix b/pkgs/by-name/ha/harlequin/package.nix
+> @@ -65,15 +66,11 @@ python3Packages.buildPythonApplication rec {
+> [...]
+> -    ++ (with python3Packages; [
+> -      pytest-asyncio
+> -      pytestCheckHook
+> -    ]);
+> +  nativeCheckInputs = with python3Packages; [
+> +    pytest-asyncio
+> +    pytestCheckHook
+> +    versionCheckHook
+
+please move versionCheckHook to nativeInstallCheckInputs and enable that phase

@@ -1,15 +1,20 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 132.0.6834.83 -> 132.0.6834.110
-Date: Thu, 23 Jan 2025 14:58:43 +0000
-Message-ID: <376139.merged.1737644323@nixpkgs.nixlore.dev>
-In-Reply-To: <376139@nixpkgs.nixlore.dev>
-References: <376139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] google-chrome: 132.0.6834.83 -> 132.0.6834.110
+Date: Thu, 23 Jan 2025 14:59:53 +0000
+Message-ID: <376145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376139
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376145
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3dacdf7ad504061b8cbf3f88487961ef15b67c9.
+Bot-based backport to `release-24.11`, triggered by a label in #376139.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376145
+base-commit: f3594cd11f99886d8fb3a30a7640c66dac2c10b6

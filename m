@@ -1,24 +1,22 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: fix out-of-tree module builds on Linux 6.13
-Date: Thu, 23 Jan 2025 11:34:49 +0000
-Message-ID: <376078.rc1926833733@nixpkgs.nixlore.dev>
-In-Reply-To: <376078.rc1926829853@nixpkgs.nixlore.dev>
-References: <376078@nixpkgs.nixlore.dev> <376078.rc1926829853@nixpkgs.nixlore.dev>
+Subject: chainsaw: source hash has changed
+Date: Thu, 23 Jan 2025 11:36:20 +0000
+Message-ID: <376082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376078#discussion_r1926833733
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376082
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-> @@ -444,5 +435,27 @@ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.linux-kernel kernelPat
->    ] ++ (stdenv.hostPlatform.linux-kernel.makeFlags or [])
->      ++ extraMakeFlags;
->  
-> -  karch = stdenv.hostPlatform.linuxArch;
-> -} // (optionalAttrs (pos != null) { inherit pos; })))
-> +  finalKernel = stdenv.mkDerivation (
+See https://github.com/WithSecureLabs/chainsaw/issues/197.
 
-We could, I was kinda worried about making things slower though.
+I tried just updating to the new hash, or the latest release, but the tests now fail, so fixing this will require some investigation from the package maintainer.
+
+Since upstream is apparently willing to force push tags, it might make sense to switch to specifying exact commit hash for this package.
+
+@fabaff
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/376082

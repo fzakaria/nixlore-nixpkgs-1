@@ -1,53 +1,52 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python311Packages.tensorflow-datasets: 4.9.7 -> 4.9.8
-Date: Thu, 23 Jan 2025 08:01:13 +0000
-Message-ID: <376040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python311Packages.tensorflow-metadata: cleanup
+Date: Thu, 23 Jan 2025 08:01:14 +0000
+Message-ID: <376040.patch.8186ecd283bf@nixpkgs.nixlore.dev>
+In-Reply-To: <376040@nixpkgs.nixlore.dev>
+References: <376040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376040/commits/8186ecd283bf2afab1b887ac196b4c7394fcfa60
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python311Packages.tensorflow-metadata: cleanup**
-- **python312Packages.array-record: 0.5.0 -> 0.7.1**
-- **python311Packages.tensorflow-datasets: 4.9.7 -> 4.9.8**
-    Changelog: https://github.com/tensorflow/datasets/releases/tag/v4.9.8
-- **python312Packages.dm-sonnet: cleanup, fix build**
-
-cc @ndl
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/tensorflow-metadata/build.patch         | 2 +-
+ .../python-modules/tensorflow-metadata/default.nix         | 7 ++++++-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376040
-base-commit: d72d003fcac553047b693c7f52ef3a84cf035c2e
+diff --git a/pkgs/development/python-modules/tensorflow-metadata/build.patch b/pkgs/development/python-modules/tensorflow-metadata/build.patch
+index 75a774535947..14469d1f60fa 100644
+--- a/pkgs/development/python-modules/tensorflow-metadata/build.patch
++++ b/pkgs/development/python-modules/tensorflow-metadata/build.patch
+@@ -1,5 +1,5 @@
+ diff --git a/setup.py b/setup.py
+-index 7a09b2f..94c5aa6 100644
++index 30ac370..a05812d 100644
+ --- a/setup.py
+ +++ b/setup.py
+ @@ -141,8 +141,4 @@ setup(
+diff --git a/pkgs/development/python-modules/tensorflow-metadata/default.nix b/pkgs/development/python-modules/tensorflow-metadata/default.nix
+index b961578c8810..c1ccd3c3befd 100644
+--- a/pkgs/development/python-modules/tensorflow-metadata/default.nix
++++ b/pkgs/development/python-modules/tensorflow-metadata/default.nix
+@@ -45,11 +45,16 @@ buildPythonPackage rec {
+   # has no tests
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "tensorflow_metadata" ];
++  pythonImportsCheck = [
++    "tensorflow_metadata"
++    "tensorflow_metadata.proto.v0"
++    "google.protobuf.runtime_version"
++  ];
+ 
+   meta = {
+     description = "Standard representations for metadata that are useful when training machine learning models with TensorFlow";
+     homepage = "https://github.com/tensorflow/metadata";
++    changelog = "https://github.com/tensorflow/metadata/releases/tag/v${version}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ ndl ];
+   };

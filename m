@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking Issue: out-of-tree modules failing to build on Linux 6.13
-Date: Thu, 23 Jan 2025 09:48:10 +0000
-Message-ID: <375605.c2609347807@nixpkgs.nixlore.dev>
-In-Reply-To: <375605@nixpkgs.nixlore.dev>
-References: <375605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orca-slicer v2.2.0-unstable-2025-01-06 -> v2.2.0-unstable-2025-01-23
+Date: Thu, 23 Jan 2025 09:48:19 +0000
+Message-ID: <375802.r2569366830@nixpkgs.nixlore.dev>
+In-Reply-To: <375802@nixpkgs.nixlore.dev>
+References: <375802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375605#issuecomment-2609347807
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375802#pullrequestreview-2569366830
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thinking about it more, we should probably add a separate `moduleMakeFlags` or similar variable that sets things specifically for out of tree modules, and use that.
+Changes requested.

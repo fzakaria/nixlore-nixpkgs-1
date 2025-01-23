@@ -1,44 +1,63 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uv: 0.5.22 -> 0.5.23
-Date: Thu, 23 Jan 2025 10:23:45 +0000
-Message-ID: <376068.patch.e07a2af44bf7@nixpkgs.nixlore.dev>
-In-Reply-To: <376068@nixpkgs.nixlore.dev>
-References: <376068@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_wine_9.0_=E2=86=92_10.0?=
+Date: Thu, 23 Jan 2025 10:25:59 +0000
+Message-ID: <376069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376068/commits/e07a2af44bf7e6214c2d864ee4d503e8e53aaafb
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376069
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
----
- pkgs/by-name/uv/uv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-index 17af958c3a0e..e87d91e0cc3d 100644
---- a/pkgs/by-name/uv/uv/package.nix
-+++ b/pkgs/by-name/uv/uv/package.nix
-@@ -17,17 +17,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "uv";
--  version = "0.5.22";
-+  version = "0.5.23";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
-     tag = version;
--    hash = "sha256-zAGPlzMkoJpvfT8CljCTz/qnWRROf5re4Js9zPgstt4=";
-+    hash = "sha256-0uYAokw9hjgI+eU/1GrWdCDtFl1qWqkhvh+1qjeGSCQ=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-hMh0evlR8r01woSFVYWmheG3Di6m/QYHHWsoK95Ia3Q=";
-+  cargoHash = "sha256-yv5asWS6XLI22Z1kkGB6xJ6XFFMfOvFYcvvFvjRu8D4=";
- 
-   nativeBuildInputs = [
-     cmake
+- Stable (24.11)
+
+### Package name
+
+wine
+
+### Upstream version
+
+10.0
+
+### Nixpkgs version
+
+9.0
+
+### Changelog
+
+_No response_
+
+### Notify maintainers
+
+wine-wayland is in version 8.2 on stable release channel.
+
+@avnik 
+@7c6f434c 
+@bendlas 
+@jmc-figueira 
+@reckenrode 
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/376069

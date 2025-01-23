@@ -1,83 +1,62 @@
-From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
+From: "Elecleus" <Elecleus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 7.1.4 -> 7.1.6a
-Date: Thu, 23 Jan 2025 14:54:13 +0000
-Message-ID: <376135.c2610024249@nixpkgs.nixlore.dev>
-In-Reply-To: <376135@nixpkgs.nixlore.dev>
-References: <376135@nixpkgs.nixlore.dev>
+Subject: Package request: X-AnyLabeling
+Date: Thu, 23 Jan 2025 14:54:46 +0000
+Message-ID: <376144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376135#issuecomment-2610024249
-X-GitHub-Login: FriedrichAltheide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376144
+X-GitHub-Login: Elecleus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (25.05)
 
-Command: `nixpkgs-review pr 376135`
+### Describe the package
+
+X-AnyLabeling is a powerful annotation tool that integrates an AI engine for fast and automatic labeling. It’s designed for visual data engineers, offering industrial-grade solutions for complex tasks.
+(Copied from its README)
+
+### Upstream homepage
+
+_No response_
+
+### Source URL
+
+https://github.com/CVHub520/X-AnyLabeling
+
+### License
+
+GPLv3
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+These's two way, using binary or build from source. I don't know which one would be better.
+But since this project relates to GPU, it may be complex to cover all the functions.
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+Add a :+1: [reaction] to [issues you find important].
 
-- linuxKernel.packages.linux_5_4_hardened.virtualbox
-- linuxKernel.packages.linux_5_4_hardened.virtualboxGuestAdditions
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :x: 3 packages failed to build:
-
-- linuxKernel.packages.linux_latest_libre.virtualbox
-- linuxKernel.packages.linux_latest_libre.virtualboxGuestAdditions
-- virtualboxKvm
-
-  :white_check_mark: 47 packages built:
-
-- linuxKernel.packages.linux_5_10.virtualbox
-- linuxKernel.packages.linux_5_10.virtualboxGuestAdditions
-- linuxKernel.packages.linux_5_10_hardened.virtualbox
-- linuxKernel.packages.linux_5_10_hardened.virtualboxGuestAdditions
-- linuxKernel.packages.linux_5_15.virtualbox
-- linuxKernel.packages.linux_5_15.virtualboxGuestAdditions
-- linuxKernel.packages.linux_5_15_hardened.virtualbox
-- linuxKernel.packages.linux_5_15_hardened.virtualboxGuestAdditions
-- linuxKernel.packages.linux_5_4.virtualbox
-- linuxKernel.packages.linux_5_4.virtualboxGuestAdditions
-- linuxKernel.packages.linux_6_1.virtualbox
-- linuxKernel.packages.linux_6_1.virtualboxGuestAdditions
-- linuxKernel.packages.linux_6_11.virtualbox
-- linuxKernel.packages.linux_6_11.virtualboxGuestAdditions
-- linuxKernel.packages.linux_6_11_hardened.virtualbox
-- linuxKernel.packages.linux_6_11_hardened.virtualboxGuestAdditions
-- linuxKernel.packages.linux_6_12.virtualbox
-- linuxKernel.packages.linux_6_12.virtualboxGuestAdditions
-- linuxKernel.packages.linux_hardened.virtualbox (linuxKernel.packages.linux_6_12_hardened.virtualbox)
-- linuxKernel.packages.linux_hardened.virtualboxGuestAdditions (linuxKernel.packages.linux_6_12_hardened.virtualboxGuestAdditions)
-- linuxKernel.packages.linux_6_13.virtualbox
-- linuxKernel.packages.linux_6_13.virtualboxGuestAdditions
-- linuxKernel.packages.linux_6_1_hardened.virtualbox
-- linuxKernel.packages.linux_6_1_hardened.virtualboxGuestAdditions
-- linuxKernel.packages.linux_6_6.virtualbox
-- linuxKernel.packages.linux_6_6.virtualboxGuestAdditions
-- linuxKernel.packages.linux_6_6_hardened.virtualbox
-- linuxKernel.packages.linux_6_6_hardened.virtualboxGuestAdditions
-- linuxKernel.packages.linux_libre.virtualbox
-- linuxKernel.packages.linux_libre.virtualboxGuestAdditions
-- linuxKernel.packages.linux_lqx.virtualbox
-- linuxKernel.packages.linux_lqx.virtualboxGuestAdditions
-- linuxKernel.packages.linux_xanmod.virtualbox
-- linuxKernel.packages.linux_xanmod.virtualboxGuestAdditions
-- linuxKernel.packages.linux_xanmod_latest.virtualbox (linuxKernel.packages.linux_xanmod_stable.virtualbox)
-- linuxKernel.packages.linux_xanmod_latest.virtualboxGuestAdditions (linuxKernel.packages.linux_xanmod_stable.virtualboxGuestAdditions)
-- linuxKernel.packages.linux_zen.virtualbox
-- linuxKernel.packages.linux_zen.virtualboxGuestAdditions
-- virtualbox
-- virtualbox.modsrc
-- virtualboxExtpack
-- virtualboxHardened
-- virtualboxHardened.modsrc
-- virtualboxHeadless
-- virtualboxHeadless.modsrc
-- virtualboxWithExtpack
-- virtualboxWithExtpack.modsrc
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/376144

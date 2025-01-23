@@ -1,15 +1,15 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-nuke: 2.25.0 -> 3.44.0
-Date: Thu, 23 Jan 2025 07:49:07 +0000
-Message-ID: <374286.merged.1737618547@nixpkgs.nixlore.dev>
-In-Reply-To: <374286@nixpkgs.nixlore.dev>
-References: <374286@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_aws-nuke_2.25.0_=E2=86=92_3.44.0?=
+Date: Thu, 23 Jan 2025 07:49:08 +0000
+Message-ID: <374268.closed.1737618548@nixpkgs.nixlore.dev>
+In-Reply-To: <374268@nixpkgs.nixlore.dev>
+References: <374268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374268
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27fd66ca9f28885bc601781549f18ed468b5d53d.
+Closed.

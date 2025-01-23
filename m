@@ -1,13 +1,13 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.outlines: 0.0.46 -> 0.1.4
-Date: Wed, 22 Jan 2025 18:27:57 +0000
-Message-ID: <357313.rc1925783382@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jan 2025 13:04:46 +0000
+Message-ID: <357313.rc1926947485@nixpkgs.nixlore.dev>
 In-Reply-To: <357313.rc1923805096@nixpkgs.nixlore.dev>
 References: <357313@nixpkgs.nixlore.dev> <357313.rc1923805096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357313#discussion_r1925783382
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357313#discussion_r1926947485
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    cp --no-preserve=mode ${./Cargo.lock} Cargo.lock
 > +  '';
 
-But upstream does not ship a `Cargo.lock`, that's why I had to add it, not because it has git dependencies.
-
-(I asked them, but seems like they haven't added it yet.)
+🤔 hmmm that might be a problem indeed

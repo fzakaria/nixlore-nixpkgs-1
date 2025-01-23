@@ -1,17 +1,23 @@
-From: "Piotr1215" <Piotr1215@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: vcluster: 0.19.7 -> 0.19.X + 0.20.X + 0.21.X
-Date: Thu, 23 Jan 2025 09:04:22 +0000
-Message-ID: <370632.c2609223306@nixpkgs.nixlore.dev>
-In-Reply-To: <370632@nixpkgs.nixlore.dev>
-References: <370632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages: Stackage LTS 22 -> 23; ghc: 9.6.6 -> 9.8.4
+Date: Thu, 23 Jan 2025 18:29:54 +0000
+Message-ID: <371032.c2610650789@nixpkgs.nixlore.dev>
+In-Reply-To: <371032@nixpkgs.nixlore.dev>
+References: <371032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370632#issuecomment-2609223306
-X-GitHub-Login: Piotr1215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371032#issuecomment-2610650789
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also interested in this, noticed that there were automatic update PRs, [like this one](https://github.com/NixOS/nixpkgs/pull/325631), but stopped on `v0.19.7`. 
+> These have since been fixed upstream and released on hackage. I'm tempted to just wait for it to fix itself. 
+[🐧❌] haskellPackages.cli-git @alexfmpe 
+[🐧❗] haskellPackages.nix-thunk @alexfmpe 
+[🐧❌] haskellPackages.gargoyle @alexfmpe 
+[🐧❗] haskellPackages.gargoyle-postgresql @alexfmpe 
+[🐧❗] haskellPackages.gargoyle-postgresql-connect @alexfmpe 
+[🐧❗] haskellPackages.gargoyle-postgresql-nix @alexfmpe
 
-Why did the automated update process stop?
+Jailbreaked in https://github.com/NixOS/nixpkgs/pull/376186

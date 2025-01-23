@@ -1,19 +1,37 @@
-From: "jolars" <jolars@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: texmath
-Date: Thu, 23 Jan 2025 12:29:14 +0000
-Message-ID: <375884.c2609687628@nixpkgs.nixlore.dev>
-In-Reply-To: <375884@nixpkgs.nixlore.dev>
-References: <375884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.rns: 0.9.0 -> 0.9.1
+Date: Thu, 23 Jan 2025 12:31:27 +0000
+Message-ID: <376041.c2609692029@nixpkgs.nixlore.dev>
+In-Reply-To: <376041@nixpkgs.nixlore.dev>
+References: <376041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375884#issuecomment-2609687628
-X-GitHub-Login: jolars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376041#issuecomment-2609692029
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the culprit I think: 5dfa2d6f55793aa9a2b397a4215e1e4e9037c934
+## `nixpkgs-review` result
 
-It bumped texmath to 0.12.8.12 but it depends on typst-symbols 0.1.7: https://github.com/jgm/texmath/blob/e8b92aa926e34d43a0e39deac7e443f0a31eea25/texmath.cabal#L83
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I can see if I can suggest a fix.
+Command: `nixpkgs-review pr 376041`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.lxmf
+- python312Packages.lxmf.dist
+- python312Packages.nomadnet
+- python312Packages.nomadnet.dist
+- python312Packages.rns
+- python312Packages.rns.dist
+- python313Packages.lxmf
+- python313Packages.lxmf.dist
+- python313Packages.nomadnet
+- python313Packages.nomadnet.dist
+- python313Packages.rns
+- python313Packages.rns.dist

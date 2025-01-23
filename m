@@ -1,84 +1,181 @@
-From: "Herwig Hochleitner" <herwig@bendlas.net>
+From: "Scandiravian" <nixos@scandiravian.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.friendly-traceback: init
-Date: Thu, 23 Jan 2025 17:07:31 +0000
-Message-ID: <376176.patch.067b299cf976@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] grist-core: init at 1.5.1
+Date: Thu, 23 Jan 2025 17:07:32 +0000
+Message-ID: <376176.patch.72300cad0161@nixpkgs.nixlore.dev>
 In-Reply-To: <376176@nixpkgs.nixlore.dev>
 References: <376176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376176/commits/067b299cf976fb57dcd82204941e2023bac00d7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376176/commits/72300cad0161db26203e48bafb9b21ab58bbbcc1
 X-GitHub-Login: Scandiravian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-needed for grist-core
-
 Co-authored-by: phaer <hello@phaer.org>
 ---
- .../friendly-traceback/default.nix            | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/friendly-traceback/default.nix
+ maintainers/maintainer-list.nix        |   6 ++
+ pkgs/by-name/gr/grist-core/package.nix | 137 +++++++++++++++++++++++++
+ 2 files changed, 143 insertions(+)
+ create mode 100644 pkgs/by-name/gr/grist-core/package.nix
 
-diff --git a/pkgs/development/python-modules/friendly-traceback/default.nix b/pkgs/development/python-modules/friendly-traceback/default.nix
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8d0ab4f47682..ed0c51bc6352 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -21663,6 +21663,12 @@
+     githubId = 3958212;
+     name = "Tom Sorlie";
+   };
++  scandiravian = {
++    email = "nixos@scandiravian.com";
++    github = "scandiravian";
++    githubId = 13556969;
++    name = "Scandiravian";
++  };
+   scd31 = {
+     name = "scd31";
+     github = "scd31";
+diff --git a/pkgs/by-name/gr/grist-core/package.nix b/pkgs/by-name/gr/grist-core/package.nix
 new file mode 100644
-index 000000000000..1018787f6992
+index 000000000000..6d79d597f918
 --- /dev/null
-+++ b/pkgs/development/python-modules/friendly-traceback/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/by-name/gr/grist-core/package.nix
+@@ -0,0 +1,137 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  asttokens,
-+  executing,
-+  pure-eval,
-+  stack-data,
-+  setuptools,
-+  six,
++  stdenv,
++  fetchFromGitHub,
++  python3,
++  fetchYarnDeps,
++  yarn,
++  nodejs,
++  prefetch-yarn-deps,
++  fixup-yarn-lock,
++  nodePackages,
++  node-pre-gyp,
++  makeWrapper,
++  gitUpdater,
 +}:
-+buildPythonPackage rec {
-+  pname = "friendly-traceback";
-+  version = "0.7.61";
++stdenv.mkDerivation rec {
++  pname = "grist-core";
++  version = "1.5.1";
 +
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-jKFJ6k7/oRSp1DVAeNAlLbxT4pHNzGPyPjS4+2W6FfM=";
++  src = fetchFromGitHub {
++    owner = "gristlabs";
++    repo = "grist-core";
++    tag = "v${version}";
++    hash = "sha256-eNmxOAjYxqjxjNdKvIpvW84/CCjFVl8DX1GZPSAtP80=";
 +  };
 +
-+  build-system = [ setuptools ];
++  offlineCache = fetchYarnDeps {
++    yarnLock = "${src}/yarn.lock";
++    hash = "sha256-Q441bmW9A4vfaX2Nano/5mynajjSbNGR6JXLxDBgsww=";
++  };
 +
-+  dependencies = [
-+    asttokens
-+    executing
-+    pure-eval
-+    stack-data
-+    six
++  nativeBuildInputs = with nodePackages; [
++    yarn
++    nodejs
++    prefetch-yarn-deps
++    fixup-yarn-lock
++    node-gyp-build
++    node-pre-gyp
++    makeWrapper
 +  ];
 +
-+  doCheck = false;
-+  pythonImportsCheck = [ "friendly_traceback" ];
++  propagatedBuildInputs = with python3.pkgs; [
++    astroid
++    asttokens
++    chardet
++    et-xmlfile
++    executing
++    friendly-traceback
++    iso8601
++    lazy-object-proxy
++    openpyxl
++    phonenumbers
++    pure-eval
++    python-dateutil
++    roman
++    six
++    sortedcontainers
++    stack-data
++    typing-extensions
++    unittest-xml-reporting
++    wrapt
++  ];
++
++  passthru = {
++    pythonEnv = python3.withPackages (_: propagatedBuildInputs);
++    updateScript = gitUpdater { rev-prefix = "v"; };
++  };
++
++  configurePhase = ''
++    runHook preConfigure
++
++    export HOME=$(mktemp -d)
++
++    rm .yarnrc
++
++    yarn config --offline set yarn-offline-mirror ${offlineCache}
++    fixup-yarn-lock yarn.lock
++
++    mkdir -p "$HOME/.node-gyp/${nodejs.version}"
++    echo 9 >"$HOME/.node-gyp/${nodejs.version}/installVersion"
++    ln -sfv "${nodejs}/include" "$HOME/.node-gyp/${nodejs.version}"
++    export npm_config_nodedir=${nodejs}
++
++    yarn --offline --frozen-lockfile --ignore-platform --ignore-engines --no-progress --non-interactive install
++    patchShebangs node_modules
++    patchShebangs buildtools
++
++    runHook postConfigure
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    yarn --offline run build:prod
++
++    # The node_modules folder is required by grist-core, but with dev dependencies it's 720MiB. Rebuilding the node_modules
++    # folder without dev dependencies brings that down to 333MiB.
++    yarn --offline --frozen-lockfile --ignore-platform --prod --ignore-engines --no-progress --non-interactive install
++
++    patchShebangs node_modules
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/libexec" "$out/bin"
++
++    cp -r {_build,node_modules,plugins,sandbox,static,bower_components} "$out/libexec"
++
++    makeWrapper ${lib.getExe nodejs} $out/bin/grist-core \
++      --add-flags "$out/libexec/_build/stubs/app/server/server.js" \
++      --set "NODE_PATH" "$out/libexec/_build:$out/libexec/_build/stubs:$out/libexec/_build/ext"
++
++    runHook postInstall
++  '';
++
++  postInstall = ''
++    # FIXME Mocha and sinon might only be needed for testing? Not sure if they should be here at all?
++    unlink $out/libexec/static/mocha.js
++    unlink $out/libexec/static/sinon.js
++    unlink $out/libexec/static/mocha.css
++    # FIXME
++    unlink $out/libexec/node_modules/msgpackr/node_modules/.bin/download-msgpackr-prebuilds
++    unlink $out/libexec/node_modules/.bin/download-msgpackr-prebuilds
++  '';
 +
 +  meta = {
-+    description = "Friendlier Python tracebacks";
-+    homepage = "https://github.com/friendly-traceback/friendly-traceback";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ bendlas ];
++    description = "Grist is the evolution of spreadsheets";
++    homepage = "https://github.com/gristlabs/grist-core";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ scandiravian ];
++    mainProgram = "grist-core";
++    platforms = lib.platforms.all;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0eb9ac8bfdb4..af177956fc5a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5251,6 +5251,8 @@ self: super: with self; {
- 
-   frida-python = callPackage ../development/python-modules/frida-python { };
- 
-+  friendly-traceback = callPackage ../development/python-modules/friendly-traceback { };
-+
-   frigidaire = callPackage ../development/python-modules/frigidaire { };
- 
-   frilouz = callPackage ../development/python-modules/frilouz { };

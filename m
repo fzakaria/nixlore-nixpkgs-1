@@ -1,27 +1,33 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] waytrogen: init at 0.5.8
-Date: Thu, 23 Jan 2025 14:58:10 +0000
-Message-ID: <374883.rc1927121649@nixpkgs.nixlore.dev>
-In-Reply-To: <374883.rc1925706599@nixpkgs.nixlore.dev>
-References: <374883@nixpkgs.nixlore.dev> <374883.rc1925706599@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jan 2025 15:12:43 +0000
+Message-ID: <374883.c2610076521@nixpkgs.nixlore.dev>
+In-Reply-To: <374883@nixpkgs.nixlore.dev>
+References: <374883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374883#discussion_r1927121649
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374883#issuecomment-2610076521
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/waytrogen/package.nix b/pkgs/by-name/wa/waytrogen/package.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +
-> +  postBuild = ''
-> +    install -Dm644 org.Waytrogen.Waytrogen.gschema.xml -t $out/share/gsettings-schemas/$name/glib-2.0/schemas
-> +    glib-compile-schemas $out/share/gsettings-schemas/$name/glib-2.0/schemas
-> +  '';
-> +
-> +  postInstall = ''
-> +    install -Dm644 waytrogen.desktop $out/share/applications/waytrogen.desktop
+## `nixpkgs-review` result
 
-I added the platform
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374883`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- waytrogen
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- waytrogen

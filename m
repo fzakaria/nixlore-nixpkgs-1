@@ -1,47 +1,50 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Joshua_Kobsch=C3=A4tzki?= <kobschaetzki@zib.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.nh3: 0.2.17 -> 0.2.20
-Date: Thu, 23 Jan 2025 13:56:14 +0000
-Message-ID: <376132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.nh3: 0.2.17 -> 0.2.20
+Date: Thu, 23 Jan 2025 13:56:15 +0000
+Message-ID: <376132.patch.2e2ab5479960@nixpkgs.nixlore.dev>
+In-Reply-To: <376132@nixpkgs.nixlore.dev>
+References: <376132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376132/commits/2e2ab547996081067476d8238fdc8c2a0cee655e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to nh3, based on #368036. A major change is that the required  Python version was increased from >= 3.6 -> >= 3.8.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/nh3/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376132
-base-commit: 4a57104ca185d38f8510b7917fefeeaf4b79a9f6
+diff --git a/pkgs/development/python-modules/nh3/default.nix b/pkgs/development/python-modules/nh3/default.nix
+index f438525e5182..0a30e71eb1c4 100644
+--- a/pkgs/development/python-modules/nh3/default.nix
++++ b/pkgs/development/python-modules/nh3/default.nix
+@@ -10,23 +10,23 @@
+ }:
+ let
+   pname = "nh3";
+-  version = "0.2.17";
++  version = "0.2.20";
+   src = fetchFromGitHub {
+     owner = "messense";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-j9OoXAuuCWsBHanN+SzSip94ZA+kY8HUVvfY/omUSSM=";
++    hash = "sha256-N+xMS1sb3Qq80eNaI5GUACjCHaCba2d8zZeizayy4kY=";
+   };
+ in
+ buildPythonPackage {
+   inherit pname version src;
+   format = "pyproject";
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.8";
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-WomlVzKOUfcgAWGJInSvZn9hm+bFpgc4nJbRiyPCU64=";
++    hash = "sha256-NmSOmM3OHiBx1xwlV2QyliQxDMNFApOlEehxfwyEU0I=";
+   };
+ 
+   nativeBuildInputs = with rustPlatform; [

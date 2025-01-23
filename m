@@ -1,17 +1,27 @@
-From: "choreutes" <choreutes@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.papis: 0.13 -> 0.14
-Date: Mon, 20 Jan 2025 21:45:30 +0000
-Message-ID: <354823.c2603268946@nixpkgs.nixlore.dev>
-In-Reply-To: <354823@nixpkgs.nixlore.dev>
-References: <354823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clang-tools: Improve wrapper script, add tests
+Date: Thu, 23 Jan 2025 17:48:13 +0000
+Message-ID: <354755.rc1927418168@nixpkgs.nixlore.dev>
+In-Reply-To: <354755.rc1890339746@nixpkgs.nixlore.dev>
+References: <354755@nixpkgs.nixlore.dev> <354755.rc1890339746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354823#issuecomment-2603268946
-X-GitHub-Login: choreutes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354755#discussion_r1927418168
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey everyone, sorry for zombie bumping this, but I figured this might be the most appropriate place to ask: I just pulled the upgrade from unstable via an overlay (I'm on 24.11 stable otherwise) and afterwards papis started telling me that it is missing whoosh. And indeed I can see that the dependency on whoosh disappeared with the upgrade. I guess I can easily fix papis on my end by switching to the plain python cache. But I'm still curious if the removal was by design and if so what the reason was.
+> diff --git a/pkgs/development/compilers/llvm/common/clang-tools/wrapper b/pkgs/development/compilers/llvm/common/clang-tools/wrapper
+> @@ -2,26 +2,43 @@
+> [...]
+> +
+> +for arg in "$@"; do
+> +  if [[ "${arg}" == \-\-query\-driver* ]]; then
+> +    extendcpath=false
+> +  fi
+> +done
+> +
+> +if [ "$extendcpath" = true ]; then
 
-Apart from that, thanks for bringing the upgrade to nixpkgs, I really appreciate it!
+kk, done

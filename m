@@ -1,15 +1,19 @@
-From: "twesterhout" <twesterhout@users.noreply.github.com>
+From: "konst-aa" <konst-aa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] halide: 18.0.0 -> 19.0.0
-Date: Thu, 23 Jan 2025 21:14:17 +0000
-Message-ID: <375175.c2611030811@nixpkgs.nixlore.dev>
-In-Reply-To: <375175@nixpkgs.nixlore.dev>
-References: <375175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chickenPackages.chickenEggs: update
+Date: Thu, 23 Jan 2025 21:23:11 +0000
+Message-ID: <375152.r2571041467@nixpkgs.nixlore.dev>
+In-Reply-To: <375152@nixpkgs.nixlore.dev>
+References: <375152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375175#issuecomment-2611030811
-X-GitHub-Login: twesterhout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375152#pullrequestreview-2571041467
+X-GitHub-Login: konst-aa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you give it another go @GaetanLepage ? I think I fixed it. Searching for `mullapudi2016_reorder` here https://logs.ofborg.org/?key=nixos/nixpkgs.375175&attempt_id=62e707db-63ad-481e-846a-aa2eebe9908e shows that it's compiled but not run which is what we want.
+Approved.
+
+TIL
+
+Reviewed-by: konst-aa <konst-aa@users.noreply.github.com>

@@ -1,15 +1,27 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "JonasFranke" <JonasFranke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] veracrypt: 1.26.15 -> 1.26.18
-Date: Thu, 23 Jan 2025 14:37:24 +0000
-Message-ID: <375964.merged.1737643044@nixpkgs.nixlore.dev>
-In-Reply-To: <375964@nixpkgs.nixlore.dev>
-References: <375964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.1.43 -> 1.2.0
+Date: Thu, 23 Jan 2025 14:42:00 +0000
+Message-ID: <376054.c2609988137@nixpkgs.nixlore.dev>
+In-Reply-To: <376054@nixpkgs.nixlore.dev>
+References: <376054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375964
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376054#issuecomment-2609988137
+X-GitHub-Login: JonasFranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as f3594cd11f99886d8fb3a30a7640c66dac2c10b6.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376054`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- bun
+- helix-gpt

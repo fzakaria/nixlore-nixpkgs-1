@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: repeatable treewides
-Date: Wed, 22 Jan 2025 21:52:35 +0000
-Message-ID: <346453.c2608346811@nixpkgs.nixlore.dev>
-In-Reply-To: <346453@nixpkgs.nixlore.dev>
-References: <346453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: 2.38.3 -> 2.38.7
+Date: Thu, 23 Jan 2025 01:43:59 +0000
+Message-ID: <346360.merged.1737596639@nixpkgs.nixlore.dev>
+In-Reply-To: <346360@nixpkgs.nixlore.dev>
+References: <346360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346453#issuecomment-2608346811
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346360
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/363585 needs to be repeated on some schedule (c.f. https://github.com/NixOS/nixpkgs/pull/373945)
+Merged into master as 3727542b3da4f635011f1f640de3a3dd962a8167.

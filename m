@@ -1,21 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swayws: update source hash
-Date: Thu, 23 Jan 2025 12:06:07 +0000
-Message-ID: <376088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swayws: update source hash
+Date: Thu, 23 Jan 2025 12:06:08 +0000
+Message-ID: <376088.patch.15f75c3de2cd@nixpkgs.nixlore.dev>
+In-Reply-To: <376088@nixpkgs.nixlore.dev>
+References: <376088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376088/commits/15f75c3de2cdfb5b96342e962761b9244dc70c17
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream sadly decided to fix the incorrect Cargo.lock we were applying a patch for by rewriting the tag. :(
+Upstream sadly decided to fix the incorrect Cargo.lock we were
+applying a patch for by rewriting the tag. :(
 
 Diff of sources before and after:
-```diff
-diff --git 1/nix/store/yh0jcja9psq44dlis8jw93s62bfah5ys-source/Cargo.lock 2/nix/store/0l9wq5fxgxhaq0pp7p0yd38815x8rbqy> index f01f824..e00d079 100644
---- 1/nix/store/yh0jcja9psq44dlis8jw93s62bfah5ys-source/Cargo.lock +++ 2/nix/store/0l9wq5fxgxhaq0pp7p0yd38815x8rbqy-source/Cargo.lock @@ -328,7 +328,7 @@ dependencies = [
+
+diff --git 1/nix/store/yh0jcja9psq44dlis8jw93s62bfah5ys-source/Cargo.lock 2/nix/store/0l9wq5fxgxhaq0pp7p0yd38815x8rbqy>
+index f01f824..e00d079 100644
+--- 1/nix/store/yh0jcja9psq44dlis8jw93s62bfah5ys-source/Cargo.lock
++++ 2/nix/store/0l9wq5fxgxhaq0pp7p0yd38815x8rbqy-source/Cargo.lock
+@@ -328,7 +328,7 @@ dependencies = [
 
  [[package]]
  name = "swayws"
@@ -24,37 +30,53 @@ diff --git 1/nix/store/yh0jcja9psq44dlis8jw93s62bfah5ys-source/Cargo.lock 2/nix/
  dependencies = [
   "clap",
   "env_logger",
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sw/swayws/package.nix                | 11 +++++------
+ pkgs/by-name/sw/swayws/ws-update-Cargo-lock.patch | 13 -------------
+ 2 files changed, 5 insertions(+), 19 deletions(-)
+ delete mode 100644 pkgs/by-name/sw/swayws/ws-update-Cargo-lock.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376088
-base-commit: 0aa475546ed21629c4f5bbf90e38c846a99ec9e9
+diff --git a/pkgs/by-name/sw/swayws/package.nix b/pkgs/by-name/sw/swayws/package.nix
+index 90752a14da04..1bc606d030bf 100644
+--- a/pkgs/by-name/sw/swayws/package.nix
++++ b/pkgs/by-name/sw/swayws/package.nix
+@@ -11,15 +11,14 @@ rustPlatform.buildRustPackage rec {
+   src = fetchFromGitLab {
+     owner = "w0lff";
+     repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-f0kXy7/31imgHHqKPmW9K+QrLqroaPaXwlJkzOoezRU=";
++    # Specifying commit hash rather than tag because upstream has
++    # rewritten a tag before:
++    # https://gitlab.com/w0lff/swayws/-/issues/1#note_1342349382
++    rev = "98f0d5c1896b10e890e1727654f1cf3b34a2371e";
++    hash = "sha256-zeM6/x2vjZ2IL+nZz1WBf5yY4C6ovmxyvgVLD54BKVc=";
+   };
+ 
+   cargoHash = "sha256-VYT6wV59fraAoJgR/i6GlO8s7LUoehGtxPAggEL1eLo=";
+-  # Required patch until upstream fixes https://gitlab.com/w0lff/swayws/-/issues/1
+-  cargoPatches = [
+-    ./ws-update-Cargo-lock.patch
+-  ];
+ 
+   # swayws does not have any tests
+   doCheck = false;
+diff --git a/pkgs/by-name/sw/swayws/ws-update-Cargo-lock.patch b/pkgs/by-name/sw/swayws/ws-update-Cargo-lock.patch
+deleted file mode 100644
+index e1d7614e8bfa..000000000000
+--- a/pkgs/by-name/sw/swayws/ws-update-Cargo-lock.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/Cargo.lock b/Cargo.lock
+-index f01f824..e00d079 100644
+---- a/Cargo.lock
+-+++ b/Cargo.lock
+-@@ -328,7 +328,7 @@ dependencies = [
+-
+- [[package]]
+- name = "swayws"
+--version = "1.1.1"
+-+version = "1.2.0"
+- dependencies = [
+-  "clap",
+-  "env_logger",

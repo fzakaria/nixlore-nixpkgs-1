@@ -1,63 +1,162 @@
-From: "sandydoo" <sandydoo@users.noreply.github.com>
+From: "Sander" <hey@sandydoo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] curl: patch netrc parsing bug for password-only entries
-Date: Thu, 23 Jan 2025 13:30:53 +0000
-Message-ID: <376126@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] curl: patch netrc parsing bug for password-less entries
+Date: Thu, 23 Jan 2025 13:30:54 +0000
+Message-ID: <376126.patch.d3ca60f36617@nixpkgs.nixlore.dev>
+In-Reply-To: <376126@nixpkgs.nixlore.dev>
+References: <376126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376126/commits/d3ca60f3661735cc42f2d27affcde8b36608f7b0
 X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patches curl to fix a netrc parsing bug where password-only entries are silently ignored under certain conditions.
-
-This bug affects all packages using curl 8.11.1, including Nix. curl 8.11.1 is in both stable and unstable.
-
-Resolves #376106.
-
-nixpkgs issue: https://github.com/NixOS/nixpkgs/issues/376106
-curl issue: https://github.com/curl/curl/issues/15767
-patch source: https://github.com/curl/curl/commit/9fce2c55d4b0273ac99b59bd8cb982a6d96b88cf
-
-#### Alternatives
-
-1. Upstream plans to release curl 8.12 on February 5th, so the alternative is to wait until then, given the scale of the rebuild.
-
-2. We could add a feature flag and just patch Nix, like we did a few years ago: https://github.com/NixOS/nixpkgs/pull/176974/files
-
-cc @domenkozar
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin (broken, unrelated to PR. See https://github.com/NixOS/nixpkgs/pull/376043)
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../curlMinimal/fix-password-less-netrc.patch | 123 ++++++++++++++++++
+ pkgs/by-name/cu/curlMinimal/package.nix       |   2 +
+ 2 files changed, 125 insertions(+)
+ create mode 100644 pkgs/by-name/cu/curlMinimal/fix-password-less-netrc.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376126
-base-commit: 220bc7617a5b0b99199f693b6ebf52f7949f5ead
+diff --git a/pkgs/by-name/cu/curlMinimal/fix-password-less-netrc.patch b/pkgs/by-name/cu/curlMinimal/fix-password-less-netrc.patch
+new file mode 100644
+index 000000000000..fced57221dc9
+--- /dev/null
++++ b/pkgs/by-name/cu/curlMinimal/fix-password-less-netrc.patch
+@@ -0,0 +1,123 @@
++From 9fce2c55d4b0273ac99b59bd8cb982a6d96b88cf Mon Sep 17 00:00:00 2001
++From: Daniel Stenberg <daniel@haxx.se>
++Date: Tue, 17 Dec 2024 23:56:42 +0100
++Subject: [PATCH] netrc: fix password-only entries
++
++When a specific hostname matched, and only a password is set before
++another machine is specified in the netrc file, the parser would not be
++happy and stop there and return the password-only state. It instead
++continued and did not return a match.
++
++Add test 2005 to verify this case
++
++Regression from e9b9bba, shipped in 8.11.1.
++
++Reported-by: Ben Zanin
++Fixes #15767
++Closes #15768
++---
++ lib/netrc.c            |  7 +++++-
++ tests/data/Makefile.am |  2 +-
++ tests/data/test2005    | 55 ++++++++++++++++++++++++++++++++++++++++++
++ 3 files changed, 62 insertions(+), 2 deletions(-)
++ create mode 100644 tests/data/test2005
++
++diff --git a/lib/netrc.c b/lib/netrc.c
++index cbc86484f6f..b517c1dfab6 100644
++--- a/lib/netrc.c
+++++ b/lib/netrc.c
++@@ -267,7 +267,8 @@ static int parsenetrc(struct store_netrc *store,
++             retcode = NETRC_FAILED; /* allocation failed */
++             goto out;
++           }
++-          found |= FOUND_PASSWORD;
+++          if(!specific_login || our_login)
+++            found |= FOUND_PASSWORD;
++           keyword = NONE;
++         }
++         else if(strcasecompare("login", tok))
++@@ -276,6 +277,10 @@ static int parsenetrc(struct store_netrc *store,
++           keyword = PASSWORD;
++         else if(strcasecompare("machine", tok)) {
++           /* a new machine here */
+++          if(found & FOUND_PASSWORD) {
+++            done = TRUE;
+++            break;
+++          }
++           state = HOSTFOUND;
++           keyword = NONE;
++           found = 0;
++diff --git a/tests/data/Makefile.am b/tests/data/Makefile.am
++index bd9a0bbaaff..105108309d5 100644
++--- a/tests/data/Makefile.am
+++++ b/tests/data/Makefile.am
++@@ -238,7 +238,7 @@ test1941 test1942 test1943 test1944 test1945 test1946 test1947 test1948 \
++ test1955 test1956 test1957 test1958 test1959 test1960 test1964 \
++ test1970 test1971 test1972 test1973 test1974 test1975 test1976 \
++ \
++-test2000 test2001 test2002 test2003 test2004 \
+++test2000 test2001 test2002 test2003 test2004 test2005 \
++ \
++                                                                test2023 \
++ test2024 test2025 test2026 test2027 test2028 test2029 test2030 test2031 \
++diff --git a/tests/data/test2005 b/tests/data/test2005
++new file mode 100644
++index 00000000000..91e256298a4
++--- /dev/null
+++++ b/tests/data/test2005
++@@ -0,0 +1,55 @@
+++<testcase>
+++<info>
+++<keywords>
+++HTTP
+++netrc
+++</keywords>
+++</info>
+++#
+++# Server-side
+++<reply>
+++<data>
+++HTTP/1.1 200 OK
+++Date: Fri, 05 Aug 2022 10:09:00 GMT
+++Server: test-server/fake
+++Content-Type: text/plain
+++Content-Length: 6
+++Connection: close
+++
+++-foo-
+++</data>
+++</reply>
+++
+++#
+++# Client-side
+++<client>
+++<server>
+++http
+++</server>
+++<name>
+++netrc match with password only in file, no username. machine follows
+++</name>
+++<command>
+++--netrc-optional --netrc-file %LOGDIR/netrc%TESTNUMBER http://%HOSTIP:%HTTPPORT/
+++</command>
+++<file name="%LOGDIR/netrc%TESTNUMBER" >
+++machine %HOSTIP
+++password 5up3r53cr37
+++
+++machine example.com
+++</file>
+++</client>
+++
+++#
+++# Verify data after the test has been "shot"
+++<verify>
+++<protocol>
+++GET / HTTP/1.1
+++Host: %HOSTIP:%HTTPPORT
+++Authorization: Basic %b64[:5up3r53cr37]b64%
+++User-Agent: curl/%VERSION
+++Accept: */*
+++
+++</protocol>
+++</verify>
+++</testcase>
+diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
+index 9d670607d4c3..0ddcd19cd8a1 100644
+--- a/pkgs/by-name/cu/curlMinimal/package.nix
++++ b/pkgs/by-name/cu/curlMinimal/package.nix
+@@ -67,6 +67,8 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = lib.optionals (!stdenv.isDarwin) [
+     # https://github.com/curl/curl/issues/15725
+     ./fix-eventfd-free.patch
++    # https://github.com/curl/curl/issues/15767
++    ./fix-password-less-netrc.patch
+   ];
+ 
+   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion

@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] troubadix: 25.1.0 -> 25.1.4
-Date: Thu, 23 Jan 2025 16:41:52 +0000
-Message-ID: <376172.patch.659fbfffd91f@nixpkgs.nixlore.dev>
-In-Reply-To: <376172@nixpkgs.nixlore.dev>
-References: <376172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] connman-gtk: fix FTBFS with GCC-14 (incompatible pointer types)
+Date: Thu, 23 Jan 2025 16:42:44 +0000
+Message-ID: <376077.rc1927315321@nixpkgs.nixlore.dev>
+In-Reply-To: <376077.patch.94c85b301d8f@nixpkgs.nixlore.dev>
+References: <376077@nixpkgs.nixlore.dev> <376077.patch.94c85b301d8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376172/commits/659fbfffd91f44b1c7122e3270f0be6b1fb4dcd7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376077#discussion_r1927315321
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/troubadix/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/co/connman-gtk/package.nix b/pkgs/by-name/co/connman-gtk/package.nix
+> @@ -37,6 +38,13 @@ stdenv.mkDerivation rec {
+>      connman
+>    ];
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://salsa.debian.org/nickm/connman-gtk/-/raw/debian/master/debian/patches/incompatible-pointer-type";
 
-diff --git a/pkgs/by-name/tr/troubadix/package.nix b/pkgs/by-name/tr/troubadix/package.nix
-index 699f0cbe3142..196591366b29 100644
---- a/pkgs/by-name/tr/troubadix/package.nix
-+++ b/pkgs/by-name/tr/troubadix/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "troubadix";
--  version = "25.1.0";
-+  version = "25.1.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "greenbone";
-     repo = "troubadix";
-     tag = "v${version}";
--    hash = "sha256-cb9U1xxN5pUVRiB8JKCWd4XtnkH72XH7QnvFATXaPgY=";
-+    hash = "sha256-AMvYjspaLxqxq/6Nb5KMMfwWMhXfeB8NHWeveGNsWQY=";
-   };
- 
-   pythonRelaxDeps = [
+```suggestion
+      url = "https://salsa.debian.org/nickm/connman-gtk/-/raw/ef01b52fa02c5cca199b2e47c0cf360691266fd8/debian/patches/incompatible-pointer-type";
+```

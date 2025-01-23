@@ -1,49 +1,109 @@
-From: "OlivierLDff" <OlivierLDff@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rerun: support `web_viewer` and `nasm` feature
-Date: Thu, 23 Jan 2025 07:58:10 +0000
-Message-ID: <373461.c2609093496@nixpkgs.nixlore.dev>
-In-Reply-To: <373461@nixpkgs.nixlore.dev>
-References: <373461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typescript: 5.7.2 -> 5.7.3
+Date: Thu, 23 Jan 2025 08:18:43 +0000
+Message-ID: <373379.c2609130513@nixpkgs.nixlore.dev>
+In-Reply-To: <373379@nixpkgs.nixlore.dev>
+References: <373379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373461#issuecomment-2609093496
-X-GitHub-Login: OlivierLDff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373379#issuecomment-2609130513
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried the web-viewer and zen & arc browser (with nasm) on macos:
-![CleanShot 2025-01-23 at 8  54 43@2x](https://github.com/user-attachments/assets/0e90643e-3427-45ab-a6cb-14ebbbe0342c)
+## `nixpkgs-review` result
 
-started with `nix run .#rerun -- --web-viewer`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Do you want me to add the `nasm` thingy in this PR, or a separate one? I tested locally and just adding the feature flag, the `nasm` CLI does the trick.
+Command: `nixpkgs-review pr 373379`
 
-```diff
-diff --git a/pkgs/by-name/re/rerun/package.nix b/pkgs/by-name/re/rerun/package.nix
-index 7d44bbbdc4aa..3fb91c67988f 100644
---- a/pkgs/by-name/re/rerun/package.nix
-+++ b/pkgs/by-name/re/rerun/package.nix
-@@ -9,6 +9,7 @@
-   pkg-config,
-   protobuf,
-   rustfmt,
-+  nasm,
-   # buildInputs
-   freetype,
-   glib,
-@@ -48,6 +49,7 @@ rustPlatform.buildRustPackage rec {
-   buildFeatures = [
-     "native_viewer"
-     "web_viewer"
-+    "nasm"
-   ];
- 
-   # When web_viewer is compiled, the wasm webviewer first needs to be built
-@@ -77,6 +79,7 @@ rustPlatform.buildRustPackage rec {
-     pkg-config
-     protobuf
-     rustfmt
-+    nasm
-   ];
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- ags
+- decibels
+- gnomeExtensions.pop-shell
+- haskellPackages.aeson-typescript
+- haskellPackages.aeson-typescript.doc
+- imgbrd-grabber
+- kdePackages.karousel
+- mqtt-explorer
+- opcua-commander
+- spectral-language-server
+- typescript
+- typescript-language-server
+- vimPlugins.YouCompleteMe
+- vimPlugins.tsc-nvim
+- weylus
+- ycmd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- ags
+- decibels
+- gnomeExtensions.pop-shell
+- haskellPackages.aeson-typescript
+- haskellPackages.aeson-typescript.doc
+- imgbrd-grabber
+- kdePackages.karousel
+- mqtt-explorer
+- opcua-commander
+- spectral-language-server
+- typescript
+- typescript-language-server
+- vimPlugins.YouCompleteMe
+- vimPlugins.tsc-nvim
+- weylus
+- ycmd
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- weylus
+
+  :x: 1 package failed to build:
+
+- opcua-commander <https://gist.github.com/natsukium/80b0d7f6d704e31ae4c95172657fe8d6>
+
+  :white_check_mark: 9 packages built:
+
+- haskellPackages.aeson-typescript
+- haskellPackages.aeson-typescript.doc
+- imgbrd-grabber
+- spectral-language-server
+- typescript
+- typescript-language-server
+- vimPlugins.YouCompleteMe
+- vimPlugins.tsc-nvim
+- ycmd
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- weylus
+
+  :x: 1 package failed to build:
+
+- opcua-commander <https://gist.github.com/natsukium/5c1fe1e51826bf4375b703ba71979a66>
+
+  :white_check_mark: 9 packages built:
+
+- haskellPackages.aeson-typescript
+- haskellPackages.aeson-typescript.doc
+- imgbrd-grabber
+- spectral-language-server
+- typescript
+- typescript-language-server
+- vimPlugins.YouCompleteMe
+- vimPlugins.tsc-nvim
+- ycmd

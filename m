@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.universal-remote-card: 4.3.5 -> 4.3.7
-Date: Thu, 23 Jan 2025 07:04:53 +0000
-Message-ID: <376008.merged.1737615893@nixpkgs.nixlore.dev>
-In-Reply-To: <376008@nixpkgs.nixlore.dev>
-References: <376008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 2.1.6 -> 2.1.7
+Date: Thu, 23 Jan 2025 07:06:40 +0000
+Message-ID: <375830.merged.1737616000@nixpkgs.nixlore.dev>
+In-Reply-To: <375830@nixpkgs.nixlore.dev>
+References: <375830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376008
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375830
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 823833de3300f8e301d29481f9dee2712277c3f9.
+Merged into master as a8002d4d8cfb9ff049cc5d5dd53efa7fdd54418a.

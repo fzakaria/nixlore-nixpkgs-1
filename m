@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] valhalla: 3.4.0 -> 3.5.1
-Date: Thu, 23 Jan 2025 17:07:05 +0000
-Message-ID: <375449.c2610442046@nixpkgs.nixlore.dev>
-In-Reply-To: <375449@nixpkgs.nixlore.dev>
-References: <375449@nixpkgs.nixlore.dev>
+Subject: Re: llvmPackages should be more easily overridable
+Date: Thu, 23 Jan 2025 17:32:41 +0000
+Message-ID: <375431.c2610526775@nixpkgs.nixlore.dev>
+In-Reply-To: <375431@nixpkgs.nixlore.dev>
+References: <375431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375449#issuecomment-2610442046
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375431#issuecomment-2610526775
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can move libspatialite changes to separate PR to get it merged sooner.
+This would be of interest to the Darwin bootstrap. It would allow the bootstrap-specific hacks in the LLVM derivations to be removed. It might even make it possible to rely on the wrapper definitions in LLVM instead of inlining them into the bootstrap.

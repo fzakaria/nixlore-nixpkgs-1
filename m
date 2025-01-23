@@ -1,47 +1,48 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages: jailbreak a few libs waiting for hackage bump
-Date: Thu, 23 Jan 2025 18:26:59 +0000
-Message-ID: <376186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages: jailbreak a few libs waiting for hackage bump
+Date: Thu, 23 Jan 2025 18:27:00 +0000
+Message-ID: <376186.patch.28632fe7f70d@nixpkgs.nixlore.dev>
+In-Reply-To: <376186@nixpkgs.nixlore.dev>
+References: <376186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376186/commits/28632fe7f70dbff36e9106ede76facb78575ddbf
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These and the overrides in their vicinity will be removed for the most part with next hackage bump, just adding as band aid to get rid of a few temporary regressions so as not to block anything
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376186
-base-commit: 230d01bf7bf32f34f839019eeb9af9636bdcd8d0
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index c7600c168903..ea4e157df3c0 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1397,6 +1397,7 @@ self: super: {
+     pkgs.postgresqlTestHook
+   ] super.users-postgresql-simple;
+ 
++  gargoyle = doJailbreak super.gargoyle;
+   gargoyle-postgresql-nix = addBuildTool [pkgs.postgresql] super.gargoyle-postgresql-nix;
+ 
+   # PortMidi needs an environment variable to have ALSA find its plugins:
+@@ -1902,6 +1903,8 @@ self: super: {
+       });
+     } super.reflex);
+ 
++  reflex-gadt-api = doJailbreak super.reflex-gadt-api;
++
+   # 2024-03-02: vty <5.39 - https://github.com/reflex-frp/reflex-ghci/pull/33
+   reflex-ghci = assert super.reflex-ghci.version == "0.2.0.1"; doJailbreak super.reflex-ghci;
+ 
+@@ -2084,7 +2087,7 @@ self: super: {
+   # Need https://github.com/obsidiansystems/cli-extras/pull/12 and more
+   cli-extras = doJailbreak super.cli-extras;
+ 
+-  cli-git = addBuildTool pkgs.git super.cli-git;
++  cli-git = addBuildTool pkgs.git (doJailbreak super.cli-git);
+ 
+   # Need https://github.com/obsidiansystems/cli-nix/pull/5 and more
+   cli-nix = addBuildTools [

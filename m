@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] coqPackages.mathcomp: adapt to https://github.com/math-comp/math-comp/pull/1329
-Date: Thu, 23 Jan 2025 13:40:16 +0000
-Message-ID: <376111.merged.1737639616@nixpkgs.nixlore.dev>
-In-Reply-To: <376111@nixpkgs.nixlore.dev>
-References: <376111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stract: remove
+Date: Thu, 23 Jan 2025 13:41:12 +0000
+Message-ID: <376086.c2609840182@nixpkgs.nixlore.dev>
+In-Reply-To: <376086@nixpkgs.nixlore.dev>
+References: <376086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376111
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376086#issuecomment-2609840182
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as f09e71bc0e805065a7c33d5d1ebf82d8c61aadea.
+If the package is likely to be useful, go ahead, although it doesn't seem to have been so far…  When you do, please use `useFetchCargoVendor`, as I caught the incorrect source hash as part of an urgent treewide migration to that API.  That work really should be finished by the start of the next staging cycle, so if the package isn't fixed by then I'll drop it temporarily and then it can be added back once it's working.

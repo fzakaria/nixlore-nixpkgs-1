@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] make-initrd: use closureInfo again
-Date: Thu, 23 Jan 2025 15:50:11 +0000
-Message-ID: <372931.c2610175207@nixpkgs.nixlore.dev>
-In-Reply-To: <372931@nixpkgs.nixlore.dev>
-References: <372931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gpt4all: 3.4.2 -> 3.9.0
+Date: Thu, 23 Jan 2025 16:57:55 +0000
+Message-ID: <372723.c2610420723@nixpkgs.nixlore.dev>
+In-Reply-To: <372723@nixpkgs.nixlore.dev>
+References: <372723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372931#issuecomment-2610175207
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372723#issuecomment-2610420723
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also when testing, make sure the `initrd` you are building actually uses this code path and not `make-initrd-ng`, as e.g. systems with `boot.initrd.systemd.enable = true`.
+oh no my git history is all messed up :p

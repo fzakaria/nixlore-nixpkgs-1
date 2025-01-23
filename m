@@ -1,22 +1,33 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvpn: 2.6.12 -> 2.6.13
-Date: Thu, 23 Jan 2025 02:01:10 +0000
-Message-ID: <374189.c2608689149@nixpkgs.nixlore.dev>
-In-Reply-To: <374189@nixpkgs.nixlore.dev>
-References: <374189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nwg-look: 0.2.7 -> 1.0.2
+Date: Thu, 23 Jan 2025 02:01:30 +0000
+Message-ID: <374430.c2608689560@nixpkgs.nixlore.dev>
+In-Reply-To: <374430@nixpkgs.nixlore.dev>
+References: <374430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374189#issuecomment-2608689149
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374430#issuecomment-2608689560
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 374189` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## `nixpkgs-review` result
 
-  4 packages built:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- crowbar
-- crowbar.dist
-- htb-toolkit
-- openvpn
+Command: `nixpkgs-review pr 374430`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nwg-look
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nwg-look

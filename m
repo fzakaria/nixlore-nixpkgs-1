@@ -1,49 +1,107 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.ray: 2.40.0 -> 2.41.0
-Date: Thu, 23 Jan 2025 15:36:49 +0000
-Message-ID: <376157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.ray: 2.40.0 -> 2.41.0
+Date: Thu, 23 Jan 2025 15:36:50 +0000
+Message-ID: <376157.patch.c23cec2374f4@nixpkgs.nixlore.dev>
+In-Reply-To: <376157@nixpkgs.nixlore.dev>
+References: <376157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376157/commits/c23cec2374f452a6a435efb1b7f03194681da503
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/ray-project/ray/compare/ray-2.40.0...ray-2.41.0
 
 Changelog: https://github.com/ray-project/ray/releases/tag/ray-2.41.0
-
-cc @BillHuang2001
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/ray/default.nix            | 23 +++++++++++--------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376157
-base-commit: 4f570c5acd35e777e7f9f382f8cf2c141de85d0b
+diff --git a/pkgs/development/python-modules/ray/default.nix b/pkgs/development/python-modules/ray/default.nix
+index 7af71b0ccbf2..e9092858650a 100644
+--- a/pkgs/development/python-modules/ray/default.nix
++++ b/pkgs/development/python-modules/ray/default.nix
+@@ -21,7 +21,7 @@
+   watchfiles,
+ 
+   # optional-dependencies
+-  # adag
++  # cgraph
+   cupy,
+   # client
+   grpcio,
+@@ -41,6 +41,7 @@
+   smart-open,
+   virtualenv,
+   # observability
++  memray,
+   opentelemetry-api,
+   opentelemetry-sdk,
+   opentelemetry-exporter-otlp,
+@@ -48,7 +49,7 @@
+   dm-tree,
+   gymnasium,
+   lz4,
+-  scikit-image,
++  # ormsgpack,
+   scipy,
+   typer,
+   rich,
+@@ -64,7 +65,7 @@
+ 
+ let
+   pname = "ray";
+-  version = "2.40.0";
++  version = "2.41.0";
+ in
+ buildPythonPackage rec {
+   inherit pname version;
+@@ -76,9 +77,9 @@ buildPythonPackage rec {
+     let
+       pyShortVersion = "cp${builtins.replaceStrings [ "." ] [ "" ] python.pythonVersion}";
+       binary-hashes = {
+-        cp310 = "sha256-9uqxHchJD4jnjgaqZFkFslnN4foDsV6EJhVcR4K6C74=";
+-        cp311 = "sha256-cXEcvywVYhP9SbD5zJMYCnukJBEAcKNL3qPcCVJ/Md8=";
+-        cp312 = "sha256-Z0dVgU9WkjBsVUytvCQBWvgj3AUW40ve8kzKydemVuM=";
++        cp310 = "sha256-OTLW2zqJgsUZbbCM9W4u0L9QuFaFCM/khr6N5jui2V0=";
++        cp311 = "sha256-//XpzFpTgV07WGomHjS9D+8cMkss3tTJuOeQ4ePcOZc=";
++        cp312 = "sha256-PXassHD6i9Tr2wEazfoiu4m9vps1+3iuxZgdt26sK2A=";
+       };
+     in
+     fetchPypi {
+@@ -109,11 +110,12 @@ buildPythonPackage rec {
+   ];
+ 
+   optional-dependencies = rec {
+-    adag = [
+-      cupy
+-    ];
++    adag = cgraph;
+     air = lib.unique (data ++ serve ++ tune ++ train);
+     all = lib.flatten (builtins.attrValues optional-dependencies);
++    cgraph = [
++      cupy
++    ];
+     client = [ grpcio ];
+     data = [
+       fsspec
+@@ -135,6 +137,7 @@ buildPythonPackage rec {
+       virtualenv
+     ];
+     observability = [
++      memray
+       opentelemetry-api
+       opentelemetry-sdk
+       opentelemetry-exporter-otlp
+@@ -143,8 +146,8 @@ buildPythonPackage rec {
+       dm-tree
+       gymnasium
+       lz4
++      # ormsgpack
+       pyyaml
+-      scikit-image
+       scipy
+       typer
+       rich

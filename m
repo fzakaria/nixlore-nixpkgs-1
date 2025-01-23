@@ -1,45 +1,82 @@
-From: "PigeonF" <PigeonF@users.noreply.github.com>
+From: "Jonas Fierlings" <fnoegip@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] committed: 1.1.2 -> 1.1.5
-Date: Thu, 23 Jan 2025 18:49:08 +0000
-Message-ID: <376192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] committed: 1.1.2 -> 1.1.5
+Date: Thu, 23 Jan 2025 18:49:09 +0000
+Message-ID: <376192.patch.ff5854105448@nixpkgs.nixlore.dev>
+In-Reply-To: <376192@nixpkgs.nixlore.dev>
+References: <376192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376192/commits/ff585410544889b6f864c04f10c4619f3193689e
 X-GitHub-Login: PigeonF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 376192"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/co/committed/package.nix | 38 +++++++++++++++++++++------
+ 1 file changed, 30 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376192
-base-commit: 4fbb080e1bb33987aff6688e62855cea35391f25
+diff --git a/pkgs/by-name/co/committed/package.nix b/pkgs/by-name/co/committed/package.nix
+index e8b54bb2f08f..8cde17a8e4f3 100644
+--- a/pkgs/by-name/co/committed/package.nix
++++ b/pkgs/by-name/co/committed/package.nix
+@@ -3,13 +3,13 @@
+   stdenv,
+   fetchFromGitHub,
+   rustPlatform,
+-  darwin,
+-  testers,
++  versionCheckHook,
+   nix-update-script,
+-  committed,
++  git,
++  libz,
+ }:
+ let
+-  version = "1.1.2";
++  version = "1.1.5";
+ in
+ rustPlatform.buildRustPackage {
+   pname = "committed";
+@@ -19,15 +19,37 @@ rustPlatform.buildRustPackage {
+     owner = "crate-ci";
+     repo = "committed";
+     tag = "v${version}";
+-    hash = "sha256-dBNtzKqaaqJrKMNwamUY0DO9VCVqDyf45lT82nOn8UM=";
++    hash = "sha256-puv64/btSEkxGNhGGkh2A08gI+EIHWjC+s+QQDKj/ZQ=";
+   };
++
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-gWMS14945qa6pCe+Olg89gOaoZwRKsqJtG0jKe5/7e0=";
++  cargoHash = "sha256-fW3TqI26xggUKfzI11YCO8bpotd3aO6pdu1CHhtiShs=";
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
++    # Until upstream bumps the libz-sys dependency to >= 1.1.15 the build fails on unstable
++    # nixpkgs with macOS, because the following commit is not part of libz-sys < 1.1.15:
++    # https://github.com/madler/zlib/commit/4bd9a71f3539b5ce47f0c67ab5e01f3196dc8ef9
++    # Instead, use the nixpkgs libz so that libz-sys does not have to be built.
++    libz
++  ];
++
++  nativeCheckInputs = [
++    git
++  ];
++
++  # Ensure libgit2 can read user.name and user.email for `git_signature_default`.
++  # https://github.com/crate-ci/committed/blob/v1.1.5/crates/committed/tests/cmd.rs#L126
++  preCheck = ''
++    export HOME=$(mktemp -d)
++    git config --global user.name nobody
++    git config --global user.email no@where
++  '';
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ darwin.apple_sdk.frameworks.Security ];
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
+ 
+   passthru = {
+-    tests.version = testers.testVersion { package = committed; };
+     updateScript = nix-update-script { };
+   };
+ 

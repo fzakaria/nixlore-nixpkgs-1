@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jue89" <jue89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eza: 0.20.17 -> 0.20.18
-Date: Thu, 23 Jan 2025 16:59:34 +0000
-Message-ID: <376022.c2610424609@nixpkgs.nixlore.dev>
-In-Reply-To: <376022@nixpkgs.nixlore.dev>
-References: <376022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] screen: 4.9.1 -> 5.0.0
+Date: Thu, 23 Jan 2025 17:05:38 +0000
+Message-ID: <375953.c2610438551@nixpkgs.nixlore.dev>
+In-Reply-To: <375953@nixpkgs.nixlore.dev>
+References: <375953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376022#issuecomment-2610424609
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375953#issuecomment-2610438551
+X-GitHub-Login: jue89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #376174
+This fixes #371238 \o/
+
+`nix build github:TanelDettenborn/nixpkgs/4fd304c580d3704b4f3a9955b354148b4f1d73b1#pkgsCross.raspberryPi.screen`

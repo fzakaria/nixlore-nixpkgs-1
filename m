@@ -1,15 +1,15 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] libgit2: 1.8.4 -> 1.9.0 (also pygit2 update)
-Date: Thu, 23 Jan 2025 05:10:25 +0000
-Message-ID: <373096.c2608870363@nixpkgs.nixlore.dev>
-In-Reply-To: <373096@nixpkgs.nixlore.dev>
-References: <373096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/types: add `types.pathWith`
+Date: Thu, 23 Jan 2025 05:28:10 +0000
+Message-ID: <373287.c2608890459@nixpkgs.nixlore.dev>
+In-Reply-To: <373287@nixpkgs.nixlore.dev>
+References: <373287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373096#issuecomment-2608870363
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373287#issuecomment-2608890459
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also poac, which was renamed to cabinpkg on master, should be fixed with https://github.com/NixOS/nixpkgs/pull/376011
+@infinisil, not urgent, but quick ping on this PR.

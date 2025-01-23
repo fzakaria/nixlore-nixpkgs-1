@@ -1,61 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nezha: 0.20.3 -> 1.9.5; nezha-agent: 0.20.5 -> 1.9.2; nixos/nezha-agent: refactor
-Date: Wed, 22 Jan 2025 07:57:35 +0000
-Message-ID: <361515.c2606528013@nixpkgs.nixlore.dev>
-In-Reply-To: <361515@nixpkgs.nixlore.dev>
-References: <361515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/profiles/base: support bcachefs
+Date: Thu, 23 Jan 2025 08:56:47 +0000
+Message-ID: <361461.c2609206729@nixpkgs.nixlore.dev>
+In-Reply-To: <361461@nixpkgs.nixlore.dev>
+References: <361461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361515#issuecomment-2606528013
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361461#issuecomment-2609206729
+X-GitHub-Login: MakiseKurisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 361515`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- nezha
-- nezha-agent
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- nezha
-- nezha-agent
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- nezha
-- nezha-agent
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- nezha
-- nezha-agent
+6.12 is the default now: #370410

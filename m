@@ -1,61 +1,50 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.whey: follow contributing guidelines
-Date: Thu, 23 Jan 2025 00:01:13 +0000
-Message-ID: <375956.patch.53553b3cd71b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.whey-pth: follow contributing guidelines
+Date: Thu, 23 Jan 2025 00:01:14 +0000
+Message-ID: <375956.patch.a0059ad85216@nixpkgs.nixlore.dev>
 In-Reply-To: <375956@nixpkgs.nixlore.dev>
 References: <375956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375956/commits/53553b3cd71bbcbe224b6451cf03fd98e993ced2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375956/commits/a0059ad85216503244ee58e07f92796efa6e7ab0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/whey/default.nix           | 46 +++++++++++++++----
- 1 file changed, 36 insertions(+), 10 deletions(-)
+ .../python-modules/whey-pth/default.nix       | 33 +++++++++++++------
+ 1 file changed, 23 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/whey/default.nix b/pkgs/development/python-modules/whey/default.nix
-index 7c1aaec13e6c..61ef34e74ad6 100644
---- a/pkgs/development/python-modules/whey/default.nix
-+++ b/pkgs/development/python-modules/whey/default.nix
-@@ -1,30 +1,41 @@
+diff --git a/pkgs/development/python-modules/whey-pth/default.nix b/pkgs/development/python-modules/whey-pth/default.nix
+index c40292ede641..a389860d1e2d 100644
+--- a/pkgs/development/python-modules/whey-pth/default.nix
++++ b/pkgs/development/python-modules/whey-pth/default.nix
+@@ -1,21 +1,30 @@
  {
    buildPythonPackage,
 -  fetchPypi,
 +  fetchFromGitHub,
    lib,
    setuptools,
-   attrs,
-   click,
-   consolekit,
-   dist-meta,
-+  docutils,
    dom-toml,
-   domdf-python-tools,
-+  editables,
-   handy-archives,
-   natsort,
-   packaging,
-   pyproject-parser,
+   whey,
 +  pytestCheckHook,
-   shippinglabel,
  }:
 +
  buildPythonPackage rec {
-   pname = "whey";
-   version = "0.1.1";
+   pname = "whey-pth";
+   version = "0.0.6";
    pyproject = true;
  
 -  src = fetchPypi {
 -    inherit pname version;
--    hash = "sha256-l72fjczuuDXg/cDiqJ7roNVm4X+au+1u4AA8Szs1bNo=";
+-    hash = "sha256-CIpgqzNXW3VpS+k6BCpc2DNyqwgt/Af3ms59AH/V5KM=";
 +  src = fetchFromGitHub {
 +    owner = "repo-helper";
-+    repo = "whey";
++    repo = "whey-pth";
 +    tag = "v${version}";
-+    hash = "sha256-s2jZmuFj0gTWVTcXWcBhcu5RBuaf/qMS/xzIpIoG1ZE=";
++    hash = "sha256-A+bXB9F8FD+A1iRuETIxP12bkH/5NKcx01ERXJZAj+Q=";
    };
  
 +  postPatch = ''
@@ -66,39 +55,28 @@ index 7c1aaec13e6c..61ef34e74ad6 100644
    build-system = [ setuptools ];
  
    dependencies = [
-@@ -41,14 +52,29 @@ buildPythonPackage rec {
-     shippinglabel
+@@ -23,14 +32,18 @@ buildPythonPackage rec {
+     whey
    ];
  
 -  postPatch = ''
 -    substituteInPlace pyproject.toml \
 -      --replace-fail '"setuptools!=61.*,<=67.1.0,>=40.6.0"' '"setuptools"'
 -  '';
-+  pythonImportsCheck = [ "whey" ];
-+
-+  optional-dependencies = {
-+    all = lib.flatten (lib.attrValues (lib.filterAttrs (n: v: n != "all") optional-dependencies));
-+    editable = [
-+      editables
-+    ];
-+    readme = [
-+      docutils
-+      pyproject-parser
-+    ] ++ pyproject-parser.optional-dependencies.readme;
-+  };
++  pythonImportsCheck = [ "whey_pth" ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +  ];
 +
-+  # missing dependency pyproject-examples
++  # missing dependency coincidence
 +  doCheck = false;
  
    meta = {
--    description = "A simple Python wheel builder for simple projects.";
--    homepage = "https://pypi.org/project/whey";
-+    description = "Simple Python wheel builder for simple projects";
-+    homepage = "https://github.com/repo-helper/whey";
+-    description = "Extension to whey to support .pth files.";
+-    homepage = "https://pypi.org/project/whey-pth";
++    description = "Extension to whey to support .pth files";
++    homepage = "https://github.com/repo-helper/whey-pth";
      license = lib.licenses.mit;
      maintainers = with lib.maintainers; [ tyberius-prime ];
    };

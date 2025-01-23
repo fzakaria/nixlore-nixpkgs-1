@@ -1,15 +1,27 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubedog: 0.12.3 -> 0.13.0
-Date: Thu, 23 Jan 2025 09:33:55 +0000
-Message-ID: <375971.merged.1737624835@nixpkgs.nixlore.dev>
-In-Reply-To: <375971@nixpkgs.nixlore.dev>
-References: <375971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orca-slicer v2.2.0-unstable-2025-01-06 -> v2.2.0-unstable-2025-01-23
+Date: Thu, 23 Jan 2025 09:48:05 +0000
+Message-ID: <375802.rc1926678901@nixpkgs.nixlore.dev>
+In-Reply-To: <375802.patch.13eb9ce5b5c0@nixpkgs.nixlore.dev>
+References: <375802@nixpkgs.nixlore.dev> <375802.patch.13eb9ce5b5c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375971
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375802#discussion_r1926678901
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 276af645fd291be616253db95c88a4469d6e3421.
+> diff --git a/pkgs/by-name/or/orca-slicer/package.nix b/pkgs/by-name/or/orca-slicer/package.nix
+> @@ -56,13 +56,13 @@ let
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "SoftFever";
+>      repo = "OrcaSlicer";
+> -    rev = "99a0facfb3a5c9b4e661e536825c08393053cb53";
+> -    hash = "sha256-XWM04Vx65q+Vc+s3YLucS63IhGVw8ODhL2m+47nZKs8=";
+> +    rev = "1b1288c4353afca44edee323061bdd5c87fcafb9";
+> +    hash = "";
+
+Hash is missing

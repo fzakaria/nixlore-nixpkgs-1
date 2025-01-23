@@ -1,15 +1,26 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] stdenv: add no-broken-symlinks hook
-Date: Thu, 23 Jan 2025 01:14:12 +0000
-Message-ID: <370750.merged.1737594852@nixpkgs.nixlore.dev>
-In-Reply-To: <370750@nixpkgs.nixlore.dev>
-References: <370750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cabinpkg: 0.10.1 -> 0.11.0, renamed from poac
+Date: Thu, 23 Jan 2025 01:29:00 +0000
+Message-ID: <371042.c2608650482@nixpkgs.nixlore.dev>
+In-Reply-To: <371042@nixpkgs.nixlore.dev>
+References: <371042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370750
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371042#issuecomment-2608650482
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9e56333a3b892d708099aea787bfe5ee0fd11462.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371042`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cabinpkg

@@ -1,47 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpop: 1.4.20 -> 1.4.21
-Date: Thu, 23 Jan 2025 10:12:15 +0000
-Message-ID: <373726.c2609402390@nixpkgs.nixlore.dev>
-In-Reply-To: <373726@nixpkgs.nixlore.dev>
-References: <373726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/k3s: add `autoDeployCharts` option and use systemd-tmpfiles for content activation
+Date: Thu, 23 Jan 2025 10:27:50 +0000
+Message-ID: <374017.rc1926738670@nixpkgs.nixlore.dev>
+In-Reply-To: <374017.patch.d3cd8299b44e@nixpkgs.nixlore.dev>
+References: <374017@nixpkgs.nixlore.dev> <374017.patch.d3cd8299b44e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373726#issuecomment-2609402390
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374017#discussion_r1926738670
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
+> @@ -450,6 +688,53 @@ in
+> [...]
+> +              spec.timeout = "60s";
+> +            };
+> +          };
+> +        }
+> +      '';
+> +      description = ''
+> +        Auto deploying Helm charts that are installed by the k3s Helm controller. Avoid to use
+> +        attribute names that are also used in the [](#opt-services.k3s.manifests) and
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 373726`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mpop
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mpop
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- mpop
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- mpop
+thought: it would be nice an assert to check there are not these kind of conflicts

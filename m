@@ -1,15 +1,29 @@
-From: "JasmineLowen" <JasmineLowen@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rerun: support `web_viewer` and `nasm` feature
-Date: Thu, 23 Jan 2025 20:58:41 +0000
-Message-ID: <373461.c2611004100@nixpkgs.nixlore.dev>
-In-Reply-To: <373461@nixpkgs.nixlore.dev>
-References: <373461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.highdicom: 0.22.0 -> 0.23.1
+Date: Thu, 23 Jan 2025 22:31:05 +0000
+Message-ID: <373214.c2611149136@nixpkgs.nixlore.dev>
+In-Reply-To: <373214@nixpkgs.nixlore.dev>
+References: <373214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373461#issuecomment-2611004100
-X-GitHub-Login: JasmineLowen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373214#issuecomment-2611149136
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That would be great! Thanks for looking at the comment and actually implementing it! 💚 I guess it would be cool, if it would be mentioned in the PR title or description then just in case someone ever searches through the repo for some related words. Could you maybe slightly adjust that?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373214`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.highdicom
+- python312Packages.highdicom.dist
+- python313Packages.highdicom
+- python313Packages.highdicom.dist

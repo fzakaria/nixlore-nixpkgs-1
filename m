@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.genson: init at 1.3.0
-Date: Tue, 21 Jan 2025 14:24:02 +0000
-Message-ID: <335221.merged.1737469442@nixpkgs.nixlore.dev>
-In-Reply-To: <335221@nixpkgs.nixlore.dev>
-References: <335221@nixpkgs.nixlore.dev>
+Subject: Re: bun.fetchDeps & bun.ConfigHook
+Date: Thu, 23 Jan 2025 21:19:43 +0000
+Message-ID: <335534.c2611039629@nixpkgs.nixlore.dev>
+In-Reply-To: <335534@nixpkgs.nixlore.dev>
+References: <335534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335221
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335534#issuecomment-2611039629
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7da1e68c01980f0b9c68c473cfef2ecbc6d5068.
+I am on to this today, I will be asking help from @getchoo which is experienced to handle the new lock files, thanks for waiting.

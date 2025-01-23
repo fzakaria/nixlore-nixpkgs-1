@@ -1,19 +1,19 @@
 From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mysql80: 8.0.40 -> 8.0.41
-Date: Thu, 23 Jan 2025 21:22:56 +0000
-Message-ID: <376225.patch.814e95f1f590@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mysql84: 8.4.3 -> 8.4.4
+Date: Thu, 23 Jan 2025 21:22:57 +0000
+Message-ID: <376225.patch.a60170ab043a@nixpkgs.nixlore.dev>
 In-Reply-To: <376225@nixpkgs.nixlore.dev>
 References: <376225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376225/commits/814e95f1f5902a4eb513b2a13d8797a884a19f5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376225/commits/a60170ab043a71919758155d8066e59f486759c5
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes:
-https://dev.mysql.com/doc/relnotes/mysql/8.0/en/news-8-0-41.html
+https://dev.mysql.com/doc/relnotes/mysql/8.4/en/news-8-4-4.html
 
 Fixes:
 * CVE-2024-11053
@@ -35,25 +35,27 @@ Fixes:
 * CVE-2025-21519
 * CVE-2025-21546
 * CVE-2025-21520
+* CVE-2025-21499
+* CVE-2025-21493
 ---
- pkgs/servers/sql/mysql/8.0.x.nix | 4 ++--
+ pkgs/by-name/my/mysql84/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/mysql/8.0.x.nix b/pkgs/servers/sql/mysql/8.0.x.nix
-index 4ab28170e231..50562124a2e3 100644
---- a/pkgs/servers/sql/mysql/8.0.x.nix
-+++ b/pkgs/servers/sql/mysql/8.0.x.nix
-@@ -31,11 +31,11 @@
+diff --git a/pkgs/by-name/my/mysql84/package.nix b/pkgs/by-name/my/mysql84/package.nix
+index 075c39763ae7..bdddda7e3124 100644
+--- a/pkgs/by-name/my/mysql84/package.nix
++++ b/pkgs/by-name/my/mysql84/package.nix
+@@ -27,11 +27,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
    pname = "mysql";
--  version = "8.0.40";
-+  version = "8.0.41";
+-  version = "8.4.3";
++  version = "8.4.4";
  
    src = fetchurl {
      url = "https://dev.mysql.com/get/Downloads/MySQL-${lib.versions.majorMinor finalAttrs.version}/mysql-${finalAttrs.version}.tar.gz";
--    hash = "sha256-At/ZQ/lnQvf5zXiFWzJwjqTfVIycFK+Sc4F/O72dIrI=";
-+    hash = "sha256-AV0gj3OOKfRjQr9i4Hq1Oxg/MEQq/YE1SnkxrSP+jPc=";
+-    hash = "sha256-eslWTEeAIvcwBf+Ju7QPZ7OB/AbVUYQWvf/sdeYluBg=";
++    hash = "sha256-+ykO90iJRDQIUknDG8pSrHGFMSREarIYuzvFAr8AgqU=";
    };
  
    nativeBuildInputs = [

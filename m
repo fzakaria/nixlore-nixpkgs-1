@@ -1,16 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 132.0.6834.83 -> 132.0.6834.110
-Date: Thu, 23 Jan 2025 14:59:55 +0000
-Message-ID: <376139.c2610041089@nixpkgs.nixlore.dev>
-In-Reply-To: <376139@nixpkgs.nixlore.dev>
-References: <376139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jan: 0.5.13 -> 0.5.14
+Date: Thu, 23 Jan 2025 15:00:46 +0000
+Message-ID: <376118.c2610043484@nixpkgs.nixlore.dev>
+In-Reply-To: <376118@nixpkgs.nixlore.dev>
+References: <376118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376139#issuecomment-2610041089
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376118#issuecomment-2610043484
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #376145
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376118`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jan

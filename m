@@ -1,35 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jan: 0.5.13 -> 0.5.14
-Date: Thu, 23 Jan 2025 12:57:04 +0000
-Message-ID: <376118.patch.823e1c0800b2@nixpkgs.nixlore.dev>
-In-Reply-To: <376118@nixpkgs.nixlore.dev>
-References: <376118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netbox_4_2: init
+Date: Thu, 23 Jan 2025 13:00:46 +0000
+Message-ID: <376100.c2609751491@nixpkgs.nixlore.dev>
+In-Reply-To: <376100@nixpkgs.nixlore.dev>
+References: <376100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376118/commits/823e1c0800b2e382fe196ad2cb64763cd8ccae4e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376100#issuecomment-2609751491
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/jan/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I have tried to run `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"` but it determined that the impacted packages are:
 
-diff --git a/pkgs/by-name/ja/jan/package.nix b/pkgs/by-name/ja/jan/package.nix
-index a29891f11a10..376c920a9853 100644
---- a/pkgs/by-name/ja/jan/package.nix
-+++ b/pkgs/by-name/ja/jan/package.nix
-@@ -5,10 +5,10 @@
- 
- let
-   pname = "jan";
--  version = "0.5.13";
-+  version = "0.5.14";
-   src = fetchurl {
-     url = "https://github.com/janhq/jan/releases/download/v${version}/jan-linux-x86_64-${version}.AppImage";
--    hash = "sha256-QetnD+0SCzn5Zx5v1EJNjhx8U9ueHdp+zZu/Yf77AdY=";
-+    hash = "sha256-NYTOuoFpeqj6aCclkM0hzYQ3esjbI9g0vMHrZXpaOq0=";
-   };
- 
-   appimageContents = appimageTools.extractType2 { inherit pname version src; };
+```
+--------- Impacted packages on 'x86_64-linux' ---------
+1 package added:
+netbox_4_2 (init at 4.2.2)
+
+1778 packages updated:
+acpi-call [snip] zfs-kernel
+```
+
+Some builds for 'updated' packages fail, which doesn't seem related to this PR. Close to all of the updated packages, e.g., zfs-kernel, rust-out-of-tree-module, also seem very unrelated.

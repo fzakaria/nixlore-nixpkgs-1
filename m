@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] breakpointHook: several improvements
-Date: Thu, 23 Jan 2025 07:59:16 +0000
-Message-ID: <375225.merged.1737619156@nixpkgs.nixlore.dev>
-In-Reply-To: <375225@nixpkgs.nixlore.dev>
-References: <375225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycapnp: 1.1.0 -> 2.0.0
+Date: Thu, 23 Jan 2025 08:12:56 +0000
+Message-ID: <375310.c2609119801@nixpkgs.nixlore.dev>
+In-Reply-To: <375310@nixpkgs.nixlore.dev>
+References: <375310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375225
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375310#issuecomment-2609119801
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59ad52cde448ae0d7ba6bc9341b5425aa64d1c0d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375310`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.pycapnp
+- python312Packages.pycapnp.dist

@@ -1,57 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] commonsDaemon: 1.4.0 -> 1.4.1
-Date: Thu, 23 Jan 2025 01:20:51 +0000
-Message-ID: <374528.c2608642501@nixpkgs.nixlore.dev>
-In-Reply-To: <374528@nixpkgs.nixlore.dev>
-References: <374528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uboot: 2024.10 -> 2025.01
+Date: Thu, 23 Jan 2025 01:44:58 +0000
+Message-ID: <374482.c2608666553@nixpkgs.nixlore.dev>
+In-Reply-To: <374482@nixpkgs.nixlore.dev>
+References: <374482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374528#issuecomment-2608642501
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374482#issuecomment-2608666553
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I run NixOS on several Raspberry Pi Zeros, so personally I vote to keep it.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 374528`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- commonsDaemon
-- jsvc
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- commonsDaemon
-- jsvc
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- jsvc <https://gist.github.com/natsukium/fa48339c778a5161091cb426708a8338>
-
-  :white_check_mark: 1 package built:
-
-- commonsDaemon
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- jsvc <https://gist.github.com/natsukium/6257a2de6d09e1a19855e1d511177f23>
-
-  :white_check_mark: 1 package built:
-
-- commonsDaemon
+I suspect upstream would be fine with accepting that patch; I can submit it if you want.

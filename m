@@ -1,17 +1,15 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "atkrad" <atkrad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: torcheval
-Date: Thu, 23 Jan 2025 10:43:16 +0000
-Message-ID: <376031.c2609470633@nixpkgs.nixlore.dev>
-In-Reply-To: <376031@nixpkgs.nixlore.dev>
-References: <376031@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxKernel.packages.linux_6_13.cpupower
+Date: Thu, 23 Jan 2025 10:44:37 +0000
+Message-ID: <375865.c2609473432@nixpkgs.nixlore.dev>
+In-Reply-To: <375865@nixpkgs.nixlore.dev>
+References: <375865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376031#issuecomment-2609470633
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375865#issuecomment-2609473432
+X-GitHub-Login: atkrad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There must be a mistake. I think they forgot to push the tag to the github. I am going to ask them about it.
-
-I think we should use the github version to run tests. we can update the package later when there is a proper tag update.
+I’m experiencing the same issue!

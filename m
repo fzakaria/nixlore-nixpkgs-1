@@ -1,43 +1,44 @@
-From: "seth" <getchoo@tuta.io>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mopidy-spotify: 5.0.0a2 -> 5.0.0a3
-Date: Fri, 24 Jan 2025 19:55:47 +0000
-Message-ID: <376481.patch.af7d79541ee7@nixpkgs.nixlore.dev>
-In-Reply-To: <376481@nixpkgs.nixlore.dev>
-References: <376481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: correct versionCheckHook use
+Date: Fri, 24 Jan 2025 19:57:02 +0000
+Message-ID: <376275.c2613280333@nixpkgs.nixlore.dev>
+In-Reply-To: <376275@nixpkgs.nixlore.dev>
+References: <376275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376481/commits/af7d79541ee77bda4922fd84e781e97dd25ac204
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376275#issuecomment-2613280333
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mopidy/mopidy-spotify/compare/v5.0.0a2...v5.0.0a3
+## `nixpkgs-review` result
 
-Changelog: https://github.com/mopidy/mopidy-spotify/releases/tag/v5.0.0a3
-(cherry picked from commit bd2b24b72349e6fd3b4b4c91218780ec5b94fcac)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376275`
+
 ---
- pkgs/applications/audio/mopidy/spotify.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/applications/audio/mopidy/spotify.nix b/pkgs/applications/audio/mopidy/spotify.nix
-index d719a03c7cff..876f6c2d67c7 100644
---- a/pkgs/applications/audio/mopidy/spotify.nix
-+++ b/pkgs/applications/audio/mopidy/spotify.nix
-@@ -8,14 +8,14 @@
- 
- pythonPackages.buildPythonApplication rec {
-   pname = "mopidy-spotify";
--  version = "5.0.0a2";
-+  version = "5.0.0a3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mopidy";
-     repo = "mopidy-spotify";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-QeABG9rQKJ8sIoK38R74N0s5rRG+zws7AZR0xPysdcY=";
-+    hash = "sha256-pM+kqeWYiPXv9DZDBTgwiEwC6Sbqv6uz5vJ5odcixOw=";
-   };
- 
-   build-system = [ pythonPackages.setuptools ];
+  :white_check_mark: 19 packages built:
+
+- astroterm
+- chirpstack-concentratord
+- cloudpan189-go
+- deepsource
+- envision
+- envision-unwrapped
+- gcalcli
+- gcalcli.dist
+- gollama
+- kcl
+- mergiraf
+- nix-update
+- nix-update.dist
+- nixpkgs-review
+- nixpkgs-review.dist
+- nvitop
+- nvitop.dist
+- upbound
+- upbound-main

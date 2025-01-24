@@ -1,40 +1,60 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "SamuelH98" <SamuelH98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] backblaze-b2: 4.3.1 -> 4.3.2
-Date: Fri, 24 Jan 2025 20:34:35 +0000
-Message-ID: <376487.patch.689f82147c60@nixpkgs.nixlore.dev>
-In-Reply-To: <376487@nixpkgs.nixlore.dev>
-References: <376487@nixpkgs.nixlore.dev>
+Subject: Package request: mrpt
+Date: Fri, 24 Jan 2025 20:37:35 +0000
+Message-ID: <376488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376487/commits/689f82147c6081edee9f28e0f15a7afb4bb44297
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376488
+X-GitHub-Login: SamuelH98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Backblaze/B2_Command_Line_Tool/releases/tag/v4.3.2
----
- pkgs/by-name/ba/backblaze-b2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ba/backblaze-b2/package.nix b/pkgs/by-name/ba/backblaze-b2/package.nix
-index 52bb9e7ab60b..d99becd2a904 100644
---- a/pkgs/by-name/ba/backblaze-b2/package.nix
-+++ b/pkgs/by-name/ba/backblaze-b2/package.nix
-@@ -11,14 +11,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "backblaze-b2";
--  version = "4.3.1";
-+  version = "4.3.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Backblaze";
-     repo = "B2_Command_Line_Tool";
-     tag = "v${version}";
--    hash = "sha256-uWANUb7AV9ADWJ7Ut8qloEhgoXJ62yTSbXrCHVY1tFE=";
-+    hash = "sha256-I6baipQDQft5bi352W9YXFAVuVqIkEqEfmD9iP2LBqs=";
-   };
- 
-   nativeBuildInputs = with python3Packages; [
+- Unstable (25.05)
+
+### Describe the package
+
+MRPT is a lightweight and easy-to-use library for approximate nearest neighbor search. It is written in C++11 and has Python bindings. The index building has an integrated hyperparameter tuning algorithm, so the only hyperparameter required to construct the index is the target recall level!
+
+### Upstream homepage
+
+_No response_
+
+### Source URL
+
+https://github.com/vioshyvo/mrpt/
+
+### License
+
+MIT license 
+
+### Platforms
+
+x86_64-linux, x86_64-darwin
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/376488

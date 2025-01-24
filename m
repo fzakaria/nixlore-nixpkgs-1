@@ -1,47 +1,87 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ieda: useFetchCargoVendor
-Date: Fri, 24 Jan 2025 21:09:28 +0000
-Message-ID: <376501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ieda: useFetchCargoVendor
+Date: Fri, 24 Jan 2025 21:09:29 +0000
+Message-ID: <376501.patch.4dc1372f4cea@nixpkgs.nixlore.dev>
+In-Reply-To: <376501@nixpkgs.nixlore.dev>
+References: <376501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376501/commits/4dc1372f4cea5cf4ab5d5d16ecfc32ce2482cde1
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cargo 1.84.0 seems to have changed the output format of cargo vendor again, once again invalidating fetchCargoTarball FOD hashes.  It's time to fix this once and for all, switching across the board to fetchCargoVendor, which is not dependent on cargo vendor's output format.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Cargo 1.84.0 seems to have changed the output format of cargo vendor
+again, once again invalidating fetchCargoTarball FOD hashes.  It's
+time to fix this once and for all, switching across the board to
+fetchCargoVendor, which is not dependent on cargo vendor's output
+format.
 ---
+ pkgs/by-name/ie/ieda/rustpkgs.nix | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376501
-base-commit: 3a7f97d9e5e613d5a4e4794b464c5aaa8b869127
+diff --git a/pkgs/by-name/ie/ieda/rustpkgs.nix b/pkgs/by-name/ie/ieda/rustpkgs.nix
+index ede208786947..f02385b6136d 100644
+--- a/pkgs/by-name/ie/ieda/rustpkgs.nix
++++ b/pkgs/by-name/ie/ieda/rustpkgs.nix
+@@ -8,7 +8,8 @@ in
+     version = "0.1.3";
+     src = rootSrc;
+     sourceRoot = "${src.name}/src/operation/iIR/source/iir-rust/iir";
+-    cargoHash = "sha256-ka91IsmBGBYts4U9X4uZDUMeS9adPn3MKl2BY4ZKDCY=";
++    useFetchCargoVendor = true;
++    cargoHash = "sha256-xyNaUTPvU21yOdkQq8vdnHCyLzcpDAFAje0R/gDqliU=";
+ 
+     doCheck = false;
+ 
+@@ -19,7 +20,8 @@ in
+     version = "0.1.0";
+     src = rootSrc;
+     sourceRoot = "${src.name}/src/database/manager/parser/liberty/lib-rust/liberty-parser";
+-    cargoHash = "sha256-7yUD8M3efisuVoH3/R+Pk2CP4mizSinrqeuy3uqkq2c=";
++    useFetchCargoVendor = true;
++    cargoHash = "sha256-nRIOuSz5ImENvKeMAnthmBo+2/Jy5xbM66xkcfVCTMI=";
+ 
+     doCheck = false;
+ 
+@@ -30,7 +32,8 @@ in
+     version = "0.1.0";
+     src = rootSrc;
+     sourceRoot = "${src.name}/src/database/manager/parser/sdf/sdf_parse";
+-    cargoHash = "sha256-6uzufy3S21vHJYgx9sItxQyccG0g/Zz1r2xHsYoQPRM=";
++    useFetchCargoVendor = true;
++    cargoHash = "sha256-PORA/9DDIax4lOn/pzmi7Y8mCCBUphMTzbBsb64sDl0=";
+ 
+     nativeBuildInputs = [ rustPlatform.bindgenHook ];
+   };
+@@ -39,7 +42,8 @@ in
+     version = "0.2.4";
+     src = rootSrc;
+     sourceRoot = "${src.name}/src/database/manager/parser/spef/spef-parser";
+-    cargoHash = "sha256-KTd3HVKV8hRCXf56FPksYGVJNDdlmMMIcSEk1MMGLsw=";
++    useFetchCargoVendor = true;
++    cargoHash = "sha256-Qr/oXTqn2gaxyAyLsRjaXNniNzIYVzPGefXTdkULmYk=";
+ 
+     nativeBuildInputs = [ rustPlatform.bindgenHook ];
+   };
+@@ -48,7 +52,8 @@ in
+     version = "0.1.0";
+     src = rootSrc;
+     sourceRoot = "${src.name}/src/database/manager/parser/vcd/vcd_parser";
+-    cargoHash = "sha256-1y1nPNfx23MyIJUV+E6mMuDOhdob0BDGuQwOl0Le/lE=";
++    useFetchCargoVendor = true;
++    cargoHash = "sha256-xcfVzDrnW4w3fU7qo6xzSQeIH8sEbEyzPF92F5tDcAk=";
+ 
+     doCheck = false;
+ 
+@@ -59,7 +64,8 @@ in
+     version = "0.1.0";
+     src = rootSrc;
+     sourceRoot = "${src.name}/src/database/manager/parser/verilog/verilog-rust/verilog-parser";
+-    cargoHash = "sha256-Z/LXQzQ0m1lQdIPaWQ5rs2EAu/mbyi2JvrjGYVmKONs=";
++    useFetchCargoVendor = true;
++    cargoHash = "sha256-ooxY8Q8bfD+klBGfpTDD3YyWptEOGGHDoyamhjlSNTM=";
+ 
+     doCheck = false;
+ 

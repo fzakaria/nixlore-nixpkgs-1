@@ -1,15 +1,17 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxKernel.packages.linux_6_13.cpupower
-Date: Fri, 24 Jan 2025 16:55:30 +0000
-Message-ID: <375865.c2612981133@nixpkgs.nixlore.dev>
-In-Reply-To: <375865@nixpkgs.nixlore.dev>
-References: <375865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.whey: follow contributing guidelines
+Date: Fri, 24 Jan 2025 17:05:23 +0000
+Message-ID: <375956.c2613001839@nixpkgs.nixlore.dev>
+In-Reply-To: <375956@nixpkgs.nixlore.dev>
+References: <375956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375865#issuecomment-2612981133
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375956#issuecomment-2613001839
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the fix I showed above NixOS 24.11 also boots fine and `cpupower` utility seems to work just fine too.
+> I vote for option b), the removal of whey and it's dependencies.
+
+Sounds good. Would you mind making the appropriate PR?

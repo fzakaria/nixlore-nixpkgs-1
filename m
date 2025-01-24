@@ -1,140 +1,110 @@
 From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] nixos/hylafax: use `toGNUCommandLine`
-Date: Fri, 24 Jan 2025 15:20:20 +0000
-Message-ID: <376418.patch.eb52347d8c59@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] nixos/hylafax: add `package` option
+Date: Fri, 24 Jan 2025 15:20:21 +0000
+Message-ID: <376418.patch.39003ad9d710@nixpkgs.nixlore.dev>
 In-Reply-To: <376418@nixpkgs.nixlore.dev>
 References: <376418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376418/commits/eb52347d8c59fc17dcf9b648d6e8f2408cde6f2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376418/commits/39003ad9d710b302376ba9d201a495a1e32676ae
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...and `escapeShellArgs` for spool area program command lines.
-The new function `mkSpoolCmd` adds the `-q` option
-by default as it is needed by all such programs.
 ---
- .../services/networking/hylafax/systemd.nix   | 57 +++++++++++--------
- 1 file changed, 34 insertions(+), 23 deletions(-)
+ nixos/modules/services/networking/hylafax/default.nix | 2 +-
+ nixos/modules/services/networking/hylafax/options.nix | 3 +++
+ nixos/modules/services/networking/hylafax/spool.sh    | 4 ++--
+ nixos/modules/services/networking/hylafax/systemd.nix | 8 ++++----
+ 4 files changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/services/networking/hylafax/systemd.nix b/nixos/modules/services/networking/hylafax/systemd.nix
-index abc2a53668d1..1f647d668b2d 100644
---- a/nixos/modules/services/networking/hylafax/systemd.nix
-+++ b/nixos/modules/services/networking/hylafax/systemd.nix
-@@ -9,15 +9,27 @@ let
+diff --git a/nixos/modules/services/networking/hylafax/default.nix b/nixos/modules/services/networking/hylafax/default.nix
+index 9880612c73ae..b84d5ecfbb80 100644
+--- a/nixos/modules/services/networking/hylafax/default.nix
++++ b/nixos/modules/services/networking/hylafax/default.nix
+@@ -13,7 +13,7 @@
+   ];
  
-   inherit (lib)
-     concatLines
--    concatStringsSep
-+    escapeShellArgs
+   config = lib.modules.mkIf config.services.hylafax.enable {
+-    environment.systemPackages = [ pkgs.hylafaxplus ];
++    environment.systemPackages = [ config.services.hylafax.package ];
+     users.users.uucp = {
+       uid = config.ids.uids.uucp;
+       group = "uucp";
+diff --git a/nixos/modules/services/networking/hylafax/options.nix b/nixos/modules/services/networking/hylafax/options.nix
+index 876e9aae65c5..213ad696d512 100644
+--- a/nixos/modules/services/networking/hylafax/options.nix
++++ b/nixos/modules/services/networking/hylafax/options.nix
+@@ -15,6 +15,7 @@ let
      mkIf
      mkMerge
--    optionalString
-+    optional
+     mkOption
++    mkPackageOption
      ;
-+  inherit (lib.cli) toGNUCommandLine;
+   inherit (lib.types)
+     attrsOf
+@@ -143,6 +144,8 @@ in
  
-   cfg = config.services.hylafax;
-   mapModems = lib.forEach (lib.attrValues cfg.modems);
+     enable = mkEnableOption "HylaFAX server";
  
-+  mkSpoolCmd =
-+    prefix: program: posArg: options:
-+    let
-+      start = "${prefix}${pkgs.hylafaxplus}/spool/bin/${program}";
-+      optionsList = toGNUCommandLine { mkOptionName = k: "-${k}"; } (
-+        { q = cfg.spoolAreaPath; } // options
-+      );
-+      posArgList = optional (posArg != null) posArg;
-+    in
-+    "${start} ${escapeShellArgs (optionsList ++ posArgList)}";
++    package = mkPackageOption pkgs "HylaFAX" { default = "hylafaxplus"; };
 +
-   mkConfigFile =
-     name: conf:
-     # creates hylafax config file,
-@@ -160,7 +172,7 @@ let
-     wants = mapModems ({ name, ... }: "hylafax-faxgetty@${name}.service");
-     wantedBy = mkIf cfg.autostart [ "multi-user.target" ];
-     serviceConfig.Type = "forking";
--    serviceConfig.ExecStart = ''${pkgs.hylafaxplus}/spool/bin/faxq -q "${cfg.spoolAreaPath}"'';
-+    serviceConfig.ExecStart = mkSpoolCmd "" "faxq" null { };
-     # This delays the "readiness" of this service until
-     # all modems are initialized (or a timeout is reached).
-     # Otherwise, sending a fax with the fax service
-@@ -170,7 +182,7 @@ let
-     serviceConfig.ExecStartPost = [ "${waitFaxqScript}" ];
-     # faxquit fails if the pipe is already gone
-     # (e.g. the service is already stopping)
--    serviceConfig.ExecStop = ''-${pkgs.hylafaxplus}/spool/bin/faxquit -q "${cfg.spoolAreaPath}"'';
-+    serviceConfig.ExecStop = mkSpoolCmd "-" "faxquit" null { };
-     # disable some systemd hardening settings
-     serviceConfig.PrivateDevices = null;
-     serviceConfig.RestrictRealtime = null;
-@@ -183,7 +195,10 @@ let
-     requires = [ "hylafax-faxq.service" ];
-     serviceConfig.StandardInput = "socket";
-     serviceConfig.StandardOutput = "socket";
--    serviceConfig.ExecStart = ''${pkgs.hylafaxplus}/spool/bin/hfaxd -q "${cfg.spoolAreaPath}" -d -I'';
-+    serviceConfig.ExecStart = mkSpoolCmd "" "hfaxd" null {
-+      d = true;
-+      I = true;
-+    };
-     unitConfig.RequiresMountsFor = [ cfg.userAccessFile ];
-     # disable some systemd hardening settings
-     serviceConfig.PrivateDevices = null;
-@@ -197,13 +212,11 @@ let
-     requires = [ "hylafax-spool.service" ];
-     wantedBy = mkIf cfg.faxcron.enable.spoolInit requires;
-     startAt = mkIf (cfg.faxcron.enable.frequency != null) cfg.faxcron.enable.frequency;
--    serviceConfig.ExecStart = concatStringsSep " " [
--      "${pkgs.hylafaxplus}/spool/bin/faxcron"
--      ''-q "${cfg.spoolAreaPath}"''
--      ''-info ${toString cfg.faxcron.infoDays}''
--      ''-log  ${toString cfg.faxcron.logDays}''
--      ''-rcv  ${toString cfg.faxcron.rcvDays}''
--    ];
-+    serviceConfig.ExecStart = mkSpoolCmd "" "faxcron" null {
-+      info = cfg.faxcron.infoDays;
-+      log = cfg.faxcron.logDays;
-+      rcv = cfg.faxcron.rcvDays;
-+    };
+     autostart = mkOption {
+       type = bool;
+       default = true;
+diff --git a/nixos/modules/services/networking/hylafax/spool.sh b/nixos/modules/services/networking/hylafax/spool.sh
+index 8b723df77df9..9a5f5052cf64 100755
+--- a/nixos/modules/services/networking/hylafax/spool.sh
++++ b/nixos/modules/services/networking/hylafax/spool.sh
+@@ -80,7 +80,7 @@ touch clientlog faxcron.lastrun xferfaxlog
+ chown @faxuser@:@faxgroup@ clientlog faxcron.lastrun xferfaxlog
+ 
+ # create symlinks for frozen directories/files
+-lnsym --target-directory=. "@hylafaxplus@"/spool/{COPYRIGHT,bin,config}
++lnsym --target-directory=. "@package@"/spool/{COPYRIGHT,bin,config}
+ 
+ # create empty temporary directories
+ update --mode=0700 -d client dev status
+@@ -93,7 +93,7 @@ install -d "@spoolAreaPath@/etc"
+ cd "@spoolAreaPath@/etc"
+ 
+ # create symlinks to all files in template's etc
+-lnsym --target-directory=. "@hylafaxplus@/spool/etc"/*
++lnsym --target-directory=. "@package@/spool/etc"/*
+ 
+ # set LOCKDIR in setup.cache
+ sed --regexp-extended 's|^(UUCP_LOCKDIR=).*$|\1'"'@lockPath@'|g" --in-place setup.cache
+diff --git a/nixos/modules/services/networking/hylafax/systemd.nix b/nixos/modules/services/networking/hylafax/systemd.nix
+index 1f647d668b2d..d0cc0f230278 100644
+--- a/nixos/modules/services/networking/hylafax/systemd.nix
++++ b/nixos/modules/services/networking/hylafax/systemd.nix
+@@ -22,7 +22,7 @@ let
+   mkSpoolCmd =
+     prefix: program: posArg: options:
+     let
+-      start = "${prefix}${pkgs.hylafaxplus}/spool/bin/${program}";
++      start = "${prefix}${cfg.package}/spool/bin/${program}";
+       optionsList = toGNUCommandLine { mkOptionName = k: "-${k}"; } (
+         { q = cfg.spoolAreaPath; } // options
+       );
+@@ -54,7 +54,7 @@ let
+         { name, type, ... }@modem:
+         ''
+           # check if modem config file exists:
+-          test -f "${pkgs.hylafaxplus}/spool/config/${type}"
++          test -f "${cfg.package}/spool/config/${type}"
+           ln \
+             --symbolic \
+             --no-target-directory \
+@@ -75,8 +75,8 @@ let
+       faxgroup = "uucp";
+       lockPath = "/var/lock";
+       inherit globalConfigPath modemConfigPath;
+-      inherit (cfg) spoolAreaPath userAccessFile;
+-      inherit (pkgs) hylafaxplus runtimeShell;
++      inherit (cfg) package spoolAreaPath userAccessFile;
++      inherit (pkgs) runtimeShell;
+     };
    };
  
-   services.hylafax-faxqclean = rec {
-@@ -213,15 +226,13 @@ let
-     requires = [ "hylafax-spool.service" ];
-     wantedBy = mkIf cfg.faxqclean.enable.spoolInit requires;
-     startAt = mkIf (cfg.faxqclean.enable.frequency != null) cfg.faxqclean.enable.frequency;
--    serviceConfig.ExecStart = concatStringsSep " " [
--      "${pkgs.hylafaxplus}/spool/bin/faxqclean"
--      ''-q "${cfg.spoolAreaPath}"''
--      "-v"
--      (optionalString (cfg.faxqclean.archiving != "never") "-a")
--      (optionalString (cfg.faxqclean.archiving == "always") "-A")
--      ''-j ${toString (cfg.faxqclean.doneqMinutes * 60)}''
--      ''-d ${toString (cfg.faxqclean.docqMinutes * 60)}''
--    ];
-+    serviceConfig.ExecStart = mkSpoolCmd "" "faxqclean" null {
-+      v = true;
-+      a = cfg.faxqclean.archiving != "never";
-+      A = cfg.faxqclean.archiving == "always";
-+      j = 60 * cfg.faxqclean.doneqMinutes;
-+      d = 60 * cfg.faxqclean.docqMinutes;
-+    };
-   };
- 
-   mkFaxgettyService =
-@@ -243,10 +254,10 @@ let
-       serviceConfig.Restart = "always";
-       serviceConfig.KillMode = "process";
-       serviceConfig.IgnoreSIGPIPE = false;
--      serviceConfig.ExecStart = ''-${pkgs.hylafaxplus}/spool/bin/faxgetty -q "${cfg.spoolAreaPath}" /dev/%I'';
-+      serviceConfig.ExecStart = mkSpoolCmd "-" "faxgetty" "/dev/%I" { };
-       # faxquit fails if the pipe is already gone
-       # (e.g. the service is already stopping)
--      serviceConfig.ExecStop = ''-${pkgs.hylafaxplus}/spool/bin/faxquit -q "${cfg.spoolAreaPath}" %I'';
-+      serviceConfig.ExecStop = mkSpoolCmd "-" "faxquit" "%I" { };
-       # disable some systemd hardening settings
-       serviceConfig.PrivateDevices = null;
-       serviceConfig.RestrictRealtime = null;

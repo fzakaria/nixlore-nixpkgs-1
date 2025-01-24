@@ -1,21 +1,16 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Shavyn" <Shavyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quartus-prime-lite: add missing runtime dependency xorg.libXscrnSaver
-Date: Fri, 24 Jan 2025 13:52:30 +0000
-Message-ID: <376338.c2612581806@nixpkgs.nixlore.dev>
-In-Reply-To: <376338@nixpkgs.nixlore.dev>
-References: <376338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snx-rs: 2.2.3 -> 2.9.0
+Date: Fri, 24 Jan 2025 13:52:31 +0000
+Message-ID: <376344.c2612581857@nixpkgs.nixlore.dev>
+In-Reply-To: <376344@nixpkgs.nixlore.dev>
+References: <376344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376338#issuecomment-2612581806
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376344#issuecomment-2612581857
+X-GitHub-Login: Shavyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also having a licensing issue, even with a valid license, i don't know where the issue could be
-
-Can you make an issue for that?
-
-> However i can confirm it builds and runs, and the error mentionned in the issue does not appear anymore
-
-Thanks. Will merge later.
+@nbraud thanks for the reply. I'll consider adding the automation and the possibility to maintain the package (my knowledge of Nix is next to zero).
+@Adda0 thanks for your contribution. As you can guess I'm a newbie and this is all new to me. I'm learning how to clean up this mess.

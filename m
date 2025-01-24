@@ -1,29 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "arnarg" <arnarg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: feishin
-Date: Fri, 24 Jan 2025 21:34:07 +0000
-Message-ID: <376166.c2613415876@nixpkgs.nixlore.dev>
-In-Reply-To: <376166@nixpkgs.nixlore.dev>
-References: <376166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] operator-sdk: 1.39.0 -> 1.39.1
+Date: Fri, 24 Jan 2025 21:34:23 +0000
+Message-ID: <376517.r2573613809@nixpkgs.nixlore.dev>
+In-Reply-To: <376517@nixpkgs.nixlore.dev>
+References: <376517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376166#issuecomment-2613415876
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376517#pullrequestreview-2573613809
+X-GitHub-Login: arnarg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bobberb if you happen to have time, would you mind sharing your view on this?
+Approved.
 
-I always thought the eval error one gets when pulling in a package that is marked as insecure is extremely clear.
+LGTM
 
-But that may just be me, given my involvement.
-
-Did you see the eval error that I mentioned in #370758?
-
-Especially the following section:
-
-> You can install it anyway by allowing this package, using the following methods:
-
-Do you have suggestions on how this could be improved?
-
-Thanks :)
+Reviewed-by: arnarg <arnarg@users.noreply.github.com>

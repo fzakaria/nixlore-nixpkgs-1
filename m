@@ -1,15 +1,39 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "tianmaitianmai" <tianmaitianmai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Pantheon 8
-Date: Sun, 12 Jan 2025 10:12:34 +0000
-Message-ID: <312449.merged.1736676754@nixpkgs.nixlore.dev>
-In-Reply-To: <312449@nixpkgs.nixlore.dev>
-References: <312449@nixpkgs.nixlore.dev>
+Subject: Re: Could not start systemd-vconsole-setup.service during boot
+Date: Fri, 24 Jan 2025 08:09:36 +0000
+Message-ID: <312452.c2611908384@nixpkgs.nixlore.dev>
+In-Reply-To: <312452@nixpkgs.nixlore.dev>
+References: <312452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312449
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312452#issuecomment-2611908384
+X-GitHub-Login: tianmaitianmai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3cdbf0a9ec6dcb0db3f2987759ce42057d788c24.
+I noticed the same issue today and  I found I already had it from Sep 2024
+```
+Sep 12 09:31:14 nixos systemd-vconsole-setup[780]: popen: /nix/store/jgl506qlgvv5jciscs0iji2fqn1xi8gc-gzip-1.13/bin/gzip -d -c /etc/kbd/keymaps/i386/qwerty/us.map.gz: No such file or directory
+```
+In my case, after boot, there is `/etc/kbd/keymaps/i386/qwerty/us.map.gz`. So I add the following to my settings to delay the service
+```nix
+  systemd.services.systemd-vconsole-setup = {
+    unitConfig = {
+      After = "local-fs.target";
+    };
+  };
+```
+Then rebuild and reboot. The error does not occur during boot and `systemctl status systemd-vconsole-setup.service` gives the following. 
+```
+Jan 24 15:41:46 nixos systemd[1]: Starting Virtual Console Setup...
+Jan 24 15:41:46 nixos systemd[1]: Finished Virtual Console Setup.
+```
+I am not sure if this is a right way but I hope this would be helpful.
+
+Some info of my system when I tried the solution:
+```
+ - system: x86_64-linux
+ - host os: Linux 6.13.0, NixOS, 25.05 (Warbler)
+ - systemd: 257.2
+```

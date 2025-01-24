@@ -1,61 +1,17 @@
 From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zig: fix darwin SDK lookup
-Date: Fri, 24 Jan 2025 20:21:19 +0000
-Message-ID: <376427.c2613316133@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jan 2025 20:23:15 +0000
+Message-ID: <376427.r2573515291@nixpkgs.nixlore.dev>
 In-Reply-To: <376427@nixpkgs.nixlore.dev>
 References: <376427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376427#issuecomment-2613316133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376427#pullrequestreview-2573515291
 X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 376427`
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 6 packages marked as broken and skipped:
-
-- cyber
-- ghostty
-- ghostty.man
-- ghostty.shell_integration
-- ghostty.terminfo
-- ghostty.vim
-
-  :white_check_mark: 27 packages built:
-
-- arocc
-- aroccPackages.latest-unwrapped
-- aroccStdenv
-- cargo-lambda
-- cargo-zigbuild
-- clipbuzz
-- colorstorm
-- dt
-- emacsPackages.zig-mode
-- findup
-- flow-editor
-- glsl_analyzer
-- linuxwave
-- minizign
-- ncdu
-- superhtml
-- zf
-- zig
-- zig.doc
-- zigStdenv
-- zig_0_11
-- zig_0_11.doc
-- zig_0_12
-- zig_0_12.doc
-- zls
-- zon2nix
-- ztags
+Reviewed-by: Samasaur1 <Samasaur1@users.noreply.github.com>

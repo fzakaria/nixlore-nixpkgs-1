@@ -1,48 +1,17 @@
-From: "euxane" <euxane.trangirard@euxane.net>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dovecot: build with textcat
-Date: Fri, 24 Jan 2025 17:03:52 +0000
-Message-ID: <376445.patch.788d769a642b@nixpkgs.nixlore.dev>
-In-Reply-To: <376445@nixpkgs.nixlore.dev>
-References: <376445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer: 2025.118.2 -> 2025.118.3
+Date: Fri, 24 Jan 2025 17:04:45 +0000
+Message-ID: <376436.r2573175526@nixpkgs.nixlore.dev>
+In-Reply-To: <376436@nixpkgs.nixlore.dev>
+References: <376436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376445/commits/788d769a642ba5e8bf856cf569f4d4ea9dba4725
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376436#pullrequestreview-2573175526
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows the integrated Full-Text Search plugin to detect languages
-when indexing.
----
- pkgs/servers/mail/dovecot/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
-index ebfb9be622c6..1eab18bc5fac 100644
---- a/pkgs/servers/mail/dovecot/default.nix
-+++ b/pkgs/servers/mail/dovecot/default.nix
-@@ -15,6 +15,7 @@
-   coreutils,
-   clucene_core_2,
-   icu,
-+  libexttextcat,
-   openldap,
-   libsodium,
-   libstemmer,
-@@ -48,6 +49,7 @@ stdenv.mkDerivation rec {
-       lz4
-       clucene_core_2
-       icu
-+      libexttextcat
-       openldap
-       libsodium
-       libstemmer
-@@ -131,6 +133,7 @@ stdenv.mkDerivation rec {
-       "--with-ldap"
-       "--with-lucene"
-       "--with-icu"
-+      "--with-textcat"
-     ]
-     ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-       "i_cv_epoll_works=${if stdenv.hostPlatform.isLinux then "yes" else "no"}"
+Reviewed-by: Guanran928 <Guanran928@users.noreply.github.com>

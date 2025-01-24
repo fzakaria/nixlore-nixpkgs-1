@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobberb" <bobberb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitleaks: 8.23.1 -> 8.23.2
-Date: Fri, 24 Jan 2025 18:27:29 +0000
-Message-ID: <376466.patch.12b8d9a2d9d6@nixpkgs.nixlore.dev>
-In-Reply-To: <376466@nixpkgs.nixlore.dev>
-References: <376466@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: feishin
+Date: Fri, 24 Jan 2025 18:35:39 +0000
+Message-ID: <376166.c2613155900@nixpkgs.nixlore.dev>
+In-Reply-To: <376166@nixpkgs.nixlore.dev>
+References: <376166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376466/commits/12b8d9a2d9d6be0ca9e367556b3d3a377808bc2e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376166#issuecomment-2613155900
+X-GitHub-Login: bobberb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitleaks/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Awesome. Thank you for the explanation and thanks to all for the security!
 
-diff --git a/pkgs/by-name/gi/gitleaks/package.nix b/pkgs/by-name/gi/gitleaks/package.nix
-index 1849d92aef0e..df35284fc381 100644
---- a/pkgs/by-name/gi/gitleaks/package.nix
-+++ b/pkgs/by-name/gi/gitleaks/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "gitleaks";
--  version = "8.23.1";
-+  version = "8.23.2";
- 
-   src = fetchFromGitHub {
-     owner = "zricethezav";
-     repo = "gitleaks";
-     tag = "v${version}";
--    hash = "sha256-gz/2DwkvSY6vOKW1ttJcLjjtii0jWIdQC1/xzU5vCRA=";
-+    hash = "sha256-lwjGoDMNRgYDHI+8IjOD8sWJMUgv/Bg3pUzrUrcYiR4=";
-   };
- 
-   vendorHash = "sha256-hq3v//fhCUOvKPBZ/+YrLIc4nDLxR9Yc+MeIXY7TArA=";
+On Fri, Jan 24, 2025, 1:19 PM aucub ***@***.***> wrote:
+
+> This is a warning about using outdated versions of electron, and the
+> configuration can be modified to allow the installation of unsafe software.
+> This issue is tagged in #370758
+> <https://github.com/NixOS/nixpkgs/pull/370758>. The security issue is
+> more important so we won't wait too long.
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/376166#issuecomment-2613130468>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAON37FH4BAQOLA5RPJ6ON32MJ743AVCNFSM6AAAAABVXXF7P6VHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDMMJTGEZTANBWHA>
+> .
+> You are receiving this because you authored the thread.Message ID:
+> ***@***.***>
+>

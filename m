@@ -1,47 +1,63 @@
-From: "StarGate01" <StarGate01@users.noreply.github.com>
+From: "Christoph Honal" <christoph.honal@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rastertoezpl: init at 1.1.12
-Date: Fri, 24 Jan 2025 14:57:42 +0000
-Message-ID: <376411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rastertoezpl: init at 1.1.12
+Date: Fri, 24 Jan 2025 14:57:43 +0000
+Message-ID: <376411.patch.d65ff67488a7@nixpkgs.nixlore.dev>
+In-Reply-To: <376411@nixpkgs.nixlore.dev>
+References: <376411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376411/commits/d65ff67488a71153f9e60e60a6a4159a773e8919
 X-GitHub-Login: StarGate01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR add CUPS printer drivers for the GODEX label printers. Tested with a GODEX G300.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ra/rastertoezpl/package.nix | 38 ++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/ra/rastertoezpl/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376411
-base-commit: 966a592cde8bba42f7136b33c951f0a83dfa81fd
+diff --git a/pkgs/by-name/ra/rastertoezpl/package.nix b/pkgs/by-name/ra/rastertoezpl/package.nix
+new file mode 100644
+index 000000000000..58a037ab2929
+--- /dev/null
++++ b/pkgs/by-name/ra/rastertoezpl/package.nix
+@@ -0,0 +1,38 @@
++{
++  stdenv,
++  lib,
++  fetchurl,
++  cups,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "rastertoezpl";
++  version = "1.1.12";
++
++  src = fetchurl {
++    url = "https://godex.s3-accelerate.amazonaws.com/tWHDYruxWFM98frjWNTE,g.file?v01";
++    name = "${finalAttrs.pname}-${finalAttrs.version}-source.tar.gz";
++    hash = "sha256-iBhM8Mht/XncWU75cd485WK5GZtJNv78yMsFsD0eKWQ=";
++  };
++
++  buildInputs = [ cups ];
++
++  configureFlags = [
++    "--datarootdir=${placeholder "out"}/share"
++    "PPDDIR=${placeholder "out"}/share/cups/model"
++  ];
++
++  postInstall = ''
++    mkdir -p $out/lib/cups/filter
++    ln -s $out/libexec/rastertoezpl/rastertoezpl $out/lib/cups/filter/rastertoezpl
++    gzip -9n $out/share/cups/model/godex/*.ppd
++  '';
++
++  meta = {
++    description = "CUPS driver for GODEX printers";
++    homepage = "https://www.godexintl.com/downloads";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ stargate01 ];
++    platforms = lib.platforms.linux;
++  };
++})

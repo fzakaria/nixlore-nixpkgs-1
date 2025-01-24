@@ -1,79 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: move non-github plugins to separate files
-Date: Fri, 24 Jan 2025 14:42:31 +0000
-Message-ID: <376366.c2612695954@nixpkgs.nixlore.dev>
-In-Reply-To: <376366@nixpkgs.nixlore.dev>
-References: <376366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] gnome-podcasts: 0.7.1 -> 0.7.2
+Date: Fri, 24 Jan 2025 14:44:14 +0000
+Message-ID: <376294.r2572836923@nixpkgs.nixlore.dev>
+In-Reply-To: <376294@nixpkgs.nixlore.dev>
+References: <376294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376366#issuecomment-2612695954
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376294#pullrequestreview-2572836923
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 376366`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- vimPlugins.clangd_extensions-nvim
-- vimPlugins.cmp-async-path
-- vimPlugins.gitlab-vim
-- vimPlugins.hare-vim
-- vimPlugins.lsp_lines-nvim
-- vimPlugins.nvim-julia-autotest
-- vimPlugins.rainbow-delimiters-nvim
-- vimPlugins.vim-stationeers-ic10-syntax
-- vimPluginsUpdater
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- vimPlugins.clangd_extensions-nvim
-- vimPlugins.cmp-async-path
-- vimPlugins.gitlab-vim
-- vimPlugins.hare-vim
-- vimPlugins.lsp_lines-nvim
-- vimPlugins.nvim-julia-autotest
-- vimPlugins.rainbow-delimiters-nvim
-- vimPlugins.vim-stationeers-ic10-syntax
-- vimPluginsUpdater
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 9 packages built:
-
-- vimPlugins.clangd_extensions-nvim
-- vimPlugins.cmp-async-path
-- vimPlugins.gitlab-vim
-- vimPlugins.hare-vim
-- vimPlugins.lsp_lines-nvim
-- vimPlugins.nvim-julia-autotest
-- vimPlugins.rainbow-delimiters-nvim
-- vimPlugins.vim-stationeers-ic10-syntax
-- vimPluginsUpdater
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 9 packages built:
-
-- vimPlugins.clangd_extensions-nvim
-- vimPlugins.cmp-async-path
-- vimPlugins.gitlab-vim
-- vimPlugins.hare-vim
-- vimPlugins.lsp_lines-nvim
-- vimPlugins.nvim-julia-autotest
-- vimPlugins.rainbow-delimiters-nvim
-- vimPlugins.vim-stationeers-ic10-syntax
-- vimPluginsUpdater
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

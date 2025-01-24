@@ -1,33 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komikku: 1.67.0 -> 1.68.0
-Date: Fri, 24 Jan 2025 17:55:44 +0000
-Message-ID: <376451.c2613091374@nixpkgs.nixlore.dev>
-In-Reply-To: <376451@nixpkgs.nixlore.dev>
-References: <376451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/wyoming/{faster-whisper,piper}: drop download directory
+Date: Fri, 24 Jan 2025 17:56:09 +0000
+Message-ID: <376447.merged.1737741369@nixpkgs.nixlore.dev>
+In-Reply-To: <376447@nixpkgs.nixlore.dev>
+References: <376447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376451#issuecomment-2613091374
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376447
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 376451`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- komikku
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- komikku
+Merged into master as b631ee222634fcce8fce324064bada430269a1a5.

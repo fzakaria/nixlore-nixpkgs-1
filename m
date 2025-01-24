@@ -1,19 +1,25 @@
-From: "redxtech" <redxtech@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: moondeck-buddy
-Date: Fri, 24 Jan 2025 07:09:07 +0000
-Message-ID: <354802.c2611751606@nixpkgs.nixlore.dev>
-In-Reply-To: <354802@nixpkgs.nixlore.dev>
-References: <354802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clang-tools: Improve wrapper script, add tests
+Date: Fri, 24 Jan 2025 09:01:16 +0000
+Message-ID: <354755.rc1928353718@nixpkgs.nixlore.dev>
+In-Reply-To: <354755.patch.09519744f1ba@nixpkgs.nixlore.dev>
+References: <354755@nixpkgs.nixlore.dev> <354755.patch.09519744f1ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354802#issuecomment-2611751606
-X-GitHub-Login: redxtech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354755#discussion_r1928353718
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened a PR to add this (#375287) a couple days ago, hopefully it doesn't take too long to get merged!
+> diff --git a/pkgs/development/compilers/llvm/common/clang-tools/default.nix b/pkgs/development/compilers/llvm/common/clang-tools/default.nix
+> @@ -10,50 +13,90 @@
+>    enableLibcxx ? false,
+>  }:
+>  
+> -stdenv.mkDerivation {
+> -  unwrapped = clang-unwrapped;
+> +let
+> +  clang-tools = stdenv.mkDerivation {
 
-@nuko2MB thanks for the snippet! I was handling the steam binary issue by setting the path in the settings file, so patching the file is a much better way to go about this, I've just updated my PR to include it!
-
-Question: would it make more sense to change the path to `/usr/bin/env steam`?
+Might be better to use finalAttrs.finalPackage than this binding, so that it still does the right thing if overridden?

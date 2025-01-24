@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpraWithNvenc: add nvjpeg support
-Date: Fri, 24 Jan 2025 11:32:42 +0000
-Message-ID: <370396.c2612306292@nixpkgs.nixlore.dev>
-In-Reply-To: <370396@nixpkgs.nixlore.dev>
-References: <370396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] positron-bin: fix build by adding openssl
+Date: Fri, 24 Jan 2025 12:26:05 +0000
+Message-ID: <370408.r2572520902@nixpkgs.nixlore.dev>
+In-Reply-To: <370408@nixpkgs.nixlore.dev>
+References: <370408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370396#issuecomment-2612306292
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370408#pullrequestreview-2572520902
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(you still need to rebase to fix the conflict)
+Approved.
+
+Reviewed-by: jbedo <jbedo@users.noreply.github.com>

@@ -1,27 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wike: fix gnome shell search integration
-Date: Fri, 24 Jan 2025 17:41:44 +0000
-Message-ID: <376292.rc1929034853@nixpkgs.nixlore.dev>
-In-Reply-To: <376292.patch.e77816dadf15@nixpkgs.nixlore.dev>
-References: <376292@nixpkgs.nixlore.dev> <376292.patch.e77816dadf15@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiowithings: 3.1.4 -> 3.1.5
+Date: Fri, 24 Jan 2025 17:41:52 +0000
+Message-ID: <376424.merged.1737740512@nixpkgs.nixlore.dev>
+In-Reply-To: <376424@nixpkgs.nixlore.dev>
+References: <376424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376292#discussion_r1929034853
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376424
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/wike/package.nix b/pkgs/by-name/wi/wike/package.nix
-> @@ -50,9 +50,13 @@ python3.pkgs.buildPythonApplication rec {
-> [...]
-> -    pygobject3
-> +  propagatedBuildInputs = [
-> +    (python3.withPackages (
-> +      pkgs: with pkgs; [
-> +        pygobject3
-> +        requests
-> +      ]
-> +    ))
-
-I don't believe this change is required, as `buildPythonApplication` and `wrapPythonProgramsIn` *should* be handling the Python packages here just fine. Were you running into issues with it?
+Merged into master as 94d29016b0aa6d718fd297a39af938c564d98aa7.

@@ -1,27 +1,37 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbtools: init at v0.5.0
-Date: Fri, 24 Jan 2025 17:03:28 +0000
-Message-ID: <374988.rc1928992641@nixpkgs.nixlore.dev>
-In-Reply-To: <374988.rc1921581893@nixpkgs.nixlore.dev>
-References: <374988@nixpkgs.nixlore.dev> <374988.rc1921581893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: add Darwin support, bump to 0.45.8
+Date: Fri, 24 Jan 2025 17:07:07 +0000
+Message-ID: <374944.c2613005295@nixpkgs.nixlore.dev>
+In-Reply-To: <374944@nixpkgs.nixlore.dev>
+References: <374944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374988#discussion_r1928992641
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374944#issuecomment-2613005295
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tb/tbtools/package.nix b/pkgs/by-name/tb/tbtools/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "tbtools";
-> +  version = "0.5.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "intel";
-> +    repo = "tbtools";
-> +    rev = "refs/tags/v${version}";
+> Since upstream's API provides a source hash, it might be nicer to update based on those:
 
-Changed it to tag.
+Here's what we get from the download source:
+```sh
+$ curl -s https://download.todesktop.com/230313mzl4w4u92/latest-linux.yml                                                                                          
+version: 0.45.2
+files:
+  - url: cursor-0.45.2-build-250123mhituoa6o-x86_64.AppImage
+    sha512: kyDkblK5SNjdQ8Oz1ZU9KamqAbXTLlYnt3icxcCnY2++6nfBNqHDDQQvbONIgtWOgnrmsN3kk+NPbjjkWpZp+w==
+    size: 154323830
+    blockMapSize: 162698
+  - url: cursor-0.45.2-build-250123mhituoa6o-amd64.deb
+    sha512: LFpJIhOiSzSkSO/kiQEFtg0tEqfibXlN56e8xy8qxJU3nOR/Ok3ztOlvfvs/HJtwo3Kii2Ys9ZwsHFIzCEbsbw==
+    size: 103114782
+  - url: cursor-0.45.2-build-250123mhituoa6o-x86_64.rpm
+    sha512: 2wqoiJ841epbnnWsZvcHEpXPGPibAngYY92o5iMbmGrsP00fXSVDKkM/SskCZRBe8GpzmzbGCA9jYM3ugEkmOQ==
+    size: 103986380
+path: cursor-0.45.2-build-250123mhituoa6o-x86_64.AppImage
+sha512: kyDkblK5SNjdQ8Oz1ZU9KamqAbXTLlYnt3icxcCnY2++6nfBNqHDDQQvbONIgtWOgnrmsN3kk+NPbjjkWpZp+w==
+releaseDate: '2025-01-23T03:28:01.712Z'
+```
+
+Those hashes look promising.

@@ -1,17 +1,19 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wike: fix gnome shell search integration
-Date: Fri, 24 Jan 2025 16:02:20 +0000
-Message-ID: <376292.r2573036368@nixpkgs.nixlore.dev>
-In-Reply-To: <376292@nixpkgs.nixlore.dev>
-References: <376292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.victoriametrics-logs-datasource: init at 0.14.3
+Date: Fri, 24 Jan 2025 16:06:04 +0000
+Message-ID: <376400.c2612880762@nixpkgs.nixlore.dev>
+In-Reply-To: <376400@nixpkgs.nixlore.dev>
+References: <376400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376292#pullrequestreview-2573036368
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376400#issuecomment-2612880762
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm assuming that's because `patchPythonScript` seems to only patch in the correct Python path, rather than running `makeWrapper` -- which would mean it's missing some of the variables from `wrapGAppsHook`
+https://github.com/VictoriaMetrics/victorialogs-datasource/pull/214
 
-Also: could the formatting changes here be removed? Files nowadays should be using `nixfmt-rfc-style` where possible, which it seems this was previously
+looks like that there will be finally a signed version if i understand the PR correctly (not yet visible on the market)
+
+I was waiting for similar for the metrics datasource.

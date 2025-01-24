@@ -1,29 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "amesgen" <amesgen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shader-slang: 2025.3 -> 2025.3.1
-Date: Fri, 24 Jan 2025 09:41:50 +0000
-Message-ID: <376342.c2612084524@nixpkgs.nixlore.dev>
-In-Reply-To: <376342@nixpkgs.nixlore.dev>
-References: <376342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-dash: 4.9.0 -> 4.9.1
+Date: Fri, 24 Jan 2025 09:46:40 +0000
+Message-ID: <376337.r2572176618@nixpkgs.nixlore.dev>
+In-Reply-To: <376337@nixpkgs.nixlore.dev>
+References: <376337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376342#issuecomment-2612084524
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376337#pullrequestreview-2572176618
+X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 376342`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- shader-slang
-- shader-slang.debug
-- shader-slang.dev
-- shader-slang.doc
+Reviewed-by: amesgen <amesgen@users.noreply.github.com>

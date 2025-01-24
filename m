@@ -1,19 +1,26 @@
-From: "nullcubee" <nullcubee@users.noreply.github.com>
+From: "aschleck" <aschleck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hatch: skip more hatch test failures on darwin
-Date: Fri, 24 Jan 2025 05:11:39 +0000
-Message-ID: <375934.r2571654390@nixpkgs.nixlore.dev>
-In-Reply-To: <375934@nixpkgs.nixlore.dev>
-References: <375934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blast-bin: 2.14.1 -> 2.16.0
+Date: Fri, 24 Jan 2025 05:17:06 +0000
+Message-ID: <376021.c2611620130@nixpkgs.nixlore.dev>
+In-Reply-To: <376021@nixpkgs.nixlore.dev>
+References: <376021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375934#pullrequestreview-2571654390
-X-GitHub-Login: nullcubee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376021#issuecomment-2611620130
+X-GitHub-Login: aschleck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Diff LGTM! Probably should get @onny's feedback on this as well since they're the maintainer?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: nullcubee <nullcubee@users.noreply.github.com>
+Command: `nixpkgs-review pr 376021`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- blast-bin

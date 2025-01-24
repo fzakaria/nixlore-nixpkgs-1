@@ -1,32 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kanidm_1_4: 1.4.5 -> 1.4.6
-Date: Fri, 24 Jan 2025 03:12:30 +0000
-Message-ID: <376293.patch.eb6e571e483b@nixpkgs.nixlore.dev>
-In-Reply-To: <376293@nixpkgs.nixlore.dev>
-References: <376293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] kanidm: 1.4.5 -> 1.4.6
+Date: Fri, 24 Jan 2025 03:17:57 +0000
+Message-ID: <376286.c2611460627@nixpkgs.nixlore.dev>
+In-Reply-To: <376286@nixpkgs.nixlore.dev>
+References: <376286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376293/commits/eb6e571e483b6d1161733659adbbd642dd55b461
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376286#issuecomment-2611460627
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kanidm/1_4.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+kanidm.passthru.tests.kanidm on x86_64-linux
+/nix/store/8jns69y4hhnlbn6c5wmq1npdny4myjc6-vm-test-run-kanidm
 
-diff --git a/pkgs/by-name/ka/kanidm/1_4.nix b/pkgs/by-name/ka/kanidm/1_4.nix
-index 7c4ada64db24..1b1b941905bf 100644
---- a/pkgs/by-name/ka/kanidm/1_4.nix
-+++ b/pkgs/by-name/ka/kanidm/1_4.nix
-@@ -1,6 +1,6 @@
- import ./generic.nix {
--  version = "1.4.5";
--  hash = "sha256-0nn/ZyjkLXWXBZasNhbeEynEN52cmZQAcgg3hLmRpdo=";
--  cargoHash = "sha256-9ZB9PwVnqoCRMFXOY7ejh76hmOg7cjVpnjgJfh8aXGI=";
-+  version = "1.4.6";
-+  hash = "sha256-pjJyq52wO5p34LN2Jmt0npgWBDcWin8gIX4skZ7Ff8E=";
-+  cargoHash = "sha256-XyyvXxZOvaxSzH8Jd23IxE4Wyd/6h5N3HRVEvdQ8RtY=";
-   patchDir = ./patches/1_4;
- }
+both tests on aarch64-linux
+/nix/store/9p6x3lvnndpn5mcgbyp0xmh4pbbcksi9-vm-test-run-kanidm
+/nix/store/6zyqb2h7a1mj7dnqj4xk94s7b204ym6g-vm-test-run-kanidm-provisioning

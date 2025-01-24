@@ -1,17 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] showmethekey: 1.18.0 -> 1.18.1
-Date: Fri, 24 Jan 2025 21:11:32 +0000
-Message-ID: <376374.r2573582791@nixpkgs.nixlore.dev>
-In-Reply-To: <376374@nixpkgs.nixlore.dev>
-References: <376374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: correct versionCheckHook use
+Date: Fri, 24 Jan 2025 21:11:33 +0000
+Message-ID: <376275.r2573561952@nixpkgs.nixlore.dev>
+In-Reply-To: <376275@nixpkgs.nixlore.dev>
+References: <376275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376374#pullrequestreview-2573582791
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376275#pullrequestreview-2573561952
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Suggestion on the HOME-desiring ones
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

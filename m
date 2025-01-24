@@ -1,12 +1,12 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mise: add usage compatibility test
-Date: Fri, 24 Jan 2025 13:49:00 +0000
-Message-ID: <369951.c2612574312@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jan 2025 13:49:04 +0000
+Message-ID: <369951.c2612574474@nixpkgs.nixlore.dev>
 In-Reply-To: <369951@nixpkgs.nixlore.dev>
 References: <369951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369951#issuecomment-2612574312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369951#issuecomment-2612574474
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

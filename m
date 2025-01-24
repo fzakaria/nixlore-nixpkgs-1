@@ -1,45 +1,46 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] envision-unwrapped: correct versionCheckHook use
-Date: Fri, 24 Jan 2025 01:18:30 +0000
-Message-ID: <376275.patch.0de44d11428f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] gollama: correct versionCheckHook use
+Date: Fri, 24 Jan 2025 01:18:31 +0000
+Message-ID: <376275.patch.2c9593b5a3b2@nixpkgs.nixlore.dev>
 In-Reply-To: <376275@nixpkgs.nixlore.dev>
 References: <376275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376275/commits/0de44d11428f73b05897146bbe74828c9ed100b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376275/commits/2c9593b5a3b217ad9390c95ecf67318cdfcf2377
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/en/envision-unwrapped/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/by-name/go/gollama/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/en/envision-unwrapped/package.nix b/pkgs/by-name/en/envision-unwrapped/package.nix
-index de64e6eb852e..7260bf80d51e 100644
---- a/pkgs/by-name/en/envision-unwrapped/package.nix
-+++ b/pkgs/by-name/en/envision-unwrapped/package.nix
-@@ -67,7 +67,6 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config
-     rustPlatform.cargoSetupHook
-     rustc
--    versionCheckHook
-     wrapGAppsHook4
-   ];
+diff --git a/pkgs/by-name/go/gollama/package.nix b/pkgs/by-name/go/gollama/package.nix
+index 30e4006a656d..75e97c841c7d 100644
+--- a/pkgs/by-name/go/gollama/package.nix
++++ b/pkgs/by-name/go/gollama/package.nix
+@@ -16,6 +16,11 @@ buildGoModule rec {
+     hash = "sha256-7wCBflX34prZJl4HhZUU2a2qHxaBs1fMKHpwE0vX1GE=";
+   };
  
-@@ -87,6 +86,14 @@ stdenv.mkDerivation (finalAttrs: {
-     zlib
-   ];
- 
-+  # FIXME: error when running `env -i envision`:
-+  # "HOME env var not defined: NotPresent"
-+  doInstallCheck = false;
-+  versionCheckProgram = "${placeholder "out"}/bin/envision";
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
++  postPatch = ''
++    substituteInPlace main.go \
++      --replace-fail 'Version = "1.28.0"' 'Version = "${version}"'
++  '';
 +
-   postInstall = ''
-     wrapProgram $out/bin/envision \
-       --prefix PATH : "${lib.makeBinPath [ gdb ]}"
+   vendorHash = "sha256-Y5yg54em+vqoWXxS3JVQVPEM+fLXgoblmY+48WpxSCQ=";
+ 
+   doCheck = false;
+@@ -25,7 +30,10 @@ buildGoModule rec {
+     "-w"
+   ];
+ 
+-  nativeInputChecks = [
++  # FIXME: error when running `env -i gollama`:
++  # "Error initializing logging: $HOME is not defined"
++  doInstallCheck = false;
++  nativeInstallCheckInputs = [
+     versionCheckHook
+   ];
+ 

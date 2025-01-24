@@ -1,17 +1,28 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-cli: init at 0.10.7
-Date: Fri, 24 Jan 2025 13:29:09 +0000
-Message-ID: <373754.c2612534051@nixpkgs.nixlore.dev>
-In-Reply-To: <373754@nixpkgs.nixlore.dev>
-References: <373754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] simplenote: init at version 2.22.2
+Date: Fri, 24 Jan 2025 14:37:55 +0000
+Message-ID: <373955.rc1928781399@nixpkgs.nixlore.dev>
+In-Reply-To: <373955.patch.7cb83a9460e6@nixpkgs.nixlore.dev>
+References: <373955@nixpkgs.nixlore.dev> <373955.patch.7cb83a9460e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373754#issuecomment-2612534051
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373955#discussion_r1928781399
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR looks good, ive used a similar approach somewhere else and here was the problem.
-When stalwart updates, and the hashes are not updated then this will break.
-I dont think its a showstopper we just have to be cognizant of the fact that this needs to be updated as well everytime stalwart is updated until the update script in stalwart takes care of this package as well.
+> diff --git a/pkgs/by-name/si/simplenote/package.nix b/pkgs/by-name/si/simplenote/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  desktopItems = [
+> +    makeDesktopItem
+> +    {
+> +      name = pname;
+> +      exec = pname;
+> +      icon = "simplenote";
+> +      description = "The simplest way to keep notes";
+> +
+
+```suggestion
+```

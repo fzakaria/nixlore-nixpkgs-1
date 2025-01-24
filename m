@@ -1,47 +1,90 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stretchly: 1.16.0 -> 1.17.2
-Date: Fri, 24 Jan 2025 12:44:15 +0000
-Message-ID: <376379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stretchly: 1.16.0 -> 1.17.2
+Date: Fri, 24 Jan 2025 12:44:16 +0000
+Message-ID: <376379.patch.80223d5e0c5b@nixpkgs.nixlore.dev>
+In-Reply-To: <376379@nixpkgs.nixlore.dev>
+References: <376379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376379/commits/80223d5e0c5bef1b22bfce1721b9a54839b965d2
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix : https://github.com/NixOS/nixpkgs/issues/376368
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/st/stretchly/package.nix | 32 +++++++++------------------
+ 1 file changed, 11 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376379
-base-commit: e57ede447bea3601fe231895949804cf490bcd0c
+diff --git a/pkgs/by-name/st/stretchly/package.nix b/pkgs/by-name/st/stretchly/package.nix
+index b921992f6817..684cf57eadc2 100644
+--- a/pkgs/by-name/st/stretchly/package.nix
++++ b/pkgs/by-name/st/stretchly/package.nix
+@@ -4,18 +4,17 @@
+   fetchurl,
+   makeWrapper,
+   electron,
+-  common-updater-scripts,
+-  writeShellScript,
+   makeDesktopItem,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "stretchly";
+-  version = "1.16.0";
++  version = "1.17.2";
+ 
+   src = fetchurl {
+     url = "https://github.com/hovancik/stretchly/releases/download/v${finalAttrs.version}/stretchly-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-gOMUXGldtZUfqLABJHfbToYe0pcAn8dRWEFxCi/gY9Y=";
++    hash = "sha256-IsVmdsmLfNkZ7B9i8TjTHMymsmYLJY5AJleAoEwnUKk=";
+   };
+ 
+   icon = fetchurl {
+@@ -40,19 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
+-  passthru = {
+-    updateScript = writeShellScript "update-stretchly" ''
+-      set -eu -o pipefail
+-
+-      # get the latest release version
+-      latest_version=$(curl -s https://api.github.com/repos/hovancik/stretchly/releases/latest | jq --raw-output .tag_name | sed -e 's/^v//')
+-
+-      echo "updating to $latest_version..."
+-
+-      ${common-updater-scripts}/bin/update-source-version stretchly "$latest_version"
+-    '';
+-  };
+-
+   desktopItem = makeDesktopItem {
+     name = finalAttrs.pname;
+     exec = finalAttrs.pname;
+@@ -62,7 +48,11 @@ stdenv.mkDerivation (finalAttrs: {
+     categories = [ "Utility" ];
+   };
+ 
+-  meta = with lib; {
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
+     description = "Break time reminder app";
+     longDescription = ''
+       stretchly is a cross-platform electron app that reminds you to take
+@@ -73,9 +63,9 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     homepage = "https://hovancik.net/stretchly";
+     downloadPage = "https://hovancik.net/stretchly/downloads/";
+-    license = licenses.bsd2;
+-    maintainers = with maintainers; [ _1000101 ];
+-    platforms = platforms.linux;
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ _1000101 ];
++    platforms = lib.platforms.linux;
+     mainProgram = "stretchly";
+   };
+ })

@@ -1,15 +1,19 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] percona-xtrabackup: 8.0.35-31 -> 8.0.35-32
-Date: Fri, 24 Jan 2025 11:55:47 +0000
-Message-ID: <376357.c2612351568@nixpkgs.nixlore.dev>
-In-Reply-To: <376357@nixpkgs.nixlore.dev>
-References: <376357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snx-rs: 2.2.3 -> 2.9.0
+Date: Fri, 24 Jan 2025 11:57:17 +0000
+Message-ID: <376344.c2612354076@nixpkgs.nixlore.dev>
+In-Reply-To: <376344@nixpkgs.nixlore.dev>
+References: <376344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376357#issuecomment-2612351568
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376344#issuecomment-2612354076
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently working on a change that _might_ simplify introducing an updateScript
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376344`

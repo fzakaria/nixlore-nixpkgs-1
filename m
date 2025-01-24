@@ -1,40 +1,29 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.drafthorse: 2.4.0 -> 2025.1.0
-Date: Fri, 24 Jan 2025 02:26:29 +0000
-Message-ID: <376288.patch.5ea5a69947c1@nixpkgs.nixlore.dev>
-In-Reply-To: <376288@nixpkgs.nixlore.dev>
-References: <376288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pylibjpeg-openjpeg: unbreak by lifting poetry-core version bounds
+Date: Fri, 24 Jan 2025 02:27:28 +0000
+Message-ID: <376244.c2611410164@nixpkgs.nixlore.dev>
+In-Reply-To: <376244@nixpkgs.nixlore.dev>
+References: <376244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376288/commits/5ea5a69947c133f0245b09a2c3478cc06cb55d6b
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376244#issuecomment-2611410164
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pretix/python-drafthorse/compare/2.4.0...2025.1.0
----
- pkgs/development/python-modules/drafthorse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/drafthorse/default.nix b/pkgs/development/python-modules/drafthorse/default.nix
-index 4efde1b74bb8..81874cc6017a 100644
---- a/pkgs/development/python-modules/drafthorse/default.nix
-+++ b/pkgs/development/python-modules/drafthorse/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "drafthorse";
--  version = "2.4.0";
-+  version = "2025.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pretix";
-     repo = "python-drafthorse";
-     rev = version;
--    hash = "sha256-3W5rQ0YhyhIoZ+KsaOjlEJOrcoejPoTIJaylK7DOwKc=";
-+    hash = "sha256-v4yN2VHSA6pOXCSHscHIECeQchZkzH+/Hal4JwGXh74=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376244`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pylibjpeg-openjpeg
+- python312Packages.pylibjpeg-openjpeg.dist
+- python313Packages.pylibjpeg-openjpeg
+- python313Packages.pylibjpeg-openjpeg.dist

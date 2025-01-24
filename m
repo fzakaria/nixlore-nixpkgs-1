@@ -1,51 +1,155 @@
-From: "TheRealRobin" <TheRealRobin@users.noreply.github.com>
+From: "Robin" <boehnrobin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] add package for teamspeak 6 client
-Date: Fri, 24 Jan 2025 01:11:08 +0000
-Message-ID: <376274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] add package for teamspeak 6 beta, mostly copied from teamspeak5_client package
+Date: Fri, 24 Jan 2025 01:11:09 +0000
+Message-ID: <376274.patch.f5560729cca4@nixpkgs.nixlore.dev>
+In-Reply-To: <376274@nixpkgs.nixlore.dev>
+References: <376274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376274/commits/f5560729cca49d6242d79abbc630ecf976c7979c
 X-GitHub-Login: TheRealRobin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have created a new package for the client of the new TeamSpeak 6 beta (see changelog [here](https://community.teamspeak.com/t/teamspeak-6-0-0-beta1-screen-camera-sharing-communities-design-overhaul/54925/1))
-
-It is mostly copy-pasted from the teamspeak5_client package. The changes are rather trivial, just the changed URL and hash, and I added libGL and xorg.libXtst, which fixed the application not starting correctly.
-
-I would welcome if anyone could verify that it also works for them, but I have tested the basic functionality of the application and everything seems to work mostly fine, given it is still in beta. If there are any questions, I would be happy to discuss. For example, it would also be possible to merge this change into the existing teamspeak5_client package. But because of the major version increase, I think it might be more appropriate as a new package,
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../instant-messengers/teamspeak/client6.nix  | 117 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   1 +
+ 2 files changed, 118 insertions(+)
+ create mode 100644 pkgs/applications/networking/instant-messengers/teamspeak/client6.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376274
-base-commit: 56e812701a4b8fb0fe671d043687a30f7bb2ff8c
+diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/client6.nix b/pkgs/applications/networking/instant-messengers/teamspeak/client6.nix
+new file mode 100644
+index 000000000000..7db971c3e6c3
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/teamspeak/client6.nix
+@@ -0,0 +1,117 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  autoPatchelfHook,
++  copyDesktopItems,
++  makeDesktopItem,
++  makeWrapper,
++  alsa-lib,
++  at-spi2-atk,
++  atk,
++  cairo,
++  cups,
++  dbus,
++  gcc-unwrapped,
++  gdk-pixbuf,
++  glib,
++  gtk3,
++  libdrm,
++  libnotify,
++  libpulseaudio,
++  libxkbcommon,
++  libgbm,
++  libGL,
++  nss,
++  udev,
++  xorg,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "teamspeak6-client";
++  version = "6.0.0-beta1";
++
++  src = fetchurl {
++    # check https://teamspeak.com/en/downloads/#ts5 for version and checksum
++    url = "https://files.teamspeak-services.com/pre_releases/client/${version}/teamspeak-client.tar.gz";
++    sha256 = "1zla5657kydjxy2mwn02azk4m9a2kzgxc0dzv0j57xs0702jz458";
++  };
++
++  sourceRoot = ".";
++
++  propagatedBuildInputs = [
++    alsa-lib
++    at-spi2-atk
++    atk
++    cairo
++    cups.lib
++    dbus
++    gcc-unwrapped.lib
++    gdk-pixbuf
++    glib
++    gtk3
++    libdrm
++    libnotify
++    libpulseaudio
++    libxkbcommon
++    libgbm
++    nss
++    xorg.libX11
++    xorg.libXScrnSaver
++    xorg.libXdamage
++    xorg.libXfixes
++    xorg.libxshmfence
++    xorg.libXtst
++  ];
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    copyDesktopItems
++    makeWrapper
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "TeamSpeak";
++      exec = "TeamSpeak";
++      icon = pname;
++      desktopName = pname;
++      comment = "TeamSpeak Voice Communication Client";
++      categories = [
++        "Audio"
++        "AudioVideo"
++        "Chat"
++        "Network"
++      ];
++    })
++  ];
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/share/${pname} $out/share/icons/hicolor/64x64/apps/
++
++    cp -a * $out/share/${pname}
++    cp logo-256.png $out/share/icons/hicolor/64x64/apps/${pname}.png
++
++    makeWrapper $out/share/${pname}/TeamSpeak $out/bin/TeamSpeak \
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ udev libGL ]}"
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "TeamSpeak voice communication tool (beta version)";
++    homepage = "https://teamspeak.com/";
++    license = {
++      fullName = "Teamspeak client license";
++      url = "https://www.teamspeak.com/en/privacy-and-terms/";
++      free = false;
++    };
++    maintainers = with maintainers; [ jojosch ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 257671f33092..d88bf9a7126e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15305,6 +15305,7 @@ with pkgs;
+ 
+   tamgamp.lv2 = callPackage ../applications/audio/tamgamp.lv2 { };
+ 
++  teamspeak6_client = callPackage ../applications/networking/instant-messengers/teamspeak/client6.nix { };
+   teamspeak5_client = callPackage ../applications/networking/instant-messengers/teamspeak/client5.nix { };
+   teamspeak_server = callPackage ../applications/networking/instant-messengers/teamspeak/server.nix { };
+ 

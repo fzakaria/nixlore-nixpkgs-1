@@ -1,15 +1,26 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: disallow packaging plugins that are already in luaPackages
-Date: Fri, 24 Jan 2025 13:42:20 +0000
-Message-ID: <376370.r2572678428@nixpkgs.nixlore.dev>
-In-Reply-To: <376370@nixpkgs.nixlore.dev>
-References: <376370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limo: 1.0.11 > 1.1
+Date: Fri, 24 Jan 2025 13:42:47 +0000
+Message-ID: <376325.c2612561122@nixpkgs.nixlore.dev>
+In-Reply-To: <376325@nixpkgs.nixlore.dev>
+References: <376325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376370#pullrequestreview-2572678428
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376325#issuecomment-2612561122
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376325`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- limo

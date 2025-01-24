@@ -1,32 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fedistar: init at 1.11.0
-Date: Fri, 24 Jan 2025 19:17:34 +0000
-Message-ID: <366043.r2573413370@nixpkgs.nixlore.dev>
-In-Reply-To: <366043@nixpkgs.nixlore.dev>
-References: <366043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.@commitlint/config-conventional: drop
+Date: Fri, 24 Jan 2025 23:43:16 +0000
+Message-ID: <365679.r2573802186@nixpkgs.nixlore.dev>
+In-Reply-To: <365679@nixpkgs.nixlore.dev>
+References: <365679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366043#pullrequestreview-2573413370
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365679#pullrequestreview-2573802186
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Binary works and changes LGTM, thanks!
+Lgtm. The other feedback looks like a nitpick, and you've provided a reason for ignoring it, so I'll approve this. However, I don't have the hardware to test this atm.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 366043`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fedistar
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>

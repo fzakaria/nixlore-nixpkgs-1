@@ -1,41 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python313Packages.homeassistant-stubs: 2025.1.3 -> 2025.1.4
-Date: Fri, 24 Jan 2025 17:52:25 +0000
-Message-ID: <376456.patch.2c5b02382fa4@nixpkgs.nixlore.dev>
-In-Reply-To: <376456@nixpkgs.nixlore.dev>
-References: <376456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wike: fix gnome shell search integration
+Date: Fri, 24 Jan 2025 17:53:07 +0000
+Message-ID: <376292.rc1929046827@nixpkgs.nixlore.dev>
+In-Reply-To: <376292.rc1929034853@nixpkgs.nixlore.dev>
+References: <376292@nixpkgs.nixlore.dev> <376292.rc1929034853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376456/commits/2c5b02382fa4978b69cb17a72e3e15b5aaade35f
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376292#discussion_r1929046827
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KapJI/homeassistant-stubs/releases/tag/2025.1.4
----
- pkgs/servers/home-assistant/stubs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/wi/wike/package.nix b/pkgs/by-name/wi/wike/package.nix
+> @@ -50,9 +50,13 @@ python3.pkgs.buildPythonApplication rec {
+> [...]
+> -    pygobject3
+> +  propagatedBuildInputs = [
+> +    (python3.withPackages (
+> +      pkgs: with pkgs; [
+> +        pygobject3
+> +        requests
+> +      ]
+> +    ))
 
-diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
-index dc5b7981c4ce..f375854db3bc 100644
---- a/pkgs/servers/home-assistant/stubs.nix
-+++ b/pkgs/servers/home-assistant/stubs.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "homeassistant-stubs";
--  version = "2025.1.3";
-+  version = "2025.1.4";
-   pyproject = true;
- 
-   disabled = python.version != home-assistant.python.version;
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "KapJI";
-     repo = "homeassistant-stubs";
-     rev = "refs/tags/${version}";
--    hash = "sha256-4cCwhumj6VFSvuWtCqpQ4AzbgK4LmWSM9GCqkI4kZpg=";
-+    hash = "sha256-ysebkp0wrCGHRuHZMY6P4ftcth3gsHwtRcSGUN/7noI=";
-   };
- 
-   build-system = [
+yep, without doing that I get the "ModuleNotFound" error for "gi". On the Matrix room, someone mentioned that they needed to use python3.withPackages in order for stuff to work, and when I did this, I could proceed with another issue which was solved with wrapGapp, now wrapPythonProgramsIn.

@@ -1,10 +1,10 @@
 From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnome-control-center: takges ages to start up
-Date: Fri, 24 Jan 2025 07:10:15 +0000
-Message-ID: <376316@nixpkgs.nixlore.dev>
+Subject: PACKAGENAME: BUG TITLE
+Date: Fri, 24 Jan 2025 07:10:44 +0000
+Message-ID: <376317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376317
 X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,8 +19,6 @@ Please select a version.
 Launching `gnome-control-center` after it has not been launched for a few seconds takes multiple seconds of waiting before a window appears.
 
 https://github.com/user-attachments/assets/c23365c4-c305-4242-a842-6d269210815a
-
-In this video, only the first launch is delayed, but if I wait slightly longer before relaunching, the issue reoccurs.
 
 ### Steps to reproduce
 
@@ -62,7 +60,6 @@ Also happens with KGX
 @hedning 
 @jtojnar 
 @dasj19 
-
 ---
 
 **Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
@@ -82,4 +79,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/376316
+GitHub: https://github.com/NixOS/nixpkgs/issues/376317

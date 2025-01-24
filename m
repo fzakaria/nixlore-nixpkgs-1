@@ -1,15 +1,19 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkite-agent: 3.87.1 -> 3.88.0
-Date: Thu, 23 Jan 2025 22:18:18 +0000
-Message-ID: <366291.closed.1737670698@nixpkgs.nixlore.dev>
-In-Reply-To: <366291@nixpkgs.nixlore.dev>
-References: <366291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] your_spotify: 1.11.0 -> 1.12.0
+Date: Fri, 24 Jan 2025 00:13:34 +0000
+Message-ID: <366529.r2571381766@nixpkgs.nixlore.dev>
+In-Reply-To: <366529@nixpkgs.nixlore.dev>
+References: <366529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366291
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366529#pullrequestreview-2571381766
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+Thanks!
+
+Please rebase

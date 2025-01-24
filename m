@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "cything" <cything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] museum: 0.9.53 -> 0.9.81
-Date: Thu, 23 Jan 2025 23:56:56 +0000
-Message-ID: <374600.rc1927873753@nixpkgs.nixlore.dev>
-In-Reply-To: <374600.patch.b41bfbe21792@nixpkgs.nixlore.dev>
-References: <374600@nixpkgs.nixlore.dev> <374600.patch.b41bfbe21792@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jan 2025 00:22:31 +0000
+Message-ID: <374600.rc1927917228@nixpkgs.nixlore.dev>
+In-Reply-To: <374600.rc1927873753@nixpkgs.nixlore.dev>
+References: <374600@nixpkgs.nixlore.dev> <374600.rc1927873753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374600#discussion_r1927873753
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374600#discussion_r1927917228
+X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      "--version-regex"
 > +      "photos-(.*)"
 
-```suggestion
-      "photos-v(.*)"
-```
+done. thanks!

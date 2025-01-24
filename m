@@ -1,47 +1,63 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.hlchunk-nvim: init at 2024-11-23
-Date: Fri, 24 Jan 2025 07:04:16 +0000
-Message-ID: <376315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.hlchunk-nvim: init at 2024-11-23
+Date: Fri, 24 Jan 2025 07:04:17 +0000
+Message-ID: <376315.patch.cb4ebf996d1c@nixpkgs.nixlore.dev>
+In-Reply-To: <376315@nixpkgs.nixlore.dev>
+References: <376315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376315/commits/cb4ebf996d1c69f428490d4ecb8b23b44b237439
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [hlchunk.nvim](https://github.com/shellRaining/hlchunk.nvim), a neovim plugin to highlight the indent line and the current chunk (context).
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../applications/editors/vim/plugins/generated.nix | 14 +++++++++++++-
+ .../editors/vim/plugins/vim-plugin-names           |  1 +
+ 2 files changed, 14 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376315
-base-commit: 250bc427aacab0114e22bca8fd24f5a59c46852e
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index af82ec225bc4..61d5aea42d93 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -5219,6 +5219,18 @@ final: prev:
+     meta.homepage = "https://github.com/pimalaya/himalaya-vim/";
+   };
+ 
++  hlchunk-nvim = buildVimPlugin {
++    pname = "hlchunk.nvim";
++    version = "2024-11-23";
++    src = fetchFromGitHub {
++      owner = "shellRaining";
++      repo = "hlchunk.nvim";
++      rev = "5465dd33ade8676d63f6e8493252283060cd72ca";
++      sha256 = "0vksi1idliaxk5l3hksfhhbps4sw6d8lk58m5ja4wrnmjxz5b5bz";
++    };
++    meta.homepage = "https://github.com/shellRaining/hlchunk.nvim/";
++  };
++
+   hlint-refactor-vim = buildVimPlugin {
+     pname = "hlint-refactor-vim";
+     version = "2015-12-05";
+@@ -10458,7 +10470,7 @@ final: prev:
+     meta.homepage = "https://github.com/salkin-mada/openscad.nvim/";
+   };
+ 
+-  orgmode = buildVimPlugin {
++  orgmode = buildNeovimPlugin {
+     pname = "orgmode";
+     version = "2025-01-19";
+     src = fetchFromGitHub {
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 0a373bd6064a..79b1ab4364e7 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -432,6 +432,7 @@ https://github.com/RaafatTurki/hex.nvim/,HEAD,
+ https://github.com/Yggdroot/hiPairs/,,
+ https://github.com/tzachar/highlight-undo.nvim/,HEAD,
+ https://github.com/pimalaya/himalaya-vim/,,
++https://github.com/shellRaining/hlchunk.nvim/,HEAD,
+ https://github.com/mpickering/hlint-refactor-vim/,,
+ https://github.com/calops/hmts.nvim/,,
+ https://github.com/edluffy/hologram.nvim/,,

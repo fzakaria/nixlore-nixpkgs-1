@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages.libunwind: add fake libgcc
-Date: Fri, 24 Jan 2025 16:50:08 +0000
-Message-ID: <330037.rc1928974150@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jan 2025 17:03:52 +0000
+Message-ID: <330037.rc1928993065@nixpkgs.nixlore.dev>
 In-Reply-To: <330037.rc1928279262@nixpkgs.nixlore.dev>
 References: <330037@nixpkgs.nixlore.dev> <330037.rc1928279262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330037#discussion_r1928974150
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330037#discussion_r1928993065
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              ln -s ${rustc-unwrapped.llvmPackages.libunwind}/lib/libunwind.so $out/lib/libgcc_s.so
 > +              ln -s ${rustc-unwrapped.llvmPackages.libunwind}/lib/libunwind.so $out/lib/libgcc_s.so.1
 
-I found the original block:
-https://github.com/gentoo/gentoo/blob/fefcc699604e1f6a29b29a612d39edd7e019b0e0/dev-lang/rust/rust-1.78.0.ebuild#L284-L301
+Thanks, please update that comment.

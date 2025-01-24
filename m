@@ -1,30 +1,26 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python3Packages.buildPythonPackage: remove ineffective outputs cleanAttrs
-Date: Fri, 24 Jan 2025 12:00:39 +0000
-Message-ID: <376372.patch.bc122a602a1c@nixpkgs.nixlore.dev>
-In-Reply-To: <376372@nixpkgs.nixlore.dev>
-References: <376372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snx-rs: 2.2.3 -> 2.9.0
+Date: Fri, 24 Jan 2025 12:01:00 +0000
+Message-ID: <376344.c2612361023@nixpkgs.nixlore.dev>
+In-Reply-To: <376344@nixpkgs.nixlore.dev>
+References: <376344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376372/commits/bc122a602a1c8f54fcf3e82ad4ccffecfa8efec8
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376344#issuecomment-2612361023
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/python/mk-python-derivation.nix | 1 -
- 1 file changed, 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index 046aa5e604ca..b3ef73804311 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -106,7 +106,6 @@ let
-     "doInstallCheck"
-     "pyproject"
-     "format"
--    "outputs"
-     "stdenv"
-     "dependencies"
-     "optional-dependencies"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376344`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- snx-rs

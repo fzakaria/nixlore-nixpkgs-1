@@ -1,67 +1,27 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/pay-respects: fix environment config
-Date: Fri, 24 Jan 2025 17:39:54 +0000
-Message-ID: <376453.patch.41f6c055043e@nixpkgs.nixlore.dev>
-In-Reply-To: <376453@nixpkgs.nixlore.dev>
-References: <376453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wike: fix gnome shell search integration
+Date: Fri, 24 Jan 2025 17:41:44 +0000
+Message-ID: <376292.rc1929034853@nixpkgs.nixlore.dev>
+In-Reply-To: <376292.patch.e77816dadf15@nixpkgs.nixlore.dev>
+References: <376292@nixpkgs.nixlore.dev> <376292.patch.e77816dadf15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376453/commits/41f6c055043e3584dd532306ee07c877143bda1c
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376292#discussion_r1929034853
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unable to build flake since this was introduced, seems it clobbers other
-configuration attributes.
----
- nixos/modules/programs/pay-respects.nix | 25 ++++++++++++++-----------
- 1 file changed, 14 insertions(+), 11 deletions(-)
+> diff --git a/pkgs/by-name/wi/wike/package.nix b/pkgs/by-name/wi/wike/package.nix
+> @@ -50,9 +50,13 @@ python3.pkgs.buildPythonApplication rec {
+> [...]
+> -    pygobject3
+> +  propagatedBuildInputs = [
+> +    (python3.withPackages (
+> +      pkgs: with pkgs; [
+> +        pygobject3
+> +        requests
+> +      ]
+> +    ))
 
-diff --git a/nixos/modules/programs/pay-respects.nix b/nixos/modules/programs/pay-respects.nix
-index fe4a2610903b..c44fec300851 100644
---- a/nixos/modules/programs/pay-respects.nix
-+++ b/nixos/modules/programs/pay-respects.nix
-@@ -8,11 +8,11 @@ let
-   inherit (lib)
-     getExe
-     isBool
-+    listToAttrs
-     literalExpression
-     maintainers
-     mkEnableOption
-     mkIf
--    mkMerge
-     mkOption
-     mkPackageOption
-     optionalString
-@@ -169,16 +169,19 @@ in
-           "url"
-           "model"
-         ];
--    environment = mkMerge (
--      [
--        {
--          systemPackages = [ finalPackage ];
--        }
--      ]
--      ++ map (rule: {
--        etc."xdg/pay-respects/rules/${rule.command}.toml".source = generate "${rule.command}.toml" rule;
--      }) cfg.runtimeRules
--    );
-+
-+    environment = {
-+      etc = listToAttrs (
-+        map (rule: {
-+          name = "xdg/pay-respects/rules/${rule.command}.toml";
-+          value = {
-+            source = generate "${rule.command}.toml" rule;
-+          };
-+        }) cfg.runtimeRules
-+      );
-+
-+      systemPackages = [ finalPackage ];
-+    };
- 
-     programs = {
-       bash.interactiveShellInit = initScript "bash";
+I don't believe this change is required, as `buildPythonApplication` and `wrapPythonProgramsIn` *should* be handling the Python packages here just fine. Were you running into issues with it?

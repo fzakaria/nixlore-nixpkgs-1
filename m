@@ -1,27 +1,53 @@
-From: "pcboy" <pcboy@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harlequin: 1.25.2-unstable-2024-12-30 -> 2.0.0
-Date: Fri, 24 Jan 2025 01:44:20 +0000
-Message-ID: <376079.rc1927972535@nixpkgs.nixlore.dev>
-In-Reply-To: <376079.rc1927755841@nixpkgs.nixlore.dev>
-References: <376079@nixpkgs.nixlore.dev> <376079.rc1927755841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] electron-cash: 4.3.1 -> 4.4.2, fix build and tests
+Date: Fri, 24 Jan 2025 01:50:21 +0000
+Message-ID: <376281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376079#discussion_r1927972535
-X-GitHub-Login: pcboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376281
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/harlequin/package.nix b/pkgs/by-name/ha/harlequin/package.nix
-> @@ -65,15 +66,11 @@ python3Packages.buildPythonApplication rec {
-> [...]
-> -    ++ (with python3Packages; [
-> -      pytest-asyncio
-> -      pytestCheckHook
-> -    ]);
-> +  nativeCheckInputs = with python3Packages; [
-> +    pytest-asyncio
-> +    pytestCheckHook
-> +    versionCheckHook
+Supersedes #346047 (stalled)
+Previous work #352956 (cc @itepastra)
+Fixes #375805
 
-Thank you, updated :+1:
+Now it runs without any warning or error. I'm not sure which part uses `libsecp256k1` so I cannot specifically test this functionality. But it should work now.
+
+TODO: Need a backport. But since libsecp256k1 is 0.5.1 on 24.11, manual tweak is required.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376281
+base-commit: 7a6f69be2e4bfe6f8ea65e29e29819870d811175

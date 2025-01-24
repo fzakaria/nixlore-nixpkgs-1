@@ -1,17 +1,29 @@
-From: "pschmitt" <pschmitt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-freeze-filter: 0.3.3 -> 0.3.4
-Date: Fri, 24 Jan 2025 23:22:47 +0000
-Message-ID: <376283.r2573777127@nixpkgs.nixlore.dev>
-In-Reply-To: <376283@nixpkgs.nixlore.dev>
-References: <376283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] julia_111{,-bin}: 1.11.2 -> 1.11.3
+Date: Fri, 24 Jan 2025 23:30:42 +0000
+Message-ID: <376486.c2613590111@nixpkgs.nixlore.dev>
+In-Reply-To: <376486@nixpkgs.nixlore.dev>
+References: <376486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376283#pullrequestreview-2573777127
-X-GitHub-Login: pschmitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376486#issuecomment-2613590111
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: pschmitt <pschmitt@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376486`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- cantor
+- julia
+- julia-bin
+- labplot

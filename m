@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clipper2: 1.4.0 -> 1.5.0
-Date: Fri, 24 Jan 2025 13:06:19 +0000
-Message-ID: <376383.patch.fb303caad0e6@nixpkgs.nixlore.dev>
-In-Reply-To: <376383@nixpkgs.nixlore.dev>
-References: <376383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages: nixfmt tree
+Date: Fri, 24 Jan 2025 13:09:52 +0000
+Message-ID: <376179.c2612496683@nixpkgs.nixlore.dev>
+In-Reply-To: <376179@nixpkgs.nixlore.dev>
+References: <376179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376383/commits/fb303caad0e67f355569e04e792ed7be0c94deaf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376179#issuecomment-2612496683
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clipper2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It won’t be fixed insofar as “not needing another format again” because of the upcoming change to the formatting rules I mentioned. It does mean another entry in `.git-blame-ignore-revs` for all eternity, but that’s not the end of the world. The nature of [the upcoming change](https://github.com/NixOS/nixfmt/issues/228) means that doing it now might make `git blame` permanently worse, however, as lines are drastically rearranged and then rearranged back; `.git-blame-ignore-revs` isn’t perfect (though it’s possible it can handle that case okay; I haven’t tested).
 
-diff --git a/pkgs/by-name/cl/clipper2/package.nix b/pkgs/by-name/cl/clipper2/package.nix
-index a2e088acaa73..4c6bd874c6ba 100644
---- a/pkgs/by-name/cl/clipper2/package.nix
-+++ b/pkgs/by-name/cl/clipper2/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "clipper2";
--  version = "1.4.0";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "AngusJohnson";
-     repo = "Clipper2";
-     rev = "Clipper2_${version}";
--    hash = "sha256-ASL9uKkXsWyIbD1qaKEL7gf/JuCqzZQZSKHwLT5dKJU=";
-+    hash = "sha256-O0fHGJhbQ+dd5O1scfLMCxsAzRQp+TfcihbyhW8mQbs=";
-   };
- 
-   sourceRoot = "${src.name}/CPP";
+This would also need doing on the 24.11 branch (and that commit adding to `.git-blame-ignore-revs` on both branches), otherwise backports will be a nightmare. Any pending changes on `staging` will also cause conflicts unless dealt with. That’s another thing the treewide will handle automatically.
+
+In‐flight work should not pose a problem because of things like https://github.com/NixOS/nixpkgs/pull/363759 and https://github.com/NixOS/nixfmt/pull/277 (which will have had any kinks ironed out by the time of the treewide format, so it may actually cause less pain to wait).
+
+Anyway, not a hard objection as long as the commit is added to `.git-blame-ignore-revs` and the branches are handled properly. I’m just saying that the upside is relatively slight and the downsides may outweigh it. Getting the details right to make the process is not a pain is why the first treewide didn’t happen many months ago and why the second is still pending on the one (IIRC) remaining blocker.

@@ -1,26 +1,21 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/homer: init
-Date: Thu, 23 Jan 2025 20:24:02 +0000
-Message-ID: <368594.rc1927634906@nixpkgs.nixlore.dev>
-In-Reply-To: <368594.rc1924182510@nixpkgs.nixlore.dev>
-References: <368594@nixpkgs.nixlore.dev> <368594.rc1924182510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xar: fix build on GCC14
+Date: Fri, 24 Jan 2025 04:08:52 +0000
+Message-ID: <368920.r2571601232@nixpkgs.nixlore.dev>
+In-Reply-To: <368920@nixpkgs.nixlore.dev>
+References: <368920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368594#discussion_r1927634906
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368920#pullrequestreview-2571601232
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/homer/package.nix b/pkgs/by-name/ho/homer/package.nix
-> @@ -54,7 +55,12 @@ stdenvNoCC.mkDerivation rec {
->      runHook postInstall
->    '';
->  
-> -  passthru.updateScript = nix-update-script { };
-> +  passthru = {
-> +    updateScript = nix-update-script { };
-> +    tests = {
-> +      inherit (nixosTests) homer;
+Approved.
 
-oh i did not know that. thanks
+LGTM to fix build issues for now. Otherwise, exiting (or returning error when possible) on `asprintf` error sounds reasonable (though I suspect that there are other functions in `xar` with silently discarded errors).
+
+I assume this also fixes #376178 (`"-Wno-error=incompatible-pointer-types`).
+
+Reviewed-by: tie <tie@users.noreply.github.com>

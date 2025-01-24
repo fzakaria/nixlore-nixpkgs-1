@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] 2025-01-19: major updates
-Date: Fri, 24 Jan 2025 14:17:03 +0000
-Message-ID: <375144.c2612637884@nixpkgs.nixlore.dev>
-In-Reply-To: <375144@nixpkgs.nixlore.dev>
-References: <375144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: mark broken for LLVM stdenv
+Date: Fri, 24 Jan 2025 14:37:59 +0000
+Message-ID: <375267.c2612685488@nixpkgs.nixlore.dev>
+In-Reply-To: <375267@nixpkgs.nixlore.dev>
+References: <375267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144#issuecomment-2612637884
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375267#issuecomment-2612685488
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When #376394 is merged, drop the oslo-utils test ignore from this PR
+> This PR isn't necessary as https://github.com/NixOS/nixpkgs/pull/330037 has been waiting for reviews since July and fixes the problem.
+
+It's great there is some work here to fix it, but I wouldn't call this unnecessary since until that (or an alternative) lands, this *is* broken

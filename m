@@ -1,36 +1,17 @@
-From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
+From: "VictorEngmarkHexagon" <VictorEngmarkHexagon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/profiles/base: support bcachefs
-Date: Thu, 23 Jan 2025 16:49:39 +0000
-Message-ID: <361461.c2610402141@nixpkgs.nixlore.dev>
-In-Reply-To: <361461@nixpkgs.nixlore.dev>
-References: <361461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tzupdate: make enabled module actually be enabled
+Date: Fri, 24 Jan 2025 10:21:15 +0000
+Message-ID: <361373.r2572265254@nixpkgs.nixlore.dev>
+In-Reply-To: <361373@nixpkgs.nixlore.dev>
+References: <361373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361461#issuecomment-2610402141
-X-GitHub-Login: MakiseKurisu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361373#pullrequestreview-2572265254
+X-GitHub-Login: VictorEngmarkHexagon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Locally built the ISO for 6.6 and default, and confirmed nix-store.squashfs contains bcachefs stuff if `kernelPackages` is commented out. Too lazy to spin up a VM for the night though.
+Approved.
 
-```nix
-# nix build --show-trace .#nixosConfigurations.exampleIso.config.system.build.isoImage
-{
-  description = "Bcachefs enabled installation media";
-  inputs.nixos.url = "github:MakiseKurisu/nixpkgs/bcachefs-base";
-  outputs = { self, nixos }: {
-    nixosConfigurations = {
-      exampleIso = nixos.lib.nixosSystem {
-        system = "x86_64-linux";
-        modules = [
-          "${nixos}/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix"
-          ({ lib, pkgs, ... }: {
-            boot.kernelPackages = pkgs.linuxPackages_6_6;
-          })
-        ];
-      };
-    };
-  };
-}
-```
+Reviewed-by: VictorEngmarkHexagon <VictorEngmarkHexagon@users.noreply.github.com>

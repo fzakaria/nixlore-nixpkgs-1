@@ -1,15 +1,26 @@
-From: "KamilBaczkowski" <KamilBaczkowski@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vintagestory: 1.19.8 -> 1.20.3
-Date: Fri, 24 Jan 2025 19:33:51 +0000
-Message-ID: <375008.c2613245581@nixpkgs.nixlore.dev>
-In-Reply-To: <375008@nixpkgs.nixlore.dev>
-References: <375008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] museum: 0.9.53 -> 0.9.81
+Date: Fri, 24 Jan 2025 19:45:18 +0000
+Message-ID: <374600.c2613262696@nixpkgs.nixlore.dev>
+In-Reply-To: <374600@nixpkgs.nixlore.dev>
+References: <374600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375008#issuecomment-2613245581
-X-GitHub-Login: KamilBaczkowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374600#issuecomment-2613262696
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have been running this for about a week and it works :+1:
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374600`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- museum

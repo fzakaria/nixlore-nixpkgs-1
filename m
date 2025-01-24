@@ -1,110 +1,120 @@
 From: "PerchunPak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.nonbloat-db: init at 0.1.4
-Date: Fri, 24 Jan 2025 13:28:49 +0000
-Message-ID: <376386.patch.37d78ecb1169@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.nixpkgs-updaters-library: init at 1.0.2
+Date: Fri, 24 Jan 2025 13:28:50 +0000
+Message-ID: <376386.patch.d968ef32364c@nixpkgs.nixlore.dev>
 In-Reply-To: <376386@nixpkgs.nixlore.dev>
 References: <376386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376386/commits/37d78ecb1169d9692a4ab33fc1ad7f9117e3df34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376386/commits/d968ef32364c0f2c7098b8ab880182fe13da0460
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nonbloat-db/default.nix    | 71 +++++++++++++++++++
+ .../nixpkgs-updaters-library/default.nix      | 81 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 73 insertions(+)
- create mode 100644 pkgs/development/python-modules/nonbloat-db/default.nix
+ 2 files changed, 83 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nixpkgs-updaters-library/default.nix
 
-diff --git a/pkgs/development/python-modules/nonbloat-db/default.nix b/pkgs/development/python-modules/nonbloat-db/default.nix
+diff --git a/pkgs/development/python-modules/nixpkgs-updaters-library/default.nix b/pkgs/development/python-modules/nixpkgs-updaters-library/default.nix
 new file mode 100644
-index 000000000000..7e3d3f9a70d2
+index 000000000000..358c69181139
 --- /dev/null
-+++ b/pkgs/development/python-modules/nonbloat-db/default.nix
-@@ -0,0 +1,71 @@
++++ b/pkgs/development/python-modules/nixpkgs-updaters-library/default.nix
+@@ -0,0 +1,81 @@
 +{
 +  lib,
 +  buildPythonPackage,
++  pythonOlder,
 +  fetchFromGitHub,
 +
 +  # build-system
-+  poetry-core,
-+  poetry-dynamic-versioning,
++  hatchling,
 +
 +  # dependencies
-+  aiofile,
-+  typing-extensions,
++  aiohttp,
++  attrs,
++  frozendict,
++  inject,
++  loguru,
++  nix,
++  nix-prefetch-git,
++  nonbloat-db,
++  nurl,
++  platformdirs,
++  typer,
 +
 +  # tests
 +  pytestCheckHook,
++  aioresponses,
 +  pytest-asyncio,
-+  pytest-cov,
++  pytest-cov-stub,
 +  pytest-mock,
-+  pytest-randomly,
-+  faker,
 +}:
-+
 +buildPythonPackage rec {
-+  pname = "nonbloat-db";
-+  version = "0.1.4";
++  pname = "nixpkgs-updaters-library";
++  version = "1.0.2";
 +  pyproject = true;
++
++  disabled = pythonOlder "3.12";
 +
 +  src = fetchFromGitHub {
 +    owner = "PerchunPak";
-+    repo = "nonbloat-db";
++    repo = "nixpkgs-updaters-library";
 +    tag = "v${version}";
-+    hash = "sha256-x6QFOZ+RYdophuRXMKE4RNi1xDnsa3naUMDbn1vG7hM=";
++    hash = "sha256-SzGbsHy3Pwpr92512y/R3JLtC01jAveFavRGOYyr81U=";
 +  };
 +
-+  build-system = [
-+    poetry-core
-+    poetry-dynamic-versioning
-+  ];
++  postPatch = ''
++    substituteInPlace nupd/executables.py \
++      --replace-fail '"nurl"' '"${lib.getExe nurl}"' \
++      --replace-fail '"nix-prefetch-url"' '"${lib.getExe' nix "nix-prefetch-git"}"' \
++      --replace-fail '"nix-prefetch-git"' '"${lib.getExe' nix-prefetch-git "nix-prefetch-git"}"'
++  '';
++
++  build-system = [ hatchling ];
 +
 +  dependencies = [
-+    aiofile
-+    typing-extensions
++    aiohttp
++    attrs
++    frozendict
++    inject
++    loguru
++    nonbloat-db
++    platformdirs
++    typer
++    nix-prefetch-git
++    nurl
 +  ];
 +
 +  nativeCheckInputs = [
-+    pytestCheckHook
++    aioresponses
 +    pytest-asyncio
-+    pytest-cov
++    pytest-cov-stub
 +    pytest-mock
-+    pytest-randomly
-+    faker
-+  ];
-+
-+  pythonImportsCheck = [
-+    "nbdb"
-+    "nbdb.storage"
-+  ];
-+
-+  disabledTests = [
-+    # flaky
-+    "test_write_in_background"
++    pytestCheckHook
 +  ];
 +
 +  meta = {
-+    description = "Simple key-value database for my small projects";
-+    homepage = "https://github.com/PerchunPak/nonbloat-db";
-+    changelog = "https://github.com/PerchunPak/nonbloat-db/blob/v${version}/CHANGES.md";
-+    license = lib.licenses.agpl3Only;
++    description = "Boilerplate-less updater library for Nixpkgs ecosystems";
++    homepage = "https://github.com/PerchunPak/nixpkgs-updaters-library";
++    changelog = "https://github.com/PerchunPak/nixpkgs-updaters-library/blob/v${version}/CHANGELOG.md";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ perchun ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7c3c4089b8c3..667a32a00945 100644
+index 667a32a00945..556a1dacc485 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9125,6 +9125,8 @@ self: super: with self; {
+@@ -9385,6 +9385,8 @@ self: super: with self; {
  
-   nomadnet = callPackage ../development/python-modules/nomadnet { };
+   nixpkgs-pytools = callPackage ../development/python-modules/nixpkgs-pytools { };
  
-+  nonbloat-db = callPackage ../development/python-modules/nonbloat-db { };
++  nixpkgs-updaters-library = callPackage ../development/python-modules/nixpkgs-updaters-library { };
 +
-   noneprompt = callPackage ../development/python-modules/noneprompt {  };
+   nix-prefetch-github = callPackage ../development/python-modules/nix-prefetch-github { };
  
-   nox = callPackage ../development/python-modules/nox { };
+   nkdfu = callPackage ../development/python-modules/nkdfu { };

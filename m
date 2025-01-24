@@ -1,15 +1,18 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.jax: 0.4.38 -> 0.5.0
-Date: Fri, 24 Jan 2025 10:20:54 +0000
-Message-ID: <374810.merged.1737714054@nixpkgs.nixlore.dev>
-In-Reply-To: <374810@nixpkgs.nixlore.dev>
-References: <374810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.picologging: fix build; python313Packages.psycopg: 3.2.3 -> 3.2.4 ; litestar: build for all python version
+Date: Fri, 24 Jan 2025 10:24:07 +0000
+Message-ID: <374977.rc1928463884@nixpkgs.nixlore.dev>
+In-Reply-To: <374977@nixpkgs.nixlore.dev>
+References: <374977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374810
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374977#discussion_r1928463884
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2dc232a12896133805673574f4d1fd172713de67.
+> diff --git a/pkgs/development/python-modules/shapely/default.nix b/pkgs/development/python-modules/shapely/default.nix
+> @@ -45,7 +45,7 @@ buildPythonPackage rec {
+
+`shapely` commit is now missing change to `cython3` which should be the main purpose of it.

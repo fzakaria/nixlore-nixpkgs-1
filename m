@@ -1,20 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-24.11] libopenmpt: 0.7.12 -> 0.7.13
-Date: Fri, 24 Jan 2025 19:47:05 +0000
-Message-ID: <376478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libopenmpt: 0.7.12 -> 0.7.13
+Date: Fri, 24 Jan 2025 19:47:06 +0000
+Message-ID: <376478.patch.a4c7d01329ce@nixpkgs.nixlore.dev>
+In-Reply-To: <376478@nixpkgs.nixlore.dev>
+References: <376478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376478/commits/a4c7d01329ce83b35437c3029910a9da678baeb9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-24.11`, triggered by a label in #373946.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Changes: https://lib.openmpt.org/libopenmpt/2025/01/06/releases-0.7.13-0.6.22-0.5.36-0.4.48/
+(cherry picked from commit 75716068845467b3d2ff87363c8052e3103a8fe5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/376478
-base-commit: df4e535462e64dc33a1dab8a799a78d44b82a03f
+ pkgs/development/libraries/audio/libopenmpt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/audio/libopenmpt/default.nix b/pkgs/development/libraries/audio/libopenmpt/default.nix
+index 30a454a25bea..4f69bfe39e5f 100644
+--- a/pkgs/development/libraries/audio/libopenmpt/default.nix
++++ b/pkgs/development/libraries/audio/libopenmpt/default.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libopenmpt";
+-  version = "0.7.12";
++  version = "0.7.13";
+ 
+   outputs = [ "out" "dev" "bin" ];
+ 
+   src = fetchurl {
+     url = "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-${version}+release.autotools.tar.gz";
+-    hash = "sha256-eas842cmAeUltcyUTwJsgMAwMvN9OcqoTIyj/ddeDJg=";
++    hash = "sha256-3NfN5PnEmOtJbEVW4cG4E1Pip0dH6CcKQlZRF+pC4fE=";
+   };
+ 
+   enableParallelBuilding = true;

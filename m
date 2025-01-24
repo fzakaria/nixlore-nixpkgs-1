@@ -1,15 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "l1npengfih" <l1npengfih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez: set dontCheckForBrokenSymlinks
-Date: Fri, 24 Jan 2025 16:55:34 +0000
-Message-ID: <376210.closed.1737737734@nixpkgs.nixlore.dev>
-In-Reply-To: <376210@nixpkgs.nixlore.dev>
-References: <376210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vst2-sdk: init at 2018-06-11
+Date: Fri, 24 Jan 2025 16:56:08 +0000
+Message-ID: <376433.r2573153204@nixpkgs.nixlore.dev>
+In-Reply-To: <376433@nixpkgs.nixlore.dev>
+References: <376433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376210
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376433#pullrequestreview-2573153204
+X-GitHub-Login: l1npengfih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: l1npengfih <l1npengfih@users.noreply.github.com>

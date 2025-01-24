@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alpaca: 3.2.0 -> 3.5.0
-Date: Fri, 24 Jan 2025 03:47:28 +0000
-Message-ID: <374152.merged.1737690448@nixpkgs.nixlore.dev>
-In-Reply-To: <374152@nixpkgs.nixlore.dev>
-References: <374152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update temurin jre from 21.0.4+7 to 21.0.5+11
+Date: Fri, 24 Jan 2025 04:40:12 +0000
+Message-ID: <374337.c2611564335@nixpkgs.nixlore.dev>
+In-Reply-To: <374337@nixpkgs.nixlore.dev>
+References: <374337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374152
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374337#issuecomment-2611564335
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 535fa769814fa151c8b75c18186ce5cd520cbad4.
+21.0.6+7 released: https://github.com/adoptium/temurin21-binaries/releases/tag/jdk-21.0.6%2B7

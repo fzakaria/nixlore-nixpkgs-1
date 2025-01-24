@@ -1,21 +1,31 @@
 From: "andrew-myer" <andrew-myer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] semgrep{,-core}: 1.74.0 -> 1.104.0
-Date: Fri, 24 Jan 2025 19:08:03 +0000
-Message-ID: <355763.c2613206291@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jan 2025 22:30:24 +0000
+Message-ID: <355763.c2613517806@nixpkgs.nixlore.dev>
 In-Reply-To: <355763@nixpkgs.nixlore.dev>
 References: <355763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355763#issuecomment-2613206291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355763#issuecomment-2613517806
 X-GitHub-Login: andrew-myer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What are your thoughts on just getting this 1.96.0 update merged as-is to get something out there vs trying to update to 1.104.0 now in this PR?
+Result of `nixpkgs-review pr 355763` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Let me see if `1.104.0` is any more effort than just updating revs and hashes. If it's that easy, I'd say we go with `1.104.0` since `1.96.0` is a few months old now.
+  13 packages built:
 
-> Also FYI https://www.opengrep.dev/
-
-Thats awesome, really excited about this project!
+- semgrep (python312Packages.semgrep)
+- semgrep.dist (python312Packages.semgrep.dist)
+- whispers (python312Packages.whispers)
+- whispers.dist (python312Packages.whispers.dist)
+- python313Packages.semgrep
+- python313Packages.semgrep.dist
+- python313Packages.whispers
+- python313Packages.whispers.dist
+- route-detect
+- route-detect.dist
+- semgrep-core
+- swaggerhole
+- swaggerhole.dist

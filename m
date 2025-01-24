@@ -1,15 +1,24 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dafny: 4.8.0 -> 4.9.1
-Date: Fri, 24 Jan 2025 16:03:04 +0000
-Message-ID: <375809.merged.1737734584@nixpkgs.nixlore.dev>
-In-Reply-To: <375809@nixpkgs.nixlore.dev>
-References: <375809@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxKernel.packages.linux_6_13.cpupower
+Date: Fri, 24 Jan 2025 16:34:24 +0000
+Message-ID: <375865.c2612938751@nixpkgs.nixlore.dev>
+In-Reply-To: <375865@nixpkgs.nixlore.dev>
+References: <375865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375809
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375865#issuecomment-2612938751
+X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c89948638ca3d56d6e0db5f74c2e65b7c3f160ab.
+I didn’t test it further yet, but this package at least fix made it build successfully:
+
+```nix
+    boot.kernelPackages = pkgs.linuxPackages_latest.extend (lpFinal: lpPrev: {
+      cpupower = lpPrev.cpupower.overrideAttrs (old: {
+        nativeBuildInputs = (old.nativeBuildInputs or []) ++ [ pkgs.which ];
+        makeFlags = (old.makeFlags or []) ++ [ "INSTALL_NO_TRANSLATIONS=1" ];
+      });
+    });
+```

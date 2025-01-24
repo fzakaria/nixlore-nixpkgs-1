@@ -1,63 +1,85 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.hlchunk-nvim: init at 2024-11-23
-Date: Fri, 24 Jan 2025 07:04:17 +0000
-Message-ID: <376315.patch.cb4ebf996d1c@nixpkgs.nixlore.dev>
-In-Reply-To: <376315@nixpkgs.nixlore.dev>
-References: <376315@nixpkgs.nixlore.dev>
+Subject: gnome-control-center: takges ages to start up
+Date: Fri, 24 Jan 2025 07:10:15 +0000
+Message-ID: <376316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376315/commits/cb4ebf996d1c69f428490d4ecb8b23b44b237439
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376316
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/editors/vim/plugins/generated.nix | 14 +++++++++++++-
- .../editors/vim/plugins/vim-plugin-names           |  1 +
- 2 files changed, 14 insertions(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index af82ec225bc4..61d5aea42d93 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -5219,6 +5219,18 @@ final: prev:
-     meta.homepage = "https://github.com/pimalaya/himalaya-vim/";
-   };
- 
-+  hlchunk-nvim = buildVimPlugin {
-+    pname = "hlchunk.nvim";
-+    version = "2024-11-23";
-+    src = fetchFromGitHub {
-+      owner = "shellRaining";
-+      repo = "hlchunk.nvim";
-+      rev = "5465dd33ade8676d63f6e8493252283060cd72ca";
-+      sha256 = "0vksi1idliaxk5l3hksfhhbps4sw6d8lk58m5ja4wrnmjxz5b5bz";
-+    };
-+    meta.homepage = "https://github.com/shellRaining/hlchunk.nvim/";
-+  };
-+
-   hlint-refactor-vim = buildVimPlugin {
-     pname = "hlint-refactor-vim";
-     version = "2015-12-05";
-@@ -10458,7 +10470,7 @@ final: prev:
-     meta.homepage = "https://github.com/salkin-mada/openscad.nvim/";
-   };
- 
--  orgmode = buildVimPlugin {
-+  orgmode = buildNeovimPlugin {
-     pname = "orgmode";
-     version = "2025-01-19";
-     src = fetchFromGitHub {
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 0a373bd6064a..79b1ab4364e7 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -432,6 +432,7 @@ https://github.com/RaafatTurki/hex.nvim/,HEAD,
- https://github.com/Yggdroot/hiPairs/,,
- https://github.com/tzachar/highlight-undo.nvim/,HEAD,
- https://github.com/pimalaya/himalaya-vim/,,
-+https://github.com/shellRaining/hlchunk.nvim/,HEAD,
- https://github.com/mpickering/hlint-refactor-vim/,,
- https://github.com/calops/hmts.nvim/,,
- https://github.com/edluffy/hologram.nvim/,,
+Please select a version.
+
+### Describe the bug
+
+Launching `gnome-control-center` after it has not been launched for a few seconds takes multiple seconds of waiting before a window appears.
+
+https://github.com/user-attachments/assets/c23365c4-c305-4242-a842-6d269210815a
+
+In this video, only the first launch is delayed, but if I wait slightly longer before relaunching, the issue reoccurs.
+
+### Steps to reproduce
+
+Open GNOME Settings
+
+### Expected behaviour
+
+Almost instant launch
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+Also happens with KGX
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.10, NixOS, 25.05 (Warbler), 25.05.20250121.9e4d519`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(root): `"nixos-24.11"`
+ - nixpkgs: `/nix/store/irknf7niks2djxz4csh7sr44wwrs082y-source`
+
+
+
+### Notify maintainers
+
+@bobby285271 
+@hedning 
+@jtojnar 
+@dasj19 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/376316

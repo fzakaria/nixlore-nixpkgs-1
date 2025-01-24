@@ -1,74 +1,83 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] bespokesynth: use the packaged version of `vst2-sdk`
-Date: Fri, 24 Jan 2025 16:24:35 +0000
-Message-ID: <376433.patch.80b19f8e497a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] jackass: use the packaged version of `vst2-sdk`
+Date: Fri, 24 Jan 2025 16:24:36 +0000
+Message-ID: <376433.patch.0285aa634778@nixpkgs.nixlore.dev>
 In-Reply-To: <376433@nixpkgs.nixlore.dev>
 References: <376433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376433/commits/80b19f8e497af6b33e3cd53f84e801abbcdc9f43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376433/commits/0285aa63477857cfe1d481180bf7ff8117fcbcd8
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/be/bespokesynth/package.nix | 24 +++---------------------
- 1 file changed, 3 insertions(+), 21 deletions(-)
+ pkgs/by-name/ja/jackass/package.nix | 30 ++++++-----------------------
+ 1 file changed, 6 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/by-name/be/bespokesynth/package.nix b/pkgs/by-name/be/bespokesynth/package.nix
-index 29ff82de7e2f..112c83287565 100644
---- a/pkgs/by-name/be/bespokesynth/package.nix
-+++ b/pkgs/by-name/be/bespokesynth/package.nix
-@@ -23,6 +23,7 @@
-   libXScrnSaver,
-   libGL,
-   libxcb,
+diff --git a/pkgs/by-name/ja/jackass/package.nix b/pkgs/by-name/ja/jackass/package.nix
+index 6f31b8bcfb8c..b46723c16776 100644
+--- a/pkgs/by-name/ja/jackass/package.nix
++++ b/pkgs/by-name/ja/jackass/package.nix
+@@ -4,26 +4,11 @@
+   fetchFromGitHub,
+   fetchzip,
+   pkg-config,
 +  vst2-sdk,
-   xcbutil,
-   libxkbcommon,
-   xcbutilkeysyms,
-@@ -40,20 +41,6 @@
-   enableVST2 ? false,
+   wine64,
+   enableJackAssWine64 ? false,
  }:
  
 -let
 -  # equal to vst-sdk in ../oxefmsynth/default.nix
--  vst-sdk = stdenv.mkDerivation rec {
+-  vst-sdk = stdenv.mkDerivation (finalAttrs: {
 -    name = "vstsdk3610_11_06_2018_build_37";
 -    src = fetchzip {
--      url = "https://web.archive.org/web/20181016150224if_/https://download.steinberg.net/sdk_downloads/${name}.zip";
--      sha256 = "0da16iwac590wphz2sm5afrfj42jrsnkr1bxcy93lj7a369ildkj";
+-      url = "https://web.archive.org/web/20181016150224if_/https://download.steinberg.net/sdk_downloads/${finalAttrs.name}.zip";
+-      hash = "sha256-cjYakxnqSDqSZ32FPK3OUhDpslOlavHh5SAVpng0QTU=";
 -    };
 -    installPhase = ''
+-      runHook preInstall
 -      cp -r . $out
+-      runHook postInstall
 -    '';
--  };
+-  });
 -
 -in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "bespokesynth";
-   version = "1.3.0";
-@@ -88,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
-       (lib.cmakeBool "BESPOKE_SYSTEM_JSONCPP" true)
-     ]
-     ++ lib.optionals enableVST2 [
--      (lib.cmakeFeature "BESPOKE_VST2_SDK_LOCATION" "${vst-sdk}/VST2_SDK")
-+      (lib.cmakeFeature "BESPOKE_VST2_SDK_LOCATION" "${vst2-sdk}")
-     ];
+   pname = "jackass";
+   version = "1.1";
+@@ -36,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
+   };
  
-   strictDeps = true;
-@@ -185,12 +172,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Software modular synth with controllers support, scripting and VST";
-     homepage = "https://www.bespokesynth.com/";
--    license =
--      with lib.licenses;
--      [
--        gpl3Plus
--      ]
--      ++ lib.optional enableVST2 unfree;
-+    license = [ lib.licenses.gpl3Plus ];
-     maintainers = with lib.maintainers; [
-       astro
-       tobiasBora
+   postPatch = ''
+-    cp -r ${vst-sdk}/VST2_SDK/{public.sdk,pluginterfaces} vstsdk2.4
++    cp -r ${vst2-sdk}/{public.sdk,pluginterfaces} vstsdk2.4
+   '';
+ 
+   nativeBuildInputs = [ pkg-config ] ++ lib.optionals enableJackAssWine64 [ wine64 ];
+@@ -59,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   enableParallelBuilding = true;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "JackAss is a VST plugin that provides JACK-MIDI support for VST hosts";
+     longDescription = ''
+       Simply load the plugin in your favourite host to get a JACK-MIDI port.
+@@ -67,11 +52,8 @@ stdenv.mkDerivation (finalAttrs: {
+       applications. Set enableJackAssWine64 to true to enable this output.
+     '';
+     homepage = "https://github.com/falkTX/JackAss";
+-    maintainers = with maintainers; [ PowerUser64 ];
+-    license = with licenses; [
+-      mit
+-      unfree
+-    ];
+-    platforms = platforms.linux;
++    maintainers = with lib.maintainers; [ PowerUser64 ];
++    license = [ lib.licenses.mit ];
++    platforms = lib.platforms.linux;
+   };
+ })

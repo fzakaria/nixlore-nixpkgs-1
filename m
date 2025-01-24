@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.nptyping: unbreak for numpy 2.0
-Date: Fri, 24 Jan 2025 03:47:46 +0000
-Message-ID: <375646.c2611495700@nixpkgs.nixlore.dev>
-In-Reply-To: <375646@nixpkgs.nixlore.dev>
-References: <375646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_latest.openrazer: fix build
+Date: Fri, 24 Jan 2025 04:58:03 +0000
+Message-ID: <375843.closed.1737694683@nixpkgs.nixlore.dev>
+In-Reply-To: <375843@nixpkgs.nixlore.dev>
+References: <375843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375646#issuecomment-2611495700
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375843
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump!
+Closed without merging.

@@ -1,17 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "natjw" <natjw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stract: 0-unstable-2024-09-14 -> 0-unstable-2024-12-11
-Date: Fri, 24 Jan 2025 08:53:45 +0000
-Message-ID: <376162.r2572058752@nixpkgs.nixlore.dev>
-In-Reply-To: <376162@nixpkgs.nixlore.dev>
-References: <376162@nixpkgs.nixlore.dev>
+Subject: Re: gnome-control-center: takges ages to start up
+Date: Fri, 24 Jan 2025 08:55:14 +0000
+Message-ID: <376316.c2611994255@nixpkgs.nixlore.dev>
+In-Reply-To: <376316@nixpkgs.nixlore.dev>
+References: <376316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376162#pullrequestreview-2572058752
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376316#issuecomment-2611994255
+X-GitHub-Login: natjw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Happened to me too after updating today. Mostly when opening `kgx`.
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Edit: I also want to mention that it feels like some keystrokes are not registering and this hasn't been the case before but it could be unrelated.

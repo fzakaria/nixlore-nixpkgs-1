@@ -1,47 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.whey: follow contributing guidelines
-Date: Fri, 24 Jan 2025 12:47:57 +0000
-Message-ID: <375956.c2612453663@nixpkgs.nixlore.dev>
-In-Reply-To: <375956@nixpkgs.nixlore.dev>
-References: <375956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shaka-packager: 3.4.1 -> 3.4.2
+Date: Fri, 24 Jan 2025 12:48:40 +0000
+Message-ID: <375782.c2612455064@nixpkgs.nixlore.dev>
+In-Reply-To: <375782@nixpkgs.nixlore.dev>
+References: <375782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375956#issuecomment-2612453663
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375782#issuecomment-2612455064
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> why champion a PR that you don't feel comfortable with?
+## `nixpkgs-review` result
 
-see https://github.com/NixOS/nixpkgs/issues/299872
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
+Command: `nixpkgs-review pr 375782`
 
+---
+### `aarch64-darwin`
 
-> Do you want to:
-> a) improve the zoo of whey packages to 'follow contributor guidelines'
-> or
-> b) remove them altogether.
+  :white_check_mark: 2 packages built:
 
-Either one.
-
-
-
-> Let me point out that if you'd like me to spend my limited volunteer time
-> working on a), I'd be much more motivated if you explained which
-> contributing guidelines I've missed
-
-* `meta.description` should follow https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes, i.e. no leading indefinite article no trailing period
-* something like `pytestCheckHook` should be added to `nativeCheckInputs`, see https://nixos.org/manual/nixpkgs/stable/#buildpythonpackage-function
-* `optional-dependencies` should be set if they're specified in `setup.py` or `pyproject.toml`
-* `pythonImportsCheck` should be set
-
-I'd also prefer if
-* `meta.homepage` pointed to GitHub rather than PyPI (and I'd definitely request that change in a review)
-* `fetchPypi` were replaced with `fetchFromGitHub` (see the xz disaster)
-
-but that's my personal preference.
-
-> Please stop making newish contributors feel unwelcome by calling their accepted contributions a 'mess'.
-
-Your contribution is very welcome. I just don't understand why it wasn't reviewed properly.
+- dash-mpd-cli
+- shaka-packager

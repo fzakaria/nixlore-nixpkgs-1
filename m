@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GameDungeon" <GameDungeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-staging: init
-Date: Mon, 20 Jan 2025 16:52:38 +0000
-Message-ID: <352403.c2602890494@nixpkgs.nixlore.dev>
-In-Reply-To: <352403@nixpkgs.nixlore.dev>
-References: <352403@nixpkgs.nixlore.dev>
+Subject: Re: Onlyoffice document server fail to start
+Date: Fri, 24 Jan 2025 02:37:48 +0000
+Message-ID: <352443.c2611420710@nixpkgs.nixlore.dev>
+In-Reply-To: <352443@nixpkgs.nixlore.dev>
+References: <352443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352403#issuecomment-2602890494
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352443#issuecomment-2611420710
+X-GitHub-Login: GameDungeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's certainly much less useful than on `staging`.
+I can't find a pr for that, so is it safe to assume that you never got around to this?

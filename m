@@ -1,20 +1,53 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] ci/eval: restore `501+` label
-Date: Fri, 24 Jan 2025 15:06:24 +0000
-Message-ID: <376413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/eval: restore `501+` label
+Date: Fri, 24 Jan 2025 15:06:25 +0000
+Message-ID: <376413.patch.90a94678de2c@nixpkgs.nixlore.dev>
+In-Reply-To: <376413@nixpkgs.nixlore.dev>
+References: <376413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376413/commits/90a94678de2ca053866aec14033161b5e1bfa64a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #375670.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit b94f2706507e7024c683b5cf6258d7461badc310)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/376413
-base-commit: 8e39f04b54a435f14b9c1d6a6caede0a0a9825b6
+ ci/eval/compare/utils.nix | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
+
+diff --git a/ci/eval/compare/utils.nix b/ci/eval/compare/utils.nix
+index 8d707fbedbdd..6e75b2a62790 100644
+--- a/ci/eval/compare/utils.nix
++++ b/ci/eval/compare/utils.nix
+@@ -212,13 +212,25 @@ rec {
+             else if rebuildCount <= 500 then
+               [ "101-500" ]
+             else if rebuildCount <= 1000 then
+-              [ "501-1000" ]
++              [
++                "501-1000"
++                "501+"
++              ]
+             else if rebuildCount <= 2500 then
+-              [ "1001-2500" ]
++              [
++                "1001-2500"
++                "501+"
++              ]
+             else if rebuildCount <= 5000 then
+-              [ "2501-5000" ]
++              [
++                "2501-5000"
++                "501+"
++              ]
+             else
+-              [ "5001+" ];
++              [
++                "5001+"
++                "501+"
++              ];
+         in
+         lib.forEach numbers (number: "10.rebuild-${kernel}: ${number}")
+       ) rebuildCountByKernel

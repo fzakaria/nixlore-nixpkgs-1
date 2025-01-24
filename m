@@ -1,17 +1,26 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot-dns: 3.4.3 -> 3.4.4
-Date: Fri, 24 Jan 2025 18:42:26 +0000
-Message-ID: <375823.r2573355884@nixpkgs.nixlore.dev>
-In-Reply-To: <375823@nixpkgs.nixlore.dev>
-References: <375823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xan: init at 0.42.0
+Date: Fri, 24 Jan 2025 18:55:25 +0000
+Message-ID: <375564.c2613186566@nixpkgs.nixlore.dev>
+In-Reply-To: <375564@nixpkgs.nixlore.dev>
+References: <375564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375823#pullrequestreview-2573355884
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375564#issuecomment-2613186566
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: misuzu <misuzu@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375564`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xan

@@ -1,49 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.b2sdk: 2.7.0 -> 2.8.1
-Date: Fri, 24 Jan 2025 20:34:34 +0000
-Message-ID: <376487.patch.b096f1698aed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] backblaze-b2: 4.3.1 -> 4.3.2
+Date: Fri, 24 Jan 2025 20:34:35 +0000
+Message-ID: <376487.patch.689f82147c60@nixpkgs.nixlore.dev>
 In-Reply-To: <376487@nixpkgs.nixlore.dev>
 References: <376487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376487/commits/b096f1698aed6cba703ffd3e0cafc49ec7bf1640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376487/commits/689f82147c6081edee9f28e0f15a7afb4bb44297
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/Backblaze/B2_Command_Line_Tool/releases/tag/v4.3.2
 ---
- pkgs/development/python-modules/b2sdk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ba/backblaze-b2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/b2sdk/default.nix b/pkgs/development/python-modules/b2sdk/default.nix
-index 5fe558fe732c..997a842b92e6 100644
---- a/pkgs/development/python-modules/b2sdk/default.nix
-+++ b/pkgs/development/python-modules/b2sdk/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/by-name/ba/backblaze-b2/package.nix b/pkgs/by-name/ba/backblaze-b2/package.nix
+index 52bb9e7ab60b..d99becd2a904 100644
+--- a/pkgs/by-name/ba/backblaze-b2/package.nix
++++ b/pkgs/by-name/ba/backblaze-b2/package.nix
+@@ -11,14 +11,14 @@
  
- buildPythonPackage rec {
-   pname = "b2sdk";
--  version = "2.7.0";
-+  version = "2.8.1";
+ python3Packages.buildPythonApplication rec {
+   pname = "backblaze-b2";
+-  version = "4.3.1";
++  version = "4.3.2";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "Backblaze";
-     repo = "b2-sdk-python";
+     repo = "B2_Command_Line_Tool";
      tag = "v${version}";
--    hash = "sha256-QY2/uWCnIlOHo5wTLxu2Pvh2oNPWRcyDL5TpnZHob7I=";
-+    hash = "sha256-KUz/OaFZwJPVNCZ1j73SrpWknQmrvwfr5MLVYxOojZc=";
+-    hash = "sha256-uWANUb7AV9ADWJ7Ut8qloEhgoXJ62yTSbXrCHVY1tFE=";
++    hash = "sha256-I6baipQDQft5bi352W9YXFAVuVqIkEqEfmD9iP2LBqs=";
    };
  
-   build-system = [ pdm-backend ];
-@@ -75,7 +75,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Client library and utilities for access to B2 Cloud Storage (backblaze)";
-     homepage = "https://github.com/Backblaze/b2-sdk-python";
--    changelog = "https://github.com/Backblaze/b2-sdk-python/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/Backblaze/b2-sdk-python/blob/${src.tag}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ pmw ];
-   };
+   nativeBuildInputs = with python3Packages; [

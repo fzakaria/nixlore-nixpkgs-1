@@ -1,27 +1,15 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-cli: init at 0.10.7
-Date: Fri, 24 Jan 2025 09:24:20 +0000
-Message-ID: <373754.rc1928384158@nixpkgs.nixlore.dev>
-In-Reply-To: <373754.rc1915402917@nixpkgs.nixlore.dev>
-References: <373754@nixpkgs.nixlore.dev> <373754.rc1915402917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nautilus: fix cross compilation
+Date: Fri, 24 Jan 2025 09:25:36 +0000
+Message-ID: <373662.merged.1737710736@nixpkgs.nixlore.dev>
+In-Reply-To: <373662@nixpkgs.nixlore.dev>
+References: <373662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373754#discussion_r1928384158
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373662
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stalwart-cli/package.nix b/pkgs/by-name/st/stalwart-cli/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  versionCheckHook,
-> +}:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "stalwart-cli";
-> +  version = "0.11.1";
-> +
-> +  src = fetchFromGitHub {
-
-I have just updated this PR using @xanderio solution. Have a look :)
+Merged into master as a8e27e4f64b9d33015a1301f431e9e1501ca580b.

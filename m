@@ -1,19 +1,15 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "comod" <comod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Protonup-qt does not start
-Date: Thu, 23 Jan 2025 22:47:17 +0000
-Message-ID: <316005.c2611172262@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jan 2025 09:52:56 +0000
+Message-ID: <316005.c2612107644@nixpkgs.nixlore.dev>
 In-Reply-To: <316005@nixpkgs.nixlore.dev>
 References: <316005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316005#issuecomment-2611172262
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316005#issuecomment-2612107644
+X-GitHub-Login: comod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those who are still having this issue, please include the output when run with `QT_DEBUG_PLUGINS=1`. I still haven't been able to recreate this, so I'm not sure how to fix it. It's probably related to the app using a fhsenv based on the appimage, since many of its dependencies are not in nixpkgs.
-
-> i also cant install `protonup-qt` since i switched from NVIDIA to a ryzen cpu with onboard GPU
-
-What do you mean can't install it? That sounds like an unrelated issue.
+Sorry. I can install, but not start as initially described here. Same error messages as op

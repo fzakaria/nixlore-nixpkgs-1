@@ -1,18 +1,19 @@
 From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python313Packages.picologging: fix build; python313Packages.psycopg: 3.2.3 -> 3.2.4 ; litestar: build for all python version
-Date: Fri, 24 Jan 2025 10:24:07 +0000
-Message-ID: <374977.rc1928463884@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jan 2025 10:26:26 +0000
+Message-ID: <374977.c2612184720@nixpkgs.nixlore.dev>
 In-Reply-To: <374977@nixpkgs.nixlore.dev>
 References: <374977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374977#discussion_r1928463884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374977#issuecomment-2612184720
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/shapely/default.nix b/pkgs/development/python-modules/shapely/default.nix
-> @@ -45,7 +45,7 @@ buildPythonPackage rec {
+> @imincik @autra Are there any problem to merge this?
 
-`shapely` commit is now missing change to `cython3` which should be the main purpose of it.
+I would wait for successful nixpkgs-review against master branch and please fix shapely commit as mentioned above.
+
+Thank you !

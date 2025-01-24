@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "stfnx" <stfnx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bold: init at 0.1.0
-Date: Fri, 24 Jan 2025 16:01:15 +0000
-Message-ID: <373289.c2612870206@nixpkgs.nixlore.dev>
-In-Reply-To: <373289@nixpkgs.nixlore.dev>
-References: <373289@nixpkgs.nixlore.dev>
+Subject: Re: tailwindcss packaging will probably break with v4.0
+Date: Fri, 24 Jan 2025 16:02:18 +0000
+Message-ID: <373376.c2612872534@nixpkgs.nixlore.dev>
+In-Reply-To: <373376@nixpkgs.nixlore.dev>
+References: <373376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373289#issuecomment-2612870206
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373376#issuecomment-2612872534
+X-GitHub-Login: stfnx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin sandbox build failure is addressed by https://github.com/NixOS/nixpkgs/pull/376427
+Seems like the discussion is taking place in [#374004](https://github.com/NixOS/nixpkgs/issues/374004) so I'll close this one here.

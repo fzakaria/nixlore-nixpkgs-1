@@ -1,19 +1,15 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] vst2-sdk: init at 2018-06-11
-Date: Fri, 24 Jan 2025 16:32:07 +0000
-Message-ID: <376433.c2612934509@nixpkgs.nixlore.dev>
-In-Reply-To: <376433@nixpkgs.nixlore.dev>
-References: <376433@nixpkgs.nixlore.dev>
+Subject: Re: public-inbox: No such file or directory (aarch64-darwin)
+Date: Fri, 24 Jan 2025 16:32:10 +0000
+Message-ID: <376393.c2612934582@nixpkgs.nixlore.dev>
+In-Reply-To: <376393@nixpkgs.nixlore.dev>
+References: <376393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376433#issuecomment-2612934509
-X-GitHub-Login: l1npengfih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376393#issuecomment-2612934582
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @PowerUser64 is `jackass` marked as unfree only due to `vst-sdk`?  If so, I should remove that in the PR, since `vst-sdk` itself is marked as unfree.
-
-https://github.com/falkTX/JackAss
-
-Seems like it, the main repo is MIT.
+There isn't a "main program" for public-inbox.  My understanding is that when that's the case, mainProgram shouldn't be set.

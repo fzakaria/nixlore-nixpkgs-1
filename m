@@ -1,29 +1,51 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "TheDenast" <TheDenast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman-bootc: init at 0.1.2
-Date: Fri, 24 Jan 2025 19:41:40 +0000
-Message-ID: <376469.rc1929156229@nixpkgs.nixlore.dev>
-In-Reply-To: <376469.patch.361f29cf6948@nixpkgs.nixlore.dev>
-References: <376469@nixpkgs.nixlore.dev> <376469.patch.361f29cf6948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fusuma: 3.5.0 -> 3.7.0
+Date: Fri, 24 Jan 2025 19:43:40 +0000
+Message-ID: <376477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376469#discussion_r1929156229
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376477
+X-GitHub-Login: TheDenast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/podman-bootc/package.nix b/pkgs/by-name/po/podman-bootc/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +buildGoModule rec {
-> +  pname = "podman-bootc";
-> +  version = "0.1.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "containers";
-> +    repo = "podman-bootc";
-> +    rev = "v${version}";
+## Description of changes
 
-```suggestion
-    tag = "v${version}";
-```
+Recent [update](https://github.com/nixOS/nixpkgs/commits/e01fa430c2b703f863fe0cee5d1e530280bdd4aa) of `libinput` from `1.26.2` to `1.27.0` has broken the [fusuma](https://github.com/iberianpig/fusuma) package that is at version `3.5.0` in nixpkgs. This [bug](https://github.com/iberianpig/fusuma/issues/324) has been fixed in fusuma upstream version `3.7.0`. This PR updates fusuma to said version.
+
+P.S. It's my first PR to nixpkgs, I hope I'm doing everything right
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376477
+base-commit: f7408d31489c6e19d165f15ca0a988618df9df65

@@ -1,17 +1,20 @@
-From: "Raroh73" <Raroh73@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.timonwong.shellcheck: 0.37.4 -> 0.37.6
-Date: Fri, 24 Jan 2025 09:13:01 +0000
-Message-ID: <376330.r2572098994@nixpkgs.nixlore.dev>
-In-Reply-To: <376330@nixpkgs.nixlore.dev>
-References: <376330@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.11] tracy: 0.10 -> 0.11.1 + other changes
+Date: Fri, 24 Jan 2025 09:21:26 +0000
+Message-ID: <376341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376330#pullrequestreview-2572098994
-X-GitHub-Login: Raroh73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376341
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #328253.
 
-Reviewed-by: Raroh73 <Raroh73@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376341
+base-commit: 035f8c0853c2977b24ffc4d0a42c74f00b182cd8

@@ -1,40 +1,61 @@
-From: "heitorPB" <heitorPB@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: az ml (azure-cli-extension ml)
-Date: Fri, 24 Jan 2025 19:11:00 +0000
-Message-ID: <376459.c2613210593@nixpkgs.nixlore.dev>
-In-Reply-To: <376459@nixpkgs.nixlore.dev>
-References: <376459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zig: fix darwin SDK lookup
+Date: Fri, 24 Jan 2025 19:14:10 +0000
+Message-ID: <376427.c2613215519@nixpkgs.nixlore.dev>
+In-Reply-To: <376427@nixpkgs.nixlore.dev>
+References: <376427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376459#issuecomment-2613210593
-X-GitHub-Login: heitorPB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376427#issuecomment-2613215519
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@katexochen , I apologise to bothering you, but how do I use the script to add new extensions? I'm getting this error:
+## `nixpkgs-review` result
 
-```console
-$ python extensions-tool.py --cli-version=2.68.0 --extension ml --no-commit
-[2025-01-24 16:09:55] [    INFO] --- using index cache from /home/h/.cache/azure-cli-extensions-tool/index.json (extensions-tool.py:83)
-[2025-01-24 16:09:55] [    INFO] --- updating extension: ml (extensions-tool.py:352)
-[2025-01-24 16:09:55] [ WARNING] --- ip-group 0.1.1 does not have azext.minCliCoreVersion (extensions-tool.py:140)
-[2025-01-24 16:09:55] [ WARNING] --- log-analytics 0.1.4 does not have azext.minCliCoreVersion (extensions-tool.py:140)
-[2025-01-24 16:09:55] [ WARNING] --- log-analytics 0.2.0 does not have azext.minCliCoreVersion (extensions-tool.py:140)
-[2025-01-24 16:09:55] [ WARNING] --- managementpartner 0.1.2 does not have azext.minCliCoreVersion (extensions-tool.py:140)
-[2025-01-24 16:09:55] [ WARNING] --- mixed-reality 0.0.1 does not have azext.minCliCoreVersion (extensions-tool.py:140)
-error:
-       … while calling the 'unsafeGetAttrPos' builtin
-         at «string»:1:23:
-            1| with import ./. { }; (builtins.unsafeGetAttrPos "version" azure-cli-extensions.ml)
-             |                       ^
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-       … while calling the 'import' builtin
-         at «string»:1:6:
-            1| with import ./. { }; (builtins.unsafeGetAttrPos "version" azure-cli-extensions.ml)
-             |      ^
+Command: `nixpkgs-review pr 376427`
 
-       error: opening file '/home/h/projects/nixpkgs/pkgs/by-name/az/azure-cli/default.nix': No such file or directory
-[2025-01-24 16:09:55] [   ERROR] --- failed to unsafeGetAttrPos: Command '['nix-instantiate', '--eval', '--strict', '--json', '-E', 'with import ./. { }; (builtins.unsafeGetAttrPos "version" azure-cli-extensions.ml)']' returned non-zero exit status 1. (extensions-tool.py:264)
-[2025-01-24 16:09:55] [   ERROR] --- no position for attribute 'version' found on attribute path ml (extensions-tool.py:370)
-```
+---
+### `aarch64-darwin`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- cyber
+- ghostty
+- ghostty.man
+- ghostty.shell_integration
+- ghostty.terminfo
+- ghostty.vim
+
+  :white_check_mark: 27 packages built:
+
+- arocc
+- aroccPackages.latest-unwrapped
+- aroccStdenv
+- cargo-lambda
+- cargo-zigbuild
+- clipbuzz
+- colorstorm
+- dt
+- emacsPackages.zig-mode
+- findup
+- flow-editor
+- glsl_analyzer
+- linuxwave
+- minizign
+- ncdu
+- superhtml
+- zf
+- zig
+- zig.doc
+- zigStdenv
+- zig_0_11
+- zig_0_11.doc
+- zig_0_12
+- zig_0_12.doc
+- zls
+- zon2nix
+- ztags

@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nixpkgs-updaters-library: init at 1.0.2
-Date: Fri, 24 Jan 2025 13:40:25 +0000
-Message-ID: <376386.rc1928693964@nixpkgs.nixlore.dev>
-In-Reply-To: <376386@nixpkgs.nixlore.dev>
-References: <376386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wyoming/openwakeword: fix eval
+Date: Fri, 24 Jan 2025 13:40:58 +0000
+Message-ID: <376381.merged.1737726058@nixpkgs.nixlore.dev>
+In-Reply-To: <376381@nixpkgs.nixlore.dev>
+References: <376381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376386#discussion_r1928693964
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376381
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nbdb/default.nix b/pkgs/development/python-modules/nbdb/default.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +  ];
-> +
-> +  disabledTests = [
-> +    # flaky
-> +    "test_write_in_background"
-> +  ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-
-This is set by default for all python packages, so you can drop it.
+Merged into master as 7d413989e48c66aab03aa5b0d450048a9256fbf1.

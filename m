@@ -1,55 +1,54 @@
-From: "Lillecarl" <Lillecarl@users.noreply.github.com>
+From: "Carl Andersson" <git@lillecarl.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] OpenTofu: sanity check withPlugins override
-Date: Fri, 24 Jan 2025 00:13:07 +0000
-Message-ID: <376262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] OpenTofu: sanity check withPlugins override
+Date: Fri, 24 Jan 2025 00:13:08 +0000
+Message-ID: <376262.patch.e180f1b08f6b@nixpkgs.nixlore.dev>
+In-Reply-To: <376262@nixpkgs.nixlore.dev>
+References: <376262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376262/commits/e180f1b08f6bce034fd16c562c01280ad497012c
 X-GitHub-Login: Lillecarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Make sure homepage exists before using it to override provider-source-address.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/opentofu/package.nix | 24 +++++++++++++++---------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-@KiaraGrouwstra @zimbatm @NickCao
-
-Currently https://github.com/nix-community/nixpkgs-terraform-providers-bin is broken and I don't think forcing it to rely on "homepage" and "provider-source-address" is the right way. I think the way forwards is splitting the args into
-```
-{ registry, namespace, provider }
-```
-since this is how they're supposed to be provided and something all nix tf provider authors could agree on. This first bit gets https://github.com/nix-community/nixpkgs-terraform-providers-bin evaluating again.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376262
-base-commit: 2d99c7f729083f488efb1228e2129443f6fa6ebc
+diff --git a/pkgs/by-name/op/opentofu/package.nix b/pkgs/by-name/op/opentofu/package.nix
+index 29f009ac5624..85d9952b8c52 100644
+--- a/pkgs/by-name/op/opentofu/package.nix
++++ b/pkgs/by-name/op/opentofu/package.nix
+@@ -112,15 +112,21 @@ let
+         provider:
+         if provider ? override then
+           # use opentofu plugin registry over terraform's
+-          provider.override (oldArgs: {
+-            provider-source-address =
+-              lib.replaceStrings
+-                [ "https://registry.terraform.io/providers" ]
+-                [
+-                  "registry.opentofu.org"
+-                ]
+-                oldArgs.homepage;
+-          })
++          provider.override (
++            oldArgs:
++            if (builtins.hasAttr "homepage" oldArgs) then
++              {
++                provider-source-address =
++                  lib.replaceStrings
++                    [ "https://registry.terraform.io/providers" ]
++                    [
++                      "registry.opentofu.org"
++                    ]
++                    oldArgs.homepage;
++              }
++            else
++              { }
++          )
+         else
+           provider
+       ) (plugins package.plugins);

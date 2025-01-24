@@ -1,20 +1,33 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wpa_supplicant: can't use new secrets syntax in other fields than password
-Date: Fri, 24 Jan 2025 10:15:18 +0000
-Message-ID: <375303.c2612160708@nixpkgs.nixlore.dev>
-In-Reply-To: <375303@nixpkgs.nixlore.dev>
-References: <375303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecapture: 0.9.2 -> 0.9.3
+Date: Fri, 24 Jan 2025 10:22:54 +0000
+Message-ID: <375315.c2612176891@nixpkgs.nixlore.dev>
+In-Reply-To: <375315@nixpkgs.nixlore.dev>
+References: <375315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375303#issuecomment-2612160708
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375315#issuecomment-2612176891
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has been asked several times: the external storage is only supported by some specific fields, I think only `psk`, `sae_password` and `password` are currently implemented. `private_key_passwd` probably should, but it doesn't, yet.
-(To be clear, this is implemented in wpa_supplicant, not in NixOS)
+## `nixpkgs-review` result
 
-You could make a feature on the [mailing list](http://lists.infradead.org/mailman/listinfo/hostap), but I wouldn't put too much hope into it. I don't know how hard it is, if not too difficult I'll try to make a patch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-For `identity`, see https://github.com/NixOS/nixpkgs/issues/370938#issuecomment-2571569435.
+Command: `nixpkgs-review pr 375315`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ecapture
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ecapture

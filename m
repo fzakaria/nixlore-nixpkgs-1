@@ -1,196 +1,510 @@
 From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] zig_0_9: remove
-Date: Fri, 24 Jan 2025 23:31:23 +0000
-Message-ID: <376540.patch.243dd29d891a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] zig_0_10: remove
+Date: Fri, 24 Jan 2025 23:31:24 +0000
+Message-ID: <376540.patch.546222ab3515@nixpkgs.nixlore.dev>
 In-Reply-To: <376540@nixpkgs.nixlore.dev>
 References: <376540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376540/commits/243dd29d891a1e8bb85fa4295c08291a1dca8448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376540/commits/546222ab3515862604e9f7112e2db47ef4404b02
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/zig/default.nix    |  5 --
- pkgs/development/compilers/zig/generic.nix    |  6 ---
- .../0.9-bump-macos-supported-version.patch    | 50 -------------------
- .../0.9-read-dynstr-at-rpath-offset.patch     | 39 ---------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 -
- 6 files changed, 1 insertion(+), 102 deletions(-)
- delete mode 100644 pkgs/development/compilers/zig/patches/0.9-bump-macos-supported-version.patch
- delete mode 100644 pkgs/development/compilers/zig/patches/0.9-read-dynstr-at-rpath-offset.patch
+ pkgs/development/compilers/zig/default.nix    |   5 -
+ pkgs/development/compilers/zig/generic.nix    |  27 +-
+ .../zig/patches/0.10-macho-fixes.patch        | 367 ------------------
+ pkgs/top-level/aliases.nix                    |   1 +
+ pkgs/top-level/all-packages.nix               |   2 -
+ 5 files changed, 8 insertions(+), 394 deletions(-)
+ delete mode 100644 pkgs/development/compilers/zig/patches/0.10-macho-fixes.patch
 
 diff --git a/pkgs/development/compilers/zig/default.nix b/pkgs/development/compilers/zig/default.nix
-index 7387b16820fe..bee77bb30fe9 100644
+index bee77bb30fe9..77884dbbdb78 100644
 --- a/pkgs/development/compilers/zig/default.nix
 +++ b/pkgs/development/compilers/zig/default.nix
 @@ -1,7 +1,6 @@
  {
    lib,
    callPackage,
--  llvmPackages_13,
-   llvmPackages_15,
+-  llvmPackages_15,
    llvmPackages_16,
    llvmPackages_17,
-@@ -10,10 +9,6 @@
+   llvmPackages_18,
+@@ -9,10 +8,6 @@
  }:
  let
    versions = {
--    "0.9.1" = {
--      llvmPackages = llvmPackages_13;
--      hash = "sha256-x2c4c9RSrNWGqEngio4ArW7dJjW0gg+8nqBwPcR721k=";
+-    "0.10.1" = {
+-      llvmPackages = llvmPackages_15;
+-      hash = "sha256-69QIkkKzApOGfrBdgtmxFMDytRkSh+0YiaJQPbXsBeo=";
 -    };
-     "0.10.1" = {
-       llvmPackages = llvmPackages_15;
-       hash = "sha256-69QIkkKzApOGfrBdgtmxFMDytRkSh+0YiaJQPbXsBeo=";
+     "0.11.0" = {
+       llvmPackages = llvmPackages_16;
+       hash = "sha256-iuU1fzkbJxI+0N1PiLQM013Pd1bzrgqkbIyTxo5gB2I=";
 diff --git a/pkgs/development/compilers/zig/generic.nix b/pkgs/development/compilers/zig/generic.nix
-index 0fd210f5da14..f4412504507b 100644
+index f4412504507b..9042271fddd1 100644
 --- a/pkgs/development/compilers/zig/generic.nix
 +++ b/pkgs/development/compilers/zig/generic.nix
-@@ -30,12 +30,6 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -28,13 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit hash;
+   };
  
-   patches =
-     args.patches or [ ]
--    ++ lib.optionals (lib.versions.majorMinor finalAttrs.version == "0.9") [
--      # Fix index out of bounds reading RPATH (cherry-picked from 0.10-dev)
--      ./patches/0.9-read-dynstr-at-rpath-offset.patch
--      # Fix build on macOS 13 (cherry-picked from 0.10-dev)
--      ./patches/0.9-bump-macos-supported-version.patch
--    ]
-     ++
-       lib.optional (lib.versions.majorMinor finalAttrs.version == "0.10")
-         # Backport alignment related panics from zig-master to 0.10.
-diff --git a/pkgs/development/compilers/zig/patches/0.9-bump-macos-supported-version.patch b/pkgs/development/compilers/zig/patches/0.9-bump-macos-supported-version.patch
+-  patches =
+-    args.patches or [ ]
+-    ++
+-      lib.optional (lib.versions.majorMinor finalAttrs.version == "0.10")
+-        # Backport alignment related panics from zig-master to 0.10.
+-        # Upstream issue: https://github.com/ziglang/zig/issues/14559
+-        ./patches/0.10-macho-fixes.patch;
++  patches = args.patches or [ ];
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -63,7 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   outputs = [
+     "out"
+-  ] ++ lib.optional (lib.versionAtLeast finalAttrs.version "0.10") "doc";
++    "doc"
++  ];
+ 
+   # strictDeps breaks zig when clang is being used.
+   # https://github.com/NixOS/nixpkgs/issues/317055#issuecomment-2148438395
+@@ -102,28 +97,20 @@ stdenv.mkDerivation (finalAttrs: {
+       ''
+         stage3/bin/zig build langref
+       ''
+-    else if lib.versionAtLeast finalAttrs.version "0.11" then
++    else
+       ''
+         stage3/bin/zig run ../tools/docgen.zig -- ../doc/langref.html.in langref.html --zig $PWD/stage3/bin/zig
+-      ''
+-    else if lib.versionAtLeast finalAttrs.version "0.10" then
+-      ''
+-        ./zig2 run ../doc/docgen.zig -- ./zig2 ../doc/langref.html.in langref.html
+-      ''
+-    else
+-      null;
++      '';
+ 
+   postInstall =
+     if lib.versionAtLeast finalAttrs.version "0.13" then
+       ''
+         install -Dm444 ../zig-out/doc/langref.html -t $doc/share/doc/zig-${finalAttrs.version}/html
+       ''
+-    else if lib.versionAtLeast finalAttrs.version "0.10" then
++    else
+       ''
+         install -Dm444 langref.html -t $doc/share/doc/zig-${finalAttrs.version}/html
+-      ''
+-    else
+-      null;
++      '';
+ 
+   doInstallCheck = true;
+   installCheckPhase = ''
+diff --git a/pkgs/development/compilers/zig/patches/0.10-macho-fixes.patch b/pkgs/development/compilers/zig/patches/0.10-macho-fixes.patch
 deleted file mode 100644
-index 07b90e223553..000000000000
---- a/pkgs/development/compilers/zig/patches/0.9-bump-macos-supported-version.patch
+index 95f0bdf701e2..000000000000
+--- a/pkgs/development/compilers/zig/patches/0.10-macho-fixes.patch
 +++ /dev/null
-@@ -1,50 +0,0 @@
--From 98285b17b3887de37b630da66f09a44f42ddbe01 Mon Sep 17 00:00:00 2001
+@@ -1,367 +0,0 @@
+-From 405801d8a8be734425eca4f3eebc56287804ac93 Mon Sep 17 00:00:00 2001
 -From: Jakub Konka <kubkon@jakubkonka.com>
--Date: Tue, 25 Oct 2022 11:46:42 +0200
--Subject: [PATCH] darwin: bump max macOS version to 13.0
+-Date: Sun, 5 Feb 2023 10:04:34 +0100
+-Subject: [PATCH] macho: temp fix alignment and enable some logs
 -
 ----
-- lib/std/target.zig | 4 ++--
-- src/target.zig     | 2 ++
-- 2 files changed, 4 insertions(+), 2 deletions(-)
+- src/link/MachO/Object.zig  | 80 ++++++++++++++++++++++++++------------
+- src/link/MachO/ZldAtom.zig | 29 +++++++-------
+- src/link/MachO/zld.zig     | 22 +++++------
+- 3 files changed, 79 insertions(+), 52 deletions(-)
 -
--diff --git a/lib/std/target.zig b/lib/std/target.zig
--index d791e3b0350..7fbad5baa3c 100644
----- a/lib/std/target.zig
--+++ b/lib/std/target.zig
--@@ -277,13 +277,13 @@ pub const Target = struct {
--                         .aarch64 => VersionRange{
--                             .semver = .{
--                                 .min = .{ .major = 11, .minor = 6 },
---                                .max = .{ .major = 12, .minor = 0 },
--+                                .max = .{ .major = 13, .minor = 0 },
--                             },
--                         },
--                         .x86_64 => VersionRange{
--                             .semver = .{
--                                 .min = .{ .major = 10, .minor = 13 },
---                                .max = .{ .major = 12, .minor = 0 },
--+                                .max = .{ .major = 13, .minor = 0 },
--                             },
--                         },
--                         else => unreachable,
--diff --git a/src/target.zig b/src/target.zig
--index 9e2d26dac65..fc585912c45 100644
----- a/src/target.zig
--+++ b/src/target.zig
--@@ -18,6 +18,7 @@ pub const available_libcs = [_]ArchOsAbi{
--     .{ .arch = .aarch64, .os = .windows, .abi = .gnu },
--     .{ .arch = .aarch64, .os = .macos, .abi = .gnu, .os_ver = .{ .major = 11, .minor = 0 } },
--     .{ .arch = .aarch64, .os = .macos, .abi = .gnu, .os_ver = .{ .major = 12, .minor = 0 } },
--+    .{ .arch = .aarch64, .os = .macos, .abi = .gnu, .os_ver = .{ .major = 13, .minor = 0 } },
--     .{ .arch = .armeb, .os = .linux, .abi = .gnueabi },
--     .{ .arch = .armeb, .os = .linux, .abi = .gnueabihf },
--     .{ .arch = .armeb, .os = .linux, .abi = .musleabi },
--@@ -73,6 +74,7 @@ pub const available_libcs = [_]ArchOsAbi{
--     .{ .arch = .x86_64, .os = .macos, .abi = .gnu, .os_ver = .{ .major = 10, .minor = 0 } },
--     .{ .arch = .x86_64, .os = .macos, .abi = .gnu, .os_ver = .{ .major = 11, .minor = 0 } },
--     .{ .arch = .x86_64, .os = .macos, .abi = .gnu, .os_ver = .{ .major = 12, .minor = 0 } },
--+    .{ .arch = .x86_64, .os = .macos, .abi = .gnu, .os_ver = .{ .major = 13, .minor = 0 } },
-- };
+-diff --git a/src/link/MachO/Object.zig b/src/link/MachO/Object.zig
+-index 401184da515..05638c1f858 100644
+---- a/src/link/MachO/Object.zig
+-+++ b/src/link/MachO/Object.zig
+-@@ -54,12 +54,18 @@ atom_by_index_table: []AtomIndex = undefined,
+- /// Can be undefined as set together with in_symtab.
+- globals_lookup: []i64 = undefined,
 - 
-- pub fn libCGenericName(target: std.Target) [:0]const u8 {
-diff --git a/pkgs/development/compilers/zig/patches/0.9-read-dynstr-at-rpath-offset.patch b/pkgs/development/compilers/zig/patches/0.9-read-dynstr-at-rpath-offset.patch
-deleted file mode 100644
-index 70633193f944..000000000000
---- a/pkgs/development/compilers/zig/patches/0.9-read-dynstr-at-rpath-offset.patch
-+++ /dev/null
-@@ -1,39 +0,0 @@
--commit ebcdbd9b3c9d437780aee4d6af76bbd2ab32ea06
--Author: LeRoyce Pearson <contact@leroycepearson.dev>
--Date:   2022-07-17 16:01:22 -0600
--
--    Read dynstr starting at rpath offset
--    
--    Since we know the offset, we may as well read starting there. Still expects
--    rpath to fit in 4096 bytes; that might be worth fixing in the future.
--    
--    Fixes issue #12112
--
--diff --git a/lib/std/zig/system/NativeTargetInfo.zig b/lib/std/zig/system/NativeTargetInfo.zig
--index af41fc790579..ad0b6d5ce1e1 100644
----- a/lib/std/zig/system/NativeTargetInfo.zig
--+++ b/lib/std/zig/system/NativeTargetInfo.zig
--@@ -652,14 +652,19 @@ pub fn abiAndDynamicLinkerFromFile(
--             } else null;
+-+/// All relocs sorted and flattened.
+-+relocs: std.ArrayListUnmanaged(macho.relocation_info) = .{},
+-+sect_relocs_lookup: std.ArrayListUnmanaged(u32) = .{},
+-+
+- atoms: std.ArrayListUnmanaged(AtomIndex) = .{},
 - 
--             if (dynstr) |ds| {
---                const strtab_len = std.math.min(ds.size, strtab_buf.len);
---                const strtab_read_len = try preadMin(file, &strtab_buf, ds.offset, strtab_len);
---                const strtab = strtab_buf[0..strtab_read_len];
--                 // TODO this pointer cast should not be necessary
--                 const rpoff_usize = std.math.cast(usize, rpoff) catch |err| switch (err) {
--                     error.Overflow => return error.InvalidElfFile,
--                 };
---                const rpath_list = mem.sliceTo(std.meta.assumeSentinel(strtab[rpoff_usize..].ptr, 0), 0);
--+                if (rpoff_usize > ds.size) return error.InvalidElfFile;
--+                const rpoff_file = ds.offset + rpoff_usize;
--+                const rp_max_size = ds.size - rpoff_usize;
+- pub fn deinit(self: *Object, gpa: Allocator) void {
+-     self.atoms.deinit(gpa);
+-     gpa.free(self.name);
+-     gpa.free(self.contents);
+-+    self.relocs.deinit(gpa);
+-+    self.sect_relocs_lookup.deinit(gpa);
+-     if (self.in_symtab) |_| {
+-         gpa.free(self.source_symtab_lookup);
+-         gpa.free(self.source_address_lookup);
+-@@ -101,6 +107,10 @@ pub fn parse(self: *Object, allocator: Allocator, cpu_arch: std.Target.Cpu.Arch)
+-         return error.MismatchedCpuArchitecture;
+-     }
+- 
+-+    const nsects = self.getSourceSections().len;
+-+    try self.sect_relocs_lookup.resize(allocator, nsects);
+-+    mem.set(u32, self.sect_relocs_lookup.items, 0);
 -+
--+                const strtab_len = std.math.min(rp_max_size, strtab_buf.len);
--+                const strtab_read_len = try preadMin(file, &strtab_buf, rpoff_file, strtab_len);
--+                const strtab = strtab_buf[0..strtab_read_len];
+-     var it = LoadCommandIterator{
+-         .ncmds = self.header.ncmds,
+-         .buffer = self.contents[@sizeOf(macho.mach_header_64)..][0..self.header.sizeofcmds],
+-@@ -110,13 +120,11 @@ pub fn parse(self: *Object, allocator: Allocator, cpu_arch: std.Target.Cpu.Arch)
+-             .SYMTAB => {
+-                 const symtab = cmd.cast(macho.symtab_command).?;
+-                 self.in_symtab = @ptrCast(
+--                    [*]const macho.nlist_64,
+--                    @alignCast(@alignOf(macho.nlist_64), &self.contents[symtab.symoff]),
+-+                    [*]align(1) const macho.nlist_64,
+-+                    self.contents.ptr + symtab.symoff,
+-                 )[0..symtab.nsyms];
+-                 self.in_strtab = self.contents[symtab.stroff..][0..symtab.strsize];
+- 
+--                const nsects = self.getSourceSections().len;
+--
+-                 self.symtab = try allocator.alloc(macho.nlist_64, self.in_symtab.?.len + nsects);
+-                 self.source_symtab_lookup = try allocator.alloc(u32, self.in_symtab.?.len);
+-                 self.strtab_lookup = try allocator.alloc(u32, self.in_symtab.?.len);
+-@@ -192,6 +200,17 @@ const SymbolAtIndex = struct {
+-         return mem.sliceTo(@ptrCast([*:0]const u8, ctx.in_strtab.?.ptr + off), 0);
+-     }
+- 
+-+    fn getSymbolSeniority(self: SymbolAtIndex, ctx: Context) u2 {
+-+        const sym = self.getSymbol(ctx);
+-+        if (!sym.ext()) {
+-+            const sym_name = self.getSymbolName(ctx);
+-+            if (mem.startsWith(u8, sym_name, "l") or mem.startsWith(u8, sym_name, "L")) return 0;
+-+            return 1;
+-+        }
+-+        if (sym.weakDef() or sym.pext()) return 2;
+-+        return 3;
+-+    }
 -+
--+                const rpath_list = mem.sliceTo(std.meta.assumeSentinel(strtab.ptr, 0), 0);
--                 var it = mem.tokenize(u8, rpath_list, ":");
--                 while (it.next()) |rpath| {
--                     var dir = fs.cwd().openDir(rpath, .{}) catch |err| switch (err) {
+-     /// Performs lexicographic-like check.
+-     /// * lhs and rhs defined
+-     ///   * if lhs == rhs
+-@@ -206,23 +225,15 @@ const SymbolAtIndex = struct {
+-         if (lhs.sect() and rhs.sect()) {
+-             if (lhs.n_value == rhs.n_value) {
+-                 if (lhs.n_sect == rhs.n_sect) {
+--                    if (lhs.ext() and rhs.ext()) {
+--                        if ((lhs.pext() or lhs.weakDef()) and (rhs.pext() or rhs.weakDef())) {
+--                            return false;
+--                        } else return rhs.pext() or rhs.weakDef();
+--                    } else {
+--                        const lhs_name = lhs_index.getSymbolName(ctx);
+--                        const lhs_temp = mem.startsWith(u8, lhs_name, "l") or mem.startsWith(u8, lhs_name, "L");
+--                        const rhs_name = rhs_index.getSymbolName(ctx);
+--                        const rhs_temp = mem.startsWith(u8, rhs_name, "l") or mem.startsWith(u8, rhs_name, "L");
+--                        if (lhs_temp and rhs_temp) {
+--                            return false;
+--                        } else return rhs_temp;
+--                    }
+-+                    const lhs_senior = lhs_index.getSymbolSeniority(ctx);
+-+                    const rhs_senior = rhs_index.getSymbolSeniority(ctx);
+-+                    if (lhs_senior == rhs_senior) {
+-+                        return lessThanByNStrx(ctx, lhs_index, rhs_index);
+-+                    } else return lhs_senior < rhs_senior;
+-                 } else return lhs.n_sect < rhs.n_sect;
+-             } else return lhs.n_value < rhs.n_value;
+-         } else if (lhs.undf() and rhs.undf()) {
+--            return false;
+-+            return lessThanByNStrx(ctx, lhs_index, rhs_index);
+-         } else return rhs.undf();
+-     }
+- 
+-@@ -393,6 +404,16 @@ pub fn splitIntoAtoms(self: *Object, zld: *Zld, object_id: u31) !void {
+-             zld.sections.items(.header)[out_sect_id].sectName(),
+-         });
+- 
+-+        // Parse all relocs for the input section, and sort in descending order.
+-+        // Previously, I have wrongly assumed the compilers output relocations for each
+-+        // section in a sorted manner which is simply not true.
+-+        const start = @intCast(u32, self.relocs.items.len);
+-+        if (self.getSourceRelocs(section.header)) |relocs| {
+-+            try self.relocs.appendUnalignedSlice(gpa, relocs);
+-+            std.sort.sort(macho.relocation_info, self.relocs.items[start..], {}, relocGreaterThan);
+-+        }
+-+        self.sect_relocs_lookup.items[section.id] = start;
+-+
+-         const cpu_arch = zld.options.target.cpu.arch;
+-         const sect_loc = filterSymbolsBySection(symtab[sect_sym_index..], sect_id + 1);
+-         const sect_start_index = sect_sym_index + sect_loc.index;
+-@@ -559,7 +580,7 @@ pub fn getSourceSections(self: Object) []const macho.section_64 {
+-     } else unreachable;
+- }
+- 
+--pub fn parseDataInCode(self: Object) ?[]const macho.data_in_code_entry {
+-+pub fn parseDataInCode(self: Object) ?[]align(1) const macho.data_in_code_entry {
+-     var it = LoadCommandIterator{
+-         .ncmds = self.header.ncmds,
+-         .buffer = self.contents[@sizeOf(macho.mach_header_64)..][0..self.header.sizeofcmds],
+-@@ -569,10 +590,7 @@ pub fn parseDataInCode(self: Object) ?[]const macho.data_in_code_entry {
+-             .DATA_IN_CODE => {
+-                 const dice = cmd.cast(macho.linkedit_data_command).?;
+-                 const ndice = @divExact(dice.datasize, @sizeOf(macho.data_in_code_entry));
+--                return @ptrCast(
+--                    [*]const macho.data_in_code_entry,
+--                    @alignCast(@alignOf(macho.data_in_code_entry), &self.contents[dice.dataoff]),
+--                )[0..ndice];
+-+                return @ptrCast([*]align(1) const macho.data_in_code_entry, self.contents.ptr + dice.dataoff)[0..ndice];
+-             },
+-             else => {},
+-         }
+-@@ -632,11 +650,23 @@ pub fn getSectionAliasSymbolPtr(self: *Object, sect_id: u8) *macho.nlist_64 {
+-     return &self.symtab[self.getSectionAliasSymbolIndex(sect_id)];
+- }
+- 
+--pub fn getRelocs(self: Object, sect: macho.section_64) []align(1) const macho.relocation_info {
+--    if (sect.nreloc == 0) return &[0]macho.relocation_info{};
+-+fn getSourceRelocs(self: Object, sect: macho.section_64) ?[]align(1) const macho.relocation_info {
+-+    if (sect.nreloc == 0) return null;
+-     return @ptrCast([*]align(1) const macho.relocation_info, self.contents.ptr + sect.reloff)[0..sect.nreloc];
+- }
+- 
+-+pub fn getRelocs(self: Object, sect_id: u16) []const macho.relocation_info {
+-+    const sect = self.getSourceSection(sect_id);
+-+    const start = self.sect_relocs_lookup.items[sect_id];
+-+    const len = sect.nreloc;
+-+    return self.relocs.items[start..][0..len];
+-+}
+-+
+-+fn relocGreaterThan(ctx: void, lhs: macho.relocation_info, rhs: macho.relocation_info) bool {
+-+    _ = ctx;
+-+    return lhs.r_address > rhs.r_address;
+-+}
+-+
+- pub fn getSymbolName(self: Object, index: u32) []const u8 {
+-     const strtab = self.in_strtab.?;
+-     const sym = self.symtab[index];
+-diff --git a/src/link/MachO/ZldAtom.zig b/src/link/MachO/ZldAtom.zig
+-index 817aa816625..b42309598d7 100644
+---- a/src/link/MachO/ZldAtom.zig
+-+++ b/src/link/MachO/ZldAtom.zig
+-@@ -465,7 +465,7 @@ pub fn resolveRelocs(
+-     zld: *Zld,
+-     atom_index: AtomIndex,
+-     atom_code: []u8,
+--    atom_relocs: []align(1) const macho.relocation_info,
+-+    atom_relocs: []const macho.relocation_info,
+-     reverse_lookup: []u32,
+- ) !void {
+-     const arch = zld.options.target.cpu.arch;
+-@@ -540,7 +540,7 @@ fn resolveRelocsArm64(
+-     zld: *Zld,
+-     atom_index: AtomIndex,
+-     atom_code: []u8,
+--    atom_relocs: []align(1) const macho.relocation_info,
+-+    atom_relocs: []const macho.relocation_info,
+-     reverse_lookup: []u32,
+-     context: RelocContext,
+- ) !void {
+-@@ -579,7 +579,6 @@ fn resolveRelocsArm64(
+-         }
+- 
+-         const target = parseRelocTarget(zld, atom_index, rel, reverse_lookup);
+--        const rel_offset = @intCast(u32, rel.r_address - context.base_offset);
+- 
+-         log.debug("  RELA({s}) @ {x} => %{d} ('{s}') in object({?})", .{
+-             @tagName(rel_type),
+-@@ -589,6 +588,7 @@ fn resolveRelocsArm64(
+-             target.file,
+-         });
+- 
+-+        const rel_offset = @intCast(u32, rel.r_address - context.base_offset);
+-         const source_addr = blk: {
+-             const source_sym = zld.getSymbol(atom.getSymbolWithLoc());
+-             break :blk source_sym.n_value + rel_offset;
+-@@ -596,7 +596,7 @@ fn resolveRelocsArm64(
+-         const is_tlv = is_tlv: {
+-             const source_sym = zld.getSymbol(atom.getSymbolWithLoc());
+-             const header = zld.sections.items(.header)[source_sym.n_sect - 1];
+--            break :is_tlv header.@"type"() == macho.S_THREAD_LOCAL_VARIABLES;
+-+            break :is_tlv header.type() == macho.S_THREAD_LOCAL_VARIABLES;
+-         };
+-         const target_addr = try getRelocTargetAddress(zld, rel, target, is_tlv);
+- 
+-@@ -831,7 +831,7 @@ fn resolveRelocsX86(
+-     zld: *Zld,
+-     atom_index: AtomIndex,
+-     atom_code: []u8,
+--    atom_relocs: []align(1) const macho.relocation_info,
+-+    atom_relocs: []const macho.relocation_info,
+-     reverse_lookup: []u32,
+-     context: RelocContext,
+- ) !void {
+-@@ -877,7 +877,7 @@ fn resolveRelocsX86(
+-         const is_tlv = is_tlv: {
+-             const source_sym = zld.getSymbol(atom.getSymbolWithLoc());
+-             const header = zld.sections.items(.header)[source_sym.n_sect - 1];
+--            break :is_tlv header.@"type"() == macho.S_THREAD_LOCAL_VARIABLES;
+-+            break :is_tlv header.type() == macho.S_THREAD_LOCAL_VARIABLES;
+-         };
+- 
+-         log.debug("    | source_addr = 0x{x}", .{source_addr});
+-@@ -1015,27 +1015,24 @@ pub fn getAtomCode(zld: *Zld, atom_index: AtomIndex) []const u8 {
+-     return code[offset..][0..code_len];
+- }
+- 
+--pub fn getAtomRelocs(zld: *Zld, atom_index: AtomIndex) []align(1) const macho.relocation_info {
+-+pub fn getAtomRelocs(zld: *Zld, atom_index: AtomIndex) []const macho.relocation_info {
+-     const atom = zld.getAtomPtr(atom_index);
+-     assert(atom.getFile() != null); // Synthetic atom shouldn't need to unique for relocs.
+-     const object = zld.objects.items[atom.getFile().?];
+- 
+--    const source_sect = if (object.getSourceSymbol(atom.sym_index)) |source_sym| blk: {
+--        const source_sect = object.getSourceSection(source_sym.n_sect - 1);
+--        assert(!source_sect.isZerofill());
+--        break :blk source_sect;
+-+    const source_sect_id = if (object.getSourceSymbol(atom.sym_index)) |source_sym| blk: {
+-+        break :blk source_sym.n_sect - 1;
+-     } else blk: {
+-         // If there was no matching symbol present in the source symtab, this means
+-         // we are dealing with either an entire section, or part of it, but also
+-         // starting at the beginning.
+-         const nbase = @intCast(u32, object.in_symtab.?.len);
+-         const sect_id = @intCast(u16, atom.sym_index - nbase);
+--        const source_sect = object.getSourceSection(sect_id);
+--        assert(!source_sect.isZerofill());
+--        break :blk source_sect;
+-+        break :blk sect_id;
+-     };
+--
+--    const relocs = object.getRelocs(source_sect);
+-+    const source_sect = object.getSourceSection(source_sect_id);
+-+    assert(!source_sect.isZerofill());
+-+    const relocs = object.getRelocs(source_sect_id);
+- 
+-     if (atom.cached_relocs_start == -1) {
+-         const indexes = if (object.getSourceSymbol(atom.sym_index)) |source_sym| blk: {
+-diff --git a/src/link/MachO/zld.zig b/src/link/MachO/zld.zig
+-index 3a2ea79c6ec..cee3f302c08 100644
+---- a/src/link/MachO/zld.zig
+-+++ b/src/link/MachO/zld.zig
+-@@ -396,7 +396,7 @@ pub const Zld = struct {
+-                 break :blk null;
+-             }
+- 
+--            switch (sect.@"type"()) {
+-+            switch (sect.type()) {
+-                 macho.S_4BYTE_LITERALS,
+-                 macho.S_8BYTE_LITERALS,
+-                 macho.S_16BYTE_LITERALS,
+-@@ -1701,7 +1701,7 @@ pub const Zld = struct {
+-                             break :outer;
+-                         }
+-                     }
+--                    switch (header.@"type"()) {
+-+                    switch (header.type()) {
+-                         macho.S_NON_LAZY_SYMBOL_POINTERS => {
+-                             try self.writeGotPointer(count, buffer.writer());
+-                         },
+-@@ -1718,7 +1718,7 @@ pub const Zld = struct {
+-                                     break :outer;
+-                                 }
+-                             }
+--                            if (header.@"type"() == macho.S_SYMBOL_STUBS) {
+-+                            if (header.type() == macho.S_SYMBOL_STUBS) {
+-                                 try self.writeStubCode(atom_index, count, buffer.writer());
+-                             } else if (mem.eql(u8, header.sectName(), "__stub_helper")) {
+-                                 try self.writeStubHelperCode(atom_index, buffer.writer());
+-@@ -1802,7 +1802,7 @@ pub const Zld = struct {
+-         for (slice.items(.header)) |*header, sect_id| {
+-             if (header.size == 0) continue;
+-             if (self.requiresThunks()) {
+--                if (header.isCode() and !(header.@"type"() == macho.S_SYMBOL_STUBS) and !mem.eql(u8, header.sectName(), "__stub_helper")) continue;
+-+                if (header.isCode() and !(header.type() == macho.S_SYMBOL_STUBS) and !mem.eql(u8, header.sectName(), "__stub_helper")) continue;
+-             }
+- 
+-             var atom_index = slice.items(.first_atom_index)[sect_id];
+-@@ -1830,7 +1830,7 @@ pub const Zld = struct {
+-         if (self.requiresThunks()) {
+-             for (slice.items(.header)) |header, sect_id| {
+-                 if (!header.isCode()) continue;
+--                if (header.@"type"() == macho.S_SYMBOL_STUBS) continue;
+-+                if (header.type() == macho.S_SYMBOL_STUBS) continue;
+-                 if (mem.eql(u8, header.sectName(), "__stub_helper")) continue;
+- 
+-                 // Create jump/branch range extenders if needed.
+-@@ -1994,10 +1994,10 @@ pub const Zld = struct {
+-         const section_precedence: u4 = blk: {
+-             if (header.isCode()) {
+-                 if (mem.eql(u8, "__text", header.sectName())) break :blk 0x0;
+--                if (header.@"type"() == macho.S_SYMBOL_STUBS) break :blk 0x1;
+-+                if (header.type() == macho.S_SYMBOL_STUBS) break :blk 0x1;
+-                 break :blk 0x2;
+-             }
+--            switch (header.@"type"()) {
+-+            switch (header.type()) {
+-                 macho.S_NON_LAZY_SYMBOL_POINTERS,
+-                 macho.S_LAZY_SYMBOL_POINTERS,
+-                 => break :blk 0x0,
+-@@ -2121,7 +2121,7 @@ pub const Zld = struct {
+- 
+-         // Finally, unpack the rest.
+-         for (slice.items(.header)) |header, sect_id| {
+--            switch (header.@"type"()) {
+-+            switch (header.type()) {
+-                 macho.S_LITERAL_POINTERS,
+-                 macho.S_REGULAR,
+-                 macho.S_MOD_INIT_FUNC_POINTERS,
+-@@ -2252,7 +2252,7 @@ pub const Zld = struct {
+-         // Finally, unpack the rest.
+-         const slice = self.sections.slice();
+-         for (slice.items(.header)) |header, sect_id| {
+--            switch (header.@"type"()) {
+-+            switch (header.type()) {
+-                 macho.S_LITERAL_POINTERS,
+-                 macho.S_REGULAR,
+-                 macho.S_MOD_INIT_FUNC_POINTERS,
+-@@ -2707,10 +2707,10 @@ pub const Zld = struct {
+-     }
+- 
+-     fn filterDataInCode(
+--        dices: []const macho.data_in_code_entry,
+-+        dices: []align(1) const macho.data_in_code_entry,
+-         start_addr: u64,
+-         end_addr: u64,
+--    ) []const macho.data_in_code_entry {
+-+    ) []align(1) const macho.data_in_code_entry {
+-         const Predicate = struct {
+-             addr: u64,
+- 
+-
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index cda951863212..eccfbe50ef18 100644
+index eccfbe50ef18..a9f4bc49bffb 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1570,6 +1570,7 @@ mapAliases {
-   zfsStable = zfs; # Added 2024-02-26
+@@ -1571,6 +1571,7 @@ mapAliases {
    zfsUnstable = zfs_unstable; # Added 2024-02-26
    zfs_2_1 = throw "zfs 2.1 has been removed as it is EOL. Please upgrade to a newer version"; # Added 2024-12-25
-+  zig_0_9 = throw "zig 0.9 has been removed, upgrade to a newer version instead"; # Added 2025-01-24
+   zig_0_9 = throw "zig 0.9 has been removed, upgrade to a newer version instead"; # Added 2025-01-24
++  zig_0_10 = throw "zig 0.10 has been removed, upgrade to a newer version instead"; # Added 2025-01-24
    zinc = zincsearch; # Added 2023-05-28
    zk-shell = throw "zk-shell has been removed as it was broken and unmaintained"; # Added 2024-08-10
    zkg = throw "'zkg' has been replaced by 'zeek'";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a5745a474153..878602657ae3 100644
+index 878602657ae3..1d44ae43560a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10851,13 +10851,11 @@ with pkgs;
+@@ -10851,12 +10851,10 @@ with pkgs;
    inherit (rec {
      zigPackages = recurseIntoAttrs (callPackage ../development/compilers/zig {});
  
--    zig_0_9 = zigPackages."0.9";
-     zig_0_10 = zigPackages."0.10";
+-    zig_0_10 = zigPackages."0.10";
      zig_0_11 = zigPackages."0.11";
      zig_0_12 = zigPackages."0.12";
      zig_0_13 = zigPackages."0.13";
    }) zigPackages
--     zig_0_9
-      zig_0_10
+-     zig_0_10
       zig_0_11
       zig_0_12
+      zig_0_13;

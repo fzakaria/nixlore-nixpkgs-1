@@ -1,26 +1,15 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jjui: 0.1 -> 0.2
-Date: Fri, 24 Jan 2025 13:14:53 +0000
-Message-ID: <374472.c2612506018@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jan 2025 13:15:21 +0000
+Message-ID: <374472.merged.1737724521@nixpkgs.nixlore.dev>
 In-Reply-To: <374472@nixpkgs.nixlore.dev>
 References: <374472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374472#issuecomment-2612506018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374472
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 374472`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jjui
+Merged into master as a85fc0af456a898b7a4c459f38429e05df958907.

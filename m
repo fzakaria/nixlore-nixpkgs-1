@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aqrln" <aqrln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyecharts: 2.0.7 -> 2.0.8
-Date: Fri, 24 Jan 2025 18:07:30 +0000
-Message-ID: <376462.patch.8155b5f7b24c@nixpkgs.nixlore.dev>
-In-Reply-To: <376462@nixpkgs.nixlore.dev>
-References: <376462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prisma,prisma-engines: 6.0.1 -> 6.3.0
+Date: Fri, 24 Jan 2025 18:15:41 +0000
+Message-ID: <376285.rc1929070335@nixpkgs.nixlore.dev>
+In-Reply-To: <376285.patch.25da5a11a64d@nixpkgs.nixlore.dev>
+References: <376285@nixpkgs.nixlore.dev> <376285.patch.25da5a11a64d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376462/commits/8155b5f7b24c0f5e88b5a27102ca2e4cde6713f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376285#discussion_r1929070335
+X-GitHub-Login: aqrln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyecharts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/database/prisma-engines/default.nix b/pkgs/development/tools/database/prisma-engines/default.nix
+> @@ -1,39 +1,28 @@
+> [...]
+>  
+>    nativeBuildInputs = [ pkg-config ];
+>  
+> -  buildInputs = [
+> -    openssl
+> -    protobuf
+> -  ];
+> +  buildInputs = [ openssl protobuf ];
 
-diff --git a/pkgs/development/python-modules/pyecharts/default.nix b/pkgs/development/python-modules/pyecharts/default.nix
-index 58b3b078acaa..38750eccb96b 100644
---- a/pkgs/development/python-modules/pyecharts/default.nix
-+++ b/pkgs/development/python-modules/pyecharts/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyecharts";
--  version = "2.0.7";
-+  version = "2.0.8";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "pyecharts";
-     repo = "pyecharts";
-     tag = "v${version}";
--    hash = "sha256-5DM5uBVa4pRLmNKCuGJu5z5wUsLBEqqKjWIP/3Mhg18=";
-+    hash = "sha256-Aax/HpYJRrfituiAIT7Y6F9v9tX9EmVXtr+4R98tces=";
-   };
- 
-   build-system = [ setuptools ];
+protobuf is not used anymore starting with Prisma 6.1

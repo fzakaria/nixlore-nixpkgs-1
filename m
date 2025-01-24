@@ -1,17 +1,15 @@
-From: "TilCreator" <TilCreator@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio, factorio-experimental: 2.0.28 -> 2.0.32
-Date: Fri, 24 Jan 2025 01:19:09 +0000
-Message-ID: <375804.c2611342898@nixpkgs.nixlore.dev>
-In-Reply-To: <375804@nixpkgs.nixlore.dev>
-References: <375804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notcurses: 3.0.12 -> 3.0.13
+Date: Fri, 24 Jan 2025 01:26:31 +0000
+Message-ID: <376014.c2611349947@nixpkgs.nixlore.dev>
+In-Reply-To: <376014@nixpkgs.nixlore.dev>
+References: <376014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375804#issuecomment-2611342898
-X-GitHub-Login: TilCreator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376014#issuecomment-2611349947
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yesterday 2.0.32 was released as stable. Should this pr be updated or should a new one get created.
-
-Also backporting these updates would be really nice ^^
+@NixOS/nixpkgs-merge-bot merge

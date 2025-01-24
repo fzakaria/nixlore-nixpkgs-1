@@ -1,17 +1,27 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mysql80: 8.0.40 -> 8.0.41, mysql84: 8.4.3 -> 8.4.4
-Date: Fri, 24 Jan 2025 07:39:41 +0000
-Message-ID: <376225.r2571902276@nixpkgs.nixlore.dev>
-In-Reply-To: <376225@nixpkgs.nixlore.dev>
-References: <376225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stract: 0-unstable-2024-09-14 -> 0-unstable-2024-12-11
+Date: Fri, 24 Jan 2025 07:40:36 +0000
+Message-ID: <376162.rc1928243712@nixpkgs.nixlore.dev>
+In-Reply-To: <376162.rc1927787222@nixpkgs.nixlore.dev>
+References: <376162@nixpkgs.nixlore.dev> <376162.rc1927787222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376225#pullrequestreview-2571902276
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376162#discussion_r1928243712
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/st/stract/package.nix b/pkgs/by-name/st/stract/package.nix
+> @@ -1,36 +1,75 @@
+> [...]
+> +    rm -rf target/${stdenv.hostPlatform.config}/release/build/
+> +  '';
+> +
+> +  passthru.updateScript = unstableGitUpdater { };
+> +
+>    meta = {
+> -    description = "Open source web search engine hosted at stract.com targeted towards tinkerers and developers.";
+> +    description = "Open source web search engine targeted towards tinkerers and developers";
 
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+I liked the change! I just wanted the commit message not to be so vague.

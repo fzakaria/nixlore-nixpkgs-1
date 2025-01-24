@@ -1,20 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "oddlama" <oddlama@oddlama.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] kanidm: 1.4.5 -> 1.4.6
-Date: Fri, 24 Jan 2025 02:17:46 +0000
-Message-ID: <376286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kanidm: 1.4.5 -> 1.4.6
+Date: Fri, 24 Jan 2025 02:17:47 +0000
+Message-ID: <376286.patch.d4d6a1fc7a4a@nixpkgs.nixlore.dev>
+In-Reply-To: <376286@nixpkgs.nixlore.dev>
+References: <376286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376286/commits/d4d6a1fc7a4a6c12aeb633f90e7d132927376303
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #376266.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit fd6aabecc2bb901942ebad754aabdd516c70404d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/376286
-base-commit: 035f8c0853c2977b24ffc4d0a42c74f00b182cd8
+ pkgs/by-name/ka/kanidm/1_4.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ka/kanidm/1_4.nix b/pkgs/by-name/ka/kanidm/1_4.nix
+index 7c4ada64db24..1b1b941905bf 100644
+--- a/pkgs/by-name/ka/kanidm/1_4.nix
++++ b/pkgs/by-name/ka/kanidm/1_4.nix
+@@ -1,6 +1,6 @@
+ import ./generic.nix {
+-  version = "1.4.5";
+-  hash = "sha256-0nn/ZyjkLXWXBZasNhbeEynEN52cmZQAcgg3hLmRpdo=";
+-  cargoHash = "sha256-9ZB9PwVnqoCRMFXOY7ejh76hmOg7cjVpnjgJfh8aXGI=";
++  version = "1.4.6";
++  hash = "sha256-pjJyq52wO5p34LN2Jmt0npgWBDcWin8gIX4skZ7Ff8E=";
++  cargoHash = "sha256-XyyvXxZOvaxSzH8Jd23IxE4Wyd/6h5N3HRVEvdQ8RtY=";
+   patchDir = ./patches/1_4;
+ }

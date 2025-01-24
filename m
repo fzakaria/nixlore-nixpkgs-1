@@ -1,58 +1,43 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] airwave: use the packaged version of `vst2-sdk`
-Date: Fri, 24 Jan 2025 16:24:32 +0000
-Message-ID: <376433.patch.b98418678dc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] airwave.meta: min-scope `with lib`
+Date: Fri, 24 Jan 2025 16:24:33 +0000
+Message-ID: <376433.patch.c6f20632f5aa@nixpkgs.nixlore.dev>
 In-Reply-To: <376433@nixpkgs.nixlore.dev>
 References: <376433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376433/commits/b98418678dc6d0e69c584511266980d7fe984ee8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376433/commits/c6f20632f5aa3e1a0aae148d3721c9cd136b524b
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/airwave/default.nix | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
+ pkgs/applications/audio/airwave/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/audio/airwave/default.nix b/pkgs/applications/audio/airwave/default.nix
-index c7422a2baac8..29e2f1044d0c 100644
+index 29e2f1044d0c..9789485488be 100644
 --- a/pkgs/applications/audio/airwave/default.nix
 +++ b/pkgs/applications/audio/airwave/default.nix
-@@ -12,6 +12,7 @@
-   file,
-   libX11,
-   qt5,
-+  vst2-sdk,
- }:
+@@ -83,7 +83,7 @@ multiStdenv.mkDerivation {
+     wrapProgram $out/libexec/airwave-host-64.exe --set WINELOADER ${wine-xembed}/bin/wine64
+   '';
  
- let
-@@ -24,18 +25,6 @@ let
-     sha256 = "1ban59skw422mak3cp57lj27hgq5d3a4f6y79ysjnamf8rpz9x4s";
+-  meta = with lib; {
++  meta = {
+     description = "WINE-based VST bridge for Linux VST hosts";
+     longDescription = ''
+       Airwave is a wine based VST bridge, that allows for the use of
+@@ -94,9 +94,9 @@ multiStdenv.mkDerivation {
+       window.
+     '';
+     homepage = "https://github.com/phantom-code/airwave";
+-    license = licenses.mit;
++    license = lib.licenses.mit;
+     platforms = [ "x86_64-linux" ];
+-    maintainers = with maintainers; [ michalrus ];
++    maintainers = with lib.maintainers; [ michalrus ];
+     hydraPlatforms = [ ];
    };
- 
--  vst-sdk = stdenv.mkDerivation rec {
--    name = "vstsdk369_01_03_2018_build_132";
--    src = requireFile {
--      name = "${name}.zip";
--      url = "http://www.steinberg.net/en/company/developers.html";
--      sha256 = "0r29fv6yhm2m5yznn8m4my7fq01w1lpphax4sshagy6b1dgjlv3w";
--    };
--    nativeBuildInputs = [ unzip ];
--    installPhase = "cp -r . $out";
--    meta.license = lib.licenses.unfree;
--  };
--
-   wine-wow64 = wine.override {
-     wineRelease = "stable";
-     wineBuild = "wineWow";
-@@ -84,7 +73,7 @@ multiStdenv.mkDerivation {
-   # Cf. https://github.com/phantom-code/airwave/issues/57
-   hardeningDisable = [ "format" ];
- 
--  cmakeFlags = [ "-DVSTSDK_PATH=${vst-sdk}/VST2_SDK" ];
-+  cmakeFlags = [ "-DVSTSDK_PATH=${vst2-sdk}" ];
- 
-   postInstall = ''
-     mv $out/bin $out/libexec
+ }

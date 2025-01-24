@@ -1,15 +1,17 @@
-From: "refactoriel" <refactoriel@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxPackages_latest.framework-laptop-kmod
-Date: Fri, 24 Jan 2025 08:12:52 +0000
-Message-ID: <376324.c2611913269@nixpkgs.nixlore.dev>
-In-Reply-To: <376324@nixpkgs.nixlore.dev>
-References: <376324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.5.23 -> 0.5.24
+Date: Fri, 24 Jan 2025 08:17:48 +0000
+Message-ID: <376307.r2571991254@nixpkgs.nixlore.dev>
+In-Reply-To: <376307@nixpkgs.nixlore.dev>
+References: <376307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376324#issuecomment-2611913269
-X-GitHub-Login: refactoriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376307#pullrequestreview-2571991254
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same on nixpkgs version `nixos-24.11`
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

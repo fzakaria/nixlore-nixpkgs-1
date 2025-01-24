@@ -1,19 +1,27 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fex: fix tests + minimize set of cloned submodules
-Date: Fri, 24 Jan 2025 04:14:50 +0000
-Message-ID: <374694.r2571605678@nixpkgs.nixlore.dev>
-In-Reply-To: <374694@nixpkgs.nixlore.dev>
-References: <374694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python313Packages.sigstore: 3.5.3 -> 3.6.1
+Date: Fri, 24 Jan 2025 04:59:10 +0000
+Message-ID: <374983.rc1928089529@nixpkgs.nixlore.dev>
+In-Reply-To: <374983.rc1925705308@nixpkgs.nixlore.dev>
+References: <374983@nixpkgs.nixlore.dev> <374983.rc1925705308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374694#pullrequestreview-2571605678
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374983#discussion_r1928089529
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/rfc3161-client/default.nix b/pkgs/development/python-modules/rfc3161-client/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    pname = "rfc3161_client";
+> +    inherit version;
+> +    hash = "sha256-YmYZ0SFUx5PANPxy/bBQQ7actMonjNsLiJGU6Hr3Fys=";
+> +  };
+> +
+> +  pyproject = true;
 
-Tested in a virtual machine, using a RootFS built with `buildFHSEnv`, compiles and installs fine, all tests pass. Runs Bash fine, unfortunately couldn't test GUI apps as OrbStack doesn't support it. Like you said, it still builds on Apple Silicon machines if `doCheck` is set to false, and I agree that it's better to run the tests than have it compile on technically-unsupported machines :)
-
-Reviewed-by: andre4ik3 <andre4ik3@users.noreply.github.com>
+Only because pypi is more easier to write.

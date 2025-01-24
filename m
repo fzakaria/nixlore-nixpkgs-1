@@ -1,15 +1,33 @@
-From: "pathob" <pathob@users.noreply.github.com>
+From: "cything" <cything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/authentik: init
-Date: Fri, 24 Jan 2025 06:15:20 +0000
-Message-ID: <375509.c2611685125@nixpkgs.nixlore.dev>
-In-Reply-To: <375509@nixpkgs.nixlore.dev>
-References: <375509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vpnc: unstable-2021-11-04 -> unstable-2024-12-20
+Date: Fri, 24 Jan 2025 08:26:48 +0000
+Message-ID: <375356.c2611936464@nixpkgs.nixlore.dev>
+In-Reply-To: <375356@nixpkgs.nixlore.dev>
+References: <375356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375509#issuecomment-2611685125
-X-GitHub-Login: pathob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375356#issuecomment-2611936464
+X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @getchoo sorry, I just added you silently as a reviewer because GitHub suggested you. Would you be available for a review? Respectively could you recommend someone who would be a good fit for a review? Thanks!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375356`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- CuboCore.coretoppings
+- connman
+- connman-gtk
+- connman-ncurses
+- connmanFull
+- connman_dmenu
+- networkmanager-vpnc
+- vpnc

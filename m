@@ -1,51 +1,31 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pnpm_10.fetchDeps: fix reproducibility
-Date: Fri, 24 Jan 2025 19:29:58 +0000
-Message-ID: <376474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pnpm_10.fetchDeps: fix reproducibility
+Date: Fri, 24 Jan 2025 19:29:59 +0000
+Message-ID: <376474.patch.0825d5fba106@nixpkgs.nixlore.dev>
+In-Reply-To: <376474@nixpkgs.nixlore.dev>
+References: <376474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376474/commits/0825d5fba1064a252d97edd6f30a7802ade3c543
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pnpm 10 deps hashes were not reproducible, because of a temporary directory with a randomly generated name.
-
-Pnpm 9 and 8 deps hashes are not affected. There are no packages using `pnpm_10`, and there's only one PR: 350065
-
-This bug was discovered in https://github.com/NixOS/nixpkgs/pull/366043#discussion_r1927921761 (thanks again @Noodlez1232 !)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/pnpm/fetch-deps/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376474
-base-commit: 25a14e6b814510b09c191780faf04471dac97132
+diff --git a/pkgs/development/tools/pnpm/fetch-deps/default.nix b/pkgs/development/tools/pnpm/fetch-deps/default.nix
+index 971f1656ba92..eb4d7ceabbc6 100644
+--- a/pkgs/development/tools/pnpm/fetch-deps/default.nix
++++ b/pkgs/development/tools/pnpm/fetch-deps/default.nix
+@@ -92,7 +92,7 @@
+             runHook preFixup
+ 
+             # Remove timestamp and sort the json files
+-            rm -rf $out/v3/tmp
++            rm -rf $out/{v3,v10}/tmp
+             for f in $(find $out -name "*.json"); do
+               jq --sort-keys "del(.. | .checkedAt?)" $f | sponge $f
+             done

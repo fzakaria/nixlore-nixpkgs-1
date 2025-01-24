@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-jena: 5.2.0 -> 5.3.0
-Date: Fri, 24 Jan 2025 08:29:52 +0000
-Message-ID: <375690.merged.1737707392@nixpkgs.nixlore.dev>
-In-Reply-To: <375690@nixpkgs.nixlore.dev>
-References: <375690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio, factorio-experimental: 2.0.28 -> 2.0.32
+Date: Fri, 24 Jan 2025 08:40:38 +0000
+Message-ID: <375804.c2611968863@nixpkgs.nixlore.dev>
+In-Reply-To: <375804@nixpkgs.nixlore.dev>
+References: <375804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375690
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375804#issuecomment-2611968863
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 811049d1fdb67219ca9bd0047c4706c6b7e6a682.
+> yesterday 2.0.32 was released as stable. Should this pr be updated or should a new one get created.
+
+Thanks for the info! I updated the PR (no testing was done/documented yet, so not effort is lost by adding those updates in addition).

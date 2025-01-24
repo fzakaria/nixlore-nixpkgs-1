@@ -1,17 +1,26 @@
-From: "jjpe" <jjpe@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bat: error: failed to run custom build command for `bat v0.25.0`
-Date: Fri, 24 Jan 2025 13:14:17 +0000
-Message-ID: <374500.c2612504861@nixpkgs.nixlore.dev>
-In-Reply-To: <374500@nixpkgs.nixlore.dev>
-References: <374500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jjui: 0.1 -> 0.2
+Date: Fri, 24 Jan 2025 13:14:44 +0000
+Message-ID: <374472.c2612505747@nixpkgs.nixlore.dev>
+In-Reply-To: <374472@nixpkgs.nixlore.dev>
+References: <374472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374500#issuecomment-2612504861
-X-GitHub-Login: jjpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374472#issuecomment-2612505747
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I closed it because I couldn't reproduce it with only `bat`, only as part of building another package.
+## `nixpkgs-review` result
 
-But that also means I don't know which package is actually borked.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374472`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- jjui

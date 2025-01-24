@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiowithings: 3.1.4 -> 3.1.5
-Date: Fri, 24 Jan 2025 17:41:52 +0000
-Message-ID: <376424.merged.1737740512@nixpkgs.nixlore.dev>
-In-Reply-To: <376424@nixpkgs.nixlore.dev>
-References: <376424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quartus-prime-lite: add missing runtime dependency xorg.libXscrnSaver
+Date: Fri, 24 Jan 2025 17:42:22 +0000
+Message-ID: <376338.merged.1737740542@nixpkgs.nixlore.dev>
+In-Reply-To: <376338@nixpkgs.nixlore.dev>
+References: <376338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376424
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376338
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94d29016b0aa6d718fd297a39af938c564d98aa7.
+Merged into master as b376e96f521d932948aa3a62f7878bce3d26ef11.

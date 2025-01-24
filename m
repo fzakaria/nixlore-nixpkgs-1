@@ -1,27 +1,19 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "redxtech" <redxtech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clang-tools: Improve wrapper script, add tests
-Date: Thu, 23 Jan 2025 17:48:20 +0000
-Message-ID: <354755.rc1927418346@nixpkgs.nixlore.dev>
-In-Reply-To: <354755.rc1890338819@nixpkgs.nixlore.dev>
-References: <354755@nixpkgs.nixlore.dev> <354755.rc1890338819@nixpkgs.nixlore.dev>
+Subject: Re: Package request: moondeck-buddy
+Date: Fri, 24 Jan 2025 07:09:07 +0000
+Message-ID: <354802.c2611751606@nixpkgs.nixlore.dev>
+In-Reply-To: <354802@nixpkgs.nixlore.dev>
+References: <354802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354755#discussion_r1927418346
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354802#issuecomment-2611751606
+X-GitHub-Login: redxtech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/clang-tools/wrapper b/pkgs/development/compilers/llvm/common/clang-tools/wrapper
-> @@ -2,26 +2,43 @@
-> [...]
->              shift
->              after=$after${after:+':'}$1
->              ;;
->      esac
-> +
->      shift
->    done
-> +
+I opened a PR to add this (#375287) a couple days ago, hopefully it doesn't take too long to get merged!
 
-kk, done
+@nuko2MB thanks for the snippet! I was handling the steam binary issue by setting the path in the settings file, so patching the file is a much better way to go about this, I've just updated my PR to include it!
+
+Question: would it make more sense to change the path to `/usr/bin/env steam`?

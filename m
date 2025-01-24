@@ -1,17 +1,15 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "offsetcyan" <offsetcyan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftrace: remove llvm version patch
-Date: Fri, 24 Jan 2025 09:01:46 +0000
-Message-ID: <375768.r2572074955@nixpkgs.nixlore.dev>
-In-Reply-To: <375768@nixpkgs.nixlore.dev>
-References: <375768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang-language-platform: 2024-12-09 -> 2025-01-21
+Date: Fri, 24 Jan 2025 09:19:41 +0000
+Message-ID: <375713.c2612042087@nixpkgs.nixlore.dev>
+In-Reply-To: <375713@nixpkgs.nixlore.dev>
+References: <375713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375768#pullrequestreview-2572074955
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375713#issuecomment-2612042087
+X-GitHub-Login: offsetcyan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mfrw <mfrw@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

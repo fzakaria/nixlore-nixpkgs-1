@@ -1,16 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libopenmpt: 0.7.12 -> 0.7.13
-Date: Fri, 24 Jan 2025 19:47:06 +0000
-Message-ID: <373946.c2613265516@nixpkgs.nixlore.dev>
-In-Reply-To: <373946@nixpkgs.nixlore.dev>
-References: <373946@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fmsynth
+Date: Fri, 24 Jan 2025 20:34:35 +0000
+Message-ID: <373829.c2613335095@nixpkgs.nixlore.dev>
+In-Reply-To: <373829@nixpkgs.nixlore.dev>
+References: <373829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373946#issuecomment-2613265516
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373829#issuecomment-2613335095
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-24.11`:
-- #376478
+Thanks a ton for your effort, @unclechu!
+Sorry I'm not able to help, I'm a bit swamped with other stuff at the moment.
+
+Do you happen to have any idea why ardour won't build? https://github.com/NixOS/nixpkgs/issues/376099

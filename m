@@ -1,40 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python313Packages.boto3-stubs: 1.36.3 -> 1.36.5
-Date: Fri, 24 Jan 2025 07:21:21 +0000
-Message-ID: <376318.patch.732b857f3299@nixpkgs.nixlore.dev>
-In-Reply-To: <376318@nixpkgs.nixlore.dev>
-References: <376318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stract: 0-unstable-2024-09-14 -> 0-unstable-2024-12-11
+Date: Fri, 24 Jan 2025 07:25:03 +0000
+Message-ID: <376162.rc1928214011@nixpkgs.nixlore.dev>
+In-Reply-To: <376162.rc1927787222@nixpkgs.nixlore.dev>
+References: <376162@nixpkgs.nixlore.dev> <376162.rc1927787222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376318/commits/732b857f329944952c68bd9bd4cc6614813746db
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376162#discussion_r1928214011
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/st/stract/package.nix b/pkgs/by-name/st/stract/package.nix
+> @@ -1,36 +1,75 @@
+> [...]
+> +    rm -rf target/${stdenv.hostPlatform.config}/release/build/
+> +  '';
+> +
+> +  passthru.updateScript = unstableGitUpdater { };
+> +
+>    meta = {
+> -    description = "Open source web search engine hosted at stract.com targeted towards tinkerers and developers.";
+> +    description = "Open source web search engine targeted towards tinkerers and developers";
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index 4f7f2ce33dce..622985e3f6ed 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -359,7 +359,7 @@
- 
- buildPythonPackage rec {
-   pname = "boto3-stubs";
--  version = "1.36.3";
-+  version = "1.36.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -367,7 +367,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit version;
--    hash = "sha256-9KCsaCAuaZSG9/tyg5he3RcJMAYzuin+tMec5IjOWf4=";
-+    hash = "sha256-omKsvzBXro4XZe+kEU6xypz2kgyYQRk4MiytYVWooVA=";
-   };
- 
-   build-system = [ setuptools ];
+Hey @ailsa-sun! Packaging-wise I think this is fine, now. What you could do is test that the package works as intended if it's not too difficult and if you have the time.

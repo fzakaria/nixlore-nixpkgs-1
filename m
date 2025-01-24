@@ -1,43 +1,17 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tre: fix cross build
-Date: Fri, 24 Jan 2025 07:37:52 +0000
-Message-ID: <376321.patch.cfd91265a6ee@nixpkgs.nixlore.dev>
-In-Reply-To: <376321@nixpkgs.nixlore.dev>
-References: <376321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mysql80: 8.0.40 -> 8.0.41, mysql84: 8.4.3 -> 8.4.4
+Date: Fri, 24 Jan 2025 07:39:41 +0000
+Message-ID: <376225.r2571902276@nixpkgs.nixlore.dev>
+In-Reply-To: <376225@nixpkgs.nixlore.dev>
+References: <376225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376321/commits/cfd91265a6ee9c94a90e03fc30de4c8a091453e9
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376225#pullrequestreview-2571902276
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/tre/package.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/tr/tre/package.nix b/pkgs/by-name/tr/tre/package.nix
-index 969b17817d71..ccfb9d4937c9 100644
---- a/pkgs/by-name/tr/tre/package.nix
-+++ b/pkgs/by-name/tr/tre/package.nix
-@@ -29,16 +29,13 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     autoconf
-     automake
-+    gettext # autopoint
-     libtool
-   ];
- 
--  buildInputs =
--    [
--      gettext
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      libiconv
--    ];
-+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-+    libiconv
-+  ];
- 
-   preConfigure = ''
-     ./utils/autogen.sh
+Reviewed-by: shyim <shyim@users.noreply.github.com>

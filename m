@@ -1,15 +1,20 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matomo: 5.2.1 -> 5.2.2
-Date: Fri, 24 Jan 2025 13:53:35 +0000
-Message-ID: <376385.merged.1737726815@nixpkgs.nixlore.dev>
-In-Reply-To: <376385@nixpkgs.nixlore.dev>
-References: <376385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snx-rs: 2.2.3 -> 2.9.0
+Date: Fri, 24 Jan 2025 13:55:33 +0000
+Message-ID: <376344.c2612588463@nixpkgs.nixlore.dev>
+In-Reply-To: <376344@nixpkgs.nixlore.dev>
+References: <376344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376385
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376344#issuecomment-2612588463
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e3206daddccd100251ad3cad3a915dc02df9163.
+I looked at the upstream repo. They have a [changelog file](https://github.com/ancwrd1/snx-rs/blob/main/CHANGELOG.md) in there. We should add it to the `meta` attrset like this:
+```nix
+changelog = "https://github.com/ancwrd1/snx-rs/blob/v${version}/CHANGELOG.md";
+``` 
+
+Could you make the change while you are at it, too?

@@ -1,17 +1,17 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] vst2-sdk: init at 2018-06-11
-Date: Fri, 24 Jan 2025 16:41:17 +0000
-Message-ID: <376433.c2612953372@nixpkgs.nixlore.dev>
-In-Reply-To: <376433@nixpkgs.nixlore.dev>
-References: <376433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zig: fix darwin SDK lookup
+Date: Fri, 24 Jan 2025 16:41:40 +0000
+Message-ID: <376427.c2612954198@nixpkgs.nixlore.dev>
+In-Reply-To: <376427@nixpkgs.nixlore.dev>
+References: <376427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376433#issuecomment-2612953372
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376427#issuecomment-2612954198
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hirenashah also seems to be inactive, but thats okay since the main oxefmsynth hasn't had a release for... a couple years now. :p
+Zig 0.11 still fails to build in the sandbox, looking into it
 
-On that topic, we'll have to backport a change: oxefmsynth isn't marked as unfree in `master`, nor in currently-supported releases.
+Edit: this was fixed by https://github.com/NixOS/nixpkgs/pull/320374 but the PR only addresses 0.12 and 0.13, so I'm adding this change to 0.11 as well

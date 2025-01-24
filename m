@@ -1,47 +1,21 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shader-slang: 2025.3 -> 2025.3.1
-Date: Fri, 24 Jan 2025 10:23:39 +0000
-Message-ID: <376342.c2612179226@nixpkgs.nixlore.dev>
-In-Reply-To: <376342@nixpkgs.nixlore.dev>
-References: <376342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages: nixfmt tree
+Date: Fri, 24 Jan 2025 10:24:01 +0000
+Message-ID: <376179.c2612180134@nixpkgs.nixlore.dev>
+In-Reply-To: <376179@nixpkgs.nixlore.dev>
+References: <376179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376342#issuecomment-2612179226
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376179#issuecomment-2612180134
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> it may be best just to wait.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+An alternate view. Fixing the llvm tree doesn't need to be conditioned on whether the rest of the nixpkgs tree is being fixed. If anything it would surely suit the llvm tree to do it at a time convenient for the llvm tree.
 
-Command: `nixpkgs-review pr 376342`
+If someone starts a PR now which takes time to land; there is a fair chance it ends up having to be rebased through these changes. This could take up some precious cycles from everyone involved in those reviews.
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- shader-slang
-- shader-slang.debug
-- shader-slang.dev
-- shader-slang.doc
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- shader-slang
-- shader-slang.dev
-- shader-slang.doc
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- shader-slang
-- shader-slang.dev
-- shader-slang.doc
+I percieve that there is (relatively) little in flight right now in the llvm tree. I'd always like to minimize the amount of work that gets invalidated. I would push for landing whatever is in flight (and has a good chance of landing without major changes) now as quickly as we can, then land this.

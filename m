@@ -1,15 +1,22 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/public-inbox: enable and test confinement
-Date: Thu, 23 Jan 2025 22:42:06 +0000
-Message-ID: <311181.c2611164884@nixpkgs.nixlore.dev>
-In-Reply-To: <311181@nixpkgs.nixlore.dev>
-References: <311181@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jan 2025 08:59:42 +0000
+Message-ID: <311181.rc1928351790@nixpkgs.nixlore.dev>
+In-Reply-To: <311181.patch.c8e9061e1728@nixpkgs.nixlore.dev>
+References: <311181@nixpkgs.nixlore.dev> <311181.patch.c8e9061e1728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311181#issuecomment-2611164884
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311181#discussion_r1928351790
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test public-inbox
+> diff --git a/nixos/tests/public-inbox.nix b/nixos/tests/public-inbox.nix
+> @@ -10,7 +10,6 @@ import ./make-test-python.nix (
+>        install -D -t $out key.pem cert.pem
+>      '';
+>  
+> -    # Git repositories paths in Gitolite.
+
+Is this removal intentional?

@@ -1,28 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 4529 -> 4546
-Date: Fri, 24 Jan 2025 20:46:48 +0000
-Message-ID: <376470.c2613352369@nixpkgs.nixlore.dev>
-In-Reply-To: <376470@nixpkgs.nixlore.dev>
-References: <376470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.reolink-aio: 0.11.6 -> 0.11.7
+Date: Fri, 24 Jan 2025 20:47:13 +0000
+Message-ID: <376213.r2573549014@nixpkgs.nixlore.dev>
+In-Reply-To: <376213@nixpkgs.nixlore.dev>
+References: <376213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376470#issuecomment-2613352369
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376213#pullrequestreview-2573549014
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 376470`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- llama-cpp
-- local-ai
-- tabby
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

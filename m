@@ -1,17 +1,20 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zig: fix darwin SDK lookup
-Date: Fri, 24 Jan 2025 20:23:15 +0000
-Message-ID: <376427.r2573515291@nixpkgs.nixlore.dev>
-In-Reply-To: <376427@nixpkgs.nixlore.dev>
-References: <376427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] julia_111{,-bin}: 1.11.2 -> 1.11.3
+Date: Fri, 24 Jan 2025 20:33:24 +0000
+Message-ID: <376486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376427#pullrequestreview-2573515291
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376486
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #375930.
 
-Reviewed-by: Samasaur1 <Samasaur1@users.noreply.github.com>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376486
+base-commit: c640781c745f5c1cfedd8a45b99e043fe8fe59ca

@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bird: 2.16.1 -> 3.0.1
-Date: Fri, 24 Jan 2025 20:54:42 +0000
-Message-ID: <376493.patch.f2b2047ee9b8@nixpkgs.nixlore.dev>
-In-Reply-To: <376493@nixpkgs.nixlore.dev>
-References: <376493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mov-cli: 4.4.15 -> 4.4.16
+Date: Fri, 24 Jan 2025 20:55:04 +0000
+Message-ID: <376255.r2573559859@nixpkgs.nixlore.dev>
+In-Reply-To: <376255@nixpkgs.nixlore.dev>
+References: <376255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376493/commits/f2b2047ee9b892a6b3038a55dabab4e492bb1322
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376255#pullrequestreview-2573559859
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bird/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/bi/bird/package.nix b/pkgs/by-name/bi/bird/package.nix
-index 238af5251a96..b0847c4e1e2f 100644
---- a/pkgs/by-name/bi/bird/package.nix
-+++ b/pkgs/by-name/bi/bird/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bird";
--  version = "2.16.1";
-+  version = "3.0.1";
- 
-   src = fetchurl {
-     url = "ftp://bird.network.cz/pub/bird/${pname}-${version}.tar.gz";
--    hash = "sha256-9uWcvMrKYmaK6gIGhyS9QnuexEnH4PD8VoFQOYjHNbQ=";
-+    hash = "sha256-iGhAPKqE4lVLtuYK2+fGV+e7fErEGRDjmPNeI2upD6E=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

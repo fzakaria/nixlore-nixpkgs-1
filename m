@@ -1,25 +1,27 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.systems: introduce toolchain, cc, and bintools attributes
-Date: Fri, 24 Jan 2025 02:10:21 +0000
-Message-ID: <365057.rc1927989994@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jan 2025 02:12:47 +0000
+Message-ID: <365057.rc1927991282@nixpkgs.nixlore.dev>
 In-Reply-To: <365057.r2571279521@nixpkgs.nixlore.dev>
 References: <365057@nixpkgs.nixlore.dev> <365057.r2571279521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365057#discussion_r1927989994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365057#discussion_r1927991282
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -61,15 +61,15 @@ with pkgs;
->        # thing to to create an earlier thing (leading to infinite recursion) and
->        # we also would still respect the stage arguments choices for these
->        # things.
-> -      (if stdenvNoCC.hostPlatform.isDarwin || stdenvNoCC.hostPlatform.useLLVM or false
-> +      (if stdenvNoCC.hostPlatform.cc == "clang"
->         then overrideCC stdenvNoCC buildPackages.llvmPackages.clangNoCompilerRt
->         else gccCrossLibcStdenv)
+> @@ -9028,7 +9030,13 @@ with pkgs;
+> [...]
+> -    lib.optionalAttrs (stdenv.targetPlatform.isMinGW && !(stdenv.targetPlatform.useLLVM or false)) {
+> +    lib.optionalAttrs (
+> +      stdenv.targetPlatform.isMinGW
+> +      && !(stdenv.targetPlatform.cc == "clang"
+> +        && stdenv.targetPlatform.cxxlib == "libcxx"
+> +        && stdenv.targetPlatform.rtlib == "compiler-rt"
+> +        && stdenv.targetPlatform.unwinderlib == "libunwind")
+> +    ) {
 
-This seems a bit entangled with `compiler-rt`? Might need an assert in here for them matching.
+@Ericson2314 Any idea what’s going on here and what the correct check is?

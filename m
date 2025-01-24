@@ -1,40 +1,62 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libopenmpt: 0.7.12 -> 0.7.13
+Subject: Package request: isd
 Date: Fri, 24 Jan 2025 19:47:06 +0000
-Message-ID: <376478.patch.a4c7d01329ce@nixpkgs.nixlore.dev>
-In-Reply-To: <376478@nixpkgs.nixlore.dev>
-References: <376478@nixpkgs.nixlore.dev>
+Message-ID: <376479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376478/commits/a4c7d01329ce83b35437c3029910a9da678baeb9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376479
+X-GitHub-Login: AndrewKvalheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://lib.openmpt.org/libopenmpt/2025/01/06/releases-0.7.13-0.6.22-0.5.36-0.4.48/
-(cherry picked from commit 75716068845467b3d2ff87363c8052e3103a8fe5)
----
- pkgs/development/libraries/audio/libopenmpt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/libraries/audio/libopenmpt/default.nix b/pkgs/development/libraries/audio/libopenmpt/default.nix
-index 30a454a25bea..4f69bfe39e5f 100644
---- a/pkgs/development/libraries/audio/libopenmpt/default.nix
-+++ b/pkgs/development/libraries/audio/libopenmpt/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libopenmpt";
--  version = "0.7.12";
-+  version = "0.7.13";
- 
-   outputs = [ "out" "dev" "bin" ];
- 
-   src = fetchurl {
-     url = "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-${version}+release.autotools.tar.gz";
--    hash = "sha256-eas842cmAeUltcyUTwJsgMAwMvN9OcqoTIyj/ddeDJg=";
-+    hash = "sha256-3NfN5PnEmOtJbEVW4cG4E1Pip0dH6CcKQlZRF+pC4fE=";
-   };
- 
-   enableParallelBuilding = true;
+- Stable (24.11)
+
+### Describe the package
+
+`isd` (interactive systemd) is a TUI for managing systemd units:
+
+https://github.com/user-attachments/assets/4aad0902-6094-4fc2-90b9-b62456df22f5
+
+### Upstream homepage
+
+https://isd-project.github.io/isd/
+
+### Source URL
+
+https://github.com/isd-project/isd
+
+### License
+
+GPL-3.0
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/376479

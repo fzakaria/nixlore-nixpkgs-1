@@ -1,50 +1,23 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] osu-lazer-bin: 2025.118.2 -> 2025.118.3
-Date: Fri, 24 Jan 2025 16:31:23 +0000
-Message-ID: <376436.patch.1da95166ba6f@nixpkgs.nixlore.dev>
-In-Reply-To: <376436@nixpkgs.nixlore.dev>
-References: <376436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] no-broken-symlinks: restrict checks to symlinks pointing inside the store
+Date: Fri, 24 Jan 2025 16:31:27 +0000
+Message-ID: <376261.rc1928950861@nixpkgs.nixlore.dev>
+In-Reply-To: <376261.rc1927970901@nixpkgs.nixlore.dev>
+References: <376261@nixpkgs.nixlore.dev> <376261.rc1927970901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376436/commits/1da95166ba6f485fb7d0d464ef84a5d33c1fecee
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376261#discussion_r1928950861
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/osu-lazer-bin/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/test/stdenv/no-broken-symlinks.nix b/pkgs/test/stdenv/no-broken-symlinks.nix
+> @@ -22,6 +22,10 @@ let
+>      ln -s${if absolute then "r" else ""} "$out/valid" "$out/valid-symlink"
+>    '';
+>  
+> +  mkValidSymlinkOutsideNixStore = absolute: ''
+> +    ln -s${if absolute then "r" else ""} "/etc/my_file" "$out/valid-symlink"
 
-diff --git a/pkgs/by-name/os/osu-lazer-bin/package.nix b/pkgs/by-name/os/osu-lazer-bin/package.nix
-index 7aa20b00f053..caacc0422f04 100644
---- a/pkgs/by-name/os/osu-lazer-bin/package.nix
-+++ b/pkgs/by-name/os/osu-lazer-bin/package.nix
-@@ -10,23 +10,23 @@
- 
- let
-   pname = "osu-lazer-bin";
--  version = "2025.118.2";
-+  version = "2025.118.3";
- 
-   src =
-     {
-       aarch64-darwin = fetchzip {
-         url = "https://github.com/ppy/osu/releases/download/${version}/osu.app.Apple.Silicon.zip";
--        hash = "sha256-cUyndZAKc2Dd3YHb+rdq5QRE7ei9MxrLaal7yvjVsKE=";
-+        hash = "sha256-+Z/lF7RjJGkzlauQlMCMOjvXArWjEg0mGu7HTe2S7Xs=";
-         stripRoot = false;
-       };
-       x86_64-darwin = fetchzip {
-         url = "https://github.com/ppy/osu/releases/download/${version}/osu.app.Intel.zip";
--        hash = "sha256-tTuiFEUv5ZVXxiN4ZN26p4ysJWeU2ccQsN06/zR2780=";
-+        hash = "sha256-/kF09xFrH0zlN2kpzxIwvMC+W6pR0Lc8hlxOmwYn2mI=";
-         stripRoot = false;
-       };
-       x86_64-linux = fetchurl {
-         url = "https://github.com/ppy/osu/releases/download/${version}/osu.AppImage";
--        hash = "sha256-E2WWjLFEAqDqFso8eO+coZ2cuQEhUS0nBZY45jInEFA=";
-+        hash = "sha256-bnffUtzs5IsWKhAGeGTt+UHMmlTWbbT79Ac4fKhXK9s=";
-       };
-     }
-     .${stdenvNoCC.system} or (throw "osu-lazer-bin: ${stdenvNoCC.system} is unsupported.");
+Oh! You're absolutely correct -- I apologize, I thought you had meant the order of arguments to `ln`. Thank you for spotting that! I've fixed it in 1166b63c1d53a10322266ddbca000735ee0e90af.

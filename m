@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: v4l2loopback
-Date: Fri, 24 Jan 2025 05:34:55 +0000
-Message-ID: <375439.c2611639596@nixpkgs.nixlore.dev>
-In-Reply-To: <375439@nixpkgs.nixlore.dev>
-References: <375439@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_why3:_1.7.2_=E2=86=92_1.8.0?=
+Date: Fri, 24 Jan 2025 05:45:02 +0000
+Message-ID: <375341.merged.1737697502@nixpkgs.nixlore.dev>
+In-Reply-To: <375341@nixpkgs.nixlore.dev>
+References: <375341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375439#issuecomment-2611639596
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375341
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-to-fix-errors-dependencies-of-derivation-failed-to-builld-and-cannot-unlink/59299/2
+Merged into master as f35451f2a0137d4531cdcb384b7b4ec39bb25750.

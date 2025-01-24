@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages.libunwind: add fake libgcc
-Date: Fri, 24 Jan 2025 17:04:27 +0000
-Message-ID: <330037.rc1928993703@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jan 2025 17:05:20 +0000
+Message-ID: <330037.rc1928994717@nixpkgs.nixlore.dev>
 In-Reply-To: <330037.rc1928279262@nixpkgs.nixlore.dev>
 References: <330037@nixpkgs.nixlore.dev> <330037.rc1928279262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330037#discussion_r1928993703
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330037#discussion_r1928994717
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              ln -s ${rustc-unwrapped.llvmPackages.libunwind}/lib/libunwind.so $out/lib/libgcc_s.so
 > +              ln -s ${rustc-unwrapped.llvmPackages.libunwind}/lib/libunwind.so $out/lib/libgcc_s.so.1
 
-Why does the comment say it's used upstream but link to Gentoo?  Gentoo isn't our upstream.  Is this also used somewhere by actual Rust upstream?
+I don't remember, it might've been recommended by upstream.

@@ -1,17 +1,18 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages_latest.nvidiaPackages.{stable,latest,beta}: fix build
-Date: Fri, 24 Jan 2025 21:50:01 +0000
-Message-ID: <375838.r2573643521@nixpkgs.nixlore.dev>
-In-Reply-To: <375838@nixpkgs.nixlore.dev>
-References: <375838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: migrate to fetchCargoVendor, batch 1
+Date: Fri, 24 Jan 2025 22:44:30 +0000
+Message-ID: <376038.c2613536331@nixpkgs.nixlore.dev>
+In-Reply-To: <376038@nixpkgs.nixlore.dev>
+References: <376038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375838#pullrequestreview-2573643521
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376038#issuecomment-2613536331
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Huh, didn't expect cargo to "break" its own implementation this quick after `fetchCargoVendor` was added...
+`fetchCargoVendor` *should* be much more resilient in terms of FOD hashes, hopefully it is an OK "final" solution to this problem.
 
-Reviewed-by: bachp <bachp@users.noreply.github.com>
+btw, is there / will there be a tracking issue for discoverability for out-of-tree consumers of nixpkgs?

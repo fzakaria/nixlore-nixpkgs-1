@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squid: make esi configurable
-Date: Fri, 24 Jan 2025 08:28:47 +0000
-Message-ID: <376163.merged.1737707327@nixpkgs.nixlore.dev>
-In-Reply-To: <376163@nixpkgs.nixlore.dev>
-References: <376163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-directory-connector-cli: 2024.10.0 -> 2025.1.0
+Date: Fri, 24 Jan 2025 08:30:47 +0000
+Message-ID: <376271.closed.1737707447@nixpkgs.nixlore.dev>
+In-Reply-To: <376271@nixpkgs.nixlore.dev>
+References: <376271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376163
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376271
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02edf43787a5914cd85550b65a8d6ff5d530dab6.
+Closed without merging.

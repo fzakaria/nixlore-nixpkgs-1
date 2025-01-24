@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-bigtable: 2.28.0 -> 2.28.1
-Date: Fri, 24 Jan 2025 21:23:19 +0000
-Message-ID: <376497.merged.1737753799@nixpkgs.nixlore.dev>
-In-Reply-To: <376497@nixpkgs.nixlore.dev>
-References: <376497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] qrcp: 0.11.3 -> 0.11.4
+Date: Fri, 24 Jan 2025 21:23:45 +0000
+Message-ID: <376491.merged.1737753825@nixpkgs.nixlore.dev>
+In-Reply-To: <376491@nixpkgs.nixlore.dev>
+References: <376491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376491
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4471a913d6ffeabf680e4590500a73ce0e38d9b.
+Merged into release-24.11 as 8e94a5bbedf2ea524e5a25dd5f6bfade15ea5b40.

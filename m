@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] testkube: 2.1.84 -> 2.1.88
-Date: Fri, 24 Jan 2025 20:33:57 +0000
-Message-ID: <376025.merged.1737750837@nixpkgs.nixlore.dev>
-In-Reply-To: <376025@nixpkgs.nixlore.dev>
-References: <376025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmic: fix cross build
+Date: Fri, 24 Jan 2025 20:34:20 +0000
+Message-ID: <375571.merged.1737750860@nixpkgs.nixlore.dev>
+In-Reply-To: <375571@nixpkgs.nixlore.dev>
+References: <375571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376025
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375571
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6eac873c27d43a55651e204b5ac0896ec84a530.
+Merged into master as f32a1232c5e33c04bf443646fc1a8607c7b4e2e9.

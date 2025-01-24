@@ -1,37 +1,31 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Shavyn" <Shavyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shticker-book-unwritten: useFetchCargoVendor
-Date: Fri, 24 Jan 2025 21:30:02 +0000
-Message-ID: <376514.patch.98c7e1d3912e@nixpkgs.nixlore.dev>
-In-Reply-To: <376514@nixpkgs.nixlore.dev>
-References: <376514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snx-rs: 2.2.3 -> 2.9.0
+Date: Fri, 24 Jan 2025 21:30:07 +0000
+Message-ID: <376344.rc1929250506@nixpkgs.nixlore.dev>
+In-Reply-To: <376344.rc1928718434@nixpkgs.nixlore.dev>
+References: <376344@nixpkgs.nixlore.dev> <376344.rc1928718434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376514/commits/98c7e1d3912e4724ed06024a7886b40e49490b7c
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376344#discussion_r1929250506
+X-GitHub-Login: Shavyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cargo 1.84.0 seems to have changed the output format of cargo vendor
-again, once again invalidating fetchCargoTarball FOD hashes.  It's
-time to fix this once and for all, switching across the board to
-fetchCargoVendor, which is not dependent on cargo vendor's output
-format.
----
- pkgs/by-name/sh/shticker-book-unwritten/unwrapped.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/sn/snx-rs/package.nix b/pkgs/by-name/sn/snx-rs/package.nix
+> @@ -1,44 +1,63 @@
+> [...]
+> +  postPatch = ''
+> +    substituteInPlace $cargoDepsCopy/libappindicator-sys-*/src/lib.rs \
+> +      --replace "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
+> +  '';
+> +
+>    checkFlags = [
+>      "--skip=platform::linux::net::tests::test_default_ip"
+> +    "--skip=platform::linux::resolver::tests::test_detect_resolver"
 
-diff --git a/pkgs/by-name/sh/shticker-book-unwritten/unwrapped.nix b/pkgs/by-name/sh/shticker-book-unwritten/unwrapped.nix
-index 527564a0d219..b82c88c2af5e 100644
---- a/pkgs/by-name/sh/shticker-book-unwritten/unwrapped.nix
-+++ b/pkgs/by-name/sh/shticker-book-unwritten/unwrapped.nix
-@@ -15,7 +15,8 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-jI2uL8tMUmjZ5jPkCV2jb98qtKwi9Ti4NVCPfuO3iB4=";
-   };
- 
--  cargoHash = "sha256-Tney9SG9MZh7AUIT1h/dlgJyRrSPX7mUhfsKD1Rfsfc=";
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-0eumZoAL8/nkeFS+sReCAYKHiXiqZHfdC/9Ao5U6/SQ=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+It was already there when I tried to build an older version.
+
+Trying to build the package with that flag commented out before squashing commits and submit it again. If it fails I'll report it upstream.
+
+Thanks for pointing this out.

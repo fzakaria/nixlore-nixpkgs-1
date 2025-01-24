@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-freeze-filter: 0.3.3 -> 0.3.4
-Date: Fri, 24 Jan 2025 01:59:34 +0000
-Message-ID: <376283.patch.c84e75570307@nixpkgs.nixlore.dev>
-In-Reply-To: <376283@nixpkgs.nixlore.dev>
-References: <376283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] no-broken-symlinks: restrict checks to symlinks pointing inside the store
+Date: Fri, 24 Jan 2025 02:01:04 +0000
+Message-ID: <376261.rc1927982194@nixpkgs.nixlore.dev>
+In-Reply-To: <376261.rc1927967837@nixpkgs.nixlore.dev>
+References: <376261@nixpkgs.nixlore.dev> <376261.rc1927967837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376283/commits/c84e75570307b5f46267ee6a4b651726f3ed34ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376261#discussion_r1927982194
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/obs-studio/plugins/obs-freeze-filter.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/setup-hooks/no-broken-symlinks.sh b/pkgs/build-support/setup-hooks/no-broken-symlinks.sh
+> @@ -45,6 +45,11 @@ noBrokenSymlinks() {
+>        symlinkTarget="$(realpath --no-symlinks --canonicalize-missing "$pathParent/$symlinkTarget")"
+>      fi
+>  
+> +    if [[ $symlinkTarget != "$NIX_STORE"/* ]]; then
+> +      nixInfoLog "symlink $path points outside the Nix store; ignoring"
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-freeze-filter.nix b/pkgs/applications/video/obs-studio/plugins/obs-freeze-filter.nix
-index 1cc6d312ec38..af2afe2cbdc6 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-freeze-filter.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-freeze-filter.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "obs-freeze-filter";
--  version = "0.3.3";
-+  version = "0.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "exeldro";
-     repo = "obs-freeze-filter";
-     rev = finalAttrs.version;
--    hash = "sha256-CaHBTfdk8VFjmiclG61elj35glQafgz5B4ENo+7J35o=";
-+    hash = "sha256-fVrfGqwce4oFYdWGElXMsXHO1AzQ/mhfBmZL1mPdT3I=";
-     fetchSubmodules = true;
-   };
- 
+It does not because the info level is fairly high.

@@ -1,15 +1,19 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild, nixos-rebuild-ng: print the store path that was built
-Date: Fri, 24 Jan 2025 19:21:52 +0000
-Message-ID: <376142.merged.1737746512@nixpkgs.nixlore.dev>
-In-Reply-To: <376142@nixpkgs.nixlore.dev>
-References: <376142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapraid: 12.3 -> 12.4
+Date: Fri, 24 Jan 2025 19:23:47 +0000
+Message-ID: <376303.r2573423852@nixpkgs.nixlore.dev>
+In-Reply-To: <376303@nixpkgs.nixlore.dev>
+References: <376303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376142
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376303#pullrequestreview-2573423852
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 825479c345a7f806485b7f00dbe3abb50641b083.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: makefu <makefu@users.noreply.github.com>

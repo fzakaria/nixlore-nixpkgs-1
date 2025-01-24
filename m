@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] livi: 0.2.0 -> 0.3.0
-Date: Thu, 23 Jan 2025 23:05:03 +0000
-Message-ID: <371971.merged.1737673503@nixpkgs.nixlore.dev>
-In-Reply-To: <371971@nixpkgs.nixlore.dev>
-References: <371971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] airwindows: init at 0-unstable-2025-01-06
+Date: Fri, 24 Jan 2025 13:35:37 +0000
+Message-ID: <371817.rc1928688050@nixpkgs.nixlore.dev>
+In-Reply-To: <371817.patch.e0d82c699c07@nixpkgs.nixlore.dev>
+References: <371817@nixpkgs.nixlore.dev> <371817.patch.e0d82c699c07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371971
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371817#discussion_r1928688050
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 552633a4a0b12b34a171d4f6a69749d712acf101.
+> diff --git a/pkgs/by-name/ai/airwindows/package.nix b/pkgs/by-name/ai/airwindows/package.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/lib/vst/airwindows
+> +
+> +    find "$PWD" -type f -name "*.so" -exec install -Dm755 {} $out/lib/vst/airwindows \;
+> +  '';
+> +
+> +  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+
+you could also use `unstableGitUpdater`, if you prefer a terser version

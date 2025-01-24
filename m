@@ -1,19 +1,28 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shader-slang: 2025.3 -> 2025.3.1
-Date: Fri, 24 Jan 2025 12:18:03 +0000
-Message-ID: <376342.r2572497877@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jan 2025 12:21:24 +0000
+Message-ID: <376342.c2612400005@nixpkgs.nixlore.dev>
 In-Reply-To: <376342@nixpkgs.nixlore.dev>
 References: <376342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376342#pullrequestreview-2572497877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376342#issuecomment-2612400005
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM, provided `nixpkgs-review` passes
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>
+Command: `nixpkgs-review pr 376342`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- shader-slang
+- shader-slang.dev
+- shader-slang.doc

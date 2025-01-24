@@ -1,45 +1,54 @@
-From: "david-r-cox" <david-r-cox@users.noreply.github.com>
+From: "David Cox" <david@integrated-reasoning.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.magenta-nvim: init at 2025-01-24
-Date: Fri, 24 Jan 2025 23:35:43 +0000
-Message-ID: <376542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.magenta.nvim: init at 2025-01-24
+Date: Fri, 24 Jan 2025 23:35:44 +0000
+Message-ID: <376542.patch.0170c5b4a597@nixpkgs.nixlore.dev>
+In-Reply-To: <376542@nixpkgs.nixlore.dev>
+References: <376542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376542/commits/0170c5b4a5972498289197186652da764835acdc
 X-GitHub-Login: david-r-cox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376542
-base-commit: 71660ced11f70df17d6acab8254af2d8977a79c9
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 6cf9976d9c6f..ce5ebe1dc129 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -6626,6 +6626,18 @@ final: prev:
+     meta.homepage = "https://github.com/Bilal2453/luvit-meta/";
+   };
+ 
++  magenta-nvim = buildVimPlugin {
++    pname = "magenta.nvim";
++    version = "2025-01-24";
++    src = fetchFromGitHub {
++      owner = "dlants";
++      repo = "magenta.nvim";
++      rev = "cbf61f80a9738f615f01a7b6fcb5fc8d8f88ca2b";
++      sha256 = "09ds9ihgp4jac8av4y4zsyv2sjhyz82d7cdszfzkn5am4zpkvnca";
++    };
++    meta.homepage = "https://github.com/dlants/magenta.nvim/";
++  };
++
+   magma-nvim = buildVimPlugin {
+     pname = "magma-nvim";
+     version = "2023-07-08";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 4ebe4530e035..a4ae31026b57 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -548,6 +548,7 @@ https://github.com/alvarosevilla95/luatab.nvim/,,
+ https://github.com/rktjmp/lush.nvim/,,
+ https://github.com/mkasa/lushtags/,,
+ https://github.com/Bilal2453/luvit-meta/,HEAD,
++https://github.com/dlants/magenta.nvim/,HEAD,
+ https://github.com/dccsillag/magma-nvim/,HEAD,
+ https://github.com/winston0410/mark-radar.nvim/,HEAD,
+ https://github.com/iamcco/markdown-preview.nvim/,,

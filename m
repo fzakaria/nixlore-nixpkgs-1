@@ -1,19 +1,19 @@
-From: "thomasfire" <thomasfire@users.noreply.github.com>
+From: "sakuexe" <sakuexe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] network: make network setup service do not depend on udev, and fix typo with greTunnels
-Date: Fri, 24 Jan 2025 05:04:18 +0000
-Message-ID: <373931.c2611607131@nixpkgs.nixlore.dev>
-In-Reply-To: <373931@nixpkgs.nixlore.dev>
-References: <373931@nixpkgs.nixlore.dev>
+Subject: Re: Package request: tailwindcss v4.0
+Date: Fri, 24 Jan 2025 07:24:39 +0000
+Message-ID: <374004.c2611781765@nixpkgs.nixlore.dev>
+In-Reply-To: <374004@nixpkgs.nixlore.dev>
+References: <374004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373931#issuecomment-2611607131
-X-GitHub-Login: thomasfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374004#issuecomment-2611781765
+X-GitHub-Login: sakuexe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did you try simply dropping the `systemd-udevd.service` dependency from `network-setup.service`? I don't think it's needed and it's likely the source of your problem.
+Hey, TailwindCSS just released the 4.0 version on 22nd of this month. Would it be possible to update the main `tailwindcss` package to that version as well?
 
-Good catch, just tried and rechecked - it seems working, though the `(hasAttr dev cfg.greTunnels) ||` line still needs to be in the patch. The dependency graph looks better now, because it all depends on sysinit, which depends on udevd.
+Here is the links to the [latest binaries on github](https://github.com/tailwindlabs/tailwindcss/releases/tag/v4.0.0) and the [Tailwind CSS v4.0 blog post](https://tailwindcss.com/blog/tailwindcss-v4).
 
-Should I squash my changes?
+Thank you!

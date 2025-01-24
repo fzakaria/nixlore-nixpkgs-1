@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dune_3: 3.17.1 -> 3.17.2
-Date: Fri, 24 Jan 2025 05:41:07 +0000
-Message-ID: <376304.patch.5b3811944d78@nixpkgs.nixlore.dev>
-In-Reply-To: <376304@nixpkgs.nixlore.dev>
-References: <376304@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-24.11]_why3:_1.7.2_=E2=86=92_1.8.?= =?utf-8?q?0?=
+Date: Fri, 24 Jan 2025 05:45:41 +0000
+Message-ID: <376305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376304/commits/5b3811944d78f987779772fd866defe13c3af390
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376305
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/dune/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #375341.
 
-diff --git a/pkgs/development/tools/ocaml/dune/3.nix b/pkgs/development/tools/ocaml/dune/3.nix
-index dcae9d8664c4..893951cabd75 100644
---- a/pkgs/development/tools/ocaml/dune/3.nix
-+++ b/pkgs/development/tools/ocaml/dune/3.nix
-@@ -6,11 +6,11 @@ else
- 
- stdenv.mkDerivation rec {
-   pname = "dune";
--  version = "3.17.1";
-+  version = "3.17.2";
- 
-   src = fetchurl {
-     url = "https://github.com/ocaml/dune/releases/download/${version}/dune-${version}.tbz";
--    hash = "sha256-a57l7QUTeaacpFFzrGxd61a0ShwW4wt8NxNDMD2DWsY=";
-+    hash = "sha256-ner+7Q7P6eZeZCzY5hl/CGT3P817lLWxma5NLgei6mQ=";
-   };
- 
-   nativeBuildInputs = [ ocaml findlib ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376305
+base-commit: 035f8c0853c2977b24ffc4d0a42c74f00b182cd8

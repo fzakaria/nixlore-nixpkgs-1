@@ -1,45 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AdrienLemaire" <AdrienLemaire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] steampipe: 1.0.1 -> 1.0.2
-Date: Fri, 24 Jan 2025 20:09:22 +0000
-Message-ID: <376484.patch.b481d5c7bd77@nixpkgs.nixlore.dev>
-In-Reply-To: <376484@nixpkgs.nixlore.dev>
-References: <376484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-documentai: init at 3.1.0
+Date: Fri, 24 Jan 2025 20:17:34 +0000
+Message-ID: <376392.rc1929189391@nixpkgs.nixlore.dev>
+In-Reply-To: <376392.patch.fcf82f790ff4@nixpkgs.nixlore.dev>
+References: <376392@nixpkgs.nixlore.dev> <376392.patch.fcf82f790ff4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376484/commits/b481d5c7bd770a27881150b88558ddfcd40ad767
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376392#discussion_r1929189391
+X-GitHub-Login: AdrienLemaire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2f8a144fd0477b12e928da8fe4fbc56ebd07c981)
----
- pkgs/by-name/st/steampipe/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/google-cloud-documentai/default.nix b/pkgs/development/python-modules/google-cloud-documentai/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +
+> +  disabled = pythonOlder "3.7";
+> +
+> +  src = fetchPypi {
+> +    pname = "google_cloud_documentai";
+> +    inherit version;
+> +    # https://pypi.org/project/google-cloud-documentai/3.1.0/#google_cloud_documentai-3.1.0.tar.gz
+> +    hash = "sha256-7b156175efe99cc4faafc81beefe4a7867fd54b827ba5ca40c7e8f7d9cd4b525";
 
-diff --git a/pkgs/by-name/st/steampipe/package.nix b/pkgs/by-name/st/steampipe/package.nix
-index 5abcb21f80bc..b2a3d4a7495a 100644
---- a/pkgs/by-name/st/steampipe/package.nix
-+++ b/pkgs/by-name/st/steampipe/package.nix
-@@ -11,7 +11,7 @@
- 
- buildGoModule rec {
-   pname = "steampipe";
--  version = "1.0.1";
-+  version = "1.0.2";
- 
-   CGO_ENABLED = 0;
- 
-@@ -19,10 +19,10 @@ buildGoModule rec {
-     owner = "turbot";
-     repo = "steampipe";
-     tag = "v${version}";
--    hash = "sha256-9Tlc6BlfSQyAmmk/G6TdWB0kWpbwzGWOPNNNgI3tYPM=";
-+    hash = "sha256-qQAPOvBELJWnDLsxaqbLooPNwXFe+NoR2F9kT5rjv64=";
-   };
- 
--  vendorHash = "sha256-+y9OX/ywS/0AXCnVHf4VisTegFamt3sT/m43yVhbCNc=";
-+  vendorHash = "sha256-/8MDRlPR53MTMtW/VF6XsJ2NdV4NLDF8aukx7Rm/D7A=";
-   proxyVendor = true;
- 
-   postPatch = ''
+Thanks for the review @aucub, I tried to fix most of them.
+
+Still unsure about this one though, here's what I tried:
+```nushell
+nixpkgs on  google-cloud-documentai [!+⇣] ➜ nix-prefetch-url --unpack https://files.pythonhosted.org/packages/f5/88/cad7f02dfb00eea0b9e58c94a7778db466511dea06d7f4ca6ce3ef68da1c/google_cloud_documentai-3.1.0.tar.gz --type sha256
+path is '/nix/store/01zh3r1h7ng355f44q8qy9db2qw021sa-google_cloud_documentai-3.1.0.tar.gz'
+0q4zallgs8l0yc0ipw5zfha1czw682yxw1azlkirdnj3afw59f3r
+
+nixpkgs on  google-cloud-documentai ➜ nix-build -A python312Packages.google-cloud-documentai
+
+error:
+       … while evaluating the attribute 'drvPath'
+         at /home/dori/Projects/3rdPart/nix/nixpkgs/lib/customisation.nix:418:7:
+          417|     // {
+          418|       drvPath =
+             |       ^
+          419|         assert condition;
+
+       … while evaluating the attribute 'drvPath'
+         at /home/dori/Projects/3rdPart/nix/nixpkgs/lib/customisation.nix:418:7:
+          417|     // {
+          418|       drvPath =
+             |       ^
+          419|         assert condition;
+
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:34:12:
+           33|
+           34|   strict = derivationStrict drvAttrs;
+             |            ^
+           35|
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: invalid SRI hash '0q4zallgs8l0yc0ipw5zfha1czw682yxw1azlkirdnj3afw59f3r'
+```
+Not sure if I got the wrong hash or the wrong way to build the package.

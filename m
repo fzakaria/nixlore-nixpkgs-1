@@ -1,46 +1,17 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vencord: 1.10.9 -> 1.11.2
-Date: Fri, 24 Jan 2025 15:40:02 +0000
-Message-ID: <376423.patch.499230403da8@nixpkgs.nixlore.dev>
-In-Reply-To: <376423@nixpkgs.nixlore.dev>
-References: <376423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strace: 6.12 -> 6.13
+Date: Fri, 24 Jan 2025 15:40:18 +0000
+Message-ID: <376310.r2572989710@nixpkgs.nixlore.dev>
+In-Reply-To: <376310@nixpkgs.nixlore.dev>
+References: <376310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376423/commits/499230403da85f4f2a407cfeb85ac036ffafdee7
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376310#pullrequestreview-2572989710
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Vendicated/Vencord/compare/v1.10.9...v1.11.2
----
- pkgs/by-name/ve/vencord/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
-index 08f504b91a86..f83d9c3c9397 100644
---- a/pkgs/by-name/ve/vencord/package.nix
-+++ b/pkgs/by-name/ve/vencord/package.nix
-@@ -14,19 +14,19 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vencord";
--  version = "1.10.9";
-+  version = "1.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "Vendicated";
-     repo = "Vencord";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-sU2eJUUw7crvzMGGBQP6rbxISkL+S5nmT3QspyYXlRQ=";
-+    hash = "sha256-18CzWAcBotIdzXFPIptBo20KZxXDVhM7AwwlCnPz+Wk=";
-   };
- 
-   pnpmDeps = pnpm_9.fetchDeps {
-     inherit (finalAttrs) pname src;
- 
--    hash = "sha256-vVzERis1W3QZB/i6SQR9dQR56yDWadKWvFr+nLTQY9Y=";
-+    hash = "sha256-ZUwtNtOmxjhOBpYB7vuytunGBRSuVxdlQsceRmeyhhI=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

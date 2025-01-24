@@ -1,51 +1,58 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] vst2-sdk: init at 2018-06-11
-Date: Fri, 24 Jan 2025 16:24:31 +0000
-Message-ID: <376433.patch.c8721658d50e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] airwave: use the packaged version of `vst2-sdk`
+Date: Fri, 24 Jan 2025 16:24:32 +0000
+Message-ID: <376433.patch.b98418678dc6@nixpkgs.nixlore.dev>
 In-Reply-To: <376433@nixpkgs.nixlore.dev>
 References: <376433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376433/commits/c8721658d50e7792ee2769f50069db84d94c8402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376433/commits/b98418678dc6d0e69c584511266980d7fe984ee8
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vs/vst2-sdk/package.nix | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
- create mode 100644 pkgs/by-name/vs/vst2-sdk/package.nix
+ pkgs/applications/audio/airwave/default.nix | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/vs/vst2-sdk/package.nix b/pkgs/by-name/vs/vst2-sdk/package.nix
-new file mode 100644
-index 000000000000..bf16ba8025f7
---- /dev/null
-+++ b/pkgs/by-name/vs/vst2-sdk/package.nix
-@@ -0,0 +1,26 @@
-+{
-+  lib,
-+  fetchzip,
-+}:
-+fetchzip rec {
-+  name = "vst2-sdk-${version}"; # cannot be `pname`, as `fetchzip` expects `name`
-+  version = "2018-06-11";
-+  url = "https://web.archive.org/web/20181016150224if_/https://download.steinberg.net/sdk_downloads/vstsdk3610_11_06_2018_build_37.zip";
-+  hash = "sha256-TyPy8FsXWB8LRz0yr38t3d5xxAxGufAn0dsyrg1JXBA=";
-+
-+  # Only keep the VST2_SDK directory
-+  stripRoot = false;
-+  postFetch = ''
-+    mv $out/VST_SDK/VST2_SDK/* $out/
-+    rm -rf $out/VST_SDK
-+  '';
-+
-+  meta = {
-+    description = "The VST2 source development kit";
-+    longDescription = ''
-+      VST2 is proprietary, and deprecated by Steinberg.
-+      As such, it should only be used for legacy reasons.
-+    '';
-+    license = [ lib.licenses.unfree ];
-+  };
-+}
+diff --git a/pkgs/applications/audio/airwave/default.nix b/pkgs/applications/audio/airwave/default.nix
+index c7422a2baac8..29e2f1044d0c 100644
+--- a/pkgs/applications/audio/airwave/default.nix
++++ b/pkgs/applications/audio/airwave/default.nix
+@@ -12,6 +12,7 @@
+   file,
+   libX11,
+   qt5,
++  vst2-sdk,
+ }:
+ 
+ let
+@@ -24,18 +25,6 @@ let
+     sha256 = "1ban59skw422mak3cp57lj27hgq5d3a4f6y79ysjnamf8rpz9x4s";
+   };
+ 
+-  vst-sdk = stdenv.mkDerivation rec {
+-    name = "vstsdk369_01_03_2018_build_132";
+-    src = requireFile {
+-      name = "${name}.zip";
+-      url = "http://www.steinberg.net/en/company/developers.html";
+-      sha256 = "0r29fv6yhm2m5yznn8m4my7fq01w1lpphax4sshagy6b1dgjlv3w";
+-    };
+-    nativeBuildInputs = [ unzip ];
+-    installPhase = "cp -r . $out";
+-    meta.license = lib.licenses.unfree;
+-  };
+-
+   wine-wow64 = wine.override {
+     wineRelease = "stable";
+     wineBuild = "wineWow";
+@@ -84,7 +73,7 @@ multiStdenv.mkDerivation {
+   # Cf. https://github.com/phantom-code/airwave/issues/57
+   hardeningDisable = [ "format" ];
+ 
+-  cmakeFlags = [ "-DVSTSDK_PATH=${vst-sdk}/VST2_SDK" ];
++  cmakeFlags = [ "-DVSTSDK_PATH=${vst2-sdk}" ];
+ 
+   postInstall = ''
+     mv $out/bin $out/libexec

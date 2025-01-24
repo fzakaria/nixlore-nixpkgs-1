@@ -1,54 +1,31 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/libvirt-guests: add missing dependency on libvirtd.service
-Date: Fri, 24 Jan 2025 13:33:42 +0000
-Message-ID: <376387.patch.afa69d7c94b1@nixpkgs.nixlore.dev>
-In-Reply-To: <376387@nixpkgs.nixlore.dev>
-References: <376387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limo: 1.0.11 > 1.1
+Date: Fri, 24 Jan 2025 13:34:15 +0000
+Message-ID: <376325.rc1928686158@nixpkgs.nixlore.dev>
+In-Reply-To: <376325.patch.d2bf369b06a3@nixpkgs.nixlore.dev>
+References: <376325@nixpkgs.nixlore.dev> <376325.patch.d2bf369b06a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376387/commits/afa69d7c94b12b83d506bf9df1233ea34778fa27
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376325#discussion_r1928686158
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ensure that VMs get properly suspended (or shutdown) instead of "pulling
-the plug" on them.
+> diff --git a/pkgs/by-name/li/limo/package.nix b/pkgs/by-name/li/limo/package.nix
 
-Simulating shutdown with
-`sudo systemctl stop libvirtd.service libvirtd-ro.socket libvirtd-admin.socket libvirtd.socket libvirt-guests`:
+IDK if it's related to this bump, or a prior issue...
 
-Before:
+Line 66:
 
-  systemd[1]: Stopping libvirt guests suspend/resume service...
-  libvirt-guests.sh[1472512]: Can't connect to default. Skipping.
-  systemd[1]: libvirt-guests.service: Deactivated successfully.
+```nix
+(lib.cmakeBool "USE_SYSTEM_LIBUNRAR" true)
+```
 
-After:
+Seems to be redundant; that variable shows up in the CMAKE unused variables warning:
 
-  systemd[1]: Stopping libvirt guests suspend/resume service...
-  libvirt-guests.sh[1524073]: Running guests on default URI:
-  libvirt-guests.sh[1524067]: ubuntu22.04
-  libvirt-guests.sh[1524100]: Suspending guests on default URI...
-  libvirt-guests.sh[1524067]: Suspending ubuntu22.04: ...
-  libvirt-guests.sh[1524067]: Suspending ubuntu22.04: 1.421 GiB
-  libvirt-guests.sh[1524067]: Suspending ubuntu22.04: 2.618 GiB
-  libvirt-guests.sh[1524067]: Suspending ubuntu22.04: done
-  systemd[1]: libvirt-guests.service: Deactivated successfully.
----
- nixos/modules/virtualisation/libvirtd.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
-index 03691d12e63a..05c916751303 100644
---- a/nixos/modules/virtualisation/libvirtd.nix
-+++ b/nixos/modules/virtualisation/libvirtd.nix
-@@ -515,6 +515,8 @@ in
- 
-     systemd.services.libvirt-guests = {
-       wantedBy = [ "multi-user.target" ];
-+      requires = [ "libvirtd.service" ];
-+      after = [ "libvirtd.service" ];
-       path = with pkgs; [ coreutils gawk cfg.package ];
-       restartIfChanged = false;
- 
+```
+Manually-specified variables were not used by the project:
+  ...
+  USE_SYSTEM_LIBUNRAR
+```

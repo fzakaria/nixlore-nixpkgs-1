@@ -1,45 +1,62 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] karp: 0-unstable-2024-11-20 -> 0-unstable-2025-01-24
-Date: Fri, 24 Jan 2025 10:42:20 +0000
-Message-ID: <376358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] karp: 0-unstable-2024-11-20 -> 0-unstable-2025-01-24
+Date: Fri, 24 Jan 2025 10:42:21 +0000
+Message-ID: <376358.patch.c46782f05bca@nixpkgs.nixlore.dev>
+In-Reply-To: <376358@nixpkgs.nixlore.dev>
+References: <376358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376358/commits/c46782f05bcaf1ac7b82f02a54c199191e0dd6d2
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ka/karp/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376358
-base-commit: 2dc232a12896133805673574f4d1fd172713de67
+diff --git a/pkgs/by-name/ka/karp/package.nix b/pkgs/by-name/ka/karp/package.nix
+index 0ff3390dd3ea..b8db0482e50c 100644
+--- a/pkgs/by-name/ka/karp/package.nix
++++ b/pkgs/by-name/ka/karp/package.nix
+@@ -8,18 +8,19 @@
+   ghostscript,
+   qpdf,
+   ninja,
++  unstableGitUpdater,
+ }:
+ 
+ stdenv.mkDerivation {
+   pname = "karp";
+-  version = "0-unstable-2024-11-20";
++  version = "0-unstable-2025-01-24";
+ 
+   src = fetchFromGitLab {
+     domain = "invent.kde.org";
+     owner = "graphics";
+     repo = "karp";
+-    rev = "f26d6c43adc2feb2b0569df126f3a7be5d95ac2e";
+-    hash = "sha256-w1wrPaqQ6NBtbY5OEtxGlc72mXuLrlefq6A02U9wWHc=";
++    rev = "44b2e88b3c1ac5f1b37ec4080d068bf83c8328ca";
++    hash = "sha256-w9Mtw7T4LOYML0A64ctE4g6m9IaNRHidt23ZsqwUwac=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -45,12 +46,16 @@ stdenv.mkDerivation {
+     kdePackages.kcoreaddons
+     kdePackages.kconfig
+     kdePackages.ki18n
++    kdePackages.kcrash
+     qt6.qtdeclarative
+     qt6.qtwayland
+     qt6.qtsvg
++    qpdf
+     qt6.qtwebengine
+   ];
+ 
++  passthru.updateScript = unstableGitUpdater { };
++
+   meta = {
+     homepage = "https://apps.kde.org/karp/";
+     platforms = lib.platforms.unix;

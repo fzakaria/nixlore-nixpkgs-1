@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgautomesh: useFetchCargoVendor
-Date: Sat, 25 Jan 2025 14:42:35 +0000
-Message-ID: <376521.merged.1737816155@nixpkgs.nixlore.dev>
-In-Reply-To: <376521@nixpkgs.nixlore.dev>
-References: <376521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supabase-cli: 2.6.1 -> 2.9.4
+Date: Sat, 25 Jan 2025 14:54:09 +0000
+Message-ID: <376340.r2574030907@nixpkgs.nixlore.dev>
+In-Reply-To: <376340@nixpkgs.nixlore.dev>
+References: <376340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376521
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376340#pullrequestreview-2574030907
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11cfd13e433711d55c00413e435e80d0ce17fdb1.
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

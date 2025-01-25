@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/locate: nobody group not working for database updates
-Date: Sat, 25 Jan 2025 20:14:19 +0000
-Message-ID: <375343.closed.1737836059@nixpkgs.nixlore.dev>
-In-Reply-To: <375343@nixpkgs.nixlore.dev>
-References: <375343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clorinde: init at 0.11.2
+Date: Sat, 25 Jan 2025 20:16:29 +0000
+Message-ID: <375170.r2574080893@nixpkgs.nixlore.dev>
+In-Reply-To: <375170@nixpkgs.nixlore.dev>
+References: <375170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375170#pullrequestreview-2574080893
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

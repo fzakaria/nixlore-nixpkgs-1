@@ -1,68 +1,20 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.extra-cmake-modules: fix strictDeps usage
-Date: Sat, 25 Jan 2025 23:48:05 +0000
-Message-ID: <376831.patch.b7f046b9d415@nixpkgs.nixlore.dev>
-In-Reply-To: <376831@nixpkgs.nixlore.dev>
-References: <376831@nixpkgs.nixlore.dev>
+Subject: Re: tmux-which-key: Doesn't work without "xdg-enable" config set
+Date: Sat, 25 Jan 2025 23:52:21 +0000
+Message-ID: <376560.c2614139648@nixpkgs.nixlore.dev>
+In-Reply-To: <376560@nixpkgs.nixlore.dev>
+References: <376560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376831/commits/b7f046b9d4152003661bba9202cca77b9f4f66a4
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376560#issuecomment-2614139648
+X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../kde-frameworks/extra-cmake-modules/default.nix   | 12 ++++++++++++
- .../kde-frameworks/extra-cmake-modules/setup-hook.sh |  6 ++++++
- 2 files changed, 18 insertions(+)
+@Herschenglime Hey, there's been some discussion regarding this issue (See https://github.com/alexwforsythe/tmux-which-key/issues/15). Sadly, with the way this plugin works it requires using a home-manager module since its build script doesn't work outside the nix store, even with the xdg-enable option (permission error shenanigans). 😬
 
-diff --git a/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/default.nix b/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/default.nix
-index 11a807d190ad..c3aa3f518e22 100644
---- a/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/default.nix
-+++ b/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/default.nix
-@@ -2,6 +2,7 @@
-   mkDerivation,
-   lib,
-   fetchpatch,
-+  bash,
-   cmake,
-   pkg-config,
- }:
-@@ -19,11 +20,22 @@ mkDerivation {
- 
-   outputs = [ "out" ]; # this package has no runtime components
- 
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  buildInputs = [
-+    bash
-+  ];
-+
-+  # note: these will be propagated into the same list extra-cmake-modules is in
-   propagatedBuildInputs = [
-     cmake
-     pkg-config
-   ];
- 
-+  strictDeps = true;
-+
-   setupHook = ./setup-hook.sh;
- 
-   meta = with lib; {
-diff --git a/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/setup-hook.sh b/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/setup-hook.sh
-index abf330fd9662..853a163fab98 100644
---- a/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/setup-hook.sh
-+++ b/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/setup-hook.sh
-@@ -1,3 +1,9 @@
-+ecmCMakeFlags() {
-+    appendToVar cmakeFlags "-DECM_DIR=@out@/share/ECM/cmake"
-+}
-+
-+preConfigureHooks+=(ecmCMakeFlags)
-+
- ecmEnvHook() {
-     addToSearchPath XDG_DATA_DIRS "$1/share"
-     addToSearchPath XDG_CONFIG_DIRS "$1/etc/xdg"
+Had been trying to figure out a better solution for the issue while I was packaging the plugin but didn't find any solutions at time.
+
+Quick edit:
+I have a [working concept for a home-manager module](https://github.com/NovaViper/NixConfig/blob/d8f7ada95aa480076e7b2886a2098edf70c59559/modules/upstream/home-manager/tmux-which-key.nix) based on the work that @higherorderfunctor started.

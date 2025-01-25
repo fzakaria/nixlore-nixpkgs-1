@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdomap: fix eval
-Date: Sat, 25 Jan 2025 23:37:14 +0000
-Message-ID: <376828.merged.1737848234@nixpkgs.nixlore.dev>
-In-Reply-To: <376828@nixpkgs.nixlore.dev>
-References: <376828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] television: 0.9.3 -> 0.9.4
+Date: Sat, 25 Jan 2025 23:39:28 +0000
+Message-ID: <376827.r2574103469@nixpkgs.nixlore.dev>
+In-Reply-To: <376827@nixpkgs.nixlore.dev>
+References: <376827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376828
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376827#pullrequestreview-2574103469
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6a5227d483162d9c6d85550292af2394d9cbb14.
+Approved.
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

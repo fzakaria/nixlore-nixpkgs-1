@@ -1,47 +1,39 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] haskellPackages.lucid: jailbreak on 9.12 instead
-Date: Sat, 25 Jan 2025 01:02:16 +0000
-Message-ID: <376556.patch.87588aa5604b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] haskellPackages.jailbreak-cabal: remove override on 9.12
+Date: Sat, 25 Jan 2025 01:02:17 +0000
+Message-ID: <376556.patch.16a8f98862fe@nixpkgs.nixlore.dev>
 In-Reply-To: <376556@nixpkgs.nixlore.dev>
 References: <376556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376556/commits/87588aa5604b354d0cddbd3100c369bae9c346df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376556/commits/16a8f98862fe558b61b0ee7f86af0a41a8daf46c
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/haskell-modules/configuration-ghc-9.10.x.nix | 1 -
- .../development/haskell-modules/configuration-ghc-9.12.x.nix | 5 +++++
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ .../haskell-modules/configuration-ghc-9.12.x.nix       | 10 ----------
+ 1 file changed, 10 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-index 5c47d71c08f4..5d3c97112943 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-@@ -84,7 +84,6 @@ self: super: {
-   #
-   base64 = doJailbreak super.base64; # base <4.20
-   floskell = doJailbreak super.floskell; # base <4.20
--  lucid = doJailbreak super.lucid; # base <4.20
-   tasty-coverage = doJailbreak super.tasty-coverage; # base <4.20, filepath <1.5
-   tree-diff = doJailbreak super.tree-diff; # base <4.20
-   time-compat = doJailbreak super.time-compat; # base <4.20
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
-index 1fbc38997b82..288c8525a8cb 100644
+index 288c8525a8cb..6a7d31513dd8 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
-@@ -70,6 +70,11 @@ self: super: {
+@@ -57,16 +57,6 @@ self: super: {
+   unix = null;
+   xhtml = null;
+ 
+-  # Version upgrades
+-  jailbreak-cabal = overrideCabal {
+-    # Manually update jailbreak-cabal to 1.4.1 (which supports Cabal >= 3.14)
+-    # since Hackage bump containing it is tied up in the update to Stackage LTS 23.
+-    version = "1.4.1";
+-    sha256 = "0q6l608m965s6932xabm7v2kav5cxrihb5qcbrwz0c4xiwrz4l5x";
+-
+-    revision = null;
+-    editedCabalFile = null;
+-  } super.jailbreak-cabal;
    htree = doDistribute self.htree_0_2_0_0;
    tagged = doDistribute self.tagged_0_8_9;
  
-+  #
-+  # Jailbreaks
-+  #
-+  lucid = doJailbreak super.lucid; # base <4.21
-+
-   # Test suite issues
-   call-stack = dontCheck super.call-stack; # https://github.com/sol/call-stack/issues/19
- }

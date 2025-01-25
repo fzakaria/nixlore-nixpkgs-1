@@ -1,55 +1,15 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] incus: support per-instance lxcfs
-Date: Sat, 25 Jan 2025 15:06:40 +0000
-Message-ID: <376726.patch.ec8dae0f02a2@nixpkgs.nixlore.dev>
-In-Reply-To: <376726@nixpkgs.nixlore.dev>
-References: <376726@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-24.11]_telegram-desktop:_5.10?= =?utf-8?q?.2_=E2=86=92_5.10.3?=
+Date: Sat, 25 Jan 2025 15:06:41 +0000
+Message-ID: <376719.merged.1737817601@nixpkgs.nixlore.dev>
+In-Reply-To: <376719@nixpkgs.nixlore.dev>
+References: <376719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376726/commits/ec8dae0f02a23bc523fc8d99586ccd79eb17710b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376719
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was added in 6.4 and backported to LTS 6.0.2
-
-(cherry picked from commit 274e0fd934df69ce630f40522ee4f7e9fee6d8ca)
----
- nixos/modules/virtualisation/incus.nix |  1 +
- nixos/tests/incus/incus-tests.nix      | 10 ++++++++++
- 2 files changed, 11 insertions(+)
-
-diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
-index ead0ebb1badb..73d52c162fe6 100644
---- a/nixos/modules/virtualisation/incus.nix
-+++ b/nixos/modules/virtualisation/incus.nix
-@@ -38,6 +38,7 @@ let
-         libnvidia-container
-         libxfs
-         lvm2
-+        lxcfs
-         minio
-         minio-client
-         nftables
-diff --git a/nixos/tests/incus/incus-tests.nix b/nixos/tests/incus/incus-tests.nix
-index 62087107739e..aa5901b00f45 100644
---- a/nixos/tests/incus/incus-tests.nix
-+++ b/nixos/tests/incus/incus-tests.nix
-@@ -293,6 +293,16 @@ import ../make-test-python.nix (
- 
-                     check_sysctl(f"container-{variant}2")
- 
-+            with subtest("supports per-instance lxcfs"):
-+                machine.succeed(f"incus stop container-{variant}1")
-+                machine.fail(f"pgrep -a lxcfs | grep 'incus/devices/container-{variant}1/lxcfs'")
-+
-+                machine.succeed("incus config set instances.lxcfs.per_instance=true")
-+
-+                machine.succeed(f"incus start container-{variant}1")
-+                wait_for_instance(f"container-{variant}1")
-+                machine.succeed(f"pgrep -a lxcfs | grep 'incus/devices/container-{variant}1/lxcfs'")
-+
- 
-             with subtest("Instance remains running when softDaemonRestart is enabled and service is stopped"):
-                 pid = machine.succeed(f"incus info container-{variant}1 | grep 'PID'").split(":")[1].strip()
+Merged into release-24.11 as 6272167e5fe0c67764a46fd2692f3743ce7c4b6a.

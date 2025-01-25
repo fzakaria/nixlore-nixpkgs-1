@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "derpolipp" <derpolipp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprutils: 0.3.3 -> 0.4.0
-Date: Sat, 25 Jan 2025 06:12:34 +0000
-Message-ID: <376588.patch.8357ad57b5e5@nixpkgs.nixlore.dev>
-In-Reply-To: <376588@nixpkgs.nixlore.dev>
-References: <376588@nixpkgs.nixlore.dev>
+Subject: Package request: cadabra2
+Date: Sat, 25 Jan 2025 06:25:26 +0000
+Message-ID: <376589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376588/commits/8357ad57b5e56f73a62cf43f1ff03bfeb7ab8c5b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376589
+X-GitHub-Login: derpolipp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprutils/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/hy/hyprutils/package.nix b/pkgs/by-name/hy/hyprutils/package.nix
-index dec697da74fd..04200a90fea3 100644
---- a/pkgs/by-name/hy/hyprutils/package.nix
-+++ b/pkgs/by-name/hy/hyprutils/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprutils";
--  version = "0.3.3";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "hyprutils";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1LimBKvDpBbeX+qW7T240WEyw+DBVpDotZB4JYm8Aps=";
-+    hash = "sha256-X9I8POSlHxBVjD0fiX1O2j7U9Zi1+4rIkrsyHP0uHXY=";
-   };
- 
-   nativeBuildInputs = [
+- Unstable (25.05)
+
+### Describe the package
+
+Cadabra2 is an interesting and very powerful computer algebra system used mostly for field theory problems. It has functionality for tensor computer algebra, tensor polynomial simplification including multi-term symmetries, fermions and anti-commuting variables, Clifford algebras and Fierz transformations, component computations, implicit coordinate dependence, multiple index types and many more.
+
+### Upstream homepage
+
+https://github.com/kpeeters/cadabra2
+
+### Source URL
+
+https://github.com/kpeeters/cadabra2/releases
+
+### License
+
+GPL 3.0
+
+### Platforms
+
+x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/376589

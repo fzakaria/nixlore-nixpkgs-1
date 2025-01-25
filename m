@@ -1,27 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zig: fix darwin SDK lookup
-Date: Sat, 25 Jan 2025 13:01:53 +0000
-Message-ID: <376427.rc1929539215@nixpkgs.nixlore.dev>
-In-Reply-To: <376427.rc1929537804@nixpkgs.nixlore.dev>
-References: <376427@nixpkgs.nixlore.dev> <376427.rc1929537804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.proxsuite-nlp: 0.10.0 -> 0.10.1
+Date: Sat, 25 Jan 2025 13:02:11 +0000
+Message-ID: <376401.c2613959545@nixpkgs.nixlore.dev>
+In-Reply-To: <376401@nixpkgs.nixlore.dev>
+References: <376401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376427#discussion_r1929539215
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376401#issuecomment-2613959545
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/0.11/default.nix b/pkgs/development/compilers/zig/0.11/default.nix
-> @@ -58,12 +59,22 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    # location, which does not work in the darwin sandbox.
-> +    # We can just provide "xcrun" instead as it is part of the darwin stdenv.
-> +    # Upstream issue: https://github.com/ziglang/zig/issues/22600
-> +    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +      substituteInPlace lib/std/zig/system/darwin.zig \
-> +        --replace-fail /usr/bin/xcrun xcrun \
-> +        --replace-fail /usr/bin/xcode-select '${lib.getExe' xcbuild "xcode-select"}'
-> +    '';
-
-This is already addressed by https://github.com/NixOS/nixpkgs/pull/331011
+Already #376399

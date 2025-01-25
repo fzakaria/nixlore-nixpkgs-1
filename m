@@ -1,15 +1,33 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nats-server: 2.10.24 -> 2.10.25
-Date: Sat, 25 Jan 2025 13:13:11 +0000
-Message-ID: <376290.merged.1737810791@nixpkgs.nixlore.dev>
-In-Reply-To: <376290@nixpkgs.nixlore.dev>
-References: <376290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cppad: init at 20250000.2
+Date: Sat, 25 Jan 2025 13:13:41 +0000
+Message-ID: <376408.c2613962851@nixpkgs.nixlore.dev>
+In-Reply-To: <376408@nixpkgs.nixlore.dev>
+References: <376408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376290
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376408#issuecomment-2613962851
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b54deb87087b390ac55a84b4937a90ba1ddfb316.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376408`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cppad
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cppad

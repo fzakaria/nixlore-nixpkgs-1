@@ -1,27 +1,25 @@
-From: "WeetHet" <WeetHet@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zig: fix darwin SDK lookup
-Date: Sat, 25 Jan 2025 12:50:32 +0000
-Message-ID: <376427.rc1929537804@nixpkgs.nixlore.dev>
-In-Reply-To: <376427@nixpkgs.nixlore.dev>
-References: <376427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vst2-sdk: init at 2018-06-11
+Date: Sat, 25 Jan 2025 12:51:24 +0000
+Message-ID: <376433.rc1929537865@nixpkgs.nixlore.dev>
+In-Reply-To: <376433.rc1928947535@nixpkgs.nixlore.dev>
+References: <376433@nixpkgs.nixlore.dev> <376433.rc1928947535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376427#discussion_r1929537804
-X-GitHub-Login: WeetHet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376433#discussion_r1929537865
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/0.11/default.nix b/pkgs/development/compilers/zig/0.11/default.nix
-> @@ -58,12 +59,22 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    # location, which does not work in the darwin sandbox.
-> +    # We can just provide "xcrun" instead as it is part of the darwin stdenv.
-> +    # Upstream issue: https://github.com/ziglang/zig/issues/22600
-> +    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +      substituteInPlace lib/std/zig/system/darwin.zig \
-> +        --replace-fail /usr/bin/xcrun xcrun \
-> +        --replace-fail /usr/bin/xcode-select '${lib.getExe' xcbuild "xcode-select"}'
-> +    '';
+> diff --git a/pkgs/by-name/vs/vst-sdk/package.nix b/pkgs/by-name/vs/vst-sdk/package.nix
+> @@ -0,0 +1,15 @@
+> +{
+> +  lib,
+> +  fetchzip,
+> +}:
+> +fetchzip rec {
+> +  name = "vst-sdk-${version}";  # cannot be `pname`, as `fetchzip` expects `name`
+> +  version = "2018-06-11";
 
-I don't like that this is duplicated three times over the span of three compilers. This is something unlikely to change in the future compilers as well, so this will continue to be duplicated in 0.14, 0.15, ...
+Ah, I see.  Yeah, it makes sense to keep it around for legacy reasons, then.

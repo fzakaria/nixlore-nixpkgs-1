@@ -1,20 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] telegram-desktop: 5.10.4 -> 5.10.5
-Date: Sat, 25 Jan 2025 15:37:13 +0000
-Message-ID: <376733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] telegram-desktop: 5.10.4 -> 5.10.5
+Date: Sat, 25 Jan 2025 15:37:14 +0000
+Message-ID: <376733.patch.1b47bfcdc7ce@nixpkgs.nixlore.dev>
+In-Reply-To: <376733@nixpkgs.nixlore.dev>
+References: <376733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376733/commits/1b47bfcdc7ce0895c8f4fb22100e6a7e7928af42
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #376482.
+Diff: https://github.com/telegramdesktop/tdesktop/compare/v5.10.4...v5.10.5
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v5.10.5
+(cherry picked from commit bf40d1db220196be9d912c3c9896e339627531a6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/376733
-base-commit: 07d3e76b8f93a2b6d58585f38e0ef7999f208285
+ .../telegram/telegram-desktop/unwrapped.nix                   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+index 763fdab2db8a..ae2d44e75ea8 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+@@ -46,14 +46,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "telegram-desktop-unwrapped";
+-  version = "5.10.4";
++  version = "5.10.5";
+ 
+   src = fetchFromGitHub {
+     owner = "telegramdesktop";
+     repo = "tdesktop";
+     rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-3v9B4tdD9oNyQ96t21VRmV43Ib7l6ki8DlFXmbk7DJw=";
++    hash = "sha256-0BfKWwb+mnlaMD55KKvEMRIFvqBDQCs272lemvXBnjw=";
+   };
+ 
+   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''

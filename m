@@ -1,16 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "papanito" <papanito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/alsa: rebirth from the ashes
-Date: Tue, 21 Jan 2025 19:27:40 +0000
-Message-ID: <337345.c2605565624@nixpkgs.nixlore.dev>
-In-Reply-To: <337345@nixpkgs.nixlore.dev>
-References: <337345@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: tuxedo-keyboard-6.10.5-3.2.14.drv
+Date: Sat, 25 Jan 2025 10:13:53 +0000
+Message-ID: <337072.closed.1737800033@nixpkgs.nixlore.dev>
+In-Reply-To: <337072@nixpkgs.nixlore.dev>
+References: <337072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337345#issuecomment-2605565624
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337072
+X-GitHub-Login: papanito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think alsa should be on by default, it never was (`sound.enable` defaulted to false).
-However graphical-session.nix does need rethinking: just enabling the xserver shouldn't start a speech synthesizer, a sound server, install icons andi desktop menus, etc. This is all stuff that should be pulled in by a desktop environment.
+Closed.

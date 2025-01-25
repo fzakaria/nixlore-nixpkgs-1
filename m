@@ -1,49 +1,88 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] termplay: remove
-Date: Sat, 25 Jan 2025 11:51:19 +0000
-Message-ID: <376671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] termplay: remove
+Date: Sat, 25 Jan 2025 11:51:20 +0000
+Message-ID: <376671.patch.127a5a84f24f@nixpkgs.nixlore.dev>
+In-Reply-To: <376671@nixpkgs.nixlore.dev>
+References: <376671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376671/commits/127a5a84f24f596c3bb2e0751a4017ecc7f558c6
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Author passed away in 2021.][1]
+Author passed away in 2021.
 
-[1]: https://www.redox-os.org/news/open-source-mental-health/
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Link: https://www.redox-os.org/news/open-source-mental-health/
 ---
+ pkgs/by-name/te/termplay/package.nix | 47 ----------------------------
+ pkgs/top-level/aliases.nix           |  1 +
+ 2 files changed, 1 insertion(+), 47 deletions(-)
+ delete mode 100644 pkgs/by-name/te/termplay/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376671
-base-commit: 3ea1331a9df0dedd32dd5cc1b2c1c6a3251bcb08
+diff --git a/pkgs/by-name/te/termplay/package.nix b/pkgs/by-name/te/termplay/package.nix
+deleted file mode 100644
+index 79fcd6f03687..000000000000
+--- a/pkgs/by-name/te/termplay/package.nix
++++ /dev/null
+@@ -1,47 +0,0 @@
+-{
+-  rustPlatform,
+-  fetchFromGitLab,
+-  lib,
+-  makeWrapper,
+-  gst_all_1,
+-  libsixel,
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "termplay";
+-  version = "2.0.6";
+-
+-  src = fetchFromGitLab {
+-    owner = "jD91mZM2";
+-    repo = "termplay";
+-    rev = "v${version}";
+-    sha256 = "1w7hdqgqr1jgxid3k7f2j52wz31gv8bzr9rsm6xzp7nnihp6i45p";
+-  };
+-
+-  cargoHash = "sha256-i7toHEewkpQ85aj4PK4SLJQCfUllUqkqIWLaOEk3NyI=";
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [
+-    gst_all_1.gstreamer
+-    gst_all_1.gst-plugins-base
+-    gst_all_1.gst-plugins-good
+-    gst_all_1.gst-plugins-ugly
+-    gst_all_1.gst-plugins-bad
+-    libsixel
+-  ];
+-
+-  buildFeatures = [ "bin" ];
+-
+-  postInstall = ''
+-    wrapProgram $out/bin/termplay --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0"
+-  '';
+-
+-  meta = with lib; {
+-    description = "Play an image/video in your terminal";
+-    homepage = "https://jd91mzm2.github.io/termplay/";
+-    license = licenses.mit;
+-    maintainers = [ ];
+-    platforms = platforms.unix;
+-    mainProgram = "termplay";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index af905e1b5a9c..c142a9c58534 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1351,6 +1351,7 @@ mapAliases {
+   temurin-jre-bin-22 = throw "Temurin 22 has been removed as it has reached its end of life"; # Added 2024-09-24
+   temurin-bin-22 = throw "Temurin 22 has been removed as it has reached its end of life"; # Added 2024-09-24
+   tepl = libgedit-tepl; # Added 2024-04-29
++  termplay = throw "'termplay' has been removed due to lack of maintenance upstream"; # Added 2025-01-25
+   testVersion = testers.testVersion; # Added 2022-04-20
+   tfplugindocs = terraform-plugin-docs; # Added 2023-11-01
+   invalidateFetcherByDrvHash = testers.invalidateFetcherByDrvHash; # Added 2022-05-05

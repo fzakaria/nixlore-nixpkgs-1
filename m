@@ -1,43 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lockbook: 0.9.16 -> 0.9.17
-Date: Sat, 25 Jan 2025 12:18:52 +0000
-Message-ID: <376683.patch.003a7a26ccac@nixpkgs.nixlore.dev>
-In-Reply-To: <376683@nixpkgs.nixlore.dev>
-References: <376683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webmetro: remove
+Date: Sat, 25 Jan 2025 12:20:44 +0000
+Message-ID: <376677.r2574003406@nixpkgs.nixlore.dev>
+In-Reply-To: <376677@nixpkgs.nixlore.dev>
+References: <376677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376683/commits/003a7a26ccac8d6e2e9340ca46826d82c2d38fcd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376677#pullrequestreview-2574003406
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/lockbook/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/lo/lockbook/package.nix b/pkgs/by-name/lo/lockbook/package.nix
-index 9fd699e5a9c1..bc8210af67e4 100644
---- a/pkgs/by-name/lo/lockbook/package.nix
-+++ b/pkgs/by-name/lo/lockbook/package.nix
-@@ -7,17 +7,17 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "lockbook";
--  version = "0.9.16";
-+  version = "0.9.17";
- 
-   src = fetchFromGitHub {
-     owner = "lockbook";
-     repo = "lockbook";
-     tag = version;
--    hash = "sha256-FHD84IJ2ahxB8L75xep+TSb8e+DtUsjEyHc6P/SFi9c=";
-+    hash = "sha256-AwzescNVsHt1bJFX+TjHtIAxZGzbpGxxb2xSx0mAVQ8=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-z00WBA/51zmqFCBX1hD3dLKvuvxQvuyvtBGrxxAr7FE=";
-+  cargoHash = "sha256-oWcGN3WtMCC9LPmVmljXQPQap9JskSTuUTV7XFYiOGI=";
- 
-   doCheck = false; # there are no cli tests
-   cargoBuildFlags = [
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

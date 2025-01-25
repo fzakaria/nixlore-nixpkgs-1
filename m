@@ -1,26 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uiua,uiua-unstable: useFetchCargoVendor
-Date: Sat, 25 Jan 2025 02:06:06 +0000
-Message-ID: <376519.c2613723775@nixpkgs.nixlore.dev>
-In-Reply-To: <376519@nixpkgs.nixlore.dev>
-References: <376519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicedb: 1.39.1 -> 1.40.0
+Date: Sat, 25 Jan 2025 02:10:09 +0000
+Message-ID: <376417.r2573884230@nixpkgs.nixlore.dev>
+In-Reply-To: <376417@nixpkgs.nixlore.dev>
+References: <376417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376519#issuecomment-2613723775
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376417#pullrequestreview-2573884230
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 376519`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- uiua (uiua-unstable)
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>

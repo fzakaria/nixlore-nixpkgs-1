@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "shuuri-labs" <shuuri-labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zrc: init at 2.1
-Date: Fri, 24 Jan 2025 11:47:50 +0000
-Message-ID: <356111.c2612337090@nixpkgs.nixlore.dev>
-In-Reply-To: <356111@nixpkgs.nixlore.dev>
-References: <356111@nixpkgs.nixlore.dev>
+Subject: Re: Jellyfin hardware acceleration crashes after update
+Date: Sat, 25 Jan 2025 15:27:32 +0000
+Message-ID: <356535.c2614002200@nixpkgs.nixlore.dev>
+In-Reply-To: <356535@nixpkgs.nixlore.dev>
+References: <356535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356111#issuecomment-2612337090
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356535#issuecomment-2614002200
+X-GitHub-Login: shuuri-labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+For anyone still chasing this up, the legacy package has been added and now with:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5127
+```
+    hardware.graphics = {
+      enable = true;
+        intel-compute-runtime-legacy1
+      ];
+    };
+  };
+```
+
+OpenCL transcoding works just fine for me on my i5 8500 (UHD 630 iGPU). Interestingly, transcoding performance improved _significantly_ over using VPP. I'm talking, like, a 2x performance boost in transcoding FPS!

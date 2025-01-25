@@ -1,15 +1,27 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs.google-chrome: support aarch64-linux
-Date: Sat, 25 Jan 2025 21:11:19 +0000
-Message-ID: <376786.c2614101336@nixpkgs.nixlore.dev>
-In-Reply-To: <376786@nixpkgs.nixlore.dev>
-References: <376786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] various: fix some substituteAll / replace with replaceVars
+Date: Sat, 25 Jan 2025 21:13:55 +0000
+Message-ID: <376792.rc1929610636@nixpkgs.nixlore.dev>
+In-Reply-To: <376792.patch.1c6126f70919@nixpkgs.nixlore.dev>
+References: <376792@nixpkgs.nixlore.dev> <376792.patch.1c6126f70919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376786#issuecomment-2614101336
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376792#discussion_r1929610636
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I thought it was just a simple toggle fix. I switched to the chromium package and that one works. Thanks for looking into this 👍
+> diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
+> @@ -214,12 +214,7 @@ stdenv.mkDerivation {
+> [...]
+>        [
+> -        (substituteAll {
+> -          src = ./nix-etag-1.15.4.patch;
+> -          preInstall = ''
+> -            export nixStoreDir="$NIX_STORE" nixStoreDirLen="''${#NIX_STORE}"
+> -          '';
+> -        })
+> +        ./nix-etag-1.15.4.patch
+
+Ah, I see. While this patch legitimately contains replacements, they are all of the `placeholder` variety, so must be re-substituted in `postPatch`.

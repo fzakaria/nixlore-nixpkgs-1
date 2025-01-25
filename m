@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Saladin1812" <Saladin1812@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: fix extras;google;auto
-Date: Fri, 24 Jan 2025 19:22:33 +0000
-Message-ID: <374102.c2613228345@nixpkgs.nixlore.dev>
-In-Reply-To: <374102@nixpkgs.nixlore.dev>
-References: <374102@nixpkgs.nixlore.dev>
+Subject: Re: ols: Illegal hardware instruction (core dumped)
+Date: Sat, 25 Jan 2025 09:57:51 +0000
+Message-ID: <374371.c2613883016@nixpkgs.nixlore.dev>
+In-Reply-To: <374371@nixpkgs.nixlore.dev>
+References: <374371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374102#issuecomment-2613228345
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374371#issuecomment-2613883016
+X-GitHub-Login: Saladin1812
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5129
+using `-microarch:native` in the pkg does cause illegal instructions so it should be fine.. but ya it requires testing of course.

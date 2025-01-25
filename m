@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.23.2 -> 2.23.5
-Date: Sat, 25 Jan 2025 01:33:53 +0000
-Message-ID: <376420.c2613709185@nixpkgs.nixlore.dev>
-In-Reply-To: <376420@nixpkgs.nixlore.dev>
-References: <376420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyerfa: fix cross build
+Date: Sat, 25 Jan 2025 01:36:11 +0000
+Message-ID: <376243.r2573876961@nixpkgs.nixlore.dev>
+In-Reply-To: <376243@nixpkgs.nixlore.dev>
+References: <376243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376420#issuecomment-2613709185
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376243#pullrequestreview-2573876961
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>

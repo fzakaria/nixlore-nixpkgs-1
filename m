@@ -1,74 +1,55 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] incus: fix instance shutdown when softDaemonRestart enabled
-Date: Sat, 25 Jan 2025 15:06:39 +0000
-Message-ID: <376726.patch.dd7891d809a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] incus: support per-instance lxcfs
+Date: Sat, 25 Jan 2025 15:06:40 +0000
+Message-ID: <376726.patch.ec8dae0f02a2@nixpkgs.nixlore.dev>
 In-Reply-To: <376726@nixpkgs.nixlore.dev>
 References: <376726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376726/commits/dd7891d809a28d04658a3ddf31f5eff05bdbd3ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376726/commits/ec8dae0f02a23bc523fc8d99586ccd79eb17710b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9b660dff6d7771bae9e620ffa342794c4ff79842)
+This was added in 6.4 and backported to LTS 6.0.2
+
+(cherry picked from commit 274e0fd934df69ce630f40522ee4f7e9fee6d8ca)
 ---
  nixos/modules/virtualisation/incus.nix |  1 +
- nixos/tests/incus/incus-tests.nix      | 17 ++++++++++++++++-
- 2 files changed, 17 insertions(+), 1 deletion(-)
+ nixos/tests/incus/incus-tests.nix      | 10 ++++++++++
+ 2 files changed, 11 insertions(+)
 
 diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
-index 1a29e6ee104e..ead0ebb1badb 100644
+index ead0ebb1badb..73d52c162fe6 100644
 --- a/nixos/modules/virtualisation/incus.nix
 +++ b/nixos/modules/virtualisation/incus.nix
-@@ -401,6 +401,7 @@ in
-         "incus.socket"
-       ];
-       requires = [ "incus.socket" ];
-+      wantedBy = config.systemd.services.incus.wantedBy;
- 
-       serviceConfig = {
-         ExecStart = "${incus-startup} start";
+@@ -38,6 +38,7 @@ let
+         libnvidia-container
+         libxfs
+         lvm2
++        lxcfs
+         minio
+         minio-client
+         nftables
 diff --git a/nixos/tests/incus/incus-tests.nix b/nixos/tests/incus/incus-tests.nix
-index 04c7705efe4d..62087107739e 100644
+index 62087107739e..aa5901b00f45 100644
 --- a/nixos/tests/incus/incus-tests.nix
 +++ b/nixos/tests/incus/incus-tests.nix
-@@ -190,7 +190,7 @@ import ../make-test-python.nix (
+@@ -293,6 +293,16 @@ import ../make-test-python.nix (
  
-         def cleanup():
-             # avoid conflict between preseed and cleanup operations
--            machine.wait_for_unit("incus-preseed.service")
-+            machine.execute("systemctl kill incus-preseed.service")
+                     check_sysctl(f"container-{variant}2")
  
-             instances = json.loads(machine.succeed("incus list --format json --all-projects"))
-             with subtest("Stopping all running instances"):
-@@ -301,6 +301,13 @@ import ../make-test-python.nix (
-                 machine.succeed(f"ps {pid}")
-                 machine.succeed("systemctl start incus")
- 
-+                with subtest("Instances stop with incus-startup.service"):
-+                    pid = machine.succeed(f"incus info container-{variant}1 | grep 'PID'").split(":")[1].strip()
-+                    machine.succeed(f"ps {pid}")
-+                    machine.succeed("systemctl stop incus-startup.service")
-+                    machine.wait_until_fails(f"ps {pid}", timeout=120)
-+                    machine.succeed("systemctl start incus-startup.service")
++            with subtest("supports per-instance lxcfs"):
++                machine.succeed(f"incus stop container-{variant}1")
++                machine.fail(f"pgrep -a lxcfs | grep 'incus/devices/container-{variant}1/lxcfs'")
++
++                machine.succeed("incus config set instances.lxcfs.per_instance=true")
++
++                machine.succeed(f"incus start container-{variant}1")
++                wait_for_instance(f"container-{variant}1")
++                machine.succeed(f"pgrep -a lxcfs | grep 'incus/devices/container-{variant}1/lxcfs'")
 +
  
-             cleanup()
-           ''
-@@ -360,6 +367,14 @@ import ../make-test-python.nix (
-                 machine.succeed("systemctl start incus")
- 
- 
-+                with subtest("Instances stop with incus-startup.service"):
-+                    pid = machine.succeed(f"incus info vm-{variant}1 | grep 'PID'").split(":")[1].strip()
-+                    machine.succeed(f"ps {pid}")
-+                    machine.succeed("systemctl stop incus-startup.service")
-+                    machine.wait_until_fails(f"ps {pid}", timeout=120)
-+                    machine.succeed("systemctl start incus-startup.service")
-+
-+
-             cleanup()
-           ''
-         ) "" initVariants)
+             with subtest("Instance remains running when softDaemonRestart is enabled and service is stopped"):
+                 pid = machine.succeed(f"incus info container-{variant}1 | grep 'PID'").split(":")[1].strip()

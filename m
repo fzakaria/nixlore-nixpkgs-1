@@ -1,15 +1,17 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] airwin2rack: init at 2.13.0
-Date: Sat, 25 Jan 2025 14:26:51 +0000
-Message-ID: <371759.merged.1737815211@nixpkgs.nixlore.dev>
-In-Reply-To: <371759@nixpkgs.nixlore.dev>
-References: <371759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kind-lang: init at 0.1.0.0-unstable-2024-12-09
+Date: Sat, 25 Jan 2025 15:36:51 +0000
+Message-ID: <371934.c2614004923@nixpkgs.nixlore.dev>
+In-Reply-To: <371934@nixpkgs.nixlore.dev>
+References: <371934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371759
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371934#issuecomment-2614004923
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c56976936570157a02b414fa1d22dc15ccfc0ae2.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5134

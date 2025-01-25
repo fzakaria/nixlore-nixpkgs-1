@@ -1,60 +1,38 @@
-From: "derpolipp" <derpolipp@users.noreply.github.com>
+From: "rolfschr" <rolfschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: cadabra2
-Date: Sat, 25 Jan 2025 06:25:26 +0000
-Message-ID: <376589@nixpkgs.nixlore.dev>
+Subject: Building a crate that contains dangling symlinks fails
+Date: Sat, 25 Jan 2025 06:28:22 +0000
+Message-ID: <376590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376589
-X-GitHub-Login: derpolipp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376590
+X-GitHub-Login: rolfschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+This [cp](https://github.com/NixOS/nixpkgs/blob/607aeee18d5c4de0cddfdfbebd595930051c9618/pkgs/build-support/rust/import-cargo-lock.nix#L194) fails if the `tree` contains symlinks that cannot be derefenced (`-L`).
 
-- Unstable (25.05)
+A real world use case can be found at https://github.com/NixOS/nixpkgs/pull/361181.
 
-### Describe the package
+This allows to work around the issue:
 
-Cadabra2 is an interesting and very powerful computer algebra system used mostly for field theory problems. It has functionality for tensor computer algebra, tensor polynomial simplification including multi-term symmetries, fermions and anti-commuting variables, Clifford algebras and Fierz transformations, component computations, implicit coordinate dependence, multiple index types and many more.
-
-### Upstream homepage
-
-https://github.com/kpeeters/cadabra2
-
-### Source URL
-
-https://github.com/kpeeters/cadabra2/releases
-
-### License
-
-GPL 3.0
-
-### Platforms
-
-x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin
-
-### Additional context
-
-_No response_
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### For this package's maintainers:
-
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+```diff
+diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
+index e88931d0f383..5613248b4959 100644
+--- a/pkgs/build-support/rust/import-cargo-lock.nix
++++ b/pkgs/build-support/rust/import-cargo-lock.nix
+@@ -149,6 +149,10 @@ let
+               inherit (gitParts) url;
+               rev = gitParts.sha; # The commit SHA is always available.
+               sha256 = gitShaOutputHash.${gitParts.sha};
++              postFetch = ''
++                # Find and remove dangling symlinks.
++                find $out -xtype l -print -delete
++              '';
+             }
+           else if allowBuiltinFetchGit then
+             builtins.fetchGit {
+```
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/376589
+GitHub: https://github.com/NixOS/nixpkgs/issues/376590

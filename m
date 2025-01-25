@@ -1,31 +1,15 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] multiqc: init at 1.26
-Date: Sat, 25 Jan 2025 19:34:04 +0000
-Message-ID: <372510.c2614075988@nixpkgs.nixlore.dev>
-In-Reply-To: <372510@nixpkgs.nixlore.dev>
-References: <372510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cilium-cli: 0.16.22 -> 0.16.23
+Date: Sat, 25 Jan 2025 23:45:09 +0000
+Message-ID: <372266.merged.1737848709@nixpkgs.nixlore.dev>
+In-Reply-To: <372266@nixpkgs.nixlore.dev>
+References: <372266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372510#issuecomment-2614075988
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372266
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 372510`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- multiqc
-- multiqc.dist
-- python312Packages.spectra
-- python312Packages.spectra.dist
-- python313Packages.spectra
-- python313Packages.spectra.dist
+Merged into master as 81b9a5f9d1f7f87619df26a4eaf48bf6dec8c82c.

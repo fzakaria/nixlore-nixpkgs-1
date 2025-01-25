@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "WeetHet" <WeetHet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvc: 1.15.0 -> 1.15.1
-Date: Sat, 25 Jan 2025 13:28:38 +0000
-Message-ID: <376236.merged.1737811718@nixpkgs.nixlore.dev>
-In-Reply-To: <376236@nixpkgs.nixlore.dev>
-References: <376236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zig: fix darwin SDK lookup
+Date: Sat, 25 Jan 2025 13:34:15 +0000
+Message-ID: <376427.rc1929543559@nixpkgs.nixlore.dev>
+In-Reply-To: <376427.rc1929537804@nixpkgs.nixlore.dev>
+References: <376427@nixpkgs.nixlore.dev> <376427.rc1929537804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376236
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376427#discussion_r1929543559
+X-GitHub-Login: WeetHet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d27ddbc40804390e23c2b33b865823e317d0e8f.
+> diff --git a/pkgs/development/compilers/zig/0.11/default.nix b/pkgs/development/compilers/zig/0.11/default.nix
+> @@ -58,12 +59,22 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    # location, which does not work in the darwin sandbox.
+> +    # We can just provide "xcrun" instead as it is part of the darwin stdenv.
+> +    # Upstream issue: https://github.com/ziglang/zig/issues/22600
+> +    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +      substituteInPlace lib/std/zig/system/darwin.zig \
+> +        --replace-fail /usr/bin/xcrun xcrun \
+> +        --replace-fail /usr/bin/xcode-select '${lib.getExe' xcbuild "xcode-select"}'
+> +    '';
+
+Amazing, I didn't know about that PR, sorry :(

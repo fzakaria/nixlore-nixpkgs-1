@@ -1,95 +1,45 @@
-From: "Augustin Trancart" <augustin.trancart@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kio-extras, kio-extras-kf5: switch to openexr_3
-Date: Sat, 25 Jan 2025 16:49:24 +0000
-Message-ID: <376746.patch.7915fc23c62a@nixpkgs.nixlore.dev>
-In-Reply-To: <376746@nixpkgs.nixlore.dev>
-References: <376746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ignition: init at 1.1.0
+Date: Sat, 25 Jan 2025 16:50:36 +0000
+Message-ID: <376747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376746/commits/7915fc23c62a8d5dcaa75bebaa0bba230d0cbe36
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376747
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ab8ef860868be691c6c3ae966a22dcd3827fbbae)
----
- pkgs/applications/kde/kio-extras.nix     | 6 ++----
- pkgs/kde/gear/kio-extras/default.nix     | 4 ++--
- pkgs/kde/misc/kio-extras-kf5/default.nix | 4 ++--
- 3 files changed, 6 insertions(+), 8 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/kde/kio-extras.nix b/pkgs/applications/kde/kio-extras.nix
-index 21738a1ac142..91d80677bb16 100644
---- a/pkgs/applications/kde/kio-extras.nix
-+++ b/pkgs/applications/kde/kio-extras.nix
-@@ -24,9 +24,8 @@
-   syntax-highlighting,
-   libmtp,
-   libssh,
--  openexr,
-+  openexr_3,
-   libtirpc,
--  ilmbase,
-   phonon,
-   qtsvg,
-   samba,
-@@ -72,7 +71,7 @@ mkDerivation {
-     syntax-highlighting
-     libmtp
-     libssh
--    openexr
-+    openexr_3
-     libtirpc
-     phonon
-     qtsvg
-@@ -90,5 +89,4 @@ mkDerivation {
-       --replace Exec=$out Exec=${kio}
-   '';
- 
--  CXXFLAGS = [ "-I${ilmbase.dev}/include/OpenEXR" ];
- }
-diff --git a/pkgs/kde/gear/kio-extras/default.nix b/pkgs/kde/gear/kio-extras/default.nix
-index 2260feeac62c..0e3702ce7360 100644
---- a/pkgs/kde/gear/kio-extras/default.nix
-+++ b/pkgs/kde/gear/kio-extras/default.nix
-@@ -9,7 +9,7 @@
-   libimobiledevice,
-   gperf,
-   libtirpc,
--  openexr,
-+  openexr_3,
-   taglib,
-   shared-mime-info,
-   libappimage,
-@@ -34,7 +34,7 @@ mkKdeDerivation {
-     libimobiledevice
-     gperf
-     libtirpc
--    openexr
-+    openexr_3
-     taglib
-     libappimage
-     xorg.libXcursor
-diff --git a/pkgs/kde/misc/kio-extras-kf5/default.nix b/pkgs/kde/misc/kio-extras-kf5/default.nix
-index 886ae1a62777..add6b08de399 100644
---- a/pkgs/kde/misc/kio-extras-kf5/default.nix
-+++ b/pkgs/kde/misc/kio-extras-kf5/default.nix
-@@ -10,7 +10,7 @@
-   libimobiledevice,
-   gperf,
-   libtirpc,
--  openexr,
-+  openexr_3,
-   taglib,
-   libappimage,
- }:
-@@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
-     libimobiledevice
-     gperf
-     libtirpc
--    openexr
-+    openexr_3
-     taglib
-     libappimage
-   ];
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376747
+base-commit: 4a9693ea50b968aeb6e301c6ec3fbb13b8a8cf83

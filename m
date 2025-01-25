@@ -1,204 +1,160 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] baserow: drop
-Date: Sat, 25 Jan 2025 19:06:51 +0000
-Message-ID: <376781.patch.6537eec375d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] archivebox: drop
+Date: Sat, 25 Jan 2025 19:06:52 +0000
+Message-ID: <376781.patch.f92e3f1ed899@nixpkgs.nixlore.dev>
 In-Reply-To: <376781@nixpkgs.nixlore.dev>
 References: <376781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376781/commits/6537eec375d7d90c800443bf320c64cf281a0cd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376781/commits/f92e3f1ed899ca77a750eba1625c6475f4652d1b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package uses django 3, which went EOL in 2024/04 and is now finally
-being removed. The maintainer has been notified in #262907 but remained
-unresponsive.
+Stuck on Django 3 and the upstream project has no stable release
+supporting a newer version.
 ---
- pkgs/by-name/ba/baserow/package.nix | 163 ----------------------------
- pkgs/top-level/aliases.nix          |   1 +
- 2 files changed, 1 insertion(+), 163 deletions(-)
- delete mode 100644 pkgs/by-name/ba/baserow/package.nix
+ pkgs/by-name/ar/archivebox/package.nix | 120 -------------------------
+ pkgs/top-level/aliases.nix             |   1 +
+ 2 files changed, 1 insertion(+), 120 deletions(-)
+ delete mode 100644 pkgs/by-name/ar/archivebox/package.nix
 
-diff --git a/pkgs/by-name/ba/baserow/package.nix b/pkgs/by-name/ba/baserow/package.nix
+diff --git a/pkgs/by-name/ar/archivebox/package.nix b/pkgs/by-name/ar/archivebox/package.nix
 deleted file mode 100644
-index 27b9a1961fd2..000000000000
---- a/pkgs/by-name/ba/baserow/package.nix
+index 4ea2b56a7217..000000000000
+--- a/pkgs/by-name/ar/archivebox/package.nix
 +++ /dev/null
-@@ -1,163 +0,0 @@
+@@ -1,120 +0,0 @@
 -{
 -  lib,
--  fetchFromGitLab,
--  makeWrapper,
+-  stdenv,
 -  python3,
--  antlr4_9,
+-  fetchFromGitHub,
+-  fetchPypi,
+-  curl,
+-  wget,
+-  git,
+-  ripgrep,
+-  single-file-cli,
+-  postlight-parser,
+-  readability-extractor,
+-  chromium,
 -}:
 -
 -let
--
 -  python = python3.override {
 -    self = python;
 -    packageOverrides = self: super: {
--      antlr4-python3-runtime = super.antlr4-python3-runtime.override {
--        antlr4 = antlr4_9;
--      };
--
--      baserow_premium = self.buildPythonPackage rec {
--        pname = "baserow_premium";
--        version = "1.12.1";
--        format = "setuptools";
--
--        src = fetchFromGitLab {
--          owner = "bramw";
--          repo = "baserow_premium";
--          rev = "refs/tags/${version}";
--          hash = "sha256-zT2afl3QNE2dO3JXjsZXqSmm1lv3EorG3mYZLQQMQ2Q=";
+-      django = super.django_3.overridePythonAttrs (old: rec {
+-        version = "3.1.14";
+-        src = old.src.override {
+-          inherit version;
+-          hash = "sha256-cqSloTaiFMOc8BbM3Wtp4qoIx0ecZtk/OpteS7nYo0c=";
 -        };
+-        meta = old.meta // {
+-          knownVulnerabilities = [
+-            "CVE-2021-45115"
+-            "CVE-2021-45116"
+-            "CVE-2021-45452"
+-            "CVE-2022-23833"
+-            "CVE-2022-22818"
+-            "CVE-2022-28347"
+-            "CVE-2022-28346"
+-          ];
+-        };
+-        dependencies =
+-          (old.dependencies or [ ])
+-          ++ (lib.optionals (python.pythonAtLeast "3.12") [ python.pkgs.distutils ]);
+-      });
+-      django-extensions = super.django-extensions.overridePythonAttrs (old: rec {
+-        version = "3.1.5";
+-        src = fetchFromGitHub {
+-          inherit version;
+-          owner = "django-extensions";
+-          repo = "django-extensions";
+-          rev = "e43f383dae3a35237e42f6acfe1207a8e7e7bdf5";
+-          hash = "sha256-NAMa78KhAuoJfp0Cb0Codz84sRfRQ1JhSLNYRI4GBPM=";
+-        };
+-        patches = [ ];
+-        postPatch = null;
 -
--        sourceRoot = "${src.name}/premium/backend";
--
+-        # possibly a real issue, but that version is not supported anymore
 -        doCheck = false;
--      };
--
--      django = super.django_3;
+-      });
 -    };
 -  };
 -in
 -
--with python.pkgs;
--buildPythonApplication rec {
--  pname = "baserow";
--  version = "1.12.1";
--  format = "setuptools";
+-python.pkgs.buildPythonApplication rec {
+-  pname = "archivebox";
+-  version = "0.7.2";
+-  pyproject = true;
 -
--  src = fetchFromGitLab {
--    owner = "bramw";
--    repo = "baserow";
--    rev = "refs/tags/${version}";
--    hash = "sha256-zT2afl3QNE2dO3JXjsZXqSmm1lv3EorG3mYZLQQMQ2Q=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-hdBUEX2tOWN2b11w6aG3x7MP7KQTj4Rwc2w8XvABGf4=";
 -  };
 -
--  sourceRoot = "${src.name}/backend";
--
--  postPatch = ''
--    # use input files to not depend on outdated peer dependencies
--    mv requirements/base.{in,txt}
--    mv requirements/dev.{in,txt}
--
--    # remove dependency constraints
--    sed -i requirements/base.txt \
--      -e 's/[~<>=].*//' -i requirements/base.txt \
--      -e 's/zope-interface/zope.interface/' \
--      -e 's/\[standard\]//'
--  '';
--
--  nativeBuildInputs = [
--    makeWrapper
+-  build-system = with python.pkgs; [
+-    pdm-backend
 -  ];
 -
--  propagatedBuildInputs = [
--    autobahn
--    advocate
--    antlr4-python3-runtime
--    boto3
--    cached-property
--    celery-redbeat
--    channels
--    channels-redis
--    daphne
--    dj-database-url
--    django-celery-beat
--    django-celery-email
--    django-cors-headers
--    django-health-check
--    django-redis
--    django-storages
--    drf-jwt
--    drf-spectacular
--    faker
--    gunicorn
--    importlib-resources
--    itsdangerous
--    pillow
--    pyparsing
--    psutil
--    psycopg2
--    redis
--    regex
+-  dependencies = with python.pkgs; [
+-    croniter
+-    dateparser
+-    django
+-    django-extensions
+-    ipython
+-    mypy-extensions
+-    python-crontab
 -    requests
--    service-identity
--    setuptools
--    tqdm
--    twisted
--    unicodecsv
--    uvicorn
--    watchgod
--    zipp
+-    w3lib
+-    yt-dlp
+-  ];
+-
+-  makeWrapperArgs = [
+-    "--set USE_NODE True" # used through dependencies, not needed explicitly
+-    "--set READABILITY_BINARY ${lib.meta.getExe readability-extractor}"
+-    "--set MERCURY_BINARY ${lib.meta.getExe postlight-parser}"
+-    "--set CURL_BINARY ${lib.meta.getExe curl}"
+-    "--set RIPGREP_BINARY ${lib.meta.getExe ripgrep}"
+-    "--set WGET_BINARY ${lib.meta.getExe wget}"
+-    "--set GIT_BINARY ${lib.meta.getExe git}"
+-    "--set YOUTUBEDL_BINARY ${lib.meta.getExe python.pkgs.yt-dlp}"
+-    "--set SINGLEFILE_BINARY ${lib.meta.getExe single-file-cli}"
 -  ]
--  ++ uvicorn.optional-dependencies.standard;
--
--  postInstall = ''
--    wrapProgram $out/bin/baserow \
--      --prefix PYTHONPATH : "$PYTHONPATH" \
--      --prefix DJANGO_SETTINGS_MODULE : "baserow.config.settings.base"
--  '';
--
--  nativeCheckInputs = [
--    baserow_premium
--    boto3
--    freezegun
--    httpretty
--    openapi-spec-validator
--    pyinstrument
--    pytestCheckHook
--    pytest-django
--    pytest-unordered
--    responses
--    zope-interface
--  ];
--
--  fixupPhase = ''
--    cp -r src/baserow/contrib/database/{api,action,trash,formula,file_import} \
--      $out/${python.sitePackages}/baserow/contrib/database/
--    cp -r src/baserow/core/management/backup $out/${python.sitePackages}/baserow/core/management/
--  '';
--
--  disabledTests = [
--    # Disable linting checks
--    "flake8_plugins"
--  ];
--
--  disabledTestPaths = [
--    # Disable premium tests
--    "../premium/backend/src/baserow_premium"
--    "../premium/backend/tests/baserow_premium"
--    # Disable database related tests
--    "tests/baserow/contrib/database"
--    "tests/baserow/api"
--    "tests/baserow/core"
--    "tests/baserow/ws"
--  ];
--
--  DJANGO_SETTINGS_MODULE = "baserow.config.settings.test";
+-  ++ (
+-    if (lib.meta.availableOn stdenv.hostPlatform chromium) then
+-      [
+-        "--set CHROME_BINARY ${chromium}/bin/chromium-browser"
+-      ]
+-    else
+-      [
+-        "--set-default USE_CHROME False"
+-      ]
+-  );
 -
 -  meta = with lib; {
--    description = "No-code database and Airtable alternative";
--    homepage = "https://baserow.io";
+-    description = "Open source self-hosted web archiving";
+-    homepage = "https://archivebox.io";
 -    license = licenses.mit;
--    maintainers = with maintainers; [ onny ];
--    mainProgram = "baserow";
+-    maintainers = with maintainers; [
+-      siraben
+-      viraptor
+-    ];
+-    platforms = platforms.unix;
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index ecf82a7e70b4..296cbcc85985 100644
+index 296cbcc85985..49ad0f76df1c 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -338,6 +338,7 @@ mapAliases {
-   badwolf = throw "'badwolf' has been removed due to being unmaintained"; # Added 2025-04-15
-   baget = throw "'baget' has been removed due to being unmaintained";
-   base16-builder = throw "'base16-builder' has been removed due to being unmaintained"; # Added 2025-06-03
-+  baserow = throw "baserow has been removed, due to lack of maintenance"; # Added 2025-08-02
-   bashInteractive_5 = throw "'bashInteractive_5' has been renamed to/replaced by 'bashInteractive'"; # Converted to throw 2024-10-17
-   bash_5 = throw "'bash_5' has been renamed to/replaced by 'bash'"; # Converted to throw 2024-10-17
-   bareboxTools = throw "bareboxTools has been removed due to lack of interest in maintaining it in nixpkgs"; # Added 2025-04-19
+@@ -303,6 +303,7 @@ mapAliases {
+   arb = throw "'arb' has been removed as it has been merged into 'flint3'"; # Added 2025-03-28
+   arcanist = throw "arcanist was removed as phabricator is not supported and does not accept fixes"; # Added 2024-06-07
+   archipelago-minecraft = throw "archipelago-minecraft has been removed, as upstream no longer ships minecraft as a default APWorld."; # Added 2025-07-15
++  archivebox = throw "archivebox has been removed, since the packaged version was stuck on django 3."; # Added 2025-08-01
+   argo = argo-workflows; # Added 2025-02-01
+   aria = aria2; # Added 2024-03-26
+   artim-dark = aritim-dark; # Added 2025-07-27

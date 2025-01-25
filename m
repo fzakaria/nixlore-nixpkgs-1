@@ -1,47 +1,70 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uq: remove
-Date: Sat, 25 Jan 2025 12:01:41 +0000
-Message-ID: <376674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uq: remove
+Date: Sat, 25 Jan 2025 12:01:42 +0000
+Message-ID: <376674.patch.45c03ae758d9@nixpkgs.nixlore.dev>
+In-Reply-To: <376674@nixpkgs.nixlore.dev>
+References: <376674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376674/commits/45c03ae758d94c808ca4274b4a8c660c774d186d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-7 years since the last upstream commit.  Lockfile is too old for fetchCargoVendor.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+7 years since the last upstream commit.  Lockfile is too old for
+fetchCargoVendor.
 ---
+ pkgs/by-name/uq/uq/package.nix | 30 ------------------------------
+ pkgs/top-level/aliases.nix     |  1 +
+ 2 files changed, 1 insertion(+), 30 deletions(-)
+ delete mode 100644 pkgs/by-name/uq/uq/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376674
-base-commit: 3ea1331a9df0dedd32dd5cc1b2c1c6a3251bcb08
+diff --git a/pkgs/by-name/uq/uq/package.nix b/pkgs/by-name/uq/uq/package.nix
+deleted file mode 100644
+index 794105920955..000000000000
+--- a/pkgs/by-name/uq/uq/package.nix
++++ /dev/null
+@@ -1,30 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  rustPlatform,
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "uq";
+-  version = "unstable-2018-05-27";
+-
+-  src = fetchFromGitHub {
+-    owner = "lostutils";
+-    repo = "uq";
+-    rev = "118bc2f3b1cf292afdffbc1cb4415d150b323165";
+-    sha256 = "1qqqmdk0v1d3ckasmmw5lbrkvhkv0nws4bzi9cfi1ndhrbvbkbxb";
+-  };
+-
+-  cargoHash = "sha256-hBV+mqN4rnHGKAVRtlk2VFml/T9YQxzGTvGK2jcCwNw=";
+-
+-  meta = with lib; {
+-    description = "Simple, user-friendly alternative to sort | uniq";
+-    homepage = "https://github.com/lostutils/uq";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [
+-      doronbehar
+-      matthiasbeyer
+-    ];
+-    mainProgram = "uq";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index af905e1b5a9c..a43777719ae5 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1406,6 +1406,7 @@ mapAliases {
+   unifiStable = throw "'unifiStable' has been removed since UniFi no longer has LTS and stable releases. Use `pkgs.unifi` instead."; # Converted to throw 2024-04-11
+   unl0kr = throw "'unl0kr' is now included with buffybox. Use `pkgs.buffybox` instead."; # Removed 2024-12-20
+   untrunc = throw "'untrunc' has been renamed to/replaced by 'untrunc-anthwlock'"; # Converted to throw 2024-10-17
++  uq = throw "'uq' has been removed due to lack of upstream maintenance"; # Added 2025-01-25
+   urxvt_autocomplete_all_the_things = throw "'urxvt_autocomplete_all_the_things' has been renamed to/replaced by 'rxvt-unicode-plugins.autocomplete-all-the-things'"; # Converted to throw 2024-10-17
+   urxvt_bidi = throw "'urxvt_bidi' has been renamed to/replaced by 'rxvt-unicode-plugins.bidi'"; # Converted to throw 2024-10-17
+   urxvt_font_size = throw "'urxvt_font_size' has been renamed to/replaced by 'rxvt-unicode-plugins.font-size'"; # Converted to throw 2024-10-17

@@ -1,13 +1,13 @@
-From: "pmarreck" <pmarreck@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] code-cursor: add Darwin support, bump to 0.45.8
-Date: Sat, 25 Jan 2025 19:57:52 +0000
-Message-ID: <374944.rc1929601507@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jan 2025 20:04:42 +0000
+Message-ID: <374944.rc1929602206@nixpkgs.nixlore.dev>
 In-Reply-To: <374944.rc1929588828@nixpkgs.nixlore.dev>
 References: <374944@nixpkgs.nixlore.dev> <374944.rc1929588828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374944#discussion_r1929601507
-X-GitHub-Login: pmarreck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374944#discussion_r1929602206
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      ;
 > +  }
 
-Might it make more sense to default to linux instead of darwin here? (for example, you might automagically gain WSL compat that way... I've had to specially manage WSL in the past, not sure if it returns true for isLinux here though!), so basically checking for hostPlatform.isDarwin and else'ing to Linux for the default.
+@pmarreck would you be interested in working with me on a follow-on PR to add Windows support? cursor.com publishes a windows release that we could adapt. 
+
+It's enough work that it should get its own PR as well as its own specific build instructions under this.

@@ -1,27 +1,26 @@
 From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hl-log-viewer: init at 0.30.3
-Date: Sat, 25 Jan 2025 13:09:15 +0000
-Message-ID: <375147.rc1929540125@nixpkgs.nixlore.dev>
-In-Reply-To: <375147.rc1922916398@nixpkgs.nixlore.dev>
-References: <375147@nixpkgs.nixlore.dev> <375147.rc1922916398@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jan 2025 13:09:23 +0000
+Message-ID: <375147.rc1929540148@nixpkgs.nixlore.dev>
+In-Reply-To: <375147.rc1922800328@nixpkgs.nixlore.dev>
+References: <375147@nixpkgs.nixlore.dev> <375147.rc1922800328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375147#discussion_r1929540125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375147#discussion_r1929540148
 X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hl/hl-log-viewer/package.nix b/pkgs/by-name/hl/hl-log-viewer/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "hl-log-viewer";
-> +  version = "0.30.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "pamburus";
-> +    repo = "hl";
-> +    rev = "v${version}";
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -17808,6 +17808,11 @@
+>      githubId = 939420;
+>      name = "Petros Angelatos";
+>    };
+> +  petrzjunior = {
+> +    github = "petrzjunior";
+> +    githubId = 7000918;
+> +    name = "Petr Zahradnik";
+> +  };
 
 Fixed

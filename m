@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfium-binaries: 6941 -> 6968
-Date: Sat, 25 Jan 2025 00:38:13 +0000
-Message-ID: <376551.c2613663611@nixpkgs.nixlore.dev>
-In-Reply-To: <376551@nixpkgs.nixlore.dev>
-References: <376551@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_winePackages.{unstable,_staging}:_10.0-rc5_?= =?utf-8?q?=E2=86=92_10.0?=
+Date: Sat, 25 Jan 2025 00:44:15 +0000
+Message-ID: <376346.c2613667878@nixpkgs.nixlore.dev>
+In-Reply-To: <376346@nixpkgs.nixlore.dev>
+References: <376346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376551#issuecomment-2613663611
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376346#issuecomment-2613667878
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Thanks @DaKingof! I currently already have a PR open though that includes everything in this PR + updates to the stable & wayland variants: #376220.

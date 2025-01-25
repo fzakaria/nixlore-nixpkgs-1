@@ -1,34 +1,51 @@
-From: "QF0xB" <QF0xB@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.83.2 -> 0.85.0
-Date: Fri, 11 Dec 2026 20:55:32 +0000
-Message-ID: <595954.c7634621851@nixpkgs.nixlore.dev>
-In-Reply-To: <595954@nixpkgs.nixlore.dev>
-References: <595954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] haskellPackages: cleanup overrides on GHC 9.10+
+Date: Sat, 25 Jan 2025 01:02:14 +0000
+Message-ID: <376556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595954#issuecomment-7634621851
-X-GitHub-Login: QF0xB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376556
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Tested with
+```nix
+nix-build --keep-going --expr 'with (import ./. {}).haskell.packages.ghc910; [commutative-semigroups dejafu lucid jailbreak-cabal tar hashable resolv]'
+```
+```nix
+nix-build --keep-going --expr 'with (import ./. {}).haskell.packages.ghc912; [commutative-semigroups dejafu lucid jailbreak-cabal tar hashable resolv]'
+```## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 595954`
-Commit: `a9bb7edda04bba34ec933ab5b3ac3099fca17f3e`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  ✅ 8 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- netbird-management
-- netbird-signal
-- netbird-proxy
-- netbird-upload
-- netbird-combined
-- netbird
-- netbird-relay
-- netbird-ui
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376556
+base-commit: e09ef2aebb01b9548ac9532b899905cc468bc169

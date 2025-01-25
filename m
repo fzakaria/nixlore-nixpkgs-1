@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adguardhome: 0.107.55 -> 0.107.56
-Date: Sat, 25 Jan 2025 13:15:37 +0000
-Message-ID: <376527.c2613963328@nixpkgs.nixlore.dev>
-In-Reply-To: <376527@nixpkgs.nixlore.dev>
-References: <376527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torcheval: init at 0.0.7
+Date: Sat, 25 Jan 2025 13:15:41 +0000
+Message-ID: <376129.c2613963349@nixpkgs.nixlore.dev>
+In-Reply-To: <376129@nixpkgs.nixlore.dev>
+References: <376129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376527#issuecomment-2613963328
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376129#issuecomment-2613963349
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The update script needs to be fixed...
+@osbm I've added the relevant entry to `top-level/python-packages.nix`. Let me know if something breaks

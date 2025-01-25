@@ -1,58 +1,38 @@
-From: =?utf-8?q?Joshua_Kobsch=C3=A4tzki?= <kobschaetzki@zib.de>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] squid: add config validation
-Date: Sat, 25 Jan 2025 17:37:35 +0000
-Message-ID: <376759.patch.bb1993232d1a@nixpkgs.nixlore.dev>
-In-Reply-To: <376759@nixpkgs.nixlore.dev>
-References: <376759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [24.11] vst2-sdk: init at 2018-06-11
+Date: Sat, 25 Jan 2025 17:38:04 +0000
+Message-ID: <376760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376759/commits/bb1993232d1a03128793a625305291ff18f800da
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376760
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inspired by NGINX config validation with pkgs.writers
----
- nixos/modules/services/networking/squid.nix | 21 +++++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
+Backport of #376433:
+- `vst2-sdk`: init at 2018-06-11
+- replace ad-hoc definitions of `vst2-sdk` in `airwave`, `bespokesynth`, `jackass`, `oxefmsynth`
+- fix licensing issue in `oxefmsynth`
 
-diff --git a/nixos/modules/services/networking/squid.nix b/nixos/modules/services/networking/squid.nix
-index 4865718b24f7..7bcbc0ec151f 100644
---- a/nixos/modules/services/networking/squid.nix
-+++ b/nixos/modules/services/networking/squid.nix
-@@ -6,8 +6,19 @@ let
- 
-   cfg = config.services.squid;
- 
--
--  squidConfig = pkgs.writeText "squid.conf"
-+  configWriter =
-+    if cfg.validateConfig then
-+      (
-+        content:
-+        pkgs.writers.makeScriptWriter {
-+          check = "${cfg.package}/bin/squid -k parse -f";
-+          interpreter = "${cfg.package}/bin/squid";
-+        } "squid.conf" content
-+      )
-+    else
-+      (content: pkgs.writeText "squid.conf" content);
-+
-+  squidConfig = configWriter
-     (if cfg.configText != null then cfg.configText else
-     ''
-     #
-@@ -111,6 +122,12 @@ in
-         description = "Whether to run squid web proxy.";
-       };
- 
-+      validateConfig = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = "Validate config syntax.";
-+      };
-+
-       package = mkPackageOption pkgs "squid" { };
- 
-       proxyAddress = mkOption {
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376760
+base-commit: ed7e781afb2e9d613873d7d5bcadd255fa9a9506

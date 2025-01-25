@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mpvScripts.autosubsync-mpv: alass -> ffsubsync
-Date: Sat, 25 Jan 2025 10:23:24 +0000
-Message-ID: <376639.patch.226760babe7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] sub-batch: remove alass support
+Date: Sat, 25 Jan 2025 10:23:25 +0000
+Message-ID: <376639.patch.5e283de2cc71@nixpkgs.nixlore.dev>
 In-Reply-To: <376639@nixpkgs.nixlore.dev>
 References: <376639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376639/commits/226760babe7f2f405ac95cb5c28ec50452b2f3ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376639/commits/5e283de2cc715684f5edabe67597ba9ac6bebcc0
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,32 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 alass is going to be removed for being abandoned upstream.
 ---
- pkgs/applications/video/mpv/scripts/autosubsync-mpv.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/su/sub-batch/package.nix | 8 --------
+ 1 file changed, 8 deletions(-)
 
-diff --git a/pkgs/applications/video/mpv/scripts/autosubsync-mpv.nix b/pkgs/applications/video/mpv/scripts/autosubsync-mpv.nix
-index d162da18c018..ac2876055890 100644
---- a/pkgs/applications/video/mpv/scripts/autosubsync-mpv.nix
-+++ b/pkgs/applications/video/mpv/scripts/autosubsync-mpv.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/by-name/su/sub-batch/package.nix b/pkgs/by-name/su/sub-batch/package.nix
+index 0cfeddd572db..e48e1c42646f 100644
+--- a/pkgs/by-name/su/sub-batch/package.nix
++++ b/pkgs/by-name/su/sub-batch/package.nix
+@@ -3,8 +3,6 @@
    lib,
    fetchFromGitHub,
-   buildLua,
+   rustPlatform,
+-  makeWrapper,
 -  alass,
-+  ffsubsync,
  }:
  
- buildLua {
-@@ -20,9 +20,9 @@ buildLua {
-   patchPhase = ''
-     runHook prePatch
-     substituteInPlace autosubsync.lua                                            \
--      --replace-warn 'alass_path = ""' 'alass_path = "${alass}/bin/alass-cli"'   \
--      --replace-warn 'audio_subsync_tool = "ask"' 'audio_subsync_tool = "alass"' \
--      --replace-warn 'altsub_subsync_tool = "ask"' 'altsub_subsync_tool = "alass"'
-+      --replace-warn 'ffsubsync_path = ""' 'ffsubsync_path = "${lib.getExe ffsubsync}"'   \
-+      --replace-warn 'audio_subsync_tool = "ask"' 'audio_subsync_tool = "ffsubsync"' \
-+      --replace-warn 'altsub_subsync_tool = "ask"' 'altsub_subsync_tool = "ffsubsync"'
-     runHook postPatch
-   '';
+ rustPlatform.buildRustPackage rec {
+@@ -20,12 +18,6 @@ rustPlatform.buildRustPackage rec {
  
+   cargoHash = "sha256-tOY3aLpU08Tg/IT+usS2DNO0Q1aD0bvURmNJmHcJkgI=";
+ 
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  postInstall = ''
+-    wrapProgram "$out/bin/sub-batch" --prefix PATH : "${lib.makeBinPath [ alass ]}"
+-  '';
+-
+   meta = with lib; {
+     description = "Match and rename subtitle files to video files and perform other batch operations on subtitle files";
+     homepage = "https://github.com/kl/sub-batch";

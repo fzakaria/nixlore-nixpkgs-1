@@ -1,44 +1,69 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/4]_python3.pkgs.dataclass-wizard:_0.22.2_=E2=86=92_0.3?= =?utf-8?q?5.0?=
-Date: Sat, 25 Jan 2025 19:30:05 +0000
-Message-ID: <376785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3.pkgs.dataclass-wizard: bring up to current Python packaging conventions
+Date: Sat, 25 Jan 2025 19:30:06 +0000
+Message-ID: <376785.patch.c7698a5f7046@nixpkgs.nixlore.dev>
+In-Reply-To: <376785@nixpkgs.nixlore.dev>
+References: <376785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376785/commits/c7698a5f7046debd3cea35f8e7a7542eb33f50eb
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In `python3.pkgs.dataclass-wizard`:
-- bring up to current Python packaging conventions, as `format = "setuptools"` etc. are deprecated ;
-- refactor
-- add `updateScript`
-- 0.22.2 → 0.35.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also avoid repeating the list of optional features in `nativeCheckInputs`.
 ---
+ .../dataclass-wizard/default.nix              | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376785
-base-commit: ab2c765212ac06f9f25f2bf27749b35143fb7161
+diff --git a/pkgs/development/python-modules/dataclass-wizard/default.nix b/pkgs/development/python-modules/dataclass-wizard/default.nix
+index 21a5ddcee0fa..78ad118b4879 100644
+--- a/pkgs/development/python-modules/dataclass-wizard/default.nix
++++ b/pkgs/development/python-modules/dataclass-wizard/default.nix
+@@ -6,15 +6,16 @@
+   pythonAtLeast,
+   pytimeparse,
+   pyyaml,
++  setuptools,
++  typing-extensions,
+   pytestCheckHook,
+   pytest-mock,
+-  typing-extensions,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "dataclass-wizard";
+   version = "0.22.2";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "rnag";
+@@ -23,20 +24,18 @@ buildPythonPackage rec {
+     hash = "sha256-Ufi4lZc+UkM6NZr4bS2OibpOmMjyiBEoVKxmrqauW50=";
+   };
+ 
+-  propagatedBuildInputs = [ ] ++ lib.optionals (pythonOlder "3.9") [ typing-extensions ];
++  build-system = [ setuptools ];
++  dependencies = lib.optional (pythonOlder "3.9") typing-extensions;
+ 
+   optional-dependencies = {
+     timedelta = [ pytimeparse ];
+     yaml = [ pyyaml ];
+   };
+ 
+-  nativeCheckInputs =
+-    [
+-      pytestCheckHook
+-      pytest-mock
+-    ]
+-    ++ optional-dependencies.timedelta
+-    ++ optional-dependencies.yaml;
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-mock
++  ] ++ lib.concatLists (lib.attrValues optional-dependencies);
+ 
+   disabledTests =
+     [ ]

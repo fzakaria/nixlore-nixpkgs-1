@@ -1,15 +1,17 @@
-From: "alexstaeding" <alexstaeding@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dafny: 4.8.0 -> 4.9.1
-Date: Sat, 25 Jan 2025 15:38:19 +0000
-Message-ID: <375809.c2614005362@nixpkgs.nixlore.dev>
-In-Reply-To: <375809@nixpkgs.nixlore.dev>
-References: <375809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kio-extras, kio-extras-kf5: switch to openexr_3
+Date: Sat, 25 Jan 2025 16:48:22 +0000
+Message-ID: <375854.r2574047426@nixpkgs.nixlore.dev>
+In-Reply-To: <375854@nixpkgs.nixlore.dev>
+References: <375854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375809#issuecomment-2614005362
-X-GitHub-Login: alexstaeding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375854#pullrequestreview-2574047426
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can this be backported to 24.11?
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

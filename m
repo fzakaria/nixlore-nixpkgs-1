@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvswitch module: fixing missing ovschema path for db upgrade
-Date: Sat, 25 Jan 2025 18:26:48 +0000
-Message-ID: <376751.c2614056954@nixpkgs.nixlore.dev>
-In-Reply-To: <376751@nixpkgs.nixlore.dev>
-References: <376751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vaultwarden: 1.32.7 -> 1.33.0
+Date: Sat, 25 Jan 2025 18:31:16 +0000
+Message-ID: <376765.c2614058451@nixpkgs.nixlore.dev>
+In-Reply-To: <376765@nixpkgs.nixlore.dev>
+References: <376765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376751#issuecomment-2614056954
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376765#issuecomment-2614058451
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be better to patch this in the package instead?
+Tested on my instance, seems to run fine.

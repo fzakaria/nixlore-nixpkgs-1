@@ -1,17 +1,27 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
-Date: Sat, 25 Jan 2025 09:47:27 +0000
-Message-ID: <369283.c2613867448@nixpkgs.nixlore.dev>
-In-Reply-To: <369283@nixpkgs.nixlore.dev>
-References: <369283@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jan 2025 10:31:21 +0000
+Message-ID: <369283.rc1929519396@nixpkgs.nixlore.dev>
+In-Reply-To: <369283.patch.c47a2a8ac726@nixpkgs.nixlore.dev>
+References: <369283@nixpkgs.nixlore.dev> <369283.patch.c47a2a8ac726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#issuecomment-2613867448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1929519396
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can preserve the flexibility to override programmatically fetched packages and add manually defined ones without modifying the auto-generated files. We could place the generated file and the manual package definitions inside `pkgs/development/typst-packages`, reserve `pkgs/top-level/typst-packages.nix` to register the manual packages, and add some logic to prepend the auto-generated ones.
+> diff --git a/maintainers/scripts/update-typst-packages.py b/maintainers/scripts/update-typst-packages.py
+> @@ -0,0 +1,213 @@
+> [...]
+> +    def source_to_nix(cls, package, version):
+> +        cmd_template = "nix-build --no-out-link -E '{}'"
+> +        cmd = [ "nix-build", "--no-out-link", "-E" ]
+> +        nix_template = Template("""\
+> +builtins.fetchurl {
+> +    url = "$url";
+> +    sha256 = "$hash";
+> +  }""")
 
-For the auto-generated files, serialization formats like JSON or TOML would be more structural and contain less boilerplate code. (TOML would be more git diff friendly than JSON as it doesn't have the trailing-comma-forbidding issue).
+Note that `builtins.fetchurl` is unavailable under restricted evaluation mode.

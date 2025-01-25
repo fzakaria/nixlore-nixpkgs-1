@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cbor-diag: 0.8.8 -> 0.9.6
-Date: Sat, 25 Jan 2025 14:35:05 +0000
-Message-ID: <368903.c2613986070@nixpkgs.nixlore.dev>
-In-Reply-To: <368903@nixpkgs.nixlore.dev>
-References: <368903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cddl: 0.10.3 -> 0.12.9
+Date: Sat, 25 Jan 2025 14:35:06 +0000
+Message-ID: <368904.c2613986073@nixpkgs.nixlore.dev>
+In-Reply-To: <368904@nixpkgs.nixlore.dev>
+References: <368904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368903#issuecomment-2613986070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368904#issuecomment-2613986073
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

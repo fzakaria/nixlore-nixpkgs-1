@@ -1,41 +1,20 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nitrokey: 0.2.3 -> 0.2.4
-Date: Sat, 25 Jan 2025 06:37:22 +0000
-Message-ID: <376591.patch.07e1494ef68b@nixpkgs.nixlore.dev>
-In-Reply-To: <376591@nixpkgs.nixlore.dev>
-References: <376591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] dataexplorer: 3.9.0 -> 3.9.3
+Date: Sat, 25 Jan 2025 06:38:25 +0000
+Message-ID: <376592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376591/commits/07e1494ef68b505111843bcd343a1085cb3d1115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376592
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the build failure on master,
-see https://github.com/Nitrokey/nitrokey-sdk-py/issues/60
+Bot-based backport to `release-24.11`, triggered by a label in #371970.
 
-(cherry picked from commit e171f540ea5e851abd0559abedc9bf5c063ef179)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/development/python-modules/nitrokey/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/nitrokey/default.nix b/pkgs/development/python-modules/nitrokey/default.nix
-index b6426fe8b1ec..6e1f0ac7d7d6 100644
---- a/pkgs/development/python-modules/nitrokey/default.nix
-+++ b/pkgs/development/python-modules/nitrokey/default.nix
-@@ -17,12 +17,12 @@
- 
- buildPythonPackage rec {
-   pname = "nitrokey";
--  version = "0.2.3";
-+  version = "0.2.4";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-8Ig2LI7waU/IbUwApyFI2TwtarT5bYolgeq14SgmbEo=";
-+    hash = "sha256-XDlcOfOTGgYsg5DLsy1wJd3AzuvWSvqyFSEYrDOp0Ic=";
-   };
- 
-   disabled = pythonOlder "3.9";
+GitHub: https://github.com/NixOS/nixpkgs/pull/376592
+base-commit: 8c5773d5d936d0a5f0e35c442aeb1c5007f3fc87

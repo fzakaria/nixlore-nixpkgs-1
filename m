@@ -1,27 +1,25 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faircamp: 1.0.0 -> 1.1.1
-Date: Sat, 25 Jan 2025 12:16:48 +0000
-Message-ID: <376369.rc1929532673@nixpkgs.nixlore.dev>
-In-Reply-To: <376369.patch.9b017244d2af@nixpkgs.nixlore.dev>
-References: <376369@nixpkgs.nixlore.dev> <376369.patch.9b017244d2af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uiua,uiua-unstable: useFetchCargoVendor
+Date: Sat, 25 Jan 2025 12:23:16 +0000
+Message-ID: <376519.c2613948980@nixpkgs.nixlore.dev>
+In-Reply-To: <376519@nixpkgs.nixlore.dev>
+References: <376519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376369#discussion_r1929532673
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376519#issuecomment-2613948980
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/faircamp/package.nix b/pkgs/by-name/fa/faircamp/package.nix
-> @@ -17,14 +17,14 @@
-> [...]
->      owner = "simonrepp";
->      repo = "faircamp";
->      rev = version;
-> -    hash = "sha256-Pdt3HjjM4lR6CW3T10eMCvZWV29rbspGKHV7yEUA2U0=";
-> +    hash = "sha256-+xkCRbbRXsG1ZOS8VVj0gi60kxcM8LmNRx1XeJ7Xtlw=";
->    };
->  
->    cargoLock = {
+> It's Python code. I don't see why it couldn't be fast. Right now I don't even know that it's doing parallel downloads.
+> 
+> @TomaSajt WDYT?
 
-Could you use fetchCargoVendor? See https://github.com/NixOS/nixpkgs/pull/349360
+There was a PR where I limited the multi-threading to 5 parallel jobs. https://github.com/NixOS/nixpkgs/pull/356539
+
+IIRC, it wasn't strictly required, since the main issue was with concurrently fetching git dependencies. I just wanted to make sure we didn't go overboard with parallelism.
+
+We could increase it back to the maximum of `mp.cpu_count())`, though do note that I am *NOT* very experienced with parallelism in general, so there might be a more robust solution than this.
+
+https://github.com/NixOS/nixpkgs/blob/f406cf5982a775eafb6ba1e9a51d7816cf3831e5/pkgs/build-support/rust/fetch-cargo-vendor-util.py#L156-L161

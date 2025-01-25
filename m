@@ -1,47 +1,159 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cadabra2: init at 2.5.14
-Date: Sat, 25 Jan 2025 17:29:01 +0000
-Message-ID: <376756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cadabra2: init at 2.5.14
+Date: Sat, 25 Jan 2025 17:29:02 +0000
+Message-ID: <376756.patch.60e53544cfee@nixpkgs.nixlore.dev>
+In-Reply-To: <376756@nixpkgs.nixlore.dev>
+References: <376756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376756/commits/60e53544cfeec1f8344f9f6635a6db35b8607d2e
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #376589
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/cadabra2/package.nix | 134 +++++++++++++++++++++++++++
+ 1 file changed, 134 insertions(+)
+ create mode 100644 pkgs/by-name/ca/cadabra2/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376756
-base-commit: 05c7105b8feb2a27968bb3120e3b07cba0b859bb
+diff --git a/pkgs/by-name/ca/cadabra2/package.nix b/pkgs/by-name/ca/cadabra2/package.nix
+new file mode 100644
+index 000000000000..183634f80b93
+--- /dev/null
++++ b/pkgs/by-name/ca/cadabra2/package.nix
+@@ -0,0 +1,134 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++
++  cmake,
++  pkg-config,
++  makeBinaryWrapper,
++  wrapGAppsHook3,
++  nix-update-script,
++
++  boost,
++  glibmm,
++  gmpxx,
++  gtkmm3,
++  jsoncpp,
++  onetbb,
++  openssl,
++  python3,
++  sqlite,
++
++  catch2_3,
++  writableTmpDirAsHomeHook,
++  versionCheckHook,
++
++  # Enable Mathematica support
++  enableMathematica ? false,
++  # Build cadabra as a C++ library
++  enableBuildAsCppLibrary ? false,
++  # Enable building the Xeus-based Jupyter kernel
++  enableJupyter ? false,
++  # Enable building the default Jupyter kernel
++  enablePyJupyter ? true,
++  # Enable the UI frontend
++  enableFrontend ? true,
++}:
++
++assert lib.assertMsg (
++  enableMathematica -> !stdenv.hostPlatform.isDarwin
++) "Mathematica scalar backend does not yet work on macOS.";
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "cadabra2";
++  version = "2.5.14";
++
++  src = fetchFromGitHub {
++    owner = "kpeeters";
++    repo = "cadabra2";
++    tag = finalAttrs.version;
++    fetchSubmodules = true;
++    hash = "sha256-lQ/xGxWa126EzxDIsXoi3brnECcXLXxzzUizLpRjZOg=";
++  };
++
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail 'MESSAGE(FATAL_ERROR "Building with -DPACKAGING_MODE=ON also requires -DCMAKE_INSTALL_PREFIX=/usr")' ""
++  '';
++
++  cmakeFlags = [
++    (lib.cmakeFeature "PYTHON_SITE_PATH" "${placeholder "out"}/${python3.sitePackages}")
++
++    (lib.cmakeBool "ENABLE_FRONTEND" enableFrontend)
++    (lib.cmakeBool "ENABLE_JUPYTER" enableJupyter)
++    (lib.cmakeBool "ENABLE_PY_JUPYTER" enablePyJupyter)
++    (lib.cmakeBool "ENABLE_MATHEMATICA" enableMathematica)
++    (lib.cmakeBool "BUILD_AS_CPP_LIBRARY" enableBuildAsCppLibrary)
++    (lib.cmakeBool "ENABLE_SYSTEM_JSONCPP" true)
++    (lib.cmakeBool "FETCHCONTENT_FULLY_DISCONNECTED" true)
++    (lib.cmakeBool "PACKAGING_MODE" true)
++
++    (lib.cmakeBool "BUILD_TESTS" finalAttrs.doCheck)
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    makeBinaryWrapper
++    pkg-config
++    python3
++  ]
++  ++ lib.optional enableFrontend wrapGAppsHook3;
++
++  buildInputs = [
++    boost
++    glibmm
++    gmpxx
++    jsoncpp
++    onetbb
++    openssl
++    python3.pkgs.pybind11
++    sqlite
++  ]
++  ++ lib.optional enableFrontend gtkmm3;
++
++  propagatedBuildInputs = with python3.pkgs; [
++    matplotlib
++    mpmath
++    sympy
++    gmpy2
++  ];
++
++  preFixup = ''
++    wrapper_args=(
++      --prefix PATH : "$out/bin"
++      --prefix PYTHONPATH : "$out/${python3.sitePackages}"
++      --prefix PYTHONPATH : "${python3.pkgs.makePythonPath finalAttrs.propagatedBuildInputs}"
++    )
++    gappsWrapperArgs+=("''${wrapper_args[@]}")
++  ''
++  + lib.optionalString (!enableFrontend) ''
++    for program in $out/bin/*; do
++      wrapProgram "$program" "''${wrapper_args[@]}"
++    done
++  '';
++
++  checkInputs = [ catch2_3 ];
++  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
++  doCheck = true;
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = !enableBuildAsCppLibrary;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Field-theory motivated approach to computer algebra";
++    changelog = "https://github.com/kpeeters/cadabra2/releases/tag/${finalAttrs.version}";
++    homepage = "https://github.com/kpeeters/cadabra2";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ moraxyc ];
++    mainProgram = "cadabra2";
++    platforms = lib.platforms.unix;
++  };
++})

@@ -1,15 +1,26 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libphonenumber: 8.13.52 -> 8.13.53
-Date: Sat, 25 Jan 2025 10:12:38 +0000
-Message-ID: <374219.merged.1737799958@nixpkgs.nixlore.dev>
-In-Reply-To: <374219@nixpkgs.nixlore.dev>
-References: <374219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manga-tui: 0.4.0 -> 0.5.0
+Date: Sat, 25 Jan 2025 10:49:56 +0000
+Message-ID: <374442.c2613924964@nixpkgs.nixlore.dev>
+In-Reply-To: <374442@nixpkgs.nixlore.dev>
+References: <374442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374219
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374442#issuecomment-2613924964
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c046291a01149ba52f1240b9b7a6d067c1a7e358.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374442`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- manga-tui

@@ -1,15 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "jesskay" <jesskay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.94.0 -> 2.96.0
-Date: Sat, 25 Jan 2025 19:07:49 +0000
-Message-ID: <376277.merged.1737832069@nixpkgs.nixlore.dev>
-In-Reply-To: <376277@nixpkgs.nixlore.dev>
-References: <376277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.brother-ql: 0.11.2 -> 0.11.3
+Date: Sat, 25 Jan 2025 19:23:00 +0000
+Message-ID: <376235.c2614073001@nixpkgs.nixlore.dev>
+In-Reply-To: <376235@nixpkgs.nixlore.dev>
+References: <376235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376277
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376235#issuecomment-2614073001
+X-GitHub-Login: jesskay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbb58088d4ac87c829800448718ea632d8210de9.
+Closing this for now while I look into build breaking on Python 3.13 (I tested, but it looks like something about however exactly I did that ended up actually picking up the 3.12 package despite me intending to test 3.13).

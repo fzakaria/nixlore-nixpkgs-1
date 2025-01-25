@@ -1,27 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vaultwarden: 1.32.7 -> 1.33.0
-Date: Sat, 25 Jan 2025 20:42:30 +0000
-Message-ID: <376765.rc1929606874@nixpkgs.nixlore.dev>
-In-Reply-To: <376765.rc1929600213@nixpkgs.nixlore.dev>
-References: <376765@nixpkgs.nixlore.dev> <376765.rc1929600213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 7.0.3495.29 -> 7.1.3570.39
+Date: Sat, 25 Jan 2025 20:42:34 +0000
+Message-ID: <376797.r2574083855@nixpkgs.nixlore.dev>
+In-Reply-To: <376797@nixpkgs.nixlore.dev>
+References: <376797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376765#discussion_r1929606874
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376797#pullrequestreview-2574083855
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/vaultwarden/webvault.nix b/pkgs/tools/security/vaultwarden/webvault.nix
-> @@ -41,12 +41,20 @@ buildNpmPackage rec {
-> [...]
-> +    ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-> +    npm_config_build_from_source = "true";
-> +  };
-> +
-> +  npmRebuildFlags = [
-> +    # FIXME one of the esbuild versions fails to download @esbuild/linux-x64
-> +    "--ignore-scripts"
-> +  ];
+Approved.
 
-It's an optional dependency
+works for me on x86_64-linux
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

@@ -1,79 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "davidkna" <davidkna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vaultwarden-vault: 2024.6.2c -> 2025.1.1
-Date: Sat, 25 Jan 2025 18:03:55 +0000
-Message-ID: <376765.patch.2be3693b868f@nixpkgs.nixlore.dev>
-In-Reply-To: <376765@nixpkgs.nixlore.dev>
-References: <376765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] r8126: init at 10.014.01
+Date: Sat, 25 Jan 2025 18:06:15 +0000
+Message-ID: <376766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376765/commits/2be3693b868f000f72dbc2442980b8a5ca2de622
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376766
+X-GitHub-Login: davidkna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dani-garcia/bw_web_builds/compare/v2024.6.2c...v2025.1.1
+This PR packages the r8126 module linux kernel module, which is required to use realtek 5gbe interfaces. The package definition is based on the r8125 package definition.
 
-Changelog: https://github.com/dani-garcia/bw_web_builds/releases/tag/v2025.1.1
+Officially only up to 6.8 is supported, but even 6.13 appears to work fine. Since this is a new package, and I wasn't on the maitainers list I added myself and set myself as the package maintainer.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/security/vaultwarden/webvault.nix | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/security/vaultwarden/webvault.nix b/pkgs/tools/security/vaultwarden/webvault.nix
-index d960e3c34a3b..9779d63b25b8 100644
---- a/pkgs/tools/security/vaultwarden/webvault.nix
-+++ b/pkgs/tools/security/vaultwarden/webvault.nix
-@@ -9,7 +9,7 @@
- }:
- 
- let
--  version = "2024.6.2c";
-+  version = "2025.1.1";
- 
-   suffix = lib.head (lib.match "[0-9.]*([a-z]*)" version);
- 
-@@ -17,7 +17,7 @@ let
-     owner = "dani-garcia";
-     repo = "bw_web_builds";
-     rev = "v${version}";
--    hash = "sha256-Gd8yQx9j6ieUvaM6IPSELNRy83y0cBkBwLYMqk8OIjU=";
-+    hash = "sha256-wQGpl7N0D83FrrV4T+LFe9h3n5Q/MqLbGGO2F5R9k2g=";
-   };
- 
- in
-@@ -29,10 +29,10 @@ buildNpmPackage rec {
-     owner = "bitwarden";
-     repo = "clients";
-     rev = "web-v${lib.removeSuffix suffix version}";
--    hash = "sha256-HMQ0oQ04WkLlUgsYt6ZpcziDq05mnSA0+VnJCpteceg=";
-+    hash = "sha256-Bq133V8CsDMnLeaKrW5JmLTGRaZVLRbp+tTgG725tqE=";
-   };
- 
--  npmDepsHash = "sha256-zMzQEM5mV14gewzYhy1F2bNEugXjZSOviYwYVV2Cb8c=";
-+  npmDepsHash = "sha256-bWcp3VJI2bObLH/XBx3cdxXQY9Cw+IFpeNA2TXVTtFg=";
- 
-   postPatch = ''
-     ln -s ${bw_web_builds}/{patches,resources} ..
-@@ -41,12 +41,20 @@ buildNpmPackage rec {
-   '';
- 
-   nativeBuildInputs = [
--    (python3.withPackages (ps: [ ps.setuptools ]))
-+    python3
-   ];
- 
-   makeCacheWritable = true;
- 
--  ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-+  env = {
-+    ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-+    npm_config_build_from_source = "true";
-+  };
-+
-+  npmRebuildFlags = [
-+    # FIXME one of the esbuild versions fails to download @esbuild/linux-x64
-+    "--ignore-scripts"
-+  ];
- 
-   npmBuildScript = "dist:oss:selfhost";
- 
+Compiled, loaded module, and verified wired networking works.
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376766
+base-commit: cbb58088d4ac87c829800448718ea632d8210de9

@@ -1,82 +1,54 @@
-From: "genga" <genga898@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bento: init at 1.4.1
-Date: Sat, 25 Jan 2025 20:58:26 +0000
-Message-ID: <376799.patch.d0d0c1a2ed4a@nixpkgs.nixlore.dev>
-In-Reply-To: <376799@nixpkgs.nixlore.dev>
-References: <376799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] treewide: replace substituteAll with replaceVars (the end)
+Date: Sat, 25 Jan 2025 20:58:32 +0000
+Message-ID: <376800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376799/commits/d0d0c1a2ed4a7445edb86b00f1deae6831fe81c8
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376800
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bento: mark darwin as broken
+This replaces all remaining uses of `substituteAll` (the nix function) with `replaceVars` and `replaceVarsWith` for #237216.
 
-bento: update to use versionCheckHook
+The commit was created by:
+- Running my [ast-grep based replacer](https://github.com/technowledgy/refactor-tractor/blob/main/rules/no-substitute-all-nix.yml) for substituteAll -> replaceVars.
+- Fix everything that couldn't be done automatically.
 
-bento: update
+Tested with:
+- [`lint-replace-vars`](https://github.com/technowledgy/refactor-tractor/blob/main/rules/no-broken-replace-vars.yml) and
+- [`build-replace-vars`](https://github.com/technowledgy/refactor-tractor/blob/main/scripts/build-replace-vars.nu)
+
+The idea behind this approach to testing is described in https://github.com/technowledgy/refactor-tractor?tab=readme-ov-file#build-replace-vars.
+
+## How to review?
+
+Hop on the [refactor tractor](https://github.com/technowledgy/refactor-tractor):
+- checkout this branch locally
+- clone the refactor-tractor repo and enter its devshell
+- run `build-replace-vars <path-to-checked-out-nixpkgs>`
+- run `lint-replace-vars <path-to-checked-out-nixpkgs>`
+
+Right now, there will be two build failures for lua, which are being fixed in #376792 and IIRC three linter errors, which have been fixed in #376728, but haven't made their way into this PR, yet.
+
+If you want to see what's happening for the build command, do `NU_LOG_LEVEL=debug build-replace-vars ...` instead and see the expressions we're building fly by.
+
+Instead of reviewing all the changes made in this PR, you could also re-run the `no-substitute-all <nixpkgs-path>` command from that repo on the base commit of this branch - and then compare the result of that to the HEAD of this branch. This would show the manual changes I made on top, a lot less to look at. On the flip-side - you'd probably have to dig into the ast-grep rules a bit as well ;)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux (via tools mentioned above)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/be/bento/package.nix | 52 +++++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/be/bento/package.nix
 
-diff --git a/pkgs/by-name/be/bento/package.nix b/pkgs/by-name/be/bento/package.nix
-new file mode 100644
-index 000000000000..9d2f51a3be7b
---- /dev/null
-+++ b/pkgs/by-name/be/bento/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildGoModule,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+buildGoModule rec {
-+  pname = "bento";
-+  version = "1.4.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "warpstreamlabs";
-+    repo = "bento";
-+    tag = "v${version}";
-+    hash = "sha256-ukmmmvc5CWctDO+YaW/PiqWizfXtgbcMlIK6PjhxMm4=";
-+  };
-+
-+  vendorHash = "sha256-G67i4tZoevlrj+LhjCoHReoWkIZUQVt4YBavmj+h2OI=";
-+
-+  subPackages = [
-+    "cmd/bento"
-+    "cmd/serverless/bento-lambda"
-+  ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/warpstreamlabs/bento/internal/cli.Version=${version}"
-+    "-X main.Version=${version}"
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = [ "--version" ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "High performance and resilient stream processor";
-+    homepage = "https://warpstreamlabs.github.io/bento/";
-+    changelog = "https://github.com/warpstreamlabs/bento/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ genga898 ];
-+    mainProgram = "bento";
-+    badPlatforms = [
-+      # cannot find module providing package github.com/microsoft/gocosmos
-+      lib.systems.inspect.patterns.isDarwin
-+    ];
-+  };
-+}
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376800
+base-commit: dfd366680e5dbfb97c454ae6b07fca3737a5bc7e

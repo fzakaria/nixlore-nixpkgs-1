@@ -1,19 +1,24 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Init grist core at 1.5.1
-Date: Sat, 25 Jan 2025 15:52:22 +0000
-Message-ID: <376176.c2614009759@nixpkgs.nixlore.dev>
-In-Reply-To: <376176@nixpkgs.nixlore.dev>
-References: <376176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qemu-utils: enable crypto support
+Date: Sat, 25 Jan 2025 15:52:39 +0000
+Message-ID: <376394.rc1929566724@nixpkgs.nixlore.dev>
+In-Reply-To: <376394.rc1928821669@nixpkgs.nixlore.dev>
+References: <376394@nixpkgs.nixlore.dev> <376394.rc1928821669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376176#issuecomment-2614009759
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376394#discussion_r1929566724
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As for soyouzpanda's contributions: It's probably best to remove their commits entirely, in order to respect their protest. 
+> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+> @@ -1,6 +1,6 @@
+> -{ lib, stdenv, fetchurl, fetchpatch, python3Packages, zlib, pkg-config, glib, overrideSDK, buildPackages
+> -, pixman, vde2, alsa-lib, flex, pcre2
+> -, bison, lzo, snappy, libaio, libtasn1, gnutls, nettle, curl, dtc, ninja, meson, perl
+> +{ lib, stdenv, fetchurl, fetchpatch, python3Packages, zlib, pkg-config, glib, buildPackages
+> +, pixman, vde2, alsa-lib, flex
+> +, bison, lzo, snappy, libaio, libtasn1, gnutls, curl, dtc, ninja, meson, perl
 
-I agree that it wouldn't be reasonable for them to expect zero overlap in solution space, and I feel if that was their goal they might have deleted their PR - lets just be as clean-room as possible, given that we've already looked at their commits.
-
-cc @NixOS/moderation, just to make sure we're getting this right
+not that it matters but whatever

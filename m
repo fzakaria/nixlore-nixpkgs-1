@@ -1,41 +1,43 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gui-for-clash: fix basepath patching
-Date: Sat, 25 Jan 2025 15:10:51 +0000
-Message-ID: <376728.patch.e6c76c051f96@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] chawan: fix search path patching
+Date: Sat, 25 Jan 2025 15:10:52 +0000
+Message-ID: <376728.patch.30c355bde01a@nixpkgs.nixlore.dev>
 In-Reply-To: <376728@nixpkgs.nixlore.dev>
 References: <376728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376728/commits/e6c76c051f96f3f0991faad5dc78fea86adf35f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376728/commits/30c355bde01a4e4439c17b853c74a952a45e2891
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gu/gui-for-clash/package.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/by-name/ch/chawan/package.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/gu/gui-for-clash/package.nix b/pkgs/by-name/gu/gui-for-clash/package.nix
-index 402e3ba6cb4e..84d01efb1640 100644
---- a/pkgs/by-name/gu/gui-for-clash/package.nix
-+++ b/pkgs/by-name/gu/gui-for-clash/package.nix
-@@ -68,11 +68,13 @@ in
- buildGoModule {
-   inherit pname version src;
+diff --git a/pkgs/by-name/ch/chawan/package.nix b/pkgs/by-name/ch/chawan/package.nix
+index ce320d7d167e..cf5c642e87e1 100644
+--- a/pkgs/by-name/ch/chawan/package.nix
++++ b/pkgs/by-name/ch/chawan/package.nix
+@@ -26,12 +26,14 @@ stdenv.mkDerivation {
+     fetchSubmodules = true;
+   };
  
 -  patches = [
--    (replaceVars ./bridge.patch {
--      basepath = placeholder "out";
+-    # Include chawan's man pages in mancha's search path
+-    (replaceVars ./mancha-augment-path.diff {
+-      out = placeholder "out";
 -    })
 -  ];
-+  patches = [ ./bridge.patch ];
++  patches = [ ./mancha-augment-path.diff ];
 +
++  # Include chawan's man pages in mancha's search path
 +  postPatch = ''
 +    # As we need the $out reference, we can't use `replaceVars` here.
-+    substituteInPlace bridge/bridge.go \
-+      --replace-fail '@basepath@' "$out"
++    substituteInPlace adapter/protocol/man.nim \
++      --replace-fail '@out@' "$out"
 +  '';
  
-   vendorHash = "sha256-OrysyJF+lUMf+0vWmOZHjxUdE6fQCKArmpV4alXxtYs=";
- 
+   env.NIX_CFLAGS_COMPILE = toString (
+     lib.optional stdenv.cc.isClang "-Wno-error=implicit-function-declaration"

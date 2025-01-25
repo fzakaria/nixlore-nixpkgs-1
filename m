@@ -1,15 +1,27 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotslash: 0.4.3 -> 0.5.0
-Date: Sat, 25 Jan 2025 19:43:02 +0000
-Message-ID: <376769.merged.1737834182@nixpkgs.nixlore.dev>
-In-Reply-To: <376769@nixpkgs.nixlore.dev>
-References: <376769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vaultwarden: 1.32.7 -> 1.33.0
+Date: Sat, 25 Jan 2025 19:48:19 +0000
+Message-ID: <376765.rc1929600213@nixpkgs.nixlore.dev>
+In-Reply-To: <376765.patch.2be3693b868f@nixpkgs.nixlore.dev>
+References: <376765@nixpkgs.nixlore.dev> <376765.patch.2be3693b868f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376769
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376765#discussion_r1929600213
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a08314a190d08a26ba2c028f1e7a55ba7d27a04.
+> diff --git a/pkgs/tools/security/vaultwarden/webvault.nix b/pkgs/tools/security/vaultwarden/webvault.nix
+> @@ -41,12 +41,20 @@ buildNpmPackage rec {
+> [...]
+> +    ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+> +    npm_config_build_from_source = "true";
+> +  };
+> +
+> +  npmRebuildFlags = [
+> +    # FIXME one of the esbuild versions fails to download @esbuild/linux-x64
+> +    "--ignore-scripts"
+> +  ];
+
+that's because it is not in the lockfile. No idea why....

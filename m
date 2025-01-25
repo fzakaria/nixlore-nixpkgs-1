@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gat: 0.19.3 -> 0.20.0
-Date: Sat, 25 Jan 2025 14:11:19 +0000
-Message-ID: <376713.patch.3db0cc9b81c4@nixpkgs.nixlore.dev>
-In-Reply-To: <376713@nixpkgs.nixlore.dev>
-References: <376713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildPython*: make name-related attributes overridable via overrideAttrs
+Date: Sat, 25 Jan 2025 14:11:20 +0000
+Message-ID: <376714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376713/commits/3db0cc9b81c49dc5c558ab47112fe2851507020a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376714
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/gat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This PR makes the `name` attribute of Python packages (built with `buildPython*`) reflect the `pname` and `version` overriding performed by `<pkg>.overrideAttrs`.
 
-diff --git a/pkgs/by-name/ga/gat/package.nix b/pkgs/by-name/ga/gat/package.nix
-index bef50038d1ef..c13f6bf7543b 100644
---- a/pkgs/by-name/ga/gat/package.nix
-+++ b/pkgs/by-name/ga/gat/package.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "gat";
--  version = "0.19.3";
-+  version = "0.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "koki-develop";
-     repo = "gat";
-     tag = "v${version}";
--    hash = "sha256-MBRKp1S/6dizZR0zDyaNGqKsHI+vK6oTNkPuxwbf7os=";
-+    hash = "sha256-xO0MUbryuglbRIbBEbKJGYPPaJD8j4hNpIR+Kqc302s=";
-   };
- 
--  vendorHash = "sha256-ns1jFmBvIfclb3SBtdg05qNBy18p6VjtEKrahtxJUM4=";
-+  vendorHash = "sha256-z2Hbn1debyJn/nTKVC2y3vd6V7XQyHFPNA6hCVuYzgU=";
- 
-   env.CGO_ENABLED = 0;
- 
+This change itself doesn't inherently cause mass rebuilds. However, it fixes the overriding functionality of `python3Packages.pycryptodome`. As `python3Packages.pycryptodomex` is defined by overriding `python3Packages.pycryptodome` via `overrideAttrs`, it changes (fixes) `python3Packages.pycryptodomex.name` and causes the rebuild of `python3Packages.pycryptodomex` and its reverse dependencies.
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/pycryptodomex/default.nix#L3-L4
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux (built `python3Packages.pycryptodomex`)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376714
+base-commit: c721a7fb35ece5d898b3f49627734b9d8873831d

@@ -1,27 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] echidna 2.2.6 + fix hevm on ghc98
-Date: Sat, 25 Jan 2025 11:32:32 +0000
-Message-ID: <376526.rc1929526939@nixpkgs.nixlore.dev>
-In-Reply-To: <376526.patch.38c5d6a1a752@nixpkgs.nixlore.dev>
-References: <376526@nixpkgs.nixlore.dev> <376526.patch.38c5d6a1a752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] epson-escpr2: 1.2.21 -> 1.2.25
+Date: Sat, 25 Jan 2025 11:33:07 +0000
+Message-ID: <376555.merged.1737804787@nixpkgs.nixlore.dev>
+In-Reply-To: <376555@nixpkgs.nixlore.dev>
+References: <376555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376526#discussion_r1929526939
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376555
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ec/echidna/package.nix b/pkgs/by-name/ec/echidna/package.nix
-> @@ -0,0 +1,115 @@
-> [...]
-> +  postInstall =
-> +    with haskellPackages;
-> +    lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) ''
-> +      remove-references-to -t ${warp.out} "$out/bin/echidna"
-> +      remove-references-to -t ${wreq.out} "$out/bin/echidna"
-> +    '';
-> +
-> +  shellHook = "hpack";
-
-This can probably be dropped. It would fail anyways since the source isn't necessarily available when entering `nix-shell -A echidna`.
+Merged into release-24.11 as ef0c6f2970adeeea63d2ba9b7d2606077c2a3bd4.

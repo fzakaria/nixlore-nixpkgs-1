@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gnustep: move to by-name and propagate dependencies
-Date: Sat, 25 Jan 2025 19:07:09 +0000
-Message-ID: <276395.rc1929594759@nixpkgs.nixlore.dev>
-In-Reply-To: <276395.patch.4d96ec04543a@nixpkgs.nixlore.dev>
-References: <276395@nixpkgs.nixlore.dev> <276395.patch.4d96ec04543a@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jan 2025 20:27:14 +0000
+Message-ID: <276395.rc1929604996@nixpkgs.nixlore.dev>
+In-Reply-To: <276395.rc1929594759@nixpkgs.nixlore.dev>
+References: <276395@nixpkgs.nixlore.dev> <276395.rc1929594759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276395#discussion_r1929594759
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276395#discussion_r1929604996
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  # Using 43 to match Mutter used in Pantheon
 > -  gnustep = recurseIntoAttrs (callPackage ../desktops/gnustep { });
 
-Please add a deprecation notice for `gnustep` in `pkgs/top-level/aliases.nix`, thanks.
+Like this?

@@ -1,46 +1,43 @@
-From: =?utf-8?q?Joshua_Kobsch=C3=A4tzki?= <kobschaetzki@zib.de>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] squid: make ipv6 configurable
-Date: Sat, 25 Jan 2025 17:25:51 +0000
-Message-ID: <376754.patch.3be72f3bc292@nixpkgs.nixlore.dev>
-In-Reply-To: <376754@nixpkgs.nixlore.dev>
-References: <376754@nixpkgs.nixlore.dev>
+Subject: Re: `nodePackages` not searchable
+Date: Sat, 25 Jan 2025 17:28:37 +0000
+Message-ID: <376662.c2614039012@nixpkgs.nixlore.dev>
+In-Reply-To: <376662@nixpkgs.nixlore.dev>
+References: <376662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376754/commits/3be72f3bc292ed52b36805ea7eb47b3ec098d80d
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376662#issuecomment-2614039012
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/squid/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+As a workaround, I use the 3rd-party `nix-search` project: ~~https://github.com/diamondburned/nix-search~~
 
-diff --git a/pkgs/by-name/sq/squid/package.nix b/pkgs/by-name/sq/squid/package.nix
-index d38921626061..73322d9a5797 100644
---- a/pkgs/by-name/sq/squid/package.nix
-+++ b/pkgs/by-name/sq/squid/package.nix
-@@ -15,6 +15,7 @@
-   systemd,
-   cppunit,
-   esi ? false,
-+  ipv6 ? true,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -47,7 +48,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   configureFlags =
-     [
--      "--enable-ipv6"
-       "--disable-strict-error-checking"
-       "--disable-arch-native"
-       "--with-openssl"
-@@ -58,6 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
-       "--enable-x-accelerator-vary"
-       "--enable-htcp"
-     ]
-+    ++ (if ipv6 then [ "--enable-ipv6" ] else [ "--disable-ipv6" ])
-     ++ lib.optional (!esi) "--disable-esi"
-     ++ lib.optional (
-       stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isMusl
+EDIT: checked my config, I'm actually using https://github.com/peterldowns/nix-search-cli which uses search.nixos.org underneath
+
+```
+$ nix-search prettier    
+prettierd @ 0.25.3 : prettierd
+prettier-d-slim @ 1.2.0 : prettier_d_slim
+prettier-plugin-go-template @ 0.0.15-unstable-2023-07-26
+nodePackages_latest.prettier @ 3.3.3
+nodePackages.prettier @ 3.3.3
+prettyping @ 1.0.1 : prettyping
+nodePackages_latest.prettier-plugin-toml @ 2.0.1
+nodePackages.prettier-plugin-toml @ 2.0.1
+prettypst @ 2024-10-20 : prettypst
+pretty-simple @ 4.1.2.0 : pretty-simple
+haskellPackages.prettify @ 1.0
+pretix @ 2024.11.0 : pretix-manage
+pretalx @ 2024.3.1 : pretalx-manage
+pretender @ 1.2.0 : pretender
+pretendard @ 1.3.9
+haskellPackages.pretty_1_1_3_6 @ 1.1.3.6
+pretendard-jp @ 1.3.9
+pretendard-std @ 1.3.9
+pretendard-gov @ 1.3.9
+pretix-banktool @ 1.1.0 : pretix-banktool
+```
+
+Though I believe `nodePackages` is for various reasons becoming implicitly deprecated

@@ -1,35 +1,26 @@
-From: "Uriel" <imurx@proton.me>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] electron{,-bin,-chromedriver}: 33 -> 34
-Date: Sat, 25 Jan 2025 18:20:07 +0000
-Message-ID: <376770.patch.cfed9a19cbc9@nixpkgs.nixlore.dev>
-In-Reply-To: <376770@nixpkgs.nixlore.dev>
-References: <376770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fwts: refactor, unpin gnumake42
+Date: Sat, 25 Jan 2025 18:23:07 +0000
+Message-ID: <376645.c2614055757@nixpkgs.nixlore.dev>
+In-Reply-To: <376645@nixpkgs.nixlore.dev>
+References: <376645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376770/commits/cfed9a19cbc98d12c0167f69238673f4ed89f798
-X-GitHub-Login: ImUrX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376645#issuecomment-2614055757
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 153d4d9e0882..63753b003058 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7566,9 +7566,9 @@ with pkgs;
-   electron_32 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_32 then electron-source.electron_32 else electron_32-bin;
-   electron_33 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_33 then electron-source.electron_33 else electron_33-bin;
-   electron_34 = electron_34-bin;
--  electron = electron_33;
--  electron-bin = electron_33-bin;
--  electron-chromedriver = electron-chromedriver_33;
-+  electron = electron_34;
-+  electron-bin = electron_34-bin;
-+  electron-chromedriver = electron-chromedriver_34;
- 
-   autoconf = callPackage ../development/tools/misc/autoconf { };
-   autoconf213 = callPackage ../development/tools/misc/autoconf/2.13.nix { };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376645`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fwts

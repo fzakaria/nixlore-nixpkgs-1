@@ -1,81 +1,62 @@
-From: "aucub" <78630225+aucub@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ignition: init at 1.1.0
-Date: Sat, 25 Jan 2025 16:50:37 +0000
-Message-ID: <376747.patch.2877009d5fc1@nixpkgs.nixlore.dev>
-In-Reply-To: <376747@nixpkgs.nixlore.dev>
-References: <376747@nixpkgs.nixlore.dev>
+Subject: Package request: kq
+Date: Sat, 25 Jan 2025 16:52:12 +0000
+Message-ID: <376748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376747/commits/2877009d5fc1ce4bde9b038827610731efc82f47
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376748
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ig/ignition/package.nix | 56 ++++++++++++++++++++++++++++
- 1 file changed, 56 insertions(+)
- create mode 100644 pkgs/by-name/ig/ignition/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ig/ignition/package.nix b/pkgs/by-name/ig/ignition/package.nix
-new file mode 100644
-index 000000000000..c1d2695364bf
---- /dev/null
-+++ b/pkgs/by-name/ig/ignition/package.nix
-@@ -0,0 +1,56 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  meson,
-+  blueprint-compiler,
-+  gjs,
-+  glib,
-+  gtk3,
-+  desktop-file-utils,
-+  ninja,
-+  libadwaita,
-+  pkg-config,
-+  cmake,
-+  appstream,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "ignition";
-+  version = "1.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "flattool";
-+    repo = "ignition";
-+    tag = version;
-+    hash = "sha256-tkSMWXSqT+L8y3xUd16p34gF86PhJYg35/kgL2Ha4OI=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    blueprint-compiler
-+    ninja
-+    pkg-config
-+    cmake
-+    appstream
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    gjs
-+    gtk3
-+    libadwaita
-+    desktop-file-utils
-+  ];
-+
-+  dontUseCmakeConfigure = true;
-+
-+  meta = {
-+    description = "Manage your startup apps and scripts on Freedesktop Linux distros";
-+    homepage = "https://github.com/flattool/ignition";
-+    mainProgram = "io.github.flattool.Ignition";
-+    license = lib.licenses.gpl3Plus;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ aucub ];
-+  };
-+}
+- Unstable (25.05)
+
+### Describe the package
+
+> A [jq](https://stedolan.github.io/jq/)-like cli tool that can [query](https://github.com/kdl-org/kdl/blob/1.0.0/QUERY-SPEC.md) [KDL](https://kdl.dev/) document right in the command line.
+
+https://github.com/jihchi/kq
+
+### Upstream homepage
+
+https://github.com/jihchi/kq
+
+### Source URL
+
+https://github.com/jihchi/kq
+
+### License
+
+MIT
+
+### Platforms
+
+x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/376748

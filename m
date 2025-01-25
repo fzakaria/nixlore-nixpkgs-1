@@ -1,12 +1,12 @@
 From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-kcov: remove
-Date: Sat, 25 Jan 2025 11:46:52 +0000
-Message-ID: <376643.r2573999143@nixpkgs.nixlore.dev>
-In-Reply-To: <376643@nixpkgs.nixlore.dev>
-References: <376643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autoadb: remove
+Date: Sat, 25 Jan 2025 11:47:03 +0000
+Message-ID: <376640.r2573999158@nixpkgs.nixlore.dev>
+In-Reply-To: <376640@nixpkgs.nixlore.dev>
+References: <376640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376643#pullrequestreview-2573999143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376640#pullrequestreview-2573999158
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

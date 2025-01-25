@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "spencerpogo" <spencerpogo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gancio: add generic updateScript and update to 1.21.0
-Date: Fri, 24 Jan 2025 14:52:21 +0000
-Message-ID: <360430.c2612719808@nixpkgs.nixlore.dev>
-In-Reply-To: <360430@nixpkgs.nixlore.dev>
-References: <360430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] angr-management: init at 9.2.130
+Date: Sat, 25 Jan 2025 01:47:22 +0000
+Message-ID: <360310.c2613714637@nixpkgs.nixlore.dev>
+In-Reply-To: <360310@nixpkgs.nixlore.dev>
+References: <360310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360430#issuecomment-2612719808
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360310#issuecomment-2613714637
+X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #376407
+I greatly cleaned up the diff thanks to reviewers. This PR is now ready for another review, but not ready for merging yet. It depends on the sub-PRs #369305 and #370105 being merged first.

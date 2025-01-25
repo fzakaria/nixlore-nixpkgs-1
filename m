@@ -1,60 +1,52 @@
 From: "Uriel" <imurx@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] electron_34-bin: init at 34.0.2
-Date: Sat, 25 Jan 2025 18:20:05 +0000
-Message-ID: <376770.patch.af1676bc8e9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] electron-chromedriver_34: init at 34.0.2
+Date: Sat, 25 Jan 2025 18:20:06 +0000
+Message-ID: <376770.patch.920061ad0585@nixpkgs.nixlore.dev>
 In-Reply-To: <376770@nixpkgs.nixlore.dev>
 References: <376770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376770/commits/af1676bc8e9dee3e1be7a45a412826ced27b5fea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376770/commits/920061ad058535d127dd02ab63fc007196394a29
 X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/electron/binary/info.json | 11 +++++++++++
- pkgs/top-level/all-packages.nix                  |  2 ++
- 2 files changed, 13 insertions(+)
+ .../development/tools/electron/chromedriver/info.json | 11 +++++++++++
+ pkgs/top-level/all-packages.nix                       |  1 +
+ 2 files changed, 12 insertions(+)
 
-diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
-index 4d1fde322382..1b5b01a7d77f 100644
---- a/pkgs/development/tools/electron/binary/info.json
-+++ b/pkgs/development/tools/electron/binary/info.json
-@@ -86,5 +86,16 @@
-             "x86_64-linux": "13b99da4a78dae9bf0960309cd1e9476faf5f7260bbf930bd302189d490ff77c"
+diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
+index 6b459fc65606..96a57f01acd9 100644
+--- a/pkgs/development/tools/electron/chromedriver/info.json
++++ b/pkgs/development/tools/electron/chromedriver/info.json
+@@ -53,5 +53,16 @@
+             "x86_64-linux": "85e3d980a43f4792d1b6246a50dad745653c0e13b95dbc37adadc78078cfcc99"
          },
          "version": "33.3.2"
 +    },
 +    "34": {
 +        "hashes": {
-+            "aarch64-darwin": "604e5f6c706383dd7a86c3b9a59f60525c687f65907b60ccdabf43358dbb8661",
-+            "aarch64-linux": "98e711d7678670572b873aec1e4df3a2fa0002b88bc6283dbff8fc13ac401670",
-+            "armv7l-linux": "cc3bb0110fafbf5a9ef6576470b82864dacb6380cc312650d6b0cdf404ac9d9f",
++            "aarch64-darwin": "ae2ccc17a7f391869cf6cfe41d4b7c25013ccbf36861b5007fcdf62ac4db9eb0",
++            "aarch64-linux": "904c101b206e9d4de088c06ac6886563493e5abaac537cb55f129a8cfd2620c0",
++            "armv7l-linux": "0a295dc16833384dc51ac6baa0d7025f9767b587c30ac857d1461b41bc3246af",
 +            "headers": "1zcm8j3qqvy6y5jgdj9aypbqa1sq4wkk9ynj0382wnk994bzjs86",
-+            "x86_64-darwin": "3b34acc7908a311e05509cab9e1926604113e1f650b4dbe1ecfde1dbf4397c37",
-+            "x86_64-linux": "74e55edc5d7cf9e63ba61f1a670134779109fcf33990e568f1992c46c1d31b89"
++            "x86_64-darwin": "f6419dca74fcd4affeb9c4a061abc343e52031cdc36d4abb01ece2b9ee731d7c",
++            "x86_64-linux": "fba4a47b7762142f4ca01f405746b99ddb36e0860316952c2118b4b90840897d"
 +        },
 +        "version": "34.0.2"
      }
  }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 045bd2c268f3..ed6f38931292 100644
+index ed6f38931292..153d4d9e0882 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7545,6 +7545,7 @@ with pkgs;
-     electron_31-bin
-     electron_32-bin
-     electron_33-bin
-+    electron_34-bin
+@@ -7554,6 +7554,7 @@ with pkgs;
+     electron-chromedriver_31
+     electron-chromedriver_32
+     electron-chromedriver_33
++    electron-chromedriver_34
      ;
  
-   inherit (callPackages ../development/tools/electron/chromedriver { })
-@@ -7563,6 +7564,7 @@ with pkgs;
-   electron_31 = electron_31-bin;
-   electron_32 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_32 then electron-source.electron_32 else electron_32-bin;
-   electron_33 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_33 then electron-source.electron_33 else electron_33-bin;
-+  electron_34 = electron_34-bin;
-   electron = electron_33;
-   electron-bin = electron_33-bin;
-   electron-chromedriver = electron-chromedriver_33;
+   electron_24 = electron_24-bin;

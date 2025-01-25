@@ -1,16 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mmctl: 9.11.7 -> 9.11.8
+Subject: [PATCH 1/1] mmctl: 9.11.7 -> 9.11.8
 Date: Sat, 25 Jan 2025 07:22:52 +0000
-Message-ID: <376561.c2613823283@nixpkgs.nixlore.dev>
-In-Reply-To: <376561@nixpkgs.nixlore.dev>
-References: <376561@nixpkgs.nixlore.dev>
+Message-ID: <376596.patch.cdc9e88f7014@nixpkgs.nixlore.dev>
+In-Reply-To: <376596@nixpkgs.nixlore.dev>
+References: <376596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376561#issuecomment-2613823283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376596/commits/cdc9e88f7014d9178021c891eea1ac373c19614b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #376596
+(cherry picked from commit 6d212a99e56ff7e6c044c890984e68d3a90e499a)
+---
+ pkgs/by-name/ma/mattermost/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
+index 915cda74b552..6182319f49b6 100644
+--- a/pkgs/by-name/ma/mattermost/package.nix
++++ b/pkgs/by-name/ma/mattermost/package.nix
+@@ -17,8 +17,8 @@
+     #
+     # Ensure you also check ../mattermostLatest/package.nix.
+     regex = "^v(9\\.11\\.[0-9]+)$";
+-    version = "9.11.7";
+-    srcHash = "sha256-KeGpYy3jr7/B2mtBk9em2MXJBJR2+Wajmvtz/yT4SG8=";
++    version = "9.11.8";
++    srcHash = "sha256-mTEAsY3Dw5n6sqLWyNfS4EGgZuUOol27UwqsZ2kEXZY=";
+     vendorHash = "sha256-alLPBfnA1o6bUUgPRqvYW/98UKR9wltmFTzKIGtVEm4=";
+     npmDepsHash = "sha256-ysz38ywGxJ5DXrrcDmcmezKbc5Y7aug9jOWUzHRAs/0=";
+   },

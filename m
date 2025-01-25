@@ -1,15 +1,16 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manga-tui: 0.4.0 -> 0.5.0
-Date: Sat, 25 Jan 2025 10:50:57 +0000
-Message-ID: <374442.merged.1737802257@nixpkgs.nixlore.dev>
-In-Reply-To: <374442@nixpkgs.nixlore.dev>
-References: <374442@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_telegram-desktop:_5.10.2_=E2=86=92_5.10.3?=
+Date: Sat, 25 Jan 2025 14:39:18 +0000
+Message-ID: <374350.c2613987204@nixpkgs.nixlore.dev>
+In-Reply-To: <374350@nixpkgs.nixlore.dev>
+References: <374350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374442
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374350#issuecomment-2613987204
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08a55ff33ae9c3aa7f926acdf4908c145a2ede0f.
+Successfully created backport PR for `release-24.11`:
+- #376719

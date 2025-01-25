@@ -1,15 +1,30 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitify: 5.17.0 -> 5.18.0
-Date: Sat, 25 Jan 2025 18:02:09 +0000
-Message-ID: <376753.c2614049507@nixpkgs.nixlore.dev>
-In-Reply-To: <376753@nixpkgs.nixlore.dev>
-References: <376753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [24.11] vst2-sdk: init at 2018-06-11
+Date: Sat, 25 Jan 2025 18:02:44 +0000
+Message-ID: <376760.c2614049687@nixpkgs.nixlore.dev>
+In-Reply-To: <376760@nixpkgs.nixlore.dev>
+References: <376760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376753#issuecomment-2614049507
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376760#issuecomment-2614049687
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376760`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- airwave
+- bespokesynth-with-vst2
+- jackass
+- oxefmsynth
+- vst2-sdk

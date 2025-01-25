@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "jf-uu" <jf-uu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.0.14 -> 0.0.15
-Date: Sat, 25 Jan 2025 15:18:59 +0000
-Message-ID: <376642.merged.1737818339@nixpkgs.nixlore.dev>
-In-Reply-To: <376642@nixpkgs.nixlore.dev>
-References: <376642@nixpkgs.nixlore.dev>
+Subject: Re: `nodePackages` not searchable
+Date: Sat, 25 Jan 2025 15:21:26 +0000
+Message-ID: <376662.c2614000417@nixpkgs.nixlore.dev>
+In-Reply-To: <376662@nixpkgs.nixlore.dev>
+References: <376662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376642
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376662#issuecomment-2614000417
+X-GitHub-Login: jf-uu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33357d6671ac3d6e0816b10755c2257f40c311a1.
+This is probably due to `nodePackages` being marked with `dontRecurseIntoAttrs`: https://github.com/NixOS/nixpkgs/blob/33357d6671ac3d6e0816b10755c2257f40c311a1/pkgs/top-level/all-packages.nix#L4108

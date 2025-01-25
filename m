@@ -1,38 +1,20 @@
-From: "rolfschr" <rolfschr@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Building a crate that contains dangling symlinks fails
-Date: Sat, 25 Jan 2025 06:28:22 +0000
-Message-ID: <376590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nitrokey: 0.2.3 -> 0.2.4
+Date: Sat, 25 Jan 2025 06:37:21 +0000
+Message-ID: <376591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376590
-X-GitHub-Login: rolfschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376591
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This [cp](https://github.com/NixOS/nixpkgs/blob/607aeee18d5c4de0cddfdfbebd595930051c9618/pkgs/build-support/rust/import-cargo-lock.nix#L194) fails if the `tree` contains symlinks that cannot be derefenced (`-L`).
+Bot-based backport to `release-24.11`, triggered by a label in #375776.
 
-A real world use case can be found at https://github.com/NixOS/nixpkgs/pull/361181.
-
-This allows to work around the issue:
-
-```diff
-diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
-index e88931d0f383..5613248b4959 100644
---- a/pkgs/build-support/rust/import-cargo-lock.nix
-+++ b/pkgs/build-support/rust/import-cargo-lock.nix
-@@ -149,6 +149,10 @@ let
-               inherit (gitParts) url;
-               rev = gitParts.sha; # The commit SHA is always available.
-               sha256 = gitShaOutputHash.${gitParts.sha};
-+              postFetch = ''
-+                # Find and remove dangling symlinks.
-+                find $out -xtype l -print -delete
-+              '';
-             }
-           else if allowBuiltinFetchGit then
-             builtins.fetchGit {
-```
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/376590
+GitHub: https://github.com/NixOS/nixpkgs/pull/376591
+base-commit: 8c5773d5d936d0a5f0e35c442aeb1c5007f3fc87

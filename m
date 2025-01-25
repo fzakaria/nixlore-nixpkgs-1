@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot_fts_xapian: 1.8 -> 1.8.4
-Date: Sat, 25 Jan 2025 01:19:26 +0000
-Message-ID: <370132.merged.1737767966@nixpkgs.nixlore.dev>
-In-Reply-To: <370132@nixpkgs.nixlore.dev>
-References: <370132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.manga-ocr: 0.1.13 -> 0.1.14
+Date: Sat, 25 Jan 2025 06:45:10 +0000
+Message-ID: <370137.rc1929488445@nixpkgs.nixlore.dev>
+In-Reply-To: <370137.rc1929028641@nixpkgs.nixlore.dev>
+References: <370137@nixpkgs.nixlore.dev> <370137.rc1929028641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370132
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370137#discussion_r1929488445
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db22c50365535eb018385c4c0ad8b88b42eb106c.
+> diff --git a/pkgs/development/python-modules/manga-ocr/default.nix b/pkgs/development/python-modules/manga-ocr/default.nix
+> @@ -8,15 +8,15 @@ with python3Packages;
+>  
+>  buildPythonPackage rec {
+>    pname = "manga-ocr";
+> -  version = "0.1.13";
+> +  version = "0.1.14";
+>    disabled = pythonOlder "3.7";
+
+Removed, thanks!

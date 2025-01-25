@@ -1,15 +1,48 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.yosys: 0.48 -> 0.49
-Date: Sat, 25 Jan 2025 12:58:15 +0000
-Message-ID: <375592.merged.1737809895@nixpkgs.nixlore.dev>
-In-Reply-To: <375592@nixpkgs.nixlore.dev>
-References: <375592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graalvmPackages.graalvm-ce: 23.0.1 -> 23.0.2
+Date: Sat, 25 Jan 2025 13:10:46 +0000
+Message-ID: <375758.c2613962074@nixpkgs.nixlore.dev>
+In-Reply-To: <375758@nixpkgs.nixlore.dev>
+References: <375758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375758#issuecomment-2613962074
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e683fee3f707916d10de1c6d61f6f7555dbd6dff.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375758`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 23 packages built:
+
+- babashka
+- babashka-unwrapped
+- bbin
+- certificate-ripper
+- clj-kondo
+- cljfmt
+- clojure-lsp
+- cq
+- dapl-native
+- dbqn-native
+- graalvmPackages.graalvm-ce
+- graalvmPackages.graalvm-ce-musl
+- jet
+- mvnd
+- neil
+- scala-update
+- tests.writers.bin.babashka
+- tests.writers.simple.babashka
+- tests.writers.wrapping.babashka
+- tests.writers.wrapping.babashka-bin
+- vscode-extensions.betterthantomorrow.calva
+- yamlscript
+- zprint

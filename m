@@ -1,24 +1,19 @@
 From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.manga-ocr: 0.1.13 -> 0.1.14
-Date: Sat, 25 Jan 2025 06:45:10 +0000
-Message-ID: <370137.rc1929488445@nixpkgs.nixlore.dev>
-In-Reply-To: <370137.rc1929028641@nixpkgs.nixlore.dev>
-References: <370137@nixpkgs.nixlore.dev> <370137.rc1929028641@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jan 2025 06:47:05 +0000
+Message-ID: <370137.c2613813673@nixpkgs.nixlore.dev>
+In-Reply-To: <370137@nixpkgs.nixlore.dev>
+References: <370137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370137#discussion_r1929488445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370137#issuecomment-2613813673
 X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/manga-ocr/default.nix b/pkgs/development/python-modules/manga-ocr/default.nix
-> @@ -8,15 +8,15 @@ with python3Packages;
->  
->  buildPythonPackage rec {
->    pname = "manga-ocr";
-> -  version = "0.1.13";
-> +  version = "0.1.14";
->    disabled = pythonOlder "3.7";
+Appreciate the review!
 
-Removed, thanks!
+I made both the changes you suggest since they're both trivial enough it seems fine to just stick em in the version bump commit too.
+
+I verified the `mainProgram` change worked via `nix run '.#python3Packages.manga-ocr'`, and the changelog link also seems correct now

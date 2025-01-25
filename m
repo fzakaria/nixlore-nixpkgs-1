@@ -1,17 +1,17 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circt: 1.102.0 -> 1.103.0
-Date: Sat, 25 Jan 2025 08:22:27 +0000
-Message-ID: <376593.r2573961311@nixpkgs.nixlore.dev>
-In-Reply-To: <376593@nixpkgs.nixlore.dev>
-References: <376593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] downonspot: remove
+Date: Sat, 25 Jan 2025 08:24:04 +0000
+Message-ID: <376609.r2573961465@nixpkgs.nixlore.dev>
+In-Reply-To: <376609@nixpkgs.nixlore.dev>
+References: <376609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376593#pullrequestreview-2573961311
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376609#pullrequestreview-2573961465
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: pineapplehunter <pineapplehunter@users.noreply.github.com>
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

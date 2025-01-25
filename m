@@ -1,28 +1,15 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zxpy: 1.6.3 -> 1.6.4
-Date: Sat, 25 Jan 2025 03:20:45 +0000
-Message-ID: <373098.rc1929449235@nixpkgs.nixlore.dev>
-In-Reply-To: <373098.rc1912474002@nixpkgs.nixlore.dev>
-References: <373098@nixpkgs.nixlore.dev> <373098.rc1912474002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] libgit2: 1.8.4 -> 1.9.0 (also pygit2 update)
+Date: Sat, 25 Jan 2025 06:45:50 +0000
+Message-ID: <373096.c2613813338@nixpkgs.nixlore.dev>
+In-Reply-To: <373096@nixpkgs.nixlore.dev>
+References: <373096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373098#discussion_r1929449235
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373096#issuecomment-2613813338
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zx/zxpy/package.nix b/pkgs/by-name/zx/zxpy/package.nix
-> @@ -2,35 +2,25 @@
-> [...]
-> -  fetchpatch,
->    deterministic-uname,
->  }:
-> -
-> -python3.pkgs.buildPythonApplication rec {
-> +let
-> +  version = "1.6.4";
-> +in
-
-I see, I understand your point. However, I think that `rec` should always be avoided because reevaluation occurs and leads to confusion by `rec`, is true to some extent. How an above expression is often seen in the programming languages include `let ~ in`, for example OCaml.
-But I don't have enough experience with nixpkgs, so could you let me know if there's anything I'm misunderstanding?
+rebased on top of staging to resolve conflicts with https://github.com/NixOS/nixpkgs/pull/376038 and friends. running review now. I'm going to suggest that we've done enough work to mitigate fallout from this upgrade and we should merge.

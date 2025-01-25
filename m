@@ -1,90 +1,44 @@
-From: "Petr Zahradnik" <junior@zahradnik.cz>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.skidl: 1.0.0 -> 2.0.1
-Date: Sat, 25 Jan 2025 19:25:56 +0000
-Message-ID: <376784.patch.660d7d209ad5@nixpkgs.nixlore.dev>
-In-Reply-To: <376784@nixpkgs.nixlore.dev>
-References: <376784@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/4]_python3.pkgs.dataclass-wizard:_0.22.2_=E2=86=92_0.3?= =?utf-8?q?5.0?=
+Date: Sat, 25 Jan 2025 19:30:05 +0000
+Message-ID: <376785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376784/commits/660d7d209ad5a6e4dc41a11b13ba56c3fd3d61c8
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376785
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/skidl/default.nix          | 38 ++++++++++++++-----
- 1 file changed, 29 insertions(+), 9 deletions(-)
+In `python3.pkgs.dataclass-wizard`:
+- bring up to current Python packaging conventions, as `format = "setuptools"` etc. are deprecated ;
+- refactor
+- add `updateScript`
+- 0.22.2 → 0.35.0
 
-diff --git a/pkgs/development/python-modules/skidl/default.nix b/pkgs/development/python-modules/skidl/default.nix
-index f7d4a032550b..8f28a964691f 100644
---- a/pkgs/development/python-modules/skidl/default.nix
-+++ b/pkgs/development/python-modules/skidl/default.nix
-@@ -2,10 +2,12 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  future,
-   kinparse,
-   pyspice,
-   graphviz,
-+  sexpdata,
-+  nix-update-script,
-+  pkgs,
- }:
- 
- buildPythonPackage rec {
-@@ -14,27 +16,45 @@ buildPythonPackage rec {
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
--    owner = "xesscorp";
--    repo = "skidl";
-+    owner = "devbisme";
-+    repo = pname;
-     tag = version;
--    sha256 = "sha256-EzKtXdQFB6kjaIuCYAsyFPlwmkefb5RJcnpFYCVHHb8=";
-+    hash = "sha256-EzKtXdQFB6kjaIuCYAsyFPlwmkefb5RJcnpFYCVHHb8=";
-   };
- 
-   propagatedBuildInputs = [
--    future
--    kinparse
-     pyspice
-     graphviz
-+    kinparse
-+    sexpdata
-+  ];
-+
-+  # set path to KiCad symbols
-+  KICAD8_SYMBOL_DIR = "${lib.getBin pkgs.kicad.passthru.libraries.symbols}/share/kicad/symbols";
-+  makeWrapperArgs = [
-+    "--set KICAD8_SYMBOL_DIR ${lib.getBin pkgs.kicad.passthru.libraries.symbols}/share/kicad/symbols"
-   ];
- 
--  # Checks require availability of the kicad symbol libraries.
--  doCheck = false;
-+  doInstallCheck = true;
-   pythonImportsCheck = [ "skidl" ];
-+  # check needs writes logfiles to the current working directory
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    cd $(mktemp -d);
-+    # export KICAD8_SYMBOL_DIR="${lib.getBin pkgs.kicad.passthru.libraries.symbols}/share/kicad/symbols"
-+    $out/bin/${meta.mainProgram} --version | grep -q "skidl ${version}"
-+
-+    runHook postCheck
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = with lib; {
-     description = "Module that extends Python with the ability to design electronic circuits";
-     mainProgram = "netlist_to_skidl";
--    homepage = "https://xess.com/skidl/docs/_site/";
-+    homepage = "https://devbisme.github.io/skidl/";
-+    changelog = "https://github.com/devbisme/skidl/blob/${version}/HISTORY.rst";
-     license = licenses.mit;
-     maintainers = with maintainers; [ matthuszagh ];
-   };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376785
+base-commit: ab2c765212ac06f9f25f2bf27749b35143fb7161

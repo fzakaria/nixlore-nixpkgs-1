@@ -1,15 +1,26 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stackql: 0.6.32 -> 0.6.50
-Date: Sat, 25 Jan 2025 22:46:33 +0000
-Message-ID: <371335.merged.1737845193@nixpkgs.nixlore.dev>
-In-Reply-To: <371335@nixpkgs.nixlore.dev>
-References: <371335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxlint: 0.15.3 -> 0.15.6
+Date: Sat, 25 Jan 2025 22:47:22 +0000
+Message-ID: <371420.c2614123867@nixpkgs.nixlore.dev>
+In-Reply-To: <371420@nixpkgs.nixlore.dev>
+References: <371420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371420#issuecomment-2614123867
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07c3fb873405a765e1f5d7f78f32050cb22fd210.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371420`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- oxlint

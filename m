@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] alass: remove
-Date: Sat, 25 Jan 2025 11:37:15 +0000
-Message-ID: <376639.r2573997882@nixpkgs.nixlore.dev>
-In-Reply-To: <376639@nixpkgs.nixlore.dev>
-References: <376639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] panopticon: remove
+Date: Sat, 25 Jan 2025 11:38:13 +0000
+Message-ID: <376636.r2573998004@nixpkgs.nixlore.dev>
+In-Reply-To: <376636@nixpkgs.nixlore.dev>
+References: <376636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376639#pullrequestreview-2573997882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376636#pullrequestreview-2573998004
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

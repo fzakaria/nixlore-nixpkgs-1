@@ -1,47 +1,103 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] panopticon: remove
-Date: Sat, 25 Jan 2025 10:13:47 +0000
-Message-ID: <376636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] panopticon: remove
+Date: Sat, 25 Jan 2025 10:13:48 +0000
+Message-ID: <376636.patch.ca27b6276c60@nixpkgs.nixlore.dev>
+In-Reply-To: <376636@nixpkgs.nixlore.dev>
+References: <376636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376636/commits/ca27b6276c607fa34d964fc1535bf128e997060b
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unmaintained upstream, broken for more than a year, and lockfile is too old to use fetchCargoVendor.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Unmaintained upstream, broken for more than a year, and lockfile is
+too old to use fetchCargoVendor.
 ---
+ pkgs/by-name/pa/panopticon/package.nix | 63 --------------------------
+ pkgs/top-level/aliases.nix             |  1 +
+ 2 files changed, 1 insertion(+), 63 deletions(-)
+ delete mode 100644 pkgs/by-name/pa/panopticon/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376636
-base-commit: f406cf5982a775eafb6ba1e9a51d7816cf3831e5
+diff --git a/pkgs/by-name/pa/panopticon/package.nix b/pkgs/by-name/pa/panopticon/package.nix
+deleted file mode 100644
+index 9ed89a80d126..000000000000
+--- a/pkgs/by-name/pa/panopticon/package.nix
++++ /dev/null
+@@ -1,63 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  rustPlatform,
+-  qt5,
+-  git,
+-  cmake,
+-  pkg-config,
+-  makeWrapper,
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "panopticon";
+-  version = "unstable-20171202";
+-
+-  src = fetchFromGitHub {
+-    owner = "das-labor";
+-    repo = pname;
+-    rev = "33ffec0d6d379d51b38d6ea00d040f54b1356ae4";
+-    sha256 = "1zv87nqhrzsxx0m891df4vagzssj3kblfv9yp7j96dw0vn9950qa";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    makeWrapper
+-  ];
+-  propagatedBuildInputs = with qt5; [
+-    qt5.qtbase
+-    qtdeclarative
+-    qtsvg
+-    qtquickcontrols2
+-    qtgraphicaleffects
+-    git
+-  ];
+-
+-  dontWrapQtApps = true;
+-
+-  cargoHash = "sha256-VQG7WTubznDi7trrnZIPB5SLfvYUzWxHh+z9wOdYDG4=";
+-  doCheck = false;
+-
+-  postInstall = ''
+-    mkdir -p $out/share/${pname} $out/bin
+-    cp -R qml $out/share/${pname}
+-    mv $out/bin/${pname} $out/share/${pname}
+-    chmod +x $out/share/${pname}
+-    makeWrapper $out/share/${pname}/${pname} $out/bin/${pname}
+-  '';
+-
+-  meta = with lib; {
+-    description = "Libre cross-platform disassembler";
+-    longDescription = ''
+-      Panopticon is a cross platform disassembler for reverse
+-      engineering written in Rust. It can disassemble AMD64,
+-      x86, AVR and MOS 6502 instruction sets and open ELF files.
+-      Panopticon comes with Qt GUI for browsing and annotating
+-      control flow graphs.
+-    '';
+-    license = with licenses; [ gpl3 ];
+-    maintainers = with maintainers; [ leenaars ];
+-    broken = true; # Added 2024-03-16
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index af905e1b5a9c..ddb8c8becf21 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1047,6 +1047,7 @@ mapAliases {
+   PageEdit = pageedit; # Added 2024-01-21
+   p2pvc = throw "p2pvc has been removed as it is unmaintained upstream and depends on OpenCV 2"; # Added 2024-08-20
+   packet-cli = throw "'packet-cli' has been renamed to/replaced by 'metal-cli'"; # Converted to throw 2024-10-17
++  panopticon = throw "'panopticon' has been removed because it is unmaintained upstream"; # Added 2025-01-25
+   paperoni = throw "paperoni has been removed, because it is unmaintained"; # Added 2024-07-14
+   paperless = throw "'paperless' has been renamed to/replaced by 'paperless-ngx'"; # Converted to throw 2024-10-17
+   paperless-ng = paperless-ngx; # Added 2022-04-11

@@ -1,15 +1,18 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "Nycz-lab" <Nycz-lab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idris2Packages.buildIdris: add retroactive support for building a whole dependency tree with source
-Date: Wed, 22 Jan 2025 16:14:40 +0000
-Message-ID: <351520.merged.1737562480@nixpkgs.nixlore.dev>
-In-Reply-To: <351520@nixpkgs.nixlore.dev>
-References: <351520@nixpkgs.nixlore.dev>
+Subject: Re: Gamescope cannot be used to launch Steam games
+Date: Sat, 25 Jan 2025 13:01:31 +0000
+Message-ID: <351516.c2613959328@nixpkgs.nixlore.dev>
+In-Reply-To: <351516@nixpkgs.nixlore.dev>
+References: <351516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351520
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351516#issuecomment-2613959328
+X-GitHub-Login: Nycz-lab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1eb4ffeb439151d1063b81e9dc4b31e67659a8c1.
+@DavidTruby using the same config my performance still degrades after 30min.
+Also ananicy logs :
+`add_pid_to_cgroup: cgroup error: couldn't add task to cgroup /sys/fs/cgroup/cgroup.procs (Invalid Argument)`
+on startup quite a few times

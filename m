@@ -1,15 +1,15 @@
-From: "david-r-cox" <david-r-cox@users.noreply.github.com>
+From: "dvcorreia" <dvcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.magenta-nvim: init at 2025-01-24
-Date: Sat, 25 Jan 2025 01:00:29 +0000
-Message-ID: <376542.c2613686885@nixpkgs.nixlore.dev>
-In-Reply-To: <376542@nixpkgs.nixlore.dev>
-References: <376542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copywrite: 0.19.0 -> 0.20.0
+Date: Sat, 25 Jan 2025 01:02:25 +0000
+Message-ID: <376554.c2613687976@nixpkgs.nixlore.dev>
+In-Reply-To: <376554@nixpkgs.nixlore.dev>
+References: <376554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376542#issuecomment-2613686885
-X-GitHub-Login: david-r-cox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376554#issuecomment-2613687976
+X-GitHub-Login: dvcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure how all 7 of you got tagged as reviewers... apologies.
+`commitHash` needs to be manually updated to match the tag release

@@ -1,35 +1,29 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just: 1.38.0 -> 1.39.0
-Date: Sat, 25 Jan 2025 19:10:54 +0000
-Message-ID: <376730.c2614069703@nixpkgs.nixlore.dev>
-In-Reply-To: <376730@nixpkgs.nixlore.dev>
-References: <376730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] r8126: init at 10.014.01
+Date: Sat, 25 Jan 2025 19:16:03 +0000
+Message-ID: <376766.rc1929595880@nixpkgs.nixlore.dev>
+In-Reply-To: <376766.patch.6853dcf3c8ac@nixpkgs.nixlore.dev>
+References: <376766@nixpkgs.nixlore.dev> <376766.patch.6853dcf3c8ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376730#issuecomment-2614069703
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376766#discussion_r1929595880
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/os-specific/linux/r8126/default.nix b/pkgs/os-specific/linux/r8126/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +
+> +  # This is a mirror. The original website[1] doesn't allow non-interactive
+> +  # downloads.
+> +  # [1] https://www.realtek.com/Download/List?cate_id=584
+> +  src = fetchFromGitHub {
+> +    owner = "openwrt";
+> +    repo = "rtl8126";
+> +    rev = finalAttrs.version;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 376730`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 10 packages built:
-
-- aba
-- celeste
-- dogdns
-- dogdns.man
-- just
-- just.doc
-- just.man
-- kabeljau
-- ssh-openpgp-auth
-- sshd-openpgp-auth
+```suggestion
+    tag = finalAttrs.version;
+```

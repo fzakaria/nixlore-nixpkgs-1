@@ -1,49 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clorinde: init at 0.11.2
-Date: Sat, 25 Jan 2025 17:23:01 +0000
-Message-ID: <375170.c2614037349@nixpkgs.nixlore.dev>
-In-Reply-To: <375170@nixpkgs.nixlore.dev>
-References: <375170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] 2025-01-19: major updates
+Date: Sat, 25 Jan 2025 17:32:25 +0000
+Message-ID: <375144.c2614040286@nixpkgs.nixlore.dev>
+In-Reply-To: <375144@nixpkgs.nixlore.dev>
+References: <375144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375170#issuecomment-2614037349
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144#issuecomment-2614040286
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 375170`
-
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/12966924078
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- clorinde
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- clorinde
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- clorinde
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- clorinde
+https://shells.darmstadt.ccc.de/~hexa/625.html

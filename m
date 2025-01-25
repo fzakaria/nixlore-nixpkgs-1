@@ -1,67 +1,47 @@
-From: "Colin" <colin@uninsane.org>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mutter: fix cross compilation
-Date: Sat, 25 Jan 2025 22:23:36 +0000
-Message-ID: <376815.patch.8284224ee718@nixpkgs.nixlore.dev>
-In-Reply-To: <376815@nixpkgs.nixlore.dev>
-References: <376815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.crc32c: 2.4 -> 2.7.1
+Date: Sat, 25 Jan 2025 22:26:11 +0000
+Message-ID: <376816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376815/commits/8284224ee718e859a228f2993f4bd0a07f5e1494
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376816
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-custom glib-compile-schemas postInstall is no longer required,
-as upstream ships its own install script which performs this step.
----
- pkgs/by-name/mu/mutter/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Routine update [changelog](https://github.com/ICRAR/crc32c/blob/master/CHANGELOG.md#271)
 
-diff --git a/pkgs/by-name/mu/mutter/package.nix b/pkgs/by-name/mu/mutter/package.nix
-index e0fc11bb8223..074b1cccb387 100644
---- a/pkgs/by-name/mu/mutter/package.nix
-+++ b/pkgs/by-name/mu/mutter/package.nix
-@@ -17,6 +17,7 @@
-   xvfb-run,
-   libadwaita,
-   libxcvt,
-+  libGL,
-   libICE,
-   libX11,
-   libXcomposite,
-@@ -106,6 +107,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     desktop-file-utils
-     gettext
-+    glib
-     libxcvt
-     meson
-     ninja
-@@ -133,6 +135,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libdrm
-     libei
-     libdisplay-info
-+    libGL
-     libgudev
-     libinput
-     libstartup_notification
-@@ -175,10 +178,6 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail "libadwaita-1.so.0" "${libadwaita}/lib/libadwaita-1.so.0"
-   '';
- 
--  postInstall = ''
--    ${glib.dev}/bin/glib-compile-schemas "$out/share/glib-2.0/schemas"
--  '';
--
-   postFixup = ''
-     # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
-     # TODO: Move this into a directory devhelp can find.
-@@ -189,6 +188,7 @@ stdenv.mkDerivation (finalAttrs: {
-   PKG_CONFIG_UDEV_UDEVDIR = "${placeholder "out"}/lib/udev";
- 
-   separateDebugInfo = true;
-+  strictDeps = true;
- 
-   passthru = {
-     libdir = "${finalAttrs.finalPackage}/lib/mutter-15";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376816
+base-commit: e8c30997398f48b0d31691b76a076ea2f0cb76fb

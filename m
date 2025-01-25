@@ -1,22 +1,19 @@
 From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] electron_32-bin: 32.2.8 -> 32.3.0
-Date: Sat, 25 Jan 2025 16:42:26 +0000
-Message-ID: <376745.patch.fca5b2ef00a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] electron_33-bin: 33.3.1 -> 33.3.2
+Date: Sat, 25 Jan 2025 16:42:27 +0000
+Message-ID: <376745.patch.517c9d05bb04@nixpkgs.nixlore.dev>
 In-Reply-To: <376745@nixpkgs.nixlore.dev>
 References: <376745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376745/commits/fca5b2ef00a80877e832e81284f10ceedb7f3fa3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376745/commits/517c9d05bb049f6ba2d97fba262442e6ca3b4bc7
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v32.3.0
-- Diff: https://github.com/electron/electron/compare/refs/tags/v32.2.8...v32.3.0
-- Fixes CVE-2024-12693
-- Fixes CVE-2024-12694
-- Fixes CVE-2024-12695
+- Changelog: https://github.com/electron/electron/releases/tag/v33.3.2
+- Diff: https://github.com/electron/electron/compare/refs/tags/v33.3.1...v33.3.2
 - Fixes CVE-2025-0434
 - Fixes CVE-2025-0436
 - Fixes CVE-2025-0437
@@ -25,28 +22,27 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
-index b380af0f99f6..98632385c8d9 100644
+index 98632385c8d9..4d1fde322382 100644
 --- a/pkgs/development/tools/electron/binary/info.json
 +++ b/pkgs/development/tools/electron/binary/info.json
-@@ -67,14 +67,14 @@
-     },
-     "32": {
-         "hashes": {
--            "aarch64-darwin": "39d5298563ec488b3b329c9ad6e4f40e941a7326e82683a588d2f103a6f7dd78",
--            "aarch64-linux": "67782c4208cb64347552c003ded53ae993af8de16fadd19fd43105d1b592971f",
--            "armv7l-linux": "e1ace6669dc5aa9696b6f37af0d1210125e96ebda4dbb82496896047191a1810",
--            "headers": "0qw1nfi0c53d346lchmya6dr0l3c94ssdbazbr547qih2njc7jbz",
--            "x86_64-darwin": "91cb09191798606e4666952f8bb01d4851eab68973874ba5e26d6c7d1287b3be",
--            "x86_64-linux": "b01f9f5fcef719f0d76dc2f61c3f5a5b411970e425639de65aa823804918ce22"
-+            "aarch64-darwin": "7b0071f5162fe81cc020e76b3e71aa18e5e888edacca6a0c92f389199097534c",
-+            "aarch64-linux": "292740690b445bf8e3b13c37c74ff2c9820e8d30f6d0ac8e03a62421746f189c",
-+            "armv7l-linux": "efc6bfdbd92e76cde23bfa0967809593ae32e74ed1897765f1105e3761db9478",
-+            "headers": "0pmgcns26pvvp7ihqkl9llpdr8l871p7m6r72scia93siwnyvrvv",
-+            "x86_64-darwin": "a7070ea98e5a4c5d53b2184229428d29109682165be62b17faf0bcdd9547174f",
-+            "x86_64-linux": "8fb72c1d19a51552438eb42fdaae915643c2e310fa3090d8d5293ad6fc94b8c5"
-         },
--        "version": "32.2.8"
-+        "version": "32.3.0"
+@@ -78,13 +78,13 @@
      },
      "33": {
          "hashes": {
+-            "aarch64-darwin": "f5886daefc3ea8851a087eafd23826337f97e0e921256a70f887c8acc8128bca",
+-            "aarch64-linux": "b428ecca13d4ffc05c28e28759a310f317e4e89b05e9a30ba07e0d58fbaedef5",
+-            "armv7l-linux": "e9e74509304e87a889bc59fe86eb2efc901d3c43b02d18acd5a9ba07800334a5",
+-            "headers": "054d8hkm8kvknwamcblpyvgzmfqwb954x6gxgi0ma9xym8dl2qks",
+-            "x86_64-darwin": "2d6015ff12c8b712b7e928dd163c1fd0e4c988665ce626c441ceb97753d48e1d",
+-            "x86_64-linux": "cdca6f9ec2f98708dcbcb8baba3d0521e15ed4e5aab68b2d1c6668f99faafc38"
++            "aarch64-darwin": "4c7ffa4927aec31912ae2047d8d6c33e801501e4b576c724947866da9346110c",
++            "aarch64-linux": "c55b6b66fe8018e0e05953cd794735782f05b7e3b2a117a86413eafcedfda7ef",
++            "armv7l-linux": "2e7f915c71b11e6cc1ec46aee8f87c28fdd029a0a90a9196117a8f0c7aa81aa8",
++            "headers": "07m9p2nz0rzl3asq466kqzdq1bdmlvxb5slrr24dj9awijlyrrb6",
++            "x86_64-darwin": "fa451db2991506cacebd2a836e84ca7eff73770ed987d5b958f9854637c12d3d",
++            "x86_64-linux": "13b99da4a78dae9bf0960309cd1e9476faf5f7260bbf930bd302189d490ff77c"
+         },
+-        "version": "33.3.1"
++        "version": "33.3.2"
+     }
+ }

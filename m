@@ -1,34 +1,19 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Revert "linux_latest: pin to 6.12, out of tree modules are broken"
-Date: Sat, 25 Jan 2025 10:50:58 +0000
-Message-ID: <376651.patch.2acdb16155bc@nixpkgs.nixlore.dev>
-In-Reply-To: <376651@nixpkgs.nixlore.dev>
-References: <376651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.96.2.24355 -> 1.96.4.25017
+Date: Sat, 25 Jan 2025 10:53:49 +0000
+Message-ID: <376566.r2573992139@nixpkgs.nixlore.dev>
+In-Reply-To: <376566@nixpkgs.nixlore.dev>
+References: <376566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376651/commits/2acdb16155bc808228aaa11e687199d06a34f56b
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376566#pullrequestreview-2573992139
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 07afafcfd05a5d2ddc240551b2aa397162311f27.
+Approved.
 
-The relevant fix (#376078) got backported in the previous two commits.
----
- pkgs/top-level/linux-kernels.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+works for me on x86_64-linux
 
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index b8bb4db945dd..5396d1d922a0 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -715,7 +715,7 @@ in {
-   packageAliases = {
-     linux_default = packages.linux_6_6;
-     # Update this when adding the newest kernel major version!
--    linux_latest = packages.linux_6_12;
-+    linux_latest = packages.linux_6_13;
-     linux_mptcp = throw "'linux_mptcp' has been moved to https://github.com/teto/mptcp-flake";
-     linux_rt_default = packages.linux_rt_5_15;
-     linux_rt_latest = packages.linux_rt_6_6;
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

@@ -1,45 +1,37 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] orz: 1.6.2 -> 1.6.2-unstable-2024-11-08
-Date: Sat, 25 Jan 2025 11:15:48 +0000
-Message-ID: <376659.patch.a76855f538c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] orz: useFetchCargoVendor
+Date: Sat, 25 Jan 2025 11:15:49 +0000
+Message-ID: <376659.patch.2e6abef5738a@nixpkgs.nixlore.dev>
 In-Reply-To: <376659@nixpkgs.nixlore.dev>
 References: <376659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376659/commits/a76855f538c487c23b2d910b3943c1569724f65b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376659/commits/2e6abef5738adefd2f868ee2c46bfd3da24f09ea
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Last upstream release was in 2020.  Untested, but required for
-fetchCargoVendor compatibility.
+Cargo 1.84.0 seems to have changed the output format of cargo vendor
+again, once again invalidating fetchCargoTarball FOD hashes.  It's
+time to fix this once and for all, switching across the board to
+fetchCargoVendor, which is not dependent on cargo vendor's output
+format.
 ---
- pkgs/by-name/or/orz/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/or/orz/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/or/orz/package.nix b/pkgs/by-name/or/orz/package.nix
-index 6acd6736266d..3c460dc674d5 100644
+index 3c460dc674d5..d29a891692ce 100644
 --- a/pkgs/by-name/or/orz/package.nix
 +++ b/pkgs/by-name/or/orz/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "orz";
--  version = "1.6.2";
-+  version = "1.6.2-unstable-2024-11-08";
- 
-   src = fetchFromGitHub {
-     owner = "richox";
-     repo = "orz";
--    rev = "v${version}";
--    hash = "sha256-Yro+iXlg18Pj/AkU4IjvgA88xctK65yStfTilz+IRs0=";
-+    rev = "c828a50f18a309d4715741056db74941e6a98867";
-+    hash = "sha256-PVso4ufBwxhF1yhzIkIwSbRJdnH9h8gn3nreWQJDMn4=";
+@@ -16,7 +16,8 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-PVso4ufBwxhF1yhzIkIwSbRJdnH9h8gn3nreWQJDMn4=";
    };
  
--  cargoHash = "sha256-aUsRbIajBP6esjW7Wj7mqIkbYUCbZ2GgxjRXMPTnHYg=";
-+  cargoHash = "sha256-xCPj8GPTO168g9tg75qfkUtGbDCmyFDP4c/gygpEMXE=";
+-  cargoHash = "sha256-xCPj8GPTO168g9tg75qfkUtGbDCmyFDP4c/gygpEMXE=";
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-vbhK4jHNhCI1nFv2pVOtjlxQe+b7NMP14z2Tk+no8Vs=";
  
    outputs = [
      "out"

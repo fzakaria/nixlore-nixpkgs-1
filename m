@@ -1,47 +1,47 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nextcloud: expose finalPackage
-Date: Sat, 25 Jan 2025 22:40:33 +0000
-Message-ID: <376818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nextcloud: expose finalPackage
+Date: Sat, 25 Jan 2025 22:40:34 +0000
+Message-ID: <376818.patch.8688bb5ab042@nixpkgs.nixlore.dev>
+In-Reply-To: <376818@nixpkgs.nixlore.dev>
+References: <376818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376818/commits/8688bb5ab0424598269438c667d1a93e21cc09dc
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-users might want to use `services.nextcloud` without nginx but other webservers. This way they can read the `webroot` and reuse it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-apps/nextcloud.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376818
-base-commit: 09d63b645f771864218c038fd2f5a9c45810c71e
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index aa9f074a6178..7e884357cbc8 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -305,6 +305,15 @@ in {
+       example = "php82";
+     };
+ 
++    finalPackage = mkOption {
++      type = types.package;
++      readOnly = true;
++      description = ''
++        Package to the finalized Nextcloud package, including all installed apps.
++        This is automatically set by the module.
++      '';
++    };
++
+     maxUploadSize = mkOption {
+       default = "512M";
+       type = types.str;
+@@ -925,6 +934,8 @@ in {
+         "L+ ${datadir}/config/override.config.php - - - - ${overrideConfig}"
+       ];
+ 
++      services.nextcloud.finalPackage = webroot;
++
+       systemd.services = {
+         # When upgrading the Nextcloud package, Nextcloud can report errors such as
+         # "The files of the app [all apps in /var/lib/nextcloud/apps] were not replaced correctly"

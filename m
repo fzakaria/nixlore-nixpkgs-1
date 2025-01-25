@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add CPU model support to target platform
-Date: Thu, 23 Jan 2025 19:03:27 +0000
-Message-ID: <313539.closed.1737659007@nixpkgs.nixlore.dev>
-In-Reply-To: <313539@nixpkgs.nixlore.dev>
-References: <313539@nixpkgs.nixlore.dev>
+Subject: Re: pkgsCross.mingw32 binaries with C++ fail to run: "libstdc++-6.dll failed to initialize
+Date: Sat, 25 Jan 2025 10:28:23 +0000
+Message-ID: <313114.c2613918468@nixpkgs.nixlore.dev>
+In-Reply-To: <313114@nixpkgs.nixlore.dev>
+References: <313114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313539
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313114#issuecomment-2613918468
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+While this still fails on 24.11, the problem was apparently resolved on unstable.

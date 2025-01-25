@@ -1,20 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zig: fix darwin SDK lookup
-Date: Sat, 25 Jan 2025 16:15:26 +0000
-Message-ID: <376427.c2614016774@nixpkgs.nixlore.dev>
-In-Reply-To: <376427@nixpkgs.nixlore.dev>
-References: <376427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vst2-sdk: init at 2018-06-11
+Date: Sat, 25 Jan 2025 16:15:49 +0000
+Message-ID: <376433.c2614016893@nixpkgs.nixlore.dev>
+In-Reply-To: <376433@nixpkgs.nixlore.dev>
+References: <376433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376427#issuecomment-2614016774
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376433#issuecomment-2614016893
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like the CI is broken
-
-Zig 0.11 for Linux is broken on master as well, so it's not caused by the changes of this PR:
-
-- https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.zig_0_11.x86_64-linux
-- https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.zig_0_11.aarch64-linux
+Refocused the package to only contain the VST2 SDK.

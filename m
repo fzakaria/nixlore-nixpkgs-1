@@ -1,89 +1,45 @@
-From: "David Knaack" <davidkna@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] r8126: init at 10.014.01
-Date: Sat, 25 Jan 2025 18:06:17 +0000
-Message-ID: <376766.patch.6853dcf3c8ac@nixpkgs.nixlore.dev>
-In-Reply-To: <376766@nixpkgs.nixlore.dev>
-References: <376766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] incus: 6.8.0 -> 6.9.0
+Date: Sat, 25 Jan 2025 18:08:36 +0000
+Message-ID: <376767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376766/commits/6853dcf3c8ac1492a35d54a62da2233a35286810
-X-GitHub-Login: davidkna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376767
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/r8126/default.nix | 50 ++++++++++++++++++++++++
- pkgs/top-level/linux-kernels.nix         |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/os-specific/linux/r8126/default.nix
+## Things done
 
-diff --git a/pkgs/os-specific/linux/r8126/default.nix b/pkgs/os-specific/linux/r8126/default.nix
-new file mode 100644
-index 000000000000..b0db92d7b01e
---- /dev/null
-+++ b/pkgs/os-specific/linux/r8126/default.nix
-@@ -0,0 +1,50 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  kernel,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "r8126";
-+  # On update please verify (using `diff -r`) that the source matches the
-+  # realtek version.
-+  version = "10.014.01";
-+
-+  # This is a mirror. The original website[1] doesn't allow non-interactive
-+  # downloads.
-+  # [1] https://www.realtek.com/Download/List?cate_id=584
-+  src = fetchFromGitHub {
-+    owner = "openwrt";
-+    repo = "rtl8126";
-+    tag = finalAttrs.version;
-+    hash = "sha256-NSi95L5PN+o9z7N3zFjcYk2nQjY03csUBp0saakaqlE=";
-+  };
-+
-+  hardeningDisable = [ "pic" ];
-+
-+  nativeBuildInputs = kernel.moduleBuildDependencies;
-+
-+  preBuild = ''
-+    substituteInPlace Makefile --replace-fail "BASEDIR :=" "BASEDIR ?="
-+    substituteInPlace Makefile --replace-fail "modules_install" "INSTALL_MOD_PATH=$out modules_install"
-+  '';
-+
-+  makeFlags = [
-+    "BASEDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}"
-+  ];
-+
-+  buildFlags = [ "modules" ];
-+
-+  meta = {
-+    homepage = "https://github.com/openwrt/rtl8126";
-+    downloadPage = "https://www.realtek.com/Download/List?cate_id=584";
-+    description = "Realtek r8126 driver";
-+    longDescription = ''
-+      A kernel module for Realtek 8126 5G network cards.
-+    '';
-+    license = lib.licenses.gpl2Only;
-+    platforms = lib.platforms.linux;
-+    maintainers = [ lib.maintainers.davidkna ];
-+  };
-+})
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index a63c22a7a8c9..9100b7cb4723 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -458,6 +458,8 @@ in {
- 
-     r8125 = callPackage ../os-specific/linux/r8125 { };
- 
-+    r8126 = callPackage ../os-specific/linux/r8126 { };
-+
-     r8168 = callPackage ../os-specific/linux/r8168 { };
- 
-     rtl8188eus-aircrack = callPackage ../os-specific/linux/rtl8188eus-aircrack { };
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376767
+base-commit: 9e251c2f383923ed9498a280afc037c38bff2aa9

@@ -1,47 +1,90 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] netsniff-ng: 0.6.8 -> 0.6.9
-Date: Sat, 25 Jan 2025 10:15:30 +0000
-Message-ID: <376637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libcli: 1.9.7 -> 1.10.7
+Date: Sat, 25 Jan 2025 10:15:31 +0000
+Message-ID: <376637.patch.a40b4b76efaa@nixpkgs.nixlore.dev>
+In-Reply-To: <376637@nixpkgs.nixlore.dev>
+References: <376637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376637/commits/a40b4b76efaa069d65a1a0d78d8df8c9a6cd693d
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/netsniff-ng/netsniff-ng/compare/v0.6.8...v0.6.9
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libcli/package.nix | 39 +++++++++++++++---------------
+ 1 file changed, 20 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376637
-base-commit: c046291a01149ba52f1240b9b7a6d067c1a7e358
+diff --git a/pkgs/by-name/li/libcli/package.nix b/pkgs/by-name/li/libcli/package.nix
+index 71aca93bf84b..afc41038077a 100644
+--- a/pkgs/by-name/li/libcli/package.nix
++++ b/pkgs/by-name/li/libcli/package.nix
+@@ -2,47 +2,48 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchurl,
++  fetchDebianPatch,
+   libxcrypt,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libcli";
+-  version = "1.9.7";
++  version = "1.10.7";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "08pmjhqkwldhmcwjhi2l27slf1fk6nxxfaihnk2637pqkycy8z0c";
+-    rev = "v${version}";
+-    repo = "libcli";
+     owner = "dparrish";
++    repo = "libcli";
++    rev = "V${version}";
++    hash = "sha256-ItmZfclx2mprKUOk/MwlS2w4f0ukiiPA5/QaRdGfEO8=";
+   };
+ 
+   patches = [
+-    (fetchurl {
+-      url = "https://github.com/dparrish/libcli/commit/ebc5a09db457ee1be9996711463cbbafe5ea72d5.patch";
+-      sha256 = "0szjiw3gd7by1sv924shnngfxvc98xvaqvx228b575xq93xxjcwl";
++    (fetchDebianPatch {
++      pname = "libcli";
++      version = "1.10.7";
++      debianRevision = "2";
++      patch = "02-fix-transposed-calloc-args";
++      hash = "sha256-lSZeg5h+LUIGa4DnkAmwIEs+tctCYs/tuY63hbBUjuw=";
+     })
+   ];
+ 
+-  buildInputs = [ libxcrypt ];
++  buildInputs = [
++    libxcrypt
++  ];
+ 
+   enableParallelBuilding = true;
+ 
+   makeFlags = [
+     "CC=${stdenv.cc.targetPrefix}cc"
+     "AR=${stdenv.cc.targetPrefix}ar"
+-    "PREFIX=$(out)"
+-  ];
+-
+-  env.NIX_CFLAGS_COMPILE = toString [
+-    # Needed with GCC 12
+-    "-Wno-error=address"
++    "PREFIX=${placeholder "out"}"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Emulate a Cisco-style telnet command-line interface";
+-    homepage = "http://sites.dparrish.com/libcli";
+-    license = licenses.lgpl21Plus;
+-    platforms = platforms.all;
++    homepage = "https://dparrish.com/pages/libcli";
++    license = lib.licenses.lgpl21Plus;
++    maintainers = with lib.maintainers; [ wegank ];
++    platforms = lib.platforms.linux;
+   };
+ }

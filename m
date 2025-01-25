@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] python312Packages.sqids: 0.5.0 -> 0.5.1
-Date: Sat, 25 Jan 2025 15:24:32 +0000
-Message-ID: <376595.merged.1737818672@nixpkgs.nixlore.dev>
-In-Reply-To: <376595@nixpkgs.nixlore.dev>
-References: <376595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] epilys-bb: unstable-2020-12-04 -> 0.4.4; useFetchCargoVendor
+Date: Sat, 25 Jan 2025 15:24:55 +0000
+Message-ID: <376648.r2574035701@nixpkgs.nixlore.dev>
+In-Reply-To: <376648@nixpkgs.nixlore.dev>
+References: <376648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376595
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376648#pullrequestreview-2574035701
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 9f71b8fb14165552a810967fd69c8983fdac40f4.
+Approved.
+
+Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>

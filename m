@@ -1,12 +1,12 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] graalvmPackages.graalvm-ce: 23.0.1 -> 23.0.2
-Date: Sat, 25 Jan 2025 13:10:46 +0000
-Message-ID: <375758.c2613962074@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jan 2025 13:11:39 +0000
+Message-ID: <375758.c2613962331@nixpkgs.nixlore.dev>
 In-Reply-To: <375758@nixpkgs.nixlore.dev>
 References: <375758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375758#issuecomment-2613962074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375758#issuecomment-2613962331
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,9 +19,15 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 375758`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 23 packages built:
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- dapl-native
+- dbqn-native
+- obb
+
+  :white_check_mark: 20 packages built:
 
 - babashka
 - babashka-unwrapped
@@ -31,10 +37,7 @@ Command: `nixpkgs-review pr 375758`
 - cljfmt
 - clojure-lsp
 - cq
-- dapl-native
-- dbqn-native
 - graalvmPackages.graalvm-ce
-- graalvmPackages.graalvm-ce-musl
 - jet
 - mvnd
 - neil

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clorinde: init at 0.11.2
-Date: Sat, 25 Jan 2025 20:16:40 +0000
-Message-ID: <375170.merged.1737836200@nixpkgs.nixlore.dev>
-In-Reply-To: <375170@nixpkgs.nixlore.dev>
-References: <375170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] adding niraethm as maintainer
+Date: Sat, 25 Jan 2025 20:56:54 +0000
+Message-ID: <375400.c2614097339@nixpkgs.nixlore.dev>
+In-Reply-To: <375400@nixpkgs.nixlore.dev>
+References: <375400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375170
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375400#issuecomment-2614097339
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8dbc6e8ad334ece71221e7c5e717f45a856b1a79.
+Did you intend to add the last 2 commits? If not please remove them

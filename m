@@ -1,77 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.wsdiscovery: 2.0.0 -> 2.1.2
-Date: Sat, 25 Jan 2025 13:37:50 +0000
-Message-ID: <376625.c2613968980@nixpkgs.nixlore.dev>
-In-Reply-To: <376625@nixpkgs.nixlore.dev>
-References: <376625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] photoqt: 4.7 -> 4.8
+Date: Sat, 25 Jan 2025 13:38:42 +0000
+Message-ID: <376703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376625#issuecomment-2613968980
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376703
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://gitlab.com/lspies/photoqt/-/releases/v4.8
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 376625`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 52 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- home-assistant-component-tests.onvif
-- nvc
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.model-checker
-- python312Packages.model-checker.dist
-- python312Packages.mypy-boto3-cloudtrail
-- python312Packages.mypy-boto3-cloudtrail.dist
-- python312Packages.mypy-boto3-eks
-- python312Packages.mypy-boto3-eks.dist
-- python312Packages.mypy-boto3-healthlake
-- python312Packages.mypy-boto3-healthlake.dist
-- python312Packages.mypy-boto3-ssm
-- python312Packages.mypy-boto3-ssm.dist
-- python312Packages.mypy-boto3-sso-oidc
-- python312Packages.mypy-boto3-sso-oidc.dist
-- python312Packages.mypy-boto3-transfer
-- python312Packages.mypy-boto3-transfer.dist
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
-- python312Packages.wsdiscovery
-- python312Packages.wsdiscovery.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.botocore-stubs
-- python313Packages.botocore-stubs.dist
-- python313Packages.model-checker
-- python313Packages.model-checker.dist
-- python313Packages.mypy-boto3-cloudtrail
-- python313Packages.mypy-boto3-cloudtrail.dist
-- python313Packages.mypy-boto3-eks
-- python313Packages.mypy-boto3-eks.dist
-- python313Packages.mypy-boto3-healthlake
-- python313Packages.mypy-boto3-healthlake.dist
-- python313Packages.mypy-boto3-ssm
-- python313Packages.mypy-boto3-ssm.dist
-- python313Packages.mypy-boto3-sso-oidc
-- python313Packages.mypy-boto3-sso-oidc.dist
-- python313Packages.mypy-boto3-transfer
-- python313Packages.mypy-boto3-transfer.dist
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
-- python313Packages.types-aiobotocore
-- python313Packages.types-aiobotocore.dist
-- python313Packages.wsdiscovery
-- python313Packages.wsdiscovery.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376703
+base-commit: 93641a27b0db17ee315f3016e1de88733195f39f

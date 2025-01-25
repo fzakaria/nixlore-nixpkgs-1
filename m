@@ -1,19 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] nixos/libvirt-guests: add missing dependency on libvirtd.service
-Date: Sat, 25 Jan 2025 13:41:36 +0000
-Message-ID: <376704.r2574014411@nixpkgs.nixlore.dev>
-In-Reply-To: <376704@nixpkgs.nixlore.dev>
-References: <376704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netsniff-ng: 0.6.8 -> 0.6.9
+Date: Sat, 25 Jan 2025 13:42:35 +0000
+Message-ID: <376637.r2574014548@nixpkgs.nixlore.dev>
+In-Reply-To: <376637@nixpkgs.nixlore.dev>
+References: <376637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376704#pullrequestreview-2574014411
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376637#pullrequestreview-2574014548
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Self-approved :-)
+Change looks good to me.
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

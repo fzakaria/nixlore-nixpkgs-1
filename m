@@ -1,27 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtirpc: fix undefined reference in version script with llvm bintools
-Date: Sat, 25 Jan 2025 16:00:42 +0000
-Message-ID: <374721.rc1929567914@nixpkgs.nixlore.dev>
-In-Reply-To: <374721.rc1929565938@nixpkgs.nixlore.dev>
-References: <374721@nixpkgs.nixlore.dev> <374721.rc1929565938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s2n-tls: 1.5.10 -> 1.5.11
+Date: Sat, 25 Jan 2025 16:08:37 +0000
+Message-ID: <374727.c2614014905@nixpkgs.nixlore.dev>
+In-Reply-To: <374727@nixpkgs.nixlore.dev>
+References: <374727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374721#discussion_r1929567914
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374727#issuecomment-2614014905
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libtirpc/package.nix b/pkgs/by-name/li/libtirpc/package.nix
-> @@ -6,58 +6,66 @@
-> [...]
-> +      '';
-> +    };
-> +  }
-> +  //
-> +    lib.optionalAttrs (stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17")
-> +      {
-> +        NIX_LDFLAGS = "--undefined-version";
-> +      }
-
-Changed it, I think the `configureFlags` way should work and prevent a mass rebuild.
+I built about a third of the 10k packages using nixpkgs-review on x64 Linux and encountered only a single unrelated symlink error in libiodbc. Sadly, I don't have resources to build the full environment.

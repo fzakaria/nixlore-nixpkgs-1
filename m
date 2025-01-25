@@ -1,19 +1,19 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.magenta-nvim: init at 2025-01-24
-Date: Sat, 25 Jan 2025 09:31:10 +0000
-Message-ID: <376542.c2613861891@nixpkgs.nixlore.dev>
-In-Reply-To: <376542@nixpkgs.nixlore.dev>
-References: <376542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phosh: 0.44.0 -> 0.44.1
+Date: Sat, 25 Jan 2025 10:15:51 +0000
+Message-ID: <376138.r2573986919@nixpkgs.nixlore.dev>
+In-Reply-To: <376138@nixpkgs.nixlore.dev>
+References: <376138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376542#issuecomment-2613861891
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376138#pullrequestreview-2573986919
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are looking for `fetchNpmDeps`, no?
+Approved.
 
-> Not sure how all 7 of you got tagged as reviewers... apologies.
+Test failure is unrelated (https://github.com/NixOS/nixpkgs/pull/361026#issuecomment-2551832703)
 
-That's okay. Otherwise, we wouldn't know this PR existed
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python313Packages.pyenphase: 1.23.0 -> 1.23.1
-Date: Sat, 25 Jan 2025 08:40:03 +0000
-Message-ID: <376612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.msgraph-sdk: 1.17.0 -> 1.18.0
+Date: Sat, 25 Jan 2025 08:40:14 +0000
+Message-ID: <376613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376613
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pyenphase/pyenphase/compare/refs/tags/v1.23.0...v1.23.1
+Diff: https://github.com/microsoftgraph/msgraph-sdk-python/compare/refs/tags/v1.17.0...v1.18.0
 
-Changelog: https://github.com/pyenphase/pyenphase/blob/v1.23.1/CHANGELOG.md
+Changelog: https://github.com/microsoftgraph/msgraph-sdk-python/blob/v1.18.0/CHANGELOG.md
 
 ## Things done
 
@@ -45,5 +45,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/376612
-base-commit: 1c5a4f2f598691c4f88f9e2a343c5f0b1de623e3
+GitHub: https://github.com/NixOS/nixpkgs/pull/376613
+base-commit: 98f2ff7779c941e87a9a1f808e4a35d5d94d6b8e

@@ -1,31 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "WeetHet" <WeetHet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] echidna 2.2.6 + fix hevm on ghc98
-Date: Sat, 25 Jan 2025 12:44:53 +0000
-Message-ID: <376526.rc1929536946@nixpkgs.nixlore.dev>
-In-Reply-To: <376526.patch.38c5d6a1a752@nixpkgs.nixlore.dev>
-References: <376526@nixpkgs.nixlore.dev> <376526.patch.38c5d6a1a752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zig: fix darwin SDK lookup
+Date: Sat, 25 Jan 2025 12:50:32 +0000
+Message-ID: <376427.rc1929537804@nixpkgs.nixlore.dev>
+In-Reply-To: <376427@nixpkgs.nixlore.dev>
+References: <376427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376526#discussion_r1929536946
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376427#discussion_r1929537804
+X-GitHub-Login: WeetHet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ec/echidna/package.nix b/pkgs/by-name/ec/echidna/package.nix
-> @@ -0,0 +1,124 @@
+> diff --git a/pkgs/development/compilers/zig/0.11/default.nix b/pkgs/development/compilers/zig/0.11/default.nix
+> @@ -58,12 +59,22 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +    lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) ''
-> +      remove-references-to -t ${warp.out} "$out/bin/echidna"
-> +      remove-references-to -t ${wreq.out} "$out/bin/echidna"
-> +    ''
-> +    # make slither-analyzer a runtime dependency
-> +    + ''
-> +      wrapProgram $out/bin/echidna \
-> +        --set PATH ${
+> +    # location, which does not work in the darwin sandbox.
+> +    # We can just provide "xcrun" instead as it is part of the darwin stdenv.
+> +    # Upstream issue: https://github.com/ziglang/zig/issues/22600
+> +    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +      substituteInPlace lib/std/zig/system/darwin.zig \
+> +        --replace-fail /usr/bin/xcrun xcrun \
+> +        --replace-fail /usr/bin/xcode-select '${lib.getExe' xcbuild "xcode-select"}'
+> +    '';
 
-Usually better instead so e.g. coreutils are still accessible.
-
-```suggestion
-        --set PREFIX PATH : ${
-```
+I don't like that this is duplicated three times over the span of three compilers. This is something unlikely to change in the future compilers as well, so this will continue to be duplicated in 0.14, 0.15, ...

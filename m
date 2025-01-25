@@ -1,20 +1,74 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-24.11] incus: fix instance unclean shutdown, add per-instance lxcfs support
-Date: Sat, 25 Jan 2025 15:06:38 +0000
-Message-ID: <376726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] incus: fix instance shutdown when softDaemonRestart enabled
+Date: Sat, 25 Jan 2025 15:06:39 +0000
+Message-ID: <376726.patch.dd7891d809a2@nixpkgs.nixlore.dev>
+In-Reply-To: <376726@nixpkgs.nixlore.dev>
+References: <376726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376726/commits/dd7891d809a28d04658a3ddf31f5eff05bdbd3ce
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #373920.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 9b660dff6d7771bae9e620ffa342794c4ff79842)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/376726
-base-commit: 136caba65ad75dbfd9c4fdea5310416af69bcb60
+ nixos/modules/virtualisation/incus.nix |  1 +
+ nixos/tests/incus/incus-tests.nix      | 17 ++++++++++++++++-
+ 2 files changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
+index 1a29e6ee104e..ead0ebb1badb 100644
+--- a/nixos/modules/virtualisation/incus.nix
++++ b/nixos/modules/virtualisation/incus.nix
+@@ -401,6 +401,7 @@ in
+         "incus.socket"
+       ];
+       requires = [ "incus.socket" ];
++      wantedBy = config.systemd.services.incus.wantedBy;
+ 
+       serviceConfig = {
+         ExecStart = "${incus-startup} start";
+diff --git a/nixos/tests/incus/incus-tests.nix b/nixos/tests/incus/incus-tests.nix
+index 04c7705efe4d..62087107739e 100644
+--- a/nixos/tests/incus/incus-tests.nix
++++ b/nixos/tests/incus/incus-tests.nix
+@@ -190,7 +190,7 @@ import ../make-test-python.nix (
+ 
+         def cleanup():
+             # avoid conflict between preseed and cleanup operations
+-            machine.wait_for_unit("incus-preseed.service")
++            machine.execute("systemctl kill incus-preseed.service")
+ 
+             instances = json.loads(machine.succeed("incus list --format json --all-projects"))
+             with subtest("Stopping all running instances"):
+@@ -301,6 +301,13 @@ import ../make-test-python.nix (
+                 machine.succeed(f"ps {pid}")
+                 machine.succeed("systemctl start incus")
+ 
++                with subtest("Instances stop with incus-startup.service"):
++                    pid = machine.succeed(f"incus info container-{variant}1 | grep 'PID'").split(":")[1].strip()
++                    machine.succeed(f"ps {pid}")
++                    machine.succeed("systemctl stop incus-startup.service")
++                    machine.wait_until_fails(f"ps {pid}", timeout=120)
++                    machine.succeed("systemctl start incus-startup.service")
++
+ 
+             cleanup()
+           ''
+@@ -360,6 +367,14 @@ import ../make-test-python.nix (
+                 machine.succeed("systemctl start incus")
+ 
+ 
++                with subtest("Instances stop with incus-startup.service"):
++                    pid = machine.succeed(f"incus info vm-{variant}1 | grep 'PID'").split(":")[1].strip()
++                    machine.succeed(f"ps {pid}")
++                    machine.succeed("systemctl stop incus-startup.service")
++                    machine.wait_until_fails(f"ps {pid}", timeout=120)
++                    machine.succeed("systemctl start incus-startup.service")
++
++
+             cleanup()
+           ''
+         ) "" initVariants)

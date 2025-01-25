@@ -1,70 +1,47 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shell-hist: remove
-Date: Sat, 25 Jan 2025 11:44:05 +0000
-Message-ID: <376668.patch.e14e3db6951e@nixpkgs.nixlore.dev>
-In-Reply-To: <376668@nixpkgs.nixlore.dev>
-References: <376668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] swapview: remove
+Date: Sat, 25 Jan 2025 11:44:47 +0000
+Message-ID: <376669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376668/commits/e14e3db6951e19932635b913e8aad0382c463db9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376669
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-6 years since the last upstream commit.  Lockfile is too old for
-fetchCargoVendor.
----
- pkgs/by-name/sh/shell-hist/package.nix | 30 --------------------------
- pkgs/top-level/aliases.nix             |  1 +
- 2 files changed, 1 insertion(+), 30 deletions(-)
- delete mode 100644 pkgs/by-name/sh/shell-hist/package.nix
+2 years since the last upstream commit.
 
-diff --git a/pkgs/by-name/sh/shell-hist/package.nix b/pkgs/by-name/sh/shell-hist/package.nix
-deleted file mode 100644
-index f906d7a9b810..000000000000
---- a/pkgs/by-name/sh/shell-hist/package.nix
-+++ /dev/null
-@@ -1,30 +0,0 @@
--{
--  lib,
--  fetchFromGitHub,
--  rustPlatform,
--}:
--
--rustPlatform.buildRustPackage {
--  pname = "shell-hist";
--  version = "0.1.0";
--
--  src = fetchFromGitHub {
--    owner = "jamesmunns";
--    repo = "shell-hist";
--    rev = "158de8c3908b49530ecd76bf6e65c210f351ef82";
--    sha256 = "0kc128xnnp1d56if70vfv0w3qnwhljhbnvzwwb7hfm3x2m0vqrqf";
--  };
--
--  cargoHash = "sha256-V/smviEa7b+2vyY2dn9MpbITnXw0HpOtPF/RPYB2TKw=";
--
--  meta = with lib; {
--    description = "Inspect your shell history";
--    homepage = "https://github.com/jamesmunns/shell-hist";
--    license = with licenses; [
--      mit # or
--      asl20
--    ];
--    maintainers = [ maintainers.spacekookie ];
--    mainProgram = "shell-hist";
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index af905e1b5a9c..e3e5df4dbb2b 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1232,6 +1232,7 @@ mapAliases {
-   sequoia = sequoia-sq; # Added 2023-06-26
-   sexp = sexpp; # Added 2023-07-03
-   inherit (libsForQt5.mauiPackages) shelf; # added 2022-05-17
-+  shell-hist = throw "'shell-hist' has been removed due to lack of upstream maintenance"; # Added 2025-01-25
-   shipyard = jumppad; # Added 2023-06-06
-   siduck76-st = st-snazzy; # Added 2024-12-24
-   signal-desktop-beta = throw "signal-desktop-beta has been removed to make the signal-desktop package easier to maintain";
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376669
+base-commit: 3ea1331a9df0dedd32dd5cc1b2c1c6a3251bcb08

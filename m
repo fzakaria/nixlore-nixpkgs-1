@@ -1,47 +1,68 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mq-cli: remove
-Date: Sat, 25 Jan 2025 11:00:14 +0000
-Message-ID: <376658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mq-cli: remove
+Date: Sat, 25 Jan 2025 11:00:15 +0000
+Message-ID: <376658.patch.561270c9474f@nixpkgs.nixlore.dev>
+In-Reply-To: <376658@nixpkgs.nixlore.dev>
+References: <376658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376658/commits/561270c9474ff03128d63802aeb6f8b6b74c8189
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-7 years since the last upstream commit.  Lockfile is too old for fetchCargoVendor.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+7 years since the last upstream commit.  Lockfile is too old for
+fetchCargoVendor.
 ---
+ pkgs/by-name/mq/mq-cli/package.nix | 28 ----------------------------
+ pkgs/top-level/aliases.nix         |  1 +
+ 2 files changed, 1 insertion(+), 28 deletions(-)
+ delete mode 100644 pkgs/by-name/mq/mq-cli/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376658
-base-commit: 08a55ff33ae9c3aa7f926acdf4908c145a2ede0f
+diff --git a/pkgs/by-name/mq/mq-cli/package.nix b/pkgs/by-name/mq/mq-cli/package.nix
+deleted file mode 100644
+index 1e3867616505..000000000000
+--- a/pkgs/by-name/mq/mq-cli/package.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{
+-  fetchFromGitHub,
+-  lib,
+-  rustPlatform,
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "mq-cli";
+-  version = "1.0.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "aprilabank";
+-    repo = "mq-cli";
+-    rev = "v${version}";
+-    sha256 = "02z85waj5jc312biv2qhbgplsggxgjmfmyv9v8b1ky0iq1mpxjw7";
+-  };
+-
+-  cargoHash = "sha256-kZox1QhMPFC5l8mJNxh6C3tiNYMgfmLyWLhkdigEs6Y=";
+-
+-  meta = with lib; {
+-    description = "CLI tool to manage POSIX message queues";
+-    homepage = "https://github.com/aprilabank/mq-cli";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ tazjin ];
+-    platforms = platforms.linux;
+-    mainProgram = "mq";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index af905e1b5a9c..b8c055e88889 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -888,6 +888,7 @@ mapAliases {
+   mpd_clientlib = throw "'mpd_clientlib' has been renamed to/replaced by 'libmpdclient'"; # Converted to throw 2024-10-17
+   mpdevil = plattenalbum; # Added 2024-05-22
+   mpg321 = throw "'mpg321' has been removed due to it being unmaintained by upstream. Consider using mpg123 instead."; # Added 2024-05-10
++  mq-cli = throw "'mq-cli' has been removed due to lack of upstream maintenance"; # Added 2025-01-25
+   mrkd = throw "'mrkd' has been removed as it is unmaintained since 2021"; # Added 2024-12-21
+   msp430NewlibCross = msp430Newlib; # Added 2024-09-06
+   mupdf_1_17 = throw "'mupdf_1_17' has been removed due to being outdated and insecure. Consider using 'mupdf' instead."; # Added 2024-08-22

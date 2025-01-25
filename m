@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] various: fix replaceVars with placeholder
-Date: Sat, 25 Jan 2025 18:01:10 +0000
-Message-ID: <376728.merged.1737828070@nixpkgs.nixlore.dev>
-In-Reply-To: <376728@nixpkgs.nixlore.dev>
-References: <376728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitify: 5.17.0 -> 5.18.0
+Date: Sat, 25 Jan 2025 18:01:45 +0000
+Message-ID: <376753.c2614049390@nixpkgs.nixlore.dev>
+In-Reply-To: <376753@nixpkgs.nixlore.dev>
+References: <376753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376728
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376753#issuecomment-2614049390
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3c0bfa826a7cb6bb1c50f1fd97d646f5190a804.
+@NixOS/nixpkgs-merge-bot merge

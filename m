@@ -1,17 +1,28 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golden-cheetah: update to qt6, add darwin
-Date: Sat, 25 Jan 2025 18:34:26 +0000
-Message-ID: <376565.c2614059325@nixpkgs.nixlore.dev>
-In-Reply-To: <376565@nixpkgs.nixlore.dev>
-References: <376565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] krita-plugin-gmic: fix and enable strictDeps
+Date: Sat, 25 Jan 2025 18:34:41 +0000
+Message-ID: <376775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376565#issuecomment-2614059325
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376775
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd prefer if we used qt6 from top-level in the package, instead of passing all the subpackages individually.
+Fixes regular strictDeps build, ref. #178468 (previously failed: https://paste.fliegendewurst.eu/KbTW+d.log)
 
-I also prefer this pattern but seem to recall being asked to do things this way in a different review. Happy to make that change!
+Cross still broken due to Qt stuff.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376775
+base-commit: 86eaa54c52ea5776643ab7a385f73f9187892b18

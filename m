@@ -1,54 +1,117 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] treewide: replace substituteAll with replaceVars (the end)
-Date: Sat, 25 Jan 2025 20:58:32 +0000
-Message-ID: <376800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] replaceVars: fail when exemption can't be found
+Date: Sat, 25 Jan 2025 20:58:33 +0000
+Message-ID: <376800.patch.2e43b87c62a2@nixpkgs.nixlore.dev>
+In-Reply-To: <376800@nixpkgs.nixlore.dev>
+References: <376800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376800/commits/2e43b87c62a2c2f179293ec3645a3688fc1e34a0
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This replaces all remaining uses of `substituteAll` (the nix function) with `replaceVars` and `replaceVarsWith` for #237216.
+This also changes stdenv's substitute --replace-fail to error out when
+the replacement is the same as the search pattern, but can't be found.
+This should not cause any problems in existing code, from what I can
+tell from grepping nixpkgs.
 
-The commit was created by:
-- Running my [ast-grep based replacer](https://github.com/technowledgy/refactor-tractor/blob/main/rules/no-substitute-all-nix.yml) for substituteAll -> replaceVars.
-- Fix everything that couldn't be done automatically.
-
-Tested with:
-- [`lint-replace-vars`](https://github.com/technowledgy/refactor-tractor/blob/main/rules/no-broken-replace-vars.yml) and
-- [`build-replace-vars`](https://github.com/technowledgy/refactor-tractor/blob/main/scripts/build-replace-vars.nu)
-
-The idea behind this approach to testing is described in https://github.com/technowledgy/refactor-tractor?tab=readme-ov-file#build-replace-vars.
-
-## How to review?
-
-Hop on the [refactor tractor](https://github.com/technowledgy/refactor-tractor):
-- checkout this branch locally
-- clone the refactor-tractor repo and enter its devshell
-- run `build-replace-vars <path-to-checked-out-nixpkgs>`
-- run `lint-replace-vars <path-to-checked-out-nixpkgs>`
-
-Right now, there will be two build failures for lua, which are being fixed in #376792 and IIRC three linter errors, which have been fixed in #376728, but haven't made their way into this PR, yet.
-
-If you want to see what's happening for the build command, do `NU_LOG_LEVEL=debug build-replace-vars ...` instead and see the expressions we're building fly by.
-
-Instead of reviewing all the changes made in this PR, you could also re-run the `no-substitute-all <nixpkgs-path>` command from that repo on the base commit of this branch - and then compare the result of that to the HEAD of this branch. This would show the manual changes I made on top, a lot less to look at. On the flip-side - you'd probably have to dig into the ast-grep rules a bit as well ;)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (via tools mentioned above)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The exception for pattern==replacement was previously introduced all the
+way back in 5ff872aa24983cf3e1cf28bb990042846c1a97ee, but this was
+apparently only used to make the check for the warning "simpler".
 ---
+ .../replace-vars/replace-vars-with.nix        | 12 ++++------
+ pkgs/stdenv/generic/setup.sh                  | 18 ++++++--------
+ pkgs/test/replace-vars/default.nix            | 24 +++++++++++++++++++
+ 3 files changed, 36 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376800
-base-commit: dfd366680e5dbfb97c454ae6b07fca3737a5bc7e
+diff --git a/pkgs/build-support/replace-vars/replace-vars-with.nix b/pkgs/build-support/replace-vars/replace-vars-with.nix
+index 14a1e6a8e1e3..42be45b6dcf1 100644
+--- a/pkgs/build-support/replace-vars/replace-vars-with.nix
++++ b/pkgs/build-support/replace-vars/replace-vars-with.nix
+@@ -58,13 +58,11 @@
+ 
+ let
+   # We use `--replace-fail` instead of `--subst-var-by` so that if the thing isn't there, we fail.
+-  subst-var-by =
+-    name: value:
+-    lib.optionals (value != null) [
+-      "--replace-fail"
+-      (lib.escapeShellArg "@${name}@")
+-      (lib.escapeShellArg value)
+-    ];
++  subst-var-by = name: value: [
++    "--replace-fail"
++    (lib.escapeShellArg "@${name}@")
++    (lib.escapeShellArg (lib.defaultTo "@${name}@" value))
++  ];
+ 
+   substitutions = lib.concatLists (lib.mapAttrsToList subst-var-by replacements);
+ 
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 4198f41aadde..958fc54f277f 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -1042,19 +1042,15 @@ substituteStream() {
+                 pattern="$2"
+                 replacement="$3"
+                 shift 3
+-                local savedvar
+-                savedvar="${!var}"
+-                eval "$var"'=${'"$var"'//"$pattern"/"$replacement"}'
+-                if [ "$pattern" != "$replacement" ]; then
+-                    if [ "${!var}" == "$savedvar" ]; then
+-                        if [ "$replace_mode" == --replace-warn ]; then
+-                            printf "substituteStream() in derivation $name: WARNING: pattern %q doesn't match anything in %s\n" "$pattern" "$description" >&2
+-                        elif [ "$replace_mode" == --replace-fail ]; then
+-                            printf "substituteStream() in derivation $name: ERROR: pattern %q doesn't match anything in %s\n" "$pattern" "$description" >&2
+-                            return 1
+-                        fi
++                if ! [[ "${!var}" == *"$pattern"* ]]; then
++                    if [ "$replace_mode" == --replace-warn ]; then
++                        printf "substituteStream() in derivation $name: WARNING: pattern %q doesn't match anything in %s\n" "$pattern" "$description" >&2
++                    elif [ "$replace_mode" == --replace-fail ]; then
++                        printf "substituteStream() in derivation $name: ERROR: pattern %q doesn't match anything in %s\n" "$pattern" "$description" >&2
++                        return 1
+                     fi
+                 fi
++                eval "$var"'=${'"$var"'//"$pattern"/"$replacement"}'
+                 ;;
+ 
+             --subst-var)
+diff --git a/pkgs/test/replace-vars/default.nix b/pkgs/test/replace-vars/default.nix
+index 7d9200a2cf08..e1cc2bf1c13d 100644
+--- a/pkgs/test/replace-vars/default.nix
++++ b/pkgs/test/replace-vars/default.nix
+@@ -119,6 +119,30 @@ let
+             grep -F "@c@" $failed/testBuildFailure.log
+             ! grep -F "@b@" $failed/testBuildFailure.log
+ 
++            touch $out
++          '';
++
++      fails-in-check-phase-with-bad-exemption =
++        runCommand "replaceVars-fails"
++          {
++            failed =
++              let
++                src = builtins.toFile "source.txt" ''
++                  @a@
++                  @b@
++                '';
++              in
++              testBuildFailure (
++                callReplaceVars src {
++                  a = "a";
++                  b = null;
++                  c = null;
++                }
++              );
++          }
++          ''
++            grep -e "ERROR: pattern @c@ doesn't match anything in file.*source.txt" $failed/testBuildFailure.log
++
+             touch $out
+           '';
+     };

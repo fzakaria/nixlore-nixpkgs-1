@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeciv: 3.1.3 -> 3.1.4
-Date: Sat, 25 Jan 2025 21:47:27 +0000
-Message-ID: <370589.merged.1737841647@nixpkgs.nixlore.dev>
-In-Reply-To: <370589@nixpkgs.nixlore.dev>
-References: <370589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages: Stackage LTS 22 -> 23; ghc: 9.6.6 -> 9.8.4
+Date: Sat, 25 Jan 2025 21:49:17 +0000
+Message-ID: <371032.c2614110305@nixpkgs.nixlore.dev>
+In-Reply-To: <371032@nixpkgs.nixlore.dev>
+References: <371032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370589
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371032#issuecomment-2614110305
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43ed01a6566a2ddb51398ce182385e2d7f817793.
+@DamienCassou Seems alright. See also 6441beaa6e4d188465fb187ef9dc8a104844922a w.r.t. future work.

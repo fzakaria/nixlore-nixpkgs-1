@@ -1,25 +1,29 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: emphasize trade-off between versionCheckHook and testers.testVersion
-Date: Fri, 24 Jan 2025 21:06:19 +0000
-Message-ID: <344321.r2573542434@nixpkgs.nixlore.dev>
-In-Reply-To: <344321@nixpkgs.nixlore.dev>
-References: <344321@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jan 2025 16:29:24 +0000
+Message-ID: <344321.rc1929571685@nixpkgs.nixlore.dev>
+In-Reply-To: <344321.patch.4762d9ba6e8c@nixpkgs.nixlore.dev>
+References: <344321@nixpkgs.nixlore.dev> <344321.patch.4762d9ba6e8c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344321#pullrequestreview-2573542434
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344321#discussion_r1929571685
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
+> @@ -169,7 +169,7 @@ The build will fail if `shellcheck` finds any issues.
+>  
+>  Checks that the output from running a command contains the specified version string in it as a whole word.
+>  
+> -NOTE: In most cases, [`versionCheckHook`](#versioncheckhook) should be preferred, but this function is provided and documented here anyway. The motivation for adding either tests would be:
+> +NOTE: This is a check you add to `passthru.tests` which is mainly run by ofborg but not hydra. If you want a version check failure to block the build altogether, then [`versionCheckHook`](#versioncheckhook) is the tool you're looking for. The motivation for adding either of these checks would be:
 
-I think this is a much better way to position both of these options. While `versionCheckHook` is in theory a safer solution, as we've had some time to let it simmer, I've personally noticed a couple things:
+The whole point of the long debate that was present in previous revisions of this PR and also in other places, was whether do we want by default, to recommend people to make a failing `--version` test block the build. The new phrasing you are suggesting indeed encapsulates the whole essence of the debate and the advantage of `versionCheckHook`, but you removed the recommendation to make a failing `--version` test block the build - which slightly defeats the original motivation for creating `versionCheckHook`.
 
-1) This is *incredibly* painful for longer builds ~~like most Rust packages~~, both when making changes to Nixpkgs and as a user overriding packages. Waiting for one to complete, only for the whole thing to be thrown away because upstream may have forgotten to bump a version or you're using a development revision isn't very fun
+I'm afraid that readers won't figure out by themselves that it is recommended for almost all packages to do block the build in case they are modified in a way that makes a `--version` check fail. Hence I'd suggest (on top of @getchoo's suggestion):
 
-2) Explaining and sometimes using the API isn't great. `testVersion` is quite comfortable with it using `meta.mainProgram`, while `versionCheckHook` requires you to not only duplicate that program name, but also provide it's full path. Of course `versionCheckHook` is also nice in that you don't need to rely on broken recursion or `finalAttrs.finalPackage` -- plus it's a bit better at detecting the actual version -- but this still a trade-off either way at the end of the day
-
-Considering that these serve the same exact purpose and should always be run prior to any merge, it's hard to say one is better for even most cases. The wording here is a lot better
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+```suggestion
+NOTE: This is a check you add to `passthru.tests`, which is mainly run by OfBorg, but not in Hydra. If you want a version check failure to block the build altogether (recommended in most cases), then [`versionCheckHook`](#versioncheckhook) is the tool you're looking for. The motivation for adding either of these checks would be:
+```

@@ -1,50 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20250122 -> 1.0.2.20250124
-Date: Sat, 25 Jan 2025 08:32:02 +0000
-Message-ID: <376319.c2613841728@nixpkgs.nixlore.dev>
-In-Reply-To: <376319@nixpkgs.nixlore.dev>
-References: <376319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rastertoezpl: init at 1.1.12
+Date: Sat, 25 Jan 2025 08:40:33 +0000
+Message-ID: <376411.rc1929503553@nixpkgs.nixlore.dev>
+In-Reply-To: <376411.patch.d65ff67488a7@nixpkgs.nixlore.dev>
+References: <376411@nixpkgs.nixlore.dev> <376411.patch.d65ff67488a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376319#issuecomment-2613841728
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376411#discussion_r1929503553
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ra/rastertoezpl/package.nix b/pkgs/by-name/ra/rastertoezpl/package.nix
+> @@ -0,0 +1,36 @@
+> +{
+> +  stdenv,
+> +  lib,
+> +  fetchurl,
+> +  cups,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 376319`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python312Packages.parsedmarc
-- python312Packages.parsedmarc.dist
-- python313Packages.parsedmarc
-- python313Packages.parsedmarc.dist
-
-  :x: 3 packages failed to build:
-
-- pretalx
-- pretalx.dist
-- pretalx.static
-
-  :white_check_mark: 12 packages built:
-
-- parsedmarc
-- parsedmarc.dist
-- python312Packages.checkdmarc
-- python312Packages.checkdmarc.dist
-- python312Packages.publicsuffixlist
-- python312Packages.publicsuffixlist.dist
-- python313Packages.checkdmarc
-- python313Packages.checkdmarc.dist
-- python313Packages.publicsuffixlist
-- python313Packages.publicsuffixlist.dist
-- trustymail
-- trustymail.dist
+If possible, package definitions should use `finalAttrs` instead of `rec`, see https://github.com/NixOS/nixpkgs/blob/0aa475546ed21629c4f5bbf90e38c846a99ec9e9/doc/stdenv/stdenv.chapter.md#fixed-point-arguments-of-mkderivation-mkderivation-recursive-attributes .

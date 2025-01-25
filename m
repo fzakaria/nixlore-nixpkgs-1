@@ -1,49 +1,58 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Joshua_Kobsch=C3=A4tzki?= <kobschaetzki@zib.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] squid: add config validation
-Date: Sat, 25 Jan 2025 17:37:34 +0000
-Message-ID: <376759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] squid: add config validation
+Date: Sat, 25 Jan 2025 17:37:35 +0000
+Message-ID: <376759.patch.bb1993232d1a@nixpkgs.nixlore.dev>
+In-Reply-To: <376759@nixpkgs.nixlore.dev>
+References: <376759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376759/commits/bb1993232d1a03128793a625305291ff18f800da
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a build-time config validation based on `pkgs.writers`. This is inspired by NGINX's config validation and intended to catch syntax errors at build-time, like a malformed ACL.
-
-The writer is kept in the module, because it will realistically only be used there, but can also be moved into `pkgs.writers`, if required.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Inspired by NGINX config validation with pkgs.writers
 ---
+ nixos/modules/services/networking/squid.nix | 21 +++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376759
-base-commit: fb8a07b82e3d8e541cd7a8bc0a0147f2c981f3fe
+diff --git a/nixos/modules/services/networking/squid.nix b/nixos/modules/services/networking/squid.nix
+index 4865718b24f7..7bcbc0ec151f 100644
+--- a/nixos/modules/services/networking/squid.nix
++++ b/nixos/modules/services/networking/squid.nix
+@@ -6,8 +6,19 @@ let
+ 
+   cfg = config.services.squid;
+ 
+-
+-  squidConfig = pkgs.writeText "squid.conf"
++  configWriter =
++    if cfg.validateConfig then
++      (
++        content:
++        pkgs.writers.makeScriptWriter {
++          check = "${cfg.package}/bin/squid -k parse -f";
++          interpreter = "${cfg.package}/bin/squid";
++        } "squid.conf" content
++      )
++    else
++      (content: pkgs.writeText "squid.conf" content);
++
++  squidConfig = configWriter
+     (if cfg.configText != null then cfg.configText else
+     ''
+     #
+@@ -111,6 +122,12 @@ in
+         description = "Whether to run squid web proxy.";
+       };
+ 
++      validateConfig = mkOption {
++        type = types.bool;
++        default = true;
++        description = "Validate config syntax.";
++      };
++
+       package = mkPackageOption pkgs "squid" { };
+ 
+       proxyAddress = mkOption {

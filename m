@@ -1,73 +1,47 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wg-bond: remove
-Date: Sat, 25 Jan 2025 12:05:39 +0000
-Message-ID: <376678.patch.ccd18bae4c8b@nixpkgs.nixlore.dev>
-In-Reply-To: <376678@nixpkgs.nixlore.dev>
-References: <376678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xxv: remove
+Date: Sat, 25 Jan 2025 12:06:06 +0000
+Message-ID: <376679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376678/commits/ccd18bae4c8b8f36e0bc7afccca23808c9279354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376679
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream repo is archived.
----
- pkgs/by-name/wg/wg-bond/package.nix | 34 -----------------------------
- pkgs/top-level/aliases.nix          |  1 +
- 2 files changed, 1 insertion(+), 34 deletions(-)
- delete mode 100644 pkgs/by-name/wg/wg-bond/package.nix
+Upstream repo has been archived since 2022.
 
-diff --git a/pkgs/by-name/wg/wg-bond/package.nix b/pkgs/by-name/wg/wg-bond/package.nix
-deleted file mode 100644
-index ab5c3eb32739..000000000000
---- a/pkgs/by-name/wg/wg-bond/package.nix
-+++ /dev/null
-@@ -1,34 +0,0 @@
--{
--  lib,
--  rustPlatform,
--  fetchFromGitLab,
--  wireguard-tools,
--  makeWrapper,
--}:
--rustPlatform.buildRustPackage rec {
--  pname = "wg-bond";
--  version = "0.2.0";
--
--  src = fetchFromGitLab {
--    owner = "cab404";
--    repo = "wg-bond";
--    rev = "v${version}";
--    hash = "sha256:04k0maxy39k7qzcsqsv1byddsmjszmnyjffrf22nzbvml83p3l0y";
--  };
--
--  cargoHash = "sha256-Itw3fnKfUW+67KKB2Y7tutGBTm3E8mGNhBL4MOGEn9o=";
--
--  nativeBuildInputs = [ makeWrapper ];
--  postInstall = ''
--    wrapProgram $out/bin/wg-bond --set PATH ${lib.makeBinPath [ wireguard-tools ]}
--  '';
--
--  meta = with lib; {
--    description = "Wireguard configuration manager";
--    homepage = "https://gitlab.com/cab404/wg-bond";
--    changelog = "https://gitlab.com/cab404/wg-bond/-/releases#v${version}";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ cab404 ];
--    mainProgram = "wg-bond";
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index af905e1b5a9c..0f876ccef91c 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1459,6 +1459,7 @@ mapAliases {
-   ''; # Add 2023-07-29
-   waypoint = throw "waypoint has been removed from nixpkgs as the upstream project was archived"; # Added 2024-04-24
-   webkitgtk = lib.warnOnInstantiate "Explicitly set the ABI version of 'webkitgtk'" webkitgtk_4_0;
-+  wg-bond = throw "'wg-bond' has been removed due to lack of upstream maintenance"; # Added 2025-01-25
-   wineWayland = wine-wayland;
-   win-virtio = virtio-win; # Added 2023-10-17
-   wkhtmltopdf-bin = wkhtmltopdf; # Added 2024-07-17
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376679
+base-commit: f406cf5982a775eafb6ba1e9a51d7816cf3831e5

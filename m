@@ -1,30 +1,15 @@
-From: "aewatt95" <aewatt95@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ardour
-Date: Sat, 25 Jan 2025 16:27:39 +0000
-Message-ID: <376099.c2614021368@nixpkgs.nixlore.dev>
-In-Reply-To: <376099@nixpkgs.nixlore.dev>
-References: <376099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vst2-sdk: init at 2018-06-11
+Date: Sat, 25 Jan 2025 16:31:32 +0000
+Message-ID: <376433.c2614022565@nixpkgs.nixlore.dev>
+In-Reply-To: <376433@nixpkgs.nixlore.dev>
+References: <376433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376099#issuecomment-2614021368
-X-GitHub-Login: aewatt95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376433#issuecomment-2614022565
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This may have something to do with the [c++ standard](https://github.com/NixOS/nixpkgs/blob/0aa475546ed21629c4f5bbf90e38c846a99ec9e9/pkgs/applications/audio/ardour/default.nix#L163) used. 
-
-As per [this thread](https://discourse.ardour.org/t/source-builders-git-master-is-now-an-unstable-pre-release-branch/110857/10) in the ardour forum by Paul Davis, C++17 is required.
-
-I am trying to build the package with 
-
-```
-...
-wafConfigureFlags = [
-    "--cxx17"
-...
-```
-
-Lets see if this helps.
-
-Edit: The build was successful and ardour starts.
+Squashed all the fixup commits, [no change](https://github.com/NixOS/nixpkgs/compare/a9a00e5fdd529b45df9ac749f828a9d143d2eeb0..c33c3066be8ee4bcb26dc329207c2836fe561df4) and not invalidating the previous review

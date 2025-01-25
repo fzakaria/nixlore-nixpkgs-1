@@ -1,17 +1,20 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golden-cheetah: update to qt6, add darwin
-Date: Sat, 25 Jan 2025 18:39:10 +0000
-Message-ID: <376565.c2614060678@nixpkgs.nixlore.dev>
-In-Reply-To: <376565@nixpkgs.nixlore.dev>
-References: <376565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] krita: switch to openexr_3
+Date: Sat, 25 Jan 2025 18:45:15 +0000
+Message-ID: <376777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376565#issuecomment-2614060678
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376777
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I also prefer this pattern but seem to recall being asked to do things this way in a different review. Happy to make that change!
+Bot-based backport to `release-24.11`, triggered by a label in #375828.
 
-The argument against doing so is that it's more awkward to override for newer versions, e.g. overriding to qt7 would be `qt6 = pkgs.qt7`. I'm generally swayed to leave an entry in all-packages for most things, but in the case of the complexity of QT though, I doubt it's really feasible to override to the next major version anyway. In this case, I think the benefit of avoiding an awkward override is outweighed by the cleanness of removing from all-packages. :) And since I'm listed as the maintainer here, I'll go with mine (and your) preference.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376777
+base-commit: 9e251c2f383923ed9498a280afc037c38bff2aa9

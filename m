@@ -1,15 +1,19 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk-flutter: useFetchCargoVendor
-Date: Sat, 25 Jan 2025 09:17:12 +0000
-Message-ID: <376512.c2613857881@nixpkgs.nixlore.dev>
-In-Reply-To: <376512@nixpkgs.nixlore.dev>
-References: <376512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.magenta-nvim: init at 2025-01-24
+Date: Sat, 25 Jan 2025 09:31:10 +0000
+Message-ID: <376542.c2613861891@nixpkgs.nixlore.dev>
+In-Reply-To: <376542@nixpkgs.nixlore.dev>
+References: <376542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376512#issuecomment-2613857881
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376542#issuecomment-2613861891
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note to reviewers: This doesn't actucally change the rustdesk-flutter package but rather the rustdesk-flutter-bridge the package depends upon
+You are looking for `fetchNpmDeps`, no?
+
+> Not sure how all 7 of you got tagged as reviewers... apologies.
+
+That's okay. Otherwise, we wouldn't know this PR existed

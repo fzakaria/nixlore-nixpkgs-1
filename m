@@ -1,15 +1,15 @@
-From: "papanito" <papanito@users.noreply.github.com>
+From: "dzervas" <dzervas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: tuxedo-keyboard-6.10.5-3.2.14.drv
-Date: Sat, 25 Jan 2025 10:13:53 +0000
-Message-ID: <337072.closed.1737800033@nixpkgs.nixlore.dev>
-In-Reply-To: <337072@nixpkgs.nixlore.dev>
-References: <337072@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: open-webui
+Date: Sat, 25 Jan 2025 16:55:03 +0000
+Message-ID: <337159.c2614029247@nixpkgs.nixlore.dev>
+In-Reply-To: <337159@nixpkgs.nixlore.dev>
+References: <337159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337072
-X-GitHub-Login: papanito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337159#issuecomment-2614029247
+X-GitHub-Login: dzervas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@Redhawk18 did you find any workarounds for this? I seem to have the same setup with you and I have the exact same issue

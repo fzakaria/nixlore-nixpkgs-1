@@ -1,17 +1,32 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semgrep{,-core}: 1.74.0 -> 1.104.0
-Date: Sat, 25 Jan 2025 11:38:41 +0000
-Message-ID: <355763.c2613937181@nixpkgs.nixlore.dev>
-In-Reply-To: <355763@nixpkgs.nixlore.dev>
-References: <355763@nixpkgs.nixlore.dev>
+Subject: Re: Replacing ofBorg with GitHub Actions
+Date: Sat, 25 Jan 2025 16:50:10 +0000
+Message-ID: <355847.c2614027773@nixpkgs.nixlore.dev>
+In-Reply-To: <355847@nixpkgs.nixlore.dev>
+References: <355847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355763#issuecomment-2613937181
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2614027773
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you rebase on the latest copy of master it might introduce the issue for your build which is working. If it continues to work I'm not sure how else the issue could be occurring 
+I got this failure when pushing a commit to a r-ryantm PR (https://github.com/NixOS/nixpkgs/pull/376432).
 
-Also sorry to be a pain but your other commits should either be squashed together or prefixed with `semgrep:` (and the bump one formatted like other update commits)
+```
+Fetching the repository
+  /usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=2 origin 9d4b004fbb88c54361ddebebb9dd9e89d36f5385
+  Error: fatal: remote error: upload-pack: not our ref 9d4b004fbb88c54361ddebebb9dd9e89d36f5385
+  The process '/usr/bin/git' failed with exit code 128
+  Waiting 12 seconds before trying again
+  /usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=2 origin 9d4b004fbb88c54361ddebebb9dd9e89d36f5385
+  Error: fatal: remote error: upload-pack: not our ref 9d4b004fbb88c54361ddebebb9dd9e89d36f5385
+  The process '/usr/bin/git' failed with exit code 128
+  Waiting 10 seconds before trying again
+  /usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=2 origin 9d4b004fbb88c54361ddebebb9dd9e89d36f5385
+  Error: fatal: remote error: upload-pack: not our ref 9d4b004fbb88c54361ddebebb9dd9e89d36f5385
+  Error: The process '/usr/bin/git' failed with exit code 128
+```
+
+Not bothering me too much, but thought people here would like to know...

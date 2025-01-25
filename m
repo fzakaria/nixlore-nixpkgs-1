@@ -1,27 +1,26 @@
-From: "WeetHet" <WeetHet@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zig: fix darwin SDK lookup
-Date: Sat, 25 Jan 2025 13:34:15 +0000
-Message-ID: <376427.rc1929543559@nixpkgs.nixlore.dev>
-In-Reply-To: <376427.rc1929537804@nixpkgs.nixlore.dev>
-References: <376427@nixpkgs.nixlore.dev> <376427.rc1929537804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] affine: 0.18.1 -> 0.19.6
+Date: Sat, 25 Jan 2025 13:34:58 +0000
+Message-ID: <376156.c2613968289@nixpkgs.nixlore.dev>
+In-Reply-To: <376156@nixpkgs.nixlore.dev>
+References: <376156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376427#discussion_r1929543559
-X-GitHub-Login: WeetHet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376156#issuecomment-2613968289
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/0.11/default.nix b/pkgs/development/compilers/zig/0.11/default.nix
-> @@ -58,12 +59,22 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    # location, which does not work in the darwin sandbox.
-> +    # We can just provide "xcrun" instead as it is part of the darwin stdenv.
-> +    # Upstream issue: https://github.com/ziglang/zig/issues/22600
-> +    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +      substituteInPlace lib/std/zig/system/darwin.zig \
-> +        --replace-fail /usr/bin/xcrun xcrun \
-> +        --replace-fail /usr/bin/xcode-select '${lib.getExe' xcbuild "xcode-select"}'
-> +    '';
+## `nixpkgs-review` result
 
-Amazing, I didn't know about that PR, sorry :(
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376156`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- affine

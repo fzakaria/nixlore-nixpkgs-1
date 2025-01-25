@@ -1,15 +1,29 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: Stackage LTS 22 -> 23; ghc: 9.6.6 -> 9.8.4
-Date: Sat, 25 Jan 2025 21:49:17 +0000
-Message-ID: <371032.c2614110305@nixpkgs.nixlore.dev>
-In-Reply-To: <371032@nixpkgs.nixlore.dev>
-References: <371032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coursier: 2.1.22 -> 2.1.24
+Date: Sat, 25 Jan 2025 21:49:41 +0000
+Message-ID: <370614.c2614110391@nixpkgs.nixlore.dev>
+In-Reply-To: <370614@nixpkgs.nixlore.dev>
+References: <370614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371032#issuecomment-2614110305
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370614#issuecomment-2614110391
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DamienCassou Seems alright. See also 6441beaa6e4d188465fb187ef9dc8a104844922a w.r.t. future work.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370614`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- coursier
+- pre-commit
+- pre-commit.dist
+- scala-runners

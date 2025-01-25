@@ -1,19 +1,53 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] television: 0.9.3 -> 0.9.4
-Date: Sat, 25 Jan 2025 20:44:52 +0000
-Message-ID: <376752.r2574084097@nixpkgs.nixlore.dev>
-In-Reply-To: <376752@nixpkgs.nixlore.dev>
-References: <376752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sops: 3.9.3 -> 3.9.4 and refactor
+Date: Sat, 25 Jan 2025 20:54:06 +0000
+Message-ID: <376788.c2614096604@nixpkgs.nixlore.dev>
+In-Reply-To: <376788@nixpkgs.nixlore.dev>
+References: <376788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376752#pullrequestreview-2574084097
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376788#issuecomment-2614096604
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-works for me on x86_64-linux
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Command: `nixpkgs-review pr 376788`
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/12968053049
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- kubernetes-helmPlugins.helm-secrets
+- sops
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- kubernetes-helmPlugins.helm-secrets
+- sops
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- kubernetes-helmPlugins.helm-secrets
+- sops
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- kubernetes-helmPlugins.helm-secrets
+- sops

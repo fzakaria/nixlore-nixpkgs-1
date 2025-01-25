@@ -1,17 +1,27 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "cherrypiejam" <cherrypiejam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] intel-compute-runtime-legacy1: init at 24.35.30872.32
-Date: Sat, 25 Jan 2025 16:49:11 +0000
-Message-ID: <369403.c2614027504@nixpkgs.nixlore.dev>
-In-Reply-To: <369403@nixpkgs.nixlore.dev>
-References: <369403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
+Date: Sat, 25 Jan 2025 18:43:21 +0000
+Message-ID: <369283.rc1929591831@nixpkgs.nixlore.dev>
+In-Reply-To: <369283.rc1929519396@nixpkgs.nixlore.dev>
+References: <369283@nixpkgs.nixlore.dev> <369283.rc1929519396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369403#issuecomment-2614027504
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1929591831
+X-GitHub-Login: cherrypiejam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I missed this PR, but is it possible to have some kind of a note, even if very belated, about this in 24.11 release notes or similar? Perhaps the [manual](https://nixos.org/manual/nixos/unstable/#sec-gpu-accel-opencl-intel) also needs updating, it currently still recommends `intel-compute-runtime` for "Gen8 and later".
+> diff --git a/maintainers/scripts/update-typst-packages.py b/maintainers/scripts/update-typst-packages.py
+> @@ -0,0 +1,213 @@
+> [...]
+> +    def source_to_nix(cls, package, version):
+> +        cmd_template = "nix-build --no-out-link -E '{}'"
+> +        cmd = [ "nix-build", "--no-out-link", "-E" ]
+> +        nix_template = Template("""\
+> +builtins.fetchurl {
+> +    url = "$url";
+> +    sha256 = "$hash";
+> +  }""")
 
-Just so that people with "legacy" hardware have something to refer to besides https://github.com/NixOS/nixpkgs/issues/356535 .
+I looked the docs and I think it is fine here. The doc says under the restricted eval mode, nix will not access any file outside of `nixPath`, which we have to, in our case, bc we are fetching packages from Typst Universe, no matter what fetchers we are using.

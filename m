@@ -1,47 +1,229 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] poedit: 3.4.4 -> 3.5.2
-Date: Sat, 25 Jan 2025 19:38:36 +0000
-Message-ID: <376787@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] poedit: move to pkgs/by-name
+Date: Sat, 25 Jan 2025 19:38:37 +0000
+Message-ID: <376787.patch.bfc192c114e3@nixpkgs.nixlore.dev>
+In-Reply-To: <376787@nixpkgs.nixlore.dev>
+References: <376787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376787/commits/bfc192c114e38051fc20a5563f677438287a1919
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/vslavik/poedit/releases/tag/v3.5.2-oss
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/po/poedit/package.nix | 90 ++++++++++++++++++++++++++++++
+ pkgs/tools/text/poedit/default.nix | 90 ------------------------------
+ pkgs/top-level/all-packages.nix    |  4 --
+ 3 files changed, 90 insertions(+), 94 deletions(-)
+ create mode 100644 pkgs/by-name/po/poedit/package.nix
+ delete mode 100644 pkgs/tools/text/poedit/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376787
-base-commit: b3ef08a73c1a2cac90857ecc926015f3bf5fddd7
+diff --git a/pkgs/by-name/po/poedit/package.nix b/pkgs/by-name/po/poedit/package.nix
+new file mode 100644
+index 000000000000..8b702994a000
+--- /dev/null
++++ b/pkgs/by-name/po/poedit/package.nix
+@@ -0,0 +1,90 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  autoconf,
++  automake,
++  libtool,
++  gettext,
++  pkg-config,
++  wxGTK32,
++  boost,
++  icu,
++  lucenepp,
++  asciidoc,
++  libxslt,
++  xmlto,
++  gtk3,
++  gtkspell3,
++  pugixml,
++  nlohmann_json,
++  hicolor-icon-theme,
++  wrapGAppsHook3,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "poedit";
++  version = "3.4.4";
++
++  src = fetchFromGitHub {
++    owner = "vslavik";
++    repo = "poedit";
++    rev = "v${version}-oss";
++    hash = "sha256-SZjsJQYJCXQendzQ2Tobg+IgkWL6lFX5YnMfruPt7UA=";
++  };
++
++  nativeBuildInputs = [
++    autoconf
++    automake
++    asciidoc
++    wrapGAppsHook3
++    libxslt
++    xmlto
++    boost
++    libtool
++    pkg-config
++  ];
++
++  buildInputs = [
++    lucenepp
++    nlohmann_json
++    wxGTK32
++    icu
++    pugixml
++    gtk3
++    gtkspell3
++    hicolor-icon-theme
++  ];
++
++  propagatedBuildInputs = [ gettext ];
++
++  preConfigure = "
++    patchShebangs bootstrap
++    ./bootstrap
++  ";
++
++  configureFlags = [
++    "--without-cld2"
++    "--without-cpprest"
++    "--with-boost-libdir=${boost.out}/lib"
++    "CPPFLAGS=-I${nlohmann_json}/include/nlohmann/"
++    "LDFLAGS=-llucene++"
++  ];
++
++  preFixup = ''
++    gappsWrapperArgs+=(--prefix PATH : "${lib.makeBinPath [ gettext ]}")
++  '';
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    description = "Cross-platform gettext catalogs (.po files) editor";
++    mainProgram = "poedit";
++    homepage = "https://www.poedit.net/";
++    license = licenses.mit;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ dasj19 ];
++    # configure: error: GTK+ build of wxWidgets is required
++    broken = stdenv.hostPlatform.isDarwin;
++  };
++}
+diff --git a/pkgs/tools/text/poedit/default.nix b/pkgs/tools/text/poedit/default.nix
+deleted file mode 100644
+index 8b702994a000..000000000000
+--- a/pkgs/tools/text/poedit/default.nix
++++ /dev/null
+@@ -1,90 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  autoconf,
+-  automake,
+-  libtool,
+-  gettext,
+-  pkg-config,
+-  wxGTK32,
+-  boost,
+-  icu,
+-  lucenepp,
+-  asciidoc,
+-  libxslt,
+-  xmlto,
+-  gtk3,
+-  gtkspell3,
+-  pugixml,
+-  nlohmann_json,
+-  hicolor-icon-theme,
+-  wrapGAppsHook3,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "poedit";
+-  version = "3.4.4";
+-
+-  src = fetchFromGitHub {
+-    owner = "vslavik";
+-    repo = "poedit";
+-    rev = "v${version}-oss";
+-    hash = "sha256-SZjsJQYJCXQendzQ2Tobg+IgkWL6lFX5YnMfruPt7UA=";
+-  };
+-
+-  nativeBuildInputs = [
+-    autoconf
+-    automake
+-    asciidoc
+-    wrapGAppsHook3
+-    libxslt
+-    xmlto
+-    boost
+-    libtool
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    lucenepp
+-    nlohmann_json
+-    wxGTK32
+-    icu
+-    pugixml
+-    gtk3
+-    gtkspell3
+-    hicolor-icon-theme
+-  ];
+-
+-  propagatedBuildInputs = [ gettext ];
+-
+-  preConfigure = "
+-    patchShebangs bootstrap
+-    ./bootstrap
+-  ";
+-
+-  configureFlags = [
+-    "--without-cld2"
+-    "--without-cpprest"
+-    "--with-boost-libdir=${boost.out}/lib"
+-    "CPPFLAGS=-I${nlohmann_json}/include/nlohmann/"
+-    "LDFLAGS=-llucene++"
+-  ];
+-
+-  preFixup = ''
+-    gappsWrapperArgs+=(--prefix PATH : "${lib.makeBinPath [ gettext ]}")
+-  '';
+-
+-  enableParallelBuilding = true;
+-
+-  meta = with lib; {
+-    description = "Cross-platform gettext catalogs (.po files) editor";
+-    mainProgram = "poedit";
+-    homepage = "https://www.poedit.net/";
+-    license = licenses.mit;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ dasj19 ];
+-    # configure: error: GTK+ build of wxWidgets is required
+-    broken = stdenv.hostPlatform.isDarwin;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7cb482bc375f..a68a8c91a510 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4752,10 +4752,6 @@ with pkgs;
+     inherit (darwin) autoSignDarwinBinariesHook;
+   };
+ 
+-  poedit = callPackage ../tools/text/poedit {
+-    wxGTK32 = wxGTK32.override { withWebKit = true; };
+-  };
+-
+   polaris = callPackage ../servers/polaris { };
+ 
+   polaris-web = callPackage ../servers/polaris/web.nix { };

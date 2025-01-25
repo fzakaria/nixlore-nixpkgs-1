@@ -1,22 +1,51 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] panopticon: remove
-Date: Sat, 25 Jan 2025 12:09:59 +0000
-Message-ID: <376636.rc1929531834@nixpkgs.nixlore.dev>
-In-Reply-To: <376636.rc1929519243@nixpkgs.nixlore.dev>
-References: <376636@nixpkgs.nixlore.dev> <376636.rc1929519243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.0.14 -> 0.0.15
+Date: Sat, 25 Jan 2025 12:13:57 +0000
+Message-ID: <376642.c2613946530@nixpkgs.nixlore.dev>
+In-Reply-To: <376642@nixpkgs.nixlore.dev>
+References: <376642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376636#discussion_r1929531834
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376642#issuecomment-2613946530
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1047,6 +1047,7 @@ mapAliases {
->    PageEdit = pageedit; # Added 2024-01-21
->    p2pvc = throw "p2pvc has been removed as it is unmaintained upstream and depends on OpenCV 2"; # Added 2024-08-20
->    packet-cli = throw "'packet-cli' has been renamed to/replaced by 'metal-cli'"; # Converted to throw 2024-10-17
-> +  panopticon = throw "'panopticon' has been removed because it unmaintained upstream"; # Added 2025-01-25
+## `nixpkgs-review` result
 
-Fixed, thanks!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376642`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.avante-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.avante-nvim
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.avante-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.avante-nvim
+- vimPluginsUpdater

@@ -1,31 +1,17 @@
-From: "Marc Scholten" <marc@digitallyinduced.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs.google-chrome: support aarch64-linux
-Date: Sat, 25 Jan 2025 19:32:58 +0000
-Message-ID: <376786.patch.ed9951bfb309@nixpkgs.nixlore.dev>
-In-Reply-To: <376786@nixpkgs.nixlore.dev>
-References: <376786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just: 1.38.0 -> 1.39.0
+Date: Sat, 25 Jan 2025 19:35:38 +0000
+Message-ID: <376730.r2574076235@nixpkgs.nixlore.dev>
+In-Reply-To: <376730@nixpkgs.nixlore.dev>
+References: <376730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376786/commits/ed9951bfb309f302094db636f116a56e5c30a346
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376730#pullrequestreview-2574076235
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/google-chrome/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index a3eb7f580c15..8b65cdafa288 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -320,7 +320,7 @@ let
-       jnsgruk
-       johnrtitor
-     ];
--    platforms = lib.platforms.darwin ++ [ "x86_64-linux" ];
-+    platforms = lib.platforms.darwin ++ [ "x86_64-linux" "aarch64-linux" ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     mainProgram = "google-chrome-stable";
-   };
+Reviewed-by: uncenter <uncenter@users.noreply.github.com>

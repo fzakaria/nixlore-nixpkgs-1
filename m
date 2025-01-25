@@ -1,59 +1,88 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] airwave: use the packaged version of `vst2-sdk`
-Date: Sat, 25 Jan 2025 17:38:06 +0000
-Message-ID: <376760.patch.edccc286d4e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] bespokesynth: use the packaged version of `vst2-sdk`
+Date: Sat, 25 Jan 2025 17:38:07 +0000
+Message-ID: <376760.patch.1f71418b15ee@nixpkgs.nixlore.dev>
 In-Reply-To: <376760@nixpkgs.nixlore.dev>
 References: <376760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376760/commits/edccc286d4e122884952fdf00bb2368be59f72a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376760/commits/1f71418b15ee93e4bc63d76476d199d3847648b2
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b98418678dc6d0e69c584511266980d7fe984ee8)
+(cherry picked from commit 80b19f8e497af6b33e3cd53f84e801abbcdc9f43)
 ---
- pkgs/applications/audio/airwave/default.nix | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
+ .../audio/bespokesynth/default.nix            | 30 ++++---------------
+ 1 file changed, 6 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/applications/audio/airwave/default.nix b/pkgs/applications/audio/airwave/default.nix
-index c7422a2baac8..29e2f1044d0c 100644
---- a/pkgs/applications/audio/airwave/default.nix
-+++ b/pkgs/applications/audio/airwave/default.nix
-@@ -12,6 +12,7 @@
-   file,
-   libX11,
-   qt5,
+diff --git a/pkgs/applications/audio/bespokesynth/default.nix b/pkgs/applications/audio/bespokesynth/default.nix
+index 8eb63539040c..34528c9e9ec6 100644
+--- a/pkgs/applications/audio/bespokesynth/default.nix
++++ b/pkgs/applications/audio/bespokesynth/default.nix
+@@ -20,6 +20,7 @@
+   libXScrnSaver,
+   libGL,
+   libxcb,
 +  vst2-sdk,
+   xcbutil,
+   libxkbcommon,
+   xcbutilkeysyms,
+@@ -44,20 +45,6 @@
+   enableVST2 ? false,
  }:
  
- let
-@@ -24,18 +25,6 @@ let
-     sha256 = "1ban59skw422mak3cp57lj27hgq5d3a4f6y79ysjnamf8rpz9x4s";
-   };
- 
+-let
+-  # equal to vst-sdk in ../oxefmsynth/default.nix
 -  vst-sdk = stdenv.mkDerivation rec {
--    name = "vstsdk369_01_03_2018_build_132";
--    src = requireFile {
--      name = "${name}.zip";
--      url = "http://www.steinberg.net/en/company/developers.html";
--      sha256 = "0r29fv6yhm2m5yznn8m4my7fq01w1lpphax4sshagy6b1dgjlv3w";
+-    name = "vstsdk3610_11_06_2018_build_37";
+-    src = fetchzip {
+-      url = "https://web.archive.org/web/20181016150224if_/https://download.steinberg.net/sdk_downloads/${name}.zip";
+-      sha256 = "0da16iwac590wphz2sm5afrfj42jrsnkr1bxcy93lj7a369ildkj";
 -    };
--    nativeBuildInputs = [ unzip ];
--    installPhase = "cp -r . $out";
--    meta.license = lib.licenses.unfree;
+-    installPhase = ''
+-      cp -r . $out
+-    '';
 -  };
 -
-   wine-wow64 = wine.override {
-     wineRelease = "stable";
-     wineBuild = "wineWow";
-@@ -84,7 +73,7 @@ multiStdenv.mkDerivation {
-   # Cf. https://github.com/phantom-code/airwave/issues/57
-   hardeningDisable = [ "format" ];
+-in
+ stdenv.mkDerivation rec {
+   pname = "bespokesynth";
+   version = "1.2.1";
+@@ -72,7 +59,7 @@ stdenv.mkDerivation rec {
  
--  cmakeFlags = [ "-DVSTSDK_PATH=${vst-sdk}/VST2_SDK" ];
-+  cmakeFlags = [ "-DVSTSDK_PATH=${vst2-sdk}" ];
+   cmakeBuildType = "Release";
  
-   postInstall = ''
-     mv $out/bin $out/libexec
+-  cmakeFlags = lib.optionals enableVST2 [ "-DBESPOKE_VST2_SDK_LOCATION=${vst-sdk}/VST2_SDK" ];
++  cmakeFlags = lib.optionals enableVST2 [ "-DBESPOKE_VST2_SDK_LOCATION=${vst2-sdk}" ];
+ 
+   nativeBuildInputs = [
+     python3
+@@ -160,22 +147,17 @@ stdenv.mkDerivation rec {
+   }";
+   dontPatchELF = true; # needed or nix will try to optimize the binary by removing "useless" rpath
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Software modular synth with controllers support, scripting and VST";
+     homepage = "https://www.bespokesynth.com/";
+-    license =
+-      with licenses;
+-      [
+-        gpl3Plus
+-      ]
+-      ++ lib.optional enableVST2 unfree;
+-    maintainers = with maintainers; [
++    license = [ lib.licenses.gpl3Plus ];
++    maintainers = with lib.maintainers; [
+       astro
+       tobiasBora
+       OPNA2608
+       PowerUser64
+     ];
+     mainProgram = "BespokeSynth";
+-    platforms = platforms.all;
++    platforms = lib.platforms.all;
+   };
+ }

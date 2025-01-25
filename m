@@ -1,47 +1,80 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-kcov: remove
-Date: Sat, 25 Jan 2025 10:31:08 +0000
-Message-ID: <376643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-kcov: remove
+Date: Sat, 25 Jan 2025 10:31:09 +0000
+Message-ID: <376643.patch.0194f3f62ddf@nixpkgs.nixlore.dev>
+In-Reply-To: <376643@nixpkgs.nixlore.dev>
+References: <376643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376643/commits/0194f3f62ddf87c8e9124adb7dd5a9e214b136fc
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-6 years since the last upstream commit.  Lockfile is too old for fetchCargoVendor.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+6 years since the last upstream commit.  Lockfile is too old for
+fetchCargoVendor.
 ---
+ pkgs/by-name/ca/cargo-kcov/package.nix | 40 --------------------------
+ pkgs/top-level/aliases.nix             |  1 +
+ 2 files changed, 1 insertion(+), 40 deletions(-)
+ delete mode 100644 pkgs/by-name/ca/cargo-kcov/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376643
-base-commit: 25a14e6b814510b09c191780faf04471dac97132
+diff --git a/pkgs/by-name/ca/cargo-kcov/package.nix b/pkgs/by-name/ca/cargo-kcov/package.nix
+deleted file mode 100644
+index aa2adfe12dfe..000000000000
+--- a/pkgs/by-name/ca/cargo-kcov/package.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{
+-  lib,
+-  rustPlatform,
+-  fetchFromGitHub,
+-  makeWrapper,
+-  kcov,
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "cargo-kcov";
+-  version = "0.5.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "kennytm";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "0hqplgj3i8js42v2kj44khk543a93sk3n6wlfpv3c84pdqlm29br";
+-  };
+-
+-  cargoHash = "sha256-cgnTf4KKthO1HvjFCjoZw7eCTqsbobHW5Kjx/6V3r1Q=";
+-  doCheck = false;
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  postInstall = ''
+-    wrapProgram $out/bin/cargo-kcov \
+-        --prefix PATH : ${lib.makeBinPath [ kcov ]}
+-  '';
+-
+-  meta = with lib; {
+-    description = "Cargo subcommand to run kcov to get coverage report on Linux";
+-    mainProgram = "cargo-kcov";
+-    homepage = "https://github.com/kennytm/cargo-kcov";
+-    license = with licenses; [ mit ];
+-    maintainers = with maintainers; [
+-      saschagrunert
+-      matthiasbeyer
+-    ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index af905e1b5a9c..53f5bd17204f 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -200,6 +200,7 @@ mapAliases {
+   canonicalize-jars-hook = stripJavaArchivesHook; # Added 2024-03-17
+   cargo-deps = throw "cargo-deps has been removed as the repository is deleted"; # Added 2024-04-09
+   cargo-espflash = espflash;
++  cargo-kcov = throw "'cargo-kcov' has been removed due to lack of upstream maintenance"; # Added 2025-01-25
+   cawbird = throw "cawbird has been abandoned upstream and is broken anyways due to Twitter closing its API";
+   certmgr-selfsigned = certmgr; # Added 2023-11-30
+   cgal_4 = throw "cgal_4 has been removed as it is obsolete use cgal instead"; # Added 2024-12-30

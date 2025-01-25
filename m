@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ollama: smaller cuda plus minor simplifications
-Date: Thu, 23 Jan 2025 17:24:23 +0000
-Message-ID: <324659.c2610484477@nixpkgs.nixlore.dev>
-In-Reply-To: <324659@nixpkgs.nixlore.dev>
-References: <324659@nixpkgs.nixlore.dev>
+Subject: Re: [Bug] Containers/toolbox seems broken
+Date: Sat, 25 Jan 2025 22:27:48 +0000
+Message-ID: <324804.c2614119471@nixpkgs.nixlore.dev>
+In-Reply-To: <324804@nixpkgs.nixlore.dev>
+References: <324804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324659#issuecomment-2610484477
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324804#issuecomment-2614119471
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the status of this PR ?
+Closing this as I can't reproduce the issue.

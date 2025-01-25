@@ -1,33 +1,15 @@
-From: "AdrienLemaire" <AdrienLemaire@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-documentai: init at 3.1.0
-Date: Sat, 25 Jan 2025 07:10:35 +0000
-Message-ID: <376392.rc1929491509@nixpkgs.nixlore.dev>
-In-Reply-To: <376392.rc1929189391@nixpkgs.nixlore.dev>
-References: <376392@nixpkgs.nixlore.dev> <376392.rc1929189391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uiua,uiua-unstable: useFetchCargoVendor
+Date: Sat, 25 Jan 2025 07:14:13 +0000
+Message-ID: <376519.c2613820968@nixpkgs.nixlore.dev>
+In-Reply-To: <376519@nixpkgs.nixlore.dev>
+References: <376519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376392#discussion_r1929491509
-X-GitHub-Login: AdrienLemaire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376519#issuecomment-2613820968
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/google-cloud-documentai/default.nix b/pkgs/development/python-modules/google-cloud-documentai/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +
-> +  disabled = pythonOlder "3.7";
-> +
-> +  src = fetchPypi {
-> +    pname = "google_cloud_documentai";
-> +    inherit version;
-> +    # https://pypi.org/project/google-cloud-documentai/3.1.0/#google_cloud_documentai-3.1.0.tar.gz
-> +    hash = "sha256-7b156175efe99cc4faafc81beefe4a7867fd54b827ba5ca40c7e8f7d9cd4b525";
-
-```
-error: hash mismatch in fixed-output derivation '/nix/store/3xdkwrvlfrsw4dqrx3f3dda7j80grva3-google_cloud_documentai-3.1.0.tar.gz.drv':
-         specified: sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
-            got:    sha256-exVhde/pnMT6r8gb7v5KeGf9VLgnulykDH6PfZzUtSU=
-```
-So simple ! 
-Thanks a lot @aucub
+I have also seen useFetchCargoVendor being slower.  However, we are under time pressure here.  Either we break FODs (violating a Nix invariant and thus having a very long tail of people discovering their FODs are broken far into the future when they happen to build them uncached), or we delay updating Rust.  Both of these would be significantly more disruptive than the FOD build being slower.  I'd be thrilled if somebody looked into why it was slower, but my focus is on getting the conversion done before the start of the next staging cycle so that we don't have to revert the next update.  2000 packages have already been converted on staging, but there is lots more work still to do to avoid being stuck unable to update Rust indefinitely.

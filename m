@@ -1,56 +1,42 @@
 From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] networkmanager-sstp: fix cross compilation
-Date: Sat, 25 Jan 2025 12:40:53 +0000
-Message-ID: <376687.patch.9d1a41f61c8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] networkmanager-openvpn: fix cross compilation
+Date: Sat, 25 Jan 2025 12:40:54 +0000
+Message-ID: <376687.patch.83d20f415b18@nixpkgs.nixlore.dev>
 In-Reply-To: <376687@nixpkgs.nixlore.dev>
 References: <376687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376687/commits/9d1a41f61c8c9765ac6fc0f8b7d45f7eafb17ada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376687/commits/83d20f415b183013a9fbcda726fcb1939f08a720
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ne/networkmanager-sstp/package.nix        | 20 ++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+ pkgs/by-name/ne/networkmanager-openvpn/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ne/networkmanager-sstp/package.nix b/pkgs/by-name/ne/networkmanager-sstp/package.nix
-index 4a8a13ac3936..494f27b80571 100644
---- a/pkgs/by-name/ne/networkmanager-sstp/package.nix
-+++ b/pkgs/by-name/ne/networkmanager-sstp/package.nix
-@@ -29,18 +29,22 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-zd+g86cZLyibLhYLal6XzUb9wFu7kHROp0KzRM95Qng=";
-   };
+diff --git a/pkgs/by-name/ne/networkmanager-openvpn/package.nix b/pkgs/by-name/ne/networkmanager-openvpn/package.nix
+index 964a51ddab97..82e9c7b0149f 100644
+--- a/pkgs/by-name/ne/networkmanager-openvpn/package.nix
++++ b/pkgs/by-name/ne/networkmanager-openvpn/package.nix
+@@ -37,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
  
--  nativeBuildInputs = [
--    autoreconfHook
--    file
--    gettext
--    pkg-config
--  ];
-+  nativeBuildInputs =
-+    [
-+      autoreconfHook
-+      file
-+      gettext
-+      glib # for gdbus-codegen
-+      pkg-config
-+    ]
-+    ++ lib.optionals withGnome [
-+      gtk4 # for gtk4-builder-tool
-+    ];
- 
-   buildInputs =
+   nativeBuildInputs = [
+     gettext
++    glib
+     pkg-config
+     file
+     libxml2
+@@ -46,7 +47,6 @@ stdenv.mkDerivation (finalAttrs: {
      [
-       sstp
+       openvpn
        networkmanager
 -      glib
-       ppp
      ]
      ++ lib.optionals withGnome [
-@@ -63,6 +67,8 @@ stdenv.mkDerivation rec {
+       gtk3
+@@ -63,6 +63,8 @@ stdenv.mkDerivation (finalAttrs: {
      "--enable-absolute-paths"
    ];
  
@@ -58,4 +44,4 @@ index 4a8a13ac3936..494f27b80571 100644
 +
    passthru = {
      updateScript = gnome.updateScript {
-       packageName = pname;
+       packageName = "NetworkManager-openvpn";

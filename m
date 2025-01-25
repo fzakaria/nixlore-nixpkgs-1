@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 1.124.2 -> 1.125.2
-Date: Sat, 25 Jan 2025 16:53:54 +0000
-Message-ID: <376211.merged.1737824034@nixpkgs.nixlore.dev>
-In-Reply-To: <376211@nixpkgs.nixlore.dev>
-References: <376211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swtpm: fix cross build
+Date: Sat, 25 Jan 2025 17:30:19 +0000
+Message-ID: <376097.merged.1737826219@nixpkgs.nixlore.dev>
+In-Reply-To: <376097@nixpkgs.nixlore.dev>
+References: <376097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376211
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376097
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb8a07b82e3d8e541cd7a8bc0a0147f2c981f3fe.
+Merged into staging as 0501bebf79b24a42827ccb905180acc6e913d62c.

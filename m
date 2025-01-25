@@ -1,17 +1,17 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snx-rs: 2.2.3 -> 2.9.0
-Date: Sat, 25 Jan 2025 18:15:24 +0000
-Message-ID: <376344.c2614053377@nixpkgs.nixlore.dev>
-In-Reply-To: <376344@nixpkgs.nixlore.dev>
-References: <376344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: remove linuxPackages.zfs alias
+Date: Sat, 25 Jan 2025 18:34:52 +0000
+Message-ID: <376115.c2614059446@nixpkgs.nixlore.dev>
+In-Reply-To: <376115@nixpkgs.nixlore.dev>
+References: <376115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376344#issuecomment-2614053377
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376115#issuecomment-2614059446
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Before merging, the commit history should be definitely cleaned up: squashing the commits, removing the `merged from ...` commits, ideally keeping only one commit
+https://github.com/search?q=lang%3Anix+linuxpackages.zfs&type=code
 
-TBH, that can be accomplished just as well with a squash merge, so I don't see a strong incentive to make people squash the history themselves, especially given that it's then harder for others to see what changed since they last reviewed.
+Doesn't appear to be publicly used. Everything there is either old nixpkgs, or one 9-year old use in a cron job.

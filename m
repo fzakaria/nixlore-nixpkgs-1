@@ -1,19 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hacksaw: remove
-Date: Sat, 25 Jan 2025 11:06:53 +0000
-Message-ID: <376650.r2573993764@nixpkgs.nixlore.dev>
-In-Reply-To: <376650@nixpkgs.nixlore.dev>
-References: <376650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autoadb: remove
+Date: Sat, 25 Jan 2025 11:07:39 +0000
+Message-ID: <376640.r2573993854@nixpkgs.nixlore.dev>
+In-Reply-To: <376640@nixpkgs.nixlore.dev>
+References: <376640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376650#pullrequestreview-2573993764
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376640#pullrequestreview-2573993854
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM many alternatives exist
-
-Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
+Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>

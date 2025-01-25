@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llm-anthropic: init at 0.11
-Date: Sat, 25 Jan 2025 17:14:41 +0000
-Message-ID: <373495.c2614034893@nixpkgs.nixlore.dev>
-In-Reply-To: <373495@nixpkgs.nixlore.dev>
-References: <373495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/paperless: #242084 follow up to fix defaultText
+Date: Sat, 25 Jan 2025 17:39:54 +0000
+Message-ID: <373472.r2574057358@nixpkgs.nixlore.dev>
+In-Reply-To: <373472@nixpkgs.nixlore.dev>
+References: <373472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373495#issuecomment-2614034893
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373472#pullrequestreview-2574057358
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2215
+Reviewed-by: erikarvstedt <erikarvstedt@users.noreply.github.com>

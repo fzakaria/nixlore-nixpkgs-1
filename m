@@ -1,98 +1,48 @@
-From: "Sporesirius" <Sporesirius@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: shadps4: Emulator crashes when trying to boot Bloodborne
-Date: Sat, 25 Jan 2025 22:21:30 +0000
-Message-ID: <376814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mutter: fix cross compilation
+Date: Sat, 25 Jan 2025 22:23:35 +0000
+Message-ID: <376815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376814
-X-GitHub-Login: Sporesirius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376815
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+- custom glib-compile-schemas postInstall is no longer required, as upstream ships its own install script which performs this step.
+- `nix-build -A pkgsCross.aarch64-multiplatform.mutter`
 
-- Unstable (25.05)
+## Things done
 
-### Describe the bug
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Hello,
-Using the shadps4 package in nixpkgs, the emulator crashes when trying to start Bloodborne.
-I think the problem was something with the trophy key, but I got an answer on https://github.com/shadps4-emu/shadPS4/issues/2088#issuecomment-2614115290 that this has already been fixed, so maybe the problem is something else.
-
-### Steps to reproduce
-
-- Install shadps4 emulator
-- Install the game PKG extracted from a PS4
-- Boot the game in shadps4
-- Emulator closes
-
-### Expected behaviour
-
-Boot the game to the main menu
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-[Loader] <Info> emulator.cpp:Emulator:57: Starting shadps4 emulator v0.5.1 WIP 
-[Loader] <Info> emulator.cpp:Emulator:58: Revision GITDIR-NOTFOUND
-[Loader] <Info> emulator.cpp:Emulator:59: Branch GIT-NOTFOUND
-[Loader] <Info> emulator.cpp:Emulator:60: Description GIT-NOTFOUND
-[Config] <Info> emulator.cpp:Emulator:62: General Logtype: async
-[Config] <Info> emulator.cpp:Emulator:63: General isNeo: false
-[Config] <Info> emulator.cpp:Emulator:64: GPU isNullGpu: false
-[Config] <Info> emulator.cpp:Emulator:65: GPU shouldDumpShaders: false
-[Config] <Info> emulator.cpp:Emulator:66: GPU vblankDivider: 1
-[Config] <Info> emulator.cpp:Emulator:67: Vulkan gpuId: -1
-[Config] <Info> emulator.cpp:Emulator:68: Vulkan vkValidation: false
-[Config] <Info> emulator.cpp:Emulator:69: Vulkan vkValidationSync: false
-[Config] <Info> emulator.cpp:Emulator:70: Vulkan vkValidationGpu: false
-[Config] <Info> emulator.cpp:Emulator:71: Vulkan rdocEnable: false
-[Config] <Info> emulator.cpp:Emulator:72: Vulkan rdocMarkersEnable: false
-[Config] <Info> emulator.cpp:Emulator:73: Vulkan crashDiagnostics: false
-[Kernel.Vmm] <Info> address_space.cpp:Impl:421: System managed virtual memory region: 0x400000 - 0x7ffffbfff
-[Kernel.Vmm] <Info> address_space.cpp:Impl:424: System reserved virtual memory region: 0x7ffffc000 - 0xfffffffff
-[Kernel.Vmm] <Info> address_space.cpp:Impl:427: User virtual memory region: 0x1000000000 - 0x10fffffffff
-[Kernel.Vmm] <Info> memory.cpp:MemoryManager:30: Usable memory address space: 1087_GB
-[Common.Filesystem] <Critical> trp.cpp:Extract:53: Trophy decryption key is not specified
-[Loader] <Error> emulator.cpp:Run:142: Couldn't extract trophies
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.9, NixOS, 25.05 (Warbler), 25.05.20250116.5df4362`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - nixpkgs: `/etc/nix/path/nixpkgs
-
-### Notify maintainers
-
-@ryand56
-@liberodark
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/376814
+GitHub: https://github.com/NixOS/nixpkgs/pull/376815
+base-commit: 80a13a6825f558d46d6ff31c4c3b108a5da57433

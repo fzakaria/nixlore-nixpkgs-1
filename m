@@ -1,17 +1,17 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvswitch module: fixing missing ovschema path for db upgrade
-Date: Sat, 25 Jan 2025 19:03:55 +0000
-Message-ID: <376751.r2574072295@nixpkgs.nixlore.dev>
-In-Reply-To: <376751@nixpkgs.nixlore.dev>
-References: <376751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] incus: 6.8.0 -> 6.9.0
+Date: Sat, 25 Jan 2025 19:05:18 +0000
+Message-ID: <376767.c2614068238@nixpkgs.nixlore.dev>
+In-Reply-To: <376767@nixpkgs.nixlore.dev>
+References: <376767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376751#pullrequestreview-2574072295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376767#issuecomment-2614068238
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Ahh, nice. The x86 test passed in ofborg. Built both x86 and aarch64 tests locally.
 
-Marking changes requested to avoid anyone else merging this as-is.
+Cherry-pick error is known, as I had to manually resolve the conflict in package.nix

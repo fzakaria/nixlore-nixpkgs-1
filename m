@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xxv: remove
-Date: Sat, 25 Jan 2025 15:11:58 +0000
-Message-ID: <376679.merged.1737817918@nixpkgs.nixlore.dev>
-In-Reply-To: <376679@nixpkgs.nixlore.dev>
-References: <376679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wg-bond: remove
+Date: Sat, 25 Jan 2025 15:12:20 +0000
+Message-ID: <376678.r2574033934@nixpkgs.nixlore.dev>
+In-Reply-To: <376678@nixpkgs.nixlore.dev>
+References: <376678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376678#pullrequestreview-2574033934
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 102a575f82b5d6e78aada539716cf11621058809.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

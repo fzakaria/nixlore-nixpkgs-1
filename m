@@ -1,27 +1,19 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sourcegit: init at 2025.1
-Date: Sat, 25 Jan 2025 12:34:57 +0000
-Message-ID: <303865.rc1929535382@nixpkgs.nixlore.dev>
-In-Reply-To: <303865.rc1929534664@nixpkgs.nixlore.dev>
-References: <303865@nixpkgs.nixlore.dev> <303865.rc1929534664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pkgs/top-level: make package sets composable
+Date: Sat, 25 Jan 2025 17:57:15 +0000
+Message-ID: <303849.c2614047783@nixpkgs.nixlore.dev>
+In-Reply-To: <303849@nixpkgs.nixlore.dev>
+References: <303849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303865#discussion_r1929535382
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303849#issuecomment-2614047783
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/sourcegit/package.nix b/pkgs/by-name/so/sourcegit/package.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +  # add fallback binaries to use if the user doesn't already have them in their PATH
-> +  preInstall = ''
-> +    makeWrapperArgs+=(
-> +      --suffix PATH : ${
-> +        lib.makeBinPath [
-> +          git
-> +          xdg-utils
-> +        ]
+I rebased this over the addition of `pkgsLLVMLibc` in #363449. Some infinite recursions for some of the tests, but only for `pkgsLLVMLibc`. I assume they will be fixed once #375330 is done. @RossComputerGuy
 
-Might be useful, especially since on darwin, the PATH isn't always inherited when running the program.
+Not a blocker for this, though, the tests are commented out in the meantime (and are only run manually anyway).
+
+Will merge later today.

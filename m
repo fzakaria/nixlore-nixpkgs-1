@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.sqids: 0.5.0 -> 0.5.1
-Date: Sat, 25 Jan 2025 07:01:16 +0000
-Message-ID: <376595.patch.c1ced57f975d@nixpkgs.nixlore.dev>
-In-Reply-To: <376595@nixpkgs.nixlore.dev>
-References: <376595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mmctl: 9.11.7 -> 9.11.8
+Date: Sat, 25 Jan 2025 07:20:10 +0000
+Message-ID: <376561.c2613822617@nixpkgs.nixlore.dev>
+In-Reply-To: <376561@nixpkgs.nixlore.dev>
+References: <376561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376595/commits/c1ced57f975d3ce3bedbeb216972b02cbd6dc8b6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376561#issuecomment-2613822617
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2a29d7f3e69c952ccd458d091ed37f87482e7e2d)
----
- pkgs/development/python-modules/sqids/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/sqids/default.nix b/pkgs/development/python-modules/sqids/default.nix
-index 11ab9463a812..c398c844dc5f 100644
---- a/pkgs/development/python-modules/sqids/default.nix
-+++ b/pkgs/development/python-modules/sqids/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "sqids";
--  version = "0.5.0";
-+  version = "0.5.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ZHeY59W/6yNuesRwnP1M2AhjCmxQ+AIF3xe0yT5WAUA=";
-+    hash = "sha256-1p0GtQTlvm/pUjyLtWEEzdBxw56pYAgxLz2xA4sfCL4=";
-   };
- 
-   build-system = [ setuptools-scm ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mattermost
+- mmctl

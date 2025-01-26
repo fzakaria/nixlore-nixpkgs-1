@@ -1,15 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: thinkorswim
-Date: Sun, 26 Jan 2025 01:04:48 +0000
-Message-ID: <376836.c2614158591@nixpkgs.nixlore.dev>
-In-Reply-To: <376836@nixpkgs.nixlore.dev>
-References: <376836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_latest.nvidiaPackages.latest: fix fbdev on 6.13
+Date: Sun, 26 Jan 2025 01:05:00 +0000
+Message-ID: <376846.c2614158620@nixpkgs.nixlore.dev>
+In-Reply-To: <376846@nixpkgs.nixlore.dev>
+References: <376846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376836#issuecomment-2614158591
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376846#issuecomment-2614158620
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please replace PACKAGENAME with "thinkorswim" in the title of this issue
+Checks are green, merging since current state on master is broken anyway. :slightly_smiling_face:

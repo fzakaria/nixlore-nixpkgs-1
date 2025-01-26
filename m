@@ -1,20 +1,61 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.jax: fix build on Darwin
-Date: Sun, 26 Jan 2025 17:15:07 +0000
-Message-ID: <376874.c2614512208@nixpkgs.nixlore.dev>
-In-Reply-To: <376874@nixpkgs.nixlore.dev>
-References: <376874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin{,-web}: 10.10.3 -> 10.10.5
+Date: Sun, 26 Jan 2025 17:15:10 +0000
+Message-ID: <377002.c2614512221@nixpkgs.nixlore.dev>
+In-Reply-To: <377002@nixpkgs.nixlore.dev>
+References: <377002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376874#issuecomment-2614512208
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377002#issuecomment-2614512221
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @GaetanLepage thanks for the detailed explanation. In this case, I think all other test cases in the test file are passing (and there are plenty), so probably worth keeping just this test case disabled, for now.
-> 
-> About URL, I will move above to make it more clear. (Though I actually don't know if this is necessarily the same problem in upstream since the error is quite generic.)
+## `nixpkgs-review` result
 
-Here, `disabledTestPaths` is for sure a bad idea, so it was more between `--deselect` in `pytestFlagsArray` and `disabledTests`.
-As the test name doesn't sound too generic, both would have been fine.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377002`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- jellyfin
+- jellyfin-media-player
+- jellyfin-web
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- jellyfin
+- jellyfin-media-player
+- jellyfin-web
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- jellyfin-media-player
+
+  :white_check_mark: 2 packages built:
+
+- jellyfin
+- jellyfin-web
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- jellyfin-media-player
+
+  :white_check_mark: 2 packages built:
+
+- jellyfin
+- jellyfin-web

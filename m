@@ -1,23 +1,19 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flake-edit: 0.1.0 -> 0.0.2
-Date: Sun, 26 Jan 2025 18:22:03 +0000
-Message-ID: <376948.rc1929837681@nixpkgs.nixlore.dev>
-In-Reply-To: <376948.rc1929795046@nixpkgs.nixlore.dev>
-References: <376948@nixpkgs.nixlore.dev> <376948.rc1929795046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddclient: 3.11.2 -> 4.0.0
+Date: Sun, 26 Jan 2025 18:23:35 +0000
+Message-ID: <377054.c2614537836@nixpkgs.nixlore.dev>
+In-Reply-To: <377054@nixpkgs.nixlore.dev>
+References: <377054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376948#discussion_r1929837681
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377054#issuecomment-2614537836
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flake-edit/package.nix b/pkgs/by-name/fl/flake-edit/package.nix
-> @@ -46,6 +45,8 @@ rustPlatform.buildRustPackage rec {
->      installShellCompletion --zsh --name _flake-edit target/assets/_flake-edit
->    '';
->  
-> +  passthru.updateScript = nix-update-script { };
+> First PR here. I tried to follow all the contribution guidelines, but it's possible I missed something. Apologies if so
 
-The previously released version is `0.0.1`, but it was packaged as `0.1.0`, the script would do everything correctly.
-But good thinking!
+Thanks, and welcome!
+
+The commit message has some unwanted parenthesis. Just remove all of them so it reads: "ddclient: 3.11.2 -> 4.0.0" (without the quotes).

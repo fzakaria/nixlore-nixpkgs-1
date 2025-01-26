@@ -1,66 +1,45 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] torzu: use structured args
-Date: Sun, 26 Jan 2025 18:30:26 +0000
-Message-ID: <377059.patch.89f0fa2faa2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] simpleini: cherry pick cmake fixes from master
+Date: Sun, 26 Jan 2025 18:30:27 +0000
+Message-ID: <377059.patch.d0460eb15a40@nixpkgs.nixlore.dev>
 In-Reply-To: <377059@nixpkgs.nixlore.dev>
 References: <377059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377059/commits/89f0fa2faa2f9f5402fcb9642dd0b1aea180efca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377059/commits/d0460eb15a406f235c5a571e7f1cbfe4ea02f6a1
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/to/torzu/package.nix | 22 ++++++++--------------
- 1 file changed, 8 insertions(+), 14 deletions(-)
+ pkgs/by-name/si/simpleini/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/to/torzu/package.nix b/pkgs/by-name/to/torzu/package.nix
-index 1f918384b046..100d676153ab 100644
---- a/pkgs/by-name/to/torzu/package.nix
-+++ b/pkgs/by-name/to/torzu/package.nix
-@@ -151,6 +151,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # making the build fail, as that path does not exist
-   dontFixCmake = true;
+diff --git a/pkgs/by-name/si/simpleini/package.nix b/pkgs/by-name/si/simpleini/package.nix
+index 8982c1f53a8d..358dba6d3640 100644
+--- a/pkgs/by-name/si/simpleini/package.nix
++++ b/pkgs/by-name/si/simpleini/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+   gtest,
+   nix-update-script,
+@@ -31,6 +32,14 @@ stdenv.mkDerivation (finalAttrs: {
  
-+  __structuredAttrs = true;
-   cmakeFlags = [
-     # actually has a noticeable performance impact
-     (lib.cmakeBool "YUZU_ENABLE_LTO" true)
-@@ -178,6 +179,9 @@ stdenv.mkDerivation (finalAttrs: {
-     # We dont want to bother upstream with potentially outdated compat reports
-     (lib.cmakeBool "YUZU_ENABLE_COMPATIBILITY_REPORTING" false)
-     (lib.cmakeBool "ENABLE_COMPATIBILITY_LIST_DOWNLOAD" false) # We provide this deterministically
+   cmakeFlags = [ (lib.cmakeBool "SIMPLEINI_USE_SYSTEM_GTEST" true) ];
+ 
++  patches = [
++    # Fixes for cmake export from master, can be removed after the next release
++    (fetchpatch {
++      url = "https://github.com/brofield/simpleini/commit/aeacf861a8ad8add5f4974792a88ffea393e41db.patch";
++      hash = "sha256-lpoQHff8JwfljMUxL6Y2MqsGDZtDPjnOIKSIJ1rqrAI=";
++    })
++  ];
 +
-+    (lib.cmakeFeature "TITLE_BAR_FORMAT_IDLE" "${finalAttrs.pname} | ${finalAttrs.version} (nixpkgs) {}")
-+    (lib.cmakeFeature "TITLE_BAR_FORMAT_RUNNING" "${finalAttrs.pname} | ${finalAttrs.version} (nixpkgs) | {}")
-   ];
+   passthru.updateScript = nix-update-script { };
  
-   env = {
-@@ -191,21 +195,11 @@ stdenv.mkDerivation (finalAttrs: {
-     "--prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib"
-   ];
- 
--  # Setting this through cmakeFlags does not work.
--  # https://github.com/NixOS/nixpkgs/issues/114044
--  preConfigure = lib.concatStringsSep "\n" [
--    ''
--      cmakeFlagsArray+=(
--        "-DTITLE_BAR_FORMAT_IDLE=${finalAttrs.pname} | ${finalAttrs.version} (nixpkgs) {}"
--        "-DTITLE_BAR_FORMAT_RUNNING=${finalAttrs.pname} | ${finalAttrs.version} (nixpkgs) | {}"
--      )
--    ''
-+  preConfigure = ''
-     # provide pre-downloaded tz data
--    ''
--      mkdir -p build/externals/nx_tzdb
--      ln -s ${nx_tzdb} build/externals/nx_tzdb/nx_tzdb
--    ''
--  ];
-+    mkdir -p build/externals/nx_tzdb
-+    ln -s ${nx_tzdb} build/externals/nx_tzdb/nx_tzdb
-+  '';
- 
-   postConfigure = ''
-     ln -sf ${compat-list} ./dist/compatibility_list/compatibility_list.json
+   meta = {

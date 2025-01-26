@@ -1,47 +1,66 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rutabaga_gfx: fix building with llvm
-Date: Sun, 26 Jan 2025 06:03:11 +0000
-Message-ID: <376889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rutabaga_gfx: fix building with llvm
+Date: Sun, 26 Jan 2025 06:03:12 +0000
+Message-ID: <376889.patch.32cd540d8959@nixpkgs.nixlore.dev>
+In-Reply-To: <376889@nixpkgs.nixlore.dev>
+References: <376889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376889/commits/32cd540d89591b659ebaf7eb8763ede1afb9df71
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fixes `pkgsLLVM.rutabaga_gfx` building
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ru/rutabaga_gfx/link-cxx.patch | 20 ++++++++++++++++++++
+ pkgs/by-name/ru/rutabaga_gfx/package.nix    |  7 +++++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/ru/rutabaga_gfx/link-cxx.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376889
-base-commit: 3e863cd0707937797be85eb55069d9a95524b9e3
+diff --git a/pkgs/by-name/ru/rutabaga_gfx/link-cxx.patch b/pkgs/by-name/ru/rutabaga_gfx/link-cxx.patch
+new file mode 100644
+index 000000000000..b4672ee10a29
+--- /dev/null
++++ b/pkgs/by-name/ru/rutabaga_gfx/link-cxx.patch
+@@ -0,0 +1,20 @@
++diff --git a/rutabaga_gfx/build.rs b/rutabaga_gfx/build.rs
++index bd5a9be96..d2244c4c6 100644
++--- a/rutabaga_gfx/build.rs
+++++ b/rutabaga_gfx/build.rs
++@@ -194,9 +194,14 @@ fn gfxstream() -> Result<()> {
++             pkg_config::Config::new().probe("libdrm")?;
++         }
++ 
+++        let mut use_clang = target_os.contains("macos");
+++        if std::env::var("USE_CLANG").is_ok() {
+++            use_clang = true;
+++        }
+++
++         // Need to link against libc++ or libstdc++.  Apple is clang-only, while by default other
++         // Unix platforms use libstdc++.
++-        if target_os.contains("macos") {
+++        if use_clang {
++             println!("cargo:rustc-link-lib=dylib=c++");
++         } else if target_os.contains("linux") || target_os.contains("nto") {
++             println!("cargo:rustc-link-lib=dylib=stdc++");
+diff --git a/pkgs/by-name/ru/rutabaga_gfx/package.nix b/pkgs/by-name/ru/rutabaga_gfx/package.nix
+index 36592007c942..5a5c30b80fa2 100644
+--- a/pkgs/by-name/ru/rutabaga_gfx/package.nix
++++ b/pkgs/by-name/ru/rutabaga_gfx/package.nix
+@@ -40,8 +40,15 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+     # Install the dylib on Darwin.
+     ./darwin-install.patch
++    # Patch for libc++, drop in next update
++    # https://chromium.googlesource.com/crosvm/crosvm/+/8ae3c23b2e3899de33b973fc636909f1eb3dc98c
++    ./link-cxx.patch
+   ];
+ 
++  env = lib.optionalAttrs stdenv.hostPlatform.useLLVM {
++    USE_CLANG = true;
++  };
++
+   nativeBuildInputs = [
+     cargo
+     pkg-config

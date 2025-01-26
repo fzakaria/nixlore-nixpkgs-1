@@ -1,24 +1,17 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rutabaga_gfx: fix building with llvm
-Date: Sun, 26 Jan 2025 09:42:01 +0000
-Message-ID: <376889.rc1929705515@nixpkgs.nixlore.dev>
-In-Reply-To: <376889.patch.32cd540d8959@nixpkgs.nixlore.dev>
-References: <376889@nixpkgs.nixlore.dev> <376889.patch.32cd540d8959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s3drive: init at 1.11.2
+Date: Sun, 26 Jan 2025 09:43:03 +0000
+Message-ID: <376825.r2574185452@nixpkgs.nixlore.dev>
+In-Reply-To: <376825@nixpkgs.nixlore.dev>
+References: <376825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376889#discussion_r1929705515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376825#pullrequestreview-2574185452
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rutabaga_gfx/package.nix b/pkgs/by-name/ru/rutabaga_gfx/package.nix
-> @@ -42,6 +42,11 @@ stdenv.mkDerivation (finalAttrs: {
->      ./darwin-install.patch
->    ];
->  
-> +  postPatch = lib.optionalString stdenv.hostPlatform.useLLVM ''
-> +    substituteInPlace rutabaga_gfx/build.rs \
-> +      --replace-fail "cargo:rustc-link-lib=dylib=stdc++" "cargo:rustc-link-lib=dylib=c++"
+Changes requested.
 
-Can you send a fix for this upstream?  Could check whether the target is LLVM or not.
+Please don't reformat licenses.nix in the same PR as adding a package.

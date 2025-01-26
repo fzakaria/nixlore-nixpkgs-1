@@ -1,17 +1,31 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libsForQt5.extra-cmake-modules: fix for strictDeps
-Date: Sun, 26 Jan 2025 09:45:08 +0000
-Message-ID: <376831.c2614300640@nixpkgs.nixlore.dev>
-In-Reply-To: <376831@nixpkgs.nixlore.dev>
-References: <376831@nixpkgs.nixlore.dev>
+Date: Sun, 26 Jan 2025 09:47:19 +0000
+Message-ID: <376831.rc1929706522@nixpkgs.nixlore.dev>
+In-Reply-To: <376831.rc1929650671@nixpkgs.nixlore.dev>
+References: <376831@nixpkgs.nixlore.dev> <376831.rc1929650671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376831#issuecomment-2614300640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376831#discussion_r1929706522
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this specific to the KF5 version of ECM then? Also, the commit hooks should not be used.
+> diff --git a/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/default.nix b/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/default.nix
+> @@ -19,11 +20,22 @@ mkDerivation {
+> [...]
+> +  ];
+> +
+> +  buildInputs = [
+> +    bash
+> +  ];
+> +
+> +  # note: these will be propagated into the same list extra-cmake-modules is in
+>    propagatedBuildInputs = [
 
-I think it is. At least the KF6 ECM hasn't caused me trouble yet. About the commit hooks, I just added bash to make sure the output is equivalent to the previous `strictDeps = false` output. If you want I could remove them from the output instead.
+It is correct by my understanding: `extra-cmake-modules` in nativeBuildInputs => propagatedBuildInputs are also put in nativeBuildInputs. See #64992
+
+In fact anything you put in propagatedNativeBuildInputs would be ignored.
+
+^ @K900

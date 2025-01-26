@@ -1,49 +1,59 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mattermost: fix update script attributes
-Date: Sun, 26 Jan 2025 00:33:12 +0000
-Message-ID: <376839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mattermost: fix update script attributes
+Date: Sun, 26 Jan 2025 00:33:13 +0000
+Message-ID: <376839.patch.668d9558b451@nixpkgs.nixlore.dev>
+In-Reply-To: <376839@nixpkgs.nixlore.dev>
+References: <376839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376839/commits/668d9558b4513be25a3edc7db0814706c0b4e246
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since we now have a wrapper derivation, we need to expose the inner attributes to make the update script happy.
-
-Followup to #208181 which introduced this issue.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Since we now have a wrapper derivation, we need to expose the inner
+attributes to make the update script happy.
 ---
+ pkgs/by-name/ma/mattermost/package.nix | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376839
-base-commit: 53e696d78b331f4900ba85c8d80bc1a02aa73ce3
+diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
+index d0669b7db8a6..534fa7759184 100644
+--- a/pkgs/by-name/ma/mattermost/package.nix
++++ b/pkgs/by-name/ma/mattermost/package.nix
+@@ -42,10 +42,17 @@ let
+       wrapMattermost =
+         server:
+         stdenvNoCC.mkDerivation {
+-          pname = "${server.pname}-wrapped";
+-          inherit (server) version;
+           inherit server;
+-          inherit (server) webapp;
++
++          # src and npmDeps must be provided for the update script!
++          inherit (server)
++            pname
++            version
++            src
++            npmDeps
++            webapp
++            meta
++            ;
+ 
+           dontUnpack = true;
+ 
+@@ -59,12 +66,7 @@ let
+             done
+           '';
+ 
+-          passthru = finalPassthru // {
+-            inherit server;
+-            inherit (server) webapp;
+-          };
+-
+-          inherit (server) meta;
++          passthru = finalPassthru;
+         };
+       finalPassthru =
+         let

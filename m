@@ -1,42 +1,17 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] telegram-desktop: 5.10.6 -> 5.10.7
-Date: Sun, 26 Jan 2025 14:19:38 +0000
-Message-ID: <376983.patch.5ee56624574f@nixpkgs.nixlore.dev>
-In-Reply-To: <376983@nixpkgs.nixlore.dev>
-References: <376983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rqlite: 8.36.5 -> 8.36.8
+Date: Sun, 26 Jan 2025 14:22:33 +0000
+Message-ID: <376762.r2574296793@nixpkgs.nixlore.dev>
+In-Reply-To: <376762@nixpkgs.nixlore.dev>
+References: <376762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376983/commits/5ee56624574f5637fe155fd35961468c8bd231ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376762#pullrequestreview-2574296793
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/telegramdesktop/tdesktop/compare/v5.10.6...v5.10.7
+Approved.
 
-Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v5.10.7
----
- .../telegram/telegram-desktop/unwrapped.nix                   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-index bcdedc0babaa..310280934c59 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-@@ -46,14 +46,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "telegram-desktop-unwrapped";
--  version = "5.10.6";
-+  version = "5.10.7";
- 
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-ebhedEMXdD3DQDyVHRjs0cNHh4psPDUsNwgosJEVEYI=";
-+    hash = "sha256-lcU2EJQgT7vQa2z0SB8LKhWjhn22Wc+eHi92junY2PY=";
-   };
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

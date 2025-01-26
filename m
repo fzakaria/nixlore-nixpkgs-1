@@ -1,65 +1,51 @@
 From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] blueberry: use substituteInPlace --replace-fail instead of deprecated --replace
-Date: Sun, 26 Jan 2025 05:01:03 +0000
-Message-ID: <376884.patch.5926d5826fba@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] blueberry: use `python3.buildPythonApplication` instead of manual wrapping
+Date: Sun, 26 Jan 2025 05:01:04 +0000
+Message-ID: <376884.patch.6ed902f18cfc@nixpkgs.nixlore.dev>
 In-Reply-To: <376884@nixpkgs.nixlore.dev>
 References: <376884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376884/commits/5926d5826fbaacae269585d510df88794d054af2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376884/commits/6ed902f18cfcc9faa580e11172a5e6d9e9571497
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+this fixes the cross-compiled builds to properly use the host python instead of the build python
 ---
- pkgs/by-name/bl/blueberry/package.nix | 28 +++++++++++++--------------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+ pkgs/by-name/bl/blueberry/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/bl/blueberry/package.nix b/pkgs/by-name/bl/blueberry/package.nix
-index f32e619f56f5..3fe7e416b60e 100644
+index 3fe7e416b60e..1bcd602ccac5 100644
 --- a/pkgs/by-name/bl/blueberry/package.nix
 +++ b/pkgs/by-name/bl/blueberry/package.nix
-@@ -53,28 +53,28 @@ stdenv.mkDerivation rec {
+@@ -13,9 +13,10 @@
+   xapp,
+ }:
  
-     # Fix paths
-     substituteInPlace $out/bin/blueberry \
--      --replace /usr/lib/blueberry $out/lib/blueberry
-+      --replace-fail /usr/lib/blueberry $out/lib/blueberry
-     substituteInPlace $out/bin/blueberry-tray \
--      --replace /usr/lib/blueberry $out/lib/blueberry
-+      --replace-fail /usr/lib/blueberry $out/lib/blueberry
-     substituteInPlace $out/etc/xdg/autostart/blueberry-obex-agent.desktop \
--      --replace /usr/lib/blueberry $out/lib/blueberry
-+      --replace-fail /usr/lib/blueberry $out/lib/blueberry
-     substituteInPlace $out/etc/xdg/autostart/blueberry-tray.desktop \
--      --replace Exec=blueberry-tray Exec=$out/bin/blueberry-tray
-+      --replace-fail Exec=blueberry-tray Exec=$out/bin/blueberry-tray
-     substituteInPlace $out/lib/blueberry/blueberry-obex-agent.py \
--      --replace /usr/share $out/share
-+      --replace-fail /usr/share $out/share
-     substituteInPlace $out/lib/blueberry/blueberry-tray.py \
--      --replace /usr/share $out/share
-+      --replace-fail /usr/share $out/share
-     substituteInPlace $out/lib/blueberry/blueberry.py \
--      --replace '"bt-adapter"' '"${bluez-tools}/bin/bt-adapter"' \
--      --replace /usr/bin/pavucontrol ${pavucontrol}/bin/pavucontrol \
--      --replace /usr/lib/blueberry $out/lib/blueberry \
--      --replace /usr/share $out/share
-+      --replace-fail '"bt-adapter"' '"${bluez-tools}/bin/bt-adapter"' \
-+      --replace-fail /usr/bin/pavucontrol ${pavucontrol}/bin/pavucontrol \
-+      --replace-fail /usr/lib/blueberry $out/lib/blueberry \
-+      --replace-fail /usr/share $out/share
-     substituteInPlace $out/lib/blueberry/rfkillMagic.py \
--      --replace /usr/bin/rfkill ${util-linux}/bin/rfkill \
--      --replace /usr/sbin/rfkill ${util-linux}/bin/rfkill \
--      --replace /usr/lib/blueberry $out/lib/blueberry
-+      --replace-fail /usr/bin/rfkill ${util-linux}/bin/rfkill \
-+      --replace-fail /usr/sbin/rfkill ${util-linux}/bin/rfkill \
-+      --replace-fail /usr/lib/blueberry $out/lib/blueberry
-     substituteInPlace $out/share/applications/blueberry.desktop \
--      --replace Exec=blueberry Exec=$out/bin/blueberry
-+      --replace-fail Exec=blueberry Exec=$out/bin/blueberry
+-stdenv.mkDerivation rec {
++python3Packages.buildPythonApplication rec {
+   pname = "blueberry";
+   version = "1.4.8";
++  format = "other";
  
-     glib-compile-schemas --strict $out/share/glib-2.0/schemas
+   src = fetchFromGitHub {
+     owner = "linuxmint";
+@@ -26,7 +27,6 @@ stdenv.mkDerivation rec {
  
+   nativeBuildInputs = [
+     gobject-introspection
+-    python3Packages.wrapPython
+     wrapGAppsHook3
+   ];
+ 
+@@ -34,7 +34,6 @@ stdenv.mkDerivation rec {
+     bluez-tools
+     gnome-bluetooth_1_0
+     libnotify
+-    python3Packages.python
+     util-linux
+     xapp
+   ];

@@ -1,17 +1,21 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "Ladas552" <Ladas552@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nifskope: fix zlib build
-Date: Sun, 26 Jan 2025 19:40:57 +0000
-Message-ID: <377043.r2574382785@nixpkgs.nixlore.dev>
-In-Reply-To: <377043@nixpkgs.nixlore.dev>
-References: <377043@nixpkgs.nixlore.dev>
+Subject: Re: daggerfall-unity: Desktop file is broken
+Date: Sun, 26 Jan 2025 19:43:07 +0000
+Message-ID: <376877.c2614565149@nixpkgs.nixlore.dev>
+In-Reply-To: <376877@nixpkgs.nixlore.dev>
+References: <376877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377043#pullrequestreview-2574382785
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376877#issuecomment-2614565149
+X-GitHub-Login: Ladas552
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Can you please check the latest version? 
 
-`nixskope` -> `nifskope` in the title and the commit.
+Still no icon, even after reboot. 
+
+> (I'm not really sure how to test this in GNOME.)
+
+You could try `nix build .#daggerfall-unity` and check if link in `./result/share/pixmaps/UnityPlayer.png` actually refers to the right icon.

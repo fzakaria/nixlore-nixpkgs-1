@@ -1,17 +1,15 @@
-From: "archer-65" <archer-65@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mongoc: 1.29.1 -> 1.29.2
-Date: Sun, 26 Jan 2025 03:20:24 +0000
-Message-ID: <373559.r2574126722@nixpkgs.nixlore.dev>
-In-Reply-To: <373559@nixpkgs.nixlore.dev>
-References: <373559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] simple-live-app: 1.7.5 -> 1.7.6
+Date: Sun, 26 Jan 2025 05:55:23 +0000
+Message-ID: <373760.closed.1737870923@nixpkgs.nixlore.dev>
+In-Reply-To: <373760@nixpkgs.nixlore.dev>
+References: <373760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373559#pullrequestreview-2574126722
-X-GitHub-Login: archer-65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373760
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: archer-65 <archer-65@users.noreply.github.com>
+Closed without merging.

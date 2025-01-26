@@ -1,30 +1,83 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netatalk: 3.1.19 -> 4.1.1
-Date: Sun, 26 Jan 2025 21:40:57 +0000
-Message-ID: <375412.rc1929878050@nixpkgs.nixlore.dev>
-In-Reply-To: <375412.patch.d6ac52440b52@nixpkgs.nixlore.dev>
-References: <375412@nixpkgs.nixlore.dev> <375412.patch.d6ac52440b52@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vips: move to openexr_3
+Date: Sun, 26 Jan 2025 22:08:05 +0000
+Message-ID: <375166.c2614610252@nixpkgs.nixlore.dev>
+In-Reply-To: <375166@nixpkgs.nixlore.dev>
+References: <375166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375412#discussion_r1929878050
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375166#issuecomment-2614610252
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netatalk/package.nix b/pkgs/by-name/ne/netatalk/package.nix
-> @@ -13,29 +13,33 @@
-> [...]
-> -
->    nativeBuildInputs = [
-> -    autoreconfHook
->      pkg-config
-> +    meson
-> +    ninja
-> +    file
->      perl
+## `nixpkgs-review` result
 
-Please also put a `perl` in buildInputs, it ends up being used at runtime.
-If it is only in native inputs cross builds get the wrong perl.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-(If perl is not used at build time, remove it from nativeBuildInputs)
+Command: `nixpkgs-review pr 375166`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- btc-rpc-explorer
+
+  :x: 4 packages failed to build:
+
+- python312Packages.sfepy
+- python312Packages.sfepy.dist
+- python313Packages.pyvista
+- python313Packages.pyvista.dist
+
+  :white_check_mark: 47 packages built:
+
+- chatd
+- factoriolab
+- faircamp
+- gancio
+- haskellPackages.gi-vips
+- haskellPackages.gi-vips.doc
+- imaginary
+- imgproxy
+- immich
+- joplin
+- lemmy-ui
+- mastodon
+- netlify-cli
+- nip2
+- photoprism
+- pingvin-share.backend
+- pingvin-share.frontend
+- pleroma
+- previewqt
+- psitransfer
+- python312Packages.pyvips
+- python312Packages.pyvips.dist
+- python312Packages.pyvista
+- python312Packages.pyvista.dist
+- python312Packages.scooby
+- python312Packages.scooby.dist
+- python313Packages.pyvips
+- python313Packages.pyvips.dist
+- python313Packages.scooby
+- python313Packages.scooby.dist
+- qq
+- rubyPackages.ruby-vips (rubyPackages_3_3.ruby-vips)
+- rubyPackages_3_1.ruby-vips
+- rubyPackages_3_2.ruby-vips
+- rubyPackages_3_4.ruby-vips
+- snapweb
+- ueberzugpp
+- vips
+- vips.bin
+- vips.dev
+- vips.devdoc
+- vips.man
+- vipsdisp
+- walker
+- waveterm
+- ytfzf
+- zipline

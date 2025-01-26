@@ -1,47 +1,73 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] networkmanager-vpnc: fix cross compilation
-Date: Sun, 26 Jan 2025 01:33:41 +0000
-Message-ID: <376860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vpnc: support cross compilation
+Date: Sun, 26 Jan 2025 01:33:42 +0000
+Message-ID: <376860.patch.3aba73a291a9@nixpkgs.nixlore.dev>
+In-Reply-To: <376860@nixpkgs.nixlore.dev>
+References: <376860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376860/commits/3aba73a291a923c7aa0d78ca9f4f1e221030b8ec
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- `nix-build -A pkgsCross.aarch64-multiplatform.networkmanager-vpnc`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/vp/vpnc/package.nix | 24 ++++++++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376860
-base-commit: 999dc11854265c16ed6130ccaaabfbb35957470e
+diff --git a/pkgs/by-name/vp/vpnc/package.nix b/pkgs/by-name/vp/vpnc/package.nix
+index 3ffd36234aeb..1f886c731557 100644
+--- a/pkgs/by-name/vp/vpnc/package.nix
++++ b/pkgs/by-name/vp/vpnc/package.nix
+@@ -1,6 +1,8 @@
+ {
+   lib,
+   stdenv,
++  bash,
++  buildPackages,
+   fetchFromGitHub,
+   makeWrapper,
+   pkg-config,
+@@ -24,7 +26,11 @@ stdenv.mkDerivation {
+     fetchSubmodules = true;
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper ] ++ lib.optional (!opensslSupport) pkg-config;
++  nativeBuildInputs = [
++    makeWrapper
++    perl
++  ] ++ lib.optional (!opensslSupport) pkg-config;
++
+   buildInputs = [
+     libgcrypt
+     perl
+@@ -40,15 +46,25 @@ stdenv.mkDerivation {
+     NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
+   };
+ 
+-  postPatch = ''
+-    patchShebangs src/makeman.pl
+-  '';
++  postPatch =
++    ''
++      substituteInPlace src/vpnc-disconnect \
++        --replace-fail /bin/sh ${lib.getExe' bash "sh"}
++      patchShebangs src/makeman.pl
++    ''
++    + lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++      # manpage generation invokes the build vpnc, which must be emulating when cross compiling
++      substituteInPlace src/makeman.pl --replace-fail \
++        '$vpnc --long-help' \
++        '${stdenv.hostPlatform.emulator buildPackages} $vpnc --long-help'
++    '';
+ 
+   enableParallelBuilding = true;
+   # Missing install depends:
+   #   install: target '...-vpnc-unstable-2021-11-04/share/doc/vpnc': No such file or directory
+   #   make: *** [Makefile:149: install-doc] Error 1
+   enableParallelInstalling = false;
++  strictDeps = true;
+ 
+   meta = with lib; {
+     homepage = "https://davidepucci.it/doc/vpnc/";

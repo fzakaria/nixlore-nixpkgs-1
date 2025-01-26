@@ -1,31 +1,29 @@
 From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] WIP: implement a secret vars store in nixpkgs
-Date: Sun, 26 Jan 2025 11:08:18 +0000
-Message-ID: <370444.rc1929720477@nixpkgs.nixlore.dev>
-In-Reply-To: <370444.patch.e8a6fef87516@nixpkgs.nixlore.dev>
-References: <370444@nixpkgs.nixlore.dev> <370444.patch.e8a6fef87516@nixpkgs.nixlore.dev>
+Date: Sun, 26 Jan 2025 11:13:02 +0000
+Message-ID: <370444.rc1929721362@nixpkgs.nixlore.dev>
+In-Reply-To: <370444.patch.63a67a435a51@nixpkgs.nixlore.dev>
+References: <370444@nixpkgs.nixlore.dev> <370444.patch.63a67a435a51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370444#discussion_r1929720477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370444#discussion_r1929721362
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/vars/options.nix b/nixos/modules/system/vars/options.nix
-> @@ -0,0 +1,184 @@
+> diff --git a/nixos/tests/vars.nix b/nixos/tests/vars.nix
+> @@ -0,0 +1,115 @@
 > [...]
-> +                      '';
-> +                      type = lib.types.str;
-> +                    };
-> +                  };
-> +                })
-> +              );
-> +            };
-> +            prompts = lib.mkOption {
+> +          env={
+> +            "OUT_DIR": "./vars",
+> +          },
+> +        )
+> +
+> +        # Function to check for expected outputs and send corresponding texts
+> +
+> +        def interact_with_process(process, interactions):
 
-With this API, is there any guarantee about the order the user is prompted? I guess I'd expect iteration over attrsets to be deterministic in nix, but would it be preferable to have an API that gives the developer control over the order of the prompts? Ideas:
+I'm not in love with this implementation: if something goes wrong, it'll busy wait (calling `process.stdout.readline()` and getting empty string over and over again) forever (or until whatever timeouts are enforced by nixosTests and/or hydra CI).
 
-- change this to an array (perhaps not module option merge friendly)
-- add a z-index sort of number
-- allowing prompts to depend on other prompts
+We could fix that, but IMO, this would be cleaner if implemented with `pexpect`. I understand that that would be a little tricky because right now I think it's pretty opaque what order the prompts occur in. See my comment above proposing that we add a knob for developers to have control over the ordering. (A nice side effect of that is that it would allow this test to be written cleanly with `pexpect`).

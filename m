@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mbrola: Fix compilation on Darwin
-Date: Sun, 26 Jan 2025 22:47:12 +0000
-Message-ID: <376876.merged.1737931632@nixpkgs.nixlore.dev>
-In-Reply-To: <376876@nixpkgs.nixlore.dev>
-References: <376876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xlights: 2024.20 -> 2025.01
+Date: Sun, 26 Jan 2025 23:00:42 +0000
+Message-ID: <376742.r2574411558@nixpkgs.nixlore.dev>
+In-Reply-To: <376742@nixpkgs.nixlore.dev>
+References: <376742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376876
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376742#pullrequestreview-2574411558
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 479d8786151352de75ea8198ec40624ee18f1f00.
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

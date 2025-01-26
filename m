@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.groq: init at 0.11.0
-Date: Wed, 22 Jan 2025 16:22:35 +0000
-Message-ID: <341587.closed.1737562955@nixpkgs.nixlore.dev>
-In-Reply-To: <341587@nixpkgs.nixlore.dev>
-References: <341587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/{wg-quick,wireguard}: add AmneziaWG support
+Date: Sun, 26 Jan 2025 16:52:26 +0000
+Message-ID: <341663.r2574333933@nixpkgs.nixlore.dev>
+In-Reply-To: <341663@nixpkgs.nixlore.dev>
+References: <341663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341587
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341663#pullrequestreview-2574333933
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+Please add an assertion for `networking.wireguard.useNetworkd == false`. This option should be disabled for amneziawg because systemd doesn't implement it. This can also be just a note in the option description, I'll leave it up to you. I will merge this PR after that given that nobody objects.

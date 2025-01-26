@@ -1,17 +1,22 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxKernel.packages.linux_rpi4.kernel for zfs or any kernel with overrides
-Date: Sun, 26 Jan 2025 21:22:25 +0000
-Message-ID: <376820.c2614596424@nixpkgs.nixlore.dev>
-In-Reply-To: <376820@nixpkgs.nixlore.dev>
-References: <376820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seafile-server: fix cross build
+Date: Sun, 26 Jan 2025 21:26:50 +0000
+Message-ID: <376982.r2574398795@nixpkgs.nixlore.dev>
+In-Reply-To: <376982@nixpkgs.nixlore.dev>
+References: <376982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376820#issuecomment-2614596424
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376982#pullrequestreview-2574398795
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, commit c805021f3a95da44a1811f1235b997f57d893dc3 broke overriding kernel attrs in general, i think because it referenced `finalKernel` in `moduleMakeFlags` which will always be pre-override?
+Changes requested.
 
-(i think in general its impossible to ref to drv outputs from within the drv? that's why `$out`, etc. are used. is my understanding correct?)
+python actually is a runtime dependency (might _also_ be a build-time dep, didn't check).
+
+```sh
+$ head -n1 $(nix-build -A pkgsCross.aarch64-multiplatform.seafile-server)/bin/seafile-admin
+#!/usr/bin/env python
+```

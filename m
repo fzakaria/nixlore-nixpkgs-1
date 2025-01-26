@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liquibase: 4.29.2 -> 4.31.1
-Date: Sun, 26 Jan 2025 11:16:40 +0000
-Message-ID: <376940.patch.35caab8ca4ce@nixpkgs.nixlore.dev>
-In-Reply-To: <376940@nixpkgs.nixlore.dev>
-References: <376940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] grafanaPlugins.marcusolsson-dynamictext-panel: 5.4.0 -> 5.6.0
+Date: Sun, 26 Jan 2025 11:25:10 +0000
+Message-ID: <376894.r2574205645@nixpkgs.nixlore.dev>
+In-Reply-To: <376894@nixpkgs.nixlore.dev>
+References: <376894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376940/commits/35caab8ca4ceb11335c57b896a2fb6762b263e0d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376894#pullrequestreview-2574205645
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/liquibase/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/liquibase/package.nix b/pkgs/by-name/li/liquibase/package.nix
-index 266efd45a870..27425be07b20 100644
---- a/pkgs/by-name/li/liquibase/package.nix
-+++ b/pkgs/by-name/li/liquibase/package.nix
-@@ -26,11 +26,11 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "liquibase";
--  version = "4.29.2";
-+  version = "4.31.1";
- 
-   src = fetchurl {
-     url = "https://github.com/liquibase/liquibase/releases/download/v${finalAttrs.version}/liquibase-${finalAttrs.version}.tar.gz";
--    hash = "sha256-HQF6IGqVqzB2pS9mBnnC2AufIXSULLBxXjXVOTHiDuk=";
-+    hash = "sha256-BVWAi1mUHUl/DBEUw/IiVpiv3hHGDRkciORJUGpgo+o=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+tested the bump with 24.11 and it seemed fine :+1:
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>

@@ -1,16 +1,23 @@
-From: "DaGenix" <DaGenix@users.noreply.github.com>
+From: "Palmer Cox" <p@lmercox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mbrola: Fix compilation on Darwin
-Date: Sun, 26 Jan 2025 03:24:17 +0000
-Message-ID: <376876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mbrola: Fix compilation on Darwin
+Date: Sun, 26 Jan 2025 03:24:18 +0000
+Message-ID: <376876.patch.96b1cbde224f@nixpkgs.nixlore.dev>
+In-Reply-To: <376876@nixpkgs.nixlore.dev>
+References: <376876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376876/commits/96b1cbde224f96b94f655ca994c7776d59264003
 X-GitHub-Login: DaGenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like mbrola hasn't done a release in 6 years or so. In that time, they have a few fixes for compiling on Darwin. However, picking up those changes would require us to start packaging the latest git which is unreleased. I tried grabbing the relevant patches, but they don't seem to apply cleanly. So, instead, I just made some tweaks to the files to get things to compile using substituteInPlace.
+It looks like mbrola hasn't done a release in 6 years or so. In that
+time, they have a few fixes for compiling on Darwin. However, picking up
+those changes would require us to start packaging the latest git which
+is unreleased. I tried grabbing the relevant patches, but they don't
+seem to apply cleanly. So, instead, I just made some tweaks to the files
+to get things to compile using substituteInPlace.
 
 The first thing we patch is that the Makefile requests the "O6"
 optimization level - which does not exist in gcc or clang - but is an
@@ -19,37 +26,27 @@ error in clang.
 The second thing is that the project attempts to re-define the "swab"
 function from unistd.h. Which maybe was necessary in the past, but now
 is an error.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/mbrola/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376876
-base-commit: 955c58f6772c65a0c4879763497685cf02014ca2
+diff --git a/pkgs/applications/audio/mbrola/default.nix b/pkgs/applications/audio/mbrola/default.nix
+index ade11f764c70..f9faa67d4552 100644
+--- a/pkgs/applications/audio/mbrola/default.nix
++++ b/pkgs/applications/audio/mbrola/default.nix
+@@ -29,6 +29,15 @@ let
+       sha256 = "1w86gv6zs2cbr0731n49z8v6xxw0g8b0hzyv2iqb9mqcfh38l8zy";
+     };
+ 
++    postPatch = ''
++      substituteInPlace Makefile \
++        --replace-fail 'O6' 'O3'
++      substituteInPlace Misc/common.h \
++        --replace-fail '|| defined(TARGET_OS_MAC)' ""
++      substituteInPlace Misc/common.c \
++        --replace-fail '|| defined(TARGET_OS_MAC)' ""
++    '';
++
+     # required for cross compilation
+     makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
+ 

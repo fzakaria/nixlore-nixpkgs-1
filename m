@@ -1,50 +1,56 @@
-From: "jbotwell" <jbotwell@users.noreply.github.com>
+From: "John Otwell" <john.otwell@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ddclient: 3.11.2 -> 4.0.0
-Date: Sun, 26 Jan 2025 17:54:58 +0000
-Message-ID: <377054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ddclient: 3.11.2 -> 4.0.0
+Date: Sun, 26 Jan 2025 17:54:59 +0000
+Message-ID: <377054.patch.7a37a907450f@nixpkgs.nixlore.dev>
+In-Reply-To: <377054@nixpkgs.nixlore.dev>
+References: <377054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377054/commits/7a37a907450fe74b5e69151a198bfd1f1e2164b9
 X-GitHub-Login: jbotwell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The pre-4.0 version is inconsistent with at least one API (Porkbun)
-This change simply bumps the version from 3.11.2 to 4.0.0
 [Release notes](https://github.com/ddclient/ddclient/releases/tag/v4.0.0)
-[Changelog](https://github.com/ddclient/ddclient/blob/main/ChangeLog.md)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/release-notes/rl-2505.section.md | 2 ++
+ pkgs/by-name/dd/ddclient/package.nix              | 4 ++--
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377054
-base-commit: 165e9d15d18a94393788b220097bd26f41910749
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index d510c0773b6f..140db1510ef3 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -445,6 +445,8 @@
+ 
+ - `gerbera` now has wavpack support.
+ 
++- `ddclient` was updated from 3.11.2 to 4.0.0 [Release notes](https://github.com/ddclient/ddclient/releases/tag/v4.0.0)
++
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
+ ```{=include=} sections
+diff --git a/pkgs/by-name/dd/ddclient/package.nix b/pkgs/by-name/dd/ddclient/package.nix
+index 86847869864b..ff13221d3202 100644
+--- a/pkgs/by-name/dd/ddclient/package.nix
++++ b/pkgs/by-name/dd/ddclient/package.nix
+@@ -12,7 +12,7 @@ let
+ in
+ perlPackages.buildPerlPackage rec {
+   pname = "ddclient";
+-  version = "3.11.2";
++  version = "4.0.0";
+ 
+   outputs = [ "out" ];
+ 
+@@ -20,7 +20,7 @@ perlPackages.buildPerlPackage rec {
+     owner = "ddclient";
+     repo = "ddclient";
+     rev = "v${version}";
+-    sha256 = "sha256-d1G+AM28nBpMWh1QBjm78KKeOL5b5arxERYRCXohwBg=";
++    sha256 = "sha256-RCE24RKcW4EhicOTwgz5UE/gzqLxw+UNNk960vFx5Gs=";
+   };
+ 
+   postPatch = ''

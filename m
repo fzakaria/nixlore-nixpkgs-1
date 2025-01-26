@@ -1,47 +1,111 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-web: remove
-Date: Sun, 26 Jan 2025 19:34:19 +0000
-Message-ID: <377080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-web: remove
+Date: Sun, 26 Jan 2025 19:34:20 +0000
+Message-ID: <377080.patch.28053b8114bc@nixpkgs.nixlore.dev>
+In-Reply-To: <377080@nixpkgs.nixlore.dev>
+References: <377080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377080/commits/28053b8114bcdcf5cf7d23b18f86aeaa4fc0a76d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-6 years since the last upstream commit.  Lockfile is too old for fetchCargoVendor.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+6 years since the last upstream commit.  Lockfile is too old for
+fetchCargoVendor.
 ---
+ .../tools/rust/cargo-web/default.nix          | 55 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  4 --
+ 3 files changed, 1 insertion(+), 59 deletions(-)
+ delete mode 100644 pkgs/development/tools/rust/cargo-web/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377080
-base-commit: 3e5b235146f3b6d73e9a6aa999c0bd8a011cb221
+diff --git a/pkgs/development/tools/rust/cargo-web/default.nix b/pkgs/development/tools/rust/cargo-web/default.nix
+deleted file mode 100644
+index ace033d6a114..000000000000
+--- a/pkgs/development/tools/rust/cargo-web/default.nix
++++ /dev/null
+@@ -1,55 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  openssl,
+-  perl,
+-  pkg-config,
+-  rustPlatform,
+-  CoreServices,
+-  Security,
+-  fetchpatch,
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "cargo-web";
+-  version = "0.6.26";
+-
+-  src = fetchFromGitHub {
+-    owner = "koute";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "1dl5brj5fnmxmwl130v36lvy4j64igdpdvjwmxw3jgg2c6r6b7cd";
+-  };
+-
+-  patches = [
+-    (fetchpatch {
+-      name = "fix-qualified-path.patch";
+-      url = "https://github.com/koute/cargo-web/commit/c9584542163d60d0aae6d6890509794e838e257f.patch";
+-      hash = "sha256-w59fXmrszptKt0llqGt0AF+0b3r9N6xUY6zQkpZnemE=";
+-    })
+-  ];
+-
+-  cargoHash = "sha256-apPXSG8RV9hZ+jttn4XHhgmuLQ7344SQJna7Z/fu/mA=";
+-
+-  nativeBuildInputs = [
+-    openssl
+-    perl
+-    pkg-config
+-  ];
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+-    CoreServices
+-    Security
+-  ];
+-
+-  meta = with lib; {
+-    description = "Cargo subcommand for the client-side Web";
+-    mainProgram = "cargo-web";
+-    homepage = "https://github.com/koute/cargo-web";
+-    license = with licenses; [
+-      asl20 # or
+-      mit
+-    ];
+-    maintainers = with maintainers; [ clevor ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index c286843179d9..bcacbb885db1 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -204,6 +204,7 @@ mapAliases {
+   cargo-espflash = espflash;
+   cargo-kcov = throw "'cargo-kcov' has been removed due to lack of upstream maintenance"; # Added 2025-01-25
+   cargo-inspect = throw "'cargo-inspect' has been removed due to lack of upstream maintenance. Upstream recommends cargo-expand."; # Added 2025-01-26
++  cargo-web = throw "'cargo-web' has been removed due to lack of upstream maintenance"; # Added 2025-01-26
+   cawbird = throw "cawbird has been abandoned upstream and is broken anyways due to Twitter closing its API";
+   certmgr-selfsigned = certmgr; # Added 2023-11-30
+   cgal_4 = throw "cgal_4 has been removed as it is obsolete use cgal instead"; # Added 2024-12-30
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 24ca4786cd2b..7b816db83772 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6619,10 +6619,6 @@ with pkgs;
+   );
+   buildRustCrateHelpers = callPackage ../build-support/rust/build-rust-crate/helpers.nix { };
+ 
+-  cargo-web = callPackage ../development/tools/rust/cargo-web {
+-    inherit (darwin.apple_sdk.frameworks) CoreServices Security;
+-  };
+-
+   cargo-flamegraph = callPackage ../development/tools/rust/cargo-flamegraph {
+     inherit (darwin.apple_sdk.frameworks) Security;
+     inherit (linuxPackages) perf;

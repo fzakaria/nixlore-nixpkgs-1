@@ -1,38 +1,17 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastfetch: 2.34.1 -> 2.35.0
-Date: Sun, 26 Jan 2025 16:17:43 +0000
-Message-ID: <377025.patch.1c2a0941f811@nixpkgs.nixlore.dev>
-In-Reply-To: <377025@nixpkgs.nixlore.dev>
-References: <377025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nak: 0.9.1 -> 0.10.1
+Date: Sun, 26 Jan 2025 16:19:43 +0000
+Message-ID: <376981.r2574324726@nixpkgs.nixlore.dev>
+In-Reply-To: <376981@nixpkgs.nixlore.dev>
+References: <376981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377025/commits/1c2a0941f8113ec0e18f4303976ce2a51bd1796c
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376981#pullrequestreview-2574324726
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fastfetch/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/fa/fastfetch/package.nix b/pkgs/by-name/fa/fastfetch/package.nix
-index 39d4044ebc44..e5bd1138f0fc 100644
---- a/pkgs/by-name/fa/fastfetch/package.nix
-+++ b/pkgs/by-name/fa/fastfetch/package.nix
-@@ -45,13 +45,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fastfetch";
--  version = "2.34.1";
-+  version = "2.35.0";
- 
-   src = fetchFromGitHub {
-     owner = "fastfetch-cli";
-     repo = "fastfetch";
-     tag = finalAttrs.version;
--    hash = "sha256-kCSRS2GD58HS9Qdrv7ju8b7IGznBsP1IIAvvzkWPaLk=";
-+    hash = "sha256-ChuK5DHRj1qJIjRo3oB5gdCxox2mDffCVM0wRGc5t1o=";
-   };
- 
-   outputs = [
+Reviewed-by: nartsisss <nartsisss@users.noreply.github.com>

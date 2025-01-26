@@ -1,49 +1,85 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] isd: init at 0.2.0
-Date: Sun, 26 Jan 2025 10:17:09 +0000
-Message-ID: <376933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] isd: init at 0.2.0
+Date: Sun, 26 Jan 2025 10:17:10 +0000
+Message-ID: <376933.patch.b3a9a3e0fc3e@nixpkgs.nixlore.dev>
+In-Reply-To: <376933@nixpkgs.nixlore.dev>
+References: <376933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376933/commits/b3a9a3e0fc3e71193341580aa2732b83317e8c87
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Init [isd](https://github.com/isd-project/isd), a TUI to interactively work with systemd units.
-
-Closes: https://github.com/NixOS/nixpkgs/issues/376479
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/is/isd/package.nix | 60 +++++++++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 pkgs/by-name/is/isd/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376933
-base-commit: 04e2c03af5b6bc8629c0b46c64686d777a60d060
+diff --git a/pkgs/by-name/is/isd/package.nix b/pkgs/by-name/is/isd/package.nix
+new file mode 100644
+index 000000000000..7367dcfdb279
+--- /dev/null
++++ b/pkgs/by-name/is/isd/package.nix
+@@ -0,0 +1,60 @@
++{
++  lib,
++  python3,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "isd";
++  version = "0.2.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "isd-project";
++    repo = "isd";
++    tag = "v${version}";
++    hash = "sha256-YOQoI9PB096C/wNF9y5nrXkpJGbO6cXQ2U6I2Ece2PM=";
++  };
++
++  build-system = with python3.pkgs; [
++    hatchling
++  ];
++
++  dependencies = with python3.pkgs; [
++    pfzy
++    pydantic
++    pydantic-settings
++    textual
++    types-pyyaml
++    xdg-base-dirs
++  ];
++
++  pythonRelaxDeps = [
++    "pydantic"
++    "pydantic-settings"
++    "types-pyyaml"
++  ];
++
++  pythonImportsCheck = [
++    "isd"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "TUI to interactively work with systemd units";
++    longDescription = ''
++      isd (interactive systemd) is a TUI offering fuzzy search for systemd
++      units, auto-refreshing previews, smart `sudo` handling, and a fully
++      customizable interface for power-users and newcomers alike.
++    '';
++    homepage = "https://github.com/isd-project/isd";
++    changelog = "https://github.com/isd-project/isd/releases/tag/v${version}";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [
++      eljamm
++    ];
++    mainProgram = "isd";
++  };
++}

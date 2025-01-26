@@ -1,40 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] katawa-shoujo-re-engineered: 1.4.9 -> 2.0.0
-Date: Sun, 26 Jan 2025 11:49:22 +0000
-Message-ID: <376943.patch.ad0ec0244c70@nixpkgs.nixlore.dev>
-In-Reply-To: <376943@nixpkgs.nixlore.dev>
-References: <376943@nixpkgs.nixlore.dev>
+Subject: Package request: python3Packages.fast-hadamard-transform
+Date: Sun, 26 Jan 2025 11:49:36 +0000
+Message-ID: <376944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376943/commits/ad0ec0244c7058ea52882fc107aa9f96bcfe93de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376944
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix b/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix
-index bfd2836a1663..37195361098d 100644
---- a/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix
-+++ b/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix
-@@ -10,7 +10,7 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "katawa-shoujo-re-engineered";
--  version = "1.4.9";
-+  version = "2.0.0";
- 
-   src = fetchFromGitea {
-     # GitHub mirror at fleetingheart/ksre
-@@ -18,7 +18,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "fhs";
-     repo = "katawa-shoujo-re-engineered";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-JrR1om7bvigVJbJKrKhfigpLvEGWTKzH8BNeNIYJrvA=";
-+    hash = "sha256-JvwMbwbPWH3iLc03qCWknrK2kSC7D92rcdDpVpbaruM=";
-   };
- 
-   desktopItems = [
+- Unstable (25.05)
+
+### Describe the package
+
+This package provides a fast implementation of Fast Hadamard Transform in CUDA, with a PyTorch interface.
+
+This python package uses CUDA and C codes for acceleration. 
+
+
+
+### Upstream homepage
+
+_No response_
+
+### Source URL
+
+https://github.com/Dao-AILab/fast-hadamard-transform
+
+### License
+
+BSD 3-Clause License
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+This package is used mostly in other packages. 
+
+This package made by the team that also made the flash-attention package.
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/376944

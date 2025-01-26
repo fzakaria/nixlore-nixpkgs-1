@@ -1,27 +1,26 @@
-From: "wintermute-cell" <wintermute-cell@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dam: init at 0-unstable-2024-11-10
-Date: Sun, 26 Jan 2025 17:24:36 +0000
-Message-ID: <369971.rc1929825180@nixpkgs.nixlore.dev>
-In-Reply-To: <369971.rc1929801378@nixpkgs.nixlore.dev>
-References: <369971@nixpkgs.nixlore.dev> <369971.rc1929801378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfpgaloader: 0.12.1 -> 0.13.1
+Date: Sun, 26 Jan 2025 18:55:39 +0000
+Message-ID: <369819.c2614547831@nixpkgs.nixlore.dev>
+In-Reply-To: <369819@nixpkgs.nixlore.dev>
+References: <369819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369971#discussion_r1929825180
-X-GitHub-Login: wintermute-cell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369819#issuecomment-2614547831
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/dam/package.nix b/pkgs/by-name/da/dam/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  passthru.updateScript = unstableGitUpdater { };
-> +
-> +  meta = {
-> +    description = "Itsy-bitsy dwm-esque bar for river";
-> +    homepage = "https://codeberg.org/sewn/dam";
-> +    license = lib.licenses.mit;
-> +    platforms = lib.platforms.linux;
-> +    maintainers = with lib.maintainers; [ "winterveil" ];
+## `nixpkgs-review` result
 
-Thank you!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369819`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- openfpgaloader

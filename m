@@ -1,15 +1,65 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsPackages.elpaca: init at 0-unstable-2025-01-25
-Date: Sun, 26 Jan 2025 18:18:54 +0000
-Message-ID: <377021.merged.1737915534@nixpkgs.nixlore.dev>
-In-Reply-To: <377021@nixpkgs.nixlore.dev>
-References: <377021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geogram: 1.8.6 -> 1.9.2
+Date: Sun, 26 Jan 2025 18:19:47 +0000
+Message-ID: <377005.c2614536560@nixpkgs.nixlore.dev>
+In-Reply-To: <377005@nixpkgs.nixlore.dev>
+References: <377005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377021
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377005#issuecomment-2614536560
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 155565796768949e40ee8b96e61d57be8d99f19a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377005`
+
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/12976814354
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- geogram
+- geogram.bin
+- geogram.dev
+- geogram.doc
+- geogram.lib
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- geogram
+- geogram.bin
+- geogram.dev
+- geogram.doc
+- geogram.lib
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- geogram
+- geogram.bin
+- geogram.dev
+- geogram.doc
+- geogram.lib
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- geogram
+- geogram.bin
+- geogram.dev
+- geogram.doc
+- geogram.lib

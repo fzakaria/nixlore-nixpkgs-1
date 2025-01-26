@@ -1,36 +1,35 @@
 From: "Davis Schirmer" <git@djds.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] maintainers: add djds
-Date: Sun, 26 Jan 2025 14:47:42 +0000
-Message-ID: <376994.patch.b6f5f9caa6fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] traefik: add djds as maintainer
+Date: Sun, 26 Jan 2025 14:47:43 +0000
+Message-ID: <376994.patch.8c6fbe801e5f@nixpkgs.nixlore.dev>
 In-Reply-To: <376994@nixpkgs.nixlore.dev>
 References: <376994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376994/commits/b6f5f9caa6fb92b7a15456a8dce4ec1cc0bc5fc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376994/commits/8c6fbe801e5f489eff2f9f16815684c76fff58dc
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cd81fa2ac99eda2370927ac721526f98ce9a778e)
+(cherry picked from commit 2f34680a7db1188c34f0243ed7d0ded92e66cc17)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/tr/traefik/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b5ff7fb7b00b..d13832beb904 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5682,6 +5682,12 @@
-     githubId = 523628;
-     name = "Jonathan Strickland";
+diff --git a/pkgs/by-name/tr/traefik/package.nix b/pkgs/by-name/tr/traefik/package.nix
+index efa31c0d2b81..b90e417172f9 100644
+--- a/pkgs/by-name/tr/traefik/package.nix
++++ b/pkgs/by-name/tr/traefik/package.nix
+@@ -44,7 +44,10 @@ buildGo123Module rec {
+     description = "Modern reverse proxy";
+     changelog = "https://github.com/traefik/traefik/raw/v${version}/CHANGELOG.md";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ vdemeester ];
++    maintainers = with maintainers; [
++      djds
++      vdemeester
++    ];
+     mainProgram = "traefik";
    };
-+  djds = {
-+    email = "git@djds.dev";
-+    github = "djds";
-+    githubId = 4218822;
-+    name = "djds";
-+  };
-   Dje4321 = {
-     email = "dje4321@gmail.com";
-     github = "dje4321";
+ }

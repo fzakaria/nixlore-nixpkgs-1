@@ -1,53 +1,17 @@
-From: "MithicSpirit" <rpc01234@gmail.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ixia: 1.3.2 -> 2.0.0
-Date: Sun, 26 Jan 2025 21:39:50 +0000
-Message-ID: <377132.patch.91a33053597b@nixpkgs.nixlore.dev>
-In-Reply-To: <377132@nixpkgs.nixlore.dev>
-References: <377132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astal.io: 0-unstable-2025-01-13 -> 0-unstable-2025-01-23
+Date: Sun, 26 Jan 2025 21:40:14 +0000
+Message-ID: <377124.r2574400707@nixpkgs.nixlore.dev>
+In-Reply-To: <377124@nixpkgs.nixlore.dev>
+References: <377124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377132/commits/91a33053597b44027b113cd571589a1bc099eee7
-X-GitHub-Login: MithicSpirit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377124#pullrequestreview-2574400707
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also uses pytest during check.
----
- pkgs/development/python-modules/ixia/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/ixia/default.nix b/pkgs/development/python-modules/ixia/default.nix
-index 00a289727c27..0e0493f91958 100644
---- a/pkgs/development/python-modules/ixia/default.nix
-+++ b/pkgs/development/python-modules/ixia/default.nix
-@@ -2,22 +2,25 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  poetry-core,
-+  hatchling,
-+  pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "ixia";
--  version = "1.3.2";
-+  version = "2.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "trag1c";
-     repo = "ixia";
-     tag = version;
--    hash = "sha256-lsov5AIT5uRf9nmS8ZsFmInKUFAxUATTbpfhV1fabhA=";
-+    hash = "sha256-8STtLL63V+XnDqDNZOx7X9mkjUu176SSyQOL55LXFz0=";
-   };
- 
--  build-system = [ poetry-core ];
-+  build-system = [ hatchling ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-   pythonImportsCheck = [ "ixia" ];
- 
-   meta = {
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>

@@ -1,32 +1,47 @@
-From: "mhpierre" <mhpierre@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpi: doesn't provide mpiexec/mpirun on Nixpkgs-24.11
-Date: Sun, 26 Jan 2025 16:16:00 +0000
-Message-ID: <376951.c2614489882@nixpkgs.nixlore.dev>
-In-Reply-To: <376951@nixpkgs.nixlore.dev>
-References: <376951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bicep: 0.32.4 -> 0.33.93
+Date: Sun, 26 Jan 2025 16:17:02 +0000
+Message-ID: <376909.c2614490315@nixpkgs.nixlore.dev>
+In-Reply-To: <376909@nixpkgs.nixlore.dev>
+References: <376909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376951#issuecomment-2614489882
-X-GitHub-Login: mhpierre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376909#issuecomment-2614490315
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, sorry.
-So first, using Nixpkgs-24.11 in the following way:
-```
-nix build github:nixos/nixpkgs/nixos-24.11#mpi
-```
-a peak into `result/bin` shows:
-```
-mpic++       mpicc        mpicxx       mpif77       mpif90       mpifort      ompi_info    opal_wrapper
-```
+## `nixpkgs-review` result
 
-whereas using Unstable:
-```
-nix build github:nixos/nixpkgs/nixos-unstable#mpi
-```
-gives 
-```
-mpic++       mpicc        mpicxx       mpiexec      mpif77       mpif90       mpifort      mpirun       ompi_info    opal_wrapper oshrun
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376909`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bicep
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- bicep
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- bicep
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bicep

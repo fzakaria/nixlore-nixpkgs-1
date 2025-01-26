@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komikku: 1.67.0 -> 1.68.0
-Date: Sat, 25 Jan 2025 23:44:08 +0000
-Message-ID: <376451.c2614137935@nixpkgs.nixlore.dev>
-In-Reply-To: <376451@nixpkgs.nixlore.dev>
-References: <376451@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: epsonscan2
+Date: Sun, 26 Jan 2025 00:31:15 +0000
+Message-ID: <376449.closed.1737851475@nixpkgs.nixlore.dev>
+In-Reply-To: <376449@nixpkgs.nixlore.dev>
+References: <376449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376451#issuecomment-2614137935
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376449
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #376830
+Closed.

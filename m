@@ -1,47 +1,89 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-asm: remove
-Date: Sun, 26 Jan 2025 19:21:37 +0000
-Message-ID: <377077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-asm: remove
+Date: Sun, 26 Jan 2025 19:21:38 +0000
+Message-ID: <377077.patch.27f3d0294793@nixpkgs.nixlore.dev>
+In-Reply-To: <377077@nixpkgs.nixlore.dev>
+References: <377077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377077/commits/27f3d02947937de02ca794d3f5257401ea4c5cb9
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-6 years since the last upstream commit.  Lockfile is too old for fetchCargoVendor.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+6 years since the last upstream commit.  Lockfile is too old for
+fetchCargoVendor.
 ---
+ .../tools/rust/cargo-asm/default.nix          | 34 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  3 --
+ 3 files changed, 1 insertion(+), 37 deletions(-)
+ delete mode 100644 pkgs/development/tools/rust/cargo-asm/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377077
-base-commit: 3e5b235146f3b6d73e9a6aa999c0bd8a011cb221
+diff --git a/pkgs/development/tools/rust/cargo-asm/default.nix b/pkgs/development/tools/rust/cargo-asm/default.nix
+deleted file mode 100644
+index f8cd24e153d3..000000000000
+--- a/pkgs/development/tools/rust/cargo-asm/default.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  rustPlatform,
+-  Security,
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "cargo-asm";
+-  version = "2019-12-24";
+-
+-  src = fetchFromGitHub {
+-    owner = "gnzlbg";
+-    repo = "cargo-asm";
+-    rev = "577f890ebd4a09c8265710261e976fe7bfce8668";
+-    sha256 = "1f6kzsmxgdms9lq5z9ynnmxymk9k2lzlp3caa52wqjvdw1grw0rb";
+-  };
+-
+-  cargoHash = "sha256-QsaOFman+VBSIAbCalW63I3QXY0uECZy9+ufOKhSQrA=";
+-
+-  buildInputs = lib.optional stdenv.hostPlatform.isDarwin Security;
+-
+-  # Test checks against machine code output, which fails with some
+-  # LLVM/compiler versions.
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    description = "Display the assembly or LLVM-IR generated for Rust source code";
+-    homepage = "https://github.com/gnzlbg/cargo-asm";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ matthiasbeyer ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index a0db6ec6d3fb..3a7a97297944 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -196,6 +196,7 @@ mapAliases {
+   calculix = calculix-ccx; # Added 2024-12-18
+   calligra = kdePackages.calligra; # Added 2024-09-27
+   callPackage_i686 = pkgsi686Linux.callPackage;
++  cargo-asm = throw "'cargo-asm' has been removed due to lack of upstream maintenance. Consider 'cargo-show-asm' as an alternative.";
+   cask = emacs.pkgs.cask; # Added 2022-11-12
+   canonicalize-jars-hook = stripJavaArchivesHook; # Added 2024-03-17
+   cargo-deps = throw "cargo-deps has been removed as the repository is deleted"; # Added 2024-04-09
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e4c00c5bcb56..883a1edf6927 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6679,9 +6679,6 @@ with pkgs;
+   cargo-tarpaulin = callPackage ../development/tools/analysis/cargo-tarpaulin {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+-  cargo-asm = callPackage ../development/tools/rust/cargo-asm {
+-    inherit (darwin.apple_sdk.frameworks) Security;
+-  };
+   cargo-bazel = callPackage ../development/tools/rust/cargo-bazel {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };

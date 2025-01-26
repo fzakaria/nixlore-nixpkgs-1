@@ -1,110 +1,365 @@
 From: "Patrick Steinhardt" <ps@pks.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] opensmtpd-filter-rspamd: migrate to by-name
-Date: Sun, 26 Jan 2025 08:10:32 +0000
-Message-ID: <376913.patch.dc8c84ce28f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] opensmtpd: migrate to by-name
+Date: Sun, 26 Jan 2025 08:10:33 +0000
+Message-ID: <376913.patch.d27fc8088c79@nixpkgs.nixlore.dev>
 In-Reply-To: <376913@nixpkgs.nixlore.dev>
 References: <376913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376913/commits/dc8c84ce28f953140e5b051539e02467bcef5fd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376913/commits/d27fc8088c797102734180f7f262db765df67617
 X-GitHub-Login: pks-t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../op/opensmtpd-filter-rspamd/package.nix    | 32 +++++++++++++++++++
- pkgs/servers/mail/opensmtpd/filter-rspamd.nix | 32 -------------------
- pkgs/top-level/all-packages.nix               |  1 -
- 3 files changed, 32 insertions(+), 33 deletions(-)
- create mode 100644 pkgs/by-name/op/opensmtpd-filter-rspamd/package.nix
- delete mode 100644 pkgs/servers/mail/opensmtpd/filter-rspamd.nix
+ pkgs/by-name/op/opensmtpd/package.nix      | 92 ++++++++++++++++++++++
+ pkgs/by-name/op/opensmtpd/proc_path.diff   | 59 ++++++++++++++
+ pkgs/servers/mail/opensmtpd/default.nix    | 92 ----------------------
+ pkgs/servers/mail/opensmtpd/proc_path.diff | 59 --------------
+ pkgs/top-level/all-packages.nix            |  2 -
+ 5 files changed, 151 insertions(+), 153 deletions(-)
+ create mode 100644 pkgs/by-name/op/opensmtpd/package.nix
+ create mode 100644 pkgs/by-name/op/opensmtpd/proc_path.diff
+ delete mode 100644 pkgs/servers/mail/opensmtpd/default.nix
+ delete mode 100644 pkgs/servers/mail/opensmtpd/proc_path.diff
 
-diff --git a/pkgs/by-name/op/opensmtpd-filter-rspamd/package.nix b/pkgs/by-name/op/opensmtpd-filter-rspamd/package.nix
+diff --git a/pkgs/by-name/op/opensmtpd/package.nix b/pkgs/by-name/op/opensmtpd/package.nix
 new file mode 100644
-index 000000000000..0cba39036ffe
+index 000000000000..09fc62fb47d8
 --- /dev/null
-+++ b/pkgs/by-name/op/opensmtpd-filter-rspamd/package.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/by-name/op/opensmtpd/package.nix
+@@ -0,0 +1,92 @@
 +{
 +  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
++  stdenv,
++  fetchurl,
++  autoreconfHook,
++  autoconf-archive,
++  pkgconf,
++  libtool,
++  bison,
++  libevent,
++  zlib,
++  libressl,
++  db,
++  pam,
++  libxcrypt,
 +  nixosTests,
 +}:
 +
-+buildGoModule rec {
-+  pname = "opensmtpd-filter-rspamd";
-+  version = "0.1.8";
++stdenv.mkDerivation rec {
++  pname = "opensmtpd";
++  version = "7.6.0p1";
 +
-+  src = fetchFromGitHub {
-+    owner = "poolpOrg";
-+    repo = "filter-rspamd";
-+    rev = "v${version}";
-+    sha256 = "sha256-Ud1irvEyYr9QDsm2PsnWoWkXoDH0WWeH73k/IbLrVf4=";
++  nativeBuildInputs = [
++    autoreconfHook
++    autoconf-archive
++    pkgconf
++    libtool
++    bison
++  ];
++  buildInputs = [
++    libevent
++    zlib
++    libressl
++    db
++    pam
++    libxcrypt
++  ];
++
++  src = fetchurl {
++    url = "https://www.opensmtpd.org/archives/${pname}-${version}.tar.gz";
++    hash = "sha256-snyAaYKmZTomN/gQrnpFNyuaf/mTUO4QA3RlA/8OSpc=";
 +  };
 +
-+  vendorHash = "sha256-sNF2c+22FMvKoROkA/3KtSnRdJh4YZLaIx35HD896HI=";
++  patches = [
++    ./proc_path.diff # TODO: upstream to OpenSMTPD, see https://github.com/NixOS/nixpkgs/issues/54045
++  ];
 +
-+  passthru.tests = {
-+    opensmtpd-rspamd-integration = nixosTests.opensmtpd-rspamd;
-+  };
++  postPatch = ''
++    substituteInPlace mk/smtpctl/Makefile.am --replace "chgrp" "true"
++    substituteInPlace mk/smtpctl/Makefile.am --replace "chmod 2555" "chmod 0555"
++  '';
++
++  configureFlags = [
++    "--sysconfdir=/etc"
++    "--localstatedir=/var"
++    "--with-mantype=doc"
++    "--with-auth-pam"
++    "--without-auth-bsdauth"
++    "--with-path-socket=/run"
++    "--with-path-pidfile=/run"
++    "--with-user-smtpd=smtpd"
++    "--with-user-queue=smtpq"
++    "--with-group-queue=smtpq"
++    "--with-path-CAfile=/etc/ssl/certs/ca-certificates.crt"
++    "--with-libevent=${libevent.dev}"
++    "--with-table-db"
++  ];
++
++  installFlags = [
++    "sysconfdir=\${out}/etc"
++    "localstatedir=\${TMPDIR}"
++  ];
 +
 +  meta = with lib; {
-+    description = "OpenSMTPD filter integration for the Rspamd daemon";
-+    homepage = "https://github.com/poolpOrg/filter-rspamd";
++    homepage = "https://www.opensmtpd.org/";
++    description = ''
++      A free implementation of the server-side SMTP protocol as defined by
++      RFC 5321, with some additional standard extensions
++    '';
 +    license = licenses.isc;
-+    maintainers = with maintainers; [ Flakebi ];
-+    mainProgram = "filter-rspamd";
++    platforms = platforms.linux;
++    maintainers = with maintainers; [
++      obadz
++      ekleog
++      vifino
++    ];
++  };
++  passthru.tests = {
++    basic-functionality-and-dovecot-interaction = nixosTests.opensmtpd;
++    rspamd-integration = nixosTests.opensmtpd-rspamd;
 +  };
 +}
-diff --git a/pkgs/servers/mail/opensmtpd/filter-rspamd.nix b/pkgs/servers/mail/opensmtpd/filter-rspamd.nix
+diff --git a/pkgs/by-name/op/opensmtpd/proc_path.diff b/pkgs/by-name/op/opensmtpd/proc_path.diff
+new file mode 100644
+index 000000000000..a60bb603aacf
+--- /dev/null
++++ b/pkgs/by-name/op/opensmtpd/proc_path.diff
+@@ -0,0 +1,59 @@
++diff --git a/usr.sbin/smtpd/smtpd.c b/usr.sbin/smtpd/smtpd.c
++index e049f07c..a1bd03a0 100644
++--- a/usr.sbin/smtpd/smtpd.c
+++++ b/usr.sbin/smtpd/smtpd.c
++@@ -1157,6 +1157,7 @@ fork_proc_backend(const char *key, const char *conf, const char *procname)
++ 	char		path[PATH_MAX];
++ 	char		name[PATH_MAX];
++ 	char		*arg;
+++	char		*proc_path;
++ 
++ 	if (strlcpy(name, conf, sizeof(name)) >= sizeof(name)) {
++ 		log_warnx("warn: %s-proc: conf too long", key);
++@@ -1167,7 +1168,12 @@ fork_proc_backend(const char *key, const char *conf, const char *procname)
++ 	if (arg)
++ 		*arg++ = '\0';
++ 
++-	if (snprintf(path, sizeof(path), PATH_LIBEXEC "/%s-%s", key, name) >=
+++	proc_path = getenv("OPENSMTPD_PROC_PATH");
+++	if (proc_path == NULL) {
+++		proc_path = PATH_LIBEXEC;
+++	}
+++
+++	if (snprintf(path, sizeof(path), "%s/%s-%s", proc_path, key, name) >=
++ 	    (ssize_t)sizeof(path)) {
++ 		log_warn("warn: %s-proc: exec path too long", key);
++ 		return (-1);
++diff --git a/usr.sbin/smtpd/table.c b/usr.sbin/smtpd/table.c
++index 9cfdfb99..24dfcca4 100644
++--- a/usr.sbin/smtpd/table.c
+++++ b/usr.sbin/smtpd/table.c
++@@ -201,6 +201,7 @@ table_create(const char *backend, const char *name, const char *tag,
++ 	struct table_backend	*tb;
++ 	char			 buf[LINE_MAX];
++ 	char			 path[LINE_MAX];
+++	const char		*proc_path;
++ 	size_t			 n;
++ 	struct stat		 sb;
++ 
++@@ -215,11 +216,16 @@ table_create(const char *backend, const char *name, const char *tag,
++ 	if (name && table_find(name, NULL))
++ 		fatalx("table_create: table \"%s\" already defined", name);
++ 
+++	proc_path = getenv("OPENSMTPD_PROC_PATH");
+++	if (proc_path == NULL) {
+++		proc_path = PATH_LIBEXEC;
+++	}
+++
++ 	if ((tb = table_backend_lookup(backend)) == NULL) {
++-		if ((size_t)snprintf(path, sizeof(path), PATH_LIBEXEC"/table-%s",
++-			backend) >= sizeof(path)) {
++-			fatalx("table_create: path too long \""
++-			    PATH_LIBEXEC"/table-%s\"", backend);
+++		if ((size_t)snprintf(path, sizeof(path), "%s/table-%s",
+++			proc_path, backend) >= sizeof(path)) {
+++			fatalx("table_create: path too long \"%s/table-%s\"",
+++				proc_path, backend);
++ 		}
++ 		if (stat(path, &sb) == 0) {
++ 			tb = table_backend_lookup("proc");
+diff --git a/pkgs/servers/mail/opensmtpd/default.nix b/pkgs/servers/mail/opensmtpd/default.nix
 deleted file mode 100644
-index 0cba39036ffe..000000000000
---- a/pkgs/servers/mail/opensmtpd/filter-rspamd.nix
+index 09fc62fb47d8..000000000000
+--- a/pkgs/servers/mail/opensmtpd/default.nix
 +++ /dev/null
-@@ -1,32 +0,0 @@
+@@ -1,92 +0,0 @@
 -{
 -  lib,
--  buildGoModule,
--  fetchFromGitHub,
+-  stdenv,
+-  fetchurl,
+-  autoreconfHook,
+-  autoconf-archive,
+-  pkgconf,
+-  libtool,
+-  bison,
+-  libevent,
+-  zlib,
+-  libressl,
+-  db,
+-  pam,
+-  libxcrypt,
 -  nixosTests,
 -}:
 -
--buildGoModule rec {
--  pname = "opensmtpd-filter-rspamd";
--  version = "0.1.8";
+-stdenv.mkDerivation rec {
+-  pname = "opensmtpd";
+-  version = "7.6.0p1";
 -
--  src = fetchFromGitHub {
--    owner = "poolpOrg";
--    repo = "filter-rspamd";
--    rev = "v${version}";
--    sha256 = "sha256-Ud1irvEyYr9QDsm2PsnWoWkXoDH0WWeH73k/IbLrVf4=";
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    autoconf-archive
+-    pkgconf
+-    libtool
+-    bison
+-  ];
+-  buildInputs = [
+-    libevent
+-    zlib
+-    libressl
+-    db
+-    pam
+-    libxcrypt
+-  ];
+-
+-  src = fetchurl {
+-    url = "https://www.opensmtpd.org/archives/${pname}-${version}.tar.gz";
+-    hash = "sha256-snyAaYKmZTomN/gQrnpFNyuaf/mTUO4QA3RlA/8OSpc=";
 -  };
 -
--  vendorHash = "sha256-sNF2c+22FMvKoROkA/3KtSnRdJh4YZLaIx35HD896HI=";
+-  patches = [
+-    ./proc_path.diff # TODO: upstream to OpenSMTPD, see https://github.com/NixOS/nixpkgs/issues/54045
+-  ];
 -
--  passthru.tests = {
--    opensmtpd-rspamd-integration = nixosTests.opensmtpd-rspamd;
--  };
+-  postPatch = ''
+-    substituteInPlace mk/smtpctl/Makefile.am --replace "chgrp" "true"
+-    substituteInPlace mk/smtpctl/Makefile.am --replace "chmod 2555" "chmod 0555"
+-  '';
+-
+-  configureFlags = [
+-    "--sysconfdir=/etc"
+-    "--localstatedir=/var"
+-    "--with-mantype=doc"
+-    "--with-auth-pam"
+-    "--without-auth-bsdauth"
+-    "--with-path-socket=/run"
+-    "--with-path-pidfile=/run"
+-    "--with-user-smtpd=smtpd"
+-    "--with-user-queue=smtpq"
+-    "--with-group-queue=smtpq"
+-    "--with-path-CAfile=/etc/ssl/certs/ca-certificates.crt"
+-    "--with-libevent=${libevent.dev}"
+-    "--with-table-db"
+-  ];
+-
+-  installFlags = [
+-    "sysconfdir=\${out}/etc"
+-    "localstatedir=\${TMPDIR}"
+-  ];
 -
 -  meta = with lib; {
--    description = "OpenSMTPD filter integration for the Rspamd daemon";
--    homepage = "https://github.com/poolpOrg/filter-rspamd";
+-    homepage = "https://www.opensmtpd.org/";
+-    description = ''
+-      A free implementation of the server-side SMTP protocol as defined by
+-      RFC 5321, with some additional standard extensions
+-    '';
 -    license = licenses.isc;
--    maintainers = with maintainers; [ Flakebi ];
--    mainProgram = "filter-rspamd";
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [
+-      obadz
+-      ekleog
+-      vifino
+-    ];
+-  };
+-  passthru.tests = {
+-    basic-functionality-and-dovecot-interaction = nixosTests.opensmtpd;
+-    rspamd-integration = nixosTests.opensmtpd-rspamd;
 -  };
 -}
+diff --git a/pkgs/servers/mail/opensmtpd/proc_path.diff b/pkgs/servers/mail/opensmtpd/proc_path.diff
+deleted file mode 100644
+index a60bb603aacf..000000000000
+--- a/pkgs/servers/mail/opensmtpd/proc_path.diff
++++ /dev/null
+@@ -1,59 +0,0 @@
+-diff --git a/usr.sbin/smtpd/smtpd.c b/usr.sbin/smtpd/smtpd.c
+-index e049f07c..a1bd03a0 100644
+---- a/usr.sbin/smtpd/smtpd.c
+-+++ b/usr.sbin/smtpd/smtpd.c
+-@@ -1157,6 +1157,7 @@ fork_proc_backend(const char *key, const char *conf, const char *procname)
+- 	char		path[PATH_MAX];
+- 	char		name[PATH_MAX];
+- 	char		*arg;
+-+	char		*proc_path;
+- 
+- 	if (strlcpy(name, conf, sizeof(name)) >= sizeof(name)) {
+- 		log_warnx("warn: %s-proc: conf too long", key);
+-@@ -1167,7 +1168,12 @@ fork_proc_backend(const char *key, const char *conf, const char *procname)
+- 	if (arg)
+- 		*arg++ = '\0';
+- 
+--	if (snprintf(path, sizeof(path), PATH_LIBEXEC "/%s-%s", key, name) >=
+-+	proc_path = getenv("OPENSMTPD_PROC_PATH");
+-+	if (proc_path == NULL) {
+-+		proc_path = PATH_LIBEXEC;
+-+	}
+-+
+-+	if (snprintf(path, sizeof(path), "%s/%s-%s", proc_path, key, name) >=
+- 	    (ssize_t)sizeof(path)) {
+- 		log_warn("warn: %s-proc: exec path too long", key);
+- 		return (-1);
+-diff --git a/usr.sbin/smtpd/table.c b/usr.sbin/smtpd/table.c
+-index 9cfdfb99..24dfcca4 100644
+---- a/usr.sbin/smtpd/table.c
+-+++ b/usr.sbin/smtpd/table.c
+-@@ -201,6 +201,7 @@ table_create(const char *backend, const char *name, const char *tag,
+- 	struct table_backend	*tb;
+- 	char			 buf[LINE_MAX];
+- 	char			 path[LINE_MAX];
+-+	const char		*proc_path;
+- 	size_t			 n;
+- 	struct stat		 sb;
+- 
+-@@ -215,11 +216,16 @@ table_create(const char *backend, const char *name, const char *tag,
+- 	if (name && table_find(name, NULL))
+- 		fatalx("table_create: table \"%s\" already defined", name);
+- 
+-+	proc_path = getenv("OPENSMTPD_PROC_PATH");
+-+	if (proc_path == NULL) {
+-+		proc_path = PATH_LIBEXEC;
+-+	}
+-+
+- 	if ((tb = table_backend_lookup(backend)) == NULL) {
+--		if ((size_t)snprintf(path, sizeof(path), PATH_LIBEXEC"/table-%s",
+--			backend) >= sizeof(path)) {
+--			fatalx("table_create: path too long \""
+--			    PATH_LIBEXEC"/table-%s\"", backend);
+-+		if ((size_t)snprintf(path, sizeof(path), "%s/table-%s",
+-+			proc_path, backend) >= sizeof(path)) {
+-+			fatalx("table_create: path too long \"%s/table-%s\"",
+-+				proc_path, backend);
+- 		}
+- 		if (stat(path, &sb) == 0) {
+- 			tb = table_backend_lookup("proc");
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7a7caef1a887..3b39004e6779 100644
+index 3b39004e6779..d4e8914fa241 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12101,7 +12101,6 @@ with pkgs;
+@@ -12100,8 +12100,6 @@ with pkgs;
+     modules = [ ];
    };
  
-   opensmtpd = callPackage ../servers/mail/opensmtpd { };
--  opensmtpd-filter-rspamd = callPackage ../servers/mail/opensmtpd/filter-rspamd.nix { };
- 
+-  opensmtpd = callPackage ../servers/mail/opensmtpd { };
+-
    system-sendmail = lowPrio (callPackage ../servers/mail/system-sendmail { });
  
+   # PulseAudio daemons

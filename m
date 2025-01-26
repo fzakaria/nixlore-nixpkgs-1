@@ -1,17 +1,33 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pax-rs: remove
-Date: Sun, 26 Jan 2025 18:01:00 +0000
-Message-ID: <377034.r2574351344@nixpkgs.nixlore.dev>
-In-Reply-To: <377034@nixpkgs.nixlore.dev>
-References: <377034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bacon: 3.8.0 -> 3.9.0
+Date: Sun, 26 Jan 2025 18:04:19 +0000
+Message-ID: <377037.c2614530923@nixpkgs.nixlore.dev>
+In-Reply-To: <377037@nixpkgs.nixlore.dev>
+References: <377037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377034#pullrequestreview-2574351344
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377037#issuecomment-2614530923
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377037`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bacon
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bacon

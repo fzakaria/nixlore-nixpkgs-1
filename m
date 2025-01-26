@@ -1,17 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tectonic-unwrapped.src: update hash
-Date: Sun, 26 Jan 2025 22:08:40 +0000
-Message-ID: <377111.c2614610406@nixpkgs.nixlore.dev>
-In-Reply-To: <377111@nixpkgs.nixlore.dev>
-References: <377111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] vips: move to openexr_3
+Date: Sun, 26 Jan 2025 22:08:58 +0000
+Message-ID: <377141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377111#issuecomment-2614610406
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377141
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the PR! How did you find out this issue?
+Bot-based backport to `release-24.11`, triggered by a label in #375166.
 
-Was porting to useFetchCargoVendor, then when I ran `nix-update --version=skip tectonic-unwrapped` I noticed the source hash changed too.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/377141
+base-commit: 7ac8fdb7ba5be3dd1274d8880b2134d5b998114a

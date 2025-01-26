@@ -1,42 +1,38 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_6/7]_apple-sdk:_don=E2=80=99t_bundle_various_bintools?=
-Date: Sun, 26 Jan 2025 23:52:36 +0000
-Message-ID: <377168.patch.95777fac27e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] Revert "apple-sdk: set dontCheckForBrokenSymlinks"
+Date: Sun, 26 Jan 2025 23:52:37 +0000
+Message-ID: <377168.patch.60db06027c25@nixpkgs.nixlore.dev>
 In-Reply-To: <377168@nixpkgs.nixlore.dev>
 References: <377168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377168/commits/95777fac27e9ccb1630001780cf4a73446a12f7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377168/commits/60db06027c2547136115c2f596d85718275c33b3
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These aren’t present in the bootstrap tools, and it seems better
-to fix (or hack around) in Chromium builds and so on than adding
-conditionals to this compatibility hack. Hopefully I won’t regret
-trying this…
----
- pkgs/by-name/ap/apple-sdk/common/propagate-xcrun.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+This should no longer be necessary.
 
-diff --git a/pkgs/by-name/ap/apple-sdk/common/propagate-xcrun.nix b/pkgs/by-name/ap/apple-sdk/common/propagate-xcrun.nix
-index 441b36698688..208b3e1af862 100644
---- a/pkgs/by-name/ap/apple-sdk/common/propagate-xcrun.nix
-+++ b/pkgs/by-name/ap/apple-sdk/common/propagate-xcrun.nix
-@@ -36,15 +36,5 @@ self: super: {
+This reverts commit 9cdac5fc5225c9aa1df4e8a1480255e728d3f8d2.
+---
+ pkgs/by-name/ap/apple-sdk/package.nix | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/pkgs/by-name/ap/apple-sdk/package.nix b/pkgs/by-name/ap/apple-sdk/package.nix
+index ef47bfbbce58..19e40356cf41 100644
+--- a/pkgs/by-name/ap/apple-sdk/package.nix
++++ b/pkgs/by-name/ap/apple-sdk/package.nix
+@@ -60,12 +60,6 @@ stdenvNoCC.mkDerivation (
  
-       mkdir -p "$out/usr/bin"
-       ln -s '${xcbuild.xcrun}/bin/xcrun' "$out/usr/bin/xcrun"
+     dontConfigure = true;
+ 
+-    # TODO(@connorbaker):
+-    # This is a quick fix unblock builds broken by https://github.com/NixOS/nixpkgs/pull/370750.
+-    # Fails due to a reflexive symlink:
+-    # $out/Platforms/MacOSX.platform/Developer/SDKs/MacOSX11.3.sdk/System/Library/PrivateFrameworks/CoreSymbolication.framework/Versions/A/A
+-    dontCheckForBrokenSymlinks = true;
 -
--      # Include `libtool` in the toolchain, so `xcrun -find libtool` can find it without requiring `cctools.libtool`
--      # as a `nativeBuildInput`.
--      mkdir -p "$toolchainsPath/usr/bin"
--      ln -s '${cctools.libtool}/bin/${stdenv.cc.targetPrefix}libtool' "$toolchainsPath/usr/bin/libtool"
--
--      # Include additional binutils required by some packages (such as Chromium).
--      for tool in lipo nm otool size strip; do
--        ln -s '${darwin.binutils-unwrapped}/bin/${stdenv.cc.targetPrefix}'$tool "$toolchainsPath/usr/bin/$tool"
--      done
-     '';
- }
+     strictDeps = true;
+ 
+     setupHooks = [

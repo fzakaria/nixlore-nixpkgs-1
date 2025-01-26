@@ -1,42 +1,47 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xcbuild.xcrun: issues in fallback handling
-Date: Sun, 26 Jan 2025 12:53:52 +0000
-Message-ID: <376958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/network-interfaces-systemd: remove unused arg in genericDhcpNetworks
+Date: Sun, 26 Jan 2025 12:54:06 +0000
+Message-ID: <376959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376958
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376959
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moving this to an issue before I start working on it, as I might not immediately get to it and then forget about the issue description on Matrix:
+The first argument is not used (anymore).
 
-> [@emilazy]:
-> we do already shadow the rest of the Xcode tools
-which has caused some problems with xcrun (can I snipe you into implementing the fix for those)
-> 
-> first issue is that we implemented fallback handling so that if /usr/bin is in the $PATH then stuff like git will use Xcode if you don't have it Nix-ly. but we did it not quite right, missing paths etc.
-> 
-> we should instead remove this special case and replace it by a simpler one: if the executable we find is itself an xcrun stub (like /usr/bin/git), call out to /usr/bin/xcrun instead
-(we know stubs can be detected because Apple's library that they use for xcrun has a function for it that it uses)
-> 
-> the second issue is
-> 
-> > [@reckenrode]:
-> > It doesn’t support absolute paths with symlinks, but Apple’s does. It apparently broke someone’s CMake setup. There’s an upstream issue about it.
-> > I also hit it when working on the SDK update. That’s why xcodebuild uses a wrapper. It can be dropped if that bug is fixed.
+## Things done
 
-Additional information by Emily:
-
-> btw, the caveat to "(we know stubs can be detected because Apple's library that they use for xcrun has a function for it that it uses)" is that the library is private
-we could probably just add a declaration and use it but it might be nicer to figure out how to detect them ourselves
-/usr/bin/clang and /usr/bin/git are identical, so I guess it could literally just be checking the hash :)
-but I'm hoping they left a more obvious clue somewhere, since that hash can presumably also change
-ah, if you strings -a it has an embedded plist identifying itself as com.apple.dt.xcode_select.tool-shim
-so maybe find out the "correct" way to get at that plist
-oh, it also just plain has a section called __xcrun_shim
-(does macOS ship with any nice libraries to look at Mach-O files?)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/376958
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376959
+base-commit: 1205aaa6bcee14be489e35f0e7d5eabda92fd8ca

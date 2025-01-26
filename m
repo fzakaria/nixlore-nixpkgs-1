@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nextcloud-notify_push: useFetchCargoVendor
-Date: Sun, 26 Jan 2025 19:43:06 +0000
-Message-ID: <377087.patch.2752c62485ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nextcloud-notify_push.test_client: useFetchCargoVendor
+Date: Sun, 26 Jan 2025 19:43:07 +0000
+Message-ID: <377087.patch.b0cc9f5a8bc5@nixpkgs.nixlore.dev>
 In-Reply-To: <377087@nixpkgs.nixlore.dev>
 References: <377087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377087/commits/2752c62485ff33d6c3ddd759e80adc1f457133af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377087/commits/b0cc9f5a8bc59dd02af19cc5e8c85a314136ed76
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,16 +22,16 @@ format.
  1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/nextcloud/notify_push.nix b/pkgs/servers/nextcloud/notify_push.nix
-index b4996cfb7fde..98a99b69f7eb 100644
+index 98a99b69f7eb..821e7be598c8 100644
 --- a/pkgs/servers/nextcloud/notify_push.nix
 +++ b/pkgs/servers/nextcloud/notify_push.nix
-@@ -16,7 +16,8 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-Y71o+ARi/YB2BRDfEyORbrA9HPvsUlWdh5UjM8hzmcA=";
-   };
+@@ -26,7 +26,8 @@ rustPlatform.buildRustPackage rec {
  
--  cargoHash = "sha256-Mk+0LKP55Um5YiCx2O49rUZPwaXtKFnWtRC+WPGBadE=";
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-bO3KN+ynxNdbnFv1ZHJSSPWd4SxWQGIis3O3Gfba8jw=";
+       buildAndTestSubdir = "test_client";
  
-   passthru = rec {
-     test_client = rustPlatform.buildRustPackage {
+-      cargoHash = "sha256-SBEuFOTgqNjPtKx0PFDA5Gkiksn3cZEmYcs2shAo2Po=";
++      useFetchCargoVendor = true;
++      cargoHash = "sha256-bO3KN+ynxNdbnFv1ZHJSSPWd4SxWQGIis3O3Gfba8jw=";
+ 
+       meta = meta // {
+         mainProgram = "test_client";

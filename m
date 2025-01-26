@@ -1,16 +1,22 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astal.io: 0-unstable-2025-01-13 -> 0-unstable-2025-01-23
-Date: Sun, 26 Jan 2025 21:40:43 +0000
-Message-ID: <377124.c2614602010@nixpkgs.nixlore.dev>
-In-Reply-To: <377124@nixpkgs.nixlore.dev>
-References: <377124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vanguards: init at 0.3.1
+Date: Sun, 26 Jan 2025 21:42:21 +0000
+Message-ID: <377105.rc1929878273@nixpkgs.nixlore.dev>
+In-Reply-To: <377105.patch.e5c691f343ae@nixpkgs.nixlore.dev>
+References: <377105@nixpkgs.nixlore.dev> <377105.patch.e5c691f343ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377124#issuecomment-2614602010
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377105#discussion_r1929878273
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PerchunPak merge not permitted (#305350): 
-pkgs/development/libraries/astal/buildAstalModule.nix is not in pkgs/by-name/
+> diff --git a/pkgs/by-name/va/vanguards/package.nix b/pkgs/by-name/va/vanguards/package.nix
+> @@ -0,0 +1,48 @@
+> +{ pkgs, lib }:
+
+```suggestion
+{ lib }:
+```
+Please put all dependencies explicitly.

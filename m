@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rbspy: 0.28.0 -> 0.29.0
-Date: Sun, 26 Jan 2025 17:09:49 +0000
-Message-ID: <377045.patch.3c4a42f4e768@nixpkgs.nixlore.dev>
-In-Reply-To: <377045@nixpkgs.nixlore.dev>
-References: <377045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jax: fix build on Darwin
+Date: Sun, 26 Jan 2025 17:10:20 +0000
+Message-ID: <376874.c2614510634@nixpkgs.nixlore.dev>
+In-Reply-To: <376874@nixpkgs.nixlore.dev>
+References: <376874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377045/commits/3c4a42f4e76899fb35b8e0af7e4e02c741d8f11f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376874#issuecomment-2614510634
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rbspy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@GaetanLepage thanks for the detailed explanation. In this case, I think all other test cases in the test file are passing (and there are plenty), so probably worth keeping just this test case disabled, for now.
 
-diff --git a/pkgs/development/tools/rbspy/default.nix b/pkgs/development/tools/rbspy/default.nix
-index 4a61021a00ca..b27c65b2fd17 100644
---- a/pkgs/development/tools/rbspy/default.nix
-+++ b/pkgs/development/tools/rbspy/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rbspy";
--  version = "0.28.0";
-+  version = "0.29.0";
- 
-   src = fetchFromGitHub {
-     owner = "rbspy";
-     repo = "rbspy";
-     tag = "v${version}";
--    hash = "sha256-6tCTrplzoiimKvXEIXd2gUOXzcZ/eQ22npBqbVv0Nv0=";
-+    hash = "sha256-KEF98h51F4sZ/eX08hggabnBji/8e/yJTP1VNzuLOlw=";
-   };
- 
--  cargoHash = "sha256-J+3v7O38+MhCoq1UKf0Sqaomw/SSu+JK3sWWv9rB6FI=";
-+  cargoHash = "sha256-qC/D3Nt+dEH6gDEHaOCc5Gt8Qe2nWG5fGq81y188bYY=";
- 
-   # error: linker `aarch64-linux-gnu-gcc` not found
-   postPatch = ''
+About URL, I will move above to make it more clear. (Though I actually don't know if this is necessarily the same problem in upstream since the error is quite generic.)

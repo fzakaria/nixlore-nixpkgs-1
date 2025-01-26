@@ -1,35 +1,26 @@
-From: "Christoph Heiss" <christoph@c8h4.io>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] forgejo-runner: drop `kranzes` from maintainer list
-Date: Sun, 26 Jan 2025 21:54:20 +0000
-Message-ID: <377137.patch.303859efd64e@nixpkgs.nixlore.dev>
-In-Reply-To: <377137@nixpkgs.nixlore.dev>
-References: <377137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuicam: init at 0.0.2
+Date: Sun, 26 Jan 2025 21:54:51 +0000
+Message-ID: <377113.c2614605931@nixpkgs.nixlore.dev>
+In-Reply-To: <377113@nixpkgs.nixlore.dev>
+References: <377113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377137/commits/303859efd64e734df61666085e5e89757b4f652e
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377113#issuecomment-2614605931
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hasn't been active in a long time, see [0] for reference.
+## `nixpkgs-review` result
 
-[0] https://github.com/NixOS/nixpkgs/pull/360535#pullrequestreview-2474091209
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Signed-off-by: Christoph Heiss <christoph@c8h4.io>
+Command: `nixpkgs-review pr 377113`
+
 ---
- pkgs/by-name/fo/forgejo-runner/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
-index b4dc9f0a713f..ee846eadd863 100644
---- a/pkgs/by-name/fo/forgejo-runner/package.nix
-+++ b/pkgs/by-name/fo/forgejo-runner/package.nix
-@@ -58,7 +58,6 @@ buildGoModule rec {
-     license = licenses.mit;
-     maintainers = with maintainers; [
-       adamcstephens
--      kranzes
-       emilylange
-       christoph-heiss
-     ];
+  :white_check_mark: 1 package built:
+
+- tuicam

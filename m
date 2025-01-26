@@ -1,31 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ftsimas" <ftsimas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chirpstack-fuota-server: 3.0.0-test.4-unstable-2024-04-02 -> 3.0.0-test.4
-Date: Sun, 26 Jan 2025 10:10:19 +0000
-Message-ID: <376932.patch.e4a203a4b319@nixpkgs.nixlore.dev>
-In-Reply-To: <376932@nixpkgs.nixlore.dev>
-References: <376932@nixpkgs.nixlore.dev>
+Subject: Re: itgmania: Segmentation fault - address not mapped at 0x000000000000001c
+Date: Sun, 26 Jan 2025 10:11:25 +0000
+Message-ID: <376806.c2614310049@nixpkgs.nixlore.dev>
+In-Reply-To: <376806@nixpkgs.nixlore.dev>
+References: <376806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376932/commits/e4a203a4b31934f3e5ecce1b0dc0f9833011f494
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376806#issuecomment-2614310049
+X-GitHub-Login: ftsimas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chirpstack-fuota-server/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Hey @dseomn,
 
-diff --git a/pkgs/by-name/ch/chirpstack-fuota-server/package.nix b/pkgs/by-name/ch/chirpstack-fuota-server/package.nix
-index d81d9ccb284e..ec181404a610 100644
---- a/pkgs/by-name/ch/chirpstack-fuota-server/package.nix
-+++ b/pkgs/by-name/ch/chirpstack-fuota-server/package.nix
-@@ -7,7 +7,7 @@
- }:
- buildGoModule rec {
-   pname = "chirpstack-fuota-server";
--  version = "3.0.0-test.4-unstable-2024-04-02";
-+  version = "3.0.0-test.4";
- 
-   src = fetchFromGitHub {
-     owner = "chirpstack";
+use [nixGL](https://github.com/nix-community/nixGL) to ensure compatibility of nix GUI applications with non-NixOS systems.
+
+You should have ITGmania up & running by doing:
+```bash
+$ nix-channel --add https://github.com/nix-community/nixGL/archive/main.tar.gz nixgl && nix-channel --update
+$ nix-env -iA nixgl.auto.nixGLDefault nixpkgs.itgmania
+$ nixGL itgmania
+```
+
+Result:  
+![Image](https://github.com/user-attachments/assets/60f114e8-040d-489a-93ef-82e8b23445a2)
+
+Make sure to close the [upstream issue](https://github.com/itgmania/itgmania/issues/599), and feel free to open a new one on this repo if another issue occurs.

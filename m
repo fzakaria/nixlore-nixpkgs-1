@@ -1,15 +1,26 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flood: 4.8.5 -> 4.9.0
-Date: Sun, 26 Jan 2025 14:18:40 +0000
-Message-ID: <376946.merged.1737901120@nixpkgs.nixlore.dev>
-In-Reply-To: <376946@nixpkgs.nixlore.dev>
-References: <376946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] seafile-server: fix cross build
+Date: Sun, 26 Jan 2025 14:19:18 +0000
+Message-ID: <376982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376946
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376982
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f706899481a5de7979b69f840ec2eb16e813cb82.
+Also fixes regular strictDeps build, ref. #178468
+
+Confirmed that none of the build dependencies accidentally end up in the cross output.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux: and cross to aarch64
+  - [ ] aarch64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376982
+base-commit: 7219cde9c7fa68bbc6abc38c462d83cf17e5c6e4

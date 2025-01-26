@@ -1,15 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.straight: init at 0-unstable-2024-10-06
-Date: Sun, 26 Jan 2025 19:28:47 +0000
-Message-ID: <377062.r2574365332@nixpkgs.nixlore.dev>
-In-Reply-To: <377062@nixpkgs.nixlore.dev>
-References: <377062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-asm: remove
+Date: Sun, 26 Jan 2025 19:31:36 +0000
+Message-ID: <377077.r2574381295@nixpkgs.nixlore.dev>
+In-Reply-To: <377077@nixpkgs.nixlore.dev>
+References: <377077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377062#pullrequestreview-2574365332
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377077#pullrequestreview-2574381295
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>

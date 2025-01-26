@@ -1,17 +1,35 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bacon: 3.8.0 -> 3.9.0
-Date: Sun, 26 Jan 2025 17:56:28 +0000
-Message-ID: <377037.r2574350617@nixpkgs.nixlore.dev>
-In-Reply-To: <377037@nixpkgs.nixlore.dev>
-References: <377037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvitop: 1.4.1 -> 1.4.2
+Date: Sun, 26 Jan 2025 17:56:35 +0000
+Message-ID: <377053.c2614528083@nixpkgs.nixlore.dev>
+In-Reply-To: <377053@nixpkgs.nixlore.dev>
+References: <377053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377037#pullrequestreview-2574350617
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377053#issuecomment-2614528083
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377053`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nvitop
+- nvitop.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nvitop
+- nvitop.dist

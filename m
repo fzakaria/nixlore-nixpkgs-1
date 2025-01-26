@@ -1,27 +1,52 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vanguards: init at 0.3.1
-Date: Sun, 26 Jan 2025 21:45:25 +0000
-Message-ID: <377105.rc1929878605@nixpkgs.nixlore.dev>
-In-Reply-To: <377105@nixpkgs.nixlore.dev>
-References: <377105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] services.mysqlBackup: make singleTransaction configurable per database
+Date: Sun, 26 Jan 2025 21:49:35 +0000
+Message-ID: <377134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377105#discussion_r1929878605
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377134
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/vanguards/store-state-in-var-lib-tor.patch b/pkgs/by-name/va/vanguards/store-state-in-var-lib-tor.patch
-> @@ -0,0 +1,16 @@
-> [...]
-> +--- a/vanguards-example.conf
-> ++++ b/vanguards-example.conf
-> +@@ -34,7 +34,7 @@
-> + logfile =
-> +
-> + # Name of state file (with absolute path, or relative to current directory):
-> +-state_file = vanguards.state
-> ++state_file = /var/lib/tor/vanguards.state
+This PR enhances the `singleTransaction` option in the MySQL backup service to allow specifying which databases should use single transaction backups, rather than applying it to all databases.
 
-Are you sure we need this patch? It only modifies an example configuration file.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested via manual testing:
+  - Verified backup functionality with boolean setting
+  - Verified backup functionality with database list setting
+  - Confirmed proper single transaction flag application
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`) (script to be specific ...)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+The change allows more granular control over which databases use single transaction backups, useful when backing up mixed InnoDB/MyISAM databases.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/377134
+base-commit: c5442f8503a5dd5c8d1614fc45b6772a30ef05be

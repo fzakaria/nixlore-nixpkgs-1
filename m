@@ -1,55 +1,45 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/types.nix: allow CA paths in `pathInStore`
-Date: Sun, 26 Jan 2025 15:33:24 +0000
-Message-ID: <377007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/types.nix: allow CA paths in `pathInStore`
+Date: Sun, 26 Jan 2025 15:33:25 +0000
+Message-ID: <377007.patch.06541776f26f@nixpkgs.nixlore.dev>
+In-Reply-To: <377007@nixpkgs.nixlore.dev>
+References: <377007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377007/commits/06541776f26f480cad00de5863f0af5f4bfe5c0a
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change an attempt to build `nixos` with `contentAddressedByDefault` fails as:
+Without the change an attempt to build `nixos` with
+`contentAddressedByDefault` fails as:
 
     $ nix build -f. nixosTests.switchTest
        error: A definition for option `nodes.machine.system.preSwitchChecksScript' is not of type `path in the Nix store'. Definition values:
        - In `/tmp/nixpkgs/nixos/modules/system/activation/pre-switch-check.nix': "/0zp3kfip3vypj8im8wr8w3yay8vid9gsghhnahc539gjj7y7js3s/bin/pre-switch-checks"
 
-This happens because CA paths in `nix` do not have a `/nix/store` prefix.
+This happens because CA paths in `nix` do not have
+a `/nix/store` prefix.
 
 The fix accounts for that by leading allowing hash regex.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/types.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377007
-base-commit: c683a77656bfb77a8ad392a08021c2be736af250
+diff --git a/lib/types.nix b/lib/types.nix
+index e74775d0a27a..068deed19af6 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -577,7 +577,10 @@ rec {
+       name = "pathInStore";
+       description = "path in the Nix store";
+       descriptionClass = "noun";
+-      check = x: isStringLike x && builtins.match "${builtins.storeDir}/[^.].*" (toString x) != null;
++      # Note: `contentAddressed = true` derivations don't have a storeDir prefix:
++      # nix-repl> hello.outPath
++      #   "/1121rp0gvr1qya7hvy925g5kjwg66acz6sn1ra1hca09f1z5dsab"
++      check = x: isStringLike x && builtins.match "${builtins.storeDir}/[^.].*|/[A-Za-z0-9]{52}.*" (toString x) != null;
+       merge = mergeEqualOption;
+     };
+ 

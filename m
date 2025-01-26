@@ -1,35 +1,39 @@
 From: "Davis Schirmer" <git@djds.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] traefik: add djds as maintainer
-Date: Sun, 26 Jan 2025 14:47:43 +0000
-Message-ID: <376994.patch.8c6fbe801e5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] traefik: 3.3.2 -> 3.3.3
+Date: Sun, 26 Jan 2025 14:47:44 +0000
+Message-ID: <376994.patch.a51a20036dae@nixpkgs.nixlore.dev>
 In-Reply-To: <376994@nixpkgs.nixlore.dev>
 References: <376994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376994/commits/8c6fbe801e5f489eff2f9f16815684c76fff58dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376994/commits/a51a20036daefd92da40f187dc311b7007b11d46
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2f34680a7db1188c34f0243ed7d0ded92e66cc17)
+https://github.com/traefik/traefik/releases/tag/v3.3.3
+(cherry picked from commit e5e4bdce665e01c0fcd17ff4e9032d384b94a4a2)
 ---
- pkgs/by-name/tr/traefik/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/tr/traefik/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/tr/traefik/package.nix b/pkgs/by-name/tr/traefik/package.nix
-index efa31c0d2b81..b90e417172f9 100644
+index b90e417172f9..43309734f1ac 100644
 --- a/pkgs/by-name/tr/traefik/package.nix
 +++ b/pkgs/by-name/tr/traefik/package.nix
-@@ -44,7 +44,10 @@ buildGo123Module rec {
-     description = "Modern reverse proxy";
-     changelog = "https://github.com/traefik/traefik/raw/v${version}/CHANGELOG.md";
-     license = licenses.mit;
--    maintainers = with maintainers; [ vdemeester ];
-+    maintainers = with maintainers; [
-+      djds
-+      vdemeester
-+    ];
-     mainProgram = "traefik";
+@@ -7,12 +7,12 @@
+ 
+ buildGo123Module rec {
+   pname = "traefik";
+-  version = "3.3.2";
++  version = "3.3.3";
+ 
+   # Archive with static assets for webui
+   src = fetchzip {
+     url = "https://github.com/traefik/traefik/releases/download/v${version}/traefik-v${version}.src.tar.gz";
+-    hash = "sha256-7qS+rOBYDyYI8t0rVNmM0sJjGSdtIVelaIJuW1jaL+g=";
++    hash = "sha256-R9fiCLqzrd9SS6LoQt3jOoEchRnPuhmJqIob8JhzqEU=";
+     stripRoot = false;
    };
- }
+ 

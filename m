@@ -1,47 +1,87 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wireguard-vanity-address: remove
-Date: Sun, 26 Jan 2025 20:00:20 +0000
-Message-ID: <377094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireguard-vanity-address: remove
+Date: Sun, 26 Jan 2025 20:00:21 +0000
+Message-ID: <377094.patch.d33a8e9ccc7f@nixpkgs.nixlore.dev>
+In-Reply-To: <377094@nixpkgs.nixlore.dev>
+References: <377094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377094/commits/d33a8e9ccc7f16a3b054bb33856693e35baaef5e
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-5 years since the last upstream commit.  Lockfile is too old for fetchCargoVendor.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+5 years since the last upstream commit.  Lockfile is too old for
+fetchCargoVendor.
 ---
+ .../wireguard-vanity-address/default.nix      | 31 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  4 ---
+ 3 files changed, 1 insertion(+), 35 deletions(-)
+ delete mode 100644 pkgs/tools/networking/wireguard-vanity-address/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377094
-base-commit: b1b57060b4bc156c8888853979065464332bc827
+diff --git a/pkgs/tools/networking/wireguard-vanity-address/default.nix b/pkgs/tools/networking/wireguard-vanity-address/default.nix
+deleted file mode 100644
+index e64a8a59f5c7..000000000000
+--- a/pkgs/tools/networking/wireguard-vanity-address/default.nix
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  rustPlatform,
+-  Security,
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "wireguard-vanity-address";
+-  version = "0.4.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "warner";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-SjzcVIQ9HwhP6Y/uCwXGSdZgrYcUQ9kE/Bow8pyOKNo=";
+-  };
+-
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ Security ];
+-
+-  cargoHash = "sha256-0bkyopkssqH0vfaWkFC3dV2o7Q3EuDEOM8JvRB9ekLU=";
+-
+-  meta = with lib; {
+-    description = "Find Wireguard VPN keypairs with a specific readable string";
+-    homepage = "https://github.com/warner/wireguard-vanity-address";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ bcc32 ];
+-    mainProgram = "wireguard-vanity-address";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index a0db6ec6d3fb..c765ec9c42fd 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1483,6 +1483,7 @@ mapAliases {
+   wg-bond = throw "'wg-bond' has been removed due to lack of upstream maintenance"; # Added 2025-01-25
+   wineWayland = wine-wayland;
+   win-virtio = virtio-win; # Added 2023-10-17
++  wireguard-vanity-address = throw "'wireguard-vanity-address' has been removed due to lack of upstream maintenance"; # Added 2025-01-26
+   wkhtmltopdf-bin = wkhtmltopdf; # Added 2024-07-17
+   wlroots_0_16 = throw "'wlroots_0_16' has been removed in favor of newer versions"; # Added 2024-07-14
+   wlroots = wlroots_0_18; # wlroots is unstable, we must keep depending on 'wlroots_0_*', convert to package after a stable(1.x) release
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e4c00c5bcb56..0da909304ef9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5374,10 +5374,6 @@ with pkgs;
+ 
+   wireguard-tools = callPackage ../tools/networking/wireguard-tools { };
+ 
+-  wireguard-vanity-address = callPackage ../tools/networking/wireguard-vanity-address {
+-    inherit (darwin.apple_sdk.frameworks) Security;
+-  };
+-
+   wg-netmanager = callPackage ../tools/networking/wg-netmanager {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };

@@ -1,35 +1,32 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongodb-ce: only enable version install check on darwin
-Date: Sun, 26 Jan 2025 22:28:29 +0000
-Message-ID: <377147.patch.66708165f9ec@nixpkgs.nixlore.dev>
-In-Reply-To: <377147@nixpkgs.nixlore.dev>
-References: <377147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] jellyfin{,-web}: 10.10.3 -> 10.10.5
+Date: Sun, 26 Jan 2025 22:30:11 +0000
+Message-ID: <377140.r2574407799@nixpkgs.nixlore.dev>
+In-Reply-To: <377140@nixpkgs.nixlore.dev>
+References: <377140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377147/commits/66708165f9ec311b039301eef5425c367f70d2a4
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377140#pullrequestreview-2574407799
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mongodb-ce/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/mo/mongodb-ce/package.nix b/pkgs/by-name/mo/mongodb-ce/package.nix
-index 2fd6497c3ed0..1e9e4d04739d 100644
---- a/pkgs/by-name/mo/mongodb-ce/package.nix
-+++ b/pkgs/by-name/mo/mongodb-ce/package.nix
-@@ -66,7 +66,11 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgram = "${placeholder "out"}/bin/mongod";
-   versionCheckProgramArg = [ "--version" ];
--  doInstallCheck = true;
-+  # Only enable the version install check on darwin.
-+  # On Linux, this would fail as mongod relies on tcmalloc, which
-+  # requires access to `/sys/devices/system/cpu/possible`.
-+  # See https://github.com/NixOS/nixpkgs/issues/377016
-+  doInstallCheck = stdenv.hostPlatform.isDarwin;
- 
-   passthru = {
- 
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377140`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- jellyfin
+- jellyfin-media-player
+- jellyfin-web
+
+Reviewed-by: minijackson <minijackson@users.noreply.github.com>

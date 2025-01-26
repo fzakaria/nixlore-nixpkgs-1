@@ -1,15 +1,19 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] multiqc: init at 1.26
-Date: Sun, 26 Jan 2025 13:48:37 +0000
-Message-ID: <372510.c2614432159@nixpkgs.nixlore.dev>
-In-Reply-To: <372510@nixpkgs.nixlore.dev>
-References: <372510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libavif: properly enable libsharpyuv support
+Date: Sun, 26 Jan 2025 15:12:20 +0000
+Message-ID: <372154.r2574308418@nixpkgs.nixlore.dev>
+In-Reply-To: <372154@nixpkgs.nixlore.dev>
+References: <372154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372510#issuecomment-2614432159
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372154#pullrequestreview-2574308418
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @drupol for your thorough review. Test have been added for spectra. Does that looks good to you ?
+Approved.
+
+Works, x64 Linux
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "delehef" <delehef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lock: 1.3.8 -> 1.3.9
-Date: Sun, 26 Jan 2025 08:24:11 +0000
-Message-ID: <376908.merged.1737879851@nixpkgs.nixlore.dev>
-In-Reply-To: <376908@nixpkgs.nixlore.dev>
-References: <376908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.ete3: fix build
+Date: Sun, 26 Jan 2025 08:24:18 +0000
+Message-ID: <376914.r2574168752@nixpkgs.nixlore.dev>
+In-Reply-To: <376914@nixpkgs.nixlore.dev>
+References: <376914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376908
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376914#pullrequestreview-2574168752
+X-GitHub-Login: delehef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d3221fd57cc442a1a522a15eb5f58230f45a304.
+Approved.
+
+Reviewed-by: delehef <delehef@users.noreply.github.com>

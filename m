@@ -1,32 +1,40 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "linuxmobile" <linuxmobile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.jax: fix build on Darwin
-Date: Sun, 26 Jan 2025 16:30:53 +0000
-Message-ID: <376874.c2614494835@nixpkgs.nixlore.dev>
-In-Reply-To: <376874@nixpkgs.nixlore.dev>
-References: <376874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fum: 0.4.3 -> 0.6.4
+Date: Sun, 26 Jan 2025 16:32:02 +0000
+Message-ID: <377029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376874#issuecomment-2614494835
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377029
+X-GitHub-Login: linuxmobile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @GaetanLepage I don't understand why this is the case in this derivation, but there are multiple ways tests are disabled here, even for this same error. You correctly refer to lines 150-160. But the two lines just above my change are ALSO for the same error. So which one is the "better" way? Is it important? It strikes me that perhaps this derivation has to be cleaned up overall.
-> 
-> As for the link to the issue, I am not sure what you mean: the change includes a link to upstream report. (btw previous tests with the same error were disabled without reporting to upstream, sadly.)
+Update: https://github.com/qxb3/fum/releases/tag/v0.6.4
 
-Yes, valid concerns.
-For python derivations, there are 3 ways to disable tests:
-- `disabledTests = [ "test_name" ];` Disables all tests named `test_name`
-- `disabledTestPaths = [ "tests/foo/test_file.py" ];` Disables all tests from this file
-- `pytestFlagsArray = [ "--deselect tests/foo/test_file.py::TestClass::test_name" ];` disables a very specific test.
+## Things done
 
-They each have pros and cons. Usually, only the first 2 are used.
-The issue with `disabledTests` is when the test has a very generic name and we end up disabling several working tests in addition to the broken one.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-In this case, what you have done is actually fine. Maybe it would deserve some cleaning. I didn't see that you added your test in a block already dedicated to the nanobind problem.
-Also, we could maybe disable all the tests impacted by this nanobind problem at the same place.
-What I suggest regarding the link to the issue is to move it below the comment about the nanobind failure.
-
-Anyway, I'm fine with merging as is.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/377029
+base-commit: c0382579afceadd30f8a55d1273ccfa23565ab6c

@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Guekka" <Guekka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixVersions.nix_2_26: init at 2.26.1
-Date: Sun, 26 Jan 2025 07:42:18 +0000
-Message-ID: <375856.c2614257560@nixpkgs.nixlore.dev>
-In-Reply-To: <375856@nixpkgs.nixlore.dev>
-References: <375856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcpkg: 2025.01.13 -> 2025.02.14
+Date: Sun, 26 Jan 2025 07:59:42 +0000
+Message-ID: <375644.c2614262269@nixpkgs.nixlore.dev>
+In-Reply-To: <375644@nixpkgs.nixlore.dev>
+References: <375644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375856#issuecomment-2614257560
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375644#issuecomment-2614262269
+X-GitHub-Login: Guekka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+`cemu` build failure does not appear related
 
-https://discourse.nixos.org/t/nix-2-26-released/59211/11
+However, when trying to build my package, I get the following error
+```
+read_contents("/nix/store/mnl9p4szjgbjb9sm1pd0dszbfgrrq3g7-vcpkg-2025.01.13/share/vcpkg/scripts/vcpkgTools.xml"): No such file or directory
+```
+Could be related to https://github.com/microsoft/vcpkg/issues/43297
+
+So we need more investigation before merging

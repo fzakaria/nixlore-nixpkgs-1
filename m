@@ -1,27 +1,25 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.extra-cmake-modules: fix for strictDeps
-Date: Sun, 26 Jan 2025 09:49:05 +0000
-Message-ID: <376831.rc1929706871@nixpkgs.nixlore.dev>
-In-Reply-To: <376831.rc1929650671@nixpkgs.nixlore.dev>
-References: <376831@nixpkgs.nixlore.dev> <376831.rc1929650671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.lze: 0.4.5 -> 0.5.0
+Date: Sun, 26 Jan 2025 09:49:46 +0000
+Message-ID: <376929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376831#discussion_r1929706871
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376929
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/default.nix b/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/default.nix
-> @@ -19,11 +20,22 @@ mkDerivation {
-> [...]
-> +  ];
-> +
-> +  buildInputs = [
-> +    bash
-> +  ];
-> +
-> +  # note: these will be propagated into the same list extra-cmake-modules is in
->    propagatedBuildInputs = [
+fixed slight mutability bug in beforeAll hook with startup plugins
 
-Oh yeah, I forgot this is wrong, lol. Those should probably be saturating, not overflowing... But whatever, out of scope.
+Allowed handlers to accept false as a value and work properly
+
+slight performance refactor
+
+added lze.x by default rather than requiring setup step for them
+
+This is a pure nvim lua plugin with no filesystem checks or outside dependencies
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/376929
+base-commit: 1fbdba426389ececc9093c69ad62d4901d524745

@@ -1,22 +1,27 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "bbenno" <bbenno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seafile-server: fix cross build
-Date: Sun, 26 Jan 2025 21:26:50 +0000
-Message-ID: <376982.r2574398795@nixpkgs.nixlore.dev>
-In-Reply-To: <376982@nixpkgs.nixlore.dev>
-References: <376982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix whatsapp chat exporter
+Date: Sun, 26 Jan 2025 21:31:26 +0000
+Message-ID: <376761.c2614599308@nixpkgs.nixlore.dev>
+In-Reply-To: <376761@nixpkgs.nixlore.dev>
+References: <376761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376982#pullrequestreview-2574398795
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376761#issuecomment-2614599308
+X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-python actually is a runtime dependency (might _also_ be a build-time dep, didn't check).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```sh
-$ head -n1 $(nix-build -A pkgsCross.aarch64-multiplatform.seafile-server)/bin/seafile-admin
-#!/usr/bin/env python
-```
+Command: `nixpkgs-review pr 376761`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- whatsapp-chat-exporter
+- whatsapp-chat-exporter.dist

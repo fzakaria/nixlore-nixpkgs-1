@@ -1,24 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fontconfig: 2.15.0 -> 2.16.0
-Date: Sun, 26 Jan 2025 16:28:19 +0000
-Message-ID: <375309.c2614494016@nixpkgs.nixlore.dev>
-In-Reply-To: <375309@nixpkgs.nixlore.dev>
-References: <375309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.inputstream-adaptive: 21.4.6 -> 21.5.9
+Date: Sun, 26 Jan 2025 16:49:07 +0000
+Message-ID: <375326.merged.1737910147@nixpkgs.nixlore.dev>
+In-Reply-To: <375326@nixpkgs.nixlore.dev>
+References: <375326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375309#issuecomment-2614494016
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375326
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, I get the same failure on unmerged head as well (should match original submission?):
-
-```
-$ nix build --no-link github:NixOS/nixpkgs/pull/375309/head#fontconfig -L
-...
-fontconfig> FAIL: check-whitespace-in-args
-fontconfig> ==============================
-fontconfig> ./check-whitespace-in-args: line 6: ../doc/check-whitespace-in-args.py: cannot execute: required file not found
-fontconfig> FAIL check-whitespace-in-args (exit status: 127)
-```
+Merged into master as a0da48df91297826a098cdc6b42e4eeec4395888.

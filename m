@@ -1,40 +1,27 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] googleearth-pro: fix strictDeps build
-Date: Sun, 26 Jan 2025 16:33:15 +0000
-Message-ID: <377030.patch.56ff19e73f26@nixpkgs.nixlore.dev>
-In-Reply-To: <377030@nixpkgs.nixlore.dev>
-References: <377030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fum: 0.4.3 -> 0.6.4
+Date: Sun, 26 Jan 2025 16:33:30 +0000
+Message-ID: <377029.rc1929814657@nixpkgs.nixlore.dev>
+In-Reply-To: <377029.patch.ec5ca5a57ca7@nixpkgs.nixlore.dev>
+References: <377029@nixpkgs.nixlore.dev> <377029.patch.ec5ca5a57ca7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377030/commits/56ff19e73f26547e4c337322a21c63128dbe0902
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377029#discussion_r1929814657
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/googleearth-pro/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/by-name/fu/fum/package.nix b/pkgs/by-name/fu/fum/package.nix
+> @@ -11,16 +11,16 @@
+> [...]
+>      repo = "fum";
+>      tag = "v${version}";
+> -    hash = "sha256-VRcQWwO80xFn5A21yjRsGqnnWkhWfsJxxEiw78NWJPM=";
+> +    hash = "sha256-vBn76s2ewLVVYhyXviQUmq+AzH6FSVdJaTEJQ2EPlM0=";
+>    };
+>  
+> -  cargoHash = "sha256-GW3/SqQlEUTMtvOgnMGhcREOHz/V2qtjtCAzFFKMNb4=";
+> +  cargoHash = "sha256-nuuvf/KSG5ecUZOYSPCP0m8u0+NMTQ3pAd9VqJF6Nos=";
 
-diff --git a/pkgs/applications/misc/googleearth-pro/default.nix b/pkgs/applications/misc/googleearth-pro/default.nix
-index 66971cc8ec87..2b835255412d 100644
---- a/pkgs/applications/misc/googleearth-pro/default.nix
-+++ b/pkgs/applications/misc/googleearth-pro/default.nix
-@@ -9,6 +9,8 @@
-   libGLU,
-   libSM,
- 
-+  libXcomposite,
-+  libXi,
-   libXrender,
-   libX11,
- 
-@@ -63,6 +65,8 @@ mkDerivation rec {
-     libGLU
-     libSM
-     libX11
-+    libXcomposite
-+    libXi
-     libXrender
-     libproxy
-     libxcb
+Would you mind setting useFetchCargoVendor here and regenerating cargoHash? We're in the process of transitioning every package in Nixpkgs.

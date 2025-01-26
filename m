@@ -1,70 +1,98 @@
-From: "Ole Mussmann" <gitlab+account@ole.mn>
+From: "mhpierre" <mhpierre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nps: init at 0.2.9
-Date: Sun, 26 Jan 2025 13:45:46 +0000
-Message-ID: <376969.patch.cd243f587417@nixpkgs.nixlore.dev>
-In-Reply-To: <376969@nixpkgs.nixlore.dev>
-References: <376969@nixpkgs.nixlore.dev>
+Subject: python3.12-mpi4py: Segmentation fault during tests
+Date: Sun, 26 Jan 2025 13:45:56 +0000
+Message-ID: <376970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376969/commits/cd243f58741708f9499e63a0820f24e4d8cb9b0f
-X-GitHub-Login: OleMussmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376970
+X-GitHub-Login: mhpierre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/np/nps/package.nix | 45 +++++++++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/np/nps/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/np/nps/package.nix b/pkgs/by-name/np/nps/package.nix
-new file mode 100644
-index 000000000000..4f167d1ac4f0
---- /dev/null
-+++ b/pkgs/by-name/np/nps/package.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  nix,
-+  fetchFromGitHub,
-+  rustPlatform,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "nps";
-+  version = "0.2.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "OleMussmann";
-+    repo = "nps";
-+    tag = "v${version}";
-+    hash = "sha256-q/PkigsNAI7MCmeDFBMGuZJFXVL95pQCNOVhNvBH9dc=";
-+  };
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-MThyvhzZXRM4l0K8csLDldMVKiDxKZ5EIFATGVpGpVc=";
-+
-+  nativeCheckInputs = [ nix ];
-+
-+  meta = {
-+    description = "Cache the nix package list, query and sort results by relevance";
-+    longDescription = ''
-+      Find SEARCH_TERM in available nix packages and sort results by relevance.
-+
-+      List up to three columns, the latter two being optional:
-+      PACKAGE_NAME  <PACKAGE_VERSION>  <PACKAGE_DESCRIPTION>
-+
-+      Matches are sorted by type. Show 'indirect' matches first, then 'direct' matches, and finally 'exact' matches.
-+
-+        indirect  fooSEARCH_TERMbar (SEARCH_TERM appears in any column)
-+        direct    SEARCH_TERMbar (PACKAGE_NAME starts with SEARCH_TERM)
-+        exact     SEARCH_TERM (PACKAGE_NAME is exactly SEARCH_TERM)
-+    '';
-+    changelog = "https://github.com/OleMussmann/nps/releases/tag/v${version}";
-+    homepage = "https://github.com/OleMussmann/nps";
-+    license = lib.licenses.mit;
-+    mainProgram = "nps";
-+    maintainers = with lib.maintainers; [ olemussmann ];
-+    platforms = lib.platforms.all;
-+  };
-+}
+- Unstable (25.05)
+
+### Describe the bug
+
+Hi,
+
+When building `mpi4py` for `python 3.12` from Unstable, a number of tests lead to a segmentation fault.
+I've tried to isolate them one by one but it just seems to be the case for the majority of the tests.
+I'm on `aarch64-darwin`, so this could be a Mac OS specific problem, as I don't have access to a linux system to check.
+A (non-exhaustive) list of files with tests that segfault:
+```
+    "test/test_cco_buf.py"
+    "test/test_cco_nb_buf.py"
+    "test/test_cco_nb_vec.py"
+    "test/test_cco_ngh_buf.py"
+    "test/test_cco_pr_buf.py"
+    "test/test_cco_pr_ngh_buf.py"
+    "test/test_cco_pr_vec.py"
+    "test/test_cco_vec.py"
+    "test/test_io.py"
+    "test/test_msgspec.py"
+    "test/test_p2p_buf.py"
+    "test/test_p2p_buf_matched.py"
+    "test/test_p2p_buf_part.py"
+    "test/test_pack.py"
+``` 
+At this point I have simply disabled all tests, but it would be good to know why this segfault happens.
+
+### Steps to reproduce
+
+- build `python3.12-mpi4py` from Unstable (for instance `nix build nixpkgs#python312Packages.mpi4py`) (potentially `darwin` or even `aarch64-darwin`-specific)
+- A bunch of tests give segmentation faults
+
+### Expected behaviour
+
+The tests pass.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.1.0, macOS 15.1.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.19.2`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+
+### Notify maintainers
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+@doronbehar 
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/376970

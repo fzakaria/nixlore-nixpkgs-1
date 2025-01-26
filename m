@@ -1,19 +1,19 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] grafanaPlugins.marcusolsson-dynamictext-panel: 5.4.0 -> 5.6.0
-Date: Sun, 26 Jan 2025 11:25:10 +0000
-Message-ID: <376894.r2574205645@nixpkgs.nixlore.dev>
-In-Reply-To: <376894@nixpkgs.nixlore.dev>
-References: <376894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclear: 0.6.41 -> 0.6.42
+Date: Sun, 26 Jan 2025 11:26:31 +0000
+Message-ID: <376858.r2574205907@nixpkgs.nixlore.dev>
+In-Reply-To: <376858@nixpkgs.nixlore.dev>
+References: <376858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376894#pullrequestreview-2574205645
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376858#pullrequestreview-2574205907
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-tested the bump with 24.11 and it seemed fine :+1:
+LGTM
 
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

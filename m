@@ -1,36 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pika-backup: use fetchCargoVendor
-Date: Sun, 26 Jan 2025 21:45:19 +0000
-Message-ID: <377133.patch.9572cfe77e02@nixpkgs.nixlore.dev>
-In-Reply-To: <377133@nixpkgs.nixlore.dev>
-References: <377133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vanguards: init at 0.3.1
+Date: Sun, 26 Jan 2025 21:45:25 +0000
+Message-ID: <377105.rc1929878605@nixpkgs.nixlore.dev>
+In-Reply-To: <377105@nixpkgs.nixlore.dev>
+References: <377105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377133/commits/9572cfe77e02eeb53d29b6b96cd349dfe6fac169
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377105#discussion_r1929878605
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pika-backup/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/va/vanguards/store-state-in-var-lib-tor.patch b/pkgs/by-name/va/vanguards/store-state-in-var-lib-tor.patch
+> @@ -0,0 +1,16 @@
+> [...]
+> +--- a/vanguards-example.conf
+> ++++ b/vanguards-example.conf
+> +@@ -34,7 +34,7 @@
+> + logfile =
+> +
+> + # Name of state file (with absolute path, or relative to current directory):
+> +-state_file = vanguards.state
+> ++state_file = /var/lib/tor/vanguards.state
 
-diff --git a/pkgs/by-name/pi/pika-backup/package.nix b/pkgs/by-name/pi/pika-backup/package.nix
-index 760fdc069c24..ef4b3357f4e8 100644
---- a/pkgs/by-name/pi/pika-backup/package.nix
-+++ b/pkgs/by-name/pi/pika-backup/package.nix
-@@ -33,10 +33,9 @@ stdenv.mkDerivation rec {
-     hash = "sha256-DtLGD7+Ydj2fvEHU+bDQDMC/E/9VgrlVNMCG6OlPmfg=";
-   };
- 
--  cargoDeps = rustPlatform.fetchCargoTarball {
--    inherit src;
--    name = "${pname}-${version}";
--    hash = "sha256-8nFkc77FiLxMA1hMm8k5VB84l+pQeL0JSzYDytXrNUE=";
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit pname version src;
-+    hash = "sha256-1JFXSVs9HPPzh+IjH4RGugrZEifPVcQho9B3hLSTL6s=";
-   };
- 
-   patches = [
+Are you sure we need this patch? It only modifies an example configuration file.

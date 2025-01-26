@@ -1,45 +1,116 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.help2man: fix build
-Date: Sun, 26 Jan 2025 08:40:11 +0000
-Message-ID: <376919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.help2man: fix build
+Date: Sun, 26 Jan 2025 08:40:12 +0000
+Message-ID: <376919.patch.5d3340a33f2b@nixpkgs.nixlore.dev>
+In-Reply-To: <376919@nixpkgs.nixlore.dev>
+References: <376919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376919/commits/5d3340a33f2b6488b9a89e6e271960f1b9dca130
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../help2man/0001-python-3.13.patch           | 43 +++++++++++++++++++
+ .../python-modules/help2man/default.nix       | 20 ++++++---
+ 2 files changed, 57 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/development/python-modules/help2man/0001-python-3.13.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376919
-base-commit: f6d9af16e4ea93810c9584b42e8746b28d110813
+diff --git a/pkgs/development/python-modules/help2man/0001-python-3.13.patch b/pkgs/development/python-modules/help2man/0001-python-3.13.patch
+new file mode 100644
+index 000000000000..5b39cc8b0379
+--- /dev/null
++++ b/pkgs/development/python-modules/help2man/0001-python-3.13.patch
+@@ -0,0 +1,43 @@
++From 7cfa16c53f981738fcd2b2bc81388980af7d55e0 Mon Sep 17 00:00:00 2001
++From: wxt <3264117476@qq.com>
++Date: Sun, 26 Jan 2025 16:25:59 +0800
++Subject: [PATCH] python 3.13
++
++---
++ tests/txt/options.txt | 17 +++++++----------
++ 1 file changed, 7 insertions(+), 10 deletions(-)
++
++diff --git a/tests/txt/options.txt b/tests/txt/options.txt
++index 6d61e4b..81fc3f1 100644
++--- a/tests/txt/options.txt
+++++ b/tests/txt/options.txt
++@@ -8,19 +8,16 @@ options:
++   -V, --version         show program's version number and exit
++   --print-completion {bash,zsh,tcsh}
++                         print shell completion script
++-  -n NAME, --name NAME  description for the first paragraph, default: Name
++-  -s SECTION, --section SECTION
+++  -n, --name NAME       description for the first paragraph, default: Name
+++  -s, --section SECTION
++                         section number for manual page, default: 1
++-  -m MANUAL, --manual MANUAL
++-                        name of manual. default: User Commands
++-  -S SOURCE, --source SOURCE
++-                        source of program (FSF, Debian, ...). default:
++-  -p INFO_PAGE, --info-page INFO_PAGE
+++  -m, --manual MANUAL   name of manual. default: User Commands
+++  -S, --source SOURCE   source of program (FSF, Debian, ...). default:
+++  -p, --info-page INFO_PAGE
++                         name of Texinfo manual, default:
++-  -i INCLUDE, --include INCLUDE
+++  -i, --include INCLUDE
++                         include material from a file
++-  -o OUTPUT, --output OUTPUT
++-                        send output
+++  -o, --output OUTPUT   send output
++   --template {man,markdown}
++                         built-in template name. default: man
++   --template-file TEMPLATE_FILE
++-- 
++2.47.1
++
+diff --git a/pkgs/development/python-modules/help2man/default.nix b/pkgs/development/python-modules/help2man/default.nix
+index df9398fcb265..1f3e318e31c4 100644
+--- a/pkgs/development/python-modules/help2man/default.nix
++++ b/pkgs/development/python-modules/help2man/default.nix
+@@ -20,28 +20,36 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "Freed-Wu";
+     repo = "help2man";
+-    rev = version;
++    tag = version;
+     hash = "sha256-BIDn+LQzBtDHUtFvIRL3NMXNouO3cMLibuYBoFtCUxI=";
+   };
+ 
++  patches = lib.optionals (!pythonOlder "3.13") [
++    # https://github.com/Freed-Wu/help2man/issues/6
++    ./0001-python-3.13.patch
++  ];
++
++  build-system = [
++    setuptools-scm
++  ];
++
+   nativeBuildInputs = [
+     jinja2
+-    setuptools-scm
+     shtab
+     tomli
+   ];
+ 
+-  propagatedBuildInputs = [ jinja2 ];
++  dependencies = [ jinja2 ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "help2man" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Convert --help and --version to man page";
+     homepage = "https://github.com/Freed-Wu/help2man";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ natsukium ];
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ natsukium ];
+     mainProgram = "help2man";
+   };
+ }

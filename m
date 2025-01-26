@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chirpstack-rest-api: 4.10.2 -> 4.11.0
-Date: Sun, 26 Jan 2025 10:08:27 +0000
-Message-ID: <376931.patch.b3fb6bc28b67@nixpkgs.nixlore.dev>
-In-Reply-To: <376931@nixpkgs.nixlore.dev>
-References: <376931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] which: 2.21 -> 2.23
+Date: Sun, 26 Jan 2025 10:09:41 +0000
+Message-ID: <376906.r2574191455@nixpkgs.nixlore.dev>
+In-Reply-To: <376906@nixpkgs.nixlore.dev>
+References: <376906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376931/commits/b3fb6bc28b674786af06682d28f8ed5128a8343f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376906#pullrequestreview-2574191455
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chirpstack-rest-api/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ch/chirpstack-rest-api/package.nix b/pkgs/by-name/ch/chirpstack-rest-api/package.nix
-index cdc711873a36..7abde58978fe 100644
---- a/pkgs/by-name/ch/chirpstack-rest-api/package.nix
-+++ b/pkgs/by-name/ch/chirpstack-rest-api/package.nix
-@@ -6,16 +6,16 @@
- }:
- buildGoModule rec {
-   pname = "chirpstack-rest-api";
--  version = "4.10.2";
-+  version = "4.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "chirpstack";
-     repo = "chirpstack-rest-api";
-     rev = "v${version}";
--    hash = "sha256-t7JACy26BzmkC7f/KGATw8V+lqEqhkPjEg6LHQ6REWE=";
-+    hash = "sha256-yYuSciMsQudGqBPNqj28TZgCGtZb9j7mtEkBR8tbEm4=";
-   };
- 
--  vendorHash = "sha256-Y4KGcLms5TAWHcvm9OYKty3+Lciycy+31zokVAPx/pI=";
-+  vendorHash = "sha256-UZ1todyWnxRTnqEGc/2rM+JCZPWYG/WA+OnivpB6JGI=";
- 
-   ldflags = [
-     "-s"
+Reviewed-by: drupol <drupol@users.noreply.github.com>

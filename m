@@ -1,42 +1,48 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] katawa-shoujo-re-engineered: 1.4.9 -> 2.0.0
+Subject: [PATCH 1/1] element-desktop.seshat: useFetchCargoVendor
 Date: Sun, 26 Jan 2025 16:29:58 +0000
-Message-ID: <376943.c2614494525@nixpkgs.nixlore.dev>
-In-Reply-To: <376943@nixpkgs.nixlore.dev>
-References: <376943@nixpkgs.nixlore.dev>
+Message-ID: <377028.patch.b21b77f0fc45@nixpkgs.nixlore.dev>
+In-Reply-To: <377028@nixpkgs.nixlore.dev>
+References: <377028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376943#issuecomment-2614494525
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377028/commits/b21b77f0fc459e891c4fe374fa78d5d75d02513d
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> builds but doesn't run:
->
-> ```
-> [nix-shell:~/.cache/nixpkgs-review/pr-376943]$ katawa-shoujo-re-engineered
-> 
-> Full traceback:
->   File "renpy/common/00steam.rpy", line 842, in script
->     init -1499 python in achievement:
->   File "/nix/store/q5jwgfkyhlby3bjw3r5hhpdvzi8s1w31-renpy-8.3.1.24090601/share/renpy/renpy/ast.py", line 821, in execute
->     renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
->   File "/nix/store/q5jwgfkyhlby3bjw3r5hhpdvzi8s1w31-renpy-8.3.1.24090601/share/renpy/renpy/python.py", line 1178, in py_exec_bytecode
->     exec(bytecode, globals, locals)
->   File "renpy/common/00steam.rpy", line 1030, in <module>
->     steam_preinit()
->   File "renpy/common/00steam.rpy", line 938, in steam_preinit
->     with open(steam_appid_fn, "w") as f:
-> OSError: [Errno 30] Read-only file system: '/nix/store/3i8fa331nr390ylkf1xka5ah0hvbvfbs-python3-3.11.11/bin/steam_appid.txt'
-> 
-> While running game code:
->   File "renpy/common/00steam.rpy", line 842, in script
->     init -1499 python in achievement:
->   File "renpy/common/00steam.rpy", line 1030, in <module>
->     steam_preinit()
->   File "renpy/common/00steam.rpy", line 938, in steam_preinit
->     with open(steam_appid_fn, "w") as f:
-> OSError: [Errno 30] Read-only file system: '/nix/store/3i8fa331nr390ylkf1xka5ah0hvbvfbs-python3-3.11.11/bin/steam_appid.txt'
-> ```
-same on my machine
+Cargo 1.84.0 seems to have changed the output format of cargo vendor
+again, once again invalidating fetchCargoTarball FOD hashes.  It's
+time to fix this once and for all, switching across the board to
+fetchCargoVendor, which is not dependent on cargo vendor's output
+format.
+---
+ pkgs/by-name/el/element-desktop/seshat/default.nix | 2 ++
+ pkgs/by-name/el/element-desktop/seshat/pin.json    | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/el/element-desktop/seshat/default.nix b/pkgs/by-name/el/element-desktop/seshat/default.nix
+index 5e3bb3f0aa07..cafc33f1eaf8 100644
+--- a/pkgs/by-name/el/element-desktop/seshat/default.nix
++++ b/pkgs/by-name/el/element-desktop/seshat/default.nix
+@@ -29,6 +29,8 @@ rustPlatform.buildRustPackage rec {
+ 
+   sourceRoot = "${src.name}/seshat-node/native";
+ 
++  useFetchCargoVendor = true;
++
+   nativeBuildInputs = [
+     nodejs
+     python3
+diff --git a/pkgs/by-name/el/element-desktop/seshat/pin.json b/pkgs/by-name/el/element-desktop/seshat/pin.json
+index f0648d11f2e0..aacdffa1ddd2 100644
+--- a/pkgs/by-name/el/element-desktop/seshat/pin.json
++++ b/pkgs/by-name/el/element-desktop/seshat/pin.json
+@@ -2,5 +2,5 @@
+   "version": "2.3.3",
+   "srcHash": "sha256-HmKHWFoO8TQ9S/RcJnJ3h85/2uSkqGrgLnX82hkux4Q=",
+   "yarnHash": "1cbkv8ap7f8vxl5brzqb86d2dyxg555sz67cldrp0vgnk8sq6ibp",
+-  "cargoHash": "sha256-WsgTbQ91aZZV5sIuFVjsccdiXivjtAUC1Zs/4uNk1zU="
++  "cargoHash": "sha256-klrFk0gpqQu/9MzLEYMNqEBETZMXtZJX67Sm5ZqyHfE=="
+ }

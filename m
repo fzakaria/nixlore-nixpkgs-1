@@ -1,19 +1,27 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unityhub: 3.10.0 -> 3.11.0
-Date: Sun, 26 Jan 2025 18:36:12 +0000
-Message-ID: <376840.r2574357396@nixpkgs.nixlore.dev>
-In-Reply-To: <376840@nixpkgs.nixlore.dev>
-References: <376840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: recommend fetchCargoVendor
+Date: Sun, 26 Jan 2025 18:41:32 +0000
+Message-ID: <377006.rc1929840925@nixpkgs.nixlore.dev>
+In-Reply-To: <377006.rc1929839903@nixpkgs.nixlore.dev>
+References: <377006@nixpkgs.nixlore.dev> <377006.rc1929839903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376840#pullrequestreview-2574357396
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377006#discussion_r1929840925
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+> @@ -63,18 +64,7 @@ hash using `nix-hash --to-sri --type sha256 "<original sha256>"`.
+> [...]
+> -{
+> -  useFetchCargoVendor = true;
+> -  cargoHash = "sha256-RqPVFovDaD2rW31HyETJfQ0qVwFxoGEvqkIgag3H6KU=";
+> -}
+> -```
+> -
+> -If this method still does not work, you can resort to copying the `Cargo.lock` file into nixpkgs
+> +If this method does not work, you can resort to copying the `Cargo.lock` file into nixpkgs
 
-apparently it's not in by-name
-
-Reviewed-by: huantianad <huantianad@users.noreply.github.com>
+That sounds like a good change but not in scope of changing fetchCargoTarball to fetchCargoVendor.

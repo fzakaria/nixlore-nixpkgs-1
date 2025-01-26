@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cilium-cli: 0.16.22 -> 0.16.23
-Date: Sat, 25 Jan 2025 23:45:09 +0000
-Message-ID: <372266.merged.1737848709@nixpkgs.nixlore.dev>
-In-Reply-To: <372266@nixpkgs.nixlore.dev>
-References: <372266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] procps: 4.0.4 -> 4.0.5
+Date: Sun, 26 Jan 2025 02:59:11 +0000
+Message-ID: <372199.c2614187030@nixpkgs.nixlore.dev>
+In-Reply-To: <372199@nixpkgs.nixlore.dev>
+References: <372199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372266
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372199#issuecomment-2614187030
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81b9a5f9d1f7f87619df26a4eaf48bf6dec8c82c.
+Don't merge, this version introduces a serious bug: https://gitlab.com/procps-ng/procps/-/issues/369

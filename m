@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: daggerfall-unity: Desktop file is broken
-Date: Sun, 26 Jan 2025 20:23:01 +0000
-Message-ID: <376877.closed.1737922981@nixpkgs.nixlore.dev>
-In-Reply-To: <376877@nixpkgs.nixlore.dev>
-References: <376877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf_25: 25.5 -> 25.6
+Date: Sun, 26 Jan 2025 20:23:33 +0000
+Message-ID: <377041.r2574389280@nixpkgs.nixlore.dev>
+In-Reply-To: <377041@nixpkgs.nixlore.dev>
+References: <377041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376877
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377041#pullrequestreview-2574389280
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

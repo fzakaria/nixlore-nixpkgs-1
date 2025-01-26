@@ -1,15 +1,15 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin{,-web}: 10.10.3 -> 10.10.5
-Date: Sun, 26 Jan 2025 18:42:39 +0000
-Message-ID: <377002.c2614543800@nixpkgs.nixlore.dev>
-In-Reply-To: <377002@nixpkgs.nixlore.dev>
-References: <377002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustfilt: remove
+Date: Sun, 26 Jan 2025 18:42:57 +0000
+Message-ID: <377036.c2614543876@nixpkgs.nixlore.dev>
+In-Reply-To: <377036@nixpkgs.nixlore.dev>
+References: <377036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377002#issuecomment-2614543800
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377036#issuecomment-2614543876
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`jellyfin-media-player` for Darwin also failing on `master` currently per [hydra](https://hydra.nixos.org/build/286683034)
+Oops, yes.

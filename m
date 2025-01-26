@@ -1,17 +1,15 @@
-From: "philipmw" <philipmw@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: 1.300051.0 -> 1.300052.0
-Date: Sun, 26 Jan 2025 19:21:03 +0000
-Message-ID: <376629.r2574365230@nixpkgs.nixlore.dev>
-In-Reply-To: <376629@nixpkgs.nixlore.dev>
-References: <376629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ogre: 14.3.2 -> 14.3.3
+Date: Sun, 26 Jan 2025 19:24:02 +0000
+Message-ID: <376773.merged.1737919442@nixpkgs.nixlore.dev>
+In-Reply-To: <376773@nixpkgs.nixlore.dev>
+References: <376773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376629#pullrequestreview-2574365230
-X-GitHub-Login: philipmw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376773
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: philipmw <philipmw@users.noreply.github.com>
+Merged into master as 7d956e75ef17be810191e1d150bf8c767eac8f69.

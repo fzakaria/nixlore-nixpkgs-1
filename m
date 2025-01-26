@@ -1,47 +1,54 @@
-From: "PhilippWoelfel" <PhilippWoelfel@users.noreply.github.com>
+From: "Philipp Woelfel" <philipp.woelfel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant-custom-components.versatile_thermostat: init at 7.1.5, home-assistant-custom-lovelace-modules.versatile-thermostat-ui-card: init at 1.1.2
-Date: Sun, 26 Jan 2025 19:55:00 +0000
-Message-ID: <377092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] home-assistant-custom-components.versatile_thermostat: init at 7.1.5
+Date: Sun, 26 Jan 2025 19:55:01 +0000
+Message-ID: <377092.patch.5e6a566c696a@nixpkgs.nixlore.dev>
+In-Reply-To: <377092@nixpkgs.nixlore.dev>
+References: <377092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377092/commits/5e6a566c696a03df6fb623bc3fcf06c3704f5806
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the `versatile_thermostat` home-assistant component and the accompanying lovelace module `versatile-thermostat-ui-card`.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../versatile_thermostat/package.nix          | 29 +++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/versatile_thermostat/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377092
-base-commit: 760e31b026d99a19ebd2f65283a141046f42bbe9
+diff --git a/pkgs/servers/home-assistant/custom-components/versatile_thermostat/package.nix b/pkgs/servers/home-assistant/custom-components/versatile_thermostat/package.nix
+new file mode 100644
+index 000000000000..8c124a29aee6
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-components/versatile_thermostat/package.nix
+@@ -0,0 +1,29 @@
++{
++  buildHomeAssistantComponent,
++  fetchFromGitHub,
++  lib,
++  gitUpdater,
++}:
++
++buildHomeAssistantComponent rec {
++  owner = "jmcollin78";
++  domain = "versatile_thermostat";
++  version = "7.1.5";
++
++  src = fetchFromGitHub {
++    inherit owner;
++    repo = domain;
++    rev = "refs/tags/${version}";
++    hash = "sha256-XCDWByw/2xUjub/fNGvpIGzDyn3rq+JMI7syI1oPus0=";
++  };
++
++  passthru.updateScript = gitUpdater { ignoredVersions = "(Alpha|Beta|alpha|beta).*"; };
++
++  meta = {
++    changelog = "https://github.com/jmcollin78/versatile_thermostat/releases/tag/${version}";
++    description = "A full-featured thermostat";
++    homepage = "https://github.com/jmcollin78/versatile_thermostat";
++    maintainers = with lib.maintainers; [ pwoelfel ];
++    license = lib.licenses.mit;
++  };
++}

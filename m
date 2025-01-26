@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ergochat: 2.14.0 -> 2.15.0
-Date: Sun, 26 Jan 2025 13:46:28 +0000
-Message-ID: <376972.patch.1612db3c8028@nixpkgs.nixlore.dev>
-In-Reply-To: <376972@nixpkgs.nixlore.dev>
-References: <376972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_git: 20.0.0-git-2024-12-17 -> 20.0.0-git-2025-01-25
+Date: Sun, 26 Jan 2025 13:46:42 +0000
+Message-ID: <376724.rc1929780103@nixpkgs.nixlore.dev>
+In-Reply-To: <376724.patch.7dd3c1c79619@nixpkgs.nixlore.dev>
+References: <376724@nixpkgs.nixlore.dev> <376724.patch.7dd3c1c79619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376972/commits/1612db3c80286cfe09c0a5572a272df12c65d33a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376724#discussion_r1929780103
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/er/ergochat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
+> @@ -589,7 +588,14 @@ let
+>              ];
+>              stripLen = 1;
+>              hash = "sha256-1NKej08R9SPlbDY/5b0OKUsHjX07i9brR84yXiPwi7E=";
+> -          });
+> +          })
+> +          ++ lib.optionals (lib.versionOlder metadata.release_version "20") [
 
-diff --git a/pkgs/by-name/er/ergochat/package.nix b/pkgs/by-name/er/ergochat/package.nix
-index 9f2a004d6503..3a0de73fdf32 100644
---- a/pkgs/by-name/er/ergochat/package.nix
-+++ b/pkgs/by-name/er/ergochat/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "ergo";
--  version = "2.14.0";
-+  version = "2.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "ergochat";
-     repo = "ergo";
-     rev = "v${version}";
--    sha256 = "sha256-vXspI0BkwpS9w7PQpj+U3REQcSPaPJAfIBRj62loQzQ=";
-+    sha256 = "sha256-8qZ5pnbCYN/j8B5cS456HVK2hDGqJwrPo1k4oagJrqU=";
-   };
- 
-   vendorHash = null;
+moving this block to line 528 so it comes before the other conditional patches should prevent the mass rebuild as the patch order should stay the same.

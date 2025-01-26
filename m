@@ -1,103 +1,51 @@
-From: "mhpierre" <mhpierre@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3.12-jax: PJitErrorTest::testAxisResourcesMismatch test fails on aarch64-darwin
-Date: Sun, 26 Jan 2025 13:02:58 +0000
-Message-ID: <376961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luaPackages.lze: 0.4.5 -> 0.6.3
+Date: Sun, 26 Jan 2025 13:08:49 +0000
+Message-ID: <376962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376961
-X-GitHub-Login: mhpierre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376962
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+I made some fairly simple changes, one to prevent some unintended spec modification from beforeAll hooks for 2 fields for startup plugins, one to allow users to pass the value false to handlers, and a few small performance benefits
 
-- Unstable (25.05)
+I also made the extra handlers into builtin handlers. Because I didnt want to have a mandatory setup function to access features present in the repo, even if the original idea was to get people used to extending it.
 
-### Describe the bug
+The plugin is pure nvim lua with no filesystem calls or dependencies, and works as intended now.
 
-Hi,
+## Things done
 
-There is a failing test on `python3.12-jax` on Unstable, at least on my machine (`aarch64-darwin`).
-The error is the same as the one for which other tests have already been disabled on `darwin` as I have seen in the package.
-The test in question is `PJitErrorTest::testAxisResourcesMismatch`.
-Adding
-```
-"--deselect tests/pjit_test.py::PJitErrorTest::testAxisResourcesMismatch"
-```
-to the `pytestFlagsArray` Darwin optionals fixes it for me, obviously. Maybe it should be added in the package on Nixpkgs.
-
-### Steps to reproduce
-
-- Build `python3.12-jax` from Unstable on `aarch64-darwin`
--  1 test fails (`PJitErrorTest::testAxisResourcesMismatch`)
-
-### Expected behaviour
-
-Package passes tests
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-python3.12-jax> =========================== short test summary info ============================
-python3.12-jax> FAILED tests/pjit_test.py::PJitErrorTest::testAxisResourcesMismatch - SystemError: nanobind::detail::nb_func_error_except(): exception could not ...
-python3.12-jax> ========= 1 failed, 24585 passed, 13082 skipped in 1740.48s (0:29:00) ==========
-error: builder for '/nix/store/1qwahz31gys8wr1l3ikymg3r34wpv4ys-python3.12-jax-0.5.0.drv' failed with exit code 1;
-       last 10 log lines:
-       >                  is_leaf: Callable[[Any], bool] | None = None) -> Any:
-       >       """Alias of :func:`jax.tree.map`."""
-       >       leaves, treedef = tree_flatten(tree, is_leaf)
-       > >     all_leaves = [leaves] + [treedef.flatten_up_to(r) for r in rest]
-       > E     SystemError: nanobind::detail::nb_func_error_except(): exception could not be translated!
-       >
-       > jax/_src/tree_util.py:357: SystemError
-       > =========================== short test summary info ============================
-       > FAILED tests/pjit_test.py::PJitErrorTest::testAxisResourcesMismatch - SystemError: nanobind::detail::nb_func_error_except(): exception could not ...
-       > ========= 1 failed, 24585 passed, 13082 skipped in 1740.48s (0:29:00) ==========
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"aarch64-darwin"`
- - host os: `Darwin 24.1.0, macOS 15.1.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.19.2`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-
-### Are you using nix-darwin?
-
-No, I am not using nix-darwin.
-
-### Notify maintainers
-
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-@samuela 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/376961
+GitHub: https://github.com/NixOS/nixpkgs/pull/376962
+base-commit: 0747d1b5f8bc5cd8bdf201bff974402ac1dcf955

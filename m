@@ -1,90 +1,58 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/mattermost: disable telemetry by default
-Date: Sun, 26 Jan 2025 01:26:27 +0000
-Message-ID: <376857.patch.43ab4eb4ae6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/mattermost: default preferNixConfig to true
+Date: Sun, 26 Jan 2025 01:26:28 +0000
+Message-ID: <376857.patch.d112f7e9a138@nixpkgs.nixlore.dev>
 In-Reply-To: <376857@nixpkgs.nixlore.dev>
 References: <376857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376857/commits/43ab4eb4ae6c2dae458cd879d449933455c086c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376857/commits/d112f7e9a138dee3f11b52954d697e218841159e
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should disable telemetry but enable security update checks. Make both
-controlable in the module without digging into settings.
-
-Disabling telemetry also makes NixOS tests faster because the server
-tries to send telemetry on first start.
+Now that we are disabling telemetry by default, we should attempt to
+override it and other options in existing mutable configs,
+if the user had a mutable config and advances their system.stateVersion.
 ---
- .../modules/services/web-apps/mattermost.nix  | 29 ++++++++++++++++++-
- nixos/tests/mattermost/default.nix            |  1 +
- 2 files changed, 29 insertions(+), 1 deletion(-)
+ nixos/modules/services/web-apps/mattermost.nix | 5 ++++-
+ nixos/tests/mattermost/default.nix             | 2 +-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/mattermost.nix b/nixos/modules/services/web-apps/mattermost.nix
-index 9b420f8a51fc..e21164e1e74c 100644
+index e21164e1e74c..56799a744806 100644
 --- a/nixos/modules/services/web-apps/mattermost.nix
 +++ b/nixos/modules/services/web-apps/mattermost.nix
-@@ -202,6 +202,7 @@ let
-       ListenAddress = "${cfg.host}:${toString cfg.port}";
-       LocalModeSocketLocation = cfg.socket.path;
-       EnableLocalMode = cfg.socket.enable;
-+      EnableSecurityFixAlert = cfg.telemetry.enableSecurityAlerts;
-     };
-     TeamSettings.SiteName = cfg.siteName;
-     SqlSettings.DriverName = cfg.database.driver;
-@@ -233,7 +234,13 @@ let
-     FileSettings.Directory = cfg.dataDir;
-     PluginSettings.Directory = "${pluginDir}/server";
-     PluginSettings.ClientDirectory = "${pluginDir}/client";
--    LogSettings.FileLocation = cfg.logDir;
-+    LogSettings = {
-+      FileLocation = cfg.logDir;
-+
-+      # Reaches out to Mattermost's servers for telemetry; disable it by default.
-+      # https://docs.mattermost.com/configure/environment-configuration-settings.html#enable-diagnostics-and-error-reporting
-+      EnableDiagnostics = cfg.telemetry.enableDiagnostics;
-+    };
-   } cfg.settings;
+@@ -462,7 +462,10 @@ in
  
-   mattermostConf = recursiveUpdate mattermostConfWithoutPlugins (
-@@ -474,6 +481,26 @@ in
-         '';
-       };
- 
-+      telemetry = {
-+        enableSecurityAlerts = mkOption {
-+          type = types.bool;
-+          default = true;
-+          description = ''
-+            True if we should enable security update checking. This reaches out to Mattermost's servers:
-+            https://docs.mattermost.com/manage/telemetry.html#security-update-check-feature
-+          '';
-+        };
-+
-+        enableDiagnostics = mkOption {
-+          type = types.bool;
-+          default = false;
-+          description = ''
-+            True if we should enable sending diagnostic data. This reaches out to Mattermost's servers:
-+            https://docs.mattermost.com/manage/telemetry.html#error-and-diagnostics-reporting-feature
-+          '';
-+        };
-+      };
-+
-       environment = mkOption {
-         type = with types; attrsOf (either int str);
-         default = { };
+       preferNixConfig = mkOption {
+         type = types.bool;
+-        default = false;
++        default = versionAtLeast config.system.stateVersion "25.05";
++        defaultText = ''
++          versionAtLeast config.system.stateVersion "25.05";
++        '';
+         description = ''
+           If both mutableConfig and this option are set, the Nix configuration
+           will take precedence over any settings configured in the server
 diff --git a/nixos/tests/mattermost/default.nix b/nixos/tests/mattermost/default.nix
-index 99ad4b110118..02f5e8ce247b 100644
+index 02f5e8ce247b..eb7b814e3983 100644
 --- a/nixos/tests/mattermost/default.nix
 +++ b/nixos/tests/mattermost/default.nix
-@@ -48,6 +48,7 @@ import ../make-test-python.nix (
-               database = {
-                 peerAuth = lib.mkDefault true;
-               };
-+              telemetry.enableSecurityAlerts = false;
-               settings = {
-                 SupportSettings.AboutLink = "https://nixos.org";
-                 PluginSettings.AutomaticPrepackagedPlugins = false;
+@@ -94,6 +94,7 @@ import ../make-test-python.nix (
+         makeMattermost
+           {
+             mutableConfig = true;
++            preferNixConfig = false;
+             settings.SupportSettings.HelpLink = "https://search.nixos.org";
+           }
+           {
+@@ -105,7 +106,6 @@ import ../make-test-python.nix (
+           };
+       postgresMostlyMutable = makeMattermost {
+         mutableConfig = true;
+-        preferNixConfig = true;
+         plugins = with pkgs; [
+           # Build the demo plugin.
+           (mattermost.buildPlugin {

@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wintermute-cell" <wintermute-cell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dam: init at 0-unstable-2024-11-10
-Date: Sun, 26 Jan 2025 15:33:53 +0000
-Message-ID: <369971.rc1929801378@nixpkgs.nixlore.dev>
-In-Reply-To: <369971.patch.d6d82941612c@nixpkgs.nixlore.dev>
-References: <369971@nixpkgs.nixlore.dev> <369971.patch.d6d82941612c@nixpkgs.nixlore.dev>
+Date: Sun, 26 Jan 2025 17:24:36 +0000
+Message-ID: <369971.rc1929825180@nixpkgs.nixlore.dev>
+In-Reply-To: <369971.rc1929801378@nixpkgs.nixlore.dev>
+References: <369971@nixpkgs.nixlore.dev> <369971.rc1929801378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369971#discussion_r1929801378
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369971#discussion_r1929825180
+X-GitHub-Login: wintermute-cell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = lib.platforms.linux;
 > +    maintainers = with lib.maintainers; [ "winterveil" ];
 
-```suggestion
-    maintainers = with lib.maintainers; [ winterveil ];
-```
+Thank you!

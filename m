@@ -1,31 +1,22 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veracrypt: 1.26.15 -> 1.26.18
-Date: Sun, 26 Jan 2025 00:43:39 +0000
-Message-ID: <375821.c2614153907@nixpkgs.nixlore.dev>
-In-Reply-To: <375821@nixpkgs.nixlore.dev>
-References: <375821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.llvm.libcxx: fix build by disabling test
+Date: Sun, 26 Jan 2025 01:05:07 +0000
+Message-ID: <375850.c2614158645@nixpkgs.nixlore.dev>
+In-Reply-To: <375850@nixpkgs.nixlore.dev>
+References: <375850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375821#issuecomment-2614153907
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375850#issuecomment-2614158645
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey, this update broke volume mounting for me. I suspect this line of [the changelog](https://launchpadlibrarian.net/771911330/README.TXT) to be part of the issue :
-> 
-> > * Simplify sudo session detection logic.
-> 
-> Maybe it's just the way my system is set up but I don't think I have a special sudo setup 🤔
-> 
-> The error it gives when mounting a volume, after entering the password :
-> 
-> > No such file or directory:
-> > sudo not found in system directories
-> > VeraCrypt::CoreService::SendRequest:317
-> 
-> Running Veracrypt in verbose mode (`--verbose`) doesn't give more info, unfortunately.
-> 
-> Going back to 1.26.15 through an overlay fixes the issue so it doesn't seem related to other nixpkgs updates.
+> Will this be merged into the stable as well ?
 
-Looks like it stems from this commit here: https://github.com/veracrypt/VeraCrypt/commit/2cca2e1dafa405addc3af8724baf8563f352ac1c
+I think what you might be waiting for is just for this to land in `nixpkgs-unstable`, where it has not quite landed yet as of now, because it takes some time for channels to advance. A few days at most, unless something is seriously 'blocking' the channel. You can keep track whether a PR has landed in a channel yet here: https://nixpk.gs/pr-tracker.html?pr=375850
+
+What people usually do to get away from breakage like this is stay on the last working version until the fix is ready, or move forward to a newer commit on master, which has not landed yet. Though I have no idea how that stuff works without flakes, besides picking the previous generation in the bootloader.
+
+It does not look like the change to the wrapper that caused this build failure was backported into a release, and the package seems to be building fine on `24.11`:
+https://hydra.nixos.org/build/284989140

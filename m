@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ImUrX" <ImUrX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpi: doesn't provide mpiexec/mpirun on Nixpkgs-24.11
-Date: Sun, 26 Jan 2025 19:09:53 +0000
-Message-ID: <376951.closed.1737918593@nixpkgs.nixlore.dev>
-In-Reply-To: <376951@nixpkgs.nixlore.dev>
-References: <376951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] electron_34{,-bin,chromedriver}: init at 34.0.2, electron: 33 -> 34
+Date: Sun, 26 Jan 2025 19:11:02 +0000
+Message-ID: <376770.c2614552925@nixpkgs.nixlore.dev>
+In-Reply-To: <376770@nixpkgs.nixlore.dev>
+References: <376770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376951
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376770#issuecomment-2614552925
+X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+is that good?

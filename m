@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gancio: 1.21.0 -> 1.22.0
-Date: Sun, 26 Jan 2025 22:25:26 +0000
-Message-ID: <377122.c2614615374@nixpkgs.nixlore.dev>
-In-Reply-To: <377122@nixpkgs.nixlore.dev>
-References: <377122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] gancio: 1.21.0 -> 1.22.0
+Date: Sun, 26 Jan 2025 22:26:00 +0000
+Message-ID: <377146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377122#issuecomment-2614615374
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377146
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Bot-based backport to `release-24.11`, triggered by a label in #377122.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/377146
+base-commit: 7ac8fdb7ba5be3dd1274d8880b2134d5b998114a

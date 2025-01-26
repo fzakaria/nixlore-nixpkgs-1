@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] nixosModules.MooseFS: Improve
-Date: Sun, 26 Jan 2025 14:10:11 +0000
-Message-ID: <376072.merged.1737900611@nixpkgs.nixlore.dev>
-In-Reply-To: <376072@nixpkgs.nixlore.dev>
-References: <376072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: migrate to fetchCargoVendor, batch 6
+Date: Sun, 26 Jan 2025 14:16:12 +0000
+Message-ID: <376495.merged.1737900972@nixpkgs.nixlore.dev>
+In-Reply-To: <376495@nixpkgs.nixlore.dev>
+References: <376495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376072
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376495
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 9d6d96e8a5614ef1cc4da3c431986faa0b183ede.
+Merged into staging as e2afb6a831940aba237b16cd33c9b595b1fcf911.

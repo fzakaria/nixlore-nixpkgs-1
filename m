@@ -1,17 +1,24 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sheesy-cli: remove
-Date: Sun, 26 Jan 2025 21:06:42 +0000
-Message-ID: <377102.r2574395844@nixpkgs.nixlore.dev>
-In-Reply-To: <377102@nixpkgs.nixlore.dev>
-References: <377102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php8{1-4}Extensions.pinba: fix compilation with gcc 14
+Date: Sun, 26 Jan 2025 21:06:52 +0000
+Message-ID: <377118.rc1929872703@nixpkgs.nixlore.dev>
+In-Reply-To: <377118.rc1929872532@nixpkgs.nixlore.dev>
+References: <377118@nixpkgs.nixlore.dev> <377118.rc1929872532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377102#pullrequestreview-2574395844
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377118#discussion_r1929872703
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/php-packages/pinba/default.nix b/pkgs/development/php-packages/pinba/default.nix
+> @@ -15,6 +15,10 @@ buildPecl rec {
+>      sha256 = "0wqcqq6sb51wiawa37hbd1h9dbvmyyndzdvz87xqji7lpr9vn8jy";
+>    };
+>  
+> +  # Fix GCC 14 build.
+> +  # from incompatible pointer type [-Wincompatible-pointer-types
+> +  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+It's a workaround. In general it should be fixed upstream but this extension hasn't been updated for 3-4 years.

@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] kdePackages.akonadi-search: fetchCargoTarball -> fetchCargoVendor
-Date: Sun, 26 Jan 2025 15:12:12 +0000
-Message-ID: <377003.patch.179b48418c12@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] kdePackages.angelfish: fetchCargoTarball -> fetchCargoVendor
+Date: Sun, 26 Jan 2025 15:12:13 +0000
+Message-ID: <377003.patch.58e1495848fa@nixpkgs.nixlore.dev>
 In-Reply-To: <377003@nixpkgs.nixlore.dev>
 References: <377003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377003/commits/179b48418c123148710dc65ba9febca61ba394fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377003/commits/58e1495848fafbb330f7f297c950180de45ee153
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,34 +24,28 @@ we're doing here.  Overlays should provide a full cargoDeps object,
 which wouldn't have that problem, because the overlay would be
 responsible for the whole FOD.
 ---
- pkgs/kde/gear/akonadi-search/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/kde/gear/angelfish/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/kde/gear/akonadi-search/default.nix b/pkgs/kde/gear/akonadi-search/default.nix
-index 6cde22a9b0e6..999d3f2b084d 100644
---- a/pkgs/kde/gear/akonadi-search/default.nix
-+++ b/pkgs/kde/gear/akonadi-search/default.nix
-@@ -6,8 +6,6 @@
+diff --git a/pkgs/kde/gear/angelfish/default.nix b/pkgs/kde/gear/angelfish/default.nix
+index 991196cb0cb1..3d6a8ae1ae44 100644
+--- a/pkgs/kde/gear/angelfish/default.nix
++++ b/pkgs/kde/gear/angelfish/default.nix
+@@ -7,8 +7,6 @@
    rustPlatform,
    cargo,
    rustc,
 -  # provided as callPackage input to enable easier overrides through overlays
--  cargoHash ? "sha256-ePvYL1ps2w7qscYNIgvjn6t/ir0izbS+MlP/jow4VrE=",
+-  cargoHash ? "sha256-Q8cKnW4IpcpNrECXtgkPX8TdYqC5Fo4oXm1lB8RULRo=",
+   qcoro,
  }:
  mkKdeDerivation rec {
-   pname = "akonadi-search";
-@@ -15,12 +13,12 @@ mkKdeDerivation rec {
- 
-   cargoRoot = "agent/rs/htmlparser";
- 
--  cargoDeps = rustPlatform.fetchCargoTarball {
-+  cargoDeps = rustPlatform.fetchCargoVendor {
+@@ -19,7 +17,7 @@ mkKdeDerivation rec {
      # include version in the name so we invalidate the FOD
      name = "${pname}-${version}";
      src = sources.${pname};
-     sourceRoot = "${pname}-${version}/${cargoRoot}";
 -    hash = cargoHash;
-+    hash = "sha256-fx8q7b0KGEevn0DlMAGgAvQMXqZmBF8aINDwpaGyq7I=";
++    hash = "sha256-offD53HaPG0GQk+aPjRzhhc8d8wfHYmdaJ0X8NtluMU=";
    };
  
    extraNativeBuildInputs = [

@@ -1,19 +1,49 @@
-From: "nilp0inter" <nilp0inter@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python313Packages.selenium: `webdriver` cannot be imported
-Date: Sun, 26 Jan 2025 03:00:32 +0000
-Message-ID: <376856.c2614187333@nixpkgs.nixlore.dev>
-In-Reply-To: <376856@nixpkgs.nixlore.dev>
-References: <376856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerc: 0.19.0 -> 0.20.0
+Date: Sun, 26 Jan 2025 03:01:34 +0000
+Message-ID: <376870.c2614188097@nixpkgs.nixlore.dev>
+In-Reply-To: <376870@nixpkgs.nixlore.dev>
+References: <376870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376856#issuecomment-2614187333
-X-GitHub-Login: nilp0inter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376870#issuecomment-2614188097
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi everyone,
+## `nixpkgs-review` result
 
-Just a quick update regarding this issue. After discussing it with @mweinelt, it turns out that the problem exists but has already been fixed and is pending inclusion in master.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Thanks to @mweinelt for confirming the status of the fix!
+Command: `nixpkgs-review pr 376870`
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/12970768620
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- aerc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- aerc
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- aerc
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- aerc

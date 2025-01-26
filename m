@@ -1,49 +1,116 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] powerline-rs: remove
-Date: Sun, 26 Jan 2025 20:02:26 +0000
-Message-ID: <377096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] powerline-rs: remove
+Date: Sun, 26 Jan 2025 20:02:27 +0000
+Message-ID: <377096.patch.32a45a5ab72b@nixpkgs.nixlore.dev>
+In-Reply-To: <377096@nixpkgs.nixlore.dev>
+References: <377096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377096/commits/32a45a5ab72b23cb4ae425fee045afc309aeebfe
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Author passed away in 2021.][1]
+Author passed away in 2021.
 
-[1]: https://www.redox-os.org/news/open-source-mental-health/
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Link: https://www.redox-os.org/news/open-source-mental-health/
 ---
+ pkgs/tools/misc/powerline-rs/default.nix | 59 ------------------------
+ pkgs/top-level/aliases.nix               |  1 +
+ pkgs/top-level/all-packages.nix          |  4 --
+ 3 files changed, 1 insertion(+), 63 deletions(-)
+ delete mode 100644 pkgs/tools/misc/powerline-rs/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377096
-base-commit: b1b57060b4bc156c8888853979065464332bc827
+diff --git a/pkgs/tools/misc/powerline-rs/default.nix b/pkgs/tools/misc/powerline-rs/default.nix
+deleted file mode 100644
+index fdffb8829532..000000000000
+--- a/pkgs/tools/misc/powerline-rs/default.nix
++++ /dev/null
+@@ -1,59 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  rustPlatform,
+-  fetchFromGitLab,
+-  pkg-config,
+-  file,
+-  perl,
+-  curl,
+-  cmake,
+-  openssl,
+-  libssh2,
+-  libgit2,
+-  libzip,
+-  Security,
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "powerline-rs";
+-  version = "0.2.0";
+-
+-  src = fetchFromGitLab {
+-    owner = "jD91mZM2";
+-    repo = "powerline-rs";
+-    rev = version;
+-
+-    sha256 = "0rqlxxl58dpfvm2idhi0vzinraf4bgiapmawiih9wxs599fnhm3y";
+-  };
+-
+-  cargoHash = "sha256-NAhLTrTshCm1QKGaOdD/YaqD6c3oYZwVBst8fvTlScQ=";
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    file
+-    perl
+-    cmake
+-    curl
+-  ];
+-  buildInputs = [
+-    openssl
+-    libssh2
+-    libgit2
+-    libzip
+-  ] ++ lib.optional stdenv.hostPlatform.isDarwin Security;
+-
+-  COMPLETION_OUT = "out";
+-  postInstall = ''
+-    install -Dm 755 "${COMPLETION_OUT}/powerline-rs.bash" "$out/share/bash-completion/completions/powerline-rs"
+-    install -Dm 755 "${COMPLETION_OUT}/powerline-rs.fish" "$out/share/fish/vendor_completions.d/powerline-rs"
+-  '';
+-
+-  meta = with lib; {
+-    description = "powerline-shell rewritten in Rust, inspired by powerline-go";
+-    license = licenses.mit;
+-    maintainers = [ ];
+-    platforms = platforms.unix;
+-    mainProgram = "powerline-rs";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index a0db6ec6d3fb..e54a7c3b61de 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1131,6 +1131,7 @@ mapAliases {
+ 
+   PlistCpp = plistcpp; # Added 2024-01-05
+   pocket-updater-utility = pupdate; # Added 2024-01-25
++  powerline-rs = throw "'powerline-rs' has been removed due to lack of upstream maintenance"; # Added 2025-01-26
+   prismlauncher-qt5 = throw "'prismlauncher-qt5' has been removed from nixpkgs. Please use 'prismlauncher'"; # Added 2024-04-20
+   prismlauncher-qt5-unwrapped = throw "'prismlauncher-qt5-unwrapped' has been removed from nixpkgs. Please use 'prismlauncher-unwrapped'"; # Added 2024-04-20
+   probe-rs = probe-rs-tools; # Added 2024-05-23
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e4c00c5bcb56..3fce7635f168 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12756,10 +12756,6 @@ with pkgs;
+ 
+   polychromatic = qt6Packages.callPackage ../applications/misc/polychromatic { };
+ 
+-  powerline-rs = callPackage ../tools/misc/powerline-rs {
+-    inherit (darwin.apple_sdk.frameworks) Security;
+-  };
+-
+   qogir-kde = libsForQt5.callPackage ../data/themes/qogir-kde { };
+ 
+   ricochet-refresh = callPackage ../by-name/ri/ricochet-refresh/package.nix {

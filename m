@@ -1,27 +1,23 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "nikolaizombie1" <nikolaizombie1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nixpkgs-updaters-library: init at 1.0.2
-Date: Sun, 26 Jan 2025 20:45:36 +0000
-Message-ID: <376386.rc1929869269@nixpkgs.nixlore.dev>
-In-Reply-To: <376386.rc1929867337@nixpkgs.nixlore.dev>
-References: <376386@nixpkgs.nixlore.dev> <376386.rc1929867337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waytrogen: 0.5.8 -> 0.6.3
+Date: Sun, 26 Jan 2025 22:25:52 +0000
+Message-ID: <376247.rc1929884626@nixpkgs.nixlore.dev>
+In-Reply-To: <376247.rc1929843924@nixpkgs.nixlore.dev>
+References: <376247@nixpkgs.nixlore.dev> <376247.rc1929843924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376386#discussion_r1929869269
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376247#discussion_r1929884626
+X-GitHub-Login: nikolaizombie1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nupd/default.nix b/pkgs/development/python-modules/nupd/default.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +  dependencies = [
-> +    aiohttp
-> +    attrs
-> +    frozendict
-> +    inject
-> +    loguru
-> +    nbdb
-> +    nix-prefetch-git
+> diff --git a/pkgs/by-name/wa/waytrogen/package.nix b/pkgs/by-name/wa/waytrogen/package.nix
+> @@ -38,6 +40,9 @@ rustPlatform.buildRustPackage rec {
+>    postInstall = ''
+>      install -Dm644 waytrogen.desktop $out/share/applications/waytrogen.desktop
+>      install -Dm644 README-Assets/WaytrogenLogo.svg $out/share/icons/hicolor/scalable/apps/waytrogen.svg
+> +    while IFS= read -r lang; do
+> +          mkdir -p $out/share/locale/$lang/LC_MESSAGES && msgfmt locales/$lang/LC_MESSAGES/waytrogen.po -o locales/$lang/LC_MESSAGES/waytrogen.mo && cp locales/$lang/LC_MESSAGES/waytrogen.mo $out/share/locale/$lang/LC_MESSAGES
 
-Oh, you are right. I hope `buildInputs` is the right attribute for it
+Fixed

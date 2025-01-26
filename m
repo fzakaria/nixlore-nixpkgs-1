@@ -1,15 +1,17 @@
-From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox/virtualboxGuestAdditions: update/fix license to gpl3Only
-Date: Thu, 23 Jan 2025 16:12:29 +0000
-Message-ID: <352640.c2610258014@nixpkgs.nixlore.dev>
-In-Reply-To: <352640@nixpkgs.nixlore.dev>
-References: <352640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ja2-stracciatella: refactor
+Date: Sun, 26 Jan 2025 19:32:13 +0000
+Message-ID: <353027.r2574381362@nixpkgs.nixlore.dev>
+In-Reply-To: <353027@nixpkgs.nixlore.dev>
+References: <353027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352640#issuecomment-2610258014
-X-GitHub-Login: FriedrichAltheide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353027#pullrequestreview-2574381362
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilazy ping
+Changes requested.
+
+This looks like a good direction, but it's a bit difficult to review. Could you split it into more commits? For example, the vendored SDL patch doesn't really feel like it's part of a refactor — it's a functional change.

@@ -1,104 +1,47 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anevicon: remove
-Date: Sun, 26 Jan 2025 20:04:54 +0000
-Message-ID: <377098.patch.e233cae76072@nixpkgs.nixlore.dev>
-In-Reply-To: <377098@nixpkgs.nixlore.dev>
-References: <377098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sshx,sshx-server: useFetchCargoVendor
+Date: Sun, 26 Jan 2025 20:06:29 +0000
+Message-ID: <377099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377098/commits/e233cae76072a772008b9062f12f0d1f2d98a940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377099
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the Wayback Machine upstream has been gone since at least
-November 2023.
----
- pkgs/tools/networking/anevicon/default.nix | 48 ----------------------
- pkgs/top-level/aliases.nix                 |  1 +
- pkgs/top-level/all-packages.nix            |  4 --
- 3 files changed, 1 insertion(+), 52 deletions(-)
- delete mode 100644 pkgs/tools/networking/anevicon/default.nix
+Cargo 1.84.0 seems to have changed the output format of cargo vendor again, once again invalidating fetchCargoTarball FOD hashes.  It's time to fix this once and for all, switching across the board to fetchCargoVendor, which is not dependent on cargo vendor's output format.
 
-diff --git a/pkgs/tools/networking/anevicon/default.nix b/pkgs/tools/networking/anevicon/default.nix
-deleted file mode 100644
-index 5aaec8d47fd6..000000000000
---- a/pkgs/tools/networking/anevicon/default.nix
-+++ /dev/null
-@@ -1,48 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  fetchpatch,
--  rustPlatform,
--  libiconv,
--  Security,
--}:
--
--rustPlatform.buildRustPackage rec {
--  pname = "anevicon";
--  version = "0.1.0";
--
--  src = fetchFromGitHub {
--    owner = "rozgo";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "1m3ci7g7nn28p6x5m85av3ljgszwlg55f1hmgjnarc6bas5bapl7";
--  };
--
--  cargoHash = "sha256-Id/vjne73w+bDVA8wT7fV1DMXeGtYbSAdwl07UfYJbw=";
--
--  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
--    libiconv
--    Security
--  ];
--
--  cargoPatches = [
--    # Add Cargo.lock file, https://github.com/rozgo/anevicon/pull/1
--    (fetchpatch {
--      name = "cargo-lock-file.patch";
--      url = "https://github.com/rozgo/anevicon/commit/205440a0863aaea34394f30f4255fa0bb1704aed.patch";
--      sha256 = "02syzm7irn4slr3s5dwwhvg1qx8fdplwlhza8gfkc6ajl7vdc7ri";
--    })
--  ];
--
--  # Tries to send large UDP packets that Darwin rejects.
--  doCheck = !stdenv.hostPlatform.isDarwin;
--
--  meta = with lib; {
--    description = "UDP-based load generator";
--    homepage = "https://github.com/rozgo/anevicon";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ fab ];
--    mainProgram = "anevicon";
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index a0db6ec6d3fb..708d79b808c0 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -111,6 +111,7 @@ mapAliases {
-   ao = libfive; # Added 2024-10-11
-   apacheKafka_3_5 = throw "apacheKafka_2_8 through _3_5 have been removed from nixpkgs as outdated"; # Added 2024-06-13
-   anbox = throw "'anbox' has been removed as the upstream project is unmaintained, see https://github.com/anbox/.github/blob/main/profile/README.md"; # Added 2025-01-04
-+  anevicon = throw "'anevicon' has been removed because the upstream repository no longer exists"; # Added 2025-01-26
-   antimicroX = throw "'antimicroX' has been renamed to/replaced by 'antimicrox'"; # Converted to throw 2024-10-17
-   apacheAnt = ant; # Added 2024-11-28
-   apple-sdk_10_12 = throw "apple-sdk_10_12 was removed as Nixpkgs no longer supports macOS 10.12; see the 25.05 release notes"; # Added 2024-10-27
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e4c00c5bcb56..c7b891052ce7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1908,10 +1908,6 @@ with pkgs;
-     novacomd = callPackage ../development/mobile/webos/novacomd.nix { };
-   };
- 
--  anevicon = callPackage ../tools/networking/anevicon {
--    inherit (darwin.apple_sdk.frameworks) Security;
--  };
--
-   aoc-cli = callPackage ../tools/misc/aoc-cli {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/377099
+base-commit: b1b57060b4bc156c8888853979065464332bc827

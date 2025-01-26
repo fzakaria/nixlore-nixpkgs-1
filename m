@@ -1,47 +1,86 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pax-rs: remove
-Date: Sun, 26 Jan 2025 16:38:43 +0000
-Message-ID: <377034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pax-rs: remove
+Date: Sun, 26 Jan 2025 16:38:44 +0000
+Message-ID: <377034.patch.cbf92309a90d@nixpkgs.nixlore.dev>
+In-Reply-To: <377034@nixpkgs.nixlore.dev>
+References: <377034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377034/commits/cbf92309a90dc0b7cdff8810277853f66bb46a69
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Author's GitHub profile is now private.  According to the Wayback Machine upstream repo has been gone since at least September 2020.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Author's GitHub profile is now private.  According to the Wayback
+Machine upstream repo has been gone since at least September 2020.
 ---
+ pkgs/by-name/pa/pax-rs/package.nix | 46 ------------------------------
+ pkgs/top-level/aliases.nix         |  1 +
+ 2 files changed, 1 insertion(+), 46 deletions(-)
+ delete mode 100644 pkgs/by-name/pa/pax-rs/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377034
-base-commit: c0382579afceadd30f8a55d1273ccfa23565ab6c
+diff --git a/pkgs/by-name/pa/pax-rs/package.nix b/pkgs/by-name/pa/pax-rs/package.nix
+deleted file mode 100644
+index 8278405f3f39..000000000000
+--- a/pkgs/by-name/pa/pax-rs/package.nix
++++ /dev/null
+@@ -1,46 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  fetchurl,
+-  rustPlatform,
+-  runCommand,
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "pax-rs";
+-  version = "0.4.0";
+-
+-  meta = with lib; {
+-    description = "Fastest JavaScript bundler in the galaxy";
+-    longDescription = ''
+-      The fastest JavaScript bundler in the galaxy. Fully supports ECMAScript module syntax (import/export) in addition to CommonJS require(<string>).
+-    '';
+-    homepage = "https://github.com/nathan/pax";
+-    license = licenses.mit;
+-    maintainers = [ maintainers.klntsky ];
+-    platforms = platforms.linux;
+-    mainProgram = "px";
+-  };
+-
+-  src =
+-    let
+-      source = fetchFromGitHub {
+-        owner = "nathan";
+-        repo = "pax";
+-        rev = "pax-v${version}";
+-        sha256 = "1l2xpgsms0bfc0i3l0hyw4dbp6d4qdxa9vxyp704p27vvn4ndhv2";
+-      };
+-
+-      cargo-lock = fetchurl {
+-        url = "https://gist.github.com/klntsky/c7863424d7df0c379782015f6bb3b399/raw/1cf7481e33984fd1510dc77ed677606d08fa8eb6/Cargo.lock";
+-        sha256 = "0ff1b64b99cbca1cc2ceabcd2e4f7bc3411e3a2a9fbb9db2204d9240fe38ddeb";
+-      };
+-    in
+-    runCommand "pax-rs-src" { } ''
+-      cp -R ${source} $out
+-      chmod +w $out
+-      cp ${cargo-lock} $out/Cargo.lock
+-    '';
+-
+-  cargoHash = "sha256-2gXd1rwj82Ywin4QW3g9cB9R0PkXhE73F9xSJ6EozzQ=";
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index af905e1b5a9c..a8295e79672d 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1044,6 +1044,7 @@ mapAliases {
+ 
+   ### P ###
+ 
++  pax-rs = throw "'pax-rs' has been removed because upstream has disappeared"; # Added 2025-01-25
+   PageEdit = pageedit; # Added 2024-01-21
+   p2pvc = throw "p2pvc has been removed as it is unmaintained upstream and depends on OpenCV 2"; # Added 2024-08-20
+   packet-cli = throw "'packet-cli' has been renamed to/replaced by 'metal-cli'"; # Converted to throw 2024-10-17

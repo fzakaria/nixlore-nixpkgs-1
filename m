@@ -1,19 +1,20 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "jficz" <jficz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: daggerfall-unity: Desktop file is broken
-Date: Sun, 26 Jan 2025 19:14:48 +0000
-Message-ID: <376877.c2614554044@nixpkgs.nixlore.dev>
-In-Reply-To: <376877@nixpkgs.nixlore.dev>
-References: <376877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonvpn-cli: Fix
+Date: Sun, 26 Jan 2025 19:14:57 +0000
+Message-ID: <376758.c2614554087@nixpkgs.nixlore.dev>
+In-Reply-To: <376758@nixpkgs.nixlore.dev>
+References: <376758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376877#issuecomment-2614554044
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376758#issuecomment-2614554087
+X-GitHub-Login: jficz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Still no Icon in the app list tho.
-> 
-> ![Image](https://github.com/user-attachments/assets/7f3a980e-b8ed-4930-acfa-b8f814845e1f)
+Thanks Artturin!
 
-Can you please check the latest version? (I'm not really sure how to test this in GNOME.)
+
+> Otherwise, this package seems no longer maintained and it should be removed in a future release. The homepage is a dead link and there is already a protonvpn-cli 2 package.
+
+Just to clarify, yes, this version of the client is no longer maintained by Proton, but it still works and has features the newer version of the client hasn't - such as full CLI support - which still makes it relevant unfortunately. CLI support for the v2 client is somewhere on the roadmap but until it's done, I'd vote for this package to be kept in the repos unless it stops working completely. To my knowledge there is currently no plan to hard-block the client and afaik the APIs are still compatible.

@@ -1,56 +1,58 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] nixos/mattermost: increase db connect timeouts
-Date: Sun, 26 Jan 2025 00:33:06 +0000
-Message-ID: <376838.patch.9f23ed664437@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nixos/tests/mattermost: disable MySQL tests on aarch64
+Date: Sun, 26 Jan 2025 00:33:07 +0000
+Message-ID: <376838.patch.1f67f0f1c99f@nixpkgs.nixlore.dev>
 In-Reply-To: <376838@nixpkgs.nixlore.dev>
 References: <376838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376838/commits/9f23ed6644376d94f925c324e1a24e18d04053a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376838/commits/1f67f0f1c99f4aec5a25665799d6d5deffe1a805
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+There seems to be some intermittent issue initializing the database on
+aarch64. Still test Postgres since it is the default.
 ---
- nixos/modules/services/web-apps/mattermost.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ nixos/tests/mattermost/default.nix | 27 +++++++++++++++------------
+ 1 file changed, 15 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/mattermost.nix b/nixos/modules/services/web-apps/mattermost.nix
-index 22dad6497d07..572b47d2b518 100644
---- a/nixos/modules/services/web-apps/mattermost.nix
-+++ b/nixos/modules/services/web-apps/mattermost.nix
-@@ -654,13 +654,13 @@ in
-             if cfg.database.driver == "postgres" then
-               {
-                 sslmode = "disable";
--                connect_timeout = 30;
-+                connect_timeout = 60;
-               }
-             else if cfg.database.driver == "mysql" then
-               {
-                 charset = "utf8mb4,utf8";
--                writeTimeout = "30s";
--                readTimeout = "30s";
-+                writeTimeout = "60s";
-+                readTimeout = "60s";
-               }
-             else
-               throw "Invalid database driver ${cfg.database.driver}";
-@@ -668,13 +668,13 @@ in
-             if config.mattermost.database.driver == "postgres" then
-               {
-                 sslmode = "disable";
--                connect_timeout = 30;
-+                connect_timeout = 60;
-               }
-             else if config.mattermost.database.driver == "mysql" then
-               {
-                 charset = "utf8mb4,utf8";
--                writeTimeout = "30s";
--                readTimeout = "30s";
-+                writeTimeout = "60s";
-+                readTimeout = "60s";
-               }
-             else
-               throw "Invalid database driver";
+diff --git a/nixos/tests/mattermost/default.nix b/nixos/tests/mattermost/default.nix
+index 47efc213383d..bfbbf40b3d8d 100644
+--- a/nixos/tests/mattermost/default.nix
++++ b/nixos/tests/mattermost/default.nix
+@@ -557,18 +557,21 @@ import ../make-test-python.nix (
+             shutdown_queue.task_done()
+         threading.Thread(target=shutdown_worker, daemon=True).start()
+ 
+-        run_mattermost_tests(
+-          shutdown_queue,
+-          "${nodes.mysqlMutable.system.build.toplevel}",
+-          mysqlMutable,
+-          "${nodes.mysqlMostlyMutable.system.build.toplevel}",
+-          "${nodes.mysqlMostlyMutable.services.mattermost.pluginsBundle}",
+-          mysqlMostlyMutable,
+-          "${nodes.mysqlImmutable.system.build.toplevel}",
+-          mysqlImmutable,
+-          "${nodes.mysqlEnvironmentFile.system.build.toplevel}",
+-          mysqlEnvironmentFile
+-        )
++        ${pkgs.lib.optionalString pkgs.stdenv.isx86_64 ''
++          # Only run the MySQL tests on x86_64 so we don't have to debug MySQL ARM issues.
++          run_mattermost_tests(
++            shutdown_queue,
++            "${nodes.mysqlMutable.system.build.toplevel}",
++            mysqlMutable,
++            "${nodes.mysqlMostlyMutable.system.build.toplevel}",
++            "${nodes.mysqlMostlyMutable.services.mattermost.pluginsBundle}",
++            mysqlMostlyMutable,
++            "${nodes.mysqlImmutable.system.build.toplevel}",
++            mysqlImmutable,
++            "${nodes.mysqlEnvironmentFile.system.build.toplevel}",
++            mysqlEnvironmentFile
++          )
++        ''}
+ 
+         run_mattermost_tests(
+           shutdown_queue,

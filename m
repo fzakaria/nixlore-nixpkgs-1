@@ -1,40 +1,15 @@
-From: "Luna Simons" <luna@bddvlpr.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.elevenlabs: 1.9.0 -> 1.50.5
-Date: Sun, 26 Jan 2025 12:20:18 +0000
-Message-ID: <376952.patch.3d713dce977f@nixpkgs.nixlore.dev>
-In-Reply-To: <376952@nixpkgs.nixlore.dev>
-References: <376952@nixpkgs.nixlore.dev>
+Subject: Re: mpi: doesn't provide mpiexec/mpirun on Nixpkgs-24.11
+Date: Sun, 26 Jan 2025 12:22:31 +0000
+Message-ID: <376951.c2614372822@nixpkgs.nixlore.dev>
+In-Reply-To: <376951@nixpkgs.nixlore.dev>
+References: <376951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376952/commits/3d713dce977f2907c626f0eb78ad670107042b08
-X-GitHub-Login: bddvlpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376951#issuecomment-2614372822
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/elevenlabs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/elevenlabs/default.nix b/pkgs/development/python-modules/elevenlabs/default.nix
-index 14e72f843c0b..9a359369cb12 100644
---- a/pkgs/development/python-modules/elevenlabs/default.nix
-+++ b/pkgs/development/python-modules/elevenlabs/default.nix
-@@ -12,7 +12,7 @@
- }:
- 
- let
--  version = "1.9.0";
-+  version = "1.50.5";
-   tag = version;
- in
- buildPythonPackage {
-@@ -24,7 +24,7 @@ buildPythonPackage {
-     owner = "elevenlabs";
-     repo = "elevenlabs-python";
-     inherit tag;
--    hash = "sha256-0fkt2Z05l95b2S+xoyyy9VGAUZDI1SM8kdcP1PCrUg8=";
-+    hash = "sha256-Cew8+L7NoQlvR2pILVmwNIa3WUfZzmEkf1+U2nglsnM=";
-   };
- 
-   build-system = [ poetry-core ];
+probably needs 1e27420d4e762e0d43a8412b280e71afb1821263 and https://github.com/NixOS/nixpkgs/commit/eeffd96dbd1fa95190b1e48022ff46fd3faf94cd backported, if possible.

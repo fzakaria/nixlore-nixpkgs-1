@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "myclevorname" <myclevorname@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.flask-limiter: 3.10.0 -> 3.10.1
-Date: Sun, 26 Jan 2025 22:34:28 +0000
-Message-ID: <377150.patch.6d57cfc4d70b@nixpkgs.nixlore.dev>
-In-Reply-To: <377150@nixpkgs.nixlore.dev>
-References: <377150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-web: remove
+Date: Sun, 26 Jan 2025 22:40:53 +0000
+Message-ID: <377080.r2574409334@nixpkgs.nixlore.dev>
+In-Reply-To: <377080@nixpkgs.nixlore.dev>
+References: <377080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377150/commits/6d57cfc4d70b991c7d94c5d0ef0f9c54a6aede23
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377080#pullrequestreview-2574409334
+X-GitHub-Login: myclevorname
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flask-limiter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/flask-limiter/default.nix b/pkgs/development/python-modules/flask-limiter/default.nix
-index 4365cd89bd39..f59ee0cf9263 100644
---- a/pkgs/development/python-modules/flask-limiter/default.nix
-+++ b/pkgs/development/python-modules/flask-limiter/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "flask-limiter";
--  version = "3.10.0";
-+  version = "3.10.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "alisaifee";
-     repo = "flask-limiter";
-     tag = version;
--    hash = "sha256-spE0gVrPlbz0JDXGznJ6RN2uNAsQn7tbHxWGU98221M=";
-+    hash = "sha256-AfreBLyJDogXnxB5cIoT766VFiHIIoVKAoBIra6Q+xs=";
-   };
- 
-   postPatch = ''
+I approve this because the package panics when running `cargo-web` on its own source code repo.
+
+Reviewed-by: myclevorname <myclevorname@users.noreply.github.com>

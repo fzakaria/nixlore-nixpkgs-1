@@ -1,16 +1,26 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nodePackages` not searchable
-Date: Sun, 26 Jan 2025 05:12:04 +0000
-Message-ID: <376662.c2614215443@nixpkgs.nixlore.dev>
-In-Reply-To: <376662@nixpkgs.nixlore.dev>
-References: <376662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tauri: 2.2.2 -> 2.2.3
+Date: Sun, 26 Jan 2025 05:35:46 +0000
+Message-ID: <376600.c2614220790@nixpkgs.nixlore.dev>
+In-Reply-To: <376600@nixpkgs.nixlore.dev>
+References: <376600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376662#issuecomment-2614215443
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376600#issuecomment-2614220790
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure, but the codebase is here:
-https://github.com/NixOS/nixos-search
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376600`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- en-croissant

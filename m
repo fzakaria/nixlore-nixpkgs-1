@@ -1,19 +1,30 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lpac: init at 2.2.1
-Date: Sat, 25 Jan 2025 22:24:20 +0000
-Message-ID: <375370.c2614118678@nixpkgs.nixlore.dev>
-In-Reply-To: <375370@nixpkgs.nixlore.dev>
-References: <375370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] epsonscan2: 6.7.70.0 -> 6.7.70.0-01-2025, pin boost, minor refactor
+Date: Sun, 26 Jan 2025 00:02:49 +0000
+Message-ID: <375409.rc1929630049@nixpkgs.nixlore.dev>
+In-Reply-To: <375409.patch.432c7e10d722@nixpkgs.nixlore.dev>
+References: <375409@nixpkgs.nixlore.dev> <375409.patch.432c7e10d722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375370#issuecomment-2614118678
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375409#discussion_r1929630049
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks mostly reasonable, though I would appreciate it if you could add [Co-authored-by](https://docs.github.com/en/pull-requests/committing-changes-to-your-project/creating-and-editing-commits/creating-a-commit-with-multiple-authors) to the commit to keep the authorship in the repo history.
+> diff --git a/pkgs/by-name/ep/epsonscan2/package.nix b/pkgs/by-name/ep/epsonscan2/package.nix
+> @@ -152,22 +154,27 @@ stdenv.mkDerivation {
+> [...]
+> +        withNonFreePlugins = true;
+> +        withGui = false;
+> +      }
+> +      ```
+>      '';
+>      homepage = "https://support.epson.net/linux/en/epsonscan2.php";
+> -    platforms = [ "x86_64-linux" ];
+> +    platforms = lib.systems.inspect.patternLogicalAnd lib.systems.inspect.patterns.isUnix lib.systems.inspect.patterns.isx86;
 
-Thanks for the suggestions @artemist
-
-@ethancedwards8 thanks for catching this, will need to dig into this more
+```suggestion
+    platforms = lib.systems.inspect.patternLogicalAnd lib.systems.inspect.patterns.isLinux lib.systems.inspect.patterns.isx86;
+```
+Package is not relevant for Darwin

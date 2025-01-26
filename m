@@ -1,29 +1,29 @@
 From: "Jacob Koziej" <jacobkoziej@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.miss-hit-core: init at 0.9.44
-Date: Sun, 26 Jan 2025 06:59:57 +0000
-Message-ID: <376902.patch.c1dc9af8778d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.miss-hit: init at 0.9.44
+Date: Sun, 26 Jan 2025 06:59:58 +0000
+Message-ID: <376902.patch.de86157b276b@nixpkgs.nixlore.dev>
 In-Reply-To: <376902@nixpkgs.nixlore.dev>
 References: <376902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376902/commits/c1dc9af8778d7a250149dde8ac2449e3e8ee3ad8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376902/commits/de86157b276b626504a661b4b30df7d7cd15a70b
 X-GitHub-Login: jacobkoziej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/miss-hit-core/default.nix  | 66 +++++++++++++++++++
+ .../python-modules/miss-hit/default.nix       | 67 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 68 insertions(+)
- create mode 100644 pkgs/development/python-modules/miss-hit-core/default.nix
+ 2 files changed, 69 insertions(+)
+ create mode 100644 pkgs/development/python-modules/miss-hit/default.nix
 
-diff --git a/pkgs/development/python-modules/miss-hit-core/default.nix b/pkgs/development/python-modules/miss-hit-core/default.nix
+diff --git a/pkgs/development/python-modules/miss-hit/default.nix b/pkgs/development/python-modules/miss-hit/default.nix
 new file mode 100644
-index 000000000000..16791600d35b
+index 000000000000..9bd34bb606e8
 --- /dev/null
-+++ b/pkgs/development/python-modules/miss-hit-core/default.nix
-@@ -0,0 +1,66 @@
++++ b/pkgs/development/python-modules/miss-hit/default.nix
+@@ -0,0 +1,67 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -31,12 +31,13 @@ index 000000000000..16791600d35b
 +  pythonOlder,
 +  pytestCheckHook,
 +  coverage,
++  miss-hit-core,
 +  python,
 +  setuptools,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "miss-hit-core";
++  pname = "miss-hit";
 +  version = "0.9.44";
 +  pyproject = true;
 +
@@ -51,13 +52,14 @@ index 000000000000..16791600d35b
 +
 +  build-system = [ setuptools ];
 +
++  dependencies = [
++    miss-hit-core
++  ];
++
 +  configurePhase = ''
 +    runHook preConfigure
 +
-+    cp setup_gpl.py setup.py
-+    mkdir -p miss_hit_core/resources/assets
-+    cp docs/style.css miss_hit_core/resources
-+    cp docs/assets/* miss_hit_core/resources/assets
++    cp setup_agpl.py setup.py
 +
 +    runHook postConfigure
 +  '';
@@ -70,36 +72,35 @@ index 000000000000..16791600d35b
 +    runHook preCheck
 +
 +    cd tests
-+    ${python.interpreter} ./run.py --suite=style
-+    ${python.interpreter} ./run.py --suite=metrics
++    ${python.interpreter} ./run.py
 +
 +    runHook postCheck
 +  '';
 +
 +  pythonImportsCheck = [
-+    "miss_hit_core"
++    "miss_hit"
 +  ];
 +
 +  meta = {
-+    description = "Code formatting and code metrics for programs written in the MATLAB/Simulink and Octave languages";
++    description = "Static analysis and other utilities for programs written in the MATLAB/Simulink and Octave languages";
 +    homepage = "https://misshit.org/";
 +    changelog = "https://github.com/florianschanda/miss_hit/releases/tag/${version}";
-+    license = lib.licenses.gpl3Plus;
++    license = lib.licenses.agpl3Plus;
 +    maintainers = with lib.maintainers; [
 +      jacobkoziej
 +    ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ff3cd8bb7b51..5b77a3ae1d33 100644
+index 5b77a3ae1d33..e6063f70c8ee 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -8254,6 +8254,8 @@ self: super: with self; {
  
    misoc = callPackage ../development/python-modules/misoc { };
  
-+  miss-hit-core = callPackage ../development/python-modules/miss-hit-core { };
++  miss-hit = callPackage ../development/python-modules/miss-hit { };
 +
-   mistletoe = callPackage ../development/python-modules/mistletoe { };
+   miss-hit-core = callPackage ../development/python-modules/miss-hit-core { };
  
-   mistune = callPackage ../development/python-modules/mistune { };
+   mistletoe = callPackage ../development/python-modules/mistletoe { };

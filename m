@@ -1,47 +1,121 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sheesy-cli: remove
-Date: Sun, 26 Jan 2025 20:15:46 +0000
-Message-ID: <377102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sheesy-cli: remove
+Date: Sun, 26 Jan 2025 20:15:47 +0000
+Message-ID: <377102.patch.6ecc829cf2af@nixpkgs.nixlore.dev>
+In-Reply-To: <377102@nixpkgs.nixlore.dev>
+References: <377102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377102/commits/6ecc829cf2afecd6776fbf91a0d4ceff971b7952
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-4 years since the last upstream commit.  Lockfile is too old for fetchCargoVendor.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+4 years since the last upstream commit.  Lockfile is too old for
+fetchCargoVendor.
 ---
+ pkgs/tools/security/sheesy-cli/default.nix | 65 ----------------------
+ pkgs/top-level/aliases.nix                 |  1 +
+ pkgs/top-level/all-packages.nix            |  4 --
+ 3 files changed, 1 insertion(+), 69 deletions(-)
+ delete mode 100644 pkgs/tools/security/sheesy-cli/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377102
-base-commit: 70271ae0bbc8dd04e773709160dde26393f3f662
+diff --git a/pkgs/tools/security/sheesy-cli/default.nix b/pkgs/tools/security/sheesy-cli/default.nix
+deleted file mode 100644
+index 87701523ec51..000000000000
+--- a/pkgs/tools/security/sheesy-cli/default.nix
++++ /dev/null
+@@ -1,65 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  rustPlatform,
+-  fetchCrate,
+-  installShellFiles,
+-  libgpg-error,
+-  gpgme,
+-  gettext,
+-  openssl,
+-  Security,
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "sheesy-cli";
+-  version = "4.0.11";
+-
+-  src = fetchCrate {
+-    inherit version pname;
+-    hash = "sha256-rJ/V9pJgmqERgjD0FQ/oqhZQlIeN4/3ECx15/FOUQdA=";
+-  };
+-
+-  cargoHash = "sha256-o2XRvzw54x6xv81l97s1hwc2MC0Ioeyheoz3F+AtKpU=";
+-  cargoDepsName = pname;
+-
+-  nativeBuildInputs = [
+-    libgpg-error
+-    gpgme
+-    gettext
+-    installShellFiles
+-  ];
+-
+-  buildInputs = [ openssl ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ Security ];
+-
+-  buildFeatures = [
+-    "vault"
+-    "extract"
+-    "completions"
+-    "substitute"
+-    "process"
+-  ];
+-
+-  checkFeatures = [ ];
+-
+-  cargoBuildFlags = [
+-    "--bin"
+-    "sy"
+-  ];
+-
+-  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-    installShellCompletion --cmd sy \
+-      --bash <($out/bin/sy completions bash) \
+-      --fish <($out/bin/sy completions fish) \
+-      --zsh <($out/bin/sy completions zsh)
+-  '';
+-
+-  meta = with lib; {
+-    description = "'share-secrets-safely' CLI to interact with GPG/pass-like vaults";
+-    homepage = "https://share-secrets-safely.github.io/cli/";
+-    changelog = "https://github.com/share-secrets-safely/cli/releases/tag/${version}";
+-    license = with licenses; [ lgpl21Only ];
+-    maintainers = with maintainers; [ devhell ];
+-    mainProgram = "sy";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index a0db6ec6d3fb..fb36c1f7f84a 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1253,6 +1253,7 @@ mapAliases {
+   shipyard = jumppad; # Added 2023-06-06
+   siduck76-st = st-snazzy; # Added 2024-12-24
+   signal-desktop-beta = throw "signal-desktop-beta has been removed to make the signal-desktop package easier to maintain";
++  sheesy-cli = throw "'sheesy-cli' has been removed due to lack of upstream maintenance"; # Added 2025-01-26
+   shout = nodePackages.shout; # Added unknown; moved 2024-10-19
+   sky = throw "'sky' has been removed because its upstream website disappeared"; # Added 2024-07-21
+   SkypeExport = skypeexport; # Added 2024-06-12
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e4c00c5bcb56..169455de9103 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2578,10 +2578,6 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
+-  sheesy-cli = callPackage ../tools/security/sheesy-cli {
+-    inherit (darwin.apple_sdk.frameworks) Security;
+-  };
+-
+   steampipePackages = recurseIntoAttrs (
+     callPackage ../tools/misc/steampipe-packages { }
+   );

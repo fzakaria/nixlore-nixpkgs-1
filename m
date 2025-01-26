@@ -1,53 +1,44 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] swapview: 0.1.0 -> 0.1.0-unstable-2023-12-03; useFetchCargoVendor
-Date: Sun, 26 Jan 2025 14:00:45 +0000
-Message-ID: <376978@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] swapview: 0.1.0 -> 0.1.0-unstable-2023-12-03
+Date: Sun, 26 Jan 2025 14:00:46 +0000
+Message-ID: <376978.patch.8b441eaca365@nixpkgs.nixlore.dev>
+In-Reply-To: <376978@nixpkgs.nixlore.dev>
+References: <376978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376978/commits/8b441eaca365ee8e5511dc6f066b6e76eab41578
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update is untested, but required for fetchCargoVendor compatibility.
-
-Cargo 1.84.0 seems to have changed the output format of cargo vendor
-again, once again invalidating fetchCargoTarball FOD hashes.  It's
-time to fix this once and for all, switching across the board to
-fetchCargoVendor, which is not dependent on cargo vendor's output
-format.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Untested, but required for fetchCargoVendor compatibility.
 ---
+ pkgs/by-name/sw/swapview/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/376978
-base-commit: 44f8d44b53cff5649628f0134145ebd1ccb6b8a8
+diff --git a/pkgs/by-name/sw/swapview/package.nix b/pkgs/by-name/sw/swapview/package.nix
+index b15b9d6d062d..4348f6148fc9 100644
+--- a/pkgs/by-name/sw/swapview/package.nix
++++ b/pkgs/by-name/sw/swapview/package.nix
+@@ -6,16 +6,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "swapview";
+-  version = "0.1.0";
++  version = "0.1.0-unstable-2023-12-03";
+ 
+   src = fetchFromGitHub {
+     owner = "lilydjwg";
+     repo = "swapview";
+-    rev = "v${version}";
+-    sha256 = "0339biydk997j5r72vzp7djwkscsz89xr3936nshv23fmxjh2rzj";
++    rev = "cc8e863acd2084413b91572357dab34551c27ed7";
++    sha256 = "sha256-H5jMdmtZoN9nQfjXFQyYbuvPY58jmEP2j/XWGdBocFo=";
+   };
+ 
+-  cargoHash = "sha256-v3Fd08s70YX7pEIWYcgpC2daerfZhtzth4haKfUy0Q8=";
++  cargoHash = "sha256-hAesRDDHcZEa4sq7Wj1S1p4i9MDaGA5l1iW50jeOSeM=";
+ 
+   meta = with lib; {
+     description = "Simple program to view processes' swap usage on Linux";

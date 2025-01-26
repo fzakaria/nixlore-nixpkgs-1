@@ -1,21 +1,47 @@
-From: "Ladas552" <Ladas552@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: daggerfall-unity: Desktop file is broken
-Date: Sun, 26 Jan 2025 17:36:05 +0000
-Message-ID: <376877.c2614519547@nixpkgs.nixlore.dev>
-In-Reply-To: <376877@nixpkgs.nixlore.dev>
-References: <376877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bacon: 3.8.0 -> 3.9.0
+Date: Sun, 26 Jan 2025 17:40:25 +0000
+Message-ID: <377037.c2614521286@nixpkgs.nixlore.dev>
+In-Reply-To: <377037@nixpkgs.nixlore.dev>
+References: <377037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376877#issuecomment-2614519547
-X-GitHub-Login: Ladas552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377037#issuecomment-2614521286
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you for the report! Can you please test the linked PR? I'm not familiar with rofi.
+## `nixpkgs-review` result
 
-Launching with rofi works! Nice solution
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Still no Icon in the app list tho.
+Command: `nixpkgs-review pr 377037`
 
-![Image](https://github.com/user-attachments/assets/7f3a980e-b8ed-4930-acfa-b8f814845e1f)
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bacon
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bacon
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bacon
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bacon

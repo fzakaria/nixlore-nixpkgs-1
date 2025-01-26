@@ -1,17 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unl0kr: too many attempts to activate: giving up on steam deck
-Date: Sun, 26 Jan 2025 20:46:25 +0000
-Message-ID: <377004.c2614584969@nixpkgs.nixlore.dev>
-In-Reply-To: <377004@nixpkgs.nixlore.dev>
-References: <377004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf_25: 25.5 -> 25.6
+Date: Sun, 26 Jan 2025 20:47:11 +0000
+Message-ID: <377041.merged.1737924431@nixpkgs.nixlore.dev>
+In-Reply-To: <377041@nixpkgs.nixlore.dev>
+References: <377041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377004#issuecomment-2614584969
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377041
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adding @hustlerone as maintainer of the module.
-
-@StillerHarpo any chance you can share the contents of `/etc/unl0kr.conf`? or perhaps you've placed a config in the other places it checks: `/usr/share/unl0kr/unl0kr.conf`, `/usr/share/unl0kr/unl0kr.conf.d`, or `/etc/unlokr.conf.d`? that log line (`The ini file contains unkown key: id`) is likely referring to one of these config files.
+Merged into staging as ff2e018dd56b3bec92e7da8dd2aa2dc846cd745f.

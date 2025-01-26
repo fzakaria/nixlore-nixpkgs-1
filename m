@@ -1,15 +1,49 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] grpc: 1.69.0 -> 1.70.0
-Date: Sun, 26 Jan 2025 17:21:37 +0000
-Message-ID: <376694.merged.1737912097@nixpkgs.nixlore.dev>
-In-Reply-To: <376694@nixpkgs.nixlore.dev>
-References: <376694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot_fts_xapian: 1.8.4 -> 1.9
+Date: Sun, 26 Jan 2025 17:25:02 +0000
+Message-ID: <377040.c2614515534@nixpkgs.nixlore.dev>
+In-Reply-To: <377040@nixpkgs.nixlore.dev>
+References: <377040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376694
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377040#issuecomment-2614515534
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b5327811723da91599d90edb2206485f6a3c1f14.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377040`
+
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/12976768351
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dovecot_fts_xapian
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dovecot_fts_xapian
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- dovecot_fts_xapian
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- dovecot_fts_xapian

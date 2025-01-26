@@ -1,23 +1,15 @@
-From: "kuruczgy" <kuruczgy@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fex: add thunk libs
-Date: Sun, 26 Jan 2025 01:04:03 +0000
-Message-ID: <376850@nixpkgs.nixlore.dev>
+Subject: Re: Package request: thinkorswim
+Date: Sun, 26 Jan 2025 01:04:48 +0000
+Message-ID: <376836.c2614158591@nixpkgs.nixlore.dev>
+In-Reply-To: <376836@nixpkgs.nixlore.dev>
+References: <376836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376850
-X-GitHub-Login: kuruczgy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376836#issuecomment-2614158591
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will need a compiler targeting x86_64, but hopefully that should be relatively easy within nixpkgs.
-
-Resources:
-- FEX wiki: https://wiki.fex-emu.com/index.php/Development:Setting_up_Thunks
-- FEX ThunkLibs readme: https://github.com/FEX-Emu/FEX/blob/main/ThunkLibs/README.md
-- Fedora package spec: https://src.fedoraproject.org/rpms/fex-emu/blob/rawhide/f/fex-emu.spec
-
-Also watch out for this issue with 32-bit thunk libs: https://github.com/FEX-Emu/FEX/issues/4301
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/376850
+please replace PACKAGENAME with "thinkorswim" in the title of this issue

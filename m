@@ -1,57 +1,58 @@
 From: "Alexander Sieg" <alex@xanderio.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/stalwart-mail: add spam-filter.resource setting
-Date: Mon, 27 Jan 2025 08:59:53 +0000
-Message-ID: <377252.patch.c9f915557538@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] stalwart-cli: reuse cargoDeps from stalwart-mail
+Date: Mon, 27 Jan 2025 08:59:54 +0000
+Message-ID: <377252.patch.36e8d9eb9628@nixpkgs.nixlore.dev>
 In-Reply-To: <377252@nixpkgs.nixlore.dev>
 References: <377252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377252/commits/c9f915557538584853a5df4332cc980745cffb4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377252/commits/36e8d9eb9628a7d92cf54cce06b044ee9fbc25ca
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/mail/stalwart-mail.nix | 28 ++++++++++---------
- 1 file changed, 15 insertions(+), 13 deletions(-)
+ pkgs/by-name/st/stalwart-cli/package.nix | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/modules/services/mail/stalwart-mail.nix b/nixos/modules/services/mail/stalwart-mail.nix
-index 849661646977..6f0820b87f1c 100644
---- a/nixos/modules/services/mail/stalwart-mail.nix
-+++ b/nixos/modules/services/mail/stalwart-mail.nix
-@@ -92,19 +92,21 @@ in
-       resolver.public-suffix = lib.mkDefault [
-         "file://${pkgs.publicsuffix-list}/share/publicsuffix/public_suffix_list.dat"
-       ];
--      config.resource =
--        let
--          hasHttpListener = builtins.any (listener: listener.protocol == "http") (
--            lib.attrValues cfg.settings.server.listener
--          );
--        in
--        {
--          spam-filter = lib.mkDefault "file://${cfg.package}/etc/stalwart/spamfilter.toml";
--        }
--        // lib.optionalAttrs ((builtins.hasAttr "listener" cfg.settings.server) && hasHttpListener) {
--          webadmin = lib.mkDefault "file://${cfg.package.webadmin}/webadmin.zip";
--        };
--      webadmin.path = "/var/cache/stalwart-mail";
-+      config = {
-+        spam-filter.resource = lib.mkDefault "file://${cfg.package}/etc/stalwart/spamfilter.toml";
-+        webadmin =
-+          let
-+            hasHttpListener = builtins.any (listener: listener.protocol == "http") (
-+              lib.attrValues cfg.settings.server.listener
-+            );
-+          in
-+          {
-+            path = "/var/cache/stalwart-mail";
-+          }
-+          // lib.optionalAttrs ((builtins.hasAttr "listener" cfg.settings.server) && hasHttpListener) {
-+            resource = lib.mkDefault "file://${cfg.package.webadmin}/webadmin.zip";
-+          };
-+      };
-     };
+diff --git a/pkgs/by-name/st/stalwart-cli/package.nix b/pkgs/by-name/st/stalwart-cli/package.nix
+index 46be3abb2f37..4ae1fa96e587 100644
+--- a/pkgs/by-name/st/stalwart-cli/package.nix
++++ b/pkgs/by-name/st/stalwart-cli/package.nix
+@@ -5,24 +5,26 @@
+   stalwart-mail,
+ }:
  
-     # This service stores a potentially large amount of data.
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage {
++  inherit (stalwart-mail) src version cargoDeps;
+   pname = "stalwart-cli";
+-  version = stalwart-mail.version;
+-  src = stalwart-mail.src;
+ 
+-  buildAndTestSubdir = "crates/cli";
+-  useFetchCargoVendor = true;
+-  cargoHash = "sha256-k0pNNLwFRLI7eHjVwHGjgrnX4moWOwoWvMiyPfGMgCo=";
++  cargoBuildFlags = [
++    "--package"
++    "stalwart-cli"
++  ];
++  cargoTestFlags = [
++    "--package"
++    "stalwart-cli"
++  ];
+ 
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckProgramArg = [ "--version" ];
+ 
+   meta = {
++    inherit (stalwart-mail.meta) license homepage changelog;
+     description = "Stalwart Mail Server CLI";
+-    homepage = "https://github.com/stalwartlabs/mail-server";
+-    changelog = "https://github.com/stalwartlabs/mail-server/blob/v${version}/CHANGELOG.md";
+-    license = lib.licenses.agpl3Only;
+     mainProgram = "stalwart-cli";
+     maintainers = with lib.maintainers; [
+       giomf

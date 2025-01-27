@@ -1,49 +1,31 @@
-From: "jecaro" <jecaro@users.noreply.github.com>
+From: "jecaro" <jeancharles.quillet@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] haskellPackages.gi-ayatana-appindicator3: add dependency on libayatana-appindicator
-Date: Mon, 27 Jan 2025 21:16:30 +0000
-Message-ID: <377408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] haskellPackages.gi-ayatana-appindicator3: add dependency on libayatana-appindicator
+Date: Mon, 27 Jan 2025 21:16:31 +0000
+Message-ID: <377408.patch.f5049bccee80@nixpkgs.nixlore.dev>
+In-Reply-To: <377408@nixpkgs.nixlore.dev>
+References: <377408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377408/commits/f5049bccee803ca869f8c7f46ccb5b2a414b776d
 X-GitHub-Login: jecaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many `haskellPackages.gi-*` libraries depend on a system library handled by `pkg-config`. Because of inconsistency in naming, this dependency must be set explicitly sometime. This is the case for `haskellPackages.gi-ayatana-appindicator3`.
-
-This change makes this haskell library build fine. And unbreak the program [`haskellPackages.systranything`](https://github.com/jecaro/systranything), a tool to create a systray icon and menu from a yaml file (I'm the author).
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-nix.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377408
-base-commit: 794cca232d2f6b95a0435e66bb24a5c4554d5076
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 8b9e8e4fbe23..b2433a291396 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -347,6 +347,8 @@ self: super: builtins.intersectAttrs super {
+   # Add necessary reference to gtk3 package
+   gi-dbusmenugtk3 = addPkgconfigDepend pkgs.gtk3 super.gi-dbusmenugtk3;
+ 
++  gi-ayatana-appindicator3 = addPkgconfigDepend pkgs.libayatana-appindicator super.gi-ayatana-appindicator3;
++
+   nix-serve-ng = (overrideCabal (old: {
+     src = pkgs.fetchFromGitHub {
+       repo = "nix-serve-ng";

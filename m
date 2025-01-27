@@ -1,60 +1,123 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wrangler: 3.80.1 -> 4.16.0
-Date: Mon, 27 Jan 2025 15:45:01 +0000
-Message-ID: <377334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wrangler: 3.80.1 -> 4.16.0
+Date: Mon, 27 Jan 2025 15:45:02 +0000
+Message-ID: <377334.patch.2edbc076f072@nixpkgs.nixlore.dev>
+In-Reply-To: <377334@nixpkgs.nixlore.dev>
+References: <377334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377334/commits/2edbc076f0727ed3c10554429a02ab2870a6f5f5
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix :
-- https://github.com/NixOS/nixpkgs/issues/376947
-- https://github.com/NixOS/nixpkgs/issues/409155
-
-**Information :**
-
-- Broken symlinks: nixpkgs build now checks for broken symlinks, this PR
-  adds all the relevant directories back to the out dir so all symlinks
-  are intact.
-- Missing npm: wrangler specifies an older of pnpm than the one in
-  pnpm_9 as used in the build process, this PR patches the package.json
-  to use the pnpm version that is currently present in the build
-  environment, this way when we update pnpm_9 again wrangler will still
-  build.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wr/wrangler/package.nix | 46 ++++++++++++++++++++--------
+ 1 file changed, 33 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377334
-base-commit: c5c920bfae7074368560b6d24fc3ec86cb311fcf
+diff --git a/pkgs/by-name/wr/wrangler/package.nix b/pkgs/by-name/wr/wrangler/package.nix
+index 6654ee0f063d..47bb67b885cb 100644
+--- a/pkgs/by-name/wr/wrangler/package.nix
++++ b/pkgs/by-name/wr/wrangler/package.nix
+@@ -8,24 +8,33 @@
+   autoPatchelfHook,
+   cacert,
+   llvmPackages,
++  jq,
++  moreutils,
+   musl,
+   xorg,
+   gitUpdater,
++  versionCheckHook,
+ }:
++
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wrangler";
+-  version = "3.80.1";
++  version = "4.16.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cloudflare";
+     repo = "workers-sdk";
+     rev = "wrangler@${finalAttrs.version}";
+-    hash = "sha256-9ClosoDIT+yP2dvNenHW2RSxLimOT3znXD+Pq+N6cQA=";
++    hash = "sha256-H/ds5NfOjyTZ4AcsCAP0wbalgOljOUtLSjkjEn+atVk=";
+   };
+ 
+   pnpmDeps = pnpm_9.fetchDeps {
+-    inherit (finalAttrs) pname version src;
+-    hash = "sha256-8EItfBV2n2rnXPCTYjDZlr/tdlEn8YOdIzOsj35w5gQ=";
++    inherit (finalAttrs)
++      pname
++      version
++      src
++      postPatch
++      ;
++    hash = "sha256-msIXeN8t8Dm3RUkw4woZIMn7wXxw/0jVl8oFmkPJbrA=";
+   };
+ 
+   passthru.updateScript = gitUpdater { rev-prefix = "wrangler@"; };
+@@ -45,15 +54,22 @@ stdenv.mkDerivation (finalAttrs: {
+       makeWrapper
+       nodejs
+       pnpm_9.configHook
++      jq
++      moreutils
+     ]
+     ++ lib.optionals (stdenv.hostPlatform.isLinux) [
+       autoPatchelfHook
+     ];
+ 
++  # pnpm packageManager version in workers-sdk root package.json may not match nixpkgs
++  postPatch = ''
++    jq 'del(.packageManager)' package.json | sponge package.json
++  '';
++
+   # @cloudflare/vitest-pool-workers wanted to run a server as part of the build process
+   # so I simply removed it
+   postBuild = ''
+-    rm -fr packages/vitest-pool-workers
++    mv packages/vitest-pool-workers packages/~vitest-pool-workers
+     NODE_ENV="production" pnpm --filter workers-shared run build
+     NODE_ENV="production" pnpm --filter miniflare run build
+     NODE_ENV="production" pnpm --filter wrangler run build
+@@ -65,19 +81,17 @@ stdenv.mkDerivation (finalAttrs: {
+   # - the build process builds a version of miniflare which is used by wrangler; for this reason, the miniflare package is copied also
+   # - pnpm stores all content in the top-level node_modules directory, but it is linked to from a node_modules directory inside wrangler
+   # - as they are linked via symlinks, the relative location of them on the filesystem should be maintained
++  # - Update: Now we're copying everything over due to broken symlink errors
+   installPhase = ''
+     runHook preInstall
+     mkdir -p $out/bin $out/lib $out/lib/packages/wrangler
+-    rm -rf node_modules/typescript node_modules/eslint node_modules/prettier node_modules/bin node_modules/.bin node_modules/**/bin node_modules/**/.bin
++    mv packages/~vitest-pool-workers packages/vitest-pool-workers
++    cp -r fixtures $out/lib
++    cp -r packages $out/lib
+     cp -r node_modules $out/lib
+-    cp -r packages/miniflare $out/lib/packages
+-    cp -r packages/workers-tsconfig $out/lib/packages
+-    cp -r packages/workers-shared $out/lib/packages
+-    cp -r packages/wrangler/node_modules $out/lib/packages/wrangler
+-    cp -r packages/wrangler/templates $out/lib/packages/wrangler
+-    cp -r packages/wrangler/wrangler-dist $out/lib/packages/wrangler
++    cp -r tools $out/lib/tools
++    rm -rf node_modules/typescript node_modules/eslint node_modules/prettier node_modules/bin node_modules/.bin node_modules/**/bin node_modules/**/.bin
+     rm -rf $out/lib/**/bin $out/lib/**/.bin
+-    cp -r packages/wrangler/bin $out/lib/packages/wrangler
+     NODE_PATH_ARRAY=( "$out/lib/node_modules" "$out/lib/packages/wrangler/node_modules" )
+     makeWrapper ${lib.getExe nodejs} $out/bin/wrangler \
+       --inherit-argv0 \
+@@ -87,6 +101,12 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = "-v";
++  doInstallCheck = true;
++
+   meta = {
+     description = "Command-line interface for all things Cloudflare Workers";
+     homepage = "https://github.com/cloudflare/workers-sdk#readme";

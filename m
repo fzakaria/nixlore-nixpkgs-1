@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/realmd: init
-Date: Mon, 27 Jan 2025 19:10:05 +0000
-Message-ID: <372318.c2616672929@nixpkgs.nixlore.dev>
-In-Reply-To: <372318@nixpkgs.nixlore.dev>
-References: <372318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] multiqc: init at 1.26
+Date: Mon, 27 Jan 2025 20:29:40 +0000
+Message-ID: <372510.rc1931149418@nixpkgs.nixlore.dev>
+In-Reply-To: <372510.rc1929870227@nixpkgs.nixlore.dev>
+References: <372510@nixpkgs.nixlore.dev> <372510.rc1929870227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372318#issuecomment-2616672929
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372510#discussion_r1931149418
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/mu/multiqc/package.nix b/pkgs/by-name/mu/multiqc/package.nix
+> @@ -0,0 +1,115 @@
+> [...]
+> +    chmod -R u+w ../test-data
+> +    ln -s ../test-data .
+> +    export PATH=$out/bin:$PATH
+> +  '';
+> +
+> +  nativeCheckInputs = with python3Packages; [
+> +    pytest
+> +    pytest-cov
 
-https://discourse.nixos.org/t/is-active-directory-support-a-thing-in-nixos/30058/20
+Corrected. Could you explain why is it better than pytest-cov ? Thanks

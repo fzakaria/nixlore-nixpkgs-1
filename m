@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mk-python-derivation: avoid conversion of disabledTestPaths list to string
-Date: Mon, 27 Jan 2025 10:10:55 +0000
-Message-ID: <377266.c2615333156@nixpkgs.nixlore.dev>
-In-Reply-To: <377266@nixpkgs.nixlore.dev>
-References: <377266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snipaste: 2.10.3 -> 2.10.5
+Date: Mon, 27 Jan 2025 10:12:16 +0000
+Message-ID: <377236.r2575016835@nixpkgs.nixlore.dev>
+In-Reply-To: <377236@nixpkgs.nixlore.dev>
+References: <377236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377266#issuecomment-2615333156
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377236#pullrequestreview-2575016835
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/confusing-python-disabledtestpaths-behaviour/59431/2
+Reviewed-by: luftmensch-luftmensch <luftmensch-luftmensch@users.noreply.github.com>

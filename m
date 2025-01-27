@@ -1,15 +1,20 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm_10: 10.0.0 -> 10.1.0
-Date: Mon, 27 Jan 2025 08:53:04 +0000
-Message-ID: <377169.merged.1737967984@nixpkgs.nixlore.dev>
-In-Reply-To: <377169@nixpkgs.nixlore.dev>
-References: <377169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] pnpm_10: 10.0.0 -> 10.1.0
+Date: Mon, 27 Jan 2025 08:53:48 +0000
+Message-ID: <377249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377169
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377249
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38818791417b092d0901a8c82d70a2b02bfc7e4e.
+Bot-based backport to `release-24.11`, triggered by a label in #377169.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/377249
+base-commit: 3f4a0910b05892dda0e2d6ea167c7342fd8adff1

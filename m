@@ -1,17 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.170.2 -> 0.170.4
-Date: Mon, 27 Jan 2025 19:17:24 +0000
-Message-ID: <377358.r2576351269@nixpkgs.nixlore.dev>
-In-Reply-To: <377358@nixpkgs.nixlore.dev>
-References: <377358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.unstructured: 0.16.13 -> 0.16.15
+Date: Mon, 27 Jan 2025 19:17:25 +0000
+Message-ID: <377214.merged.1738005445@nixpkgs.nixlore.dev>
+In-Reply-To: <377214@nixpkgs.nixlore.dev>
+References: <377214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377358#pullrequestreview-2576351269
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377214
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Merged into master as eb12bf57742db460e2f6b12918911deacc103812.

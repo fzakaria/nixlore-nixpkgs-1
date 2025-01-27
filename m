@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "criyle" <criyle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma5Packages.kdev-python: use current python3
-Date: Mon, 27 Jan 2025 21:52:02 +0000
-Message-ID: <376779.merged.1738014722@nixpkgs.nixlore.dev>
-In-Reply-To: <376779@nixpkgs.nixlore.dev>
-References: <376779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-judge: 1.8.5 -> 1.8.6
+Date: Mon, 27 Jan 2025 21:59:44 +0000
+Message-ID: <376967.c2616985995@nixpkgs.nixlore.dev>
+In-Reply-To: <376967@nixpkgs.nixlore.dev>
+References: <376967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376779
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376967#issuecomment-2616985995
+X-GitHub-Login: criyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e73135517fa35b6ec429fa99454c869533aca6f5.
+Please abort this merge in favor of 1.8.7 because of a minor bug. Thanks.

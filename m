@@ -1,15 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "hifigraz" <hifigraz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apple-sdk: set dontCheckForBrokenSymlinks
-Date: Mon, 27 Jan 2025 07:21:47 +0000
-Message-ID: <376043.c2615005141@nixpkgs.nixlore.dev>
-In-Reply-To: <376043@nixpkgs.nixlore.dev>
-References: <376043@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxKernel.packages.linux_6_13.cpupower
+Date: Mon, 27 Jan 2025 08:16:19 +0000
+Message-ID: <375865.c2615090166@nixpkgs.nixlore.dev>
+In-Reply-To: <375865@nixpkgs.nixlore.dev>
+References: <375865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376043#issuecomment-2615005141
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375865#issuecomment-2615090166
+X-GitHub-Login: hifigraz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I took this one for now, because it's very simple and we can have it now.  I'd like to unblock progress with other stuff.  @emilazy: you can revert this in your draft PR...
+It seems to be back again.
+
+
+EDIT: I've tried to disable power management and this works, but this is obviously no solution.

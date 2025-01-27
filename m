@@ -1,15 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_movim:_0.29_=E2=86=92_0.29.1?=
-Date: Mon, 27 Jan 2025 04:08:38 +0000
-Message-ID: <377193.c2614812265@nixpkgs.nixlore.dev>
-In-Reply-To: <377193@nixpkgs.nixlore.dev>
-References: <377193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo-runner: 6.0.1 -> 6.2.0
+Date: Mon, 27 Jan 2025 04:10:10 +0000
+Message-ID: <377137.merged.1737951010@nixpkgs.nixlore.dev>
+In-Reply-To: <377137@nixpkgs.nixlore.dev>
+References: <377137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377193#issuecomment-2614812265
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377137
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now running as an overlay on my server.
+Merged into master as 2957ad0084617a17ca89e8cbc124cb7c50ee6f58.

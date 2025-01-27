@@ -1,15 +1,17 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/mattermost: disable telemetry by default
-Date: Mon, 27 Jan 2025 09:29:38 +0000
-Message-ID: <376857.merged.1737970178@nixpkgs.nixlore.dev>
-In-Reply-To: <376857@nixpkgs.nixlore.dev>
-References: <376857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nifskope: fix zlib build
+Date: Mon, 27 Jan 2025 09:37:16 +0000
+Message-ID: <377043.c2615257995@nixpkgs.nixlore.dev>
+In-Reply-To: <377043@nixpkgs.nixlore.dev>
+References: <377043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376857
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377043#issuecomment-2615257995
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26c0cc56a55a5fa004bb68adfe2103ee5c00c53d.
+> nixskope -> nifskope in the title and the commit.
+
+Fixed. Guess I was over-nixed in the evening :grin:

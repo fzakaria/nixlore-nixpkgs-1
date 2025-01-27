@@ -1,17 +1,17 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winePackages.{stable,unstable,staging,wayland}: * -> 10.0
-Date: Mon, 27 Jan 2025 01:02:32 +0000
-Message-ID: <376220.r2574437366@nixpkgs.nixlore.dev>
-In-Reply-To: <376220@nixpkgs.nixlore.dev>
-References: <376220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bun: init configHook & fetchDeps
+Date: Mon, 27 Jan 2025 04:30:40 +0000
+Message-ID: <376299.c2614828247@nixpkgs.nixlore.dev>
+In-Reply-To: <376299@nixpkgs.nixlore.dev>
+References: <376299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376220#pullrequestreview-2574437366
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#issuecomment-2614828247
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I am still keeping this draft for now, because of one waiting for https://github.com/NixOS/nixpkgs/pull/376054 to merged
 
-Reviewed-by: avnik <avnik@users.noreply.github.com>
+Merged

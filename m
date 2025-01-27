@@ -1,97 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python3Packages.zarr: 2.18.3 -> 3.0.1
-Date: Mon, 27 Jan 2025 09:03:07 +0000
-Message-ID: <377253.patch.d63c6c918669@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python3Packages.zeroconf: 0.139.0 -> 0.140.1
+Date: Mon, 27 Jan 2025 09:03:08 +0000
+Message-ID: <377253.patch.cfb1b0ef80cd@nixpkgs.nixlore.dev>
 In-Reply-To: <377253@nixpkgs.nixlore.dev>
 References: <377253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/d63c6c91866921a7c64a0d6a15a75a8f5b459351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/cfb1b0ef80cd1575749416dc32cd2cd92f86ea68
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zarr-developers/zarr-python/releases/tag/v3.0.1
+https://github.com/python-zeroconf/python-zeroconf/releases/tag/0.140.1
 ---
- .../python-modules/zarr/default.nix           | 35 ++++++++++++++++---
- 1 file changed, 30 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/zeroconf/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zarr/default.nix b/pkgs/development/python-modules/zarr/default.nix
-index cc38c78b3c48..2524c320b184 100644
---- a/pkgs/development/python-modules/zarr/default.nix
-+++ b/pkgs/development/python-modules/zarr/default.nix
-@@ -5,43 +5,68 @@
-   pythonOlder,
- 
-   # build-system
--  setuptools-scm,
-+  hatchling,
-+  hatch-vcs,
- 
-   # dependencies
-   asciitree,
-+  donfig,
-   numpy,
-   fasteners,
-   numcodecs,
- 
-   # tests
-+  aiohttp,
-+  botocore,
-+  fsspec,
-+  hypothesis,
-+  pytest-asyncio,
-   pytestCheckHook,
-+  requests,
-+  rich,
- }:
+diff --git a/pkgs/development/python-modules/zeroconf/default.nix b/pkgs/development/python-modules/zeroconf/default.nix
+index 2009d64b4b22..aedb7ae3b606 100644
+--- a/pkgs/development/python-modules/zeroconf/default.nix
++++ b/pkgs/development/python-modules/zeroconf/default.nix
+@@ -17,7 +17,7 @@
  
  buildPythonPackage rec {
-   pname = "zarr";
--  version = "2.18.3";
-+  version = "3.0.1";
-   format = "pyproject";
+   pname = "zeroconf";
+-  version = "0.139.0";
++  version = "0.140.1";
+   pyproject = true;
  
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-JYDYy23YRiF3GhDTHE13fcqKJ3BqGomyn0LS034t9c4=";
-+    hash = "sha256-AzhZxWA9ycKeU69JTt4ktC8bdh0rtiVGaZCjuKmvt5I=";
+   disabled = pythonOlder "3.9";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "jstasiak";
+     repo = "python-zeroconf";
+     tag = version;
+-    hash = "sha256-qhfr4MIBSOyXCQ+RP43016gedXo8bCgxz1tt5oSHAgo=";
++    hash = "sha256-+F0pq6fmfyEtfKS16y5JjjRZl4BeaWi6honZyyHJApY=";
    };
  
    build-system = [
--    setuptools-scm
-+    hatchling
-+    hatch-vcs
-   ];
- 
-   dependencies = [
-     asciitree
-+    donfig
-     numpy
-     fasteners
-     numcodecs
--  ] ++ numcodecs.optional-dependencies.msgpack;
-+  ] ++ numcodecs.optional-dependencies.crc32c;
- 
-   nativeCheckInputs = [
-+    aiohttp
-+    botocore
-+    fsspec
-+    hypothesis
-+    pytest-asyncio
-     pytestCheckHook
-+    requests
-+    rich
-+  ];
-+
-+  disabledTests = [
-+    # flaky
-+    "test_vindex"
-+    "test_zarr_hierarchy"
-+    "test_zarr_store"
-   ];
- 
-   pythonImportsCheck = [ "zarr" ];
+@@ -64,7 +64,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python implementation of multicast DNS service discovery";
+     homepage = "https://github.com/python-zeroconf/python-zeroconf";
+-    changelog = "https://github.com/python-zeroconf/python-zeroconf/releases/tag/${version}";
++    changelog = "https://github.com/python-zeroconf/python-zeroconf/releases/tag/${src.tag}";
+     license = licenses.lgpl21Only;
+     maintainers = with maintainers; [ abbradar ];
+   };

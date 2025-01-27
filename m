@@ -1,28 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] av1an: 0.4.3 -> 0.4.4
-Date: Mon, 27 Jan 2025 16:50:28 +0000
-Message-ID: <370509.rc1930852195@nixpkgs.nixlore.dev>
-In-Reply-To: <370509.rc1920501307@nixpkgs.nixlore.dev>
-References: <370509@nixpkgs.nixlore.dev> <370509.rc1920501307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apt: 2.9.18 -> 2.9.25
+Date: Mon, 27 Jan 2025 19:02:53 +0000
+Message-ID: <370360.merged.1738004573@nixpkgs.nixlore.dev>
+In-Reply-To: <370360@nixpkgs.nixlore.dev>
+References: <370360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370509#discussion_r1930852195
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370360
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/av/av1an/package.nix b/pkgs/by-name/av/av1an/package.nix
-> @@ -65,11 +68,10 @@ symlinkJoin {
-> [...]
-> -    #tests.version = testers.testVersion {
-> -    #  package = av1an;
-> -    #  inherit (av1an-unwrapped) version;
-> -    #};
-> +    tests.version = testers.testVersion {
-> +      package = av1an;
-> +      inherit (av1an-unwrapped) version;
-> +    };
-
-Not a big deal for sure.
-Yet, the documentation encourages the use of `versionCheckHook` as it runs at build time and is thus harder to "miss".
+Merged into master as 119f45342be50a65906bbfac4765c019296a3bb7.

@@ -1,15 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_wine_9.0_=E2=86=92_10.0?=
-Date: Mon, 27 Jan 2025 21:51:16 +0000
-Message-ID: <376069.closed.1738014676@nixpkgs.nixlore.dev>
-In-Reply-To: <376069@nixpkgs.nixlore.dev>
-References: <376069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harper: 0.16.0 -> 0.17.0
+Date: Mon, 27 Jan 2025 21:55:43 +0000
+Message-ID: <376238.merged.1738014943@nixpkgs.nixlore.dev>
+In-Reply-To: <376238@nixpkgs.nixlore.dev>
+References: <376238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376069
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376238
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 15a24281fdc631d518d9766376b3e3a51b7523c8.

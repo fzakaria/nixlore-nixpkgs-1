@@ -1,15 +1,29 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadps4: 0.5.0-unstable-2025-01-20 -> 0.5.0-unstable-2025-01-26
-Date: Mon, 27 Jan 2025 10:45:08 +0000
-Message-ID: <377232.c2615408724@nixpkgs.nixlore.dev>
-In-Reply-To: <377232@nixpkgs.nixlore.dev>
-References: <377232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.compliance-trestle: init at 3.7.0
+Date: Mon, 27 Jan 2025 10:45:09 +0000
+Message-ID: <377275.rc1930322096@nixpkgs.nixlore.dev>
+In-Reply-To: <377275.r2575089232@nixpkgs.nixlore.dev>
+References: <377275@nixpkgs.nixlore.dev> <377275.r2575089232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377232#issuecomment-2615408724
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377275#discussion_r1930322096
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+> diff --git a/pkgs/development/python-modules/compliance-trestle/package.nix b/pkgs/development/python-modules/compliance-trestle/package.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +  importlib-resources,
+> +  jinja2,
+> +  lib,
+> +  mypy,
+> +  openpyxl,
+> +  orjson,
+> +  paramiko,
+> +  python3,
+
+```suggestion
+```
+don't mix python versions

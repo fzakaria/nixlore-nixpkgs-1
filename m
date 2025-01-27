@@ -1,24 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_25: 2.25.4 -> 2.25.5
-Date: Mon, 27 Jan 2025 13:37:26 +0000
-Message-ID: <375825.c2615785607@nixpkgs.nixlore.dev>
-In-Reply-To: <375825@nixpkgs.nixlore.dev>
-References: <375825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.nix_2_24: 2.24.11 -> 2.24.12
+Date: Mon, 27 Jan 2025 13:46:33 +0000
+Message-ID: <375820.c2615807306@nixpkgs.nixlore.dev>
+In-Reply-To: <375820@nixpkgs.nixlore.dev>
+References: <375820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375825#issuecomment-2615785607
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375820#issuecomment-2615807306
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+How can I help land new Nix versions more quickly, _especially_ ones that impact the default version of Nix delivered on unstable, as this one does?
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-375825-to-release-24.11 origin/release-24.11
-cd .worktree/backport-375825-to-release-24.11
-git switch --create backport-375825-to-release-24.11
-git cherry-pick -x 50610df9b7bb9cf707972261520464f2a49a056f
-```
+The present state of affairs -- a long list of reviewers, no reviews, no merges, and no pings -- seems sub-optimal. Let's get the hard work of the Nix team into the hands of the vast Nixpkgs community.
+
+Is the problem that the PR only has minimal information about what's included in the release and what defects it fixes? Do we need a PR template for Nix releases that helps generate merge excitement through listing the issues fixed? Or is the list of reviewers and maintainers subject to RFC55, where it's a historical artifact rather than a present reality?
+
+I'm a nixpkgs committer, but I feel a little less-than-empowered to just go ahead and merge in the face of this list of long-timers who may be intentionally taking no action for reasons I don't understand. 🙂 
+
+I'd like to be part of the solution. What's needed?

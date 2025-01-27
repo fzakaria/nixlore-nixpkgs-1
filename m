@@ -1,19 +1,47 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-support: add new hooks
-Date: Sun, 26 Jan 2025 19:15:04 +0000
-Message-ID: <370869.c2614554116@nixpkgs.nixlore.dev>
-In-Reply-To: <370869@nixpkgs.nixlore.dev>
-References: <370869@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: lime3ds
+Date: Mon, 27 Jan 2025 04:05:16 +0000
+Message-ID: <370978.c2614809543@nixpkgs.nixlore.dev>
+In-Reply-To: <370978@nixpkgs.nixlore.dev>
+References: <370978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370869#issuecomment-2614554116
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370978#issuecomment-2614809543
+X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd like to see some examples of packages helped by these hooks, at the very least.
+Build seems to be broken because of boost again on latest unstable, different error (from `nix build nixpkgs#lime3ds`).
 
-Here's some Github search where it would be used:
-- `addBinToPathHook`: https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20export%20PATH%3D%24out%2Fbin%3A%24PATH&type=code
-- `writableTmpDirAsHomeHook`: https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+export+HOME%3D&type=code
+I can create a separate issue if that would be prefered.
+```
+error: builder for '/nix/store/lr3w5wfawv3za3cl8392fya5d2znc1n5-lime3ds-2119.1.drv' failed with exit code 2;
+       last 25 log lines:
+       > [ 86%] Building CXX object src/tests/CMakeFiles/tests.dir/audio_core/merryhime_3ds_audio/audio_test_biquad_filter.cpp.o
+       > /build/source/src/input_common/udp/client.cpp:111:18: error: 'io_service' in namespace 'boost::asio' does not name a type; did you mean 'use_service'?
+       >   111 |     boost::asio::io_service io_service;
+       >       |                  ^~~~~~~~~~
+       >       |                  use_service
+       > /build/source/src/input_common/udp/client.cpp: In constructor 'InputCommon::CemuhookUDP::Socket::Socket(const std::string&, u16, u8, u32, InputCommon::CemuhookUDP::SocketCallback)':
+       > /build/source/src/input_common/udp/client.cpp:32:48: error: 'io_service' was not declared in this scope
+       >    32 |         : callback(std::move(callback)), timer(io_service),
+       >       |                                                ^~~~~~~~~~
+       > /build/source/src/input_common/udp/client.cpp: In member function 'void InputCommon::CemuhookUDP::Socket::Stop()':
+       > /build/source/src/input_common/udp/client.cpp:46:9: error: 'io_service' was not declared in this scope
+       >    46 |         io_service.stop();
+       >       |         ^~~~~~~~~~
+       > /build/source/src/input_common/udp/client.cpp: In member function 'void InputCommon::CemuhookUDP::Socket::Loop()':
+       > /build/source/src/input_common/udp/client.cpp:50:9: error: 'io_service' was not declared in this scope
+       >    50 |         io_service.run();
+       >       |         ^~~~~~~~~~
+       > [ 86%] Linking CXX executable ../../bin/Release/tests
+       > At global scope:
+       > cc1plus: note: unrecognized command-line option '-Wno-unused-command-line-argument' may have been intended to silence earlier diagnostics
+       > make[2]: *** [src/input_common/CMakeFiles/input_common.dir/build.make:163: src/input_common/CMakeFiles/input_common.dir/udp/client.cpp.o] Error 1
+       > make[1]: *** [CMakeFiles/Makefile2:1836: src/input_common/CMakeFiles/input_common.dir/all] Error 2
+       > make[1]: *** Waiting for unfinished jobs....
+       > [ 86%] Built target tests
+       > make: *** [Makefile:146: all] Error 2
+       For full logs, run 'nix log /nix/store/lr3w5wfawv3za3cl8392fya5d2znc1n5-lime3ds-2119.1.drv'.
+```

@@ -1,68 +1,38 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib/modules: improve mismatching class error mesage
-Date: Mon, 27 Jan 2025 16:32:27 +0000
-Message-ID: <377345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib/modules: improve mismatching class error mesage
+Date: Mon, 27 Jan 2025 16:32:28 +0000
+Message-ID: <377345.patch.5c35166b7135@nixpkgs.nixlore.dev>
+In-Reply-To: <377345@nixpkgs.nixlore.dev>
+References: <377345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377345/commits/5c35166b71353cb32c89e344ba78c37c6d82ff0f
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Improves the error message to be more informative and more actionable.
-
-Before:
-```sh
-error: The module example.nix was imported into foo instead of nixos
-```
-Critique points:
-- Missing punctuation
-- missing quotation of the defined names / mismatching things
-- unclear how to fix the problem
-- grammar: hard to understand what the expected and actual class are
-
-After:
-```
-error: The module `example.nix` (class: `nixos`) cannot be imported into a module evaluation that expects class `foo`.
-
-       Help:
-       - Ensure that you are importing the correct module.
-       - Verify that the module's class (nixos) matches the expected class (foo).
-       - If you are using a custom class, make sure it is correctly defined and used consistently across your modules.
-```
-Ignore failing tests for now. They use regex on the old error message. I'll fix them once we agree on the better message.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/modules.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377345
-base-commit: b345f5576a3e85371196ad04cf2406f41dbcba62
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 79b8f25c2f43..4d2d8e0b08b6 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -367,7 +367,14 @@ let
+             if m._class == null || m._class == class
+             then m
+             else
+-              throw "The module ${m._file or m.key} was imported into ${class} instead of ${m._class}."
++              throw ''
++                The module `${m._file or m.key}` (class: ${lib.strings.escapeNixString m._class}) cannot be imported into a module evaluation that expects class ${lib.strings.escapeNixString class}.
++
++                Help:
++                - Ensure that you are importing the correct module.
++                - Verify that the module's `_class`, ${lib.strings.escapeNixString m._class} matches the expected `class` ${lib.strings.escapeNixString class}.
++                - If you are using a custom class, make sure it is correctly defined and used consistently across your modules.
++              ''
+         else
+           m: m;
+ 

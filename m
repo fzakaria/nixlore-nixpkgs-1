@@ -1,13 +1,13 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "omares" <omares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/recyclarr: init module
-Date: Mon, 27 Jan 2025 21:01:46 +0000
-Message-ID: <374070.rc1931183590@nixpkgs.nixlore.dev>
-In-Reply-To: <374070.rc1923010394@nixpkgs.nixlore.dev>
-References: <374070@nixpkgs.nixlore.dev> <374070.rc1923010394@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jan 2025 21:32:35 +0000
+Message-ID: <374070.rc1931214807@nixpkgs.nixlore.dev>
+In-Reply-To: <374070.rc1923009615@nixpkgs.nixlore.dev>
+References: <374070@nixpkgs.nixlore.dev> <374070.rc1923009615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374070#discussion_r1931183590
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374070#discussion_r1931214807
+X-GitHub-Login: omares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/misc/recyclarr.nix b/nixos/modules/services/misc/recyclarr.nix
 > @@ -0,0 +1,141 @@
 > [...]
-> +      type = types.path;
-> +      default = "/var/lib/recyclarr";
-> +      description = "Working directory for recyclarr.";
+> +
+> +    command = mkOption {
+> +      type = types.str;
+> +      default = "sync";
+> +      description = "The recyclarr command to run (e.g., sync).";
 > +    };
 > +
-> +    schedule = mkOption {
-> +      type = types.str;
-> +      default = "*-*-* 04:00:00"; # Every day at 4 AM
+> +    configFile = mkOption {
 
-Sounds good to me.
+With this approach, the file generation is moved into the service and out of the user's hands, making it cumbersome to use tools like SOPS or similar that are way better at managing secrets. Are we sure this is the correct solution in this case?

@@ -1,61 +1,25 @@
-From: "Lin Jian" <me@linj.tech>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] emacsPackages.password-store-menu: fix build
-Date: Mon, 27 Jan 2025 13:33:29 +0000
-Message-ID: <377309.patch.722bdaab1528@nixpkgs.nixlore.dev>
-In-Reply-To: <377309@nixpkgs.nixlore.dev>
-References: <377309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/*: tag manpage references
+Date: Mon, 27 Jan 2025 13:33:46 +0000
+Message-ID: <377184.rc1930537093@nixpkgs.nixlore.dev>
+In-Reply-To: <377184.patch.953f72e76ec2@nixpkgs.nixlore.dev>
+References: <377184@nixpkgs.nixlore.dev> <377184.patch.953f72e76ec2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377309/commits/722bdaab152874699081166ad341c2c1c151fd3f
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377184#discussion_r1930537093
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nix-community.org/build/2823417
----
- .../elisp-packages/recipes-archive-melpa.json | 20 ++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+> diff --git a/nixos/modules/services/network-filesystems/openafs/client.nix b/nixos/modules/services/network-filesystems/openafs/client.nix
+> @@ -73,7 +73,7 @@ in
+>            });
+>          description = ''
+>            This cell's database server records, added to the global
+> -          CellServDB. See CellServDB(5) man page for syntax. Ignored when
+> +          CellServDB. See {manpage}`CellServDB(5)` man page for syntax. Ignored when
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json b/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
-index d2fae9014b14..9fa1a043c0a7 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
-+++ b/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
-@@ -97273,26 +97273,28 @@
-   "repo": "rjekker/password-store-menu",
-   "unstable": {
-    "version": [
--    20250120,
--    1455
-+    20250127,
-+    1459
-    ],
-    "deps": [
--    "password-store"
-+    "password-store",
-+    "transient"
-    ],
--   "commit": "479c5c6e09ee57ff3737cb69d744acbcc81725ea",
--   "sha256": "01q2kfwd9axaxam4wrnd5sq2swdvfswlmann1bfiv1jhswhhvd09"
-+   "commit": "bb765da3d519d87306e13e983bc2847d3abe84a1",
-+   "sha256": "02sqwhqgyrw8rgwfhxz0pmiibiq2y8iafxaf9g6vwgcygiq2bnk6"
-   },
-   "stable": {
-    "version": [
-     1,
-     1,
--    0
-+    1
-    ],
-    "deps": [
--    "password-store"
-+    "password-store",
-+    "transient"
-    ],
--   "commit": "479c5c6e09ee57ff3737cb69d744acbcc81725ea",
--   "sha256": "01q2kfwd9axaxam4wrnd5sq2swdvfswlmann1bfiv1jhswhhvd09"
-+   "commit": "bb765da3d519d87306e13e983bc2847d3abe84a1",
-+   "sha256": "02sqwhqgyrw8rgwfhxz0pmiibiq2y8iafxaf9g6vwgcygiq2bnk6"
-   }
-  },
-  {
+https://man.openbsd.org/OpenBSD-5.2/CellServDB.5
+
+Disappears from the OpenBSD man pages after 5.2 👀

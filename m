@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.minio-hs: use latest master, support crypto-connection >= 0.4.0
-Date: Mon, 27 Jan 2025 09:26:40 +0000
-Message-ID: <375135.merged.1737970000@nixpkgs.nixlore.dev>
-In-Reply-To: <375135@nixpkgs.nixlore.dev>
-References: <375135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyseerr: 2.2.3 -> 2.3.0
+Date: Mon, 27 Jan 2025 09:40:17 +0000
+Message-ID: <375492.c2615264386@nixpkgs.nixlore.dev>
+In-Reply-To: <375492@nixpkgs.nixlore.dev>
+References: <375492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375135
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375492#issuecomment-2615264386
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as f3e4fb78acadb14130af401557130512110e1398.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5137

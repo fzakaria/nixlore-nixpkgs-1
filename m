@@ -1,47 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renovate: 39.107.0 -> 39.137.1
-Date: Mon, 27 Jan 2025 22:55:21 +0000
-Message-ID: <377428.patch.e0a8ac837648@nixpkgs.nixlore.dev>
-In-Reply-To: <377428@nixpkgs.nixlore.dev>
-References: <377428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.instructor: disable tests that depend on `imghdr` module
+Date: Mon, 27 Jan 2025 23:03:02 +0000
+Message-ID: <377417.c2617080091@nixpkgs.nixlore.dev>
+In-Reply-To: <377417@nixpkgs.nixlore.dev>
+References: <377417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377428/commits/e0a8ac83764881fcd788d9248db98eab9a50ff93
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377417#issuecomment-2617080091
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/renovate/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/renovate/package.nix b/pkgs/by-name/re/renovate/package.nix
-index b3d674f1f584..5202728adaa8 100644
---- a/pkgs/by-name/re/renovate/package.nix
-+++ b/pkgs/by-name/re/renovate/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "renovate";
--  version = "39.107.0";
-+  version = "39.137.1";
- 
-   src = fetchFromGitHub {
-     owner = "renovatebot";
-     repo = "renovate";
-     tag = finalAttrs.version;
--    hash = "sha256-I2ufRvx8NZavFMKpiwgx8q8yejRUE8r7TvpSw4q56Zo=";
-+    hash = "sha256-E3J+jEd21j5r4iaa4D2mNbWcwfwyzcaHTHiD3jBVXlQ=";
-   };
- 
-   postPatch = ''
-@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   pnpmDeps = pnpm_9.fetchDeps {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-ginPQvnhB8dQStipi2kGL+cdDwqobvENnrLRbC5WIHc=";
-+    hash = "sha256-ljhRpFMafpB0xbmGVoh8Icwm0c0dr7JPqAA/6sln03w=";
-   };
- 
-   env.COREPACK_ENABLE_STRICT = 0;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377417`
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-huggingface.dist
+
+  :white_check_mark: 36 packages built:
+
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.instructor
+- python313Packages.instructor.dist
+- python313Packages.langchain
+- python313Packages.langchain-aws
+- python313Packages.langchain-aws.dist
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-azure-dynamic-sessions.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langchain-core
+- python313Packages.langchain-core.dist
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mongodb.dist
+- python313Packages.langchain-ollama
+- python313Packages.langchain-ollama.dist
+- python313Packages.langchain-openai
+- python313Packages.langchain-openai.dist
+- python313Packages.langchain-tests
+- python313Packages.langchain-tests.dist
+- python313Packages.langchain-text-splitters
+- python313Packages.langchain-text-splitters.dist
+- python313Packages.langchain.dist
+- python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-duckdb
+- python313Packages.langgraph-checkpoint-duckdb.dist
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.langgraph-checkpoint-sqlite.dist
+- python313Packages.langgraph-checkpoint.dist
+- python313Packages.langsmith
+- python313Packages.langsmith.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist

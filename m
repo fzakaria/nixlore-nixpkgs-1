@@ -1,42 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python313Packages.matptloblib: relax meson-python
-Date: Mon, 27 Jan 2025 09:03:17 +0000
-Message-ID: <377253.patch.449e8b9d11ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python313Packges.rich: disable failing tests
+Date: Mon, 27 Jan 2025 09:03:18 +0000
+Message-ID: <377253.patch.6df0dcd69e61@nixpkgs.nixlore.dev>
 In-Reply-To: <377253@nixpkgs.nixlore.dev>
 References: <377253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/449e8b9d11ec1723a21f9db4802f9952fff83327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/6df0dcd69e617b303eaaae6b013bd57d6f77950a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and bump the minimal version to 3.10.
 ---
- pkgs/development/python-modules/matplotlib/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/rich/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index b7c35d59a93c..06078a2b9b4f 100644
---- a/pkgs/development/python-modules/matplotlib/default.nix
-+++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -93,7 +93,7 @@ buildPythonPackage rec {
-   pname = "matplotlib";
-   pyproject = true;
+diff --git a/pkgs/development/python-modules/rich/default.nix b/pkgs/development/python-modules/rich/default.nix
+index 0e88baed1a4c..db724590c866 100644
+--- a/pkgs/development/python-modules/rich/default.nix
++++ b/pkgs/development/python-modules/rich/default.nix
+@@ -58,6 +58,14 @@ buildPythonPackage rec {
+     which
+   ];
  
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.10";
- 
-   src = fetchPypi {
-     inherit pname version;
-@@ -110,6 +110,9 @@ buildPythonPackage rec {
-   # script.
-   postPatch =
-     ''
-+      substituteInPlace pyproject.toml \
-+        --replace-fail "meson-python>=0.13.1,<0.17.0" meson-python
++  disabledTests = [
++    # pygments 2.19 regressions
++    # https://github.com/Textualize/rich/issues/3612
++    "test_inline_code"
++    "test_blank_lines"
++    "test_python_render_simple_indent_guides"
++  ];
 +
-       patchShebangs tools
-     ''
-     + lib.optionalString (stdenv.hostPlatform.isLinux && interactive) ''
+   pythonImportsCheck = [ "rich" ];
+ 
+   passthru.tests = {

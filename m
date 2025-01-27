@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.lua-async-await: fix deprecation
-Date: Mon, 27 Jan 2025 19:55:56 +0000
-Message-ID: <377387.merged.1738007756@nixpkgs.nixlore.dev>
-In-Reply-To: <377387@nixpkgs.nixlore.dev>
-References: <377387@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_python3Packages.ixia:_1.3.2_=E2=86=92_2.0.0,_od?= =?utf-8?q?dsprout:_0.1.1_=E2=86=92_0.1.2?=
+Date: Mon, 27 Jan 2025 19:56:38 +0000
+Message-ID: <377152.c2616764233@nixpkgs.nixlore.dev>
+In-Reply-To: <377152@nixpkgs.nixlore.dev>
+References: <377152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377387
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377152#issuecomment-2616764233
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34b2b269112f82997cc8bd80815de0ddc8111db7.
+> Shouldn't we update both in same pr then? That what we do with qtile/qtile-extra
+
+Fair. Since this is already rebased on that branch, I'll just close that PR and update this one.

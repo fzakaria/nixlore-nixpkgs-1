@@ -1,49 +1,141 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] Fix accidental fetchCargoVendor conversion reverts
-Date: Mon, 27 Jan 2025 09:22:34 +0000
-Message-ID: <377259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix accidental fetchCargoVendor conversion reverts
+Date: Mon, 27 Jan 2025 09:22:35 +0000
+Message-ID: <377259.patch.2edc5396d593@nixpkgs.nixlore.dev>
+In-Reply-To: <377259@nixpkgs.nixlore.dev>
+References: <377259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377259/commits/2edc5396d593947e981c0e60bc48e4e1e544a863
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These changes were undone in a merge.  Hashes have been regenerated following the merge.
+These changes were undone in a merge.  Hashes have been regenerated
+following the merge.
 
 Fixes: 3d09bba98ddd ("Merge branch 'staging' into staging-next")
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ba/bacon/package.nix                     | 3 ++-
+ pkgs/by-name/be/beancount-language-server/package.nix | 3 ++-
+ pkgs/by-name/fl/flake-edit/package.nix                | 3 ++-
+ pkgs/by-name/fw/fw/package.nix                        | 3 ++-
+ pkgs/by-name/in/inori/package.nix                     | 3 ++-
+ pkgs/by-name/ri/rip2/package.nix                      | 3 ++-
+ pkgs/by-name/sn/sniffnet/package.nix                  | 3 ++-
+ pkgs/development/tools/misc/texlab/default.nix        | 3 ++-
+ 8 files changed, 16 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377259
-base-commit: 3d09bba98ddd118712728e5bedc71f0ad5a1a9e4
+diff --git a/pkgs/by-name/ba/bacon/package.nix b/pkgs/by-name/ba/bacon/package.nix
+index 0e4b02fb8e06..7e742bdb7b83 100644
+--- a/pkgs/by-name/ba/bacon/package.nix
++++ b/pkgs/by-name/ba/bacon/package.nix
+@@ -20,7 +20,8 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-LnJlE4ostOl+pr+d7ZsAfKvG4C45qt4pedWpeiTchPU=";
+   };
+ 
+-  cargoHash = "sha256-KS1SXrRqjvRom2zZOaaZZOMK2CRUwVmtXC2ilDfaEG0=";
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-o+hTK/7hw2/gLwGm5TozfZZyi674h2p55E7yfprB9wU=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+diff --git a/pkgs/by-name/be/beancount-language-server/package.nix b/pkgs/by-name/be/beancount-language-server/package.nix
+index b8ec5cd3281d..aefdee98f3f8 100644
+--- a/pkgs/by-name/be/beancount-language-server/package.nix
++++ b/pkgs/by-name/be/beancount-language-server/package.nix
+@@ -15,7 +15,8 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-aqWenvNAdDL7B7J1hvt+JXT73SJJKu9KFlpUReOp3s4=";
+   };
+ 
+-  cargoHash = "sha256-4p/1sZldbbc/O2jo+PjrcComwExzzVCgDFIjWz9CfTY=";
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-h2y8h3rZABspyWXEWy4/me4NhlXzghC7KH1SyfDzGfI=";
+ 
+   doInstallCheck = true;
+   postInstallCheck = ''
+diff --git a/pkgs/by-name/fl/flake-edit/package.nix b/pkgs/by-name/fl/flake-edit/package.nix
+index 62d015dc2166..b54936e1a895 100644
+--- a/pkgs/by-name/fl/flake-edit/package.nix
++++ b/pkgs/by-name/fl/flake-edit/package.nix
+@@ -21,7 +21,8 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-7n8WANm9AijZYI5nlnevLI+aZtV55teroeQIEld7tkE=";
+   };
+ 
+-  cargoHash = "sha256-LyASAwyiBiPZkrA1R0zgQbNbSeOmMDEydLk2YiGq2fM=";
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-hK79yHSneD9OFm+M+RPSfu6HW1MmdpcMLysPIKlFDv8=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+diff --git a/pkgs/by-name/fw/fw/package.nix b/pkgs/by-name/fw/fw/package.nix
+index 0777fee87455..5bc5eb315ebd 100644
+--- a/pkgs/by-name/fw/fw/package.nix
++++ b/pkgs/by-name/fw/fw/package.nix
+@@ -21,7 +21,8 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-bq8N49qArdF0EFIGiK4lCsC0CZxwmeo0R8OiehrifTg=";
+   };
+ 
+-  cargoHash = "sha256-NnN1VT0odq+Qj2wIPIF3ZRObObyqlPknQais5e0SnKE=";
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-sU7PfD77Sqi1Vrq2DgkkBF1bzL8d+/csa60CtQ7itSQ=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+diff --git a/pkgs/by-name/in/inori/package.nix b/pkgs/by-name/in/inori/package.nix
+index e31f13ef239f..6d1ba33b652b 100644
+--- a/pkgs/by-name/in/inori/package.nix
++++ b/pkgs/by-name/in/inori/package.nix
+@@ -16,7 +16,8 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-g+OH8sjfByrVsI1KogkluvAqNyYz7Fba2aeJkFhCgPU=";
+   };
+ 
+-  cargoHash = "sha256-BSTl/eeK2DwkJ+qhcVJlnCMfxLuPdQdFEx5OPPMnSMs=";
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-YiGAOX2zxfjpLBzS7vlUlMG6cUHEAkdbm6z6P7ar064=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+diff --git a/pkgs/by-name/ri/rip2/package.nix b/pkgs/by-name/ri/rip2/package.nix
+index e6e9ef0d79dd..d7da56c59c7c 100644
+--- a/pkgs/by-name/ri/rip2/package.nix
++++ b/pkgs/by-name/ri/rip2/package.nix
+@@ -19,7 +19,8 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-bwIvjpZgX95Vg14sU6JmYuWNHP38ZBM98ii/Rze+lqA=";
+   };
+ 
+-  cargoHash = "sha256-rzY0gMipvC5vYmKUJTVU8OSbmMQxtLIuizIIbrH6v4s=";
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-G4AlFICHkBzpVoXbKp8TIyUZ78bhwPxNNeQRMOxfq6o=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+diff --git a/pkgs/by-name/sn/sniffnet/package.nix b/pkgs/by-name/sn/sniffnet/package.nix
+index 3c22d0e8501f..7f64f2fe7e1a 100644
+--- a/pkgs/by-name/sn/sniffnet/package.nix
++++ b/pkgs/by-name/sn/sniffnet/package.nix
+@@ -27,7 +27,8 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-MWYCXLIv0euEHkfqZCxbfs1wFHkGIFk06wn7F8CIXx0=";
+   };
+ 
+-  cargoHash = "sha256-Jcre4pyRgt+JDX+GI5dvmmEhWwHwe3G4VCi/6FKU6w0=";
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-M7vIiGdH5+rdlqi603bfcXZavUAx2tU7+4sXb+QG+2g=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+diff --git a/pkgs/development/tools/misc/texlab/default.nix b/pkgs/development/tools/misc/texlab/default.nix
+index 0e1b70d28b40..e909016a57d7 100644
+--- a/pkgs/development/tools/misc/texlab/default.nix
++++ b/pkgs/development/tools/misc/texlab/default.nix
+@@ -25,7 +25,8 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-3yMfacncGTqm07OmbNdj2gmkHnagN3urQFb7lCSxegg=";
+   };
+ 
+-  cargoHash = "sha256-LLRZ0UdExttpOMFwiTQ7IHrpmXYE2mvXvE0LfQ8/4KA=";
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-VYxpS0gJY4OiX1/AnBzbAo2yCo/u4UMUcFOiXMcq8Ms=";
+ 
+   outputs = [ "out" ] ++ lib.optional (!isCross) "man";
+ 

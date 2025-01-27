@@ -1,27 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ethernet-gravy" <ethernet-gravy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qqsp: init at 1.9, qsp: init at 0-unstable-2024-11-27
-Date: Sun, 26 Jan 2025 17:13:45 +0000
-Message-ID: <363124.c2614511760@nixpkgs.nixlore.dev>
-In-Reply-To: <363124@nixpkgs.nixlore.dev>
-References: <363124@nixpkgs.nixlore.dev>
+Subject: Re: ```onedrive v2.5.3``` service does not exist
+Date: Mon, 27 Jan 2025 01:41:43 +0000
+Message-ID: <363336.c2614707327@nixpkgs.nixlore.dev>
+In-Reply-To: <363336@nixpkgs.nixlore.dev>
+References: <363336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363124#issuecomment-2614511760
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363336#issuecomment-2614707327
+X-GitHub-Login: ethernet-gravy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the upgrade to GCC 14 (#356812) the package no longer compiles
-```
-qsp/objects.c: In function 'qspClearObjectsWithNotify':
-qsp/objects.c:68:29: error: passing argument 1 of 'qspFreeStrs' from incompatible pointer type [-Wincompatible-pointer-types]
-   68 |                 qspFreeStrs(objs, oldCount);
-      |                             ^~~~
-      |                             |
-      |                             QSP_CHAR ** {aka short unsigned int **}
-In file included from qsp/objects.c:22:
-qsp/text.h:57:26: note: expected 'void **' but argument is of type 'QSP_CHAR **' {aka 'short unsigned int **'}
-   57 |         void qspFreeStrs(void **, int);
-      |                          ^~~~~~~
-```
+Okay so I might have found a way to fix this. Had the same issue with another user-level service. Deleting the service from ```~/.config/systemd/user/``` fixed it. Willing to bet it would work with this one too.

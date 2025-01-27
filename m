@@ -1,12 +1,12 @@
 From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/recyclarr: init module
-Date: Mon, 27 Jan 2025 21:00:00 +0000
-Message-ID: <374070.rc1931181882@nixpkgs.nixlore.dev>
-In-Reply-To: <374070.rc1923009615@nixpkgs.nixlore.dev>
-References: <374070@nixpkgs.nixlore.dev> <374070.rc1923009615@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jan 2025 21:01:46 +0000
+Message-ID: <374070.rc1931183590@nixpkgs.nixlore.dev>
+In-Reply-To: <374070.rc1923010394@nixpkgs.nixlore.dev>
+References: <374070@nixpkgs.nixlore.dev> <374070.rc1923010394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374070#discussion_r1931181882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374070#discussion_r1931183590
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/misc/recyclarr.nix b/nixos/modules/services/misc/recyclarr.nix
 > @@ -0,0 +1,141 @@
 > [...]
-> +
-> +    command = mkOption {
-> +      type = types.str;
-> +      default = "sync";
-> +      description = "The recyclarr command to run (e.g., sync).";
+> +      type = types.path;
+> +      default = "/var/lib/recyclarr";
+> +      description = "Working directory for recyclarr.";
 > +    };
 > +
-> +    configFile = mkOption {
+> +    schedule = mkOption {
+> +      type = types.str;
+> +      default = "*-*-* 04:00:00"; # Every day at 4 AM
 
-Yeah, you can look at the PR I made to `nginx-sso` as an example.
+Sounds good to me.

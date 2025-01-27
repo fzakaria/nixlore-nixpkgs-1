@@ -1,47 +1,86 @@
-From: "CobaltCause" <CobaltCause@users.noreply.github.com>
+From: "Charles Hall" <charles@computer.surgery>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] serious-sans: drop
-Date: Mon, 27 Jan 2025 06:13:34 +0000
-Message-ID: <377216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] serious-sans: drop
+Date: Mon, 27 Jan 2025 06:13:35 +0000
+Message-ID: <377216.patch.f6d24e9f4803@nixpkgs.nixlore.dev>
+In-Reply-To: <377216@nixpkgs.nixlore.dev>
+References: <377216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377216/commits/f6d24e9f4803e6fcd0e7a85d54a00518e65bfd2c
 X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The font has renamed itself to Serious Shanns, but also I don't really like these newer changes so I'm not interested in continuing to package this font.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2505.section.md   |  2 ++
+ pkgs/by-name/se/serious-sans/package.nix      | 34 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ 3 files changed, 3 insertions(+), 34 deletions(-)
+ delete mode 100644 pkgs/by-name/se/serious-sans/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377216
-base-commit: 77efc48642865afdd057ba4a0ffe9650490aa46b
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 4b888f502d00..912714512726 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -229,6 +229,8 @@
+ 
+ - `poac` has been renamed to `cabinpkg` to match the upstream name change but an alias has been added. See the [new name announcement](https://github.com/orgs/cabinpkg/discussions/1052) for more details.
+ 
++- `serious-sans` has been removed because upstream changed its name to Serious Shanns, which is not currently packaged.
++
+ - `racket_7_9` has been removed, as it is insecure. It is recommended to use Racket 8 instead.
+ 
+ - `services.mongodb.initialRootPassword` has been replaced with the more secure option [`services.mongodb.initialRootPasswordFile`](#opt-services.mongodb.initialRootPasswordFile)
+diff --git a/pkgs/by-name/se/serious-sans/package.nix b/pkgs/by-name/se/serious-sans/package.nix
+deleted file mode 100644
+index 64159fc2d482..000000000000
+--- a/pkgs/by-name/se/serious-sans/package.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{
+-  stdenvNoCC,
+-  lib,
+-  fetchFromGitHub,
+-}:
+-
+-stdenvNoCC.mkDerivation {
+-  pname = "serious-sans";
+-  version = "unstable-2023-09-04";
+-
+-  src = fetchFromGitHub {
+-    owner = "kaBeech";
+-    repo = "serious-sans";
+-    rev = "a23f2b303fa3b1ec8788c5abba67b44ca5a3cc0a";
+-    hash = "sha256-sPb9ZVDTBaZHT0Q/I9OfP7BMYJXPBiKkebzKgUHNuZM=";
+-  };
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/share/fonts/serious-sans
+-    cp SeriousSans/*/* $out/share/fonts/serious-sans
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = {
+-    homepage = "https://github.com/kaBeech/serious-sans";
+-    description = "Legible monospace font for playful professionals";
+-    license = with lib.licenses; [ mit ];
+-    maintainers = with lib.maintainers; [ CobaltCause ];
+-    platforms = lib.platforms.all;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index c206664e0356..d8ddd54aa6c3 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1246,6 +1246,7 @@ mapAliases {
+   semeru-jre-bin-16 = throw "Semeru 16 has been removed as it has reached its end of life"; # Added 2024-08-01
+   sensu = throw "sensu has been removed as the upstream project is deprecated. Consider using `sensu-go`"; # Added 2024-10-28
+   serial-unit-testing = throw "'serial-unit-testing' has been removed due to lack of upstream maintenance"; # Added 2025-01-25
++  serious-sans = throw "'serious-sans' has been renamed to 'serious-shanns', which is not currently packaged"; # Added 2025-01-26
+   session-desktop-appimage = session-desktop;
+   sequoia = sequoia-sq; # Added 2023-06-26
+   sexp = sexpp; # Added 2023-07-03

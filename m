@@ -1,15 +1,31 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.libcst: use fetchCargoVendor
-Date: Mon, 27 Jan 2025 09:00:21 +0000
-Message-ID: <377144.c2615178592@nixpkgs.nixlore.dev>
-In-Reply-To: <377144@nixpkgs.nixlore.dev>
-References: <377144@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2025-01-27
+Date: Mon, 27 Jan 2025 09:02:56 +0000
+Message-ID: <377253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377144#issuecomment-2615178592
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is already done on stagingc.
+##### Helpful links
+
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/371501
+- next staging-next: #380680
+
+##### Important breakages
+_nothing so far_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/377253
+base-commit: 29c58cf78dc44b209e40e037b280cbbfc015ef39

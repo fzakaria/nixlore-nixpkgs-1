@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] 2025-01-19: major updates
-Date: Mon, 27 Jan 2025 16:15:55 +0000
-Message-ID: <375144.c2616196059@nixpkgs.nixlore.dev>
-In-Reply-To: <375144@nixpkgs.nixlore.dev>
-References: <375144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-24.11] sunshine: 0.23.1 -> 2025.118.151840
+Date: Mon, 27 Jan 2025 17:21:40 +0000
+Message-ID: <375532.merged.1737998500@nixpkgs.nixlore.dev>
+In-Reply-To: <375532@nixpkgs.nixlore.dev>
+References: <375532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144#issuecomment-2616196059
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375532
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @mweinelt !
+Merged into release-24.11 as 9ca84cb88b67c0cf7b89e3215371a04624f3cfd7.

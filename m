@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glooctl: 1.18.5 -> 1.18.6
-Date: Mon, 27 Jan 2025 20:49:44 +0000
-Message-ID: <377286.merged.1738010984@nixpkgs.nixlore.dev>
-In-Reply-To: <377286@nixpkgs.nixlore.dev>
-References: <377286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomino: 1.5.0 -> 1.6.0
+Date: Mon, 27 Jan 2025 20:50:16 +0000
+Message-ID: <377282.r2576526295@nixpkgs.nixlore.dev>
+In-Reply-To: <377282@nixpkgs.nixlore.dev>
+References: <377282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377282#pullrequestreview-2576526295
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 262f4bbbc25455c7b7301a7282bc45bba4d36d34.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

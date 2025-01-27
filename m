@@ -1,24 +1,24 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nixVersions.nix_2_26: init at 2.26.1
-Date: Mon, 27 Jan 2025 13:30:41 +0000
-Message-ID: <375856.rc1930532709@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jan 2025 13:30:49 +0000
+Message-ID: <375856.rc1930532860@nixpkgs.nixlore.dev>
 In-Reply-To: <375856.patch.062c34cdace4@nixpkgs.nixlore.dev>
 References: <375856@nixpkgs.nixlore.dev> <375856.patch.062c34cdace4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375856#discussion_r1930532709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375856#discussion_r1930532860
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/2_26/src/libstore/package.nix b/pkgs/tools/package-management/nix/2_26/src/libstore/package.nix
-> @@ -0,0 +1,100 @@
+> diff --git a/pkgs/tools/package-management/nix/2_26/src/libutil-c/package.nix b/pkgs/tools/package-management/nix/2_26/src/libutil-c/package.nix
+> @@ -0,0 +1,52 @@
 > [...]
 > +in
 > +
 > +mkMesonLibrary (finalAttrs: {
-> +  pname = "nix-store";
+> +  pname = "nix-util-c";
 > +  inherit version;
 > +
 > +  workDir = ./.;

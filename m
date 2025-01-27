@@ -1,43 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python313Packages.fs: fix pyftplib>=1.5.10 compat
-Date: Mon, 27 Jan 2025 09:03:16 +0000
-Message-ID: <377253.patch.4d7e53b8e9be@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python313Packages.matptloblib: relax meson-python
+Date: Mon, 27 Jan 2025 09:03:17 +0000
+Message-ID: <377253.patch.449e8b9d11ec@nixpkgs.nixlore.dev>
 In-Reply-To: <377253@nixpkgs.nixlore.dev>
 References: <377253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/4d7e53b8e9be773097c613bff41ad857b0cbcdb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/449e8b9d11ec1723a21f9db4802f9952fff83327
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+and bump the minimal version to 3.10.
 ---
- pkgs/development/python-modules/fs/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/matplotlib/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/fs/default.nix b/pkgs/development/python-modules/fs/default.nix
-index f67bb186ab6f..1d9031fabc6b 100644
---- a/pkgs/development/python-modules/fs/default.nix
-+++ b/pkgs/development/python-modules/fs/default.nix
-@@ -8,7 +8,6 @@
-   psutil,
-   pyftpdlib,
-   pytestCheckHook,
--  pythonAtLeast,
-   pythonOlder,
-   pytz,
-   setuptools,
-@@ -27,6 +26,12 @@ buildPythonPackage rec {
-     hash = "sha256-rpfH1RIT9LcLapWCklMCiQkN46fhWEHhCPvhRPBp0xM=";
-   };
+diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
+index b7c35d59a93c..06078a2b9b4f 100644
+--- a/pkgs/development/python-modules/matplotlib/default.nix
++++ b/pkgs/development/python-modules/matplotlib/default.nix
+@@ -93,7 +93,7 @@ buildPythonPackage rec {
+   pname = "matplotlib";
+   pyproject = true;
  
-+  postPatch = ''
-+    # https://github.com/PyFilesystem/pyfilesystem2/pull/591
-+    substituteInPlace tests/test_ftpfs.py \
-+      --replace ThreadedTestFTPd FtpdThreadWrapper
-+  '';
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.10";
+ 
+   src = fetchPypi {
+     inherit pname version;
+@@ -110,6 +110,9 @@ buildPythonPackage rec {
+   # script.
+   postPatch =
+     ''
++      substituteInPlace pyproject.toml \
++        --replace-fail "meson-python>=0.13.1,<0.17.0" meson-python
 +
-   build-system = [ setuptools ];
- 
-   dependencies = [
+       patchShebangs tools
+     ''
+     + lib.optionalString (stdenv.hostPlatform.isLinux && interactive) ''

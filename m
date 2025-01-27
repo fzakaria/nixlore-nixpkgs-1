@@ -1,57 +1,54 @@
-From: "CheezuzCrust" <CheezuzCrust@users.noreply.github.com>
+From: "ForgottenBeast" <ForgottenBeast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update Request: vscode-extensions.ms-vscode.cpptools add darwin support
-Date: Mon, 27 Jan 2025 12:41:16 +0000
-Message-ID: <377294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vanguards: init at 0.3.1
+Date: Mon, 27 Jan 2025 12:44:24 +0000
+Message-ID: <377105.c2615664628@nixpkgs.nixlore.dev>
+In-Reply-To: <377105@nixpkgs.nixlore.dev>
+References: <377105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377294
-X-GitHub-Login: CheezuzCrust
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377105#issuecomment-2615664628
+X-GitHub-Login: ForgottenBeast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> To fix the circular import error, try: (`postPatch` is relevant here)
+> 
+> ```
+> { python312Packages, fetchFromGitHub, lib }:
+> python312Packages.buildPythonApplication rec {
+>   pname = "vanguards";
+>   version = "0.3.1";
+> 
+>   dependencies = [ python312Packages.stem ];
+>   #tries to access the network during the tests, which fails
+>   doCheck = false;
+> 
+>   src = fetchFromGitHub {
+>     owner = "mikeperry-tor";
+>     repo = pname;
+>     rev = "8132fa0e556fbcbb3538ff9b48a2180c0c5e8fbd";
+>     sha256 = "sha256-XauSTgoH6zXv2DXyX2lQc6gy6Ysm41fKnyuWZ3hj7kI=";
+>   };
+>   patches = [
+>     ./python-3.12.patch
+>     ./store-state-in-var-lib-tor.patch
+>   ];
+>   postPatch = ''
+>     substituteInPlace src/vanguards/main.py --replace-fail \
+>       'import stem.response.events' 'import stem.socket; import stem.control; import stem.response.events'
+>   '';
+> 
+>   meta = {
+>     maintainers = with lib.maintainers; [ ForgottenBeast ];
+>     mainProgram = "vanguards";
+>     license = lib.licenses.mit;
+>     description = ''
+>       Runs alongside tor and interacts with its control port
+>       in order to protect and alert against guard node attacks on hidden services
+>     '';
+>   };
+> }
+> ```
 
-- Unstable (25.05)
-
-### Package name
-
-vscode-extensions.ms-vscode.cpptools
-
-### Upstream version
-
-1.22.2
-
-### Nixpkgs version
-
-1.22.2
-
-### Changelog
-
-_No response_
-
-### Notify maintainers
-
-@jraygauthier @StarGate01 
-
-This vscode extension does not work for darwin, despite being available on the vscode extension marketplace and being compatible with MacOS.
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/377294
+thanks, that did it! I have never used substituteInPlace before

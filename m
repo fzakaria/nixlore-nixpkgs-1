@@ -1,30 +1,28 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/25] compactor: fix race condition while installing
-Date: Mon, 27 Jan 2025 21:50:09 +0000
-Message-ID: <377415.patch.ac31aa678e05@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/25] gitlab: bump bundler lockfile version to fix build
+Date: Mon, 27 Jan 2025 21:50:10 +0000
+Message-ID: <377415.patch.e43fedd4206f@nixpkgs.nixlore.dev>
 In-Reply-To: <377415@nixpkgs.nixlore.dev>
 References: <377415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377415/commits/ac31aa678e05f23e3c7646e4bcd4bfb97abdee31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377415/commits/e43fedd4206f141f7f10d444b2dbad3cac268025
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/compactor/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../applications/version-management/gitlab/rubyEnv/Gemfile.lock | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/compactor/default.nix b/pkgs/applications/networking/compactor/default.nix
-index 0486ade9b512..f729420cee65 100644
---- a/pkgs/applications/networking/compactor/default.nix
-+++ b/pkgs/applications/networking/compactor/default.nix
-@@ -73,6 +73,7 @@ stdenv.mkDerivation rec {
-     "--with-boost=${boost186.dev}"
-   ];
-   enableParallelBuilding = true;
-+  enableParallelInstalling = false; # race conditions when installing
+diff --git a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
+index 99980a1e1587..c61b6ab26e22 100644
+--- a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
++++ b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
+@@ -2360,4 +2360,4 @@ DEPENDENCIES
+   yajl-ruby (~> 1.4.3)
  
-   doCheck = !stdenv.hostPlatform.isDarwin; # check-dnstap.sh failing on Darwin
-   nativeCheckInputs = [
+ BUNDLED WITH
+-   2.5.22
++   2.6.2

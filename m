@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anevicon: remove
-Date: Mon, 27 Jan 2025 19:02:13 +0000
-Message-ID: <377098.merged.1738004533@nixpkgs.nixlore.dev>
-In-Reply-To: <377098@nixpkgs.nixlore.dev>
-References: <377098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdftowrite: init at 2021.05.03
+Date: Mon, 27 Jan 2025 19:05:32 +0000
+Message-ID: <377379.c2616663026@nixpkgs.nixlore.dev>
+In-Reply-To: <377379@nixpkgs.nixlore.dev>
+References: <377379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377098
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377379#issuecomment-2616663026
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6dac74e9f2e2f1ef4e312d2ecacf551ab4b54747.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377379`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pdftowrite
+- pdftowrite.dist

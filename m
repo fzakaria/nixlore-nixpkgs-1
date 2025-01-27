@@ -1,54 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python313Packages.msal-extensions: fix build, enable tests
-Date: Mon, 27 Jan 2025 09:03:45 +0000
-Message-ID: <377253.patch.2d2b346eef19@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python313Packages.hypercorn: fix tests with httpx 0.28.0
+Date: Mon, 27 Jan 2025 09:03:46 +0000
+Message-ID: <377253.patch.e8d9b81b3e18@nixpkgs.nixlore.dev>
 In-Reply-To: <377253@nixpkgs.nixlore.dev>
 References: <377253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/2d2b346eef19ec10033f4033168e5081c9b43673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/e8d9b81b3e18523fa40ca2b12a60443b18b20da3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/msal-extensions/default.nix      | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/hypercorn/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/msal-extensions/default.nix b/pkgs/development/python-modules/msal-extensions/default.nix
-index 2d996e77ffd2..cedd3f2a1c38 100644
---- a/pkgs/development/python-modules/msal-extensions/default.nix
-+++ b/pkgs/development/python-modules/msal-extensions/default.nix
-@@ -6,6 +6,7 @@
-   portalocker,
-   setuptools,
+diff --git a/pkgs/development/python-modules/hypercorn/default.nix b/pkgs/development/python-modules/hypercorn/default.nix
+index 26c134aa5e30..30f4d0f0cbab 100644
+--- a/pkgs/development/python-modules/hypercorn/default.nix
++++ b/pkgs/development/python-modules/hypercorn/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
    pythonOlder,
-+  pytestCheckHook,
- }:
+   aioquic,
++  cacert,
+   h11,
+   h2,
+   httpx,
+@@ -57,6 +58,11 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ] ++ lib.flatten (lib.attrValues optional-dependencies);
  
- buildPythonPackage rec {
-@@ -24,13 +25,21 @@ buildPythonPackage rec {
- 
-   build-system = [ setuptools ];
- 
-+  pythonRelaxDeps = [ "portalocker" ];
++  preCheck = ''
++    # httpx since 0.28.0+ depends on SSL_CERT_FILE
++    SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
++  '';
 +
-   dependencies = [
-     msal
-     portalocker
-   ];
+   __darwinAllowLocalNetworking = true;
  
--  # No tests found
--  doCheck = false;
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  disabledTests = [
-+    # `from gi.repository import Secret` fails to find libsecret
-+    "test_token_cache_roundtrip_with_persistence_builder"
-+    "test_libsecret_persistence"
-+    "test_nonexistent_libsecret_persistence"
-+  ];
- 
-   pythonImportsCheck = [ "msal_extensions" ];
- 
+   pythonImportsCheck = [ "hypercorn" ];

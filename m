@@ -1,45 +1,56 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harper: 0.17.0 -> 0.18.0
-Date: Mon, 27 Jan 2025 22:44:23 +0000
-Message-ID: <377425.patch.0f2e751aa4fb@nixpkgs.nixlore.dev>
-In-Reply-To: <377425@nixpkgs.nixlore.dev>
-References: <377425@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_jellyfin(-web)_10.10.3_=E2=86=92_10.10.5?=
+Date: Mon, 27 Jan 2025 22:46:58 +0000
+Message-ID: <377426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377425/commits/0f2e751aa4fb7bb6cf543cf958e5c2f63fdbfb75
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377426
+X-GitHub-Login: Noodlez1232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Automattic/harper/compare/v0.17.0...v0.18.0
+### Nixpkgs version
 
-Changelog: https://github.com/Automattic/harper/releases/tag/v0.18.0
+- Unstable (25.05)
+
+### Package name
+
+jellyfin
+
+### Upstream version
+
+10.10.5
+
+### Nixpkgs version
+
+10.10.3
+
+### Changelog
+
+https://github.com/jellyfin/jellyfin/releases/tag/v10.10.5
+
+### Notify maintainers
+
+
 ---
- pkgs/by-name/ha/harper/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ha/harper/package.nix b/pkgs/by-name/ha/harper/package.nix
-index b36e969e71fb..2064ddb337db 100644
---- a/pkgs/by-name/ha/harper/package.nix
-+++ b/pkgs/by-name/ha/harper/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "harper";
--  version = "0.17.0";
-+  version = "0.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "Automattic";
-     repo = "harper";
-     rev = "v${version}";
--    hash = "sha256-cUN7e82CncDzA9m+pcvtrAn10E6AYaMcAuu6hpt85tA=";
-+    hash = "sha256-phwFwrRuMPWPaPKi41G/YQfiRWFfNCir9478VrGckWI=";
-   };
- 
--  cargoHash = "sha256-lo3Ye7u26xLqlu/R4klYd2X9G73119XtWaJzVkl85+g=";
-+  cargoHash = "sha256-o2ydYm4ARA7NLcsNtN8oXiVaIv3D+RhW4tC5Btwd4nY=";
- 
-   meta = {
-     description = "Grammar Checker for Developers";
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+@nyanloutre @minijackson @purcell @jojosch 
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/377426

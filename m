@@ -1,27 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aerc: refactor and adopt
-Date: Mon, 27 Jan 2025 14:08:51 +0000
-Message-ID: <376879.rc1930589145@nixpkgs.nixlore.dev>
-In-Reply-To: <376879.patch.9dbe664d61ec@nixpkgs.nixlore.dev>
-References: <376879@nixpkgs.nixlore.dev> <376879.patch.9dbe664d61ec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] various: replace substituteAll with replaceVars (left-overs for staging)
+Date: Mon, 27 Jan 2025 14:09:29 +0000
+Message-ID: <377017.merged.1737986969@nixpkgs.nixlore.dev>
+In-Reply-To: <377017@nixpkgs.nixlore.dev>
+References: <377017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376879#discussion_r1930589145
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377017
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ae/aerc/package.nix b/pkgs/by-name/ae/aerc/package.nix
-> @@ -85,12 +82,19 @@ buildGoModule rec {
-> [...]
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
->      description = "Email client for your terminal";
->      homepage = "https://aerc-mail.org/";
-> -    maintainers = [ ];
-> +    changelog = "https://git.sr.ht/~rjarry/aerc/tree/${version}/item/CHANGELOG.md";
-> +    maintainers = with lib.maintainers; [ defelo ];
-
-Could you please add me to maintainers as well? I use aerc daily.
+Merged into staging as 369b3deee099f8ac89657c8a72200d8e47aa40dd.

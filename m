@@ -1,22 +1,17 @@
-From: "ShaddyDC" <ShaddyDC@users.noreply.github.com>
+From: "aprilthepink" <aprilthepink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.openusd: 24.08 -> 24.11
-Date: Mon, 27 Jan 2025 15:08:50 +0000
-Message-ID: <376119.rc1930686756@nixpkgs.nixlore.dev>
-In-Reply-To: <376119.rc1929725326@nixpkgs.nixlore.dev>
-References: <376119@nixpkgs.nixlore.dev> <376119.rc1929725326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: remove linuxPackages.zfs alias
+Date: Mon, 27 Jan 2025 15:11:12 +0000
+Message-ID: <376115.c2616024106@nixpkgs.nixlore.dev>
+In-Reply-To: <376115@nixpkgs.nixlore.dev>
+References: <376115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376119#discussion_r1930686756
-X-GitHub-Login: ShaddyDC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376115#issuecomment-2616024106
+X-GitHub-Login: aprilthepink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/openusd/default.nix b/pkgs/development/python-modules/openusd/default.nix
-> @@ -153,7 +151,6 @@ buildPythonPackage rec {
->  
->    propagatedBuildInputs =
->      [
-> -      boost
+> Well the upside perhaps is that [your code](https://github.com/zuzeos/zuzeos/blob/5af7f6512f22fea3290e69b23a232020cb696aef/system/spacecore/.nix#L8) that was+is there is unreliable as it doesn’t test against the ZFS actually being used. Use e.g. `kPkgs.${config.boot.zfs.package.kernelModuleAttribute}.meta.broken` as in [the wiki](https://wiki.nixos.org/wiki/ZFS#Selecting_the_latest_ZFS-compatible_Kernel).
 
-huh, colour me surprised! can confirm that it builds for me locally after adding that back
+my code is from the wiki, btw, i belive

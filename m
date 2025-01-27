@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cyclopts: 3.3.0 -> 3.3.1
-Date: Mon, 27 Jan 2025 19:07:18 +0000
-Message-ID: <376446.merged.1738004838@nixpkgs.nixlore.dev>
-In-Reply-To: <376446@nixpkgs.nixlore.dev>
-References: <376446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netbox_4_2: init
+Date: Mon, 27 Jan 2025 19:22:41 +0000
+Message-ID: <376100.c2616699467@nixpkgs.nixlore.dev>
+In-Reply-To: <376100@nixpkgs.nixlore.dev>
+References: <376100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376446
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376100#issuecomment-2616699467
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92fdd40ff9b2ecb8b5986b8b6235fa39a0a37441.
+https://github.com/NixOS/nixpkgs/pull/377262 & https://github.com/NixOS/nixpkgs/pull/374081 can be merged after this pr has been merged; floorplan plugin is already packaged for 4.2 (by mistake, I oversaw this, when I suggested you to update your pr, instead of making a new one xD)

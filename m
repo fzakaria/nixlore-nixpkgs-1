@@ -1,67 +1,56 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python313Packages.pytest-aiohttp: 1.0.5 -> 1.1.0
-Date: Mon, 27 Jan 2025 09:04:00 +0000
-Message-ID: <377253.patch.06252e5ec442@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python313Packages.accelerate: disable unsupported tests
+Date: Mon, 27 Jan 2025 09:04:01 +0000
+Message-ID: <377253.patch.02eb91ebd4ca@nixpkgs.nixlore.dev>
 In-Reply-To: <377253@nixpkgs.nixlore.dev>
 References: <377253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/06252e5ec442039e81e10f75be16eb3c657f1e36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/02eb91ebd4ca8159f0d398f37b180acec8578d15
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aio-libs/pytest-aiohttp/compare/refs/tags/v1.0.5...v1.1.0
-
-Changelog: https://github.com/aio-libs/pytest-aiohttp/blob/refs/tags/v1.1.0/CHANGES.rst
+and finally migrate to pytest 8.
 ---
- .../python-modules/pytest-aiohttp/default.nix       | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ .../development/python-modules/accelerate/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-aiohttp/default.nix b/pkgs/development/python-modules/pytest-aiohttp/default.nix
-index c38ff23b6543..5ef7d3de55ae 100644
---- a/pkgs/development/python-modules/pytest-aiohttp/default.nix
-+++ b/pkgs/development/python-modules/pytest-aiohttp/default.nix
-@@ -4,7 +4,6 @@
-   fetchFromGitHub,
-   setuptools,
-   setuptools-scm,
--  wheel,
-   aiohttp,
-   pytest,
-   pytest-asyncio,
-@@ -13,9 +12,8 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-aiohttp";
--  version = "1.0.5";
--
--  format = "pyproject";
-+  version = "1.1.0";
-+  pyproject = true;
- 
-   __darwinAllowLocalNetworking = true;
- 
-@@ -23,18 +21,17 @@ buildPythonPackage rec {
-     owner = "aio-libs";
-     repo = "pytest-aiohttp";
-     tag = "v${version}";
--    hash = "sha256-UACf0frMTOAgSsXQ0oqROHKR1zn4OfLPhd9MwBK002Y=";
-+    hash = "sha256-5xUY3SVaoZzCZE/qfAP4R49HbtBMYj5jMN5viLEzEkM=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-     setuptools-scm
--    wheel
+diff --git a/pkgs/development/python-modules/accelerate/default.nix b/pkgs/development/python-modules/accelerate/default.nix
+index ca17eda23dcb..74ab18740c0e 100644
+--- a/pkgs/development/python-modules/accelerate/default.nix
++++ b/pkgs/development/python-modules/accelerate/default.nix
+@@ -23,7 +23,7 @@
+   # tests
+   evaluate,
+   parameterized,
+-  pytest7CheckHook,
++  pytestCheckHook,
+   transformers,
+   config,
+   cudatoolkit,
+@@ -58,7 +58,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     evaluate
+     parameterized
+-    pytest7CheckHook
++    pytestCheckHook
+     transformers
    ];
- 
-   buildInputs = [ pytest ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     aiohttp
-     pytest-asyncio
-   ];
+   preCheck =
+@@ -92,10 +92,11 @@ buildPythonPackage rec {
+       # set the environment variable, CC, which conflicts with standard environment
+       "test_patch_environment_key_exists"
+     ]
+-    ++ lib.optionals (pythonAtLeast "3.12") [
+-      # RuntimeError: Dynamo is not supported on Python 3.12+
++    ++ lib.optionals (pythonAtLeast "3.13") [
++      # RuntimeError: Dynamo is not supported on Python 3.13+
++      "test_can_unwrap_distributed_compiled_model_keep_torch_compile"
++      "test_can_unwrap_distributed_compiled_model_remove_torch_compile"
+       "test_convert_to_fp32"
+-      "test_dynamo_extract_model"
+       "test_send_to_device_compiles"
+     ]
+     ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [

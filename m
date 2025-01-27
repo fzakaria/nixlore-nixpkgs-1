@@ -1,15 +1,26 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serious-sans: drop
-Date: Mon, 27 Jan 2025 08:49:47 +0000
-Message-ID: <377216.c2615155855@nixpkgs.nixlore.dev>
-In-Reply-To: <377216@nixpkgs.nixlore.dev>
-References: <377216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm_10: 10.0.0 -> 10.1.0
+Date: Mon, 27 Jan 2025 08:52:03 +0000
+Message-ID: <377169.c2615160601@nixpkgs.nixlore.dev>
+In-Reply-To: <377169@nixpkgs.nixlore.dev>
+References: <377169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377216#issuecomment-2615155855
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377169#issuecomment-2615160601
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please add an according note to `nixos/doc/manual/release-notes/rl-2505.section.md`. It's also possible to just drop yourself as maintainer and leaving it without any designated maintainers for now, waiting for someone else to pick it up, but seeing the upstream name changed, updating it would involve changing the package name, build script, repository... making it essentially a new package. So I'm impartial to removing the font package vs leaving it without a maintainer.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377169`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pnpm (pnpm_10)

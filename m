@@ -1,17 +1,20 @@
-From: "amozeo" <amozeo@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/luksroot: add timeout option for devices
-Date: Fri, 24 Jan 2025 16:51:28 +0000
-Message-ID: <359882.c2612973411@nixpkgs.nixlore.dev>
-In-Reply-To: <359882@nixpkgs.nixlore.dev>
-References: <359882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] lib.packagesFromDirectoryRecursive: use explicit recursion, support nested scopes
+Date: Mon, 27 Jan 2025 14:18:20 +0000
+Message-ID: <359984.r2575564746@nixpkgs.nixlore.dev>
+In-Reply-To: <359984@nixpkgs.nixlore.dev>
+References: <359984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359882#issuecomment-2612973411
-X-GitHub-Login: amozeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359984#pullrequestreview-2575564746
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can't this be done via the systemd United way more easily?
+Approved.
 
-I don't understand question, I do not use systemd-init, so systemd flags regarding luks timout set in kernel argumens (I tried that) won't work
+Approving based on the changes. Still needs to be rebased to fix the conflicts and get rid of the fixup commits.
+Well done :tada:
+
+Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>

@@ -1,39 +1,58 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python3Packages.zipp: 3.20.2 -> 3.21.0
-Date: Mon, 27 Jan 2025 09:03:09 +0000
-Message-ID: <377253.patch.f7596891e74e@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python3Packages.zope-deprecation: 5.0 -> 5.1
+Date: Mon, 27 Jan 2025 09:03:10 +0000
+Message-ID: <377253.patch.90ed9ece8172@nixpkgs.nixlore.dev>
 In-Reply-To: <377253@nixpkgs.nixlore.dev>
 References: <377253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/f7596891e74ed495e8730fa792e88fc67729e7aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/90ed9ece8172705761dca3423af78c2895955d9f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/zopefoundation/zope.deprecation/blob/5.1/CHANGES.rst
 ---
- pkgs/development/python-modules/zipp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../zope-deprecation/default.nix               | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zipp/default.nix b/pkgs/development/python-modules/zipp/default.nix
-index 273606c8f3a6..d7b11ad7a8ab 100644
---- a/pkgs/development/python-modules/zipp/default.nix
-+++ b/pkgs/development/python-modules/zipp/default.nix
-@@ -11,14 +11,14 @@
- let
-   zipp = buildPythonPackage rec {
-     pname = "zipp";
--    version = "3.20.2";
-+    version = "3.21.0";
-     format = "pyproject";
+diff --git a/pkgs/development/python-modules/zope-deprecation/default.nix b/pkgs/development/python-modules/zope-deprecation/default.nix
+index 11d49f3c00de..70ab6d639f6f 100644
+--- a/pkgs/development/python-modules/zope-deprecation/default.nix
++++ b/pkgs/development/python-modules/zope-deprecation/default.nix
+@@ -1,22 +1,28 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   setuptools,
+   pytestCheckHook,
+ }:
  
-     disabled = pythonOlder "3.7";
+ buildPythonPackage rec {
+   pname = "zope-deprecation";
+-  version = "5.0";
++  version = "5.1";
+   pyproject = true;
  
-     src = fetchPypi {
-       inherit pname version;
--      hash = "sha256-vJ6yb0UG/aAbgbzeDKeBA7bmL5kbOB/sglQ1yDbtvCk=";
-+      hash = "sha256-LJlY9kMKIEA0GlLrYI7W3ZPvQ5LgL/4hlBfBsotd0fQ=";
-     };
+-  src = fetchPypi {
+-    pname = "zope.deprecation";
+-    inherit version;
+-    hash = "sha256-t8MtM5IDayFFxAsxA+cyLbaGYqsJtyZ6/hUyqdk/ZA8=";
++  src = fetchFromGitHub {
++    owner = "zopefoundation";
++    repo = "zope.deprecation";
++    tag = version;
++    hash = "sha256-5gqZuO3fGXkQl493QrvK7gl77mDteUp7tpo4DhSRI+o=";
+   };
  
-     nativeBuildInputs = [ setuptools-scm ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools <= 75.6.0" "setuptools"
++  '';
++
+   build-system = [ setuptools ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];

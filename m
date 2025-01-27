@@ -1,27 +1,30 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] multiqc: init at 1.26
-Date: Mon, 27 Jan 2025 20:29:40 +0000
-Message-ID: <372510.rc1931149418@nixpkgs.nixlore.dev>
-In-Reply-To: <372510.rc1929870227@nixpkgs.nixlore.dev>
-References: <372510@nixpkgs.nixlore.dev> <372510.rc1929870227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixt: 2.5.1 -> 2.6.0
+Date: Mon, 27 Jan 2025 21:57:07 +0000
+Message-ID: <372382.c2616981874@nixpkgs.nixlore.dev>
+In-Reply-To: <372382@nixpkgs.nixlore.dev>
+References: <372382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372510#discussion_r1931149418
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372382#issuecomment-2616981874
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/multiqc/package.nix b/pkgs/by-name/mu/multiqc/package.nix
-> @@ -0,0 +1,115 @@
-> [...]
-> +    chmod -R u+w ../test-data
-> +    ln -s ../test-data .
-> +    export PATH=$out/bin:$PATH
-> +  '';
-> +
-> +  nativeCheckInputs = with python3Packages; [
-> +    pytest
-> +    pytest-cov
+## `nixpkgs-review` result
 
-Corrected. Could you explain why is it better than pytest-cov ? Thanks
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372382`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- nixd
+- nixf
+- nixf.dev
+- nixt
+- nixt.dev

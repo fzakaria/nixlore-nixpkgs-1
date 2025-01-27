@@ -1,17 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [24.11] immich: 1.123.0 -> 1.125.6
-Date: Mon, 27 Jan 2025 11:13:40 +0000
-Message-ID: <377271.c2615471626@nixpkgs.nixlore.dev>
-In-Reply-To: <377271@nixpkgs.nixlore.dev>
-References: <377271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squid: add nixos test
+Date: Mon, 27 Jan 2025 11:14:15 +0000
+Message-ID: <377284.c2615472941@nixpkgs.nixlore.dev>
+In-Reply-To: <377284@nixpkgs.nixlore.dev>
+References: <377284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377271#issuecomment-2615471626
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377284#issuecomment-2615472941
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please cherry pick [d2145a1](https://github.com/NixOS/nixpkgs/commit/d2145a1ad8e92b33f02f21a4290a133129e150f3).
+To run this test interactively, use `nix-build . -A nixosTests.squid.driverInteractive`
 
-On 24.11, `nodejs` already points to `nodejs_20`. Therefore, that commit wouldn't do anything in 24.11.
+cc maintainer of squid: @7c6f434c

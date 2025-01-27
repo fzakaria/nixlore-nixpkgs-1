@@ -1,19 +1,19 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squid: add config validation
-Date: Mon, 27 Jan 2025 02:08:26 +0000
-Message-ID: <376759.c2614727651@nixpkgs.nixlore.dev>
-In-Reply-To: <376759@nixpkgs.nixlore.dev>
-References: <376759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jax: fix build on Darwin
+Date: Mon, 27 Jan 2025 03:01:27 +0000
+Message-ID: <376874.c2614765760@nixpkgs.nixlore.dev>
+In-Reply-To: <376874@nixpkgs.nixlore.dev>
+References: <376874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376759#issuecomment-2614727651
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376874#issuecomment-2614765760
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the thorough response and quick review.
+looks like it's building now. any objections to merging?
 
-I feel you pain with the overhead on tests (it hurts me on another project with ZFS) but they seem like the way to go for at least nixpkgs. They also do have some advantages when you embrace NixOS for everything.
+> FWIW jax builds are not stable on darwin, so I'm not surprised it failed (even with this fix). I have to run it a bunch of times to pass (regardless of this patch, tests seem to stuck at 98% execution for a long time, hogging all the memory). There's definitely more work on jax for darwin.
 
-I'll try to make a basic one for squid to make future updates/PRs easier to review.
+hmm do you have any other info about these failures? are they oom killed?

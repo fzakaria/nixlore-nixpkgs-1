@@ -1,40 +1,68 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "ionutnechita" <ionutnechita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waveterm: 0.10.4 -> 0.11.0
-Date: Mon, 27 Jan 2025 17:15:02 +0000
-Message-ID: <377355.patch.d2daaf0efaf6@nixpkgs.nixlore.dev>
-In-Reply-To: <377355@nixpkgs.nixlore.dev>
-References: <377355@nixpkgs.nixlore.dev>
+Subject: Package request: wildfly - JBoss Enterprise Application Platform
+Date: Mon, 27 Jan 2025 17:15:26 +0000
+Message-ID: <377356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377355/commits/d2daaf0efaf6577a7696c8de203804b62b48147a
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377356
+X-GitHub-Login: ionutnechita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/waveterm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/wa/waveterm/package.nix b/pkgs/by-name/wa/waveterm/package.nix
-index 9bda318b58fd..32308bb74821 100644
---- a/pkgs/by-name/wa/waveterm/package.nix
-+++ b/pkgs/by-name/wa/waveterm/package.nix
-@@ -33,7 +33,7 @@
- let
-   selectSystem = attrs: attrs.${stdenv.hostPlatform.system};
-   pname = "waveterm";
--  version = "0.10.4";
-+  version = "0.11.0";
- 
-   passthru.updateScript = ./update.sh;
- 
-@@ -64,7 +64,7 @@ let
-       fetchurl {
-         url = "https://github.com/wavetermdev/waveterm/releases/download/v${version}/waveterm-linux-${arch}-${version}.deb";
-         hash = selectSystem {
--          x86_64-linux = "sha256-dwBnRuskajMpfaBQ5zr19+CQ3A/qen2RtxmV7GnXx0E=";
-+          x86_64-linux = "sha256-4GKsO7gIQaIC7e7IH1QgIpXQqIX6NHyw8wXO0OWXRUI=";
-           aarch64-linux = "sha256-HfzvbAV8RkmuwvuBtgvHgzAslbejlPJJJO7juGSMm1o=";
-         };
-       };
+- Unstable (25.05)
+
+### Describe the package
+
+https://www.wildfly.org/
+A powerful, modular, & lightweight application server that helps you build amazing applications.
+https://www.wildfly.org/about/
+WildFly supports the latest standards for REST based data access, including JAX-RS 2, and JSON-P.
+
+Building on Jakarta EE provides rich enterprise capabilities in easy to consume frameworks that eliminate boilerplate and reduce technical burden.
+The quick boot of WildFly combined with the easy-to-use Arquillian framework allows for test driven development using the real environment your code will be running in. Your test code is separate and simply deployed along side your application where it has full access to server resources.
+
+https://github.com/wildfly/wildfly/releases/download/35.0.0.Final/wildfly-35.0.0.Final.tar.gz
+
+### Upstream homepage
+
+https://www.wildfly.org/
+
+### Source URL
+
+https://github.com/wildfly/wildfly/releases/download/35.0.0.Final/wildfly-35.0.0.Final-src.tar.gz
+
+### License
+
+Apache-2.0
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+JAVA EE
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/377356

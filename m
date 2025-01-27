@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lunacy: 10.10 -> 10.11
-Date: Mon, 27 Jan 2025 11:30:57 +0000
-Message-ID: <374224.c2615508949@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jan 2025 11:31:14 +0000
+Message-ID: <374224.c2615509595@nixpkgs.nixlore.dev>
 In-Reply-To: <374224@nixpkgs.nixlore.dev>
 References: <374224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374224#issuecomment-2615508949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374224#issuecomment-2615509595
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

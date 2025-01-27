@@ -1,49 +1,45 @@
 From: "C4 Patino" <c4patino@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] teamviewer: adding auto-update script
-Date: Mon, 27 Jan 2025 00:09:19 +0000
-Message-ID: <377171.patch.c10e0eb43ff3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] teamviewer: 15.54.3 -> 15.61.3
+Date: Mon, 27 Jan 2025 00:09:20 +0000
+Message-ID: <377171.patch.64631fa56e1e@nixpkgs.nixlore.dev>
 In-Reply-To: <377171@nixpkgs.nixlore.dev>
 References: <377171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377171/commits/c10e0eb43ff335c8b0ecddceca288e7551461498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377171/commits/64631fa56e1e7d7d3d7441717ad0f5fa26f8f4d8
 X-GitHub-Login: c4patino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding auto-updating through nix-update so that teamviewer automatically
-fetches the latest version. The package previously got out of date
-enough that newer clients were rejecting connections.
 ---
- pkgs/applications/networking/remote/teamviewer/default.nix | 2 ++
- .../networking/remote/teamviewer/update-teamviewer.sh      | 7 +++++++
- 2 files changed, 9 insertions(+)
- create mode 100755 pkgs/applications/networking/remote/teamviewer/update-teamviewer.sh
+ pkgs/applications/networking/remote/teamviewer/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
-index f9cdcd804b34..895955b161b9 100644
+index 895955b161b9..ede0aff09ae3 100644
 --- a/pkgs/applications/networking/remote/teamviewer/default.nix
 +++ b/pkgs/applications/networking/remote/teamviewer/default.nix
-@@ -152,6 +152,8 @@ mkDerivation rec {
-   dontWrapQtApps = true;
-   preferLocalBuild = true;
+@@ -30,7 +30,7 @@ mkDerivation rec {
+     "out"
+     "dev"
+   ];
+-  version = "15.54.3";
++  version = "15.61.3";
  
-+  passthru.updateScript = ./update-teamviewer.sh;
-+
-   meta = with lib; {
-     homepage = "https://www.teamviewer.com";
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-diff --git a/pkgs/applications/networking/remote/teamviewer/update-teamviewer.sh b/pkgs/applications/networking/remote/teamviewer/update-teamviewer.sh
-new file mode 100755
-index 000000000000..e8d2f681851a
---- /dev/null
-+++ b/pkgs/applications/networking/remote/teamviewer/update-teamviewer.sh
-@@ -0,0 +1,7 @@
-+#! /usr/bin/env nix-shell
-+#! nix-shell -i bash -p nix-update curl
-+
-+TEAMVIEWER_VER=$(curl -s https://www.teamviewer.com/en-us/download/linux/ | grep -oP 'Current version: <span data-dl-version-label>\K[0-9]+\.[0-9]+\.[0-9]+')
-+
-+nix-update --version "$TEAMVIEWER_VER" --system x86_64-linux teamviewer
-+nix-update --version "skip" --system aarch64-linux teamviewer
+   src =
+     let
+@@ -39,11 +39,11 @@ mkDerivation rec {
+     {
+       x86_64-linux = fetchurl {
+         url = "${base_url}/teamviewer_${version}_amd64.deb";
+-        hash = "sha256-41zVX2svomcRKu2ow1A/EeKojBIpABO4o2EZxappzgo=";
++        hash = "sha256-o7Em+QRW4TebRTJS5xjcx1M6KPh1ziB1j0fvlO+RYa4=";
+       };
+       aarch64-linux = fetchurl {
+         url = "${base_url}/teamviewer_${version}_arm64.deb";
+-        hash = "sha256-wuQYWeYgXW54/5dpiGzJxZ9JZDlUgFgCKq8Z4xV2HlI=";
++        hash = "sha256-LDByF4u9xZV1MYApBrnlNrUPndbDrQt6DKX+r8Kmq6k=";
+       };
+     }
+     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");

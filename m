@@ -1,32 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] pretix: fix vat-moss-fork dependency removal
-Date: Mon, 27 Jan 2025 09:04:13 +0000
-Message-ID: <377253.patch.e735237a2c9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] python313Packages.litellm: 1.59.7 -> 1.59.7
+Date: Mon, 27 Jan 2025 09:04:14 +0000
+Message-ID: <377253.patch.f71b6416b32d@nixpkgs.nixlore.dev>
 In-Reply-To: <377253@nixpkgs.nixlore.dev>
 References: <377253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/e735237a2c9da3a96bc3c84f5915efadf886e5ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/f71b6416b32d5ee7dfed9852d213f63858b05be0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently the package name normalization in the resulting wheel changed.
+https://github.com/BerriAI/litellm/releases/tag/v1.59.7
 ---
- pkgs/by-name/pr/pretix/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/litellm/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
-index 2cb5569135a5..93d9ed274177 100644
---- a/pkgs/by-name/pr/pretix/package.nix
-+++ b/pkgs/by-name/pr/pretix/package.nix
-@@ -107,7 +107,7 @@ python.pkgs.buildPythonApplication rec {
-   ];
+diff --git a/pkgs/development/python-modules/litellm/default.nix b/pkgs/development/python-modules/litellm/default.nix
+index 35148907d63c..83bd297b50af 100644
+--- a/pkgs/development/python-modules/litellm/default.nix
++++ b/pkgs/development/python-modules/litellm/default.nix
+@@ -37,7 +37,7 @@
  
-   pythonRemoveDeps = [
--    "vat-moss-forked" # we provide a patched vat-moss package
-+    "vat_moss_forked" # we provide a patched vat-moss package
-   ];
+ buildPythonPackage rec {
+   pname = "litellm";
+-  version = "1.59.0";
++  version = "1.59.7";
+   pyproject = true;
  
-   postPatch = ''
+   disabled = pythonOlder "3.8";
+@@ -46,11 +46,13 @@ buildPythonPackage rec {
+     owner = "BerriAI";
+     repo = "litellm";
+     tag = "v${version}";
+-    hash = "sha256-n2cOfMY9NnPtX2k7+B36fwp6fgphqmHQIqlpn1aPPyM=";
++    hash = "sha256-pz1dHvI01repDyyft/sjwhAYcDyFdv9DDYHgq546v1Q=";
+   };
+ 
+   build-system = [ poetry-core ];
+ 
++  pythonRelaxDeps = [ "httpx" ];
++
+   dependencies = [
+     aiohttp
+     click

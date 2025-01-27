@@ -1,64 +1,72 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python313Packages.django-polymorphic: fix django 5.1 compat
-Date: Mon, 27 Jan 2025 09:04:06 +0000
-Message-ID: <377253.patch.78b1ecb39d4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python312Packages.backports-shutil-which: init at 3.5.2
+Date: Mon, 27 Jan 2025 09:04:07 +0000
+Message-ID: <377253.patch.8bd41f05b54f@nixpkgs.nixlore.dev>
 In-Reply-To: <377253@nixpkgs.nixlore.dev>
 References: <377253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/78b1ecb39d4cb32507d772eaca69a011628fd38e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/8bd41f05b54fcc742dc2a6eab855d9189994ff97
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-polymorphic/default.nix            |  5 +++++
- .../django-5.1-compat.patch                   | 22 +++++++++++++++++++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-polymorphic/django-5.1-compat.patch
+ .../backports-shutil-which/default.nix        | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/backports-shutil-which/default.nix
 
-diff --git a/pkgs/development/python-modules/django-polymorphic/default.nix b/pkgs/development/python-modules/django-polymorphic/default.nix
-index 1f1aee7a7df8..ff2682c6d3e7 100644
---- a/pkgs/development/python-modules/django-polymorphic/default.nix
-+++ b/pkgs/development/python-modules/django-polymorphic/default.nix
-@@ -21,6 +21,11 @@ buildPythonPackage rec {
-     hash = "sha256-cEV9gnc9gLpAVmYkzSaQwDbgXsklMTq71edndDJeP9E=";
-   };
- 
-+  patches = [
-+    # https://github.com/jazzband/django-polymorphic/issues/616
-+    ./django-5.1-compat.patch
+diff --git a/pkgs/development/python-modules/backports-shutil-which/default.nix b/pkgs/development/python-modules/backports-shutil-which/default.nix
+new file mode 100644
+index 000000000000..3ac8cc7701ff
+--- /dev/null
++++ b/pkgs/development/python-modules/backports-shutil-which/default.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "backports-shutil-which";
++  version = "3.5.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "minrk";
++    repo = "backports.shutil_which";
++    tag = version;
++    hash = "sha256-smvBySS8Ek24y8X9DUGxF4AfJL2ZQ12xeDhEBsZRiP0=";
++  };
++
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
 +  ];
 +
-   build-system = [ setuptools ];
++  meta = {
++    description = "Backport of shutil.which from Python 3.3";
++    homepage = "https://github.com/minrk/backports.shutil_which";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8d5b66747c70..a475ed05df29 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1476,6 +1476,8 @@ self: super: with self; {
  
-   dependencies = [ django ];
-diff --git a/pkgs/development/python-modules/django-polymorphic/django-5.1-compat.patch b/pkgs/development/python-modules/django-polymorphic/django-5.1-compat.patch
-new file mode 100644
-index 000000000000..42976118728a
---- /dev/null
-+++ b/pkgs/development/python-modules/django-polymorphic/django-5.1-compat.patch
-@@ -0,0 +1,22 @@
-+From a2c48cedc45db52469b93b6fa7a5d50c6722586f Mon Sep 17 00:00:00 2001
-+From: Ben Gosney <bengosney@googlemail.com>
-+Date: Sun, 25 Aug 2024 14:49:33 +0100
-+Subject: [PATCH] fix(query): handle None
+   backports-entry-points-selectable = callPackage ../development/python-modules/backports-entry-points-selectable { };
+ 
++  backports-shutil-which = callPackage ../development/python-modules/backports-shutil-which { };
 +
-+---
-+ polymorphic/query.py | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/polymorphic/query.py b/polymorphic/query.py
-+index 8e93281a..2d2df6c3 100644
-+--- a/polymorphic/query.py
-++++ b/polymorphic/query.py
-+@@ -278,7 +278,7 @@ def tree_node_test___lookup(my_model, node):
-+             elif hasattr(a, "get_source_expressions"):
-+                 for source_expression in a.get_source_expressions():
-+                     test___lookup(source_expression)
-+-            else:
-++            elif a is not None:
-+                 assert "___" not in a.name, ___lookup_assert_msg
-+ 
-+         for a in args:
+   backports-strenum = callPackage ../development/python-modules/backports-strenum { };
+ 
+   backports-tarfile = callPackage ../development/python-modules/backports-tarfile { };

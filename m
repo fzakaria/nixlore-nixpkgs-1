@@ -1,30 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/pixivfe: init
-Date: Mon, 27 Jan 2025 13:13:03 +0000
-Message-ID: <308720.rc1930507803@nixpkgs.nixlore.dev>
-In-Reply-To: <308720.patch.0fb375753829@nixpkgs.nixlore.dev>
-References: <308720@nixpkgs.nixlore.dev> <308720.patch.0fb375753829@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jan 2025 13:50:57 +0000
+Message-ID: <308720.rc1930561862@nixpkgs.nixlore.dev>
+In-Reply-To: <308720.rc1930505090@nixpkgs.nixlore.dev>
+References: <308720@nixpkgs.nixlore.dev> <308720.rc1930505090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308720#discussion_r1930507803
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308720#discussion_r1930561862
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pixivfe/package.nix b/pkgs/by-name/pi/pixivfe/package.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/nixos/modules/services/web-apps/pixivfe.nix b/nixos/modules/services/web-apps/pixivfe.nix
+> @@ -0,0 +1,126 @@
 > [...]
-> +  pname = "pixivfe";
-> +  version = "2.11";
+> +      {
+> +        assertion = cfg.openFirewall -> (cfg.settings ? port);
+> +        message = ''
+> +          `servires.pixivfe.settings.port` must be specified for NixOS to open a port.
 > +
-> +  src = fetchFromGitea {
-> +    domain = "codeberg.org";
-> +    owner = "VnPower";
-> +    repo = "PixivFE";
-> +    rev = "v${version}";
+> +          See https://pixivfe-docs.pages.dev/hosting/configuration-options/ for more information.
+> +        '';
+> +      }
 
-```suggestion
-    tag = "v${version}";
-```
-you maybe need to rebase on master for this to work
+Sorry, I didn't understand this, can you explain?

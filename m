@@ -1,31 +1,41 @@
 From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] phpmd: switch to tag
-Date: Mon, 27 Jan 2025 14:37:22 +0000
-Message-ID: <377325.patch.169244f7b882@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] phpmd: add versionCheckHook
+Date: Mon, 27 Jan 2025 14:37:23 +0000
+Message-ID: <377325.patch.a42b52727edf@nixpkgs.nixlore.dev>
 In-Reply-To: <377325@nixpkgs.nixlore.dev>
 References: <377325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377325/commits/169244f7b882c07034b26dd92ddcc1ef05afbb82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377325/commits/a42b52727edfb2e9b85814a1dfdd5fe367c27005
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/phpmd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/php-packages/phpmd/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/development/php-packages/phpmd/default.nix b/pkgs/development/php-packages/phpmd/default.nix
-index 96372905ed32..7ced9637be06 100644
+index 7ced9637be06..419af98804aa 100644
 --- a/pkgs/development/php-packages/phpmd/default.nix
 +++ b/pkgs/development/php-packages/phpmd/default.nix
-@@ -11,7 +11,7 @@ php.buildComposerProject2 (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "phpmd";
-     repo = "phpmd";
--    rev = finalAttrs.version;
-+    tag = finalAttrs.version;
-     hash = "sha256-nTuJGzOZnkqrfE9R9Vujz/zGJRLlj8+yRZmmnxWrieQ=";
-   };
+@@ -2,6 +2,7 @@
+   lib,
+   fetchFromGitHub,
+   php,
++  versionCheckHook,
+ }:
  
+ php.buildComposerProject2 (finalAttrs: {
+@@ -20,6 +21,10 @@ php.buildComposerProject2 (finalAttrs: {
+   composerLock = ./composer.lock;
+   vendorHash = "sha256-AahAs3Gq1OQ+CW3+rU8NnWcR3hKzVNq7s3llsO4mQ38=";
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
+   meta = {
+     changelog = "https://github.com/phpmd/phpmd/releases/tag/${finalAttrs.version}";
+     description = "PHP code quality analyzer";

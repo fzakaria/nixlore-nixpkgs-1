@@ -1,12 +1,12 @@
 From: "Ivy Fan-Chiang" <dev@ivyfanchiang.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] vscode-extensions.dendron.dendron-snippet-maker: init at 0.1.6
-Date: Mon, 27 Jan 2025 22:24:31 +0000
-Message-ID: <377422.patch.c6eb1703ea60@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] vscode-extensions.dendron.adjust-heading-level: init at 0.1.0
+Date: Mon, 27 Jan 2025 22:24:32 +0000
+Message-ID: <377422.patch.9b27db7b2279@nixpkgs.nixlore.dev>
 In-Reply-To: <377422@nixpkgs.nixlore.dev>
 References: <377422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377422/commits/c6eb1703ea60b5d1b6bb8e47159589905decc5aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377422/commits/9b27db7b22791ddb089958deb3eff4117614b66b
 X-GitHub-Login: hexadecimalDinosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,43 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../editors/vscode/extensions/default.nix       |  2 ++
- .../dendron.dendron-snippet-maker/default.nix   | 17 +++++++++++++++++
+ .../dendron.adjust-heading-level/default.nix    | 17 +++++++++++++++++
  2 files changed, 19 insertions(+)
- create mode 100644 pkgs/applications/editors/vscode/extensions/dendron.dendron-snippet-maker/default.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/dendron.adjust-heading-level/default.nix
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 9bc9093eae56..b6e82819bc60 100644
+index b6e82819bc60..d40ea3a2cdcf 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1322,6 +1322,8 @@ let
+@@ -1314,6 +1314,8 @@ let
+         };
+       };
  
-       dendron.dendron-paste-image = callPackage ./dendron.dendron-paste-image { };
- 
-+      dendron.dendron-snippet-maker = callPackage ./dendron.dendron-snippet-maker { };
++      dendron.adjust-heading-level = callPackage ./dendron.adjust-heading-level { };
 +
-       denoland.vscode-deno = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "vscode-deno";
-diff --git a/pkgs/applications/editors/vscode/extensions/dendron.dendron-snippet-maker/default.nix b/pkgs/applications/editors/vscode/extensions/dendron.dendron-snippet-maker/default.nix
+       dendron.dendron = callPackage ./dendron.dendron { };
+ 
+       dendron.dendron-markdown-preview-enhanced =
+diff --git a/pkgs/applications/editors/vscode/extensions/dendron.adjust-heading-level/default.nix b/pkgs/applications/editors/vscode/extensions/dendron.adjust-heading-level/default.nix
 new file mode 100644
-index 000000000000..2088e4f2a7db
+index 000000000000..87cbe043f486
 --- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/dendron.dendron-snippet-maker/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/dendron.adjust-heading-level/default.nix
 @@ -0,0 +1,17 @@
 +{ lib, vscode-utils }:
 +
 +vscode-utils.buildVscodeMarketplaceExtension {
 +  mktplcRef = {
-+    name = "dendron-snippet-maker";
++    name = "adjust-heading-level";
 +    publisher = "dendron";
-+    version = "0.1.6";
-+    hash = "sha256-KOIbAt6EjqRGaqOlCV+HO9phR4tk2KV/+FMCefCKN+8=";
++    version = "0.1.0";
++    hash = "sha256-u50RJ7ETVFUC43mp94VJsR931b9REBaTyRhZE7muoLw=";
 +  };
 +  meta = {
-+    description = "Easily create markdown snippets. Used in Dendron but can also be used standalone.";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=dendron.dendron-snippet-maker";
-+    homepage = "https://github.com/dendronhq/easy-snippet-maker";
-+    license = lib.licenses.mit;
++    description = "A VSCode extension to adjust the heading level of the selected text";
++    downloadPage = "https://marketplace.visualstudio.com/items?itemName=dendron.adjust-heading-level";
++    homepage = "https://github.com/kevinslin/adjust-heading-level";
++    license = lib.licenses.asl20;
 +    maintainers = [ lib.maintainers.ivyfanchiang ];
 +  };
 +}

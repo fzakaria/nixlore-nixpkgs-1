@@ -1,15 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.1.43 -> 1.2.0
-Date: Mon, 27 Jan 2025 04:29:50 +0000
-Message-ID: <376054.merged.1737952190@nixpkgs.nixlore.dev>
-In-Reply-To: <376054@nixpkgs.nixlore.dev>
-References: <376054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apple-sdk: set dontCheckForBrokenSymlinks
+Date: Mon, 27 Jan 2025 07:20:04 +0000
+Message-ID: <376043.merged.1737962404@nixpkgs.nixlore.dev>
+In-Reply-To: <376043@nixpkgs.nixlore.dev>
+References: <376043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376054
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376043
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc7b0a89dbd830397bf834eb38d4e93f1d6a77ca.
+Merged into staging as 6edefd6e80c5546af1dfa469548e46dfaf2c8eb8.

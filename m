@@ -1,27 +1,18 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Modular services
-Date: Mon, 27 Jan 2025 15:44:23 +0000
-Message-ID: <372170.r2575653625@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jan 2025 16:01:18 +0000
+Message-ID: <372170.c2616157749@nixpkgs.nixlore.dev>
 In-Reply-To: <372170@nixpkgs.nixlore.dev>
 References: <372170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372170#pullrequestreview-2575653625
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372170#issuecomment-2616157749
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I like this change overall pretty much. I have the concern that services are now more difficult to discover since they have (even) more ways to be enabled now. So i hope we understand the significance that is going to be added with this PR and thinking that it really presses on the need of improved discoverability.
+But it's also certainly a step in the right direction, where people can find service via search.nixos.org more easily because the package also exports the service (should be shown and searchable). We should improve the discoverability in parallel to allow for such changes. But i wouldn't block on that happening first.
 
-Me and @hsjobeki looked at this together and only had some minor nits. We approve of this direction overall!
-
-We believe this can be merged without an RFC after resolving these discussion points that were brought up:
-- Perhaps having a brief guideline to describe best practices for services depending on other services (https://github.com/NixOS/nixpkgs/pull/372170#pullrequestreview-2537895236)
-- A better name for `system.services` that won't be confused with `systemd.services` (https://github.com/NixOS/nixpkgs/pull/372170#issuecomment-2578883361)
-
-We believe these points don't need to be addressed in this PR, but can be follow-up work:
-- Automated docs for the service-specific options (brought up in discussion with @hsjobeki)
-- Establishing best practices for config generation, "/etc", etc. (https://github.com/NixOS/nixpkgs/pull/372170#issuecomment-2604175388)
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+Also adding those services opens a new opportunity of abstracting away from systemd and getting closer to the actual user via the options that each specific service defines. Layered approach ontop of systemd or alternatives. While systemd might be a good interface for computer systems it is not always the best language towards configuring more high level or user oriented services.

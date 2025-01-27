@@ -1,17 +1,27 @@
 From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rustPlatform.importCargoLock: allow duplicated packages with git.
-Date: Mon, 27 Jan 2025 17:17:27 +0000
-Message-ID: <282798.c2616415313@nixpkgs.nixlore.dev>
-In-Reply-To: <282798@nixpkgs.nixlore.dev>
-References: <282798@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jan 2025 17:31:16 +0000
+Message-ID: <282798.rc1930926247@nixpkgs.nixlore.dev>
+In-Reply-To: <282798.patch.356c02d3c706@nixpkgs.nixlore.dev>
+References: <282798@nixpkgs.nixlore.dev> <282798.patch.356c02d3c706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282798#issuecomment-2616415313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282798#discussion_r1930926247
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But, since there are so few of these packages, it shouldn't be too hard to fix them.
+> diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
+> @@ -260,17 +287,34 @@ registry = "$registry"
+> [...]
+> +          fi
+> +          ln -s "$crate" $out/$gitdir/$(basename "$crate" | cut -c 34-)
+> +          # This is to handle the case of referencing a package with a relative path.
+> +          if [ ! -e "$out/$gitdir/$package_name" ] ; then
+> +            ln -s "$crate" "$out/$gitdir/$package_name"
+> +          fi
+> +        else
+> +          ln -s "$crate" $out/$(basename "$crate" | cut -c 34-)
 
-If you want to do the fixing yourself, I recommend not hardcoding `$cargoDepsCopy/registry/some-package-*`, but just using `$cargoDepsCopy/*/some-package-*`, so they won't depend on the exact naming.
+When is this branch reached?

@@ -1,13 +1,13 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] av1an: 0.4.3 -> 0.4.4
-Date: Mon, 27 Jan 2025 11:28:14 +0000
-Message-ID: <370509.rc1930376515@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jan 2025 16:50:28 +0000
+Message-ID: <370509.rc1930852195@nixpkgs.nixlore.dev>
 In-Reply-To: <370509.rc1920501307@nixpkgs.nixlore.dev>
 References: <370509@nixpkgs.nixlore.dev> <370509.rc1920501307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370509#discussion_r1930376515
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370509#discussion_r1930852195
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +      inherit (av1an-unwrapped) version;
 > +    };
 
-IMO, either is fine.
+Not a big deal for sure.
+Yet, the documentation encourages the use of `versionCheckHook` as it runs at build time and is thus harder to "miss".

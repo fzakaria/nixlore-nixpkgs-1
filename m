@@ -1,141 +1,79 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix accidental fetchCargoVendor conversion reverts
-Date: Mon, 27 Jan 2025 09:22:35 +0000
-Message-ID: <377259.patch.2edc5396d593@nixpkgs.nixlore.dev>
-In-Reply-To: <377259@nixpkgs.nixlore.dev>
-References: <377259@nixpkgs.nixlore.dev>
+Subject: free42: No GSettings schemas are installed on the system
+Date: Mon, 27 Jan 2025 09:23:09 +0000
+Message-ID: <377260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377259/commits/2edc5396d593947e981c0e60bc48e4e1e544a863
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377260
+X-GitHub-Login: elfenermarcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These changes were undone in a merge.  Hashes have been regenerated
-following the merge.
+### Nixpkgs version
 
-Fixes: 3d09bba98ddd ("Merge branch 'staging' into staging-next")
+- Stable (24.11)
+
+### Describe the bug
+
+Clicking "Import Programs..." or "Export Programs..." in free42 crashes the program (see log output). I think some dependency may be missing?
+
+### Steps to reproduce
+
+Open free42 (either binary or decimal version)
+Click: File -> Import Programs...
+Crash
+
+### Expected behaviour
+
+A file dialog pops up
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+(free42dec:10164): GLib-GIO-ERROR **: 10:15:07.038: No GSettings schemas are installed on the system
+Trace/breakpoint trap (core dumped)
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.10, NixOS, 24.11 (Vicuna), 24.11.713549.035f8c0853c2`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(root): `"nixos-24.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+
+### Notify maintainers
+
+@AndersonTorres 
 ---
- pkgs/by-name/ba/bacon/package.nix                     | 3 ++-
- pkgs/by-name/be/beancount-language-server/package.nix | 3 ++-
- pkgs/by-name/fl/flake-edit/package.nix                | 3 ++-
- pkgs/by-name/fw/fw/package.nix                        | 3 ++-
- pkgs/by-name/in/inori/package.nix                     | 3 ++-
- pkgs/by-name/ri/rip2/package.nix                      | 3 ++-
- pkgs/by-name/sn/sniffnet/package.nix                  | 3 ++-
- pkgs/development/tools/misc/texlab/default.nix        | 3 ++-
- 8 files changed, 16 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/ba/bacon/package.nix b/pkgs/by-name/ba/bacon/package.nix
-index 0e4b02fb8e06..7e742bdb7b83 100644
---- a/pkgs/by-name/ba/bacon/package.nix
-+++ b/pkgs/by-name/ba/bacon/package.nix
-@@ -20,7 +20,8 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-LnJlE4ostOl+pr+d7ZsAfKvG4C45qt4pedWpeiTchPU=";
-   };
- 
--  cargoHash = "sha256-KS1SXrRqjvRom2zZOaaZZOMK2CRUwVmtXC2ilDfaEG0=";
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-o+hTK/7hw2/gLwGm5TozfZZyi674h2p55E7yfprB9wU=";
- 
-   nativeBuildInputs = [
-     pkg-config
-diff --git a/pkgs/by-name/be/beancount-language-server/package.nix b/pkgs/by-name/be/beancount-language-server/package.nix
-index b8ec5cd3281d..aefdee98f3f8 100644
---- a/pkgs/by-name/be/beancount-language-server/package.nix
-+++ b/pkgs/by-name/be/beancount-language-server/package.nix
-@@ -15,7 +15,8 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-aqWenvNAdDL7B7J1hvt+JXT73SJJKu9KFlpUReOp3s4=";
-   };
- 
--  cargoHash = "sha256-4p/1sZldbbc/O2jo+PjrcComwExzzVCgDFIjWz9CfTY=";
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-h2y8h3rZABspyWXEWy4/me4NhlXzghC7KH1SyfDzGfI=";
- 
-   doInstallCheck = true;
-   postInstallCheck = ''
-diff --git a/pkgs/by-name/fl/flake-edit/package.nix b/pkgs/by-name/fl/flake-edit/package.nix
-index 62d015dc2166..b54936e1a895 100644
---- a/pkgs/by-name/fl/flake-edit/package.nix
-+++ b/pkgs/by-name/fl/flake-edit/package.nix
-@@ -21,7 +21,8 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-7n8WANm9AijZYI5nlnevLI+aZtV55teroeQIEld7tkE=";
-   };
- 
--  cargoHash = "sha256-LyASAwyiBiPZkrA1R0zgQbNbSeOmMDEydLk2YiGq2fM=";
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-hK79yHSneD9OFm+M+RPSfu6HW1MmdpcMLysPIKlFDv8=";
- 
-   nativeBuildInputs = [
-     installShellFiles
-diff --git a/pkgs/by-name/fw/fw/package.nix b/pkgs/by-name/fw/fw/package.nix
-index 0777fee87455..5bc5eb315ebd 100644
---- a/pkgs/by-name/fw/fw/package.nix
-+++ b/pkgs/by-name/fw/fw/package.nix
-@@ -21,7 +21,8 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-bq8N49qArdF0EFIGiK4lCsC0CZxwmeo0R8OiehrifTg=";
-   };
- 
--  cargoHash = "sha256-NnN1VT0odq+Qj2wIPIF3ZRObObyqlPknQais5e0SnKE=";
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-sU7PfD77Sqi1Vrq2DgkkBF1bzL8d+/csa60CtQ7itSQ=";
- 
-   nativeBuildInputs = [
-     pkg-config
-diff --git a/pkgs/by-name/in/inori/package.nix b/pkgs/by-name/in/inori/package.nix
-index e31f13ef239f..6d1ba33b652b 100644
---- a/pkgs/by-name/in/inori/package.nix
-+++ b/pkgs/by-name/in/inori/package.nix
-@@ -16,7 +16,8 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-g+OH8sjfByrVsI1KogkluvAqNyYz7Fba2aeJkFhCgPU=";
-   };
- 
--  cargoHash = "sha256-BSTl/eeK2DwkJ+qhcVJlnCMfxLuPdQdFEx5OPPMnSMs=";
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-YiGAOX2zxfjpLBzS7vlUlMG6cUHEAkdbm6z6P7ar064=";
- 
-   passthru.updateScript = nix-update-script { };
- 
-diff --git a/pkgs/by-name/ri/rip2/package.nix b/pkgs/by-name/ri/rip2/package.nix
-index e6e9ef0d79dd..d7da56c59c7c 100644
---- a/pkgs/by-name/ri/rip2/package.nix
-+++ b/pkgs/by-name/ri/rip2/package.nix
-@@ -19,7 +19,8 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-bwIvjpZgX95Vg14sU6JmYuWNHP38ZBM98ii/Rze+lqA=";
-   };
- 
--  cargoHash = "sha256-rzY0gMipvC5vYmKUJTVU8OSbmMQxtLIuizIIbrH6v4s=";
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-G4AlFICHkBzpVoXbKp8TIyUZ78bhwPxNNeQRMOxfq6o=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-diff --git a/pkgs/by-name/sn/sniffnet/package.nix b/pkgs/by-name/sn/sniffnet/package.nix
-index 3c22d0e8501f..7f64f2fe7e1a 100644
---- a/pkgs/by-name/sn/sniffnet/package.nix
-+++ b/pkgs/by-name/sn/sniffnet/package.nix
-@@ -27,7 +27,8 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-MWYCXLIv0euEHkfqZCxbfs1wFHkGIFk06wn7F8CIXx0=";
-   };
- 
--  cargoHash = "sha256-Jcre4pyRgt+JDX+GI5dvmmEhWwHwe3G4VCi/6FKU6w0=";
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-M7vIiGdH5+rdlqi603bfcXZavUAx2tU7+4sXb+QG+2g=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
-diff --git a/pkgs/development/tools/misc/texlab/default.nix b/pkgs/development/tools/misc/texlab/default.nix
-index 0e1b70d28b40..e909016a57d7 100644
---- a/pkgs/development/tools/misc/texlab/default.nix
-+++ b/pkgs/development/tools/misc/texlab/default.nix
-@@ -25,7 +25,8 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-3yMfacncGTqm07OmbNdj2gmkHnagN3urQFb7lCSxegg=";
-   };
- 
--  cargoHash = "sha256-LLRZ0UdExttpOMFwiTQ7IHrpmXYE2mvXvE0LfQ8/4KA=";
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-VYxpS0gJY4OiX1/AnBzbAo2yCo/u4UMUcFOiXMcq8Ms=";
- 
-   outputs = [ "out" ] ++ lib.optional (!isCross) "man";
- 
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/377260

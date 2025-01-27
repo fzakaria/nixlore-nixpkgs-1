@@ -1,15 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cadabra2: init at 2.5.14
-Date: Mon, 27 Jan 2025 03:13:53 +0000
-Message-ID: <376756.c2614775191@nixpkgs.nixlore.dev>
-In-Reply-To: <376756@nixpkgs.nixlore.dev>
-References: <376756@nixpkgs.nixlore.dev>
+Subject: Re: mongodb-ce-8.0.4: Did not find version 8.0.4 in the output of the command
+Date: Mon, 27 Jan 2025 03:41:50 +0000
+Message-ID: <377016.closed.1737949310@nixpkgs.nixlore.dev>
+In-Reply-To: <377016@nixpkgs.nixlore.dev>
+References: <377016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376756#issuecomment-2614775191
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377016
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Waiting https://github.com/kpeeters/cadabra2/pull/336~~
+Closed.

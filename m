@@ -1,40 +1,26 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netbox_4_2: init
-Date: Mon, 27 Jan 2025 19:40:52 +0000
-Message-ID: <376100.c2616734991@nixpkgs.nixlore.dev>
-In-Reply-To: <376100@nixpkgs.nixlore.dev>
-References: <376100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snx-rs: 2.2.3 -> 2.9.0
+Date: Mon, 27 Jan 2025 19:57:11 +0000
+Message-ID: <376344.rc1931113398@nixpkgs.nixlore.dev>
+In-Reply-To: <376344.patch.ac63b08e734e@nixpkgs.nixlore.dev>
+References: <376344@nixpkgs.nixlore.dev> <376344.patch.ac63b08e734e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376100#issuecomment-2616734991
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376344#discussion_r1931113398
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot for your PR!
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
 
-Package looks good, and nixpkgs-review is happy for me. However, a couple of things for making a complete migration to 4.2:
+There is a convention in nixpkgs to commit changes to the maintainers list as a separate commit. From CONTRIBUTING.md:
 
-- You need to add the `netbox_4_2` test, so that this line refers to a test that exists: `netbox = nixosTests.netbox_4_2;`
-- We need to set `netbox_4_2` as the new default version for new NixOS installations
-- We need to change the `netbox` alias to point to the new latest version 4.2
-- We need to remove the old `netbox_4_0` version
-- We need to document the breaking change upgrade in the release notes, so that users know that there is a breaking change, know where to find the NetBox release notes, and know how to upgrade their instance.
+> When adding yourself as maintainer in the same pull request, make a separate
+commit with the message `maintainers: add <handle>`.
+> Add the commit before those making changes to the package or module.
+See Nixpkgs Maintainers for details.
 
-Would you be okay with doing that?
+It makes it easier to filter the commit log, revert the changes to the package etc. when necessary. Could I bother you one last time to noe split the commit into two separate commits, first the maintainers commit, and then the update package commit?
 
-If you want detailed instructions, you can look at my last major upgrade PR of NetBox, the 2 commits after "netbox_4_1: init at 4.1.3": https://github.com/NixOS/nixpkgs/pull/331750/commits
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 376100`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- netbox_4_2
+For splitting a commit, one can use interactive rebase, beside other approaches. See [SO answer](https://stackoverflow.com/a/6217314), for example.

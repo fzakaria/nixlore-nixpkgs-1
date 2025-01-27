@@ -1,17 +1,27 @@
-From: "thefenriswolf" <thefenriswolf@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tensorman: unstable-2023-03-13 -> 0.1.0-unstable-2024-06-24; useFetchCargoVendor
-Date: Mon, 27 Jan 2025 15:47:31 +0000
-Message-ID: <376670.r2575811986@nixpkgs.nixlore.dev>
-In-Reply-To: <376670@nixpkgs.nixlore.dev>
-References: <376670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.355 -> 3.2.357
+Date: Mon, 27 Jan 2025 16:35:05 +0000
+Message-ID: <376936.c2616306600@nixpkgs.nixlore.dev>
+In-Reply-To: <376936@nixpkgs.nixlore.dev>
+References: <376936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376670#pullrequestreview-2575811986
-X-GitHub-Login: thefenriswolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376936#issuecomment-2616306600
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: thefenriswolf <thefenriswolf@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376936`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- checkov
+- checkov.dist

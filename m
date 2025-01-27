@@ -1,8 +1,8 @@
 From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: FreshRSS module hard dependent on Nginx
-Date: Thu, 23 Jan 2025 23:33:51 +0000
-Message-ID: <346219.reopened.1737675231@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jan 2025 20:39:02 +0000
+Message-ID: <346219.closed.1738010342@nixpkgs.nixlore.dev>
 In-Reply-To: <346219@nixpkgs.nixlore.dev>
 References: <346219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.

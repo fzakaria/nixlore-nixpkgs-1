@@ -1,27 +1,19 @@
 From: "omares" <omares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/recyclarr: init module
-Date: Mon, 27 Jan 2025 21:32:35 +0000
-Message-ID: <374070.rc1931214807@nixpkgs.nixlore.dev>
-In-Reply-To: <374070.rc1923009615@nixpkgs.nixlore.dev>
-References: <374070@nixpkgs.nixlore.dev> <374070.rc1923009615@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jan 2025 21:49:07 +0000
+Message-ID: <374070.c2616968779@nixpkgs.nixlore.dev>
+In-Reply-To: <374070@nixpkgs.nixlore.dev>
+References: <374070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374070#discussion_r1931214807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374070#issuecomment-2616968779
 X-GitHub-Login: omares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/recyclarr.nix b/nixos/modules/services/misc/recyclarr.nix
-> @@ -0,0 +1,141 @@
-> [...]
-> +
-> +    command = mkOption {
-> +      type = types.str;
-> +      default = "sync";
-> +      description = "The recyclarr command to run (e.g., sync).";
-> +    };
-> +
-> +    configFile = mkOption {
+> Reviewed on my phone, so kind of terse.
+> 
+> Can't `recyclarr` get away with running as a `DynamicUser=true` service? It shouldn't interact with many on-disk files unless I'm missing something?
 
-With this approach, the file generation is moved into the service and out of the user's hands, making it cumbersome to use tools like SOPS or similar that are way better at managing secrets. Are we sure this is the correct solution in this case?
+In theory, that should be possible, but I am not a fan of being unable to pin the UID and GID to ensure consistency across multiple system when needed and therefore tend to use specific user and group options.

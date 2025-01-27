@@ -1,15 +1,15 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: remove linuxPackages.zfs alias
-Date: Mon, 27 Jan 2025 12:59:54 +0000
-Message-ID: <376115.c2615699791@nixpkgs.nixlore.dev>
-In-Reply-To: <376115@nixpkgs.nixlore.dev>
-References: <376115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] tracy: 0.10 -> 0.11.1 + other changes
+Date: Mon, 27 Jan 2025 13:01:19 +0000
+Message-ID: <376341.c2615703041@nixpkgs.nixlore.dev>
+In-Reply-To: <376341@nixpkgs.nixlore.dev>
+References: <376341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376115#issuecomment-2615699791
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376341#issuecomment-2615703041
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well the upside perhaps is that [your code](https://github.com/zuzeos/zuzeos/blob/5af7f6512f22fea3290e69b23a232020cb696aef/system/spacecore/configuration.nix#L8) that was+is there is unreliable as it doesn’t test against the ZFS actually being used. Use e.g. `kPkgs.${config.boot.zfs.package.kernelModuleAttribute}.meta.broken` as in [the wiki](https://wiki.nixos.org/wiki/ZFS#Selecting_the_latest_ZFS-compatible_Kernel).
+I don't think this can be backported, due to the renames and potential for breakage, sorry.

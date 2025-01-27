@@ -1,27 +1,17 @@
-From: "Shavyn" <Shavyn@users.noreply.github.com>
+From: "pta2002" <pta2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snx-rs: 2.2.3 -> 2.9.0
-Date: Mon, 27 Jan 2025 11:22:33 +0000
-Message-ID: <376344.rc1930369554@nixpkgs.nixlore.dev>
-In-Reply-To: <376344.rc1930029119@nixpkgs.nixlore.dev>
-References: <376344@nixpkgs.nixlore.dev> <376344.rc1930029119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stretchly: 1.16.0 -> 1.17.2
+Date: Mon, 27 Jan 2025 11:36:24 +0000
+Message-ID: <376379.r2575197422@nixpkgs.nixlore.dev>
+In-Reply-To: <376379@nixpkgs.nixlore.dev>
+References: <376379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376344#discussion_r1930369554
-X-GitHub-Login: Shavyn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376379#pullrequestreview-2575197422
+X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sn/snx-rs/package.nix b/pkgs/by-name/sn/snx-rs/package.nix
-> @@ -1,51 +1,74 @@
-> [...]
->      libsoup_3
-> +    openssl
->      webkitgtk_4_1
->    ];
->  
-> +  postPatch = ''
-> +    substituteInPlace $cargoDepsCopy/libappindicator-sys-*/src/lib.rs \
-> +      --replace "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
+Approved.
 
-Got it. Updating the branch. Another little thing learned on how Nix works.
+Reviewed-by: pta2002 <pta2002@users.noreply.github.com>

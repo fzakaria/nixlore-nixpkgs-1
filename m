@@ -1,27 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aerc: refactor and adopt
-Date: Mon, 27 Jan 2025 14:14:04 +0000
-Message-ID: <376879.rc1930597157@nixpkgs.nixlore.dev>
-In-Reply-To: <376879.rc1930589145@nixpkgs.nixlore.dev>
-References: <376879@nixpkgs.nixlore.dev> <376879.rc1930589145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photoqt: 4.7 -> 4.8
+Date: Mon, 27 Jan 2025 14:14:30 +0000
+Message-ID: <376703.merged.1737987270@nixpkgs.nixlore.dev>
+In-Reply-To: <376703@nixpkgs.nixlore.dev>
+References: <376703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376879#discussion_r1930597157
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376703
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ae/aerc/package.nix b/pkgs/by-name/ae/aerc/package.nix
-> @@ -85,12 +82,19 @@ buildGoModule rec {
-> [...]
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
->      description = "Email client for your terminal";
->      homepage = "https://aerc-mail.org/";
-> -    maintainers = [ ];
-> +    changelog = "https://git.sr.ht/~rjarry/aerc/tree/${version}/item/CHANGELOG.md";
-> +    maintainers = with lib.maintainers; [ defelo ];
-
-done :+1:
+Merged into master as 85ef4e8abe3d8b3d44fe34a7f1a2a48a5213d968.

@@ -1,30 +1,20 @@
-From: "Pablo Andres Dealbera" <dealberapablo07@gmail.com>
+From: "Pablo1107" <Pablo1107@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shell-gpt: add litellm in propagatedBuildInputs
-Date: Mon, 27 Jan 2025 04:24:02 +0000
-Message-ID: <377205.patch.63056df7dfb1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shell-gpt: add litellm in propagatedBuildInputs
+Date: Mon, 27 Jan 2025 04:44:44 +0000
+Message-ID: <377205.c2614839024@nixpkgs.nixlore.dev>
 In-Reply-To: <377205@nixpkgs.nixlore.dev>
 References: <377205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377205/commits/63056df7dfb139ab569cddd9e2b63d79e9d55b42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377205#issuecomment-2614839024
 X-GitHub-Login: Pablo1107
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shell-gpt/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/sh/shell-gpt/package.nix b/pkgs/by-name/sh/shell-gpt/package.nix
-index 87442def7299..3326a3301fd7 100644
---- a/pkgs/by-name/sh/shell-gpt/package.nix
-+++ b/pkgs/by-name/sh/shell-gpt/package.nix
-@@ -33,6 +33,7 @@ python3.pkgs.buildPythonApplication rec {
-     openai
-     rich
-     typer
-+    litellm
-   ];
- 
-   # Tests want to read the OpenAI API key from stdin
+The only issue I got when adding this dependency is that now any execution leads to this warning:
+```
+/nix/store/faick5k40f2g3210clyk7sfb8wn71s6s-python3.12-pydantic-2.10.3/lib/python3.12/site-packages/pydantic/_internal/_config.py:345: UserWarning: Valid config keys have changed in V2:
+* 'fields' has been removed
+  warnings.warn(message, UserWarning)
+```

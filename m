@@ -1,47 +1,102 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] localsend: fix autostart and refactor
-Date: Mon, 27 Jan 2025 13:18:21 +0000
-Message-ID: <377303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] localsend: refactor
+Date: Mon, 27 Jan 2025 13:18:22 +0000
+Message-ID: <377303.patch.bf211cf6c305@nixpkgs.nixlore.dev>
+In-Reply-To: <377303@nixpkgs.nixlore.dev>
+References: <377303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377303/commits/bf211cf6c305dcc6bdc8b026c345cf59142b19db
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-https://github.com/NixOS/nixpkgs/pull/375505
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lo/localsend/package.nix | 31 +++++++++++++++++++--------
+ 1 file changed, 22 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377303
-base-commit: 6133097ea8b3855e46d0c810218f9d6e2109e5ba
+diff --git a/pkgs/by-name/lo/localsend/package.nix b/pkgs/by-name/lo/localsend/package.nix
+index 648ea6c6fb6c..af1fca2790c8 100644
+--- a/pkgs/by-name/lo/localsend/package.nix
++++ b/pkgs/by-name/lo/localsend/package.nix
+@@ -21,9 +21,9 @@ let
+     inherit pname version;
+ 
+     src = fetchFromGitHub {
+-      owner = pname;
+-      repo = pname;
+-      rev = "v${version}";
++      owner = "localsend";
++      repo = "localsend";
++      tag = "v${version}";
+       hash = "sha256-9nW1cynvRgX565ZupR+ogfDH9Qem+LQH4XZupVsrEWo=";
+     };
+ 
+@@ -37,7 +37,6 @@ let
+     };
+ 
+     nativeBuildInputs = [
+-      pkg-config
+       copyDesktopItems
+     ];
+ 
+@@ -52,18 +51,28 @@ let
+     '';
+ 
+     extraWrapProgramArgs = ''
+-      --prefix LD_LIBRARY_PATH : "$out/app/${pname}/lib"
++      --prefix LD_LIBRARY_PATH : $out/app/localsend/lib
+     '';
+ 
+     desktopItems = [
+       (makeDesktopItem {
+         name = "LocalSend";
+-        exec = "localsend_app";
++        exec = "localsend_app %U";
+         icon = "localsend";
+         desktopName = "LocalSend";
+         startupWMClass = "localsend_app";
+         genericName = "An open source cross-platform alternative to AirDrop";
+-        categories = [ "Network" ];
++        categories = [
++          "GTK"
++          "FileTransfer"
++          "Utility"
++        ];
++        keywords = [
++          "Sharing"
++          "LAN"
++          "Files"
++        ];
++        startupNotify = true;
+       })
+     ];
+ 
+@@ -93,12 +102,17 @@ let
+     sourceRoot = ".";
+ 
+     installPhase = ''
++      runHook preInstall
++
+       mkdir -p $out/Applications
+-      cp -r *.app $out/Applications
++      cp -r LocalSend.app $out/Applications
+       makeBinaryWrapper $out/Applications/LocalSend.app/Contents/MacOS/LocalSend $out/bin/localsend
++
++      runHook postInstall
+     '';
+ 
+     meta = metaCommon // {
++      mainProgram = "localsend";
+       sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+       platforms = [
+         "x86_64-darwin"
+@@ -111,7 +125,6 @@ let
+     description = "Open source cross-platform alternative to AirDrop";
+     homepage = "https://localsend.org/";
+     license = lib.licenses.mit;
+-    mainProgram = "localsend";
+     maintainers = with lib.maintainers; [
+       sikmir
+       linsui

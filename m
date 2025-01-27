@@ -1,45 +1,147 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.stable-baselines3: 2.4.1-unstable-2025-01-07 -> 2.5.0
-Date: Mon, 27 Jan 2025 16:06:56 +0000
-Message-ID: <377341.patch.3a988939227f@nixpkgs.nixlore.dev>
-In-Reply-To: <377341@nixpkgs.nixlore.dev>
-References: <377341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.databricks-sdk: 0.40.0 -> 0.41.0
+Date: Mon, 27 Jan 2025 16:09:40 +0000
+Message-ID: <377285.c2616180452@nixpkgs.nixlore.dev>
+In-Reply-To: <377285@nixpkgs.nixlore.dev>
+References: <377285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377341/commits/3a988939227fe1b3c7510d18a547c42e86019c1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377285#issuecomment-2616180452
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/DLR-RM/stable-baselines3/compare/b7c64a1aa4dd2fd3efed96e7a9ddb4d1f5c96112...v2.5.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/DLR-RM/stable-baselines3/releases/tag/v2.5.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377285`
+
 ---
- .../python-modules/stable-baselines3/default.nix          | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/stable-baselines3/default.nix b/pkgs/development/python-modules/stable-baselines3/default.nix
-index a9d784707886..0cca87dd9857 100644
---- a/pkgs/development/python-modules/stable-baselines3/default.nix
-+++ b/pkgs/development/python-modules/stable-baselines3/default.nix
-@@ -22,16 +22,14 @@
- }:
- buildPythonPackage rec {
-   pname = "stable-baselines3";
--  # TODO: To this date, the latest release (2.4.1) is not compatible with numpy 2 and does not build
--  # successfully on nixpkgs
--  version = "2.4.1-unstable-2025-01-07";
-+  version = "2.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "DLR-RM";
-     repo = "stable-baselines3";
--    rev = "b7c64a1aa4dd2fd3efed96e7a9ddb4d1f5c96112";
--    hash = "sha256-oyTOBRZsKkhhGKwwBN9HCV0t8+MkJYpWsTRdS+upMeI=";
-+    tag = "v${version}";
-+    hash = "sha256-4KOF/3/PxHHSo95zaqtPy5+h53VcUsMhSx85tGvXV2o=";
-   };
- 
-   build-system = [ setuptools ];
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- dbx
+- dbx.dist
+
+  :x: 6 packages failed to build:
+
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+
+  :white_check_mark: 12 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- dbx
+- dbx.dist
+
+  :x: 6 packages failed to build:
+
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+
+  :white_check_mark: 12 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- dbx
+- dbx.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+
+  :x: 6 packages failed to build:
+
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+
+  :white_check_mark: 8 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- dbx
+- dbx.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+
+  :x: 6 packages failed to build:
+
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+
+  :white_check_mark: 8 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist

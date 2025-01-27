@@ -1,15 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsxiv: 32 -> 33
-Date: Mon, 27 Jan 2025 18:56:48 +0000
-Message-ID: <377175.merged.1738004208@nixpkgs.nixlore.dev>
-In-Reply-To: <377175@nixpkgs.nixlore.dev>
-References: <377175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-gvm: 24.12.0 -> 25.1.1
+Date: Mon, 27 Jan 2025 18:57:28 +0000
+Message-ID: <377195.r2576305309@nixpkgs.nixlore.dev>
+In-Reply-To: <377195@nixpkgs.nixlore.dev>
+References: <377195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377175
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377195#pullrequestreview-2576305309
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfa93b0ad38ae84e18571d79caceb1acbaa65254.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

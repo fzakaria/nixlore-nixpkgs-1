@@ -1,19 +1,19 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: fetchCargoTarball -> fetchCargoVendor
-Date: Mon, 27 Jan 2025 11:23:25 +0000
-Message-ID: <376990.r2575171450@nixpkgs.nixlore.dev>
-In-Reply-To: <376990@nixpkgs.nixlore.dev>
-References: <376990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squid: add config validation
+Date: Mon, 27 Jan 2025 11:41:20 +0000
+Message-ID: <376759.c2615530300@nixpkgs.nixlore.dev>
+In-Reply-To: <376759@nixpkgs.nixlore.dev>
+References: <376759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376990#pullrequestreview-2575171450
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376759#issuecomment-2615530300
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> you embrace NixOS for everything
 
-Reproduced hash and build `nixosTests.gitlab` (with #375660 applied too)
+This does add some usecases to the tests, and also helps write them — but I have gone the other way (Nixpkgs in use for a lot of places, Nix-managed kernel on the main laptop, zero booted NixOS instances where I have root)
 
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Thanks for the test contribution, of course!

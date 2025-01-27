@@ -1,21 +1,27 @@
-From: "flandweber" <flandweber@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxKernel.packages.linux_6_13.cpupower
-Date: Mon, 27 Jan 2025 12:26:51 +0000
-Message-ID: <375865.c2615626362@nixpkgs.nixlore.dev>
-In-Reply-To: <375865@nixpkgs.nixlore.dev>
-References: <375865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixVersions.nix_2_26: init at 2.26.1
+Date: Mon, 27 Jan 2025 13:25:02 +0000
+Message-ID: <375856.rc1930524515@nixpkgs.nixlore.dev>
+In-Reply-To: <375856.patch.ae7447170667@nixpkgs.nixlore.dev>
+References: <375856@nixpkgs.nixlore.dev> <375856.patch.ae7447170667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375865#issuecomment-2615626362
-X-GitHub-Login: flandweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375856#discussion_r1930524515
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Fixed [#376078](https://github.com/NixOS/nixpkgs/pull/376078).
+> diff --git a/pkgs/tools/package-management/nix/2_26/dependencies.nix b/pkgs/tools/package-management/nix/2_26/dependencies.nix
+> @@ -0,0 +1,201 @@
+> [...]
+> +      };
+> +
+> +  boehmgc = pkgs.boehmgc.override {
+> +    enableLargeConfig = true;
+> +  };
+> +
+> +  # TODO Hack until https://github.com/NixOS/nixpkgs/issues/45462 is fixed.
+> +  boost =
 
-As a matter of fact, the build failiure did not seem to be fixed through the [backport of the mentioned pull request](https://github.com/NixOS/nixpkgs/pull/376651) on `nixos-24.11`.
-```
-nix build github:nixos/nixpkgs?rev=1ab3373f153b684a08e714f42fd38a42350c4272#linuxKernel.packages.linux_6_13.cpupower
-``` 
-(with 1ab3373f153b684a08e714f42fd38a42350c4272 being the merge commit of the pr) still fails.
+Just a heads up. We didn't use to have this override in nixpkgs. Question is if we want this now?

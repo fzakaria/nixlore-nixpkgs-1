@@ -1,86 +1,57 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python313Packages.pysnmp: 6.2.6 -> 7.1.16
-Date: Mon, 27 Jan 2025 09:04:03 +0000
-Message-ID: <377253.patch.4e60a37c3a83@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] home-assistant: pin pysnmp at 6.2.6
+Date: Mon, 27 Jan 2025 09:04:04 +0000
+Message-ID: <377253.patch.833660ed0e61@nixpkgs.nixlore.dev>
 In-Reply-To: <377253@nixpkgs.nixlore.dev>
 References: <377253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/4e60a37c3a83443c16178dd88e635301b6e7062f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/833660ed0e61cac87b4d3907f3caf432fd6cf7cd
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lextudio/pysnmp/blob/refs/tags/v7.1.16/CHANGES.rst
 ---
- .../python-modules/pysnmp/default.nix         | 24 +++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
+ pkgs/servers/home-assistant/default.nix | 28 +++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pysnmp/default.nix b/pkgs/development/python-modules/pysnmp/default.nix
-index cab481abdf47..3670a44d325c 100644
---- a/pkgs/development/python-modules/pysnmp/default.nix
-+++ b/pkgs/development/python-modules/pysnmp/default.nix
-@@ -14,22 +14,21 @@
-   # tests
-   pytestCheckHook,
-   pytest-asyncio,
-+  pytest-cov-stub,
- }:
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 50c36d93f24e..f92907d0d74d 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -205,6 +205,34 @@ let
+         };
+       });
  
- buildPythonPackage rec {
-   pname = "pysnmp";
--  version = "6.2.6";
-+  version = "7.1.16";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "lextudio";
-     repo = "pysnmp";
-     tag = "v${version}";
--    hash = "sha256-+FfXvsfn8XzliaGUKZlzqbozoo6vDxUkgC87JOoVasY=";
-+    hash = "sha256-HGIbxvq4twyZavtjkf2Uu9SEFIXzPCT34lAJEeprwXU=";
-   };
- 
--  pythonRemoveDeps = [ "pytest-cov" ];
--
-   build-system = [ poetry-core ];
- 
-   dependencies = [
-@@ -41,6 +40,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     pytestCheckHook
-     pytest-asyncio
-+    pytest-cov-stub
-   ];
- 
-   disabledTests = [
-@@ -54,12 +54,28 @@ buildPythonPackage rec {
-     "test_v1_get"
-     "test_v1_next"
-     "test_v1_set"
-+    #  pysnmp.error.PySnmpError: Bad IPv4/UDP transport address demo.pysnmp.com@161: [Errno -3] Temporary failure in name resolution
-     "test_v2c_bulk"
-+    "test_v2c_get_table_bulk"
-+    "test_v2c_get_table_bulk_0_7"
-+    "test_v2c_get_table_bulk_0_8"
-+    "test_v2c_get_table_bulk_0_31"
-+    "test_v2c_get_table_bulk_0_60"
-+    "test_v2c_get_table_bulk_0_5_subtree"
-+    "test_v2c_get_table_bulk_0_6_subtree"
-     # pysnmp.smi.error.MibNotFoundError
-     "test_send_v3_trap_notification"
-     "test_addAsn1MibSource"
-     "test_v1_walk"
-     "test_v2_walk"
-+    "test_syntax_integer"
-+    "test_syntax_unsigned"
-+    "test_add_asn1_mib_source"
-+  ];
++      # snmp component does not support pysnmp 7.0+
++      pysnmp = super.pysnmp.overridePythonAttrs (oldAttrs: rec {
++        version = "6.2.6";
++        src = fetchFromGitHub {
++          owner = "lextudio";
++          repo = "pysnmp";
++          tag = "v${version}";
++          hash = "sha256-+FfXvsfn8XzliaGUKZlzqbozoo6vDxUkgC87JOoVasY=";
++        };
++      });
 +
-+  disabledTestPaths = [
-+    # MIB file "CISCO-ENHANCED-IPSEC-FLOW-MIB.py[co]" not found in search path
-+    "tests/smi/manager/test_mib-tree-inspection.py"
-   ];
- 
-   pythonImportsCheck = [ "pysnmp" ];
++      pysnmpcrypto = super.pysnmpcrypto.overridePythonAttrs (oldAttrs: rec {
++        version = "0.0.4";
++        src = fetchFromGitHub {
++          owner = "lextudio";
++          repo = "pysnmpcrypto";
++          tag = "v${version}";
++          hash = "sha256-f0w4Nucpe+5VE6nhlnePRH95AnGitXeT3BZb3dhBOTk=";
++        };
++        build-system = with self; [ setuptools ];
++        postPatch = ''
++          # ValueError: invalid literal for int() with base 10: 'post0' in File "<string>", line 104, in <listcomp>
++          substituteInPlace setup.py --replace \
++            "observed_version = [int(x) for x in setuptools.__version__.split('.')]" \
++            "observed_version = [36, 2, 0]"
++        '';
++      });
++
+       pysnooz = super.pysnooz.overridePythonAttrs (oldAttrs: rec {
+         version = "0.8.6";
+         src = fetchFromGitHub {

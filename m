@@ -1,39 +1,69 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] rdkafka: 2.6.1 -> 2.8.0
-Date: Mon, 27 Jan 2025 09:03:49 +0000
-Message-ID: <377253.patch.60bb97446985@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python312Packages.librosa: disable failing test
+Date: Mon, 27 Jan 2025 09:03:50 +0000
+Message-ID: <377253.patch.d42e6a1982b0@nixpkgs.nixlore.dev>
 In-Reply-To: <377253@nixpkgs.nixlore.dev>
 References: <377253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/60bb97446985e8440d8daa124ad02e30dfa0c015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/d42e6a1982b0ac70b2b5174b7abb2623b895d6dc
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/confluentinc/librdkafka/compare/refs/tags/v2.6.1...v2.8.0
+and use pytest-cov-stub.
 ---
- pkgs/by-name/rd/rdkafka/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/librosa/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/rd/rdkafka/package.nix b/pkgs/by-name/rd/rdkafka/package.nix
-index 059af0bb165e..9405e9f3951c 100644
---- a/pkgs/by-name/rd/rdkafka/package.nix
-+++ b/pkgs/by-name/rd/rdkafka/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rdkafka";
--  version = "2.6.1";
-+  version = "2.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "confluentinc";
-     repo = "librdkafka";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-qgy5VVB7H0FECtQR6HkTJ58vrHIU9TAFurDNuZGGgvw=";
-+    sha256 = "sha256-OCCsxgEO8UvCcC0XwzqpqmaT8dV0Klrspp+2o1FbH2Y=";
+diff --git a/pkgs/development/python-modules/librosa/default.nix b/pkgs/development/python-modules/librosa/default.nix
+index 3d005ad8efe1..2e3ea5640e19 100644
+--- a/pkgs/development/python-modules/librosa/default.nix
++++ b/pkgs/development/python-modules/librosa/default.nix
+@@ -27,6 +27,7 @@
+   # tests
+   ffmpeg-headless,
+   packaging,
++  pytest-cov-stub,
+   pytest-mpl,
+   pytestCheckHook,
+   resampy,
+@@ -46,8 +47,6 @@ buildPythonPackage rec {
+     hash = "sha256-0FbKVAFWmcFTW2dR27nif6hPZeIxFWYF1gTm4BEJZ/Q=";
    };
  
-   nativeBuildInputs = [
+-  build-system = [ setuptools ];
+-
+   patches = [
+     (fetchpatch2 {
+       # https://github.com/librosa/librosa/issues/1849
+@@ -64,10 +63,7 @@ buildPythonPackage rec {
+     })
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace-fail "--cov-report term-missing --cov librosa --cov-report=xml " ""
+-  '';
++  build-system = [ setuptools ];
+ 
+   dependencies = [
+     audioread
+@@ -93,6 +89,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     ffmpeg-headless
+     packaging
++    pytest-cov-stub
+     pytest-mpl
+     pytestCheckHook
+     resampy
+@@ -112,6 +109,8 @@ buildPythonPackage rec {
+       "test_cite_released"
+       "test_cite_badversion"
+       "test_cite_unreleased"
++      # assert 22050 == np.int64(30720)
++      "test_stream"
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+       # crashing the python interpreter

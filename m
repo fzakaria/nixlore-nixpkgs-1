@@ -1,15 +1,21 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "ctron" <ctron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unityhub: 3.10.0 -> 3.11.0
-Date: Mon, 27 Jan 2025 09:55:42 +0000
-Message-ID: <376840.merged.1737971742@nixpkgs.nixlore.dev>
-In-Reply-To: <376840@nixpkgs.nixlore.dev>
-References: <376840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trunk: 0.21.5 -> 0.21.7
+Date: Mon, 27 Jan 2025 10:22:39 +0000
+Message-ID: <376736.c2615359530@nixpkgs.nixlore.dev>
+In-Reply-To: <376736@nixpkgs.nixlore.dev>
+References: <376736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376840
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376736#issuecomment-2615359530
+X-GitHub-Login: ctron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfd6d59d31c55e6fd5645dcaeea04ee8a8271fa5.
+> > Don't know why you did not automatically get requested for review
+> 
+> They did not accept the invite into the NixOS GitHub organisation, so they aren't listed in the nixpkgs-maintainers group.
+> 
+> Also, for @freezeboy: You may want to consider backporting an update in NixOS 24.11 from 0.21.1 to 0.21.7, since there have been no breaking changes.
+
+I didn't see an invite. And it seems there is currently none pending.

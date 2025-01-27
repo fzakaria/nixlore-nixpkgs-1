@@ -1,27 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xephem: init at 4.2.0
-Date: Mon, 27 Jan 2025 07:43:09 +0000
-Message-ID: <294622.rc1930090718@nixpkgs.nixlore.dev>
-In-Reply-To: <294622.rc1929881428@nixpkgs.nixlore.dev>
-References: <294622@nixpkgs.nixlore.dev> <294622.rc1929881428@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jan 2025 10:23:01 +0000
+Message-ID: <294622.c2615360236@nixpkgs.nixlore.dev>
+In-Reply-To: <294622@nixpkgs.nixlore.dev>
+References: <294622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294622#discussion_r1930090718
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294622#issuecomment-2615360236
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xe/xephem/package.nix b/pkgs/by-name/xe/xephem/package.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +    "XLC=${stdenv.xlc.targetPrefix}xlc"
-> +    "NROFF=${stdenv.nroff.targetPrefix}nroff"
-> +    "CD=${stdenv.cd.targetPrefix}cd"
-> +    "MAKE=${stdenv.make.targetPrefix}make"
-> +    "RM=${stdenv.rm.targetPrefix}rm"
-> +    "AR=${stdenv.ar.targetPrefix}ar"
-> +    "RANLIB=${stdenv.ranlib.targetPrefix}ranlib"
-> +    "TOUCH=${stdenv.touch.targetPrefix}touch"
-
-Probably, yes
+Is there any way to test if cross compilation works?
+Should i make a pull request on xephen with the patch or it's only useful for nix?

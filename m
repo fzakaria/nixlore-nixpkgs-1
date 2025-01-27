@@ -1,29 +1,75 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.nixpkgs-updaters-library: init at 1.0.2
-Date: Mon, 27 Jan 2025 10:24:16 +0000
-Message-ID: <376386.rc1930293001@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jan 2025 10:24:18 +0000
+Message-ID: <376386.c2615363087@nixpkgs.nixlore.dev>
 In-Reply-To: <376386@nixpkgs.nixlore.dev>
 References: <376386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376386#discussion_r1930293001
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376386#issuecomment-2615363087
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nupd/default.nix b/pkgs/development/python-modules/nupd/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +
-> +  disabled = pythonOlder "3.12";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "PerchunPak";
-> +    repo = "nixpkgs-updaters-library";
-> +    tag = "v${version}";
-> +    hash = "sha256-/hCtWTVasjWUSJzsBxbWNuBPGzaT0r8ukWL5g3G2q3Q=";
+## `nixpkgs-review` result
 
-```suggestion
-    hash = "";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376386`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.nbdb
+- python312Packages.nbdb.dist
+- python312Packages.nupd
+- python312Packages.nupd.dist
+- python313Packages.nbdb
+- python313Packages.nbdb.dist
+- python313Packages.nupd
+- python313Packages.nupd.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.nbdb
+- python312Packages.nbdb.dist
+- python312Packages.nupd
+- python312Packages.nupd.dist
+- python313Packages.nbdb
+- python313Packages.nbdb.dist
+- python313Packages.nupd
+- python313Packages.nupd.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.nbdb
+- python312Packages.nbdb.dist
+- python312Packages.nupd
+- python312Packages.nupd.dist
+- python313Packages.nbdb
+- python313Packages.nbdb.dist
+- python313Packages.nupd
+- python313Packages.nupd.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.nbdb
+- python312Packages.nbdb.dist
+- python312Packages.nupd
+- python312Packages.nupd.dist
+- python313Packages.nbdb
+- python313Packages.nbdb.dist
+- python313Packages.nupd
+- python313Packages.nupd.dist

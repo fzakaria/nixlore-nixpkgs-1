@@ -1,125 +1,53 @@
 From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] coq: now a shim on top of rocq (starting with 9.0)
-Date: Mon, 27 Jan 2025 23:27:36 +0000
-Message-ID: <377439.patch.5a21d89f24df@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Add rocqPackages.bignums
+Date: Mon, 27 Jan 2025 23:27:37 +0000
+Message-ID: <377439.patch.4a7a2bb756bf@nixpkgs.nixlore.dev>
 In-Reply-To: <377439@nixpkgs.nixlore.dev>
 References: <377439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377439/commits/5a21d89f24dfc8db1f1649417705eefd0b207d7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377439/commits/4a7a2bb756bff922199e78b4c898d3ecb5658ea2
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/logic/coq/default.nix             | 19 ++++++----
- .../coq-modules/stdlib/default.nix            | 36 ++++++++-----------
- pkgs/top-level/coq-packages.nix               |  2 +-
- 3 files changed, 27 insertions(+), 30 deletions(-)
+ .../coq-modules/bignums/default.nix           | 23 +++++++++++--
+ .../rocq-modules/bignums/default.nix          | 32 +++++++++++++++++++
+ pkgs/top-level/rocq-packages.nix              |  1 +
+ 3 files changed, 54 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/rocq-modules/bignums/default.nix
 
-diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-index 848a69a3f2cc..895d3fb2c9bf 100644
---- a/pkgs/applications/science/logic/coq/default.nix
-+++ b/pkgs/applications/science/logic/coq/default.nix
-@@ -13,6 +13,7 @@
- , buildIde ? null # default is true for Coq < 8.14 and false for Coq >= 8.14
- , glib, adwaita-icon-theme, wrapGAppsHook3, makeDesktopItem, copyDesktopItems
- , csdp ? null
-+, rocq-core  # for versions >= 9.0 that are transition shims on top of Rocq
- , version, coq-version ? null
- }@args:
- let
-@@ -207,9 +208,6 @@ self = stdenv.mkDerivation {
-     cp bin/votour $out/bin/
-   '' + ''
-     ln -s $out/lib/coq${suffix} $OCAMLFIND_DESTDIR/coq${suffix}
--  '' + lib.optionalString (coqAtLeast "8.21") ''
--    ln -s $out/lib/rocq-runtime $OCAMLFIND_DESTDIR/rocq-runtime
--    ln -s $out/lib/rocq-core $OCAMLFIND_DESTDIR/rocq-core
-   '' + lib.optionalString (coqAtLeast "8.14") ''
-     ln -s $out/lib/coqide-server $OCAMLFIND_DESTDIR/coqide-server
-   '' + lib.optionalString buildIde ''
-@@ -233,17 +231,24 @@ self = stdenv.mkDerivation {
-     mainProgram = "coqide";
-   };
- }; in
--if coqAtLeast "8.21" then self.overrideAttrs(_: {
-+if coqAtLeast "8.21" then self.overrideAttrs(o: {
-   # coq-core is now a shim for rocq
-+  propagatedBuildInputs = o.propagatedBuildInputs ++ [ rocq-core ];
-   buildPhase = ''
-     runHook preBuild
--    make dunestrap
--    dune build -p rocq-runtime,rocq-core,coq-core,coqide-server${lib.optionalString buildIde ",rocqide"} -j $NIX_BUILD_CORES
-+    dune build -p coq-core,coqide-server${lib.optionalString buildIde ",rocqide"} -j $NIX_BUILD_CORES
-     runHook postBuild
-   '';
-   installPhase = ''
-     runHook preInstall
--    dune install --prefix $out rocq-runtime rocq-core coq-core coqide-server${lib.optionalString buildIde " rocqide"}
-+    dune install --prefix $out coq-core coqide-server${lib.optionalString buildIde " rocqide"}
-+    # coq and rocq are now in different directories, which sometimes confuses coq_makefile
-+    # which expects both in the same /nix/store/.../bin/ directory
-+    # adding symlinks to content it
-+    ROCQBIN=$(dirname ''$(command -v rocq))
-+    for b in csdpcert ocamllibdep rocq rocq.byte rocqchk votour ; do
-+      ln -s ''${ROCQBIN}/''${b} $out/bin/
-+    done
-     runHook postInstall
-   '';
- }) else if coqAtLeast "8.17" then self.overrideAttrs(_: {
-diff --git a/pkgs/development/coq-modules/stdlib/default.nix b/pkgs/development/coq-modules/stdlib/default.nix
-index cac0c4b53405..033fc30330f2 100644
---- a/pkgs/development/coq-modules/stdlib/default.nix
-+++ b/pkgs/development/coq-modules/stdlib/default.nix
-@@ -1,5 +1,6 @@
- {
+diff --git a/pkgs/development/coq-modules/bignums/default.nix b/pkgs/development/coq-modules/bignums/default.nix
+index 9dd77a802105..453a95e565ea 100644
+--- a/pkgs/development/coq-modules/bignums/default.nix
++++ b/pkgs/development/coq-modules/bignums/default.nix
+@@ -2,11 +2,12 @@
+   lib,
+   mkCoqDerivation,
    coq,
 +  rocqPackages,
-   mkCoqDerivation,
-   lib,
+   stdlib,
    version ? null,
-@@ -25,22 +26,12 @@
+ }:
  
-   useDune = true;
- 
--  configurePhase = ''
--    patchShebangs dev/with-rocq-wrap.sh
--  '';
--
--  buildPhase = ''
--    dev/with-rocq-wrap.sh dune build -p rocq-stdlib,coq-stdlib @install ''${enableParallelBuilding:+-j $NIX_BUILD_CORES}
--  '';
--
-   installPhase = ''
--    dev/with-rocq-wrap.sh dune install --root . rocq-stdlib coq-stdlib --prefix=$out --libdir $OCAMLFIND_DESTDIR
--    mkdir $out/lib/coq/
--    mv $OCAMLFIND_DESTDIR/coq $out/lib/coq/${coq.coq-version}
-+    echo installing nothing
-   '';
- 
+-mkCoqDerivation {
++(mkCoqDerivation {
+   pname = "bignums";
+   owner = "coq";
+   inherit version;
+@@ -58,4 +59,22 @@ mkCoqDerivation {
    meta = {
--    description = "Coq Standard Library";
-+    description = "Compatibility metapackage for Coq Stdlib library after the Rocq renaming";
-     license = lib.licenses.lgpl21Only;
+     license = lib.licenses.lgpl2;
    };
- 
-@@ -48,14 +39,15 @@
-   (
-     o:
-     # stdlib is already included in Coq <= 8.20
--    lib.optionalAttrs
--      (coq.version != null && coq.version != "dev" && lib.versions.isLt "8.21" coq.version)
--      {
--        buildPhase = ''
--          echo building nothing
--        '';
--        installPhase = ''
--          touch $out
--        '';
--      }
-+    if coq.version != null && coq.version != "dev" && lib.versions.isLt "8.21" coq.version then {
+-}
++}).overrideAttrs
++  (
++    o:
++    # this is just a wrapper for rocPackages.bignums for Rocq >= 9.0
++    lib.optionalAttrs (coq.version != null && (coq.version == "dev"
++                       || lib.versions.isGe "9.0" coq.version)) {
 +      configurePhase = ''
 +        echo no configuration
 +      '';
@@ -127,20 +55,59 @@ index cac0c4b53405..033fc30330f2 100644
 +        echo building nothing
 +      '';
 +      installPhase = ''
-+        touch $out
++        echo installing nothing
 +      '';
-+    } else { propagatedBuildInputs = [ rocqPackages.stdlib ]; }
-   )
-diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index 8e6ac8cafe4c..1974d65304fa 100644
---- a/pkgs/top-level/coq-packages.nix
-+++ b/pkgs/top-level/coq-packages.nix
-@@ -235,7 +235,7 @@ in rec {
-   coq_8_18 = mkCoq "8.18";
-   coq_8_19 = mkCoq "8.19";
-   coq_8_20 = mkCoq "8.20";
--  coq_9_0 = mkCoq "9.0";
-+  coq_9_0  = mkCoq "9.0+rc1";
++      propagatedBuildInputs = o.propagatedBuildInputs
++        ++ [ rocqPackages.bignums ];
++    }
++  )
+diff --git a/pkgs/development/rocq-modules/bignums/default.nix b/pkgs/development/rocq-modules/bignums/default.nix
+new file mode 100644
+index 000000000000..b1cecb47a37c
+--- /dev/null
++++ b/pkgs/development/rocq-modules/bignums/default.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  mkRocqDerivation,
++  rocq-core,
++  stdlib,
++  version ? null,
++}:
++
++mkRocqDerivation {
++  pname = "bignums";
++  owner = "coq";
++  inherit version;
++  defaultVersion =
++    with lib.versions;
++    lib.switch rocq-core.rocq-version [
++      {
++        case = range "9.0" "9.0";
++        out = "9.0.0+rocq${rocq-core.rocq-version}";
++      }
++    ] null;
++
++  release."9.0.0+rocq9.0".sha256 = "sha256-ctnwpyNVhryEUA5YEsAImrcJsNMhtBgDSOz+z5Z4R78=";
++  releaseRev = v: "${if lib.versions.isGe "9.0" v then "v" else "V"}${v}";
++
++  mlPlugin = true;
++
++  propagatedBuildInputs = [ stdlib ];
++
++  meta = {
++    license = lib.licenses.lgpl2;
++  };
++}
+diff --git a/pkgs/top-level/rocq-packages.nix b/pkgs/top-level/rocq-packages.nix
+index c0d533c30d09..ef00e278f132 100644
+--- a/pkgs/top-level/rocq-packages.nix
++++ b/pkgs/top-level/rocq-packages.nix
+@@ -13,6 +13,7 @@ let
+         {inherit lib stdenv fetchzip fetchurl; };
+       mkRocqDerivation = lib.makeOverridable (callPackage ../build-support/rocq {});
  
-   coqPackages_8_5 = mkCoqPackages coq_8_5;
-   coqPackages_8_6 = mkCoqPackages coq_8_6;
++      bignums = callPackage ../development/rocq-modules/bignums {};
+       stdlib = callPackage ../development/rocq-modules/stdlib {};
+ 
+       filterPackages = doesFilter: if doesFilter then filterRocqPackages self else self;

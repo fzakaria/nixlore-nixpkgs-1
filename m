@@ -1,50 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python3Packages.xdis: 6.1.1 -> 6.1.3
-Date: Mon, 27 Jan 2025 09:02:58 +0000
-Message-ID: <377253.patch.d6b32c20499f@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python3Packages.xyzservices: 2024.9.0 -> 2025.1.0
+Date: Mon, 27 Jan 2025 09:02:59 +0000
+Message-ID: <377253.patch.18bfde741c5f@nixpkgs.nixlore.dev>
 In-Reply-To: <377253@nixpkgs.nixlore.dev>
 References: <377253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/d6b32c20499f36ff558114d46d33f3c5898f7c10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/18bfde741c5f55967ad79e9a77e7d19c13bf12ca
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rocky/python-xdis/releases/tag/6.1.3
+https://github.com/geopandas/xyzservices/releases/tag/2025.1.0
 ---
- pkgs/development/python-modules/xdis/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/xyzservices/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xdis/default.nix b/pkgs/development/python-modules/xdis/default.nix
-index 4ca42efbc0fe..f8bf186bd6a4 100644
---- a/pkgs/development/python-modules/xdis/default.nix
-+++ b/pkgs/development/python-modules/xdis/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/xyzservices/default.nix b/pkgs/development/python-modules/xyzservices/default.nix
+index 8dc572ce04fe..61df3a50d9ef 100644
+--- a/pkgs/development/python-modules/xyzservices/default.nix
++++ b/pkgs/development/python-modules/xyzservices/default.nix
+@@ -11,12 +11,12 @@
  
  buildPythonPackage rec {
-   pname = "xdis";
--  version = "6.1.1";
-+  version = "6.1.3";
+   pname = "xyzservices";
+-  version = "2024.9.0";
++  version = "2025.1.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.6";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "rocky";
-     repo = "python-xdis";
-     tag = version;
--    hash = "sha256-Fn1cyUPMrn1SEXl4sdQwJiNHaY+BbxBDz3nKZY965/0=";
-+    hash = "sha256-fdLZg3MFMS9EIPC5EPE8DAT6K5a6l780msCfzTiZwoo=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-aPuDU8nbuk8f9sDy5eTllrueHbf5T099+8sm4lqmb94=";
++    hash = "sha256-XNuwkHwgvhvgZsbi3GnGRYQtEROk6D5kIGVgSiHyVLo=";
    };
  
-   # Backport magics for newer newer python versions
-@@ -86,7 +86,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python cross-version byte-code disassembler and marshal routines";
-     homepage = "https://github.com/rocky/python-xdis";
--    changelog = "https://github.com/rocky/python-xdis/releases/tag/${version}";
-+    changelog = "https://github.com/rocky/python-xdis/releases/tag/${src.tag}";
-     license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [
-       onny
+   nativeBuildInputs = [

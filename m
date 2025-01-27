@@ -1,27 +1,15 @@
-From: "asappia" <asappia@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vwifi: init at 6.3-unstable-2025-02-04
-Date: Mon, 27 Jan 2025 09:48:20 +0000
-Message-ID: <375260.rc1930241224@nixpkgs.nixlore.dev>
-In-Reply-To: <375260.rc1930137293@nixpkgs.nixlore.dev>
-References: <375260@nixpkgs.nixlore.dev> <375260.rc1930137293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] 2025-01-19: major updates
+Date: Mon, 27 Jan 2025 10:23:24 +0000
+Message-ID: <375144.merged.1737973404@nixpkgs.nixlore.dev>
+In-Reply-To: <375144@nixpkgs.nixlore.dev>
+References: <375144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375260#discussion_r1930241224
-X-GitHub-Login: asappia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vw/vwifi/package.nix b/pkgs/by-name/vw/vwifi/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    description = "Simulate Wi-Fi (802.11) between Linux Virtual Machines";
-> +    homepage = "https://github.com/Raizo62/vwifi";
-> +    license = lib.licenses.lgpl3Only;
-> +    platforms = lib.platforms.linux;
-> +    maintainers = [ ];
-
-I added myself as mantainer for this package.
+Merged into staging-next as 94687838f8e17c8cbb5e79c3572b1ca15e8ec63e.

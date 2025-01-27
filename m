@@ -1,15 +1,17 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_git: 20.0.0-git-2024-12-17 -> 20.0.0-git-2025-01-25
-Date: Mon, 27 Jan 2025 21:29:19 +0000
-Message-ID: <376724.c2616934837@nixpkgs.nixlore.dev>
-In-Reply-To: <376724@nixpkgs.nixlore.dev>
-References: <376724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-kiosk: 1.0.8 -> 1.0.9
+Date: Mon, 27 Jan 2025 21:38:37 +0000
+Message-ID: <376707.r2576608010@nixpkgs.nixlore.dev>
+In-Reply-To: <376707@nixpkgs.nixlore.dev>
+References: <376707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376724#issuecomment-2616934837
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376707#pullrequestreview-2576608010
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks; marking as ready.
+Approved.
+
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>

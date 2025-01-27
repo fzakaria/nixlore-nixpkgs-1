@@ -1,15 +1,15 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-01-24
-Date: Mon, 27 Jan 2025 21:36:40 +0000
-Message-ID: <376441.c2616947949@nixpkgs.nixlore.dev>
-In-Reply-To: <376441@nixpkgs.nixlore.dev>
-References: <376441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tre: fix cross build
+Date: Mon, 27 Jan 2025 21:48:38 +0000
+Message-ID: <376321.merged.1738014518@nixpkgs.nixlore.dev>
+In-Reply-To: <376321@nixpkgs.nixlore.dev>
+References: <376321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376441#issuecomment-2616947949
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376321
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-doing a manual ping, not sure why ci did not request by itself.
+Merged into master as 3d85c94910622e283176b181e3957eef3b71a404.

@@ -1,470 +1,261 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openrgb: move to by-name
-Date: Mon, 27 Jan 2025 21:57:00 +0000
-Message-ID: <377416.patch.dd5a08689fab@nixpkgs.nixlore.dev>
-In-Reply-To: <377416@nixpkgs.nixlore.dev>
-References: <377416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.openai: 1.59.9 -> 1.61.1
+Date: Mon, 27 Jan 2025 22:00:53 +0000
+Message-ID: <377391.c2616988025@nixpkgs.nixlore.dev>
+In-Reply-To: <377391@nixpkgs.nixlore.dev>
+References: <377391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377416/commits/dd5a08689fabed50eeb874979dc2aaa3b3afbb27
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377391#issuecomment-2616988025
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/openrgb-plugins/effects/default.nix  | 51 -----------
- .../openrgb-plugins/hardwaresync/default.nix  | 54 -----------
- pkgs/applications/misc/openrgb/default.nix    | 89 -------------------
- .../op/openrgb-plugin-effects/package.nix     | 49 ++++++++++
- .../openrgb-plugin-hardwaresync/package.nix   | 52 +++++++++++
- pkgs/by-name/op/openrgb/package.nix           | 87 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  6 --
- 7 files changed, 188 insertions(+), 200 deletions(-)
- delete mode 100644 pkgs/applications/misc/openrgb-plugins/effects/default.nix
- delete mode 100644 pkgs/applications/misc/openrgb-plugins/hardwaresync/default.nix
- delete mode 100644 pkgs/applications/misc/openrgb/default.nix
- create mode 100644 pkgs/by-name/op/openrgb-plugin-effects/package.nix
- create mode 100644 pkgs/by-name/op/openrgb-plugin-hardwaresync/package.nix
- create mode 100644 pkgs/by-name/op/openrgb/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/misc/openrgb-plugins/effects/default.nix b/pkgs/applications/misc/openrgb-plugins/effects/default.nix
-deleted file mode 100644
-index 5723bab1d1c8..000000000000
---- a/pkgs/applications/misc/openrgb-plugins/effects/default.nix
-+++ /dev/null
-@@ -1,51 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitLab,
--  qtbase,
--  openrgb,
--  glib,
--  openal,
--  qmake,
--  pkg-config,
--  wrapQtAppsHook,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "openrgb-plugin-effects";
--  version = "0.9";
--
--  src = fetchFromGitLab {
--    owner = "OpenRGBDevelopers";
--    repo = "OpenRGBEffectsPlugin";
--    rev = "release_${finalAttrs.version}";
--    hash = "sha256-8BnHifcFf7ESJgJi/q3ca38zuIVa++BoGlkWxj7gpog=";
--    fetchSubmodules = true;
--  };
--
--  postPatch = ''
--    # Use the source of openrgb from nixpkgs instead of the submodule
--    rm -r OpenRGB
--    ln -s ${openrgb.src} OpenRGB
--  '';
--
--  nativeBuildInputs = [
--    qmake
--    pkg-config
--    wrapQtAppsHook
--  ];
--
--  buildInputs = [
--    qtbase
--    glib
--    openal
--  ];
--
--  meta = with lib; {
--    homepage = "https://gitlab.com/OpenRGBDevelopers/OpenRGBEffectsPlugin";
--    description = "Effects plugin for OpenRGB";
--    license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ fgaz ];
--    platforms = platforms.linux;
--  };
--})
-diff --git a/pkgs/applications/misc/openrgb-plugins/hardwaresync/default.nix b/pkgs/applications/misc/openrgb-plugins/hardwaresync/default.nix
-deleted file mode 100644
-index 497da16c10a6..000000000000
---- a/pkgs/applications/misc/openrgb-plugins/hardwaresync/default.nix
-+++ /dev/null
-@@ -1,54 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitLab,
--  qtbase,
--  openrgb,
--  glib,
--  libgtop,
--  lm_sensors,
--  qmake,
--  pkg-config,
--  wrapQtAppsHook,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "openrgb-plugin-hardwaresync";
--  version = "0.9";
--
--  src = fetchFromGitLab {
--    owner = "OpenRGBDevelopers";
--    repo = "OpenRGBHardwareSyncPlugin";
--    rev = "release_${finalAttrs.version}";
--    hash = "sha256-3sQFiqmXhuavce/6v3XBpp6PAduY7t440nXfbfCX9a0=";
--  };
--
--  postPatch = ''
--    # Use the source of openrgb from nixpkgs instead of the submodule
--    rmdir OpenRGB
--    ln -s ${openrgb.src} OpenRGB
--    # Remove prebuilt stuff
--    rm -r dependencies/lhwm-cpp-wrapper
--  '';
--
--  buildInputs = [
--    qtbase
--    glib
--    libgtop
--    lm_sensors
--  ];
--
--  nativeBuildInputs = [
--    qmake
--    pkg-config
--    wrapQtAppsHook
--  ];
--
--  meta = with lib; {
--    homepage = "https://gitlab.com/OpenRGBDevelopers/OpenRGBHardwareSyncPlugin";
--    description = "Sync your ARGB devices colors with hardware measures (CPU, GPU, fan speed, etc...)";
--    license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ fgaz ];
--    platforms = platforms.linux;
--  };
--})
-diff --git a/pkgs/applications/misc/openrgb/default.nix b/pkgs/applications/misc/openrgb/default.nix
-deleted file mode 100644
-index ac8651b36e37..000000000000
---- a/pkgs/applications/misc/openrgb/default.nix
-+++ /dev/null
-@@ -1,89 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitLab,
--  qmake,
--  wrapQtAppsHook,
--  libusb1,
--  hidapi,
--  pkg-config,
--  coreutils,
--  mbedtls_2,
--  qtbase,
--  qttools,
--  symlinkJoin,
--  openrgb,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "openrgb";
--  version = "0.9";
--
--  src = fetchFromGitLab {
--    owner = "CalcProgrammer1";
--    repo = "OpenRGB";
--    rev = "release_${version}";
--    hash = "sha256-XBLj4EfupyeVHRc0pVI7hrXFoCNJ7ak2yO0QSfhBsGU=";
--  };
--
--  nativeBuildInputs = [
--    qmake
--    pkg-config
--    wrapQtAppsHook
--  ];
--  buildInputs = [
--    libusb1
--    hidapi
--    mbedtls_2
--    qtbase
--    qttools
--  ];
--
--  postPatch = ''
--    patchShebangs scripts/build-udev-rules.sh
--    substituteInPlace scripts/build-udev-rules.sh \
--      --replace /bin/chmod "${coreutils}/bin/chmod"
--  '';
--
--  doInstallCheck = true;
--  installCheckPhase = ''
--    HOME=$TMPDIR $out/bin/openrgb --help > /dev/null
--  '';
--
--  passthru.withPlugins =
--    plugins:
--    let
--      pluginsDir = symlinkJoin {
--        name = "openrgb-plugins";
--        paths = plugins;
--        # Remove all library version symlinks except one,
--        # or they will result in duplicates in the UI.
--        # We leave the one pointing to the actual library, usually the most
--        # qualified one (eg. libOpenRGBHardwareSyncPlugin.so.1.0.0).
--        postBuild = ''
--          for f in $out/lib/*; do
--            if [ "$(dirname $(readlink "$f"))" == "." ]; then
--              rm "$f"
--            fi
--          done
--        '';
--      };
--    in
--    openrgb.overrideAttrs (old: {
--      qmakeFlags = old.qmakeFlags or [ ] ++ [
--        # Welcome to Escape Hell, we have backslashes
--        ''DEFINES+=OPENRGB_EXTRA_PLUGIN_DIRECTORY=\\\""${
--          lib.escape [ "\\" "\"" " " ] (toString pluginsDir)
--        }/lib\\\""''
--      ];
--    });
--
--  meta = with lib; {
--    description = "Open source RGB lighting control";
--    homepage = "https://gitlab.com/CalcProgrammer1/OpenRGB";
--    maintainers = [ ];
--    license = licenses.gpl2Plus;
--    platforms = platforms.linux;
--    mainProgram = "openrgb";
--  };
--}
-diff --git a/pkgs/by-name/op/openrgb-plugin-effects/package.nix b/pkgs/by-name/op/openrgb-plugin-effects/package.nix
-new file mode 100644
-index 000000000000..70f96877ad79
---- /dev/null
-+++ b/pkgs/by-name/op/openrgb-plugin-effects/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  libsForQt5,
-+  openrgb,
-+  glib,
-+  openal,
-+  pkg-config,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "openrgb-plugin-effects";
-+  version = "0.9";
-+
-+  src = fetchFromGitLab {
-+    owner = "OpenRGBDevelopers";
-+    repo = "OpenRGBEffectsPlugin";
-+    rev = "release_${finalAttrs.version}";
-+    hash = "sha256-8BnHifcFf7ESJgJi/q3ca38zuIVa++BoGlkWxj7gpog=";
-+    fetchSubmodules = true;
-+  };
-+
-+  postPatch = ''
-+    # Use the source of openrgb from nixpkgs instead of the submodule
-+    rm -r OpenRGB
-+    ln -s ${openrgb.src} OpenRGB
-+  '';
-+
-+  nativeBuildInputs = with libsForQt5; [
-+    qmake
-+    pkg-config
-+    wrapQtAppsHook
-+  ];
-+
-+  buildInputs = with libsForQt5; [
-+    qtbase
-+    glib
-+    openal
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://gitlab.com/OpenRGBDevelopers/OpenRGBEffectsPlugin";
-+    description = "Effects plugin for OpenRGB";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ fgaz ];
-+    platforms = platforms.linux;
-+  };
-+})
-diff --git a/pkgs/by-name/op/openrgb-plugin-hardwaresync/package.nix b/pkgs/by-name/op/openrgb-plugin-hardwaresync/package.nix
-new file mode 100644
-index 000000000000..970c0d38a059
---- /dev/null
-+++ b/pkgs/by-name/op/openrgb-plugin-hardwaresync/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  libsForQt5,
-+  openrgb,
-+  glib,
-+  libgtop,
-+  lm_sensors,
-+  pkg-config,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "openrgb-plugin-hardwaresync";
-+  version = "0.9";
-+
-+  src = fetchFromGitLab {
-+    owner = "OpenRGBDevelopers";
-+    repo = "OpenRGBHardwareSyncPlugin";
-+    rev = "release_${finalAttrs.version}";
-+    hash = "sha256-3sQFiqmXhuavce/6v3XBpp6PAduY7t440nXfbfCX9a0=";
-+  };
-+
-+  postPatch = ''
-+    # Use the source of openrgb from nixpkgs instead of the submodule
-+    rmdir OpenRGB
-+    ln -s ${openrgb.src} OpenRGB
-+    # Remove prebuilt stuff
-+    rm -r dependencies/lhwm-cpp-wrapper
-+  '';
-+
-+  buildInputs = with libsForQt5; [
-+    qtbase
-+    glib
-+    libgtop
-+    lm_sensors
-+  ];
-+
-+  nativeBuildInputs = with libsForQt5; [
-+    qmake
-+    pkg-config
-+    wrapQtAppsHook
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://gitlab.com/OpenRGBDevelopers/OpenRGBHardwareSyncPlugin";
-+    description = "Sync your ARGB devices colors with hardware measures (CPU, GPU, fan speed, etc...)";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ fgaz ];
-+    platforms = platforms.linux;
-+  };
-+})
-diff --git a/pkgs/by-name/op/openrgb/package.nix b/pkgs/by-name/op/openrgb/package.nix
-new file mode 100644
-index 000000000000..fa544e48cd93
---- /dev/null
-+++ b/pkgs/by-name/op/openrgb/package.nix
-@@ -0,0 +1,87 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  libsForQt5,
-+  libusb1,
-+  hidapi,
-+  pkg-config,
-+  coreutils,
-+  mbedtls_2,
-+  symlinkJoin,
-+  openrgb,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "openrgb";
-+  version = "0.9";
-+
-+  src = fetchFromGitLab {
-+    owner = "CalcProgrammer1";
-+    repo = "OpenRGB";
-+    rev = "release_${version}";
-+    hash = "sha256-XBLj4EfupyeVHRc0pVI7hrXFoCNJ7ak2yO0QSfhBsGU=";
-+  };
-+
-+  nativeBuildInputs = with libsForQt5; [
-+    qmake
-+    pkg-config
-+    wrapQtAppsHook
-+  ];
-+
-+  buildInputs = with libsForQt5; [
-+    libusb1
-+    hidapi
-+    mbedtls_2
-+    qtbase
-+    qttools
-+  ];
-+
-+  postPatch = ''
-+    patchShebangs scripts/build-udev-rules.sh
-+    substituteInPlace scripts/build-udev-rules.sh \
-+      --replace /bin/chmod "${coreutils}/bin/chmod"
-+  '';
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    HOME=$TMPDIR $out/bin/openrgb --help > /dev/null
-+  '';
-+
-+  passthru.withPlugins =
-+    plugins:
-+    let
-+      pluginsDir = symlinkJoin {
-+        name = "openrgb-plugins";
-+        paths = plugins;
-+        # Remove all library version symlinks except one,
-+        # or they will result in duplicates in the UI.
-+        # We leave the one pointing to the actual library, usually the most
-+        # qualified one (eg. libOpenRGBHardwareSyncPlugin.so.1.0.0).
-+        postBuild = ''
-+          for f in $out/lib/*; do
-+            if [ "$(dirname $(readlink "$f"))" == "." ]; then
-+              rm "$f"
-+            fi
-+          done
-+        '';
-+      };
-+    in
-+    openrgb.overrideAttrs (old: {
-+      qmakeFlags = old.qmakeFlags or [ ] ++ [
-+        # Welcome to Escape Hell, we have backslashes
-+        ''DEFINES+=OPENRGB_EXTRA_PLUGIN_DIRECTORY=\\\""${
-+          lib.escape [ "\\" "\"" " " ] (toString pluginsDir)
-+        }/lib\\\""''
-+      ];
-+    });
-+
-+  meta = with lib; {
-+    description = "Open source RGB lighting control";
-+    homepage = "https://gitlab.com/CalcProgrammer1/OpenRGB";
-+    maintainers = [ ];
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.linux;
-+    mainProgram = "openrgb";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 66284adf1c94..f834dcaa00b0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4484,17 +4484,11 @@ with pkgs;
- 
-   openrefine = callPackage ../applications/science/misc/openrefine { jdk = jdk17; };
- 
--  openrgb = libsForQt5.callPackage ../applications/misc/openrgb { };
--
-   openrgb-with-all-plugins = openrgb.withPlugins [
-     openrgb-plugin-effects
-     openrgb-plugin-hardwaresync
-   ];
- 
--  openrgb-plugin-effects = libsForQt5.callPackage ../applications/misc/openrgb-plugins/effects { };
--
--  openrgb-plugin-hardwaresync = libsForQt5.callPackage ../applications/misc/openrgb-plugins/hardwaresync { };
--
-   toastify = darwin.apple_sdk_11_0.callPackage ../tools/misc/toastify {};
- 
-   opensshPackages = dontRecurseIntoAttrs (callPackage ../tools/networking/openssh {});
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377391`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 16 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+- dbx
+- dbx.dist
+- khoj
+- khoj.dist
+- open-interpreter
+- open-interpreter.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.open-interpreter
+- python312Packages.open-interpreter.dist
+- python313Packages.open-interpreter
+- python313Packages.open-interpreter.dist
+
+  :x: 48 packages failed to build:
+
+- private-gpt
+- private-gpt.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.instructor
+- python313Packages.instructor.dist
+- python313Packages.langchain
+- python313Packages.langchain-aws
+- python313Packages.langchain-aws.dist
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-azure-dynamic-sessions.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langchain-core
+- python313Packages.langchain-core.dist
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-huggingface.dist
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mongodb.dist
+- python313Packages.langchain-ollama
+- python313Packages.langchain-ollama.dist
+- python313Packages.langchain-openai
+- python313Packages.langchain-openai.dist
+- python313Packages.langchain-tests
+- python313Packages.langchain-tests.dist
+- python313Packages.langchain-text-splitters
+- python313Packages.langchain-text-splitters.dist
+- python313Packages.langchain.dist
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-duckdb
+- python313Packages.langgraph-checkpoint-duckdb.dist
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.langgraph-checkpoint-sqlite.dist
+- python313Packages.langgraph-checkpoint.dist
+- python313Packages.langgraph.dist
+- python313Packages.langsmith
+- python313Packages.langsmith.dist
+- python313Packages.llmx
+- python313Packages.llmx.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+
+  :white_check_mark: 166 packages built:
+
+- aider-chat (python312Packages.aider-chat)
+- aider-chat.dist (python312Packages.aider-chat.dist)
+- chatblade
+- chatblade.dist
+- checkov
+- checkov.dist
+- imaginer
+- lacus
+- lacus.dist
+- llm (python312Packages.llm)
+- llm.dist (python312Packages.llm.dist)
+- mealie
+- mealie.dist
+- mlflow-server
+- mlflow-server.dist
+- open-webui
+- open-webui.dist
+- openai (python312Packages.openai)
+- openai.dist (python312Packages.openai.dist)
+- pentestgpt
+- pentestgpt.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.fnllm
+- python312Packages.fnllm.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.lacuscore
+- python312Packages.lacuscore.dist
+- python312Packages.langchain
+- python312Packages.langchain-aws
+- python312Packages.langchain-aws.dist
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-ollama
+- python312Packages.langchain-ollama.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-tests
+- python312Packages.langchain-tests.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-duckdb.dist
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.litellm
+- python312Packages.litellm.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-agent-openai
+- python312Packages.llama-index-agent-openai.dist
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-core
+- python312Packages.llama-index-core.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-embeddings-ollama
+- python312Packages.llama-index-embeddings-ollama.dist
+- python312Packages.llama-index-embeddings-openai
+- python312Packages.llama-index-embeddings-openai.dist
+- python312Packages.llama-index-graph-stores-nebula
+- python312Packages.llama-index-graph-stores-nebula.dist
+- python312Packages.llama-index-graph-stores-neo4j
+- python312Packages.llama-index-graph-stores-neo4j.dist
+- python312Packages.llama-index-graph-stores-neptune
+- python312Packages.llama-index-graph-stores-neptune.dist
+- python312Packages.llama-index-indices-managed-llama-cloud
+- python312Packages.llama-index-indices-managed-llama-cloud.dist
+- python312Packages.llama-index-legacy
+- python312Packages.llama-index-legacy.dist
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-ollama.dist
+- python312Packages.llama-index-llms-openai
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-llms-openai.dist
+- python312Packages.llama-index-multi-modal-llms-openai
+- python312Packages.llama-index-multi-modal-llms-openai.dist
+- python312Packages.llama-index-program-openai
+- python312Packages.llama-index-program-openai.dist
+- python312Packages.llama-index-question-gen-openai
+- python312Packages.llama-index-question-gen-openai.dist
+- python312Packages.llama-index-readers-database
+- python312Packages.llama-index-readers-database.dist
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-json
+- python312Packages.llama-index-readers-json.dist
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-llama-parse.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index-readers-twitter
+- python312Packages.llama-index-readers-twitter.dist
+- python312Packages.llama-index-readers-txtai
+- python312Packages.llama-index-readers-txtai.dist
+- python312Packages.llama-index-readers-weather
+- python312Packages.llama-index-readers-weather.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-index-vector-stores-qdrant.dist
+- python312Packages.llama-index.dist
+- python312Packages.llama-parse
+- python312Packages.llama-parse.dist
+- python312Packages.llm-cmd
+- python312Packages.llm-cmd.dist
+- python312Packages.llm-ollama
+- python312Packages.llm-ollama.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist
+- python312Packages.markitdown
+- python312Packages.markitdown.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python312Packages.speechrecognition
+- python312Packages.speechrecognition.dist
+- python313Packages.fnllm
+- python313Packages.fnllm.dist
+- python313Packages.litellm
+- python313Packages.litellm.dist
+- python313Packages.llm
+- python313Packages.llm-cmd
+- python313Packages.llm-cmd.dist
+- python313Packages.llm-ollama
+- python313Packages.llm-ollama.dist
+- python313Packages.llm.dist
+- python313Packages.openai
+- python313Packages.openai.dist
+- shell-genie
+- shell-genie.dist
+- shell-gpt
+- shell-gpt.dist
+- sploitscan
+- sploitscan.dist
+- vimPlugins.aider-nvim

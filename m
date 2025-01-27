@@ -1,99 +1,56 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyradio: 0.9.3.11.3 -> 0.9.3.11.4
-Date: Mon, 27 Jan 2025 22:18:44 +0000
-Message-ID: <377411.c2617016332@nixpkgs.nixlore.dev>
-In-Reply-To: <377411@nixpkgs.nixlore.dev>
-References: <377411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] vscode-extensions.dendron.dendron: init at 0.124.0
+Date: Mon, 27 Jan 2025 22:24:27 +0000
+Message-ID: <377422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377411#issuecomment-2617016332
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377422
+X-GitHub-Login: hexadecimalDinosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Dendron is an open-source, local-first, markdown-based, note-taking tool within Visual Studio Code.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+PR creates VSCode extension packages for Dendron and its dependency extensions:
+- [x] [dendron.dendron: init at 0.124.0](https://github.com/NixOS/nixpkgs/commit/d3d9b5501ecc9c770e966c3a63f6809d0fc23f96)
+- [x] [dendron-paste-image: init at 1.1.1](https://github.com/NixOS/nixpkgs/commit/589e026c1a9cbf86cc3a62d1d387229b2c1214b3)
+- [x] [dendron-markdown-preview-enhanced: init at 0.10.57](https://github.com/NixOS/nixpkgs/commit/9881fd84b0b6a283c136c1be3305a66331cbe1bb)
+- [x] dendron.dendron-snippet-maker
+- [x] dendron.adjust-heading-level
 
-Command: `nixpkgs-review pr 377411`
+closes #282907
 
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/12998868883
+## Things done
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-377411-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/r42m5sc7qh0i84m1lgkryp5gskwwrr1a-pyradio-0.9.3.11.4 \
-  /nix/store/qad7vidp7rqbgp2fq86sibmc2fj0fzpd-pyradio-0.9.3.11.4-dist
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-377411-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/bxz5s6whdw7hmzck9439q923r2vwn3dd-pyradio-0.9.3.11.4 \
-  /nix/store/5h8j274hqki9yvcywm88c95f7wsf5dc4-pyradio-0.9.3.11.4-dist
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-377411-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/738x57j7kdd1rmpq0z5nrwpfc31vx1dz-pyradio-0.9.3.11.4 \
-  /nix/store/irkxa9j2cgqlghb76pf4nbfph3w072yn-pyradio-0.9.3.11.4-dist
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-377411-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/vygw33mmy24b4chdxk02q61llpmcidsf-pyradio-0.9.3.11.4 \
-  /nix/store/jdd4j7s61ykprzb6gbs6cam40lmay46r-pyradio-0.9.3.11.4-dist
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- pyradio
-- pyradio.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- pyradio
-- pyradio.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- pyradio
-- pyradio.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- pyradio
-- pyradio.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/377422
+base-commit: 48c80b5ffc0545fa45cb2d94f0f0ae71f7f35939

@@ -1,39 +1,36 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python313Packages.flasgger: 0.9.7.1 -> 0.9.7.1
-Date: Mon, 27 Jan 2025 09:03:20 +0000
-Message-ID: <377253.patch.662096498836@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python312Packages.pkginfo: disable failing tests
+Date: Mon, 27 Jan 2025 09:03:21 +0000
+Message-ID: <377253.patch.3d3df26da571@nixpkgs.nixlore.dev>
 In-Reply-To: <377253@nixpkgs.nixlore.dev>
 References: <377253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/66209649883659e071b686d348de491774f57f23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/3d3df26da57116f68a4cb0be79ec4945b74247eb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/flasgger/flasgger/compare/v0.9.7.1...v0.9.7.1
 ---
- pkgs/development/python-modules/flasgger/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pkginfo/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/flasgger/default.nix b/pkgs/development/python-modules/flasgger/default.nix
-index 7d52055c8956..b7cb3821defc 100644
---- a/pkgs/development/python-modules/flasgger/default.nix
-+++ b/pkgs/development/python-modules/flasgger/default.nix
-@@ -18,13 +18,13 @@
+diff --git a/pkgs/development/python-modules/pkginfo/default.nix b/pkgs/development/python-modules/pkginfo/default.nix
+index 734c57e69560..0048c0a12607 100644
+--- a/pkgs/development/python-modules/pkginfo/default.nix
++++ b/pkgs/development/python-modules/pkginfo/default.nix
+@@ -21,8 +21,12 @@ buildPythonPackage rec {
+   nativeCheckInputs = [ pytestCheckHook ];
  
- buildPythonPackage rec {
-   pname = "flasgger";
--  version = "0.9.5";
-+  version = "0.9.7.1";
-   format = "setuptools";
+   disabledTests = [
+-    # wheel metadata version mismatch 2.1 vs 2.3
++    # wheel metadata version mismatch 2.1 vs 2.2
++    "test_get_metadata_w_module"
++    "test_get_metadata_w_package_name"
+     "test_installed_ctor_w_dist_info"
++    "test_installed_ctor_w_name"
++    "test_installed_ctor_w_package"
+   ];
  
-   src = fetchFromGitHub {
-     owner = "flasgger";
-     repo = "flasgger";
--    rev = version;
-+    rev = "v${version}";
-     hash = "sha256-cYFMKZxpi69gVWqyZUltCL0ZwcfIABNsJKqAhN2TTSg=";
-   };
- 
+   pythonImportsCheck = [ "pkginfo" ];

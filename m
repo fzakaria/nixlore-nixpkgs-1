@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beamMinimal27Packages.ex_doc: 0.34.1 -> 0.36.1
-Date: Mon, 27 Jan 2025 08:46:32 +0000
-Message-ID: <370086.closed.1737967592@nixpkgs.nixlore.dev>
-In-Reply-To: <370086@nixpkgs.nixlore.dev>
-References: <370086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] av1an: 0.4.3 -> 0.4.4
+Date: Mon, 27 Jan 2025 11:28:14 +0000
+Message-ID: <370509.rc1930376515@nixpkgs.nixlore.dev>
+In-Reply-To: <370509.rc1920501307@nixpkgs.nixlore.dev>
+References: <370509@nixpkgs.nixlore.dev> <370509.rc1920501307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370086
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370509#discussion_r1930376515
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/av/av1an/package.nix b/pkgs/by-name/av/av1an/package.nix
+> @@ -65,11 +68,10 @@ symlinkJoin {
+> [...]
+> -    #tests.version = testers.testVersion {
+> -    #  package = av1an;
+> -    #  inherit (av1an-unwrapped) version;
+> -    #};
+> +    tests.version = testers.testVersion {
+> +      package = av1an;
+> +      inherit (av1an-unwrapped) version;
+> +    };
+
+IMO, either is fine.

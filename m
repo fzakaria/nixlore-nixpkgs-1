@@ -1,13 +1,13 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] neovim: take into account plugin dependencies
-Date: Sun, 26 Jan 2025 22:43:36 +0000
-Message-ID: <319325.rc1929887062@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jan 2025 01:14:51 +0000
+Message-ID: <319325.rc1929914451@nixpkgs.nixlore.dev>
 In-Reply-To: <319325.rc1929565867@nixpkgs.nixlore.dev>
 References: <319325@nixpkgs.nixlore.dev> <319325.rc1929565867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319325#discussion_r1929887062
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319325#discussion_r1929914451
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,15 @@ Content-Transfer-Encoding: 8bit
 > +  done
 > +}
 
-feeel free to remove the commented code. It's a merge where I forgot to remove dead code.
+```
+   program_PATH=
+   luaPathsSeen["@lua@"]=1
+```
+  
+  ^ is this not being replaced when the script is made available and ran?
+
+I didnt write the code mentioned but I THOUGHT I knew what that did?
+  
+  I thought nix gets it from lua.luaPathSearchPaths and puts it in there with substituteAll?
+  
+  Does it not? Maybe someone forgot and now its been bugged this whole time?

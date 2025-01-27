@@ -1,39 +1,29 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lutris can't run games with ProtonGE installed from ProtonUpQt
-Date: Mon, 27 Jan 2025 14:35:37 +0000
-Message-ID: <372422.c2615930759@nixpkgs.nixlore.dev>
-In-Reply-To: <372422@nixpkgs.nixlore.dev>
-References: <372422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Modular services
+Date: Mon, 27 Jan 2025 14:50:21 +0000
+Message-ID: <372170.rc1930656343@nixpkgs.nixlore.dev>
+In-Reply-To: <372170.patch.1f4e47626931@nixpkgs.nixlore.dev>
+References: <372170@nixpkgs.nixlore.dev> <372170.patch.1f4e47626931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372422#issuecomment-2615930759
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372170#discussion_r1930656343
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> symlink `~/.local/share/lutris/runtime/umu/umu-run` to the umu-run binary that you installed from nixpkgs and it will work
+> diff --git a/nixos/doc/manual/development/modular-services.md b/nixos/doc/manual/development/modular-services.md
+> @@ -0,0 +1,91 @@
+> [...]
+> +
+> +So note that the default value of `system.services.<name>` is not a complete service. It requires that the user provide a value, and this is typically done by importing a module. For example:
+> +
+> +
+> +```nix
+> +{
+> +  system.services.httpd = {
+> +    imports = [ nixpkgs.modules.services.foo ];
 
-If so, then it sounds like the lutris package needs some changes so that it uses the `umu-launcher` from nixpkgs. I'm not familiar with lutris, but I assume it is downloading umu-launcher itself.
-
-It may also be enough to have the lutris package run in an FHS environment. Or add the relevant dependencies to its FHS environment if it is already running in one.
-
-> I thought I linked to the binary from nixpkgs but it was actually from the upstream flake. The flake [Open-Wine-Components/umu-launcher](https://github.com/Open-Wine-Components/umu-launcher?tab=readme-ov-file&rgh-link-date=2025-01-27T14%3A02%3A06.000Z#nixos) works but the one from nixpkgs doesn't.
-
-There's two differences between the umu-launcher in nixpkgs and the upstream flake:
-
-#### 1. Packaging
-
-There's ongoing work to remove this difference. To rule it out, you can test against [this PR](https://github.com/Open-Wine-Components/umu-launcher/pull/345).
-
-E.g. with the following flake input:
-
+```suggestion
+    imports = [ pkgs.foo.services.default ];
 ```
-inputs.umu.url = "github:MattSturgeon/umu-launcher?dir=packaging/nix"
-```
-
-#### 2. Version
-
-Nixpkgs packages version 1.1.4 (the latest release). However that version was [released](https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.1.4) ~2.5 months ago.
-
-The upstream flake packages the very latest git snapshot. So it seems likely that some games or proton versions may need a newer umu-launcher version than 1.1.4.

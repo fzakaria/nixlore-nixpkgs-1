@@ -1,39 +1,91 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtuber: 0-unstable-2024-10-11 -> 0-unstable-2025-01-19
-Date: Mon, 27 Jan 2025 20:47:34 +0000
-Message-ID: <377403.patch.6de7de04a886@nixpkgs.nixlore.dev>
-In-Reply-To: <377403@nixpkgs.nixlore.dev>
-References: <377403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oauth2-proxy: 7.8.0 -> 7.8.1
+Date: Mon, 27 Jan 2025 20:48:04 +0000
+Message-ID: <377371.c2616859574@nixpkgs.nixlore.dev>
+In-Reply-To: <377371@nixpkgs.nixlore.dev>
+References: <377371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377403/commits/6de7de04a886d2857df3ce130558f194283609b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377371#issuecomment-2616859574
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gt/gtuber/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gt/gtuber/package.nix b/pkgs/by-name/gt/gtuber/package.nix
-index 71e504cb8e5f..750c7acdd7ff 100644
---- a/pkgs/by-name/gt/gtuber/package.nix
-+++ b/pkgs/by-name/gt/gtuber/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation {
-   pname = "gtuber";
--  version = "0-unstable-2024-10-11";
-+  version = "0-unstable-2025-01-19";
- 
-   src = fetchFromGitHub {
-     owner = "Rafostar";
-     repo = "gtuber";
--    rev = "468bf02a8adcf69b1bd6dd7b5dbcdcc0bfdb6922";
--    hash = "sha256-pEiHqcxkrxZRD9xW/R9DNDdp5foxaHK2SAuzmPNegaY=";
-+    rev = "446e26668a4e01fc2ca9c261a7f1c281577e566d";
-+    hash = "sha256-5Z6sID7Alm4FWl1qCQV1w5DmGsmor2vbnZUJi3Is650=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 377371`
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/12997912992
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-377371-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/jhap6xjix043v944sb4yingyqq8r61zy-oauth2-proxy-7.8.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-377371-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/cmdx0r216vanxwmgkkhj34p4gs9d1sz3-oauth2-proxy-7.8.1
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-377371-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/jxvcndjm39z8fgwa7nqgnq9mraf4d2qi-oauth2-proxy-7.8.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-377371-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/vapvgx575d2agriq3wk7ikqyif4j64fs-oauth2-proxy-7.8.1
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oauth2-proxy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oauth2-proxy
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- oauth2-proxy
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- oauth2-proxy

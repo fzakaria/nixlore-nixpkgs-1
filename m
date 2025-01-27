@@ -1,93 +1,97 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python313Packages.donfig: init at 0.8.1.post1
-Date: Mon, 27 Jan 2025 09:03:06 +0000
-Message-ID: <377253.patch.692f1cbef6b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.zarr: 2.18.3 -> 3.0.1
+Date: Mon, 27 Jan 2025 09:03:07 +0000
+Message-ID: <377253.patch.d63c6c918669@nixpkgs.nixlore.dev>
 In-Reply-To: <377253@nixpkgs.nixlore.dev>
 References: <377253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/692f1cbef6b4628c8ca031cfaef13a44fa0ba701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/d63c6c91866921a7c64a0d6a15a75a8f5b459351
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/zarr-developers/zarr-python/releases/tag/v3.0.1
 ---
- .../python-modules/donfig/default.nix         | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/donfig/default.nix
+ .../python-modules/zarr/default.nix           | 35 ++++++++++++++++---
+ 1 file changed, 30 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/donfig/default.nix b/pkgs/development/python-modules/donfig/default.nix
-new file mode 100644
-index 000000000000..3c06c81917c7
---- /dev/null
-+++ b/pkgs/development/python-modules/donfig/default.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  versioneer,
-+  pyyaml,
-+  cloudpickle,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "donfig";
-+  version = "0.8.1.post1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "pytroll";
-+    repo = "donfig";
-+    rev = "v${version}";
-+    hash = "sha256-hF4hzI1MTLgUexRIqwBEEEMV7Az2oDkp5GQQ5282vwE=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "versioneer[toml]==0.28" versioneer
-+  '';
-+
-+  build-system = [
-+    setuptools
-+    versioneer
-+  ];
-+
-+  dependencies = [
-+    pyyaml
-+  ];
-+
-+  nativeCheckInputs = [
-+    cloudpickle
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "donfig"
-+  ];
-+
-+  meta = {
-+    description = "Python library for configuring a package including defaults, env variable loading, and yaml loading";
-+    homepage = "https://github.com/pytroll/donfig";
-+    changelog = "https://github.com/pytroll/donfig/blob/${src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cc689d6241f6..b08c12f02ab2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3853,6 +3853,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/zarr/default.nix b/pkgs/development/python-modules/zarr/default.nix
+index cc38c78b3c48..2524c320b184 100644
+--- a/pkgs/development/python-modules/zarr/default.nix
++++ b/pkgs/development/python-modules/zarr/default.nix
+@@ -5,43 +5,68 @@
+   pythonOlder,
  
-   dominate = callPackage ../development/python-modules/dominate { };
+   # build-system
+-  setuptools-scm,
++  hatchling,
++  hatch-vcs,
  
-+  donfig = callPackage ../development/python-modules/donfig { };
+   # dependencies
+   asciitree,
++  donfig,
+   numpy,
+   fasteners,
+   numcodecs,
+ 
+   # tests
++  aiohttp,
++  botocore,
++  fsspec,
++  hypothesis,
++  pytest-asyncio,
+   pytestCheckHook,
++  requests,
++  rich,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "zarr";
+-  version = "2.18.3";
++  version = "3.0.1";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-JYDYy23YRiF3GhDTHE13fcqKJ3BqGomyn0LS034t9c4=";
++    hash = "sha256-AzhZxWA9ycKeU69JTt4ktC8bdh0rtiVGaZCjuKmvt5I=";
+   };
+ 
+   build-system = [
+-    setuptools-scm
++    hatchling
++    hatch-vcs
+   ];
+ 
+   dependencies = [
+     asciitree
++    donfig
+     numpy
+     fasteners
+     numcodecs
+-  ] ++ numcodecs.optional-dependencies.msgpack;
++  ] ++ numcodecs.optional-dependencies.crc32c;
+ 
+   nativeCheckInputs = [
++    aiohttp
++    botocore
++    fsspec
++    hypothesis
++    pytest-asyncio
+     pytestCheckHook
++    requests
++    rich
++  ];
 +
-   doorbirdpy = callPackage ../development/python-modules/doorbirdpy { };
++  disabledTests = [
++    # flaky
++    "test_vindex"
++    "test_zarr_hierarchy"
++    "test_zarr_store"
+   ];
  
-   dopy = callPackage ../development/python-modules/dopy { };
+   pythonImportsCheck = [ "zarr" ];

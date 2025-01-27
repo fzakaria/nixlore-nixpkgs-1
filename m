@@ -1,188 +1,47 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] nixVersions.nix_2_24: 2.24.11 -> 2.24.12
-Date: Mon, 27 Jan 2025 23:53:18 +0000
-Message-ID: <377404.c2617212651@nixpkgs.nixlore.dev>
-In-Reply-To: <377404@nixpkgs.nixlore.dev>
-References: <377404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mallard-ducktype: init at 1.0.2
+Date: Mon, 27 Jan 2025 23:55:53 +0000
+Message-ID: <377443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377404#issuecomment-2617212651
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377443
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+New dependency in the dbus 1.16.0 release.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 377404`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 1 package marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- sonarr
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :x: 4 packages failed to build:
-
-- nixStatic
-- nixStatic.dev
-- nixStatic.doc
-- nixStatic.man
-
-  :white_check_mark: 147 packages built:
-
-- appvm
-- attic-client
-- attic-server
-- bower2nix
-- bundix
-- cabal2nix
-- cached-nix-shell
-- cachix (cachix.bin ,cachix.doc ,haskellPackages.cachix.bin)
-- colmena
-- common-updater-scripts
-- crate2nix
-- crystal2nix
-- devenv
-- disko
-- dub-to-nix
-- dydisnix
-- fusionInventory
-- glpi-agent
-- harmonia
-- haskellPackages.cabal2nix-unstable
-- haskellPackages.cachix
-- haskellPackages.cachix.doc
-- haskellPackages.cli-nix
-- haskellPackages.cli-nix.doc
-- haskellPackages.hercules-ci-agent
-- haskellPackages.hercules-ci-agent.doc
-- haskellPackages.hercules-ci-cli
-- haskellPackages.hercules-ci-cli.doc
-- haskellPackages.hercules-ci-cnix-expr
-- haskellPackages.hercules-ci-cnix-expr.doc
-- haskellPackages.hercules-ci-cnix-store
-- haskellPackages.hercules-ci-cnix-store.doc
-- haskellPackages.niv
-- haskellPackages.niv.bin
-- haskellPackages.niv.data
-- haskellPackages.niv.doc
-- haskellPackages.nix-paths
-- haskellPackages.nix-paths.doc
-- haskellPackages.nix-serve-ng
-- haskellPackages.nix-serve-ng.doc
-- haskellPackages.nix-thunk
-- haskellPackages.nix-thunk.doc
-- haskellPackages.nvfetcher
-- haskellPackages.nvfetcher.doc
-- haskellPackages.update-nix-fetchgit
-- haskellPackages.update-nix-fetchgit.doc
-- hci
-- hercules-ci-agent
-- home-manager
-- hydra
-- libnixxml
-- lua51Packages.luarocks-nix
-- luarocks-nix (luaPackages.luarocks-nix)
-- lua53Packages.luarocks-nix
-- lua54Packages.luarocks-nix
-- luajitPackages.luarocks-nix
-- luarocks-packages-updater
-- luarocks-packages-updater.dist
-- nil
-- nim_lk
-- niv (niv.bin ,niv.data)
-- nix (nixVersions.latest ,nixVersions.nix_2_24 ,nixVersions.stable)
-- nix-bundle
-- nix-direnv
-- nix-du
-- nix-eval-jobs
-- nix-fast-build
-- nix-fast-build.dist
-- nix-forecast
-- nix-index
-- nix-init
-- nix-pin
-- nix-plugins
-- nix-prefetch
-- nix-prefetch-bzr
-- nix-prefetch-cvs
-- nix-prefetch-docker
-- nix-prefetch-git
-- nix-prefetch-hg
-- nix-prefetch-scripts
-- nix-prefetch-svn
-- nix-required-mounts
-- nix-required-mounts.dist
-- nix-serve
-- nix-serve-ng
-- nix-template
-- nix-unit
-- nix-update
-- nix-update-source
-- nix-update-source.dist
-- nix-update.dist
-- nix-visualize
-- nix-visualize.dist
-- nix-web
-- nix.debug (nixVersions.latest.debug ,nixVersions.nix_2_24.debug ,nixVersions.stable.debug)
-- nix.dev (nixVersions.latest.dev ,nixVersions.nix_2_24.dev ,nixVersions.stable.dev)
-- nix.doc (nixVersions.latest.doc ,nixVersions.nix_2_24.doc ,nixVersions.stable.doc)
-- nix.man (nixVersions.latest.man ,nixVersions.nix_2_24.man ,nixVersions.stable.man)
-- nixci
-- nixd
-- nixos-anywhere
-- nixos-generators
-- nixos-install
-- nixos-option
-- nixos-rebuild
-- nixos-shell
-- nixpkgs-hammering
-- nixpkgs-manual
-- nixpkgs-review
-- nixpkgs-review.dist
-- nixt
-- nixt.dev
-- nixtract
-- node2nix
-- npins
-- nuget-to-json
-- nuget-to-nix
-- nurl
-- nvfetcher
-- outline
-- prefetch-yarn-deps
-- python311Packages.nix-kernel
-- python311Packages.nix-kernel.dist
-- python312Packages.nix-kernel
-- python312Packages.nix-kernel.dist
-- sbomnix
-- sbomnix.dist
-- swiftpm2nix (swiftPackages.swiftpm2nix)
-- terranix
-- tests.devShellTools.nixos
-- tests.haskell.cabalSdist.hercules-ci-cnix-store
-- tests.haskell.cabalSdist.hercules-ci-cnix-store.doc
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example
-- tests.trivial-builders.references
-- typescript-language-server
-- update-nix-fetchgit
-- update-python-libraries
-- vimPluginsUpdater
-- vulnix
-- vulnix.dist
-- vulnix.doc
-- vulnix.man
-- wp4nix
-- yarn2nix
-- zon2nix
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/377443
+base-commit: 9db269672dbdbb519e0bd3ea24f01506c135e46f

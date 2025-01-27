@@ -1,33 +1,56 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "KongrooParadox" <KongrooParadox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_python3Packages.ixia:_1.3.2_=E2=86=92_2.0.0,_od?= =?utf-8?q?dsprout:_0.1.1_=E2=86=92_0.1.2?=
-Date: Mon, 27 Jan 2025 21:31:23 +0000
-Message-ID: <377152.c2616938515@nixpkgs.nixlore.dev>
-In-Reply-To: <377152@nixpkgs.nixlore.dev>
-References: <377152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] hyprland: 0.46.2 -> 0.47.0
+Date: Mon, 27 Jan 2025 21:32:08 +0000
+Message-ID: <377413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377152#issuecomment-2616938515
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377413
+X-GitHub-Login: KongrooParadox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Changes
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+* Bump hyprutils version to [0.5.0](https://github.com/hyprwm/hyprutils/releases/tag/v0.5.0)
+* Bump aquamarine version to [0.7.1](https://github.com/hyprwm/aquamarine/releases/tag/v0.7.1)
+* Bump hyprland version to [0.47.0](https://github.com/hyprwm/Hyprland/releases/tag/v0.47.0)
+  * Added glaze as dependency as seen in changelog
 
-Command: `nixpkgs-review pr 377152`
+As discussed in https://github.com/NixOS/nixpkgs/pull/376588 and https://github.com/NixOS/nixpkgs/pull/376833, I figured it best to group all these changes with new Hyprland release.
+
+This is my first PR to nixpkgs so please be kind :smile:
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 8 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- oddsprout (python312Packages.oddsprout)
-- oddsprout.dist (python312Packages.oddsprout.dist)
-- python312Packages.ixia
-- python312Packages.ixia.dist
-- python313Packages.ixia
-- python313Packages.ixia.dist
-- python313Packages.oddsprout
-- python313Packages.oddsprout.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/377413
+base-commit: 3bb31989b38c096e01bf652321933452bac03a8d

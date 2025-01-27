@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] regal: 0.30.0 -> 0.30.2
-Date: Mon, 27 Jan 2025 10:22:54 +0000
-Message-ID: <377272.patch.d57b75b995b9@nixpkgs.nixlore.dev>
-In-Reply-To: <377272@nixpkgs.nixlore.dev>
-References: <377272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] Fix accidental fetchCargoVendor conversion reverts
+Date: Mon, 27 Jan 2025 10:27:16 +0000
+Message-ID: <377259.r2575051093@nixpkgs.nixlore.dev>
+In-Reply-To: <377259@nixpkgs.nixlore.dev>
+References: <377259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377272/commits/d57b75b995b9ef23ad4be2b84092b588e5fd9043
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377259#pullrequestreview-2575051093
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/regal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/re/regal/package.nix b/pkgs/by-name/re/regal/package.nix
-index 8bf887a6f5d4..b67923d4e013 100644
---- a/pkgs/by-name/re/regal/package.nix
-+++ b/pkgs/by-name/re/regal/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   name = "regal";
--  version = "0.30.0";
-+  version = "0.30.2";
- 
-   src = fetchFromGitHub {
-     owner = "StyraInc";
-     repo = "regal";
-     rev = "v${version}";
--    hash = "sha256-sr+tGfKDSgJ5SiHihJ/aMAn6AnAC8bEb838+xYdFosc=";
-+    hash = "sha256-HlopAz+AqpjZ/NpVVvkiR0p7+ezWlr5ddLMK/LobxpM=";
-   };
- 
--  vendorHash = "sha256-6JheW6JHkAidZda7WWHSfEAuPYoBdli8wWHp2sX2r5Q=";
-+  vendorHash = "sha256-0B8MOF+ovJ1memBuXtEeMViKKWaQXX6+HQzMY91bgyI=";
- 
-   ldflags = [
-     "-s"
+Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>

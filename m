@@ -1,27 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nixpkgs-updaters-library: init at 1.0.2
-Date: Mon, 27 Jan 2025 16:53:18 +0000
-Message-ID: <376386.rc1930857028@nixpkgs.nixlore.dev>
-In-Reply-To: <376386.rc1930317537@nixpkgs.nixlore.dev>
-References: <376386@nixpkgs.nixlore.dev> <376386.rc1930317537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.magenta-nvim: init at 2025-01-24
+Date: Mon, 27 Jan 2025 16:55:20 +0000
+Message-ID: <376542.c2616359720@nixpkgs.nixlore.dev>
+In-Reply-To: <376542@nixpkgs.nixlore.dev>
+References: <376542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376386#discussion_r1930857028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376542#issuecomment-2616359720
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nupd/default.nix b/pkgs/development/python-modules/nupd/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +}:
-> +buildPythonPackage rec {
-> +  pname = "nixpkgs-updaters-library";
-> +  version = "1.0.0";
-> +  pyproject = true;
-> +
-> +  disabled = pythonOlder "3.12";
-> +
+> Not sure how all 7 of you got tagged as reviewers... apologies.
 
-Yes I know. That's why I'm not so sure.
+This is normal and expected. The whole [neovim team](https://github.com/orgs/NixOS/teams/neovim) gets pinged when a PR edits specific files such as the plugin derivations.

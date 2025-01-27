@@ -1,15 +1,26 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_python3Packages.ixia:_1.3.2_=E2=86=92_2.0.0,_od?= =?utf-8?q?dsprout:_0.1.1_=E2=86=92_0.1.2?=
-Date: Mon, 27 Jan 2025 18:09:09 +0000
-Message-ID: <377152.c2616545009@nixpkgs.nixlore.dev>
-In-Reply-To: <377152@nixpkgs.nixlore.dev>
-References: <377152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mmtui: init at 0.1.1
+Date: Mon, 27 Jan 2025 18:09:31 +0000
+Message-ID: <377364.c2616545779@nixpkgs.nixlore.dev>
+In-Reply-To: <377364@nixpkgs.nixlore.dev>
+References: <377364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377152#issuecomment-2616545009
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377364#issuecomment-2616545779
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shouldn't we update both in same pr then? That what we do with qtile/qtile-extra
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377364`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mmtui

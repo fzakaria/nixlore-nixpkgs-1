@@ -1,54 +1,24 @@
-From: "ForgottenBeast" <ForgottenBeast@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vanguards: init at 0.3.1
-Date: Mon, 27 Jan 2025 12:44:24 +0000
-Message-ID: <377105.c2615664628@nixpkgs.nixlore.dev>
-In-Reply-To: <377105@nixpkgs.nixlore.dev>
-References: <377105@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/7]_apple-sdk.privateFrameworksHook:_drop;_apple-sd?= =?utf-8?q?k:_don=E2=80=99t_bundle_various_bintools?=
+Date: Mon, 27 Jan 2025 12:44:39 +0000
+Message-ID: <377168.rc1930470479@nixpkgs.nixlore.dev>
+In-Reply-To: <377168.rc1930444825@nixpkgs.nixlore.dev>
+References: <377168@nixpkgs.nixlore.dev> <377168.rc1930444825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377105#issuecomment-2615664628
-X-GitHub-Login: ForgottenBeast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377168#discussion_r1930470479
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> To fix the circular import error, try: (`postPatch` is relevant here)
-> 
-> ```
-> { python312Packages, fetchFromGitHub, lib }:
-> python312Packages.buildPythonApplication rec {
->   pname = "vanguards";
->   version = "0.3.1";
-> 
->   dependencies = [ python312Packages.stem ];
->   #tries to access the network during the tests, which fails
->   doCheck = false;
-> 
->   src = fetchFromGitHub {
->     owner = "mikeperry-tor";
->     repo = pname;
->     rev = "8132fa0e556fbcbb3538ff9b48a2180c0c5e8fbd";
->     sha256 = "sha256-XauSTgoH6zXv2DXyX2lQc6gy6Ysm41fKnyuWZ3hj7kI=";
->   };
->   patches = [
->     ./python-3.12.patch
->     ./store-state-in-var-lib-tor.patch
->   ];
->   postPatch = ''
->     substituteInPlace src/vanguards/main.py --replace-fail \
->       'import stem.response.events' 'import stem.socket; import stem.control; import stem.response.events'
->   '';
-> 
->   meta = {
->     maintainers = with lib.maintainers; [ ForgottenBeast ];
->     mainProgram = "vanguards";
->     license = lib.licenses.mit;
->     description = ''
->       Runs alongside tor and interacts with its control port
->       in order to protect and alert against guard node attacks on hidden services
->     '';
->   };
-> }
-> ```
+> diff --git a/pkgs/os-specific/darwin/apple-source-releases/diskdev_cmds/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/diskdev_cmds/meson.build.in
+> @@ -8,7 +8,6 @@ project('diskdev_cmds', 'c', 'objc', version : '@version@')
+>  # Dependencies
+>  cc = meson.get_compiler('c')
+>  
+> -apfs = dependency('appleframeworks', modules : 'APFS')
 
-thanks, that did it! I have never used substituteInPlace before
+It doesn’t seem to link any symbols, and apparently doesn’t even need anything from the headers:
+https://github.com/NixOS/nixpkgs/blob/7994dc3c35ca1815902ec868b96036261725b865/pkgs/os-specific/darwin/apple-source-releases/diskdev_cmds/package.nix#L31-L33
+As far as I can tell from the source, all the direct APFS API calls are guarded behind iOS conditionals. No point doing the private framework linking dance for programs that don’t use them. We could probably even just add the appropriate `#if`s to their `#include`s instead.

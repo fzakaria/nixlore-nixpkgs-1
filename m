@@ -1,47 +1,61 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.instructor: disable tests that depend on `imghdr` module
-Date: Mon, 27 Jan 2025 22:01:40 +0000
-Message-ID: <377417@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.instructor: disable tests that depend on `imghdr` module
+Date: Mon, 27 Jan 2025 22:01:41 +0000
+Message-ID: <377417.patch.d6c83aa40948@nixpkgs.nixlore.dev>
+In-Reply-To: <377417@nixpkgs.nixlore.dev>
+References: <377417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377417/commits/d6c83aa40948094d3f6c7b5e276deb9b602388ef
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A couple tests for this package use the `imghdr` module, which was removed in Python 3.13. This PR disables those tests.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/instructor/default.nix     | 24 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377417
-base-commit: 15a24281fdc631d518d9766376b3e3a51b7523c8
+diff --git a/pkgs/development/python-modules/instructor/default.nix b/pkgs/development/python-modules/instructor/default.nix
+index e2427cec22a3..982d848bcddb 100644
+--- a/pkgs/development/python-modules/instructor/default.nix
++++ b/pkgs/development/python-modules/instructor/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  pythonAtLeast,
+ 
+   # build-system
+   poetry-core,
+@@ -74,15 +75,22 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "instructor" ];
+ 
+-  disabledTests = [
+-    # Tests require OpenAI API key
+-    "successfully"
+-    "test_mode_functions_deprecation_warning"
+-    "test_partial"
++  disabledTests =
++    [
++      # Tests require OpenAI API key
++      "successfully"
++      "test_mode_functions_deprecation_warning"
++      "test_partial"
+ 
+-    # Requires unpackaged `vertexai`
+-    "test_json_preserves_description_of_non_english_characters_in_json_mode"
+-  ];
++      # Requires unpackaged `vertexai`
++      "test_json_preserves_description_of_non_english_characters_in_json_mode"
++    ]
++    ++ lib.optionals (pythonAtLeast "3.13") [
++      # ModuleNotFoundError: No module named 'imghdr'
++      # Removed in Python 3.13: https://docs.python.org/3/library/imghdr.html
++      "test_raw_base64_autodetect_jpeg"
++      "test_raw_base64_autodetect_png"
++    ];
+ 
+   disabledTestPaths = [
+     # Tests require OpenAI API key

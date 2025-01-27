@@ -1,17 +1,15 @@
 From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_python3Packages.ixia:_1.3.2_=E2=86=92_2.0.0,_od?= =?utf-8?q?dsprout:_0.1.1_=E2=86=92_0.1.2?=
-Date: Mon, 27 Jan 2025 19:56:38 +0000
-Message-ID: <377152.c2616764233@nixpkgs.nixlore.dev>
-In-Reply-To: <377152@nixpkgs.nixlore.dev>
-References: <377152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ixia: 1.3.2 -> 2.0.0
+Date: Mon, 27 Jan 2025 19:57:40 +0000
+Message-ID: <377132.c2616766087@nixpkgs.nixlore.dev>
+In-Reply-To: <377132@nixpkgs.nixlore.dev>
+References: <377132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377152#issuecomment-2616764233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377132#issuecomment-2616766087
 X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Shouldn't we update both in same pr then? That what we do with qtile/qtile-extra
-
-Fair. Since this is already rebased on that branch, I'll just close that PR and update this one.
+Closed in favor of #377152.

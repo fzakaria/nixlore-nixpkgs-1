@@ -1,23 +1,45 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/hardware.nvidia-container-toolkit: isn't working as expected for Docker GPU passthrough
-Date: Mon, 27 Jan 2025 15:23:34 +0000
-Message-ID: <377323.c2616057290@nixpkgs.nixlore.dev>
-In-Reply-To: <377323@nixpkgs.nixlore.dev>
-References: <377323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] victoriametrics: 1.109.0 -> 1.110.0
+Date: Mon, 27 Jan 2025 15:25:34 +0000
+Message-ID: <377330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377323#issuecomment-2616057290
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377330
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @yvan-sraka,
+## Things done
 
-Thanks for your report. Given your revision, I think you already have https://github.com/moby/moby/pull/49027/commits/4775621ab6ab5adb94450d8edfa7f85c790070f7 in.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-If this is the case, you are hitting another problem that Moby does not read the CDI specs early enough (an incarnation of https://github.com/NixOS/nixpkgs/issues/353059).
+---
 
-I have to check a couple of things and open a PR against Moby to fix this one.
+Add a :+1: [reaction] to [pull requests you find important].
 
-@yvan-sraka can you confirm if you do `systemctl --user restart docker` and then `docker run --device=nvidia.com/gpu=all --rm -it nvidia/cuda:12.6.3-base-ubuntu24.04 bash` again, if it works for you?
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/377330
+base-commit: e57ede447bea3601fe231895949804cf490bcd0c

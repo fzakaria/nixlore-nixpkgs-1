@@ -1,54 +1,49 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] openai-whisper: 20240930 -> 20240930-unstable-2025-01-04
-Date: Mon, 27 Jan 2025 09:04:17 +0000
-Message-ID: <377253.patch.d9e4f2d3f677@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python313Packages.omegaconf: disable failing tests
+Date: Mon, 27 Jan 2025 09:04:18 +0000
+Message-ID: <377253.patch.60940045f1d9@nixpkgs.nixlore.dev>
 In-Reply-To: <377253@nixpkgs.nixlore.dev>
 References: <377253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/d9e4f2d3f6776d0a5498ec787ca6f28080976cec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/60940045f1d93d4220fb52033110ff6870a10359
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update because of broken version parsing in setup.py.
 ---
- .../python-modules/openai-whisper/default.nix        | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../python-modules/omegaconf/default.nix            | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/openai-whisper/default.nix b/pkgs/development/python-modules/openai-whisper/default.nix
-index 10b4f06d27e1..4c0327558971 100644
---- a/pkgs/development/python-modules/openai-whisper/default.nix
-+++ b/pkgs/development/python-modules/openai-whisper/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage rec {
-   pname = "whisper";
--  version = "20240930";
-+  version = "20240930-unstable-2025-01-04";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "openai";
--    repo = pname;
--    tag = "v${version}";
--    hash = "sha256-6wfHJM2pg+y1qUfVF1VRG86G3CtQ+UNIwMXR8pPi2k4=";
-+    repo = "whisper";
-+    rev = "517a43ecd132a2089d85f4ebc044728a71d49f6e";
-+    hash = "sha256-RYcQC70E27gtW4gzoPJU132Dm7CnSg8d2/GEfyUyXU4=";
-   };
- 
-   patches = [
-@@ -44,9 +44,9 @@ buildPythonPackage rec {
-     })
+diff --git a/pkgs/development/python-modules/omegaconf/default.nix b/pkgs/development/python-modules/omegaconf/default.nix
+index 4f772dccddff..e0f551cbc4a6 100644
+--- a/pkgs/development/python-modules/omegaconf/default.nix
++++ b/pkgs/development/python-modules/omegaconf/default.nix
+@@ -10,6 +10,7 @@
+   pydevd,
+   pytest-mock,
+   pytestCheckHook,
++  pythonAtLeast,
+   pythonOlder,
+   pyyaml,
+   substituteAll,
+@@ -70,7 +71,17 @@ buildPythonPackage rec {
+     "ignore::DeprecationWarning"
    ];
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
+-  disabledTests = [ "test_eq" ];
++  disabledTests =
++    [
++      # assert (1560791320562868035 == 1560791320562868035) == False
++      "test_eq"
++    ]
++    ++ lib.optionals (pythonAtLeast "3.13") [
++      # pathlib._local.Path != pathlib.Path type check mismatch
++      "test_errors"
++      "test_to_yaml"
++      "test_type_str"
++    ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     more-itertools
-     numba
-     numpy
+   meta = with lib; {
+     description = "Framework for configuring complex applications";

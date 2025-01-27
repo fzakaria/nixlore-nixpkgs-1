@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.llama-cpp-python: enable for Darwin
-Date: Mon, 27 Jan 2025 04:33:44 +0000
-Message-ID: <374698.c2614830552@nixpkgs.nixlore.dev>
-In-Reply-To: <374698@nixpkgs.nixlore.dev>
-References: <374698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtirpc: fix undefined reference in version script with llvm bintools
+Date: Mon, 27 Jan 2025 06:11:51 +0000
+Message-ID: <374721.merged.1737958311@nixpkgs.nixlore.dev>
+In-Reply-To: <374721@nixpkgs.nixlore.dev>
+References: <374721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374698#issuecomment-2614830552
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374721
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@booxter please update commit message and PR title  to correct attribute name, `python312Packages.llama-cpp-python`
+Merged into master as d42168f401e0d0ae0936858820843052f5b69969.

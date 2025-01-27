@@ -1,24 +1,24 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nixVersions.nix_2_26: init at 2.26.1
-Date: Mon, 27 Jan 2025 13:30:04 +0000
-Message-ID: <375856.rc1930531863@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jan 2025 13:30:11 +0000
+Message-ID: <375856.rc1930532016@nixpkgs.nixlore.dev>
 In-Reply-To: <375856.patch.062c34cdace4@nixpkgs.nixlore.dev>
 References: <375856@nixpkgs.nixlore.dev> <375856.patch.062c34cdace4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375856#discussion_r1930531863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375856#discussion_r1930532016
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/2_26/src/libmain-c/package.nix b/pkgs/tools/package-management/nix/2_26/src/libmain-c/package.nix
-> @@ -0,0 +1,58 @@
+> diff --git a/pkgs/tools/package-management/nix/2_26/src/libmain/package.nix b/pkgs/tools/package-management/nix/2_26/src/libmain/package.nix
+> @@ -0,0 +1,52 @@
 > [...]
 > +in
 > +
 > +mkMesonLibrary (finalAttrs: {
-> +  pname = "nix-main-c";
+> +  pname = "nix-main";
 > +  inherit version;
 > +
 > +  workDir = ./.;

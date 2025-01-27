@@ -1,41 +1,33 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amazon: make fileSystems option disko-compatible
-Date: Mon, 27 Jan 2025 21:09:33 +0000
-Message-ID: <377406.patch.ce99e2aa18b5@nixpkgs.nixlore.dev>
-In-Reply-To: <377406@nixpkgs.nixlore.dev>
-References: <377406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ldfparser: 0.25.0 -> 0.26.0
+Date: Mon, 27 Jan 2025 21:09:40 +0000
+Message-ID: <377375.c2616899445@nixpkgs.nixlore.dev>
+In-Reply-To: <377375@nixpkgs.nixlore.dev>
+References: <377375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377406/commits/ce99e2aa18b5f2f86ffd7150dc417dad891eae70
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377375#issuecomment-2616899445
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using disko, the user can choose their own filesystem layout.
-In that case we don't want to specify fileSystems with normal priority
-as it would not allow disko to set its own values.
----
- nixos/modules/virtualisation/amazon-image.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/virtualisation/amazon-image.nix b/nixos/modules/virtualisation/amazon-image.nix
-index f6d8848816d4..ed12029fc5c7 100644
---- a/nixos/modules/virtualisation/amazon-image.nix
-+++ b/nixos/modules/virtualisation/amazon-image.nix
-@@ -28,13 +28,13 @@ in
- 
-     boot.growPartition = true;
- 
--    fileSystems."/" = mkIf (!cfg.zfs.enable) {
-+    fileSystems."/" = mkIf (!cfg.zfs.enable) lib.mkDefault {
-       device = "/dev/disk/by-label/nixos";
-       fsType = "ext4";
-       autoResize = true;
-     };
- 
--    fileSystems."/boot" = mkIf (cfg.efi || cfg.zfs.enable) {
-+    fileSystems."/boot" = mkIf (cfg.efi || cfg.zfs.enable) lib.mkDefault {
-       # The ZFS image uses a partition labeled ESP whether or not we're
-       # booting with EFI.
-       device = "/dev/disk/by-label/ESP";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377375`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.canmatrix
+- python312Packages.canmatrix.dist
+- python312Packages.canopen
+- python312Packages.canopen.dist
+- python312Packages.ldfparser
+- python312Packages.ldfparser.dist
+- python313Packages.ldfparser
+- python313Packages.ldfparser.dist

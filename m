@@ -1,47 +1,67 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] veracrypt: 1.26.18 -> 1.26.20, fix bug with system paths/sudo detection
-Date: Mon, 27 Jan 2025 03:20:05 +0000
-Message-ID: <377198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] veracrypt: 1.26.18 -> 1.26.20, fix bug with system paths/sudo detection
+Date: Mon, 27 Jan 2025 03:20:06 +0000
+Message-ID: <377198.patch.f97326d60554@nixpkgs.nixlore.dev>
+In-Reply-To: <377198@nixpkgs.nixlore.dev>
+References: <377198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377198/commits/f97326d605544a0ab8bb17113902c7929e3381d0
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #376743
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ve/veracrypt/nix-system-paths.patch | 13 +++++++++++++
+ pkgs/by-name/ve/veracrypt/package.nix            |  7 +++++--
+ 2 files changed, 18 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/ve/veracrypt/nix-system-paths.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377198
-base-commit: 92e81d7fa4d793d4eb6a35cbfdd9501b6376161d
+diff --git a/pkgs/by-name/ve/veracrypt/nix-system-paths.patch b/pkgs/by-name/ve/veracrypt/nix-system-paths.patch
+new file mode 100644
+index 000000000000..b6b86165d02a
+--- /dev/null
++++ b/pkgs/by-name/ve/veracrypt/nix-system-paths.patch
+@@ -0,0 +1,13 @@
++diff --git a/Platform/Unix/Process.cpp b/Platform/Unix/Process.cpp
++index 395d4bc..18601ad 100644
++--- a/Platform/Unix/Process.cpp
+++++ b/Platform/Unix/Process.cpp
++@@ -52,7 +52,7 @@ namespace VeraCrypt
++ #elif TC_OPENBSD
++ 		const char* defaultDirs[] = {"/sbin", "/bin", "/usr/sbin", "/usr/bin", "/usr/X11R6/bin", "/usr/local/sbin", "/usr/local/bin"};
++ #else
++-		const char* defaultDirs[] = {"/usr/local/sbin", "/usr/local/bin", "/usr/sbin", "/usr/bin", "/sbin", "/bin"};
+++		const char* defaultDirs[] = {"/run/wrappers/bin", "/run/current-system/sw/bin", "/nix/var/nix/profiles/default/bin", "/etc/profiles/per-user/$USER", "/usr/local/sbin", "/usr/local/bin", "/usr/sbin", "/usr/bin", "/sbin", "/bin"};
++ #endif
++ 		const size_t defaultDirCount = sizeof(defaultDirs) / sizeof(defaultDirs[0]);
++ 
+diff --git a/pkgs/by-name/ve/veracrypt/package.nix b/pkgs/by-name/ve/veracrypt/package.nix
+index 39388512028b..55b17793e239 100644
+--- a/pkgs/by-name/ve/veracrypt/package.nix
++++ b/pkgs/by-name/ve/veracrypt/package.nix
+@@ -19,11 +19,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "veracrypt";
+-  version = "1.26.18";
++  version = "1.26.20";
+ 
+   src = fetchurl {
+     url = "https://launchpad.net/veracrypt/trunk/${finalAttrs.version}/+download/VeraCrypt_${finalAttrs.version}_Source.tar.bz2";
+-    hash = "sha256-fWmvHvYCgHQi50CsjMKaGHFzw4vPYZLl7GqL3tO5XBw=";
++    hash = "sha256-qhVmQPigzEPuPe3aO8g3lR3HRPLEvdhaXfZAZ4IosRY=";
+   };
+ 
+   patches = [
+@@ -35,6 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
+       ntfs = "${ntfs3g}/bin/mkfs.ntfs";
+       btrfs = "${btrfs-progs}/bin/mkfs.btrfs";
+     })
++
++    # https://github.com/veracrypt/VeraCrypt/commit/2cca2e1dafa405addc3af8724baf8563f352ac1c
++    ./nix-system-paths.patch
+   ];
+ 
+   sourceRoot = "src";

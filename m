@@ -1,46 +1,31 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python312Packages.readme-renderer: fix build with pygment 2.19
-Date: Mon, 27 Jan 2025 09:03:22 +0000
-Message-ID: <377253.patch.fffe9f63263e@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python312Packages.motor: relax pymongo constraint
+Date: Mon, 27 Jan 2025 09:03:23 +0000
+Message-ID: <377253.patch.f19228bcd214@nixpkgs.nixlore.dev>
 In-Reply-To: <377253@nixpkgs.nixlore.dev>
 References: <377253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/fffe9f63263e68e27dc5eda2b06998ef9bacedcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/f19228bcd21467e597bb5b195b885d7f48d47137
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/readme-renderer/default.nix         | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/python-modules/motor/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/readme-renderer/default.nix b/pkgs/development/python-modules/readme-renderer/default.nix
-index f2642aff1c2c..c51c4e74f521 100644
---- a/pkgs/development/python-modules/readme-renderer/default.nix
-+++ b/pkgs/development/python-modules/readme-renderer/default.nix
-@@ -4,6 +4,7 @@
-   cmarkgfm,
-   docutils,
-   fetchPypi,
-+  fetchpatch2,
-   nh3,
-   pygments,
-   pytestCheckHook,
-@@ -24,6 +25,15 @@ buildPythonPackage rec {
-     hash = "sha256-hxIDTqu/poBcrPFAK07rKnMCj3LRFm1vXLf5wEfF0eE=";
-   };
+diff --git a/pkgs/development/python-modules/motor/default.nix b/pkgs/development/python-modules/motor/default.nix
+index 28467364760e..4733f3c7fa6b 100644
+--- a/pkgs/development/python-modules/motor/default.nix
++++ b/pkgs/development/python-modules/motor/default.nix
+@@ -28,6 +28,8 @@ buildPythonPackage rec {
+     hatch-requirements-txt
+   ];
  
-+  patches = [
-+    # https://github.com/pypa/readme_renderer/pull/325
-+    (fetchpatch2 {
-+      name = "pygment-2_19-compatibility.patch";
-+      url = "https://github.com/pypa/readme_renderer/commit/04d5cfe76850192364eff344be7fe27730af8484.patch";
-+      hash = "sha256-QBU3zL3DB8gYYwtKrIC8+H8798pU9Sz3T9e/Q/dXksw=";
-+    })
-+  ];
++  pythonRelaxDeps = [ "pymongo" ];
 +
-   build-system = [ setuptools ];
+   dependencies = [ pymongo ];
  
-   dependencies = [
+   nativeCheckInputs = [ mockupdb ];

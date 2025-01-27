@@ -1,10 +1,12 @@
-From: "wbondanza-devoteam" <wbondanza-devoteam@users.noreply.github.com>
+From: "Wilson Bondanza" <wilson.bondanza@devoteam.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] Revert "vue-typescript-plugin: init at 2.2.0"
-Date: Mon, 27 Jan 2025 08:27:40 +0000
-Message-ID: <377243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "vue-typescript-plugin: init at 2.2.0"
+Date: Mon, 27 Jan 2025 08:27:41 +0000
+Message-ID: <377243.patch.deb527605411@nixpkgs.nixlore.dev>
+In-Reply-To: <377243@nixpkgs.nixlore.dev>
+References: <377243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377243/commits/deb527605411535ccf8ada94387f04c9dded6ff4
 X-GitHub-Login: wbondanza-devoteam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,392 @@ Content-Transfer-Encoding: 8bit
 This reverts commit dd97fe94e0556f9e19b851b162871a28102e1434.
 
 (cherry picked from commit 28467ff83d4d18db90c7f58d36f497c6010469c4)
-
-https://github.com/NixOS/nixpkgs/pull/377230
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix               |  11 -
+ .../vue-typescript-plugin/package-lock.json   | 269 ------------------
+ .../vu/vue-typescript-plugin/package.nix      |  27 --
+ .../vu/vue-typescript-plugin/update.sh        |  30 --
+ pkgs/development/node-packages/aliases.nix    |   1 -
+ 5 files changed, 338 deletions(-)
+ delete mode 100644 pkgs/by-name/vu/vue-typescript-plugin/package-lock.json
+ delete mode 100644 pkgs/by-name/vu/vue-typescript-plugin/package.nix
+ delete mode 100755 pkgs/by-name/vu/vue-typescript-plugin/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377243
-base-commit: 3f4a0910b05892dda0e2d6ea167c7342fd8adff1
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 16c8b1ed5de3..b5ff7fb7b00b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -23525,17 +23525,6 @@
+     github = "waynr";
+     githubId = 1441126;
+   };
+-  wbondanza_devoteam = {
+-    name = "Wilson Bondanza";
+-    email = "wilson.bondanza@devoteam.com";
+-    github = "wbondanza-devoteam";
+-    githubId = 195292349;
+-    keys = [
+-      {
+-        fingerprint = "61F3 9F46 606D 655F 4E8D  6C82 B623 05E6 1563 8A9E";
+-      }
+-    ];
+-  };
+   wchresta = {
+     email = "wchresta.nix@chrummibei.ch";
+     github = "wchresta";
+diff --git a/pkgs/by-name/vu/vue-typescript-plugin/package-lock.json b/pkgs/by-name/vu/vue-typescript-plugin/package-lock.json
+deleted file mode 100644
+index c7c33b1b191b..000000000000
+--- a/pkgs/by-name/vu/vue-typescript-plugin/package-lock.json
++++ /dev/null
+@@ -1,269 +0,0 @@
+-{
+-	"name": "@vue/typescript-plugin",
+-	"version": "2.2.0",
+-	"lockfileVersion": 3,
+-	"requires": true,
+-	"packages": {
+-		"": {
+-			"name": "@vue/typescript-plugin",
+-			"version": "2.2.0",
+-			"license": "MIT",
+-			"dependencies": {
+-				"@volar/typescript": "~2.4.11",
+-				"@vue/language-core": "2.2.0",
+-				"@vue/shared": "^3.5.0"
+-			},
+-			"devDependencies": {
+-				"@types/node": "latest"
+-			}
+-		},
+-		"node_modules/@babel/helper-string-parser": {
+-			"version": "7.25.9",
+-			"resolved": "https://registry.npmjs.org/@babel/helper-string-parser/-/helper-string-parser-7.25.9.tgz",
+-			"integrity": "sha512-4A/SCr/2KLd5jrtOMFzaKjVtAei3+2r/NChoBNoZ3EyP/+GlhoaEGoWOZUmFmoITP7zOJyHIMm+DYRd8o3PvHA==",
+-			"license": "MIT",
+-			"engines": {
+-				"node": ">=6.9.0"
+-			}
+-		},
+-		"node_modules/@babel/helper-validator-identifier": {
+-			"version": "7.25.9",
+-			"resolved": "https://registry.npmjs.org/@babel/helper-validator-identifier/-/helper-validator-identifier-7.25.9.tgz",
+-			"integrity": "sha512-Ed61U6XJc3CVRfkERJWDz4dJwKe7iLmmJsbOGu9wSloNSFttHV0I8g6UAgb7qnK5ly5bGLPd4oXZlxCdANBOWQ==",
+-			"license": "MIT",
+-			"engines": {
+-				"node": ">=6.9.0"
+-			}
+-		},
+-		"node_modules/@babel/parser": {
+-			"version": "7.26.5",
+-			"resolved": "https://registry.npmjs.org/@babel/parser/-/parser-7.26.5.tgz",
+-			"integrity": "sha512-SRJ4jYmXRqV1/Xc+TIVG84WjHBXKlxO9sHQnA2Pf12QQEAp1LOh6kDzNHXcUnbH1QI0FDoPPVOt+vyUDucxpaw==",
+-			"license": "MIT",
+-			"dependencies": {
+-				"@babel/types": "^7.26.5"
+-			},
+-			"bin": {
+-				"parser": "bin/babel-parser.js"
+-			},
+-			"engines": {
+-				"node": ">=6.0.0"
+-			}
+-		},
+-		"node_modules/@babel/types": {
+-			"version": "7.26.5",
+-			"resolved": "https://registry.npmjs.org/@babel/types/-/types-7.26.5.tgz",
+-			"integrity": "sha512-L6mZmwFDK6Cjh1nRCLXpa6no13ZIioJDz7mdkzHv399pThrTa/k0nUlNaenOeh2kWu/iaOQYElEpKPUswUa9Vg==",
+-			"license": "MIT",
+-			"dependencies": {
+-				"@babel/helper-string-parser": "^7.25.9",
+-				"@babel/helper-validator-identifier": "^7.25.9"
+-			},
+-			"engines": {
+-				"node": ">=6.9.0"
+-			}
+-		},
+-		"node_modules/@types/node": {
+-			"version": "22.10.6",
+-			"resolved": "https://registry.npmjs.org/@types/node/-/node-22.10.6.tgz",
+-			"integrity": "sha512-qNiuwC4ZDAUNcY47xgaSuS92cjf8JbSUoaKS77bmLG1rU7MlATVSiw/IlrjtIyyskXBZ8KkNfjK/P5na7rgXbQ==",
+-			"dev": true,
+-			"license": "MIT",
+-			"dependencies": {
+-				"undici-types": "~6.20.0"
+-			}
+-		},
+-		"node_modules/@volar/language-core": {
+-			"version": "2.4.11",
+-			"resolved": "https://registry.npmjs.org/@volar/language-core/-/language-core-2.4.11.tgz",
+-			"integrity": "sha512-lN2C1+ByfW9/JRPpqScuZt/4OrUUse57GLI6TbLgTIqBVemdl1wNcZ1qYGEo2+Gw8coYLgCy7SuKqn6IrQcQgg==",
+-			"license": "MIT",
+-			"dependencies": {
+-				"@volar/source-map": "2.4.11"
+-			}
+-		},
+-		"node_modules/@volar/source-map": {
+-			"version": "2.4.11",
+-			"resolved": "https://registry.npmjs.org/@volar/source-map/-/source-map-2.4.11.tgz",
+-			"integrity": "sha512-ZQpmafIGvaZMn/8iuvCFGrW3smeqkq/IIh9F1SdSx9aUl0J4Iurzd6/FhmjNO5g2ejF3rT45dKskgXWiofqlZQ==",
+-			"license": "MIT"
+-		},
+-		"node_modules/@volar/typescript": {
+-			"version": "2.4.11",
+-			"resolved": "https://registry.npmjs.org/@volar/typescript/-/typescript-2.4.11.tgz",
+-			"integrity": "sha512-2DT+Tdh88Spp5PyPbqhyoYavYCPDsqbHLFwcUI9K1NlY1YgUJvujGdrqUp0zWxnW7KWNTr3xSpMuv2WnaTKDAw==",
+-			"license": "MIT",
+-			"dependencies": {
+-				"@volar/language-core": "2.4.11",
+-				"path-browserify": "^1.0.1",
+-				"vscode-uri": "^3.0.8"
+-			}
+-		},
+-		"node_modules/@vue/compiler-core": {
+-			"version": "3.5.13",
+-			"resolved": "https://registry.npmjs.org/@vue/compiler-core/-/compiler-core-3.5.13.tgz",
+-			"integrity": "sha512-oOdAkwqUfW1WqpwSYJce06wvt6HljgY3fGeM9NcVA1HaYOij3mZG9Rkysn0OHuyUAGMbEbARIpsG+LPVlBJ5/Q==",
+-			"license": "MIT",
+-			"dependencies": {
+-				"@babel/parser": "^7.25.3",
+-				"@vue/shared": "3.5.13",
+-				"entities": "^4.5.0",
+-				"estree-walker": "^2.0.2",
+-				"source-map-js": "^1.2.0"
+-			}
+-		},
+-		"node_modules/@vue/compiler-dom": {
+-			"version": "3.5.13",
+-			"resolved": "https://registry.npmjs.org/@vue/compiler-dom/-/compiler-dom-3.5.13.tgz",
+-			"integrity": "sha512-ZOJ46sMOKUjO3e94wPdCzQ6P1Lx/vhp2RSvfaab88Ajexs0AHeV0uasYhi99WPaogmBlRHNRuly8xV75cNTMDA==",
+-			"license": "MIT",
+-			"dependencies": {
+-				"@vue/compiler-core": "3.5.13",
+-				"@vue/shared": "3.5.13"
+-			}
+-		},
+-		"node_modules/@vue/compiler-vue2": {
+-			"version": "2.7.16",
+-			"resolved": "https://registry.npmjs.org/@vue/compiler-vue2/-/compiler-vue2-2.7.16.tgz",
+-			"integrity": "sha512-qYC3Psj9S/mfu9uVi5WvNZIzq+xnXMhOwbTFKKDD7b1lhpnn71jXSFdTQ+WsIEk0ONCd7VV2IMm7ONl6tbQ86A==",
+-			"license": "MIT",
+-			"dependencies": {
+-				"de-indent": "^1.0.2",
+-				"he": "^1.2.0"
+-			}
+-		},
+-		"node_modules/@vue/language-core": {
+-			"version": "2.2.0",
+-			"resolved": "https://registry.npmjs.org/@vue/language-core/-/language-core-2.2.0.tgz",
+-			"integrity": "sha512-O1ZZFaaBGkKbsRfnVH1ifOK1/1BUkyK+3SQsfnh6PmMmD4qJcTU8godCeA96jjDRTL6zgnK7YzCHfaUlH2r0Mw==",
+-			"license": "MIT",
+-			"dependencies": {
+-				"@volar/language-core": "~2.4.11",
+-				"@vue/compiler-dom": "^3.5.0",
+-				"@vue/compiler-vue2": "^2.7.16",
+-				"@vue/shared": "^3.5.0",
+-				"alien-signals": "^0.4.9",
+-				"minimatch": "^9.0.3",
+-				"muggle-string": "^0.4.1",
+-				"path-browserify": "^1.0.1"
+-			},
+-			"peerDependencies": {
+-				"typescript": "*"
+-			},
+-			"peerDependenciesMeta": {
+-				"typescript": {
+-					"optional": true
+-				}
+-			}
+-		},
+-		"node_modules/@vue/shared": {
+-			"version": "3.5.13",
+-			"resolved": "https://registry.npmjs.org/@vue/shared/-/shared-3.5.13.tgz",
+-			"integrity": "sha512-/hnE/qP5ZoGpol0a5mDi45bOd7t3tjYJBjsgCsivow7D48cJeV5l05RD82lPqi7gRiphZM37rnhW1l6ZoCNNnQ==",
+-			"license": "MIT"
+-		},
+-		"node_modules/alien-signals": {
+-			"version": "0.4.14",
+-			"resolved": "https://registry.npmjs.org/alien-signals/-/alien-signals-0.4.14.tgz",
+-			"integrity": "sha512-itUAVzhczTmP2U5yX67xVpsbbOiquusbWVyA9N+sy6+r6YVbFkahXvNCeEPWEOMhwDYwbVbGHFkVL03N9I5g+Q==",
+-			"license": "MIT"
+-		},
+-		"node_modules/balanced-match": {
+-			"version": "1.0.2",
+-			"resolved": "https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz",
+-			"integrity": "sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw==",
+-			"license": "MIT"
+-		},
+-		"node_modules/brace-expansion": {
+-			"version": "2.0.1",
+-			"resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.0.1.tgz",
+-			"integrity": "sha512-XnAIvQ8eM+kC6aULx6wuQiwVsnzsi9d3WxzV3FpWTGA19F621kwdbsAcFKXgKUHZWsy+mY6iL1sHTxWEFCytDA==",
+-			"license": "MIT",
+-			"dependencies": {
+-				"balanced-match": "^1.0.0"
+-			}
+-		},
+-		"node_modules/de-indent": {
+-			"version": "1.0.2",
+-			"resolved": "https://registry.npmjs.org/de-indent/-/de-indent-1.0.2.tgz",
+-			"integrity": "sha512-e/1zu3xH5MQryN2zdVaF0OrdNLUbvWxzMbi+iNA6Bky7l1RoP8a2fIbRocyHclXt/arDrrR6lL3TqFD9pMQTsg==",
+-			"license": "MIT"
+-		},
+-		"node_modules/entities": {
+-			"version": "4.5.0",
+-			"resolved": "https://registry.npmjs.org/entities/-/entities-4.5.0.tgz",
+-			"integrity": "sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw==",
+-			"license": "BSD-2-Clause",
+-			"engines": {
+-				"node": ">=0.12"
+-			},
+-			"funding": {
+-				"url": "https://github.com/fb55/entities?sponsor=1"
+-			}
+-		},
+-		"node_modules/estree-walker": {
+-			"version": "2.0.2",
+-			"resolved": "https://registry.npmjs.org/estree-walker/-/estree-walker-2.0.2.tgz",
+-			"integrity": "sha512-Rfkk/Mp/DL7JVje3u18FxFujQlTNR2q6QfMSMB7AvCBx91NGj/ba3kCfza0f6dVDbw7YlRf/nDrn7pQrCCyQ/w==",
+-			"license": "MIT"
+-		},
+-		"node_modules/he": {
+-			"version": "1.2.0",
+-			"resolved": "https://registry.npmjs.org/he/-/he-1.2.0.tgz",
+-			"integrity": "sha512-F/1DnUGPopORZi0ni+CvrCgHQ5FyEAHRLSApuYWMmrbSwoN2Mn/7k+Gl38gJnR7yyDZk6WLXwiGod1JOWNDKGw==",
+-			"license": "MIT",
+-			"bin": {
+-				"he": "bin/he"
+-			}
+-		},
+-		"node_modules/minimatch": {
+-			"version": "9.0.5",
+-			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-9.0.5.tgz",
+-			"integrity": "sha512-G6T0ZX48xgozx7587koeX9Ys2NYy6Gmv//P89sEte9V9whIapMNF4idKxnW2QtCcLiTWlb/wfCabAtAFWhhBow==",
+-			"license": "ISC",
+-			"dependencies": {
+-				"brace-expansion": "^2.0.1"
+-			},
+-			"engines": {
+-				"node": ">=16 || 14 >=14.17"
+-			},
+-			"funding": {
+-				"url": "https://github.com/sponsors/isaacs"
+-			}
+-		},
+-		"node_modules/muggle-string": {
+-			"version": "0.4.1",
+-			"resolved": "https://registry.npmjs.org/muggle-string/-/muggle-string-0.4.1.tgz",
+-			"integrity": "sha512-VNTrAak/KhO2i8dqqnqnAHOa3cYBwXEZe9h+D5h/1ZqFSTEFHdM65lR7RoIqq3tBBYavsOXV84NoHXZ0AkPyqQ==",
+-			"license": "MIT"
+-		},
+-		"node_modules/path-browserify": {
+-			"version": "1.0.1",
+-			"resolved": "https://registry.npmjs.org/path-browserify/-/path-browserify-1.0.1.tgz",
+-			"integrity": "sha512-b7uo2UCUOYZcnF/3ID0lulOJi/bafxa1xPe7ZPsammBSpjSWQkjNxlt635YGS2MiR9GjvuXCtz2emr3jbsz98g==",
+-			"license": "MIT"
+-		},
+-		"node_modules/source-map-js": {
+-			"version": "1.2.1",
+-			"resolved": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.1.tgz",
+-			"integrity": "sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==",
+-			"license": "BSD-3-Clause",
+-			"engines": {
+-				"node": ">=0.10.0"
+-			}
+-		},
+-		"node_modules/undici-types": {
+-			"version": "6.20.0",
+-			"resolved": "https://registry.npmjs.org/undici-types/-/undici-types-6.20.0.tgz",
+-			"integrity": "sha512-Ny6QZ2Nju20vw1SRHe3d9jVu6gJ+4e3+MMpqu7pqE5HT6WsTSlce++GQmK5UXS8mzV8DSYHrQH+Xrf2jVcuKNg==",
+-			"dev": true,
+-			"license": "MIT"
+-		},
+-		"node_modules/vscode-uri": {
+-			"version": "3.0.8",
+-			"resolved": "https://registry.npmjs.org/vscode-uri/-/vscode-uri-3.0.8.tgz",
+-			"integrity": "sha512-AyFQ0EVmsOZOlAnxoFOGOq1SQDWAB7C6aqMGS23svWAllfOaxbuFvcT8D1i8z3Gyn8fraVeZNNmN6e9bxxXkKw==",
+-			"license": "MIT"
+-		}
+-	}
+-}
+diff --git a/pkgs/by-name/vu/vue-typescript-plugin/package.nix b/pkgs/by-name/vu/vue-typescript-plugin/package.nix
+deleted file mode 100644
+index 845be9488afc..000000000000
+--- a/pkgs/by-name/vu/vue-typescript-plugin/package.nix
++++ /dev/null
+@@ -1,27 +0,0 @@
+-{
+-  lib,
+-  buildNpmPackage,
+-  fetchurl,
+-}:
+-buildNpmPackage rec {
+-  pname = "vue-typescript-plugin";
+-  version = "2.2.0";
+-  src = fetchurl {
+-    url = "https://registry.npmjs.org/@vue/typescript-plugin/-/typescript-plugin-${version}.tgz";
+-    hash = "sha256-WzbJ3ERFZ4T22RNSYXAVTWb+6Q3WEPYimFzkugNao+4=";
+-  };
+-  npmDepsHash = "sha256-yzoeV5ZRvRu1ADdGJ9DdolWOQvGF+FIdn5J5G/KItk4=";
+-  postPatch = ''
+-    ln -s ${./package-lock.json} package-lock.json
+-  '';
+-  dontNpmBuild = true;
+-  passthru.updateScript = ./update.sh;
+-  meta = {
+-    description = "Official Vue.js typescript plugin";
+-    homepage = "https://github.com/vuejs/language-tools#readme";
+-    changelog = "https://github.com/vuejs/language-tools/releases/tag/v${version}";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ wbondanza_devoteam ];
+-    mainProgram = "vue-typescript-plugin";
+-  };
+-}
+diff --git a/pkgs/by-name/vu/vue-typescript-plugin/update.sh b/pkgs/by-name/vu/vue-typescript-plugin/update.sh
+deleted file mode 100755
+index 58544a7e1d07..000000000000
+--- a/pkgs/by-name/vu/vue-typescript-plugin/update.sh
++++ /dev/null
+@@ -1,30 +0,0 @@
+-#! /usr/bin/env nix-shell
+-#! nix-shell -i bash -p gnused nix nodejs prefetch-npm-deps wget
+-
+-set -euo pipefail
+-pushd "$(dirname "${BASH_SOURCE[0]}")"
+-
+-version=$(npm view @vue/language-server version)
+-tarball="typescript-plugin-$version.tgz"
+-url="https://registry.npmjs.org/@vue/typescript-plugin/-/$tarball"
+-
+-if [[ "$UPDATE_NIX_OLD_VERSION" == "$version" ]]; then
+-    echo "Already up to date!"
+-    exit 0
+-fi
+-
+-sed -i 's#version = "[^"]*"#version = "'"$version"'"#' package.nix
+-
+-sha256=$(nix-prefetch-url "$url")
+-src_hash=$(nix-hash --to-sri --type sha256 "$sha256")
+-sed -i 's#hash = "[^"]*"#hash = "'"$src_hash"'"#' package.nix
+-
+-rm -f package-lock.json package.json *.tgz
+-wget "$url"
+-tar xf "$tarball" --strip-components=1 package/package.json
+-npm i --package-lock-only --ignore-scripts
+-npm_hash=$(prefetch-npm-deps package-lock.json)
+-sed -i 's#npmDepsHash = "[^"]*"#npmDepsHash = "'"$npm_hash"'"#' package.nix
+-rm -f package.json *.tgz
+-
+-popd
+diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+index 307beacbc785..a65be6e33ae7 100644
+--- a/pkgs/development/node-packages/aliases.nix
++++ b/pkgs/development/node-packages/aliases.nix
+@@ -50,7 +50,6 @@ mapAliases {
+   "@nestjs/cli" = pkgs.nest-cli; # Added 2023-05-06
+   "@tailwindcss/language-server" = pkgs.tailwindcss-language-server; # added 2024-01-22
+   "@volar/vue-language-server" = pkgs.vue-language-server; # added 2024-06-15
+-  "@volar/vue-typescript-plugin" = pkgs.vue-typescript-plugin; # added 2025-01-16
+   "@vue/language-server" = pkgs.vue-language-server; # added 2024-06-15
+   "@withgraphite/graphite-cli" = pkgs.graphite-cli; # added 2024-01-25
+   "@zwave-js/server" = pkgs.zwave-js-server; # Added 2023-09-09

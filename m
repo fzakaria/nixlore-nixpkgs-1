@@ -1,51 +1,43 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_openafs:_1.8.13.1_=E2=86=92_1.8.13.2?=
-Date: Mon, 27 Jan 2025 18:55:09 +0000
-Message-ID: <377382@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_openafs:_1.8.13.1_=E2=86=92_1.8.13.2?=
+Date: Mon, 27 Jan 2025 18:55:10 +0000
+Message-ID: <377382.patch.7fb3fb468cf2@nixpkgs.nixlore.dev>
+In-Reply-To: <377382@nixpkgs.nixlore.dev>
+References: <377382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377382/commits/7fb3fb468cf2bdb7454a46528d06f28812f7c22b
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has only one commit, which fixes a build failure with Linux kernel 6.13.
-
-- https://lists.openafs.org/pipermail/openafs-announce/2025/000553.html
-- https://www.openafs.org/dl/openafs/1.8.13.2/RELNOTES-1.8.13.2
-- https://www.openafs.org/dl/openafs/1.8.13.2/ChangeLog
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
+ pkgs/servers/openafs/1.8/srcs.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377382
-base-commit: b8e3fa60704a7ecbd228663725cc99c6eb3e910c
+diff --git a/pkgs/servers/openafs/1.8/srcs.nix b/pkgs/servers/openafs/1.8/srcs.nix
+index 82aadbb0f6ea..9469b2d2d0d8 100644
+--- a/pkgs/servers/openafs/1.8/srcs.nix
++++ b/pkgs/servers/openafs/1.8/srcs.nix
+@@ -1,16 +1,16 @@
+ { fetchurl }:
+ rec {
+-  version = "1.8.13.1";
++  version = "1.8.13.2";
+   src = fetchurl {
+     url = "https://www.openafs.org/dl/openafs/${version}/openafs-${version}-src.tar.bz2";
+-    hash = "sha256-eVc9fu/RzGUODFSd1oeiObxrGn7iys82KxoqOz9G/To=";
++    hash = "sha256-WatPYMuSXFd5yT4jNiEYbBIm1HcCOfsrVElC1Jzr2XY=";
+   };
+ 
+   srcs = [
+     src
+     (fetchurl {
+       url = "https://www.openafs.org/dl/openafs/${version}/openafs-${version}-doc.tar.bz2";
+-      hash = "sha256-JwGqr0g1tanct8VISVOggiH63BOfrAVQ2kIukG5Xtcs=";
++      hash = "sha256-s8DVtbro3UIYmcoQDRpq4lhluAFiEsdFfg/J95GxU+Q=";
+     })
+   ];
+ }

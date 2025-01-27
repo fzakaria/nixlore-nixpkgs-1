@@ -1,47 +1,57 @@
 From: "Alexander Sieg" <alex@xanderio.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] stalwart-mail.webadmin: 0.1.20 -> 0.1.24
-Date: Mon, 27 Jan 2025 08:59:52 +0000
-Message-ID: <377252.patch.c74acd394fa4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/stalwart-mail: add spam-filter.resource setting
+Date: Mon, 27 Jan 2025 08:59:53 +0000
+Message-ID: <377252.patch.c9f915557538@nixpkgs.nixlore.dev>
 In-Reply-To: <377252@nixpkgs.nixlore.dev>
 References: <377252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377252/commits/c74acd394fa4b4f5947e3fc6ae39bb27c669e5ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377252/commits/c9f915557538584853a5df4332cc980745cffb4d
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/stalwart-mail/webadmin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/mail/stalwart-mail.nix | 28 ++++++++++---------
+ 1 file changed, 15 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/st/stalwart-mail/webadmin.nix b/pkgs/by-name/st/stalwart-mail/webadmin.nix
-index 81d86a11b169..cf7c06a17ead 100644
---- a/pkgs/by-name/st/stalwart-mail/webadmin.nix
-+++ b/pkgs/by-name/st/stalwart-mail/webadmin.nix
-@@ -16,13 +16,13 @@
+diff --git a/nixos/modules/services/mail/stalwart-mail.nix b/nixos/modules/services/mail/stalwart-mail.nix
+index 849661646977..6f0820b87f1c 100644
+--- a/nixos/modules/services/mail/stalwart-mail.nix
++++ b/nixos/modules/services/mail/stalwart-mail.nix
+@@ -92,19 +92,21 @@ in
+       resolver.public-suffix = lib.mkDefault [
+         "file://${pkgs.publicsuffix-list}/share/publicsuffix/public_suffix_list.dat"
+       ];
+-      config.resource =
+-        let
+-          hasHttpListener = builtins.any (listener: listener.protocol == "http") (
+-            lib.attrValues cfg.settings.server.listener
+-          );
+-        in
+-        {
+-          spam-filter = lib.mkDefault "file://${cfg.package}/etc/stalwart/spamfilter.toml";
+-        }
+-        // lib.optionalAttrs ((builtins.hasAttr "listener" cfg.settings.server) && hasHttpListener) {
+-          webadmin = lib.mkDefault "file://${cfg.package.webadmin}/webadmin.zip";
+-        };
+-      webadmin.path = "/var/cache/stalwart-mail";
++      config = {
++        spam-filter.resource = lib.mkDefault "file://${cfg.package}/etc/stalwart/spamfilter.toml";
++        webadmin =
++          let
++            hasHttpListener = builtins.any (listener: listener.protocol == "http") (
++              lib.attrValues cfg.settings.server.listener
++            );
++          in
++          {
++            path = "/var/cache/stalwart-mail";
++          }
++          // lib.optionalAttrs ((builtins.hasAttr "listener" cfg.settings.server) && hasHttpListener) {
++            resource = lib.mkDefault "file://${cfg.package.webadmin}/webadmin.zip";
++          };
++      };
+     };
  
- rustPlatform.buildRustPackage rec {
-   pname = "webadmin";
--  version = "0.1.20";
-+  version = "0.1.24";
- 
-   src = fetchFromGitHub {
-     owner = "stalwartlabs";
-     repo = "webadmin";
-     tag = "v${version}";
--    hash = "sha256-0/XiYFQDqcpRS9DXPyKQwoifnEd2YxFiyDbV12zd2RU=";
-+    hash = "sha256-KtCSP7PP1LBTcP1LFdEmom/4G8or87oA6ml6MXOhATk=";
-   };
- 
-   npmDeps = fetchNpmDeps {
-@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage rec {
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-rXpyPLe28YgUkDJNBEA0HGSpmcHOik9em1uwLuYAU8I=";
-+  cargoHash = "sha256-VXbFQLMtqypQlisirKhlfu9PYgmEryJx85GRqlRslNY=";
- 
-   postPatch = ''
-     # Using local tailwindcss for compilation
+     # This service stores a potentially large amount of data.

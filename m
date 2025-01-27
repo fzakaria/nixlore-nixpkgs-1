@@ -1,18 +1,26 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Soundux
-Date: Sun, 26 Jan 2025 19:53:54 +0000
-Message-ID: <371341.c2614568430@nixpkgs.nixlore.dev>
-In-Reply-To: <371341@nixpkgs.nixlore.dev>
-References: <371341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subversion: remove obsolete Darwin cruft
+Date: Mon, 27 Jan 2025 00:18:25 +0000
+Message-ID: <371316.rc1929901210@nixpkgs.nixlore.dev>
+In-Reply-To: <371316.patch.dbd31d478b76@nixpkgs.nixlore.dev>
+References: <371316@nixpkgs.nixlore.dev> <371316.patch.dbd31d478b76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371341#issuecomment-2614568430
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371316#discussion_r1929901210
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Soundux has been removed from nixpkgs in PR [#283439](https://github.com/NixOS/nixpkgs/pull/283439) because it is unmaintained upstream.
+> diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
+> @@ -64,10 +60,9 @@ let
+>            "man"
+>          ];
+>  
+> -        nativeBuildInputs = lib.optionals needsAutogen [
+> +        nativeBuildInputs = [
+>            autoconf
+>            libtool
+> -          python3
 
-
-https://github.com/NixOS/nixpkgs/issues/291380#issuecomment-1963354768
+I'm seeing a subversion configure error for all platforms about missing python in PATH for autogen.sh

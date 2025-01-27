@@ -1,17 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mk-python-derivation: avoid conversion of disabledTestPaths list to string
-Date: Mon, 27 Jan 2025 11:26:32 +0000
-Message-ID: <377266.r2575177621@nixpkgs.nixlore.dev>
-In-Reply-To: <377266@nixpkgs.nixlore.dev>
-References: <377266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysdig: enable aarch64-linux back
+Date: Mon, 27 Jan 2025 11:28:17 +0000
+Message-ID: <377135.merged.1737977297@nixpkgs.nixlore.dev>
+In-Reply-To: <377135@nixpkgs.nixlore.dev>
+References: <377135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377266#pullrequestreview-2575177621
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377135
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-`escapeShellArgs` is here load bearing, and I'm also against removing the TODO comment for `disabledTests`. Consider instead adding the list to `passthru` instead
+Merged into master as 4fca56f703dd25ddd95b6ad3ac05687670b4ea18.

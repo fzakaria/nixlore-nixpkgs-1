@@ -1,33 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photoqt: 4.7 -> 4.8
-Date: Mon, 27 Jan 2025 14:14:02 +0000
-Message-ID: <376703.c2615874633@nixpkgs.nixlore.dev>
-In-Reply-To: <376703@nixpkgs.nixlore.dev>
-References: <376703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aerc: refactor and adopt
+Date: Mon, 27 Jan 2025 14:14:04 +0000
+Message-ID: <376879.rc1930597157@nixpkgs.nixlore.dev>
+In-Reply-To: <376879.rc1930589145@nixpkgs.nixlore.dev>
+References: <376879@nixpkgs.nixlore.dev> <376879.rc1930589145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376703#issuecomment-2615874633
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376879#discussion_r1930597157
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ae/aerc/package.nix b/pkgs/by-name/ae/aerc/package.nix
+> @@ -85,12 +82,19 @@ buildGoModule rec {
+> [...]
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+>      description = "Email client for your terminal";
+>      homepage = "https://aerc-mail.org/";
+> -    maintainers = [ ];
+> +    changelog = "https://git.sr.ht/~rjarry/aerc/tree/${version}/item/CHANGELOG.md";
+> +    maintainers = with lib.maintainers; [ defelo ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 376703`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- photoqt
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- photoqt
+done :+1:

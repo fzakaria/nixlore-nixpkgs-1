@@ -1,47 +1,45 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python313Packages.glean-sdk: 60.4.0 -> 63.0.0
-Date: Mon, 27 Jan 2025 09:04:21 +0000
-Message-ID: <377253.patch.8cccb985185b@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python312Packages.eliot: drop obsolete patch
+Date: Mon, 27 Jan 2025 09:04:22 +0000
+Message-ID: <377253.patch.e3a75b603f6b@nixpkgs.nixlore.dev>
 In-Reply-To: <377253@nixpkgs.nixlore.dev>
 References: <377253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/8cccb985185b9792ef76886e5336b1cc081c6f5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377253/commits/e3a75b603f6bdbac38aed56530ff50afc6648571
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mozilla/glean/compare/v60.4.0...v63.0.0
 ---
- pkgs/development/python-modules/glean-sdk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/eliot/default.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/glean-sdk/default.nix b/pkgs/development/python-modules/glean-sdk/default.nix
-index 0a1375fbac99..17a2b18c536d 100644
---- a/pkgs/development/python-modules/glean-sdk/default.nix
-+++ b/pkgs/development/python-modules/glean-sdk/default.nix
-@@ -13,20 +13,20 @@
+diff --git a/pkgs/development/python-modules/eliot/default.nix b/pkgs/development/python-modules/eliot/default.nix
+index acd7e0e368cf..5f9be70540aa 100644
+--- a/pkgs/development/python-modules/eliot/default.nix
++++ b/pkgs/development/python-modules/eliot/default.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch2,
+   pythonOlder,
+   pythonAtLeast,
  
- buildPythonPackage rec {
-   pname = "glean-sdk";
--  version = "60.4.0";
-+  version = "63.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mozilla";
-     repo = "glean";
-     rev = "v${version}";
--    hash = "sha256-C3wQdxPNBPQN6eUK6Vq0bA6Wpqb28e9BTBf7c/hTQxU=";
-+    hash = "sha256-egn6RYQHY173fvTCTYrTJltn923UowCjBZg1DI+iHSk=";
+@@ -38,14 +37,6 @@ buildPythonPackage rec {
+     hash = "sha256-KqAXOMrRawzjpt5do2KdqpMMgpBtxeZ+X+th0WwBl+U=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-KYli1SxrWAm6TnU0dAKOXzBtBInnschCEHZmYctPlhI=";
-+    hash = "sha256-eLjPoSn0WqYGrMPqzVh/pzZvh3Ul+aZSYvuJspVM1cU=";
-   };
+-  patches = [
+-    (fetchpatch2 {
+-      name = "numpy2-compat.patch";
+-      url = "https://github.com/itamarst/eliot/commit/39eccdad44f91971ecf1211fb01366b4d9801817.patch";
+-      hash = "sha256-al6olmvFZ8pDblljWmWqs5QrtcuHKcea255XgG+1+1o=";
+-    })
+-  ];
+-
+   build-system = [ setuptools ];
  
-   build-system = [
+   dependencies = [

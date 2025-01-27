@@ -1,24 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "flandweber" <flandweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 17.7.1 -> 17.8.0
-Date: Mon, 27 Jan 2025 11:46:57 +0000
-Message-ID: <375660.c2615542002@nixpkgs.nixlore.dev>
-In-Reply-To: <375660@nixpkgs.nixlore.dev>
-References: <375660@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxKernel.packages.linux_6_13.cpupower
+Date: Mon, 27 Jan 2025 12:26:51 +0000
+Message-ID: <375865.c2615626362@nixpkgs.nixlore.dev>
+In-Reply-To: <375865@nixpkgs.nixlore.dev>
+References: <375865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375660#issuecomment-2615542002
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375865#issuecomment-2615626362
+X-GitHub-Login: flandweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> Fixed [#376078](https://github.com/NixOS/nixpkgs/pull/376078).
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-375660-to-release-24.11 origin/release-24.11
-cd .worktree/backport-375660-to-release-24.11
-git switch --create backport-375660-to-release-24.11
-git cherry-pick -x 19542fb4f7cb653963dd1977219cd2cad9dca58a
+As a matter of fact, the build failiure did not seem to be fixed through the [backport of the mentioned pull request](https://github.com/NixOS/nixpkgs/pull/376651) on `nixos-24.11`.
 ```
+nix build github:nixos/nixpkgs?rev=1ab3373f153b684a08e714f42fd38a42350c4272#linuxKernel.packages.linux_6_13.cpupower
+``` 
+(with 1ab3373f153b684a08e714f42fd38a42350c4272 being the merge commit of the pr) still fails.

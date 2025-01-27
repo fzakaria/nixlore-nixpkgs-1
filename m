@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop: 1.11.89 -> 1.11.91
-Date: Mon, 27 Jan 2025 22:11:48 +0000
-Message-ID: <377353.c2617005584@nixpkgs.nixlore.dev>
-In-Reply-To: <377353@nixpkgs.nixlore.dev>
-References: <377353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-ssm-agent: 3.3.1345.0 -> 3.3.1611.0
+Date: Mon, 27 Jan 2025 22:14:21 +0000
+Message-ID: <377331.merged.1738016061@nixpkgs.nixlore.dev>
+In-Reply-To: <377331@nixpkgs.nixlore.dev>
+References: <377331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377353#issuecomment-2617005584
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377331
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we update element-web at the same time?
+Merged into master as 3bb31989b38c096e01bf652321933452bac03a8d.

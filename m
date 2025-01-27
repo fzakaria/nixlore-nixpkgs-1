@@ -1,79 +1,52 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] haskellPackages.{libtorch-ffi-helper,mockcat,posix-timer}:not broken
-Date: Mon, 27 Jan 2025 13:33:04 +0000
-Message-ID: <377308.patch.349bbbc99f7c@nixpkgs.nixlore.dev>
-In-Reply-To: <377308@nixpkgs.nixlore.dev>
-References: <377308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] emacs: elisp packages update
+Date: Mon, 27 Jan 2025 13:33:22 +0000
+Message-ID: <377309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377308/commits/349bbbc99f7cc5a72a7d569ce10c9f04a74171d7
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377309
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These packages have been fixed in the latest hackage/stackage bump.
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml   | 3 ---
- pkgs/development/haskell-modules/hackage-packages.nix       | 6 ------
- 2 files changed, 9 deletions(-)
+Emacs overlay commit 48779394ffa6cab042b3ae9b894e3cf2d4f86e2d
+hydra: https://hydra.nix-community.org/eval/241302?filter=x86_64-linux.unstable.packages.&compare=241267&full=#tabs-still-fail
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 380c1df60b34..6711afdebb34 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -3523,7 +3523,6 @@ broken-packages:
-   - libsystemd-daemon # failure in job https://hydra.nixos.org/build/233207090 at 2023-09-02
-   - libtagc # failure in job https://hydra.nixos.org/build/233223631 at 2023-09-02
-   - libtelnet # failure in job https://hydra.nixos.org/build/233209594 at 2023-09-02
--  - libtorch-ffi-helper # doesn't support ghc >= 9.8 before 2.0.0.1
-   - libvirt-hs # failure in job https://hydra.nixos.org/build/253697570 at 2024-03-31
-   - libxls # failure in job https://hydra.nixos.org/build/233257847 at 2023-09-02
-   - libxlsxwriter-hs # failure in job https://hydra.nixos.org/build/233244798 at 2023-09-02
-@@ -3864,7 +3863,6 @@ broken-packages:
-   - mmzk-typeid # failure in job https://hydra.nixos.org/build/233258612 at 2023-09-02
-   - Mobile-Legends-Hack-Cheats # failure in job https://hydra.nixos.org/build/233194849 at 2023-09-02
-   - mockazo # failure in job https://hydra.nixos.org/build/233234923 at 2023-09-02
--  - mockcat # failure in job https://hydra.nixos.org/build/275146693 at 2024-10-21
-   - mock-httpd # failure in job https://hydra.nixos.org/build/233191481 at 2023-09-02
-   - mock-time # failure in job https://hydra.nixos.org/build/252737870 at 2024-03-16
-   - modbus-tcp # failure in job https://hydra.nixos.org/build/233230661 at 2023-09-02
-@@ -4700,7 +4698,6 @@ broken-packages:
-   - posix-acl # failure in job https://hydra.nixos.org/build/233222892 at 2023-09-02
-   - posix-filelock # failure in job https://hydra.nixos.org/build/252726822 at 2024-03-16
-   - posix-realtime # failure in job https://hydra.nixos.org/build/233191463 at 2023-09-02
--  - posix-timer # failure in job https://hydra.nixos.org/build/282175703 at 2024-12-23
-   - posix-waitpid # failure in job https://hydra.nixos.org/build/233206551 at 2023-09-02
-   - posplyu # failure in job https://hydra.nixos.org/build/233230437 at 2023-09-02
-   - postcodes # failure in job https://hydra.nixos.org/build/233247290 at 2023-09-02
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 6747173a2868..d09adca3a2af 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -192636,8 +192636,6 @@ self: {
-        libraryHaskellDepends = [ base ghc ];
-        description = "Helpers for integrating libtorch-ffi with Hasktorch";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "libversion" = callPackage
-@@ -208236,8 +208234,6 @@ self: {
-        ];
-        description = "Mock library for test in Haskell";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "mockery" = callPackage
-@@ -244018,8 +244014,6 @@ self: {
-        libraryHaskellDepends = [ base transformers-base unix ];
-        description = "Bindings to POSIX clock and timer functions";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "posix-waitpid" = callPackage
+New build failures:
+- [x] [password-store-menu](https://hydra.nix-community.org/build/2823417) [upstream bug](https://github.com/rjekker/password-store-menu/issues/8)
+- [X] [timu-macos-theme](https://hydra.nix-community.org/build/2761029)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/377309
+base-commit: b6f676fbd2c31ad426f9ef245edf840019313d20

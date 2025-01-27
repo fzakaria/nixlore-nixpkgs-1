@@ -1,29 +1,24 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] foxglove-studio: init at 2.18.1
-Date: Sun, 26 Jan 2025 16:44:48 +0000
-Message-ID: <366007.rc1929817527@nixpkgs.nixlore.dev>
-In-Reply-To: <366007.patch.1b9ee04dbaf7@nixpkgs.nixlore.dev>
-References: <366007@nixpkgs.nixlore.dev> <366007.patch.1b9ee04dbaf7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] linuxPackages: use pname and version instead of name
+Date: Mon, 27 Jan 2025 11:27:37 +0000
+Message-ID: <365953.rc1930375767@nixpkgs.nixlore.dev>
+In-Reply-To: <365953.rc1920138249@nixpkgs.nixlore.dev>
+References: <365953@nixpkgs.nixlore.dev> <365953.rc1920138249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366007#discussion_r1929817527
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365953#discussion_r1930375767
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/foxglove-studio/package.nix b/pkgs/by-name/fo/foxglove-studio/package.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +  meta = {
-> +    homepage = "https://foxglove.dev/";
-> +    description = "Platform enabling robotics teams to record, process, visualize, and collaborate on multimodal robot data";
-> +    license = lib.licenses.unfree;
-> +    downloadPage = "https://foxglove.dev/download";
-> +    changelog = "https://docs.foxglove.dev/changelog/foxglove/v${finalAttrs.version}";
-> +    platforms = [
-> +      "aarch64-linux"
+> diff --git a/pkgs/os-specific/linux/broadcom-sta/default.nix b/pkgs/os-specific/linux/broadcom-sta/default.nix
+> @@ -55,7 +55,8 @@ let
+>    ];
+>  in
+>  stdenv.mkDerivation {
+> -  name = "broadcom-sta-${version}-${kernel.version}";
 
-```suggestion
-```
-Binary download suggests only one supported architecture?
+Maybe we could make it a convention to add the kernel version to the derivation `version`.
+
+i.e. `version = "1.2.3-${kernel.version}";`

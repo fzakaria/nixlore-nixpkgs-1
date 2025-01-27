@@ -1,46 +1,51 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.openai: 1.59.9 -> 1.61.1
-Date: Mon, 27 Jan 2025 19:54:05 +0000
-Message-ID: <377391.patch.a79982af609f@nixpkgs.nixlore.dev>
-In-Reply-To: <377391@nixpkgs.nixlore.dev>
-References: <377391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.lua-async-await: fix deprecation
+Date: Mon, 27 Jan 2025 19:55:47 +0000
+Message-ID: <377387.c2616762704@nixpkgs.nixlore.dev>
+In-Reply-To: <377387@nixpkgs.nixlore.dev>
+References: <377387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377391/commits/a79982af609fea2140fb7e310be59870240568ef
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377387#issuecomment-2616762704
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openai/openai-python/compare/refs/tags/v1.59.9...1.61.1
----
- pkgs/development/python-modules/openai/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
-index 1514a6c7eefe..5b4e5410604c 100644
---- a/pkgs/development/python-modules/openai/default.nix
-+++ b/pkgs/development/python-modules/openai/default.nix
-@@ -32,12 +32,11 @@
-   pytest-asyncio,
-   pytest-mock,
-   respx,
--
- }:
- 
- buildPythonPackage rec {
-   pname = "openai";
--  version = "1.59.9";
-+  version = "1.61.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -46,7 +45,7 @@ buildPythonPackage rec {
-     owner = "openai";
-     repo = "openai-python";
-     tag = "v${version}";
--    hash = "sha256-khdrpiurp/PigM5+0LJpXfSbG22e2I+2Jwsxo6MJKhQ=";
-+    hash = "sha256-7dDsfEHHYJv6hbDPryhzZwCtdIzYUOABLOSXXQ1vau8=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377387`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.nvim-java
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.nvim-java
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.nvim-java
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.nvim-java
+- vimPluginsUpdater

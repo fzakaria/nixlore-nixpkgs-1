@@ -1,15 +1,15 @@
 From: "L-Trump" <L-Trump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] siyuan: 3.1.19 -> 3.1.20
-Date: Mon, 27 Jan 2025 08:30:53 +0000
-Message-ID: <377207.c2615117891@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jan 2025 08:31:06 +0000
+Message-ID: <377207.c2615118370@nixpkgs.nixlore.dev>
 In-Reply-To: <377207@nixpkgs.nixlore.dev>
 References: <377207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377207#issuecomment-2615117891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377207#issuecomment-2615118370
 X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on x86_64-linux
+@NixOS/nixpkgs-merge-bot merge

@@ -1,35 +1,34 @@
 From: "Davis Schirmer" <git@djds.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add djds
-Date: Mon, 27 Jan 2025 06:14:17 +0000
-Message-ID: <377217.patch.cd81fa2ac99e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] traefik: add djds as maintainer
+Date: Mon, 27 Jan 2025 06:14:18 +0000
+Message-ID: <377217.patch.2f34680a7db1@nixpkgs.nixlore.dev>
 In-Reply-To: <377217@nixpkgs.nixlore.dev>
 References: <377217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377217/commits/cd81fa2ac99eda2370927ac721526f98ce9a778e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377217/commits/2f34680a7db1188c34f0243ed7d0ded92e66cc17
 X-GitHub-Login: djds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/tr/traefik/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 56bcf86bc00e..2ab9baf707f3 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5945,6 +5945,12 @@
-     githubId = 523628;
-     name = "Jonathan Strickland";
+diff --git a/pkgs/by-name/tr/traefik/package.nix b/pkgs/by-name/tr/traefik/package.nix
+index efa31c0d2b81..b90e417172f9 100644
+--- a/pkgs/by-name/tr/traefik/package.nix
++++ b/pkgs/by-name/tr/traefik/package.nix
+@@ -44,7 +44,10 @@ buildGo123Module rec {
+     description = "Modern reverse proxy";
+     changelog = "https://github.com/traefik/traefik/raw/v${version}/CHANGELOG.md";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ vdemeester ];
++    maintainers = with maintainers; [
++      djds
++      vdemeester
++    ];
+     mainProgram = "traefik";
    };
-+  djds = {
-+    email = "git@djds.dev";
-+    github = "djds";
-+    githubId = 4218822;
-+    name = "djds";
-+  };
-   Dje4321 = {
-     email = "dje4321@gmail.com";
-     github = "dje4321";
+ }

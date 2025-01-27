@@ -1,47 +1,74 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "oddlama" <oddlama@oddlama.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-lovelace-modules.clock-weather-card: init at 2.8.7
-Date: Mon, 27 Jan 2025 18:12:36 +0000
-Message-ID: <377369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.clock-weather-card: init at 2.8.7
+Date: Mon, 27 Jan 2025 18:12:37 +0000
+Message-ID: <377369.patch.6fa05399767b@nixpkgs.nixlore.dev>
+In-Reply-To: <377369@nixpkgs.nixlore.dev>
+References: <377369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377369/commits/6fa05399767b9e420e80839516a275bcd8ad9943
 X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a package for the [clock-weather-card](https://github.com/pkissling/clock-weather-card).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../clock-weather-card/package.nix            | 49 +++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/clock-weather-card/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377369
-base-commit: fa9a43a8d9c6bc8672910d7d73da0e512b0df118
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/clock-weather-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/clock-weather-card/package.nix
+new file mode 100644
+index 000000000000..e224e4ce98ee
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/clock-weather-card/package.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  fetchFromGitHub,
++  stdenvNoCC,
++  fetchYarnDeps,
++  nodejs,
++  yarnConfigHook,
++  yarnBuildHook,
++}:
++stdenvNoCC.mkDerivation rec {
++  pname = "clock-weather-card";
++  version = "2.8.7";
++
++  src = fetchFromGitHub {
++    owner = "pkissling";
++    repo = "clock-weather-card";
++    tag = "v${version}";
++    hash = "sha256-ylJNI0DE+3j8EZFpUmuuBnII8nBMrJ5bhlGVh3M25eo=";
++  };
++
++  offlineCache = fetchYarnDeps {
++    yarnLock = src + "/yarn.lock";
++    hash = "sha256-EUuPF2kS6CaJ2MUYoBocLOQyOgkhRHd34ul+efJua7Q=";
++  };
++
++  nativeBuildInputs = [
++    nodejs
++    yarnConfigHook
++    yarnBuildHook
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir $out
++    cp ./dist/clock-weather-card.js $out/
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "A Home Assistant Card indicating today's date/time, along with an iOS inspired weather forecast for the next days with animated icons";
++    homepage = "https://github.com/pkissling/clock-weather-card";
++    changelog = "https://github.com/pkissling/clock-weather-card/blob/${src.tag}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ oddlama ];
++    platforms = lib.platforms.all;
++  };
++}

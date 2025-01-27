@@ -1,15 +1,33 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] various: replace substituteAll with replaceVars (left-overs for staging)
-Date: Mon, 27 Jan 2025 14:09:29 +0000
-Message-ID: <377017.merged.1737986969@nixpkgs.nixlore.dev>
-In-Reply-To: <377017@nixpkgs.nixlore.dev>
-References: <377017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photoqt: 4.7 -> 4.8
+Date: Mon, 27 Jan 2025 14:14:02 +0000
+Message-ID: <376703.c2615874633@nixpkgs.nixlore.dev>
+In-Reply-To: <376703@nixpkgs.nixlore.dev>
+References: <376703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377017
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376703#issuecomment-2615874633
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 369b3deee099f8ac89657c8a72200d8e47aa40dd.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376703`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- photoqt
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- photoqt

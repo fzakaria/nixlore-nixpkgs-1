@@ -1,123 +1,81 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wrangler: 3.80.1 -> 4.16.0
-Date: Mon, 27 Jan 2025 15:45:02 +0000
-Message-ID: <377334.patch.2edbc076f072@nixpkgs.nixlore.dev>
-In-Reply-To: <377334@nixpkgs.nixlore.dev>
-References: <377334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.nvidia_x11.open: don't include date for reproducibility
+Date: Mon, 27 Jan 2025 15:51:03 +0000
+Message-ID: <377335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377334/commits/2edbc076f0727ed3c10554429a02ab2870a6f5f5
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377335
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wr/wrangler/package.nix | 46 ++++++++++++++++++++--------
- 1 file changed, 33 insertions(+), 13 deletions(-)
+date string was included in debug info, making the build non-reproducible: https://github.com/NVIDIA/open-gpu-kernel-modules/blob/9d0b0414a5304c3679c5db9d44d2afba8e58cc1b/utils.mk#L552
+```
+│ │ │ │ │ │ │   --- /nix/store/y4lkv451s2dn0m0088i8kfrfvi7d2sfl-nvidia-open-6.12.11-550.142/lib/modules/6.12.11-gnu/kernel/drivers/video/nvidia.ko.xz
+│ │ │ │ │ │ ├── +++ /nix/store/y4lkv451s2dn0m0088i8kfrfvi7d2sfl-nvidia-open-6.12.11-550.142.check/lib/modules/6.12.11-gnu/kernel/drivers/video/nvidia.ko.xz
+│ │ │ │ │ │ │ ├── nvidia.ko
+│ │ │ │ │ │ │ │┄ File has been modified after NT_GNU_BUILD_ID has been applied.
+│ │ │ │ │ │ │ │ ├── readelf --wide --notes {}
+│ │ │ │ │ │ │ │ │ @@ -1,13 +1,13 @@
+│ │ │ │ │ │ │ │ │  
+│ │ │ │ │ │ │ │ │  Displaying notes found in: .note.gnu.property
+│ │ │ │ │ │ │ │ │    Owner                Data size     Description
+│ │ │ │ │ │ │ │ │    GNU                  0x00000030    NT_GNU_PROPERTY_TYPE_0        Properties: x86 feature: IBT, x86 feature used: x86, x86 ISA used: x86-64-baseline
+│ │ │ │ │ │ │ │ │  
+│ │ │ │ │ │ │ │ │  Displaying notes found in: .note.gnu.build-id
+│ │ │ │ │ │ │ │ │    Owner                Data size     Description
+│ │ │ │ │ │ │ │ │ -  GNU                  0x00000014    NT_GNU_BUILD_ID (unique build ID bitstring)         Build ID: aa37d42114b89f7dfc33253d732d12291ca935eb
+│ │ │ │ │ │ │ │ │ +  GNU                  0x00000014    NT_GNU_BUILD_ID (unique build ID bitstring)         Build ID: 6dea79d218f42675ec3d96a255285387d7597a6d
+│ │ │ │ │ │ │ │ │  
+│ │ │ │ │ │ │ │ │  Displaying notes found in: .note.Linux
+│ │ │ │ │ │ │ │ │    Owner                Data size     Description
+│ │ │ │ │ │ │ │ │    Linux                0x00000004    func       description data: 00 00 00 00 
+│ │ │ │ │ │ │ │ │    Linux                0x00000001    OPEN       description data: 00
+│ │ │ │ │ │ │ │ ├── strings --all --bytes=8 {}
+│ │ │ │ │ │ │ │ │ @@ -24187,15 +24187,15 @@
+│ │ │ │ │ │ │ │ │  **** Bad metadata.  Lost %lld entries from %s ****
+│ │ │ │ │ │ │ │ │  Assertion failed: %s (0x%08X) returned from 
+│ │ │ │ │ │ │ │ │  Check failed: %s (0x%08X) returned from 
+│ │ │ │ │ │ │ │ │  ../common/uproc/os/libos-v3.1.0/lib/liblogdecode.c
+│ │ │ │ │ │ │ │ │  (pLog->hNvLogNoWrap != 0) && (pNvLogBuffer != NULL)
+│ │ │ │ │ │ │ │ │  (pLog->hNvLogWrap != 0) && (pNvLogBuffer != NULL)
+│ │ │ │ │ │ │ │ │  0123456789ABCDEF
+│ │ │ │ │ │ │ │ │ -nvidia id: NVIDIA UNIX Open Kernel Module for x86_64  550.142  Release Build  (nixbld@)  Sun Jan 26 00:46:12 UTC 2025
+│ │ │ │ │ │ │ │ │ +nvidia id: NVIDIA UNIX Open Kernel Module for x86_64  550.142  Release Build  (nixbld@)  Mon Jan 27 14:42:33 UTC 2025
+```
+This patch sets an empty string as date instead.
 
-diff --git a/pkgs/by-name/wr/wrangler/package.nix b/pkgs/by-name/wr/wrangler/package.nix
-index 6654ee0f063d..47bb67b885cb 100644
---- a/pkgs/by-name/wr/wrangler/package.nix
-+++ b/pkgs/by-name/wr/wrangler/package.nix
-@@ -8,24 +8,33 @@
-   autoPatchelfHook,
-   cacert,
-   llvmPackages,
-+  jq,
-+  moreutils,
-   musl,
-   xorg,
-   gitUpdater,
-+  versionCheckHook,
- }:
-+
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wrangler";
--  version = "3.80.1";
-+  version = "4.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "cloudflare";
-     repo = "workers-sdk";
-     rev = "wrangler@${finalAttrs.version}";
--    hash = "sha256-9ClosoDIT+yP2dvNenHW2RSxLimOT3znXD+Pq+N6cQA=";
-+    hash = "sha256-H/ds5NfOjyTZ4AcsCAP0wbalgOljOUtLSjkjEn+atVk=";
-   };
- 
-   pnpmDeps = pnpm_9.fetchDeps {
--    inherit (finalAttrs) pname version src;
--    hash = "sha256-8EItfBV2n2rnXPCTYjDZlr/tdlEn8YOdIzOsj35w5gQ=";
-+    inherit (finalAttrs)
-+      pname
-+      version
-+      src
-+      postPatch
-+      ;
-+    hash = "sha256-msIXeN8t8Dm3RUkw4woZIMn7wXxw/0jVl8oFmkPJbrA=";
-   };
- 
-   passthru.updateScript = gitUpdater { rev-prefix = "wrangler@"; };
-@@ -45,15 +54,22 @@ stdenv.mkDerivation (finalAttrs: {
-       makeWrapper
-       nodejs
-       pnpm_9.configHook
-+      jq
-+      moreutils
-     ]
-     ++ lib.optionals (stdenv.hostPlatform.isLinux) [
-       autoPatchelfHook
-     ];
- 
-+  # pnpm packageManager version in workers-sdk root package.json may not match nixpkgs
-+  postPatch = ''
-+    jq 'del(.packageManager)' package.json | sponge package.json
-+  '';
-+
-   # @cloudflare/vitest-pool-workers wanted to run a server as part of the build process
-   # so I simply removed it
-   postBuild = ''
--    rm -fr packages/vitest-pool-workers
-+    mv packages/vitest-pool-workers packages/~vitest-pool-workers
-     NODE_ENV="production" pnpm --filter workers-shared run build
-     NODE_ENV="production" pnpm --filter miniflare run build
-     NODE_ENV="production" pnpm --filter wrangler run build
-@@ -65,19 +81,17 @@ stdenv.mkDerivation (finalAttrs: {
-   # - the build process builds a version of miniflare which is used by wrangler; for this reason, the miniflare package is copied also
-   # - pnpm stores all content in the top-level node_modules directory, but it is linked to from a node_modules directory inside wrangler
-   # - as they are linked via symlinks, the relative location of them on the filesystem should be maintained
-+  # - Update: Now we're copying everything over due to broken symlink errors
-   installPhase = ''
-     runHook preInstall
-     mkdir -p $out/bin $out/lib $out/lib/packages/wrangler
--    rm -rf node_modules/typescript node_modules/eslint node_modules/prettier node_modules/bin node_modules/.bin node_modules/**/bin node_modules/**/.bin
-+    mv packages/~vitest-pool-workers packages/vitest-pool-workers
-+    cp -r fixtures $out/lib
-+    cp -r packages $out/lib
-     cp -r node_modules $out/lib
--    cp -r packages/miniflare $out/lib/packages
--    cp -r packages/workers-tsconfig $out/lib/packages
--    cp -r packages/workers-shared $out/lib/packages
--    cp -r packages/wrangler/node_modules $out/lib/packages/wrangler
--    cp -r packages/wrangler/templates $out/lib/packages/wrangler
--    cp -r packages/wrangler/wrangler-dist $out/lib/packages/wrangler
-+    cp -r tools $out/lib/tools
-+    rm -rf node_modules/typescript node_modules/eslint node_modules/prettier node_modules/bin node_modules/.bin node_modules/**/bin node_modules/**/.bin
-     rm -rf $out/lib/**/bin $out/lib/**/.bin
--    cp -r packages/wrangler/bin $out/lib/packages/wrangler
-     NODE_PATH_ARRAY=( "$out/lib/node_modules" "$out/lib/packages/wrangler/node_modules" )
-     makeWrapper ${lib.getExe nodejs} $out/bin/wrangler \
-       --inherit-argv0 \
-@@ -87,6 +101,12 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgramArg = "-v";
-+  doInstallCheck = true;
-+
-   meta = {
-     description = "Command-line interface for all things Cloudflare Workers";
-     homepage = "https://github.com/cloudflare/workers-sdk#readme";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/377335
+base-commit: 5b1b7838b63129f7e5c67e11d3c1b8a6bf1fdc0e

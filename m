@@ -1,19 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: expose make flags for modules in `linuxKernel.packages.linux_X_Y`
-Date: Mon, 27 Jan 2025 15:29:45 +0000
-Message-ID: <377327.r2575764028@nixpkgs.nixlore.dev>
-In-Reply-To: <377327@nixpkgs.nixlore.dev>
-References: <377327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wownero: pin boost 1.86
+Date: Mon, 27 Jan 2025 15:33:20 +0000
+Message-ID: <377314.r2575773850@nixpkgs.nixlore.dev>
+In-Reply-To: <377314@nixpkgs.nixlore.dev>
+References: <377314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377327#pullrequestreview-2575764028
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377314#pullrequestreview-2575773850
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-This is at least better than the thing I thought of. LGTM.
-
-Reviewed-by: K900 <K900@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

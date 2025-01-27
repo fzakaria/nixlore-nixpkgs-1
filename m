@@ -1,47 +1,41 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "misilelab" <misileminecord@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdm: 2.22.2 -> 2.22.3
-Date: Mon, 27 Jan 2025 17:47:15 +0000
-Message-ID: <377366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdm: 2.22.2 -> 2.22.3
+Date: Mon, 27 Jan 2025 17:47:16 +0000
+Message-ID: <377366.patch.7c6ece7a87ff@nixpkgs.nixlore.dev>
+In-Reply-To: <377366@nixpkgs.nixlore.dev>
+References: <377366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377366/commits/7c6ece7a87ff3c7e4cd4cc7d572aacc7f75867bc
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pdm-project/pdm/releases/tag/2.22.3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: misilelab <misileminecord@gmail.com>
 ---
+ pkgs/by-name/pd/pdm/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377366
-base-commit: 77efc48642865afdd057ba4a0ffe9650490aa46b
+diff --git a/pkgs/by-name/pd/pdm/package.nix b/pkgs/by-name/pd/pdm/package.nix
+index fe76cf7a3dea..b89368fc0068 100644
+--- a/pkgs/by-name/pd/pdm/package.nix
++++ b/pkgs/by-name/pd/pdm/package.nix
+@@ -24,7 +24,7 @@ let
+ in
+ python.pkgs.buildPythonApplication rec {
+   pname = "pdm";
+-  version = "2.22.2";
++  version = "2.22.3";
+   pyproject = true;
+ 
+   disabled = python.pkgs.pythonOlder "3.8";
+@@ -33,7 +33,7 @@ python.pkgs.buildPythonApplication rec {
+     owner = "pdm-project";
+     repo = "pdm";
+     tag = version;
+-    hash = "sha256-se0Xvziyg4CU6wENO0oYVAI4f2uBv3Ubadiptf/uPgQ=";
++    hash = "sha256-+qUvVQJO/xfBZJuMBezu/LdKhKag1BCQ3To2qFXiOzY=";
+   };
+ 
+   pythonRelaxDeps = [ "hishel" ];

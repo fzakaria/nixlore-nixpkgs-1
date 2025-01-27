@@ -1,52 +1,77 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "Konrad Malik" <konrad.malik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mise: 2025.1.6 -> 2025.2.0
-Date: Mon, 27 Jan 2025 20:34:50 +0000
-Message-ID: <377397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mise: 2025.1.6 -> 2025.2.0
+Date: Mon, 27 Jan 2025 20:34:51 +0000
+Message-ID: <377397.patch.2ff70eb61d4e@nixpkgs.nixlore.dev>
+In-Reply-To: <377397@nixpkgs.nixlore.dev>
+References: <377397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377397/commits/2ff70eb61d4ef00bf5f163a654eb4d38eda1c897
 X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jdx/mise/releases/tag/v2025.2.0
-
-Automatic update failed due to new needed dependency: cacert for tests and runtime (--version check fails without it as well).
-https://nixpkgs-update-logs.nix-community.org/mise/2025-01-26.log
-
-Putting it in buildInputs, nativeBuildInputs etc. does not work for runtime, so I've used nativeCheckInputs for the check phase, and nativeBuildInputs to testVersion script for --version test's runtime.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+cacert needed for new tests and during runtime (--version fails without it)
 ---
+ pkgs/by-name/mi/mise/package.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377397
-base-commit: f4557738bf730aebadfd04c99ea2277e9653a43d
+diff --git a/pkgs/by-name/mi/mise/package.nix b/pkgs/by-name/mi/mise/package.nix
+index 93de6a156b3b..4619d7279052 100644
+--- a/pkgs/by-name/mi/mise/package.nix
++++ b/pkgs/by-name/mi/mise/package.nix
+@@ -11,6 +11,7 @@
+   git,
+   pkg-config,
+   openssl,
++  cacert,
+   Security,
+   SystemConfiguration,
+   usage,
+@@ -22,21 +23,22 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "mise";
+-  version = "2025.1.6";
++  version = "2025.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jdx";
+     repo = "mise";
+     rev = "v${version}";
+-    hash = "sha256-eMKrRrthV37ndsF47jjNxigsJ5WDsCDCit9J88l5dHE=";
++    hash = "sha256-mZZBazE8QCaz3osbLoeaIHa7tsGji6B4UkaMlKAvF0M=";
+   };
+ 
+-  cargoHash = "sha256-Mh7vyIVkQ0N1dYD4KVue0eiBm+z0JFPt89qYpu+wVd0=";
++  cargoHash = "sha256-ptkzkzOl2gd67GYlm25FNEDRACIeIptTwN3kcHyxtw0=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+     pkg-config
+   ];
++
+   buildInputs =
+     [ openssl ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+@@ -65,6 +67,8 @@ rustPlatform.buildRustPackage rec {
+       --replace-fail 'cmd!("direnv"' 'cmd!("${lib.getExe direnv}"'
+   '';
+ 
++  nativeCheckInputs = [ cacert ];
++
+   checkFlags = [
+     # last_modified will always be different in nix
+     "--skip=tera::tests::test_last_modified"
+@@ -92,7 +96,9 @@ rustPlatform.buildRustPackage rec {
+   passthru = {
+     updateScript = nix-update-script { };
+     tests = {
+-      version = testers.testVersion { package = mise; };
++      version = (testers.testVersion { package = mise; }).overrideAttrs (old: {
++        nativeBuildInputs = old.nativeBuildInputs ++ [ cacert ];
++      });
+       usageCompat =
+         # should not crash
+         runCommand "mise-usage-compatibility"

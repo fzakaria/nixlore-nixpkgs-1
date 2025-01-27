@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] vencord: 1.10.9 -> 1.11.2
-Date: Mon, 27 Jan 2025 08:14:53 +0000
-Message-ID: <376998.merged.1737965693@nixpkgs.nixlore.dev>
-In-Reply-To: <376998@nixpkgs.nixlore.dev>
-References: <376998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yabasic: 2.90.5 -> 2.91.0
+Date: Mon, 27 Jan 2025 09:04:25 +0000
+Message-ID: <376686.c2615187589@nixpkgs.nixlore.dev>
+In-Reply-To: <376686@nixpkgs.nixlore.dev>
+References: <376686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376998
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376686#issuecomment-2615187589
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as a772fee7d64dcbd7eb7f60d13f2b9e00c5d2c1f4.
+@NixOS/nixpkgs-merge-bot merge

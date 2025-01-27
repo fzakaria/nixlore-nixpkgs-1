@@ -1,41 +1,61 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "pvickery-ParamountCommerce" <pvickery-ParamountCommerce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] phpmd: add versionCheckHook
-Date: Mon, 27 Jan 2025 14:37:23 +0000
-Message-ID: <377325.patch.a42b52727edf@nixpkgs.nixlore.dev>
-In-Reply-To: <377325@nixpkgs.nixlore.dev>
-References: <377325@nixpkgs.nixlore.dev>
+Subject: Package request: pomatez
+Date: Mon, 27 Jan 2025 14:43:12 +0000
+Message-ID: <377326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377325/commits/a42b52727edfb2e9b85814a1dfdd5fe367c27005
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377326
+X-GitHub-Login: pvickery-ParamountCommerce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/phpmd/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/development/php-packages/phpmd/default.nix b/pkgs/development/php-packages/phpmd/default.nix
-index 7ced9637be06..419af98804aa 100644
---- a/pkgs/development/php-packages/phpmd/default.nix
-+++ b/pkgs/development/php-packages/phpmd/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   fetchFromGitHub,
-   php,
-+  versionCheckHook,
- }:
- 
- php.buildComposerProject2 (finalAttrs: {
-@@ -20,6 +21,10 @@ php.buildComposerProject2 (finalAttrs: {
-   composerLock = ./composer.lock;
-   vendorHash = "sha256-AahAs3Gq1OQ+CW3+rU8NnWcR3hKzVNq7s3llsO4mQ38=";
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-   meta = {
-     changelog = "https://github.com/phpmd/phpmd/releases/tag/${finalAttrs.version}";
-     description = "PHP code quality analyzer";
+- Unstable (25.05)
+
+### Describe the package
+
+Pomatez is a Pomodoro desktop app to boost your productivity. 
+
+
+### Upstream homepage
+
+_No response_
+
+### Source URL
+
+https://github.com/zidoro/pomatez
+
+### License
+
+MIT License
+
+### Platforms
+
+x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/377326

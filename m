@@ -1,19 +1,15 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snx-rs: 2.2.3 -> 2.9.0
-Date: Mon, 27 Jan 2025 06:48:07 +0000
-Message-ID: <376344.c2614962108@nixpkgs.nixlore.dev>
-In-Reply-To: <376344@nixpkgs.nixlore.dev>
-References: <376344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pythonqwt: 0.14.2 -> 0.14.4
+Date: Mon, 27 Jan 2025 07:07:02 +0000
+Message-ID: <376432.merged.1737961622@nixpkgs.nixlore.dev>
+In-Reply-To: <376432@nixpkgs.nixlore.dev>
+References: <376432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376344#issuecomment-2614962108
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376432
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-> 
-> https://discourse.nixos.org/t/packages-looking-for-a-maintainer/5442/9
-
-I mentioned that the package is looking for a maintainer. Hopefully someone steps in.
+Merged into master as 6374ef725804904c8e9da86610159756ede5e2c0.

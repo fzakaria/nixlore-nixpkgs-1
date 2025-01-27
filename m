@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud-notify_push: useFetchCargoVendor
-Date: Mon, 27 Jan 2025 06:31:10 +0000
-Message-ID: <377087.r2574622751@nixpkgs.nixlore.dev>
-In-Reply-To: <377087@nixpkgs.nixlore.dev>
-References: <377087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cntr: 1.6.0 -> 1.6.1
+Date: Mon, 27 Jan 2025 06:32:56 +0000
+Message-ID: <377129.merged.1737959576@nixpkgs.nixlore.dev>
+In-Reply-To: <377129@nixpkgs.nixlore.dev>
+References: <377129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377087#pullrequestreview-2574622751
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377129
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This should also be done for the `test_client`.
+Merged into master as 970c26517231e07b71f3eaaa9aa2ebe539c354d3.

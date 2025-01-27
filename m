@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sea-orm-cli: 1.1.3 -> 1.1.4
-Date: Mon, 27 Jan 2025 08:07:55 +0000
-Message-ID: <374708.merged.1737965275@nixpkgs.nixlore.dev>
-In-Reply-To: <374708@nixpkgs.nixlore.dev>
-References: <374708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql80: fix darwin and LLVM 19 build
+Date: Mon, 27 Jan 2025 10:17:51 +0000
+Message-ID: <374591.c2615348751@nixpkgs.nixlore.dev>
+In-Reply-To: <374591@nixpkgs.nixlore.dev>
+References: <374591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374708
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374591#issuecomment-2615348751
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84aadb2d2712a3a151717c767fb2879b5d1c5058.
+seems better to just backport the fix from https://github.com/mysql/mysql-server/commit/3a51d7fca76e02257f5c42b6a4fc0c5426bf0421 (if it applies)

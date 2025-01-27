@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tfswitch: 1.2.4 -> 1.3.0
-Date: Mon, 27 Jan 2025 12:47:25 +0000
-Message-ID: <377296.patch.e7b631559b45@nixpkgs.nixlore.dev>
-In-Reply-To: <377296@nixpkgs.nixlore.dev>
-References: <377296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stalwart-mail: 0.10.7 -> 0.11.5; stalwart-mail.webadmin: 0.1.20 -> 0.1.24
+Date: Mon, 27 Jan 2025 12:48:20 +0000
+Message-ID: <377252.r2575347966@nixpkgs.nixlore.dev>
+In-Reply-To: <377252@nixpkgs.nixlore.dev>
+References: <377252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377296/commits/e7b631559b45750e4eb9c8f5022d5b2590afe4c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377252#pullrequestreview-2575347966
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tf/tfswitch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Since there's now also a stalwart-cli package which depends on stalwart-mail's source, can we maybe update that too in one go? Looks like it just needs a hash update:
 
-diff --git a/pkgs/by-name/tf/tfswitch/package.nix b/pkgs/by-name/tf/tfswitch/package.nix
-index 5622d2c5b0d7..c28d39cd7dc1 100644
---- a/pkgs/by-name/tf/tfswitch/package.nix
-+++ b/pkgs/by-name/tf/tfswitch/package.nix
-@@ -5,16 +5,16 @@
- }:
- buildGoModule rec {
-   pname = "tfswitch";
--  version = "1.2.4";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "warrensbox";
-     repo = "terraform-switcher";
-     rev = "v${version}";
--    sha256 = "sha256-zmGJiwdESf+3yXM7W64iSy38lADZmA03dI1yhtv9H28=";
-+    sha256 = "sha256-Rpr/S22UX6+fHc71jnMo6kR+8kjJAboLog9vMwYTpnQ=";
-   };
- 
--  vendorHash = "sha256-paJC46AJRaB5RieKs6wZYzshxAp8e8MvCatGsN8E4Io=";
-+  vendorHash = "sha256-9oM7VrPZrZlR1s+vvjwpWvKdmknfbgd3hpvYByKQtgs=";
- 
-   # Disable tests since it requires network access and relies on the
-   # presence of release.hashicorp.com
+```
+error: hash mismatch in fixed-output derivation '/nix/store/rw8p5vvi7jmx0psh75xhsajncd46z9sn-stalwart-cli-0.11.3-vendor.tar.gz.drv':
+         specified: sha256-9gqk26qCic1N8LHXLX3fWyk/oQr3QifbmPzAEWL6ZHo=
+            got:    sha256-0aF56BXPhcq4AIw08Ou3/J1vgFc23eY3kmV7tnhfe1w=
+```

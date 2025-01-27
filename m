@@ -1,17 +1,27 @@
 From: "Shavyn" <Shavyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] snx-rs: 2.2.3 -> 2.9.0
-Date: Mon, 27 Jan 2025 19:23:39 +0000
-Message-ID: <376344.c2616701363@nixpkgs.nixlore.dev>
-In-Reply-To: <376344@nixpkgs.nixlore.dev>
-References: <376344@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jan 2025 19:30:38 +0000
+Message-ID: <376344.rc1931082800@nixpkgs.nixlore.dev>
+In-Reply-To: <376344.rc1930029119@nixpkgs.nixlore.dev>
+References: <376344@nixpkgs.nixlore.dev> <376344.rc1930029119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376344#issuecomment-2616701363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376344#discussion_r1931082800
 X-GitHub-Login: Shavyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest commit adds what @Adda0 suggested in his review, adds myself as maintainer (wish me good luck). I hope I used the git rebase command correctly instead of merging 
+> diff --git a/pkgs/by-name/sn/snx-rs/package.nix b/pkgs/by-name/sn/snx-rs/package.nix
+> @@ -1,51 +1,74 @@
+> [...]
+>      libsoup_3
+> +    openssl
+>      webkitgtk_4_1
+>    ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace $cargoDepsCopy/libappindicator-sys-*/src/lib.rs \
+> +      --replace "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
 
-Thanks everyone for your help.
+The latest push adds what you suggested.

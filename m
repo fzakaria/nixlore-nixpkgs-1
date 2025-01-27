@@ -1,15 +1,15 @@
-From: "twesterhout" <twesterhout@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] halide: 18.0.0 -> 19.0.0
-Date: Mon, 27 Jan 2025 15:17:47 +0000
-Message-ID: <375175.c2616041817@nixpkgs.nixlore.dev>
-In-Reply-To: <375175@nixpkgs.nixlore.dev>
-References: <375175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] 2025-01-19: major updates
+Date: Mon, 27 Jan 2025 16:15:55 +0000
+Message-ID: <375144.c2616196059@nixpkgs.nixlore.dev>
+In-Reply-To: <375144@nixpkgs.nixlore.dev>
+References: <375144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375175#issuecomment-2616041817
-X-GitHub-Login: twesterhout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144#issuecomment-2616196059
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the comments @SuperSandro2000, fixed!
+Thank you @mweinelt !

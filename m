@@ -1,21 +1,28 @@
-From: "ctron" <ctron@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trunk: 0.21.5 -> 0.21.7
-Date: Mon, 27 Jan 2025 10:22:39 +0000
-Message-ID: <376736.c2615359530@nixpkgs.nixlore.dev>
-In-Reply-To: <376736@nixpkgs.nixlore.dev>
-References: <376736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nifskope: fix zlib build
+Date: Mon, 27 Jan 2025 10:35:08 +0000
+Message-ID: <377043.c2615386850@nixpkgs.nixlore.dev>
+In-Reply-To: <377043@nixpkgs.nixlore.dev>
+References: <377043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376736#issuecomment-2615359530
-X-GitHub-Login: ctron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377043#issuecomment-2615386850
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Don't know why you did not automatically get requested for review
-> 
-> They did not accept the invite into the NixOS GitHub organisation, so they aren't listed in the nixpkgs-maintainers group.
-> 
-> Also, for @freezeboy: You may want to consider backporting an update in NixOS 24.11 from 0.21.1 to 0.21.7, since there have been no breaking changes.
+## `nixpkgs-review` result
 
-I didn't see an invite. And it seems there is currently none pending.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377043`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nifskope
+
+Tested basic functionality (not familiar with the program!).

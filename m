@@ -1,55 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "itepastra" <itepastra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.stable-baselines3: 2.4.1-unstable-2025-01-07 -> 2.5.0
-Date: Mon, 27 Jan 2025 16:24:41 +0000
-Message-ID: <377341.c2616272704@nixpkgs.nixlore.dev>
-In-Reply-To: <377341@nixpkgs.nixlore.dev>
-References: <377341@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_python3Packages.ixia:_1.3.2_=E2=86=92_2.0.0,_od?= =?utf-8?q?dsprout:_0.1.1_=E2=86=92_0.1.2?=
+Date: Mon, 27 Jan 2025 16:26:06 +0000
+Message-ID: <377152.r2575921790@nixpkgs.nixlore.dev>
+In-Reply-To: <377152@nixpkgs.nixlore.dev>
+References: <377152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377341#issuecomment-2616272704
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377152#pullrequestreview-2575921790
+X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I don't know the most accepted way to make it an application, but the oddsprout part LGTM.
 
-Command: `nixpkgs-review pr 377341`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python313Packages.stable-baselines3
-- python313Packages.stable-baselines3.dist
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python313Packages.stable-baselines3
-- python313Packages.stable-baselines3.dist
+Reviewed-by: itepastra <itepastra@users.noreply.github.com>

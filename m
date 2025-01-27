@@ -1,15 +1,19 @@
-From: "abueide" <abueide@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s3drive: init at 1.11.2
-Date: Mon, 27 Jan 2025 17:12:40 +0000
-Message-ID: <376825.c2616403825@nixpkgs.nixlore.dev>
-In-Reply-To: <376825@nixpkgs.nixlore.dev>
-References: <376825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fwts: refactor, unpin gnumake42
+Date: Mon, 27 Jan 2025 17:45:43 +0000
+Message-ID: <376645.r2576153043@nixpkgs.nixlore.dev>
+In-Reply-To: <376645@nixpkgs.nixlore.dev>
+References: <376645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376825#issuecomment-2616403825
-X-GitHub-Login: abueide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376645#pullrequestreview-2576153043
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais sorry! didn't notice my editor did that automatically, should be good now.
+Approved.
+
+Thanks, looks good!
+
+Reviewed-by: tadfisher <tadfisher@users.noreply.github.com>

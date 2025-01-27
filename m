@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.crc32c: 2.4 -> 2.7.1
-Date: Mon, 27 Jan 2025 15:34:48 +0000
-Message-ID: <376816.c2616087582@nixpkgs.nixlore.dev>
-In-Reply-To: <376816@nixpkgs.nixlore.dev>
-References: <376816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages.amazonka: fix build
+Date: Mon, 27 Jan 2025 15:41:10 +0000
+Message-ID: <376564.c2616103946@nixpkgs.nixlore.dev>
+In-Reply-To: <376564@nixpkgs.nixlore.dev>
+References: <376564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376816#issuecomment-2616087582
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376564#issuecomment-2616103946
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The four breakages python313Packages.{finetuning-scheduler,kafka-python-ng}{,.dist} already don't build upstream due to python 3.13 issues.
+Yeah, `-test` you'd need to keep, but `-core` can be dropped.

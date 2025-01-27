@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Replacing ofBorg with GitHub Actions
-Date: Sun, 26 Jan 2025 16:00:03 +0000
-Message-ID: <355847.c2614484203@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jan 2025 06:14:39 +0000
+Message-ID: <355847.c2614924196@nixpkgs.nixlore.dev>
 In-Reply-To: <355847@nixpkgs.nixlore.dev>
 References: <355847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2614484203
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2614924196
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Eval / Process fails with `error: stack overflow; max-call-depth exceeded` for a [treewide](https://github.com/NixOS/nixpkgs/pull/376800) in https://github.com/NixOS/nixpkgs/actions/runs/12976078847/job/36187969238 - haven't seen that before.
+That seems like a .nix issue.
+
+Another thing, would be nice if we could get a performance report like Ofborg did.
+
+There was already an [implementation in SQL](https://github.com/NixOS/nixpkgs/commit/7ddcf2fafdde4bc5381fd5ee35afb192aca541cd) by @paparodeo (https://github.com/NixOS/nixpkgs/pull/362844#issuecomment-2525234085), [example](https://github.com/paparodeo/nixpkgs/actions/runs/12237323935). Perhaps anyone wants to reimplement it in Nix?

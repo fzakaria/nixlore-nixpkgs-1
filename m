@@ -1,38 +1,56 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "KongrooParadox" <KongrooParadox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] local-ai: fix ARM build
-Date: Mon, 27 Jan 2025 22:32:19 +0000
-Message-ID: <377424.patch.c4a2699c28f9@nixpkgs.nixlore.dev>
-In-Reply-To: <377424@nixpkgs.nixlore.dev>
-References: <377424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hyprland: 0.46.2 -> 0.47.0
+Date: Mon, 27 Jan 2025 22:33:09 +0000
+Message-ID: <377413.c2617038082@nixpkgs.nixlore.dev>
+In-Reply-To: <377413@nixpkgs.nixlore.dev>
+References: <377413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377424/commits/c4a2699c28f914814a401d28939ee44e047ce4a3
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377413#issuecomment-2617038082
+X-GitHub-Login: KongrooParadox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/local-ai/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> LGTM! Great work on your first PR here!
+> 
+> I'd like `hyprutils` to be ordered as the first commit, as it's the lowest in the hypr stack, but that's just a nit. Shouldn't affect things.
 
-diff --git a/pkgs/by-name/lo/local-ai/package.nix b/pkgs/by-name/lo/local-ai/package.nix
-index 17a7aa5d6a84..e318a49b82ab 100644
---- a/pkgs/by-name/lo/local-ai/package.nix
-+++ b/pkgs/by-name/lo/local-ai/package.nix
-@@ -27,11 +27,11 @@
-   # https://github.com/NixOS/rfcs/pull/169
- 
-   # CPU extensions
--  enable_avx ? true,
--  enable_avx2 ? true,
-+  enable_avx ? stdenv.hostPlatform.avxSupport,
-+  enable_avx2 ? stdenv.hostPlatform.avx2Support,
-   enable_avx512 ? stdenv.hostPlatform.avx512Support,
--  enable_f16c ? true,
--  enable_fma ? true,
-+  enable_f16c ? stdenv.hostPlatform.isx86_64, # TODO: figure out proper condition
-+  enable_fma ? stdenv.hostPlatform.fmaSupport,
- 
-   with_openblas ? false,
-   openblas,
+You are correct, I have ordered the commits as requested.
+
+However all hyprlandPlugins are broken (at least on aarch64-linux).
+> ## `nixpkgs-review` result
+> 
+> Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> 
+> Command: `nixpkgs-review pr 377413`
+> ### `aarch64-linux`
+> https://github.com/hyprwm/hyprland-plugins/tags
+> ❌ 13 packages failed to build:
+> 
+>     * hyprlandPlugins.borders-plus-plus
+> 
+>     * hyprlandPlugins.csgo-vulkan-fix
+> 
+>     * hyprlandPlugins.hy3
+> 
+>     * hyprlandPlugins.hypr-dynamic-cursors
+> 
+>     * hyprlandPlugins.hyprbars
+> 
+>     * hyprlandPlugins.hyprexpo
+> 
+>     * hyprlandPlugins.hyprfocus
+> 
+>     * hyprlandPlugins.hyprgrass
+> 
+>     * hyprlandPlugins.hyprscroller
+> 
+>     * hyprlandPlugins.hyprspace
+> 
+>     * hyprlandPlugins.hyprsplit
+> 
+>     * hyprlandPlugins.hyprtrails
+> 
+>     * hyprlandPlugins.hyprwinwrap
+Should we wait until a new release tag is available for [hyprland-plugins](https://github.com/hyprwm/hyprland-plugins/tags) before merging this ? @fufexan

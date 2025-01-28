@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mrfluffy-dev" <mrfluffy-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/{systemd-boot,installer}: replace `substituteAll` with `replaceVarsWith`
-Date: Tue, 28 Jan 2025 21:31:01 +0000
-Message-ID: <377620.c2620096444@nixpkgs.nixlore.dev>
-In-Reply-To: <377620@nixpkgs.nixlore.dev>
-References: <377620@nixpkgs.nixlore.dev>
+Subject: Re: libdbusmenu-gtk2: Build error Pango.PC appears to be empty
+Date: Tue, 28 Jan 2025 21:34:33 +0000
+Message-ID: <377615.c2620102378@nixpkgs.nixlore.dev>
+In-Reply-To: <377615@nixpkgs.nixlore.dev>
+References: <377615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377620#issuecomment-2620096444
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377615#issuecomment-2620102378
+X-GitHub-Login: mrfluffy-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs-review has covered the two patches in nixos/installer. Those in nixos/systemd-boot need to be manually tested, e.g. via `nix-build nixos/tests/systemd-boot.nix`. Found two left-overs and removed them.
+Well you glorious and beautiful  person. thanks Ill close the issue since it was a big nothing burger.

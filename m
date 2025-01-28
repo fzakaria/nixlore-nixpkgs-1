@@ -1,31 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tombl: init at 0.2.3
-Date: Tue, 28 Jan 2025 21:27:45 +0000
-Message-ID: <368329.rc1932880140@nixpkgs.nixlore.dev>
-In-Reply-To: <368329@nixpkgs.nixlore.dev>
-References: <368329@nixpkgs.nixlore.dev>
+Subject: Re: make-initrd-ng shouldn't strip kernel modules
+Date: Tue, 28 Jan 2025 22:45:04 +0000
+Message-ID: <368249.c2620207943@nixpkgs.nixlore.dev>
+In-Reply-To: <368249@nixpkgs.nixlore.dev>
+References: <368249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368329#discussion_r1932880140
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368249#issuecomment-2620207943
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/tombl/package.nix b/pkgs/by-name/to/tombl/package.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "tombl";
-> +  version = "0.2.3";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "snyball";
-> +    repo = pname;
-> +    rev = "v${version}";
+I just ran into this issue...
+`boot.initrd.systemd.strip = false;`
+fixed it for me
 
-```suggestion
-    repo = "tombl";
-    tag = "v${version}";
-```
-#277994
+ @ElvishJerricco if you want a removal of `boot.initrd.systemd.strip` i can PR it

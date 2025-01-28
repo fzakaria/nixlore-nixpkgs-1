@@ -1,19 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vulkan-memory-allocator: add nix-update-script
-Date: Tue, 28 Jan 2025 16:12:06 +0000
-Message-ID: <376854.c2619446826@nixpkgs.nixlore.dev>
-In-Reply-To: <376854@nixpkgs.nixlore.dev>
-References: <376854@nixpkgs.nixlore.dev>
+Subject: Re: mongodb-ce-8.0.4: Did not find version 8.0.4 in the output of the command
+Date: Tue, 28 Jan 2025 16:21:10 +0000
+Message-ID: <377016.c2619473042@nixpkgs.nixlore.dev>
+In-Reply-To: <377016@nixpkgs.nixlore.dev>
+References: <377016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376854#issuecomment-2619446826
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377016#issuecomment-2619473042
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > [version] generic version rewriter does not support multiple hashes
+> The issue is still present on Linux x86_64
 
-Thanks, I didn't notice that.
-
-I've added a commit that bumps the version and removes the patch.
+The PR hasn't reached unstable yet: https://nixpkgs-tracker.ocfox.me/?pr=377147

@@ -1,15 +1,23 @@
-From: "SohamG" <SohamG@users.noreply.github.com>
+From: "PanAeon" <PanAeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] digimend: Backport fix to enable building with Linux 6.12
-Date: Tue, 28 Jan 2025 21:33:49 +0000
-Message-ID: <373869.c2620101210@nixpkgs.nixlore.dev>
-In-Reply-To: <373869@nixpkgs.nixlore.dev>
-References: <373869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway-easyfocus: 0.2.0 -> 0.2.0-unstable-2025-01-15
+Date: Tue, 28 Jan 2025 22:28:33 +0000
+Message-ID: <374002.rc1932949730@nixpkgs.nixlore.dev>
+In-Reply-To: <374002.rc1930365817@nixpkgs.nixlore.dev>
+References: <374002@nixpkgs.nixlore.dev> <374002.rc1930365817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373869#issuecomment-2620101210
-X-GitHub-Login: SohamG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374002#discussion_r1932949730
+X-GitHub-Login: PanAeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump for visibility
+> diff --git a/pkgs/by-name/sw/sway-easyfocus/package.nix b/pkgs/by-name/sw/sway-easyfocus/package.nix
+> @@ -15,16 +15,16 @@
+>  
+>  rustPlatform.buildRustPackage rec {
+>    pname = "sway-easyfocus";
+> -  version = "unstable-2023-11-05";
+> +  version = "unstable-2025-01-14";
+
+done

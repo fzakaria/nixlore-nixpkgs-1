@@ -1,31 +1,27 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "mibmo" <mibmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim: migrate homepage URL to https:// schema
-Date: Tue, 28 Jan 2025 11:45:04 +0000
-Message-ID: <377537.patch.d563b8c325c4@nixpkgs.nixlore.dev>
-In-Reply-To: <377537@nixpkgs.nixlore.dev>
-References: <377537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] command-injection-tester: init at dbcf85f
+Date: Tue, 28 Jan 2025 11:45:34 +0000
+Message-ID: <377489.rc1932020405@nixpkgs.nixlore.dev>
+In-Reply-To: <377489.rc1931719731@nixpkgs.nixlore.dev>
+References: <377489@nixpkgs.nixlore.dev> <377489.rc1931719731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377537/commits/d563b8c325c4234bceb94aa3ca0c8f09eac084ac
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377489#discussion_r1932020405
+X-GitHub-Login: mibmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/misc/command-injection-tester/default.nix b/pkgs/applications/misc/command-injection-tester/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  lib,
+> +  python3Packages,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "command-injection-tester";
+> +  version = "dbcf85f7fdb173028a8af461e2c0f8bfcac42b73";
 
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index d6a8185048bb..a6cc1fab50ad 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -37,7 +37,7 @@ rec {
- 
-   meta = with lib; {
-     description = "Most popular clone of the VI editor";
--    homepage = "http://www.vim.org";
-+    homepage = "https://www.vim.org";
-     license = licenses.vim;
-     maintainers = with maintainers; [
-       das_j
+Not sure how I hadn't spotted this pattern in other packages previously, but I'll do this too, thanks! :)

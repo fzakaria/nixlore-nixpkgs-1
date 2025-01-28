@@ -1,27 +1,19 @@
-From: "Sudokamikaze" <Sudokamikaze@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/victoriametrics: Add ability to pass basicAuthPassword file
-Date: Tue, 28 Jan 2025 11:26:37 +0000
-Message-ID: <370996.rc1931995967@nixpkgs.nixlore.dev>
-In-Reply-To: <370996.rc1931229616@nixpkgs.nixlore.dev>
-References: <370996@nixpkgs.nixlore.dev> <370996.rc1931229616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] stdenv: add no-broken-symlinks hook
+Date: Tue, 28 Jan 2025 16:10:25 +0000
+Message-ID: <370750.c2619442475@nixpkgs.nixlore.dev>
+In-Reply-To: <370750@nixpkgs.nixlore.dev>
+References: <370750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370996#discussion_r1931995967
-X-GitHub-Login: Sudokamikaze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370750#issuecomment-2619442475
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/victoriametrics.nix b/nixos/modules/services/databases/victoriametrics.nix
-> @@ -140,9 +164,17 @@ in
-> [...]
-> +          ++ lib.optional (cfg.basicAuthUsername != null) "-httpAuth.username=${cfg.basicAuthUsername}"
-> +          ++ lib.optional (
-> +            cfg.basicAuthPasswordFile != null
-> +          ) "-httpAuth.password=file://\${CREDENTIALS_DIRECTORY}/basic_auth_password"
->          );
->  
->          DynamicUser = true;
-> +        LoadCredential = lib.optional (cfg.basicAuthPasswordFile != null) [
+@vcunat I tried to fix `libgccjit` but I’m not sure where the phases for it are defined (I get lost in the `wrapCC` and actual GCC expressions). Any ideas?
 
-Will submit a fix this evening
+I also tried to reproduce the `qemu` failure but I must have been using the wrong commit because my builds consistently got stuck in the `checkPhase` of one of the dependencies.
+
+As for `linux` — are those symlinks safe to remove, or is it a problem they don’t exist? I can just disable the hook for the package, but that punts it down the road.

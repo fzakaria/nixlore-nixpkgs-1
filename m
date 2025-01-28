@@ -1,16 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgsi686Linux.libredirect: do no fail on 64-bit inodes
-Date: Tue, 28 Jan 2025 22:56:45 +0000
-Message-ID: <377636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsi686Linux.libredirect: do no fail on 64-bit inodes
+Date: Tue, 28 Jan 2025 22:56:46 +0000
+Message-ID: <377636.patch.e0d1accdeef5@nixpkgs.nixlore.dev>
+In-Reply-To: <377636@nixpkgs.nixlore.dev>
+References: <377636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377636/commits/e0d1accdeef5866226c90032fbdf0197b5d9bb43
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `pkgsi686Linux.libredirect` tests fail on `btrfs` where inodes are outside 32-bit range:
+Without the change `pkgsi686Linux.libredirect` tests
+fail on `btrfs` where inodes are outside 32-bit range:
 
     $ nix build --no-link -f. -L pkgsi686Linux.libredirect
     ...
@@ -18,37 +21,29 @@ Without the change `pkgsi686Linux.libredirect` tests fail on `btrfs` where inode
 
 As libredirect` intends to test 32-bit syscall
 interface let's just skip the overflows.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libredirect/test.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377636
-base-commit: afc500f88c14072f996b5e4b49df3ae6d4504d6e
+diff --git a/pkgs/by-name/li/libredirect/test.c b/pkgs/by-name/li/libredirect/test.c
+index e5685fcb31b7..59a47d8a02ae 100644
+--- a/pkgs/by-name/li/libredirect/test.c
++++ b/pkgs/by-name/li/libredirect/test.c
+@@ -92,11 +92,15 @@ int main(int argc, char *argv[])
+ 
+     assert(access(TESTPATH, X_OK) == 0);
+ 
+-    assert(stat(TESTPATH, &testsb) != -1);
++    // On EOVERFLOW checks below: when TESTPATH lands on a filesystem
++    // that requires 64-bit inode values (like btrfs used for a while)
++    // it will fail on 32-bit systems.
++
++    assert(stat(TESTPATH, &testsb) != -1 || errno == EOVERFLOW);
+ #ifdef __GLIBC__
+     assert(stat64(TESTPATH, &testsb64) != -1);
+ #endif
+-    assert(fstatat(123, TESTPATH, &testsb, 0) != -1);
++    assert(fstatat(123, TESTPATH, &testsb, 0) != -1 || errno == EOVERFLOW);
+ #ifdef __GLIBC__
+     assert(fstatat64(123, TESTPATH, &testsb64, 0) != -1);
+ #endif

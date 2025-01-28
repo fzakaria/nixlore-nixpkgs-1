@@ -1,27 +1,34 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xan: init at 0.42.0
-Date: Tue, 28 Jan 2025 16:10:39 +0000
-Message-ID: <375564.rc1932458384@nixpkgs.nixlore.dev>
-In-Reply-To: <375564.rc1929888870@nixpkgs.nixlore.dev>
-References: <375564@nixpkgs.nixlore.dev> <375564.rc1929888870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.imap-tools: 1.9.0 -> 1.9.1, paperless-ngx: 2.14.5 -> 2.14.6
+Date: Tue, 28 Jan 2025 17:26:19 +0000
+Message-ID: <375682.c2619633178@nixpkgs.nixlore.dev>
+In-Reply-To: <375682@nixpkgs.nixlore.dev>
+References: <375682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375564#discussion_r1932458384
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375682#issuecomment-2619633178
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xa/xan/package.nix b/pkgs/by-name/xa/xan/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  enableParallelBuilding = true;
-> +
-> +  # FIXME: tests fail and I do not have the time to investigate. Temporarily disable
-> +  # tests so that we can manually run and test the package for packaging purposes.
-> +  doCheck = false;
-> +
-> +  meta = {
-> +    description = "The CSV magician";
+## `nixpkgs-review` result
 
-Sounds about right, I was hoping to revisit the description later on.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375682`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- paperless-ngx
+- python312Packages.deltachat
+- python312Packages.deltachat.dist
+- python312Packages.imap-tools
+- python312Packages.imap-tools.dist
+- python313Packages.deltachat
+- python313Packages.deltachat.dist
+- python313Packages.imap-tools
+- python313Packages.imap-tools.dist

@@ -1,15 +1,19 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 1.125.3 -> 1.125.6
-Date: Tue, 28 Jan 2025 17:36:36 +0000
-Message-ID: <377427.c2619656976@nixpkgs.nixlore.dev>
-In-Reply-To: <377427@nixpkgs.nixlore.dev>
-References: <377427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-desktop: 1.11.89 -> 1.11.91
+Date: Tue, 28 Jan 2025 17:41:05 +0000
+Message-ID: <377353.r2579004015@nixpkgs.nixlore.dev>
+In-Reply-To: <377353@nixpkgs.nixlore.dev>
+References: <377353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377427#issuecomment-2619656976
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377353#pullrequestreview-2579004015
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might be an issue on master that appeared since the last ofborg run
+Approved.
+
+Thanks!
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

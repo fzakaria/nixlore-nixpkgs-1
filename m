@@ -1,27 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rocq: init at 9.0+rc1
-Date: Tue, 28 Jan 2025 10:52:59 +0000
-Message-ID: <377439.rc1931950366@nixpkgs.nixlore.dev>
-In-Reply-To: <377439.r2577854120@nixpkgs.nixlore.dev>
-References: <377439@nixpkgs.nixlore.dev> <377439.r2577854120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshx,sshx-server: useFetchCargoVendor
+Date: Tue, 28 Jan 2025 10:55:05 +0000
+Message-ID: <377099.merged.1738061705@nixpkgs.nixlore.dev>
+In-Reply-To: <377099@nixpkgs.nixlore.dev>
+References: <377099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377439#discussion_r1931950366
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377099
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/rocq/default.nix b/pkgs/applications/science/logic/rocq/default.nix
-> @@ -0,0 +1,152 @@
-> +# - The csdp program used for the Micromega tactic is statically referenced.
-> +#   However, rocq can build without csdp by setting it to null.
-> +#   In this case some Micromega tactics will search the user's path for the csdp program and will fail if it is not found.
-> +# - The exact version can be specified through the `version` argument to
-> +#   the derivation; it defaults to the latest stable version.
-> +
-> +{ lib, stdenv, fetchzip, fetchurl, writeText, pkg-config, gnumake42
-
-```suggestion
-{ lib, stdenv, fetchzip, fetchurl, writeText, pkg-config
-```
+Merged into master as 4ec9383f6d326110582f96dd0133fc6d72f802f1.

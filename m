@@ -1,55 +1,27 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: evalModules: Imports dont work in types.submodule
-Date: Tue, 28 Jan 2025 15:05:29 +0000
-Message-ID: <377575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] team-list: create Hyprland team
+Date: Tue, 28 Jan 2025 15:05:54 +0000
+Message-ID: <377573.rc1932342753@nixpkgs.nixlore.dev>
+In-Reply-To: <377573.rc1932327811@nixpkgs.nixlore.dev>
+References: <377573@nixpkgs.nixlore.dev> <377573.rc1932327811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377575
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377573#discussion_r1932342753
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd expect `imports` to work in types.submodule the same as in submoduleWith
+> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+> @@ -521,6 +521,19 @@ with lib.maintainers;
+> [...]
+> +  hyprland = {
+> +    members = [
+> +      donovanglover
+> +      fufexan
+> +      johnrtitor
+> +      khaneliman
+> +    ];
+> +    githubTeams = [ "hyprland" ];
 
-Very often i use `type = submodule module` because it is more convenient to write than `type = submoduleWith { modules = toList module; }`
-Since i knew that `submodule` is an abstraction over `submoduleWith` i would expect both to behave the same by default.
-
-The weirdness is that they don't and that people wanted to decompose their submodules into multiple files which is not possible with plain `types.submodule`
-
-```nix
-# Doesnt evaluate
-eval = evalModules {
-    modules = [
-      {
-        options.foo = lib.mkOption {
-          type = lib.types.submodule {
-            options.bar = mkOption {
-              type = types.str;
-            };
-          };
-        };
-        config.foo = {
-          # since shorthandsOnlyDefines config is true on submodule this actually sets config.imports
-          imports = [
-            { bar = "bar"; }
-          ];
-        };
-      }
-    ];
-  };
-```
-
-
-Possible solutions:
-
-Idea1:
-- deprecate `types.submodule`  (People should be warned that their modules behave differently)
-- add `types.submoduleOf` (or similar)
-
-Idea2:
-- disallow `imports` (and probably `options` `config` and other reserved names?)
-- forward `imports = config.imports`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/377575
+Hmm, maybe someone more familiar with the standards would know. I see the other teams have members declared too but I'm not sure of the point if we are managing it through the github team since you have to remove someone from 2 places to actually stop notifications. But, we specifically removed the members list for neovim team to make it easier to manage.

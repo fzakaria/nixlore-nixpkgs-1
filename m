@@ -1,27 +1,17 @@
-From: "spencerpogo" <spencerpogo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] angr-management: init at 9.2.130
-Date: Sat, 25 Jan 2025 01:50:53 +0000
-Message-ID: <360310.rc1929433398@nixpkgs.nixlore.dev>
-In-Reply-To: <360310.rc1875902711@nixpkgs.nixlore.dev>
-References: <360310@nixpkgs.nixlore.dev> <360310.rc1875902711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freecad-qt6: Qt6 version (with wayland per default)
+Date: Tue, 28 Jan 2025 23:46:41 +0000
+Message-ID: <360531.c2620283274@nixpkgs.nixlore.dev>
+In-Reply-To: <360531@nixpkgs.nixlore.dev>
+References: <360531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360310#discussion_r1929433398
-X-GitHub-Login: spencerpogo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360531#issuecomment-2620283274
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyqodeng/default.nix b/pkgs/development/python-modules/pyqodeng/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    qtpy
-> +    pyside6
-> +  ];
-> +
-> +  pythonImportsCheck = [ "pyqodeng" ];
-> +
-> +  meta = {
-> +    description = "Angr's fork of pyQode.core, used as part of angr management";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I'm not sure what you're thinking of.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5145

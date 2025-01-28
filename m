@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 1.125.3 -> 1.125.6
-Date: Tue, 28 Jan 2025 16:56:11 +0000
-Message-ID: <377427.c2619561348@nixpkgs.nixlore.dev>
-In-Reply-To: <377427@nixpkgs.nixlore.dev>
-References: <377427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-web: remove
+Date: Tue, 28 Jan 2025 16:56:16 +0000
+Message-ID: <377080.merged.1738083376@nixpkgs.nixlore.dev>
+In-Reply-To: <377080@nixpkgs.nixlore.dev>
+References: <377080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377427#issuecomment-2619561348
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377080
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There seems to be a problem with the npm deps of the cli and insightface
-
-@ofborg seems to have no problem with it. Can you post a build log?
+Merged into master as ac24885fb5e9b15729a5fa78f14cfe159e5a86ec.

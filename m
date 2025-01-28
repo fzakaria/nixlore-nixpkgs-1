@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-hyprland: add debug flag
-Date: Tue, 28 Jan 2025 20:01:57 +0000
-Message-ID: <377613.merged.1738094517@nixpkgs.nixlore.dev>
-In-Reply-To: <377613@nixpkgs.nixlore.dev>
-References: <377613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] detect-it-easy: add aarch64-linux
+Date: Tue, 28 Jan 2025 20:03:36 +0000
+Message-ID: <377608.r2579303530@nixpkgs.nixlore.dev>
+In-Reply-To: <377608@nixpkgs.nixlore.dev>
+References: <377608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377613
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377608#pullrequestreview-2579303530
+X-GitHub-Login: hexadecimalDinosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9ce81f60d397cda6d1f73297a1fedad1c46d954.
+Approved.
+
+Reviewed-by: hexadecimalDinosaur <hexadecimalDinosaur@users.noreply.github.com>

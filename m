@@ -1,27 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixVersions.nix_2_26: init at 2.26.1
-Date: Tue, 28 Jan 2025 09:21:23 +0000
-Message-ID: <375856.rc1931799678@nixpkgs.nixlore.dev>
-In-Reply-To: <375856.rc1930525386@nixpkgs.nixlore.dev>
-References: <375856@nixpkgs.nixlore.dev> <375856.rc1930525386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dioxus-cli: 0.6.0 -> 0.6.2
+Date: Tue, 28 Jan 2025 13:54:03 +0000
+Message-ID: <375874.c2619073170@nixpkgs.nixlore.dev>
+In-Reply-To: <375874@nixpkgs.nixlore.dev>
+References: <375874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375856#discussion_r1931799678
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375874#issuecomment-2619073170
+X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/2_26/dependencies.nix b/pkgs/tools/package-management/nix/2_26/dependencies.nix
-> @@ -0,0 +1,201 @@
-> [...]
-> +        "--with-container"
-> +        "--with-context"
-> +        "--with-coroutine"
-> +      ];
-> +    }).overrideAttrs
-> +      (old: {
-> +        # Need to remove `--with-*` to use `--with-libraries=...`
-> +        buildPhase = lib.replaceStrings [ "--without-python" ] [ "" ] old.buildPhase;
+> Same, wasm-opt is from binaryen but even when its in my $PATH in the buildphase I get this error
 
-I've switched it to the default `boost` package for now.
+Just to clarify, you don't need binaryen in your $PATH, it's bundled as a library via [wasm-opt-rs](https://github.com/brson/wasm-opt-rs).

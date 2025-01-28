@@ -1,17 +1,19 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fusuma: 3.5.0 -> 3.7.0
-Date: Tue, 28 Jan 2025 15:57:04 +0000
-Message-ID: <376477.r2578719622@nixpkgs.nixlore.dev>
-In-Reply-To: <376477@nixpkgs.nixlore.dev>
-References: <376477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waytrogen: 0.5.8 -> 0.6.3
+Date: Tue, 28 Jan 2025 15:58:03 +0000
+Message-ID: <376247.r2578722512@nixpkgs.nixlore.dev>
+In-Reply-To: <376247@nixpkgs.nixlore.dev>
+References: <376247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376477#pullrequestreview-2578719622
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376247#pullrequestreview-2578722512
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: nicknovitski <nicknovitski@users.noreply.github.com>
+All good, thanks !
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

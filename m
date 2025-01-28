@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] xonsh.xontribs.xontrib-*: init at various
-Date: Tue, 28 Jan 2025 23:34:16 +0000
-Message-ID: <354733.rc1933004775@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jan 2025 23:34:22 +0000
+Message-ID: <354733.rc1933004830@nixpkgs.nixlore.dev>
 In-Reply-To: <354733.patch.6453547e8206@nixpkgs.nixlore.dev>
 References: <354733@nixpkgs.nixlore.dev> <354733.patch.6453547e8206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354733#discussion_r1933004775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354733#discussion_r1933004830
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/xo/xonsh/xontribs/xontrib-jupyter/default.nix b/pkgs/by-name/xo/xonsh/xontribs/xontrib-jupyter/default.nix
 > @@ -0,0 +1,55 @@
 > [...]
-> +  pytestCheckHook,
-> +  xonsh,
-> +}:
-> +
-> +buildPythonPackage rec {
 > +  pname = "xontrib-jupyter";
 > +  version = "0.3.2";
 > +  format = "pyproject";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "xonsh";
+> +    repo = "xontrib-jupyter";
+> +    rev = "v${version}";
 
 ```suggestion
-  pyproject = true;
+    tag = "v${version}";
 ```

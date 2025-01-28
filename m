@@ -1,15 +1,21 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saga: 9.7.1 -> 9.7.2
-Date: Tue, 28 Jan 2025 13:25:18 +0000
-Message-ID: <377505.merged.1738070718@nixpkgs.nixlore.dev>
-In-Reply-To: <377505@nixpkgs.nixlore.dev>
-References: <377505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ut1999: fix darwin build
+Date: Tue, 28 Jan 2025 13:25:58 +0000
+Message-ID: <377549.r2578225435@nixpkgs.nixlore.dev>
+In-Reply-To: <377549@nixpkgs.nixlore.dev>
+References: <377549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377505
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377549#pullrequestreview-2578225435
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6999055f2fefd3352f5304d437c08eefad851357.
+Approved.
+
+Thanks for this, @dwt, much appreciated.
+
+I was able to build and run this locally. Please find attached suggestions for minor spelling/wording corrections.
+
+Reviewed-by: afh <afh@users.noreply.github.com>

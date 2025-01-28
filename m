@@ -1,12 +1,12 @@
 From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/wireless: fix indentation of extraConfig
-Date: Tue, 28 Jan 2025 23:51:22 +0000
-Message-ID: <377482.rc1933016051@nixpkgs.nixlore.dev>
-In-Reply-To: <377482.rc1932107415@nixpkgs.nixlore.dev>
-References: <377482@nixpkgs.nixlore.dev> <377482.rc1932107415@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jan 2025 23:51:35 +0000
+Message-ID: <377482.rc1933016195@nixpkgs.nixlore.dev>
+In-Reply-To: <377482.rc1932106090@nixpkgs.nixlore.dev>
+References: <377482@nixpkgs.nixlore.dev> <377482.rc1932106090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377482#discussion_r1933016051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377482#discussion_r1933016195
 X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,8 +19,5 @@ Content-Transfer-Encoding: 8bit
 >          ++ optional (opts.priority != null) "priority=${toString opts.priority}"
 > -        ++ optional (opts.extraConfig != "") opts.extraConfig;
 > +        ++ optionals (opts.extraConfig != "") (filter (x: x != "") (splitString "\n" opts.extraConfig));
->      in
->      ''
->        network={
 
-No, it indents correctly
+I'll update it.

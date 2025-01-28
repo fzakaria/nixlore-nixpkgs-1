@@ -1,30 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omnissa-horizon-client: init at 2412.0.0
-Date: Tue, 28 Jan 2025 13:55:00 +0000
-Message-ID: <377554.c2619075406@nixpkgs.nixlore.dev>
-In-Reply-To: <377554@nixpkgs.nixlore.dev>
-References: <377554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanata: useFetchCargoVendor
+Date: Tue, 28 Jan 2025 13:57:44 +0000
+Message-ID: <377551.r2578329602@nixpkgs.nixlore.dev>
+In-Reply-To: <377551@nixpkgs.nixlore.dev>
+References: <377551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377554#issuecomment-2619075406
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377551#pullrequestreview-2578329602
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I verified the new hash on both x86_64-linux and aarch64-darwin.  I also tested it using a simple NixOS test since I do not use kanata now.
 
-Command: `nixpkgs-review pr 377554`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- nixos-install-tools
-
-  :white_check_mark: 1 package built:
-
-- omnissa-horizon-client
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>

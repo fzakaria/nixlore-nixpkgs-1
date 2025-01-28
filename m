@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lubelogger: init
-Date: Tue, 28 Jan 2025 15:12:16 +0000
-Message-ID: <371458.c2619286189@nixpkgs.nixlore.dev>
-In-Reply-To: <371458@nixpkgs.nixlore.dev>
-References: <371458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradle: fix cross builds
+Date: Tue, 28 Jan 2025 16:54:00 +0000
+Message-ID: <371477.merged.1738083240@nixpkgs.nixlore.dev>
+In-Reply-To: <371477@nixpkgs.nixlore.dev>
+References: <371477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371458#issuecomment-2619286189
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371477
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2218
+Merged into master as da318ee3d9422dd63b2e166502d73e2d35047148.

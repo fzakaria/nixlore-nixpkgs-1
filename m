@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vanguards: init at 0.3.1
-Date: Sun, 26 Jan 2025 17:39:07 +0000
-Message-ID: <345996.c2614520816@nixpkgs.nixlore.dev>
-In-Reply-To: <345996@nixpkgs.nixlore.dev>
-References: <345996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electron-cash: 4.3.1 -> 4.4.1
+Date: Tue, 28 Jan 2025 06:05:17 +0000
+Message-ID: <346047.c2617965168@nixpkgs.nixlore.dev>
+In-Reply-To: <346047@nixpkgs.nixlore.dev>
+References: <346047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345996#issuecomment-2614520816
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346047#issuecomment-2617965168
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently not, so you need to create another PR.
+This PR seems stalled. I opened another one #376281

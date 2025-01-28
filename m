@@ -1,47 +1,52 @@
-From: "Bwc9876" <Bwc9876@users.noreply.github.com>
+From: "Ben C" <bwc9876@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] owmods-gui: 0.15.0 -> 0.15.1
-Date: Tue, 28 Jan 2025 17:11:39 +0000
-Message-ID: <377594@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] owmods-gui: 0.15.0 -> 0.15.1
+Date: Tue, 28 Jan 2025 17:11:40 +0000
+Message-ID: <377594.patch.d701d7688cb8@nixpkgs.nixlore.dev>
+In-Reply-To: <377594@nixpkgs.nixlore.dev>
+References: <377594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377594/commits/d701d7688cb8f2a232a3e06fd4c2422b649b4dc5
 X-GitHub-Login: Bwc9876
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates the Outer Wilds Mod Manager to 0.15.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ow/owmods-gui/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377594
-base-commit: 3daf7e2bcdba373fe2847cb8349575dfe89a53b9
+diff --git a/pkgs/by-name/ow/owmods-gui/package.nix b/pkgs/by-name/ow/owmods-gui/package.nix
+index 28e477cbf2e8..70a44f9e00d7 100644
+--- a/pkgs/by-name/ow/owmods-gui/package.nix
++++ b/pkgs/by-name/ow/owmods-gui/package.nix
+@@ -18,16 +18,17 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "owmods-gui";
+-  version = "0.15.0";
++  version = "0.15.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ow-mods";
+     repo = "ow-mod-man";
+     tag = "gui_v${version}";
+-    hash = "sha256-rTANG+yHE8YfWYUyELoKgj4El+1ZW6vI9NkgADD40pw=";
++    hash = "sha256-NIg8heytWUshpoUbaH+RFIvwPBQGXL6yaGKvUuGnxg8=";
+   };
+ 
+-  cargoHash = "sha256-rFkh2G7kFuQI7nlZIwaqvt7x9bKLqmWU21YwZu2+wUA=";
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-/fzBvjo6S1jIcCRBp11FMi99lotex4lr5gUVcLEXl9Y=";
+ 
+   buildFeatures = [
+     "tauri/custom-protocol"
+@@ -63,7 +64,7 @@ rustPlatform.buildRustPackage rec {
+         src = "${src}/owmods_gui/frontend";
+ 
+         packageJSON = "${src}/owmods_gui/frontend/package.json";
+-        npmDepsHash = "sha256-h6e+hQzd52G3XtufioEYlBuXNu6I+ZTQcNgJaQdaAck=";
++        npmDepsHash = "sha256-QrYi3De0/cbsnRHju1Q5u4nFKH6TvSdpyWYurJ3YyYI=";
+ 
+         postBuild = ''
+           cp -r ../dist/ $out

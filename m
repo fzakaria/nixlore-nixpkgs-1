@@ -1,57 +1,49 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] rustPlatform.fetchCargoVendor: add allowGitDependencies
-Date: Tue, 28 Jan 2025 09:41:30 +0000
-Message-ID: <377512.patch.70d8494f7685@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mdbook: use fetchCargoVendor
+Date: Tue, 28 Jan 2025 09:41:31 +0000
+Message-ID: <377512.patch.a00ad1f2e957@nixpkgs.nixlore.dev>
 In-Reply-To: <377512@nixpkgs.nixlore.dev>
 References: <377512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377512/commits/70d8494f7685ba694b918b2e8f61001e7388100b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377512/commits/a00ad1f2e95720814065c21e27262fef708c2783
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will make it possible to use fetchCargoVendor for packages that
-are in the dependency graph of nix-prefetch-git, by having them opt
-out of having nix-prefetch-git involved in fetching their
-dependencies.
+Cargo 1.84.0 seems to have changed the output format of cargo vendor
+again, once again invalidating fetchCargoTarball FOD hashes.  It's
+time to fix this once and for all, switching across the board to
+fetchCargoVendor, which is not dependent on cargo vendor's output
+format.
 ---
- pkgs/build-support/rust/fetch-cargo-vendor.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ pkgs/by-name/md/mdbook/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/rust/fetch-cargo-vendor.nix b/pkgs/build-support/rust/fetch-cargo-vendor.nix
-index 899c799c5fcc..e346ab659af6 100644
---- a/pkgs/build-support/rust/fetch-cargo-vendor.nix
-+++ b/pkgs/build-support/rust/fetch-cargo-vendor.nix
-@@ -35,6 +35,9 @@ in
-   name ? if args ? pname && args ? version then "${args.pname}-${args.version}" else "cargo-deps",
-   hash ? (throw "fetchCargoVendor requires a `hash` value to be set for ${name}"),
-   nativeBuildInputs ? [ ],
-+  # This is mostly for breaking infinite recursion where dependencies
-+  # of nix-prefetch-git use fetchCargoVendor.
-+  allowGitDependencies ? true,
-   ...
- }@args:
+diff --git a/pkgs/by-name/md/mdbook/package.nix b/pkgs/by-name/md/mdbook/package.nix
+index 52fa8ca72ca1..fff84963849e 100644
+--- a/pkgs/by-name/md/mdbook/package.nix
++++ b/pkgs/by-name/md/mdbook/package.nix
+@@ -11,7 +11,7 @@
+ let
+   version = "0.4.43";
+ in
+-rustPlatform.buildRustPackage {
++rustPlatform.buildRustPackage rec {
+   inherit version;
+   pname = "mdbook";
  
-@@ -53,11 +56,15 @@ let
-     {
-       name = "${name}-vendor-staging";
+@@ -22,7 +22,11 @@ rustPlatform.buildRustPackage {
+     hash = "sha256-aADNcuIeDef9+a3NOWQxo6IRnKJ6AbkvE4GqvFbubyI=";
+   };
  
--      nativeBuildInputs = [
--        fetchCargoVendorUtil
--        nix-prefetch-git
--        cacert
--      ] ++ nativeBuildInputs;
-+      nativeBuildInputs =
-+        [
-+          fetchCargoVendorUtil
-+          cacert
-+        ]
-+        ++ lib.optionals allowGitDependencies [
-+          nix-prefetch-git
-+        ]
-+        ++ nativeBuildInputs;
+-  cargoHash = "sha256-8K72sJywMKxX/31SJuCEoacWvHrpkuwGGLXJ9MsDkTE=";
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit pname version src;
++    allowGitDependencies = false;
++    hash = "sha256-W5hg6ECNQRIh07ogZkXTn51el2YltutY86aJBYFDTP4=";
++  };
  
-       buildPhase = ''
-         runHook preBuild
+   nativeBuildInputs = [ installShellFiles ];
+ 

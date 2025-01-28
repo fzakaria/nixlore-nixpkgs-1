@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "KucharczykL" <KucharczykL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Tue, 14 Jan 2025 16:49:31 +0000
-Message-ID: <269551.c2590530101@nixpkgs.nixlore.dev>
-In-Reply-To: <269551@nixpkgs.nixlore.dev>
-References: <269551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sgdboop: init at 1.2.8
+Date: Tue, 28 Jan 2025 10:58:11 +0000
+Message-ID: <269369.c2618664716@nixpkgs.nixlore.dev>
+In-Reply-To: <269369@nixpkgs.nixlore.dev>
+References: <269369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#issuecomment-2590530101
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269369#issuecomment-2618664716
+X-GitHub-Login: KucharczykL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created https://github.com/NixOS/nixpkgs/issues/373776
+Hi, was this closed by accident? Would be nice to have it!

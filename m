@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] various: fix some substituteAll / replace with replaceVars
-Date: Tue, 28 Jan 2025 19:13:12 +0000
-Message-ID: <376792.merged.1738091592@nixpkgs.nixlore.dev>
-In-Reply-To: <376792@nixpkgs.nixlore.dev>
-References: <376792@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rocmPackages.rocblas
+Date: Tue, 28 Jan 2025 19:22:01 +0000
+Message-ID: <376930.c2619870647@nixpkgs.nixlore.dev>
+In-Reply-To: <376930@nixpkgs.nixlore.dev>
+References: <376930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376792
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376930#issuecomment-2619870647
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 906789a807d6d29f9194ec19ca5575aca22faf16.
+@collares thanks, I'm running `nixpkgs-review` on that now:
+https://github.com/mschwaig/nixpkgs/tree/comically-bad-rocm-workaround

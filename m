@@ -1,80 +1,57 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "athyfr" <athyfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/installer: replace substituteAll with replaceVarsWith for tools
-Date: Tue, 28 Jan 2025 19:51:40 +0000
-Message-ID: <377620.patch.dc0e094b331a@nixpkgs.nixlore.dev>
-In-Reply-To: <377620@nixpkgs.nixlore.dev>
-References: <377620@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_pkgs.qownnotes_25.1.5_=E2=86=92_25.1.6?=
+Date: Tue, 28 Jan 2025 20:00:32 +0000
+Message-ID: <377621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377620/commits/dc0e094b331a3a5cbdef44e5ea7a2b718e9f8680
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377621
+X-GitHub-Login: athyfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/installer/tools/tools.nix | 38 ++++++++++++++-----------
- 1 file changed, 21 insertions(+), 17 deletions(-)
+### Nixpkgs version
 
-diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
-index e4d03f39018e..3731b011a845 100644
---- a/nixos/modules/installer/tools/tools.nix
-+++ b/nixos/modules/installer/tools/tools.nix
-@@ -4,7 +4,7 @@
- { config, lib, pkgs, ... }:
- 
- let
--  makeProg = args: pkgs.substituteAll (args // {
-+  makeProg = args: pkgs.replaceVarsWith (args // {
-     dir = "bin";
-     isExecutable = true;
-     nativeBuildInputs = [
-@@ -18,28 +18,32 @@ let
-   nixos-generate-config = makeProg {
-     name = "nixos-generate-config";
-     src = ./nixos-generate-config.pl;
--    perl = "${pkgs.perl.withPackages (p: [ p.FileSlurp ])}/bin/perl";
--    hostPlatformSystem = pkgs.stdenv.hostPlatform.system;
--    detectvirt = "${config.systemd.package}/bin/systemd-detect-virt";
--    btrfs = "${pkgs.btrfs-progs}/bin/btrfs";
--    inherit (config.system.nixos-generate-config) configuration desktopConfiguration;
--    xserverEnabled = config.services.xserver.enable;
-+    replacements = {
-+      perl = "${pkgs.perl.withPackages (p: [ p.FileSlurp ])}/bin/perl";
-+      hostPlatformSystem = pkgs.stdenv.hostPlatform.system;
-+      detectvirt = "${config.systemd.package}/bin/systemd-detect-virt";
-+      btrfs = "${pkgs.btrfs-progs}/bin/btrfs";
-+      inherit (config.system.nixos-generate-config) configuration desktopConfiguration;
-+      xserverEnabled = config.services.xserver.enable;
-+    };
-     manPage = ./manpages/nixos-generate-config.8;
-   };
- 
-   nixos-version = makeProg {
-     name = "nixos-version";
-     src = ./nixos-version.sh;
--    inherit (pkgs) runtimeShell;
--    inherit (config.system.nixos) version codeName revision;
--    inherit (config.system) configurationRevision;
--    json = builtins.toJSON ({
--      nixosVersion = config.system.nixos.version;
--    } // lib.optionalAttrs (config.system.nixos.revision != null) {
--      nixpkgsRevision = config.system.nixos.revision;
--    } // lib.optionalAttrs (config.system.configurationRevision != null) {
--      configurationRevision = config.system.configurationRevision;
--    });
-+    replacements = {
-+      inherit (pkgs) runtimeShell;
-+      inherit (config.system.nixos) version codeName revision;
-+      inherit (config.system) configurationRevision;
-+      json = builtins.toJSON ({
-+        nixosVersion = config.system.nixos.version;
-+      } // lib.optionalAttrs (config.system.nixos.revision != null) {
-+        nixpkgsRevision = config.system.nixos.revision;
-+      } // lib.optionalAttrs (config.system.configurationRevision != null) {
-+        configurationRevision = config.system.configurationRevision;
-+      });
-+    };
-     manPage = ./manpages/nixos-version.8;
-   };
- 
+- Unstable (25.05)
+
+### Package name
+
+pkgs.qownnotes
+
+### Upstream version
+
+25.1.6
+
+### Nixpkgs version
+
+25.1.5
+
+### Changelog
+
+https://github.com/pbek/QOwnNotes/releases/tag/v25.1.6
+
+### Notify maintainers
+
+@pbek 
+@totoroot 
+@matthiasbeyer 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/377621

@@ -1,8 +1,8 @@
 From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wings: 2.2.4 -> 2.4.1
-Date: Tue, 28 Jan 2025 19:05:16 +0000
-Message-ID: <377610.closed.1738091116@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jan 2025 19:06:21 +0000
+Message-ID: <377610.reopened.1738091181@nixpkgs.nixlore.dev>
 In-Reply-To: <377610@nixpkgs.nixlore.dev>
 References: <377610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

@@ -1,47 +1,81 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jumpy: 0.8.0 -> 0.12.2
-Date: Tue, 28 Jan 2025 18:32:09 +0000
-Message-ID: <377607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jumpy: 0.8.0 -> 0.12.2
+Date: Tue, 28 Jan 2025 18:32:10 +0000
+Message-ID: <377607.patch.d1daa51173cb@nixpkgs.nixlore.dev>
+In-Reply-To: <377607@nixpkgs.nixlore.dev>
+References: <377607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377607/commits/d1daa51173cb55804a0a87dfc87954b5f3a303d8
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix: https://github.com/NixOS/nixpkgs/issues/355081
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ju/jumpy/package.nix | 27 +++++++++++++++++++--------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377607
-base-commit: ad71935fbfd622c4f8fc801c09a73f67abb248b1
+diff --git a/pkgs/by-name/ju/jumpy/package.nix b/pkgs/by-name/ju/jumpy/package.nix
+index ebca0dc9095c..08da47828918 100644
+--- a/pkgs/by-name/ju/jumpy/package.nix
++++ b/pkgs/by-name/ju/jumpy/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  fetchpatch2,
+   makeWrapper,
+   pkg-config,
+   zstd,
+@@ -14,19 +15,27 @@
+   xorg,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "jumpy";
+-  version = "0.8.0";
++  version = "0.12.2";
+ 
+   src = fetchFromGitHub {
+     owner = "fishfolk";
+     repo = "jumpy";
+-    rev = "v${version}";
+-    sha256 = "sha256-ggePJH2kKJ17aOWRKUnLyolIdSzlc6Axf5Iw74iFfek=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-g/CpSycTCM1i6O7Mir+3huabvr4EXghDApquEUNny8c=";
+   };
+ 
++  # This patch may be removed in the next release
++  cargoPatches = [
++    (fetchpatch2 {
++      url = "https://github.com/fishfolk/jumpy/commit/8234e6d2c0b33c75e2112596ded1734fdba50fb8.patch?full_index=1";
++      hash = "sha256-IWjBw1Wj/6CT/x6xm6vfpUMfk7A5/EsdbPDvWywRFc8=";
++    })
++  ];
++
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-hVEpTNTXwOQoxlhOewUvHyfBh+APnx8Fox90CmdMRQ4=";
++  cargoHash = "sha256-2I9s1zH94GRqXGBxZYyXOQwNeYrpV1UhUSKGCs9Ce9Q=";
+ 
+   nativeBuildInputs = [
+     makeWrapper
+@@ -77,12 +86,14 @@ rustPlatform.buildRustPackage rec {
+   meta = {
+     description = "Tactical 2D shooter played by up to 4 players online or on a shared screen";
+     mainProgram = "jumpy";
+-    homepage = "https://fishfight.org/";
+-    changelog = "https://github.com/fishfolk/jumpy/releases/tag/v${version}";
++    homepage = "https://fishfolk.org/games/jumpy";
++    changelog = "https://github.com/fishfolk/jumpy/releases/tag/v${finalAttrs.version}";
+     license = with lib.licenses; [
+       mit # or
+       asl20
++      # Assets
++      cc-by-nc-40
+     ];
+     maintainers = with lib.maintainers; [ figsoda ];
+   };
+-}
++})

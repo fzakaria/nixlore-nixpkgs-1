@@ -1,50 +1,49 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "Martin Schwaighofer" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rocmPackages.tensile: bypass warning from cc-wrapper
-Date: Tue, 28 Jan 2025 21:48:05 +0000
-Message-ID: <377629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rocmPackages.tensile: use unwrapped cc as assembler
+Date: Tue, 28 Jan 2025 21:48:06 +0000
+Message-ID: <377629.patch.74858c19390d@nixpkgs.nixlore.dev>
+In-Reply-To: <377629@nixpkgs.nixlore.dev>
+References: <377629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377629/commits/74858c19390d4d5be7a14654bdc9a9daae8a397b
 X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes https://github.com/NixOS/nixpkgs/issues/376930
+Tensile calls rocm clang with parameters such as "-x assembler
+-target amdgcn-amd-amdhsa". Using a wrapped compiler with "-target"
+leads to warnings introduced in
+fc590fdd053b8eee03385d4cff4d71ead4c71547.
 
-Not sure yet if this will work out. Right now I am still running `nixpkgs-review` on it.
-I also plan to check if my Ollama service works with that change on my two RX 7600 XTs.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Mauricio Collares <mauricio@collares.org>
 ---
+ pkgs/development/rocm-modules/6/tensile/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377629
-base-commit: 360076da02294de3e19ede4c7669b12b4eadae57
+diff --git a/pkgs/development/rocm-modules/6/tensile/default.nix b/pkgs/development/rocm-modules/6/tensile/default.nix
+index 0a1f4d60ea5e..e2a892b34308 100644
+--- a/pkgs/development/rocm-modules/6/tensile/default.nix
++++ b/pkgs/development/rocm-modules/6/tensile/default.nix
+@@ -13,6 +13,7 @@
+   joblib,
+   filelock,
+   rocminfo,
++  writeText,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -61,6 +62,12 @@ buildPythonPackage rec {
+     ROCM_PATH = rocminfo;
+   };
+ 
++  # TODO: remove this workaround once https://github.com/NixOS/nixpkgs/pull/323869
++  # does not cause issues anymore, or at least replace it with a better workaround
++  setupHook = writeText "setup-hook" ''
++    export TENSILE_ROCM_ASSEMBLER_PATH="${stdenv.cc.cc}/bin/clang++";
++  '';
++
+   pythonImportsCheck = [ "Tensile" ];
+ 
+   passthru.updateScript = rocmUpdateScript {

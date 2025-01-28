@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sentry-native: 0.7.18 -> 0.7.19
-Date: Tue, 28 Jan 2025 06:01:21 +0000
-Message-ID: <377490.patch.4f34986ad121@nixpkgs.nixlore.dev>
-In-Reply-To: <377490@nixpkgs.nixlore.dev>
-References: <377490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] microsoft-edge: 131.0.2903.112 -> 132.0.2957.127
+Date: Tue, 28 Jan 2025 06:04:28 +0000
+Message-ID: <377491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377490/commits/4f34986ad1216164d52da76508a8d677d8443dd9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377491
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/sentry-native/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #377024.
 
-diff --git a/pkgs/by-name/se/sentry-native/package.nix b/pkgs/by-name/se/sentry-native/package.nix
-index a272b26b3cfb..6f7af52806b5 100644
---- a/pkgs/by-name/se/sentry-native/package.nix
-+++ b/pkgs/by-name/se/sentry-native/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sentry-native";
--  version = "0.7.18";
-+  version = "0.7.19";
- 
-   src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = "sentry-native";
-     rev = version;
--    hash = "sha256-V/2SsLxhu/EenF408RnowGCeKkGpkn1i19Ic1l7Z7f8=";
-+    hash = "sha256-N9zrXr5KwcShRfh0bFlK904FN+KPdVNmxYnLxoRkWxA=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/377491
+base-commit: 85b8cc002041cde75099804b65850bf9d697a1c4

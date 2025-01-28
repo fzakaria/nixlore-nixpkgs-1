@@ -1,70 +1,468 @@
-From: "Defelo" <mail@defelo.de>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustPlatform.fetchCargoVendor: reuse http session across requests
-Date: Tue, 28 Jan 2025 22:05:47 +0000
-Message-ID: <377632.patch.1244a54f7471@nixpkgs.nixlore.dev>
-In-Reply-To: <377632@nixpkgs.nixlore.dev>
-References: <377632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luaPackages: update on 2025-01-28; luaPackages.tree-sitter-http: init at 0.0.33-1
+Date: Tue, 28 Jan 2025 22:12:54 +0000
+Message-ID: <377628.c2620162908@nixpkgs.nixlore.dev>
+In-Reply-To: <377628@nixpkgs.nixlore.dev>
+References: <377628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377632/commits/1244a54f747174479e5355b4382830a59cbc1b9e
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377628#issuecomment-2620162908
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/rust/fetch-cargo-vendor-util.py | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util.py b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
-index bb70a559fe96..a0c1104cedf3 100644
---- a/pkgs/build-support/rust/fetch-cargo-vendor-util.py
-+++ b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
-@@ -31,7 +31,7 @@ def get_lockfile_version(cargo_lock_toml: dict[str, Any]) -> int:
-     return version
- 
- 
--def download_file_with_checksum(url: str, destination_path: Path) -> str:
-+def create_http_session() -> requests.Session:
-     retries = Retry(
-         total=5,
-         backoff_factor=0.5,
-@@ -40,7 +40,10 @@ def download_file_with_checksum(url: str, destination_path: Path) -> str:
-     session = requests.Session()
-     session.mount('http://', HTTPAdapter(max_retries=retries))
-     session.mount('https://', HTTPAdapter(max_retries=retries))
-+    return session
- 
-+
-+def download_file_with_checksum(session: requests.Session, url: str, destination_path: Path) -> str:
-     sha256_hash = hashlib.sha256()
-     with session.get(url, stream=True) as response:
-         if not response.ok:
-@@ -66,7 +69,7 @@ def get_download_url_for_tarball(pkg: dict[str, Any]) -> str:
-     return f"https://crates.io/api/v1/crates/{pkg["name"]}/{pkg["version"]}/download"
- 
- 
--def download_tarball(pkg: dict[str, Any], out_dir: Path) -> None:
-+def download_tarball(session: requests.Session, pkg: dict[str, Any], out_dir: Path) -> None:
- 
-     url = get_download_url_for_tarball(pkg)
-     filename = f"{pkg["name"]}-{pkg["version"]}.tar.gz"
-@@ -78,7 +81,7 @@ def download_tarball(pkg: dict[str, Any], out_dir: Path) -> None:
-     tarball_out_dir = out_dir / "tarballs" / filename
-     eprint(f"Fetching {url} -> tarballs/{filename}")
- 
--    calculated_checksum = download_file_with_checksum(url, tarball_out_dir)
-+    calculated_checksum = download_file_with_checksum(session, url, tarball_out_dir)
- 
-     if calculated_checksum != expected_checksum:
-         raise Exception(f"Hash mismatch! File fetched from {url} had checksum {calculated_checksum}, expected {expected_checksum}.")
-@@ -157,7 +160,8 @@ def create_vendor_staging(lockfile_path: Path, out_dir: Path) -> None:
-     with mp.Pool(min(5, mp.cpu_count())) as pool:
-         if len(registry_packages) != 0:
-             (out_dir / "tarballs").mkdir()
--            tarball_args_gen = ((pkg, out_dir) for pkg in registry_packages)
-+            session = create_http_session()
-+            tarball_args_gen = ((session, pkg, out_dir) for pkg in registry_packages)
-             pool.starmap(download_tarball, tarball_args_gen)
- 
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377628`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- lua52Packages.gitsigns-nvim
+- lua53Packages.gitsigns-nvim
+- lua54Packages.gitsigns-nvim
+- lua54Packages.http
+- lua54Packages.nvim-cmp
+- luaPackages.gitsigns-nvim
+
+  :x: 2 packages failed to build:
+
+- knot-resolver
+- knot-resolver.dev
+
+  :white_check_mark: 93 packages built:
+
+- lua51Packages.compat53
+- lua51Packages.cyan
+- lua51Packages.fzf-lua
+- lua51Packages.gitsigns-nvim
+- lua51Packages.haskell-tools-nvim
+- lua51Packages.http
+- lua51Packages.lz-n
+- lua51Packages.lze
+- lua51Packages.lzn-auto-require
+- lua51Packages.nvim-cmp
+- lua51Packages.orgmode
+- lua51Packages.rest-nvim
+- lua51Packages.rustaceanvim
+- lua51Packages.teal-language-server
+- lua51Packages.tl
+- lua51Packages.tree-sitter-http
+- luaPackages.compat53 (lua52Packages.compat53)
+- luaPackages.cyan (lua52Packages.cyan)
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.haskell-tools-nvim (lua52Packages.haskell-tools-nvim)
+- luaPackages.http (lua52Packages.http)
+- luaPackages.lz-n (lua52Packages.lz-n)
+- luaPackages.lze (lua52Packages.lze)
+- luaPackages.lzn-auto-require (lua52Packages.lzn-auto-require)
+- luaPackages.nvim-cmp (lua52Packages.nvim-cmp)
+- luaPackages.orgmode (lua52Packages.orgmode)
+- luaPackages.rest-nvim (lua52Packages.rest-nvim)
+- luaPackages.rustaceanvim (lua52Packages.rustaceanvim)
+- luaPackages.teal-language-server (lua52Packages.teal-language-server)
+- luaPackages.tl (lua52Packages.tl)
+- luaPackages.tree-sitter-http (lua52Packages.tree-sitter-http)
+- lua53Packages.compat53
+- lua53Packages.cyan
+- lua53Packages.fzf-lua
+- lua53Packages.haskell-tools-nvim
+- lua53Packages.http
+- lua53Packages.lz-n
+- lua53Packages.lze
+- lua53Packages.lzn-auto-require
+- lua53Packages.nvim-cmp
+- lua53Packages.orgmode
+- lua53Packages.rest-nvim
+- lua53Packages.rustaceanvim
+- lua53Packages.teal-language-server
+- lua53Packages.tl
+- lua53Packages.tree-sitter-http
+- lua54Packages.compat53
+- lua54Packages.cyan
+- lua54Packages.fzf-lua
+- lua54Packages.haskell-tools-nvim
+- lua54Packages.lz-n
+- lua54Packages.lze
+- lua54Packages.lzn-auto-require
+- lua54Packages.orgmode
+- lua54Packages.rest-nvim
+- lua54Packages.rustaceanvim
+- lua54Packages.teal-language-server
+- lua54Packages.tl
+- lua54Packages.tree-sitter-http
+- luajitPackages.compat53
+- luajitPackages.cyan
+- luajitPackages.fzf-lua
+- luajitPackages.gitsigns-nvim
+- luajitPackages.haskell-tools-nvim
+- luajitPackages.http
+- luajitPackages.lz-n
+- luajitPackages.lze
+- luajitPackages.lzn-auto-require
+- luajitPackages.nvim-cmp
+- luajitPackages.orgmode
+- luajitPackages.rest-nvim
+- luajitPackages.rustaceanvim
+- luajitPackages.teal-language-server
+- luajitPackages.tl
+- luajitPackages.tree-sitter-http
+- sile
+- sile.dev
+- sile.doc
+- sile.man
+- vimPlugins.CopilotChat-nvim
+- vimPlugins.advanced-git-search-nvim
+- vimPlugins.easy-dotnet-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.lz-n
+- vimPlugins.lze
+- vimPlugins.lzn-auto-require
+- vimPlugins.nvim-teal-maker
+- vimPlugins.obsidian-nvim
+- vimPlugins.octo-nvim
+- vimPlugins.orgmode
+- vimPlugins.rest-nvim
+- vimPlugins.rustaceanvim
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- lua52Packages.gitsigns-nvim
+- lua53Packages.gitsigns-nvim
+- lua54Packages.gitsigns-nvim
+- lua54Packages.http
+- lua54Packages.nvim-cmp
+- luaPackages.gitsigns-nvim
+
+  :x: 2 packages failed to build:
+
+- knot-resolver
+- knot-resolver.dev
+
+  :white_check_mark: 93 packages built:
+
+- lua51Packages.compat53
+- lua51Packages.cyan
+- lua51Packages.fzf-lua
+- lua51Packages.gitsigns-nvim
+- lua51Packages.haskell-tools-nvim
+- lua51Packages.http
+- lua51Packages.lz-n
+- lua51Packages.lze
+- lua51Packages.lzn-auto-require
+- lua51Packages.nvim-cmp
+- lua51Packages.orgmode
+- lua51Packages.rest-nvim
+- lua51Packages.rustaceanvim
+- lua51Packages.teal-language-server
+- lua51Packages.tl
+- lua51Packages.tree-sitter-http
+- luaPackages.compat53 (lua52Packages.compat53)
+- luaPackages.cyan (lua52Packages.cyan)
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.haskell-tools-nvim (lua52Packages.haskell-tools-nvim)
+- luaPackages.http (lua52Packages.http)
+- luaPackages.lz-n (lua52Packages.lz-n)
+- luaPackages.lze (lua52Packages.lze)
+- luaPackages.lzn-auto-require (lua52Packages.lzn-auto-require)
+- luaPackages.nvim-cmp (lua52Packages.nvim-cmp)
+- luaPackages.orgmode (lua52Packages.orgmode)
+- luaPackages.rest-nvim (lua52Packages.rest-nvim)
+- luaPackages.rustaceanvim (lua52Packages.rustaceanvim)
+- luaPackages.teal-language-server (lua52Packages.teal-language-server)
+- luaPackages.tl (lua52Packages.tl)
+- luaPackages.tree-sitter-http (lua52Packages.tree-sitter-http)
+- lua53Packages.compat53
+- lua53Packages.cyan
+- lua53Packages.fzf-lua
+- lua53Packages.haskell-tools-nvim
+- lua53Packages.http
+- lua53Packages.lz-n
+- lua53Packages.lze
+- lua53Packages.lzn-auto-require
+- lua53Packages.nvim-cmp
+- lua53Packages.orgmode
+- lua53Packages.rest-nvim
+- lua53Packages.rustaceanvim
+- lua53Packages.teal-language-server
+- lua53Packages.tl
+- lua53Packages.tree-sitter-http
+- lua54Packages.compat53
+- lua54Packages.cyan
+- lua54Packages.fzf-lua
+- lua54Packages.haskell-tools-nvim
+- lua54Packages.lz-n
+- lua54Packages.lze
+- lua54Packages.lzn-auto-require
+- lua54Packages.orgmode
+- lua54Packages.rest-nvim
+- lua54Packages.rustaceanvim
+- lua54Packages.teal-language-server
+- lua54Packages.tl
+- lua54Packages.tree-sitter-http
+- luajitPackages.compat53
+- luajitPackages.cyan
+- luajitPackages.fzf-lua
+- luajitPackages.gitsigns-nvim
+- luajitPackages.haskell-tools-nvim
+- luajitPackages.http
+- luajitPackages.lz-n
+- luajitPackages.lze
+- luajitPackages.lzn-auto-require
+- luajitPackages.nvim-cmp
+- luajitPackages.orgmode
+- luajitPackages.rest-nvim
+- luajitPackages.rustaceanvim
+- luajitPackages.teal-language-server
+- luajitPackages.tl
+- luajitPackages.tree-sitter-http
+- sile
+- sile.dev
+- sile.doc
+- sile.man
+- vimPlugins.CopilotChat-nvim
+- vimPlugins.advanced-git-search-nvim
+- vimPlugins.easy-dotnet-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.lz-n
+- vimPlugins.lze
+- vimPlugins.lzn-auto-require
+- vimPlugins.nvim-teal-maker
+- vimPlugins.obsidian-nvim
+- vimPlugins.octo-nvim
+- vimPlugins.orgmode
+- vimPlugins.rest-nvim
+- vimPlugins.rustaceanvim
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- lua52Packages.gitsigns-nvim
+- lua53Packages.gitsigns-nvim
+- lua54Packages.gitsigns-nvim
+- lua54Packages.http
+- lua54Packages.nvim-cmp
+- luaPackages.gitsigns-nvim
+
+  :white_check_mark: 95 packages built:
+
+- knot-resolver
+- knot-resolver.dev
+- lua51Packages.compat53
+- lua51Packages.cyan
+- lua51Packages.fzf-lua
+- lua51Packages.gitsigns-nvim
+- lua51Packages.haskell-tools-nvim
+- lua51Packages.http
+- lua51Packages.lz-n
+- lua51Packages.lze
+- lua51Packages.lzn-auto-require
+- lua51Packages.nvim-cmp
+- lua51Packages.orgmode
+- lua51Packages.rest-nvim
+- lua51Packages.rustaceanvim
+- lua51Packages.teal-language-server
+- lua51Packages.tl
+- lua51Packages.tree-sitter-http
+- luaPackages.compat53 (lua52Packages.compat53)
+- luaPackages.cyan (lua52Packages.cyan)
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.haskell-tools-nvim (lua52Packages.haskell-tools-nvim)
+- luaPackages.http (lua52Packages.http)
+- luaPackages.lz-n (lua52Packages.lz-n)
+- luaPackages.lze (lua52Packages.lze)
+- luaPackages.lzn-auto-require (lua52Packages.lzn-auto-require)
+- luaPackages.nvim-cmp (lua52Packages.nvim-cmp)
+- luaPackages.orgmode (lua52Packages.orgmode)
+- luaPackages.rest-nvim (lua52Packages.rest-nvim)
+- luaPackages.rustaceanvim (lua52Packages.rustaceanvim)
+- luaPackages.teal-language-server (lua52Packages.teal-language-server)
+- luaPackages.tl (lua52Packages.tl)
+- luaPackages.tree-sitter-http (lua52Packages.tree-sitter-http)
+- lua53Packages.compat53
+- lua53Packages.cyan
+- lua53Packages.fzf-lua
+- lua53Packages.haskell-tools-nvim
+- lua53Packages.http
+- lua53Packages.lz-n
+- lua53Packages.lze
+- lua53Packages.lzn-auto-require
+- lua53Packages.nvim-cmp
+- lua53Packages.orgmode
+- lua53Packages.rest-nvim
+- lua53Packages.rustaceanvim
+- lua53Packages.teal-language-server
+- lua53Packages.tl
+- lua53Packages.tree-sitter-http
+- lua54Packages.compat53
+- lua54Packages.cyan
+- lua54Packages.fzf-lua
+- lua54Packages.haskell-tools-nvim
+- lua54Packages.lz-n
+- lua54Packages.lze
+- lua54Packages.lzn-auto-require
+- lua54Packages.orgmode
+- lua54Packages.rest-nvim
+- lua54Packages.rustaceanvim
+- lua54Packages.teal-language-server
+- lua54Packages.tl
+- lua54Packages.tree-sitter-http
+- luajitPackages.compat53
+- luajitPackages.cyan
+- luajitPackages.fzf-lua
+- luajitPackages.gitsigns-nvim
+- luajitPackages.haskell-tools-nvim
+- luajitPackages.http
+- luajitPackages.lz-n
+- luajitPackages.lze
+- luajitPackages.lzn-auto-require
+- luajitPackages.nvim-cmp
+- luajitPackages.orgmode
+- luajitPackages.rest-nvim
+- luajitPackages.rustaceanvim
+- luajitPackages.teal-language-server
+- luajitPackages.tl
+- luajitPackages.tree-sitter-http
+- sile
+- sile.dev
+- sile.doc
+- sile.man
+- vimPlugins.CopilotChat-nvim
+- vimPlugins.advanced-git-search-nvim
+- vimPlugins.easy-dotnet-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.lz-n
+- vimPlugins.lze
+- vimPlugins.lzn-auto-require
+- vimPlugins.nvim-teal-maker
+- vimPlugins.obsidian-nvim
+- vimPlugins.octo-nvim
+- vimPlugins.orgmode
+- vimPlugins.rest-nvim
+- vimPlugins.rustaceanvim
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- lua52Packages.gitsigns-nvim
+- lua53Packages.gitsigns-nvim
+- lua54Packages.gitsigns-nvim
+- lua54Packages.http
+- lua54Packages.nvim-cmp
+- luaPackages.gitsigns-nvim
+
+  :x: 2 packages failed to build:
+
+- knot-resolver
+- knot-resolver.dev
+
+  :white_check_mark: 93 packages built:
+
+- lua51Packages.compat53
+- lua51Packages.cyan
+- lua51Packages.fzf-lua
+- lua51Packages.gitsigns-nvim
+- lua51Packages.haskell-tools-nvim
+- lua51Packages.http
+- lua51Packages.lz-n
+- lua51Packages.lze
+- lua51Packages.lzn-auto-require
+- lua51Packages.nvim-cmp
+- lua51Packages.orgmode
+- lua51Packages.rest-nvim
+- lua51Packages.rustaceanvim
+- lua51Packages.teal-language-server
+- lua51Packages.tl
+- lua51Packages.tree-sitter-http
+- luaPackages.compat53 (lua52Packages.compat53)
+- luaPackages.cyan (lua52Packages.cyan)
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.haskell-tools-nvim (lua52Packages.haskell-tools-nvim)
+- luaPackages.http (lua52Packages.http)
+- luaPackages.lz-n (lua52Packages.lz-n)
+- luaPackages.lze (lua52Packages.lze)
+- luaPackages.lzn-auto-require (lua52Packages.lzn-auto-require)
+- luaPackages.nvim-cmp (lua52Packages.nvim-cmp)
+- luaPackages.orgmode (lua52Packages.orgmode)
+- luaPackages.rest-nvim (lua52Packages.rest-nvim)
+- luaPackages.rustaceanvim (lua52Packages.rustaceanvim)
+- luaPackages.teal-language-server (lua52Packages.teal-language-server)
+- luaPackages.tl (lua52Packages.tl)
+- luaPackages.tree-sitter-http (lua52Packages.tree-sitter-http)
+- lua53Packages.compat53
+- lua53Packages.cyan
+- lua53Packages.fzf-lua
+- lua53Packages.haskell-tools-nvim
+- lua53Packages.http
+- lua53Packages.lz-n
+- lua53Packages.lze
+- lua53Packages.lzn-auto-require
+- lua53Packages.nvim-cmp
+- lua53Packages.orgmode
+- lua53Packages.rest-nvim
+- lua53Packages.rustaceanvim
+- lua53Packages.teal-language-server
+- lua53Packages.tl
+- lua53Packages.tree-sitter-http
+- lua54Packages.compat53
+- lua54Packages.cyan
+- lua54Packages.fzf-lua
+- lua54Packages.haskell-tools-nvim
+- lua54Packages.lz-n
+- lua54Packages.lze
+- lua54Packages.lzn-auto-require
+- lua54Packages.orgmode
+- lua54Packages.rest-nvim
+- lua54Packages.rustaceanvim
+- lua54Packages.teal-language-server
+- lua54Packages.tl
+- lua54Packages.tree-sitter-http
+- luajitPackages.compat53
+- luajitPackages.cyan
+- luajitPackages.fzf-lua
+- luajitPackages.gitsigns-nvim
+- luajitPackages.haskell-tools-nvim
+- luajitPackages.http
+- luajitPackages.lz-n
+- luajitPackages.lze
+- luajitPackages.lzn-auto-require
+- luajitPackages.nvim-cmp
+- luajitPackages.orgmode
+- luajitPackages.rest-nvim
+- luajitPackages.rustaceanvim
+- luajitPackages.teal-language-server
+- luajitPackages.tl
+- luajitPackages.tree-sitter-http
+- sile
+- sile.dev
+- sile.doc
+- sile.man
+- vimPlugins.CopilotChat-nvim
+- vimPlugins.advanced-git-search-nvim
+- vimPlugins.easy-dotnet-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.lz-n
+- vimPlugins.lze
+- vimPlugins.lzn-auto-require
+- vimPlugins.nvim-teal-maker
+- vimPlugins.obsidian-nvim
+- vimPlugins.octo-nvim
+- vimPlugins.orgmode
+- vimPlugins.rest-nvim
+- vimPlugins.rustaceanvim

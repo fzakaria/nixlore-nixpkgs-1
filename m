@@ -1,17 +1,51 @@
-From: "loco-choco" <loco-choco@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] owmods-gui: 0.15.0 -> 0.15.1
-Date: Tue, 28 Jan 2025 17:21:21 +0000
-Message-ID: <377594.r2578952166@nixpkgs.nixlore.dev>
-In-Reply-To: <377594@nixpkgs.nixlore.dev>
-References: <377594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: remove explicit stripDebugList
+Date: Tue, 28 Jan 2025 17:22:06 +0000
+Message-ID: <377583.c2619623626@nixpkgs.nixlore.dev>
+In-Reply-To: <377583@nixpkgs.nixlore.dev>
+References: <377583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377594#pullrequestreview-2578952166
-X-GitHub-Login: loco-choco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377583#issuecomment-2619623626
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: loco-choco <loco-choco@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377583`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server
+
+---
+### `x86_64-darwin`
+
+  :x: 2 packages failed to build:
+
+- zed-editor
+- zed-editor.remote_server
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server

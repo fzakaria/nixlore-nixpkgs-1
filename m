@@ -1,15 +1,27 @@
-From: "josh" <josh@users.noreply.github.com>
+From: "ja1den" <ja1den@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swtpm: 0.9.0 -> 0.10.0
-Date: Sun, 26 Jan 2025 21:47:26 +0000
-Message-ID: <369818.c2614603815@nixpkgs.nixlore.dev>
-In-Reply-To: <369818@nixpkgs.nixlore.dev>
-References: <369818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] include-what-you-use: 0.22 -> 0.23
+Date: Tue, 28 Jan 2025 19:51:42 +0000
+Message-ID: <369857.rc1932773209@nixpkgs.nixlore.dev>
+In-Reply-To: <369857.rc1917487186@nixpkgs.nixlore.dev>
+References: <369857@nixpkgs.nixlore.dev> <369857.rc1917487186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369818#issuecomment-2614603815
-X-GitHub-Login: josh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369857#discussion_r1932773209
+X-GitHub-Login: ja1den
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Were you able to get this building on aarch64-darwin? `z6pbzcy4mx566w9y8rqqzav5yvqplg1r-swtpm-0.10.0` doesn't seem to be in `cache.nixos.org` either. https://hydra.nixos.org/build/285852820
+> diff --git a/pkgs/development/tools/analysis/include-what-you-use/default.nix b/pkgs/development/tools/analysis/include-what-you-use/default.nix
+> @@ -1,20 +1,23 @@
+> [...]
+> -    url = "${meta.homepage}/downloads/${pname}-${version}.src.tar.gz";
+> -    hash = "sha256-hZB0tGHqS4MlpzQYwgfKM7XmVmsI5rWH65FkQWVppt0=";
+> +  src = fetchFromGitHub {
+> +    owner = "include-what-you-use";
+> +    repo = "include-what-you-use";
+> +    tag = version;
+> +    hash = "sha256-djL1nfyVvkB+qnms8t2kVEZfJVvYWzLA1lpmznJCPsU=";
+>    };
+
+Okay, I'll switch it back.

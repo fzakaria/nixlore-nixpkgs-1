@@ -1,31 +1,29 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] di-tui: init at 1.11.1
-Date: Tue, 28 Jan 2025 20:31:23 +0000
-Message-ID: <370001.rc1932820719@nixpkgs.nixlore.dev>
-In-Reply-To: <370001.patch.48d96f4be3f3@nixpkgs.nixlore.dev>
-References: <370001@nixpkgs.nixlore.dev> <370001.patch.48d96f4be3f3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quran-companion: init at 1.3.2
+Date: Tue, 28 Jan 2025 20:54:03 +0000
+Message-ID: <369912.rc1932845013@nixpkgs.nixlore.dev>
+In-Reply-To: <369912@nixpkgs.nixlore.dev>
+References: <369912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370001#discussion_r1932820719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369912#discussion_r1932845013
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/di-tui/package.nix b/pkgs/by-name/di/di-tui/package.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/pkgs/by-name/qu/quran-companion/package.nix b/pkgs/by-name/qu/quran-companion/package.nix
+> @@ -0,0 +1,53 @@
 > [...]
+> +    qt6.wrapQtAppsHook
+> +    cmake
+> +  ];
 > +
-> +  passthru.updateScript = pkgs.nix-update-script { };
+> +  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ];
 > +
 > +  meta = {
-> +    description = "Simple terminal UI player for di.fm";
-> +    homepage = "https://github.com/acaloiaro/di-tui";
-> +    license = licenses.bsd2;
-> +    maintainers = [ maintainers.acaloiaro ];
+> +    description = "Free and open-source desktop Quran reader and player 💻";
 
 ```suggestion
-    license = lib.licenses.bsd2;
-    maintainers = [ lib.maintainers.acaloiaro ];
+    description = "Free and open-source desktop Quran reader and player";
 ```
-To fix the evaluation failure

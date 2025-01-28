@@ -1,57 +1,52 @@
-From: "stereomato" <stereomato@proton.me>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] google-chrome: Fix QT support
-Date: Tue, 28 Jan 2025 17:05:42 +0000
-Message-ID: <377592.patch.eea315cf7d26@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] nodejs_23: 23.5.0 -> 23.6.0
+Date: Tue, 28 Jan 2025 17:05:43 +0000
+Message-ID: <377592.patch.16e177c97129@nixpkgs.nixlore.dev>
 In-Reply-To: <377592@nixpkgs.nixlore.dev>
 References: <377592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/eea315cf7d26ae50d3873d56dcf87e8845a23fc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/16e177c9712998b83e43157f9debee44a05fc31a
 X-GitHub-Login: Rua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Up until now, the AllowQt feature and the "Use Qt" button on Chrome's settings simply did nothing, now, they work.
-
-Related to: https://github.com/NixOS/nixpkgs/issues/228751
-
-Signed-off-by: stereomato <stereomato@proton.me>
-(cherry picked from commit ad370bf1906d6e1cb78cd44dffdd884f901521b7)
+(cherry picked from commit f21517a167a73a6873d42a858734f598265d7b4e)
 ---
- pkgs/by-name/go/google-chrome/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/web/nodejs/v23.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index 63ddf7123859..f8c82106721d 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -93,6 +93,9 @@
-   # For Vulkan support (--enable-features=Vulkan)
-   addDriverRunpath,
-   undmg,
-+
-+  # For QT support
-+  qt6,
- }:
- 
- let
-@@ -162,6 +165,8 @@ let
-     ++ [
-       gtk3
-       gtk4
-+      qt6.qtbase
-+      qt6.qtwayland
-     ];
- 
-   linux = stdenv.mkDerivation (finalAttrs: {
-@@ -243,6 +248,9 @@ let
- 
-       # "--simulate-outdated-no-au" disables auto updates and browser outdated popup
-       makeWrapper "$out/share/google/$appname/google-$appname" "$exe" \
-+        --prefix QT_PLUGIN_PATH  : "${qt6.qtbase}/lib/qt-6/plugins" \
-+        --prefix QT_PLUGIN_PATH  : "${qt6.qtwayland}/lib/qt-6/plugins" \
-+        --prefix NIXPKGS_QT6_QML_IMPORT_PATH : "${qt6.qtwayland}/lib/qt-6/qml" \
-         --prefix LD_LIBRARY_PATH : "$rpath" \
-         --prefix PATH            : "$binpath" \
-         --suffix PATH            : "${lib.makeBinPath [ xdg-utils ]}" \
+diff --git a/pkgs/development/web/nodejs/v23.nix b/pkgs/development/web/nodejs/v23.nix
+index 712c4d41d3a7..fbf703521091 100644
+--- a/pkgs/development/web/nodejs/v23.nix
++++ b/pkgs/development/web/nodejs/v23.nix
+@@ -14,8 +14,8 @@ let
+ in
+ buildNodejs {
+   inherit enableNpm;
+-  version = "23.5.0";
+-  sha256 = "32e77b36c0774c68baab41bc7c2acc58663ca0a2b7c4d3e9bec6f761c15fdac0";
++  version = "23.6.0";
++  sha256 = "d6f3f136dc26d61bd1bafae2a9fc0d5e7f713a6f0067c5e10351bc7ca6574dcd";
+   patches = [
+     ./configure-emulator.patch
+     ./configure-armv6-vfpv2.patch
+@@ -55,8 +55,15 @@ buildNodejs {
+     })
+     # FIXME: remove after a minor point release
+     (fetchpatch2 {
+-      url = "https://github.com/nodejs/node/commit/49acdc8748fe9fe83bc1b444e24c456dff00ecc5.patch?full_index=1";
+-      hash = "sha256-iK7bj4KswTeQ9I3jJ22ZPTsvCU8xeGGXEOo43dxg3Mk=";
++      url = "https://github.com/nodejs/node/commit/d0ff34f4b690ad49c86b6df8fd424f39d183e1a6.patch?full_index=1";
++      hash = "sha256-ezcCrg7UwK091pqYxXJn4ay9smQwsrYeMO/NBE7VaM8=";
++    })
++    # test-icu-env is failing on ICU 74.2
++    # FIXME: remove once https://github.com/nodejs/node/pull/56661 is included in a next release
++    (fetchpatch2 {
++      url = "https://github.com/nodejs/node/commit/a364ec1d1cbbd5a6d20ee54d4f8648dd7592ebcd.patch?full_index=1";
++      hash = "sha256-EL1NgCBzz5O1spwHgocLm5mkORAiqGFst0N6pc3JvFg=";
++      revert = true;
+     })
+   ];
+ }

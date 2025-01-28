@@ -1,75 +1,186 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poppler: 24.02.0 -> 25.01.0
-Date: Tue, 28 Jan 2025 11:42:52 +0000
-Message-ID: <377536.patch.cdc2070e3975@nixpkgs.nixlore.dev>
-In-Reply-To: <377536@nixpkgs.nixlore.dev>
-References: <377536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tree-sitter: enable tests
+Date: Tue, 28 Jan 2025 11:44:41 +0000
+Message-ID: <377525.c2618769701@nixpkgs.nixlore.dev>
+In-Reply-To: <377525@nixpkgs.nixlore.dev>
+References: <377525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377536/commits/cdc2070e397518a04594cab9c5a2c62e684e650c
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377525#issuecomment-2618769701
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/libraries/poppler/default.nix | 26 +++----------------
- 1 file changed, 4 insertions(+), 22 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
-index 424dd1d60859..4d9329550ca3 100644
---- a/pkgs/development/libraries/poppler/default.nix
-+++ b/pkgs/development/libraries/poppler/default.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   fetchurl,
-   fetchFromGitLab,
--  fetchpatch,
-   cairo,
-   cmake,
-   boost,
-@@ -56,13 +55,13 @@ let
-     domain = "gitlab.freedesktop.org";
-     owner = "poppler";
-     repo = "test";
--    rev = "400f3ff05b2b1c0ae17797a0bd50e75e35c1f1b1";
--    hash = "sha256-Y4aNOJLqo4g6tTW6TAb60jAWtBhRgT/JXsub12vi3aU=";
-+    rev = "ff3133cdb6cb496ee1d2c3231bfa35006a5e8410";
-+    hash = "sha256-CVeuK7bTcZMt7ALEPoPW7CslbVd5vy88M4LiT5XKhtE=";
-   };
- in
- stdenv.mkDerivation (finalAttrs: rec {
-   pname = "poppler-${suffix}";
--  version = "24.02.0"; # beware: updates often break cups-filters build, check scribus too!
-+  version = "25.01.0"; # beware: updates often break cups-filters build, check scribus too!
- 
-   outputs = [
-     "out"
-@@ -71,26 +70,9 @@ stdenv.mkDerivation (finalAttrs: rec {
- 
-   src = fetchurl {
-     url = "https://poppler.freedesktop.org/poppler-${version}.tar.xz";
--    hash = "sha256-GRh6P90F8z59YExHmcGD3lygEYZAyIs3DdzzE2NDIi4=";
-+    hash = "sha256-fu/BIiB7u9cqMDxeB0P0lB6K6GHiTc8FAeGM4dFBQRI=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      # https://access.redhat.com/security/cve/CVE-2024-6239
--      name = "CVE-2024-6239.patch";
--      url = "https://gitlab.freedesktop.org/poppler/poppler/-/commit/0554731052d1a97745cb179ab0d45620589dd9c4.patch";
--      hash = "sha256-I78wJ4l1DSh+x/e00ZL8uvrGdBH+ufp+EDm0A1XWyCU=";
--    })
--
--    (fetchpatch {
--      # fixes build on clang-19
--      # https://gitlab.freedesktop.org/poppler/poppler/-/merge_requests/1526
--      name = "char16_t-not-short.patch";
--      url = "https://gitlab.freedesktop.org/poppler/poppler/-/commit/b4ac7d9af7cb5edfcfcbda035ed8b8c218ba8564.patch";
--      hash = "sha256-2aEq3VDITJabvB/+bcdULBXbqVbDdL0xJr2TWLiWqX8=";
--    })
--  ];
--
-   nativeBuildInputs =
-     [
-       cmake
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377525`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 10 packages marked as broken and skipped:
+
+- python312Packages.grep-ast
+- python312Packages.grep-ast.dist
+- python312Packages.tree-sitter-languages
+- python312Packages.tree-sitter-languages.dist
+- python313Packages.grep-ast
+- python313Packages.grep-ast.dist
+- python313Packages.tree-sitter-languages
+- python313Packages.tree-sitter-languages.dist
+- zeekscript
+- zeekscript.dist
+
+  :x: 6 packages failed to build:
+
+- private-gpt
+- private-gpt.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python313Packages.lsp-tree-sitter
+- python313Packages.lsp-tree-sitter.dist
+
+  :white_check_mark: 139 packages built:
+
+- autotools-language-server
+- autotools-language-server.dist
+- browsr
+- browsr.dist
+- codecov-cli
+- codecov-cli.dist
+- dooit
+- dooit-extras
+- dooit-extras.dist
+- dooit.dist
+- frogmouth
+- frogmouth.dist
+- harlequin
+- harlequin.dist
+- isponsorblocktv
+- isponsorblocktv.dist
+- memray
+- memray.dist
+- mutmut
+- mutmut.dist
+- oterm
+- oterm.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-agent-openai
+- python312Packages.llama-index-agent-openai.dist
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-core
+- python312Packages.llama-index-core.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-embeddings-ollama
+- python312Packages.llama-index-embeddings-ollama.dist
+- python312Packages.llama-index-embeddings-openai
+- python312Packages.llama-index-embeddings-openai.dist
+- python312Packages.llama-index-graph-stores-nebula
+- python312Packages.llama-index-graph-stores-nebula.dist
+- python312Packages.llama-index-graph-stores-neo4j
+- python312Packages.llama-index-graph-stores-neo4j.dist
+- python312Packages.llama-index-graph-stores-neptune
+- python312Packages.llama-index-graph-stores-neptune.dist
+- python312Packages.llama-index-indices-managed-llama-cloud
+- python312Packages.llama-index-indices-managed-llama-cloud.dist
+- python312Packages.llama-index-legacy
+- python312Packages.llama-index-legacy.dist
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-ollama.dist
+- python312Packages.llama-index-llms-openai
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-llms-openai.dist
+- python312Packages.llama-index-multi-modal-llms-openai
+- python312Packages.llama-index-multi-modal-llms-openai.dist
+- python312Packages.llama-index-program-openai
+- python312Packages.llama-index-program-openai.dist
+- python312Packages.llama-index-question-gen-openai
+- python312Packages.llama-index-question-gen-openai.dist
+- python312Packages.llama-index-readers-database
+- python312Packages.llama-index-readers-database.dist
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-json
+- python312Packages.llama-index-readers-json.dist
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-llama-parse.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index-readers-twitter
+- python312Packages.llama-index-readers-twitter.dist
+- python312Packages.llama-index-readers-txtai
+- python312Packages.llama-index-readers-txtai.dist
+- python312Packages.llama-index-readers-weather
+- python312Packages.llama-index-readers-weather.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-index-vector-stores-qdrant.dist
+- python312Packages.llama-index.dist
+- python312Packages.llama-parse
+- python312Packages.llama-parse.dist
+- python312Packages.lsp-tree-sitter
+- python312Packages.lsp-tree-sitter.dist
+- python312Packages.manifestoo
+- python312Packages.manifestoo.dist
+- python312Packages.pytest-textual-snapshot
+- python312Packages.pytest-textual-snapshot.dist
+- python312Packages.textual
+- python312Packages.textual-dev
+- python312Packages.textual-dev.dist
+- python312Packages.textual-fastdatatable
+- python312Packages.textual-fastdatatable.dist
+- python312Packages.textual-slider
+- python312Packages.textual-slider.dist
+- python312Packages.textual-textarea
+- python312Packages.textual-textarea.dist
+- python312Packages.textual-universal-directorytree
+- python312Packages.textual-universal-directorytree.dist
+- python312Packages.textual.dist
+- python312Packages.tree-sitter
+- python312Packages.tree-sitter.dist
+- python313Packages.manifestoo
+- python313Packages.manifestoo.dist
+- python313Packages.pytest-textual-snapshot
+- python313Packages.pytest-textual-snapshot.dist
+- python313Packages.textual
+- python313Packages.textual-dev
+- python313Packages.textual-dev.dist
+- python313Packages.textual-fastdatatable
+- python313Packages.textual-fastdatatable.dist
+- python313Packages.textual-slider
+- python313Packages.textual-slider.dist
+- python313Packages.textual-textarea
+- python313Packages.textual-textarea.dist
+- python313Packages.textual-universal-directorytree
+- python313Packages.textual-universal-directorytree.dist
+- python313Packages.textual.dist
+- python313Packages.tree-sitter
+- python313Packages.tree-sitter.dist
+- rich-cli
+- rich-cli.dist
+- smassh
+- smassh.dist
+- streamcontroller
+- tftui
+- tftui.dist
+- toolong
+- toolong.dist
+- upiano
+- upiano.dist
+- wsrepl
+- wsrepl.dist

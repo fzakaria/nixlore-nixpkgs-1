@@ -1,27 +1,31 @@
-From: "ja1den" <ja1den@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] include-what-you-use: 0.22 -> 0.23
-Date: Tue, 28 Jan 2025 19:51:42 +0000
-Message-ID: <369857.rc1932773209@nixpkgs.nixlore.dev>
-In-Reply-To: <369857.rc1917487186@nixpkgs.nixlore.dev>
-References: <369857@nixpkgs.nixlore.dev> <369857.rc1917487186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] di-tui: init at 1.11.1
+Date: Tue, 28 Jan 2025 20:31:23 +0000
+Message-ID: <370001.rc1932820719@nixpkgs.nixlore.dev>
+In-Reply-To: <370001.patch.48d96f4be3f3@nixpkgs.nixlore.dev>
+References: <370001@nixpkgs.nixlore.dev> <370001.patch.48d96f4be3f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369857#discussion_r1932773209
-X-GitHub-Login: ja1den
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370001#discussion_r1932820719
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/include-what-you-use/default.nix b/pkgs/development/tools/analysis/include-what-you-use/default.nix
-> @@ -1,20 +1,23 @@
+> diff --git a/pkgs/by-name/di/di-tui/package.nix b/pkgs/by-name/di/di-tui/package.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> -    url = "${meta.homepage}/downloads/${pname}-${version}.src.tar.gz";
-> -    hash = "sha256-hZB0tGHqS4MlpzQYwgfKM7XmVmsI5rWH65FkQWVppt0=";
-> +  src = fetchFromGitHub {
-> +    owner = "include-what-you-use";
-> +    repo = "include-what-you-use";
-> +    tag = version;
-> +    hash = "sha256-djL1nfyVvkB+qnms8t2kVEZfJVvYWzLA1lpmznJCPsU=";
->    };
+> +
+> +  passthru.updateScript = pkgs.nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Simple terminal UI player for di.fm";
+> +    homepage = "https://github.com/acaloiaro/di-tui";
+> +    license = licenses.bsd2;
+> +    maintainers = [ maintainers.acaloiaro ];
 
-Okay, I'll switch it back.
+```suggestion
+    license = lib.licenses.bsd2;
+    maintainers = [ lib.maintainers.acaloiaro ];
+```
+To fix the evaluation failure

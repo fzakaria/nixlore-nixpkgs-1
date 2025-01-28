@@ -1,73 +1,31 @@
-From: "mrfluffy-dev" <mrfluffy-dev@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libdbusmenu-gtk2: Build error Pango.PC appears to be empty
-Date: Tue, 28 Jan 2025 19:23:00 +0000
-Message-ID: <377615@nixpkgs.nixlore.dev>
+Subject: mpi: Silent crashing on for multi-node jobs since NixOS-24.11
+Date: Tue, 28 Jan 2025 19:23:43 +0000
+Message-ID: <377616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377615
-X-GitHub-Login: mrfluffy-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377616
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Nixpkgs version
 
-- Unstable (25.05)
+- Stable (24.11)
 
 ### Describe the bug
 
-When Updating the system on anything before a1ce6759c2563bd7372a9d3d52fd713748f08f2d It seems to build fine.
-
-but anything after that when it builds libdbusmenu-gtk2 (I have no idea what that is a dependency of
-error: builder for '/nix/store/812vv7pb781jgm0453qnrbkpaqfi22m0-libdbusmenu-gtk2-16.04.0.drv' failed with exit code 1;
-       last 25 log lines:
-       > checking for gtk-doc... no
-       > configure: WARNING:
-       >   You will not be able to create source packages with 'make dist'
-       >   because gtk-doc >= 1.14 is not found.
-       > checking for gtkdoc-check... no
-       > checking for gtkdoc-check... no
-       > checking for gtkdoc-rebase... no
-       > checking for gtkdoc-mkpdf... no
-       > checking whether to build gtk-doc documentation... no
-       > checking for GTKDOC_DEPS... yes
-       > checking for DBUSMENUGLIB... yes
-       > checking for DBUSMENUGTK... no
-       > configure: error: Package requirements (gtk+-2.0 >= 2.16
-       >                                          atk
-       >                                          glib-2.0 >= 2.35.4) were not met:
-       >
-       > Package file '/nix/store/jjy8ayg5g5jcfxr7h2s74pbyh58v8f2b-pango-1.55.5-dev/lib/pkgconfig/pango.pc' appears to be empty
-       > Package 'pango' has no Name: field
-       >
-       > Consider adjusting the PKG_CONFIG_PATH environment variable if you
-       > installed software in a non-standard prefix.
-       >
-       > Alternatively, you may set the environment variables DBUSMENUGTK_CFLAGS
-       > and DBUSMENUGTK_LIBS to avoid the need to call pkg-config.
-       > See the pkg-config man page for more details.
-       For full logs, run 'nix log /nix/store/812vv7pb781jgm0453qnrbkpaqfi22m0-libdbusmenu-gtk2-16.04.0.drv'.
-
-
-
-I decided to say the problem is libdbusmenu-gtk2 seeing as its the one not building but it can also be pango for all I know.
+We've noticed on our Intel-Omnipath cluster that OpenMPI silently and immediately crashes on multinode jobs, and only on multinode jobs. I've tried to track down the first occurence of that issue and found the commit 75897919c7575d17563bc77235994c7c8245b572 to be the last one working, i.e. right before the 4.1.6-> 5.0.3 update. That is, the 5.0 series seems broken on Omnipath in Nixpkgs.
 
 ### Steps to reproduce
 
-1. nix flake update (or however you update your nixpkgs)
-2. `sudo nixos-rebuild boot --flake .`
-3. wait an unholy long time for download 
-4. get compile error
-
-Little bonus (how to not have it give you a build error)
-1. `nix flake lock --override-input nixpkgs github:NixOS/nixpkgs/d6d1d5d88b6e06b6fee9763fe3fe719c81ae0ed5` (any hash before a1ce6759c2563bd7372a9d3d52fd713748f08f2d is fine )
-2. `sudo nixos-rebuild boot --flake .`
-3. wait an unholy long time for download
-4. no compile error 
+* Get a multinode job from SLURM or otherwise, e.g. in my case `srun -N 2 --ntasks-per-node=4 -t 00:10:00 --mem=4G --srun pty bash`
+* run a simple test, e.g. `nix shell nixpkgs/nixos-24.11#mpi --command mpiexec hostname`. Nothing will happen, no output, no error. It does not matter if from within a nix shell or not.
 
 ### Expected behaviour
 
-system update and not have libdbusmenu-gtk2 not compile.
+OpenMPI commands should succeed or at least thrown an error about what is wrong
 
 ### Screenshots
 
@@ -75,179 +33,39 @@ _No response_
 
 ### Relevant log output
 
-console
-Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking source archive /nix/store/5qjbnkg43asnlyv6wbpbh6q5wrwz0613-libdbusmenu-16.04.0.tar.gz
-source root is libdbusmenu-16.04.0
-setting SOURCE_DATE_EPOCH to timestamp 1456599637 of file "libdbusmenu-16.04.0/ChangeLog"
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-applying patch /nix/store/75ws6zwrvdn8l3a3cnf7rqp22vigmdkw-requires-glib.patch
-patching file libdbusmenu-glib/dbusmenu-glib-0.4.pc.in
-substituteStream() in derivation libdbusmenu-gtk2-16.04.0: WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}. (file 'configure')
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Updating Autotools / GNU config script to a newer upstream version: ./config.sub
-Updating Autotools / GNU config script to a newer upstream version: ./config.guess
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-fixing libtool script ./ltmain.sh
-./configure
-patching script interpreter paths in ./configure
-./configure: interpreter directive changed from "#! /bin/sh" to "/nix/store/y4hapcmnh95ipr7y2whv4gzxq2gfpkm4-bash-5.2p37/bin/sh"
-configure flags: --disable-static --disable-dependency-tracking --prefix=/nix/store/77wndsblhzj6k2a32jv0zz5gc7mab7jw-libdbusmenu-gtk2-16.04.0 CFLAGS=-Wno-error --sysconfdir=/etc --localstatedir=/var --with-gtk=2 --disable-scrollkeeper
-configure: WARNING: unrecognized options: --disable-scrollkeeper
-checking for a BSD-compatible install... /nix/store/l7s14r7vymnx8pw2gyqch1k2bpgx04p2-coreutils-9.5/bin/install -c
-checking whether build environment is sane... yes
-checking for a thread-safe mkdir -p... /nix/store/l7s14r7vymnx8pw2gyqch1k2bpgx04p2-coreutils-9.5/bin/mkdir -p
-checking for gawk... gawk
-checking whether make sets $(MAKE)... yes
-checking whether make supports nested variables... yes
-checking whether to enable maintainer-specific portions of Makefiles... no
-checking whether NLS is requested... yes
-checking for intltool >= 0.35.0... 0.51.0 found
-checking for intltool-update... /nix/store/98x5nws50lhg2l7dhid9ragdwd4ixq6a-intltool-0.51.0/bin/intltool-update
-checking for intltool-merge... /nix/store/98x5nws50lhg2l7dhid9ragdwd4ixq6a-intltool-0.51.0/bin/intltool-merge
-checking for intltool-extract... /nix/store/98x5nws50lhg2l7dhid9ragdwd4ixq6a-intltool-0.51.0/bin/intltool-extract
-checking for xgettext... /nix/store/hqzam5kxqwmnkmz7g4r4ab7g6qm9ara8-gettext-0.22.5/bin/xgettext
-checking for msgmerge... /nix/store/hqzam5kxqwmnkmz7g4r4ab7g6qm9ara8-gettext-0.22.5/bin/msgmerge
-checking for msgfmt... /nix/store/hqzam5kxqwmnkmz7g4r4ab7g6qm9ara8-gettext-0.22.5/bin/msgfmt
-checking for gmsgfmt... /nix/store/hqzam5kxqwmnkmz7g4r4ab7g6qm9ara8-gettext-0.22.5/bin/msgfmt
-checking for perl... /nix/store/qjcvnh75vcjdxssiswdygy9p50vvp8si-perl-5.40.0/bin/perl
-checking for perl >= 5.8.1... 5.40.0
-checking for XML::Parser... ok
-checking for style of include used by make... GNU
-checking for gcc... gcc
-checking whether the C compiler works... yes
-checking for C compiler default output file name... a.out
-checking for suffix of executables... 
-checking whether we are cross compiling... no
-checking for suffix of object files... o
-checking whether we are using the GNU C compiler... yes
-checking whether gcc accepts -g... yes
-checking for gcc option to accept ISO C89... none needed
-checking whether gcc understands -c and -o together... yes
-checking dependency style of gcc... none
-checking for library containing strerror... none required
-checking for gcc... (cached) gcc
-checking whether we are using the GNU C compiler... (cached) yes
-checking whether gcc accepts -g... (cached) yes
-checking for gcc option to accept ISO C89... (cached) none needed
-checking whether gcc understands -c and -o together... (cached) yes
-checking dependency style of gcc... (cached) none
-checking how to run the C preprocessor... gcc -E
-checking for grep that handles long lines and -e... /nix/store/006d09hgssl7w35iwdhfxar6wamz4f9g-gnugrep-3.11/bin/grep
-checking for egrep... /nix/store/006d09hgssl7w35iwdhfxar6wamz4f9g-gnugrep-3.11/bin/grep -E
-checking for ANSI C header files... yes
-checking build system type... i686-pc-linux-gnu
-checking host system type... i686-pc-linux-gnu
-checking how to print strings... printf
-checking for a sed that does not truncate output... /nix/store/a61nlq7cy5g86hxgl273f71kri3064x1-gnused-4.9/bin/sed
-checking for fgrep... /nix/store/006d09hgssl7w35iwdhfxar6wamz4f9g-gnugrep-3.11/bin/grep -F
-checking for ld used by gcc... ld
-checking if the linker (ld) is GNU ld... yes
-checking for BSD- or MS-compatible name lister (nm)... nm
-checking the name lister (nm) interface... BSD nm
-checking whether ln -s works... yes
-checking the maximum length of command line arguments... 1572864
-checking how to convert i686-pc-linux-gnu file names to i686-pc-linux-gnu format... func_convert_file_noop
-checking how to convert i686-pc-linux-gnu file names to toolchain format... func_convert_file_noop
-checking for ld option to reload object files... -r
-checking for objdump... objdump
-checking how to recognize dependent libraries... (cached) pass_all
-checking for dlltool... no
-checking how to associate runtime and link libraries... printf %s\n
-checking for archiver @FILE support... @
-checking for strip... strip
-checking for ranlib... ranlib
-checking command to parse nm output from gcc object... ok
-checking for sysroot... no
-checking for a working dd... /nix/store/l7s14r7vymnx8pw2gyqch1k2bpgx04p2-coreutils-9.5/bin/dd
-checking how to truncate binary pipes... /nix/store/l7s14r7vymnx8pw2gyqch1k2bpgx04p2-coreutils-9.5/bin/dd bs=4096 count=1
-checking for mt... no
-checking if : is a manifest tool... no
-checking for sys/types.h... yes
-checking for sys/stat.h... yes
-checking for stdlib.h... yes
-checking for string.h... yes
-checking for memory.h... yes
-checking for strings.h... yes
-checking for inttypes.h... yes
-checking for stdint.h... yes
-checking for unistd.h... yes
-checking for dlfcn.h... yes
-checking for objdir... .libs
-checking if gcc supports -fno-rtti -fno-exceptions... no
-checking for gcc option to produce PIC... -fPIC -DPIC
-checking if gcc PIC flag -fPIC -DPIC works... yes
-checking if gcc static flag -static works... no
-checking if gcc supports -c -o file.o... yes
-checking if gcc supports -c -o file.o... (cached) yes
-checking whether the gcc linker (ld) supports shared libraries... yes
-checking whether -lc should be explicitly linked in... no
-checking dynamic linker characteristics... GNU/Linux ld.so
-checking how to hardcode library paths into programs... immediate
-checking whether stripping libraries is possible... yes
-checking if libtool supports shared libraries... yes
-checking whether to build shared libraries... yes
-checking whether to build static libraries... no
-checking whether make supports nested variables... (cached) yes
-checking for glib-mkenums... /nix/store/dmnxnab47k1853d9jq2k6zwavr9kavy5-glib-2.82.4-dev/bin/glib-mkenums
-checking pkg-config is at least version 0.9.0... yes
-checking for gtk-doc... no
-configure: WARNING:
-  You will not be able to create source packages with 'make dist'
-  because gtk-doc >= 1.14 is not found.
-checking for gtkdoc-check... no
-checking for gtkdoc-check... no
-checking for gtkdoc-rebase... no
-checking for gtkdoc-mkpdf... no
-checking whether to build gtk-doc documentation... no
-checking for GTKDOC_DEPS... yes
-checking for DBUSMENUGLIB... yes
-checking for DBUSMENUGTK... no
-configure: error: Package requirements (gtk+-2.0 >= 2.16
-                                         atk
-                                         glib-2.0 >= 2.35.4) were not met:
-
-Package file '/nix/store/jjy8ayg5g5jcfxr7h2s74pbyh58v8f2b-pango-1.55.5-dev/lib/pkgconfig/pango.pc' appears to be empty
-Package 'pango' has no Name: field
-
-Consider adjusting the PKG_CONFIG_PATH environment variable if you
-installed software in a non-standard prefix.
-
-Alternatively, you may set the environment variables DBUSMENUGTK_CFLAGS
-and DBUSMENUGTK_LIBS to avoid the need to call pkg-config.
-See the pkg-config man page for more details.
-
+```console
+# I wish there would be some ...
+```
 
 ### Additional context
 
-Well as I said I think pango changed and now libdbusmenu-gtk2 won't build. last libdbusmenu-gtk2 was updated was before pango so during that time pango changed something and now libdbusmenu-gtk2 is broken.
+* NixOS-unstable does also not work
+* NixOS-24.05 works perfectly fine, `nix shell nixpkgs/nixos-24.05#mpi --command mpiexec hostname`.
+* MVAPICH and MPICH work perfectly fine
+* forcing to use TCP does not help, e.g. `mpiexec --mca btl tcp,self`
+* commits before bf35ff5b8c1d5c999437b96de4ad4c317d293bb9 work perfectly fine (OpenMPI 4.1 series)
+* OpenMPI 5.0.2 compiled with GCC 11 outside of Nix works perfectly fine. This version does not use ucc and ucx
+
+From the [OpenMPI changelogs](https://docs.open-mpi.org/en/v5.0.x/release-notes/networks.html):
+> In prior versions of Open MPI, InfiniBand and RoCE support was provided through the openib BTL and ob1 PML plugins. Starting with Open MPI 4.0.0, InfiniBand support through the openib plugin is both deprecated and superseded by the ucx PML component. The openib BTL was removed in Open MPI v5.0.0.
+
+
 
 ### System metadata
 
  - system: `"x86_64-linux"`
- - host os: `Linux 6.11.6, NixOS, 24.11 (Vicuna), 24.11.20241105.4aa3656`
- - multi-user?: `yes`
+ - host os: `Linux 5.14.0-362.18.1.el9_3.x86_64, AlmaLinux, 9.3 (Shamrock Pampas Cat), nobuild`
+ - multi-user?: `no`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.10`
- - channels(root): `"nixos, stable-23.11-23.11"`
- - nixpkgs: `/nix/store/sh0v21n9zc03b94qjj4jkkg5mbsjkpzr-source`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(mi24ris): `""`
+ - nixpkgs: `not found`
+
 
 ### Notify maintainers
 
-Pando maintainers 
-@7c6f434c 
-@bobby285271 
-@hedning 
-@jtojnar 
-@dasj19 
-
-libdbusmenu-gtk2 maintainer
-@msteen 
-
+@markuskowa 
+@doronbehar 
 ---
 
 **Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
@@ -267,4 +85,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/377615
+GitHub: https://github.com/NixOS/nixpkgs/issues/377616

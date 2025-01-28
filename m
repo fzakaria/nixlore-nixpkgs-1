@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webmetro: remove
-Date: Tue, 28 Jan 2025 11:51:38 +0000
-Message-ID: <376677.merged.1738065098@nixpkgs.nixlore.dev>
-In-Reply-To: <376677@nixpkgs.nixlore.dev>
-References: <376677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.elevenlabs: 1.9.0 -> 1.50.5
+Date: Tue, 28 Jan 2025 14:03:23 +0000
+Message-ID: <376952.merged.1738073003@nixpkgs.nixlore.dev>
+In-Reply-To: <376952@nixpkgs.nixlore.dev>
+References: <376952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376677
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376952
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50d16c29d7d20dd784ca83ad45018e0dda59a3bb.
+Merged into master as f469b91f014df0c8514229d39f1f6b8f7090c677.

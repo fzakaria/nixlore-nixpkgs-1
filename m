@@ -1,31 +1,91 @@
-From: "PerchunPak" <git@perchun.it>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins: don't build generated plugins on hydra
-Date: Tue, 28 Jan 2025 08:55:06 +0000
-Message-ID: <377508.patch.e8e5cb4bd383@nixpkgs.nixlore.dev>
-In-Reply-To: <377508@nixpkgs.nixlore.dev>
-References: <377508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] play: init at 0.3.5
+Date: Tue, 28 Jan 2025 08:56:29 +0000
+Message-ID: <377500.c2618334879@nixpkgs.nixlore.dev>
+In-Reply-To: <377500@nixpkgs.nixlore.dev>
+References: <377500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377508/commits/e8e5cb4bd383d949b0df880f5c5ca6c7101c22e6
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377500#issuecomment-2618334879
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building generated plugin is really simple and its cost to serve from
-hydra greatly outcomes cost of locally building.
+## `nixpkgs-review` result
 
-This also allows us to merge big rebuilds, where each rebuild is fairly
-simple, to master without delaying next branch update by a few hours
-(see https://github.com/NixOS/nixpkgs/pull/368843#issuecomment-2564770782)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 377500`
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/13006763099
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-377500-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/x6vwb92fh54rkcfrizalbb9jnbx78jqp-play-0.3.5
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-377500-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/i0g2yy4v45nyyh7m1avj0kbvk6yz8cpk-play-0.3.5
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-377500-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/4dgdyliihxjqxz1babq97p7mn26xcj6z-play-0.3.5
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-377500-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/gvv7ncax7giy0wbbpszlw2wxsha5ikyf-play-0.3.5
+```
 ---
- .../editors/vim/plugins/generated.nix         | 1613 +++++++++++++++++
- .../editors/vim/plugins/update.py             |    1 +
- 2 files changed, 1614 insertions(+)
+### `x86_64-linux`
 
-[nixlore: this patch is 417437 bytes, so its hunks are left out. The file headers below are complete.]
+  :white_check_mark: 1 package built:
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-diff --git a/pkgs/applications/editors/vim/plugins/update.py b/pkgs/applications/editors/vim/plugins/update.py
+- play
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/e8e5cb4bd383d949b0df880f5c5ca6c7101c22e6.patch
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- play
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- play
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- play

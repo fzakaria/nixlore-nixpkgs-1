@@ -1,23 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] luaPackages: update on 2025-01-28; luaPackages.tree-sitter-http: init at 0.0.33-1
-Date: Tue, 28 Jan 2025 21:51:00 +0000
-Message-ID: <377628.rc1932908420@nixpkgs.nixlore.dev>
-In-Reply-To: <377628.rc1932907642@nixpkgs.nixlore.dev>
-References: <377628@nixpkgs.nixlore.dev> <377628.rc1932907642@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jan 2025 21:51:23 +0000
+Message-ID: <377628.r2579491145@nixpkgs.nixlore.dev>
+In-Reply-To: <377628@nixpkgs.nixlore.dev>
+References: <377628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377628#discussion_r1932908420
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377628#pullrequestreview-2579491145
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-> @@ -101,10 +101,10 @@ luaunbound,,,,,,
->  luaunit,,,,,,lockejan
->  luautf8,,,,,,pstn
->  luazip,,,,,,
-> +lusc_luv,,,,,,
->  lush.nvim,,,https://luarocks.org/dev,,,teto
+Approved.
 
-I did, this is a manually edited file. I just did a quick `:sort` on it.
+thanks for doing those. I told the rest.nvim maintainer I would help him but ran out of time so thanks again \o/
+
+Reviewed-by: teto <teto@users.noreply.github.com>

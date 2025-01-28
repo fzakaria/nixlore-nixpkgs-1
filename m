@@ -1,17 +1,15 @@
-From: "jordanisaacs" <jordanisaacs@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: /etc/nixos symlink no longer works on nixos-unstable-small
-Date: Fri, 24 Jan 2025 06:03:15 +0000
-Message-ID: <350036.c2611671716@nixpkgs.nixlore.dev>
-In-Reply-To: <350036@nixpkgs.nixlore.dev>
-References: <350036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nsis: 3.06.1 -> 3.11
+Date: Tue, 28 Jan 2025 10:03:50 +0000
+Message-ID: <349866.c2618532543@nixpkgs.nixlore.dev>
+In-Reply-To: <349866@nixpkgs.nixlore.dev>
+References: <349866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350036#issuecomment-2611671716
-X-GitHub-Login: jordanisaacs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349866#issuecomment-2618532543
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but it seems like this issue has existed from 2.24.x? How come its not being addressed? does this not break everyones install?
-
-This only breaks channels. Switching to flakes and registries bypasses the issue entirely. That is what I did and just am not touching anything with channels. That may be way there are not many reports.
+soft bump

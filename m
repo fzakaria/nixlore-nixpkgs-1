@@ -1,27 +1,17 @@
 From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libsecret: enable TPM support
-Date: Tue, 28 Jan 2025 12:49:21 +0000
-Message-ID: <375029.rc1932107959@nixpkgs.nixlore.dev>
-In-Reply-To: <375029.rc1931243586@nixpkgs.nixlore.dev>
-References: <375029@nixpkgs.nixlore.dev> <375029.rc1931243586@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jan 2025 12:53:34 +0000
+Message-ID: <375029.c2618921928@nixpkgs.nixlore.dev>
+In-Reply-To: <375029@nixpkgs.nixlore.dev>
+References: <375029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375029#discussion_r1932107959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375029#issuecomment-2618921928
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libsecret/package.nix b/pkgs/by-name/li/libsecret/package.nix
-> @@ -93,19 +153,38 @@ stdenv.mkDerivation rec {
-> [...]
-> -    # We are using a symlink that will be overwitten during installation.
-> -    mkdir -p $out/lib $out/lib
-> -    ln -s "$PWD/libsecret/libmock-service.so" "$out/lib/libmock-service.so"
-> -    ln -s "$PWD/libsecret/libsecret-1.so.0" "$out/lib/libsecret-1.so.0"
-> +  preConfigure = lib.optionalString abrmdSupport ''
-> +    # Add dependencies on TCTI modules required for user‐space TPM resource
-> +    # manager support so that they can be loaded at run time.
-> +    mesonFlagsArray+=("-Dc_link_args=-Wl,--push-state,--no-as-needed -ltss2-tcti-tabrmd -ltss2-tcti-device -Wl,--pop-state")
+I removed dependency on swtpm for TPM emulation in favour of libtpms, which is included in tpm2-tss by default and requires no setup.
 
-They are loaded at run time by tpm2-tss through `dlopen()`.
+I also added a little code to wait for `tpm2-abrmd` to become available on the session bus before initiating the tests, to avoid spurious test failures.

@@ -1,27 +1,25 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] command-injection-tester: init at dbcf85f
-Date: Tue, 28 Jan 2025 08:29:21 +0000
-Message-ID: <377489.rc1931721947@nixpkgs.nixlore.dev>
-In-Reply-To: <377489@nixpkgs.nixlore.dev>
-References: <377489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.llama-cpp-python: fix linux build
+Date: Tue, 28 Jan 2025 08:30:24 +0000
+Message-ID: <377484.rc1931724261@nixpkgs.nixlore.dev>
+In-Reply-To: <377484.patch.74942708f6f4@nixpkgs.nixlore.dev>
+References: <377484@nixpkgs.nixlore.dev> <377484.patch.74942708f6f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377489#discussion_r1931721947
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377484#discussion_r1931724261
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/command-injection-tester/default.nix b/pkgs/applications/misc/command-injection-tester/default.nix
-> @@ -0,0 +1,27 @@
-> +{
-> +  lib,
-> +  python3Packages,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +python3Packages.buildPythonApplication rec {
+> diff --git a/pkgs/development/python-modules/llama-cpp-python/default.nix b/pkgs/development/python-modules/llama-cpp-python/default.nix
+> @@ -49,7 +49,8 @@ buildPythonPackage rec {
+>  
+>    dontUseCmakeConfigure = true;
+>    SKBUILD_CMAKE_ARGS = lib.strings.concatStringsSep ";" (
+> -    lib.optionals cudaSupport [
+> +    [ "-DGGML_NATIVE=off" ]
 
-```suggestion
-python3Packages.buildPythonApplication {
-```
+did't realise that would use -march=native 
+
+https://github.com/ggerganov/llama.cpp/pull/11366/files

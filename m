@@ -1,57 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] nextcloud-notify_push: 0.7.0 -> 1.0.0
-Date: Tue, 28 Jan 2025 17:04:57 +0000
-Message-ID: <377592.patch.112cb77668d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] paperwork: fix evaluation warning
+Date: Tue, 28 Jan 2025 17:04:58 +0000
+Message-ID: <377592.patch.1190bfa8cde9@nixpkgs.nixlore.dev>
 In-Reply-To: <377592@nixpkgs.nixlore.dev>
 References: <377592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/112cb77668d4cbbb3153c38975939842e01fa047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/1190bfa8cde9493a7dbba7a69dda96d692ab58ac
 X-GitHub-Login: Rua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nextcloud/notify_push/compare/v0.7.0...v1.0.0
-
-Changelog: https://github.com/nextcloud/notify_push/releases/tag/v0.7.0
-(cherry picked from commit 459806aea2653e6a879fca7d9bc56c08635ceb36)
+(cherry picked from commit 69ace4daab664f6d9d48868c08aee8cd654d58f3)
 ---
- pkgs/servers/nextcloud/notify_push.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/applications/office/paperwork/src.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/nextcloud/notify_push.nix b/pkgs/servers/nextcloud/notify_push.nix
-index b6f1058af18f..b4996cfb7fde 100644
---- a/pkgs/servers/nextcloud/notify_push.nix
-+++ b/pkgs/servers/nextcloud/notify_push.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "notify_push";
--  version = "0.7.0";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "nextcloud";
--    repo = pname;
--    rev = "v${version}";
--    hash = "sha256-QHVWiH6qkwQay0wffoyDUyVxgxzNp10ieYIsdqoEdCM=";
-+    repo = "notify_push";
-+    tag = "v${version}";
-+    hash = "sha256-Y71o+ARi/YB2BRDfEyORbrA9HPvsUlWdh5UjM8hzmcA=";
-   };
- 
--  cargoHash = "sha256-HwE/ql8rJcGIINy+hNnpaTFEJqbmuUDrIvVI8kCpfQ8=";
-+  cargoHash = "sha256-Mk+0LKP55Um5YiCx2O49rUZPwaXtKFnWtRC+WPGBadE=";
- 
-   passthru = rec {
-     test_client = rustPlatform.buildRustPackage {
-@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage rec {
- 
-       buildAndTestSubdir = "test_client";
- 
--      cargoHash = "sha256-KybnPzCM9mLF55s5eZ3qr5GRcaaYFpEdNklWEo/72Ts=";
-+      cargoHash = "sha256-SBEuFOTgqNjPtKx0PFDA5Gkiksn3cZEmYcs2shAo2Po=";
- 
-       meta = meta // {
-         mainProgram = "test_client";
+diff --git a/pkgs/applications/office/paperwork/src.nix b/pkgs/applications/office/paperwork/src.nix
+index 7038309799e8..84bd20231599 100644
+--- a/pkgs/applications/office/paperwork/src.nix
++++ b/pkgs/applications/office/paperwork/src.nix
+@@ -2,12 +2,13 @@
+   fetchFromGitLab,
+   srcOnly,
+   fetchpatch,
++  stdenv,
+ }:
+ rec {
+   version = "2.2.5";
+   src = srcOnly {
+     pname = "paperwork-patched-src";
+-    inherit version;
++    inherit version stdenv;
+     src = fetchFromGitLab {
+       domain = "gitlab.gnome.org";
+       repo = "paperwork";

@@ -1,45 +1,43 @@
-From: "Morgan Jones" <me@numin.it>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] {mattermost,mattermostLatest}: fix string escapes
-Date: Tue, 28 Jan 2025 17:04:45 +0000
-Message-ID: <377592.patch.3b780d36c43b@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] phpunit: 11.5.2 -> 11.5.3
+Date: Tue, 28 Jan 2025 17:04:46 +0000
+Message-ID: <377592.patch.adfdc54c1848@nixpkgs.nixlore.dev>
 In-Reply-To: <377592@nixpkgs.nixlore.dev>
 References: <377592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/3b780d36c43b5a9a2fcebb07524560f0c4c085f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/adfdc54c18484e55375088a95b26133bc288506f
 X-GitHub-Login: Rua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 1432fb336d46b776e63e1beacd069195afefc753)
 ---
- pkgs/by-name/ma/mattermost/package.nix       | 2 +-
- pkgs/by-name/ma/mattermostLatest/package.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ph/phpunit/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
-index 54559408399b..915cda74b552 100644
---- a/pkgs/by-name/ma/mattermost/package.nix
-+++ b/pkgs/by-name/ma/mattermost/package.nix
-@@ -16,7 +16,7 @@
-     # the version regex here as well.
-     #
-     # Ensure you also check ../mattermostLatest/package.nix.
--    regex = "^v(9\.11\.[0-9]+)$";
-+    regex = "^v(9\\.11\\.[0-9]+)$";
-     version = "9.11.7";
-     srcHash = "sha256-KeGpYy3jr7/B2mtBk9em2MXJBJR2+Wajmvtz/yT4SG8=";
-     vendorHash = "sha256-alLPBfnA1o6bUUgPRqvYW/98UKR9wltmFTzKIGtVEm4=";
-diff --git a/pkgs/by-name/ma/mattermostLatest/package.nix b/pkgs/by-name/ma/mattermostLatest/package.nix
-index 6fe04afdd92e..3b3b2674c756 100644
---- a/pkgs/by-name/ma/mattermostLatest/package.nix
-+++ b/pkgs/by-name/ma/mattermostLatest/package.nix
-@@ -10,7 +10,7 @@ mattermost.override {
-     # See https://docs.mattermost.com/about/mattermost-server-releases.html
-     # and make sure the version regex is up to date here.
-     # Ensure you also check ../mattermost/package.nix for ESR releases.
--    regex = "^v(10\.[0-9]+\.[0-9]+)$";
-+    regex = "^v(10\\.[0-9]+\\.[0-9]+)$";
-     version = "10.4.1";
-     srcHash = "sha256-e7uT30tWhJpEQzlcDUY2huFcupDbe4l8B19Dgub2pg0=";
-     vendorHash = "sha256-AcemUxcBoytE/ZoXqaIlxkzAnmGV/C1laDqziMuE+XE=";
+diff --git a/pkgs/by-name/ph/phpunit/package.nix b/pkgs/by-name/ph/phpunit/package.nix
+index 559db4ce04bd..c4b86961119c 100644
+--- a/pkgs/by-name/ph/phpunit/package.nix
++++ b/pkgs/by-name/ph/phpunit/package.nix
+@@ -9,16 +9,16 @@
+ 
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "phpunit";
+-  version = "11.5.2";
++  version = "11.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "sebastianbergmann";
+     repo = "phpunit";
+     tag = finalAttrs.version;
+-    hash = "sha256-0NVoaUFmmV4EtaErhaqLxJzCbD2WuMaVZC2OHG9+gSA=";
++    hash = "sha256-+PF4ZeN53GckAV0NsWPVuuNpITacv+/AlwhP7zI5TiI=";
+   };
+ 
+-  vendorHash = "sha256-C1BmMURmAMQhDS6iAKC80wqZuYdSRPGyFpU9Jdr6snA=";
++  vendorHash = "sha256-nACtesZ67ZzFuqqKhuag8RVZhg9zQA0+iJQaX9iD9Ng=";
+ 
+   passthru = {
+     updateScript = nix-update-script { };

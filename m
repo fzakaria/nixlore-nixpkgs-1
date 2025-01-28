@@ -1,34 +1,22 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] nixos/matrix-appservice-irc: fix signing key
-Date: Tue, 28 Jan 2025 17:05:51 +0000
-Message-ID: <377592.patch.dd1123fd85b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] nixos/fish: add functions setting
+Date: Tue, 28 Jan 2025 17:05:52 +0000
+Message-ID: <377592.c2619584337@nixpkgs.nixlore.dev>
 In-Reply-To: <377592@nixpkgs.nixlore.dev>
 References: <377592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/dd1123fd85b5992a8b234fe6f6aa9d22783b0246
-X-GitHub-Login: Rua
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592#issuecomment-2619584337
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-generation for media proxying support
-
-(cherry picked from commit 001492fe1715fc4d02c64824163ceeb2163c3d7b)
----
- nixos/modules/services/matrix/appservice-irc.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/matrix/appservice-irc.nix b/nixos/modules/services/matrix/appservice-irc.nix
-index c7cd341a9229..1360969203b5 100644
---- a/nixos/modules/services/matrix/appservice-irc.nix
-+++ b/nixos/modules/services/matrix/appservice-irc.nix
-@@ -228,7 +228,7 @@ in
-           sed -i "s/^hs_token:.*$/$hs_token/g" ${registrationFile}
-           sed -i "s/^as_token:.*$/$as_token/g" ${registrationFile}
-         fi
--        if ! [ -f "${cfg.settings.ircService.mediaProxy.signingKeyPath}"]; then
-+        if ! [ -f "${cfg.settings.ircService.mediaProxy.signingKeyPath}" ]; then
-           ${lib.getExe pkgs.nodejs} ${pkg}/lib/generate-signing-key.js > "${cfg.settings.ircService.mediaProxy.signingKeyPath}"
-         fi
-         # Allow synapse access to the registration
+The PR's base branch is set to master, but 5369 commits from the release-24.11 branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the release-24.11 branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to release-24.11
+- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-24.11 HEAD)
+  git rebase --onto 1d95cb5fa7a38717172e090d54338ca8daef8a86 4e96537f163fad24ed9eb317798a79afc85b51b7
+  git push --force-with-lease
+  ```

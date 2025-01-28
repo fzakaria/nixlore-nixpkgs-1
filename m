@@ -1,36 +1,34 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] mattermost: 9.11.6 -> 9.11.7
-Date: Tue, 28 Jan 2025 17:04:43 +0000
-Message-ID: <377592.patch.49eccade8f4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] mattermostLatest: track 10.x instead of 10.4.x
+Date: Tue, 28 Jan 2025 17:04:44 +0000
+Message-ID: <377592.patch.f98662855293@nixpkgs.nixlore.dev>
 In-Reply-To: <377592@nixpkgs.nixlore.dev>
 References: <377592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/49eccade8f4e3eb8e9edc5e976640390b166137d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/f98662855293aff15e589d8db525571dfe1dfa60
 X-GitHub-Login: Rua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3a98e4ee47a034d87eefad32b99eedee0da29b6d)
----
- pkgs/by-name/ma/mattermost/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+We get a new 10.x release every month, so just track latest.
 
-diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
-index c79fcd83694e..54559408399b 100644
---- a/pkgs/by-name/ma/mattermost/package.nix
-+++ b/pkgs/by-name/ma/mattermost/package.nix
-@@ -17,9 +17,9 @@
-     #
-     # Ensure you also check ../mattermostLatest/package.nix.
-     regex = "^v(9\.11\.[0-9]+)$";
--    version = "9.11.6";
--    srcHash = "sha256-G9RYktnnVXdhNWp8q+bNbdlHB9ZOGtnESnZVOA7lDvE=";
--    vendorHash = "sha256-Gwv6clnq7ihoFC8ox8iEM5xp/us9jWUrcmqA9/XbxBE=";
-+    version = "9.11.7";
-+    srcHash = "sha256-KeGpYy3jr7/B2mtBk9em2MXJBJR2+Wajmvtz/yT4SG8=";
-+    vendorHash = "sha256-alLPBfnA1o6bUUgPRqvYW/98UKR9wltmFTzKIGtVEm4=";
-     npmDepsHash = "sha256-ysz38ywGxJ5DXrrcDmcmezKbc5Y7aug9jOWUzHRAs/0=";
-   },
- }:
+(cherry picked from commit 5a5938f361337ad9853e25005c2b3aca1ee2ef95)
+---
+ pkgs/by-name/ma/mattermostLatest/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ma/mattermostLatest/package.nix b/pkgs/by-name/ma/mattermostLatest/package.nix
+index e39e72d43466..6fe04afdd92e 100644
+--- a/pkgs/by-name/ma/mattermostLatest/package.nix
++++ b/pkgs/by-name/ma/mattermostLatest/package.nix
+@@ -10,7 +10,7 @@ mattermost.override {
+     # See https://docs.mattermost.com/about/mattermost-server-releases.html
+     # and make sure the version regex is up to date here.
+     # Ensure you also check ../mattermost/package.nix for ESR releases.
+-    regex = "^v(10\.4\.[0-9]+)$";
++    regex = "^v(10\.[0-9]+\.[0-9]+)$";
+     version = "10.4.1";
+     srcHash = "sha256-e7uT30tWhJpEQzlcDUY2huFcupDbe4l8B19Dgub2pg0=";
+     vendorHash = "sha256-AcemUxcBoytE/ZoXqaIlxkzAnmGV/C1laDqziMuE+XE=";

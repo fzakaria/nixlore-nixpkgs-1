@@ -1,15 +1,29 @@
-From: "charlieegan3" <charlieegan3@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] open-policy-agent: 0.70.0 -> 1.1.0, matrix-authentication-service: 0.12.0 -> 0.13.0
-Date: Tue, 28 Jan 2025 09:32:34 +0000
-Message-ID: <374272.c2618422538@nixpkgs.nixlore.dev>
-In-Reply-To: <374272@nixpkgs.nixlore.dev>
-References: <374272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/recyclarr: init module
+Date: Tue, 28 Jan 2025 11:09:00 +0000
+Message-ID: <374070.rc1931973110@nixpkgs.nixlore.dev>
+In-Reply-To: <374070.rc1923009615@nixpkgs.nixlore.dev>
+References: <374070@nixpkgs.nixlore.dev> <374070.rc1923009615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374272#issuecomment-2618422538
-X-GitHub-Login: charlieegan3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374070#discussion_r1931973110
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @teutat3s! Thanks for sharing, I'd not seen that. Do you know yet when that release might be published? I agree it'd be preferrable to get both packages updated 'correctly' at the same time.
+> diff --git a/nixos/modules/services/misc/recyclarr.nix b/nixos/modules/services/misc/recyclarr.nix
+> @@ -0,0 +1,141 @@
+> [...]
+> +
+> +    command = mkOption {
+> +      type = types.str;
+> +      default = "sync";
+> +      description = "The recyclarr command to run (e.g., sync).";
+> +    };
+> +
+> +    configFile = mkOption {
+
+That's the opposite: using `utils.genJqSecretsReplacementSnippet` makes it very easy to integrate with agenix/sops-nix to both set the configuration in nix while leaving secret handling to those tools.
+
+I'm not sure I follow what is troubling you about it.

@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] ja2-stracciatella: refactor
-Date: Tue, 28 Jan 2025 11:14:20 +0000
-Message-ID: <353027.rc1931980048@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jan 2025 11:19:44 +0000
+Message-ID: <353027.rc1931986957@nixpkgs.nixlore.dev>
 In-Reply-To: <353027.rc1931943048@nixpkgs.nixlore.dev>
 References: <353027@nixpkgs.nixlore.dev> <353027.rc1931943048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353027#discussion_r1931980048
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353027#discussion_r1931986957
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    gtest
 > +  ];
 
-Maybe start with a formatting commit then.  It's very surprising to see any diff in a move-to-by-name commit.
+I'll try

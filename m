@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] aws-nuke: from rebuy-de/aws-nuke to ekristen/aws-nuke
-Date: Wed, 22 Jan 2025 15:55:02 +0000
-Message-ID: <346590.closed.1737561302@nixpkgs.nixlore.dev>
-In-Reply-To: <346590@nixpkgs.nixlore.dev>
-References: <346590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: add locations."name".uwsgiPass option and use it
+Date: Tue, 28 Jan 2025 19:07:45 +0000
+Message-ID: <346776.c2619843596@nixpkgs.nixlore.dev>
+In-Reply-To: <346776@nixpkgs.nixlore.dev>
+References: <346776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346590
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346776#issuecomment-2619843596
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> you can do the `include` whenever `uwsgi_pass` is used?
+
+Yep

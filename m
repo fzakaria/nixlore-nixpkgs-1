@@ -1,15 +1,15 @@
-From: "gracicot" <gracicot@users.noreply.github.com>
+From: "derekcollison" <derekcollison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcpkg: 2025.01.13 -> 2025.02.14
-Date: Tue, 28 Jan 2025 19:58:35 +0000
-Message-ID: <375644.c2619939518@nixpkgs.nixlore.dev>
-In-Reply-To: <375644@nixpkgs.nixlore.dev>
-References: <375644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nats: fix config validation to avoid check at build time
+Date: Tue, 28 Jan 2025 20:14:02 +0000
+Message-ID: <375886.c2619967386@nixpkgs.nixlore.dev>
+In-Reply-To: <375886@nixpkgs.nixlore.dev>
+References: <375886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375644#issuecomment-2619939518
-X-GitHub-Login: gracicot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375886#issuecomment-2619967386
+X-GitHub-Login: derekcollison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran their bootstrap script on this particular version and it doesn't seem to generate such file on macos. I'll investigate further
+The server itself when start can be asked to test and check a config with `-t`, so `./nats-server -c myconfig.conf -t` might help here.

@@ -1,27 +1,27 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] play: init at 0.3.5
-Date: Tue, 28 Jan 2025 08:34:18 +0000
-Message-ID: <377500.rc1931731036@nixpkgs.nixlore.dev>
-In-Reply-To: <377500.rc1931705147@nixpkgs.nixlore.dev>
-References: <377500@nixpkgs.nixlore.dev> <377500.rc1931705147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colorstorm: 2.0.0 -> 2.0.0-unstable-2025-01-17
+Date: Tue, 28 Jan 2025 08:37:39 +0000
+Message-ID: <377279.rc1931735184@nixpkgs.nixlore.dev>
+In-Reply-To: <377279.patch.837da5afc86e@nixpkgs.nixlore.dev>
+References: <377279@nixpkgs.nixlore.dev> <377279.patch.837da5afc86e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377500#discussion_r1931731036
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377279#discussion_r1931735184
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pl/play/package.nix b/pkgs/by-name/pl/play/package.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/by-name/co/colorstorm/package.nix b/pkgs/by-name/co/colorstorm/package.nix
+> @@ -2,30 +2,39 @@
 > [...]
-> +  vendorHash = "sha256-9eP0rhsgpTttYrBG/BNk/ICtaM+zKNBz2H2cHuTSt30=";
-> +
-> +  modRoot = ".";
-> +
-> +  nativeInstallCheckInputs = [
-> +    versionCheckHook
-> +  ];
-> +  versionCheckProgramArg = [ "version" ];
+> +    hash = "sha256-6D+aNcjJksv7E9RJB9fnzgzvGoUPXV4Shz5wLu5YHtg=";
+>    };
+>  
+> +  patches = [
+> +    # Fixes a use-after-free segfault.
+> +    # See https://github.com/benbusby/colorstorm/pull/15#discussion_r1930406581
+> +    # and upstream PR https://github.com/NixOS/nixpkgs/pull/377279
+> +    ./0001-fix-segfault.patch
 
-Have miss that.
+can we use fetchpatch instead ?

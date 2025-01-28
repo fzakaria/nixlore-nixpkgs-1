@@ -1,48 +1,49 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tailscale-derper: drop nginx upstream to improve reliability
-Date: Tue, 28 Jan 2025 23:27:38 +0000
-Message-ID: <377640.patch.0405f0270c15@nixpkgs.nixlore.dev>
-In-Reply-To: <377640@nixpkgs.nixlore.dev>
-References: <377640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.orbax-checkpoint: 0.11.0 -> 0.11.2
+Date: Tue, 28 Jan 2025 23:29:56 +0000
+Message-ID: <377641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377640/commits/0405f0270c15bb288489b584fc29bac0a196573a
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377641
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I initially tested this, the upstream seemed a good idea and worked
-as expected but it no longer does and disconnects clients every 60
-seconds indicated by the following line in tailscaled on the client:
+## Things done
 
-magicsock: [0xc00444a640] derp.Recv(derp-901): derp.Recv: EOF
+Changelog: https://github.com/google/orbax/blob/v0.11.2/checkpoint/CHANGELOG.md
 
-By connecting directly things work more reliable and there are no
-connection resets every 60 seconds anymore.
+cc @fabaff
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/networking/tailscale-derper.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/nixos/modules/services/networking/tailscale-derper.nix b/nixos/modules/services/networking/tailscale-derper.nix
-index 9549cc5c6640..43a898465ef2 100644
---- a/nixos/modules/services/networking/tailscale-derper.nix
-+++ b/nixos/modules/services/networking/tailscale-derper.nix
-@@ -68,16 +68,10 @@ in
-     services = {
-       nginx = {
-         enable = true;
--        upstreams.tailscale-derper = {
--          servers."127.0.0.1:${toString cfg.port}" = { };
--          extraConfig = ''
--            keepalive 64;
--          '';
--        };
-         virtualHosts."${cfg.domain}" = {
-           addSSL = true; # this cannot be forceSSL as derper sends some information over port 80, too.
-           locations."/" = {
--            proxyPass = "http://tailscale-derper";
-+            proxyPass = "http://127.0.0.1:${toString cfg.port}";
-             proxyWebsockets = true;
-             extraConfig = ''
-               keepalive_timeout 0;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/377641
+base-commit: f6c5b2b731ab9fae53cc985efd63eb18e7c170a3

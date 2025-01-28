@@ -1,15 +1,43 @@
-From: "Rua" <Rua@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] [Backport release-24.11] maintainers: update getchoo (#375366)
-Date: Tue, 28 Jan 2025 17:05:33 +0000
-Message-ID: <377592.patch.a4f76c77319a@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] gimp: move to openexr_3
+Date: Tue, 28 Jan 2025 17:05:34 +0000
+Message-ID: <377592.patch.6f3ee2b13265@nixpkgs.nixlore.dev>
 In-Reply-To: <377592@nixpkgs.nixlore.dev>
 References: <377592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/a4f76c77319aeb9cf1c749cbc511b5ee950fce53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/6f3ee2b132651ff4bb0cc96ac8d18e6675a8974e
 X-GitHub-Login: Rua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a4f76c77319aeb9cf1c749cbc511b5ee950fce53 is a merge and has no patch of its own.]
+OpenEXR 2 is no maintained anymore.
+
+(cherry picked from commit 4208161bb1f3e74d493b3d050ba00d9c9401d4d7)
+---
+ pkgs/applications/graphics/gimp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
+index 9258defc289d..160e44dc314b 100644
+--- a/pkgs/applications/graphics/gimp/default.nix
++++ b/pkgs/applications/graphics/gimp/default.nix
+@@ -45,7 +45,7 @@
+   libheif,
+   libxslt,
+   libgudev,
+-  openexr,
++  openexr_3,
+   desktopToDarwinBundle,
+   AppKit,
+   Cocoa,
+@@ -127,7 +127,7 @@ stdenv.mkDerivation (finalAttrs: {
+       poppler
+       poppler_data
+       libtiff
+-      openexr
++      openexr_3
+       libmng
+       librsvg
+       libwmf

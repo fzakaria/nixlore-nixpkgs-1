@@ -1,35 +1,36 @@
 From: "Linus Karl" <linus@lotz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] linuxKernel.kernels.linux_zen: 6.12.2 -> 6.12.10
-Date: Tue, 28 Jan 2025 17:05:54 +0000
-Message-ID: <377592.patch.9a3b0671ae01@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] linuxKernel.kernels.linux_lqx: 6.12.2 -> 6.12.10
+Date: Tue, 28 Jan 2025 17:05:55 +0000
+Message-ID: <377592.patch.38b97cae7e83@nixpkgs.nixlore.dev>
 In-Reply-To: <377592@nixpkgs.nixlore.dev>
 References: <377592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/9a3b0671ae01a051c97e87f07922a893670affb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/38b97cae7e837c37c331a00214cc2598edbca7c1
 X-GitHub-Login: Rua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 43a7f6052924f235eab14b78d014e15cdcf20452)
+(cherry picked from commit 8859192db359988dcfcdfcf71f233abb7571988c)
 ---
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 2b4a130467ea..b4c84bf3212f 100644
+index b4c84bf3212f..de14f7f5d31f 100644
 --- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -12,9 +12,9 @@ let
-   variants = {
-     # ./update-zen.py zen
-     zen = {
--      version = "6.12.2"; # zen
-+      version = "6.12.10"; # zen
-       suffix = "zen1"; # zen
--      sha256 = "0a6anmfm6495j6lwlywr62ghpwdvbdn54bl5baya5jz7vfqc1ghj"; # zen
-+      sha256 = "1kd3bcnhlarnrpl87mrdb5r9k2jdq7m8607ai847dkmncw7q2d1q"; # zen
-       isLqx = false;
+@@ -19,9 +19,9 @@ let
      };
      # ./update-zen.py lqx
+     lqx = {
+-      version = "6.12.2"; # lqx
+-      suffix = "lqx3"; # lqx
+-      sha256 = "18ibc0dz70vxb61mzdhbhbjg0kfxgcsrl3zdki0cqlhcvfxwk19h"; # lqx
++      version = "6.12.10"; # lqx
++      suffix = "lqx1"; # lqx
++      sha256 = "0sg905xdyy9wmjqv6d8p5jr307j767wgk27gzxhq8dnb2dz2yg5v"; # lqx
+       isLqx = true;
+     };
+   };

@@ -1,15 +1,15 @@
-From: "stv0g" <stv0g@users.noreply.github.com>
+From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chirpstack-fuota-server: 3.0.0-test.4-unstable-2024-04-02 -> 3.0.0-test.4
-Date: Tue, 28 Jan 2025 04:51:10 +0000
-Message-ID: <376932.closed.1738039870@nixpkgs.nixlore.dev>
-In-Reply-To: <376932@nixpkgs.nixlore.dev>
-References: <376932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 131.0.2903.112 -> 132.0.2957.127
+Date: Tue, 28 Jan 2025 06:03:44 +0000
+Message-ID: <377024.c2617963330@nixpkgs.nixlore.dev>
+In-Reply-To: <377024@nixpkgs.nixlore.dev>
+References: <377024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376932
-X-GitHub-Login: stv0g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377024#issuecomment-2617963330
+X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge

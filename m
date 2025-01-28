@@ -1,15 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluent-bit: 3.2.4 -> 3.2.5
-Date: Tue, 28 Jan 2025 10:18:04 +0000
-Message-ID: <377465.merged.1738059484@nixpkgs.nixlore.dev>
-In-Reply-To: <377465@nixpkgs.nixlore.dev>
-References: <377465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rocq: init at 9.0+rc1
+Date: Tue, 28 Jan 2025 10:21:12 +0000
+Message-ID: <377439.c2618579719@nixpkgs.nixlore.dev>
+In-Reply-To: <377439@nixpkgs.nixlore.dev>
+References: <377439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377465
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377439#issuecomment-2618579719
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b422a148e9dd6a0f6c1bb0d7cca6bf893f8b4a1.
+@vbgl CI green both here and on https://github.com/coq-community/coq-nix-toolbox/pull/318
+
+There is definitely room for improvement (for instance by providing better support for writing the coq compatibility packages) but this is a first working version, enabling users to test that their rocq-only packages indeed compile without the coq compatibility shim.
+
+Please take your time if you want to review this one a bit more carefully and ask any question, this is not urgently needed.

@@ -1,43 +1,33 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] gimp: move to openexr_3
-Date: Tue, 28 Jan 2025 17:05:34 +0000
-Message-ID: <377592.patch.6f3ee2b13265@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] signal-desktop: 7.37.0 -> 7.38.0
+Date: Tue, 28 Jan 2025 17:05:35 +0000
+Message-ID: <377592.patch.9e1a2841d4cb@nixpkgs.nixlore.dev>
 In-Reply-To: <377592@nixpkgs.nixlore.dev>
 References: <377592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/6f3ee2b132651ff4bb0cc96ac8d18e6675a8974e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/9e1a2841d4cb35ae21c2383f3b6ef4af0f3a4454
 X-GitHub-Login: Rua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenEXR 2 is no maintained anymore.
-
-(cherry picked from commit 4208161bb1f3e74d493b3d050ba00d9c9401d4d7)
+(cherry picked from commit cf865c386476608458e9a97e498e81d1a79c263e)
 ---
- pkgs/applications/graphics/gimp/default.nix | 4 ++--
+ pkgs/by-name/si/signal-desktop/signal-desktop.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
-index 9258defc289d..160e44dc314b 100644
---- a/pkgs/applications/graphics/gimp/default.nix
-+++ b/pkgs/applications/graphics/gimp/default.nix
-@@ -45,7 +45,7 @@
-   libheif,
-   libxslt,
-   libgudev,
--  openexr,
-+  openexr_3,
-   desktopToDarwinBundle,
-   AppKit,
-   Cocoa,
-@@ -127,7 +127,7 @@ stdenv.mkDerivation (finalAttrs: {
-       poppler
-       poppler_data
-       libtiff
--      openexr
-+      openexr_3
-       libmng
-       librsvg
-       libwmf
+diff --git a/pkgs/by-name/si/signal-desktop/signal-desktop.nix b/pkgs/by-name/si/signal-desktop/signal-desktop.nix
+index 2d6051d90cb1..1313e69a3f8a 100644
+--- a/pkgs/by-name/si/signal-desktop/signal-desktop.nix
++++ b/pkgs/by-name/si/signal-desktop/signal-desktop.nix
+@@ -2,7 +2,7 @@
+ callPackage ./generic.nix { } rec {
+   pname = "signal-desktop";
+   dir = "Signal";
+-  version = "7.37.0";
++  version = "7.38.0";
+   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-  hash = "sha256-rxBT8hJjtblCOx66QW16wE+dFdZKcg2DNeSlz6Y/TQQ=";
++  hash = "sha256-C5wzKhJcH2FJQJk5u2FGBrGDbezHBIIIUMkkVV6T8S4=";
+ }

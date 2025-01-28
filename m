@@ -1,30 +1,47 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schismtracker: 20240809 -> 20241226
-Date: Tue, 28 Jan 2025 09:23:31 +0000
-Message-ID: <374726.rc1931802888@nixpkgs.nixlore.dev>
-In-Reply-To: <374726.patch.8e7f27259cc4@nixpkgs.nixlore.dev>
-References: <374726@nixpkgs.nixlore.dev> <374726.patch.8e7f27259cc4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gollum: 6.0.1 -> 6.1.0
+Date: Tue, 28 Jan 2025 09:27:38 +0000
+Message-ID: <374724.c2618411704@nixpkgs.nixlore.dev>
+In-Reply-To: <374724@nixpkgs.nixlore.dev>
+References: <374724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374726#discussion_r1931802888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374724#issuecomment-2618411704
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/schismtracker/default.nix b/pkgs/applications/audio/schismtracker/default.nix
-> @@ -9,17 +9,19 @@
-> [...]
->  stdenv.mkDerivation rec {
->    pname = "schismtracker";
-> -  version = "20240809";
-> +  version = "20241226";
->  
->    src = fetchFromGitHub {
->      owner = pname;
->      repo = pname;
+## `nixpkgs-review` result
 
-```suggestion
-    owner = "schismtracker";
-    repo = "schismtracker";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374724`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gollum
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gollum
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gollum
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gollum

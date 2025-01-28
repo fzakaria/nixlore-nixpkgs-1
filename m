@@ -1,17 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ut1999: fix darwin build
-Date: Tue, 28 Jan 2025 20:23:05 +0000
-Message-ID: <377549.c2619983447@nixpkgs.nixlore.dev>
-In-Reply-To: <377549@nixpkgs.nixlore.dev>
-References: <377549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunshine: fix placeholder values in sunshine.desktop
+Date: Tue, 28 Jan 2025 20:28:47 +0000
+Message-ID: <377071.c2619992878@nixpkgs.nixlore.dev>
+In-Reply-To: <377071@nixpkgs.nixlore.dev>
+References: <377071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377549#issuecomment-2619983447
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377071#issuecomment-2619992878
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dwt: For already reviewed and approved PRs, like this one, feel free to post a message in the [PRs already reviewed](https://discourse.nixos.org/t/prs-already-reviewed/2617) channel on discourse.
-
-If you'd like to request a review on unreviewed PRs post to [PRs ready for review](https://discourse.nixos.org/t/prs-ready-for-review/3032)
+I would suggest `Exec=gio launch /run/current-system/sw/share/applications/sunshine_terminal.desktop` instead, for reasons outlined in #308324

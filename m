@@ -1,19 +1,27 @@
-From: "athyfr" <athyfr@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_pkgs.qownnotes_25.1.5_=E2=86=92_25.1.6?=
-Date: Tue, 28 Jan 2025 20:10:12 +0000
-Message-ID: <377621.c2619960756@nixpkgs.nixlore.dev>
-In-Reply-To: <377621@nixpkgs.nixlore.dev>
-References: <377621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: remove explicit stripDebugList
+Date: Tue, 28 Jan 2025 20:25:21 +0000
+Message-ID: <377583.c2619987237@nixpkgs.nixlore.dev>
+In-Reply-To: <377583@nixpkgs.nixlore.dev>
+References: <377583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377621#issuecomment-2619960756
-X-GitHub-Login: athyfr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377583#issuecomment-2619987237
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Usually I wait for [r-ryantm](https://github.com/r-ryantm), or you can take this change: [pbek/nixcfg@a9c24b8](https://github.com/pbek/nixcfg/commit/a9c24b8d3151eb068485e91c20585edc7813b7ab)
+## `nixpkgs-review` result
 
-Alright, I'll wait.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Thanks for the awesome notes app!
+Command: `nixpkgs-review pr 377583`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server

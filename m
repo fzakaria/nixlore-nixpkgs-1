@@ -1,59 +1,47 @@
-From: =?utf-8?q?Tristan_Dani=C3=ABl_Maat?= <tm@tlater.net>
+From: "Bwc9876" <Bwc9876@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] crowdsec: Set tag version as expected by upstream
-Date: Tue, 28 Jan 2025 17:10:17 +0000
-Message-ID: <377593.patch.426a7afc9a6e@nixpkgs.nixlore.dev>
-In-Reply-To: <377593@nixpkgs.nixlore.dev>
-References: <377593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] owmods-gui: 0.15.0 -> 0.15.1
+Date: Tue, 28 Jan 2025 17:11:39 +0000
+Message-ID: <377594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377593/commits/426a7afc9a6ecfdac544bda4022acef31e36df34
-X-GitHub-Login: TLATER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377594
+X-GitHub-Login: Bwc9876
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without setting the correct version here, the package is completely
-broken as the local API checks that any clients report the correct
-user agent, which includes this string.
+Updates the Outer Wilds Mod Manager to 0.15.1
 
-The sanity check missed this since `grep` just checks if a string
-exists in the line, and the version happened to be a superstring of
-what is expected. I've made this a bit more robust and switched to
-using `preCheck` rather than replacing the whole `checkPhase` while
-I'm here.
+## Things done
 
-This has been broken since switching to `refs/tags` in
-326517a5290c34e0cc4da564825a7193a692f2b0.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/cr/crowdsec/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/cr/crowdsec/package.nix b/pkgs/by-name/cr/crowdsec/package.nix
-index 6dd3b25da063..6a466fa686f8 100644
---- a/pkgs/by-name/cr/crowdsec/package.nix
-+++ b/pkgs/by-name/cr/crowdsec/package.nix
-@@ -30,7 +30,7 @@ buildGoModule rec {
-     "-w"
-     "-X github.com/crowdsecurity/go-cs-lib/version.Version=v${version}"
-     "-X github.com/crowdsecurity/go-cs-lib/version.BuildDate=1970-01-01_00:00:00"
--    "-X github.com/crowdsecurity/go-cs-lib/version.Tag=${src.rev}"
-+    "-X github.com/crowdsecurity/go-cs-lib/version.Tag=v${version}"
-     "-X github.com/crowdsecurity/crowdsec/pkg/cwversion.Codename=alphaga"
-     "-X github.com/crowdsecurity/crowdsec/pkg/csconfig.defaultConfigDir=/etc/crowdsec"
-     "-X github.com/crowdsecurity/crowdsec/pkg/csconfig.defaultDataDir=/var/lib/crowdsec/data"
-@@ -53,8 +53,13 @@ buildGoModule rec {
-   '';
- 
-   # It's important that the version is correctly set as it also determines feature capabilities
--  checkPhase = ''
--    $GOPATH/bin/cscli version 2>&1 | grep -q "version: v${version}"
-+  preCheck = ''
-+    version=$($GOPATH/bin/cscli version 2>&1 | sed -nE 's/^version: (.*)/\1/p')
-+
-+    if [ "$version" != "v${version}" ]; then
-+        echo "Invalid version string: '$version'"
-+        exit 1
-+    fi
-   '';
- 
-   meta = with lib; {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/377594
+base-commit: 3daf7e2bcdba373fe2847cb8349575dfe89a53b9

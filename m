@@ -1,15 +1,31 @@
-From: "Rua" <Rua@users.noreply.github.com>
+From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] [Backport release-24.11] webcord: 4.10.2 -> 4.10.3 (#375190)
-Date: Tue, 28 Jan 2025 17:04:50 +0000
-Message-ID: <377592.patch.678e13069e40@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] webcord: add NotAShelf to maintainers
+Date: Tue, 28 Jan 2025 17:04:51 +0000
+Message-ID: <377592.patch.679bfc2e2f68@nixpkgs.nixlore.dev>
 In-Reply-To: <377592@nixpkgs.nixlore.dev>
 References: <377592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/678e13069e40bde509a3e2ae456ccf4b88d447b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/679bfc2e2f68860be11c4e3e3753d95595f8d582
 X-GitHub-Login: Rua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 678e13069e40bde509a3e2ae456ccf4b88d447b6 is a merge and has no patch of its own.]
+(cherry picked from commit daa15f05473fd2dc995bb1c2935c3021297e7a62)
+---
+ pkgs/by-name/we/webcord/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/we/webcord/package.nix b/pkgs/by-name/we/webcord/package.nix
+index a97b1e91bee7..8372cbbad729 100644
+--- a/pkgs/by-name/we/webcord/package.nix
++++ b/pkgs/by-name/we/webcord/package.nix
+@@ -88,6 +88,7 @@ buildNpmPackage rec {
+     mainProgram = "webcord";
+     maintainers = with lib.maintainers; [
+       huantian
++      NotAShelf
+     ];
+     platforms = lib.platforms.linux;
+   };

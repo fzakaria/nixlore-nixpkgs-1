@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "amadaluzia" <amadaluzia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.elevenlabs: 1.9.0 -> 1.50.5
-Date: Tue, 28 Jan 2025 14:03:23 +0000
-Message-ID: <376952.merged.1738073003@nixpkgs.nixlore.dev>
-In-Reply-To: <376952@nixpkgs.nixlore.dev>
-References: <376952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] tree-sitter: 0.24.6 -> 0.24.7
+Date: Tue, 28 Jan 2025 14:37:05 +0000
+Message-ID: <376729.c2619183729@nixpkgs.nixlore.dev>
+In-Reply-To: <376729@nixpkgs.nixlore.dev>
+References: <376729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376952
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376729#issuecomment-2619183729
+X-GitHub-Login: amadaluzia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f469b91f014df0c8514229d39f1f6b8f7090c677.
+my mistake, the master to staging thing fucked the workflow outstandingly bad
+
+sorry for the mass ping over nothing, i promise to hone my git-fu in post

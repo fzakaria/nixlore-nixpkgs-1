@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.imap-tools: 1.9.0 -> 1.9.1, paperless-ngx: 2.14.5 -> 2.14.6
-Date: Tue, 28 Jan 2025 16:07:04 +0000
-Message-ID: <375682.r2578748894@nixpkgs.nixlore.dev>
-In-Reply-To: <375682@nixpkgs.nixlore.dev>
-References: <375682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xan: init at 0.42.0
+Date: Tue, 28 Jan 2025 16:10:20 +0000
+Message-ID: <375564.rc1932457857@nixpkgs.nixlore.dev>
+In-Reply-To: <375564.rc1929885652@nixpkgs.nixlore.dev>
+References: <375564@nixpkgs.nixlore.dev> <375564.rc1929885652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375682#pullrequestreview-2578748894
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375564#discussion_r1932457857
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/xa/xan/package.nix b/pkgs/by-name/xa/xan/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    owner = "medialab";
+> +    repo = "xan";
+> +    tag = version;
+> +    hash = "sha256-8uNfiPJjZWqtbrBU/LRYM7PI5/4JBqZGe1dtCWArU8M=";
+> +  };
+> +
+> +  cargoHash = "sha256-4OVDiXa8iutoPr816yjMFYa+bC5vZ+iHHrij7uwYUZ0=";
+> +  enableParallelBuilding = true;
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Looks like I forgot to remove it from my own testing. Removed in a newer commit.

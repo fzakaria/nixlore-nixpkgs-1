@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gromacs: 2024.4 -> 2024.5
-Date: Tue, 28 Jan 2025 14:58:23 +0000
-Message-ID: <377519.merged.1738076303@nixpkgs.nixlore.dev>
-In-Reply-To: <377519@nixpkgs.nixlore.dev>
-References: <377519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.stable-baselines3: 2.4.1-unstable-2025-01-07 -> 2.5.0
+Date: Tue, 28 Jan 2025 15:13:10 +0000
+Message-ID: <377341.r2578589551@nixpkgs.nixlore.dev>
+In-Reply-To: <377341@nixpkgs.nixlore.dev>
+References: <377341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377519
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377341#pullrequestreview-2578589551
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50e1892094397c80e13893fd6adf538fa98ed95c.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] microsoft-edge: 131.0.2903.112 -> 132.0.2957.127
-Date: Tue, 28 Jan 2025 06:03:44 +0000
-Message-ID: <377024.c2617963330@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jan 2025 06:03:52 +0000
+Message-ID: <377024.merged.1738044232@nixpkgs.nixlore.dev>
 In-Reply-To: <377024@nixpkgs.nixlore.dev>
 References: <377024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377024#issuecomment-2617963330
-X-GitHub-Login: rhysmdnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377024
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 28efd1d6146398e384d488c874a154a721bad699.

@@ -1,15 +1,15 @@
-From: "Creative-Difficulty" <Creative-Difficulty@users.noreply.github.com>
+From: "Oughie" <Oughie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Added new Game pkg for War Thunder, an MMO tank/plane/warship simulator with a native linux client.
-Date: Tue, 28 Jan 2025 17:22:19 +0000
-Message-ID: <372991.c2619624173@nixpkgs.nixlore.dev>
-In-Reply-To: <372991@nixpkgs.nixlore.dev>
-References: <372991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clock-rs: init at 0.1.213
+Date: Tue, 28 Jan 2025 18:10:40 +0000
+Message-ID: <372643.c2619727789@nixpkgs.nixlore.dev>
+In-Reply-To: <372643@nixpkgs.nixlore.dev>
+References: <372643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372991#issuecomment-2619624173
-X-GitHub-Login: Creative-Difficulty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372643#issuecomment-2619727789
+X-GitHub-Login: Oughie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the update, I just have one question: Does this derivation currently work (if i copy it from your repo) with the latest version of war thunder?
+I can't find out exactly how to do that in any practical way.. Would you able to squash and merge the PR?

@@ -1,57 +1,115 @@
-From: "kittywitch" <kittywitch@users.noreply.github.com>
+From: "Kat Inskip" <kat@inskip.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/19] python3Packages.cppyy: init at 3.5.0
-Date: Tue, 28 Jan 2025 10:32:27 +0000
-Message-ID: <377524@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/19] python3Packages.cppyy-backend: init at 1.15.3
+Date: Tue, 28 Jan 2025 10:32:28 +0000
+Message-ID: <377524.patch.8b6fce80d896@nixpkgs.nixlore.dev>
+In-Reply-To: <377524@nixpkgs.nixlore.dev>
+References: <377524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377524/commits/8b6fce80d8968efc30c238b2aa3fcbd7a83ddfa1
 X-GitHub-Login: kittywitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR contains the packages:
-* cppyy
-* cppyy-backend
-* cppyy-cling
-* cpycppy
-
-as far up to date as I am able to get them from their upstream.
-
-I have tested the functionality of cppyy within a devShell containing python3.withPackages, using it to check the version of a library via its header.
-
-I believe this attempt at packaging cppyy meets CONTRIBUTING.md, I have also run a formatter over the files, although I am happy to fix or resolve any stylistic incongruousness and so on. I hope this is of suitable quality.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../cppyy-backend/backend-setup.patch         | 24 ++++++++
+ .../python-modules/cppyy-backend/default.nix  | 58 +++++++++++++++++++
+ 2 files changed, 82 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cppyy-backend/backend-setup.patch
+ create mode 100644 pkgs/development/python-modules/cppyy-backend/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377524
-base-commit: 2ba6948605b411bba634c448342ad1fc77adfe25
+diff --git a/pkgs/development/python-modules/cppyy-backend/backend-setup.patch b/pkgs/development/python-modules/cppyy-backend/backend-setup.patch
+new file mode 100644
+index 000000000000..5d247eb86602
+--- /dev/null
++++ b/pkgs/development/python-modules/cppyy-backend/backend-setup.patch
+@@ -0,0 +1,24 @@
++diff --git a/clingwrapper/setup.py b/clingwrapper/setup.py
++index f94d93a..1566b9e 100755
++--- a/clingwrapper/setup.py
+++++ b/clingwrapper/setup.py
++@@ -53,17 +53,10 @@ def _get_config_exec():
++     return [sys.executable, '-m', 'cppyy_backend._cling_config']
++
++ def get_include_path():
++-    config_exec_args = _get_config_exec()
++-    config_exec_args.append('--incdir')
++-    cli_arg = subprocess.check_output(config_exec_args)
++-    return cli_arg.decode("utf-8").strip()
+++    %includes_placeholder%
++
++ def get_cflags():
++-    config_exec_args = _get_config_exec()
++-    config_exec_args.append('--auxcflags')
++-    cli_arg = subprocess.check_output(config_exec_args)
++-    return cli_arg.decode("utf-8").strip()
++-
+++    %cflags_placeholder%
++
++ #
++ # customized commands
+diff --git a/pkgs/development/python-modules/cppyy-backend/default.nix b/pkgs/development/python-modules/cppyy-backend/default.nix
+new file mode 100644
+index 000000000000..e9b49e36eba2
+--- /dev/null
++++ b/pkgs/development/python-modules/cppyy-backend/default.nix
+@@ -0,0 +1,58 @@
++{
++  lib,
++  fetchFromGitHub,
++  pkg-config,
++  cmake,
++  cppyy-cling,
++  setuptools,
++  buildPythonPackage,
++  stdenv,
++  python,
++  pip,
++}:
++buildPythonPackage rec {
++  pname = "cppyy-backend";
++  version = "1.15.3";
++
++  src = fetchFromGitHub {
++    owner = "wlav";
++    repo = "cppyy-backend";
++    rev = "clingwrapper-${version}";
++    hash = "sha256-XTocvkAT5fKH49BnNjnv6ASWU7YGlotKqRMRZrN5HhA=";
++  };
++
++  patches = [
++    ./backend-setup.patch
++  ];
++
++  nativeBuildInputs = [
++    setuptools
++    cmake
++    cppyy-cling
++    pip
++  ];
++
++  propagatedBuildInputs = [ cppyy-cling ];
++
++  configurePhase = ''
++    cd clingwrapper
++    sed -i "s|%includes_placeholder%|return '\${cppyy-cling}/${python.sitePackages}/cppyy_backend/include'|" setup.py
++    sed -i "s|%cflags_placeholder%|return '${lib.optionalString stdenv.hostPlatform.isLinux "-pthread"} -std=c++2a'|" setup.py
++  '';
++
++  installPhase = ''
++    mkdir -p $out
++    env PIP_PREFIX=$out pip install dist/*.whl --no-use-pep517 --no-deps
++  '';
++
++  dontUseCmakeConfigure = true;
++
++  pythonImportsCheck = [ "cppyy_backend" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/wlav/cppyy-backend/blob/master/clingwrapper/";
++    description = "C/C++ wrapper for Cling";
++    license = licenses.bsd3Lbnl;
++    maintainers = with maintainers; [ kittywitch ];
++  };
++}

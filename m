@@ -1,47 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bacon: 3.9.0 -> 3.9.1
-Date: Tue, 28 Jan 2025 13:37:44 +0000
-Message-ID: <377529.c2619031382@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jan 2025 13:39:04 +0000
+Message-ID: <377529.merged.1738071544@nixpkgs.nixlore.dev>
 In-Reply-To: <377529@nixpkgs.nixlore.dev>
 References: <377529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377529#issuecomment-2619031382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377529
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 377529`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bacon
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bacon
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- bacon
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- bacon
+Merged into master as 7959a5304c8d79d38cace4a18094fa7c282ec7c0.

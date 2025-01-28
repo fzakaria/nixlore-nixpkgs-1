@@ -1,27 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages.tblgen: fix build on darwin
-Date: Tue, 28 Jan 2025 15:34:09 +0000
-Message-ID: <377225.rc1932395242@nixpkgs.nixlore.dev>
-In-Reply-To: <377225.rc1930704334@nixpkgs.nixlore.dev>
-References: <377225@nixpkgs.nixlore.dev> <377225.rc1930704334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astal.io: 0-unstable-2025-01-13 -> 0-unstable-2025-01-23
+Date: Tue, 28 Jan 2025 15:37:15 +0000
+Message-ID: <377124.merged.1738078635@nixpkgs.nixlore.dev>
+In-Reply-To: <377124@nixpkgs.nixlore.dev>
+References: <377124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377225#discussion_r1932395242
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377124
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/tblgen.nix b/pkgs/development/compilers/llvm/common/tblgen.nix
-> @@ -78,27 +79,37 @@ let
-> [...]
-> +          )
-> +        }"
-> +      ]
-> +      # LLDB test suite requires libc++ on darwin, but we need compile only lldb-tblgen
-> +      # These flags are needed only for evaluating the CMake file.
-> +      ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +        "-DLLDB_INCLUDE_TESTS=OFF"
-> +        "-DLIBXML2_INCLUDE_DIR=/non-existent"
-
-I meant `LIBXML2_INCLUDE_DIR`, specifically. `LLDB_INCLUDE_TESTS=OFF` was enough in my testing.
+Merged into master as 440e0a579205f3d6522357cb36fd2e8100f13942.

@@ -1,114 +1,87 @@
 From: "Kat Inskip" <kat@inskip.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/19] python3Packages.cppyy-backend: init at 1.15.3
-Date: Tue, 28 Jan 2025 10:32:28 +0000
-Message-ID: <377524.patch.8b6fce80d896@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/19] python3Packages.cppyy-cling: init at 6.32.8
+Date: Tue, 28 Jan 2025 10:32:29 +0000
+Message-ID: <377524.patch.c61e0630cb93@nixpkgs.nixlore.dev>
 In-Reply-To: <377524@nixpkgs.nixlore.dev>
 References: <377524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377524/commits/8b6fce80d8968efc30c238b2aa3fcbd7a83ddfa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377524/commits/c61e0630cb93002acf9d70df7c4e76aa00949dee
 X-GitHub-Login: kittywitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cppyy-backend/backend-setup.patch         | 24 ++++++++
- .../python-modules/cppyy-backend/default.nix  | 58 +++++++++++++++++++
- 2 files changed, 82 insertions(+)
- create mode 100644 pkgs/development/python-modules/cppyy-backend/backend-setup.patch
- create mode 100644 pkgs/development/python-modules/cppyy-backend/default.nix
+ .../python-modules/cppyy-cling/default.nix    | 63 +++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cppyy-cling/default.nix
 
-diff --git a/pkgs/development/python-modules/cppyy-backend/backend-setup.patch b/pkgs/development/python-modules/cppyy-backend/backend-setup.patch
+diff --git a/pkgs/development/python-modules/cppyy-cling/default.nix b/pkgs/development/python-modules/cppyy-cling/default.nix
 new file mode 100644
-index 000000000000..5d247eb86602
+index 000000000000..de844fd1fda9
 --- /dev/null
-+++ b/pkgs/development/python-modules/cppyy-backend/backend-setup.patch
-@@ -0,0 +1,24 @@
-+diff --git a/clingwrapper/setup.py b/clingwrapper/setup.py
-+index f94d93a..1566b9e 100755
-+--- a/clingwrapper/setup.py
-++++ b/clingwrapper/setup.py
-+@@ -53,17 +53,10 @@ def _get_config_exec():
-+     return [sys.executable, '-m', 'cppyy_backend._cling_config']
-+
-+ def get_include_path():
-+-    config_exec_args = _get_config_exec()
-+-    config_exec_args.append('--incdir')
-+-    cli_arg = subprocess.check_output(config_exec_args)
-+-    return cli_arg.decode("utf-8").strip()
-++    %includes_placeholder%
-+
-+ def get_cflags():
-+-    config_exec_args = _get_config_exec()
-+-    config_exec_args.append('--auxcflags')
-+-    cli_arg = subprocess.check_output(config_exec_args)
-+-    return cli_arg.decode("utf-8").strip()
-+-
-++    %cflags_placeholder%
-+
-+ #
-+ # customized commands
-diff --git a/pkgs/development/python-modules/cppyy-backend/default.nix b/pkgs/development/python-modules/cppyy-backend/default.nix
-new file mode 100644
-index 000000000000..e9b49e36eba2
---- /dev/null
-+++ b/pkgs/development/python-modules/cppyy-backend/default.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/development/python-modules/cppyy-cling/default.nix
+@@ -0,0 +1,63 @@
 +{
 +  lib,
 +  fetchFromGitHub,
-+  pkg-config,
++  fetchurl,
 +  cmake,
-+  cppyy-cling,
 +  setuptools,
 +  buildPythonPackage,
-+  stdenv,
-+  python,
-+  pip,
++  rootVersion ? "6.32.08",
 +}:
 +buildPythonPackage rec {
-+  pname = "cppyy-backend";
-+  version = "1.15.3";
++  pname = "cppyy-cling";
++  version = "6.32.8";
 +
-+  src = fetchFromGitHub {
-+    owner = "wlav";
-+    repo = "cppyy-backend";
-+    rev = "clingwrapper-${version}";
-+    hash = "sha256-XTocvkAT5fKH49BnNjnv6ASWU7YGlotKqRMRZrN5HhA=";
-+  };
-+
-+  patches = [
-+    ./backend-setup.patch
-+  ];
++  sourceRoot = ".";
++  srcs =
++    let
++      clingwrapper = fetchFromGitHub {
++        owner = "wlav";
++        repo = "cppyy-backend";
++        rev = "cppyy-cling-${version}";
++        hash = "sha256-XTocvkAT5fKH49BnNjnv6ASWU7YGlotKqRMRZrN5HhA=";
++      };
++      cern-root = fetchurl {
++        url = "https://root.cern/download/root_v${rootVersion}.source.tar.gz";
++        hash = "sha256-Ka1JRact/xoAnDJqZbb6XuJHhJiCMlHTzvhqLL63eyc=";
++      };
++    in
++    [
++      clingwrapper
++      cern-root
++    ];
 +
 +  nativeBuildInputs = [
-+    setuptools
 +    cmake
-+    cppyy-cling
-+    pip
 +  ];
 +
-+  propagatedBuildInputs = [ cppyy-cling ];
++  propagatedBuildInputs = [
++    setuptools
++  ];
 +
-+  configurePhase = ''
-+    cd clingwrapper
-+    sed -i "s|%includes_placeholder%|return '\${cppyy-cling}/${python.sitePackages}/cppyy_backend/include'|" setup.py
-+    sed -i "s|%cflags_placeholder%|return '${lib.optionalString stdenv.hostPlatform.isLinux "-pthread"} -std=c++2a'|" setup.py
-+  '';
++  patchPhase = ''
++    # facilitate generation of compiledata.h
++    patchShebangs source/cling/src/build/unix/compiledata.sh
 +
-+  installPhase = ''
-+    mkdir -p $out
-+    env PIP_PREFIX=$out pip install dist/*.whl --no-use-pep517 --no-deps
++    # https://github.com/wlav/cppyy-backend/blob/master/cling/create_src_directory.py#L39
++    # Give build process the CERN root tarball due to sandbox
++    mkdir -p source/cling/releases
++    tar czf root_v${rootVersion}.source.tar.gz root-${rootVersion}
++    cp root_v${rootVersion}.source.tar.gz source/cling/releases/
++    cd source/cling
++    python setup.py egg_info
++    python create_src_directory.py
 +  '';
 +
 +  dontUseCmakeConfigure = true;
 +
-+  pythonImportsCheck = [ "cppyy_backend" ];
-+
 +  meta = with lib; {
-+    homepage = "https://github.com/wlav/cppyy-backend/blob/master/clingwrapper/";
-+    description = "C/C++ wrapper for Cling";
++    homepage = "https://github.com/wlav/cppyy-backend/blob/master/cling/";
++    description = "Re-packaged Cling, as backend for cppyy";
 +    license = licenses.bsd3Lbnl;
 +    maintainers = with maintainers; [ kittywitch ];
 +  };

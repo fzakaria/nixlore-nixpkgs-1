@@ -1,25 +1,30 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfs: revamp and test compatible Kernel versions
-Date: Sat, 25 Jan 2025 19:13:09 +0000
-Message-ID: <352399.rc1929595587@nixpkgs.nixlore.dev>
-In-Reply-To: <352399.rc1886809338@nixpkgs.nixlore.dev>
-References: <352399@nixpkgs.nixlore.dev> <352399.rc1886809338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.librem-ec-acpi: init
+Date: Tue, 28 Jan 2025 13:55:26 +0000
+Message-ID: <352070.rc1932211850@nixpkgs.nixlore.dev>
+In-Reply-To: <352070.patch.7350882f54f3@nixpkgs.nixlore.dev>
+References: <352070@nixpkgs.nixlore.dev> <352070.patch.7350882f54f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352399#discussion_r1929595587
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352070#discussion_r1932211850
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
-> @@ -46,7 +46,9 @@ let
->        extraLongDescription ? "",
->        extraPatches ? [ ],
->        rev ? "zfs-${version}",
-> -      kernelCompatible ? null,
-> +      kernelMinSupportedMajorMinor,
-> +      kernelMaxSupportedMajorMinor,
-> +      kernelMaxBuildableMajorMinor ? kernelMaxSupportedMajorMinor, # Only use for pre-release ZFS
+> diff --git a/pkgs/os-specific/linux/purism/librem-ec-acpi/default.nix b/pkgs/os-specific/linux/purism/librem-ec-acpi/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://source.puri.sm/nicole.faerber/librem-ec-acpi-dkms";
+> +    maintainers = [ maintainers.sjamaan ];
+> +    license = lib.licenses.gpl2Only;
+> +    description = "Kernel module for the Purism Librem EC ACPI DKMS";
+> +    platforms = platforms.linux;
 
-My initial thought is that it’s just for `zfs_unstable` (as we’ve implicitly had this in the past, but now with this the “…MaxSupported…` is verified against the code, so isn’t sufficient). But I’m also fine with adding it to the wiki, along with the other unsupported-or-not-recommended-but-doable stuff.
+```suggestion
+    platforms = [ "x86_64-linux" ];
+```
+The hardware is only made for x86

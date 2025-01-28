@@ -1,30 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vanguards: init at 0.3.1
-Date: Tue, 28 Jan 2025 13:42:37 +0000
-Message-ID: <377105.rc1932188868@nixpkgs.nixlore.dev>
-In-Reply-To: <377105.patch.e5c691f343ae@nixpkgs.nixlore.dev>
-References: <377105@nixpkgs.nixlore.dev> <377105.patch.e5c691f343ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: don't build generated plugins on hydra
+Date: Tue, 28 Jan 2025 13:43:05 +0000
+Message-ID: <377508.c2619044070@nixpkgs.nixlore.dev>
+In-Reply-To: <377508@nixpkgs.nixlore.dev>
+References: <377508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377105#discussion_r1932188868
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377508#issuecomment-2619044070
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/vanguards/package.nix b/pkgs/by-name/va/vanguards/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +      'import stem.response.events' 'import stem.socket; import stem.control; import stem.response.events'
-> +  '';
-> +
-> +  meta = {
-> +    maintainers = with lib.maintainers; [ ForgottenBeast ];
-> +    mainProgram = "vanguards";
-> +    license = lib.licenses.mit;
-> +    description = ''
+> Then I propose to block this pull request by [Mic92/nixpkgs-review#430](https://github.com/Mic92/nixpkgs-review/issues/430) which would add something like `--build-namespace vimPlugins`
 
-```suggestion
-    description = "Protects TOR hidden services against guard node attacks";
-    longDescription = ''
-```
+So this is something that has to be implemented in `nixpkgs-review` ? Let's re-open the issue then, no ?

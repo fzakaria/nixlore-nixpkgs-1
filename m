@@ -1,25 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Modular services
-Date: Mon, 27 Jan 2025 23:57:22 +0000
-Message-ID: <372170.c2617218858@nixpkgs.nixlore.dev>
-In-Reply-To: <372170@nixpkgs.nixlore.dev>
-References: <372170@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python312Packages.tree-sitter on aarch64-linux
+Date: Tue, 28 Jan 2025 00:58:39 +0000
+Message-ID: <372375.c2617358770@nixpkgs.nixlore.dev>
+In-Reply-To: <372375@nixpkgs.nixlore.dev>
+References: <372375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372170#issuecomment-2617218858
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372375#issuecomment-2617358770
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-interesting perspective... i specifically thought that test highlighted why this PR needs some work to really become useful
+I wanted to wait with reporting to upstream until we narrowed down the changes, and turns out it was gcc14: 2113dc2020181400045527fac221a30d42100a64 is the first bad commit
 
-> I invite you to collaborate on modular services
-
-maybe @roberth was also hoping for more from this PR before merging, or maybe i am extrapolating there 🤷‍♂️ 
-
-as far as optimistic merging goes... there is nothing wrong with what is in this PR of course, it is great work, i just think that for small effort of adding a single additional feature i listed here it is easy enough to wait - i have full confidence in the energy of this community
-
----
-
-in conclusion i am simply sharing my opinion and have no real problem with merging this PR whenever, i just see it as a (small) lost opportunity - either way thanks for your comments 🙇‍♂️
+Until a patch is made, I think we should pin to gcc13.

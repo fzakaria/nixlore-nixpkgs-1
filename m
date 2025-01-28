@@ -1,32 +1,19 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] blueberry: fix cross compilation
-Date: Tue, 28 Jan 2025 15:06:06 +0000
-Message-ID: <376884.c2619268536@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jan 2025 15:14:05 +0000
+Message-ID: <376884.r2578592220@nixpkgs.nixlore.dev>
 In-Reply-To: <376884@nixpkgs.nixlore.dev>
 References: <376884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376884#issuecomment-2619268536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376884#pullrequestreview-2578592220
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+blueberry still works and cross is fixed (riscv64)
 
-Command: `nixpkgs-review pr 376884`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- blueberry
-- budgie-control-center
-- budgie-control-center.debug
-- gnome-bluetooth_1_0
-- gnome-bluetooth_1_0.dev
-- gnome-bluetooth_1_0.devdoc
-- gnome-bluetooth_1_0.man
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

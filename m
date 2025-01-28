@@ -1,97 +1,51 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "evilbulgarian" <evilbulgarian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] qownnotes: switch to finalAttrs
-Date: Tue, 28 Jan 2025 20:50:11 +0000
-Message-ID: <377623.patch.3b92f76bc536@nixpkgs.nixlore.dev>
-In-Reply-To: <377623@nixpkgs.nixlore.dev>
-References: <377623@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Backport_to_Stable:_rtorrent_0.10.0_=E2=86=92_0.15.1?=
+Date: Tue, 28 Jan 2025 20:57:30 +0000
+Message-ID: <377624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377623/commits/3b92f76bc53659705dcd2e94f009a696713d5011
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377624
+X-GitHub-Login: evilbulgarian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qo/qownnotes/package.nix | 35 ++++++++++++---------------
- 1 file changed, 16 insertions(+), 19 deletions(-)
+### Package name
 
-diff --git a/pkgs/by-name/qo/qownnotes/package.nix b/pkgs/by-name/qo/qownnotes/package.nix
-index eedc69cf2453..d738a084f31d 100644
---- a/pkgs/by-name/qo/qownnotes/package.nix
-+++ b/pkgs/by-name/qo/qownnotes/package.nix
-@@ -14,16 +14,13 @@
-   nix-update-script,
- }:
- 
--let
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "qownnotes";
-   appname = "QOwnNotes";
-   version = "25.1.6";
--in
--stdenv.mkDerivation {
--  inherit pname version;
- 
-   src = fetchurl {
--    url = "https://github.com/pbek/QOwnNotes/releases/download/v${version}/qownnotes-${version}.tar.xz";
-+    url = "https://github.com/pbek/QOwnNotes/releases/download/v${finalAttrs.version}/qownnotes-${finalAttrs.version}.tar.xz";
-     hash = "sha256-EmkOuxXH7XSpWrw3rtLPQ4XCX93RDbhnUR1edsNVJLk=";
-   };
- 
-@@ -54,28 +51,28 @@ stdenv.mkDerivation {
-   # Install shell completion on Linux (with xvfb-run)
-   postInstall =
-     lib.optionalString stdenv.hostPlatform.isLinux ''
--      installShellCompletion --cmd ${appname} \
--        --bash <(xvfb-run $out/bin/${appname} --completion bash) \
--        --fish <(xvfb-run $out/bin/${appname} --completion fish)
--      installShellCompletion --cmd ${pname} \
--        --bash <(xvfb-run $out/bin/${appname} --completion bash) \
--        --fish <(xvfb-run $out/bin/${appname} --completion fish)
-+      installShellCompletion --cmd ${finalAttrs.appname} \
-+        --bash <(xvfb-run $out/bin/${finalAttrs.appname} --completion bash) \
-+        --fish <(xvfb-run $out/bin/${finalAttrs.appname} --completion fish)
-+      installShellCompletion --cmd ${finalAttrs.pname} \
-+        --bash <(xvfb-run $out/bin/${finalAttrs.appname} --completion bash) \
-+        --fish <(xvfb-run $out/bin/${finalAttrs.appname} --completion fish)
-     ''
-     # Install shell completion on macOS
-     + lib.optionalString stdenv.isDarwin ''
--      installShellCompletion --cmd ${pname} \
--        --bash <($out/bin/${appname} --completion bash) \
--        --fish <($out/bin/${appname} --completion fish)
-+      installShellCompletion --cmd ${finalAttrs.pname} \
-+        --bash <($out/bin/${finalAttrs.appname} --completion bash) \
-+        --fish <($out/bin/${finalAttrs.appname} --completion fish)
-     ''
-     # Create a lowercase symlink for Linux
-     + lib.optionalString stdenv.hostPlatform.isLinux ''
--      ln -s $out/bin/${appname} $out/bin/${pname}
-+      ln -s $out/bin/${finalAttrs.appname} $out/bin/${finalAttrs.pname}
-     ''
-     # Rename application for macOS as lowercase binary
-     + lib.optionalString stdenv.hostPlatform.isDarwin ''
-       # Prevent "same file" error
--      mv $out/bin/${appname} $out/bin/${pname}.bin
--      mv $out/bin/${pname}.bin $out/bin/${pname}
-+      mv $out/bin/${finalAttrs.appname} $out/bin/${finalAttrs.pname}.bin
-+      mv $out/bin/${finalAttrs.pname}.bin $out/bin/${finalAttrs.pname}
-     '';
- 
-   # Tests QOwnNotes using the NixOS module by launching xterm:
-@@ -95,7 +92,7 @@ stdenv.mkDerivation {
-     description = "Plain-text file notepad and todo-list manager with markdown support and Nextcloud/ownCloud integration";
-     homepage = "https://www.qownnotes.org/";
-     changelog = "https://www.qownnotes.org/changelog.html";
--    downloadPage = "https://github.com/pbek/QOwnNotes/releases/tag/v${version}";
-+    downloadPage = "https://github.com/pbek/QOwnNotes/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.gpl2Only;
-     maintainers = with lib.maintainers; [
-       pbek
-@@ -104,4 +101,4 @@ stdenv.mkDerivation {
-     ];
-     platforms = lib.platforms.unix;
-   };
--}
-+})
+rtorrent
+
+### Version in unstable
+
+0.15.1
+
+### Version in stable
+
+0.10.0
+
+### Reasoning for backport
+
+Stability issues with 0.10.0
+
+### Notify maintainers
+
+@ebzzry @codyopel @thiagokokada 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this backport does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+in%3Atitle+backport).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+port+to+stable%22+).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/377624

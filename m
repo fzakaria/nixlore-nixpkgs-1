@@ -1,27 +1,29 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colorstorm: 2.0.0 -> 2.0.0-unstable-2025-01-17
-Date: Tue, 28 Jan 2025 08:42:46 +0000
-Message-ID: <377279.rc1931741873@nixpkgs.nixlore.dev>
-In-Reply-To: <377279.rc1931735184@nixpkgs.nixlore.dev>
-References: <377279@nixpkgs.nixlore.dev> <377279.rc1931735184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mmtui: init at 0.1.1
+Date: Tue, 28 Jan 2025 08:43:13 +0000
+Message-ID: <377364.rc1931742389@nixpkgs.nixlore.dev>
+In-Reply-To: <377364.patch.1d706ae8086e@nixpkgs.nixlore.dev>
+References: <377364@nixpkgs.nixlore.dev> <377364.patch.1d706ae8086e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377279#discussion_r1931741873
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377364#discussion_r1931742389
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/colorstorm/package.nix b/pkgs/by-name/co/colorstorm/package.nix
-> @@ -2,30 +2,39 @@
+> diff --git a/pkgs/by-name/mm/mmtui/package.nix b/pkgs/by-name/mm/mmtui/package.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +    hash = "sha256-6D+aNcjJksv7E9RJB9fnzgzvGoUPXV4Shz5wLu5YHtg=";
->    };
->  
-> +  patches = [
-> +    # Fixes a use-after-free segfault.
-> +    # See https://github.com/benbusby/colorstorm/pull/15#discussion_r1930406581
-> +    # and upstream PR https://github.com/NixOS/nixpkgs/pull/377279
-> +    ./0001-fix-segfault.patch
+> +
+> +  cargoHash = "sha256-PQaS5aXG6MCVOKfM6Y7dvAd8BA/8BJQvnXTgitMwtf8=";
+> +
+> +  nativeBuildInputs = [
+> +    rustPlatform.bindgenHook
+> +  ];
+> +
+> +  passthru.updateScript = gitUpdater { };
 
-it depends on how critical/big project is, in this case I would say adding a file to nixpkgs repo is not worth it
+```suggestion
+  passthru.updateScript = nix-update-script { };
+```

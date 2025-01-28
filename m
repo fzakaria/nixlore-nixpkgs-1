@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: adopt hypr ecosytem by Hyprland team
-Date: Tue, 28 Jan 2025 17:33:52 +0000
-Message-ID: <377586.merged.1738085632@nixpkgs.nixlore.dev>
-In-Reply-To: <377586@nixpkgs.nixlore.dev>
-References: <377586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.bindep: 2.11.0 -> 2.12.0
+Date: Tue, 28 Jan 2025 17:34:36 +0000
+Message-ID: <377581.merged.1738085676@nixpkgs.nixlore.dev>
+In-Reply-To: <377581@nixpkgs.nixlore.dev>
+References: <377581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377586
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377581
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad9367061b292f5b954ff4cd690686f77de2e22d.
+Merged into master as a75199e33ae1c780bc5e4b5fc481ada8e956ee54.

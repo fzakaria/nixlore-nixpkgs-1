@@ -1,21 +1,27 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Shavyn" <Shavyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bird: 2.16.1 -> 3.0.1
-Date: Tue, 28 Jan 2025 13:32:52 +0000
-Message-ID: <376493.c2619010638@nixpkgs.nixlore.dev>
-In-Reply-To: <376493@nixpkgs.nixlore.dev>
-References: <376493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snx-rs: 2.2.3 -> 2.9.0
+Date: Tue, 28 Jan 2025 14:15:12 +0000
+Message-ID: <376344.rc1932246922@nixpkgs.nixlore.dev>
+In-Reply-To: <376344.rc1930029119@nixpkgs.nixlore.dev>
+References: <376344@nixpkgs.nixlore.dev> <376344.rc1930029119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376493#issuecomment-2619010638
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376344#discussion_r1932246922
+X-GitHub-Login: Shavyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, good to know that there is the possibility of it proposing the same bump.
+> diff --git a/pkgs/by-name/sn/snx-rs/package.nix b/pkgs/by-name/sn/snx-rs/package.nix
+> @@ -1,51 +1,74 @@
+> [...]
+>      libsoup_3
+> +    openssl
+>      webkitgtk_4_1
+>    ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace $cargoDepsCopy/libappindicator-sys-*/src/lib.rs \
+> +      --replace "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
 
-Hoewer apparently only accounts with write permissions are allowed to mark foreign PRs as a draft: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-stage-of-a-pull-request
-
-Simple triage permissions don't seem to suffice for that.
-
-So i guess there would need to be some bot command to do it.
+Resolving as this has been added in latest commit.

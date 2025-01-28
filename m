@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Creative-Difficulty" <Creative-Difficulty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_schismtracker_20240809_=E2=86=92_20241226?=
-Date: Tue, 28 Jan 2025 09:43:35 +0000
-Message-ID: <373016.closed.1738057415@nixpkgs.nixlore.dev>
-In-Reply-To: <373016@nixpkgs.nixlore.dev>
-References: <373016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Added new Game pkg for War Thunder, an MMO tank/plane/warship simulator with a native linux client.
+Date: Tue, 28 Jan 2025 14:10:54 +0000
+Message-ID: <372991.c2619115073@nixpkgs.nixlore.dev>
+In-Reply-To: <372991@nixpkgs.nixlore.dev>
+References: <372991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373016
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372991#issuecomment-2619115073
+X-GitHub-Login: Creative-Difficulty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Any updates on this? I also found this  @Mephist0phel3s

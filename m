@@ -1,37 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libmcrypt: fix build with gcc14
-Date: Tue, 28 Jan 2025 22:27:02 +0000
-Message-ID: <377633.patch.f17dcb74dbfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] stegseek: mark broken on darwin, only test on x86_64-linux
+Date: Tue, 28 Jan 2025 22:27:03 +0000
+Message-ID: <377633.patch.4b1f224bfa8a@nixpkgs.nixlore.dev>
 In-Reply-To: <377633@nixpkgs.nixlore.dev>
 References: <377633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377633/commits/f17dcb74dbfe8fff902d0bf0034720498e58ce2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377633/commits/4b1f224bfa8afd559f45059252a62ea540e2d2bb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cb11cca0f4ecc6f60bd7970637e464c31c1bf437)
+(cherry picked from commit 3022e6283067b6b7c0a07df434c1ff17b06ce4e7)
 ---
- pkgs/by-name/li/libmcrypt/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/st/stegseek/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/li/libmcrypt/package.nix b/pkgs/by-name/li/libmcrypt/package.nix
-index 372c1cc87d38..8d5118c8643f 100644
---- a/pkgs/by-name/li/libmcrypt/package.nix
-+++ b/pkgs/by-name/li/libmcrypt/package.nix
-@@ -25,9 +25,10 @@ stdenv.mkDerivation rec {
-       "ac_cv_func_realloc_0_nonnull=yes"
-     ];
+diff --git a/pkgs/by-name/st/stegseek/package.nix b/pkgs/by-name/st/stegseek/package.nix
+index ed7868e99669..12416129daa6 100644
+--- a/pkgs/by-name/st/stegseek/package.nix
++++ b/pkgs/by-name/st/stegseek/package.nix
+@@ -31,9 +31,11 @@ stdenv.mkDerivation rec {
+     zlib
+   ];
  
--  env = lib.optionalAttrs stdenv.cc.isClang {
--    NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration -Wno-implicit-int";
--  };
-+  env.NIX_CFLAGS_COMPILE = toString [
-+    "-Wno-implicit-function-declaration"
-+    "-Wno-implicit-int"
-+  ];
+-  doCheck = true;
++  # tests get stuck on aarch64-linux
++  doCheck = stdenv.isx86_64 && stdenv.isLinux;
  
-   meta = {
-     description = "Replacement for the old crypt() package and crypt(1) command, with extensions";
+   meta = with lib; {
++    broken = stdenv.isDarwin;
+     description = "Tool to crack steganography";
+     longDescription = ''
+       Stegseek is a lightning fast steghide cracker that can be

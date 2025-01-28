@@ -1,36 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] saga: 9.7.1 -> 9.7.2
-Date: Tue, 28 Jan 2025 08:22:14 +0000
-Message-ID: <377505.patch.1182b8e30304@nixpkgs.nixlore.dev>
-In-Reply-To: <377505@nixpkgs.nixlore.dev>
-References: <377505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] command-injection-tester: init at dbcf85f
+Date: Tue, 28 Jan 2025 08:25:23 +0000
+Message-ID: <377489.rc1931716543@nixpkgs.nixlore.dev>
+In-Reply-To: <377489@nixpkgs.nixlore.dev>
+References: <377489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377505/commits/1182b8e303040ae25591f3967263749f947d35a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377489#discussion_r1931716543
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/saga/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -963,6 +963,8 @@ with pkgs;
+>  
+>    bikeshed = python3Packages.callPackage ../applications/misc/bikeshed { };
+>  
+> +  command-injection-tester = python3Packages.callPackage ../applications/misc/command-injection-tester { };
+> +
 
-diff --git a/pkgs/by-name/sa/saga/package.nix b/pkgs/by-name/sa/saga/package.nix
-index d73a00dcd7bb..ce6b0a4e8221 100644
---- a/pkgs/by-name/sa/saga/package.nix
-+++ b/pkgs/by-name/sa/saga/package.nix
-@@ -34,11 +34,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "saga";
--  version = "9.7.1";
-+  version = "9.7.2";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/saga-gis/saga-${version}.tar.gz";
--    hash = "sha256-ZPJ8OlVEqG/jmRaA7BJRsw3b1X/3tKtRcYTXqfGdJ0I=";
-+    hash = "sha256-1nWpFGRBS49uzKl7m/4YWFI+3lvm2zKByYpR9llxsgY=";
-   };
- 
-   sourceRoot = "saga-${version}/saga-gis";
+```suggestion
+```
+
+New packages should go to [`pkgs/by-name`](https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name)

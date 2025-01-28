@@ -1,32 +1,44 @@
 From: "Kat Inskip" <kat@inskip.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/19] python3Packages.cpycppyy: pre and postConfigure hooks
-Date: Tue, 28 Jan 2025 10:32:37 +0000
-Message-ID: <377524.patch.f25f7d8b7f9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/19] python3Packages.cppyy-cling: fix DarwinTools dependency
+Date: Tue, 28 Jan 2025 10:32:38 +0000
+Message-ID: <377524.patch.aeb8ea2365e7@nixpkgs.nixlore.dev>
 In-Reply-To: <377524@nixpkgs.nixlore.dev>
 References: <377524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377524/commits/f25f7d8b7f9e2d57a84cc34d39c9756d0c2d09be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377524/commits/aeb8ea2365e7ee5635aacf9176d469c40d858eec
 X-GitHub-Login: kittywitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cpycppyy/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/cppyy-cling/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cpycppyy/default.nix b/pkgs/development/python-modules/cpycppyy/default.nix
-index d3b58b9d4ad5..24ffece81610 100644
---- a/pkgs/development/python-modules/cpycppyy/default.nix
-+++ b/pkgs/development/python-modules/cpycppyy/default.nix
-@@ -45,7 +45,9 @@ buildPythonPackage rec {
-   dontUseCmakeConfigure = true;
+diff --git a/pkgs/development/python-modules/cppyy-cling/default.nix b/pkgs/development/python-modules/cppyy-cling/default.nix
+index 539953d938c7..a6408c27233e 100644
+--- a/pkgs/development/python-modules/cppyy-cling/default.nix
++++ b/pkgs/development/python-modules/cppyy-cling/default.nix
+@@ -37,7 +37,9 @@ buildPythonPackage rec {
  
-   configurePhase = ''
-+    runHook preConfigure
-     sed -i "s|%cflags_placeholder%|return '${lib.optionalString stdenv.hostPlatform.isLinux "-pthread"} -std=c++2a'|" setup.py
-+    runHook postConfigure
-   '';
+   nativeBuildInputs = [
+     cmake
+-  ];
++  ] ++ (lib.optionals stdenv.hostPlatform.isDarwin [
++    darwin.DarwinTools
++  ]);
  
-   pipInstallFlags = [
+   propagatedBuildInputs = [
+     setuptools
+@@ -45,9 +47,7 @@ buildPythonPackage rec {
+ 
+   buildInputs = [
+     zlib
+-  ] ++ (lib.optionals stdenv.hostPlatform.isDarwin [
+-    darwin.DarwinTools
+-  ]);
++  ];
+ 
+   patches = [
+     ./cling-setup.patch

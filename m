@@ -1,26 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcv-rack: 2.5.1 -> 2.6.0
-Date: Tue, 28 Jan 2025 21:25:57 +0000
-Message-ID: <377605.c2620088005@nixpkgs.nixlore.dev>
-In-Reply-To: <377605@nixpkgs.nixlore.dev>
-References: <377605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/{systemd-boot,installer}: replace `substituteAll` with `replaceVarsWith`
+Date: Tue, 28 Jan 2025 21:31:01 +0000
+Message-ID: <377620.c2620096444@nixpkgs.nixlore.dev>
+In-Reply-To: <377620@nixpkgs.nixlore.dev>
+References: <377620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377605#issuecomment-2620088005
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377620#issuecomment-2620096444
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 377605`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vcv-rack
+nixpkgs-review has covered the two patches in nixos/installer. Those in nixos/systemd-boot need to be manually tested, e.g. via `nix-build nixos/tests/systemd-boot.nix`. Found two left-overs and removed them.

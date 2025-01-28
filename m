@@ -1,31 +1,33 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stalwart-mail: 0.10.7 -> 0.11.5; stalwart-mail.webadmin: 0.1.20 -> 0.1.24
-Date: Tue, 28 Jan 2025 16:13:08 +0000
-Message-ID: <377252.rc1932462242@nixpkgs.nixlore.dev>
-In-Reply-To: <377252.patch.36e8d9eb9628@nixpkgs.nixlore.dev>
-References: <377252@nixpkgs.nixlore.dev> <377252.patch.36e8d9eb9628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-desktop: 1.11.89 -> 1.11.91
+Date: Tue, 28 Jan 2025 16:13:13 +0000
+Message-ID: <377353.r2578766964@nixpkgs.nixlore.dev>
+In-Reply-To: <377353@nixpkgs.nixlore.dev>
+References: <377353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377252#discussion_r1932462242
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377353#pullrequestreview-2578766964
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stalwart-cli/package.nix b/pkgs/by-name/st/stalwart-cli/package.nix
-> @@ -3,25 +3,33 @@
-> [...]
-> +    "stalwart-cli"
-> +  ];
-> +  cargoTestFlags = [
-> +    "--package"
-> +    "stalwart-cli"
-> +  ];
-> +
-> +  postPatch = ''
+Approved.
 
-Isn't that wrong on all crates, as all are showing 0.11.2 if I saw it correctly. That would lead the module so say 0.11.2 but our package as 0.11.3,.
+`element-desktop` and `element-web` work for me.
 
-Upstream claims that 0.11.3 is equals to 0.11.2 aside a docker build fix (which is possibly not need on our end at all), so IMHO we could also just stay on 0.11.2 (as PR title says anyways)
+## `nixpkgs-review` result
 
-Or we might want to patch all crates then
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377353`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- element-desktop
+- element-web (element-web-unwrapped)
+
+Reviewed-by: Tert0 <Tert0@users.noreply.github.com>

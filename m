@@ -1,17 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.fetchCargoVendor: set strictDeps and dontConfigure by default
-Date: Tue, 28 Jan 2025 11:26:29 +0000
-Message-ID: <377164.r2577928695@nixpkgs.nixlore.dev>
-In-Reply-To: <377164@nixpkgs.nixlore.dev>
-References: <377164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oboete: 0.1.7 -> 0.1.8
+Date: Tue, 28 Jan 2025 11:32:59 +0000
+Message-ID: <377516.r2577945622@nixpkgs.nixlore.dev>
+In-Reply-To: <377516@nixpkgs.nixlore.dev>
+References: <377516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377164#pullrequestreview-2577928695
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377516#pullrequestreview-2577945622
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Reviewed-by: drupol <drupol@users.noreply.github.com>

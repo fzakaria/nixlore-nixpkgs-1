@@ -1,47 +1,74 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "Isidor Zeuner" <nix@quidecco.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] legal-reference-extraction: init at 0-unstable-2021-01-19
-Date: Tue, 28 Jan 2025 22:40:11 +0000
-Message-ID: <377634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] legal-reference-extraction: init at 0-unstable-2021-01-19
+Date: Tue, 28 Jan 2025 22:40:12 +0000
+Message-ID: <377634.patch.2533e2cf15ab@nixpkgs.nixlore.dev>
+In-Reply-To: <377634@nixpkgs.nixlore.dev>
+References: <377634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377634/commits/2533e2cf15aba77cb947edc431ef183f2c542bfe
 X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding `legal-reference-extraction`, a library to annotate references to law sections and case files in German language legal texts.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../legal-reference-extraction/default.nix    | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/legal-reference-extraction/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377634
-base-commit: fbc0dac9f37d1d17d06b3228dd89ed3767e68ee5
+diff --git a/pkgs/development/python-modules/legal-reference-extraction/default.nix b/pkgs/development/python-modules/legal-reference-extraction/default.nix
+new file mode 100644
+index 000000000000..4b2c0d785389
+--- /dev/null
++++ b/pkgs/development/python-modules/legal-reference-extraction/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  nltk,
++}:
++
++buildPythonPackage rec {
++  pname = "legal-reference-extraction";
++  version = "0-unstable-2021-01-19";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "openlegaldata";
++    repo = "legal-reference-extraction";
++    rev = "c862ba02f7ee8bc363ecfebe53ec2b035e4da881";
++    hash = "sha256-NmE0dJD43/94IajxxeQWnnaiTN4M7NNtSoZqLUc4V48=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ nltk ];
++
++  pythonRelaxDeps = [ "nltk" ];
++
++  pythonImportsCheck = [ "refex.extractor" ];
++
++  meta = {
++    description = "legal reference extraction";
++    homepage = "https://github.com/openlegaldata/legal-reference-extraction";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ gm6k ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5a8874b6eeb7..ff1f74054354 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7236,6 +7236,8 @@ self: super: with self; {
+ 
+   legacy-cgi = callPackage ../development/python-modules/legacy-cgi { };
+ 
++  legal-reference-extraction = callPackage ../development/python-modules/legal-reference-extraction { };
++
+   leidenalg = callPackage ../development/python-modules/leidenalg {
+     igraph-c = pkgs.igraph;
+   };

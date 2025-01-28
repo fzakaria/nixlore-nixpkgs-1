@@ -1,49 +1,90 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "larstvei" <larstvei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsi686Linux.libredirect: do no fail on 64-bit inodes
-Date: Tue, 28 Jan 2025 22:56:46 +0000
-Message-ID: <377636.patch.e0d1accdeef5@nixpkgs.nixlore.dev>
-In-Reply-To: <377636@nixpkgs.nixlore.dev>
-References: <377636@nixpkgs.nixlore.dev>
+Subject: pandoc: `pandoc server` responds `Could not find data file data/data/abbreviations`
+Date: Tue, 28 Jan 2025 23:05:39 +0000
+Message-ID: <377637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377636/commits/e0d1accdeef5866226c90032fbdf0197b5d9bb43
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377637
+X-GitHub-Login: larstvei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `pkgsi686Linux.libredirect` tests
-fail on `btrfs` where inodes are outside 32-bit range:
+### Nixpkgs version
 
-    $ nix build --no-link -f. -L pkgsi686Linux.libredirect
-    ...
-    libredirect> test: test.c:95: main: Assertion `stat(TESTPATH, &testsb) != -1' failed.
+- Unstable (25.05)
 
-As libredirect` intends to test 32-bit syscall
-interface let's just skip the overflows.
+### Describe the bug
+
+I am unable to run the `pandoc server` successfully. Any request to the server responds in `Could not find data file data/data/abbreviations`.
+
+### Steps to reproduce
+
+Pandoc server runs without errors:
+```sh
+λ nix run nixpkgs#pandoc -- server
+Starting server on port 3030...
+```
+Then post a simple request:
+```sh
+λ curl -X POST http://localhost:3030 \
+           -H "Content-Type: application/json" \
+           -d '{
+             "text": "# Hello Pandoc",
+             "from": "markdown",
+             "to": "html"
+           }'
+Could not find data file data/data/abbreviations
+```
+### Expected behaviour
+
+Should respond with `<h1 id="hello-pandoc">Hello Pandoc</h1>`
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+I encountered the issue on macOS and have had a friend reproduce it on their Linux system. The problem occurs with `nix run` with `nix-shell -p pandoc` and when installed via nix. The problem does not occur when running a downloaded binary from jgm/pandoc.
+
+Pandoc is configured to be built with [data files embedded](https://github.com/NixOS/nixpkgs/blob/24899eea991218f4cfa678024b0821268b9d9670/pkgs/development/tools/pandoc/default.nix#L9), but this doesn't seem to work.
+
+I originally posed the issue as a discussion in jgm/pandoc: https://github.com/jgm/pandoc/discussions/10024.
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.5.0, macOS 14.5`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/Users/larstvei/.nix-defexpr/channels/nixpkgs`
+
+### Notify maintainers
+
+@maralorn
 ---
- pkgs/by-name/li/libredirect/test.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libredirect/test.c b/pkgs/by-name/li/libredirect/test.c
-index e5685fcb31b7..59a47d8a02ae 100644
---- a/pkgs/by-name/li/libredirect/test.c
-+++ b/pkgs/by-name/li/libredirect/test.c
-@@ -92,11 +92,15 @@ int main(int argc, char *argv[])
- 
-     assert(access(TESTPATH, X_OK) == 0);
- 
--    assert(stat(TESTPATH, &testsb) != -1);
-+    // On EOVERFLOW checks below: when TESTPATH lands on a filesystem
-+    // that requires 64-bit inode values (like btrfs used for a while)
-+    // it will fail on 32-bit systems.
-+
-+    assert(stat(TESTPATH, &testsb) != -1 || errno == EOVERFLOW);
- #ifdef __GLIBC__
-     assert(stat64(TESTPATH, &testsb64) != -1);
- #endif
--    assert(fstatat(123, TESTPATH, &testsb, 0) != -1);
-+    assert(fstatat(123, TESTPATH, &testsb, 0) != -1 || errno == EOVERFLOW);
- #ifdef __GLIBC__
-     assert(fstatat64(123, TESTPATH, &testsb64, 0) != -1);
- #endif
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/377637

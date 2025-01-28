@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.es-client: 8.15.2 -> 8.17.1
-Date: Tue, 28 Jan 2025 20:01:12 +0000
-Message-ID: <377442.merged.1738094472@nixpkgs.nixlore.dev>
-In-Reply-To: <377442@nixpkgs.nixlore.dev>
-References: <377442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.spotinst: 1.207.0 -> 1.208.0
+Date: Tue, 28 Jan 2025 20:04:50 +0000
+Message-ID: <377419.r2579305711@nixpkgs.nixlore.dev>
+In-Reply-To: <377419@nixpkgs.nixlore.dev>
+References: <377419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377419#pullrequestreview-2579305711
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 591e443198282f841fc7e24cc32cde3567a9c090.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

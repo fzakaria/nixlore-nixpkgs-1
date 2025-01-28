@@ -1,15 +1,15 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_pkgs.qownnotes_25.1.5_=E2=86=92_25.1.6?=
-Date: Tue, 28 Jan 2025 20:03:43 +0000
-Message-ID: <377621.c2619949198@nixpkgs.nixlore.dev>
-In-Reply-To: <377621@nixpkgs.nixlore.dev>
-References: <377621@nixpkgs.nixlore.dev>
+Subject: Re: libdbusmenu-gtk2: Build error Pango.PC appears to be empty
+Date: Tue, 28 Jan 2025 20:05:39 +0000
+Message-ID: <377615.c2619952758@nixpkgs.nixlore.dev>
+In-Reply-To: <377615@nixpkgs.nixlore.dev>
+References: <377615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377621#issuecomment-2619949198
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377615#issuecomment-2619952758
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Usually I wait for [r-ryantm](https://github.com/r-ryantm), or you can take this change: https://github.com/pbek/nixcfg/commit/a9c24b8d3151eb068485e91c20585edc7813b7ab
+Unable to reproduce on your 4aa3656, nor on nixos-unstable (852ff1d9e153d8875a83602e03fdef8a63f0ecf8). Are you sure that your pango package is not corrupted? What is in `/nix/store/jjy8ayg5g5jcfxr7h2s74pbyh58v8f2b-pango-1.55.5-dev/lib/pkgconfig/pango.pc`? Try [verifying the store path](https://nix.dev/manual/nix/2.24/command-ref/nix-store/repair-path).

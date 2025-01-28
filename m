@@ -1,15 +1,60 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "minhtrancccp" <minhtrancccp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poetryPlugins.poetry-plugin-up: 0.8.0 -> 0.9.0
-Date: Tue, 28 Jan 2025 06:54:57 +0000
-Message-ID: <377436.merged.1738047297@nixpkgs.nixlore.dev>
-In-Reply-To: <377436@nixpkgs.nixlore.dev>
-References: <377436@nixpkgs.nixlore.dev>
+Subject: Package request: play
+Date: Tue, 28 Jan 2025 07:00:18 +0000
+Message-ID: <377496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377436
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377496
+X-GitHub-Login: minhtrancccp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01663e38020a9696d7f39c48ca3753f8bf24f519.
+### Nixpkgs version
+
+- Unstable (25.05)
+
+### Describe the package
+
+A TUI playground to experiment with your favorite programs, such as grep, sed, awk, jq and yq 
+
+### Upstream homepage
+
+_No response_
+
+### Source URL
+
+https://github.com/paololazzari/play
+
+### License
+
+Apache License 2.0
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/377496

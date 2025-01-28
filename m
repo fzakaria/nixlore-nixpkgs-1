@@ -1,34 +1,49 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] rustc: mark broken for LLVM stdenv
-Date: Tue, 28 Jan 2025 17:05:06 +0000
-Message-ID: <377592.patch.84c078d5f9af@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python313Packages.netbox-interface-synchronization: fix build
+Date: Tue, 28 Jan 2025 17:05:07 +0000
+Message-ID: <377592.patch.09187059b20f@nixpkgs.nixlore.dev>
 In-Reply-To: <377592@nixpkgs.nixlore.dev>
 References: <377592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/84c078d5f9afbd2cb40019d3e0bac57a30fd04fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/09187059b20fd24710f66127a5ae2447c9931ca1
 X-GitHub-Login: Rua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 397e5bb5a79f85c86a4f5dcd3382d205aff3bec3)
+(cherry picked from commit c6fa9074f313f1d1caf486a6ce954a74eec9d80e)
 ---
- pkgs/development/compilers/rust/rustc.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../netbox-interface-synchronization/default.nix      | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index 2641755a86d4..8ddcd9130d2c 100644
---- a/pkgs/development/compilers/rust/rustc.nix
-+++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -415,5 +415,10 @@ stdenv.mkDerivation (finalAttrs: {
-     # If rustc can't target a platform, we also can't build rustc for
-     # that platform.
-     badPlatforms = rustc.badTargetPlatforms;
-+    # Builds, but can't actually compile anything
-+    # https://github.com/NixOS/nixpkgs/issues/311930
-+    # https://github.com/rust-lang/rust/issues/55120
-+    # https://github.com/rust-lang/rust/issues/82521
-+    broken = stdenv.hostPlatform.useLLVM;
-   };
- })
+diff --git a/pkgs/development/python-modules/netbox-interface-synchronization/default.nix b/pkgs/development/python-modules/netbox-interface-synchronization/default.nix
+index de537ae3fdc2..cb3e55c503f6 100644
+--- a/pkgs/development/python-modules/netbox-interface-synchronization/default.nix
++++ b/pkgs/development/python-modules/netbox-interface-synchronization/default.nix
+@@ -2,8 +2,11 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  setuptools,
++  attrs,
++  django,
++  netaddr,
+   netbox,
++  setuptools,
+ }:
+ buildPythonPackage rec {
+   pname = "netbox-interface-synchronization";
+@@ -19,6 +22,12 @@ buildPythonPackage rec {
+ 
+   build-system = [ setuptools ];
+ 
++  dependencies = [
++    attrs
++    django
++    netaddr
++  ];
++
+   # netbox is required for the pythonImportsCheck; plugin does not provide unit tests
+   nativeCheckInputs = [ netbox ];
+ 

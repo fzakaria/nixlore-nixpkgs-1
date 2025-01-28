@@ -1,15 +1,19 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "deepanchal" <deepanchal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxipng: re-enable tests
-Date: Tue, 28 Jan 2025 16:17:55 +0000
-Message-ID: <375349.merged.1738081075@nixpkgs.nixlore.dev>
-In-Reply-To: <375349@nixpkgs.nixlore.dev>
-References: <375349@nixpkgs.nixlore.dev>
+Subject: Re: systemd: "Freezing execution" when upgrading
+Date: Tue, 28 Jan 2025 17:24:02 +0000
+Message-ID: <375376.c2619628224@nixpkgs.nixlore.dev>
+In-Reply-To: <375376@nixpkgs.nixlore.dev>
+References: <375376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375349
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375376#issuecomment-2619628224
+X-GitHub-Login: deepanchal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03a8c8bcfa1b6897a2852856925b3d6f9161d8c9.
+This commit looks related to this issue:
+
+https://github.com/NixOS/nixpkgs/commit/9f2a4d0f8efd23fb6aa5e4ba586c8580324e5b1e
+
+I can't bump my system bc of this issue. I am using https://github.com/NixOS/nixpkgs/commit/b1c5cd3e794cdf89daa5e4f0086274a416a1cded for now till this issue gets fixed in main. I am not sure if something is wrong with my config that's causing this issue

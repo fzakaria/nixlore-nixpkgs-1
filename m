@@ -1,27 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colorstorm: 2.0.0 -> 2.0.0-unstable-2025-01-17
-Date: Tue, 28 Jan 2025 08:37:39 +0000
-Message-ID: <377279.rc1931735184@nixpkgs.nixlore.dev>
-In-Reply-To: <377279.patch.837da5afc86e@nixpkgs.nixlore.dev>
-References: <377279@nixpkgs.nixlore.dev> <377279.patch.837da5afc86e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages.gi-ayatana-appindicator3: add dependency on libayatana-appindicator
+Date: Tue, 28 Jan 2025 08:38:39 +0000
+Message-ID: <377408.c2618281257@nixpkgs.nixlore.dev>
+In-Reply-To: <377408@nixpkgs.nixlore.dev>
+References: <377408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377279#discussion_r1931735184
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377408#issuecomment-2618281257
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/colorstorm/package.nix b/pkgs/by-name/co/colorstorm/package.nix
-> @@ -2,30 +2,39 @@
-> [...]
-> +    hash = "sha256-6D+aNcjJksv7E9RJB9fnzgzvGoUPXV4Shz5wLu5YHtg=";
->    };
->  
-> +  patches = [
-> +    # Fixes a use-after-free segfault.
-> +    # See https://github.com/benbusby/colorstorm/pull/15#discussion_r1930406581
-> +    # and upstream PR https://github.com/NixOS/nixpkgs/pull/377279
-> +    ./0001-fix-segfault.patch
+sterni means this file: https://github.com/NixOS/cabal2nix/blob/master/cabal2nix/src/Distribution/Nixpkgs/Haskell/FromCabal/Name.hs
 
-can we use fetchpatch instead ?
+Add the mapping, we bump cabal2nix, then the change you are outlining happens automagically in hackage-packages.nix

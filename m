@@ -1,47 +1,70 @@
-From: "StarryReverie" <StarryReverie@users.noreply.github.com>
+From: "oosquare" <oosquare@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lx-music-desktop: 2.9.0 -> 2.10.0
-Date: Tue, 28 Jan 2025 09:29:50 +0000
-Message-ID: <377511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lx-music-desktop: 2.9.0 -> 2.10.0
+Date: Tue, 28 Jan 2025 09:29:51 +0000
+Message-ID: <377511.patch.5a69b0c17b45@nixpkgs.nixlore.dev>
+In-Reply-To: <377511@nixpkgs.nixlore.dev>
+References: <377511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377511/commits/5a69b0c17b458726fd0a72bb06ea4fc960ab80c5
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/lyswhut/lx-music-desktop/releases/tag/v2.10.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lx/lx-music-desktop/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377511
-base-commit: 0d201748401e344596909ccc5a77555be8a45f4d
+diff --git a/pkgs/by-name/lx/lx-music-desktop/package.nix b/pkgs/by-name/lx/lx-music-desktop/package.nix
+index 0d5ff5d79155..138564e76548 100644
+--- a/pkgs/by-name/lx/lx-music-desktop/package.nix
++++ b/pkgs/by-name/lx/lx-music-desktop/package.nix
+@@ -7,14 +7,14 @@
+   dpkg,
+   libGL,
+   systemd,
+-  electron_30,
++  electron_32,
+ 
+   commandLineArgs ? "",
+ }:
+ 
+ let
+   pname = "lx-music-desktop";
+-  version = "2.9.0";
++  version = "2.10.0";
+ 
+   buildUrl =
+     version: arch:
+@@ -23,17 +23,17 @@ let
+   srcs = {
+     x86_64-linux = fetchurl {
+       url = buildUrl version "amd64";
+-      hash = "sha256-krjC3vAwTMzlWJJIuJmYzFtN/Z/IINnzooUtlONeUM0=";
++      hash = "sha256-btNB8XFCJij1wUVZoWaa55vZn5n1gsKSMnEbQPTd9lg=";
+     };
+ 
+     aarch64-linux = fetchurl {
+       url = buildUrl version "arm64";
+-      hash = "sha256-734hTi/vgSrLAks+CV1vxrrZfSShnpExlO0JWUc4oUE=";
++      hash = "sha256-GVTzxTV7bM4AWZ+Xfb70fyedDMIa9eX/YwnGkm3WOsk=";
+     };
+ 
+     armv7l-linux = fetchurl {
+       url = buildUrl version "armv7l";
+-      hash = "sha256-e4Elipw7MzO+3XmmGlZfLDFgSph0by5Xy6FtYCie/38=";
++      hash = "sha256-3zttIk+A4BpG0W196LzgTJ5WeqWvLjqPFz6e9RCGlJo=";
+     };
+   };
+ 
+@@ -71,7 +71,7 @@ stdenv.mkDerivation {
+   '';
+ 
+   postFixup = ''
+-    makeWrapper ${electron_30}/bin/electron $out/bin/lx-music-desktop \
++    makeWrapper ${electron_32}/bin/electron $out/bin/lx-music-desktop \
+         --add-flags $out/opt/lx-music-desktop/resources/app.asar \
+         --prefix LD_LIBRARY_PATH : "${runtimeLibs}" \
+         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \

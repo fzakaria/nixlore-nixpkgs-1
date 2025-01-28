@@ -1,37 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sly: 0.4.0 -> 1.0.0
-Date: Tue, 28 Jan 2025 06:24:02 +0000
-Message-ID: <377493.patch.977807401ca6@nixpkgs.nixlore.dev>
-In-Reply-To: <377493@nixpkgs.nixlore.dev>
-References: <377493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.highdicom: 0.23.1 -> 0.24.0
+Date: Tue, 28 Jan 2025 06:29:42 +0000
+Message-ID: <377429.c2618037080@nixpkgs.nixlore.dev>
+In-Reply-To: <377429@nixpkgs.nixlore.dev>
+References: <377429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377493/commits/977807401ca6381757cea934ec6ba5f31424cb51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377429#issuecomment-2618037080
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/sly/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sl/sly/package.nix b/pkgs/by-name/sl/sly/package.nix
-index e71d3e3cc21d..61ed9297c365 100644
---- a/pkgs/by-name/sl/sly/package.nix
-+++ b/pkgs/by-name/sl/sly/package.nix
-@@ -4,12 +4,12 @@
-   flutter,
- }:
- let
--  version = "0.4.0";
-+  version = "1.0.0";
-   src = fetchFromGitHub {
-     owner = "kra-mo";
-     repo = "sly";
-     rev = "v${version}";
--    hash = "sha256-P7LhhXQQDRsDQ8bZgfvWazLRMYVGhFhMTD41fgs718g=";
-+    hash = "sha256-pFTP+oDY3pCSgO26ZtqUR+puMJSFZAEdbM2AqmfkNX8=";
-   };
- in
- flutter.buildFlutterApplication {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377429`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.highdicom
+- python312Packages.highdicom.dist
+- python313Packages.highdicom
+- python313Packages.highdicom.dist

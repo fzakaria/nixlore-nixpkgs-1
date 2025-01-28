@@ -1,52 +1,37 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixosTests.hound: migrate from 'config' to 'settings'
-Date: Tue, 28 Jan 2025 18:52:24 +0000
-Message-ID: <377611.patch.5555b70e3026@nixpkgs.nixlore.dev>
-In-Reply-To: <377611@nixpkgs.nixlore.dev>
-References: <377611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hyprland-qt-support: init at 0.1.0; hyprpolkitagent: add missing hyprland-qt-support dependency; hyprsysteminfo: init at 0.1.3
+Date: Tue, 28 Jan 2025 19:04:18 +0000
+Message-ID: <377603.c2619837158@nixpkgs.nixlore.dev>
+In-Reply-To: <377603@nixpkgs.nixlore.dev>
+References: <377603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377611/commits/5555b70e3026e84dd0e166906eb8ca1e038749c6
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377603#issuecomment-2619837158
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes this eval warning:
+## `nixpkgs-review` result
 
-  evaluation warning: The option `services.hound.config' defined in `makeTest parameters' has been changed to `services.hound.settings' that has a different type. Please read `services.hound.settings' documentation and update your configuration accordingly.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377603`
+
 ---
- nixos/tests/hound.nix | 20 +++++++++-----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
+### `x86_64-linux`
 
-diff --git a/nixos/tests/hound.nix b/nixos/tests/hound.nix
-index 75400eca232b..b73ba27bed29 100644
---- a/nixos/tests/hound.nix
-+++ b/nixos/tests/hound.nix
-@@ -11,17 +11,15 @@ import ./make-test-python.nix (
-       {
-         services.hound = {
-           enable = true;
--          config = ''
--            {
--              "max-concurrent-indexers": 1,
--              "dbpath": "/var/lib/hound/data",
--              "repos": {
--                "nix": {
--                  "url": "file:///var/lib/hound/my-git"
--                }
--              }
--            }
--          '';
-+          settings = {
-+            "max-concurrent-indexers" = 1;
-+            "dbpath" = "/var/lib/hound/data";
-+            "repos" = {
-+              "nix" = {
-+                "url" = "file:///var/lib/hound/my-git";
-+              };
-+            };
-+          };
-         };
- 
-         systemd.services.houndseed = {
+  :white_check_mark: 3 packages built:
+
+- hyprland-qt-support
+- hyprpolkitagent
+- hyprsysteminfo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- hyprland-qt-support
+- hyprpolkitagent
+- hyprsysteminfo

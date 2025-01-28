@@ -1,26 +1,19 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poptracker: 0.29.0 -> 0.30.1
-Date: Tue, 28 Jan 2025 15:49:58 +0000
-Message-ID: <377486.c2619387255@nixpkgs.nixlore.dev>
-In-Reply-To: <377486@nixpkgs.nixlore.dev>
-References: <377486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrgb: move to by-name
+Date: Tue, 28 Jan 2025 15:50:16 +0000
+Message-ID: <377416.r2578700395@nixpkgs.nixlore.dev>
+In-Reply-To: <377416@nixpkgs.nixlore.dev>
+References: <377416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377486#issuecomment-2619387255
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377416#pullrequestreview-2578700395
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Please mention the plugins in the commit message:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+openrgb,openrgb-plugin-effects,openrgb-plugin-hardwaresync: move to by-name
 
-Command: `nixpkgs-review pr 377486`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- poptracker
+Or better, split into three separate commits

@@ -1,49 +1,50 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dua: 2.29.4 -> 2.30.0
-Date: Tue, 28 Jan 2025 03:42:29 +0000
-Message-ID: <377477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dua: 2.29.4 -> 2.30.0
+Date: Tue, 28 Jan 2025 03:42:30 +0000
+Message-ID: <377477.patch.b40ac2435df7@nixpkgs.nixlore.dev>
+In-Reply-To: <377477@nixpkgs.nixlore.dev>
+References: <377477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377477/commits/b40ac2435df7a28f35a564982e54d0d54d40c848
 X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
-
-## Things done
 Diff: https://github.com/Byron/dua-cli/compare/refs/tags/v2.29.4...v2.30.0
 Changelog: https://github.com/Byron/dua-cli/blob/v2.30.0/CHANGELOG.md
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 ---
+ pkgs/by-name/du/dua/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377477
-base-commit: 9d2d3fd2b8f85c898873e337d0217d6503aa0d38
+diff --git a/pkgs/by-name/du/dua/package.nix b/pkgs/by-name/du/dua/package.nix
+index 1d3b37858e90..f05f84a7ad64 100644
+--- a/pkgs/by-name/du/dua/package.nix
++++ b/pkgs/by-name/du/dua/package.nix
+@@ -8,13 +8,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "dua";
+-  version = "2.29.4";
++  version = "2.30.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Byron";
+     repo = "dua-cli";
+     tag = "v${version}";
+-    hash = "sha256-TVwRz5bAdJMtmhhzfZZ/NuV+YrLcnuK6d86Oj/JmgW4=";
++    hash = "sha256-MBl1GjNfS1Vh5TqViymBUg8KAOVL8/ucJs/5A7KvNJU=";
+     # Remove unicode file names which leads to different checksums on HFS+
+     # vs. other filesystems because of unicode normalisation.
+     postFetch = ''
+@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage rec {
+     '';
+   };
+ 
+-  cargoHash = "sha256-h4Z0Gb4lf/KXrBxU6gEGcRvuhqjUABsggcv/A+AFclo=";
++  cargoHash = "sha256-Nu9uC6m+oKQxKjE+RlSQBYwliyBM4k5bIoqZunufVjM=";
+ 
+   checkFlags = [
+     # Skip interactive tests

@@ -1,99 +1,49 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] command-injection-tester: init at dbcf85f
-Date: Tue, 28 Jan 2025 12:20:43 +0000
-Message-ID: <377489.c2618851094@nixpkgs.nixlore.dev>
-In-Reply-To: <377489@nixpkgs.nixlore.dev>
-References: <377489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.LuaSnip-snippets-nvim: init at 2022-03-17
+Date: Tue, 28 Jan 2025 12:22:12 +0000
+Message-ID: <377544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377489#issuecomment-2618851094
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377544
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Add [LuaSnip-snippets.nvim](https://github.com/molleweide/LuaSnip-snippets.nvim), snippets for the LuaSnip plugin.
 
-Command: `nixpkgs-review pr 377489`
+I am not sure if `luasnip` belongs to `dependencies` or `checkInputs`.
 
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/13009871963
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-377489-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/f5kj35s06946nvhd6c56sby9zkfdswr7-command-injection-tester-0.0.2-unstable-2024-04-28 \
-  /nix/store/sc4j5gk63z8rkhv635lpsg2zzs7gjrj8-command-injection-tester-0.0.2-unstable-2024-04-28-dist
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-377489-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/1jygjlgszcq4x17mz9qyfn9yphijhlvs-command-injection-tester-0.0.2-unstable-2024-04-28 \
-  /nix/store/cpxw07wbdmjldhjigli803z7dm0vz175-command-injection-tester-0.0.2-unstable-2024-04-28-dist
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-377489-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/ixn1lrp5nswals282zvc81ynnicbqhhm-command-injection-tester-0.0.2-unstable-2024-04-28 \
-  /nix/store/1mgmapjhnf78s6dyhnjq6ryiccsrsh4n-command-injection-tester-0.0.2-unstable-2024-04-28-dist
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-377489-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/16vvwbh10q22afgpl00j6jag24vn0wqx-command-injection-tester-0.0.2-unstable-2024-04-28 \
-  /nix/store/mxb6yrrylmxwi3j87yai6kwgvslq3jqi-command-injection-tester-0.0.2-unstable-2024-04-28-dist
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- command-injection-tester
-- command-injection-tester.dist
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- command-injection-tester
-- command-injection-tester.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- command-injection-tester
-- command-injection-tester.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- command-injection-tester
-- command-injection-tester.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/377544
+base-commit: 87b4b84885e37c46b7fea4c15fd6c8e8808b995c

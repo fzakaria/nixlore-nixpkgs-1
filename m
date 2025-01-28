@@ -1,41 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svgbob: 0.7.4 -> 0.7.6
-Date: Tue, 28 Jan 2025 01:03:21 +0000
-Message-ID: <377456.patch.be00d3580a26@nixpkgs.nixlore.dev>
-In-Reply-To: <377456@nixpkgs.nixlore.dev>
-References: <377456@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_jellyfin(-web)_10.10.3_=E2=86=92_10.10.5?=
+Date: Tue, 28 Jan 2025 01:03:51 +0000
+Message-ID: <377426.c2617369748@nixpkgs.nixlore.dev>
+In-Reply-To: <377426@nixpkgs.nixlore.dev>
+References: <377426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377456/commits/be00d3580a264bf786b84ba82f3a7f91a18055be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377426#issuecomment-2617369748
+X-GitHub-Login: Noodlez1232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sv/svgbob/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/sv/svgbob/package.nix b/pkgs/by-name/sv/svgbob/package.nix
-index e2dd2e92ca2c..8d5fe7ff92ed 100644
---- a/pkgs/by-name/sv/svgbob/package.nix
-+++ b/pkgs/by-name/sv/svgbob/package.nix
-@@ -6,15 +6,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "svgbob";
--  version = "0.7.4";
-+  version = "0.7.6";
- 
-   src = fetchCrate {
-     inherit version;
-     crateName = "svgbob_cli";
--    hash = "sha256-qSY12WjSPMoWqJHkYnPvhCtZAuI3eq+sA+/Yr9Yssp8=";
-+    hash = "sha256-mPF6GcsXl/Bcri9d8SS21+/sjssT4//ktwC620NrEUg=";
-   };
- 
--  cargoHash = "sha256-dgOEztAlX823M+bc+vnrOvmeWtxxCsCR6+k1Yho82EM=";
-+  cargoHash = "sha256-WXjHcfccoZa+7hqFfA4vbWLMlhbkfafG1Fgilbmi60E=";
- 
-   postInstall = ''
-     mv $out/bin/svgbob_cli $out/bin/svgbob
+Sorry about that! I forgot to check the closed ones.

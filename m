@@ -1,13 +1,13 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] team-list: create Hyprland team
-Date: Tue, 28 Jan 2025 14:57:23 +0000
-Message-ID: <377573.rc1932327811@nixpkgs.nixlore.dev>
-In-Reply-To: <377573.patch.8277a1b6ab93@nixpkgs.nixlore.dev>
-References: <377573@nixpkgs.nixlore.dev> <377573.patch.8277a1b6ab93@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jan 2025 14:58:44 +0000
+Message-ID: <377573.rc1932330143@nixpkgs.nixlore.dev>
+In-Reply-To: <377573.rc1932327811@nixpkgs.nixlore.dev>
+References: <377573@nixpkgs.nixlore.dev> <377573.rc1932327811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377573#discussion_r1932327811
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377573#discussion_r1932330143
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ];
 > +    githubTeams = [ "hyprland" ];
 
-Is there already a github team setup?
+Not yet, a commiter can create the team, once this is merged.

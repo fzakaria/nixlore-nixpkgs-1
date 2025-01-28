@@ -1,33 +1,17 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.jupyter-server: disable failing test on x86_64-darwin
-Date: Tue, 28 Jan 2025 09:00:25 +0000
-Message-ID: <377509.patch.14fb0b8cea8a@nixpkgs.nixlore.dev>
-In-Reply-To: <377509@nixpkgs.nixlore.dev>
-References: <377509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: don't build generated plugins on hydra
+Date: Tue, 28 Jan 2025 09:02:27 +0000
+Message-ID: <377508.c2618351702@nixpkgs.nixlore.dev>
+In-Reply-To: <377508@nixpkgs.nixlore.dev>
+References: <377508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377509/commits/14fb0b8cea8aeb6a9ff28655564f2440fc56c90b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377508#issuecomment-2618351702
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jupyter-server/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> I planned on doing that in a rewrite of the updater, but seeing #377507, it would be useful right now
 
-diff --git a/pkgs/development/python-modules/jupyter-server/default.nix b/pkgs/development/python-modules/jupyter-server/default.nix
-index badc1c3a7968..8eeffccb26a5 100644
---- a/pkgs/development/python-modules/jupyter-server/default.nix
-+++ b/pkgs/development/python-modules/jupyter-server/default.nix
-@@ -114,6 +114,10 @@ buildPythonPackage rec {
-     ++ lib.optionals stdenv.hostPlatform.isLinux [
-       # Failed: DID NOT RAISE <class 'tornado.web.HTTPError'>
-       "test_copy_big_dir"
-+    ]
-+    ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
-+      # TypeError: the JSON object must be str, bytes or bytearray, not NoneType
-+      "test_terminal_create_with_cwd"
-     ];
- 
-   disabledTestPaths = [
+What is the link with #377507 ? I'm not sure to understand.

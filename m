@@ -1,15 +1,21 @@
-From: "mevatron" <mevatron@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.bk7231tools: init at 2.0.2
-Date: Tue, 28 Jan 2025 15:25:54 +0000
-Message-ID: <363371.r2529714440@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jan 2025 17:04:01 +0000
+Message-ID: <363371.c2619579960@nixpkgs.nixlore.dev>
 In-Reply-To: <363371@nixpkgs.nixlore.dev>
 References: <363371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363371#pullrequestreview-2529714440
-X-GitHub-Login: mevatron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363371#issuecomment-2619579960
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies for the confusion, my comment was still pending :man_facepalming: In summary, those unit tests are not available on the `v1.1.0` tag :confused:
+> the v1.1.0 tag does not have any tests at the moment.
+
+Right, and bk7231tools wants py-datastruct ≈ 1, not the new version 2.
+
+In that case I would suggest to:
+- put a comment in py-datastruct to enable tests if updated to version 2
+- ask bk7231tools developer to check if they are affected by the breaking changes in py-datastruct v2

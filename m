@@ -1,53 +1,72 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.weasyprint: 62.3 -> 63.0
-Date: Tue, 28 Jan 2025 23:53:41 +0000
-Message-ID: <377642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.tinyhtml5: init at 2.0.0
+Date: Tue, 28 Jan 2025 23:53:42 +0000
+Message-ID: <377642.patch.bcaef6fb9eca@nixpkgs.nixlore.dev>
+In-Reply-To: <377642@nixpkgs.nixlore.dev>
+References: <377642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377642/commits/bcaef6fb9ecaf0152d3dd3063305091583d2b631
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weasyprint got a new release.
-
-* Updated ffi.py patch
-* updated tinycss2 dependency
-* added tinyhtml5 dependency
-
-(updated version of https://github.com/NixOS/nixpkgs/pull/355224, github won't let me reopen that one)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/tinyhtml5/default.nix      | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tinyhtml5/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377642
-base-commit: afc500f88c14072f996b5e4b49df3ae6d4504d6e
+diff --git a/pkgs/development/python-modules/tinyhtml5/default.nix b/pkgs/development/python-modules/tinyhtml5/default.nix
+new file mode 100644
+index 000000000000..2bd9a67b600f
+--- /dev/null
++++ b/pkgs/development/python-modules/tinyhtml5/default.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  buildPythonPackage,
++  pythonOlder,
++  fetchPypi,
++  webencodings,
++  pytestCheckHook,
++  flit-core,
++}:
++
++buildPythonPackage rec {
++  pname = "tinyhtml5";
++  version = "2.0.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-CG+ZiDPaJMMAxBTZ/oHZs2j9BMudJZagCEIcvHBfz8w=";
++  };
++
++  build-system = [ flit-core ];
++  dependencies = [ webencodings ];
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  meta = with lib; {
++    description = "HTML parser based on the WHATWG HTML specification";
++    homepage = "https://github.com/CourtBouillon/tinyhtml5";
++    license = licenses.mit;
++    maintainers = with maintainers; [ phaer ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3ef71be85705..abbfc9303ded 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16258,6 +16258,8 @@ self: super: with self; {
+ 
+   tinygrad = callPackage ../development/python-modules/tinygrad { };
+ 
++  tinyhtml5 = callPackage ../development/python-modules/tinyhtml5 { };
++
+   tinyobjloader-py = callPackage ../development/python-modules/tinyobjloader-py { };
+ 
+   tinyrecord = callPackage ../development/python-modules/tinyrecord { };

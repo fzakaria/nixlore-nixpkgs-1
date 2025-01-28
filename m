@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exiftool: add missing dependencies
-Date: Tue, 28 Jan 2025 21:12:52 +0000
-Message-ID: <368911.rc1932864811@nixpkgs.nixlore.dev>
-In-Reply-To: <368911.patch.ab0038400600@nixpkgs.nixlore.dev>
-References: <368911@nixpkgs.nixlore.dev> <368911.patch.ab0038400600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/homer: init
+Date: Tue, 28 Jan 2025 23:08:05 +0000
+Message-ID: <368594.c2620242193@nixpkgs.nixlore.dev>
+In-Reply-To: <368594@nixpkgs.nixlore.dev>
+References: <368594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368911#discussion_r1932864811
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368594#issuecomment-2620242193
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/perl-modules/ImageExifTool/default.nix b/pkgs/development/perl-modules/ImageExifTool/default.nix
-> @@ -1,29 +1,42 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    ArchiveZip
-> +    CompressRawLzma
-> +    IOCompress
-> +    IOCompressBrotli
-> +    UnicodeLineBreak
-> +  ];
-
-Shouldn't these be propagated?
+i will add an release note entry tomorrow, so others can find it in the future.

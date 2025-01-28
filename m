@@ -1,15 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bacon: 3.9.0 -> 3.9.1
-Date: Tue, 28 Jan 2025 13:39:04 +0000
-Message-ID: <377529.merged.1738071544@nixpkgs.nixlore.dev>
-In-Reply-To: <377529@nixpkgs.nixlore.dev>
-References: <377529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vanguards: init at 0.3.1
+Date: Tue, 28 Jan 2025 13:40:46 +0000
+Message-ID: <377105.rc1932185734@nixpkgs.nixlore.dev>
+In-Reply-To: <377105.patch.e5c691f343ae@nixpkgs.nixlore.dev>
+References: <377105@nixpkgs.nixlore.dev> <377105.patch.e5c691f343ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377529
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377105#discussion_r1932185734
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7959a5304c8d79d38cace4a18094fa7c282ec7c0.
+> diff --git a/pkgs/by-name/va/vanguards/package.nix b/pkgs/by-name/va/vanguards/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    substituteInPlace src/vanguards/main.py --replace-fail \
+> +      'import stem.response.events' 'import stem.socket; import stem.control; import stem.response.events'
+> +  '';
+> +
+> +  meta = {
+> +    maintainers = with lib.maintainers; [ ForgottenBeast ];
+> +    mainProgram = "vanguards";
+> +    license = lib.licenses.mit;
+
+```suggestion
+    license = lib.licenses.mit;
+    homepage = "https://github.com/mikeperry-tor/vanguards";
+```

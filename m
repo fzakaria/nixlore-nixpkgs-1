@@ -1,27 +1,27 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/crashdump: Add option to pass architecture options to crashdump
-Date: Tue, 28 Jan 2025 09:15:37 +0000
-Message-ID: <377370.c2618386052@nixpkgs.nixlore.dev>
-In-Reply-To: <377370@nixpkgs.nixlore.dev>
-References: <377370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mmtui: init at 0.1.1
+Date: Tue, 28 Jan 2025 09:16:49 +0000
+Message-ID: <377364.rc1931792992@nixpkgs.nixlore.dev>
+In-Reply-To: <377364.rc1931750661@nixpkgs.nixlore.dev>
+References: <377364@nixpkgs.nixlore.dev> <377364.rc1931750661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377370#issuecomment-2618386052
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377364#discussion_r1931792992
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/mm/mmtui/package.nix b/pkgs/by-name/mm/mmtui/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "SL-RU";
+> +    repo = "mmtui";
+> +    tag = "v${version}";
+> +    hash = "sha256-s+50kz6OODZ0xKz8oNF2YEzk+mLZ6gXXynl8g6Uwdo4=";
+> +  };
+> +
+> +  cargoHash = "sha256-PQaS5aXG6MCVOKfM6Y7dvAd8BA/8BJQvnXTgitMwtf8=";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 377370`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+Huh, why? I am aware of `useFetchCargoVendor`, but where is the doc saying to use it even if not necessary?

@@ -1,15 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mutter: fix cross compilation
-Date: Tue, 28 Jan 2025 15:05:41 +0000
-Message-ID: <376815.merged.1738076741@nixpkgs.nixlore.dev>
-In-Reply-To: <376815@nixpkgs.nixlore.dev>
-References: <376815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] blueberry: fix cross compilation
+Date: Tue, 28 Jan 2025 15:06:06 +0000
+Message-ID: <376884.c2619268536@nixpkgs.nixlore.dev>
+In-Reply-To: <376884@nixpkgs.nixlore.dev>
+References: <376884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376815
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376884#issuecomment-2619268536
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f3fb1c86f02a280036b9a4a0f3d80b7147a64a2.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376884`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- blueberry
+- budgie-control-center
+- budgie-control-center.debug
+- gnome-bluetooth_1_0
+- gnome-bluetooth_1_0.dev
+- gnome-bluetooth_1_0.devdoc
+- gnome-bluetooth_1_0.man

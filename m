@@ -1,49 +1,70 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.LuaSnip-snippets-nvim: init at 2022-03-17
-Date: Tue, 28 Jan 2025 12:22:12 +0000
-Message-ID: <377544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.LuaSnip-snippets-nvim: init at 2022-03-17
+Date: Tue, 28 Jan 2025 12:22:13 +0000
+Message-ID: <377544.patch.860d3b8fbe1c@nixpkgs.nixlore.dev>
+In-Reply-To: <377544@nixpkgs.nixlore.dev>
+References: <377544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377544/commits/860d3b8fbe1c63739eb02803771a35010cfd3d16
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [LuaSnip-snippets.nvim](https://github.com/molleweide/LuaSnip-snippets.nvim), snippets for the LuaSnip plugin.
-
-I am not sure if `luasnip` belongs to `dependencies` or `checkInputs`.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix  |  4 ++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 3 files changed, 17 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377544
-base-commit: 87b4b84885e37c46b7fea4c15fd6c8e8808b995c
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 489b362cdaba..921b9a38f418 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -195,6 +195,18 @@ final: prev:
+     meta.homepage = "https://github.com/Yggdroot/LeaderF/";
+   };
+ 
++  LuaSnip-snippets-nvim = buildVimPlugin {
++    pname = "LuaSnip-snippets.nvim";
++    version = "2022-03-17";
++    src = fetchFromGitHub {
++      owner = "molleweide";
++      repo = "LuaSnip-snippets.nvim";
++      rev = "d7e40e4cce622eab2316607dbcd8d6039bcb9fe0";
++      sha256 = "063fz3f9byzmb1qavhrjdcphr3nk4l4d19h7mzj5sx4wv7cn8nl8";
++    };
++    meta.homepage = "https://github.com/molleweide/LuaSnip-snippets.nvim/";
++  };
++
+   MatchTagAlways = buildVimPlugin {
+     pname = "MatchTagAlways";
+     version = "2017-05-20";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 61f623e7197c..a1bdf79f6e09 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -1616,6 +1616,10 @@ in
+     ];
+   };
+ 
++  LuaSnip-snippets-nvim = super.LuaSnip-snippets-nvim.overrideAttrs {
++    checkInputs = [ self.luasnip ];
++  };
++
+   lz-n = neovimUtils.buildNeovimPlugin {
+     luaAttr = luaPackages.lz-n;
+   };
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index d3e516ef2402..79c8e23cb73c 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -15,6 +15,7 @@ https://github.com/martinda/Jenkinsfile-vim-syntax/,,
+ https://github.com/vigoux/LanguageTool.nvim/,,
+ https://github.com/LazyVim/LazyVim/,,
+ https://github.com/Yggdroot/LeaderF/,,
++https://github.com/molleweide/LuaSnip-snippets.nvim/,HEAD,
+ https://github.com/Valloric/MatchTagAlways/,,
+ https://github.com/numToStr/Navigator.nvim/,,
+ https://github.com/overcache/NeoSolarized/,,

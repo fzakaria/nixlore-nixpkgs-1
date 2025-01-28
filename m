@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "cything" <cything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gollum: 6.0.1 -> 6.1.0
-Date: Tue, 28 Jan 2025 09:29:30 +0000
-Message-ID: <374724.merged.1738056570@nixpkgs.nixlore.dev>
-In-Reply-To: <374724@nixpkgs.nixlore.dev>
-References: <374724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schismtracker: 20240809 -> 20241226
+Date: Tue, 28 Jan 2025 09:31:20 +0000
+Message-ID: <374726.rc1931814582@nixpkgs.nixlore.dev>
+In-Reply-To: <374726.rc1931802888@nixpkgs.nixlore.dev>
+References: <374726@nixpkgs.nixlore.dev> <374726.rc1931802888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374724
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374726#discussion_r1931814582
+X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d201748401e344596909ccc5a77555be8a45f4d.
+> diff --git a/pkgs/applications/audio/schismtracker/default.nix b/pkgs/applications/audio/schismtracker/default.nix
+> @@ -9,17 +9,19 @@
+> [...]
+>  stdenv.mkDerivation rec {
+>    pname = "schismtracker";
+> -  version = "20240809";
+> +  version = "20241226";
+>  
+>    src = fetchFromGitHub {
+>      owner = pname;
+>      repo = pname;
+
+done. thanks for the review!

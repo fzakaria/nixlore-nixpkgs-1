@@ -1,15 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.versatile_thermostat: init at 7.1.5, home-assistant-custom-lovelace-modules.versatile-thermostat-ui-card: init at 1.1.2
-Date: Tue, 28 Jan 2025 20:47:03 +0000
-Message-ID: <377092.merged.1738097223@nixpkgs.nixlore.dev>
-In-Reply-To: <377092@nixpkgs.nixlore.dev>
-References: <377092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jay: 1.7.0 -> 1.9.0
+Date: Tue, 28 Jan 2025 20:50:29 +0000
+Message-ID: <377306.c2620029899@nixpkgs.nixlore.dev>
+In-Reply-To: <377306@nixpkgs.nixlore.dev>
+References: <377306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377092
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377306#issuecomment-2620029899
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be1761c8690bd34207b143e013a7175fe2413e99.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377306`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jay

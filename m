@@ -1,33 +1,15 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "Rua" <Rua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] mailmap: add jopejoe1
-Date: Tue, 28 Jan 2025 17:05:13 +0000
-Message-ID: <377592.patch.7c3205a751da@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] [Backport release-24.11] maintainers: update jopejoe1 (#375299)
+Date: Tue, 28 Jan 2025 17:05:14 +0000
+Message-ID: <377592.patch.5c0946888984@nixpkgs.nixlore.dev>
 In-Reply-To: <377592@nixpkgs.nixlore.dev>
 References: <377592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/7c3205a751da289a5e7b35cc70cf0eee119dac5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/5c0946888984ea9fbf26fbbd752f579c0f1ad763
 X-GitHub-Login: Rua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a35271af53ba19f95e82335db1ac8a5dc5aa1aed)
----
- .mailmap | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/.mailmap b/.mailmap
-index 0f088a4fd3be..4209d84bc1f8 100644
---- a/.mailmap
-+++ b/.mailmap
-@@ -10,6 +10,9 @@ Fiona Behrens <me@kloenk.dev>
- Fiona Behrens <me@kloenk.dev> <me@kloenk.de>
- goatastronaut0212 <goatastronaut0212@outlook.com> <goatastronaut0212@proton.me>
- Janne Heß <janne@hess.ooo> <dasJ@users.noreply.github.com>
-+jopejoe1 <nixpkgs@missing.ninja>
-+jopejoe1 <nixpkgs@missing.ninja> <johannes@joens.email>
-+jopejoe1 <nixpkgs@missing.ninja> <34899572+jopejoe1@users.noreply.github.com>
- Jörg Thalheim <joerg@thalheim.io> <Mic92@users.noreply.github.com>
- Lin Jian <me@linj.tech> <linj.dev@outlook.com>
- Lin Jian <me@linj.tech> <75130626+jian-lin@users.noreply.github.com>
+[nixlore: commit 5c0946888984ea9fbf26fbbd752f579c0f1ad763 is a merge and has no patch of its own.]

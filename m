@@ -1,49 +1,159 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/hound: restart service on changes
-Date: Tue, 28 Jan 2025 18:52:21 +0000
-Message-ID: <377611@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wings: 2.2.4 -> 2.4.1
+Date: Tue, 28 Jan 2025 18:52:22 +0000
+Message-ID: <377610.patch.a79257e14087@nixpkgs.nixlore.dev>
+In-Reply-To: <377610@nixpkgs.nixlore.dev>
+References: <377610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377611
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377610/commits/a79257e14087f1bb2811643283683fe305b554c9
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **nixos/hound: restart service on config changes**
-- **nixos/hound: add .json extension to the generated config file**
-- **nixosTests.hound: migrate from 'config' to 'settings'**
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wi/wings/package.nix | 90 +++++++++++++++++++++++--------
+ 1 file changed, 68 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377611
-base-commit: cdaa51a41d5cb0fb67dce508b26805f7bf112f25
+diff --git a/pkgs/by-name/wi/wings/package.nix b/pkgs/by-name/wi/wings/package.nix
+index 572a72405535..c6c9fb52fa5f 100644
+--- a/pkgs/by-name/wi/wings/package.nix
++++ b/pkgs/by-name/wi/wings/package.nix
+@@ -1,31 +1,48 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
+-  fetchpatch,
++  fetchFromGitHub,
+   erlang,
+   cl,
+   libGL,
+   libGLU,
+   runtimeShell,
++  git,
++  eigen,
++  libigl,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "wings";
+-  version = "2.2.4";
++  version = "2.4.1";
+ 
+-  src = fetchurl {
+-    url = "mirror://sourceforge/wings/wings-${version}.tar.bz2";
+-    sha256 = "1xcmifs4vq2810pqqvsjsm8z3lz24ys4c05xkh82nyppip2s89a3";
++  src = fetchFromGitHub {
++    owner = "dgud";
++    repo = "wings";
++    tag = "v${version}";
++    hash = "sha256-3ulWbAOtYujaymN50u7buvnBdtYMEAe8Ji3arvPUH/s=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/dgud/wings/commit/94b3a3c6a0cfdcdbd98edce055d5c83ecb361f37.patch";
+-      hash = "sha256-DHT1TiYoowloIWrdutBu70mL+557cTFr1dRcNgwbkpE=";
+-    })
++  nativeBuildInputs = [ git ];
++  buildInputs = [
++    erlang
++    cl
++    libGL
++    libGLU
++    eigen
++    libigl
++    cl
+   ];
+ 
++  preBuildPhases = [ "setupDepsPhase" ];
++  setupDepsPhase = ''
++    mkdir -p _deps/eigen _deps/libigl
++    ln -s ${eigen}/include/eigen3/* _deps/eigen/
++    ln -s ${libigl}/include/* _deps/libigl/
++    ln -s ${cl}/lib/erlang/lib/cl* _deps/cl
++  '';
++
+   postPatch = ''
+     find . -type f -name "Makefile" -exec sed -i 's,-Werror ,,' {} \;
+     sed -i 's,../../wings/,../,' icons/Makefile
+@@ -35,36 +52,65 @@ stdenv.mkDerivation rec {
+     find . -type f -name "*.[eh]rl" -exec sed -i 's,wings/src/,../src/,' {} \;
+     find . -type f -name "*.[eh]rl" -exec sed -i 's,wings/e3d/,../e3d/,' {} \;
+     find . -type f -name "*.[eh]rl" -exec sed -i 's,wings/intl_tools/,../intl_tools/,' {} \;
++    echo "${version}" > version
+   '';
+ 
+-  buildInputs = [
+-    erlang
+-    cl
+-    libGL
+-    libGLU
++  makeFlags = [
++    "TYPE=opt"
++    "WINGS_VSN=${version}"
+   ];
+ 
+-  ERL_LIBS = "${cl}/lib/erlang/lib";
++  preBuild = ''
++    mkdir -p priv
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    make TYPE=opt WINGS_VSN=${version}
++    cd c_src
++    make
++    cd ..
++
++    runHook postBuild
++  '';
++
++  postBuild = ''
++    test -d ebin || exit 1
++    test -d priv || exit 1
++  '';
+ 
+   # I did not test the *cl* part. I added the -pa just by imitation.
+   installPhase = ''
+-    mkdir -p $out/bin $out/lib/wings-${version}/ebin
+-    cp ebin/* $out/lib/wings-${version}/ebin
+-    cp -R textures shaders plugins $out/lib/wings-${version}
++    runHook preInstall
++
++    mkdir -p $out/bin $out/lib/wings-${version}/ebin $out/lib/wings-${version}/priv
++    cp -R ebin/* $out/lib/wings-${version}/ebin/
++    cp -R textures shaders plugins $out/lib/wings-${version}/
++    cp -R priv/* $out/lib/wings-${version}/priv/ || true
++    if [ -d c_src ]; then
++      find c_src -name "*.so" -exec cp {} $out/lib/wings-${version}/priv/ \;
++    fi
+     cat << EOF > $out/bin/wings
+     #!${runtimeShell}
+     ${erlang}/bin/erl \
+       -pa $out/lib/wings-${version}/ebin -run wings_start start_halt "$@"
+     EOF
+     chmod +x $out/bin/wings
++
++    runHook postInstall
+   '';
+ 
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
+   meta = {
+     homepage = "https://www.wings3d.com/";
+     description = "Subdivision modeler inspired by Nendo and Mirai from Izware";
+     license = lib.licenses.tcltk;
+-    maintainers = [ ];
+-    platforms = with lib.platforms; linux;
++    maintainers = with lib.maintainers; [ ];
++    platforms = lib.platforms.linux;
+     mainProgram = "wings";
+   };
+ }

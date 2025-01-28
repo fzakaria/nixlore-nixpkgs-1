@@ -1,49 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Rua" <Rua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python313Packages.netbox-interface-synchronization: fix build
-Date: Tue, 28 Jan 2025 17:05:07 +0000
-Message-ID: <377592.patch.09187059b20f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_046/100]_Merge:_[Backport_release-24.11]_nextcloud-notif?= =?utf-8?q?y=5Fpush:_0.7.0_->_1.0.0=E2=80=A6?=
+Date: Tue, 28 Jan 2025 17:05:08 +0000
+Message-ID: <377592.patch.bd72fb7a06d4@nixpkgs.nixlore.dev>
 In-Reply-To: <377592@nixpkgs.nixlore.dev>
 References: <377592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/09187059b20fd24710f66127a5ae2447c9931ca1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/bd72fb7a06d4dec1eef444bb693e0ee4b4478b82
 X-GitHub-Login: Rua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c6fa9074f313f1d1caf486a6ce954a74eec9d80e)
----
- .../netbox-interface-synchronization/default.nix      | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/netbox-interface-synchronization/default.nix b/pkgs/development/python-modules/netbox-interface-synchronization/default.nix
-index de537ae3fdc2..cb3e55c503f6 100644
---- a/pkgs/development/python-modules/netbox-interface-synchronization/default.nix
-+++ b/pkgs/development/python-modules/netbox-interface-synchronization/default.nix
-@@ -2,8 +2,11 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  setuptools,
-+  attrs,
-+  django,
-+  netaddr,
-   netbox,
-+  setuptools,
- }:
- buildPythonPackage rec {
-   pname = "netbox-interface-synchronization";
-@@ -19,6 +22,12 @@ buildPythonPackage rec {
- 
-   build-system = [ setuptools ];
- 
-+  dependencies = [
-+    attrs
-+    django
-+    netaddr
-+  ];
-+
-   # netbox is required for the pythonImportsCheck; plugin does not provide unit tests
-   nativeCheckInputs = [ netbox ];
- 
+[nixlore: commit bd72fb7a06d4dec1eef444bb693e0ee4b4478b82 is a merge and has no patch of its own.]

@@ -1,13 +1,13 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] ja2-stracciatella: refactor
-Date: Tue, 28 Jan 2025 10:57:24 +0000
-Message-ID: <353027.rc1931956898@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jan 2025 11:14:20 +0000
+Message-ID: <353027.rc1931980048@nixpkgs.nixlore.dev>
 In-Reply-To: <353027.rc1931943048@nixpkgs.nixlore.dev>
 References: <353027@nixpkgs.nixlore.dev> <353027.rc1931943048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353027#discussion_r1931956898
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353027#discussion_r1931980048
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    gtest
 > +  ];
 
-Removing the darwin cruft, should go together with the move, IMO, since it should be a NOOP.
-And I wanted every commit to be correctly formatted.
-
-I can change this if you want, but I'd rather not waste time on it.
+Maybe start with a formatting commit then.  It's very surprising to see any diff in a move-to-by-name commit.

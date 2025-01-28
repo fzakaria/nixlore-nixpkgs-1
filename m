@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] team-list: create Hyprland team
-Date: Tue, 28 Jan 2025 15:38:53 +0000
-Message-ID: <377573.c2619357825@nixpkgs.nixlore.dev>
-In-Reply-To: <377573@nixpkgs.nixlore.dev>
-References: <377573@nixpkgs.nixlore.dev>
+Subject: Re: Request: hyprland maintainers team
+Date: Tue, 28 Jan 2025 15:42:12 +0000
+Message-ID: <377569.c2619366419@nixpkgs.nixlore.dev>
+In-Reply-To: <377569@nixpkgs.nixlore.dev>
+References: <377569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377573#issuecomment-2619357825
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377569#issuecomment-2619366419
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also been thinking we should have CI set up for creating the team on merge and updating members in future PR's.
+I'd like to volunteer myself for the Hyprland team. I'm (on paper) a supporting developer for Nix within Hyprland organization, and have been working with fufexan for a while now. I also have a decent understanding of Nix and Hypr ecosystem, which may come in handy if I am given the opportunity.

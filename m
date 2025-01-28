@@ -1,32 +1,15 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "Rua" <Rua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] shadow: fix meta.homepage (#375611)
-Date: Tue, 28 Jan 2025 17:05:59 +0000
-Message-ID: <377592.patch.ba796568628b@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] [Backport release-24.11] meta information update of shadow (#375624)
+Date: Tue, 28 Jan 2025 17:06:00 +0000
+Message-ID: <377592.patch.62e8f9b83f9d@nixpkgs.nixlore.dev>
 In-Reply-To: <377592@nixpkgs.nixlore.dev>
 References: <377592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/ba796568628b586b448bf16816beb101c37b0cec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/62e8f9b83f9da896a69ab143f48481b595d14b8e
 X-GitHub-Login: Rua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d7964f40d766d7c10f628561504604b84f530ec3)
----
- pkgs/by-name/sh/shadow/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/sh/shadow/package.nix b/pkgs/by-name/sh/shadow/package.nix
-index 803376c2b3e7..dbb2e969f430 100644
---- a/pkgs/by-name/sh/shadow/package.nix
-+++ b/pkgs/by-name/sh/shadow/package.nix
-@@ -91,7 +91,7 @@ stdenv.mkDerivation rec {
-   disallowedReferences = lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) stdenv.shellPackage;
- 
-   meta = with lib; {
--    homepage = "https://github.com/shadow-maint";
-+    homepage = "https://github.com/shadow-maint/shadow";
-     description = "Suite containing authentication-related tools such as passwd and su";
-     license = licenses.bsd3;
-     platforms = platforms.linux;
+[nixlore: commit 62e8f9b83f9da896a69ab143f48481b595d14b8e is a merge and has no patch of its own.]

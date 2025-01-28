@@ -1,35 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/{systemd-boot,installer}: replace `substituteAll` with `replaceVarsWith`
-Date: Tue, 28 Jan 2025 21:11:22 +0000
-Message-ID: <377620.c2620064574@nixpkgs.nixlore.dev>
-In-Reply-To: <377620@nixpkgs.nixlore.dev>
-References: <377620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nautilus-python: fix cross build
+Date: Tue, 28 Jan 2025 21:13:55 +0000
+Message-ID: <377625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377620#issuecomment-2620064574
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377625
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Also fixes regular strictDeps build, ref. #178468
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 377620`
+- Built on platform(s)
+  - [x] x86_64-linux: and cross to aarch64
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 5 packages built:
-
-- tests.devShellTools.nixos
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example
-- tests.trivial-builders.references
+GitHub: https://github.com/NixOS/nixpkgs/pull/377625
+base-commit: e7d8d2c2a65390d0e5d3771eabaa652e28f170b5

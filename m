@@ -1,49 +1,86 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/activation: pass the action as an argument to the pre-switch-checks
-Date: Tue, 28 Jan 2025 10:46:58 +0000
-Message-ID: <377526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/activation: pass the action as an argument to the pre-switch-checks
+Date: Tue, 28 Jan 2025 10:46:59 +0000
+Message-ID: <377526.patch.e6bc540ce071@nixpkgs.nixlore.dev>
+In-Reply-To: <377526@nixpkgs.nixlore.dev>
+References: <377526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377526/commits/e6bc540ce0714a02a5e7d1677622e3308b6252c5
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+This allows for instance to reject switching into a configuration, while
+still allowing to reboot into that same configuration.
 
-This allows for instance to reject switching into a configuration, while still allowing to reboot into that same configuration.
-
-This can be useful for instance to reject switching to a configuration with a new systemd major version, but setting that same configuration as the new boot default with `switch-to-configuration boot` is fine.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This can be useful for instance to reject switching to a configuration
+with a new systemd major version, but setting that same configuration as
+the new boot default with `switch-to-configuration boot` is fine.
 ---
+ nixos/modules/system/activation/switch-to-configuration.pl | 2 +-
+ nixos/tests/switch-test.nix                                | 6 ++++--
+ pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs | 5 +++--
+ 3 files changed, 8 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377526
-base-commit: 347934f4c466af8249ad5b28c0b81a41c2e1eb8e
+diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
+index 3553c5fce4ce..672291541d03 100755
+--- a/nixos/modules/system/activation/switch-to-configuration.pl
++++ b/nixos/modules/system/activation/switch-to-configuration.pl
+@@ -103,7 +103,7 @@ if (($ENV{"NIXOS_NO_CHECK"} // "") ne "1") {
+     chomp(my $pre_switch_checks = <<'EOFCHECKS');
+ @preSwitchCheck@
+ EOFCHECKS
+-    system("$pre_switch_checks $out") == 0 or exit 1;
++    system("$pre_switch_checks $out $action") == 0 or exit 1;
+     if ($action eq "check") {
+         exit 0;
+     }
+diff --git a/nixos/tests/switch-test.nix b/nixos/tests/switch-test.nix
+index 37a808c3c471..4ad08b726bf5 100644
+--- a/nixos/tests/switch-test.nix
++++ b/nixos/tests/switch-test.nix
+@@ -612,8 +612,10 @@ in {
+       system.switch.enable = true;
+       users.mutableUsers = true;
+       system.preSwitchChecks.succeeds = ''
+-        echo this will succeed
+-        true
++        config="$1"
++        action="$2"
++        echo "this should succeed (config: $config, action: $action)"
++        [ "$action" == "check" ] || [ "$action" == "test" ]
+       '';
+       specialisation.failingCheck.configuration.system.preSwitchChecks.failEveryTime = ''
+         echo this will fail
+diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
+index 93da7aff7406..ecd6a6a71390 100644
+--- a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
++++ b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
+@@ -139,7 +139,7 @@ fn parse_os_release() -> Result<HashMap<String, String>> {
+         }))
+ }
+ 
+-fn do_pre_switch_check(command: &str, toplevel: &Path) -> Result<()> {
++fn do_pre_switch_check(command: &str, toplevel: &Path, action: &Action) -> Result<()> {
+     let mut cmd_split = command.split_whitespace();
+     let Some(argv0) = cmd_split.next() else {
+         bail!("missing first argument in install bootloader commands");
+@@ -148,6 +148,7 @@ fn do_pre_switch_check(command: &str, toplevel: &Path) -> Result<()> {
+     match std::process::Command::new(argv0)
+         .args(cmd_split.collect::<Vec<&str>>())
+         .arg(toplevel)
++        .arg::<&str>(action.into())
+         .spawn()
+         .map(|mut child| child.wait())
+     {
+@@ -1053,7 +1054,7 @@ fn do_system_switch(action: Action) -> anyhow::Result<()> {
+         .unwrap_or_default()
+         != "1"
+     {
+-        do_pre_switch_check(&pre_switch_check, &toplevel)?;
++        do_pre_switch_check(&pre_switch_check, &toplevel, action)?;
+     }
+ 
+     if *action == Action::Check {

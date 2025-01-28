@@ -1,15 +1,32 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ut1999: fix darwin build
-Date: Tue, 28 Jan 2025 15:53:01 +0000
-Message-ID: <377549.c2619395212@nixpkgs.nixlore.dev>
-In-Reply-To: <377549@nixpkgs.nixlore.dev>
-References: <377549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 1.125.3 -> 1.125.6
+Date: Tue, 28 Jan 2025 15:56:25 +0000
+Message-ID: <377427.c2619404127@nixpkgs.nixlore.dev>
+In-Reply-To: <377427@nixpkgs.nixlore.dev>
+References: <377427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377549#issuecomment-2619395212
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377427#issuecomment-2619404127
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot @afh and @philiptaron much appreciated. As I'm still very new to nixpkgs, are there any more steps I can take to get this merged?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377427`
+
+---
+### `x86_64-linux`
+
+  :x: 3 packages failed to build:
+
+- immich-cli
+- immich-machine-learning
+- immich-machine-learning.dist
+
+  :white_check_mark: 1 package built:
+
+- immich

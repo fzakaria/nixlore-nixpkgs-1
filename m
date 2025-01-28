@@ -1,17 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] team-list: create Hyprland team
-Date: Tue, 28 Jan 2025 15:43:09 +0000
-Message-ID: <377573.c2619368817@nixpkgs.nixlore.dev>
-In-Reply-To: <377573@nixpkgs.nixlore.dev>
-References: <377573@nixpkgs.nixlore.dev>
+Subject: Re: Request: hyprland maintainers team
+Date: Tue, 28 Jan 2025 15:44:11 +0000
+Message-ID: <377569.c2619371540@nixpkgs.nixlore.dev>
+In-Reply-To: <377569@nixpkgs.nixlore.dev>
+References: <377569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377573#issuecomment-2619368817
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377569#issuecomment-2619371540
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Right so to actually request reviews from `@NixOS/hyprland`, we need to add it to repo collaborator (write access is not needed, read/triage access is fine) according to [#347961 (comment)](https://github.com/NixOS/nixpkgs/pull/347961#issuecomment-2407937066). So infinisil or Lassulus.
+> I'd like to volunteer myself for the Hyprland team. I'm (on paper) a supporting developer for Nix within Hyprland organization, and have been working with fufexan for a while now. I also have a decent understanding of Nix and Hypr ecosystem, which may come in handy if I am given the opportunity.
 
-Done! The right team to ping for such requests is `@NixOS/org` btw, see https://github.com/NixOS/org/blob/main/doc/github-org-owners.md#how-to-contact-the-team :)
+Doh, of course... sorry. Sent github team invite

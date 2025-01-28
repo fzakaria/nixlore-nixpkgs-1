@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddns-go: 6.8.0 -> 6.8.1
-Date: Tue, 28 Jan 2025 05:11:30 +0000
-Message-ID: <377487.patch.30e99bbff762@nixpkgs.nixlore.dev>
-In-Reply-To: <377487@nixpkgs.nixlore.dev>
-References: <377487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vscode-extensions.dendron.dendron: init at 0.124.0
+Date: Tue, 28 Jan 2025 05:13:03 +0000
+Message-ID: <377422.r2577107933@nixpkgs.nixlore.dev>
+In-Reply-To: <377422@nixpkgs.nixlore.dev>
+References: <377422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377487/commits/30e99bbff762b62b3e97564a4781a0f731db157c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377422#pullrequestreview-2577107933
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dd/ddns-go/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/dd/ddns-go/package.nix b/pkgs/by-name/dd/ddns-go/package.nix
-index 37b971c477de..ed322327016a 100644
---- a/pkgs/by-name/dd/ddns-go/package.nix
-+++ b/pkgs/by-name/dd/ddns-go/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "ddns-go";
--  version = "6.8.0";
-+  version = "6.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "jeessy2";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-zVNlsFPSLI8mXBUOo8z7nM4nShNd0ZwG5lZL2VyeGi8=";
-+    hash = "sha256-a8torNtFdBq19a4eb0uMgivtF7FUF1DX6g8kyCc4Gxg=";
-   };
- 
-   vendorHash = "sha256-D66uremGVcTcyBlCA9vrQM5zGPFR96FqVak6tATEdI0=";
+I would put each of these extensions in a separate file so that they can be automatically picked up by the rryan-tm bot for upgrades.

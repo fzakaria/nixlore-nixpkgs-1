@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mdbook: use fetchCargoVendor
-Date: Tue, 28 Jan 2025 09:41:31 +0000
-Message-ID: <377512.patch.a00ad1f2e957@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mdbook-linkcheck: use fetchCargoVendor
+Date: Tue, 28 Jan 2025 09:41:32 +0000
+Message-ID: <377512.patch.967a0e8bf4de@nixpkgs.nixlore.dev>
 In-Reply-To: <377512@nixpkgs.nixlore.dev>
 References: <377512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377512/commits/a00ad1f2e95720814065c21e27262fef708c2783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377512/commits/967a0e8bf4def0f7ea4a4ee5292ef8a06df5aa8f
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,32 +18,23 @@ time to fix this once and for all, switching across the board to
 fetchCargoVendor, which is not dependent on cargo vendor's output
 format.
 ---
- pkgs/by-name/md/mdbook/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/tools/text/mdbook-linkcheck/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/md/mdbook/package.nix b/pkgs/by-name/md/mdbook/package.nix
-index 52fa8ca72ca1..fff84963849e 100644
---- a/pkgs/by-name/md/mdbook/package.nix
-+++ b/pkgs/by-name/md/mdbook/package.nix
-@@ -11,7 +11,7 @@
- let
-   version = "0.4.43";
- in
--rustPlatform.buildRustPackage {
-+rustPlatform.buildRustPackage rec {
-   inherit version;
-   pname = "mdbook";
- 
-@@ -22,7 +22,11 @@ rustPlatform.buildRustPackage {
-     hash = "sha256-aADNcuIeDef9+a3NOWQxo6IRnKJ6AbkvE4GqvFbubyI=";
+diff --git a/pkgs/tools/text/mdbook-linkcheck/default.nix b/pkgs/tools/text/mdbook-linkcheck/default.nix
+index 40dd80c93bea..3d544fd4068d 100644
+--- a/pkgs/tools/text/mdbook-linkcheck/default.nix
++++ b/pkgs/tools/text/mdbook-linkcheck/default.nix
+@@ -21,7 +21,11 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "sha256-ZbraChBHuKAcUA62EVHZ1RygIotNEEGv24nhSPAEj00=";
    };
  
--  cargoHash = "sha256-8K72sJywMKxX/31SJuCEoacWvHrpkuwGGLXJ9MsDkTE=";
+-  cargoHash = "sha256-AwixlCL5ZcLgj9wYeBvkSy2U6J8alXf488l8DMn73w4=";
 +  cargoDeps = rustPlatform.fetchCargoVendor {
 +    inherit pname version src;
 +    allowGitDependencies = false;
-+    hash = "sha256-W5hg6ECNQRIh07ogZkXTn51el2YltutY86aJBYFDTP4=";
++    hash = "sha256-Tt7ljjWv2CMtP/ELZNgSH/ifmBk/42+E0r9ZXQEJNP8=";
 +  };
  
-   nativeBuildInputs = [ installShellFiles ];
+   buildInputs = if stdenv.hostPlatform.isDarwin then [ Security ] else [ openssl ];
  

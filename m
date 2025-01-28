@@ -1,27 +1,15 @@
-From: "Shavyn" <Shavyn@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snx-rs: 2.2.3 -> 2.9.0
-Date: Tue, 28 Jan 2025 14:15:12 +0000
-Message-ID: <376344.rc1932246922@nixpkgs.nixlore.dev>
-In-Reply-To: <376344.rc1930029119@nixpkgs.nixlore.dev>
-References: <376344@nixpkgs.nixlore.dev> <376344.rc1930029119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm_1_3,kanidm_1_4: useFetchCargoVendor
+Date: Tue, 28 Jan 2025 14:51:04 +0000
+Message-ID: <376502.c2619226377@nixpkgs.nixlore.dev>
+In-Reply-To: <376502@nixpkgs.nixlore.dev>
+References: <376502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376344#discussion_r1932246922
-X-GitHub-Login: Shavyn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376502#issuecomment-2619226377
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sn/snx-rs/package.nix b/pkgs/by-name/sn/snx-rs/package.nix
-> @@ -1,51 +1,74 @@
-> [...]
->      libsoup_3
-> +    openssl
->      webkitgtk_4_1
->    ];
->  
-> +  postPatch = ''
-> +    substituteInPlace $cargoDepsCopy/libappindicator-sys-*/src/lib.rs \
-> +      --replace "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
-
-Resolving as this has been added in latest commit.
+I think I did request review from you today, because when I opened this I expected CI to automatically request you, so I only requested Emily.  Today I noticed it hadn't, requested you and Flakebi, but the GitHub UI seems to have folded it into my request for Emily from four days ago.

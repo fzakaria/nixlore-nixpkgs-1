@@ -1,30 +1,20 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xephem: init at 4.2.0
-Date: Tue, 28 Jan 2025 12:46:35 +0000
-Message-ID: <294622.rc1932104092@nixpkgs.nixlore.dev>
-In-Reply-To: <294622.patch.96ed2deb2eda@nixpkgs.nixlore.dev>
-References: <294622@nixpkgs.nixlore.dev> <294622.patch.96ed2deb2eda@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jan 2025 12:47:57 +0000
+Message-ID: <294622.c2618909455@nixpkgs.nixlore.dev>
+In-Reply-To: <294622@nixpkgs.nixlore.dev>
+References: <294622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294622#discussion_r1932104092
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294622#issuecomment-2618909455
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xe/xephem/package.nix b/pkgs/by-name/xe/xephem/package.nix
-> @@ -0,0 +1,112 @@
-> [...]
-> +    cp -R fits $out/share/xephem/
-> +    cp -R gallery $out/share/xephem/
-> +    cp -R help $out/share/xephem/
-> +    cp -R lo $out/share/xephem/
-> +    mkdir $out/etc
-> +    echo "XEphem.ShareDir: $out/share/xephem" > $out/etc/XEphem
-> +    installManPage xephem.1
-> +    install -Dm644 XEphem.png -t $out/share/icons
-
-```suggestion
-    install -Dm644 XEphem.png -t $out/share/pixmaps
+`nix-build -A pkgsCross.aarch64-multiplatform.xephem`
 ```
-`pixmaps` is where application icons go, I think. Or did you already test that the desktop item looks and works as expected?
+checking for /usr/X/include/X11/X.h... configure: error: cannot check for file existence when cross compiling
+error: builder for '/nix/store/wspfnsz20ggyizwbf9icg8sma0q461cr-motif-aarch64-unknown-linux-gnu-2.3.8.drv' failed with exit code 1;
+```
+I see #375381 is already merged, I guess this error will go away once #294622 is merged, or if I sync the branch.

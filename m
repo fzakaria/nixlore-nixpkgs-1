@@ -1,13 +1,13 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] neovim: take into account plugin dependencies
-Date: Mon, 27 Jan 2025 01:14:51 +0000
-Message-ID: <319325.rc1929914451@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jan 2025 21:28:47 +0000
+Message-ID: <319325.rc1932881149@nixpkgs.nixlore.dev>
 In-Reply-To: <319325.rc1929565867@nixpkgs.nixlore.dev>
 References: <319325@nixpkgs.nixlore.dev> <319325.rc1929565867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319325#discussion_r1929914451
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319325#discussion_r1932881149
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,15 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +  done
 > +}
 
-```
-   program_PATH=
-   luaPathsSeen["@lua@"]=1
-```
-  
-  ^ is this not being replaced when the script is made available and ran?
+> I thought nix gets it from lua.luaPathSearchPaths and puts it in there with substituteAll?
 
-I didnt write the code mentioned but I THOUGHT I knew what that did?
-  
-  I thought nix gets it from lua.luaPathSearchPaths and puts it in there with substituteAll?
-  
-  Does it not? Maybe someone forgot and now its been bugged this whole time?
+That's kind of the problem with substituteAll - it won't tell you when there is a problem. The substituteAll did not provide `lua`, thus it was not replaced.
+
+> Maybe someone forgot and now its been bugged this whole time?
+
+Any idea how that could be tested?

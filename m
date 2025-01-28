@@ -1,49 +1,41 @@
-From: "Rua" <Rua@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] nixos/fish: add functions setting
-Date: Tue, 28 Jan 2025 17:04:22 +0000
-Message-ID: <377592@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python313Packages.webrtc-noise-gain: fix cross builds
+Date: Tue, 28 Jan 2025 17:04:23 +0000
+Message-ID: <377592.patch.aeb48703de2f@nixpkgs.nixlore.dev>
+In-Reply-To: <377592@nixpkgs.nixlore.dev>
+References: <377592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/aeb48703de2fcab24264d49c4c0a0cb289f398f4
 X-GitHub-Login: Rua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds an option `programs.fish.functions`. The code is taken from home-manager, but would also be useful for nixpkgs' system-wide configuration.
-
-This is my first time contributing to nixpkgs, and still relatively new to Nix stuff. Feedback and guidance would be welcome!
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Closes: #375092
+(cherry picked from commit 1faa66a86e3904531a3c3eb274e1e500fa1a3111)
 ---
+ .../python-modules/webrtc-noise-gain/default.nix       | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377592
-base-commit: ac24885fb5e9b15729a5fa78f14cfe159e5a86ec
+diff --git a/pkgs/development/python-modules/webrtc-noise-gain/default.nix b/pkgs/development/python-modules/webrtc-noise-gain/default.nix
+index adf82573edd9..c258cc774af1 100644
+--- a/pkgs/development/python-modules/webrtc-noise-gain/default.nix
++++ b/pkgs/development/python-modules/webrtc-noise-gain/default.nix
+@@ -28,6 +28,16 @@ buildPythonPackage rec {
+     hash = "sha256-GbdG2XM11zgPk2VZ0mu7qMv256jaMyJDHdBCBUnynMY=";
+   };
+ 
++  postPatch = with stdenv.hostPlatform.uname; ''
++    # Configure the correct host platform for cross builds
++    substituteInPlace setup.py --replace-fail \
++      "system = platform.system().lower()" \
++      'system = "${lib.toLower system}"'
++    substituteInPlace setup.py --replace-fail \
++      "machine = platform.machine().lower()" \
++      'machine = "${lib.toLower processor}"'
++  '';
++
+   nativeBuildInputs = [
+     pybind11
+     setuptools

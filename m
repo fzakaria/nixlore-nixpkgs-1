@@ -1,15 +1,44 @@
-From: "Rua" <Rua@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_053/100]_[Backport_release-24.11]_python312Packages.netb?= =?utf-8?q?ox-interface-synchroni=E2=80=A6?=
-Date: Tue, 28 Jan 2025 17:05:15 +0000
-Message-ID: <377592.patch.436d77345272@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] phpPackages.composer: fix included patch
+Date: Tue, 28 Jan 2025 17:05:16 +0000
+Message-ID: <377592.patch.08fed7934707@nixpkgs.nixlore.dev>
 In-Reply-To: <377592@nixpkgs.nixlore.dev>
 References: <377592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/436d773452725d7e2c35e685dbe7efe8ab689ad3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377592/commits/08fed79347078aeec6a2e0379fdbc4acbdb0b0a7
 X-GitHub-Login: Rua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 436d773452725d7e2c35e685dbe7efe8ab689ad3 is a merge and has no patch of its own.]
+The patch has not been included in the `vendor`, issue introduced in https://github.com/NixOS/nixpkgs/pull/372696
+
+Context: https://github.com/composer/composer/pull/12263
+(cherry picked from commit 8076473384121e1142748e92bdf7afd2d3a37c8f)
+---
+ pkgs/development/php-packages/composer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
+index 62135eea9e3c..28e97de3c56b 100644
+--- a/pkgs/development/php-packages/composer/default.nix
++++ b/pkgs/development/php-packages/composer/default.nix
+@@ -53,7 +53,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   vendor = stdenvNoCC.mkDerivation {
+     pname = "${finalAttrs.pname}-vendor";
+ 
+-    inherit (finalAttrs) src version;
++    inherit (finalAttrs) src version patches;
+ 
+     nativeBuildInputs = [
+       cacert
+@@ -97,7 +97,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
+-    outputHash = "sha256-McyO3Z4PSyC6LiWt8rsXziAIbEqOhiaT77gUdzZ6tzw=";
++    outputHash = "sha256-0VbIaOuXeBNRd41q4Ogde8/B4hApueb5FeZ8cGHwB7s=";
+   };
+ 
+   installPhase = ''

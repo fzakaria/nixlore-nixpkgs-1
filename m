@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "charlieegan3" <charlieegan3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_gollum_6.0.1_=E2=86=92_6.1.0?=
-Date: Tue, 28 Jan 2025 09:29:32 +0000
-Message-ID: <374314.closed.1738056572@nixpkgs.nixlore.dev>
-In-Reply-To: <374314@nixpkgs.nixlore.dev>
-References: <374314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] open-policy-agent: 0.70.0 -> 1.1.0, matrix-authentication-service: 0.12.0 -> 0.13.0
+Date: Tue, 28 Jan 2025 09:32:34 +0000
+Message-ID: <374272.c2618422538@nixpkgs.nixlore.dev>
+In-Reply-To: <374272@nixpkgs.nixlore.dev>
+References: <374272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374314
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374272#issuecomment-2618422538
+X-GitHub-Login: charlieegan3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hey @teutat3s! Thanks for sharing, I'd not seen that. Do you know yet when that release might be published? I agree it'd be preferrable to get both packages updated 'correctly' at the same time.

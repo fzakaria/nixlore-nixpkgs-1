@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wavpack: 5.7.0 -> 5.8.0
-Date: Tue, 28 Jan 2025 03:22:09 +0000
-Message-ID: <377476.patch.4bf87e58ac69@nixpkgs.nixlore.dev>
-In-Reply-To: <377476@nixpkgs.nixlore.dev>
-References: <377476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squid: add nixos test
+Date: Tue, 28 Jan 2025 03:28:41 +0000
+Message-ID: <377284.c2617768819@nixpkgs.nixlore.dev>
+In-Reply-To: <377284@nixpkgs.nixlore.dev>
+References: <377284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377476/commits/4bf87e58ac6983016e9b37437323a109e67775fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377284#issuecomment-2617768819
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wavpack/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/wa/wavpack/package.nix b/pkgs/by-name/wa/wavpack/package.nix
-index 906521e602dd..fb7dea59c951 100644
---- a/pkgs/by-name/wa/wavpack/package.nix
-+++ b/pkgs/by-name/wa/wavpack/package.nix
-@@ -9,7 +9,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wavpack";
--  version = "5.7.0";
-+  version = "5.8.0";
- 
-   enableParallelBuilding = true;
- 
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     owner = "dbry";
-     repo = "WavPack";
-     rev = version;
--    hash = "sha256-vFZxg1mVqE7Kp38vEGA5V8m2tjqhssFsUZURixhlfk0=";
-+    hash = "sha256-JT4WOlga3jyHMznEJmgc6EQIAVBZdlazmQphJC1+r4s=";
-   };
- 
-   outputs = [
+In regard to validating the inverse route, the test already does an ICMP from server -> client and checks if `ping` fails. When looking at the output the result is a `No route to host` so I don't think an HTTP test would contribute a lot here, though the test could be expanded to explicitly check for the `No route to host` error (instead of just the exit code from `ping`).

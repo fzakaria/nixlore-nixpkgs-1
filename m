@@ -1,27 +1,27 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: don't build generated plugins on hydra
-Date: Tue, 28 Jan 2025 13:07:07 +0000
-Message-ID: <377508.c2618951156@nixpkgs.nixlore.dev>
-In-Reply-To: <377508@nixpkgs.nixlore.dev>
-References: <377508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bacon: 3.9.0 -> 3.9.1
+Date: Tue, 28 Jan 2025 13:10:49 +0000
+Message-ID: <377529.rc1932139983@nixpkgs.nixlore.dev>
+In-Reply-To: <377529.patch.ca64dcbeef3c@nixpkgs.nixlore.dev>
+References: <377529@nixpkgs.nixlore.dev> <377529.patch.ca64dcbeef3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377508#issuecomment-2618951156
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377529#discussion_r1932139983
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How is one supposed to run a nixpkgs-review if the plugins are not built either ?
+> diff --git a/pkgs/by-name/ba/bacon/package.nix b/pkgs/by-name/ba/bacon/package.nix
+> @@ -6,40 +6,52 @@
+> [...]
+> +    hash = "sha256-TniEPcY3mK5LO9CBXi5kgnUQkOeDwF9n1K0kSn4ucKk=";
+>    };
+>  
+> -  cargoHash = "sha256-KS1SXrRqjvRom2zZOaaZZOMK2CRUwVmtXC2ilDfaEG0=";
+> +  cargoHash = "sha256-5pY43PH2I4L/QsNnJffBGiRtuZrnLVCxjo0YseLsEMc=";
+>  
+> -  nativeBuildInputs = [
+> +  buildFeatures = lib.optional withSound "sound";
 
-Then I propose to block this pull request by https://github.com/Mic92/nixpkgs-review/issues/430 which would add something like `--build-namespace vimPlugins`
-
-Also, do note that `<plugin>.src` should not be affected, so the only thing that user should run is `nvimRequireCheck`.
-
-> all those `buildNeovimPlugin`
-
-#376370 strips out them from generated, so they will be built by hydra
-
-> This is IMO a weak argument. We can wait a few hours/days
-
-Sure, we can. But that's an issue for other developers, an update of vim plugins should not delay update of the entire ecosystem if it is not necessary. And we should not wait for staging cycles if we can avoid it.
+This is technically fine. My approach when it comes to `lib.optional` vs `lib.optionals` is to be explicit rather than implicit, so I would always use `lib.optionals`.

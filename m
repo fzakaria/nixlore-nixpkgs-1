@@ -1,19 +1,47 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atuin: useFetchCargoVendor
-Date: Tue, 28 Jan 2025 13:37:16 +0000
-Message-ID: <377550.c2619030340@nixpkgs.nixlore.dev>
-In-Reply-To: <377550@nixpkgs.nixlore.dev>
-References: <377550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bacon: 3.9.0 -> 3.9.1
+Date: Tue, 28 Jan 2025 13:37:44 +0000
+Message-ID: <377529.c2619031382@nixpkgs.nixlore.dev>
+In-Reply-To: <377529@nixpkgs.nixlore.dev>
+References: <377529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377550#issuecomment-2619030340
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377529#issuecomment-2619031382
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```bash
-nix build -f. atuin.cargoDeps.vendorStaging -L --rebuild
-nix build -f. atuin
-```
-verified these on aarch64-darwin
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377529`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bacon
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bacon
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bacon
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bacon

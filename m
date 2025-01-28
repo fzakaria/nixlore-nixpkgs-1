@@ -1,15 +1,24 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] team-list: add johnrtitor to android team
-Date: Tue, 28 Jan 2025 19:12:37 +0000
-Message-ID: <377571.merged.1738091557@nixpkgs.nixlore.dev>
-In-Reply-To: <377571@nixpkgs.nixlore.dev>
-References: <377571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/rtl-sdr: modernize
+Date: Tue, 28 Jan 2025 19:13:13 +0000
+Message-ID: <377612.rc1932723678@nixpkgs.nixlore.dev>
+In-Reply-To: <377612.patch.572d780fbe2d@nixpkgs.nixlore.dev>
+References: <377612@nixpkgs.nixlore.dev> <377612.patch.572d780fbe2d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377571
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377612#discussion_r1932723678
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a7c64d0c8fa0bf91935ac7a06d3c0e548b91732.
+> diff --git a/nixos/modules/hardware/rtl-sdr.nix b/nixos/modules/hardware/rtl-sdr.nix
+> @@ -27,7 +28,10 @@ in
+>        "e4000"
+>        "rtl2832"
+>      ];
+> -    services.udev.packages = [ pkgs.rtl-sdr ];
+> +    services.udev.packages = [ cfg.package ];
+> +    environment.systemPackages = [ cfg.package ];
+
+The `rtl-sdr` package has useful CLI utilities for debugging

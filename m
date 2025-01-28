@@ -1,15 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plumed: 2.9.2 -> 2.9.3
-Date: Tue, 28 Jan 2025 15:33:46 +0000
-Message-ID: <375577.merged.1738078426@nixpkgs.nixlore.dev>
-In-Reply-To: <375577@nixpkgs.nixlore.dev>
-References: <375577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.imap-tools: 1.9.0 -> 1.9.1, paperless-ngx: 2.14.5 -> 2.14.6
+Date: Tue, 28 Jan 2025 16:07:04 +0000
+Message-ID: <375682.r2578748894@nixpkgs.nixlore.dev>
+In-Reply-To: <375682@nixpkgs.nixlore.dev>
+References: <375682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375577
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375682#pullrequestreview-2578748894
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6efc4d8da69f41c0bfcfc9e9f014e8087d731fe7.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

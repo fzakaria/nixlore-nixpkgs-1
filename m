@@ -1,29 +1,19 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpi: Silent crashing on for multi-node jobs since NixOS-24.11
-Date: Wed, 29 Jan 2025 14:51:44 +0000
-Message-ID: <377616.c2621872228@nixpkgs.nixlore.dev>
-In-Reply-To: <377616@nixpkgs.nixlore.dev>
-References: <377616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] owmods-gui: 0.15.0 -> 0.15.1
+Date: Wed, 29 Jan 2025 14:53:46 +0000
+Message-ID: <377594.r2581313043@nixpkgs.nixlore.dev>
+In-Reply-To: <377594@nixpkgs.nixlore.dev>
+References: <377594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377616#issuecomment-2621872228
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377594#pullrequestreview-2581313043
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thus the problem could also be connected to the PMIx integration. Can you try to run this with an old-school nodefile instead of PMIx?
+Approved.
 
-Tried `mpiexec --hostfile myhosts hostname` and it doesn't change anything :(
-(with myhosts
-```
-node001 slots=2
-node002 slots=2
-```
+LGTM
 
-I've also tried to run a bash script
-```bash
-#! /usr/bin/env bash
-strace hostname
-```
-instead of prepending `strace` to `mpiexec`. This also gives no output, apparently MPI dies before it can even try to start the payload.
+Reviewed-by: momeemt <momeemt@users.noreply.github.com>

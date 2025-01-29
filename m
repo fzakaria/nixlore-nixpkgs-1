@@ -1,32 +1,29 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quran-companion: init at 1.3.2
-Date: Tue, 28 Jan 2025 20:58:33 +0000
-Message-ID: <369912.rc1932849980@nixpkgs.nixlore.dev>
-In-Reply-To: <369912@nixpkgs.nixlore.dev>
-References: <369912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] di-tui: init at 1.11.1
+Date: Wed, 29 Jan 2025 07:24:24 +0000
+Message-ID: <370001.rc1933374157@nixpkgs.nixlore.dev>
+In-Reply-To: <370001.patch.48d96f4be3f3@nixpkgs.nixlore.dev>
+References: <370001@nixpkgs.nixlore.dev> <370001.patch.48d96f4be3f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369912#discussion_r1932849980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370001#discussion_r1933374157
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qu/quran-companion/package.nix b/pkgs/by-name/qu/quran-companion/package.nix
-> @@ -0,0 +1,53 @@
+> diff --git a/pkgs/by-name/di/di-tui/package.nix b/pkgs/by-name/di/di-tui/package.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +      translations
-> +    '';
-> +    homepage = "https://0xzer0x.github.io/projects/quran-companion/";
-> +    changelog = "https://github.com/0xzer0x/quran-companion/releases/tag/v${finalAttrs.version}";
-> +    license = lib.licenses.free;
-> +    mainProgram = "quran-companion";
-> +    maintainers = with lib.maintainers; [ MostafaKhaled ];
-> +    platforms = lib.platforms.all;
+> +    repo = "di-tui";
+> +    tag = "v${version}";
+> +    hash = "sha256-jX+2wdnkJPEtCWoMNbwgn3c+LsEktYa5lIfSXY0Wsew=";
+> +  };
+> +
+> +  vendorHash = "sha256-b7dG0nSjPQpjWUbOlIxWudPZWKqtq96sQaJxKvsQT9I=";
+> +
+> +  passthru.updateScript = pkgs.nix-update-script { };
 
 ```suggestion
-    platforms = lib.platforms.unix;
+  passthru.updateScript = nix-update-script { };
 ```
-Our Qt libraries currently do not cross-compile to Windows, so this package will not either.
-
-LGTM otherwise

@@ -1,15 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: 10.6.2 -> 10.6.3
-Date: Wed, 29 Jan 2025 17:22:34 +0000
-Message-ID: <377716.merged.1738171354@nixpkgs.nixlore.dev>
-In-Reply-To: <377716@nixpkgs.nixlore.dev>
-References: <377716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.corePlugins: init
+Date: Wed, 29 Jan 2025 17:23:13 +0000
+Message-ID: <377743.rc1934296335@nixpkgs.nixlore.dev>
+In-Reply-To: <377743.rc1934290592@nixpkgs.nixlore.dev>
+References: <377743@nixpkgs.nixlore.dev> <377743.rc1934290592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377716
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377743#discussion_r1934296335
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aea1f3cf4c86435410da9ab4075e54c1d8d217f5.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -125,6 +126,27 @@ let
+> [...]
+> +      lazy-nvim
+> +      nvim-cmp
+> +      nvim-lspconfig
+> +      nvim-treesitter
+> +      plenary-nvim
+> +      vim-airline
+> +      vim-fugitive
+> +      vim-surround
+
+Agree, makes sense. 
+
+- packer-nvim
+- mini-deps
+- pckr (not packaged yet?)
+- lazy-nvim

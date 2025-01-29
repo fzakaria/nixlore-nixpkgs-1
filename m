@@ -1,54 +1,49 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixosTests.hound: migrate from 'config' to 'settings'
-Date: Wed, 29 Jan 2025 08:52:46 +0000
-Message-ID: <377701.patch.68d104b39085@nixpkgs.nixlore.dev>
-In-Reply-To: <377701@nixpkgs.nixlore.dev>
-References: <377701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pylyzer: 0.0.77 -> 0.0.78
+Date: Wed, 29 Jan 2025 08:52:53 +0000
+Message-ID: <377702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377701/commits/68d104b39085b1e71c1ebccf5b92647cd63e5a0e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377702
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes this eval warning:
+## Things done
 
-  evaluation warning: The option `services.hound.config' defined in `makeTest parameters' has been changed to `services.hound.settings' that has a different type. Please read `services.hound.settings' documentation and update your configuration accordingly.
+Changelog: https://github.com/mtshiba/pylyzer/releases/tag/v0.0.78
 
-(cherry picked from commit 5555b70e3026e84dd0e166906eb8ca1e038749c6)
+cc @natsukium
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/tests/hound.nix | 20 +++++++++-----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/tests/hound.nix b/nixos/tests/hound.nix
-index 75400eca232b..b73ba27bed29 100644
---- a/nixos/tests/hound.nix
-+++ b/nixos/tests/hound.nix
-@@ -11,17 +11,15 @@ import ./make-test-python.nix (
-       {
-         services.hound = {
-           enable = true;
--          config = ''
--            {
--              "max-concurrent-indexers": 1,
--              "dbpath": "/var/lib/hound/data",
--              "repos": {
--                "nix": {
--                  "url": "file:///var/lib/hound/my-git"
--                }
--              }
--            }
--          '';
-+          settings = {
-+            "max-concurrent-indexers" = 1;
-+            "dbpath" = "/var/lib/hound/data";
-+            "repos" = {
-+              "nix" = {
-+                "url" = "file:///var/lib/hound/my-git";
-+              };
-+            };
-+          };
-         };
- 
-         systemd.services.houndseed = {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/377702
+base-commit: a9ac4deac7a95e6aa081be68b0d1c7facc1e2cf6

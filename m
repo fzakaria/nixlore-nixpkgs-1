@@ -1,49 +1,17 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atuin: useFetchCargoVendor
-Date: Wed, 29 Jan 2025 17:51:20 +0000
-Message-ID: <377550.c2622442303@nixpkgs.nixlore.dev>
-In-Reply-To: <377550@nixpkgs.nixlore.dev>
-References: <377550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rocq: init at 9.0+rc1
+Date: Wed, 29 Jan 2025 17:51:58 +0000
+Message-ID: <377439.c2622443468@nixpkgs.nixlore.dev>
+In-Reply-To: <377439@nixpkgs.nixlore.dev>
+References: <377439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377550#issuecomment-2622442303
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377439#issuecomment-2622443468
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Is it really needed to duplicate meta-fetch and extra-lib?
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 377550`
-
-Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/13036942965
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- atuin
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- atuin
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- atuin
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- atuin
+Indeed, not needed.

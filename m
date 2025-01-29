@@ -1,27 +1,26 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stalwart-mail: 0.10.7 -> 0.11.5; stalwart-mail.webadmin: 0.1.20 -> 0.1.24
-Date: Wed, 29 Jan 2025 10:07:22 +0000
-Message-ID: <377252.rc1933593216@nixpkgs.nixlore.dev>
-In-Reply-To: <377252.rc1932462242@nixpkgs.nixlore.dev>
-References: <377252@nixpkgs.nixlore.dev> <377252.rc1932462242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lk-jwt-service: 0-unstable-2024-04-27 -> 0.1.1
+Date: Wed, 29 Jan 2025 10:23:56 +0000
+Message-ID: <377535.c2621236869@nixpkgs.nixlore.dev>
+In-Reply-To: <377535@nixpkgs.nixlore.dev>
+References: <377535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377252#discussion_r1933593216
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377535#issuecomment-2621236869
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stalwart-cli/package.nix b/pkgs/by-name/st/stalwart-cli/package.nix
-> @@ -3,25 +3,33 @@
-> [...]
-> +    "stalwart-cli"
-> +  ];
-> +  cargoTestFlags = [
-> +    "--package"
-> +    "stalwart-cli"
-> +  ];
-> +
-> +  postPatch = ''
+## `nixpkgs-review` result
 
-We can skip that version, is just a fix to the included Dockerfile. https://github.com/stalwartlabs/mail-server/compare/v0.11.2...v0.11.3
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377535`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lk-jwt-service

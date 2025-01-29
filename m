@@ -1,27 +1,17 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotherside: init at 0.9.0
-Date: Wed, 29 Jan 2025 18:24:58 +0000
-Message-ID: <377190.rc1934379194@nixpkgs.nixlore.dev>
-In-Reply-To: <377190.rc1933946618@nixpkgs.nixlore.dev>
-References: <377190@nixpkgs.nixlore.dev> <377190.rc1933946618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Use fetchCargoVendor for wasm-bindgen-cli
+Date: Wed, 29 Jan 2025 18:28:08 +0000
+Message-ID: <377534.r2581881805@nixpkgs.nixlore.dev>
+In-Reply-To: <377534@nixpkgs.nixlore.dev>
+References: <377534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377190#discussion_r1934379194
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377534#pullrequestreview-2581881805
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/dotherside/default.nix b/pkgs/development/libraries/dotherside/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  fetchFromGitHub,
-> +  cmake,
-> +  qtbase,
-> +  qtquickcontrols2,
-> +  wrapQtAppsHook,
-> +}:
-> +
-> +stdenv.mkDerivation rec {
+Approved.
 
-The original code was from 2 years ago 😅
+Reviewed-by: alois31 <alois31@users.noreply.github.com>

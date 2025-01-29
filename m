@@ -1,18 +1,17 @@
-From: "purepani" <purepani@users.noreply.github.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] slicer3d: init at 5.6.2
-Date: Sun, 26 Jan 2025 22:26:15 +0000
-Message-ID: <355116.c2614615589@nixpkgs.nixlore.dev>
-In-Reply-To: <355116@nixpkgs.nixlore.dev>
-References: <355116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.diffusers: 0.30.3 -> 0.31.0
+Date: Wed, 29 Jan 2025 17:00:27 +0000
+Message-ID: <355152.c2622205527@nixpkgs.nixlore.dev>
+In-Reply-To: <355152@nixpkgs.nixlore.dev>
+References: <355152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355116#issuecomment-2614615589
-X-GitHub-Login: purepani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355152#issuecomment-2622205527
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Arguably a bug was a strong phrasing on my part
-(And made under the assumption that it couldn't be changed. That's what I get for writing that on my phone with little research)
+@wegank I already fixed the merge conflict some time ago.
 
-I mainly wanted to heavily stress that changing the permissions of the nix store shouldn't be done pretty much ever.
+Now I checked there has been already many new releases of this package, at the time of writing the latest version seems to be 0.32.2. I'm thinking about maybe just creating a new PR for the newer version

@@ -1,27 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuicam: init at 0.0.2
-Date: Wed, 29 Jan 2025 19:53:34 +0000
-Message-ID: <377113.rc1934494731@nixpkgs.nixlore.dev>
-In-Reply-To: <377113.patch.ba077e0504b1@nixpkgs.nixlore.dev>
-References: <377113@nixpkgs.nixlore.dev> <377113.patch.ba077e0504b1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] treewide: move to by-name
+Date: Wed, 29 Jan 2025 19:58:39 +0000
+Message-ID: <377542.r2582094404@nixpkgs.nixlore.dev>
+In-Reply-To: <377542@nixpkgs.nixlore.dev>
+References: <377542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377113#discussion_r1934494731
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377542#pullrequestreview-2582094404
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/tuicam/package.nix b/pkgs/by-name/tu/tuicam/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  udev,
-> +  opencv,
-> +  llvmPackages,
-> +  clang,
-> +}:
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "tuicam";
-> +  version = "0.0.1";
+Approved.
 
-[0.0.2](https://github.com/hlsxx/tuicam/releases/tag/v0.0.2) has already been released
+Reviewed-by: drupol <drupol@users.noreply.github.com>

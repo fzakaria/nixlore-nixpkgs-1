@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deltachat-desktop: 1.52.0 -> 1.52.1
-Date: Wed, 29 Jan 2025 20:53:27 +0000
-Message-ID: <377386.merged.1738184007@nixpkgs.nixlore.dev>
-In-Reply-To: <377386@nixpkgs.nixlore.dev>
-References: <377386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] treewide: move to by-name
+Date: Wed, 29 Jan 2025 20:59:05 +0000
+Message-ID: <377542.merged.1738184345@nixpkgs.nixlore.dev>
+In-Reply-To: <377542@nixpkgs.nixlore.dev>
+References: <377542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377386
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377542
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b137b3b0deb119c589e363150e26abf753eb238.
+Merged into master as fae1136314e5a22eb86ea64f9bd17cab3a662f40.

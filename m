@@ -1,11 +1,11 @@
-From: "athyfr" <athyfr@users.noreply.github.com>
+From: "Keyruu" <Keyruu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: kdePackages.plasma-applet-qalculate
-Date: Wed, 29 Jan 2025 20:07:24 +0000
-Message-ID: <377803@nixpkgs.nixlore.dev>
+Subject: nixos/traccar: camelCase settings are impossible to set
+Date: Wed, 29 Jan 2025 20:12:14 +0000
+Message-ID: <377804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377803
-X-GitHub-Login: athyfr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377804
+X-GitHub-Login: Keyruu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -14,42 +14,64 @@ Content-Transfer-Encoding: 8bit
 
 - Unstable (25.05)
 
-### Describe the package
+### Describe the bug
 
-plasma-applet-qalculate is an applet that provides a quick and convenient way to use libqalculate on a Plasma 6 desktop.
+Since the module puts a `.` every time there is upper case character it makes configuring any options that follow camelCase impossible to set. For example `openid.clientId` needs to be `openidClientId` in the NixOS module but becomes `openid.client.id` in the XML.
 
-### Upstream homepage
+### Steps to reproduce
+
+```nix
+  services.traccar = {
+    enable = true;
+    settings = {
+      openidClientId = "traccar";
+    };
+  };
+```
+
+
+### Expected behaviour
+
+The module should allow the use of camelCase settings for traccar
+
+### Screenshots
 
 _No response_
 
-### Source URL
+### Relevant log output
 
-https://github.com/dschopf/plasma-applet-qalculate
+```console
 
-### License
-
-MIT
-
-### Platforms
-
-x86_64-linux, aarch64-linux
+```
 
 ### Additional context
 
 _No response_
 
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.64, NixOS, 25.05 (Warbler), 25.05.20241211.5d67ea6`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - nixpkgs: `not found`
+
+### Notify maintainers
+
+@frederictobiasc 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
 ### I assert that this issue is relevant for Nixpkgs
 
-- [X] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [X] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-- [X] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-### For this package's maintainers:
-
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
----
+### Is this issue important to you?
 
 Add a :+1: [reaction] to [issues you find important].
 
@@ -57,4 +79,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/377803
+GitHub: https://github.com/NixOS/nixpkgs/issues/377804

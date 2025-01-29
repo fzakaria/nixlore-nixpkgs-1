@@ -1,19 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] electron_34{,-bin,chromedriver}: init at 34.0.2, electron: 33 -> 34
-Date: Wed, 29 Jan 2025 13:35:55 +0000
-Message-ID: <376770.r2581067734@nixpkgs.nixlore.dev>
-In-Reply-To: <376770@nixpkgs.nixlore.dev>
-References: <376770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ollama: 0.4.5 -> 0.4.7
+Date: Wed, 29 Jan 2025 13:45:29 +0000
+Message-ID: <376744.c2621693766@nixpkgs.nixlore.dev>
+In-Reply-To: <376744@nixpkgs.nixlore.dev>
+References: <376744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376770#pullrequestreview-2581067734
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376744#issuecomment-2621693766
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Changes LGTM and build fine locally here. Because of low disk space I didn't succeed to build all affected packages.
-
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+partially included in c91015a9b7864b541f9ce006a1ddb5ac80584454

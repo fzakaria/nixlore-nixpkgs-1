@@ -1,13 +1,13 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmpcdec: fix cross build
-Date: Wed, 29 Jan 2025 13:35:32 +0000
-Message-ID: <377745.c2621671514@nixpkgs.nixlore.dev>
-In-Reply-To: <377745@nixpkgs.nixlore.dev>
-References: <377745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] teamspeak5_client: 5.0.0-beta77 -> 6.0.0-beta2; teamspeak refactors
+Date: Wed, 29 Jan 2025 13:37:37 +0000
+Message-ID: <377748.c2621676004@nixpkgs.nixlore.dev>
+In-Reply-To: <377748@nixpkgs.nixlore.dev>
+References: <377748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377745#issuecomment-2621671514
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377748#issuecomment-2621676004
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,46 +16,17 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 377745`
+Command: `nixpkgs-review pr 377748`
 
 ---
 ### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  :fast_forward: 2 packages blacklisted:
 
-- dvdstyler
-- libsForQt5.k3b (plasma5Packages.k3b)
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
 
-  :white_check_mark: 28 packages built:
+  :white_check_mark: 2 packages built:
 
-- cmus
-- libmpcdec
-- moc
-- mpc123
-- qmmp
-- quodlibet
-- quodlibet-full
-- quodlibet-full.dist
-- quodlibet-full.doc
-- quodlibet-without-gst-plugins
-- quodlibet-without-gst-plugins.dist
-- quodlibet-without-gst-plugins.doc
-- quodlibet-xine
-- quodlibet-xine-full
-- quodlibet-xine-full.dist
-- quodlibet-xine-full.doc
-- quodlibet-xine.dist
-- quodlibet-xine.doc
-- quodlibet.dist
-- quodlibet.doc
-- vdrPlugins.xineliboutput
-- xine-lib
-- xine-lib.dev
-- xine-lib.man
-- xine-ui
-- xine-ui.dev
-- xine-ui.lib
-- xine-ui.man
-
-https://hydra.nixos.org/build/286004123
-https://hydra.nixos.org/build/286017433
+- nixpkgs-manual
+- teamspeak6-client

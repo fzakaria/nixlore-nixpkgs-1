@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openvas-scanner: 23.15.0 -> 23.15.3
-Date: Wed, 29 Jan 2025 09:46:02 +0000
-Message-ID: <377710.patch.90f10a390598@nixpkgs.nixlore.dev>
-In-Reply-To: <377710@nixpkgs.nixlore.dev>
-References: <377710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python313Packages.boto3-stubs: 1.36.7 -> 1.36.8, python313Packages.botocore-stubs: 1.36.7 -> 1.36.8
+Date: Wed, 29 Jan 2025 09:47:44 +0000
+Message-ID: <377692.c2621152090@nixpkgs.nixlore.dev>
+In-Reply-To: <377692@nixpkgs.nixlore.dev>
+References: <377692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377710/commits/90f10a3905988f7bf1c123138a88b63ae992872f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377692#issuecomment-2621152090
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openvas-scanner/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openvas-scanner/package.nix b/pkgs/by-name/op/openvas-scanner/package.nix
-index 86e54ac70aaf..0da01c5c0a99 100644
---- a/pkgs/by-name/op/openvas-scanner/package.nix
-+++ b/pkgs/by-name/op/openvas-scanner/package.nix
-@@ -31,13 +31,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "openvas-scanner";
--  version = "23.15.0";
-+  version = "23.15.3";
- 
-   src = fetchFromGitHub {
-     owner = "greenbone";
-     repo = "openvas-scanner";
-     tag = "v${version}";
--    hash = "sha256-LjZZYIA0Qkuheb8ZAPBuiy5GgjOgCfJ0D/YM03zTcW0=";
-+    hash = "sha256-9TzS/w/FZSawrc505aeaGJlz4m6k4Q4loCVgChzKs30=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377692`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.botocore-stubs
+- python313Packages.botocore-stubs.dist
+- python313Packages.types-aiobotocore
+- python313Packages.types-aiobotocore.dist

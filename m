@@ -1,31 +1,57 @@
-From: =?utf-8?q?Th=C3=A9o_Bori?= <theo1.bori@epitech.eu>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ctune: fix homepage typo
-Date: Wed, 29 Jan 2025 23:04:00 +0000
-Message-ID: <377839.patch.95ffdaab6c30@nixpkgs.nixlore.dev>
-In-Reply-To: <377839@nixpkgs.nixlore.dev>
-References: <377839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql-workbench: 8.0.40 -> 8.0.41
+Date: Wed, 29 Jan 2025 23:06:06 +0000
+Message-ID: <377815.c2623121834@nixpkgs.nixlore.dev>
+In-Reply-To: <377815@nixpkgs.nixlore.dev>
+References: <377815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377839/commits/95ffdaab6c30a1b4c472b7a62729ad47464136fe
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377815#issuecomment-2623121834
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ct/ctune/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ct/ctune/package.nix b/pkgs/by-name/ct/ctune/package.nix
-index 50e91ae94b51..4c128cbe7c52 100644
---- a/pkgs/by-name/ct/ctune/package.nix
-+++ b/pkgs/by-name/ct/ctune/package.nix
-@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "A nice terminal nCurses (tui) internet radio player for Linux, browse and search from api.radio-browser.info";
--    homepage = " https://github.com/An7ar35/ctune";
-+    homepage = "https://github.com/An7ar35/ctune";
-     changelog = "https://github.com/An7ar35/ctune/blob/master/CHANGELOG.md";
-     license = lib.licenses.agpl3Plus;
-     maintainers = with lib.maintainers; [ theobori ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 377815`
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/13041537601
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-377815-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/7sx9ga3s3dxn0bbf2c7bi9pw2c96053y-mysql-workbench-8.0.41
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-377815-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/82cj5jgfm2d2cwj3rnvh0l6kyi0z043i-mysql-workbench-8.0.41
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mysql-workbench
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mysql-workbench

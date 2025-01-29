@@ -1,45 +1,77 @@
-From: "adamjhf" <adamjhf@users.noreply.github.com>
+From: "adamjhf" <git@freeth.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tailwindcss-language-server: 0.0.27 -> 0.14.1
-Date: Wed, 29 Jan 2025 08:57:28 +0000
-Message-ID: <377703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tailwindcss-language-server 0.0.27 -> 0.14.1
+Date: Wed, 29 Jan 2025 08:57:29 +0000
+Message-ID: <377703.patch.3a144d8a2ca7@nixpkgs.nixlore.dev>
+In-Reply-To: <377703@nixpkgs.nixlore.dev>
+References: <377703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377703/commits/3a144d8a2ca79b6a900faf6e46da4829387a6474
 X-GitHub-Login: adamjhf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ta/tailwindcss-language-server/package.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377703
-base-commit: a9ac4deac7a95e6aa081be68b0d1c7facc1e2cf6
+diff --git a/pkgs/by-name/ta/tailwindcss-language-server/package.nix b/pkgs/by-name/ta/tailwindcss-language-server/package.nix
+index fd56c58586af..63746aa22028 100644
+--- a/pkgs/by-name/ta/tailwindcss-language-server/package.nix
++++ b/pkgs/by-name/ta/tailwindcss-language-server/package.nix
+@@ -2,12 +2,13 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  nodejs_22,
++  nodejs_23,
+   pnpm_9,
++  cacert,
+ }:
+ 
+ let
+-  version = "0.0.27";
++  version = "0.14.1";
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tailwindcss-language-server";
+@@ -16,8 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "tailwindlabs";
+     repo = "tailwindcss-intellisense";
+-    rev = "@tailwindcss/language-server@v${finalAttrs.version}";
+-    hash = "sha256-FphKiGMTMQj/tBmrwkPVlb+dEGjf+N4EgZtOVg7iL2M=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-8hP61zBsNWolA60yzSBb+fPlRuHCTvRfnC1DduB4KkA=";
+   };
+ 
+   pnpmDeps = pnpm_9.fetchDeps {
+@@ -28,21 +29,24 @@ stdenv.mkDerivation (finalAttrs: {
+       pnpmWorkspaces
+       prePnpmInstall
+       ;
+-    hash = "sha256-kLB84P2Zb3gXpNlXCnQFIxz8xibACB39URIhy6Na9p8=";
++    hash = "sha256-bxapagJcVPFxtKUuS4ATKr6rpAaDIFiccSANG0p3Ybc=";
+   };
+ 
+   nativeBuildInputs = [
+-    nodejs_22
++    nodejs_23
+     pnpm_9.configHook
+   ];
+ 
+-  buildInputs = [ nodejs_22 ];
++  buildInputs = [
++    nodejs_23
++  ];
+ 
+   pnpmWorkspaces = [ "@tailwindcss/language-server..." ];
+   prePnpmInstall = ''
+     # Warning section for "pnpm@v8"
+     # https://pnpm.io/cli/install#--filter-package_selector
+     pnpm config set dedupe-peer-dependents false
++    export NODE_EXTRA_CA_CERTS="${cacert}/etc/ssl/certs/ca-bundle.crt"
+   '';
+ 
+   buildPhase = ''

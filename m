@@ -1,15 +1,22 @@
-From: "elikoga" <elikoga@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Playwright 1.50.1
-Date: Mon, 27 Jan 2025 22:50:39 +0000
-Message-ID: <358638.c2617063002@nixpkgs.nixlore.dev>
-In-Reply-To: <358638@nixpkgs.nixlore.dev>
-References: <358638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chirpstack: init at 4.10.2
+Date: Wed, 29 Jan 2025 22:54:56 +0000
+Message-ID: <358582.rc1934766035@nixpkgs.nixlore.dev>
+In-Reply-To: <358582.patch.c2203f555eff@nixpkgs.nixlore.dev>
+References: <358582@nixpkgs.nixlore.dev> <358582.patch.c2203f555eff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358638#issuecomment-2617063002
-X-GitHub-Login: elikoga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358582#discussion_r1934766035
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-related: [#216085: init: Chromium headless-shell at stable](https://github.com/NixOS/nixpkgs/pull/216085)
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -356,6 +356,7 @@ in
+>        localtimed = 325;
+>        automatic-timezoned = 326;
+>        whisparr = 328;
+> +      chirpstack = 329;
+
+Can this not run with DynamicUser? We try to avoid allocating any new static ids, as explained in the comment at the top of this file.

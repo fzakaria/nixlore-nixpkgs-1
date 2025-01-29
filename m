@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] cargo-tauri: 2.2.3 -> 2.2.7
-Date: Wed, 29 Jan 2025 14:47:46 +0000
-Message-ID: <377758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tauri: 2.2.3 -> 2.2.7
+Date: Wed, 29 Jan 2025 14:47:47 +0000
+Message-ID: <377744.c2621861224@nixpkgs.nixlore.dev>
+In-Reply-To: <377744@nixpkgs.nixlore.dev>
+References: <377744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377744#issuecomment-2621861224
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #377744.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377758
-base-commit: 21194f026e01590d6ef14c83d75b9d056838244b
+Successfully created backport PR for `release-24.11`:
+- #377758

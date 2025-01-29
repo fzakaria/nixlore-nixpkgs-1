@@ -1,17 +1,17 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limine: Fix build
-Date: Wed, 29 Jan 2025 12:52:34 +0000
-Message-ID: <377696.r2580934152@nixpkgs.nixlore.dev>
-In-Reply-To: <377696@nixpkgs.nixlore.dev>
-References: <377696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] silx: 2.1.2 -> 2.2.0
+Date: Wed, 29 Jan 2025 12:52:37 +0000
+Message-ID: <377698.r2580945111@nixpkgs.nixlore.dev>
+In-Reply-To: <377698@nixpkgs.nixlore.dev>
+References: <377698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377696#pullrequestreview-2580934152
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377698#pullrequestreview-2580945111
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-[freestanding-toolchain](https://github.com/osdev0/freestanding-toolchain) assumes LLVM toolchains are in PATH so it should be patched to support LLVM toolchains not in path. As a workaround you can try passing all of `AR_FOR_TARGET`, `CC_FOR_TARGET`, `LD_FOR_TARGET`, `OBJCOPY_FOR_TARGET`, `OBJDUMP_FOR_TARGET`, `READELF_FOR_TARGET`.
+Reviewed-by: pmiddend <pmiddend@users.noreply.github.com>

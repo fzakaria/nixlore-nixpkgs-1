@@ -1,28 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib: Discourage use of extend
-Date: Wed, 29 Jan 2025 21:12:17 +0000
-Message-ID: <376033.c2622863118@nixpkgs.nixlore.dev>
-In-Reply-To: <376033@nixpkgs.nixlore.dev>
-References: <376033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio, factorio-experimental: 2.0.28 -> 2.0.32
+Date: Wed, 29 Jan 2025 21:39:52 +0000
+Message-ID: <375804.c2622915635@nixpkgs.nixlore.dev>
+In-Reply-To: <375804@nixpkgs.nixlore.dev>
+References: <375804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376033#issuecomment-2622863118
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375804#issuecomment-2622915635
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> how to display the doc-comment in the repl
+I finally found the time to test.
 
-Seems to work in the repl, Nix 2.25
+* Tested space age with headless server running on NixOS via the module, old save game on the server, played > 1 hour.
+* Testes headless without the space age mods and the non-space-age factorio, played < 1 minute, did not test any save games.
 
-```
-nix-repl> :doc lib.extend
-Function extend
-    … defined at /home/user/h/nixpkgs/lib/default.nix:38:20
-
-    Patch the Nixpkgs library
-[...]
-```
-
-I guess for nixdoc we'd have to construct a fake sublibrary to represent the top level or something to make it work? We can't just do `lib` because that has a copy of a majority of functions.
+LGTM!

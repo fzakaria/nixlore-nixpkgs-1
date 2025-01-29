@@ -1,21 +1,35 @@
-From: "jadewilk" <jadewilk@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] autotier: init at 1.2.0, lib45d: init at 0.3.6, nixos/autotierfs: init module
-Date: Wed, 29 Jan 2025 02:00:02 +0000
-Message-ID: <335846.c2620470175@nixpkgs.nixlore.dev>
-In-Reply-To: <335846@nixpkgs.nixlore.dev>
-References: <335846@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jan 2025 12:13:51 +0000
+Message-ID: <335846.rc1933772690@nixpkgs.nixlore.dev>
+In-Reply-To: <335846.patch.9c4822421b23@nixpkgs.nixlore.dev>
+References: <335846@nixpkgs.nixlore.dev> <335846.patch.9c4822421b23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335846#issuecomment-2620470175
-X-GitHub-Login: jadewilk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335846#discussion_r1933772690
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested after applying changes and it is working locally on one disk on my pc. Late February I am building a new nas so will be able to test it in prod at that point across hard drives+ssds.
+> diff --git a/pkgs/by-name/au/autotier/package.nix b/pkgs/by-name/au/autotier/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +    install -Dm755 -t $out/etc/autotier.conf doc/autotier.conf.template
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "https://github.com/45Drives/autotier";
+> +    description = "A passthrough FUSE filesystem that intelligently moves files between storage tiers based on frequency of use, file age, and tier fullness.";
 
-This MR is ready for testing now, the pr can be applied to your local nixpkgs via
+```suggestion
+    description = "Passthrough FUSE filesystem that intelligently moves files between storage tiers based on frequency of use, file age, and tier fullness.";
 ```
-url = "https://github.com/NixOS/nixpkgs/pull/335846.patch";
-hash = "sha256-mafTBM6zk4KnyVPtzhAUbeR7B8JRhrGitYk25afwr6U=";
-```
+
+From the `pkgs` [contributing guide](https://github.com/NixOS/nixpkgs/blob/ed6df6acb573f241782528f019e8510d6965c5ba/pkgs/README.md#meta-attributes)
+
+> - `meta.description` must:
+>   - [...]
+>   - Not start with the definite or an indefinite article.

@@ -1,15 +1,28 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: Stackage LTS 22 -> 23; ghc: 9.6.6 -> 9.8.4
-Date: Wed, 29 Jan 2025 11:17:11 +0000
-Message-ID: <371032.c2621363006@nixpkgs.nixlore.dev>
-In-Reply-To: <371032@nixpkgs.nixlore.dev>
-References: <371032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] stdenv: add no-broken-symlinks hook
+Date: Wed, 29 Jan 2025 18:47:19 +0000
+Message-ID: <370750.c2622555711@nixpkgs.nixlore.dev>
+In-Reply-To: <370750@nixpkgs.nixlore.dev>
+References: <370750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371032#issuecomment-2621363006
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370750#issuecomment-2622555711
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is/will be ghc 9.12 support, but the default ghc cannot be bumped to that. We are tied to the ghc version pinned by stackage.
+`aarch64-unknown-linux-gnu-nolibc-gcc-14-20241116` (part of normal pkgsCross.aarch64-multiplatform.stdenv I think) broke as: ([full log](https://paste.fliegendewurst.eu/b8H-Mc.log))
+
+```
+ERROR: noBrokenSymlinks: the symlink
+/nix/store/iqfkw48rzz7645n09k5w7najndavir5h-aarch64-unknown-linux-gnu-nolibc-gcc-14-20241116
+/aarch64-unknown-linux-gnu/lib64
+points to a missing target
+/nix/store/iqfkw48rzz7645n09k5w7najndavir5h-aarch64-unknown-linux-gnu-nolibc-gcc-14-20241116
+/aarch64-unknown-linux-gnu/lib
+```
+
+File: `pkgs/development/compilers/gcc/default.nix`
+
+(possible fix: #378569)

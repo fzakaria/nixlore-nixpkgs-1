@@ -1,19 +1,25 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "bemyak" <bemyak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Init grist core at 1.5.1
-Date: Wed, 29 Jan 2025 11:35:28 +0000
-Message-ID: <376176.c2621399359@nixpkgs.nixlore.dev>
-In-Reply-To: <376176@nixpkgs.nixlore.dev>
-References: <376176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prisma,prisma-engines: 6.0.1 -> 6.3.0
+Date: Wed, 29 Jan 2025 11:46:47 +0000
+Message-ID: <376285.c2621421667@nixpkgs.nixlore.dev>
+In-Reply-To: <376285@nixpkgs.nixlore.dev>
+References: <376285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376176#issuecomment-2621399359
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376285#issuecomment-2621421667
+X-GitHub-Login: bemyak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The sandboxing fail: `Exception: gvisor runsc problem: ["runsc", "-root", "/tmp/runsc", "-rootless", "-debug", "-network", "none", "run", "_tmp_tmpw0588zbf"]`, yes?
+prisma version 6.3.0 is released. Hashes are:
+* prisma
+   * github `sha256-Buu+E0xxjcrPOyEHkQTp7IVS9kymmR1PTegeOXxb2PA=` 
+   * pnpm deps `sha256-rAEUkk3uWVuUDrSRz6d2Ewr3vi4rzYmO0yLTCl21qZ4==`
+* prisma-engines
+   * github `sha256-gQLDskabTaNk19BJi9Kv4TiEfVck2QZ7xdhopt5KH6M=`
+   * cargo deps `sha256-GLOGivOH8psE5/M5kYakh9Cab4Xe5Q8isY1c6YDyAB8=`
 
-I didn't find anything so far, and I'll give this a break for now, but one useful command, that I used to get into the service context, maybe it can be helpful for you as well:
+But, unfortunately, test still fail with the same `MODULE_NOT_FOUND @prisma/engines-version` error. Not sure how to fix it.
 
-`nsenter -t $(systemctl show grist-core.service --property MainPID --value) -a --wd=/run/grist-core -e -S follow -- /nix/store/<hash>-bash-interactive-5.2p37/bin/bash --norc`
+The package itself is working correctly though.

@@ -1,15 +1,17 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limine: Fix build
-Date: Wed, 29 Jan 2025 13:45:36 +0000
-Message-ID: <377696.c2621694044@nixpkgs.nixlore.dev>
-In-Reply-To: <377696@nixpkgs.nixlore.dev>
-References: <377696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] worker: 5.2.0 -> 5.2.1
+Date: Wed, 29 Jan 2025 13:49:03 +0000
+Message-ID: <377646.r2581102812@nixpkgs.nixlore.dev>
+In-Reply-To: <377646@nixpkgs.nixlore.dev>
+References: <377646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377696#issuecomment-2621694044
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377646#pullrequestreview-2581102812
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-unwrapped clang shouldn't do stuff like adding architecture related args like wrapped one does, right? I wonder if this could also fix building on Darwin
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

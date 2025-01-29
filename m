@@ -1,52 +1,485 @@
-From: "dcasier" <dcasier@users.noreply.github.com>
+From: "David Casier" <david.casier@aevoo.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] nixos/pdns-recursor: generate configuration in YAML
-Date: Wed, 29 Jan 2025 19:58:59 +0000
-Message-ID: <377801@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] (IN PROGRESS) conf to yaml conversion
+Date: Wed, 29 Jan 2025 19:59:00 +0000
+Message-ID: <377801.patch.3b09cad8dc0f@nixpkgs.nixlore.dev>
+In-Reply-To: <377801@nixpkgs.nixlore.dev>
+References: <377801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377801/commits/3b09cad8dc0f9a46fe9318c93dcd4136f1253d90
 X-GitHub-Login: dcasier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-
-The change allows pdns-recursor.settings to be defined in a format similar to the official YAML configuration.
-
-The old options have been carried over, but in the YAML structure.
-
-The configuration is entirely in pdns-recursor.settings and can be extended (YAML freeformType).
-
-The mkRenamedOptionModule are defined, however, the user will have to review what is defined in "settings"
-
-## pdns-recursor notes
-
-> Starting with version 5.0.0, Recursor supports a new YAML syntax for configuration files as described here. If both recursor.conf and recursor.yml files are found in the configuration directory the YAML file is used. A configuration using the old style syntax can be converted to a YAML configuration using the instructions in [Conversion of old-style settings to YAML format](https://docs.powerdns.com/recursor/appendices/yamlconversion.html).
-
-> Release 5.0.0 will install a default old-style recursor.conf file.
-
-> Starting with version 5.1.0, in the absence of a recursor.yml file, an existing recursor.conf will be processed as YAML, if that fails, it will be processed as old-style configuration. Packages will stop installing a old-style recursor.conf file and start installing a default recursor.conf file containing YAML syntax.
-
-> With the release of 5.2.0, the default will be to expect a YAML configuration file and reading of old-style recursor.conf files will have to be enabled specifically by providing a command line option --enable-old-settings.
-
-> In a future release support for the “old-style” recursor.conf settings file will be dropped.
-
-## Things done
-
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [X] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../services/networking/pdns-recursor.nix     | 398 ++++++++++--------
+ 1 file changed, 222 insertions(+), 176 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377801
-base-commit: 548ac5ddd382002e9e38ab0d557479dc82e8bbf8
+diff --git a/nixos/modules/services/networking/pdns-recursor.nix b/nixos/modules/services/networking/pdns-recursor.nix
+index 3b554c7e31a1..3ea45d4317a2 100644
+--- a/nixos/modules/services/networking/pdns-recursor.nix
++++ b/nixos/modules/services/networking/pdns-recursor.nix
+@@ -10,191 +10,218 @@ with lib;
+ let
+   cfg = config.services.pdns-recursor;
+ 
+-  oneOrMore = type: with types; either type (listOf type);
+-  valueType =
+-    with types;
+-    oneOf [
+-      int
+-      str
+-      bool
+-      path
+-    ];
+-  configType = with types; attrsOf (nullOr (oneOrMore valueType));
+-
+-  toBool = val: if val then "yes" else "no";
+-  serialize =
+-    val:
+-    with types;
+-    if str.check val then
+-      val
+-    else if int.check val then
+-      toString val
+-    else if path.check val then
+-      toString val
+-    else if bool.check val then
+-      toBool val
+-    else if builtins.isList val then
+-      (concatMapStringsSep "," serialize val)
+-    else
+-      "";
+-
+-  configDir = pkgs.writeTextDir "recursor.conf" (
+-    concatStringsSep "\n" (flip mapAttrsToList cfg.settings (name: val: "${name}=${serialize val}"))
+-  );
+-
+-  mkDefaultAttrs = mapAttrs (n: v: mkDefault v);
++  configFile = (settingsFormat.generate "recursor.yml" cfg.settings);
+ 
++  settingsFormat = pkgs.formats.yaml { };
+ in
+ {
+   options.services.pdns-recursor = {
+     enable = mkEnableOption "PowerDNS Recursor, a recursive DNS server";
+ 
+-    dns.address = mkOption {
+-      type = oneOrMore types.str;
+-      default = [
+-        "::"
+-        "0.0.0.0"
+-      ];
+-      description = ''
+-        IP addresses Recursor DNS server will bind to.
+-      '';
++    carbon = mkOption {
++      type = types.submodule {
++        freeformType = settingsFormat.type;
++      };
+     };
+ 
+-    dns.port = mkOption {
+-      type = types.port;
+-      default = 53;
+-      description = ''
+-        Port number Recursor DNS server will bind to.
+-      '';
++    dnssec = mkOption {
++      type = types.submodule {
++        freeformType = settingsFormat.type;
++        options = {
++          validation = mkOption {
++            type = types.enum [
++              "off"
++              "process-no-validate"
++              "process"
++              "log-fail"
++              "validate"
++            ];
++            default = "validate";
++            description = ''
++              Controls the level of DNSSEC processing done by the PowerDNS Recursor.
++              See https://doc.powerdns.com/md/recursor/dnssec/ for a detailed explanation.
++            '';
++          };
++        };
++      };
+     };
+ 
+-    dns.allowFrom = mkOption {
+-      type = types.listOf types.str;
+-      default = [
+-        "127.0.0.0/8"
+-        "10.0.0.0/8"
+-        "100.64.0.0/10"
+-        "169.254.0.0/16"
+-        "192.168.0.0/16"
+-        "172.16.0.0/12"
+-        "::1/128"
+-        "fc00::/7"
+-        "fe80::/10"
+-      ];
+-      example = [
+-        "0.0.0.0/0"
+-        "::/0"
+-      ];
+-      description = ''
+-        IP address ranges of clients allowed to make DNS queries.
+-      '';
++    ecs = mkOption {
++      type = types.submodule {
++        freeformType = settingsFormat.type;
++      };
+     };
+ 
+-    api.address = mkOption {
+-      type = types.str;
+-      default = "0.0.0.0";
+-      description = ''
+-        IP address Recursor REST API server will bind to.
+-      '';
++    incoming = mkOption {
++      type = types.submodule {
++        freeformType = settingsFormat.type;
++        options = {
++          allow_from = mkOption {
++            type = types.listOf types.str;
++            default = [
++              "127.0.0.0/8"
++              "10.0.0.0/8"
++              "100.64.0.0/10"
++              "169.254.0.0/16"
++              "192.168.0.0/16"
++              "172.16.0.0/12"
++              "::1/128"
++              "fc00::/7"
++              "fe80::/10"
++            ];
++            example = [
++              "0.0.0.0/0"
++              "::/0"
++            ];
++            description = ''
++              IP address ranges of clients allowed to make DNS queries.
++            '';
++          };
++
++          listen = mkOption {
++            type = listOf types.str;
++            default = [
++              "::"
++              "0.0.0.0"
++            ];
++            description = ''
++              IP addresses Recursor DNS server will bind to.
++            '';
++          };
++
++          port = mkOption {
++            type = types.port;
++            default = 53;
++            description = ''
++              Port number Recursor DNS server will bind to.
++            '';
++          };
++        };
++      };
+     };
+ 
+-    api.port = mkOption {
+-      type = types.port;
+-      default = 8082;
+-      description = ''
+-        Port number Recursor REST API server will bind to.
+-      '';
++    logging = mkOption {
++      type = types.submodule {
++        freeformType = settingsFormat.type;
++      };
+     };
+ 
+-    api.allowFrom = mkOption {
+-      type = types.listOf types.str;
+-      default = [
+-        "127.0.0.1"
+-        "::1"
+-      ];
+-      example = [
+-        "0.0.0.0/0"
+-        "::/0"
+-      ];
+-      description = ''
+-        IP address ranges of clients allowed to make API requests.
+-      '';
++    nod = mkOption {
++      type = types.submodule {
++        freeformType = settingsFormat.type;
++      };
+     };
+ 
+-    exportHosts = mkOption {
+-      type = types.bool;
+-      default = false;
+-      description = ''
+-        Whether to export names and IP addresses defined in /etc/hosts.
+-      '';
++    outgoing = mkOption {
++      type = types.submodule {
++        freeformType = settingsFormat.type;
++      };
+     };
+ 
+-    forwardZones = mkOption {
+-      type = types.attrs;
+-      default = { };
+-      description = ''
+-        DNS zones to be forwarded to other authoritative servers.
+-      '';
++    packetcache = mkOption {
++      type = types.submodule {
++        freeformType = settingsFormat.type;
++      };
+     };
+ 
+-    forwardZonesRecurse = mkOption {
+-      type = types.attrs;
+-      example = {
+-        eth = "[::1]:5353";
++    recordcache = mkOption {
++      type = types.submodule {
++        freeformType = settingsFormat.type;
+       };
+-      default = { };
+-      description = ''
+-        DNS zones to be forwarded to other recursive servers.
+-      '';
+     };
+ 
+-    dnssecValidation = mkOption {
+-      type = types.enum [
+-        "off"
+-        "process-no-validate"
+-        "process"
+-        "log-fail"
+-        "validate"
+-      ];
+-      default = "validate";
+-      description = ''
+-        Controls the level of DNSSEC processing done by the PowerDNS Recursor.
+-        See https://doc.powerdns.com/md/recursor/dnssec/ for a detailed explanation.
+-      '';
++    recursor = mkOption {
++      type = types.submodule {
++        freeformType = settingsFormat.type;
++        options = {
++          export_etc_hosts = mkOption {
++            type = types.bool;
++            default = false;
++            description = ''
++              Whether to export names and IP addresses defined in /etc/hosts.
++            '';
++          };
++
++          forward_zones = mkOption {
++            type = types.attrs;
++            default = { };
++            description = ''
++              DNS zones to be forwarded to other authoritative servers.
++            '';
++          };
++
++          forward_zones_recurse = mkOption {
++            type = types.attrs;
++            example = {
++              eth = "[::1]:5353";
++            };
++            default = { };
++            description = ''
++              DNS zones to be forwarded to other recursive servers.
++            '';
++          };
++
++          serve_rfc1918 = mkOption {
++            type = types.bool;
++            default = true;
++            description = ''
++              Whether to directly resolve the RFC1918 reverse-mapping domains:
++              `10.in-addr.arpa`,
++              `168.192.in-addr.arpa`,
++              `16-31.172.in-addr.arpa`
++              This saves load on the AS112 servers.
++            '';
++          };
++        };
++      };
+     };
+ 
+-    serveRFC1918 = mkOption {
+-      type = types.bool;
+-      default = true;
+-      description = ''
+-        Whether to directly resolve the RFC1918 reverse-mapping domains:
+-        `10.in-addr.arpa`,
+-        `168.192.in-addr.arpa`,
+-        `16-31.172.in-addr.arpa`
+-        This saves load on the AS112 servers.
+-      '';
++    snmp = mkOption {
++      type = types.submodule {
++        freeformType = settingsFormat.type;
++      };
+     };
+ 
+-    settings = mkOption {
+-      type = configType;
+-      default = { };
+-      example = literalExpression ''
+-        {
+-          loglevel = 8;
+-          log-common-errors = true;
+-        }
+-      '';
+-      description = ''
+-        PowerDNS Recursor settings. Use this option to configure Recursor
+-        settings not exposed in a NixOS option or to bypass one.
+-        See the full documentation at
+-        <https://doc.powerdns.com/recursor/settings.html>
+-        for the available options.
+-      '';
++    webservice = mkOption {
++      type = types.submodule {
++        freeformType = settingsFormat.type;
++        options = {
++          address = mkOption {
++            type = types.str;
++            default = "0.0.0.0";
++            description = ''
++              IP address Recursor REST API server will bind to.
++            '';
++          };
++
++          port = mkOption {
++            type = types.port;
++            default = 8082;
++            description = ''
++              Port number Recursor REST API server will bind to.
++            '';
++          };
++
++          allow_from = mkOption {
++            type = types.listOf types.str;
++            default = [
++              "127.0.0.1"
++              "::1"
++            ];
++            example = [
++              "0.0.0.0/0"
++              "::/0"
++            ];
++            description = ''
++              IP address ranges of clients allowed to make API requests.
++            '';
++          };
++        };
++      };
+     };
+ 
+     luaConfig = mkOption {
+-      type = types.lines;
++      type = settingsFormat.type;
+       default = "";
+       description = ''
+         The content Lua configuration file for PowerDNS Recursor. See
+@@ -205,28 +232,17 @@ in
+ 
+   config = mkIf cfg.enable {
+ 
+-    environment.etc."pdns-recursor".source = configDir;
++    environment.etc."pdns-recursor".source = configFile;
+ 
+-    services.pdns-recursor.settings = mkDefaultAttrs {
+-      local-address = cfg.dns.address;
+-      local-port = cfg.dns.port;
+-      allow-from = cfg.dns.allowFrom;
+-
+-      webserver-address = cfg.api.address;
+-      webserver-port = cfg.api.port;
+-      webserver-allow-from = cfg.api.allowFrom;
+-
+-      forward-zones = mapAttrsToList (zone: uri: "${zone}.=${uri}") cfg.forwardZones;
+-      forward-zones-recurse = mapAttrsToList (zone: uri: "${zone}.=${uri}") cfg.forwardZonesRecurse;
+-      export-etc-hosts = cfg.exportHosts;
+-      dnssec = cfg.dnssecValidation;
+-      serve-rfc1918 = cfg.serveRFC1918;
+-      lua-config-file = pkgs.writeText "recursor.lua" cfg.luaConfig;
+-
+-      daemon = false;
+-      write-pid = false;
+-      log-timestamp = false;
+-      disable-syslog = true;
++    services.pdns-recursor.settings = mkDefault {
++      logging = {
++        disable_syslog = true;
++        timestamp = false;
++      };
++      recursor = {
++        lua_config_file = pkgs.writeText "recursor.lua" cfg.luaConfig;
++        write_pid = false;
++      };
+     };
+ 
+     systemd.packages = [ pkgs.pdns-recursor ];
+@@ -237,7 +253,7 @@ in
+       serviceConfig = {
+         ExecStart = [
+           ""
+-          "${pkgs.pdns-recursor}/bin/pdns_recursor --config-dir=${configDir}"
++          "${pkgs.pdns-recursor}/bin/pdns_recursor --config-dir=${configFile}"
+         ];
+       };
+     };
+@@ -253,11 +269,41 @@ in
+   };
+ 
+   imports = [
++    (mkRenamedOptionModule
++      ["services" "pdns-recursor" "dns"]
++      ["services" "pdns-recursor" "incoming"])
++    (mkRenamedOptionModule
++      ["services" "pdns-recursor" "dns" "allowFrom"]
++      ["services" "pdns-recursor" "incoming" "allow_from"])
++    (mkRenamedOptionModule
++      ["services" "pdns-recursor" "dns" "address"]
++      ["services" "pdns-recursor" "incoming" "listen"])
++    (mkRenamedOptionModule
++      ["services" "pdns-recursor" "api"]
++      ["services" "pdns-recursor" "webservice"])
++    (mkRenamedOptionModule
++      ["services" "pdns-recursor" "api" "allowFrom"]
++      ["services" "pdns-recursor" "webservice" "allow_from"])
++    (mkRenamedOptionModule
++      ["services" "pdns-recursor" "exportHosts"]
++      ["services" "pdns-recursor" "recursor" "export_etc_hosts"])
++    (mkRenamedOptionModule
++      ["services" "pdns-recursor" "forwardZones"]
++      ["services" "pdns-recursor" "recursor" "forward_zones"])
++    (mkRenamedOptionModule
++      ["services" "pdns-recursor" "forwardZonesRecurse"]
++      ["services" "pdns-recursor" "recursor" "forward_zones_recurse"])
++    (mkRenamedOptionModule
++      ["services" "pdns-recursor" "serveRFC1918"]
++      ["services" "pdns-recursor" "recursor" "serve_rfc1918"])
++    (mkRenamedOptionModule
++      ["services" "pdns-recursor" "dnssecValidation"]
++      ["services" "pdns-recursor" "dnssec" "validation"])
+     (mkRemovedOptionModule [
+       "services"
+       "pdns-recursor"
+       "extraConfig"
+-    ] "To change extra Recursor settings use services.pdns-recursor.settings instead.")
++    ] "Declare additional parameters in the format following the YAML format of the official documentation in services.pdns-recursor.settings.")
+   ];
+ 
+   meta.maintainers = with lib.maintainers; [ rnhmjoj ];

@@ -1,15 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] New NixOS hardware acceleration drivers API implementation draft
-Date: Thu, 23 Jan 2025 04:22:34 +0000
-Message-ID: <350161.c2608823346@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jan 2025 16:20:58 +0000
+Message-ID: <350161.c2622105066@nixpkgs.nixlore.dev>
 In-Reply-To: <350161@nixpkgs.nixlore.dev>
 References: <350161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350161#issuecomment-2608823346
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350161#issuecomment-2622105066
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates to this :3
+Not from my side. Feel free to pick this up if you're motivated.

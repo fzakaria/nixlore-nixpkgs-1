@@ -1,27 +1,15 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fleeting-plugin-aws: init at 1.0.0
-Date: Wed, 29 Jan 2025 03:15:28 +0000
-Message-ID: <338276.rc1933178901@nixpkgs.nixlore.dev>
-In-Reply-To: <338276.rc1737406078@nixpkgs.nixlore.dev>
-References: <338276@nixpkgs.nixlore.dev> <338276.rc1737406078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant-custom-lovelace-modules.weather-chart-card: init at 2.4.9
+Date: Wed, 29 Jan 2025 11:58:40 +0000
+Message-ID: <338388.closed.1738151920@nixpkgs.nixlore.dev>
+In-Reply-To: <338388@nixpkgs.nixlore.dev>
+References: <338388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338276#discussion_r1933178901
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338388
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/fleeting-plugin-aws/package.nix b/pkgs/by-name/fl/fleeting-plugin-aws/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  meta = {
-> +    description = "This is a fleeting plugin for AWS.";
-> +    homepage = "https://gitlab.com/gitlab-org/fleeting/plugins/aws";
-> +    license = lib.licenses.mit;
-> +    mainProgram = "fleeting-plugin-aws";
-> +    platforms = lib.platforms.all;
-> +    # TODO: Find maintainer(s).
-> +    maintainers = with lib.maintainers; [ ];
-
-Maintainer added.
+Closed without merging.

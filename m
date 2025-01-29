@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiohttp-sse: init at 2.2.0
-Date: Wed, 29 Jan 2025 13:41:51 +0000
-Message-ID: <377395.c2621685316@nixpkgs.nixlore.dev>
-In-Reply-To: <377395@nixpkgs.nixlore.dev>
-References: <377395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] treewide: move to by-name
+Date: Wed, 29 Jan 2025 13:50:41 +0000
+Message-ID: <377542.r2581109351@nixpkgs.nixlore.dev>
+In-Reply-To: <377542@nixpkgs.nixlore.dev>
+References: <377542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377395#issuecomment-2621685316
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377542#pullrequestreview-2581109351
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess the failures are caused by darwin sandbox.
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

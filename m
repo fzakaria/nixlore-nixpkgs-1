@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mitama-cpp-result: 10.0.4 -> 11.0.0
-Date: Wed, 29 Jan 2025 15:39:41 +0000
-Message-ID: <377766.patch.c45c1d39db27@nixpkgs.nixlore.dev>
-In-Reply-To: <377766@nixpkgs.nixlore.dev>
-References: <377766@nixpkgs.nixlore.dev>
+Subject: Package request: apltex
+Date: Wed, 29 Jan 2025 15:40:44 +0000
+Message-ID: <377767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377766/commits/c45c1d39db27a34749f3278932a4f8bd239cf17b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377767
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mitama-cpp-result/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/mi/mitama-cpp-result/package.nix b/pkgs/by-name/mi/mitama-cpp-result/package.nix
-index 3e7770a0fbf5..0e59ad25ce4f 100644
---- a/pkgs/by-name/mi/mitama-cpp-result/package.nix
-+++ b/pkgs/by-name/mi/mitama-cpp-result/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mitama-cpp-result";
--  version = "10.0.4";
-+  version = "11.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "LoliGothick";
-     repo = "mitama-cpp-result";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-EpCLUeDx8RQQWAkv5To9905RI3/svbW6gzHLcFiNbtQ=";
-+    hash = "sha256-YqC19AarJgz5CagNI1wyHGJ3xoUeeufDDbjFvQwDOjo=";
-   };
- 
-   nativeBuildInputs = [
+- Unstable (25.05)
+
+### Describe the package
+
+Tiny TeX distribution built on Web2C and LuaTeX.
+
+### Upstream homepage
+
+https://kekkan.org/article/apltex-dist.xml
+
+### Source URL
+
+https://github.com/RadioNoiseE/apltex
+
+### License
+
+BSD
+
+### Platforms
+
+x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin
+
+### Additional context
+
+author: @RadioNoiseE
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/377767

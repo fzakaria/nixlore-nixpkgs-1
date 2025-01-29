@@ -1,15 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tauri: 2.2.3 -> 2.2.7
-Date: Wed, 29 Jan 2025 14:46:59 +0000
-Message-ID: <377744.merged.1738162019@nixpkgs.nixlore.dev>
-In-Reply-To: <377744@nixpkgs.nixlore.dev>
-References: <377744@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.metacoq:_1.3.2_=E2=86=92_1.3.4?=
+Date: Wed, 29 Jan 2025 14:47:18 +0000
+Message-ID: <377732.c2621860021@nixpkgs.nixlore.dev>
+In-Reply-To: <377732@nixpkgs.nixlore.dev>
+References: <377732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377744
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377732#issuecomment-2621860021
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1eebcc7cdde7015109fafb284d52f78e1e273fa0.
+Yes, also looks orthogonal to me.

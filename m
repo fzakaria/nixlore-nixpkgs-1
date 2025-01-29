@@ -1,21 +1,36 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/qbittorrent: init
-Date: Wed, 29 Jan 2025 08:09:05 +0000
-Message-ID: <287923.c2620945290@nixpkgs.nixlore.dev>
-In-Reply-To: <287923@nixpkgs.nixlore.dev>
-References: <287923@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jan 2025 15:34:27 +0000
+Message-ID: <287923.rc1934113472@nixpkgs.nixlore.dev>
+In-Reply-To: <287923.patch.84d174e31287@nixpkgs.nixlore.dev>
+References: <287923@nixpkgs.nixlore.dev> <287923.patch.84d174e31287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#issuecomment-2620945290
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#discussion_r1934113472
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I enjoyed helping out a lot, learned a lot about Nix along the way. 
+> diff --git a/nixos/modules/services/torrent/qbittorrent.nix b/nixos/modules/services/torrent/qbittorrent.nix
+> @@ -0,0 +1,219 @@
+> [...]
+> +      default = null;
+> +      type = nullOr port;
+> +      description = "the port passed to qbittorrent via `--torrenting-port`";
+> +    };
+> +
+> +    serverConfig = mkOption {
+> +      default = null;
+> +      type = unspecified;
 
-Sound plan to make the advanced config handling into a separate PR. With my poc, posted before, I think it's possible to read the qbittorent ini format and merge it with the declarative config, but it will take some more thought to refine it and make it ready to merge.
+This is to ensure merge would work correctly, but that we can also set some defaults; see https://nixos.org/manual/nixos/unstable/#sec-freeform-modules.
 
-I can take a look at the queued and skipped tests. In my PR I always ran the tests manually so I didn't investigate the CI way to run tests. Seems like there needs to be a `passthru` specified someplace.
+Also, I'd like to set `Preferences.WebUI.UseUPnP = false;` as a default, as this would [avoid unnecessary exposure](https://github.com/qbittorrent/qBittorrent/issues/18731) by default.
 
-For the fitting types. You don't mean fitting types to the `serverConfig` option right? Do you have any pointers on fitting types to a function? Like I said, I'm pretty new to Nix, so I'm not so sure what it entails to fit types to a function.
+```suggestion
+      type = submodule {
+        freeformType = attrsOf (attrsOf anything);
+        options.Preferences.WebUI.UseUPnP = mkEnableOption "UPnP for access to the qbittorrent WebUI";
+      };
+```

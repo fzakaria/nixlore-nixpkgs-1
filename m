@@ -1,32 +1,26 @@
-From: "Mia" <59005594+kawaiiepic@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Update pkgs/by-name/wv/wvkbd/package.nix
-Date: Wed, 29 Jan 2025 19:06:32 +0000
-Message-ID: <377795.patch.2b5878b18f0e@nixpkgs.nixlore.dev>
-In-Reply-To: <377795@nixpkgs.nixlore.dev>
-References: <377795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signal-desktop: 7.38.0 -> 7.40.0; signal-desktop(darwin): 7.38.0 -> 7.40.0
+Date: Wed, 29 Jan 2025 19:09:20 +0000
+Message-ID: <377787.c2622604865@nixpkgs.nixlore.dev>
+In-Reply-To: <377787@nixpkgs.nixlore.dev>
+References: <377787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377795/commits/2b5878b18f0e7d31eb5853cd9d5db838fc537966
-X-GitHub-Login: kawaiiepic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377787#issuecomment-2622604865
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Felix Bargfeldt <41747605+Defelo@users.noreply.github.com>
----
- pkgs/by-name/wv/wvkbd/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wv/wvkbd/package.nix b/pkgs/by-name/wv/wvkbd/package.nix
-index 7454d8f2f2bc..f646cbf08bb0 100644
---- a/pkgs/by-name/wv/wvkbd/package.nix
-+++ b/pkgs/by-name/wv/wvkbd/package.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchFromGitHub {
-     owner = "jjsullivan5196";
--    repo = pname;
-+    repo = "wvkbd";
-     tag = "v${version}";
-     hash = "sha256-8KRJsx0Zv1VH/lR/QEE9kkzEY2qWihHaog2YxgNd4Rs=";
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377787`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop

@@ -1,22 +1,17 @@
-From: "jtrees" <jtrees@users.noreply.github.com>
+From: "0009-0009-1013-986X" <0009-0009-1013-986X@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mtv-dl: init at 0.23.25
-Date: Mon, 06 Jan 2025 16:10:31 +0000
-Message-ID: <270215.c2573429537@nixpkgs.nixlore.dev>
-In-Reply-To: <270215@nixpkgs.nixlore.dev>
-References: <270215@nixpkgs.nixlore.dev>
+Subject: Re: Package request: libadwaita-without-adwaita
+Date: Wed, 29 Jan 2025 11:28:31 +0000
+Message-ID: <270458.c2621384650@nixpkgs.nixlore.dev>
+In-Reply-To: <270458@nixpkgs.nixlore.dev>
+References: <270458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270215#issuecomment-2573429537
-X-GitHub-Login: jtrees
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270458#issuecomment-2621384650
+X-GitHub-Login: 0009-0009-1013-986X
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the PR with the following changes:
+> [`#event-12224927325`](https://github.com/NixOS/nixpkgs/issues/270458#event-12224927325)
 
-- Rebased on `master`
-- Removed obsolete commits for `rich` and `certifi`. They are up-to-date enough now.
-- Bumped version of mtv-dl to 0.24.0
-- Moved the package into the `by-name` directory
-
-Can we get this merged now?
+@SuperSandro2000, was this entered into the repositories?

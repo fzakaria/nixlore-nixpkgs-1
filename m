@@ -1,19 +1,23 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pv: 1.9.27 -> 1.9.31
-Date: Wed, 29 Jan 2025 14:32:44 +0000
-Message-ID: <377753.r2581246344@nixpkgs.nixlore.dev>
-In-Reply-To: <377753@nixpkgs.nixlore.dev>
-References: <377753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.corePlugins: init
+Date: Wed, 29 Jan 2025 14:34:01 +0000
+Message-ID: <377743.rc1934001142@nixpkgs.nixlore.dev>
+In-Reply-To: <377743.rc1933943979@nixpkgs.nixlore.dev>
+References: <377743@nixpkgs.nixlore.dev> <377743.rc1933943979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377753#pullrequestreview-2581246344
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377743#discussion_r1934001142
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -125,6 +126,26 @@ let
+>    luaPackages = neovim-unwrapped.lua.pkgs;
+>  in
+>  {
+> +  corePlugins = symlinkJoin {
+> +    name = "core-neovim-plugins";
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Good catch. I have now written "vim".

@@ -1,26 +1,17 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "obsoleszenz" <obsoleszenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify-player: 0.20.3 -> 0.20.4
-Date: Wed, 29 Jan 2025 14:58:35 +0000
-Message-ID: <377530.c2621892586@nixpkgs.nixlore.dev>
-In-Reply-To: <377530@nixpkgs.nixlore.dev>
-References: <377530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xwax: init at version 1.9
+Date: Wed, 29 Jan 2025 15:05:10 +0000
+Message-ID: <377421.c2621910356@nixpkgs.nixlore.dev>
+In-Reply-To: <377421@nixpkgs.nixlore.dev>
+References: <377421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377530#issuecomment-2621892586
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377421#issuecomment-2621910356
+X-GitHub-Login: obsoleszenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I hate to be nitpicky but the maintainer addition needs to be in a separate commit ;)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 377530`
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- spotify-player
+No worries, split it into two commits. Does the ordering of the commits matter?

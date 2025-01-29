@@ -1,30 +1,31 @@
-From: =?utf-8?q?R=C3=A9mi_Akirazar?= <randormi@devcpu.co>
+From: "wlcx" <wlcx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vintagestory: add niraethm as maintainer
-Date: Wed, 29 Jan 2025 21:09:29 +0000
-Message-ID: <377822.patch.a6786b1e06ed@nixpkgs.nixlore.dev>
-In-Reply-To: <377822@nixpkgs.nixlore.dev>
-References: <377822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.victoriametrics-metrics-datasource: init at 0.13.1
+Date: Wed, 29 Jan 2025 21:10:56 +0000
+Message-ID: <377809.c2622860400@nixpkgs.nixlore.dev>
+In-Reply-To: <377809@nixpkgs.nixlore.dev>
+References: <377809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377822/commits/a6786b1e06edf3af40c644ece739eb760621086c
-X-GitHub-Login: randormi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377809#issuecomment-2622860400
+X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vintagestory/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Been a long day. thanks
 
-diff --git a/pkgs/by-name/vi/vintagestory/package.nix b/pkgs/by-name/vi/vintagestory/package.nix
-index b2700373da8a..ed2d596272d9 100644
---- a/pkgs/by-name/vi/vintagestory/package.nix
-+++ b/pkgs/by-name/vi/vintagestory/package.nix
-@@ -100,6 +100,7 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [
-       artturin
-       gigglesquid
-+      niraethm
-     ];
-   };
- }
+On Wed, 29 Jan 2025 at 21:05, Shawn8901 ***@***.***> wrote:
+
+> You beat me to it! I'll close my pr
+>
+> wasnt your PR about the *logs* datasource? Mine is for the metrics part.
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/377809#issuecomment-2622848407>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAXMMJKEZR2OTH7LDJIEFCT2NE7AXAVCNFSM6AAAAABWDXDAZKVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDMMRSHA2DQNBQG4>
+> .
+> You are receiving this because you were mentioned.Message ID:
+> ***@***.***>
+>

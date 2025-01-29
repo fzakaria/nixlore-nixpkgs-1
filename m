@@ -1,8 +1,8 @@
 From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/linkwarden: init module, linkwarden: init at 2.13.0
-Date: Wed, 29 Jan 2025 12:03:59 +0000
-Message-ID: <347353.closed.1738152239@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jan 2025 12:04:02 +0000
+Message-ID: <347353.reopened.1738152242@nixpkgs.nixlore.dev>
 In-Reply-To: <347353@nixpkgs.nixlore.dev>
 References: <347353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

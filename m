@@ -1,31 +1,31 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rocq: init at 9.0+rc1
-Date: Wed, 29 Jan 2025 17:53:39 +0000
-Message-ID: <377439.rc1934341031@nixpkgs.nixlore.dev>
-In-Reply-To: <377439.rc1934037308@nixpkgs.nixlore.dev>
-References: <377439@nixpkgs.nixlore.dev> <377439.rc1934037308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tree-sitter: enable tests
+Date: Wed, 29 Jan 2025 17:54:10 +0000
+Message-ID: <377525.rc1934341644@nixpkgs.nixlore.dev>
+In-Reply-To: <377525.rc1934095528@nixpkgs.nixlore.dev>
+References: <377525@nixpkgs.nixlore.dev> <377525.rc1934095528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377439#discussion_r1934341031
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377525#discussion_r1934341644
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/rocq/default.nix b/pkgs/applications/science/logic/rocq/default.nix
-> @@ -0,0 +1,152 @@
+> diff --git a/pkgs/development/python-modules/tree-sitter/default.nix b/pkgs/development/python-modules/tree-sitter/default.nix
+> @@ -13,26 +13,25 @@
 > [...]
-> +#   However, rocq can build without csdp by setting it to null.
-> +#   In this case some Micromega tactics will search the user's path for the csdp program and will fail if it is not found.
-> +# - The exact version can be specified through the `version` argument to
-> +#   the derivation; it defaults to the latest stable version.
-> +
-> +{ lib, stdenv, fetchzip, fetchurl, writeText, pkg-config, gnumake42
-> +, customOCamlPackages ? null
-> +, ocamlPackages_4_14
+> -buildPythonPackage rec {
+> +let
+> +  version = "0.24.0";
+> +in
+> +buildPythonPackage {
+>    pname = "tree-sitter";
+> -  version = "0.23.2";
+> +  inherit version;
 
-OCaml 5 has the following disadvantages:
-* not native_compute
-* small performance penalty
-
-My understanding is that nixpkgs doesn't really support native_compute anyway so maybe we could switch to OCaml 5. No strong opinion here.
+Yes, `rec` caused an infinite recursion error here:
+```nix
+  stdenv =
+    if (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux) then gcc13Stdenv else stdenv;
+```

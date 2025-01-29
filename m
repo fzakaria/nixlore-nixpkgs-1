@@ -1,20 +1,35 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio, factorio-experimental: 2.0.28 -> 2.0.32
-Date: Wed, 29 Jan 2025 21:39:52 +0000
-Message-ID: <375804.c2622915635@nixpkgs.nixlore.dev>
-In-Reply-To: <375804@nixpkgs.nixlore.dev>
-References: <375804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hatch: skip more hatch test failures on darwin
+Date: Wed, 29 Jan 2025 22:52:26 +0000
+Message-ID: <375934.c2623057256@nixpkgs.nixlore.dev>
+In-Reply-To: <375934@nixpkgs.nixlore.dev>
+References: <375934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375804#issuecomment-2622915635
-X-GitHub-Login: priegger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375934#issuecomment-2623057256
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I finally found the time to test.
+## `nixpkgs-review` result
 
-* Tested space age with headless server running on NixOS via the module, old save game on the server, played > 1 hour.
-* Testes headless without the space age mods and the non-space-age factorio, played < 1 minute, did not test any save games.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-LGTM!
+Command: `nixpkgs-review pr 375934`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- hatch
+- hatch.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- hatch
+- hatch.dist

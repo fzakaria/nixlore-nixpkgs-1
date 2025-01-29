@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] deej: init at 0.9.10
-Date: Sat, 04 Jan 2025 16:55:25 +0000
-Message-ID: <298188.r2530766931@nixpkgs.nixlore.dev>
-In-Reply-To: <298188@nixpkgs.nixlore.dev>
-References: <298188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eapmd5pass: init at 1.5
+Date: Wed, 29 Jan 2025 16:05:54 +0000
+Message-ID: <298424.c2622065306@nixpkgs.nixlore.dev>
+In-Reply-To: <298424@nixpkgs.nixlore.dev>
+References: <298424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298188#pullrequestreview-2530766931
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298424#issuecomment-2622065306
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This needs a nixfmt run.
+Closing as the upstream repo is dead since 8 years in addition to requiring openssl 1.1

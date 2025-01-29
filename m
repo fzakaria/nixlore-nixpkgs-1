@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Melkor333" <Melkor333@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packer: 1.11.2 -> 1.12.0
-Date: Wed, 29 Jan 2025 07:32:15 +0000
-Message-ID: <375878.merged.1738135935@nixpkgs.nixlore.dev>
-In-Reply-To: <375878@nixpkgs.nixlore.dev>
-References: <375878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-navigator: 24.12.0 -> 25.1.0
+Date: Wed, 29 Jan 2025 07:58:54 +0000
+Message-ID: <375746.c2620929676@nixpkgs.nixlore.dev>
+In-Reply-To: <375746@nixpkgs.nixlore.dev>
+References: <375746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375878
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375746#issuecomment-2620929676
+X-GitHub-Login: Melkor333
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 788388804d16467f565d866f72cfa4d8ef005faa.
+@NixOS/nixpkgs-merge-bot merge

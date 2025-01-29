@@ -1,29 +1,40 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wvkbd: 0.15 -> 0.16
-Date: Wed, 29 Jan 2025 22:16:59 +0000
-Message-ID: <377795.rc1934733277@nixpkgs.nixlore.dev>
-In-Reply-To: <377795.patch.2b5878b18f0e@nixpkgs.nixlore.dev>
-References: <377795@nixpkgs.nixlore.dev> <377795.patch.2b5878b18f0e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bump/jetbrains 2024.3.2.2
+Date: Wed, 29 Jan 2025 22:22:02 +0000
+Message-ID: <377800.c2623006624@nixpkgs.nixlore.dev>
+In-Reply-To: <377800@nixpkgs.nixlore.dev>
+References: <377800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377795#discussion_r1934733277
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377800#issuecomment-2623006624
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wv/wvkbd/package.nix b/pkgs/by-name/wv/wvkbd/package.nix
-> @@ -10,17 +10,18 @@
-> [...]
->  stdenv.mkDerivation rec {
->    pname = "wvkbd";
-> -  version = "0.15";
-> +  version = "0.16";
->  
->    src = fetchFromGitHub {
->      owner = "jjsullivan5196";
->      repo = pname;
+Tested intellij-ultimate and rust-rover, checked versions of rest.
 
-```suggestion
-    repo = "wvkbd";
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377800`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- jetbrains.aqua
+- jetbrains.gateway
+- jetbrains.goland
+- jetbrains.idea-community-bin
+- jetbrains.idea-ultimate
+- jetbrains.mps
+- jetbrains.phpstorm
+- jetbrains.pycharm-community-bin
+- jetbrains.pycharm-professional
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm

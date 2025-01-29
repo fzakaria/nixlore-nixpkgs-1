@@ -1,19 +1,19 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limine: Fix build
-Date: Wed, 29 Jan 2025 16:00:49 +0000
-Message-ID: <377696.c2622052324@nixpkgs.nixlore.dev>
-In-Reply-To: <377696@nixpkgs.nixlore.dev>
-References: <377696@nixpkgs.nixlore.dev>
+Subject: Re: mpi: Silent crashing on for multi-node jobs since NixOS-24.11
+Date: Wed, 29 Jan 2025 16:01:36 +0000
+Message-ID: <377616.c2622054371@nixpkgs.nixlore.dev>
+In-Reply-To: <377616@nixpkgs.nixlore.dev>
+References: <377616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377696#issuecomment-2622052324
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377616#issuecomment-2622054371
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> unwrapped clang shouldn't do stuff like adding architecture related args like wrapped one does, right? I wonder if this could also fix building on Darwin 
+Oh my sheep! 🐑  I can confirm that this actually solves the issue. 🥳  How did you find out that funny argument? 😓 But in that case, the issue is not Omnipath-specific at all, isn't it? How did it work on your clusters, before then? 😄 
 
-By architecture related args if you mean --target no that's staying, that's added by limine's build system but stuff like hardening flags would not be added.
+> put prrte in propagatedUserEnvPkgs in openmi
 
-I haven't tested but this could also remove the need for disabling zerocallusedregs (I think cc-wrapper adds that in?) but we might consider adding supported hardening flags manually since likely all of them will stop functioning with the unwrapped clang.
+Hm, that's what we did for all packages with mpi itself. I think it's the most reasonable solution.

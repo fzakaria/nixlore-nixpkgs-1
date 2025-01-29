@@ -1,82 +1,47 @@
-From: "Keyruu" <Keyruu@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/traccar: camelCase settings are impossible to set
-Date: Wed, 29 Jan 2025 20:12:14 +0000
-Message-ID: <377804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages.tensile: bypass warning from cc-wrapper
+Date: Wed, 29 Jan 2025 20:12:57 +0000
+Message-ID: <377629.c2622743144@nixpkgs.nixlore.dev>
+In-Reply-To: <377629@nixpkgs.nixlore.dev>
+References: <377629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377804
-X-GitHub-Login: Keyruu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377629#issuecomment-2622743144
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
-
-Since the module puts a `.` every time there is upper case character it makes configuring any options that follow camelCase impossible to set. For example `openid.clientId` needs to be `openidClientId` in the NixOS module but becomes `openid.client.id` in the XML.
-
-### Steps to reproduce
-
-```nix
-  services.traccar = {
-    enable = true;
-    settings = {
-      openidClientId = "traccar";
-    };
-  };
-```
-
-
-### Expected behaviour
-
-The module should allow the use of camelCase settings for traccar
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.64, NixOS, 25.05 (Warbler), 25.05.20241211.5d67ea6`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.10`
- - nixpkgs: `not found`
-
-### Notify maintainers
-
-@frederictobiasc 
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+Command: `nixpkgs-review pr 377629`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/377804
+### `x86_64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- python312Packages.vllm
+- python312Packages.vllm.dist
+- rocmPackages.migraphx
+- rocmPackages.mivisionx
+- rocmPackages.mivisionx-cpu
+- rocmPackages.mivisionx-hip
+
+  :x: 2 packages failed to build:
+
+- rocmPackages.miopen
+- zluda
+
+  :white_check_mark: 8 packages built:
+
+- ollama-rocm
+- rocmPackages.hipblas
+- rocmPackages.hipsolver
+- rocmPackages.rocalution
+- rocmPackages.rocblas
+- rocmPackages.rocsolver
+- rocmPackages.tensile
+- rocmPackages.tensile.dist

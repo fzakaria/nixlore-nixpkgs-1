@@ -1,15 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bento: init at 1.4.1
-Date: Wed, 29 Jan 2025 16:53:04 +0000
-Message-ID: <376799.merged.1738169584@nixpkgs.nixlore.dev>
-In-Reply-To: <376799@nixpkgs.nixlore.dev>
-References: <376799@nixpkgs.nixlore.dev>
+Subject: Re: pgloader: man page missing
+Date: Wed, 29 Jan 2025 17:06:46 +0000
+Message-ID: <377042.c2622220618@nixpkgs.nixlore.dev>
+In-Reply-To: <377042@nixpkgs.nixlore.dev>
+References: <377042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376799
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377042#issuecomment-2622220618
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea490d199b2412abe5db9bef575393629db6b057.
+@elfenermarcell Your assessment is correct!
+ 
+> most of the nix package would need be changed to use the git repo since the release tarball contains aditional files
+
+The bundle especially contains the fully vendored quicklisp setup. Without it, i.e. building from `upstream`'s master branch / the `tar.gz.` of the release, you need to provide this through an extended `sbcl` [(documentation)](https://nixos.org/manual/nixpkgs/stable/#lisp). `pgloader` also expects certain paths to exist in the [Makefile](https://github.com/dimitri/pgloader/blob/master/Makefile), so probably the whole buildPhase needs to be custom, disregarding the `Makefile` or heavily patching the directories prior to that.
+
+If someone else wants to do it, feel free as I won't have the time to dive into this topic at this time.

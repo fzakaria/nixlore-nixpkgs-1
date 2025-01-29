@@ -1,13 +1,13 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "simon-bueler" <simon-bueler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mdtraj: 1.10.0 -> 1.10.2
-Date: Wed, 29 Jan 2025 13:08:23 +0000
-Message-ID: <377454.c2621605450@nixpkgs.nixlore.dev>
-In-Reply-To: <377454@nixpkgs.nixlore.dev>
-References: <377454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feishin: 1.12.1 -> 1.12.2
+Date: Wed, 29 Jan 2025 13:11:28 +0000
+Message-ID: <377468.c2621619118@nixpkgs.nixlore.dev>
+In-Reply-To: <377468@nixpkgs.nixlore.dev>
+References: <377468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377454#issuecomment-2621605450
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377468#issuecomment-2621619118
+X-GitHub-Login: simon-bueler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,36 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 377454`
+Command: `nixpkgs-review pr 377468`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.mdtraj
-- python313Packages.mdtraj
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.mdtraj
-- python313Packages.mdtraj
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.mdtraj
-- python313Packages.mdtraj
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.mdtraj
-- python313Packages.mdtraj
+- feishin

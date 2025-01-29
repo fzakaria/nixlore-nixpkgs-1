@@ -1,13 +1,13 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_dorion:_5.0.1_=E2=86=92_6.7.1;_dorion:_build_fr?= =?utf-8?q?om_source?=
-Date: Wed, 22 Jan 2025 23:31:59 +0000
-Message-ID: <265771.rc1926116340@nixpkgs.nixlore.dev>
-In-Reply-To: <265771.rc1925846477@nixpkgs.nixlore.dev>
-References: <265771@nixpkgs.nixlore.dev> <265771.rc1925846477@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jan 2025 03:59:12 +0000
+Message-ID: <265771.rc1933233129@nixpkgs.nixlore.dev>
+In-Reply-To: <265771.rc1925840394@nixpkgs.nixlore.dev>
+References: <265771@nixpkgs.nixlore.dev> <265771.rc1925840394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265771#discussion_r1926116340
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265771#discussion_r1933233129
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/do/dorion/package.nix b/pkgs/by-name/do/dorion/package.nix
 > @@ -1,65 +1,182 @@
 > [...]
-> +  preBuild = ''
-> +    # build the JS stuff
-> +    pnpm build:js
+> -    runHook postInstall
+> +    # disable pre-build script and disable auto-updater
+> +    yq -iPo=json '
+> +      .bundle.resources = (.bundle.resources | map(select(. != "updater*")))
+> +    ' src-tauri/tauri.conf.json
 > +
-> +    # build the webkit extension
-> +    pushd src-tauri/extension_webkit
-> +    cmake .
-> +    cmake --build . --parallel
+> +    # copy shelter injection
+> +    cp ${shelter} src-tauri/injection/shelter.js
 
-Yeah that should be good. Thanks for catching it too, I didn't think of it at all lol
+done

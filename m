@@ -1,43 +1,27 @@
-From: "Daniel Kilimnik" <daniel@neodyme.io>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-call: add dist to output
-Date: Wed, 29 Jan 2025 10:26:25 +0000
-Message-ID: <377723.patch.9c2238c63cf6@nixpkgs.nixlore.dev>
-In-Reply-To: <377723@nixpkgs.nixlore.dev>
-References: <377723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onlyoffice-documentserver: fix issue with broken nixos module
+Date: Wed, 29 Jan 2025 10:27:56 +0000
+Message-ID: <377619.rc1933624835@nixpkgs.nixlore.dev>
+In-Reply-To: <377619.patch.5d693c6f0910@nixpkgs.nixlore.dev>
+References: <377619@nixpkgs.nixlore.dev> <377619.patch.5d693c6f0910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377723/commits/9c2238c63cf6b727ea1c1ca38b241da18d57d95f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377619#discussion_r1933624835
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5749d2bb902f9e0237b2faced5105f37c56bae6b)
----
- pkgs/by-name/el/element-call/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/on/onlyoffice-documentserver/package.nix b/pkgs/by-name/on/onlyoffice-documentserver/package.nix
+> @@ -80,6 +80,8 @@ let
+>            liberation_ttf_v1
+>          ];
+>  
+> +        extraBuildCommands = "mkdir -p $out/var/{lib/onlyoffice,www} && cp -ar ${onlyoffice-documentserver}/var/www/* $out/var/www/";
 
-diff --git a/pkgs/by-name/el/element-call/package.nix b/pkgs/by-name/el/element-call/package.nix
-index 784df2186338..a7e0b445127d 100644
---- a/pkgs/by-name/el/element-call/package.nix
-+++ b/pkgs/by-name/el/element-call/package.nix
-@@ -37,10 +37,18 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     yarnConfigHook
-     yarnBuildHook
--    yarnInstallHook
-     nodejs
-   ];
- 
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir $out
-+    cp -r dist/* $out
-+
-+    runHook postInstall
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://github.com/element-hq/element-call";
-     description = "Group calls powered by Matrix";
+```suggestion
+        extraBuildCommands = ''
+          mkdir -p $out/var/{lib/onlyoffice,www}
+          cp -ar ${onlyoffice-documentserver}/var/www/* $out/var/www/
+        '';
+```

@@ -1,15 +1,17 @@
-From: "ppenguin" <ppenguin@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: fix waylandSupported=false to actually disable wayland
-Date: Wed, 22 Jan 2025 19:44:03 +0000
-Message-ID: <277807.closed.1737575043@nixpkgs.nixlore.dev>
-In-Reply-To: <277807@nixpkgs.nixlore.dev>
-References: <277807@nixpkgs.nixlore.dev>
+Subject: Re: Package request: gdb-dashboard
+Date: Wed, 29 Jan 2025 13:24:52 +0000
+Message-ID: <277720.c2621647905@nixpkgs.nixlore.dev>
+In-Reply-To: <277720@nixpkgs.nixlore.dev>
+References: <277720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277807
-X-GitHub-Login: ppenguin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277720#issuecomment-2621647905
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I found a 0.11.4 exists in nur.repos.mic92.gdb-dashboard in https://nur.nix-community.org/repos/mic92/.
+
+However, the latest version is [0.17.3](https://github.com/cyrus-and/gdb-dashboard/releases/tag/v0.17.3)

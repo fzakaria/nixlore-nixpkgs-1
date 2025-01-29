@@ -1,47 +1,96 @@
-From: "einetuer" <einetuer@users.noreply.github.com>
+From: "0x5a4" <bej86nug@hhu.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-container: add fish completions
-Date: Wed, 29 Jan 2025 11:52:43 +0000
-Message-ID: <377736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-container: add fish completions
+Date: Wed, 29 Jan 2025 11:52:44 +0000
+Message-ID: <377736.patch.30ef33012c02@nixpkgs.nixlore.dev>
+In-Reply-To: <377736@nixpkgs.nixlore.dev>
+References: <377736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377736/commits/30ef33012c0207a17a88c0c3a9b48a4d22933c2e
 X-GitHub-Login: einetuer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-I've added fish completions to the `nixos-container` command.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../nixos-container-completion.fish           | 27 +++++++++++++++++++
+ pkgs/by-name/ni/nixos-container/package.nix   | 26 ++++++++++--------
+ 2 files changed, 42 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/by-name/ni/nixos-container/nixos-container-completion.fish
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377736
-base-commit: f042242e717863a4361cd5d8c8c61b39c7f3262b
+diff --git a/pkgs/by-name/ni/nixos-container/nixos-container-completion.fish b/pkgs/by-name/ni/nixos-container/nixos-container-completion.fish
+new file mode 100644
+index 000000000000..cafd4dddfbba
+--- /dev/null
++++ b/pkgs/by-name/ni/nixos-container/nixos-container-completion.fish
+@@ -0,0 +1,27 @@
++set -l containercmds destroy restart start stop terminate status update login root-login run show-ip show-host-key
++set -l subcommands list create $containercmds
++
++complete -c nixos-container -f
++complete -c nixos-container -n "not __fish_seen_subcommand_from $subcommands" -a "$subcommands"
++complete -c nixos-container \
++    -n "__fish_seen_subcommand_from $containercmds" \
++    -n "test 2 -eq (__fish_number_of_cmd_args_wo_opts)" \
++    -a "(nixos-container list)"
++
++# create flags
++for flag in nixos-path system-path config-file;
++    complete -c nixos-container -n "__fish_seen_subcommand_from create" -l $flag -Fr
++end
++
++for flag in config flake ensure-unique-name auto-start bridge port host-address local-address;
++    complete -c nixos-container -n "__fish_seen_subcommand_from create" -l $flag
++end
++
++# update flags
++for flag in nixos-path config-file;
++    complete -c nixos-container -n "__fish_seen_subcommand_from update" -l $flag -Fr
++end
++
++for flag in config flake;
++    complete -c nixos-container -n "__fish_seen_subcommand_from update" -l $flag
++end
+diff --git a/pkgs/by-name/ni/nixos-container/package.nix b/pkgs/by-name/ni/nixos-container/package.nix
+index eddcb03f7902..16341e0cb70e 100644
+--- a/pkgs/by-name/ni/nixos-container/package.nix
++++ b/pkgs/by-name/ni/nixos-container/package.nix
+@@ -1,12 +1,13 @@
+-{ replaceVarsWith
+-, perl
+-, shadow
+-, util-linux
+-, configurationDirectory ? "/etc/nixos-containers"
+-, stateDirectory ? "/var/lib/nixos-containers"
+-, nixosTests
++{
++  replaceVarsWith,
++  perl,
++  shadow,
++  util-linux,
++  installShellFiles,
++  configurationDirectory ? "/etc/nixos-containers",
++  stateDirectory ? "/var/lib/nixos-containers",
++  nixosTests,
+ }:
+-
+ replaceVarsWith {
+   name = "nixos-container";
+   dir = "bin";
+@@ -32,10 +33,13 @@ replaceVarsWith {
+     };
+   };
+ 
++  nativeBuildInputs = [ installShellFiles ];
++
+   postInstall = ''
+-    t=$out/share/bash-completion/completions
+-    mkdir -p $t
+-    cp ${./nixos-container-completion.sh} $t/nixos-container
++    installShellCompletion --cmd nixos-container \
++      --bash ${./nixos-container-completion.sh} \
++      --fish ${./nixos-container-completion.fish}
+   '';
++
+   meta.mainProgram = "nixos-container";
+ }

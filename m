@@ -1,26 +1,30 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] bluez: do not link to removed test binary
-Date: Wed, 29 Jan 2025 22:30:50 +0000
-Message-ID: <377833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bluez: do not link to removed test binary
+Date: Wed, 29 Jan 2025 22:30:51 +0000
+Message-ID: <377833.patch.42a6b7b024d6@nixpkgs.nixlore.dev>
+In-Reply-To: <377833@nixpkgs.nixlore.dev>
+References: <377833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377833/commits/42a6b7b024d65ed79e8cac762809f01cc2493f56
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken since #370750
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/377833
-base-commit: 34e6ffaf2e11fc855eaaeff6048e8f6f02670469
+ pkgs/by-name/bl/bluez/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/bl/bluez/package.nix b/pkgs/by-name/bl/bluez/package.nix
+index dc0ed33f38fb..b3892d9d80aa 100644
+--- a/pkgs/by-name/bl/bluez/package.nix
++++ b/pkgs/by-name/bl/bluez/package.nix
+@@ -170,7 +170,6 @@ stdenv.mkDerivation (finalAttrs: {
+               simple-agent \
+               test-adapter \
+               test-device \
+-              test-thermometer \
+               ; do
+         ln -s ../test/$t $test/bin/bluez-$t
+       done

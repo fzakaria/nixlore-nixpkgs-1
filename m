@@ -1,37 +1,47 @@
-From: "zarelit" <zarelit@users.noreply.github.com>
+From: "matthewpi" <matthewpi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: google-cloud-sdk: runtime crash on x86_64-linux
-Date: Wed, 29 Jan 2025 17:42:37 +0000
-Message-ID: <377778.c2622423653@nixpkgs.nixlore.dev>
-In-Reply-To: <377778@nixpkgs.nixlore.dev>
-References: <377778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] simple-completion-language-server: init at 0-unstable-2025-01-28
+Date: Wed, 29 Jan 2025 17:45:14 +0000
+Message-ID: <377782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377778#issuecomment-2622423653
-X-GitHub-Login: zarelit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377782
+X-GitHub-Login: matthewpi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to debug the issue with @heph2 and reduced the issue to a build-time issue. The error actually happens at runtime and shows itself because of the `checkInstallPhase` that calls the executable.
+Adds <https://github.com/estin/simple-completion-language-server> with the patch from zed (<https://github.com/zed-industries/simple-completion-language-server/commit/3c098ca0715c0f037240e97cf3a77bef788a36cc>) to support changing the configuration directory.
 
-This expression builds on my computer and does not build on his:
+## Things done
 
-```nix
-let
-  pkgs = import (builtins.fetchTarball {
-    url = "https://github.com/NixOS/nixpkgs/archive/360076da02294de3e19ede4c7669b12b4eadae57.tar.gz";
-    sha256 = "sha256:0sgpkq3bghl66a6z1gwjbylkafxxr16zgk77vkvs8zb8w8qggi7k";
-  }) {};
-in pkgs.google-cloud-sdk.withExtraComponents [
-  pkgs.google-cloud-sdk.components.config-connector
-]
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-This is my nix-info
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.68-xanmod1, NixOS, 24.11 (Vicuna), 24.11.20241231.edf04b7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
-```
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/377782
+base-commit: 762a398892576efcc76fb233befbd58c2cef59e0

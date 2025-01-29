@@ -1,17 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-ollama: fix `updateScript` eval
-Date: Wed, 29 Jan 2025 15:56:45 +0000
-Message-ID: <377693.r2581502462@nixpkgs.nixlore.dev>
-In-Reply-To: <377693@nixpkgs.nixlore.dev>
-References: <377693@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] gitkraken: remove inactive maintainers
+Date: Wed, 29 Jan 2025 15:58:45 +0000
+Message-ID: <377768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377693#pullrequestreview-2581502462
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377768
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #375680.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/377768
+base-commit: 59e618d90c065f55ae48446f307e8c09565d5ab0

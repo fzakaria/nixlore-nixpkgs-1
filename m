@@ -1,13 +1,13 @@
-From: "notthebee" <notthebee@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] deemix: init at 4.3.0
-Date: Wed, 29 Jan 2025 14:29:53 +0000
-Message-ID: <377354.rc1933994298@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jan 2025 14:33:36 +0000
+Message-ID: <377354.rc1934000480@nixpkgs.nixlore.dev>
 In-Reply-To: <377354.rc1933939359@nixpkgs.nixlore.dev>
 References: <377354@nixpkgs.nixlore.dev> <377354.rc1933939359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377354#discussion_r1933994298
-X-GitHub-Login: notthebee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377354#discussion_r1934000480
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    chmod +x $out/bin/deemix
 > +  '';
 
-those are run in the installPhase (L52, L58) – unless I'm misunderstanding something?
+Oh yes. I'm sorry! 🤦 running on little sleep here. Disregard!

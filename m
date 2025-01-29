@@ -1,31 +1,112 @@
 From: "David Casier" <david.casier@aevoo.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/15] [pdns-recursor YAML] release note
-Date: Wed, 29 Jan 2025 19:59:08 +0000
-Message-ID: <377801.patch.267c34af7b04@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/15] [pdns-recursor YAML] pdns-recursor need dir, not file
+Date: Wed, 29 Jan 2025 19:59:09 +0000
+Message-ID: <377801.patch.3c90fa28b218@nixpkgs.nixlore.dev>
 In-Reply-To: <377801@nixpkgs.nixlore.dev>
 References: <377801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377801/commits/267c34af7b04819e357cabfb7bdefcc45e48cce0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377801/commits/3c90fa28b21862d6547a4d141fb025ee36df61f9
 X-GitHub-Login: dcasier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2505.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../services/networking/pdns-recursor.nix     | 53 +++++++++++++++++--
+ 1 file changed, 48 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index a68525a93583..97d8188501a5 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -458,7 +458,7 @@
+diff --git a/nixos/modules/services/networking/pdns-recursor.nix b/nixos/modules/services/networking/pdns-recursor.nix
+index 01228cd1dbe1..85043f3d2dba 100644
+--- a/nixos/modules/services/networking/pdns-recursor.nix
++++ b/nixos/modules/services/networking/pdns-recursor.nix
+@@ -10,9 +10,52 @@ with lib;
+ let
+   cfg = config.services.pdns-recursor;
  
- - `ddclient` was updated from 3.11.2 to 4.0.0 [Release notes](https://github.com/ddclient/ddclient/releases/tag/v4.0.0)
+-  configFile = (settingsFormat.generate "recursor.yml" cfg.settings);
++  cfgName = "recursor";
++
++  configDir =
++    pkgs.runCommand "${cfgName}.yml"
++      {
++        nativeBuildInputs = [ pkgs.remarshal ];
++        passAsFile = [ "value" ];
++        value = builtins.toJSON cfg.settings;
++      }
++      ''
++        mkdir "$out"
++        json2yaml -i "$valuePath" -o "$out/${cfgName}.yml"
++      '';
  
--- `services.pdns-recursor` [PowerDNS Recursor New Style (YAML) Settings] (https://docs.powerdns.com/recursor/yamlsettings.html)
-+- `services.pdns-recursor` [PowerDNS Recursor New Style (YAML) Settings](https://docs.powerdns.com/recursor/yamlsettings.html)
-   - pdns-recursor.settings has a similar format to the official YAML configuration.
-   - The old options have been taken over, but in the YAML structure.
-   - The configuration is entirely in pdns-recursor.settings and can be extended (YAML freeformType).
+   settingsFormat = pkgs.formats.yaml { };
++
++  forwardZone = types.submodule {
++    options = {
++      zone = mkOption {
++        description = ''
++          zone
++        '';
++        type = types.str;
++      };
++      forwarders = mkOption {
++        description = ''
++          forwarders
++        '';
++        type = types.listOf types.str;
++      };
++      recurse = mkOption {
++        description = ''
++          recurse ?
++        '';
++        type = types.bool;
++        default = false;
++      };
++      notify_allowed = mkOption {
++        description = ''
++          Notify allowed ?
++        '';
++        type = types.bool;
++        default = false;
++      };
++    };
++  };
+ in
+ {
+   options.services.pdns-recursor = {
+@@ -175,7 +218,7 @@ in
+                 };
+ 
+                 forward_zones = mkOption {
+-                  type = types.attrs;
++                  type = types.listOf forwardZone;
+                   default = { };
+                   description = ''
+                     DNS zones to be forwarded to other authoritative servers.
+@@ -183,7 +226,7 @@ in
+                 };
+ 
+                 forward_zones_recurse = mkOption {
+-                  type = types.attrs;
++                  type = types.listOf forwardZone;
+                   example = {
+                     eth = "[::1]:5353";
+                   };
+@@ -273,7 +316,7 @@ in
+ 
+   config = mkIf cfg.enable {
+ 
+-    environment.etc."pdns-recursor".source = configFile;
++    environment.etc."pdns-recursor".source = configDir;
+ 
+     services.pdns-recursor.settings = mkDefault {
+       settings = {
+@@ -296,7 +339,7 @@ in
+       serviceConfig = {
+         ExecStart = [
+           ""
+-          "${pkgs.pdns-recursor}/bin/pdns_recursor --config-dir=${configFile}"
++          "${pkgs.pdns-recursor}/bin/pdns_recursor --config-dir=${configDir}"
+         ];
+       };
+     };

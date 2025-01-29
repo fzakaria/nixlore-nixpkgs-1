@@ -1,17 +1,25 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnet: implement autoPatchcilHook
-Date: Wed, 29 Jan 2025 14:43:10 +0000
-Message-ID: <373107.c2621849289@nixpkgs.nixlore.dev>
-In-Reply-To: <373107@nixpkgs.nixlore.dev>
-References: <373107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reposilite: add proper plugin support
+Date: Wed, 29 Jan 2025 14:43:36 +0000
+Message-ID: <373148.rc1934020506@nixpkgs.nixlore.dev>
+In-Reply-To: <373148.patch.b32ad5613f29@nixpkgs.nixlore.dev>
+References: <373148@nixpkgs.nixlore.dev> <373148.patch.b32ad5613f29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373107#issuecomment-2621849289
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373148#discussion_r1934020506
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's a worse packaging experience than before, even if you ignore overrides.  I think we've both made our points on this, and we're just talking in circles now.
+> diff --git a/pkgs/by-name/re/reposilite/package.nix b/pkgs/by-name/re/reposilite/package.nix
+> @@ -25,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      mkdir -p $out/lib
+>      cp $src $out/lib/reposilite
+>      makeWrapper ${jre_headless}/bin/java $out/bin/reposilite \
+> -      --add-flags "-Xmx40m -jar $out/lib/reposilite"
+> +      --add-flags "-Xmx40m -jar $out/lib/reposilite --plugin-directory ${pluginsDir}"
 
-The rest of this PR is fine, and I would love to replace runtime deps for avalonia with it, but I still think overrides is the place to do it.
+```suggestion
+      --add-flags "-Xmx40m -jar $out/lib/reposilite ${lib.optionalString (plugins != [ ]) "--plugin-directory ${pluginsDir}"}
+```

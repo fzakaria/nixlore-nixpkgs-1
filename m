@@ -1,21 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.corePlugins: init
-Date: Wed, 29 Jan 2025 14:37:04 +0000
-Message-ID: <377743.c2621833588@nixpkgs.nixlore.dev>
-In-Reply-To: <377743@nixpkgs.nixlore.dev>
-References: <377743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tauri: 2.2.3 -> 2.2.7
+Date: Wed, 29 Jan 2025 14:37:47 +0000
+Message-ID: <377744.c2621835406@nixpkgs.nixlore.dev>
+In-Reply-To: <377744@nixpkgs.nixlore.dev>
+References: <377744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377743#issuecomment-2621833588
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377744#issuecomment-2621835406
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Here are some exports for the `most popular` but, you will notice actual core dependency plugins missing since they don't get starred.
-> 
-> That's the downside of the automated approach... Although, we could combine both.
-> 
-> Also, instead of doing (n_stars > threshold), we could select the top n plugins.
+> The `pnpmDeps` hash in the test app needs to be bumped to `sha256-zG4TmZlZ6oPvbDr3a8RlhM6ivtMG+vWox/OJETSUR2A=`. Otherwise LGTM :)
 
-Yeah, it'd need to be a combined. `mostPopular ++ coreDependencies`
+Done!

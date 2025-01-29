@@ -1,27 +1,20 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "notthebee" <notthebee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] deemix: init at 4.3.0
-Date: Wed, 29 Jan 2025 14:33:36 +0000
-Message-ID: <377354.rc1934000480@nixpkgs.nixlore.dev>
-In-Reply-To: <377354.rc1933939359@nixpkgs.nixlore.dev>
-References: <377354@nixpkgs.nixlore.dev> <377354.rc1933939359@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jan 2025 14:35:22 +0000
+Message-ID: <377354.c2621829266@nixpkgs.nixlore.dev>
+In-Reply-To: <377354@nixpkgs.nixlore.dev>
+References: <377354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377354#discussion_r1934000480
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377354#issuecomment-2621829266
+X-GitHub-Login: notthebee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deemix/package.nix b/pkgs/by-name/de/deemix/package.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +    rm -r $(find -type d -name .turbo)
-> +    cp -r builder/* $out/
-> +    cat <<EOF > $out/bin/deemix
-> +    #!${runtimeShell}
-> +    exec ${nodejs}/bin/node $out/webui/dist/main.js
-> +    EOF
-> +    chmod +x $out/bin/deemix
-> +  '';
+> > To clarify: the original repo https://github.com/bambanah/deemix provides not just the WebUI, but also a CLI tool and an Electron GUI. In its current form, my PR only includes the WebUI part.
+> > Are the GUI and the CLI parts something we're interested in including in this package as well, or should separate packages be made for these? (e.g. `deemix-cli` and `deemix-gui`)
+> 
+> IMO separate packages should be made, but they would be very much appreciate. I've been wanting to try out this tool for a while!
 
-Oh yes. I'm sorry! 🤦 running on little sleep here. Disregard!
+In that case I should probably rename the package and the service to deemix-webui before the PR is merged

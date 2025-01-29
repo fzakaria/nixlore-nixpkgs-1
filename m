@@ -1,19 +1,30 @@
-From: "arminius-smh" <arminius-smh@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify-player: 0.20.3 -> 0.20.4
-Date: Wed, 29 Jan 2025 19:46:09 +0000
-Message-ID: <377530.c2622688723@nixpkgs.nixlore.dev>
-In-Reply-To: <377530@nixpkgs.nixlore.dev>
-References: <377530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuicam: init at 0.0.2
+Date: Wed, 29 Jan 2025 19:52:40 +0000
+Message-ID: <377113.rc1934493734@nixpkgs.nixlore.dev>
+In-Reply-To: <377113.patch.ba077e0504b1@nixpkgs.nixlore.dev>
+References: <377113@nixpkgs.nixlore.dev> <377113.patch.ba077e0504b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377530#issuecomment-2622688723
-X-GitHub-Login: arminius-smh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377113#discussion_r1934493734
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Eh.... no idea, it works on my machine??
+> diff --git a/pkgs/by-name/tu/tuicam/package.nix b/pkgs/by-name/tu/tuicam/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    opencv
+> +  ];
+> +
+> +  doCheck = false;
+> +
+> +  meta = {
+> +    description = "Terminal-based camera with switchable modes";
+> +    homepage = "https://github.com/hlsxx/tuicam";
 
-spotify-player compiled and works on my m2, with the new lyrics sync feature as well
-
-https://github.com/Mic92/nixpkgs-review/issues/368 would have probably been helpful
+```suggestion
+    homepage = "https://github.com/hlsxx/tuicam";
+    changelog = "https://github.com/hlsxx/tuicam/releases/tag/v${version}";
+```

@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jaredcrean" <jaredcrean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xorg: remove legacy DDX
-Date: Tue, 28 Jan 2025 06:57:03 +0000
-Message-ID: <344600.c2618069378@nixpkgs.nixlore.dev>
-In-Reply-To: <344600@nixpkgs.nixlore.dev>
-References: <344600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-workspaces: 4.7.0.4312 -> 2024.8.5191
+Date: Wed, 29 Jan 2025 02:55:20 +0000
+Message-ID: <344875.c2620516210@nixpkgs.nixlore.dev>
+In-Reply-To: <344875@nixpkgs.nixlore.dev>
+References: <344875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344600#issuecomment-2618069378
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344875#issuecomment-2620516210
+X-GitHub-Login: jaredcrean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(It's completely broken and no one has figured out why)
+well, you guys beat me to, started looking for what provides the jbig lib and found this, I should have looked for the issue on here before working on it. It was good exercise either way. 
+
+Thanks for fixing this!

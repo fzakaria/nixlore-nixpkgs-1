@@ -1,31 +1,28 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ttymer: init at 1.0.1
-Date: Wed, 29 Jan 2025 20:20:01 +0000
-Message-ID: <375920.rc1934528410@nixpkgs.nixlore.dev>
-In-Reply-To: <375920.patch.7e4a5561a590@nixpkgs.nixlore.dev>
-References: <375920@nixpkgs.nixlore.dev> <375920.patch.7e4a5561a590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: Discourage use of extend
+Date: Wed, 29 Jan 2025 21:12:17 +0000
+Message-ID: <376033.c2622863118@nixpkgs.nixlore.dev>
+In-Reply-To: <376033@nixpkgs.nixlore.dev>
+References: <376033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375920#discussion_r1934528410
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376033#issuecomment-2622863118
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tt/ttymer/package.nix b/pkgs/by-name/tt/ttymer/package.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    repo = "ttymer";
-> +    tag = "v${version}";
-> +    hash = "sha256-a3+TAGBz1br2TCu9FxtUN4G3H84NZwwV/fFg5/HbJ2k=";
-> +
-> +  };
-> +
-> +  vendorHash = null;
-> +
+> how to display the doc-comment in the repl
 
-```suggestion
-
-  passthru.updateScript = nix-update-script { };
+Seems to work in the repl, Nix 2.25
 
 ```
+nix-repl> :doc lib.extend
+Function extend
+    … defined at /home/user/h/nixpkgs/lib/default.nix:38:20
+
+    Patch the Nixpkgs library
+[...]
+```
+
+I guess for nixdoc we'd have to construct a fake sublibrary to represent the top level or something to make it work? We can't just do `lib` because that has a copy of a majority of functions.

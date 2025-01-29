@@ -1,35 +1,47 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wireless: fix indentation of extraConfig
-Date: Wed, 29 Jan 2025 12:56:46 +0000
-Message-ID: <377482.r2580957340@nixpkgs.nixlore.dev>
-In-Reply-To: <377482@nixpkgs.nixlore.dev>
-References: <377482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdm: 2.22.2 -> 2.22.3
+Date: Wed, 29 Jan 2025 13:04:51 +0000
+Message-ID: <377366.c2621584034@nixpkgs.nixlore.dev>
+In-Reply-To: <377366@nixpkgs.nixlore.dev>
+References: <377366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377482#pullrequestreview-2580957340
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377366#issuecomment-2621584034
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Tested with `nixosTests.wpa_supplicant.basic`:
-```patch
---- before	2025-01-29 13:55:29.681629009 +0100
-+++ after	2025-01-29 13:55:30.323630847 +0100
-@@ -3,9 +3,8 @@
-   key_mgmt=WPA-PSK
-   psk="password"
-   scan_ssid=1
--phase1="peaplabel=0"
--phase2="auth=MSCHAPV2"
--
-+  phase1="peaplabel=0"
-+  phase2="auth=MSCHAPV2"
- }
- 
- ctrl_interface=/run/wpa_supplicant
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Command: `nixpkgs-review pr 377366`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pdm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pdm
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pdm
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pdm

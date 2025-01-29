@@ -1,23 +1,22 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wireless: fix indentation of extraConfig
-Date: Tue, 28 Jan 2025 23:51:35 +0000
-Message-ID: <377482.rc1933016195@nixpkgs.nixlore.dev>
-In-Reply-To: <377482.rc1932106090@nixpkgs.nixlore.dev>
-References: <377482@nixpkgs.nixlore.dev> <377482.rc1932106090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xsv: remove
+Date: Wed, 29 Jan 2025 00:32:41 +0000
+Message-ID: <377107.rc1933043402@nixpkgs.nixlore.dev>
+In-Reply-To: <377107.patch.5419f859dd9b@nixpkgs.nixlore.dev>
+References: <377107@nixpkgs.nixlore.dev> <377107.patch.5419f859dd9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377482#discussion_r1933016195
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377107#discussion_r1933043402
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-> @@ -94,7 +94,7 @@ let
->          ++ optional (pskString != null) "psk=${pskString}"
->          ++ optionals (opts.auth != null) (filter (x: x != "") (splitString "\n" opts.auth))
->          ++ optional (opts.priority != null) "priority=${toString opts.priority}"
-> -        ++ optional (opts.extraConfig != "") opts.extraConfig;
-> +        ++ optionals (opts.extraConfig != "") (filter (x: x != "") (splitString "\n" opts.extraConfig));
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1522,6 +1522,7 @@ mapAliases {
+>    xonsh-unwrapped = python3Packages.xonsh; # Added 2024-06-18
+>    xplayer = throw "xplayer has been removed as the upstream project was archived"; # Added 2024-12-27
+>    xprite-editor = throw "'xprite-editor' has been removed due to lack of maintenance upstream. Consider using 'pablodraw' or 'aseprite' instead"; # Added 2024-09-14
+> +  xsv = throw "'xsv' has been removed due to lack of upstream maintenance";
 
-I'll update it.
+Could we perhaps alias to xan or nudge the user to use it? Functionality-wise, xan should provide everything xsv used to.

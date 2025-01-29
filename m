@@ -1,16 +1,35 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] 2025-01-19: major updates
-Date: Wed, 29 Jan 2025 06:25:44 +0000
-Message-ID: <375144.c2620814431@nixpkgs.nixlore.dev>
-In-Reply-To: <375144@nixpkgs.nixlore.dev>
-References: <375144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] parallel-ssh: init at 2.13.0 with dependencies
+Date: Wed, 29 Jan 2025 07:48:00 +0000
+Message-ID: <375143.rc1933397176@nixpkgs.nixlore.dev>
+In-Reply-To: <375143.rc1933003543@nixpkgs.nixlore.dev>
+References: <375143@nixpkgs.nixlore.dev> <375143.rc1933003543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375144#issuecomment-2620814431
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375143#discussion_r1933397176
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-f77d6a81435066245d23962b69f1dde11e0ff010 `python312Packages.langchain: skip bulk update` change broke the  updater eval. Proposed a simple fix as:
-- https://github.com/NixOS/nixpkgs/pull/377693
+> diff --git a/pkgs/development/python-modules/parallel-ssh/default.nix b/pkgs/development/python-modules/parallel-ssh/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  dependencies = [
+> +    gevent
+> +    ssh-python
+> +    ssh2-python
+> +  ];
+> +
+> +  pythonImportsCheck = [ "pssh" ];
+> +
+
+> parallel-ssh uses unittest and not pytest, adding `unittestCheckHook` works though, so including that.
+
+Can you still try `pytestCheckHook` ? Sometimes, it is compatible.
+
+
+
+> Went and checked ssh-python and ssh2-python, the tests for both of them are broken and fail (despite working correctly when imported normally), so didn't add the test hook for them.
+
+What is the error ?

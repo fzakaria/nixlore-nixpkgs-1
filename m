@@ -1,55 +1,51 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] brlaser: Fix cross compilation
-Date: Wed, 29 Jan 2025 11:53:02 +0000
-Message-ID: <377737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] brlaser: Formatting improvements
+Date: Wed, 29 Jan 2025 11:53:03 +0000
+Message-ID: <377737.patch.37d4584a5434@nixpkgs.nixlore.dev>
+In-Reply-To: <377737@nixpkgs.nixlore.dev>
+References: <377737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377737/commits/37d4584a54348a40be574048f38cd35a8c895cc2
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix cross compilation error:
-```
-$ nix build -L .#pkgsCross.riscv64.brlaser
-[...]
-brlaser-riscv64-unknown-linux-gnu> CMake Error at CMakeLists.txt:56 (message):
-brlaser-riscv64-unknown-linux-gnu>   cups-config command not found.  Are the CUPS development packages
-brlaser-riscv64-unknown-linux-gnu>   installed?
-brlaser-riscv64-unknown-linux-gnu> 
-brlaser-riscv64-unknown-linux-gnu> -- Configuring incomplete, errors occurred!
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/br/brlaser/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377737
-base-commit: ed6df6acb573f241782528f019e8510d6965c5ba
+diff --git a/pkgs/by-name/br/brlaser/package.nix b/pkgs/by-name/br/brlaser/package.nix
+index fff6673a9cf8..52fa1d766db4 100644
+--- a/pkgs/by-name/br/brlaser/package.nix
++++ b/pkgs/by-name/br/brlaser/package.nix
+@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ cmake ];
++
+   buildInputs = [
+     zlib
+     cups
+@@ -29,7 +30,7 @@ stdenv.mkDerivation rec {
+     "-DCUPS_DATA_DIR=share/cups"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "CUPS driver for Brother laser printers";
+     longDescription = ''
+       Although most Brother printers support a standard printer language such as PCL or PostScript, not all do. If you have a monochrome Brother laser printer (or multi-function device) and the other open source drivers don't work, this one might help.
+@@ -68,8 +69,8 @@ stdenv.mkDerivation rec {
+           Lenovo M7605D
+     '';
+     homepage = "https://github.com/pdewacht/brlaser";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ StijnDW ];
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ StijnDW ];
+   };
+ }

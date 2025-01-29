@@ -1,27 +1,47 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuicam: init at 0.0.2
-Date: Wed, 29 Jan 2025 20:38:11 +0000
-Message-ID: <377113.rc1934549318@nixpkgs.nixlore.dev>
-In-Reply-To: <377113.rc1934494731@nixpkgs.nixlore.dev>
-References: <377113@nixpkgs.nixlore.dev> <377113.rc1934494731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shader-slang: 2025.3.1 -> 2025.4
+Date: Wed, 29 Jan 2025 20:46:31 +0000
+Message-ID: <377433.c2622811168@nixpkgs.nixlore.dev>
+In-Reply-To: <377433@nixpkgs.nixlore.dev>
+References: <377433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377113#discussion_r1934549318
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377433#issuecomment-2622811168
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/tuicam/package.nix b/pkgs/by-name/tu/tuicam/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  udev,
-> +  opencv,
-> +  llvmPackages,
-> +  clang,
-> +}:
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "tuicam";
-> +  version = "0.0.1";
+## `nixpkgs-review` result
 
-You can just rebase your commit and change the PR title to "tuicam: init at 0.0.2"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377433`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- shader-slang
+- shader-slang.debug
+- shader-slang.dev
+- shader-slang.doc
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- shader-slang
+- shader-slang.dev
+- shader-slang.doc
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- shader-slang
+- shader-slang.dev
+- shader-slang.doc

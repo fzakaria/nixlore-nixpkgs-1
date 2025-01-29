@@ -1,70 +1,29 @@
-From: "[Assassin]" <ShyAssassin@assassin.dev>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] VRCX: init at 2025-01-27T00.10-0ee8137
-Date: Wed, 29 Jan 2025 22:10:28 +0000
-Message-ID: <377829.patch.b64cdaf39ce6@nixpkgs.nixlore.dev>
-In-Reply-To: <377829@nixpkgs.nixlore.dev>
-References: <377829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wvkbd: 0.15 -> 0.16
+Date: Wed, 29 Jan 2025 22:16:31 +0000
+Message-ID: <377795.rc1934732836@nixpkgs.nixlore.dev>
+In-Reply-To: <377795.patch.2b5878b18f0e@nixpkgs.nixlore.dev>
+References: <377795@nixpkgs.nixlore.dev> <377795.patch.2b5878b18f0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377829/commits/b64cdaf39ce633bec26e39f1f0aded6d85c000e9
-X-GitHub-Login: ShyAssassin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377795#discussion_r1934732836
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vr/vrcx/package.nix | 45 ++++++++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/vr/vrcx/package.nix
+> diff --git a/pkgs/by-name/wv/wvkbd/package.nix b/pkgs/by-name/wv/wvkbd/package.nix
+> @@ -10,17 +10,18 @@
+> [...]
+> +  version = "0.16";
+>  
+>    src = fetchFromGitHub {
+>      owner = "jjsullivan5196";
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-9gDxMH1hghqjcXlbda7CHjDdjcjApjjie7caihKIg9M=";
+> +    sha256 = "sha256-8KRJsx0Zv1VH/lR/QEE9kkzEY2qWihHaog2YxgNd4Rs=";
 
-diff --git a/pkgs/by-name/vr/vrcx/package.nix b/pkgs/by-name/vr/vrcx/package.nix
-new file mode 100644
-index 000000000000..b55772ddc7f9
---- /dev/null
-+++ b/pkgs/by-name/vr/vrcx/package.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  fetchurl,
-+  appimageTools,
-+  dotnet-runtime,
-+}:
-+let
-+  pname = "vrcx";
-+  version = "2025-01-27T00.10-0ee8137";
-+  src = fetchurl {
-+    url = "https://github.com/Natsumi-sama/VRCX/releases/download/${version}/VRCX_${version}.AppImage";
-+    hash = "sha256-kaQOME3jBLr7QJjc7rubNqFu3z+LmiP+UHe2EWYC7ek=";
-+  };
-+  appimageContents = appimageTools.extract {
-+    inherit pname src version;
-+  };
-+in
-+appimageTools.wrapType2 rec {
-+  inherit pname version src;
-+  extraPkgs = pkgs: [ dotnet-runtime ];
-+  extraInstallCommands = ''
-+    install -m 444 -D ${appimageContents}/vrcx.desktop $out/share/applications/vrcx.desktop
-+    install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/256x256/apps/vrcx.png \
-+      $out/share/icons/hicolor/256x256/apps/vrcx.png
-+    substituteInPlace $out/share/applications/vrcx.desktop \
-+      --replace-fail 'Exec=AppRun' 'Exec=${pname}'
-+    # Fix icon path
-+    substituteInPlace $out/share/applications/vrcx.desktop \
-+      --replace-fail 'Icon=VRCX' "Icon=$out/share/icons/hicolor/256x256/apps/vrcx.png"
-+  '';
-+
-+  meta = {
-+    description = "Friendship management tool for VRChat";
-+    longDescription = ''
-+      VRCX is an assistant/companion application for VRChat that provides information about and helps you accomplish various things
-+      related to VRChat in a more convenient fashion than relying on the plain VRChat client (desktop or VR), or website alone.
-+    '';
-+    license = lib.licenses.mit;
-+    homepage = "https://github.com/vrcx-team/VRCX";
-+    downloadPage = "https://github.com/vrcx-team/VRCX/releases";
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    maintainers = with lib.maintainers; [ ShyAssassin ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
+```suggestion
+    hash = "sha256-8KRJsx0Zv1VH/lR/QEE9kkzEY2qWihHaog2YxgNd4Rs=";
+```

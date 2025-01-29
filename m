@@ -1,15 +1,74 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiled: 1.11.1 -> 1.11.2
-Date: Wed, 29 Jan 2025 07:48:22 +0000
-Message-ID: <377671.merged.1738136902@nixpkgs.nixlore.dev>
-In-Reply-To: <377671@nixpkgs.nixlore.dev>
-References: <377671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.inference-gym: 0.0.4 -> 0.0.5
+Date: Wed, 29 Jan 2025 07:53:05 +0000
+Message-ID: <377617.c2620921199@nixpkgs.nixlore.dev>
+In-Reply-To: <377617@nixpkgs.nixlore.dev>
+References: <377617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377671
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377617#issuecomment-2620921199
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a5db3142ce450045840cc8d832b13b8a2018e0c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377617`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python312Packages.oryx
+- python312Packages.oryx.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.inference-gym
+- python312Packages.inference-gym.dist
+- python313Packages.inference-gym
+- python313Packages.inference-gym.dist
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- python312Packages.oryx
+- python312Packages.oryx.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.inference-gym
+- python312Packages.inference-gym.dist
+- python313Packages.inference-gym
+- python313Packages.inference-gym.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.inference-gym
+- python312Packages.inference-gym.dist
+- python313Packages.inference-gym
+- python313Packages.inference-gym.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- python312Packages.oryx
+- python312Packages.oryx.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.inference-gym
+- python312Packages.inference-gym.dist
+- python313Packages.inference-gym
+- python313Packages.inference-gym.dist

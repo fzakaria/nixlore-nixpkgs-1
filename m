@@ -1,51 +1,95 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-insiders: fix downloading correct artifacts
-Date: Wed, 29 Jan 2025 19:38:52 +0000
-Message-ID: <377798@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscode-insiders: fix insiders build
+Date: Wed, 29 Jan 2025 19:38:53 +0000
+Message-ID: <377798.patch.25a862c514ab@nixpkgs.nixlore.dev>
+In-Reply-To: <377798@nixpkgs.nixlore.dev>
+References: <377798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377798/commits/25a862c514ab19e81ddabf19a10caa79be9bfdbc
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like they moved the download location for insiders and it has a different versioning system.
-
-https://update.code.visualstudio.com/api/update/linux-x64/insider/latest
-https://update.code.visualstudio.com/api/releases/insider
-
-## Things done
-Found while testing https://github.com/nix-community/home-manager/pull/6305
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vscode/vscode.nix | 41 +++++++++++++--------
+ 1 file changed, 25 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377798
-base-commit: ae50e02061b67138c81c5e9bde05503588b5191d
+diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
+index 4d6b66c0c224..9bf6f831310f 100644
+--- a/pkgs/applications/editors/vscode/vscode.nix
++++ b/pkgs/applications/editors/vscode/vscode.nix
+@@ -10,10 +10,7 @@
+   # sourceExecutableName is the name of the binary in the source archive over
+   # which we have no control and it is needed to run the insider version as
+   # documented in https://wiki.nixos.org/wiki/Visual_Studio_Code#Insiders_Build
+-  # On MacOS the insider binary is still called code instead of code-insiders as
+-  # of 2023-08-06.
+-  sourceExecutableName ?
+-    "code" + lib.optionalString (isInsiders && stdenv.hostPlatform.isLinux) "-insiders",
++  sourceExecutableName ? "code" + lib.optionalString isInsiders "-insiders",
+   commandLineArgs ? "",
+   useVSCodeRipgrep ? stdenv.hostPlatform.isDarwin,
+ }:
+@@ -34,20 +31,30 @@ let
+ 
+   archive_fmt = if stdenv.hostPlatform.isDarwin then "zip" else "tar.gz";
+ 
+-  sha256 =
+-    {
+-      x86_64-linux = "0grp4295kdamdc7w7bf06dzp4fcx41ry2jif9yx983dd0wgcgbrn";
+-      x86_64-darwin = "0yjjf5zqrgpj27kivn03i77by8f0535xxa6l5767d274jx35dj4s";
+-      aarch64-linux = "1a8b53bd687sfdvfqzdgrf2ij4969zv9f15qy9wihkc4vzrjlgf9";
+-      aarch64-darwin = "12zxvwqhavs6srvx5alhxcfwicayqs5caxmf2wcjb2qjxrlij6ik";
+-      armv7l-linux = "08bpcylq6izac4dp5xalgrxzm06jpcm245qdrp95qf0c5gb6rlp2";
+-    }
+-    .${system} or throwSystem;
++  # Flattening to make the update script easier to maintain
++  hashes = {
++    stable.x86_64-linux = "0grp4295kdamdc7w7bf06dzp4fcx41ry2jif9yx983dd0wgcgbrn";
++    stable.x86_64-darwin = "0yjjf5zqrgpj27kivn03i77by8f0535xxa6l5767d274jx35dj4s";
++    stable.aarch64-linux = "1a8b53bd687sfdvfqzdgrf2ij4969zv9f15qy9wihkc4vzrjlgf9";
++    stable.aarch64-darwin = "12zxvwqhavs6srvx5alhxcfwicayqs5caxmf2wcjb2qjxrlij6ik";
++    stable.armv7l-linux = "08bpcylq6izac4dp5xalgrxzm06jpcm245qdrp95qf0c5gb6rlp2";
++    insider.x86_64-linux = "1s87yhw3mi338wv3sgq0xd3w71f02jg6ywxvx0vi625w6fvn85wn";
++    insider.x86_64-darwin = "1w9bqkmylyrynv376pxxbsa8hy6b7x3w25xhgdnv71bcvkp69b5p";
++    insider.aarch64-linux = "1i38fkkr2yx61q181m2vlh9vqa26i53g0iwzggi6pmd9kkfb02mf";
++    insider.aarch64-darwin = "1gsgrhqngkfg6m72icpcmnrz5dif7kzm7ijsy33w8abshfkxqs05";
++    insider.armv7l-linux = "063wd8ki9a4q2fbvs520swmc2gj2n4w4yl558fhlxl1s7qsy6hy9";
++  };
++
++  sha256 = hashes.${if isInsiders then "insider" else "stable"}.${system} or throwSystem;
++
++  # Stable and insider distributed separately
++  stableVersion = "1.96.4";
++  insiderVersion = "1.97.0-insider";
+ in
+ callPackage ./generic.nix rec {
+   # Please backport all compatible updates to the stable release.
+   # This is important for the extension ecosystem.
+-  version = "1.96.4";
++  version = if !isInsiders then stableVersion else insiderVersion;
+   pname = "vscode" + lib.optionalString isInsiders "-insiders";
+ 
+   # This is used for VS Code - Remote SSH test
+@@ -60,7 +67,9 @@ callPackage ./generic.nix rec {
+ 
+   src = fetchurl {
+     name = "VSCode_${version}_${plat}.${archive_fmt}";
+-    url = "https://update.code.visualstudio.com/${version}/${plat}/stable";
++    url = "https://update.code.visualstudio.com/${version}/${plat}/${
++      if isInsiders then "insider" else "stable"
++    }";
+     inherit sha256;
+   };
+ 
+@@ -94,7 +103,7 @@ callPackage ./generic.nix rec {
+       Open source source code editor developed by Microsoft for Windows,
+       Linux and macOS
+     '';
+-    mainProgram = "code";
++    mainProgram = "code" + lib.optionalString isInsiders "-insiders";
+     longDescription = ''
+       Open source source code editor developed by Microsoft for Windows,
+       Linux and macOS. It includes support for debugging, embedded Git

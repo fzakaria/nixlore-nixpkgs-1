@@ -1,17 +1,34 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland-qtutils: add hyprland-qt-support build input
+Subject: [PATCH 2/2] brlaser: Fix cross compilation
 Date: Wed, 29 Jan 2025 11:53:04 +0000
-Message-ID: <377735.r2580809955@nixpkgs.nixlore.dev>
-In-Reply-To: <377735@nixpkgs.nixlore.dev>
-References: <377735@nixpkgs.nixlore.dev>
+Message-ID: <377737.patch.ad669d4f33bd@nixpkgs.nixlore.dev>
+In-Reply-To: <377737@nixpkgs.nixlore.dev>
+References: <377737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377735#pullrequestreview-2580809955
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377737/commits/ad669d4f33bd3720dad3183674a63d265644ea2a
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+---
+ pkgs/by-name/br/brlaser/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+diff --git a/pkgs/by-name/br/brlaser/package.nix b/pkgs/by-name/br/brlaser/package.nix
+index 52fa1d766db4..deeda18924ec 100644
+--- a/pkgs/by-name/br/brlaser/package.nix
++++ b/pkgs/by-name/br/brlaser/package.nix
+@@ -18,7 +18,10 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-1fvO9F7ifbYQHAy54mOx052XutfKXSK6iT/zj4Mhbww=";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [
++    cmake
++    cups
++  ];
+ 
+   buildInputs = [
+     zlib

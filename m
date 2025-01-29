@@ -1,26 +1,31 @@
-From: "arminius-smh" <arminius-smh@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify-player: 0.20.3 -> 0.20.4
-Date: Wed, 29 Jan 2025 19:44:45 +0000
-Message-ID: <377530.c2622685821@nixpkgs.nixlore.dev>
-In-Reply-To: <377530@nixpkgs.nixlore.dev>
-References: <377530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuicam: init at 0.0.2
+Date: Wed, 29 Jan 2025 19:45:51 +0000
+Message-ID: <377113.rc1934484439@nixpkgs.nixlore.dev>
+In-Reply-To: <377113.patch.ba077e0504b1@nixpkgs.nixlore.dev>
+References: <377113@nixpkgs.nixlore.dev> <377113.patch.ba077e0504b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377530#issuecomment-2622685821
-X-GitHub-Login: arminius-smh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377113#discussion_r1934484439
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/tu/tuicam/package.nix b/pkgs/by-name/tu/tuicam/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    udev
+> +    opencv
+> +  ];
+> +
+> +  doCheck = false;
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
 
-Command: `nixpkgs-review pr 377530`
+  passthru.updateScript = nix-update-script { };
 
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- spotify-player
+```

@@ -1,58 +1,47 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "vincentbernat" <vincentbernat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking: systemd hardening in NixOS
-Date: Wed, 29 Jan 2025 22:03:19 +0000
-Message-ID: <377827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sd-image-aarch64: add serial support for many Amlogic boards
+Date: Wed, 29 Jan 2025 22:07:52 +0000
+Message-ID: <377828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377827
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377828
+X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Idea
-Systemd allows for hardening services using service config options documented in [`man systemd.exec`](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html)
+Boards released before Linux 6.6 are using ttyAML0 as a serial port instead of ttyS0. This includes for example the boards based on the S905X SOC.
 
-Currently, these hardening features are barely used, with even a minimal installation of NixOS having many many services running completely without confinement. This issue is my attempt to track progress in this effort, make related issues and PRs searchable, and generally improve the situation.
+## Things done
 
-# Methodology
-
-- Install NixOS with few system services
-- run `systemd-analyze security`
-- select an important service that has bad confinement
-- improve it by setting `systemd.services.<name>.serviceConfig.<hardening options>`
-- if possible and feasible, run (and potentially add) nixos tests to ensure correct functionality
-- open PRs adding these improvements to the service modules already existing within nixos.
-
-The goal is to have these hardening features sensible and stable enough to "just work". There should be no need for an opt-in toggle that is as inaccessible as the weirdness with current hardened profile. NixOS should be (more) secure by default.
-
-# Help wanted
-
-Testing these things is hard, and some of these changes are likely to cause regressions by accident. While ideally all the PRs see testing before a merge, it is naive to assume no mistakes will happen. Please report regressions (potentially linking this tracking issue) if bad confinements make their way into unstable.
-
-To help prevent bad changes ending up in unstable, please test and review PRs linked in this list. Yes, these will be module update PRs. However, testing is relatively simple: it is sufficient to just add the hardening options to `systemd.services.<name>.serviceConfig` explicitly on a local config.
-
-# Progress and related PRs/Issues
-- [ ] acpid: https://github.com/NixOS/nixpkgs/pull/377786
-- [ ] auditd (critical to not have regressions)
-- [x] bluetooth: https://github.com/NixOS/nixpkgs/pull/377927
-- [ ] dbus-broker
-- [ ] getty (quite complex)
-- [x] homepage-dashboard: https://github.com/NixOS/nixpkgs/pull/377886
-- [x] minio: https://github.com/NixOS/nixpkgs/pull/377887
-- [ ] NetworkManager{,-dispatcher}
-- [ ] nix-daemon (critical to not have regressions): https://github.com/NixOS/nixpkgs/issues/141991
-- [ ] nscd
-- [ ] ntpd-rs: https://github.com/NixOS/nixpkgs/pull/372009
-- [x] open-webui: https://github.com/NixOS/nixpkgs/pull/377884
-- [ ] postfix: https://github.com/NixOS/nixpkgs/pull/76604
-- [ ] singbox: https://github.com/NixOS/nixpkgs/pull/379316
-- [ ] sshd (critical to not have regressions)
-- [ ] systemd-ask-password-*
-- [x] wpa_supplicant https://github.com/NixOS/nixpkgs/pull/427528
-- [ ] zpool-trim
-
-This list is intended to be updated as more PRs and Issues pop up.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/377827
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/377828
+base-commit: acc23f5155a271fd62e9629c6082fa017d4e4ff2

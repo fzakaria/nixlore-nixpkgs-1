@@ -1,85 +1,58 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: c2rust
-Date: Wed, 29 Jan 2025 22:01:52 +0000
-Message-ID: <377769.c2622957896@nixpkgs.nixlore.dev>
-In-Reply-To: <377769@nixpkgs.nixlore.dev>
-References: <377769@nixpkgs.nixlore.dev>
+Subject: Tracking: systemd hardening in NixOS
+Date: Wed, 29 Jan 2025 22:03:19 +0000
+Message-ID: <377827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377769#issuecomment-2622957896
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377827
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+# Idea
+Systemd allows for hardening services using service config options documented in [`man systemd.exec`](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html)
 
-On my side have try that : 
+Currently, these hardening features are barely used, with even a minimal installation of NixOS having many many services running completely without confinement. This issue is my attempt to track progress in this effort, make related issues and PRs searchable, and generally improve the situation.
 
-```
-{
-  lib,
-  rustPlatform,
-  fetchFromGitHub,
-  python3,
-  cmake,
-  llvmPackages_14,
-  openssl,
-  pkg-config,
-  libxml2,
-  zlib,
-}:
+# Methodology
 
-rustPlatform.buildRustPackage rec {
-  pname = "c2rust";
-  version = "0.19.0";
+- Install NixOS with few system services
+- run `systemd-analyze security`
+- select an important service that has bad confinement
+- improve it by setting `systemd.services.<name>.serviceConfig.<hardening options>`
+- if possible and feasible, run (and potentially add) nixos tests to ensure correct functionality
+- open PRs adding these improvements to the service modules already existing within nixos.
 
-  src = fetchFromGitHub {
-    owner = "immunant";
-    repo = pname;
-    tag = "v${version}";
-    hash = "sha256-WB+8gSr6utEuNzQthBO6ESMZ67AlpM5+1/PQ4VVB1Fc=";
-  };
+The goal is to have these hardening features sensible and stable enough to "just work". There should be no need for an opt-in toggle that is as inaccessible as the weirdness with current hardened profile. NixOS should be (more) secure by default.
 
-  useFetchCargoVendor = true;
-  cargoHash = "sha256-v55jGsD9un5QO9tNDWAp1nQ7pdAVk3eLi0hGaD1X0dE=";
+# Help wanted
 
-  nativeBuildInputs = [
-    cmake
-    pkg-config
-    python3
-    llvmPackages_14.llvm
-    llvmPackages_14.clang
-    llvmPackages_14.clang-unwrapped
-  ];
+Testing these things is hard, and some of these changes are likely to cause regressions by accident. While ideally all the PRs see testing before a merge, it is naive to assume no mistakes will happen. Please report regressions (potentially linking this tracking issue) if bad confinements make their way into unstable.
 
-  buildInputs = [
-    openssl
-    llvmPackages_14.libclang
-    llvmPackages_14.llvm
-    libxml2
-    zlib
-  ];
+To help prevent bad changes ending up in unstable, please test and review PRs linked in this list. Yes, these will be module update PRs. However, testing is relatively simple: it is sufficient to just add the hardening options to `systemd.services.<name>.serviceConfig` explicitly on a local config.
 
-  LLVM_LIB_DIR = "${llvmPackages_14.llvm}/lib";
-  LIBCLANG_PATH = "${llvmPackages_14.libclang.lib}/lib";
-  LLVM_CONFIG_PATH = "${llvmPackages_14.llvm}/bin/llvm-config";
-  LLVM_SYS_140_PREFIX = llvmPackages_14.llvm;
+# Progress and related PRs/Issues
+- [ ] acpid: https://github.com/NixOS/nixpkgs/pull/377786
+- [ ] auditd (critical to not have regressions)
+- [x] bluetooth: https://github.com/NixOS/nixpkgs/pull/377927
+- [ ] dbus-broker
+- [ ] getty (quite complex)
+- [x] homepage-dashboard: https://github.com/NixOS/nixpkgs/pull/377886
+- [x] minio: https://github.com/NixOS/nixpkgs/pull/377887
+- [ ] NetworkManager{,-dispatcher}
+- [ ] nix-daemon (critical to not have regressions): https://github.com/NixOS/nixpkgs/issues/141991
+- [ ] nscd
+- [ ] ntpd-rs: https://github.com/NixOS/nixpkgs/pull/372009
+- [x] open-webui: https://github.com/NixOS/nixpkgs/pull/377884
+- [ ] postfix: https://github.com/NixOS/nixpkgs/pull/76604
+- [ ] singbox: https://github.com/NixOS/nixpkgs/pull/379316
+- [ ] sshd (critical to not have regressions)
+- [ ] systemd-ask-password-*
+- [x] wpa_supplicant https://github.com/NixOS/nixpkgs/pull/427528
+- [ ] zpool-trim
 
-  BINDGEN_EXTRA_CLANG_ARGS = "-isystem ${llvmPackages_14.clang.cc}/resource-root/include";
-  CXXFLAGS = "-I${llvmPackages_14.clang.cc}/include/c++/v1";
+This list is intended to be updated as more PRs and Issues pop up.
 
-  meta = {
-    description = "C to Rust translation, refactoring, and cross-checking tools";
-    homepage = "https://github.com/immunant/c2rust";
-    license = with lib.licenses; [
-      bsd3
-      asl20
-      mit
-    ];
-    maintainers = with lib.maintainers; [ liberodark ];
-    platforms = lib.platforms.linux;
-  };
-}
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/377827

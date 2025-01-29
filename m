@@ -1,87 +1,37 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "basile-henry" <basile-henry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.db-dtypes: 1.3.1 -> 1.4.2
-Date: Wed, 29 Jan 2025 15:54:40 +0000
-Message-ID: <376476.c2622035996@nixpkgs.nixlore.dev>
-In-Reply-To: <376476@nixpkgs.nixlore.dev>
-References: <376476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.onnxsim: init at 0.4.36
+Date: Wed, 29 Jan 2025 16:26:28 +0000
+Message-ID: <376133.c2622120426@nixpkgs.nixlore.dev>
+In-Reply-To: <376133@nixpkgs.nixlore.dev>
+References: <376133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376476#issuecomment-2622035996
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376133#issuecomment-2622120426
+X-GitHub-Login: basile-henry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I didnt know this was possible. Are you talking about opening a PR to your branch in your fork to this PR branch of my fork?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+You can cherry-pick across forks. Make sure you fetch the correct remote/branch:
+```
+nixpkgs on master
+❯ git fetch git@github.com:acairncross/nixpkgs.git init-onnxsim
+remote: Enumerating objects: 23, done.
+remote: Counting objects: 100% (19/19), done.
+remote: Compressing objects: 100% (7/7), done.
+remote: Total 23 (delta 10), reused 16 (delta 10), pack-reused 4 (from 1)
+Unpacking objects: 100% (23/23), 418.70 KiB | 957.00 KiB/s, done.
+From github.com:acairncross/nixpkgs
+ * branch                      init-onnxsim -> FETCH_HEAD
 
-Command: `nixpkgs-review pr 376476`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- harlequin <https://gist.github.com/natsukium/f2245c811143fcdbc90cd4db79c62251>
-
-  :white_check_mark: 7 packages built:
-
-- python312Packages.db-dtypes
-- python312Packages.dbt-bigquery
-- python312Packages.google-cloud-bigquery
-- python312Packages.harlequin-bigquery
-- python313Packages.db-dtypes
-- python313Packages.google-cloud-bigquery
-- python313Packages.harlequin-bigquery
-
----
-### `aarch64-linux`
-
-  :x: 4 packages failed to build:
-
-- harlequin
-- python312Packages.dbt-bigquery <https://gist.github.com/natsukium/ffb1a75f76a92c5a0eb6322fa10a263f>
-- python313Packages.google-cloud-bigquery <https://gist.github.com/natsukium/356950bb7937139e7f4dfd7f7ed60a6c>
-- python313Packages.harlequin-bigquery
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.db-dtypes
-- python312Packages.google-cloud-bigquery
-- python312Packages.harlequin-bigquery
-- python313Packages.db-dtypes
-
----
-### `x86_64-darwin`
-
-  :x: 7 packages failed to build:
-
-- harlequin
-- python312Packages.db-dtypes <https://gist.github.com/natsukium/0204b3fff8ddfd86ee514e60abd9dd3e>
-- python312Packages.dbt-bigquery
-- python312Packages.google-cloud-bigquery
-- python312Packages.harlequin-bigquery
-- python313Packages.google-cloud-bigquery <https://gist.github.com/natsukium/c1c989b2b72ef8755ca245095f0eb31b>
-- python313Packages.harlequin-bigquery
-
-  :white_check_mark: 1 package built:
-
-- python313Packages.db-dtypes
-
----
-### `aarch64-darwin`
-
-  :x: 5 packages failed to build:
-
-- harlequin
-- python312Packages.dbt-bigquery <https://gist.github.com/natsukium/6e660cb86f58a912b20a32ca39b00956>
-- python312Packages.harlequin-bigquery <https://gist.github.com/natsukium/a125b608e8014b8a8b62bf63df2b9f76>
-- python313Packages.google-cloud-bigquery <https://gist.github.com/natsukium/aa1ee4f5a661ddb6371dd9c0cf20d46d>
-- python313Packages.harlequin-bigquery
-
-  :white_check_mark: 3 packages built:
-
-- python312Packages.db-dtypes
-- python312Packages.google-cloud-bigquery
-- python313Packages.db-dtypes
+nixpkgs on master
+❯ git cherry-pick 1741129bb834d2e9271d8cddfde407194f391729
+Auto-merging pkgs/top-level/python-packages.nix
+[master 77f2b03f9743] onnxsim: init at v0.4.36
+ Author: Aiken Cairncross <acairncross@gmail.com>
+ Date: Sun Jan 26 22:40:25 2025 +0000
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/onnxsim/default.nix
+ ```

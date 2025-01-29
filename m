@@ -1,21 +1,19 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.python-swiftclient: switch to pyproject, drop unnecessary propagated pbr, drop old postPatch; python313Packages.keystoneauth1: don't propagate test dependency
-Date: Wed, 29 Jan 2025 08:29:42 +0000
-Message-ID: <377300.r2580320677@nixpkgs.nixlore.dev>
-In-Reply-To: <377300@nixpkgs.nixlore.dev>
-References: <377300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Use fetchCargoVendor for wasm-bindgen-cli
+Date: Wed, 29 Jan 2025 08:43:20 +0000
+Message-ID: <377534.r2580348874@nixpkgs.nixlore.dev>
+In-Reply-To: <377534@nixpkgs.nixlore.dev>
+References: <377534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377300#pullrequestreview-2580320677
-X-GitHub-Login: Vinetos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377534#pullrequestreview-2580348874
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-53 packages built too
+lldap still builds and works. approving on behalf of that
 
-I can correctly use swiftclient :D
-
-Reviewed-by: Vinetos <Vinetos@users.noreply.github.com>
+Reviewed-by: bendlas <bendlas@users.noreply.github.com>

@@ -1,18 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.types.submodule: deprecate the submodule family
-Date: Wed, 29 Jan 2025 21:35:57 +0000
-Message-ID: <377718.r2582403392@nixpkgs.nixlore.dev>
-In-Reply-To: <377718@nixpkgs.nixlore.dev>
-References: <377718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maltego: 4.9.0 -> 4.9.1
+Date: Wed, 29 Jan 2025 21:36:34 +0000
+Message-ID: <377648.merged.1738186594@nixpkgs.nixlore.dev>
+In-Reply-To: <377648@nixpkgs.nixlore.dev>
+References: <377648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377718#pullrequestreview-2582403392
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377648
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-See my previous comment, as I believe we should consider this best to be
-- Blocked on _large scale adoption of_ https://github.com/NixOS/nixpkgs/pull/334680
+Merged into master as ae50e02061b67138c81c5e9bde05503588b5191d.

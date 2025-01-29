@@ -1,21 +1,60 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "christian0101" <christian0101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.types.submodule: deprecate the submodule family
-Date: Wed, 29 Jan 2025 21:33:52 +0000
-Message-ID: <377718.c2622902100@nixpkgs.nixlore.dev>
-In-Reply-To: <377718@nixpkgs.nixlore.dev>
-References: <377718@nixpkgs.nixlore.dev>
+Subject: Package request: macfuse
+Date: Wed, 29 Jan 2025 21:35:06 +0000
+Message-ID: <377824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377718#issuecomment-2622902100
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377824
+X-GitHub-Login: christian0101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am aware of the problem, and part of me wants to do it, but I believe doing this just isn't worth the human cost of annoying messages and making all the changes.
+### Nixpkgs version
 
-Maybe this could be done in a future where all "non-programming"¹ submodules have become [`types.record`](https://github.com/NixOS/nixpkgs/pull/334680), but that's probably not realistic either.
+- Stable (24.11)
 
-I would definitely block it on #334680 (records) anyway, because it provides a slightly better alternative for many submodules.
+### Describe the package
 
-¹ I would call use of `imports` "programming" because of its similarity to function application (scopes, variable substitution of sorts). `record` is "merely" types or schemas, but it's more capable in that domain thanks to optional fields. Indeed `types.submodule` is the worst of both worlds.
+macFUSE allows you to extend macOS's native file handling capabilities via third-party file systems.
+
+### Upstream homepage
+
+https://macfuse.github.io/
+
+### Source URL
+
+https://github.com/macfuse/macfuse
+
+### License
+
+https://github.com/macfuse/macfuse/blob/release/macfuse/LICENSE.txt
+
+### Platforms
+
+aarch64-darwin
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/377824

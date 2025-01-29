@@ -1,17 +1,18 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limine: Fix build
-Date: Wed, 29 Jan 2025 16:08:31 +0000
-Message-ID: <377696.c2622072239@nixpkgs.nixlore.dev>
-In-Reply-To: <377696@nixpkgs.nixlore.dev>
-References: <377696@nixpkgs.nixlore.dev>
+Subject: Re: mpi: Silent crashing on for multi-node jobs since NixOS-24.11
+Date: Wed, 29 Jan 2025 16:12:13 +0000
+Message-ID: <377616.c2622082215@nixpkgs.nixlore.dev>
+In-Reply-To: <377616@nixpkgs.nixlore.dev>
+References: <377616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377696#issuecomment-2622072239
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377616#issuecomment-2622082215
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->By architecture related args if you mean --target no that's staying, that's added by limine's build system but stuff like hardening flags would not be added.
+> But in that case, the issue is not Omnipath-specific at all, isn't it
 
-I mean I had access to a macbook for few hours in October so I tried to get it to build and as far as I remember it was because wrapper was adding march or something which was conflicting with --target. I might be wrong tho and I can't really verify this anymore
+As far as I can see this is not connected to Omnipath at all. I can reproduce the error on my NixOS-24.11 cluster, that just has 10G ethernet. 
+I did not notice that problem, since we hardly use multi-node jobs anymore.

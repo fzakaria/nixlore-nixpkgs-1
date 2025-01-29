@@ -1,15 +1,27 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] isa-l_crypto: init at 2.25.0
-Date: Wed, 29 Jan 2025 13:58:10 +0000
-Message-ID: <377499.r2581130060@nixpkgs.nixlore.dev>
-In-Reply-To: <377499@nixpkgs.nixlore.dev>
-References: <377499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xwax: init at version 1.9
+Date: Wed, 29 Jan 2025 13:58:53 +0000
+Message-ID: <377421.rc1933932876@nixpkgs.nixlore.dev>
+In-Reply-To: <377421.patch.d8fbfa958a28@nixpkgs.nixlore.dev>
+References: <377421@nixpkgs.nixlore.dev> <377421.patch.d8fbfa958a28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377499#pullrequestreview-2581130060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377421#discussion_r1933932876
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/xw/xwax/package.nix b/pkgs/by-name/xw/xwax/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  ];
+> +
+> +  configureFlags = [ "--enable-alsa" "--enable-jack" ];
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp xwax  $out/bin/xwax
+> +  '';
+
+runHook {pre,post}Configure?

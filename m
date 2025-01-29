@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.migen: 0.9.2-unstable-2024-12-25 -> 0.9.2-unstable-2025-01-16
-Date: Wed, 29 Jan 2025 10:23:42 +0000
-Message-ID: <377722.patch.48c529712ba9@nixpkgs.nixlore.dev>
-In-Reply-To: <377722@nixpkgs.nixlore.dev>
-References: <377722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] element-call: add dist to output
+Date: Wed, 29 Jan 2025 10:26:24 +0000
+Message-ID: <377723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377722/commits/48c529712ba979f644c21ef5054235bc18d6e047
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377723
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/migen/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #363896.
 
-diff --git a/pkgs/development/python-modules/migen/default.nix b/pkgs/development/python-modules/migen/default.nix
-index 830348a68d2a..8e02b3290a45 100644
---- a/pkgs/development/python-modules/migen/default.nix
-+++ b/pkgs/development/python-modules/migen/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage {
-   pname = "migen";
--  version = "0.9.2-unstable-2024-12-25";
-+  version = "0.9.2-unstable-2025-01-16";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "m-labs";
-     repo = "migen";
--    rev = "4c2ae8dfeea37f235b52acb8166f12acaaae4f7c";
--    hash = "sha256-P4vaF+9iVekRAC2/mc9G7IwI6baBpPAxiDQ8uye4sAs=";
-+    rev = "28e913e7114dae485747ccd8f9fd436ada2195f0";
-+    hash = "sha256-5Rv7R8OO/CsjdDreo+vCUO7dIrTD+70meV5rIvHOGDk=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/377723
+base-commit: d924e3463de184cdbcfa7d92b7d16f53f01028df

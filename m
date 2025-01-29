@@ -1,52 +1,45 @@
-From: "kittydoor" <kittydoor@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: google-cloud-sdk: gcloud alpha interactive fails with no module named 'grpc'
-Date: Wed, 29 Jan 2025 17:28:44 +0000
-Message-ID: <377779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] organicmaps: 2024.11.27-12 -> 2025.01.26-9
+Date: Wed, 29 Jan 2025 17:33:11 +0000
+Message-ID: <377780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377779
-X-GitHub-Login: kittydoor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377780
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm installing `gcloud` via the below packages configuration
+## Things done
 
-```
-(google-cloud-sdk.withExtraComponents (
-  with google-cloud-sdk.components;
-  [
-    gke-gcloud-auth-plugin
-    config-connector
-    local-extract
-  ]
-))
-```
-
-When running `gcloud alpha interactive` I get the below issue.
-
-```sh
-Generating the gcloud CLI and caching in [/home/kitty/.config/gcloud/cli/gcloud.json]...failed.
-ERROR: gcloud failed to load (gcloud.alpha.run.worker-pools.delete): Problem loading gcloud.alpha.run.worker-pools.delete: No module named 'grpc'.
-
-This usually indicates corruption in your gcloud installation or problems with your Python interpreter.
-
-Please verify that the following is the path to a working Python 3.8+ executable:
-    /nix/store/zv1kaq7f1q20x62kbjv6pfjygw5jmwl6-python3-3.12.7/bin/python
-If it is not, please set the CLOUDSDK_PYTHON environment variable to point to a working Python 3.8+ executable.
-
-If you are still experiencing problems, please run the following command to reinstall:
-    $ gcloud components reinstall
-
-If that command fails, please reinstall the Google Cloud CLI using the instructions here:
-    https://cloud.google.com/sdk/
-```
-
-I suspect this might have to do with a package missing from the environment in which gcloud is installed. Closest I was able to get to what change might be required is here: https://github.com/NixOS/nixpkgs/blob/32dd05c15752b3b1757f7b8f8fe3488130a339bf/pkgs/tools/admin/google-cloud-sdk/default.nix#L24-L35
-
-I'm busy at the moment (coincidentally, with some GCP related work) so I will try to come back to this later. However, please let me know if you can find a simple solution (perhaps as simple as add "grpc" to the packages and cross your fingers), or if you think I might be going completely the wrong direction.
-
-Disclaimer: I'm still pretty new to NixOS, or rather, NixOS is rather complex so I think I'll be new to it for a long time.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/377779
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/377780
+base-commit: 32dd05c15752b3b1757f7b8f8fe3488130a339bf

@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] treewide: move to by-name
-Date: Wed, 29 Jan 2025 19:58:39 +0000
-Message-ID: <377542.r2582094404@nixpkgs.nixlore.dev>
-In-Reply-To: <377542@nixpkgs.nixlore.dev>
-References: <377542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vapoursynth: 70 -> 70.11
+Date: Wed, 29 Jan 2025 20:08:11 +0000
+Message-ID: <377513.closed.1738181291@nixpkgs.nixlore.dev>
+In-Reply-To: <377513@nixpkgs.nixlore.dev>
+References: <377513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377542#pullrequestreview-2582094404
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377513
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Closed without merging.

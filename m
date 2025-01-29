@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.skops: 0.10 -> 0.11.0
-Date: Wed, 29 Jan 2025 08:11:08 +0000
-Message-ID: <377689.merged.1738138268@nixpkgs.nixlore.dev>
-In-Reply-To: <377689@nixpkgs.nixlore.dev>
-References: <377689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: cleanup after latest hackage/stackage bump
+Date: Wed, 29 Jan 2025 08:18:32 +0000
+Message-ID: <377653.merged.1738138712@nixpkgs.nixlore.dev>
+In-Reply-To: <377653@nixpkgs.nixlore.dev>
+References: <377653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377689
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377653
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2b95b037b3e1fe63d2598f3b82c92c014fcb393.
+Merged into haskell-updates as e9a888e25dcc4806045de792298867c282c696ed.

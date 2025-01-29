@@ -1,20 +1,27 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib: Discourage use of extend
-Date: Wed, 29 Jan 2025 11:18:38 +0000
-Message-ID: <376033.r2580709826@nixpkgs.nixlore.dev>
-In-Reply-To: <376033@nixpkgs.nixlore.dev>
-References: <376033@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nvidia-x11-565.77-6.13
+Date: Wed, 29 Jan 2025 12:05:32 +0000
+Message-ID: <375730.c2621460036@nixpkgs.nixlore.dev>
+In-Reply-To: <375730@nixpkgs.nixlore.dev>
+References: <375730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376033#pullrequestreview-2580709826
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375730#issuecomment-2621460036
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+ 
+> This driver version is not released for consumer cards. Also see https://www.nvidia.com/en-us/drivers/unix/.
 
-lgtm. 
-I dont know how to display the doc-comment in the repl or on noogle for this yet.
+The driver package from cuda is just a regular driver package. It works for consumer cards. I've been using it on nixOS with a package override and it's been working fine.
 
-Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>
+EDIT: https://gitlab.com/fazzi/nixohess/-/blob/main/hosts/modules/gpu/nvidia/default.nix#L33
+
+Literally just do this.
+People already checked, the datacenter drivers are the exact same as the consumer ones. No patches needed.
+
+Sources:
+https://forums.developer.nvidia.com/t/565-release-feedback-discussion/310777/442
+https://forums.developer.nvidia.com/t/565-release-feedback-discussion/310777/441

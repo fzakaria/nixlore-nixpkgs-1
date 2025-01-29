@@ -1,15 +1,28 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal_1_15: init at 1.15.1
-Date: Wed, 29 Jan 2025 12:37:56 +0000
-Message-ID: <372897.c2621527958@nixpkgs.nixlore.dev>
-In-Reply-To: <372897@nixpkgs.nixlore.dev>
-References: <372897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] systemd: make systemd-ssh-generator work
+Date: Wed, 29 Jan 2025 14:36:25 +0000
+Message-ID: <372979.rc1934005289@nixpkgs.nixlore.dev>
+In-Reply-To: <372979.rc1933733372@nixpkgs.nixlore.dev>
+References: <372979@nixpkgs.nixlore.dev> <372979.rc1933733372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372897#issuecomment-2621527958
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372979#discussion_r1934005289
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can someone run `nixpkgs-review` on `x86-64_linux`?
+> diff --git a/nixos/tests/systemd-ssh-proxy.nix b/nixos/tests/systemd-ssh-proxy.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +  config,
+> +  ...
+> +}:
+> +# This tests that systemd-ssh-proxy and systemd-ssh-generator work correctly with:
+> +# - a local unix socket on the same system
+> +# - a vsock socket inside a vm
+> +let
+> +  privateKey = pkgs.writeText "id_ed25519" ''
+
+Oh TIL.
+But I'm not sure if we should mix keys used for actual stuff with NixOS tests.

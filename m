@@ -1,81 +1,49 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.corePlugins: init
-Date: Wed, 29 Jan 2025 12:57:07 +0000
-Message-ID: <377743.patch.80a2be42dfc8@nixpkgs.nixlore.dev>
-In-Reply-To: <377743@nixpkgs.nixlore.dev>
-References: <377743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-tauri: 2.2.3 -> 2.2.7
+Date: Wed, 29 Jan 2025 12:58:26 +0000
+Message-ID: <377744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377743/commits/80a2be42dfc81aba38a55240936356084ca15163
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377744
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This meta plugin is a collection of important/popular vim plugins.
-Ultimately, we could avoid building the entire vimPlugins set while
-still ensuring that nothing fundamental in the tooling has been broken.
----
- .../editors/neovim/tests/default.nix          |  1 +
- .../editors/vim/plugins/overrides.nix         | 31 +++++++++++++++++++
- 2 files changed, 32 insertions(+)
+This updates the cargo-tauri cli to v2.2.7 and changes the package to actually
+use the releases for the CLI which are separate from the main package and do
+not align.
 
-diff --git a/pkgs/applications/editors/neovim/tests/default.nix b/pkgs/applications/editors/neovim/tests/default.nix
-index 431e4fbb0762..7448d9d17ceb 100644
---- a/pkgs/applications/editors/neovim/tests/default.nix
-+++ b/pkgs/applications/editors/neovim/tests/default.nix
-@@ -368,4 +368,5 @@ in
-     ${nvim-with-luasnip}/bin/nvim -i NONE --cmd "lua require'jsregexp'" -e +quitall!
-   '';
- 
-+  inherit (vimPlugins) corePlugins;
- })
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index c8d252ae24d6..0f223263cdd7 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -11,6 +11,7 @@
-   fetchurl,
-   neovimUtils,
-   replaceVars,
-+  symlinkJoin,
-   # Language dependencies
-   fetchYarnDeps,
-   mkYarnModules,
-@@ -125,6 +126,36 @@ let
-   luaPackages = neovim-unwrapped.lua.pkgs;
- in
- {
-+  corePlugins = symlinkJoin {
-+    name = "core-vim-plugins";
-+    paths = with self; [
-+      # plugin managers
-+      lazy-nvim
-+      mini-deps
-+      packer-nvim
-+      vim-plug
-+
-+      # core dependencies
-+      plenary-nvim
-+
-+      # popular plugins
-+      mini-nvim
-+      nvim-cmp
-+      nvim-lspconfig
-+      nvim-treesitter
-+      vim-airline
-+      vim-fugitive
-+      vim-surround
-+    ];
-+
-+    meta = {
-+      description = "Collection of popular vim plugins (for internal testing purposes)";
-+    };
-+  };
-+
-+  #######################
-+  # Regular overrides
-+
-   aerial-nvim = super.aerial-nvim.overrideAttrs {
-     # optional dependencies
-     nvimSkipModule = [
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/377744
+base-commit: 313db6cee344cd9553947256991ea71590e71ad2

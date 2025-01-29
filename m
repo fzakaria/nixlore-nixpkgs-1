@@ -1,38 +1,15 @@
-From: "Schweber" <64630479+Schweber@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hdrop: 0.7.3 -> 0.7.4
-Date: Wed, 29 Jan 2025 07:47:20 +0000
-Message-ID: <377699.patch.740afb085377@nixpkgs.nixlore.dev>
-In-Reply-To: <377699@nixpkgs.nixlore.dev>
-References: <377699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiled: 1.11.1 -> 1.11.2
+Date: Wed, 29 Jan 2025 07:48:22 +0000
+Message-ID: <377671.merged.1738136902@nixpkgs.nixlore.dev>
+In-Reply-To: <377671@nixpkgs.nixlore.dev>
+References: <377671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377699/commits/740afb085377b7f6bc14e905dd199883c587dbaa
-X-GitHub-Login: Schweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377671
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hd/hdrop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/hd/hdrop/package.nix b/pkgs/by-name/hd/hdrop/package.nix
-index 4c1360184bb0..312573f39605 100644
---- a/pkgs/by-name/hd/hdrop/package.nix
-+++ b/pkgs/by-name/hd/hdrop/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "hdrop";
--  version = "0.7.3";
-+  version = "0.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "Schweber";
-     repo = "hdrop";
-     rev = "v${version}";
--    hash = "sha256-OX9kjGGdIvsaaGwNq7IbyD5B7AmlH1wHiR6P4uIOdi8=";
-+    hash = "sha256-9uhofu4YHlHTLtOikShKlNWSjNslVNtJcSIUKvtWFZc=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 9a5db3142ce450045840cc8d832b13b8a2018e0c.

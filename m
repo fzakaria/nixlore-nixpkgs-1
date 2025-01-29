@@ -1,27 +1,37 @@
-From: "jjtt" <jjtt@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cfv: init at 3.1.0
-Date: Wed, 29 Jan 2025 18:27:47 +0000
-Message-ID: <356778.rc1934382653@nixpkgs.nixlore.dev>
-In-Reply-To: <356778.rc1893846062@nixpkgs.nixlore.dev>
-References: <356778@nixpkgs.nixlore.dev> <356778.rc1893846062@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jan 2025 18:52:37 +0000
+Message-ID: <356778.rc1934415371@nixpkgs.nixlore.dev>
+In-Reply-To: <356778.patch.5ad45e8e4d6f@nixpkgs.nixlore.dev>
+References: <356778@nixpkgs.nixlore.dev> <356778.patch.5ad45e8e4d6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356778#discussion_r1934382653
-X-GitHub-Login: jjtt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356778#discussion_r1934415371
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cfv/default.nix b/pkgs/development/python-modules/cfv/default.nix
-> @@ -0,0 +1,24 @@
-> +{
-> +  lib,
-> +  buildPythonPackage,
-> +  fetchFromGitHub,
-> +}:
+> diff --git a/pkgs/by-name/cf/cfv/package.nix b/pkgs/by-name/cf/cfv/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  ];
 > +
-> +buildPythonPackage rec {
+> +  dependencies = with python3.pkgs; [
+> +  ];
+> +
+> +  checkPhase = [
+> +    "cd test && ulimit -n 4096 && python3 test.py"
+> +  ];
 
-Excellent suggestion. This is so much nicer now and I also figured out how to run the tests during the build. Thank you.
+```suggestion
+  checkPhase = ''
+    runHook preCheck
 
-Could you take another look at reviewing?
+    cd test
+    ulimit -n 4096
+    python3 test.py
+
+    runHook postCheck
+  '';
+```

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quill-log: 8.0.0 -> 8.1.0
-Date: Wed, 29 Jan 2025 21:25:15 +0000
-Message-ID: <377810.merged.1738185915@nixpkgs.nixlore.dev>
-In-Reply-To: <377810@nixpkgs.nixlore.dev>
-References: <377810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lrcget: 0.9.1 -> 0.9.3
+Date: Wed, 29 Jan 2025 21:26:02 +0000
+Message-ID: <377775.r2582386122@nixpkgs.nixlore.dev>
+In-Reply-To: <377775@nixpkgs.nixlore.dev>
+References: <377775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377775#pullrequestreview-2582386122
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2786c944d36da269c8f2eaa9f6648323041e997a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

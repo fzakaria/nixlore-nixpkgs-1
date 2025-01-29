@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {envision-unwrapped, envision}: add txkyel as maintainer
-Date: Tue, 28 Jan 2025 22:15:42 +0000
-Message-ID: <374602.c2620167160@nixpkgs.nixlore.dev>
-In-Reply-To: <374602@nixpkgs.nixlore.dev>
-References: <374602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprland-qtutils: 0.1.2 -> 0.1.3
+Date: Wed, 29 Jan 2025 03:29:12 +0000
+Message-ID: <374717.r2579927903@nixpkgs.nixlore.dev>
+In-Reply-To: <374717@nixpkgs.nixlore.dev>
+References: <374717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374602#issuecomment-2620167160
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374717#pullrequestreview-2579927903
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5144
+Hyprland qt support was added in https://github.com/NixOS/nixpkgs/pull/377603#event-16098332781. Should be good to go.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

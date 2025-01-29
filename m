@@ -1,23 +1,19 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dotnet: implement autoPatchcilHook
-Date: Wed, 29 Jan 2025 13:42:02 +0000
-Message-ID: <373107.rc1933902598@nixpkgs.nixlore.dev>
-In-Reply-To: <373107.rc1921661185@nixpkgs.nixlore.dev>
-References: <373107@nixpkgs.nixlore.dev> <373107.rc1921661185@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jan 2025 13:45:33 +0000
+Message-ID: <373107.c2621693917@nixpkgs.nixlore.dev>
+In-Reply-To: <373107@nixpkgs.nixlore.dev>
+References: <373107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373107#discussion_r1933902598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373107#issuecomment-2621693917
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/hooks/autopatchcil.section.md b/doc/hooks/autopatchcil.section.md
-> @@ -0,0 +1,17 @@
-> +# autoPatchcilHook {#setup-hook-autopatchcilhook}
-> +
-> +This is a special setup hook which helps in packaging .NET assemblies/programs in that it automatically tries to find missing shared library dependencies of .NET assemblies based on the given `buildInputs` and `nativeBuildInputs`.
-> +
-> +As the hook needs information for the host where the package will be ran on, there's a required environment variable called `autoPatchcilRuntimeId` which should be filled in with the RID (Runtime Identifier) of the machine where the output will be run on. If you're using `buildDotnetModule`, this will be automatically set to `if runtimeId != null then runtimeId else systemToDotnetRid stdenvNoCC.hostPlatform.system` for you if not provided.
+I'd like to get this merged, but I'd prefer to remove:
 
-I'm okay with leaving it until we actually want to use it outside of `buildDotnetModule` somewhere.
+> avalonia-ilspy: use autoPatchcilHook
+
+I don't think it sets a great example, and it's not coming from a maintainer.

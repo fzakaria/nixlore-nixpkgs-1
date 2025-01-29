@@ -1,8 +1,8 @@
 From: "wlcx" <wlcx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grafanaPlugins.victoriametrics-logs-datasource: init at 0.14.3
-Date: Wed, 29 Jan 2025 20:55:21 +0000
-Message-ID: <376400.closed.1738184121@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jan 2025 22:00:02 +0000
+Message-ID: <376400.reopened.1738188002@nixpkgs.nixlore.dev>
 In-Reply-To: <376400@nixpkgs.nixlore.dev>
 References: <376400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

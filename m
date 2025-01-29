@@ -1,51 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.corePlugins: init
-Date: Wed, 29 Jan 2025 17:35:21 +0000
-Message-ID: <377743.c2622408520@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jan 2025 17:38:43 +0000
+Message-ID: <377743.r2581777922@nixpkgs.nixlore.dev>
 In-Reply-To: <377743@nixpkgs.nixlore.dev>
 References: <377743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377743#issuecomment-2622408520
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377743#pullrequestreview-2581777922
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 377743`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.corePlugins
-- vimPluginsUpdater
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.corePlugins
-- vimPluginsUpdater
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.corePlugins
-- vimPluginsUpdater
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.corePlugins
-- vimPluginsUpdater
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>

@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] talosctl: 1.9.2 -> 1.9.3
-Date: Wed, 29 Jan 2025 21:03:25 +0000
-Message-ID: <377819.patch.ff85862f5eb8@nixpkgs.nixlore.dev>
-In-Reply-To: <377819@nixpkgs.nixlore.dev>
-References: <377819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.victoriametrics-metrics-datasource: init at 0.13.1
+Date: Wed, 29 Jan 2025 21:04:53 +0000
+Message-ID: <377809.c2622848407@nixpkgs.nixlore.dev>
+In-Reply-To: <377809@nixpkgs.nixlore.dev>
+References: <377809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377819/commits/ff85862f5eb894baaa79177d022d175d83a0eedc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377809#issuecomment-2622848407
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/talosctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> You beat me to it! I'll close my pr
 
-diff --git a/pkgs/by-name/ta/talosctl/package.nix b/pkgs/by-name/ta/talosctl/package.nix
-index 560ad74ecfb1..3ece33feeb91 100644
---- a/pkgs/by-name/ta/talosctl/package.nix
-+++ b/pkgs/by-name/ta/talosctl/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "talosctl";
--  version = "1.9.2";
-+  version = "1.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "siderolabs";
-     repo = "talos";
-     tag = "v${version}";
--    hash = "sha256-Cff++tGfKcpTaiBVTRZnNzExAHlq4UfkeiIDe3gOF3w=";
-+    hash = "sha256-nI+6EzbGQzfM/pG4d5O4I5BEJ2aNaZ/sE28/EcgQmCs=";
-   };
- 
--  vendorHash = "sha256-L0lmTKj1gUFT1bVoCxMXnEpv2LUo/bl1eeOJmeeixhw=";
-+  vendorHash = "sha256-o/PYWR7KOWCVXUhzdPY0bxRhCROXzp/UAXgFkWpggC8=";
- 
-   ldflags = [
-     "-s"
+wasnt your PR about the *logs* datasource (https://github.com/VictoriaMetrics/victorialogs-datasource)? Mine is for the metrics datasource (https://github.com/VictoriaMetrics/victoriametrics-datasource). 
+
+The logs is atm not yet available public (and i am not using vmlogs rn).
+
+I pinged you on the metrics, as i thought that it might be a high chance, that if you use vmlogs, that you also have a vm-metrics server.

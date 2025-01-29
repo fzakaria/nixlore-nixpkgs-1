@@ -1,49 +1,67 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "oddlama" <oddlama@oddlama.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-tauri: 2.2.3 -> 2.2.7
-Date: Wed, 29 Jan 2025 12:58:26 +0000
-Message-ID: <377744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-tauri: 2.2.3 -> 2.2.7
+Date: Wed, 29 Jan 2025 12:58:27 +0000
+Message-ID: <377744.patch.a748ba858a79@nixpkgs.nixlore.dev>
+In-Reply-To: <377744@nixpkgs.nixlore.dev>
+References: <377744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377744/commits/a748ba858a79de450c481b00e4e88cf33d842a4e
 X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This updates the cargo-tauri cli to v2.2.7 and changes the package to actually
-use the releases for the CLI which are separate from the main package and do
-not align.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/cargo-tauri/package.nix  | 10 +++++-----
+ pkgs/by-name/ca/cargo-tauri/test-app.nix |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377744
-base-commit: 313db6cee344cd9553947256991ea71590e71ad2
+diff --git a/pkgs/by-name/ca/cargo-tauri/package.nix b/pkgs/by-name/ca/cargo-tauri/package.nix
+index 6bd040f99a0f..ddd2f5bcb4f7 100644
+--- a/pkgs/by-name/ca/cargo-tauri/package.nix
++++ b/pkgs/by-name/ca/cargo-tauri/package.nix
+@@ -13,17 +13,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "tauri";
+-  version = "2.2.3";
++  version = "2.2.7";
+ 
+   src = fetchFromGitHub {
+     owner = "tauri-apps";
+     repo = "tauri";
+-    tag = "tauri-v${version}";
+-    hash = "sha256-VZPMy1UMvELcJxu5DHz4YSVe4wVrxrJjeiJK3ySczCA=";
++    tag = "tauri-cli-v${version}";
++    hash = "sha256-BUZMIrPaeoYgmzzkPNEf83KjeiY9dlObivlC3jO5vIc=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-LcwOKUFiHoZ4WmTlwqsA2A9BZkBLPEINjZSyk6skvbA=";
++  cargoHash = "sha256-OhKp7fZjsVrB/ipvzFAei7kRqYgybrSm6uZRAnijKek=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+@@ -48,7 +48,7 @@ rustPlatform.buildRustPackage rec {
+     updateScript = nix-update-script {
+       extraArgs = [
+         "--version-regex"
+-        "tauri-v(.*)"
++        "tauri-cli-v(.*)"
+       ];
+     };
+   };
+diff --git a/pkgs/by-name/ca/cargo-tauri/test-app.nix b/pkgs/by-name/ca/cargo-tauri/test-app.nix
+index 8f039fffd9ea..083817e6959b 100644
+--- a/pkgs/by-name/ca/cargo-tauri/test-app.nix
++++ b/pkgs/by-name/ca/cargo-tauri/test-app.nix
+@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+       src
+       ;
+ 
+-    hash = "sha256-deLcw84MsSqoVTUgqEJrcZhzFxACw56WIgsC8iYR4zk=";
++    hash = "sha256-zG4TmZlZ6oPvbDr3a8RlhM6ivtMG+vWox/OJETSUR2A=";
+   };
+ 
+   nativeBuildInputs = [

@@ -1,15 +1,15 @@
-From: "derpolipp" <derpolipp@users.noreply.github.com>
+From: "grindhold" <grindhold@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux-wifi-hotspot: fails to run hostapd
-Date: Wed, 29 Jan 2025 11:32:03 +0000
-Message-ID: <376608.closed.1738150323@nixpkgs.nixlore.dev>
-In-Reply-To: <376608@nixpkgs.nixlore.dev>
-References: <376608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.durus: fix build
+Date: Wed, 29 Jan 2025 12:39:20 +0000
+Message-ID: <376910.r2580913975@nixpkgs.nixlore.dev>
+In-Reply-To: <376910@nixpkgs.nixlore.dev>
+References: <376910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376608
-X-GitHub-Login: derpolipp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376910#pullrequestreview-2580913975
+X-GitHub-Login: grindhold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+lgtm :+1:

@@ -1,33 +1,61 @@
-From: "Nicolas Goudry" <goudry.nicolas@gmail.com>
+From: "wildwestrom" <wildwestrom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitkraken: remove inactive maintainers
-Date: Wed, 29 Jan 2025 15:58:46 +0000
-Message-ID: <377768.patch.70808fe35972@nixpkgs.nixlore.dev>
-In-Reply-To: <377768@nixpkgs.nixlore.dev>
-References: <377768@nixpkgs.nixlore.dev>
+Subject: Package request: c2rust
+Date: Wed, 29 Jan 2025 15:59:04 +0000
+Message-ID: <377769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377768/commits/70808fe35972d8789f9cf5cc6d2b8d98de8b5d34
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377769
+X-GitHub-Login: wildwestrom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 94431037e1e50581b2251f51ab58518ab985c604)
----
- pkgs/by-name/gi/gitkraken/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/gi/gitkraken/package.nix b/pkgs/by-name/gi/gitkraken/package.nix
-index 3347a8cebbbb..35916d585785 100644
---- a/pkgs/by-name/gi/gitkraken/package.nix
-+++ b/pkgs/by-name/gi/gitkraken/package.nix
-@@ -87,9 +87,6 @@ let
-     license = licenses.unfree;
-     platforms = builtins.attrNames srcs;
-     maintainers = with maintainers; [
--      xnwdd
--      evanjs
--      arkivm
-       nicolas-goudry
-     ];
-     mainProgram = "gitkraken";
+- Unstable (25.05)
+
+### Describe the package
+
+From https://c2rust.com/:
+> This tool is able to translate most C modules into semantically equivalent Rust code.
+
+### Upstream homepage
+
+https://c2rust.com/
+
+### Source URL
+
+https://github.com/immunant/c2rust
+
+### License
+
+https://github.com/immunant/c2rust/blob/master/LICENSE
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/377769

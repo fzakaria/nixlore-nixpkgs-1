@@ -1,20 +1,21 @@
-From: "fsnkty" <fsnkty@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/qbittorrent: init
-Date: Tue, 28 Jan 2025 22:26:00 +0000
-Message-ID: <287923.c2620181477@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jan 2025 08:09:05 +0000
+Message-ID: <287923.c2620945290@nixpkgs.nixlore.dev>
 In-Reply-To: <287923@nixpkgs.nixlore.dev>
 References: <287923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#issuecomment-2620181477
-X-GitHub-Login: fsnkty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#issuecomment-2620945290
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-huge thanks to undefined-landmark for effectively resolving a couple blocking issues here, now as far as im concerned there is just the one left, the genINI type.
-I think at this rate it would be more than fine to seperate the generated/declaritive config concern into a PR of its own, or take another approach to handling it, as the INI format that qbit uses seems to not match existing INI handling in nixpkgs from my memory.
+I enjoyed helping out a lot, learned a lot about Nix along the way. 
 
-for now I've just included their changes, removed resolved changes, and rebased onto master once again but there does seem to be some more changes required to have tests run, I've likely missed something.
+Sound plan to make the advanced config handling into a separate PR. With my poc, posted before, I think it's possible to read the qbittorent ini format and merge it with the declarative config, but it will take some more thought to refine it and make it ready to merge.
 
-as for the fitting type of genINI being a blocking issue, i would very much appreciate experienced contributors to nixpkgs comments on if thats absolutely true and why, as well as any recomendations for alternatives etc.
+I can take a look at the queued and skipped tests. In my PR I always ran the tests manually so I didn't investigate the CI way to run tests. Seems like there needs to be a `passthru` specified someplace.
+
+For the fitting types. You don't mean fitting types to the `serverConfig` option right? Do you have any pointers on fitting types to a function? Like I said, I'm pretty new to Nix, so I'm not so sure what it entails to fit types to a function.

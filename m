@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyworld: 0.3.4 -> 0.3.5
-Date: Wed, 29 Jan 2025 12:24:56 +0000
-Message-ID: <377739.patch.5dce3f0a1f40@nixpkgs.nixlore.dev>
-In-Reply-To: <377739@nixpkgs.nixlore.dev>
-References: <377739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] refine: 0.4.0 -> 0.4.2
+Date: Wed, 29 Jan 2025 12:27:44 +0000
+Message-ID: <377740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377739/commits/5dce3f0a1f400a44986f1971275eddc64e8f3264
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377740
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyworld/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #377261.
 
-diff --git a/pkgs/development/python-modules/pyworld/default.nix b/pkgs/development/python-modules/pyworld/default.nix
-index 76addd25795e..a809f5043b99 100644
---- a/pkgs/development/python-modules/pyworld/default.nix
-+++ b/pkgs/development/python-modules/pyworld/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "pyworld";
--  version = "0.3.4";
-+  version = "0.3.5";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-EGxw7np9jJukiNgCLyAzcGkppA8CZCVrjofaWquYMDo=";
-+    hash = "sha256-G5PlPN22eg5PqjTWz5GaxsZi/rHIwO2QHXG1las5aqM=";
-   };
- 
-   nativeBuildInputs = [ cython ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/377740
+base-commit: 7dfcd13937964a3592766064a8bed6d2b9666eaa

@@ -1,17 +1,17 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] sympa: 6.2.72 -> 6.2.74
-Date: Wed, 29 Jan 2025 16:06:46 +0000
-Message-ID: <377759.r2581530223@nixpkgs.nixlore.dev>
-In-Reply-To: <377759@nixpkgs.nixlore.dev>
-References: <377759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine: Fix build
+Date: Wed, 29 Jan 2025 16:08:31 +0000
+Message-ID: <377696.c2622072239@nixpkgs.nixlore.dev>
+In-Reply-To: <377696@nixpkgs.nixlore.dev>
+References: <377696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377759#pullrequestreview-2581530223
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377696#issuecomment-2622072239
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>By architecture related args if you mean --target no that's staying, that's added by limine's build system but stuff like hardening flags would not be added.
 
-Reviewed-by: dasJ <dasJ@users.noreply.github.com>
+I mean I had access to a macbook for few hours in October so I tried to get it to build and as far as I remember it was because wrapper was adding march or something which was conflicting with --target. I might be wrong tho and I can't really verify this anymore

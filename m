@@ -1,13 +1,13 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] systemd: make systemd-ssh-generator work
-Date: Wed, 29 Jan 2025 14:36:25 +0000
-Message-ID: <372979.rc1934005289@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jan 2025 16:34:23 +0000
+Message-ID: <372979.rc1934220651@nixpkgs.nixlore.dev>
 In-Reply-To: <372979.rc1933733372@nixpkgs.nixlore.dev>
 References: <372979@nixpkgs.nixlore.dev> <372979.rc1933733372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372979#discussion_r1934005289
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372979#discussion_r1934220651
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +let
 > +  privateKey = pkgs.writeText "id_ed25519" ''
 
-Oh TIL.
-But I'm not sure if we should mix keys used for actual stuff with NixOS tests.
+There's `nixos/tests/ssh-keys.nix` which has predefined SSH keys for tests that you can reuse.
+
+It's not mandatory, but I do think it keeps things a bit tidier if we don't have random hard-coded keys all over the place.

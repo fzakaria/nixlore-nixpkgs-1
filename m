@@ -1,20 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.11] recordbox: 0.9.0 -> 0.9.2
-Date: Thu, 30 Jan 2025 16:22:18 +0000
-Message-ID: <378052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] recordbox: fix updateScript
+Date: Thu, 30 Jan 2025 16:22:19 +0000
+Message-ID: <378052.patch.bda6486cdb31@nixpkgs.nixlore.dev>
+In-Reply-To: <378052@nixpkgs.nixlore.dev>
+References: <378052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378052/commits/bda6486cdb3149e1c1a3e6a94558bde23480d451
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #373908.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 5ce29df66386f25f8946fc2fda543cb8c8fa04ae)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/378052
-base-commit: c821f8858fbb1f1fe14cc9d56aa547d7a99e833b
+ pkgs/by-name/re/recordbox/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/re/recordbox/package.nix b/pkgs/by-name/re/recordbox/package.nix
+index 1708547a2b8a..a38ba47fb169 100644
+--- a/pkgs/by-name/re/recordbox/package.nix
++++ b/pkgs/by-name/re/recordbox/package.nix
+@@ -96,7 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   passthru = {
+-    updateScript = nix-update-script { };
++    updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
+   };
+ 
+   meta = {

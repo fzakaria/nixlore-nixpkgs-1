@@ -1,15 +1,22 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdin-cli: 4.5.1 -> 4.5.2
-Date: Thu, 30 Jan 2025 08:51:31 +0000
-Message-ID: <377905.merged.1738227091@nixpkgs.nixlore.dev>
-In-Reply-To: <377905@nixpkgs.nixlore.dev>
-References: <377905@nixpkgs.nixlore.dev>
+Subject: Re: mpi: Silent crashing on for multi-node jobs since NixOS-24.11
+Date: Thu, 30 Jan 2025 08:54:34 +0000
+Message-ID: <377616.c2623883375@nixpkgs.nixlore.dev>
+In-Reply-To: <377616@nixpkgs.nixlore.dev>
+References: <377616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377905
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377616#issuecomment-2623883375
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c0aca777c86996e1e4cdbc3296d555dcc2eed23.
+> How did you find out that funny argument?
+
+Digging through the manuals:
+https://docs.open-mpi.org/en/v5.0.x/mca.html#command-line-parameters
+https://docs.prrte.org/en/latest/index.html#pmix-reference-runtime-environment-prrte-prte-ver
+https://docs.openpmix.org/en/latest/mca.html
+
+and the commands: ompi_info, prrte_info, and pmix_info, which tell you which modules are present.

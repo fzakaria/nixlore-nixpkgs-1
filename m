@@ -1,36 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] maltego: 4.9.0 -> 4.9.1
-Date: Thu, 30 Jan 2025 22:44:23 +0000
-Message-ID: <378144.patch.5147a0dddd86@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] orchard: 0.26.3 -> 0.26.4
+Date: Thu, 30 Jan 2025 22:44:24 +0000
+Message-ID: <378144.patch.fff91f5249cf@nixpkgs.nixlore.dev>
 In-Reply-To: <378144@nixpkgs.nixlore.dev>
 References: <378144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378144/commits/5147a0dddd8603fc058201332bb8457dc9790cc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378144/commits/fff91f5249cf06b34c96cb72de6c7e1806bd838a
 X-GitHub-Login: coat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/maltego/package.nix | 4 ++--
+ pkgs/by-name/or/orchard/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ma/maltego/package.nix b/pkgs/by-name/ma/maltego/package.nix
-index ff31321a90aa..41de89224b5b 100644
---- a/pkgs/by-name/ma/maltego/package.nix
-+++ b/pkgs/by-name/ma/maltego/package.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/by-name/or/orchard/package.nix b/pkgs/by-name/or/orchard/package.nix
+index 16139e4c6f4c..8058366d61d2 100644
+--- a/pkgs/by-name/or/orchard/package.nix
++++ b/pkgs/by-name/or/orchard/package.nix
+@@ -7,13 +7,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "maltego";
--  version = "4.9.0";
-+  version = "4.9.1";
+ buildGoModule rec {
+   pname = "orchard";
+-  version = "0.26.3";
++  version = "0.26.4";
  
-   src = fetchzip {
-     url = "https://downloads.maltego.com/maltego-v4/linux/Maltego.v${finalAttrs.version}.linux.zip";
--    hash = "sha256-K5Nh9tfNsKViNyMkkLFZ3c1ebGnlj+glEUZ/Iio2bxE=";
-+    hash = "sha256-0bh1dsYBK6VO43mSxzVR1UOg8vCEJvf1pR/EREZ9Uxg=";
-   };
- 
-   postPatch = ''
+   src = fetchFromGitHub {
+     owner = "cirruslabs";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-jBsNJLHgeUn3Mw257shNzaCzl3YahZ2gGpneGMMyxfA=";
++    hash = "sha256-XA4cu7Jou5kGYovGgIpRvpMFBSha0d8sk4WMbp7GpGc=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;

@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pta2002" <pta2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qbittorrent-cli: init at v1.8.24285.1
-Date: Thu, 30 Jan 2025 10:53:01 +0000
-Message-ID: <376403.rc1935404195@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jan 2025 10:56:19 +0000
+Message-ID: <376403.rc1935409244@nixpkgs.nixlore.dev>
 In-Reply-To: <376403.rc1935355792@nixpkgs.nixlore.dev>
 References: <376403@nixpkgs.nixlore.dev> <376403.rc1935355792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376403#discussion_r1935404195
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376403#discussion_r1935409244
+X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ];
 > +    platforms = lib.platforms.unix;
 
-It doesn't seem like you have pushed.
+Sorry, I'd forgotten to commit 🤦‍♂️ should be done now

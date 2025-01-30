@@ -1,15 +1,15 @@
-From: "Vcele" <Vcele@users.noreply.github.com>
+From: "omares" <omares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwarden-desktop: fix browser biometrics
-Date: Thu, 30 Jan 2025 14:20:28 +0000
-Message-ID: <374068.c2624647438@nixpkgs.nixlore.dev>
-In-Reply-To: <374068@nixpkgs.nixlore.dev>
-References: <374068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/recyclarr: init module
+Date: Thu, 30 Jan 2025 21:56:22 +0000
+Message-ID: <374070.c2625680348@nixpkgs.nixlore.dev>
+In-Reply-To: <374070@nixpkgs.nixlore.dev>
+References: <374070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374068#issuecomment-2624647438
-X-GitHub-Login: Vcele
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374070#issuecomment-2625680348
+X-GitHub-Login: omares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1 would be great if this could get merged soon.
+@ambroisie, I would appreciate it if you could provide me with another review and, ideally, your approval. Thank you!

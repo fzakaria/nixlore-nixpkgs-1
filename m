@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clock-rs: use fetchCargoVendor
-Date: Thu, 30 Jan 2025 14:06:50 +0000
-Message-ID: <377936.merged.1738246010@nixpkgs.nixlore.dev>
-In-Reply-To: <377936@nixpkgs.nixlore.dev>
-References: <377936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] feishin: 1.12.1 -> 1.12.2
+Date: Thu, 30 Jan 2025 14:07:35 +0000
+Message-ID: <377955.merged.1738246055@nixpkgs.nixlore.dev>
+In-Reply-To: <377955@nixpkgs.nixlore.dev>
+References: <377955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377936
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377955
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 685fc65c3d1da58c9cc15df837d0ad988bae06f0.
+Merged into release-24.11 as 136230f4ddcb01375244cd8f3a0ece3606e9e28b.

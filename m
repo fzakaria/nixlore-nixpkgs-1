@@ -1,15 +1,25 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kapacitor: useFetchCargoVendor
-Date: Thu, 30 Jan 2025 10:12:03 +0000
-Message-ID: <376503.merged.1738231923@nixpkgs.nixlore.dev>
-In-Reply-To: <376503@nixpkgs.nixlore.dev>
-References: <376503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbittorrent-cli: init at v1.8.24285.1
+Date: Thu, 30 Jan 2025 10:15:35 +0000
+Message-ID: <376403.c2624066562@nixpkgs.nixlore.dev>
+In-Reply-To: <376403@nixpkgs.nixlore.dev>
+References: <376403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376503
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376403#issuecomment-2624066562
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 389613f7308aefef09fd7ff24bbc4629e91331a8.
+Fails on `aarch64-darwin` with
+```
+Running phase: configurePhase
+Executing dotnetConfigureHook
+  Determining projects to restore...
+/nix/store/x5dlj03vbd86yrwm2l1n4xlxm62z8rs5-dotnet-sdk-8.0.405/share/dotnet/sdk/8.0.405/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.EolTargetFrameworks.targets(32,5): warning NETSDK1138: The target framework 'netcoreapp3.1' is out of support and will not receive security updates in the future. Please refer to https://aka.ms/dotnet-core-support for more information about the support policy. [/private/tmp/nix-build-qbittorrent-cli-1.8.24285.1.drv-0/source/src/QBittorrent.CommandLineInterface/QBittorrent.CommandLineInterface.csproj::TargetFramework=netcoreapp3.1]
+/nix/store/x5dlj03vbd86yrwm2l1n4xlxm62z8rs5-dotnet-sdk-8.0.405/share/dotnet/sdk/8.0.405/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.FrameworkReferenceResolution.targets(154,5): error NETSDK1084: There is no application host available for the specified RuntimeIdentifier 'osx-arm64'. [/private/tmp/nix-build-qbittorrent-cli-1.8.24285.1.drv-0/source/src/QBittorrent.CommandLineInterface/QBittorrent.CommandLineInterface.csproj::TargetFramework=netcoreapp3.1]
+/nix/store/x5dlj03vbd86yrwm2l1n4xlxm62z8rs5-dotnet-sdk-8.0.405/share/dotnet/sdk/8.0.405/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.FrameworkReferenceResolution.targets(154,5): error NETSDK1084: There is no application host available for the specified RuntimeIdentifier 'osx-arm64'. [/private/tmp/nix-build-qbittorrent-cli-1.8.24285.1.drv-0/source/src/QBittorrent.CommandLineInterface/QBittorrent.CommandLineInterface.csproj::TargetFramework=netcoreapp3.1]
+/nix/store/x5dlj03vbd86yrwm2l1n4xlxm62z8rs5-dotnet-sdk-8.0.405/share/dotnet/sdk/8.0.405/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.FrameworkReferenceResolution.targets(154,5): error NETSDK1084: There is no application host available for the specified RuntimeIdentifier 'osx-arm64'. [/private/tmp/nix-build-qbittorrent-cli-1.8.24285.1.drv-0/source/src/QBittorrent.CommandLineInterface/QBittorrent.CommandLineInterface.csproj::TargetFramework=netcoreapp3.1]
+/nix/store/x5dlj03vbd86yrwm2l1n4xlxm62z8rs5-dotnet-sdk-8.0.405/share/dotnet/sdk/8.0.405/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.FrameworkReferenceResolution.targets(154,5): error NETSDK1084: There is no application host available for the specified RuntimeIdentifier 'osx-arm64'. [/private/tmp/nix-build-qbittorrent-cli-1.8.24285.1.drv-0/source/src/QBittorrent.CommandLineInterface/QBittorrent.CommandLineInterface.csproj::TargetFramework=netcoreapp3.1]
+```

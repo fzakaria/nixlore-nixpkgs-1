@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] roogle: 0.1.4 -> 1.0.2; useFetchCargoVendor
-Date: Thu, 30 Jan 2025 15:28:31 +0000
-Message-ID: <376601.merged.1738250911@nixpkgs.nixlore.dev>
-In-Reply-To: <376601@nixpkgs.nixlore.dev>
-References: <376601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-desktop.seshat: useFetchCargoVendor
+Date: Thu, 30 Jan 2025 16:32:24 +0000
+Message-ID: <377028.r2584418353@nixpkgs.nixlore.dev>
+In-Reply-To: <377028@nixpkgs.nixlore.dev>
+References: <377028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376601
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377028#pullrequestreview-2584418353
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17d57b3e834ca2ed4df58ec109959fc377d1c489.
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

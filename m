@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.jdatetime: 5.1.0 -> 5.2.0
-Date: Thu, 30 Jan 2025 09:30:37 +0000
-Message-ID: <377930.patch.ce298c01c1c8@nixpkgs.nixlore.dev>
-In-Reply-To: <377930@nixpkgs.nixlore.dev>
-References: <377930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.doctest: fix build and tests on ghc 9.12
+Date: Thu, 30 Jan 2025 09:36:49 +0000
+Message-ID: <377911.rc1935294603@nixpkgs.nixlore.dev>
+In-Reply-To: <377911.rc1935210857@nixpkgs.nixlore.dev>
+References: <377911@nixpkgs.nixlore.dev> <377911.rc1935210857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377930/commits/ce298c01c1c86f9ad54266113daf734e51ff0d9e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377911#discussion_r1935294603
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jdatetime/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
+> @@ -57,6 +57,25 @@ self: super: {
+> [...]
+> +      # Not yet on hackage: https://github.com/sol/doctest/pull/462
+> +      src = pkgs.fetchFromGitHub {
+> +        owner = "sol";
+> +        repo = "doctest";
+> +        rev = "77373c5d84cd5e59ea86ec30b9ada874f50fad9e";
+> +        hash = "sha256-nPfVDnHlKL2DYo9+IDKxA2AvRnjLQ8kr8YGHHD9APvM=";
+> +      };
+> +    })
 
-diff --git a/pkgs/development/python-modules/jdatetime/default.nix b/pkgs/development/python-modules/jdatetime/default.nix
-index 474f20b5b37c..34ff46b4c310 100644
---- a/pkgs/development/python-modules/jdatetime/default.nix
-+++ b/pkgs/development/python-modules/jdatetime/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "jdatetime";
--  version = "5.1.0";
-+  version = "5.2.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Ja8fSNFFa5oKzHsyxoxm6czLrlQWcvm5ck8nTXgQowc=";
-+    hash = "sha256-yB1YmHF7grYJo84qc/i40yMLDHV+XA3p1rGs/cIk9VE=";
-   };
- 
-   build-system = [ setuptools ];
+I had originally attempted a patch of the relevant commit on the latest release but even that was too old and got conflicts. 
+Added a warning

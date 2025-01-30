@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-workspaces: 4.7.0.4312 -> 2024.8.5191
-Date: Wed, 29 Jan 2025 07:19:03 +0000
-Message-ID: <344875.c2620878514@nixpkgs.nixlore.dev>
-In-Reply-To: <344875@nixpkgs.nixlore.dev>
-References: <344875@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_lsp-plugins_1.2.16_=E2=86=92_1.2.20?=
+Date: Thu, 30 Jan 2025 16:10:12 +0000
+Message-ID: <344972.closed.1738253412@nixpkgs.nixlore.dev>
+In-Reply-To: <344972@nixpkgs.nixlore.dev>
+References: <344972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344875#issuecomment-2620878514
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344972
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah dcvclient still isn't working. Thing is, `dcvclientbin` will need wrapping too. `dcvclient` is a script pointing stuff to /usr so it will need to go (replaced by the wrapper)
-
-Updated, please try again
+Closed.

@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] komga: 1.18.0 -> 1.19.0
-Date: Thu, 30 Jan 2025 22:11:20 +0000
-Message-ID: <378134.patch.c610937caca4@nixpkgs.nixlore.dev>
-In-Reply-To: <378134@nixpkgs.nixlore.dev>
-References: <378134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.auth0-python: 4.7.2 -> 4.8.0
+Date: Thu, 30 Jan 2025 22:11:33 +0000
+Message-ID: <378077.r2585163493@nixpkgs.nixlore.dev>
+In-Reply-To: <378077@nixpkgs.nixlore.dev>
+References: <378077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378134/commits/c610937caca47c60c10496e9994956e45aa5df28
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378077#pullrequestreview-2585163493
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/komga/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ko/komga/package.nix b/pkgs/by-name/ko/komga/package.nix
-index cb99bd032eb5..05076e2bc745 100644
---- a/pkgs/by-name/ko/komga/package.nix
-+++ b/pkgs/by-name/ko/komga/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "komga";
--  version = "1.18.0";
-+  version = "1.19.0";
- 
-   src = fetchurl {
-     url = "https://github.com/gotson/${pname}/releases/download/${version}/${pname}-${version}.jar";
--    sha256 = "sha256-I0xJfX0f1srIjiitBt5EN6j/pOCvfGUIwxCt5sT2UuY=";
-+    sha256 = "sha256-9klOS9VFKMiOWihJkXdk5/GTW6oRVrmSAKwK7es6IhM=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

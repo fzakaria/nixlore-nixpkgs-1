@@ -1,47 +1,37 @@
-From: "juli0604" <juli0604@users.noreply.github.com>
+From: "Julian Kuhn" <juliankuhn06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] alertmanager-gotify-bridge: init at 2.3.2
-Date: Thu, 30 Jan 2025 16:38:51 +0000
-Message-ID: <378055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add juli0604
+Date: Thu, 30 Jan 2025 16:38:52 +0000
+Message-ID: <378055.patch.556899e3cf21@nixpkgs.nixlore.dev>
+In-Reply-To: <378055@nixpkgs.nixlore.dev>
+References: <378055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378055/commits/556899e3cf2170d7e3b67c86f754e900e9d9a01c
 X-GitHub-Login: juli0604
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/DRuggeri/alertmanager_gotify_bridge/pull/37
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378055
-base-commit: 810d3098a05a779baac6fcec6c30f35f093c9681
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9d1d1f3e2b19..b5cf70fb2b1d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11596,6 +11596,14 @@
+     githubId = 79042825;
+     name = "Jan Kremer";
+   };
++  juli0604 = {
++    name = "Julian Kuhn";
++    email = "juliankuhn06@gmail.com";
++    matrix = "@julian:matrix.epiccraft-mc.de";
++    github = "juli0604";
++    githubId = 62934740;
++    keys = [ { fingerprint = "E9C6 44C7 F6AA A865 4CB9  2723 22C8 B0CE B9AC 4AFF"; } ];
++  };
+   JulianFP = {
+     name = "Julian Partanen";
+     github = "JulianFP";

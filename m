@@ -1,92 +1,49 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bfg-repo-cleaner: 1.14.0 -> 1.15.0
-Date: Thu, 30 Jan 2025 15:36:44 +0000
-Message-ID: <377995.c2624835676@nixpkgs.nixlore.dev>
-In-Reply-To: <377995@nixpkgs.nixlore.dev>
-References: <377995@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bign-handheld-thumbnailer: 1.1.1 -> 1.1.2
+Date: Thu, 30 Jan 2025 15:36:48 +0000
+Message-ID: <378024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377995#issuecomment-2624835676
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378024
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CI has been failed with GitHub Incident https://www.githubstatus.com/incidents/nm83zrdky73y
+Diff: https://github.com/MateusRodCosta/bign-handheld-thumbnailer/compare/v1.1.1...v1.1.2
 
-## `nixpkgs-review` result
+Changelog: https://github.com/MateusRodCosta/bign-handheld-thumbnailer/releases/tag/v1.1.2
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 377995`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- bfg-repo-cleaner
-- cargo-tarpaulin
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- bfg-repo-cleaner
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :fast_forward: 44 packages marked as broken and skipped:
-
-- python312Packages.fastdiff
-- python312Packages.fastdiff.dist
-- python312Packages.snapshottest
-- python312Packages.snapshottest.dist
-- python312Packages.wasmer
-- python312Packages.wasmer-compiler-cranelift
-- python312Packages.wasmer-compiler-cranelift.dist
-- python312Packages.wasmer-compiler-llvm
-- python312Packages.wasmer-compiler-llvm.dist
-- python312Packages.wasmer-compiler-singlepass
-- python312Packages.wasmer-compiler-singlepass.dist
-- python312Packages.wasmer.dist
-- python312Packages.wasmer.testsout
-- python312Packages.wasmerPackages.wasmer
-- python312Packages.wasmerPackages.wasmer-compiler-cranelift
-- python312Packages.wasmerPackages.wasmer-compiler-cranelift.dist
-- python312Packages.wasmerPackages.wasmer-compiler-llvm
-- python312Packages.wasmerPackages.wasmer-compiler-llvm.dist
-- python312Packages.wasmerPackages.wasmer-compiler-singlepass
-- python312Packages.wasmerPackages.wasmer-compiler-singlepass.dist
-- python312Packages.wasmerPackages.wasmer.dist
-- python312Packages.wasmerPackages.wasmer.testsout
-- python313Packages.fastdiff
-- python313Packages.fastdiff.dist
-- python313Packages.snapshottest
-- python313Packages.snapshottest.dist
-- python313Packages.wasmer
-- python313Packages.wasmer-compiler-cranelift
-- python313Packages.wasmer-compiler-cranelift.dist
-- python313Packages.wasmer-compiler-llvm
-- python313Packages.wasmer-compiler-llvm.dist
-- python313Packages.wasmer-compiler-singlepass
-- python313Packages.wasmer-compiler-singlepass.dist
-- python313Packages.wasmer.dist
-- python313Packages.wasmer.testsout
-- python313Packages.wasmerPackages.wasmer
-- python313Packages.wasmerPackages.wasmer-compiler-cranelift
-- python313Packages.wasmerPackages.wasmer-compiler-cranelift.dist
-- python313Packages.wasmerPackages.wasmer-compiler-llvm
-- python313Packages.wasmerPackages.wasmer-compiler-llvm.dist
-- python313Packages.wasmerPackages.wasmer-compiler-singlepass
-- python313Packages.wasmerPackages.wasmer-compiler-singlepass.dist
-- python313Packages.wasmerPackages.wasmer.dist
-- python313Packages.wasmerPackages.wasmer.testsout
-
-  :white_check_mark: 3 packages built:
-
-- bfg-repo-cleaner
-- ggshield
-- ggshield.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/378024
+base-commit: b4169ef93639accf45cdda218ddbf0db87558ac6

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cjdns: update version (fixes pkg on aarch64)
-Date: Sat, 25 Jan 2025 18:58:01 +0000
-Message-ID: <322643.closed.1737831481@nixpkgs.nixlore.dev>
-In-Reply-To: <322643@nixpkgs.nixlore.dev>
-References: <322643@nixpkgs.nixlore.dev>
+Subject: Re: Attempting to build an npm package with no dependencies panics
+Date: Thu, 30 Jan 2025 01:46:45 +0000
+Message-ID: <322713.closed.1738201605@nixpkgs.nixlore.dev>
+In-Reply-To: <322713@nixpkgs.nixlore.dev>
+References: <322713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322643
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322713
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

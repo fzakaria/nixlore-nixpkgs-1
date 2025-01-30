@@ -1,19 +1,16 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adept: init at 2.1.1
-Date: Thu, 30 Jan 2025 13:33:49 +0000
-Message-ID: <377952.r2583924057@nixpkgs.nixlore.dev>
-In-Reply-To: <377952@nixpkgs.nixlore.dev>
-References: <377952@nixpkgs.nixlore.dev>
+Subject: fetchCargoVendor should apply patches before changing to cargoRoot
+Date: Thu, 30 Jan 2025 13:34:02 +0000
+Message-ID: <377975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377952#pullrequestreview-2583924057
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377975
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Otherwise, a patch that works in the package derivation won't work in the fetchCargoVendor derivation.
 
-LGTM except for commits. They need squashing.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/377975

@@ -1,89 +1,69 @@
-From: "ToasterUwU" <Aki@ToasterUwU.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] rqbit: 7.0.1 -> 8.0.0
-Date: Thu, 30 Jan 2025 22:45:24 +0000
-Message-ID: <378144.patch.716cd9b3f8ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] ungoogled-chromium: 132.0.6834.110-1 -> 132.0.6834.159-1
+Date: Thu, 30 Jan 2025 22:45:25 +0000
+Message-ID: <378144.patch.a700d93c39f9@nixpkgs.nixlore.dev>
 In-Reply-To: <378144@nixpkgs.nixlore.dev>
 References: <378144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378144/commits/716cd9b3f8ad18f92c264d3685b766d2954c1da5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378144/commits/a700d93c39f94dd546f3fa99f15fd65211b17eae
 X-GitHub-Login: coat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rq/rqbit/package.nix | 26 +++++++++++++++-----------
- 1 file changed, 15 insertions(+), 11 deletions(-)
+https://chromereleases.googleblog.com/2025/01/stable-channel-update-for-desktop_28.html
 
-diff --git a/pkgs/by-name/rq/rqbit/package.nix b/pkgs/by-name/rq/rqbit/package.nix
-index f57afe0a066f..f5205818e20a 100644
---- a/pkgs/by-name/rq/rqbit/package.nix
-+++ b/pkgs/by-name/rq/rqbit/package.nix
-@@ -5,20 +5,20 @@
-   fetchFromGitHub,
-   pkg-config,
-   openssl,
--  darwin,
-   buildNpmPackage,
-   nodejs_20,
-+  nix-update-script,
- }:
- let
-   pname = "rqbit";
- 
--  version = "7.0.1";
-+  version = "8.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "ikatson";
-     repo = "rqbit";
-     rev = "v${version}";
--    hash = "sha256-Lt3HxK8fB1Xn2422wGkJ90muJjZ7r9ZHngGD/2tkaMM=";
-+    hash = "sha256-Meztr/UxLgnbd3YwkSW0vy+D2N4mFg2v+T4nBnYiQBI=";
-   };
- 
-   rqbit-webui = buildNpmPackage {
-@@ -30,7 +30,7 @@ let
- 
-     sourceRoot = "${src.name}/crates/librqbit/webui";
- 
--    npmDepsHash = "sha256-VYPZXZx9rKLKZm5+d2wSVkoPLCQCffaeZVSi7mKRH/M=";
-+    npmDepsHash = "sha256-vib8jpf7Jn1qv0m/dWJ4TbisByczNbtEd8hIM5ll2Q8=";
- 
-     installPhase = ''
-       runHook preInstall
-@@ -45,15 +45,12 @@ in
- rustPlatform.buildRustPackage {
-   inherit pname version src;
- 
--  cargoHash = "sha256-esDUzzVm5J8fKftBfk5StJzN1YzLa1p0t7BsoxzrowI=";
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-FGcws80cX0I74bVaSV6OLntPFPNanGAFm6CVHDAGbOU=";
- 
--  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
--    pkg-config
--  ];
-+  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];
- 
--  buildInputs =
--    lib.optionals stdenv.hostPlatform.isLinux [ openssl ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.apple_sdk.frameworks.SystemConfiguration ];
-+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ openssl ];
- 
-   preConfigure = ''
-     mkdir -p crates/librqbit/webui/dist
-@@ -70,6 +67,13 @@ rustPlatform.buildRustPackage {
- 
-   passthru.webui = rqbit-webui;
- 
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--subpackage"
-+      "webui"
-+    ];
-+  };
-+
-   meta = with lib; {
-     description = "Bittorrent client in Rust";
-     homepage = "https://github.com/ikatson/rqbit";
+This update includes 2 security fixes.
+
+CVEs:
+CVE-2025-0762
+---
+ .../networking/browsers/chromium/info.json         | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
+index ea865112f2d0..0ef9d8572282 100644
+--- a/pkgs/applications/networking/browsers/chromium/info.json
++++ b/pkgs/applications/networking/browsers/chromium/info.json
+@@ -766,7 +766,7 @@
+     }
+   },
+   "ungoogled-chromium": {
+-    "version": "132.0.6834.110",
++    "version": "132.0.6834.159",
+     "deps": {
+       "depot_tools": {
+         "rev": "41d43a2a2290450aeab946883542f8049b155c87",
+@@ -777,16 +777,16 @@
+         "hash": "sha256-zZoD5Bx7wIEP2KJkHef6wHrxU3px+8Vseq29QcK32bg="
+       },
+       "ungoogled-patches": {
+-        "rev": "132.0.6834.110-1",
+-        "hash": "sha256-pFuRsGnOXAECat5B0fUi9aw8Wdqbu1EBwyHNCBMoOpw="
++        "rev": "132.0.6834.159-1",
++        "hash": "sha256-sot7YixPnt8ALPR2IIPgR1NtN/Oc14qlzyB3Vny+DAM="
+       },
+       "npmHash": "sha256-H1/h3x+Cgp1x94Ze3UPPHxRVpylZDvpMXMOuS+jk2dw="
+     },
+     "DEPS": {
+       "src": {
+         "url": "https://chromium.googlesource.com/chromium/src.git",
+-        "rev": "df453a35f099772fdb954e33551388add2ca3cde",
+-        "hash": "sha256-deLCukHvNv6mUp33hHHFgeKD45SQs517xoRfCfReLAA=",
++        "rev": "2d77d3fc4452661469b78f115e0aed4d71269739",
++        "hash": "sha256-LbLIxN13fx6zzU5xzGvkTpw7tKRQBel2PYhflHLbWE8=",
+         "recompress": true
+       },
+       "src/third_party/clang-format/script": {
+@@ -1526,8 +1526,8 @@
+       },
+       "src/v8": {
+         "url": "https://chromium.googlesource.com/v8/v8.git",
+-        "rev": "625e932f21c984db3f9fba8b56b9afa4e977994c",
+-        "hash": "sha256-19uEppABiuh+zHjgwAj/BPee/ClB/FKfzHxLKrdNhOE="
++        "rev": "210ec27ca748c70580fe374f9811761667312b41",
++        "hash": "sha256-pfkztEU22T15H2amf+b5bpALQ6Er1YAxZoxbbfb2YU8="
+       }
+     }
+   }

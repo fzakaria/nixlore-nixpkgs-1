@@ -1,15 +1,15 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mono4
-Date: Thu, 30 Jan 2025 16:33:10 +0000
-Message-ID: <371172.closed.1738254790@nixpkgs.nixlore.dev>
-In-Reply-To: <371172@nixpkgs.nixlore.dev>
-References: <371172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] check-meta: add allowUnfreeLicensePredicate to accept specific unfree licenses
+Date: Thu, 30 Jan 2025 21:19:27 +0000
+Message-ID: <371522.c2625617947@nixpkgs.nixlore.dev>
+In-Reply-To: <371522@nixpkgs.nixlore.dev>
+References: <371522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371172
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371522#issuecomment-2625617947
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bump

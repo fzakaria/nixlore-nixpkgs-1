@@ -1,96 +1,47 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "w-lfchen" <w-lfchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] haskell: get rid of versionParts in matchGhcRules
-Date: Thu, 30 Jan 2025 17:06:16 +0000
-Message-ID: <378063.patch.f6ed09e5fb8f@nixpkgs.nixlore.dev>
-In-Reply-To: <378063@nixpkgs.nixlore.dev>
-References: <378063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obsidian: 1.7.7 -> 1.8.3
+Date: Thu, 30 Jan 2025 17:14:31 +0000
+Message-ID: <378064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378063/commits/f6ed09e5fb8f07671b65f8c81b8c31fff4c99438
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378064
+X-GitHub-Login: w-lfchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-versionParts isn't really used for all that much. Because it can't
-be (easily) be passed through to other parts of the code (since
-attribute names must be strings), it's a bit confusing why we are using
-a list of version parts here, but nowhere else. Just using string
-versions everywhere makes the code clearer and more uniform.
----
- pkgs/top-level/haskell-packages.nix | 26 +++++++++++++++-----------
- 1 file changed, 15 insertions(+), 11 deletions(-)
+https://obsidian.md/changelog/2025-01-30-desktop-v1.8.3/
 
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 70a74e86c374..e3ff976a3eaf 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -81,6 +81,10 @@ let
-       ) (lib.length parts)
-     );
- 
-+  # Convert a GHC version to the attribute under haskell.compiler/packages to use
-+  # e.g. ghcVersionToAttr "9.8.4" == "ghc984"
-+  ghcVersionToAttr = v: "ghc${lib.replaceStrings [ "." ] [ "" ] v}";
-+
-   # Takes a fix point as its input (pkgs.haskell.packages or pkgs.haskell.compiler)
-   # and returns an attribute set of aliases that should be merged into them, e.g.
-   # { ghc810 = …; ghc90 = …; … }. Which version to use is determined by ghcRules:
-@@ -90,15 +94,14 @@ let
-     set:
-     let
-       isReleaseSeries = v: lib.match "[0-9]+\\.[0-9]+" v != null;
--      versionToAttr = v: "ghc${lib.replaceStrings [ "." ] [ "" ] v}";
-     in
-     lib.mapAttrs'
-       (
-         series:
-         { defaultVersion, ... }:
-         {
--          name = versionToAttr series;
--          value = set.${versionToAttr defaultVersion};
-+          name = ghcVersionToAttr series;
-+          value = set.${ghcVersionToAttr defaultVersion};
-         }
-       )
-       (
-@@ -117,10 +120,7 @@ let
-   # if the rule's attribute name is a prefix of the given GHC version.
-   # Longer matching prefixes takes precedence.
-   matchGhcRules =
--    versionParts:
--    let
--      version = lib.concatStringsSep "." versionParts;
--    in
-+    version:
-     lib.pipe ghcRules # see below
-       [
-         (lib.filterAttrs (
-@@ -171,9 +171,9 @@ let
- 
-   # Find all GHC Nix expressions in the tree and automatically callGhc them.
-   # Think ghcs by version like pkgs by name, though there is e.g. no sharding.
--  parseGhcFilename = builtins.match "([0-9]+)\\.([0-9]+)\\.([0-9]+)\\.nix";
-   ghcsByVersion =
-     let
-+      parseGhcFilename = builtins.match "([0-9]+\\.[0-9]+\\.[0-9]+)\\.nix";
-       exprDir = ../development/compilers/ghc;
-     in
-     lib.pipe exprDir [
-@@ -181,9 +181,13 @@ let
-       (builtins.mapAttrs (f: _: parseGhcFilename f))
-       (lib.filterAttrs (_: parsed: parsed != null))
-       (lib.mapAttrs' (
--        filename: versionParts: {
--          name = "ghc${lib.concatStrings versionParts}";
--          value = callGhc (exprDir + "/${filename}") (matchGhcRules versionParts);
-+        filename: version':
-+        let
-+          version = builtins.head version';
-+        in
-+        {
-+          name = ghcVersionToAttr version;
-+          value = callGhc (exprDir + "/${filename}") (matchGhcRules version);
-         }
-       ))
-     ];
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378064
+base-commit: fbab710a9f7b3444c9e2f3991745f27e4c703a66

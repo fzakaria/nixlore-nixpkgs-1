@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd-netlogd: 1.4.3 -> 1.4.4
-Date: Thu, 30 Jan 2025 16:14:48 +0000
-Message-ID: <373866.c2624938783@nixpkgs.nixlore.dev>
-In-Reply-To: <373866@nixpkgs.nixlore.dev>
-References: <373866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] recordbox: 0.9.0 -> 0.9.2
+Date: Thu, 30 Jan 2025 16:21:40 +0000
+Message-ID: <373908.merged.1738254100@nixpkgs.nixlore.dev>
+In-Reply-To: <373908@nixpkgs.nixlore.dev>
+References: <373908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373866#issuecomment-2624938783
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373908
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #378047
+Merged into master as 568c12fc492f6dd942f5e34502dec651470f97ed.

@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qjoly" <qjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.llama-parse: 0.5.19 -> 0.5.20
-Date: Thu, 30 Jan 2025 09:56:49 +0000
-Message-ID: <377937.patch.649676e8a6ea@nixpkgs.nixlore.dev>
-In-Reply-To: <377937@nixpkgs.nixlore.dev>
-References: <377937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 2.13.3 -> 2.13.4
+Date: Thu, 30 Jan 2025 09:57:35 +0000
+Message-ID: <377850.r2583432539@nixpkgs.nixlore.dev>
+In-Reply-To: <377850@nixpkgs.nixlore.dev>
+References: <377850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377937/commits/649676e8a6ea0b0580f5fdd5596a6dada1474379
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377850#pullrequestreview-2583432539
+X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llama-parse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/llama-parse/default.nix b/pkgs/development/python-modules/llama-parse/default.nix
-index c4028223a15b..160aaa37b664 100644
---- a/pkgs/development/python-modules/llama-parse/default.nix
-+++ b/pkgs/development/python-modules/llama-parse/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "llama-parse";
--  version = "0.5.19";
-+  version = "0.5.20";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "llama_parse";
-     inherit version;
--    hash = "sha256-22nacOGZomZHBeuYOnD6krfO4Z3Wz/F1r3aSoLik3VM=";
-+    hash = "sha256-ZJ4lZDHTdTAluaMguwO3aEnOS1oRITlMgD31Q+bBAG8=";
-   };
- 
-   build-system = [ poetry-core ];
+Reviewed-by: qjoly <qjoly@users.noreply.github.com>

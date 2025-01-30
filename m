@@ -1,30 +1,39 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups-brother-dcp1610wlpr: init at 3.0.1-1
-Date: Thu, 30 Jan 2025 19:30:51 +0000
-Message-ID: <378091.rc1936173029@nixpkgs.nixlore.dev>
-In-Reply-To: <378091.patch.c95bddf8dca0@nixpkgs.nixlore.dev>
-References: <378091@nixpkgs.nixlore.dev> <378091.patch.c95bddf8dca0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.boto3-stubs: 1.36.8 -> 1.36.9, python313Packages.botocore-stubs: 1.36.8 -> 1.36.9
+Date: Thu, 30 Jan 2025 19:31:13 +0000
+Message-ID: <378086.c2625396119@nixpkgs.nixlore.dev>
+In-Reply-To: <378086@nixpkgs.nixlore.dev>
+References: <378086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378091#discussion_r1936173029
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378086#issuecomment-2625396119
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/cups-brother-dcp1610wlpr/package.nix b/pkgs/by-name/cu/cups-brother-dcp1610wlpr/package.nix
-> @@ -0,0 +1,118 @@
-> [...]
-> +      }
-> +  '';
-> +
-> +  meta = {
-> +    homepage = "http://www.brother.com/";
-> +    description = "Brother DCP-1610W printer driver";
-> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-> +    license = lib.licenses.unfree;
+## `nixpkgs-review` result
 
-```suggestion
-    license = lib.licenses.unfreeRedistributable;
-```
-> Brother grants User a non-exclusive license: to reproduce and/or distribute (via Internet or in any other manner) the Software. Further, Brother grants User a non-exclusive license to modify, alter, translate or otherwise prepare derivative works of the Software and to reproduce and distribute (via Internet or in any other manner) such modification, alteration, translation or other derivative works for any purpose.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378086`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.botocore-stubs
+- python313Packages.botocore-stubs.dist
+- python313Packages.types-aiobotocore
+- python313Packages.types-aiobotocore.dist

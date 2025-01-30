@@ -1,36 +1,15 @@
-From: "randomizedcoder dave.seddon.ca@gmail.com" <dave.seddon.ca@gmail.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iperf 2.2.1
-Date: Thu, 30 Jan 2025 23:49:16 +0000
-Message-ID: <378158.patch.c541a73ec2bc@nixpkgs.nixlore.dev>
-In-Reply-To: <378158@nixpkgs.nixlore.dev>
-References: <378158@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome-shell-extensions:_47.3_=E2=86=92_47.4?=
+Date: Thu, 30 Jan 2025 23:52:57 +0000
+Message-ID: <378137.c2625961436@nixpkgs.nixlore.dev>
+In-Reply-To: <378137@nixpkgs.nixlore.dev>
+References: <378137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378158/commits/c541a73ec2bc3574f78cdcfaf5230882b55c79a5
-X-GitHub-Login: randomizedcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378137#issuecomment-2625961436
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/iperf/2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/iperf/2.nix b/pkgs/tools/networking/iperf/2.nix
-index 109bf769e499..905b8150ecd9 100644
---- a/pkgs/tools/networking/iperf/2.nix
-+++ b/pkgs/tools/networking/iperf/2.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "iperf";
--  version = "2.1.4";
-+  version = "2.2.1";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/iperf2/files/${pname}-${version}.tar.gz";
--    sha256 = "1yflnj2ni988nm0p158q8lnkiq2gn2chmvsglyn2gqmqhwp3jaq6";
-+    sha256 = "1yyqzgz526xn6v2hrdiizviddx3xphjg93ihh7mdncw0wakv0jkm";
-   };
- 
-   hardeningDisable = [ "format" ];
+I’m not an upstream maintainer, but I assume that will be handled. It looks like cherry-picking relevant commits is part of their release process: all but one of the commits in 47.3 had the same committer timestamp a few minutes before the release.

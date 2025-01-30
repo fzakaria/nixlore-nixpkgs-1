@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.doctest: fix build and tests on ghc 9.12
-Date: Thu, 30 Jan 2025 11:14:56 +0000
-Message-ID: <377911.merged.1738235696@nixpkgs.nixlore.dev>
-In-Reply-To: <377911@nixpkgs.nixlore.dev>
-References: <377911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remind: 05.02.02 -> 05.02.03
+Date: Thu, 30 Jan 2025 11:16:27 +0000
+Message-ID: <377947.merged.1738235787@nixpkgs.nixlore.dev>
+In-Reply-To: <377947@nixpkgs.nixlore.dev>
+References: <377947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377911
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377947
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as c3b6b6fa54c40fbc001c427377a6b7e2a2fd60ae.
+Merged into master as 036f54e7498c56ef0b8a6cac713426ccbe3265b3.

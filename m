@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql-workbench: 8.0.40 -> 8.0.41
-Date: Thu, 30 Jan 2025 23:32:08 +0000
-Message-ID: <377815.merged.1738279928@nixpkgs.nixlore.dev>
-In-Reply-To: <377815@nixpkgs.nixlore.dev>
-References: <377815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatzone-desktop: 5.2.3 -> 5.2.4
+Date: Thu, 30 Jan 2025 23:32:21 +0000
+Message-ID: <377807.r2585318832@nixpkgs.nixlore.dev>
+In-Reply-To: <377807@nixpkgs.nixlore.dev>
+References: <377807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377807#pullrequestreview-2585318832
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3804e6e6415dd0976045dbd01032a3394131f87.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

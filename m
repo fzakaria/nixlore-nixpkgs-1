@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netclient: add network-online dependency to get rid of warning
-Date: Wed, 29 Jan 2025 05:51:57 +0000
-Message-ID: <371276.c2620775723@nixpkgs.nixlore.dev>
-In-Reply-To: <371276@nixpkgs.nixlore.dev>
-References: <371276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lowfi: init at 1.5.3
+Date: Thu, 30 Jan 2025 09:10:52 +0000
+Message-ID: <371342.rc1935256798@nixpkgs.nixlore.dev>
+In-Reply-To: <371342.patch.6fb189919b40@nixpkgs.nixlore.dev>
+References: <371342@nixpkgs.nixlore.dev> <371342.patch.6fb189919b40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371276#issuecomment-2620775723
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371342#discussion_r1935256798
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/lo/lowfi/package.nix b/pkgs/by-name/lo/lowfi/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    [
+> +      openssl
+> +    ]
+> +    ++ lib.optionals stdenv.isDarwin [
+> +      darwin.apple_sdk.frameworks.CoreAudio
+> +      darwin.apple_sdk.frameworks.Security
+> +      darwin.apple_sdk.frameworks.SystemConfiguration
+> +    ]
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2219
+```suggestion
+```
+I think these are added automatically

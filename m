@@ -1,17 +1,17 @@
-From: "steeleduncan" <steeleduncan@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] alertmanager-gotify-bridge: init at 2.3.2
-Date: Thu, 30 Jan 2025 23:17:07 +0000
-Message-ID: <378055.r2585272293@nixpkgs.nixlore.dev>
-In-Reply-To: <378055@nixpkgs.nixlore.dev>
-References: <378055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.jdatetime: 5.1.0 -> 5.2.0
+Date: Thu, 30 Jan 2025 23:18:13 +0000
+Message-ID: <377930.r2585287208@nixpkgs.nixlore.dev>
+In-Reply-To: <377930@nixpkgs.nixlore.dev>
+References: <377930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378055#pullrequestreview-2585272293
-X-GitHub-Login: steeleduncan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377930#pullrequestreview-2585287208
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-The commit that adds you to the maintainers list should be `add` rather than `init`
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

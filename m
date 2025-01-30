@@ -1,15 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "TheBlek" <TheBlek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql84: 8.4.3 -> 8.4.4
-Date: Thu, 30 Jan 2025 08:04:42 +0000
-Message-ID: <373514.closed.1738224282@nixpkgs.nixlore.dev>
-In-Reply-To: <373514@nixpkgs.nixlore.dev>
-References: <373514@nixpkgs.nixlore.dev>
+Subject: Re: Odin does not build vendor package box2d
+Date: Thu, 30 Jan 2025 13:32:45 +0000
+Message-ID: <373413.c2624529357@nixpkgs.nixlore.dev>
+In-Reply-To: <373413@nixpkgs.nixlore.dev>
+References: <373413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373514
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373413#issuecomment-2624529357
+X-GitHub-Login: TheBlek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+cgltf vendor library also requires building and doesn't work out of the box.
+Maybe there are more of these packages?

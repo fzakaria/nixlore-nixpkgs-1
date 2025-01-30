@@ -1,16 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.huggingface-hub: 0.27.1 -> 0.28.1, python312Packages.transformers: 4.48.1 -> 4.48.2
-Date: Thu, 30 Jan 2025 23:24:29 +0000
-Message-ID: <378039.c2625912137@nixpkgs.nixlore.dev>
-In-Reply-To: <378039@nixpkgs.nixlore.dev>
-References: <378039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nng: 1.10 -> 1.10.1
+Date: Thu, 30 Jan 2025 23:24:41 +0000
+Message-ID: <377892.r2585305468@nixpkgs.nixlore.dev>
+In-Reply-To: <377892@nixpkgs.nixlore.dev>
+References: <377892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378039#issuecomment-2625912137
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377892#pullrequestreview-2585305468
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @sarahec.
-Although I pushed the bump of `transformers` too.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

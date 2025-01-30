@@ -1,129 +1,66 @@
-From: "linsui" <36977733+linsui@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] basicswap: init at 0.14.3
-Date: Thu, 30 Jan 2025 22:45:26 +0000
-Message-ID: <378144.patch.dfa342cf640a@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] i3nator: remove
+Date: Thu, 30 Jan 2025 22:45:27 +0000
+Message-ID: <378144.patch.06c39596a269@nixpkgs.nixlore.dev>
 In-Reply-To: <378144@nixpkgs.nixlore.dev>
 References: <378144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378144/commits/dfa342cf640afbf81b4acd41cfe672479b29134b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378144/commits/06c39596a269af82864e415e5fe65265dc37720a
 X-GitHub-Login: coat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+3 years since the last upstream commit.
 ---
- pkgs/by-name/ba/basicswap/package.nix | 104 ++++++++++++++++++++++++++
- 1 file changed, 104 insertions(+)
- create mode 100644 pkgs/by-name/ba/basicswap/package.nix
+ pkgs/by-name/i3/i3nator/package.nix | 27 ---------------------------
+ pkgs/top-level/aliases.nix          |  1 +
+ 2 files changed, 1 insertion(+), 27 deletions(-)
+ delete mode 100644 pkgs/by-name/i3/i3nator/package.nix
 
-diff --git a/pkgs/by-name/ba/basicswap/package.nix b/pkgs/by-name/ba/basicswap/package.nix
-new file mode 100644
-index 000000000000..e8ecd5a406db
---- /dev/null
-+++ b/pkgs/by-name/ba/basicswap/package.nix
-@@ -0,0 +1,104 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  linkFarm,
-+  secp256k1,
-+  particl-core,
-+  bitcoind,
-+  namecoind,
-+  monero-cli,
-+  wownero,
-+}:
-+
-+let
-+  secp256k1_anonswap = secp256k1.overrideAttrs (old: {
-+    src = fetchFromGitHub {
-+      owner = "tecnovert";
-+      repo = "secp256k1";
-+      rev = "fd8b63ccf8bcb48358a42c456f34e2488a55a688";
-+      hash = "sha256-/bmKZRBBjirI4YqRKfzoxdAt6UVoWHmrNQQHX7l+eH8=";
-+    };
-+    configureFlags = old.configureFlags ++ [
-+      "--enable-experimental"
-+      "--enable-module-ed25519"
-+      "--enable-module-generator"
-+      "--enable-module-dleag"
-+      "--enable-module-ecdsaotves"
-+    ];
-+  });
-+  coincurve-anonswap =
-+    (python3Packages.coincurve.override {
-+      secp256k1 = secp256k1_anonswap;
-+    }).overrideAttrs
-+      (old: {
-+        src = fetchFromGitHub {
-+          owner = "tecnovert";
-+          repo = "coincurve";
-+          rev = "932366c9d4d8e487162b5c1b2a2d9693e24e0483";
-+          hash = "sha256-zOekPmP1zR/S+zxq/7OrEz24k8SInlsB+wJ8kPlmqe4=";
-+        };
-+      });
-+  bindir = linkFarm "bindir" (
-+    lib.mapAttrs (_: p: "${lib.getBin p}/bin") {
-+      particl = particl-core;
-+      bitcoin = bitcoind;
-+      namecoin = namecoind;
-+      monero = monero-cli;
-+      wownero = wownero;
-+      #TODO: add pivx after it's not broken
-+    }
-+  );
-+in
-+python3Packages.buildPythonApplication rec {
-+  pname = "basicswap";
-+  version = "0.14.3";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "basicswap";
-+    repo = "basicswap";
-+    tag = "v${version}";
-+    hash = "sha256-Ay7MQJdbPDjbtfaIWsegu01KIjlKQqdqH3MomYW7KGc=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace basicswap/config.py --replace-fail 'os.path.join("~", ".basicswap", "bin")' '"${bindir}"'
-+    substituteInPlace basicswap/bin/prepare.py \
-+      --replace-fail "bin_dir = None" "bin_dir = '${bindir}'" \
-+      --replace-fail "no_cores = False" "no_cores = True"
-+  '';
-+
-+  build-system = with python3Packages; [
-+    hatchling
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    coincurve-anonswap
-+    wheel
-+    pyzmq
-+    protobuf
-+    sqlalchemy_1_4
-+    python-gnupg
-+    jinja2
-+    pycryptodome
-+    pysocks
-+    mnemonic
-+  ];
-+
-+  postInstall = ''
-+    install -Dm755 scripts/createoffers.py $out/bin/basicswap-createoffers
-+  '';
-+
-+  doCheck = false;
-+
-+  passthru.bindir = bindir;
-+
-+  meta = with lib; {
-+    description = "Basic Atomic Swap Proof of Concept";
-+    homepage = "https://basicswapdex.com";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ linsui ];
-+    mainProgram = "basicswap-run";
-+  };
-+}
+diff --git a/pkgs/by-name/i3/i3nator/package.nix b/pkgs/by-name/i3/i3nator/package.nix
+deleted file mode 100644
+index 3736bff99dda..000000000000
+--- a/pkgs/by-name/i3/i3nator/package.nix
++++ /dev/null
+@@ -1,27 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  rustPlatform,
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "i3nator";
+-  version = "1.2.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "pitkley";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "10rxvxq48dhzlw5p9fsj6x0ci4pap85s9b192zakgvk4h97ifp2p";
+-  };
+-
+-  cargoHash = "sha256-74woBoLXuxE4v3iMvc+QWz5n5F5/peaFBgZu+3ULXRM=";
+-
+-  meta = with lib; {
+-    description = "Tmuxinator for the i3 window manager";
+-    homepage = "https://github.com/pitkley/i3nator";
+-    license = with licenses; [ asl20 ];
+-    maintainers = with maintainers; [ mpoquet ];
+-    mainProgram = "i3nator";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 1160cc91d436..48de8eb50e1d 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -587,6 +587,7 @@ mapAliases {
+   ### I ###
+ 
+   i3-gaps = i3; # Added 2023-01-03
++  i3nator = throw "'i3nator' has been removed due to lack of upstream maintenance"; # Added 2025-01-25
+   ib-tws = throw "ib-tws has been removed from nixpkgs as it was broken"; # Added 2024-07-15
+   ib-controller = throw "ib-controller has been removed from nixpkgs as it was broken"; # Added 2024-07-15
+   imagemagick7Big = throw "'imagemagick7Big' has been renamed to/replaced by 'imagemagickBig'"; # Converted to throw 2024-10-17

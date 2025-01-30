@@ -1,27 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pflotran: init at 6.0.1
-Date: Thu, 30 Jan 2025 15:33:42 +0000
-Message-ID: <377999.rc1935823092@nixpkgs.nixlore.dev>
-In-Reply-To: <377999.patch.78f5a5bc1038@nixpkgs.nixlore.dev>
-References: <377999@nixpkgs.nixlore.dev> <377999.patch.78f5a5bc1038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.pgddl: init at 0.29
+Date: Thu, 30 Jan 2025 15:35:43 +0000
+Message-ID: <377938.rc1935827114@nixpkgs.nixlore.dev>
+In-Reply-To: <377938@nixpkgs.nixlore.dev>
+References: <377938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377999#discussion_r1935823092
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377938#discussion_r1935827114
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -17068,6 +17068,22 @@ with pkgs;
+> diff --git a/pkgs/servers/sql/postgresql/ext/pgddl/0001-replace-shebangs.diff b/pkgs/servers/sql/postgresql/ext/pgddl/0001-replace-shebangs.diff
+> @@ -0,0 +1,27 @@
 > [...]
->  
-> +  ### SCIENCE/GEOLOGY
-> +  pflotran = 
-> +    let customHdf5 = hdf5.override {
-> +      mpiSupport = true;
-> +      fortranSupport = true;
-> +      cppSupport = false;
-> +    };
+> +
+> + my $v1=`pg_config --version`;
+> + if($v1=~/(\d+)\.(\d+)/) {
+> +--- a/bin/pgsqlpp
+> ++++ b/bin/pgsqlpp
+> +@@ -1,4 +1,4 @@
+> +-#!/usr/bin/perl
+> ++#!@perl@
 
-I would rather define a new top level attribute, `hdf5-fortran-mpi`, instead.
+The problem with a patch is that we'd miss further occurrences in the future (and potential for conflicts though I'd argue that's rather low here). But, any reason you're not using `patchShebangs` instead?

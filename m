@@ -1,27 +1,17 @@
-From: "kggx" <kggx@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] diversion-cli: init at 0.7.195
-Date: Thu, 30 Jan 2025 08:54:07 +0000
-Message-ID: <372202.rc1935232485@nixpkgs.nixlore.dev>
-In-Reply-To: <372202.rc1935175540@nixpkgs.nixlore.dev>
-References: <372202@nixpkgs.nixlore.dev> <372202.rc1935175540@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jan 2025 08:59:15 +0000
+Message-ID: <372202.r2583293223@nixpkgs.nixlore.dev>
+In-Reply-To: <372202@nixpkgs.nixlore.dev>
+References: <372202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372202#discussion_r1935232485
-X-GitHub-Login: kggx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372202#pullrequestreview-2583293223
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/diversion-cli/package.nix b/pkgs/by-name/di/diversion-cli/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +
-> +  phases = [ "installPhase" ];
-> +  installPhase = ''
-> +    mkdir -p "$out/bin"
-> +    install -D $src $out/bin/dv
-> +
-> +    export PATH="$out/bin:$PATH"
-> +  '';
+Approved.
 
-Fixed in [6fa6eba](https://github.com/NixOS/nixpkgs/pull/372202/commits/6fa6ebacab45966e728a590276cad0f25dfaf41b)
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

@@ -1,17 +1,19 @@
-From: "Rua" <Rua@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fish: Files in /etc/fish/functions are not read
-Date: Thu, 30 Jan 2025 15:04:51 +0000
-Message-ID: <377948.c2624747464@nixpkgs.nixlore.dev>
-In-Reply-To: <377948@nixpkgs.nixlore.dev>
-References: <377948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] turn-rs: revert 3.3.2 back to 3.2.0; useFetchCargoVendor
+Date: Thu, 30 Jan 2025 15:07:48 +0000
+Message-ID: <378002.r2584179491@nixpkgs.nixlore.dev>
+In-Reply-To: <378002@nixpkgs.nixlore.dev>
+References: <378002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377948#issuecomment-2624747464
-X-GitHub-Login: Rua
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378002#pullrequestreview-2584179491
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `/nix/store/*-fish-3.7.1/etc/fish/functions` would be the functions which shipped with `fish` itself, so it makes sense to have the directory in the search path (though it's currently empty on nixos-unstable)
+Approved.
 
-According to [Fish's documentation](https://fishshell.com/docs/current/language.html#autoloading-functions), functions shipped with Fish should go in `/usr/share/fish/functions`.
+Builds and runs
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

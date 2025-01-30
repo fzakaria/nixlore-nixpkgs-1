@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "kggx" <kggx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] diversion-cli: init at 0.7.195
-Date: Thu, 30 Jan 2025 08:12:35 +0000
-Message-ID: <372202.rc1935176187@nixpkgs.nixlore.dev>
-In-Reply-To: <372202.patch.d7c516c65392@nixpkgs.nixlore.dev>
-References: <372202@nixpkgs.nixlore.dev> <372202.patch.d7c516c65392@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jan 2025 08:54:03 +0000
+Message-ID: <372202.rc1935232392@nixpkgs.nixlore.dev>
+In-Reply-To: <372202.rc1935176187@nixpkgs.nixlore.dev>
+References: <372202@nixpkgs.nixlore.dev> <372202.rc1935176187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372202#discussion_r1935176187
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372202#discussion_r1935232392
+X-GitHub-Login: kggx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  phases = [ "installPhase" ];
 
-```suggestion
-  dontUnpack = true;
-  dontConfigure = true;
-  dontBuild = true;
-```
-Explicitly setting phases is not recommended.
+Fixed in [6fa6eba](https://github.com/NixOS/nixpkgs/pull/372202/commits/6fa6ebacab45966e728a590276cad0f25dfaf41b)

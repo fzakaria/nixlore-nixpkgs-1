@@ -1,59 +1,19 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.torch[-bin]: 2.5.1 -> 2.6.0
-Date: Thu, 30 Jan 2025 08:45:55 +0000
-Message-ID: <377785.c2623866148@nixpkgs.nixlore.dev>
-In-Reply-To: <377785@nixpkgs.nixlore.dev>
-References: <377785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qownnotes: 25.1.5 -> 25.1.6
+Date: Thu, 30 Jan 2025 08:47:14 +0000
+Message-ID: <377623.c2623868605@nixpkgs.nixlore.dev>
+In-Reply-To: <377623@nixpkgs.nixlore.dev>
+References: <377623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377785#issuecomment-2623866148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377623#issuecomment-2623868605
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zeuner I'm having some issues with the process you have introduced in #277789.
-Running the `unroll-src` script fails with:
-```
-❮ ./result 2.6.0
-{
-  version,
-  fetchFromGitLab,
-  fetchFromGitHub,
-  runCommand,
-}:
-assert version == "2.6.0";
-Loading required package: processx
-Loading required package: jsonlite
-Loading required package: stringr
-Loading required package: plyr
-Loading required package: dplyr
+> Hm, is there a bot for GitHub to automatically create Pull Requests or something instead of manually calling `nix-shell maintainers/scripts/update.nix --argstr package qownnotes` locally and then doing a PR by hand? 🤔
 
-Attaching package: ‘dplyr’
-
-The following objects are masked from ‘package:plyr’:
-
-    arrange, count, desc, failwith, id, mutate, rename, summarise,
-    summarize
-
-The following objects are masked from ‘package:stats’:
-
-    filter, lag
-
-The following objects are masked from ‘package:base’:
-
-    intersect, setdiff, setequal, union
-
-Error in `str_match()`:
-! `pattern` must be a regular expression.
-Backtrace:
-    ▆
- 1. └─global add_missing_submodules()
- 2.   └─global repo_submodules(fetched)
- 3.     └─stringr::str_match(trimmed, "")
- 4.       └─cli::cli_abort("`pattern` must be a regular expression.")
- 5.         └─rlang::abort(...)
-Execution halted
-
-# Update using: unroll-src [version]
-```
+Yes there is:
+- https://nix-community.github.io/nixpkgs-update/
+- https://nix-community.org/update-bot/

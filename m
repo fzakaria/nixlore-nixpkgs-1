@@ -1,48 +1,27 @@
-From: "seth" <getchoo@tuta.io>
+From: "joshainglis" <joshainglis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] systemd-netlogd: add version test
-Date: Thu, 30 Jan 2025 16:14:49 +0000
-Message-ID: <378047.patch.43e0d3ff4bee@nixpkgs.nixlore.dev>
-In-Reply-To: <378047@nixpkgs.nixlore.dev>
-References: <378047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.pgddl: init at 0.29
+Date: Thu, 30 Jan 2025 16:15:16 +0000
+Message-ID: <377938.rc1935891669@nixpkgs.nixlore.dev>
+In-Reply-To: <377938.rc1935701446@nixpkgs.nixlore.dev>
+References: <377938@nixpkgs.nixlore.dev> <377938.rc1935701446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378047/commits/43e0d3ff4bee6245c977164f909ff5d6303e8028
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377938#discussion_r1935891669
+X-GitHub-Login: joshainglis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 69632d2b2968de7e3f3e20e726a70a6250ed3a23)
----
- pkgs/by-name/sy/systemd-netlogd/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/servers/sql/postgresql/ext/pgddl/default.nix b/pkgs/servers/sql/postgresql/ext/pgddl/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    hash = "sha256-W3G6TGtkj+zXXdGZZR0bmZhsLuFJvuGTlDoo8kL8sf0=";
+> +  };
+> +
+> +  buildInputs = [ perl ];
+> +
+> +  patches = [
+> +    (replaceVars ./0001-replace-shebangs.diff {
+> +      perl = lib.getExe' perl "perl";
 
-diff --git a/pkgs/by-name/sy/systemd-netlogd/package.nix b/pkgs/by-name/sy/systemd-netlogd/package.nix
-index 48df0f9dc0ba..6c5a67893114 100644
---- a/pkgs/by-name/sy/systemd-netlogd/package.nix
-+++ b/pkgs/by-name/sy/systemd-netlogd/package.nix
-@@ -13,6 +13,7 @@
-   sphinx,
-   systemd,
-   systemdLibs,
-+  testers,
-   opensslSupport ? true,
- }:
- 
-@@ -69,9 +70,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     # Make sure x86_64-linux -> aarch64-linux cross compilation works
--    tests = lib.optionalAttrs (stdenv.buildPlatform.system == "x86_64-linux") {
--      aarch64-cross = pkgsCross.aarch64-multiplatform.systemd-netlogd;
--    };
-+    tests =
-+      {
-+        version = testers.testVersion { package = finalAttrs.finalPackage; };
-+      }
-+      // lib.optionalAttrs (stdenv.buildPlatform.system == "x86_64-linux") {
-+        aarch64-cross = pkgsCross.aarch64-multiplatform.systemd-netlogd;
-+      };
- 
-     updateScript = nix-update-script { };
-   };
+Just personal preference. Feels more explicit. Happy to use the single arg version in future if that's preferred. For now I'm going to get rid of this and try the patchShebang func.

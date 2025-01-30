@@ -1,17 +1,34 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sydbox: 3.29.4 -> 3.30.0
-Date: Thu, 30 Jan 2025 18:47:13 +0000
-Message-ID: <378045.r2584761577@nixpkgs.nixlore.dev>
-In-Reply-To: <378045@nixpkgs.nixlore.dev>
-References: <378045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nautilus-python: fix cross build
+Date: Thu, 30 Jan 2025 18:50:05 +0000
+Message-ID: <377625.c2625310418@nixpkgs.nixlore.dev>
+In-Reply-To: <377625@nixpkgs.nixlore.dev>
+References: <377625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378045#pullrequestreview-2584761577
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377625#issuecomment-2625310418
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: illdefined <illdefined@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377625`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- collision
+- insync-nautilus
+- nautilus-open-any-terminal
+- nautilus-open-any-terminal.dist
+- nautilus-open-in-blackbox
+- nautilus-python
+- nautilus-python.dev
+- nautilus-python.devdoc
+- nautilus-python.doc

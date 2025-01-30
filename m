@@ -1,55 +1,73 @@
 From: "Ivan Malison" <IvanMalison@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] chip-ota-provider-app: init at 2024.7.2
-Date: Thu, 30 Jan 2025 06:21:09 +0000
-Message-ID: <377902.patch.bc133cefed0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] chip-ota-provider-app: address review comments
+Date: Thu, 30 Jan 2025 06:21:10 +0000
+Message-ID: <377902.patch.a027db8654ae@nixpkgs.nixlore.dev>
 In-Reply-To: <377902@nixpkgs.nixlore.dev>
 References: <377902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377902/commits/bc133cefed0e7e93fd320ef5940c59e0a5dd432d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377902/commits/a027db8654ae9df7e2b048155c32ddf99130abdb
 X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ch/chip-ota-provider-app/package.nix      | 30 +++++++++++++++++++
- 1 file changed, 30 insertions(+)
- create mode 100644 pkgs/by-name/ch/chip-ota-provider-app/package.nix
+ .../ch/chip-ota-provider-app/package.nix      | 31 +++++++++++++------
+ 1 file changed, 22 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/by-name/ch/chip-ota-provider-app/package.nix b/pkgs/by-name/ch/chip-ota-provider-app/package.nix
-new file mode 100644
-index 000000000000..f05f33b6d0ef
---- /dev/null
+index f05f33b6d0ef..93aedcb33f2d 100644
+--- a/pkgs/by-name/ch/chip-ota-provider-app/package.nix
 +++ b/pkgs/by-name/ch/chip-ota-provider-app/package.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchurl, libnl, autoPatchelfHook, lib }:
+@@ -1,23 +1,36 @@
+-{ stdenv, fetchurl, libnl, autoPatchelfHook, lib }:
++{
++  lib,
++  stdenv,
++  fetchurl,
++  autoPatchelfHook,
++  libnl,
++}:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "chip-ota-provider-app";
+   version = "2024.7.2";
+ 
+   src = fetchurl {
+-    url = "https://github.com/home-assistant-libs/matter-linux-ota-provider/releases/download/${version}/chip-ota-provider-app-x86-64";
+-    sha256 = "sha256-Ao4szcdhur79+ANIjQ9dPi7NLDnbAEUw/ISO2qc7mhc=";
++    url = "https://github.com/home-assistant-libs/matter-linux-ota-provider/releases/download/${finalAttrs.version}/chip-ota-provider-app-x86-64";
++    hash = "sha256-Ao4szcdhur79+ANIjQ9dPi7NLDnbAEUw/ISO2qc7mhc=";
+   };
+ 
+   dontUnpack = true;
+   dontBuild = true;
+ 
+-  nativeBuildInputs = [ libnl autoPatchelfHook stdenv.cc.cc.lib ];
++  nativeBuildInputs = [ autoPatchelfHook ];
 +
-+stdenv.mkDerivation rec {
-+  pname = "chip-ota-provider-app";
-+  version = "2024.7.2";
++  buildInputs = [
++    libnl
++    stdenv.cc.cc.lib
++  ];
+ 
+   installPhase = ''
+-    mkdir -p $out/bin
+-    cp $src $out/bin/chip-ota-provider-app
+-    chmod u+wx $out/bin/chip-ota-provider-app
++    runHook preInstall
 +
-+  src = fetchurl {
-+    url = "https://github.com/home-assistant-libs/matter-linux-ota-provider/releases/download/${version}/chip-ota-provider-app-x86-64";
-+    sha256 = "sha256-Ao4szcdhur79+ANIjQ9dPi7NLDnbAEUw/ISO2qc7mhc=";
-+  };
++    install -Dm755 $src $out/bin/chip-ota-provider-app
 +
-+  dontUnpack = true;
-+  dontBuild = true;
-+
-+  nativeBuildInputs = [ libnl autoPatchelfHook stdenv.cc.cc.lib ];
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp $src $out/bin/chip-ota-provider-app
-+    chmod u+wx $out/bin/chip-ota-provider-app
-+  '';
-+
-+  meta = {
-+    description = "Chip OTA Provider App for x86_64 architectures";
-+    homepage = "https://github.com/home-assistant-libs/matter-linux-ota-provider";
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.imalison ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
++    runHook postInstall
+   '';
+ 
+   meta = {
+@@ -27,4 +40,4 @@ stdenv.mkDerivation rec {
+     maintainers = [ lib.maintainers.imalison ];
+     platforms = [ "x86_64-linux" ];
+   };
+-}
++})

@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] got: 0.106 -> 0.108, format, use nix-update-script, fix darwin build
-Date: Sun, 26 Jan 2025 19:26:36 +0000
-Message-ID: <360965.c2614560038@nixpkgs.nixlore.dev>
-In-Reply-To: <360965@nixpkgs.nixlore.dev>
-References: <360965@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sonarr
+Date: Thu, 30 Jan 2025 00:50:03 +0000
+Message-ID: <360592.c2623276811@nixpkgs.nixlore.dev>
+In-Reply-To: <360592@nixpkgs.nixlore.dev>
+References: <360592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360965#issuecomment-2614560038
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360592#issuecomment-2623276811
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for testing, reviewing and merging this, @wegank, much appreciated 👍
+It looks like https://github.com/Sonarr/Sonarr/pull/7443 was merged now, so we can drop the dotnet v6 dependency once sonarr v5 is released!

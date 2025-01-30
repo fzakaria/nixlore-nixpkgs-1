@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.skrl: 1.4.0 -> 1.4.1
-Date: Thu, 30 Jan 2025 21:23:41 +0000
-Message-ID: <378125.patch.a95d6eaf36fc@nixpkgs.nixlore.dev>
-In-Reply-To: <378125@nixpkgs.nixlore.dev>
-References: <378125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.relay: 0.7.0 -> 0.10.0
+Date: Thu, 30 Jan 2025 21:25:31 +0000
+Message-ID: <378124.rc1936317684@nixpkgs.nixlore.dev>
+In-Reply-To: <378124.patch.e9a9422e5124@nixpkgs.nixlore.dev>
+References: <378124@nixpkgs.nixlore.dev> <378124.patch.e9a9422e5124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378125/commits/a95d6eaf36fcae9106fb8668bc71253c502b6f03
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378124#discussion_r1936317684
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/skrl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/php-packages/relay/default.nix b/pkgs/development/php-packages/relay/default.nix
+> @@ -14,42 +15,36 @@
+> [...]
+> -        "8.1" = "sha256-OpxE/nu8MZedTmKGQeyJm36pyyHlRpW11avuGcnGP68=";
+> -        "8.2" = "sha256-+CMPdXZotUr43Qda1FwGpuWPEE1K4RuBNE9fiokAtoY=";
+> -        "8.3" = "sha256-lbKVxOd5gK5VDGnJ42w7L5DFKsBQDZXgEZLR/Y0gP88=";
+> +        "8.1" = "sha256-aEuYKo31dKV7TSOeKt4BSShstNxfS4EdibJ2279XTbg=";
+> +        "8.2" = "sha256-tjE+bAiVWYh6od8rW7flZ6ajMGxMJszw7H055VtDJsc=";
+> +        "8.3" = "sha256-p5GjuMe76Nb/KMzF8kLOa3rN538udCQhMmAEFp0u8bM=";
+> +        "8.4" = "sha256-QUryARS5omADR3kEykCnoK4IFau1RpTQKDcCJ+lN/SY=";
+> +        "8.5" = "cvpPmXm9rXjs1QmHbYv5aEbWnsb/t1pCAzutTrPDY0w=";
 
-diff --git a/pkgs/development/python-modules/skrl/default.nix b/pkgs/development/python-modules/skrl/default.nix
-index b7fddfd9e782..1c1325653ee5 100644
---- a/pkgs/development/python-modules/skrl/default.nix
-+++ b/pkgs/development/python-modules/skrl/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "skrl";
--  version = "1.4.0";
-+  version = "1.4.1";
-   pyproject = true;
-   disabled = pythonOlder "3.6";
- 
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "Toni-SM";
-     repo = pname;
-     tag = version;
--    hash = "sha256-e08hhO7CTH6V+8ZUhte36GD0fL7XvuW/CgIuARU3c6E=";
-+    hash = "sha256-5Poc079E+6jpNsm/WUFBXqsIKWZpIIAW0fmoWLVEZDg=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+Why some hashes are not in the same format as the others?

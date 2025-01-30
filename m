@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: 9.18.28 -> 9.18.33
-Date: Thu, 30 Jan 2025 00:55:05 +0000
-Message-ID: <377848.c2623282347@nixpkgs.nixlore.dev>
-In-Reply-To: <377848@nixpkgs.nixlore.dev>
-References: <377848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] lrcget: 0.9.1 -> 0.9.3
+Date: Thu, 30 Jan 2025 00:58:00 +0000
+Message-ID: <377832.merged.1738198680@nixpkgs.nixlore.dev>
+In-Reply-To: <377832@nixpkgs.nixlore.dev>
+References: <377832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377848#issuecomment-2623282347
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377832
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #377854
+Merged into release-24.11 as a660965c4dcf222e168dbb2ff957825feb4d911c.

@@ -1,55 +1,49 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] awscli2: use `addBinToPathHook` and `writableTmpDirAsHomeHook`
-Date: Thu, 30 Jan 2025 19:56:49 +0000
-Message-ID: <378110.patch.ce1e95c45f3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] meli: use `writableTmpDirAsHomeHook`
+Date: Thu, 30 Jan 2025 19:56:50 +0000
+Message-ID: <378110.patch.e28bd6045501@nixpkgs.nixlore.dev>
 In-Reply-To: <378110@nixpkgs.nixlore.dev>
 References: <378110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110/commits/ce1e95c45f3db07164daa7a4e80597a4c1bdf66c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110/commits/e28bd6045501d1a9e2d16bb32bb0a7978364628d
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/aw/awscli2/package.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/by-name/me/meli/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/aw/awscli2/package.nix b/pkgs/by-name/aw/awscli2/package.nix
-index aa3a114c9d32..6eace0a32db7 100644
---- a/pkgs/by-name/aw/awscli2/package.nix
-+++ b/pkgs/by-name/aw/awscli2/package.nix
-@@ -10,6 +10,8 @@
-   nix-update-script,
-   testers,
-   awscli2,
-+  addBinToPathHook,
+diff --git a/pkgs/by-name/me/meli/package.nix b/pkgs/by-name/me/meli/package.nix
+index 7640e4813d6c..a9f17fa67183 100644
+--- a/pkgs/by-name/me/meli/package.nix
++++ b/pkgs/by-name/me/meli/package.nix
+@@ -12,6 +12,7 @@
+   mandoc,
+   rustfmt,
+   file,
 +  writableTmpDirAsHomeHook,
- }:
  
- let
-@@ -121,9 +123,11 @@ py.pkgs.buildPythonApplication rec {
-   ];
- 
-   nativeCheckInputs = with py.pkgs; [
-+    addBinToPathHook
-     jsonschema
-     mock
-     pytestCheckHook
+   # build inputs
+   openssl,
+@@ -58,6 +59,7 @@ rustPlatform.buildRustPackage rec {
+   nativeCheckInputs = [
+     file
+     gnum4
 +    writableTmpDirAsHomeHook
    ];
  
-   postInstall =
-@@ -136,11 +140,6 @@ py.pkgs.buildPythonApplication rec {
-       rm $out/bin/aws.cmd
-     '';
+   postInstall = ''
+@@ -68,10 +70,6 @@ rustPlatform.buildRustPackage rec {
+       --prefix PATH : ${lib.makeBinPath [ gnum4 ]}
+   '';
  
 -  preCheck = ''
--    export PATH=$PATH:$out/bin
 -    export HOME=$(mktemp -d)
 -  '';
 -
-   # Propagating dependencies leaks them through $PYTHONPATH which causes issues
-   # when used in nix-shell.
-   postFixup = ''
+   checkFlags = [
+     "--skip=test_cli_subcommands" # panicking due to sandbox
+   ];

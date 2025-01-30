@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql-shell_8: 8.4.3 -> 8.4.4
-Date: Thu, 30 Jan 2025 01:22:52 +0000
-Message-ID: <376273.c2623312391@nixpkgs.nixlore.dev>
-In-Reply-To: <376273@nixpkgs.nixlore.dev>
-References: <376273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbittorrent-cli: init at v1.8.24285.1
+Date: Thu, 30 Jan 2025 07:20:54 +0000
+Message-ID: <376403.rc1935118723@nixpkgs.nixlore.dev>
+In-Reply-To: <376403.patch.da4b0d1e4410@nixpkgs.nixlore.dev>
+References: <376403@nixpkgs.nixlore.dev> <376403.patch.da4b0d1e4410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376273#issuecomment-2623312391
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376403#discussion_r1935118723
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/qb/qbittorrent-cli/package.nix b/pkgs/by-name/qb/qbittorrent-cli/package.nix
+> @@ -0,0 +1,51 @@
+> +{
+> +  fetchFromGitHub,
+> +  buildDotnetModule,
+> +  nix-update-script,
+> +  lib,
+> +  ...
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5149
+```suggestion
+  lib,
+  buildDotnetModule,
+  fetchFromGitHub,
+  nix-update-script,
+```
+inputs should be sorted by order of appararition. `lib` should always be at the top.

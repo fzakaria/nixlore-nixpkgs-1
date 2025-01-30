@@ -1,47 +1,47 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] turn-rs: revert 3.3.2 back to 3.2.0; useFetchCargoVendor
-Date: Thu, 30 Jan 2025 14:57:28 +0000
-Message-ID: <378002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "turn-rs: 3.2.0 -> 3.3.2"
+Date: Thu, 30 Jan 2025 14:57:29 +0000
+Message-ID: <378002.patch.04a8526d2279@nixpkgs.nixlore.dev>
+In-Reply-To: <378002@nixpkgs.nixlore.dev>
+References: <378002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378002/commits/04a8526d2279ad286871f080360529635815ebd9
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 3.3.2 tag appears to have been deleted before Hydra had a chance to fetch it. #373731 is currently open to try to upgrade to 3.3.3, but it's stuck with failing tests.  Meanwhile, we need to transition packages to fetchCargoVendor by the end of the current staging-next cycle, because the fetchCargoTarball mechanism will be broken by Cargo 1.84.0, which changes the output format.  To be able to transition this package, we need to revert to a version that we know works and that we can obtain the sources for, until 3.3.3 is ready.
+This reverts commit e3967be41119743b76d1ff234e2b8737ec2efd1b.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The 3.3.2 tag appears to have been deleted before Hydra had a chance
+to fetch it.  Revert to a version that we can actually build.  (An
+attempt to update to 3.3.3 is currently stuck with failing CI.)
 ---
+ pkgs/by-name/tu/turn-rs/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378002
-base-commit: 7eed5cda8d45e1a0def0db553e6b76311f9961bf
+diff --git a/pkgs/by-name/tu/turn-rs/package.nix b/pkgs/by-name/tu/turn-rs/package.nix
+index f15d22117714..9e43f62cc310 100644
+--- a/pkgs/by-name/tu/turn-rs/package.nix
++++ b/pkgs/by-name/tu/turn-rs/package.nix
+@@ -8,16 +8,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "turn-rs";
+-  version = "3.3.2";
++  version = "3.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mycrl";
+     repo = "turn-rs";
+     tag = "v${version}";
+-    hash = "sha256-ITs6kNI1g7k8bcSSG6GwPGY5U+mFGqCTU6JIEj9mH/Q=";
++    hash = "sha256-4I4mjG/euBL08v4xZdnrI8aTGVo5z2F2FDYtxKW1Qt8=";
+   };
+ 
+-  cargoHash = "sha256-bmeTDMa/khX7fTDCGpf3U2LZPnkXL+bi69sv6NPnANI=";
++  cargoHash = "sha256-yRlfqG6WEtF9ebHm8Mh4FtzfoRoaQhBnOQotSpisLck=";
+ 
+   passthru = {
+     updateScript = nix-update-script { };

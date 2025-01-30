@@ -1,82 +1,68 @@
 From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jbig2enc: 0.29.0 -> 0.30.0
+Subject: [PATCH 1/1] libxls: 1.6.2 -> 1.6.3
 Date: Thu, 30 Jan 2025 22:46:07 +0000
-Message-ID: <378146.patch.247942461c30@nixpkgs.nixlore.dev>
-In-Reply-To: <378146@nixpkgs.nixlore.dev>
-References: <378146@nixpkgs.nixlore.dev>
+Message-ID: <378147.patch.355653c68fbc@nixpkgs.nixlore.dev>
+In-Reply-To: <378147@nixpkgs.nixlore.dev>
+References: <378147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378146/commits/247942461c30d027927f28aae09a13fe2f7e7842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378147/commits/355653c68fbc67cf929ba9b667a309a93a24f486
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/agl/jbig2enc/releases/tag/0.30
+Buffer overflows (CVE-2023-38851, CVE-2023-38852, CVE-2023-38853,
+CVE-2023-38854, CVE-2023-38855) have been fixed.
 
-Fixes CVE-2018-11230.
-
-(cherry picked from commit 74e9d007839867a3f4e052fd9629bde0d44baafd)
+Changes:
+https://github.com/libxls/libxls/releases/tag/v1.6.3
+(cherry picked from commit e2c6cba2e715d20608212c945516e1784f55941f)
 ---
- pkgs/by-name/jb/jbig2enc/package.nix | 21 +++++++--------------
- 1 file changed, 7 insertions(+), 14 deletions(-)
+ pkgs/by-name/li/libxls/package.nix | 20 ++------------------
+ 1 file changed, 2 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/by-name/jb/jbig2enc/package.nix b/pkgs/by-name/jb/jbig2enc/package.nix
-index 6cb7ca15d17d..95b38a0a905a 100644
---- a/pkgs/by-name/jb/jbig2enc/package.nix
-+++ b/pkgs/by-name/jb/jbig2enc/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   leptonica,
-   zlib,
-   libwebp,
-@@ -10,18 +9,19 @@
-   libjpeg,
-   libpng,
-   libtiff,
-+  python3,
-   autoreconfHook,
- }:
+diff --git a/pkgs/by-name/li/libxls/package.nix b/pkgs/by-name/li/libxls/package.nix
+index 5a5dee9255d3..29f575863fbe 100644
+--- a/pkgs/by-name/li/libxls/package.nix
++++ b/pkgs/by-name/li/libxls/package.nix
+@@ -9,23 +9,15 @@
  
  stdenv.mkDerivation rec {
-   pname = "jbig2enc";
--  version = "0.29";
-+  version = "0.30";
+   pname = "libxls";
+-  version = "1.6.2";
++  version = "1.6.3";
  
    src = fetchFromGitHub {
-     owner = "agl";
-     repo = "jbig2enc";
-     rev = version;
--    hash = "sha256-IAL4egXgaGmCilzcryjuvOoHhahyrfGWY68GBfXXgAM=";
-+    hash = "sha256-B19l2NdMq+wWKQ5f/y5aoPiBtQnn6sqpaIoyIq+ugTg=";
+     owner = "libxls";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-vjmYByk+IDBon8xGR1+oNaEQTiJK+IVpDXsG1IyVNoY=";
++    hash = "sha256-KbITHQ9s2RUeo8zR53R9s4WUM6z8zzddz1k47So0Mlw=";
    };
  
-   nativeBuildInputs = [ autoreconfHook ];
-@@ -34,20 +34,13 @@ stdenv.mkDerivation rec {
-     libjpeg
-     libpng
-     libtiff
+-  patches = [
+-    # Fix cross-compilation
+-    (fetchpatch {
+-      url = "https://github.com/libxls/libxls/commit/007e63c1f5e19bc73292f267c85d7dd14e9ecb38.patch";
+-      sha256 = "sha256-PjPHuXth4Yaq9nVfk5MYJMRo5B0R6YA1KEqgwfjF3PM=";
+-    })
 -  ];
 -
--  patches = [
--    (fetchpatch {
--      name = "fix-build-leptonica-1.83.patch";
--      url = "https://github.com/agl/jbig2enc/commit/ea050190466f5336c69c6a11baa1cb686677fcab.patch";
--      hash = "sha256-+kScjFgDEU9F7VOUNAhm2XBjGm49fzAH8hYhmTm8xv8=";
--    })
-+    python3
-   ];
- 
-   # We don't want to install this Python 2 script
--  postInstall = ''
--    rm "$out/bin/pdf.py"
--  '';
-+  #postInstall = ''
-+  #  rm "$out/bin/pdf.py"
-+  #'';
- 
-   # This is necessary, because the resulting library has
-   # /tmp/nix-build-jbig2enc/src/.libs before /nix/store/jbig2enc/lib
+   nativeBuildInputs = [
+     autoreconfHook
+     autoconf-archive
+@@ -40,13 +32,5 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ abbradar ];
+     mainProgram = "xls2csv";
+     platforms = platforms.unix;
+-    knownVulnerabilities = [
+-      "CVE-2023-38851"
+-      "CVE-2023-38852"
+-      "CVE-2023-38853"
+-      "CVE-2023-38854"
+-      "CVE-2023-38855"
+-      "CVE-2023-38856"
+-    ];
+   };
+ }

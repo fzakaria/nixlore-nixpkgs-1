@@ -1,20 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] jellyfin-rpc: 1.3.0 -> 1.3.1
-Date: Thu, 30 Jan 2025 22:58:36 +0000
-Message-ID: <378150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jellyfin-rpc: 1.3.0 -> 1.3.1
+Date: Thu, 30 Jan 2025 22:58:37 +0000
+Message-ID: <378150.patch.fda1a9423328@nixpkgs.nixlore.dev>
+In-Reply-To: <378150@nixpkgs.nixlore.dev>
+References: <378150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378150/commits/fda1a9423328423a6c40ce32df3af40abdc801cb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #378029.
+Diff: https://github.com/Radiicall/jellyfin-rpc/compare/1.3.0...1.3.1
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Changelog: https://github.com/Radiicall/jellyfin-rpc/releases/tag/1.3.1
+(cherry picked from commit e8920fef26c4725c3878e9b1201ea42a24673a11)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/378150
-base-commit: 666e1b3f09c267afd66addebe80fb05a5ef2b554
+ pkgs/by-name/je/jellyfin-rpc/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/je/jellyfin-rpc/package.nix b/pkgs/by-name/je/jellyfin-rpc/package.nix
+index c26315d4ad3c..d765ee37ea63 100644
+--- a/pkgs/by-name/je/jellyfin-rpc/package.nix
++++ b/pkgs/by-name/je/jellyfin-rpc/package.nix
+@@ -8,16 +8,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "jellyfin-rpc";
+-  version = "1.3.0";
++  version = "1.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Radiicall";
+     repo = "jellyfin-rpc";
+     tag = version;
+-    hash = "sha256-sr82lTOr6RUvYD0CVZMyyRAFjai1oLnRWIszuu7/jE0=";
++    hash = "sha256-cEHJJXMfXKDPKah2wDAdcO0SXO4ZPL/SqFbxONmI57M=";
+   };
+ 
+-  cargoHash = "sha256-KHbYM7aWgch+DWF46DpFCCt7JoKR0sasuFO3xPOytWA=";
++  cargoHash = "sha256-2A0BoIDoUm2yFdcmuwZeFUjFv3Tr3Aridr+tP3FFOjI=";
+ 
+   nativeInstallCheckInputs = [
+     versionCheckHook

@@ -1,94 +1,64 @@
-From: "borisoid" <borisoid@users.noreply.github.com>
+From: "sid115" <sid115@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: l2tp strongswan with networkmanager not working
-Date: Thu, 30 Jan 2025 21:18:30 +0000
-Message-ID: <375352.c2625616214@nixpkgs.nixlore.dev>
-In-Reply-To: <375352@nixpkgs.nixlore.dev>
-References: <375352@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ivre
+Date: Thu, 30 Jan 2025 22:27:54 +0000
+Message-ID: <375245.c2625728668@nixpkgs.nixlore.dev>
+In-Reply-To: <375245@nixpkgs.nixlore.dev>
+References: <375245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375352#issuecomment-2625616214
-X-GitHub-Login: borisoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375245#issuecomment-2625728668
+X-GitHub-Login: sid115
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got it working with this.
-I don't know if you are using kde plasma though.  One overlapping thing is `networking.networkmanager.plugins`. I also have `pkgs.networkmanager_strongswan` there.
+I wrote a derivation with the help of [nix-init](https://github.com/nix-community/nix-init):
+
 ```nix
-# ./plasmaNmFix/default.nix  # Module
-{ thisFlake, lib, config, pkgs, ... }: let
-    thisName = "plasmaNmFix";
-    this = config.${thisFlake.key}.${thisName};
+{
+  lib,
+  python3,
+  fetchFromGitHub,
+}:
 
-    inherit (lib) mkIf mkEnableOption;
-in {
-    imports = [ ];
+python3.pkgs.buildPythonApplication rec {
+  pname = "ivre";
+  version = "0.9.21";
+  pyproject = true;
 
-    options.${thisFlake.key}.${thisName} = {
-        enable = mkEnableOption thisName;
-    };
+  src = fetchFromGitHub {
+    owner = "ivre";
+    repo = "ivre";
+    rev = "v${version}";
+    hash = "sha256-nskQDjnC2X6qppsTNUHm+FUU55YDngLDhPX++7oMGb0=";
+  };
 
-    config = mkIf this.enable {
-        nixpkgs.overlays = [
-            (import ./overlay)
-        ];
-        networking = {
-            networkmanager = {
-                enableStrongSwan = true;
-                plugins = [
-                    pkgs.networkmanager-l2tp
-                    pkgs.networkmanager_strongswan
-                ];
-            };
-        };
-        services = {
-            strongswan = {
-                enable = true;
-                secrets = [
-                    "ipsec.d/ipsec.nm-l2tp.secrets"
-                ];
-            };
-        };
-    };
+  build-system = [
+    python3.pkgs.setuptools
+    python3.pkgs.wheel
+  ];
+
+  dependencies = with python3.pkgs; [
+    bottle
+    cryptography
+    pymongo
+    pyopenssl
+  ];
+
+  pythonImportsCheck = [
+    "ivre"
+  ];
+
+  meta = {
+    description = "Network recon framework. Build your own, self-hosted and fully-controlled alternatives to Shodan / ZoomEye / Censys and GreyNoise, run your Passive DNS service, build your taylor-made EASM tool, collect and analyse network intelligence from your sensors, and much more! Uses Nmap, Masscan, Zeek, p0f, ProjectDiscovery tools, etc";
+    homepage = "https://github.com/ivre/ivre";
+    license = lib.licenses.gpl3Only;
+    maintainers = with lib.maintainers; [ ];
+    mainProgram = "ivre";
+  };
 }
 ```
-```nix
-# ./plasmaNmFix/overlay/default.nix  # Overlay
-final: prev: let
-    inherit (final) replaceVars strongswan;
 
-    kdePackages = prev.kdePackages.overrideScope overrideKdePackages;
+A quick test run with `--help` prints the help page as expected. Since I am not familiar with ivre, I cannot confirm correct behavior for actual use cases.
 
-    overrideKdePackages = final: prev: {
-        plasma-nm = prev.plasma-nm.overrideAttrs overridePlasmaNm;
-    };
-
-    overridePlasmaNm = final: prev: {
-        patches = prev.patches ++ [
-            (replaceVars ./0003-strongswan-binary-path.patch {
-                inherit strongswan;
-            })
-        ];
-    };
-
-in {
-    inherit kdePackages;
-}
-```
-./plasmaNmFix/overlay/0003-strongswan-binary-path.patch
-```nix
-diff --git a/vpn/l2tp/l2tpipsecwidget.cpp b/vpn/l2tp/l2tpipsecwidget.cpp
-index 4d8c708..c7fe964 100644
---- a/vpn/l2tp/l2tpipsecwidget.cpp
-+++ b/vpn/l2tp/l2tpipsecwidget.cpp
-@@ -334,7 +334,7 @@ bool L2tpIpsecWidget::hasIpsecDaemon()
-         return true;
-     }
-
--    QString ipsecBinary = QStandardPaths::findExecutable(QStringLiteral("ipsec"), QStringList() << QStringLiteral("/sbin") << QStringLiteral("/usr/sbin"));
-+    QString ipsecBinary = "@strongswan@/bin/ipsec";
-
-     // On some Linux distributions, ipsec executable has been renamed strongswan
-     if (ipsecBinary.isEmpty()) {
-
-```
+Since I do not use ivre, I feel unfit to maintain this package. Do you feel comfortable maintaining it yourself?

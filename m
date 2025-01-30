@@ -1,19 +1,26 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.huggingface-hub: 0.27.1 -> 0.28.1, python312Packages.transformers: 4.48.1 -> 4.48.2
-Date: Thu, 30 Jan 2025 23:34:53 +0000
-Message-ID: <378039.c2625935153@nixpkgs.nixlore.dev>
-In-Reply-To: <378039@nixpkgs.nixlore.dev>
-References: <378039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obs-studio-plugins.advanced-scene-switcher: fix build
+Date: Thu, 30 Jan 2025 23:35:41 +0000
+Message-ID: <377792.rc1936450256@nixpkgs.nixlore.dev>
+In-Reply-To: <377792.patch.4508c724111a@nixpkgs.nixlore.dev>
+References: <377792@nixpkgs.nixlore.dev> <377792.patch.4508c724111a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378039#issuecomment-2625935153
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377792#discussion_r1936450256
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks @sarahec. Although I pushed the bump of `transformers` too.
+> diff --git a/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix b/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
+> @@ -86,6 +86,10 @@ stdenv.mkDerivation rec {
+>      chmod -R +w $sourceRoot/deps/libremidi
+>    '';
+>  
+> +  # PipeWire support currently disabled in libremidi dependency.
+> +  # see https://github.com/NixOS/nixpkgs/pull/374469
+> +  cmakeFlags = [ "-DLIBREMIDI_NO_PIPEWIRE=ON" ];
 
-I saw that and restarted `nixpkgs-review` to account for it.
-
-Note: Most Python 3.13 failures are due to #378154 and fixed in #378156
+```suggestion
+  cmakeFlags = [ (lib.cmakeBool "LIBREMIDI_NO_PIPEWIRE" true) ];
+```

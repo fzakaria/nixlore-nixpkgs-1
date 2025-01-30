@@ -1,47 +1,46 @@
-From: "yechielw" <yechielw@users.noreply.github.com>
+From: "Yechiel Worenklein" <41305372+yechielw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] burpsuite: 2024.11.1 2025.1
-Date: Thu, 30 Jan 2025 09:40:23 +0000
-Message-ID: <377932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] burpsuite: 2024.11.1 2025.1
+Date: Thu, 30 Jan 2025 09:40:24 +0000
+Message-ID: <377932.patch.b95c02330b0e@nixpkgs.nixlore.dev>
+In-Reply-To: <377932@nixpkgs.nixlore.dev>
+References: <377932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377932/commits/b95c02330b0e5d7cb78f1bdad184328b99a624f1
 X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://portswigger.net/burp/releases/professional-community-2025-1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bu/burpsuite/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377932
-base-commit: fe3a38492f3ff1c65bf57de5ff9a1f26b3528fea
+diff --git a/pkgs/by-name/bu/burpsuite/package.nix b/pkgs/by-name/bu/burpsuite/package.nix
+index 5e8ce706803a..f648ad2aade9 100644
+--- a/pkgs/by-name/bu/burpsuite/package.nix
++++ b/pkgs/by-name/bu/burpsuite/package.nix
+@@ -9,20 +9,20 @@
+ }:
+ 
+ let
+-  version = "2024.11.2";
++  version = "2025.1";
+ 
+   product =
+     if proEdition then
+       {
+         productName = "pro";
+         productDesktop = "Burp Suite Professional Edition";
+-        hash = "sha256-VoihG+JjA39wQ1Z7rRwenggwQCNTgg9wgi3vF1tAi6A=";
++        hash = "sha256-esZOy1kTdgM7qsTBMTDh6HtGCUX7MwUUTUCwambzvjU=";
+       }
+     else
+       {
+         productName = "community";
+         productDesktop = "Burp Suite Community Edition";
+-        hash = "sha256-KSpZ+QO+R1c5wc/I07TQIhfEoh8lrHQR8H+2C1Al+wk=";
++        hash = "sha256-O2n3Bh90t4zGUak7OCv5peBJLo2PEDPnQEMaV1V29g4=";
+       };
+ 
+   src = fetchurl {

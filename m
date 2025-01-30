@@ -1,23 +1,26 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sydbox: 3.29.4 -> 3.30.0
-Date: Thu, 30 Jan 2025 17:52:00 +0000
-Message-ID: <378045.rc1936047505@nixpkgs.nixlore.dev>
-In-Reply-To: <378045.patch.504b975121bb@nixpkgs.nixlore.dev>
-References: <378045@nixpkgs.nixlore.dev> <378045.patch.504b975121bb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.88.2 -> 3.88.3
+Date: Thu, 30 Jan 2025 17:53:10 +0000
+Message-ID: <377873.c2625188807@nixpkgs.nixlore.dev>
+In-Reply-To: <377873@nixpkgs.nixlore.dev>
+References: <377873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378045#discussion_r1936047505
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377873#issuecomment-2625188807
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/sydbox/package.nix b/pkgs/by-name/sy/sydbox/package.nix
-> @@ -25,10 +25,10 @@ rustPlatform.buildRustPackage rec {
->      owner = "Sydbox";
->      repo = "sydbox";
->      rev = "refs/tags/v${version}";
+## `nixpkgs-review` result
 
-```suggestion
-    tag = "v${version}";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377873 --checkout commit`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- trufflehog

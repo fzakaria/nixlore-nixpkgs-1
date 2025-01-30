@@ -1,34 +1,63 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "Euan Kemp" <euank@euank.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_20: 20.18.1 -> 20.18.2
-Date: Thu, 30 Jan 2025 22:44:58 +0000
-Message-ID: <378145.patch.338dc372dd4a@nixpkgs.nixlore.dev>
-In-Reply-To: <378145@nixpkgs.nixlore.dev>
-References: <378145@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python3Packages.manga-ocr: 0.1.13 -> 0.1.14
+Date: Thu, 30 Jan 2025 22:44:59 +0000
+Message-ID: <378144.patch.d7dfa57a60be@nixpkgs.nixlore.dev>
+In-Reply-To: <378144@nixpkgs.nixlore.dev>
+References: <378144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378145/commits/338dc372dd4a5b5516025ce9469b8c7c6b136eb1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378144/commits/d7dfa57a60bee20fa47912a396a7e2f1d4841107
+X-GitHub-Login: coat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0be1c4a91b883367b9e2659a2172b5761f7e3296)
----
- pkgs/development/web/nodejs/v20.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The numpy -> numpy2 change we added at build-time got incorperated
+upstream and released as a new version already, so switch to that.
 
-diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
-index b0afedff7f98..8cc82cea4e40 100644
---- a/pkgs/development/web/nodejs/v20.nix
-+++ b/pkgs/development/web/nodejs/v20.nix
-@@ -18,8 +18,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "20.18.1";
--  sha256 = "91df43f8ab6c3f7be81522d73313dbdd5634bbca228ef0e6d9369fe0ab8cccd0";
-+  version = "20.18.2";
-+  sha256 = "69bf81b70f3a95ae0763459f02860c282d7e3a47567c8afaf126cc778176a882";
-   patches = [
-     ./configure-emulator.patch
-     ./configure-armv6-vfpv2.patch
+I'm doing this by hand rather than relying on the dependency bot because
+we want to remove the postPatch I just added as well.
+---
+ .../python-modules/manga-ocr/default.nix            | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/manga-ocr/default.nix b/pkgs/development/python-modules/manga-ocr/default.nix
+index 5c6c54975353..3b159b798f46 100644
+--- a/pkgs/development/python-modules/manga-ocr/default.nix
++++ b/pkgs/development/python-modules/manga-ocr/default.nix
+@@ -8,15 +8,14 @@ with python3Packages;
+ 
+ buildPythonPackage rec {
+   pname = "manga-ocr";
+-  version = "0.1.13";
+-  disabled = pythonOlder "3.7";
++  version = "0.1.14";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "kha-white";
+     repo = "manga-ocr";
+     tag = "v${version}";
+-    hash = "sha256-0EwXDMnA9SCmSsMVXnMenSFSzs74lorFNNym9y/NNsI=";
++    hash = "sha256-fCLgFeo6GYPSpCX229TK2MXTKt3p1tQV06phZYD6UeE=";
+   };
+ 
+   build-system = [
+@@ -37,15 +36,11 @@ buildPythonPackage rec {
+     unidic-lite
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "numpy<2" "numpy"
+-  '';
+-
+   meta = with lib; {
++    mainProgram = "manga_ocr";
+     description = "Optical character recognition for Japanese text, with the main focus being Japanese manga";
+     homepage = "https://github.com/kha-white/manga-ocr";
+-    changelog = "https://github.com/kha-white/manga-ocr/releases/tag/${version}";
++    changelog = "https://github.com/kha-white/manga-ocr/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ laurent-f1z1 ];
+   };

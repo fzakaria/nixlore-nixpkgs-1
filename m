@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.boost-histogram: 1.5.0 -> 1.5.1
-Date: Thu, 30 Jan 2025 21:33:42 +0000
-Message-ID: <378126.patch.2f4c9ed26a26@nixpkgs.nixlore.dev>
-In-Reply-To: <378126@nixpkgs.nixlore.dev>
-References: <378126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.relay: 0.7.0 -> 0.10.0
+Date: Thu, 30 Jan 2025 21:35:04 +0000
+Message-ID: <378124.rc1936327159@nixpkgs.nixlore.dev>
+In-Reply-To: <378124.rc1936317684@nixpkgs.nixlore.dev>
+References: <378124@nixpkgs.nixlore.dev> <378124.rc1936317684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378126/commits/2f4c9ed26a2695923cbf00f48649a565d5b3b393
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378124#discussion_r1936327159
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boost-histogram/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/php-packages/relay/default.nix b/pkgs/development/php-packages/relay/default.nix
+> @@ -14,42 +15,36 @@
+> [...]
+> -        "8.1" = "sha256-OpxE/nu8MZedTmKGQeyJm36pyyHlRpW11avuGcnGP68=";
+> -        "8.2" = "sha256-+CMPdXZotUr43Qda1FwGpuWPEE1K4RuBNE9fiokAtoY=";
+> -        "8.3" = "sha256-lbKVxOd5gK5VDGnJ42w7L5DFKsBQDZXgEZLR/Y0gP88=";
+> +        "8.1" = "sha256-aEuYKo31dKV7TSOeKt4BSShstNxfS4EdibJ2279XTbg=";
+> +        "8.2" = "sha256-tjE+bAiVWYh6od8rW7flZ6ajMGxMJszw7H055VtDJsc=";
+> +        "8.3" = "sha256-p5GjuMe76Nb/KMzF8kLOa3rN538udCQhMmAEFp0u8bM=";
+> +        "8.4" = "sha256-QUryARS5omADR3kEykCnoK4IFau1RpTQKDcCJ+lN/SY=";
+> +        "8.5" = "cvpPmXm9rXjs1QmHbYv5aEbWnsb/t1pCAzutTrPDY0w=";
 
-diff --git a/pkgs/development/python-modules/boost-histogram/default.nix b/pkgs/development/python-modules/boost-histogram/default.nix
-index 60a826b8b44c..c0f7c257da9d 100644
---- a/pkgs/development/python-modules/boost-histogram/default.nix
-+++ b/pkgs/development/python-modules/boost-histogram/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage rec {
-   pname = "boost-histogram";
--  version = "1.5.0";
-+  version = "1.5.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "scikit-hep";
-     repo = "boost-histogram";
-     tag = "v${version}";
--    hash = "sha256-GsgzJqZTrtc4KRkGn468m0e+sgX9rzJdwA9JMPSSPWk=";
-+    hash = "sha256-7E4y3P3RzVmIHb5mEoEYWZSwWnmL3LbGqYjGbnszM98=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+But 8.5 is not yet available in nixpkgs, I don't think it's relevant to add them now. Don't you think ?

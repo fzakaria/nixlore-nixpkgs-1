@@ -1,49 +1,50 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] firefox: also copy any embedded *.app bundles on Darwin
-Date: Thu, 30 Jan 2025 01:41:22 +0000
-Message-ID: <377863.patch.2c5b25312aca@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] firefox: remove use of passthru.applicationName in wrapper code
+Date: Thu, 30 Jan 2025 01:41:23 +0000
+Message-ID: <377863.patch.e04cba723699@nixpkgs.nixlore.dev>
 In-Reply-To: <377863@nixpkgs.nixlore.dev>
 References: <377863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377863/commits/2c5b25312aca35125bf7ebe6fcafb6988351e92b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377863/commits/e04cba723699d9090b436d84d35d0983b0b01565
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this, plugin-container fails to start.
-
 Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
 ---
- .../networking/browsers/firefox/wrapper.nix            | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/browsers/firefox/wrapper.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 5aebff66b1f4..bd28a3abdd12 100644
+index bd28a3abdd12..0485329544a5 100644
 --- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
 +++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -323,14 +323,22 @@ let
-         cd "$out"
+@@ -25,7 +25,7 @@ browser:
+ let
+   isDarwin = stdenv.hostPlatform.isDarwin;
+   wrapper =
+-    { applicationName ? browser.binaryName or (lib.getName browser) # Note: this is actually *binary* name and is different from browser.passthru.applicationName, which is *app* name!
++    { applicationName ? browser.binaryName or (lib.getName browser) # Note: this is actually *binary* name and is different from browser.applicationName, which is *app* name!
+     , pname ? applicationName
+     , version ? lib.getVersion browser
+     , nameSuffix ? ""
+@@ -164,7 +164,7 @@ let
+         name = launcherName;
+         exec = "${launcherName} --name ${wmClass} %U";
+         inherit icon;
+-        desktopName = browser.passthru.applicationName;
++        desktopName = browser.applicationName;
+         startupNotify = true;
+         startupWMClass = wmClass;
+         terminal = false;
+@@ -280,7 +280,7 @@ let
+       ]) allNativeMessagingHosts);
  
-       '' + lib.optionalString isDarwin ''
-+        cd "${appPath}"
-+
-         # These files have to be copied and not symlinked, otherwise tabs crash.
-         # Maybe related to how omni.ja file is mmapped into memory. See:
-         # https://github.com/mozilla/gecko-dev/blob/b1662b447f306e6554647914090d4b73ac8e1664/modules/libjar/nsZipArchive.cpp#L204
--        cd "${appPath}"
-         for file in $(find . -type l -name "omni.ja"); do
-           rm "$file"
-           cp "${browser}/${appPath}/$file" "$file"
-         done
-+
-+        # Copy any embedded .app directories; plugin-container fails to start otherwise.
-+        for dir in $(find . -type d -name '*.app'); do
-+          rm -r "$dir"
-+          cp -r "${browser}/${appPath}/$dir" "$dir"
-+        done
-+
-         cd ..
- 
-       '' + ''
+       buildCommand = let
+-        appPath = "Applications/${browser.passthru.applicationName}.app";
++        appPath = "Applications/${browser.applicationName}.app";
+         executablePrefix = if isDarwin then "${appPath}/Contents/MacOS" else "bin";
+         executablePath="${executablePrefix}/${applicationName}";
+         finalBinaryPath = "${executablePath}" + lib.optionalString (!isDarwin) "${nameSuffix}";

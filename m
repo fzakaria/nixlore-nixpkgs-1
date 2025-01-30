@@ -1,35 +1,19 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fum: 0.6.4 -> 0.9.17
-Date: Thu, 30 Jan 2025 19:21:17 +0000
-Message-ID: <378096.c2625375790@nixpkgs.nixlore.dev>
-In-Reply-To: <378096@nixpkgs.nixlore.dev>
-References: <378096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.griffe: 1.5.5 -> 1.5.6
+Date: Thu, 30 Jan 2025 19:25:47 +0000
+Message-ID: <378098.r2584836616@nixpkgs.nixlore.dev>
+In-Reply-To: <378098@nixpkgs.nixlore.dev>
+References: <378098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378096#issuecomment-2625375790
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378098#pullrequestreview-2584836616
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Change looks good to me.
 
-Command: `nixpkgs-review pr 378096`
-
-Logs: https://github.com/theobori/nixpkgs-review-gha/actions/runs/13059562644
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fum
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fum
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

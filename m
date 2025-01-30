@@ -1,29 +1,91 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] parallel-ssh: init at 2.13.0 with dependencies
-Date: Thu, 30 Jan 2025 09:01:20 +0000
-Message-ID: <375143.rc1935243752@nixpkgs.nixlore.dev>
-In-Reply-To: <375143.rc1933472638@nixpkgs.nixlore.dev>
-References: <375143@nixpkgs.nixlore.dev> <375143.rc1933472638@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jan 2025 09:19:20 +0000
+Message-ID: <375143.c2623938346@nixpkgs.nixlore.dev>
+In-Reply-To: <375143@nixpkgs.nixlore.dev>
+References: <375143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375143#discussion_r1935243752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375143#issuecomment-2623938346
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ssh-python/default.nix b/pkgs/development/python-modules/ssh-python/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  };
-> +
-> +  build-system = [ setuptools ];
-> +  dependencies = [
-> +    cython
-> +    openssl
-> +    zlib
-> +    libssh
+## `nixpkgs-review` result
 
-> `cython` should go in `dependencies`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Sorry, I wanted to say `nativeBuildInputs`, not `dependencies`.
+Command: `nixpkgs-review pr 375143`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.parallel-ssh
+- python312Packages.parallel-ssh.dist
+- python312Packages.ssh-python
+- python312Packages.ssh-python.dist
+- python312Packages.ssh2-python
+- python312Packages.ssh2-python.dist
+- python313Packages.parallel-ssh
+- python313Packages.parallel-ssh.dist
+- python313Packages.ssh-python
+- python313Packages.ssh-python.dist
+- python313Packages.ssh2-python
+- python313Packages.ssh2-python.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.parallel-ssh
+- python312Packages.parallel-ssh.dist
+- python312Packages.ssh-python
+- python312Packages.ssh-python.dist
+- python312Packages.ssh2-python
+- python312Packages.ssh2-python.dist
+- python313Packages.parallel-ssh
+- python313Packages.parallel-ssh.dist
+- python313Packages.ssh-python
+- python313Packages.ssh-python.dist
+- python313Packages.ssh2-python
+- python313Packages.ssh2-python.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.parallel-ssh
+- python312Packages.parallel-ssh.dist
+- python312Packages.ssh-python
+- python312Packages.ssh-python.dist
+- python312Packages.ssh2-python
+- python312Packages.ssh2-python.dist
+- python313Packages.parallel-ssh
+- python313Packages.parallel-ssh.dist
+- python313Packages.ssh-python
+- python313Packages.ssh-python.dist
+- python313Packages.ssh2-python
+- python313Packages.ssh2-python.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.parallel-ssh
+- python312Packages.parallel-ssh.dist
+- python312Packages.ssh-python
+- python312Packages.ssh-python.dist
+- python312Packages.ssh2-python
+- python312Packages.ssh2-python.dist
+- python313Packages.parallel-ssh
+- python313Packages.parallel-ssh.dist
+- python313Packages.ssh-python
+- python313Packages.ssh-python.dist
+- python313Packages.ssh2-python
+- python313Packages.ssh2-python.dist

@@ -1,45 +1,27 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] television: 0.9.4 -> 0.10.2
-Date: Thu, 30 Jan 2025 15:59:56 +0000
-Message-ID: <378043.patch.e142557e6577@nixpkgs.nixlore.dev>
-In-Reply-To: <378043@nixpkgs.nixlore.dev>
-References: <378043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pflotran: init at 6.0.1
+Date: Thu, 30 Jan 2025 16:01:07 +0000
+Message-ID: <377999.rc1935869973@nixpkgs.nixlore.dev>
+In-Reply-To: <377999.rc1935830961@nixpkgs.nixlore.dev>
+References: <377999@nixpkgs.nixlore.dev> <377999.rc1935830961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378043/commits/e142557e657721dd837c29ab79afd79bbcaeaaf9
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377999#discussion_r1935869973
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/alexpasmantier/television/compare/0.9.4...0.10.2
+> diff --git a/pkgs/by-name/pf/pflotran/package.nix b/pkgs/by-name/pf/pflotran/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  script, that is merely named configure. Consequently, many common mechanism
+> +  don't work. Thus, we need to help make to figure out some include and library
+> +  paths.
+> +  */
+> +  preConfigure = ''
+> +    substituteInPlace src/pflotran/makefile \
+> +      --subst-var-by "HDF5_FORTRAN_LIBS" "${lib.getLib hdf5}/lib" \
+> +      --subst-var-by "HDF5_FORTRAN_INCLUDE" "${lib.getDev hdf5}/include"
 
-Changelog: https://github.com/alexpasmantier/television/releases/tag/0.10.2
----
- pkgs/by-name/te/television/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/te/television/package.nix b/pkgs/by-name/te/television/package.nix
-index 687a0fa9775c..e41a277eddec 100644
---- a/pkgs/by-name/te/television/package.nix
-+++ b/pkgs/by-name/te/television/package.nix
-@@ -8,16 +8,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "television";
--  version = "0.9.4";
-+  version = "0.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "alexpasmantier";
-     repo = "television";
-     tag = version;
--    hash = "sha256-S0at9qiPaHtFSag/DjJxczcjuQwPIWQBqxrRwrWIPk0=";
-+    hash = "sha256-VOoRl//Z0AiRv96SqopjUYePPUa9KRbEpLYzJ6k1b8Q=";
-   };
- 
--  cargoHash = "sha256-eWy1MnduirMyPeOhNYelDV+4J4+9Qf9jSaW772p7t1k=";
-+  cargoHash = "sha256-ULq3nGz39ACFVtHfCvPsl7Ihc2PPv5lTM2K9xpQm48s=";
- 
-   passthru = {
-     tests.version = testers.testVersion {
+Oh I wish they did. But the HDF5 linking in the Makefile is incredibly broken. They are required here.

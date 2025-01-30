@@ -1,45 +1,76 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdb-dashboard: init at 0.17.3
-Date: Thu, 30 Jan 2025 15:58:45 +0000
-Message-ID: <378042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdb-dashboard: init at 0.17.3
+Date: Thu, 30 Jan 2025 15:58:46 +0000
+Message-ID: <378042.patch.a10a0c0ab492@nixpkgs.nixlore.dev>
+In-Reply-To: <378042@nixpkgs.nixlore.dev>
+References: <378042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378042/commits/a10a0c0ab49203f51ede4b92efa5f4a69344ad66
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
+ pkgs/by-name/gd/gdb-dashboard/package.nix | 50 +++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/gd/gdb-dashboard/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378042
-base-commit: 04cbac3004a503f10bbe8fdd6150a70c8ecb33ab
+diff --git a/pkgs/by-name/gd/gdb-dashboard/package.nix b/pkgs/by-name/gd/gdb-dashboard/package.nix
+new file mode 100644
+index 000000000000..9a966398efcf
+--- /dev/null
++++ b/pkgs/by-name/gd/gdb-dashboard/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  gdb,
++  makeWrapper,
++  python3Packages,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  name = "gdb-dashboard";
++  version = "0.17.3";
++
++  src = fetchFromGitHub {
++    owner = "cyrus-and";
++    repo = "gdb-dashboard";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-x3XcAJdj2Q8s+ZkIBHpGZvCroedPzBmqt5W9Hc1FL7s=";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  propagatedBuildInputs = [ python3Packages.pygments ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/gdb-dashboard
++    cp -r .gdbinit $out/share/gdb-dashboard/gdbinit
++    makeWrapper ${gdb}/bin/gdb $out/bin/gdb-dashboard \
++      --add-flags "-q -x $out/share/gdb-dashboard/gdbinit"
++
++    p=$(toPythonPath ${python3Packages.pygments})
++    sed -i "/import os/a import os; import sys; sys.path[0:0] = '$p'.split(':')" \
++       $out/share/gdb-dashboard/gdbinit
++
++    runHook postInstall
++  '';
++
++  # there are no tests as this is a wrapper
++
++  meta = {
++    description = "Modular visual interface for GDB in Python";
++    homepage = "https://github.com/cyrus-and/gdb-dashboard";
++    downloadPage = "https://github.com/cyrus-and/gdb-dashboard";
++    changelog = "https://github.com/cyrus-and/gdb-dashboard/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ ethancedwards8 ];
++  };
++})

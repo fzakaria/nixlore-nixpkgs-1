@@ -1,17 +1,17 @@
-From: "Taverius" <Taverius@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vmagent fails to build if the configuration contains environment variables
-Date: Wed, 29 Jan 2025 22:59:09 +0000
-Message-ID: <367447.c2623093126@nixpkgs.nixlore.dev>
-In-Reply-To: <367447@nixpkgs.nixlore.dev>
-References: <367447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conjure-tor: init at 0-unstable-2024-11-11
+Date: Thu, 30 Jan 2025 09:05:04 +0000
+Message-ID: <367417.r2583306099@nixpkgs.nixlore.dev>
+In-Reply-To: <367417@nixpkgs.nixlore.dev>
+References: <367417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367447#issuecomment-2623093126
-X-GitHub-Login: Taverius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367417#pullrequestreview-2583306099
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was searching for a reference on how to translate promscrape YAML into Nix JSONObject - we could really do with an example in the description of the option, by the way, because I was stumped for a while - transitioning from grafana alloy.
+Approved.
 
-In the meantime, should anyone land here who is not too familiar with prom scrape configs, every option to define a confidential authorization string - passwords, tokens, etc. - also has a corresponding `<auth>_file` version, docs: https://docs.victoriametrics.com/sd_configs/#http-api-client-options
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

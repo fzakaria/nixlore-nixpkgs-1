@@ -1,17 +1,16 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.diffusers: 0.31.0 -> 0.32.2
-Date: Thu, 30 Jan 2025 13:41:11 +0000
-Message-ID: <377962.r2583941874@nixpkgs.nixlore.dev>
-In-Reply-To: <377962@nixpkgs.nixlore.dev>
-References: <377962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epson-escpr2: 1.2.25 -> 1.2.26
+Date: Thu, 30 Jan 2025 13:42:00 +0000
+Message-ID: <377813.c2624551875@nixpkgs.nixlore.dev>
+In-Reply-To: <377813@nixpkgs.nixlore.dev>
+References: <377813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377962#pullrequestreview-2583941874
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377813#issuecomment-2624551875
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Successfully created backport PR for `release-24.11`:
+- #377978

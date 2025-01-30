@@ -1,73 +1,47 @@
-From: "Ivan Malison" <IvanMalison@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chip-ota-provider-app: address review comments
-Date: Thu, 30 Jan 2025 06:21:10 +0000
-Message-ID: <377902.patch.a027db8654ae@nixpkgs.nixlore.dev>
-In-Reply-To: <377902@nixpkgs.nixlore.dev>
-References: <377902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meson: 1.6.1 -> 1.7.0
+Date: Thu, 30 Jan 2025 06:39:02 +0000
+Message-ID: <377903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377902/commits/a027db8654ae9df7e2b048155c32ddf99130abdb
-X-GitHub-Login: colonelpanic8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377903
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ch/chip-ota-provider-app/package.nix      | 31 +++++++++++++------
- 1 file changed, 22 insertions(+), 9 deletions(-)
+Changes: https://github.com/mesonbuild/meson/blob/1.7.0/docs/markdown/Release-notes-for-1.7.0.md
 
-diff --git a/pkgs/by-name/ch/chip-ota-provider-app/package.nix b/pkgs/by-name/ch/chip-ota-provider-app/package.nix
-index f05f33b6d0ef..93aedcb33f2d 100644
---- a/pkgs/by-name/ch/chip-ota-provider-app/package.nix
-+++ b/pkgs/by-name/ch/chip-ota-provider-app/package.nix
-@@ -1,23 +1,36 @@
--{ stdenv, fetchurl, libnl, autoPatchelfHook, lib }:
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  autoPatchelfHook,
-+  libnl,
-+}:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "chip-ota-provider-app";
-   version = "2024.7.2";
- 
-   src = fetchurl {
--    url = "https://github.com/home-assistant-libs/matter-linux-ota-provider/releases/download/${version}/chip-ota-provider-app-x86-64";
--    sha256 = "sha256-Ao4szcdhur79+ANIjQ9dPi7NLDnbAEUw/ISO2qc7mhc=";
-+    url = "https://github.com/home-assistant-libs/matter-linux-ota-provider/releases/download/${finalAttrs.version}/chip-ota-provider-app-x86-64";
-+    hash = "sha256-Ao4szcdhur79+ANIjQ9dPi7NLDnbAEUw/ISO2qc7mhc=";
-   };
- 
-   dontUnpack = true;
-   dontBuild = true;
- 
--  nativeBuildInputs = [ libnl autoPatchelfHook stdenv.cc.cc.lib ];
-+  nativeBuildInputs = [ autoPatchelfHook ];
-+
-+  buildInputs = [
-+    libnl
-+    stdenv.cc.cc.lib
-+  ];
- 
-   installPhase = ''
--    mkdir -p $out/bin
--    cp $src $out/bin/chip-ota-provider-app
--    chmod u+wx $out/bin/chip-ota-provider-app
-+    runHook preInstall
-+
-+    install -Dm755 $src $out/bin/chip-ota-provider-app
-+
-+    runHook postInstall
-   '';
- 
-   meta = {
-@@ -27,4 +40,4 @@ stdenv.mkDerivation rec {
-     maintainers = [ lib.maintainers.imalison ];
-     platforms = [ "x86_64-linux" ];
-   };
--}
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/377903
+base-commit: 4745969cb31fb6155f5a2c4323117cd7effa05f2

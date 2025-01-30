@@ -1,49 +1,59 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] meli: use `writableTmpDirAsHomeHook`
-Date: Thu, 30 Jan 2025 19:56:50 +0000
-Message-ID: <378110.patch.e28bd6045501@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] pylyzer: use `writableTmpDirAsHomeHook`
+Date: Thu, 30 Jan 2025 19:56:51 +0000
+Message-ID: <378110.patch.6e7356cb0654@nixpkgs.nixlore.dev>
 In-Reply-To: <378110@nixpkgs.nixlore.dev>
 References: <378110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110/commits/e28bd6045501d1a9e2d16bb32bb0a7978364628d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110/commits/6e7356cb06547e2faf65fbf64d7075f366c978a3
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/meli/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/by-name/py/pylyzer/package.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/me/meli/package.nix b/pkgs/by-name/me/meli/package.nix
-index 7640e4813d6c..a9f17fa67183 100644
---- a/pkgs/by-name/me/meli/package.nix
-+++ b/pkgs/by-name/me/meli/package.nix
-@@ -12,6 +12,7 @@
-   mandoc,
-   rustfmt,
-   file,
+diff --git a/pkgs/by-name/py/pylyzer/package.nix b/pkgs/by-name/py/pylyzer/package.nix
+index f413e1c583b8..2d877f671de6 100644
+--- a/pkgs/by-name/py/pylyzer/package.nix
++++ b/pkgs/by-name/py/pylyzer/package.nix
+@@ -3,12 +3,13 @@
+   stdenv,
+   rustPlatform,
+   fetchFromGitHub,
+-  git,
++  gitMinimal,
+   python3,
+   makeWrapper,
+   writeScriptBin,
+   versionCheckHook,
+   nix-update-script,
 +  writableTmpDirAsHomeHook,
+ }:
  
-   # build inputs
-   openssl,
-@@ -58,6 +59,7 @@ rustPlatform.buildRustPackage rec {
-   nativeCheckInputs = [
-     file
-     gnum4
+ rustPlatform.buildRustPackage rec {
+@@ -26,19 +27,16 @@ rustPlatform.buildRustPackage rec {
+   cargoHash = "sha256-mi4pCYA0dQnv3MIpZxVVY0qLdIts/qvxS4og0Tyxk3w=";
+ 
+   nativeBuildInputs = [
+-    git
++    gitMinimal
+     python3
+     makeWrapper
 +    writableTmpDirAsHomeHook
+   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ (writeScriptBin "diskutil" "") ];
+ 
+   buildInputs = [
+     python3
    ];
  
-   postInstall = ''
-@@ -68,10 +70,6 @@ rustPlatform.buildRustPackage rec {
-       --prefix PATH : ${lib.makeBinPath [ gnum4 ]}
-   '';
- 
--  preCheck = ''
+-  preBuild = ''
 -    export HOME=$(mktemp -d)
 -  '';
 -
-   checkFlags = [
-     "--skip=test_cli_subcommands" # panicking due to sandbox
-   ];
+   postInstall = ''
+     mkdir -p $out/lib
+     cp -r $HOME/.erg/ $out/lib/erg

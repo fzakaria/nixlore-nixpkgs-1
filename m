@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxmaxima: 24.11.0 -> 25.01.0
-Date: Thu, 30 Jan 2025 13:40:50 +0000
-Message-ID: <377963.r2583940858@nixpkgs.nixlore.dev>
-In-Reply-To: <377963@nixpkgs.nixlore.dev>
-References: <377963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epson-escpr2: 1.2.25 -> 1.2.26
+Date: Thu, 30 Jan 2025 13:41:08 +0000
+Message-ID: <377813.merged.1738244468@nixpkgs.nixlore.dev>
+In-Reply-To: <377813@nixpkgs.nixlore.dev>
+References: <377813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377963#pullrequestreview-2583940858
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377813
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 06d633e659b6bf004b309018d1edfa2a7a7010ae.

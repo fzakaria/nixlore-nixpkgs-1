@@ -1,59 +1,63 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] podman-tui: reformat + cleanup
-Date: Thu, 30 Jan 2025 19:57:00 +0000
-Message-ID: <378110.patch.a74cba712de4@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] python312Packages.accelerate: use `addBinToPathHook`, use `writableTmpDirAsHomeHook`
+Date: Thu, 30 Jan 2025 19:57:01 +0000
+Message-ID: <378110.patch.71cfe3bc7cd2@nixpkgs.nixlore.dev>
 In-Reply-To: <378110@nixpkgs.nixlore.dev>
 References: <378110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110/commits/a74cba712de4263f7897a3f5828ab89aa5e57b70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110/commits/71cfe3bc7cd2b1f10b66d9aaa44459af561757cc
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/podman-tui/package.nix | 25 ++++++++++++++++---------
- 1 file changed, 16 insertions(+), 9 deletions(-)
+ .../python-modules/accelerate/default.nix        | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/po/podman-tui/package.nix b/pkgs/by-name/po/podman-tui/package.nix
-index 08e5780f2e52..225d122ffa25 100644
---- a/pkgs/by-name/po/podman-tui/package.nix
-+++ b/pkgs/by-name/po/podman-tui/package.nix
-@@ -1,4 +1,11 @@
--{ lib, stdenv, fetchFromGitHub, buildGoModule, testers, podman-tui }:
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  buildGoModule,
-+  testers,
-+  podman-tui,
-+}:
+diff --git a/pkgs/development/python-modules/accelerate/default.nix b/pkgs/development/python-modules/accelerate/default.nix
+index ca17eda23dcb..6d8ff306900a 100644
+--- a/pkgs/development/python-modules/accelerate/default.nix
++++ b/pkgs/development/python-modules/accelerate/default.nix
+@@ -21,12 +21,14 @@
+   torch,
  
- buildGoModule rec {
-   pname = "podman-tui";
-@@ -15,15 +22,15 @@ buildGoModule rec {
+   # tests
++  addBinToPathHook,
+   evaluate,
+   parameterized,
+   pytest7CheckHook,
+   transformers,
+   config,
+   cudatoolkit,
++  writableTmpDirAsHomeHook,
+ }:
  
-   env.CGO_ENABLED = 0;
+ buildPythonPackage rec {
+@@ -56,19 +58,17 @@ buildPythonPackage rec {
+   ];
  
--  tags = [ "containers_image_openpgp" "remote" ]
--    ++ lib.optional stdenv.hostPlatform.isDarwin "darwin";
-+  tags = [
-+    "containers_image_openpgp"
-+    "remote"
-+  ] ++ lib.optional stdenv.hostPlatform.isDarwin "darwin";
- 
--  ldflags = [ "-s" "-w" ];
--
--  preCheck = ''
--    export USER="$(whoami)"
--    export HOME="$(mktemp -d)"
--  '';
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
- 
-   checkFlags =
-     let
+   nativeCheckInputs = [
++    addBinToPathHook
+     evaluate
+     parameterized
+     pytest7CheckHook
+     transformers
++    writableTmpDirAsHomeHook
+   ];
+-  preCheck =
+-    ''
+-      export HOME=$(mktemp -d)
+-      export PATH=$out/bin:$PATH
+-    ''
+-    + lib.optionalString config.cudaSupport ''
+-      export TRITON_PTXAS_PATH="${cudatoolkit}/bin/ptxas"
+-    '';
++
++  preCheck = lib.optionalString config.cudaSupport ''
++    export TRITON_PTXAS_PATH="${cudatoolkit}/bin/ptxas"
++  '';
+   pytestFlagsArray = [ "tests" ];
+   disabledTests =
+     [

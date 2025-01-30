@@ -1,15 +1,24 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qownnotes: 25.1.5 -> 25.1.6
-Date: Thu, 30 Jan 2025 08:44:23 +0000
-Message-ID: <377623.c2623863386@nixpkgs.nixlore.dev>
-In-Reply-To: <377623@nixpkgs.nixlore.dev>
-References: <377623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.lifted-base: patch instead of jailbreaking in newer GHC
+Date: Thu, 30 Jan 2025 08:45:03 +0000
+Message-ID: <377899.rc1935220517@nixpkgs.nixlore.dev>
+In-Reply-To: <377899.patch.396f1a6f5e05@nixpkgs.nixlore.dev>
+References: <377899@nixpkgs.nixlore.dev> <377899.patch.396f1a6f5e05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377623#issuecomment-2623863386
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377899#discussion_r1935220517
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, is there a bot for GitHub to automatically create Pull Requests or something instead of manually calling `nix-shell maintainers/scripts/update.nix --argstr package qownnotes` locally and then doing a PR by hand? 🤔
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -265,7 +265,10 @@ self: super: {
+>    cabal-plan = doJailbreak super.cabal-plan;
+>  
+>    # support for transformers >= 0.6
+> -  fused-effects-readline = doJailbreak super.fused-effects-readline;
+> +  lifted-base = appendPatch (fetchpatch {
+> +    url = "https://github.com/basvandijk/lifted-base/pull/35/commits/6b61483ec7fd0d5d5d56ccb967860d42740781e8.patch";
+
+Please convert the url to a more stable one.

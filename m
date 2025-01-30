@@ -1,27 +1,20 @@
-From: "anstylian" <anstylian@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snarkvm: init at 1.2.1
-Date: Thu, 30 Jan 2025 22:53:58 +0000
-Message-ID: <378103.c2625782331@nixpkgs.nixlore.dev>
-In-Reply-To: <378103@nixpkgs.nixlore.dev>
-References: <378103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] wike: 3.1.0 -> 3.1.1
+Date: Thu, 30 Jan 2025 22:54:54 +0000
+Message-ID: <378149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378103#issuecomment-2625782331
-X-GitHub-Login: anstylian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378149
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At `snarkvm` they have an update subcommand :
-```bash
-snarkvm update --help
-Update SnarkVM to the latest version
+Bot-based backport to `release-24.11`, triggered by a label in #378040.
 
-Usage: snarkvm update [OPTIONS]
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Options:
-  -l, --list   Lists all available versions of Aleo
-  -q, --quiet  Suppress outputs to terminal
-  -h, --help   Print help
-  ```
-  This I assume should not be used when running on nix, how should I handle it?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378149
+base-commit: 666e1b3f09c267afd66addebe80fb05a5ef2b554

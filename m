@@ -1,40 +1,27 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.trimesh: 4.6.0 -> 4.6.1
-Date: Thu, 30 Jan 2025 21:39:09 +0000
-Message-ID: <378127.patch.09710c59ecc0@nixpkgs.nixlore.dev>
-In-Reply-To: <378127@nixpkgs.nixlore.dev>
-References: <378127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.relay: 0.7.0 -> 0.10.0
+Date: Thu, 30 Jan 2025 21:39:47 +0000
+Message-ID: <378124.rc1936331672@nixpkgs.nixlore.dev>
+In-Reply-To: <378124.patch.e9a9422e5124@nixpkgs.nixlore.dev>
+References: <378124@nixpkgs.nixlore.dev> <378124.patch.e9a9422e5124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378127/commits/09710c59ecc0c5452b3dc4ffff1376e7e822f80c
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378124#discussion_r1936331672
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mikedh/trimesh/releases/tag/4.6.1
----
- pkgs/development/python-modules/trimesh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/php-packages/relay/default.nix b/pkgs/development/php-packages/relay/default.nix
+> @@ -79,16 +74,19 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    installPhase =
+>      ''
+>        runHook preInstall
+>  
+>        mkdir -p $out/lib/php/extensions
+> -      cp relay-pkg.so $out/lib/php/extensions/relay.so
+> +      cp relay.so $out/lib/php/extensions/relay.so
+>        chmod +w $out/lib/php/extensions/relay.so
 
-diff --git a/pkgs/development/python-modules/trimesh/default.nix b/pkgs/development/python-modules/trimesh/default.nix
-index dcff8b4f0dea..a1ff069ce3fe 100644
---- a/pkgs/development/python-modules/trimesh/default.nix
-+++ b/pkgs/development/python-modules/trimesh/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "trimesh";
--  version = "4.6.0";
-+  version = "4.6.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-XySMp5DvwkHEbsmj1+50TMcopnz1KoR592ZZG+UfoaQ=";
-+    hash = "sha256-/uoiGFhKZnEzinDryUMwpoxZwSggV0ZPd9kqgB1vQPI=";
-   };
- 
-   build-system = [ setuptools ];
+I think you could replace these 4 lines with one single using the `install` command.

@@ -1,12 +1,12 @@
 From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/recyclarr: init module
-Date: Thu, 30 Jan 2025 22:36:26 +0000
-Message-ID: <374070.rc1936383262@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jan 2025 22:41:13 +0000
+Message-ID: <374070.rc1936388039@nixpkgs.nixlore.dev>
 In-Reply-To: <374070.patch.77163c220560@nixpkgs.nixlore.dev>
 References: <374070@nixpkgs.nixlore.dev> <374070.patch.77163c220560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374070#discussion_r1936383262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374070#discussion_r1936388039
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,19 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/misc/recyclarr.nix b/nixos/modules/services/misc/recyclarr.nix
 > @@ -0,0 +1,166 @@
 > [...]
-> +        The configuration is processed using [utils.genJqSecretsReplacementSnippet](https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/utils.nix#L232-L331) to handle secret substitution.
+> +  utils,
+> +  ...
+> +}:
 > +
-> +        To avoid permission issues, secrets should be provided via systemd's credential mechanism:
-> +
-> +        ```nix
-> +        systemd.services.recyclarr.serviceConfig.LoadCredential = [
-> +          "radarr-api_key:''${config.sops.secrets.radarr-api_key.path}"
-> +        ];
+> +let
+> +  cfg = config.services.recyclarr;
+> +  format = pkgs.formats.yaml { };
+> +  configPath = "/var/lib/recyclarr/config.json";
 
-Oh that's a pretty nice way to handle this.
+See, this is where I'm wondering whether having `cfg.workingDir` is useful: it makes handling the configuration with secrets more compilcated (where do we store it, in `workingDir` or in a `StateDirectory`? What if they're the same? etc...)
 
-I recall @Stunkymonkey mentioned wanting to work towards a reusable and automated way to do this (`LoadCredential`) for any module needing secrets.
+At the very least, given that you don't have a `StateDirectory` in your service, this path isn't guaranteed to exist.
 
-@Stunkymonkey this seems relevant to your interests, if you also want to review it.
+IMO I'd just remove `workingDir`, use `StateDirectory = "recyclarr"` (which allows us to remove the `tempfiles` rule) and tell it to use `/var/lib/recyclarr`.
+
+If you have strong feelings against it, please at least handle the configuration path correctly for non-default `workingDir` values.

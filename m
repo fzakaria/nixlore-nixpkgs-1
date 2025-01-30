@@ -1,19 +1,26 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beetsPackages.alternatives: 0.13.0 -> 0.13.1
-Date: Thu, 30 Jan 2025 02:37:59 +0000
-Message-ID: <377791.r2582801275@nixpkgs.nixlore.dev>
-In-Reply-To: <377791@nixpkgs.nixlore.dev>
-References: <377791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatzone-desktop: 5.2.3 -> 5.2.4
+Date: Thu, 30 Jan 2025 02:42:37 +0000
+Message-ID: <377807.c2623394467@nixpkgs.nixlore.dev>
+In-Reply-To: <377807@nixpkgs.nixlore.dev>
+References: <377807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377791#pullrequestreview-2582801275
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377807#issuecomment-2623394467
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM, although I'd rather prefer to have the reason for adding `imagemagick` in the commit message because people tend to use the GitHub merge button.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: aszlig <aszlig@users.noreply.github.com>
+Command: `nixpkgs-review pr 377807`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- chatzone-desktop

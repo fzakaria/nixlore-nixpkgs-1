@@ -1,20 +1,65 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-24.11] easyeffects: 7.1.9 -> 7.2.3, lsp-plugins: 1.2.16 -> 1.2.20
-Date: Thu, 30 Jan 2025 16:11:00 +0000
-Message-ID: <378046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lsp-plugins: 1.2.16 -> 1.2.20
+Date: Thu, 30 Jan 2025 16:11:01 +0000
+Message-ID: <378046.patch.bf0127fab4d5@nixpkgs.nixlore.dev>
+In-Reply-To: <378046@nixpkgs.nixlore.dev>
+References: <378046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378046/commits/bf0127fab4d5847b9b0d7838e70a0d7c68dd2d42
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #373878.
+Diff: https://github.com/lsp-plugins/lsp-plugins/compare/1.2.16...1.2.20
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Changelog: https://github.com/lsp-plugins/lsp-plugins/releases/tag/1.2.20
+(cherry picked from commit 6aacfc1bc9a1d3b76824fc54539e8ce74aad4f3c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/378046
-base-commit: 5c862cfd1f9cb1e5cf9b8d44d0c220d8883a496b
+ pkgs/applications/audio/lsp-plugins/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/lsp-plugins/default.nix b/pkgs/applications/audio/lsp-plugins/default.nix
+index 89cbd99851d8..9765d9c8fdbb 100644
+--- a/pkgs/applications/audio/lsp-plugins/default.nix
++++ b/pkgs/applications/audio/lsp-plugins/default.nix
+@@ -11,19 +11,27 @@
+   lv2,
+   cairo,
+   ladspaH,
++  gst_all_1,
+   php,
+   libXrandr,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "lsp-plugins";
+-  version = "1.2.16";
++  version = "1.2.20";
+ 
+   src = fetchurl {
+     url = "https://github.com/lsp-plugins/lsp-plugins/releases/download/${version}/lsp-plugins-src-${version}.tar.gz";
+-    sha256 = "sha256-w2BUIF44z78syLroQk2asVXA5bt9P9POiuwxpnlkc8o=";
++    sha256 = "sha256-yohg3Ka/see8q6NCwVPl/F06AlyR22akQz43gp+1kck=";
+   };
+ 
++  # By default, GStreamer plugins are installed right alongside GStreamer itself
++  # We can't do that in Nixpkgs, so lets install it to $out/lib like other plugins
++  postPatch = ''
++    substituteInPlace modules/lsp-plugin-fw/src/Makefile \
++      --replace-fail '$(shell pkg-config --variable=pluginsdir gstreamer-1.0)' '$(LIBDIR)/gstreamer-1.0'
++  '';
++
+   outputs = [
+     "out"
+     "dev"
+@@ -36,6 +44,8 @@ stdenv.mkDerivation rec {
+     makeWrapper
+   ];
+   buildInputs = [
++    gst_all_1.gstreamer
++    gst_all_1.gst-plugins-base
+     jack2
+     libsndfile
+     libGLU

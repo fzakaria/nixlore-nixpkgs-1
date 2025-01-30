@@ -1,35 +1,16 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] brlaser: Fix cross compilation
-Date: Thu, 30 Jan 2025 12:57:57 +0000
-Message-ID: <377966.patch.605b8a60adc4@nixpkgs.nixlore.dev>
-In-Reply-To: <377966@nixpkgs.nixlore.dev>
-References: <377966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brlaser: Fix cross compilation
+Date: Thu, 30 Jan 2025 12:57:58 +0000
+Message-ID: <377737.c2624447666@nixpkgs.nixlore.dev>
+In-Reply-To: <377737@nixpkgs.nixlore.dev>
+References: <377737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377966/commits/605b8a60adc43aee2985fdce5d03a43c5f5058d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377737#issuecomment-2624447666
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ad669d4f33bd3720dad3183674a63d265644ea2a)
----
- pkgs/by-name/br/brlaser/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/br/brlaser/package.nix b/pkgs/by-name/br/brlaser/package.nix
-index 52fa1d766db4..deeda18924ec 100644
---- a/pkgs/by-name/br/brlaser/package.nix
-+++ b/pkgs/by-name/br/brlaser/package.nix
-@@ -18,7 +18,10 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-1fvO9F7ifbYQHAy54mOx052XutfKXSK6iT/zj4Mhbww=";
-   };
- 
--  nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [
-+    cmake
-+    cups
-+  ];
- 
-   buildInputs = [
-     zlib
+Successfully created backport PR for `release-24.11`:
+- #377966

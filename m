@@ -1,17 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop.seshat: useFetchCargoVendor
-Date: Thu, 30 Jan 2025 16:32:24 +0000
-Message-ID: <377028.r2584418353@nixpkgs.nixlore.dev>
-In-Reply-To: <377028@nixpkgs.nixlore.dev>
-References: <377028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcpdump: always depend on pkg-config
+Date: Thu, 30 Jan 2025 16:37:15 +0000
+Message-ID: <376693.merged.1738255035@nixpkgs.nixlore.dev>
+In-Reply-To: <376693@nixpkgs.nixlore.dev>
+References: <376693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377028#pullrequestreview-2584418353
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376693
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+Merged into master as 278dd5eaa606948e3fe1519bac66de3fabd48893.

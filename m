@@ -1,24 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libui: use `g_strcasecmp` instead of `strcasecmp`
-Date: Thu, 30 Jan 2025 13:52:05 +0000
-Message-ID: <375584.c2624576025@nixpkgs.nixlore.dev>
-In-Reply-To: <375584@nixpkgs.nixlore.dev>
-References: <375584@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nvidia-x11-565.77-6.13
+Date: Thu, 30 Jan 2025 14:40:55 +0000
+Message-ID: <375730.c2624689652@nixpkgs.nixlore.dev>
+In-Reply-To: <375730@nixpkgs.nixlore.dev>
+References: <375730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375584#issuecomment-2624576025
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375730#issuecomment-2624689652
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well it is just
+https://www.nvidia.com/en-us/drivers/details/240524/
 
-```nix
-  postPatch = ''
-    substituteInPlace unix/uipriv_unix.h --replace-fail "string.h" "strings.h"
-  '';
-```
-And it instantly works. No further trickery required. Both GCC and Clang. (Testing with musl libc right now..)
-
-Besides that I don't really get why citing a standard is "silly".
+570 has now "officially" released. No patches needed for 6.13 afaik.

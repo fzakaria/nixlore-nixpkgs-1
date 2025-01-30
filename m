@@ -1,104 +1,110 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.dunamai: 1.22.0 -> 1.23.0
-Date: Thu, 30 Jan 2025 16:33:16 +0000
-Message-ID: <378054.patch.0d9aa56bafbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.uv-dynamic-versioning: init at 0.4.0
+Date: Thu, 30 Jan 2025 16:33:17 +0000
+Message-ID: <378054.patch.d1a4262abb79@nixpkgs.nixlore.dev>
 In-Reply-To: <378054@nixpkgs.nixlore.dev>
 References: <378054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378054/commits/0d9aa56bafbc82133571199f44928d733ae85091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378054/commits/d1a4262abb790e97eb56f59290207ef974440b3e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mtkennerly/dunamai/compare/refs/tags/v1.22.0...v1.23.0
-
-Changelog: https://github.com/mtkennerly/dunamai/blob/v1.23.0/CHANGELOG.md
 ---
- .../python-modules/dunamai/default.nix        | 38 ++++++++++---------
- 1 file changed, 20 insertions(+), 18 deletions(-)
+ .../uv-dynamic-versioning/default.nix         | 71 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/development/python-modules/uv-dynamic-versioning/default.nix
 
-diff --git a/pkgs/development/python-modules/dunamai/default.nix b/pkgs/development/python-modules/dunamai/default.nix
-index 24e765cfb35b..105302ca0d3a 100644
---- a/pkgs/development/python-modules/dunamai/default.nix
-+++ b/pkgs/development/python-modules/dunamai/default.nix
-@@ -1,45 +1,47 @@
- {
-   lib,
--  poetry-core,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pythonOlder,
--  importlib-metadata,
+diff --git a/pkgs/development/python-modules/uv-dynamic-versioning/default.nix b/pkgs/development/python-modules/uv-dynamic-versioning/default.nix
+new file mode 100644
+index 000000000000..742b2891f45b
+--- /dev/null
++++ b/pkgs/development/python-modules/uv-dynamic-versioning/default.nix
+@@ -0,0 +1,71 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
 +
 +  # build-system
-+  poetry-core,
++  hatchling,
 +
 +  # dependencies
-   packaging,
++  dunamai,
++  eval-type-backport,
++  pydantic,
++  returns,
++  tomlkit,
 +
 +  # tests
-+  addBinToPathHook,
-+  gitMinimal,
-   pytestCheckHook,
--  git,
++  gitpython,
++  pytestCheckHook,
 +  writableTmpDirAsHomeHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "dunamai";
--  version = "1.22.0";
-+  version = "1.23.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
--
-   src = fetchFromGitHub {
-     owner = "mtkennerly";
-     repo = "dunamai";
-     tag = "v${version}";
--    hash = "sha256-oOchPGBRHf3PT1Ynci56CF/eW4TkRVPV9inVNX2QQrk=";
-+    hash = "sha256-JuW/VL8kfzz5mSXRHtrg/hHykgcewaQYfDuO2PALbWc=";
-   };
- 
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [ packaging ] ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
-+  dependencies = [ packaging ];
- 
--  # needs to be able to run dunami from PATH
-   preCheck = ''
--    export PATH=$PATH:$out/bin
--    export HOME=$(mktemp -d)
--
-     git config --global user.email "nobody@example.com"
-     git config --global user.name "Nobody"
-   '';
- 
-   nativeCheckInputs = [
--    git
-+    addBinToPathHook
-+    gitMinimal
-     pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "uv-dynamic-versioning";
++  version = "0.4.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "ninoseki";
++    repo = "uv-dynamic-versioning";
++    tag = "v${version}";
++    # Tests perform mock operations on the local repo
++    leaveDotGit = true;
++    hash = "sha256-5pc05yazeHyQvmNk0uy6XkLrmX4ZQF6Lj7fDDtVcpu4=";
++  };
++
++  build-system = [
++    hatchling
++  ];
++
++  dependencies = [
++    dunamai
++    eval-type-backport
++    hatchling
++    pydantic
++    returns
++    tomlkit
++  ];
++
++  pythonImportsCheck = [
++    "uv_dynamic_versioning"
++  ];
++
++  preCheck = ''
++    git config --global user.email "nobody@example.com"
++    git config --global user.name "Nobody"
++  '';
++
++  nativeCheckInputs = [
++    gitpython
++    pytestCheckHook
 +    writableTmpDirAsHomeHook
-   ];
- 
-   disabledTests = [
-@@ -49,12 +51,12 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "dunamai" ];
- 
--  meta = with lib; {
++  ];
++
 +  meta = {
-     description = "Dynamic version generation";
-     mainProgram = "dunamai";
-     homepage = "https://github.com/mtkennerly/dunamai";
-     changelog = "https://github.com/mtkennerly/dunamai/blob/v${version}/CHANGELOG.md";
--    license = licenses.mit;
--    maintainers = with maintainers; [ jmgilman ];
++    description = "Dynamic versioning based on VCS tags for uv/hatch project";
++    homepage = "https://github.com/ninoseki/uv-dynamic-versioning";
++    changelog = "https://github.com/ninoseki/uv-dynamic-versioning/releases/tag/v${version}";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ jmgilman ];
-   };
- }
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a51a956972de..829f8b8e475d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17776,6 +17776,8 @@ self: super: with self; {
+ 
+   uv = callPackage ../development/python-modules/uv { };
+ 
++  uv-dynamic-versioning = callPackage ../development/python-modules/uv-dynamic-versioning { };
++
+   uvcclient = callPackage ../development/python-modules/uvcclient { };
+ 
+   uvicorn = callPackage ../development/python-modules/uvicorn { };

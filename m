@@ -1,12 +1,12 @@
 From: "kggx" <kggx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] diversion-cli: init at 0.7.195
-Date: Thu, 30 Jan 2025 08:54:03 +0000
-Message-ID: <372202.rc1935232392@nixpkgs.nixlore.dev>
-In-Reply-To: <372202.rc1935176187@nixpkgs.nixlore.dev>
-References: <372202@nixpkgs.nixlore.dev> <372202.rc1935176187@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jan 2025 08:54:07 +0000
+Message-ID: <372202.rc1935232485@nixpkgs.nixlore.dev>
+In-Reply-To: <372202.rc1935175540@nixpkgs.nixlore.dev>
+References: <372202@nixpkgs.nixlore.dev> <372202.rc1935175540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372202#discussion_r1935232392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372202#discussion_r1935232485
 X-GitHub-Login: kggx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/di/diversion-cli/package.nix b/pkgs/by-name/di/diversion-cli/package.nix
 > @@ -0,0 +1,49 @@
 > [...]
-> +    assert lib.assertMsg (builtins.hasAttr stdenv.hostPlatform.system srcs)
-> +      "Diversion CLI is not available for ${stdenv.hostPlatform.system}";
-> +    fetchurl {
-> +      url = srcs.${stdenv.hostPlatform.system}.url;
-> +      sha256 = srcs.${stdenv.hostPlatform.system}.sha256;
-> +    };
 > +
 > +  phases = [ "installPhase" ];
+> +  installPhase = ''
+> +    mkdir -p "$out/bin"
+> +    install -D $src $out/bin/dv
+> +
+> +    export PATH="$out/bin:$PATH"
+> +  '';
 
 Fixed in [6fa6eba](https://github.com/NixOS/nixpkgs/pull/372202/commits/6fa6ebacab45966e728a590276cad0f25dfaf41b)

@@ -1,58 +1,68 @@
 From: "Pedro Alves" <pta2002@pta2002.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] jellyseerr: 2.2.3 -> 2.3.0
-Date: Thu, 30 Jan 2025 22:45:12 +0000
-Message-ID: <378144.patch.917dff32229b@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] jellyseerr: update conventions
+Date: Thu, 30 Jan 2025 22:45:13 +0000
+Message-ID: <378144.patch.90ea914d9e45@nixpkgs.nixlore.dev>
 In-Reply-To: <378144@nixpkgs.nixlore.dev>
 References: <378144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378144/commits/917dff32229bdddb29e9fd6e438091364d0ffc25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378144/commits/90ea914d9e4516ad7b945db68fa5d6f6d60cd030
 X-GitHub-Login: coat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/je/jellyseerr/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/je/jellyseerr/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/je/jellyseerr/package.nix b/pkgs/by-name/je/jellyseerr/package.nix
-index eb6f823e52d2..8dc6b38af942 100644
+index 8dc6b38af942..1783f4f7aa5c 100644
 --- a/pkgs/by-name/je/jellyseerr/package.nix
 +++ b/pkgs/by-name/je/jellyseerr/package.nix
-@@ -4,30 +4,30 @@
-   fetchFromGitHub,
-   stdenv,
-   makeWrapper,
--  nodejs_20,
-+  nodejs_22,
-   python3,
-   sqlite,
-   nix-update-script,
- }:
- 
- let
--  nodejs = nodejs_20;
-+  nodejs = nodejs_22;
+@@ -14,19 +14,19 @@ let
+   nodejs = nodejs_22;
    pnpm = pnpm_9.override { inherit nodejs; };
  in
- stdenv.mkDerivation rec {
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
    pname = "jellyseerr";
--  version = "2.2.3";
-+  version = "2.3.0";
+   version = "2.3.0";
  
    src = fetchFromGitHub {
      owner = "Fallenbagel";
      repo = "jellyseerr";
-     rev = "v${version}";
--    hash = "sha256-JkbmCyunaMngAKUNLQHxfa1pktXxTjeL6ngvIgiAsGo=";
-+    hash = "sha256-vAMuiHcf13CDyOB0k36DXUk+i6K6h/R7dmBLJsMkzNA=";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-vAMuiHcf13CDyOB0k36DXUk+i6K6h/R7dmBLJsMkzNA=";
    };
  
    pnpmDeps = pnpm.fetchDeps {
-     inherit pname version src;
--    hash = "sha256-1r2+aeRb6zdpqqimufibVRjeAdvwHL0GiQSu5pHBh+U=";
-+    hash = "sha256-iSzs+lMQzcFjUz4K3rYP0I6g/wVz6u49FSQuPHXbVRM=";
+-    inherit pname version src;
++    inherit (finalAttrs) pname version src;
+     hash = "sha256-iSzs+lMQzcFjUz4K3rYP0I6g/wVz6u49FSQuPHXbVRM=";
    };
  
-   buildInputs = [ sqlite ];
+@@ -71,7 +71,7 @@ stdenv.mkDerivation rec {
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Fork of overseerr for jellyfin support";
+     homepage = "https://github.com/Fallenbagel/jellyseerr";
+     longDescription = ''
+@@ -79,9 +79,9 @@ stdenv.mkDerivation rec {
+       requests for your media library. It is a a fork of Overseerr built to
+       bring support for Jellyfin & Emby media servers!
+     '';
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ camillemndn ];
+-    platforms = platforms.linux;
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.camillemndn ];
++    platforms = lib.platforms.linux;
+     mainProgram = "jellyseerr";
+   };
+-}
++})

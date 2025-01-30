@@ -1,21 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresqlPackages.pgddl: init at 0.29
-Date: Thu, 30 Jan 2025 10:21:33 +0000
-Message-ID: <377938.r2583487516@nixpkgs.nixlore.dev>
-In-Reply-To: <377938@nixpkgs.nixlore.dev>
-References: <377938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qownnotes: 25.1.5 -> 25.1.6
+Date: Thu, 30 Jan 2025 10:25:40 +0000
+Message-ID: <377623.c2624089876@nixpkgs.nixlore.dev>
+In-Reply-To: <377623@nixpkgs.nixlore.dev>
+References: <377623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377938#pullrequestreview-2583487516
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377623#issuecomment-2624089876
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-Maybe change the commit message according to the PR title, which I changed - we normally use `postgresqlPackages` as a prefix.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+qownnotes was updated by R. RyanTM nixpkgs-update bot already previously...
+I was talking about something that can make use of the new [nix-update-script](https://wiki.nixos.org/wiki/Nixpkgs/Update_Scripts) integration, that was added with this PR.

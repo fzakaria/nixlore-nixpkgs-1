@@ -1,22 +1,29 @@
 From: "anstylian" <anstylian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snarkos: 2.2.7 -> 4.13.1
-Date: Thu, 30 Jan 2025 23:10:55 +0000
-Message-ID: <378092.c2625829166@nixpkgs.nixlore.dev>
-In-Reply-To: <378092@nixpkgs.nixlore.dev>
-References: <378092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] leo-lang: init at 3.4.0
+Date: Thu, 30 Jan 2025 23:15:43 +0000
+Message-ID: <378105.c2625862875@nixpkgs.nixlore.dev>
+In-Reply-To: <378105@nixpkgs.nixlore.dev>
+References: <378105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378092#issuecomment-2625829166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378105#issuecomment-2625862875
 X-GitHub-Login: anstylian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When running `snarkos --version` should return something like this: 
-
-```bash
-snarkos --version
-snarkos 3.1.0 refs/heads/staging e582dc80b8d12c13a5b2c755d3e765779908d21f features=[]
+Leo has this update subcommand, that I assume should be handled differently in the case, of nix. How should we handle it?
 ```
-How can I get the commit hash and refs while building the package?
-https://github.com/ProvableHQ/snarkOS/blob/8235503f227161258cca747a2a52349da4a7a33e/snarkos/main.rs#L53
+leo update --help
+Update the Leo CLI
+
+Usage: leo update [OPTIONS]
+
+Options:
+  -d                 Print additional information for debugging
+  -l, --list         Lists all available versions of Leo
+  -q, --quiet        Suppress outputs to terminal
+      --path <PATH>  Path to Leo program root folder
+      --home <HOME>  Path to aleo program registry
+  -h, --help         Print help
+  ```

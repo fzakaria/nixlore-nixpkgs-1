@@ -1,69 +1,129 @@
-From: "networkException" <git@nwex.de>
+From: "linsui" <36977733+linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] ungoogled-chromium: 132.0.6834.110-1 -> 132.0.6834.159-1
-Date: Thu, 30 Jan 2025 22:45:25 +0000
-Message-ID: <378144.patch.a700d93c39f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] basicswap: init at 0.14.3
+Date: Thu, 30 Jan 2025 22:45:26 +0000
+Message-ID: <378144.patch.dfa342cf640a@nixpkgs.nixlore.dev>
 In-Reply-To: <378144@nixpkgs.nixlore.dev>
 References: <378144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378144/commits/a700d93c39f94dd546f3fa99f15fd65211b17eae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378144/commits/dfa342cf640afbf81b4acd41cfe672479b29134b
 X-GitHub-Login: coat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2025/01/stable-channel-update-for-desktop_28.html
-
-This update includes 2 security fixes.
-
-CVEs:
-CVE-2025-0762
 ---
- .../networking/browsers/chromium/info.json         | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/ba/basicswap/package.nix | 104 ++++++++++++++++++++++++++
+ 1 file changed, 104 insertions(+)
+ create mode 100644 pkgs/by-name/ba/basicswap/package.nix
 
-diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
-index ea865112f2d0..0ef9d8572282 100644
---- a/pkgs/applications/networking/browsers/chromium/info.json
-+++ b/pkgs/applications/networking/browsers/chromium/info.json
-@@ -766,7 +766,7 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "132.0.6834.110",
-+    "version": "132.0.6834.159",
-     "deps": {
-       "depot_tools": {
-         "rev": "41d43a2a2290450aeab946883542f8049b155c87",
-@@ -777,16 +777,16 @@
-         "hash": "sha256-zZoD5Bx7wIEP2KJkHef6wHrxU3px+8Vseq29QcK32bg="
-       },
-       "ungoogled-patches": {
--        "rev": "132.0.6834.110-1",
--        "hash": "sha256-pFuRsGnOXAECat5B0fUi9aw8Wdqbu1EBwyHNCBMoOpw="
-+        "rev": "132.0.6834.159-1",
-+        "hash": "sha256-sot7YixPnt8ALPR2IIPgR1NtN/Oc14qlzyB3Vny+DAM="
-       },
-       "npmHash": "sha256-H1/h3x+Cgp1x94Ze3UPPHxRVpylZDvpMXMOuS+jk2dw="
-     },
-     "DEPS": {
-       "src": {
-         "url": "https://chromium.googlesource.com/chromium/src.git",
--        "rev": "df453a35f099772fdb954e33551388add2ca3cde",
--        "hash": "sha256-deLCukHvNv6mUp33hHHFgeKD45SQs517xoRfCfReLAA=",
-+        "rev": "2d77d3fc4452661469b78f115e0aed4d71269739",
-+        "hash": "sha256-LbLIxN13fx6zzU5xzGvkTpw7tKRQBel2PYhflHLbWE8=",
-         "recompress": true
-       },
-       "src/third_party/clang-format/script": {
-@@ -1526,8 +1526,8 @@
-       },
-       "src/v8": {
-         "url": "https://chromium.googlesource.com/v8/v8.git",
--        "rev": "625e932f21c984db3f9fba8b56b9afa4e977994c",
--        "hash": "sha256-19uEppABiuh+zHjgwAj/BPee/ClB/FKfzHxLKrdNhOE="
-+        "rev": "210ec27ca748c70580fe374f9811761667312b41",
-+        "hash": "sha256-pfkztEU22T15H2amf+b5bpALQ6Er1YAxZoxbbfb2YU8="
-       }
-     }
-   }
+diff --git a/pkgs/by-name/ba/basicswap/package.nix b/pkgs/by-name/ba/basicswap/package.nix
+new file mode 100644
+index 000000000000..e8ecd5a406db
+--- /dev/null
++++ b/pkgs/by-name/ba/basicswap/package.nix
+@@ -0,0 +1,104 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  linkFarm,
++  secp256k1,
++  particl-core,
++  bitcoind,
++  namecoind,
++  monero-cli,
++  wownero,
++}:
++
++let
++  secp256k1_anonswap = secp256k1.overrideAttrs (old: {
++    src = fetchFromGitHub {
++      owner = "tecnovert";
++      repo = "secp256k1";
++      rev = "fd8b63ccf8bcb48358a42c456f34e2488a55a688";
++      hash = "sha256-/bmKZRBBjirI4YqRKfzoxdAt6UVoWHmrNQQHX7l+eH8=";
++    };
++    configureFlags = old.configureFlags ++ [
++      "--enable-experimental"
++      "--enable-module-ed25519"
++      "--enable-module-generator"
++      "--enable-module-dleag"
++      "--enable-module-ecdsaotves"
++    ];
++  });
++  coincurve-anonswap =
++    (python3Packages.coincurve.override {
++      secp256k1 = secp256k1_anonswap;
++    }).overrideAttrs
++      (old: {
++        src = fetchFromGitHub {
++          owner = "tecnovert";
++          repo = "coincurve";
++          rev = "932366c9d4d8e487162b5c1b2a2d9693e24e0483";
++          hash = "sha256-zOekPmP1zR/S+zxq/7OrEz24k8SInlsB+wJ8kPlmqe4=";
++        };
++      });
++  bindir = linkFarm "bindir" (
++    lib.mapAttrs (_: p: "${lib.getBin p}/bin") {
++      particl = particl-core;
++      bitcoin = bitcoind;
++      namecoin = namecoind;
++      monero = monero-cli;
++      wownero = wownero;
++      #TODO: add pivx after it's not broken
++    }
++  );
++in
++python3Packages.buildPythonApplication rec {
++  pname = "basicswap";
++  version = "0.14.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "basicswap";
++    repo = "basicswap";
++    tag = "v${version}";
++    hash = "sha256-Ay7MQJdbPDjbtfaIWsegu01KIjlKQqdqH3MomYW7KGc=";
++  };
++
++  postPatch = ''
++    substituteInPlace basicswap/config.py --replace-fail 'os.path.join("~", ".basicswap", "bin")' '"${bindir}"'
++    substituteInPlace basicswap/bin/prepare.py \
++      --replace-fail "bin_dir = None" "bin_dir = '${bindir}'" \
++      --replace-fail "no_cores = False" "no_cores = True"
++  '';
++
++  build-system = with python3Packages; [
++    hatchling
++  ];
++
++  dependencies = with python3Packages; [
++    coincurve-anonswap
++    wheel
++    pyzmq
++    protobuf
++    sqlalchemy_1_4
++    python-gnupg
++    jinja2
++    pycryptodome
++    pysocks
++    mnemonic
++  ];
++
++  postInstall = ''
++    install -Dm755 scripts/createoffers.py $out/bin/basicswap-createoffers
++  '';
++
++  doCheck = false;
++
++  passthru.bindir = bindir;
++
++  meta = with lib; {
++    description = "Basic Atomic Swap Proof of Concept";
++    homepage = "https://basicswapdex.com";
++    license = licenses.mit;
++    maintainers = with maintainers; [ linsui ];
++    mainProgram = "basicswap-run";
++  };
++}

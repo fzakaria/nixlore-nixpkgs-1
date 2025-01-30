@@ -1,24 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-unroll: init at 0-unstable-2024-11-04
-Date: Thu, 30 Jan 2025 15:02:49 +0000
-Message-ID: <377968.c2624741830@nixpkgs.nixlore.dev>
-In-Reply-To: <377968@nixpkgs.nixlore.dev>
-References: <377968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/systemd: add lockdownByDefault option
+Date: Thu, 30 Jan 2025 15:02:54 +0000
+Message-ID: <377958.c2624742072@nixpkgs.nixlore.dev>
+In-Reply-To: <377958@nixpkgs.nixlore.dev>
+References: <377958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377968#issuecomment-2624741830
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377958#issuecomment-2624742072
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The output binary has a shebang
-> 
-> ```
-> #! /usr/bin/env nix-shell
-> #! nix-shell -i bash -p git nix rWrapper rPackages.jsonlite rPackages.processx rPackages.dplyr rPackages.plyr rPackages.stringr -I nixpkgs=.
-> ```
-> 
-> Maybe it would be good to wrap the output binary with those packages (and remove them from the shebang). Unless there is a reason not to.
-
-Good idea. Done.
+@dasJ I took some inspiration from your work in https://github.com/NixOS/nixpkgs/issues/377827#issuecomment-2624618017 changing the bool option here into an option to define hardening revision. This should allow adding newer rules e.g. with a systemd update or if our philosophy changes.
+I also added eval-time warnings to warn if outdated hardening is used, and made use of the attribute mapping. Do let me know what you think, this is my take on this idea.

@@ -1,15 +1,19 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnvidia-container: fix dangling symlinks
-Date: Thu, 30 Jan 2025 19:56:47 +0000
-Message-ID: <375291.merged.1738267007@nixpkgs.nixlore.dev>
-In-Reply-To: <375291@nixpkgs.nixlore.dev>
-References: <375291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lpac: init at 2.2.1
+Date: Thu, 30 Jan 2025 21:00:06 +0000
+Message-ID: <375370.r2585050920@nixpkgs.nixlore.dev>
+In-Reply-To: <375370@nixpkgs.nixlore.dev>
+References: <375370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375291
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375370#pullrequestreview-2585050920
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f5b8226824a6117e6e1ac2da249ab91d672a39c.
+Approved.
+
+All my comments seem addressed, LGTM
+
+Reviewed-by: artemist <artemist@users.noreply.github.com>

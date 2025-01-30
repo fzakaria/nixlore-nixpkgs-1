@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-call: add dist to output
-Date: Wed, 29 Jan 2025 10:26:25 +0000
-Message-ID: <363896.c2621242082@nixpkgs.nixlore.dev>
-In-Reply-To: <363896@nixpkgs.nixlore.dev>
-References: <363896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multiqc: init at 1.25.1
+Date: Thu, 30 Jan 2025 08:22:57 +0000
+Message-ID: <364029.c2623824054@nixpkgs.nixlore.dev>
+In-Reply-To: <364029@nixpkgs.nixlore.dev>
+References: <364029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363896#issuecomment-2621242082
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364029#issuecomment-2623824054
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #377723
+Superseded by #372510 (merged into master).

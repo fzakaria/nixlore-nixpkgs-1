@@ -1,33 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xwax: init at version 1.9
-Date: Thu, 30 Jan 2025 07:27:57 +0000
-Message-ID: <377421.rc1935131990@nixpkgs.nixlore.dev>
-In-Reply-To: <377421.patch.d8fbfa958a28@nixpkgs.nixlore.dev>
-References: <377421@nixpkgs.nixlore.dev> <377421.patch.d8fbfa958a28@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_librsvg:_2.58.3_=E2=86=92_2.59.2?=
+Date: Thu, 30 Jan 2025 08:53:03 +0000
+Message-ID: <377446.c2623879441@nixpkgs.nixlore.dev>
+In-Reply-To: <377446@nixpkgs.nixlore.dev>
+References: <377446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377421#discussion_r1935131990
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377446#issuecomment-2623879441
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xw/xwax/package.nix b/pkgs/by-name/xw/xwax/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  pname = "xwax";
-> +  version = "1.9";
-> +
-> +  src = fetchurl {
-> +    url = "https://xwax.org/releases/xwax-${finalAttrs.version}.tar.gz";
-> +    hash = "sha256-m+2PoUMYKBhlA2H0kld1W/iR8UMWEGaqp7yoxszp9jI=";
-> +  };
-> +
-
-```suggestion
-  postPatch = ''
-    substituteInPlace Makefile \
-      --replace-fail sdl-config "${lib.getExe' (lib.getDev SDL) "sdl-config"}"
-  '';
-```
-When cross-compiling sdl-config will not be available in $PATH, so we must provide the full path.
+Looks like the tests fail on Darwin. I vaguely recall some differences wrt MIME handling (maybe glib does not use shared-mime-info there) so perhaps that is the issue. We should either figure out how to make that being picked up or disable the tests there.

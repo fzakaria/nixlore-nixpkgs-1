@@ -1,61 +1,54 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.torch[-bin]: 2.5.1 -> 2.6.0
-Date: Thu, 30 Jan 2025 11:52:30 +0000
-Message-ID: <377785.c2624282464@nixpkgs.nixlore.dev>
-In-Reply-To: <377785@nixpkgs.nixlore.dev>
-References: <377785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos-rebuild-ng: add --no-reexec flag, deprecate --fast
+Date: Thu, 30 Jan 2025 11:53:27 +0000
+Message-ID: <377957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377785#issuecomment-2624282464
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377957
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @zeuner I'm having some issues with the process you have introduced in #277789. Running the `unroll-src` script fails with:
-> 
-> ```
-> ❮ ./result 2.6.0
-> {
->   version,
->   fetchFromGitLab,
->   fetchFromGitHub,
->   runCommand,
-> }:
-> assert version == "2.6.0";
-> Loading required package: processx
-> Loading required package: jsonlite
-> Loading required package: stringr
-> Loading required package: plyr
-> Loading required package: dplyr
-> 
-> Attaching package: ‘dplyr’
-> 
-> The following objects are masked from ‘package:plyr’:
-> 
->     arrange, count, desc, failwith, id, mutate, rename, summarise,
->     summarize
-> 
-> The following objects are masked from ‘package:stats’:
-> 
->     filter, lag
-> 
-> The following objects are masked from ‘package:base’:
-> 
->     intersect, setdiff, setequal, union
-> 
-> Error in `str_match()`:
-> ! `pattern` must be a regular expression.
-> Backtrace:
->     ▆
->  1. └─global add_missing_submodules()
->  2.   └─global repo_submodules(fetched)
->  3.     └─stringr::str_match(trimmed, "")
->  4.       └─cli::cli_abort("`pattern` must be a regular expression.")
->  5.         └─rlang::abort(...)
-> Execution halted
-> 
-> # Update using: unroll-src [version]
-> ```
+`--fast` from nixos-rebuild has an overloaded meaning that basically disables some eval operations pre-build.
 
-I think it will work using the latest `git-unroll`, updated in https://github.com/NixOS/nixpkgs/pull/377956
+However since it doesn't describe exactly what it does, it is also used in some context were it doesn't make sense, see this blog post for example:
+https://www.haskellforall.com/2023/01/announcing-nixos-rebuild-new-deployment.html
+
+One of the things that `--fast` does in nixos-rebuild doesn't make sense in nixos-rebuild-ng (skipping Nix build), and the other can be replaced with a new flag, that we will call `--no-reexec` and it is clear what it does.
+
+Yes, the name may be non-descriptive if you don't know what re-exec is, but I think if this triggers someone to look at the manpage or at least Google it, it already does what it should.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/377957
+base-commit: f63389803bda6df68daed168d086c98c22f0f819

@@ -1,45 +1,62 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nayeko" <nayeko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] v2rayn: remove Exec absolute path
-Date: Thu, 30 Jan 2025 15:25:37 +0000
-Message-ID: <378019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] v2rayn: remove Exec absolute path
+Date: Thu, 30 Jan 2025 15:25:38 +0000
+Message-ID: <378019.patch.7086c7cc6cb0@nixpkgs.nixlore.dev>
+In-Reply-To: <378019@nixpkgs.nixlore.dev>
+References: <378019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378019/commits/7086c7cc6cb01fdf3fca0d239d5281bf86f73cb9
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/v2/v2rayn/package.nix | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378019
-base-commit: fc04e24292037cb62c71faed8b0eeb61ad2f536a
+diff --git a/pkgs/by-name/v2/v2rayn/package.nix b/pkgs/by-name/v2/v2rayn/package.nix
+index 6fc6929ec6ad..5838780ad20e 100644
+--- a/pkgs/by-name/v2/v2rayn/package.nix
++++ b/pkgs/by-name/v2/v2rayn/package.nix
+@@ -17,6 +17,7 @@
+   xorg,
+   xdg-utils,
+ }:
++
+ buildDotnetModule rec {
+   pname = "v2rayn";
+   version = "7.7.1";
+@@ -36,7 +37,7 @@ buildDotnetModule rec {
+     substituteInPlace v2rayN/ServiceLib/Common/Utils.cs \
+       --replace-fail "/bin/bash" "${bash}/bin/bash"
+     substituteInPlace v2rayN/ServiceLib/Handler/AutoStartupHandler.cs \
+-      --replace-fail "Utils.GetExePath())" '"${placeholder "out"}/bin/v2rayN")'
++      --replace-fail "Utils.GetExePath())" '"v2rayN")'
+     substituteInPlace v2rayN/ServiceLib/ViewModels/MainWindowViewModel.cs \
+       --replace-fail "nautilus" "${xdg-utils}/bin/xdg-open"
+   '';
+@@ -64,14 +65,14 @@ buildDotnetModule rec {
+     (lib.getLib stdenv.cc.cc)
+   ];
+ 
+-  runtimeDeps = [
+-    xorg.libX11
+-    xorg.libXrandr
+-    xorg.libXi
+-    xorg.libICE
+-    xorg.libSM
+-    xorg.libXcursor
+-    xorg.libXext
++  runtimeDeps = with xorg; [
++    libX11
++    libXrandr
++    libXi
++    libICE
++    libSM
++    libXcursor
++    libXext
+   ];
+ 
+   desktopItems = [

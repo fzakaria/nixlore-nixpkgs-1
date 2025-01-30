@@ -1,68 +1,47 @@
-From: "positiveEV" <positiveEV@noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ovn: fix more missing ovs binaries
-Date: Thu, 30 Jan 2025 15:53:36 +0000
-Message-ID: <378038.patch.fad5fd699730@nixpkgs.nixlore.dev>
-In-Reply-To: <378038@nixpkgs.nixlore.dev>
-References: <378038@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.huggingface-hub: 0.27.1 -> 0.28.1, python312Packages.transformers: 4.48.1 -> 4.48.2
+Date: Thu, 30 Jan 2025 15:54:11 +0000
+Message-ID: <378039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378038/commits/fad5fd69973077a647fc6b0f7935c898201f2c43
-X-GitHub-Login: positiveEV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378039
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ov/ovn/package.nix | 24 ++++++++++++++++--------
- 1 file changed, 16 insertions(+), 8 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ov/ovn/package.nix b/pkgs/by-name/ov/ovn/package.nix
-index 4cfe1abf7965..98b0e8137cbf 100644
---- a/pkgs/by-name/ov/ovn/package.nix
-+++ b/pkgs/by-name/ov/ovn/package.nix
-@@ -47,14 +47,16 @@ stdenv.mkDerivation rec {
-   preConfigure = ''
-     pushd ovs
-     ./boot.sh
--    ./configure
-+    ./configure --with-dbdir=/var/lib/openvswitch
-     make -j $NIX_BUILD_CORES
-     popd
-   '';
- 
-   configureFlags = [
-     "--localstatedir=/var"
-+    "--sharedstatedir=/var"
-     "--with-dbdir=/var/lib/ovn"
-+    "--sbindir=$(out)/bin"
-     "--enable-ssl"
-   ];
- 
-@@ -71,14 +73,20 @@ stdenv.mkDerivation rec {
-   postInstall = ''
-     mkdir -vp $out/share/openvswitch/scripts
-     mkdir -vp $out/etc/ovn
--    cp ovs/ovsdb/ovsdb-client $out/share/openvswitch/scripts
--    cp ovs/ovsdb/ovsdb-server $out/share/openvswitch/scripts
--    cp ovs/ovsdb/ovsdb-tool $out/share/openvswitch/scripts
--    cp ovs/utilities/ovs-appctl $out/share/openvswitch/scripts
--    cp ovs/utilities/ovs-vsctl $out/share/openvswitch/scripts
-+    cp ovs/ovsdb/ovsdb-client $out/bin
-+    cp ovs/ovsdb/ovsdb-server $out/bin
-+    cp ovs/ovsdb/ovsdb-tool $out/bin
-+    cp ovs/vswitchd/ovs-vswitchd $out/bin
-+    cp ovs/utilities/ovs-appctl $out/bin
-+    cp ovs/utilities/ovs-vsctl $out/bin
-+    cp ovs/utilities/ovs-ctl $out/share/openvswitch/scripts
-     cp ovs/utilities/ovs-lib $out/share/openvswitch/scripts
--    sed -i "s#/usr/local/bin#$out/share/openvswitch/scripts#g" $out/share/openvswitch/scripts/ovs-lib
--    sed -i "s#/usr/local/sbin#$out/share/openvswitch/scripts#g" $out/share/openvswitch/scripts/ovs-lib
-+    cp ovs/utilities/ovs-kmod-ctl $out/share/openvswitch/scripts
-+    cp ovs/vswitchd/vswitch.ovsschema $out/share/openvswitch
-+    sed -i "s#/usr/local/etc#/var/lib#g" $out/share/openvswitch/scripts/ovs-lib
-+    sed -i "s#/usr/local/bin#$out/bin#g" $out/share/openvswitch/scripts/ovs-lib
-+    sed -i "s#/usr/local/sbin#$out/bin#g" $out/share/openvswitch/scripts/ovs-lib
-+    sed -i "s#/usr/local/share#$out/share#g" $out/share/openvswitch/scripts/ovs-lib
-     sed -i '/chown -R $INSTALL_USER:$INSTALL_GROUP $ovn_etcdir/d' $out/share/ovn/scripts/ovn-ctl
-   '';
- 
+Changelog: https://github.com/huggingface/huggingface_hub/releases/tag/v0.28.1
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378039
+base-commit: f253ed587462a866562176e40aa90893be1ec26e

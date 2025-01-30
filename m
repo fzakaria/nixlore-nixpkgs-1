@@ -1,15 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.11] nixos/hound: restart service on changes
-Date: Thu, 30 Jan 2025 16:19:43 +0000
-Message-ID: <377701.merged.1738253983@nixpkgs.nixlore.dev>
-In-Reply-To: <377701@nixpkgs.nixlore.dev>
-References: <377701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] siril: 1.2.4 -> 1.2.6
+Date: Thu, 30 Jan 2025 16:21:42 +0000
+Message-ID: <378050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377701
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378050
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as c821f8858fbb1f1fe14cc9d56aa547d7a99e833b.
+Bot-based backport to `release-24.11`, triggered by a label in #377531.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378050
+base-commit: c821f8858fbb1f1fe14cc9d56aa547d7a99e833b

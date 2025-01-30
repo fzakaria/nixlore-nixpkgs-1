@@ -1,10 +1,12 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdePackages.angelfish: fetchCargoTarball -> fetchCargoVendor
-Date: Thu, 30 Jan 2025 15:18:06 +0000
-Message-ID: <378009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdePackages.angelfish: fetchCargoTarball -> fetchCargoVendor
+Date: Thu, 30 Jan 2025 15:18:07 +0000
+Message-ID: <378009.patch.e7e83282620a@nixpkgs.nixlore.dev>
+In-Reply-To: <378009@nixpkgs.nixlore.dev>
+References: <378009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378009/commits/e7e83282620ab9486d005ba3558b50ceb62c68b6
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,25 @@ Content-Transfer-Encoding: 8bit
 I messed this one up before.
 
 Fixes: 924f85ec5bb2 ("kdePackages.angelfish: fetchCargoTarball -> fetchCargoVendor")
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/kde/gear/angelfish/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378009
-base-commit: 4abf4c9150a18bd18146182c64842674a65a4582
+diff --git a/pkgs/kde/gear/angelfish/default.nix b/pkgs/kde/gear/angelfish/default.nix
+index 3d6a8ae1ae44..a5ba3104eb3e 100644
+--- a/pkgs/kde/gear/angelfish/default.nix
++++ b/pkgs/kde/gear/angelfish/default.nix
+@@ -13,11 +13,11 @@ mkKdeDerivation rec {
+   pname = "angelfish";
+   inherit (sources.${pname}) version;
+ 
+-  cargoDeps = rustPlatform.fetchCargoTarball {
++  cargoDeps = rustPlatform.fetchCargoVendor {
+     # include version in the name so we invalidate the FOD
+     name = "${pname}-${version}";
+     src = sources.${pname};
+-    hash = "sha256-offD53HaPG0GQk+aPjRzhhc8d8wfHYmdaJ0X8NtluMU=";
++    hash = "sha256-5TMHytHLIjdzY6O1+V9do/JCfxFfBkYD+bd+FNLlrMk=";
+   };
+ 
+   extraNativeBuildInputs = [

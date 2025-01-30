@@ -1,17 +1,26 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.netbox-dns: 1.1.7 -> 1.2.5
-Date: Thu, 30 Jan 2025 20:49:02 +0000
-Message-ID: <378102.c2625547592@nixpkgs.nixlore.dev>
-In-Reply-To: <378102@nixpkgs.nixlore.dev>
-References: <378102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] leo-lang: init at 3.4.0
+Date: Thu, 30 Jan 2025 20:53:55 +0000
+Message-ID: <378105.rc1936276658@nixpkgs.nixlore.dev>
+In-Reply-To: <378105.r2585023941@nixpkgs.nixlore.dev>
+References: <378105@nixpkgs.nixlore.dev> <378105.r2585023941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378102#issuecomment-2625547592
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378105#discussion_r1936276658
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-requires netbox 4.2, see https://github.com/peteeckel/netbox-plugin-dns/pull/524/files#diff-6bbd8e1992bec4c1cf6f6c7da165d5484cf327b7782b1a59294436eb1c693349R5
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -18325,4 +18325,6 @@ with pkgs;
+>    wings = callPackage ../by-name/wi/wings/package.nix {
+>      erlang = erlang_25;
+>    };
+> +
+> +  leo = callPackage ../development/interpreters/leo { };
 
-wait for https://github.com/NixOS/nixpkgs/pull/376100
+```suggestion
+```
+
+New packages should go to [`pkgs/by-name/`](https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name)

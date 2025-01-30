@@ -1,150 +1,346 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] lsp-plugins: modernize
-Date: Thu, 30 Jan 2025 16:11:02 +0000
-Message-ID: <378046.patch.5c17ad3fe692@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] lsp-plugins: migrate to by-name
+Date: Thu, 30 Jan 2025 16:11:03 +0000
+Message-ID: <378046.patch.6405ca3d618f@nixpkgs.nixlore.dev>
 In-Reply-To: <378046@nixpkgs.nixlore.dev>
 References: <378046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378046/commits/5c17ad3fe692427d3760c8e398cc216e56aa32c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378046/commits/6405ca3d618f8c42d39c8663bd631dd7de833f4e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And remove some unused inputs
-
-(cherry picked from commit 6f56a9ceee45a202eb6b9ef4438feafa4b1a123b)
+(cherry picked from commit aa112c87575509a4ec72bdbeea4e854eed5907da)
 ---
- .../audio/lsp-plugins/default.nix             | 68 ++++++++++---------
- 1 file changed, 36 insertions(+), 32 deletions(-)
+ .../audio/lsp-plugins/default.nix             | 147 -----------------
+ pkgs/by-name/ls/lsp-plugins/package.nix       | 151 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 -
+ 3 files changed, 151 insertions(+), 149 deletions(-)
+ delete mode 100644 pkgs/applications/audio/lsp-plugins/default.nix
+ create mode 100644 pkgs/by-name/ls/lsp-plugins/package.nix
 
 diff --git a/pkgs/applications/audio/lsp-plugins/default.nix b/pkgs/applications/audio/lsp-plugins/default.nix
-index 9765d9c8fdbb..ab7cc30c16b3 100644
+deleted file mode 100644
+index ab7cc30c16b3..000000000000
 --- a/pkgs/applications/audio/lsp-plugins/default.nix
-+++ b/pkgs/applications/audio/lsp-plugins/default.nix
-@@ -1,28 +1,33 @@
- {
-   lib,
-   stdenv,
-+  cairo,
-   fetchurl,
--  pkg-config,
--  makeWrapper,
--  libsndfile,
-+  gst_all_1,
-   jack2,
--  libGLU,
-+  ladspaH,
-   libGL,
-+  libGLU,
-+  libXrandr,
-+  libsndfile,
-   lv2,
++++ /dev/null
+@@ -1,147 +0,0 @@
+-{
+-  lib,
+-  stdenv,
 -  cairo,
--  ladspaH,
+-  fetchurl,
 -  gst_all_1,
-   php,
+-  jack2,
+-  ladspaH,
+-  libGL,
+-  libGLU,
 -  libXrandr,
-+  pkg-config,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "lsp-plugins";
-   version = "1.2.20";
- 
-+  outputs = [
-+    "out"
-+    "dev"
-+    "doc"
-+  ];
-+
-   src = fetchurl {
--    url = "https://github.com/lsp-plugins/lsp-plugins/releases/download/${version}/lsp-plugins-src-${version}.tar.gz";
--    sha256 = "sha256-yohg3Ka/see8q6NCwVPl/F06AlyR22akQz43gp+1kck=";
-+    url = "https://github.com/lsp-plugins/lsp-plugins/releases/download/${finalAttrs.version}/lsp-plugins-src-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-yohg3Ka/see8q6NCwVPl/F06AlyR22akQz43gp+1kck=";
-   };
- 
-   # By default, GStreamer plugins are installed right alongside GStreamer itself
-@@ -32,47 +37,45 @@ stdenv.mkDerivation rec {
-       --replace-fail '$(shell pkg-config --variable=pluginsdir gstreamer-1.0)' '$(LIBDIR)/gstreamer-1.0'
-   '';
- 
+-  libsndfile,
+-  lv2,
+-  php,
+-  pkg-config,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "lsp-plugins";
+-  version = "1.2.20";
+-
 -  outputs = [
 -    "out"
 -    "dev"
 -    "doc"
 -  ];
 -
-   nativeBuildInputs = [
-+    php
-     pkg-config
--    (php.withExtensions (_: [ ]))
--    makeWrapper
-   ];
-+
-   buildInputs = [
--    gst_all_1.gstreamer
-+    cairo
-     gst_all_1.gst-plugins-base
-+    gst_all_1.gstreamer
-     jack2
--    libsndfile
--    libGLU
--    libGL
--    lv2
+-  src = fetchurl {
+-    url = "https://github.com/lsp-plugins/lsp-plugins/releases/download/${finalAttrs.version}/lsp-plugins-src-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-yohg3Ka/see8q6NCwVPl/F06AlyR22akQz43gp+1kck=";
+-  };
+-
+-  # By default, GStreamer plugins are installed right alongside GStreamer itself
+-  # We can't do that in Nixpkgs, so lets install it to $out/lib like other plugins
+-  postPatch = ''
+-    substituteInPlace modules/lsp-plugin-fw/src/Makefile \
+-      --replace-fail '$(shell pkg-config --variable=pluginsdir gstreamer-1.0)' '$(LIBDIR)/gstreamer-1.0'
+-  '';
+-
+-  nativeBuildInputs = [
+-    php
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
 -    cairo
-     ladspaH
+-    gst_all_1.gst-plugins-base
+-    gst_all_1.gstreamer
+-    jack2
+-    ladspaH
+-    libGL
+-    libGLU
+-    libXrandr
+-    libsndfile
+-    lv2
+-  ];
+-
+-  makeFlags = [
+-    "ETCDIR=${placeholder "out"}/etc"
+-    "PREFIX=${placeholder "out"}"
+-    "SHAREDDIR=${placeholder "out"}/share"
+-  ];
+-
+-  env.NIX_CFLAGS_COMPILE = "-DLSP_NO_EXPERIMENTAL";
+-
+-  configurePhase = ''
+-    runHook preConfigure
+-
+-    make $makeFlags config
+-
+-    runHook postConfigure
+-  '';
+-
+-  doCheck = true;
+-
+-  enableParallelBuilding = true;
+-
+-  meta = {
+-    description = "Collection of open-source audio plugins";
+-    longDescription = ''
+-      Compatible with the following formats:
+-
+-      - CLAP - set of plugins for Clever Audio Plugins API
+-      - LADSPA - set of plugins for Linux Audio Developer's Simple Plugin API
+-      - LV2 - set of plugins and UIs for Linux Audio Developer's Simple Plugin API (LADSPA) version 2
+-      - LinuxVST - set of plugins and UIs for Steinberg's VST 2.4 format ported on GNU/Linux Platform
+-      - JACK - Standalone versions for JACK Audio connection Kit with UI
+-
+-      Contains the following plugins (https://lsp-plug.in/?page=plugins)
+-
+-      Equalizers:
+-      - Fliter
+-      - Graphic Equalizer
+-      - Parametric Equalizer
+-      Dynamic Processing:
+-      - Compressor
+-      - Dynamic Processor
+-      - Expander
+-      - Gate
+-      - Limiter
+-      Multiband Dynamic Processing:
+-      - GOTT Compressor
+-      - Multiband Compressor
+-      - Multiband Dynamics Processor
+-      - Multiband Expander
+-      - Multiband Gate
+-      - Multiband Limiter
+-      Convolution / Reverb processing:
+-      - Impulse Responses
+-      - Impulse Reverb
+-      - Room Builder
+-      Delay Effects:
+-      - Artistic Delay
+-      - Compensation Delay
+-      - Slap-back Delay
+-      Analyzers:
+-      - Oscilloscope
+-      - Phase Detector
+-      - Spectrum Analyzer
+-      Multiband Processing:
+-      - Crossover
+-      Samplers:
+-      - Multisampler
+-      - Sampler
+-      Generators / Oscillators:
+-      - Noise Generator
+-      - Oscillator
+-      Utilitary Plugins:
+-      - A/B Test Plugin
+-      - Flanger
+-      - Latency Meter
+-      - Loudness Compensator
+-      - Mixer
+-      - Profiler
+-      - Surge Filter
+-      - Trigger
+-    '';
+-    homepage = "https://lsp-plug.in";
+-    changelog = "https://github.com/lsp-plugins/lsp-plugins/releases/tag/${finalAttrs.version}";
+-    maintainers = with lib.maintainers; [
+-      magnetophon
+-      PowerUser64
+-    ];
+-    license = lib.licenses.gpl2;
+-    platforms = lib.platforms.linux;
+-  };
+-})
+diff --git a/pkgs/by-name/ls/lsp-plugins/package.nix b/pkgs/by-name/ls/lsp-plugins/package.nix
+new file mode 100644
+index 000000000000..02a3f8f0b6b9
+--- /dev/null
++++ b/pkgs/by-name/ls/lsp-plugins/package.nix
+@@ -0,0 +1,151 @@
++{
++  lib,
++  stdenv,
++  cairo,
++  fetchurl,
++  gst_all_1,
++  jack2,
++  ladspaH,
++  libGL,
++  libGLU,
++  libXrandr,
++  libsndfile,
++  lv2,
++  php82,
++  pkg-config,
++}:
++
++let
++  php = php82;
++in
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "lsp-plugins";
++  version = "1.2.20";
++
++  outputs = [
++    "out"
++    "dev"
++    "doc"
++  ];
++
++  src = fetchurl {
++    url = "https://github.com/lsp-plugins/lsp-plugins/releases/download/${finalAttrs.version}/lsp-plugins-src-${finalAttrs.version}.tar.gz";
++    hash = "sha256-yohg3Ka/see8q6NCwVPl/F06AlyR22akQz43gp+1kck=";
++  };
++
++  # By default, GStreamer plugins are installed right alongside GStreamer itself
++  # We can't do that in Nixpkgs, so lets install it to $out/lib like other plugins
++  postPatch = ''
++    substituteInPlace modules/lsp-plugin-fw/src/Makefile \
++      --replace-fail '$(shell pkg-config --variable=pluginsdir gstreamer-1.0)' '$(LIBDIR)/gstreamer-1.0'
++  '';
++
++  nativeBuildInputs = [
++    php
++    pkg-config
++  ];
++
++  buildInputs = [
++    cairo
++    gst_all_1.gst-plugins-base
++    gst_all_1.gstreamer
++    jack2
++    ladspaH
 +    libGL
 +    libGLU
-     libXrandr
++    libXrandr
 +    libsndfile
 +    lv2
-   ];
- 
-   makeFlags = [
--    "PREFIX=${placeholder "out"}"
-     "ETCDIR=${placeholder "out"}/etc"
++  ];
++
++  makeFlags = [
++    "ETCDIR=${placeholder "out"}/etc"
 +    "PREFIX=${placeholder "out"}"
-     "SHAREDDIR=${placeholder "out"}/share"
-   ];
- 
-   env.NIX_CFLAGS_COMPILE = "-DLSP_NO_EXPERIMENTAL";
- 
-   configurePhase = ''
--    make config PREFIX=${placeholder "out"}
++    "SHAREDDIR=${placeholder "out"}/share"
++  ];
++
++  env.NIX_CFLAGS_COMPILE = "-DLSP_NO_EXPERIMENTAL";
++
++  configurePhase = ''
 +    runHook preConfigure
 +
 +    make $makeFlags config
 +
 +    runHook postConfigure
-   '';
- 
-   doCheck = true;
- 
-   enableParallelBuilding = true;
- 
--  meta = with lib; {
++  '';
++
++  doCheck = true;
++
++  enableParallelBuilding = true;
++
 +  meta = {
-     description = "Collection of open-source audio plugins";
-     longDescription = ''
-       Compatible with the following formats:
-@@ -133,11 +136,12 @@ stdenv.mkDerivation rec {
-       - Trigger
-     '';
-     homepage = "https://lsp-plug.in";
--    maintainers = with maintainers; [
++    description = "Collection of open-source audio plugins";
++    longDescription = ''
++      Compatible with the following formats:
++
++      - CLAP - set of plugins for Clever Audio Plugins API
++      - LADSPA - set of plugins for Linux Audio Developer's Simple Plugin API
++      - LV2 - set of plugins and UIs for Linux Audio Developer's Simple Plugin API (LADSPA) version 2
++      - LinuxVST - set of plugins and UIs for Steinberg's VST 2.4 format ported on GNU/Linux Platform
++      - JACK - Standalone versions for JACK Audio connection Kit with UI
++
++      Contains the following plugins (https://lsp-plug.in/?page=plugins)
++
++      Equalizers:
++      - Fliter
++      - Graphic Equalizer
++      - Parametric Equalizer
++      Dynamic Processing:
++      - Compressor
++      - Dynamic Processor
++      - Expander
++      - Gate
++      - Limiter
++      Multiband Dynamic Processing:
++      - GOTT Compressor
++      - Multiband Compressor
++      - Multiband Dynamics Processor
++      - Multiband Expander
++      - Multiband Gate
++      - Multiband Limiter
++      Convolution / Reverb processing:
++      - Impulse Responses
++      - Impulse Reverb
++      - Room Builder
++      Delay Effects:
++      - Artistic Delay
++      - Compensation Delay
++      - Slap-back Delay
++      Analyzers:
++      - Oscilloscope
++      - Phase Detector
++      - Spectrum Analyzer
++      Multiband Processing:
++      - Crossover
++      Samplers:
++      - Multisampler
++      - Sampler
++      Generators / Oscillators:
++      - Noise Generator
++      - Oscillator
++      Utilitary Plugins:
++      - A/B Test Plugin
++      - Flanger
++      - Latency Meter
++      - Loudness Compensator
++      - Mixer
++      - Profiler
++      - Surge Filter
++      - Trigger
++    '';
++    homepage = "https://lsp-plug.in";
 +    changelog = "https://github.com/lsp-plugins/lsp-plugins/releases/tag/${finalAttrs.version}";
 +    maintainers = with lib.maintainers; [
-       magnetophon
-       PowerUser64
-     ];
--    license = licenses.gpl2;
--    platforms = platforms.linux;
++      magnetophon
++      PowerUser64
++    ];
 +    license = lib.licenses.gpl2;
 +    platforms = lib.platforms.linux;
-   };
--}
++  };
 +})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 16033ebe4656..195ad84ee6d9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14823,8 +14823,6 @@ with pkgs;
+     portaudio = null;
+   };
+ 
+-  lsp-plugins = callPackage ../applications/audio/lsp-plugins { php = php82; };
+-
+   luminanceHDR = libsForQt5.callPackage ../applications/graphics/luminance-hdr { };
+ 
+   luddite = with python3Packages; toPythonApplication luddite;

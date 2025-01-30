@@ -1,57 +1,38 @@
 From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hyprland: 0.47.0 -> 0.47.1
-Date: Thu, 30 Jan 2025 09:29:07 +0000
-Message-ID: <377929.patch.65ea5685c324@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] aquamarine: 0.7.1 -> 0.7.2
+Date: Thu, 30 Jan 2025 09:29:08 +0000
+Message-ID: <377929.patch.c4af3ef1404b@nixpkgs.nixlore.dev>
 In-Reply-To: <377929@nixpkgs.nixlore.dev>
 References: <377929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377929/commits/65ea5685c324a2c4cc6a284671dd6093415f1013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377929/commits/c4af3ef1404b3085daa33a11124e8eabbbbf5e7d
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hy/hyprland/info.json   | 10 +++++-----
- pkgs/by-name/hy/hyprland/package.nix |  4 ++--
- 2 files changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/aq/aquamarine/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/hy/hyprland/info.json b/pkgs/by-name/hy/hyprland/info.json
-index e77644544c14..942daa22e053 100644
---- a/pkgs/by-name/hy/hyprland/info.json
-+++ b/pkgs/by-name/hy/hyprland/info.json
-@@ -1,7 +1,7 @@
- {
--  "branch": "main",
--  "commit_hash": "04ac46c54357278fc68f0a95d26347ea0db99496",
--  "commit_message": "version: bump to 0.47.0",
--  "date": "2025-01-27",
--  "tag": "v0.47.0"
-+  "branch": "v0.47.1-b",
-+  "commit_hash": "75dff7205f6d2bd437abfb4196f700abee92581a",
-+  "commit_message": "version: bump to 0.47.1",
-+  "date": "2025-01-29",
-+  "tag": "v0.47.1"
- }
-diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
-index 2b1c9475c2e5..96493d63a36f 100644
---- a/pkgs/by-name/hy/hyprland/package.nix
-+++ b/pkgs/by-name/hy/hyprland/package.nix
-@@ -86,14 +86,14 @@ assert assertMsg (!hidpiXWayland)
- 
- customStdenv.mkDerivation (finalAttrs: {
-   pname = "hyprland" + optionalString debug "-debug";
--  version = "0.47.0";
-+  version = "0.47.1";
+diff --git a/pkgs/by-name/aq/aquamarine/package.nix b/pkgs/by-name/aq/aquamarine/package.nix
+index 7e1dfceea806..66197c162d8d 100644
+--- a/pkgs/by-name/aq/aquamarine/package.nix
++++ b/pkgs/by-name/aq/aquamarine/package.nix
+@@ -23,13 +23,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "aquamarine";
+-  version = "0.7.1";
++  version = "0.7.2";
  
    src = fetchFromGitHub {
      owner = "hyprwm";
-     repo = "hyprland";
-     fetchSubmodules = true;
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rxvLiGNRUSVYPFsKIsqEbhxpR0sbWmHoo3azZKQ9fTY=";
-+    hash = "sha256-374Ul6LCnuDdZ7o1xl2lDxTfmwt46K6csf6eniqFRYA=";
+     repo = "aquamarine";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-NbJiiPFnmciji3JHpqF/L0SdMQXKXn+q3Q/D8RjF/ak=";
++    hash = "sha256-ldWD4ci3LcBIfUN41qlBO/oR5chcsRLejMbSW8eH628=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [

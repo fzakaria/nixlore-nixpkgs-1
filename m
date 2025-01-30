@@ -1,15 +1,16 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ocamlPackages: a few fixes for OCaml 5.3
-Date: Thu, 30 Jan 2025 11:24:18 +0000
-Message-ID: <377543.merged.1738236258@nixpkgs.nixlore.dev>
-In-Reply-To: <377543@nixpkgs.nixlore.dev>
-References: <377543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feishin: 1.12.1 -> 1.12.2
+Date: Thu, 30 Jan 2025 11:47:32 +0000
+Message-ID: <377468.c2624272306@nixpkgs.nixlore.dev>
+In-Reply-To: <377468@nixpkgs.nixlore.dev>
+References: <377468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377543
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377468#issuecomment-2624272306
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 006a5f3ee4e07c33d1253070fd2e9e33bc204f1c.
+Successfully created backport PR for `release-24.11`:
+- #377955

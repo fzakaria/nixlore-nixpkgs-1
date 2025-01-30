@@ -1,31 +1,20 @@
-From: "Kamil Serwus" <kserwus@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] androidenv: update to latest
-Date: Thu, 30 Jan 2025 18:35:25 +0000
-Message-ID: <378083.patch.3cb98aa46b04@nixpkgs.nixlore.dev>
-In-Reply-To: <378083@nixpkgs.nixlore.dev>
-References: <378083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] television: 0.9.4 -> 0.10.2
+Date: Thu, 30 Jan 2025 18:36:31 +0000
+Message-ID: <378084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378083/commits/3cb98aa46b047f2a29503c9f63bba5eede7c70eb
-X-GitHub-Login: benys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378084
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Bot-based backport to `release-24.11`, triggered by a label in #378043.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- .../androidenv/compose-android-packages.nix   |     8 +-
- .../examples/shell-with-emulator.nix          |     4 +-
- .../examples/shell-without-emulator.nix       |     2 +-
- .../mobile/androidenv/examples/shell.nix      |     2 +-
- pkgs/development/mobile/androidenv/repo.json  | 17197 ++++++----------
- 5 files changed, 6337 insertions(+), 10876 deletions(-)
-
-[nixlore: this patch is 1124121 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
-diff --git a/pkgs/development/mobile/androidenv/examples/shell-with-emulator.nix b/pkgs/development/mobile/androidenv/examples/shell-with-emulator.nix
-diff --git a/pkgs/development/mobile/androidenv/examples/shell-without-emulator.nix b/pkgs/development/mobile/androidenv/examples/shell-without-emulator.nix
-diff --git a/pkgs/development/mobile/androidenv/examples/shell.nix b/pkgs/development/mobile/androidenv/examples/shell.nix
-diff --git a/pkgs/development/mobile/androidenv/repo.json b/pkgs/development/mobile/androidenv/repo.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/3cb98aa46b047f2a29503c9f63bba5eede7c70eb.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/378084
+base-commit: c3511a3b53b482aa7547c9d1626fd7310c1de1c5

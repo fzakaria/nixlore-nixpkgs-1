@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garage: useFetchCargoVendor
-Date: Thu, 30 Jan 2025 16:37:52 +0000
-Message-ID: <377997.merged.1738255072@nixpkgs.nixlore.dev>
-In-Reply-To: <377997@nixpkgs.nixlore.dev>
-References: <377997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghc9121.doctest: use patch for 9.12 support
+Date: Thu, 30 Jan 2025 16:38:11 +0000
+Message-ID: <378005.merged.1738255091@nixpkgs.nixlore.dev>
+In-Reply-To: <378005@nixpkgs.nixlore.dev>
+References: <378005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377997
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378005
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f4e1f908a6c2579f31376f54bf22ab9e41deb44.
+Merged into haskell-updates as beff42f267f0de1b3de68d1eb6e811cc91afa61c.

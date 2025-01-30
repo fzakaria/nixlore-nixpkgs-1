@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] alass: remove
-Date: Thu, 30 Jan 2025 20:56:40 +0000
-Message-ID: <376639.c2625577997@nixpkgs.nixlore.dev>
-In-Reply-To: <376639@nixpkgs.nixlore.dev>
-References: <376639@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_smartgithg_23.1.3_=E2=86=92_24.1?=
+Date: Thu, 30 Jan 2025 21:04:05 +0000
+Message-ID: <376821.closed.1738271045@nixpkgs.nixlore.dev>
+In-Reply-To: <376821@nixpkgs.nixlore.dev>
+References: <376821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376639#issuecomment-2625577997
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376821
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh sorry, overlooked that it's about two different packages. I don't care for sub-batch anymore, I don't use it.
+Closed.

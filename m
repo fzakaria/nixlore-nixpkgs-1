@@ -1,39 +1,20 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskellPackages: add miso/reflex-dom ghcjs 9.12 to release-haskell
-Date: Thu, 30 Jan 2025 11:46:12 +0000
-Message-ID: <377954.patch.4f6d1dd754b9@nixpkgs.nixlore.dev>
-In-Reply-To: <377954@nixpkgs.nixlore.dev>
-References: <377954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] feishin: 1.12.1 -> 1.12.2
+Date: Thu, 30 Jan 2025 11:47:30 +0000
+Message-ID: <377955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377954/commits/4f6d1dd754b97c13db840105b84219ea12a3f88c
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377955
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/release-haskell.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Bot-based backport to `release-24.11`, triggered by a label in #377468.
 
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 4c44d6624fd3..111fbacd3553 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -504,6 +504,16 @@ let
-                   ;
-               };
- 
-+              haskell.packages.ghc912 = {
-+                inherit (packagePlatforms pkgs.pkgsCross.ghcjs.haskell.packages.ghc912)
-+                  ghc
-+                  hello
-+                  microlens
-+                  miso
-+                  reflex-dom
-+                  ;
-+              };
-+
-               haskell.packages.ghcHEAD = {
-                 inherit (packagePlatforms pkgs.pkgsCross.ghcjs.haskell.packages.ghcHEAD)
-                   ghc
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/377955
+base-commit: af853ce753b4bea33eb9feea8973f3e4a0d5bd9b

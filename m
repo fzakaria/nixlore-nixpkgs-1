@@ -1,55 +1,15 @@
-From: "Taverius" <Taverius@users.noreply.github.com>
+From: "wizardlink" <wizardlink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_vector_0.43.1_=E2=86=92_0.44?=
-Date: Thu, 30 Jan 2025 04:28:54 +0000
-Message-ID: <377890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmms: 1.2.2 -> 0-unstable-2025-01-28
+Date: Thu, 30 Jan 2025 04:30:36 +0000
+Message-ID: <377643.c2623494522@nixpkgs.nixlore.dev>
+In-Reply-To: <377643@nixpkgs.nixlore.dev>
+References: <377643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377890
-X-GitHub-Login: Taverius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377643#issuecomment-2623494522
+X-GitHub-Login: wizardlink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (25.05)
-
-### Package name
-
-vector
-
-### Upstream version
-
-0.44
-
-### Nixpkgs version
-
-0.43.1
-
-### Changelog
-
-https://vector.dev/releases/0.44.0/
-
-### Notify maintainers
-
-@thoughtpolice @happysalada 
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/377890
+I'm honestly not too sure about the `withOptionals` argument I require here, because `lmms` without the optional dependencies doesn't even has ALSA support, but at the same time, packing a wine derivation seems quite expensive for a package. So defining the limits of "optional" for a NixOS package seems tough here for me.

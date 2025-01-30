@@ -1,50 +1,46 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pagefind: fetchCargoTarball -> fetchCargoVendor
-Date: Thu, 30 Jan 2025 09:45:31 +0000
-Message-ID: <377933.patch.dbac67058db9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pagefind: fix build
+Date: Thu, 30 Jan 2025 09:45:32 +0000
+Message-ID: <377933.patch.a8679565c3d6@nixpkgs.nixlore.dev>
 In-Reply-To: <377933@nixpkgs.nixlore.dev>
 References: <377933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377933/commits/dbac67058db9c520e277727d00d2d607299b8d6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377933/commits/a8679565c3d6626bd77a6f2a1510fb1518e61458
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cargo 1.84.0 seems to have changed the output format of cargo vendor
-again, once again invalidating fetchCargoTarball FOD hashes.  It's
-time to fix this once and for all, switching across the board to
-fetchCargoVendor, which is not dependent on cargo vendor's output
-format.
 ---
- pkgs/applications/misc/pagefind/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/pagefind/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/misc/pagefind/default.nix b/pkgs/applications/misc/pagefind/default.nix
-index f0096de5ae09..6b9b6046d4f1 100644
+index 6b9b6046d4f1..fd8505d21977 100644
 --- a/pkgs/applications/misc/pagefind/default.nix
 +++ b/pkgs/applications/misc/pagefind/default.nix
-@@ -41,7 +41,8 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-NIEiXwuy8zuUDxPsD4Hiq3x4cOG3VM+slfNIBSJU2Mk=";
-   };
+@@ -82,8 +82,9 @@ rustPlatform.buildRustPackage rec {
  
--  cargoHash = "sha256-dfE4pfArW9hTPi7LCC9l274dNd1r0RAh50cciUGnv58=";
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-e1JSK8RnBPGcAmgxJZ7DaYhMMaUqO412S9YvaqXll3E=";
+     # patch a build-time dependency download
+     (
+-      cd $cargoDepsCopy/lindera-unidic
+-      oldHash=$(sha256sum build.rs | cut -d " " -f 1)
++      realpath $cargoDepsCopy/* | grep lindera-unidic # debug for when version number changes
++      cd $cargoDepsCopy/lindera-unidic-0.32.2
++      #oldHash=$(sha256sum build.rs | cut -d " " -f 1)
  
-   env.npmDeps_web_js = fetchNpmDeps {
-     name = "npm-deps-web-js";
-@@ -58,10 +59,10 @@ rustPlatform.buildRustPackage rec {
-     src = "${src}/pagefind_ui/modular";
-     hash = "sha256-O0RqZUsRFtByxMQdwNGNcN38Rh+sDqqNo9YlBcrnsF4=";
-   };
--  env.cargoDeps_web = rustPlatform.fetchCargoTarball {
-+  env.cargoDeps_web = rustPlatform.fetchCargoVendor {
-     name = "cargo-deps-web";
-     src = "${src}/pagefind_web/";
--    hash = "sha256-vDkVXyDePKgYTYE5ZTLLfOHwPYfgaqP9p5/fKCQQi0g=";
-+    hash = "sha256-xFVMWX3q3za1w8v58Eysk6vclPd4qpCuQMjMcwwHoh0=";
-   };
+       # serve lindera-unidic on localhost vacant port
+       httplz_port="${
+@@ -102,8 +103,9 @@ rustPlatform.buildRustPackage rec {
+           "https://dlwqk3ibdg1xh.cloudfront.net/unidic-mecab-2.1.2.tar.gz" \
+           "http://localhost:$httplz_port/unidic-mecab-2.1.2.tar.gz"
  
-   postPatch = ''
+-      newHash=$(sha256sum build.rs | cut -d " " -f 1)
+-      substituteInPlace .cargo-checksum.json --replace-fail $oldHash $newHash
++      # not needed with useFetchCargoVendor=true, but kept in case it is required again
++      #newHash=$(sha256sum build.rs | cut -d " " -f 1)
++      #substituteInPlace .cargo-checksum.json --replace-fail $oldHash $newHash
+     )
+   '';
+ 

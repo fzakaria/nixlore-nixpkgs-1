@@ -1,62 +1,35 @@
-From: "dzmitry-lahoda" <dzmitry@lahoda.pro>
+From: "Joeal Subash" <joeal.subash@cern.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] lsh: init at 1.3.3
-Date: Thu, 30 Jan 2025 22:44:56 +0000
-Message-ID: <378144.patch.fe5f8c7a64f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] maintainers: add bashsu
+Date: Thu, 30 Jan 2025 22:44:57 +0000
+Message-ID: <378144.patch.de603b800781@nixpkgs.nixlore.dev>
 In-Reply-To: <378144@nixpkgs.nixlore.dev>
 References: <378144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378144/commits/fe5f8c7a64f1fba18d383b17f566a2627e8919bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378144/commits/de603b8007817d800cf39d38e36ad44b6de3dd79
 X-GitHub-Login: coat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ls/lsh/package.nix | 24 ++++++++++++++++++++++++
- pkgs/top-level/aliases.nix      |  1 -
- 2 files changed, 24 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/ls/lsh/package.nix
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/ls/lsh/package.nix b/pkgs/by-name/ls/lsh/package.nix
-new file mode 100644
-index 000000000000..bfa38767ab47
---- /dev/null
-+++ b/pkgs/by-name/ls/lsh/package.nix
-@@ -0,0 +1,24 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+buildGoModule rec {
-+  pname = "lsh";
-+  version = "1.3.3";
-+  src = fetchFromGitHub {
-+    owner = "latitudesh";
-+    repo = "lsh";
-+    rev = "v${version}";
-+    sha256 = "0YpjG4u+wb4LRWzfTddKFwut0MBzEch+HZijmZiVXpE=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a47dddecf268..9d1d1f3e2b19 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2602,6 +2602,12 @@
+     name = "Wanderson Ferreira";
+     keys = [ { fingerprint = "A3E1 C409 B705 50B3 BF41  492B 5684 0A61 4DBE 37AE"; } ];
+   };
++  bashsu = {
++    name = "Joeal Subash";
++    email = "joeal.subash@cern.ch";
++    github = "joealsubash";
++    githubId = 98759349;
 +  };
-+  vendorHash = "sha256-ogdyzfayleka4Y8x74ZtttD7MaeCl1qP/rQi9x0tMto=";
-+  subPackages = [ "." ];
-+  meta = with lib; {
-+    changelog = "https://github.com/latitudesh/lsh/releases/tag/v${version}";
-+    description = "Command-Line Interface for Latitude.sh";
-+    homepage = "https://github.com/latitudesh/lsh";
-+    license = licenses.mit;
-+    maintainers = [ lib.maintainers.dzmitry-lahoda ];
-+  };
-+}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 2775290c81ae..b70bfc0232ac 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -830,7 +830,6 @@ mapAliases {
-   lobster-two = throw "'lobster-two' has been renamed to/replaced by 'google-fonts'"; # Converted to throw 2024-10-17
-   loc = throw "'loc' has been removed due to lack of upstream maintenance. Consider 'tokei' as an alternative."; # Added 2025-01-25
-   loop = throw "'loop' has been removed due to lack of upstream maintenance"; # Added 2025-01-25
--  lsh = throw "lsh has been removed as it had no maintainer in Nixpkgs and hasn't seen an upstream release in over a decade"; # Added 2024-08-14
-   luna-icons = throw "luna-icons has been removed as it was removed upstream"; # Added 2024-10-29
-   lv_img_conv = throw "'lv_img_conv' has been removed from nixpkgs as it is broken"; # Added 2024-06-18
-   lxd = lib.warnOnInstantiate "lxd has been renamed to lxd-lts" lxd-lts; # Added 2024-04-01
+   bastaynav = {
+     name = "Ivan Bastrakov";
+     email = "bastaynav@proton.me";

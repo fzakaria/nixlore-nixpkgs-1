@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epson-escpr2: 1.2.25 -> 1.2.26
-Date: Thu, 30 Jan 2025 13:41:08 +0000
-Message-ID: <377813.merged.1738244468@nixpkgs.nixlore.dev>
-In-Reply-To: <377813@nixpkgs.nixlore.dev>
-References: <377813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.diffusers: 0.31.0 -> 0.32.2
+Date: Thu, 30 Jan 2025 13:41:11 +0000
+Message-ID: <377962.r2583941874@nixpkgs.nixlore.dev>
+In-Reply-To: <377962@nixpkgs.nixlore.dev>
+References: <377962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377813
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377962#pullrequestreview-2583941874
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06d633e659b6bf004b309018d1edfa2a7a7010ae.
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

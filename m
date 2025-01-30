@@ -1,47 +1,92 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nayeko" <nayeko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sipp: 3.6.1 -> 3.7.3-unstable-2025-01-22
-Date: Thu, 30 Jan 2025 12:57:31 +0000
-Message-ID: <377965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sipp: 3.6.1 -> 3.7.3-unstable-2025-01-22
+Date: Thu, 30 Jan 2025 12:57:32 +0000
+Message-ID: <377965.patch.72dd50b0ee7a@nixpkgs.nixlore.dev>
+In-Reply-To: <377965@nixpkgs.nixlore.dev>
+References: <377965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377965/commits/72dd50b0ee7a993be91dc428ef8e1de7f56ef5a9
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #377959
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/si/sipp/package.nix | 32 +++++++++++++++-----------------
+ 1 file changed, 15 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377965
-base-commit: fc04e24292037cb62c71faed8b0eeb61ad2f536a
+diff --git a/pkgs/by-name/si/sipp/package.nix b/pkgs/by-name/si/sipp/package.nix
+index 7ad501f87bdb..3f715baabcee 100644
+--- a/pkgs/by-name/si/sipp/package.nix
++++ b/pkgs/by-name/si/sipp/package.nix
+@@ -1,30 +1,27 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
+   ncurses,
+   libpcap,
+   cmake,
+   openssl,
+-  git,
+   lksctp-tools,
+ }:
+ 
+-stdenv.mkDerivation rec {
+-  version = "3.6.1";
++stdenv.mkDerivation (finalAttrs: {
+   pname = "sipp";
++  version = "3.7.3-unstable-2025-01-22";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/SIPp/${pname}/releases/download/v${version}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-alYOg6/5gvMx3byt+zvVMMWJbNW3V91utoITPMhg7LE=";
++  src = fetchFromGitHub {
++    owner = "SIPp";
++    repo = "sipp";
++    rev = "464cf74c7321069b51c10f0c37f19ba16c2e7138";
++    hash = "sha256-mloeBKgDXmsa/WAUhlDsgNdhK8dpisGf3ti5UQQchJ8=";
++    leaveDotGit = true;
+   };
+ 
+-  postPatch = ''
+-    cp version.h src/version.h
+-  '';
+-
+   cmakeFlags = [
+-    "-DUSE_GSL=1"
+     "-DUSE_PCAP=1"
+     "-DUSE_SSL=1"
+     "-DUSE_SCTP=${if stdenv.hostPlatform.isLinux then "1" else "0"}"
+@@ -32,23 +29,24 @@ stdenv.mkDerivation rec {
+     # file RPATH_CHANGE could not write new RPATH
+     "-DCMAKE_SKIP_BUILD_RPATH=ON"
+   ];
++
+   enableParallelBuilding = true;
+ 
+   nativeBuildInputs = [
+     cmake
+-    git
+   ];
++
+   buildInputs = [
+     ncurses
+     libpcap
+     openssl
+   ] ++ lib.optional (stdenv.hostPlatform.isLinux) lksctp-tools;
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "http://sipp.sf.net";
+     description = "SIPp testing tool";
+     mainProgram = "sipp";
+-    license = licenses.gpl3;
+-    platforms = platforms.unix;
++    license = lib.licenses.gpl3;
++    platforms = lib.platforms.unix;
+   };
+-}
++})

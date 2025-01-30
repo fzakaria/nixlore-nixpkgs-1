@@ -1,15 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.jsonschema-spec: 0.3.3 -> 0.3.4
-Date: Thu, 30 Jan 2025 19:28:33 +0000
-Message-ID: <378060.merged.1738265313@nixpkgs.nixlore.dev>
-In-Reply-To: <378060@nixpkgs.nixlore.dev>
-References: <378060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups-brother-dcp1610wlpr: init at 3.0.1-1
+Date: Thu, 30 Jan 2025 19:30:51 +0000
+Message-ID: <378091.rc1936173029@nixpkgs.nixlore.dev>
+In-Reply-To: <378091.patch.c95bddf8dca0@nixpkgs.nixlore.dev>
+References: <378091@nixpkgs.nixlore.dev> <378091.patch.c95bddf8dca0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378060
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378091#discussion_r1936173029
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c314e778e8a283c9c04e698e442d28f3ad7e7528.
+> diff --git a/pkgs/by-name/cu/cups-brother-dcp1610wlpr/package.nix b/pkgs/by-name/cu/cups-brother-dcp1610wlpr/package.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +      }
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "http://www.brother.com/";
+> +    description = "Brother DCP-1610W printer driver";
+> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+> +    license = lib.licenses.unfree;
+
+```suggestion
+    license = lib.licenses.unfreeRedistributable;
+```
+> Brother grants User a non-exclusive license: to reproduce and/or distribute (via Internet or in any other manner) the Software. Further, Brother grants User a non-exclusive license to modify, alter, translate or otherwise prepare derivative works of the Software and to reproduce and distribute (via Internet or in any other manner) such modification, alteration, translation or other derivative works for any purpose.

@@ -1,12 +1,12 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] chip-ota-provider-app: init at 2024.7.2
-Date: Thu, 30 Jan 2025 13:36:55 +0000
-Message-ID: <377902.rc1935625580@nixpkgs.nixlore.dev>
-In-Reply-To: <377902.patch.a027db8654ae@nixpkgs.nixlore.dev>
-References: <377902@nixpkgs.nixlore.dev> <377902.patch.a027db8654ae@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jan 2025 13:37:12 +0000
+Message-ID: <377902.rc1935626012@nixpkgs.nixlore.dev>
+In-Reply-To: <377902.rc1935625580@nixpkgs.nixlore.dev>
+References: <377902@nixpkgs.nixlore.dev> <377902.rc1935625580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377902#discussion_r1935625580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377902#discussion_r1935626012
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    chmod u+wx $out/bin/chip-ota-provider-app
 > +  '';
 
-add runHook preInstall,postInstall
+Can also probably use `install` or `installBin`

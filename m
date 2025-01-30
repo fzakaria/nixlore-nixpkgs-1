@@ -1,140 +1,34 @@
-From: "Joeal Subash" <joeal.subash@cern.ch>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] ipbus-uhal: init at 2.8.16
+Subject: [PATCH 1/1] nodejs_20: 20.18.1 -> 20.18.2
 Date: Thu, 30 Jan 2025 22:44:58 +0000
-Message-ID: <378144.patch.f374f64b786d@nixpkgs.nixlore.dev>
-In-Reply-To: <378144@nixpkgs.nixlore.dev>
-References: <378144@nixpkgs.nixlore.dev>
+Message-ID: <378145.patch.338dc372dd4a@nixpkgs.nixlore.dev>
+In-Reply-To: <378145@nixpkgs.nixlore.dev>
+References: <378145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378144/commits/f374f64b786d0cc6dd54e70f3faa73fb49c815fa
-X-GitHub-Login: coat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378145/commits/338dc372dd4a5b5516025ce9469b8c7c6b136eb1
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: aucub <78630225+aucub@users.noreply.github.com>
-
-ipbus-uhal: init at 2.8.16 : removed old git source; not using "with lib" anymore; empty maintainers added
-
-Co-authored-by: Leah Amelia Chen <github@acc.pluie.me>
-
-Co-authored-by: Leah Amelia Chen <github@acc.pluie.me>
-
-ipbus-uhal: init at 2.8.16 - remove pkgs.distutils and enableParallelBuilding
-
-ipbus-uhal: init at 2.8.16 - re-add python3.pkgs.distutil after local build failure, fixed after adding
-
-adding suggestions by FliegendeWurst
-
-undoing some changes to allow installation; installation did'nt work with previous commit
-
-fixing merge conflict
-
-Co-authored-by: Arne Keller <arne.keller@posteo.de>
-
-fix multiple strings
-
-pre and postInstall hooks added
-
-removing python stuff.
-
-remove python stuff
-
-using new shorthand
-
-patching in pacakge.nix instead
-
-changes to fix error when testing
-
-removing unecessary patch
-
-usign new tag format for fetchFromGitHub
-
-sticking to boost1.86; ipbus-uhal ioservice dependence
-
-Fixing Formatting using nixpkgs
+(cherry picked from commit 0be1c4a91b883367b9e2659a2172b5761f7e3296)
 ---
- pkgs/by-name/ip/ipbus-uhal/package.nix | 74 ++++++++++++++++++++++++++
- 1 file changed, 74 insertions(+)
- create mode 100644 pkgs/by-name/ip/ipbus-uhal/package.nix
+ pkgs/development/web/nodejs/v20.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ip/ipbus-uhal/package.nix b/pkgs/by-name/ip/ipbus-uhal/package.nix
-new file mode 100644
-index 000000000000..52292115695d
---- /dev/null
-+++ b/pkgs/by-name/ip/ipbus-uhal/package.nix
-@@ -0,0 +1,74 @@
-+{
-+  lib,
-+  stdenv,
-+  bash,
-+  cacert,
-+  boost186,
-+  pugixml,
-+  python3,
-+  python3Packages,
-+  fetchFromGitHub,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ipbus-uhal";
-+  version = "2.8.16";
-+  src = fetchFromGitHub {
-+    owner = "ipbus";
-+    repo = "ipbus-software";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-R+a9VmONyWh3BEYoMjRcXKv+3HaNcKbJDnYH1hXHdPg=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cacert
-+    (python3.withPackages (ps: [
-+      ps.distutils
-+      ps.pybind11
-+    ]))
-+  ];
-+  buildInputs = [
-+    boost186
-+    pugixml
-+    python3.pkgs.distutils
-+    python3.pkgs.pybind11
-+  ];
-+  postPatch = ''
-+    substituteInPlace config/Makefile.macros --replace-fail \
-+      'SHELL := /bin/bash' ""
-+    patchShebangs --build uhal/config/install.sh
-+    patchShebangs --build uhal/tests/setup.sh
-+    patchShebangs --build scripts/doxygen/api_uhal.sh
-+    patchShebangs --build config/progress.sh
-+    patchShebangs --build config/Makefile.macros
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-+  makeFlags = [
-+    "Set=uhal"
-+    "CXX=${stdenv.cc.targetPrefix}c++"
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/{bin,include}
-+    make Set=uhal install prefix=$out/bin includedir=$out/include
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Software which pairs with ipbus-firmware";
-+    longDescription = ''
-+      Software that provide a reliable high-performance
-+      control link for particle-physics or other electronics,
-+      by implementing a simple A32/D32 control protocol
-+      for reading and modifying memory-mapped resources
-+      within FPGA-based hardware devices.
-+    '';
-+    platforms = lib.platforms.linux;
-+    homepage = "https://ipbus.web.cern.ch/";
-+    maintainers = [ lib.maintainers.bashsu ];
-+    mainProgram = "ipbus-uhal";
-+  };
-+})
+diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
+index b0afedff7f98..8cc82cea4e40 100644
+--- a/pkgs/development/web/nodejs/v20.nix
++++ b/pkgs/development/web/nodejs/v20.nix
+@@ -18,8 +18,8 @@ let
+ in
+ buildNodejs {
+   inherit enableNpm;
+-  version = "20.18.1";
+-  sha256 = "91df43f8ab6c3f7be81522d73313dbdd5634bbca228ef0e6d9369fe0ab8cccd0";
++  version = "20.18.2";
++  sha256 = "69bf81b70f3a95ae0763459f02860c282d7e3a47567c8afaf126cc778176a882";
+   patches = [
+     ./configure-emulator.patch
+     ./configure-armv6-vfpv2.patch

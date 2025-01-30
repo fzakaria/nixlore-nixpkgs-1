@@ -1,15 +1,15 @@
-From: "oskardotglobal" <oskardotglobal@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tombl: init at 0.2.3
-Date: Thu, 30 Jan 2025 16:50:01 +0000
-Message-ID: <368329.c2625038073@nixpkgs.nixlore.dev>
-In-Reply-To: <368329@nixpkgs.nixlore.dev>
-References: <368329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jbig2enc: 0.29.0 -> 0.30.0
+Date: Thu, 30 Jan 2025 22:44:58 +0000
+Message-ID: <368082.merged.1738277098@nixpkgs.nixlore.dev>
+In-Reply-To: <368082@nixpkgs.nixlore.dev>
+References: <368082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368329#issuecomment-2625038073
-X-GitHub-Login: oskardotglobal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368082
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, Git decided to squash all of Nixpkgs into one commit which Github didn't like & I can't reopen this PR, I've gone ahead and created #378056
+Merged into master as d05ea0917e59bf89e2258ac2008c8c4d84655632.

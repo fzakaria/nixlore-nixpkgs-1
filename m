@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.atlassian-python-api: 3.41.16 -> 3.41.19
-Date: Thu, 30 Jan 2025 19:27:31 +0000
-Message-ID: <378100.patch.4727c8aa8422@nixpkgs.nixlore.dev>
-In-Reply-To: <378100@nixpkgs.nixlore.dev>
-References: <378100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.jsonschema-spec: 0.3.3 -> 0.3.4
+Date: Thu, 30 Jan 2025 19:28:33 +0000
+Message-ID: <378060.merged.1738265313@nixpkgs.nixlore.dev>
+In-Reply-To: <378060@nixpkgs.nixlore.dev>
+References: <378060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378100/commits/4727c8aa842290fd27f09473e54adf5777b20a7a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378060
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/atlassian-python-api/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/atlassian-python-api/default.nix b/pkgs/development/python-modules/atlassian-python-api/default.nix
-index 1ef1de36a0eb..5d477a3ec13c 100644
---- a/pkgs/development/python-modules/atlassian-python-api/default.nix
-+++ b/pkgs/development/python-modules/atlassian-python-api/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "atlassian-python-api";
--  version = "3.41.16";
-+  version = "3.41.19";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "atlassian-api";
-     repo = pname;
-     tag = version;
--    hash = "sha256-HhFGM8EPGCT3WqVf6WP6VvwsppvzFvHg+ys7GhUUwW0=";
-+    hash = "sha256-i++I3sloBp0v+kB1mmS/CSlSpjOvaFYDTBh+FZr2NS0=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as c314e778e8a283c9c04e698e442d28f3ad7e7528.

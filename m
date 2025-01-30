@@ -1,37 +1,67 @@
 From: "Julian Kuhn" <juliankuhn06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add juli0604
-Date: Thu, 30 Jan 2025 16:38:52 +0000
-Message-ID: <378055.patch.556899e3cf21@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] alertmanager-gotify-bridge: init at 2.3.2
+Date: Thu, 30 Jan 2025 16:38:53 +0000
+Message-ID: <378055.patch.6ff535311243@nixpkgs.nixlore.dev>
 In-Reply-To: <378055@nixpkgs.nixlore.dev>
 References: <378055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378055/commits/556899e3cf2170d7e3b67c86f754e900e9d9a01c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378055/commits/6ff53531124379af406a9ce9218fc87f57c25d2e
 X-GitHub-Login: juli0604
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .../al/alertmanager-gotify-bridge/package.nix | 42 +++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/al/alertmanager-gotify-bridge/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 9d1d1f3e2b19..b5cf70fb2b1d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11596,6 +11596,14 @@
-     githubId = 79042825;
-     name = "Jan Kremer";
-   };
-+  juli0604 = {
-+    name = "Julian Kuhn";
-+    email = "juliankuhn06@gmail.com";
-+    matrix = "@julian:matrix.epiccraft-mc.de";
-+    github = "juli0604";
-+    githubId = 62934740;
-+    keys = [ { fingerprint = "E9C6 44C7 F6AA A865 4CB9  2723 22C8 B0CE B9AC 4AFF"; } ];
+diff --git a/pkgs/by-name/al/alertmanager-gotify-bridge/package.nix b/pkgs/by-name/al/alertmanager-gotify-bridge/package.nix
+new file mode 100644
+index 000000000000..09e19960b121
+--- /dev/null
++++ b/pkgs/by-name/al/alertmanager-gotify-bridge/package.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
++}:
++buildGoModule rec {
++  pname = "alertmanager-gotify-bridge";
++  version = "2.3.2";
++
++  src = fetchFromGitHub {
++    owner = "DRuggeri";
++    repo = "alertmanager_gotify_bridge";
++    tag = "v${version}";
++    hash = "sha256-jG4SC+go6ZxdV1RtLJjZdL4I8jLayY5JKK8mlMDD2pE=";
 +  };
-   JulianFP = {
-     name = "Julian Partanen";
-     github = "JulianFP";
++
++  vendorHash = "sha256-EjsfY8Ys0Fd99sx7OsZ2jcstdVloqDQQj5xfoIVSX9E=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.Version=${version}"
++  ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgram = "${placeholder "out"}/bin/alertmanager_gotify_bridge";
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Bridge between Prometheus AlertManager and a Gotify server";
++    homepage = "https://github.com/DRuggeri/alertmanager_gotify_bridge";
++    changelog = "https://github.com/DRuggeri/alertmanager_gotify_bridge/releases/tag/v${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ juli0604 ];
++    mainProgram = "alertmanager_gotify_bridge";
++  };
++}

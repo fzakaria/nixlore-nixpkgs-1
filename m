@@ -1,15 +1,29 @@
-From: "linuxmobile" <linuxmobile@users.noreply.github.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fum: 0.4.3 -> 0.6.4
-Date: Thu, 30 Jan 2025 18:59:34 +0000
-Message-ID: <378094.c2625330581@nixpkgs.nixlore.dev>
-In-Reply-To: <378094@nixpkgs.nixlore.dev>
-References: <378094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snarkos: 2.2.7 -> 4.13.1
+Date: Thu, 30 Jan 2025 18:59:36 +0000
+Message-ID: <378092.rc1936137345@nixpkgs.nixlore.dev>
+In-Reply-To: <378092.r2584778687@nixpkgs.nixlore.dev>
+References: <378092@nixpkgs.nixlore.dev> <378092.r2584778687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378094#issuecomment-2625330581
-X-GitHub-Login: linuxmobile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378092#discussion_r1936137345
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bad PR, sorry. Current PR is here: https://github.com/NixOS/nixpkgs/pull/378096
+> diff --git a/pkgs/applications/blockchains/snarkos/default.nix b/pkgs/applications/blockchains/snarkos/default.nix
+> @@ -1,62 +1,30 @@
+> [...]
+> -  #   "--skip=rpc::rpc::tests::test_send_transaction_large"
+> -  #   # flaky test
+> -  #   "--skip=helpers::block_requests::tests::test_block_requests_case_2ca"
+> -  # ];
+> +  buildInputs = [ openssl ]
+> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [ Security curl ];
+>  
+>    meta = with lib; {
+
+```suggestion
+  meta = {
+```

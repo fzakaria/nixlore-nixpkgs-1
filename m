@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.modernz: 0.2.4 -> 0.2.5
-Date: Thu, 30 Jan 2025 22:07:32 +0000
-Message-ID: <378085.merged.1738274852@nixpkgs.nixlore.dev>
-In-Reply-To: <378085@nixpkgs.nixlore.dev>
-References: <378085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.quantile-forest: 1.3.11 -> 1.4.0
+Date: Thu, 30 Jan 2025 22:08:35 +0000
+Message-ID: <378081.r2585159337@nixpkgs.nixlore.dev>
+In-Reply-To: <378081@nixpkgs.nixlore.dev>
+References: <378081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378081#pullrequestreview-2585159337
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ef6be4a861a16ed7d5a92cebc51a68929e9bcec.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

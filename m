@@ -1,15 +1,22 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/homer: init
-Date: Tue, 28 Jan 2025 23:08:05 +0000
-Message-ID: <368594.c2620242193@nixpkgs.nixlore.dev>
-In-Reply-To: <368594@nixpkgs.nixlore.dev>
-References: <368594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chameleonultragui: init at 1.1.1
+Date: Thu, 30 Jan 2025 08:06:40 +0000
+Message-ID: <368979.rc1935169886@nixpkgs.nixlore.dev>
+In-Reply-To: <368979.patch.6f3c5b8d7deb@nixpkgs.nixlore.dev>
+References: <368979@nixpkgs.nixlore.dev> <368979.patch.6f3c5b8d7deb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368594#issuecomment-2620242193
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368979#discussion_r1935169886
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i will add an release note entry tomorrow, so others can find it in the future.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -3331,6 +3331,13 @@
+>      github = "brianmcgillion";
+>      githubId = 1044263;
+>    };
+> +  briaoeuidhtns = {
+
+There is a merge conflict in the maintainer list

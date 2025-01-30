@@ -1,29 +1,17 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups-brother-dcp1610wlpr: init at 3.0.1-1
-Date: Thu, 30 Jan 2025 20:06:05 +0000
-Message-ID: <378091.rc1936214311@nixpkgs.nixlore.dev>
-In-Reply-To: <378091.patch.c95bddf8dca0@nixpkgs.nixlore.dev>
-References: <378091@nixpkgs.nixlore.dev> <378091.patch.c95bddf8dca0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprland-protocols: 0.6.0 -> 0.6.1
+Date: Thu, 30 Jan 2025 20:07:18 +0000
+Message-ID: <378112.r2584919239@nixpkgs.nixlore.dev>
+In-Reply-To: <378112@nixpkgs.nixlore.dev>
+References: <378112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378091#discussion_r1936214311
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378112#pullrequestreview-2584919239
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/cups-brother-dcp1610wlpr/package.nix b/pkgs/by-name/cu/cups-brother-dcp1610wlpr/package.nix
-> @@ -0,0 +1,118 @@
-> [...]
-> +  file,
-> +  a2ps,
-> +  coreutils,
-> +  gawk,
-> +}:
-> +
-> +let
-> +  version = "3.0.1";
+Approved.
 
-```suggestion
-  version = "3.0.1-1";
-```
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

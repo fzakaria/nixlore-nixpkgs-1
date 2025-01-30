@@ -1,38 +1,67 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] vencord: 1.11.2 -> 1.11.3
-Date: Thu, 30 Jan 2025 22:44:25 +0000
-Message-ID: <378144.patch.6e9148065580@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] play: init at 0.3.5
+Date: Thu, 30 Jan 2025 22:44:26 +0000
+Message-ID: <378144.patch.3c8fcf61a539@nixpkgs.nixlore.dev>
 In-Reply-To: <378144@nixpkgs.nixlore.dev>
 References: <378144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378144/commits/6e9148065580deca436cbafe77efac56beb2e1a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378144/commits/3c8fcf61a53985ecafbe28952bb81281e70830da
 X-GitHub-Login: coat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ve/vencord/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pl/play/package.nix | 42 ++++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/pl/play/package.nix
 
-diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
-index f83d9c3c9397..5a373196e554 100644
---- a/pkgs/by-name/ve/vencord/package.nix
-+++ b/pkgs/by-name/ve/vencord/package.nix
-@@ -14,13 +14,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vencord";
--  version = "1.11.2";
-+  version = "1.11.3";
- 
-   src = fetchFromGitHub {
-     owner = "Vendicated";
-     repo = "Vencord";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-18CzWAcBotIdzXFPIptBo20KZxXDVhM7AwwlCnPz+Wk=";
-+    hash = "sha256-hx8YXkkpZoNq1aDsgdU5+Usmcp/mrlTo9sV2X4vqRuY=";
-   };
- 
-   pnpmDeps = pnpm_9.fetchDeps {
+diff --git a/pkgs/by-name/pl/play/package.nix b/pkgs/by-name/pl/play/package.nix
+new file mode 100644
+index 000000000000..05fc04534c45
+--- /dev/null
++++ b/pkgs/by-name/pl/play/package.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++buildGoModule rec {
++  pname = "play";
++  version = "0.3.5";
++
++  src = fetchFromGitHub {
++    owner = "paololazzari";
++    repo = "play";
++    tag = "v${version}";
++    hash = "sha256-31naTjYwCytytKXg9tQo2qx0hVoBwBwL7nVeoAV+/go=";
++  };
++
++  vendorHash = "sha256-9eP0rhsgpTttYrBG/BNk/ICtaM+zKNBz2H2cHuTSt30=";
++
++  modRoot = ".";
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = [ "version" ];
++  doInstallCheck = true;
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "TUI playground for programs like grep, sed and awk";
++    homepage = "https://github.com/paololazzari/play";
++    changelog = "https://github.com/paololazzari/play/releases/tag/v${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ liberodark ];
++    mainProgram = "play";
++  };
++}

@@ -1,17 +1,47 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] Bump/jetbrains 2024.3.2.2
-Date: Thu, 30 Jan 2025 10:07:50 +0000
-Message-ID: <377925.r2583456613@nixpkgs.nixlore.dev>
-In-Reply-To: <377925@nixpkgs.nixlore.dev>
-References: <377925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mullvad: fix tests in darwin sandbox
+Date: Thu, 30 Jan 2025 10:07:52 +0000
+Message-ID: <377934.c2624048540@nixpkgs.nixlore.dev>
+In-Reply-To: <377934@nixpkgs.nixlore.dev>
+References: <377934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377925#pullrequestreview-2583456613
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377934#issuecomment-2624048540
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377934`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mullvad
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mullvad
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mullvad
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mullvad

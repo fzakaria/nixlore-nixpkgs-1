@@ -1,17 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostty: 1.0.1 -> 1.1.0
-Date: Thu, 30 Jan 2025 22:21:03 +0000
-Message-ID: <378132.r2585176401@nixpkgs.nixlore.dev>
-In-Reply-To: <378132@nixpkgs.nixlore.dev>
-References: <378132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode-extensions.platformio.platformio-vscode-ide: init at 3.3.4
+Date: Thu, 30 Jan 2025 22:21:40 +0000
+Message-ID: <378133.r2585177183@nixpkgs.nixlore.dev>
+In-Reply-To: <378133@nixpkgs.nixlore.dev>
+References: <378133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378132#pullrequestreview-2585176401
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378133#pullrequestreview-2585177183
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>
+You could move it in its own directory so that it can be automatically picked up by the bot for bumps.

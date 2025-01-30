@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httplib: 0.18.4 -> 0.18.5
-Date: Thu, 30 Jan 2025 23:31:42 +0000
-Message-ID: <377816.merged.1738279902@nixpkgs.nixlore.dev>
-In-Reply-To: <377816@nixpkgs.nixlore.dev>
-References: <377816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql-workbench: 8.0.40 -> 8.0.41
+Date: Thu, 30 Jan 2025 23:31:57 +0000
+Message-ID: <377815.r2585318453@nixpkgs.nixlore.dev>
+In-Reply-To: <377815@nixpkgs.nixlore.dev>
+References: <377815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377815#pullrequestreview-2585318453
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58f84cae65fee0d87b0dccc388389c0ebd6c28a2.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

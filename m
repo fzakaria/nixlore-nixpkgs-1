@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages=5F5=5F3.ppxlib=5Fjane:_0.17.1_?= =?utf-8?q?=E2=86=92_0.17.2?=
-Date: Thu, 30 Jan 2025 12:11:58 +0000
-Message-ID: <376354.closed.1738239118@nixpkgs.nixlore.dev>
-In-Reply-To: <376354@nixpkgs.nixlore.dev>
-References: <376354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cppad: init at 20250000.2
+Date: Thu, 30 Jan 2025 14:02:40 +0000
+Message-ID: <376408.r2583997917@nixpkgs.nixlore.dev>
+In-Reply-To: <376408@nixpkgs.nixlore.dev>
+References: <376408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376354
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376408#pullrequestreview-2583997917
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: nim65s <nim65s@users.noreply.github.com>

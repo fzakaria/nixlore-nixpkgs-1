@@ -1,46 +1,28 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "anstylian" <anstylian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jellyfin-rpc: 1.3.0 -> 1.3.1
-Date: Thu, 30 Jan 2025 22:58:37 +0000
-Message-ID: <378150.patch.fda1a9423328@nixpkgs.nixlore.dev>
-In-Reply-To: <378150@nixpkgs.nixlore.dev>
-References: <378150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snarkos: 2.2.7 -> 4.13.1
+Date: Thu, 30 Jan 2025 23:06:29 +0000
+Message-ID: <378092.c2625807502@nixpkgs.nixlore.dev>
+In-Reply-To: <378092@nixpkgs.nixlore.dev>
+References: <378092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378150/commits/fda1a9423328423a6c40ce32df3af40abdc801cb
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378092#issuecomment-2625807502
+X-GitHub-Login: anstylian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Radiicall/jellyfin-rpc/compare/1.3.0...1.3.1
+At snarkos they have an update subcommand :
+```bash
+snarkos update --help
+Update snarkOS
 
-Changelog: https://github.com/Radiicall/jellyfin-rpc/releases/tag/1.3.1
-(cherry picked from commit e8920fef26c4725c3878e9b1201ea42a24673a11)
----
- pkgs/by-name/je/jellyfin-rpc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Usage: snarkos update [OPTIONS]
 
-diff --git a/pkgs/by-name/je/jellyfin-rpc/package.nix b/pkgs/by-name/je/jellyfin-rpc/package.nix
-index c26315d4ad3c..d765ee37ea63 100644
---- a/pkgs/by-name/je/jellyfin-rpc/package.nix
-+++ b/pkgs/by-name/je/jellyfin-rpc/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "jellyfin-rpc";
--  version = "1.3.0";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "Radiicall";
-     repo = "jellyfin-rpc";
-     tag = version;
--    hash = "sha256-sr82lTOr6RUvYD0CVZMyyRAFjai1oLnRWIszuu7/jE0=";
-+    hash = "sha256-cEHJJXMfXKDPKah2wDAdcO0SXO4ZPL/SqFbxONmI57M=";
-   };
- 
--  cargoHash = "sha256-KHbYM7aWgch+DWF46DpFCCt7JoKR0sasuFO3xPOytWA=";
-+  cargoHash = "sha256-2A0BoIDoUm2yFdcmuwZeFUjFv3Tr3Aridr+tP3FFOjI=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+Options:
+  -l, --list               Lists all available versions of snarkOS
+  -q, --quiet              Suppress outputs to terminal
+  -v, --version <VERSION>  Update to specified version
+  -h, --help               Print help
+  ```
+  This I assume should not be used when running on nix, how should I handle it?

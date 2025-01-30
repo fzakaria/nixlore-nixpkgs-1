@@ -1,58 +1,51 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] menulibre: use `writableTmpDirAsHomeHook`
-Date: Thu, 30 Jan 2025 19:56:54 +0000
-Message-ID: <378110.patch.e3d1fe03ed00@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] hedgedoc: use `writableTmpDirAsHomeHook`
+Date: Thu, 30 Jan 2025 19:56:55 +0000
+Message-ID: <378110.patch.57e5e286789f@nixpkgs.nixlore.dev>
 In-Reply-To: <378110@nixpkgs.nixlore.dev>
 References: <378110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110/commits/e3d1fe03ed006725039cdddb2ca9a222e837f3aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110/commits/57e5e286789feae360134e575c04d0c18ee7eb28
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/menulibre/package.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/by-name/he/hedgedoc/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/me/menulibre/package.nix b/pkgs/by-name/me/menulibre/package.nix
-index 530d0f8f7ab6..a5a9e2e8bb87 100644
---- a/pkgs/by-name/me/menulibre/package.nix
-+++ b/pkgs/by-name/me/menulibre/package.nix
-@@ -10,6 +10,7 @@
-   nix-update-script,
-   testers,
-   menulibre,
+diff --git a/pkgs/by-name/he/hedgedoc/package.nix b/pkgs/by-name/he/hedgedoc/package.nix
+index 01b4b38e9b8d..d22920bd0175 100644
+--- a/pkgs/by-name/he/hedgedoc/package.nix
++++ b/pkgs/by-name/he/hedgedoc/package.nix
+@@ -9,6 +9,7 @@
+   nodejs,
+   python3,
+   nixosTests,
 +  writableTmpDirAsHomeHook,
  }:
  
- python3Packages.buildPythonApplication rec {
-@@ -19,7 +20,7 @@ python3Packages.buildPythonApplication rec {
+ let
+@@ -17,7 +18,7 @@ let
    src = fetchFromGitHub {
-     owner = "bluesabre";
-     repo = "menulibre";
--    rev = "menulibre-${version}";
-+    tag = "menulibre-${version}";
-     hash = "sha256-IfsuOYP/H3r1GDWMVVSBfYvQS+01VJaAlZu+c05geWg=";
+     owner = "hedgedoc";
+     repo = "hedgedoc";
+-    rev = version;
++    tag = version;
+     hash = "sha256-cRIpcoD9WzLYxKYpkvhRxUmeyJR5z2QyqApzWvQND+s=";
    };
  
-@@ -35,6 +36,7 @@ python3Packages.buildPythonApplication rec {
-     intltool
-     gobject-introspection
-     wrapGAppsHook3
-+    writableTmpDirAsHomeHook
-   ];
+@@ -31,10 +32,10 @@ let
+       gitMinimal # needed to download git dependencies
+       nodejs # needed for npm to download git dependencies
+       yarn
++      writableTmpDirAsHomeHook
+     ];
  
-   postPatch = ''
-@@ -43,10 +45,6 @@ python3Packages.buildPythonApplication rec {
-       --replace-fail 'update_desktop_file(desktop_file, script_path)' ""
-   '';
- 
--  preBuild = ''
--    export HOME=$TMPDIR
--  '';
--
-   passthru = {
-     updateScript = nix-update-script { };
-     tests.version = testers.testVersion {
+     buildPhase = ''
+-      export HOME=$(mktemp -d)
+       yarn config set enableTelemetry 0
+       yarn config set cacheFolder $out
+       yarn config set --json supportedArchitectures.os '[ "linux" ]'

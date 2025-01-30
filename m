@@ -1,67 +1,37 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] atuin: useFetchCargoVendor
-Date: Thu, 30 Jan 2025 22:44:30 +0000
-Message-ID: <378144.patch.1dae3fc174f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python313Packages.libknot: 3.4.3 -> 3.4.4
+Date: Thu, 30 Jan 2025 22:44:31 +0000
+Message-ID: <378144.patch.6594896f31e5@nixpkgs.nixlore.dev>
 In-Reply-To: <378144@nixpkgs.nixlore.dev>
 References: <378144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378144/commits/1dae3fc174f5ac41d871ab9affb904d954cf3cbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378144/commits/6594896f31e5d1e750920ff9402fc69946cb6ae1
 X-GitHub-Login: coat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cargo 1.84.0 seems to have changed the output format of cargo vendor
-again, once again invalidating fetchCargoTarball FOD hashes.  It's
-time to fix this once and for all, switching across the board to
-fetchCargoVendor, which is not dependent on cargo vendor's output
-format.
-
-Being optimistic that fetchCargoVendor will have resolved the
-case-insensitivity issues.
 ---
- pkgs/by-name/at/atuin/package.nix | 30 ++----------------------------
- 1 file changed, 2 insertions(+), 28 deletions(-)
+ pkgs/development/python-modules/libknot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/at/atuin/package.nix b/pkgs/by-name/at/atuin/package.nix
-index ba46f7d97944..0de5a7b65d14 100644
---- a/pkgs/by-name/at/atuin/package.nix
-+++ b/pkgs/by-name/at/atuin/package.nix
-@@ -20,34 +20,8 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-P/q4XYhpXo9kwiltA0F+rQNSlqI+s8TSi5v5lFJWJ/4=";
+diff --git a/pkgs/development/python-modules/libknot/default.nix b/pkgs/development/python-modules/libknot/default.nix
+index 28c9d3cfda69..a88ba86c570f 100644
+--- a/pkgs/development/python-modules/libknot/default.nix
++++ b/pkgs/development/python-modules/libknot/default.nix
+@@ -12,12 +12,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "libknot";
+-  version = "3.4.3";
++  version = "3.4.4";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-Sm3WHZdCpz0F/tpGQc7tvpjcxfPc2cMAyc0rVjm6i04=";
++    hash = "sha256-pvWkjoLmwhVBzDf1Axc6iuOLrDfIfrY0yr1uvJGy0s4=";
    };
  
--  # the interim crate contains both README.md and readme.md,
--  # which causes a hash mismatch on systems with a case-insensitive filesystem.
--  # This removes the readme files and updates cargo's checksum file accordingly
--  depsExtraArgs = {
--    nativeBuildInputs = [
--      jq
--      moreutils
--    ];
--
--    postBuild = ''
--      pushd $name/interim
--
--      if [ -e readme.md ]; then
--        rm --force --verbose README.md readme.md
--        jq 'del(.files."README.md") | del(.files."readme.md")' \
--          .cargo-checksum.json -c \
--          | sponge .cargo-checksum.json
--
--        popd
--      else
--        echo "ERROR: the interim crate has been updated"
--        echo "When you see this message, please remove the workaround for the interim crate from the atuin nix expression"
--        exit 1
--      fi
--    '';
--  };
--
--  cargoHash = "sha256-l8DsQwEJZL9kr9UIpZzebDSRYET2WM8VFwk+O1Qk9oQ=";
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-0KswWFy44ViPHlMCmwgVlDe7diDjLmVUk2517BEMTtk=";
- 
-   # atuin's default features include 'check-updates', which do not make sense
-   # for distribution builds. List all other default features.
+   postPatch = ''

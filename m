@@ -1,12 +1,12 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cwtch-ui: 1.15.1 -> 1.15.4
+Subject: Re: [PATCH 0/1] xpipe: 14.0 -> 14.2
 Date: Thu, 30 Jan 2025 02:58:04 +0000
-Message-ID: <377704.c2623409353@nixpkgs.nixlore.dev>
-In-Reply-To: <377704@nixpkgs.nixlore.dev>
-References: <377704@nixpkgs.nixlore.dev>
+Message-ID: <377705.c2623409361@nixpkgs.nixlore.dev>
+In-Reply-To: <377705@nixpkgs.nixlore.dev>
+References: <377705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377704#issuecomment-2623409353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377705#issuecomment-2623409361
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,4 +16,4 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 377704`
+Command: `nixpkgs-review pr 377705`

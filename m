@@ -1,27 +1,59 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snarkvm: init at 1.2.1
+Subject: [PATCH 13/14] podman-tui: reformat + cleanup
 Date: Thu, 30 Jan 2025 19:57:00 +0000
-Message-ID: <378103.rc1936203612@nixpkgs.nixlore.dev>
-In-Reply-To: <378103.r2584887057@nixpkgs.nixlore.dev>
-References: <378103@nixpkgs.nixlore.dev> <378103.r2584887057@nixpkgs.nixlore.dev>
+Message-ID: <378110.patch.a74cba712de4@nixpkgs.nixlore.dev>
+In-Reply-To: <378110@nixpkgs.nixlore.dev>
+References: <378110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378103#discussion_r1936203612
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110/commits/a74cba712de4263f7897a3f5828ab89aa5e57b70
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/snarkvm/default.nix b/pkgs/applications/blockchains/snarkvm/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "snarkVM";
-> +  version = "1.2.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "ProvableHQ";
-> +    repo = pname;
-> +    rev = "/refs/heads/mainnet";
+---
+ pkgs/by-name/po/podman-tui/package.nix | 25 ++++++++++++++++---------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
 
-We do not allow packages whose source is a movable branch. Switch to a named tag or a commit SHA instead
+diff --git a/pkgs/by-name/po/podman-tui/package.nix b/pkgs/by-name/po/podman-tui/package.nix
+index 08e5780f2e52..225d122ffa25 100644
+--- a/pkgs/by-name/po/podman-tui/package.nix
++++ b/pkgs/by-name/po/podman-tui/package.nix
+@@ -1,4 +1,11 @@
+-{ lib, stdenv, fetchFromGitHub, buildGoModule, testers, podman-tui }:
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  buildGoModule,
++  testers,
++  podman-tui,
++}:
+ 
+ buildGoModule rec {
+   pname = "podman-tui";
+@@ -15,15 +22,15 @@ buildGoModule rec {
+ 
+   env.CGO_ENABLED = 0;
+ 
+-  tags = [ "containers_image_openpgp" "remote" ]
+-    ++ lib.optional stdenv.hostPlatform.isDarwin "darwin";
++  tags = [
++    "containers_image_openpgp"
++    "remote"
++  ] ++ lib.optional stdenv.hostPlatform.isDarwin "darwin";
+ 
+-  ldflags = [ "-s" "-w" ];
+-
+-  preCheck = ''
+-    export USER="$(whoami)"
+-    export HOME="$(mktemp -d)"
+-  '';
++  ldflags = [
++    "-s"
++    "-w"
++  ];
+ 
+   checkFlags =
+     let

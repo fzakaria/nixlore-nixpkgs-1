@@ -1,15 +1,29 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] signal-desktop: 7.38.0 -> 7.40.0; signal-desktop(darwin): 7.38.0 -> 7.40.0
-Date: Thu, 30 Jan 2025 16:46:24 +0000
-Message-ID: <377787.c2625029215@nixpkgs.nixlore.dev>
-In-Reply-To: <377787@nixpkgs.nixlore.dev>
-References: <377787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.angelfish: fetchCargoTarball -> fetchCargoVendor
+Date: Thu, 30 Jan 2025 16:51:29 +0000
+Message-ID: <378009.c2625041337@nixpkgs.nixlore.dev>
+In-Reply-To: <378009@nixpkgs.nixlore.dev>
+References: <378009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377787#issuecomment-2625029215
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378009#issuecomment-2625041337
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the quick update, LGTM!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378009`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- kdePackages.angelfish
+- kdePackages.angelfish.debug
+- kdePackages.angelfish.dev
+- kdePackages.angelfish.devtools

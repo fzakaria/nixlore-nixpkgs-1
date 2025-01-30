@@ -1,10 +1,12 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] television: 0.9.4 -> 0.10.2
-Date: Thu, 30 Jan 2025 15:59:55 +0000
-Message-ID: <378043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] television: 0.9.4 -> 0.10.2
+Date: Thu, 30 Jan 2025 15:59:56 +0000
+Message-ID: <378043.patch.e142557e6577@nixpkgs.nixlore.dev>
+In-Reply-To: <378043@nixpkgs.nixlore.dev>
+References: <378043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378043/commits/e142557e657721dd837c29ab79afd79bbcaeaaf9
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,31 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/alexpasmantier/television/compare/0.9.4...0.10.2
 
 Changelog: https://github.com/alexpasmantier/television/releases/tag/0.10.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/te/television/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378043
-base-commit: f14e0e5c9d180f7025e56bf72639c9b319e66305
+diff --git a/pkgs/by-name/te/television/package.nix b/pkgs/by-name/te/television/package.nix
+index 687a0fa9775c..e41a277eddec 100644
+--- a/pkgs/by-name/te/television/package.nix
++++ b/pkgs/by-name/te/television/package.nix
+@@ -8,16 +8,16 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "television";
+-  version = "0.9.4";
++  version = "0.10.2";
+ 
+   src = fetchFromGitHub {
+     owner = "alexpasmantier";
+     repo = "television";
+     tag = version;
+-    hash = "sha256-S0at9qiPaHtFSag/DjJxczcjuQwPIWQBqxrRwrWIPk0=";
++    hash = "sha256-VOoRl//Z0AiRv96SqopjUYePPUa9KRbEpLYzJ6k1b8Q=";
+   };
+ 
+-  cargoHash = "sha256-eWy1MnduirMyPeOhNYelDV+4J4+9Qf9jSaW772p7t1k=";
++  cargoHash = "sha256-ULq3nGz39ACFVtHfCvPsl7Ihc2PPv5lTM2K9xpQm48s=";
+ 
+   passthru = {
+     tests.version = testers.testVersion {

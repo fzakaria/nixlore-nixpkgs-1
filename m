@@ -1,27 +1,19 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] parallel-ssh: init at 2.13.0 with dependencies
-Date: Thu, 30 Jan 2025 09:20:30 +0000
-Message-ID: <375143.rc1935270448@nixpkgs.nixlore.dev>
-In-Reply-To: <375143.rc1933003543@nixpkgs.nixlore.dev>
-References: <375143@nixpkgs.nixlore.dev> <375143.rc1933003543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyseerr: 2.2.3 -> 2.3.0
+Date: Thu, 30 Jan 2025 09:20:47 +0000
+Message-ID: <375492.r2583344430@nixpkgs.nixlore.dev>
+In-Reply-To: <375492@nixpkgs.nixlore.dev>
+References: <375492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375143#discussion_r1935270448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375492#pullrequestreview-2583344430
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/parallel-ssh/default.nix b/pkgs/development/python-modules/parallel-ssh/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  dependencies = [
-> +    gevent
-> +    ssh-python
-> +    ssh2-python
-> +  ];
-> +
-> +  pythonImportsCheck = [ "pssh" ];
-> +
+Approved.
 
-Ok, it's not a big deal.
+LGTM !
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

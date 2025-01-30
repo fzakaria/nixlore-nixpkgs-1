@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.tuya_local: 2024.11.4 -> 2025.1.2
-Date: Thu, 30 Jan 2025 16:52:47 +0000
-Message-ID: <377998.merged.1738255967@nixpkgs.nixlore.dev>
-In-Reply-To: <377998@nixpkgs.nixlore.dev>
-References: <377998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: 0.9.4 -> 0.10.2
+Date: Thu, 30 Jan 2025 16:56:27 +0000
+Message-ID: <378043.r2584488242@nixpkgs.nixlore.dev>
+In-Reply-To: <378043@nixpkgs.nixlore.dev>
+References: <378043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377998
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378043#pullrequestreview-2584488242
+X-GitHub-Login: louis-thevenet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84c6e0c88a347d16ce4dc3a247eb39f168cb5257.
+Approved.
+
+Reviewed-by: louis-thevenet <louis-thevenet@users.noreply.github.com>

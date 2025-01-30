@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sile: fetchCargoTarball -> fetchCargoVendor
-Date: Thu, 30 Jan 2025 17:27:49 +0000
-Message-ID: <378014.merged.1738258069@nixpkgs.nixlore.dev>
-In-Reply-To: <378014@nixpkgs.nixlore.dev>
-References: <378014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.angelfish: fetchCargoTarball -> fetchCargoVendor
+Date: Thu, 30 Jan 2025 17:28:54 +0000
+Message-ID: <378009.merged.1738258134@nixpkgs.nixlore.dev>
+In-Reply-To: <378009@nixpkgs.nixlore.dev>
+References: <378009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378014
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378009
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4253a1b23bf8ec697517765790c41740bf3f1506.
+Merged into master as a5c3e9b86548bcfb1308f9f2482135495362f25f.

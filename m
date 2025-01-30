@@ -1,26 +1,17 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-repl: 0.1.216 -> 0.3.230
-Date: Thu, 30 Jan 2025 14:50:05 +0000
-Message-ID: <377700.c2624707076@nixpkgs.nixlore.dev>
-In-Reply-To: <377700@nixpkgs.nixlore.dev>
-References: <377700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reader: 0.4.5 -> 0.4.6
+Date: Thu, 30 Jan 2025 14:50:11 +0000
+Message-ID: <377836.r2584111391@nixpkgs.nixlore.dev>
+In-Reply-To: <377836@nixpkgs.nixlore.dev>
+References: <377836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377700#issuecomment-2624707076
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377836#pullrequestreview-2584111391
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 377700`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- dotnet-repl
+Reviewed-by: Defelo <Defelo@users.noreply.github.com>

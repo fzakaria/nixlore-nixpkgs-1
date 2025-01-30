@@ -1,85 +1,85 @@
 From: "Infinidoge" <infinidoge@inx.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] ssh2-python: init at 1.1.2
-Date: Thu, 30 Jan 2025 22:45:44 +0000
-Message-ID: <378144.patch.3845246a8683@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] parallel-ssh: init at 2.13.0
+Date: Thu, 30 Jan 2025 22:45:45 +0000
+Message-ID: <378144.patch.05ebb3676cef@nixpkgs.nixlore.dev>
 In-Reply-To: <378144@nixpkgs.nixlore.dev>
 References: <378144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378144/commits/3845246a8683bcf011becc042b895aff55c2ef66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378144/commits/05ebb3676cefd1c8517286ae4730417e71d6c4d3
 X-GitHub-Login: coat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ssh2-python/default.nix    | 46 +++++++++++++++++++
+ .../python-modules/parallel-ssh/default.nix   | 46 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/ssh2-python/default.nix
+ create mode 100644 pkgs/development/python-modules/parallel-ssh/default.nix
 
-diff --git a/pkgs/development/python-modules/ssh2-python/default.nix b/pkgs/development/python-modules/ssh2-python/default.nix
+diff --git a/pkgs/development/python-modules/parallel-ssh/default.nix b/pkgs/development/python-modules/parallel-ssh/default.nix
 new file mode 100644
-index 000000000000..275e0250810e
+index 000000000000..107d5548d9cf
 --- /dev/null
-+++ b/pkgs/development/python-modules/ssh2-python/default.nix
++++ b/pkgs/development/python-modules/parallel-ssh/default.nix
 @@ -0,0 +1,46 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  cython,
-+  openssl,
-+  zlib,
-+  libssh2,
++  gevent,
++  ssh-python,
++  ssh2-python,
++  unittestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ssh2-python";
-+  version = "1.1.2";
++  pname = "parallel-ssh";
++  version = "2.13.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "ParallelSSH";
-+    repo = "ssh2-python";
++    repo = "parallel-ssh";
 +    tag = version;
-+    hash = "sha256-nNMe7BTHI4O9Ueyq2YxtHat4BrrtiWGFkKHwUu/NtkM=";
++    hash = "sha256-J/rwlJ9BOcENngIVz5cU+uA34hEEw7QsgsPnpNbbZbk=";
 +  };
 +
-+  build-system = [ setuptools ];
-+  nativeBuildInputs = [
-+    cython
-+  ];
-+  buildInputs = [
-+    openssl
-+    zlib
-+    libssh2
++  build-system = [
++    setuptools
 +  ];
 +
-+  env = {
-+    SYSTEM_LIBSSH2 = true;
-+  };
++  dependencies = [
++    gevent
++    ssh-python
++    ssh2-python
++  ];
 +
-+  pythonImportsCheck = [ "ssh2" ];
++  pythonImportsCheck = [ "pssh" ];
++
++  nativeCheckInputs = [
++    unittestCheckHook
++  ];
 +
 +  meta = {
-+    description = "Python bindings for libssh2 C library";
-+    homepage = "https://github.com/ParallelSSH/ssh2-python";
-+    changelog = "https://github.com/ParallelSSH/ssh2-python/blob/${version}/Changelog.rst";
++    description = "Asynchronous parallel SSH client library";
++    homepage = "https://github.com/ParallelSSH/parallel-ssh";
++    changelog = "https://github.com/ParallelSSH/parallel-ssh/blob/${version}/Changelog.rst";
 +    license = lib.licenses.lgpl21Only;
 +    maintainers = with lib.maintainers; [ infinidoge ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ef38c8031afc..c50dd12d9048 100644
+index c50dd12d9048..f5fc32af04ac 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15546,6 +15546,8 @@ self: super: with self; {
+@@ -10034,6 +10034,8 @@ self: super: with self; {
  
-   ssh-python = callPackage ../development/python-modules/ssh-python { };
+   paragraphs = callPackage ../development/python-modules/paragraphs { };
  
-+  ssh2-python = callPackage ../development/python-modules/ssh2-python { };
++  parallel-ssh = callPackage ../development/python-modules/parallel-ssh { };
 +
-   sslib = callPackage ../development/python-modules/sslib { };
+   param = callPackage ../development/python-modules/param { };
  
-   ssg = callPackage ../development/python-modules/ssg { };
+   parameter-expansion-patched = callPackage ../development/python-modules/parameter-expansion-patched { };

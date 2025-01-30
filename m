@@ -1,15 +1,15 @@
 From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] enlightenment.efl: 1.27.0 -> 1.28.0; enlightenment.enlightenment: 0.26.0 -> 0.27.0
-Date: Thu, 30 Jan 2025 21:31:12 +0000
-Message-ID: <376141.merged.1738272672@nixpkgs.nixlore.dev>
-In-Reply-To: <376141@nixpkgs.nixlore.dev>
-References: <376141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxqt.lxqt-panel: 2.1.3 -> 2.1.4
+Date: Thu, 30 Jan 2025 21:32:07 +0000
+Message-ID: <376412.merged.1738272727@nixpkgs.nixlore.dev>
+In-Reply-To: <376412@nixpkgs.nixlore.dev>
+References: <376412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376412
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acc709859b4b9a8501173d7b189dcfe5e29dbc77.
+Merged into master as 63cbf2c8b7fb4eb6913ca9a6d6c37b7863eb0a83.

@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.apted: init at 1.0.3
-Date: Mon, 30 Dec 2024 03:45:59 +0000
-Message-ID: <277506.merged.1735530359@nixpkgs.nixlore.dev>
-In-Reply-To: <277506@nixpkgs.nixlore.dev>
-References: <277506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] geo-activity-playground: init and init several deps for it
+Date: Thu, 30 Jan 2025 21:29:20 +0000
+Message-ID: <277386.c2625634881@nixpkgs.nixlore.dev>
+In-Reply-To: <277386@nixpkgs.nixlore.dev>
+References: <277386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277506
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277386#issuecomment-2625634881
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5000219208d860bafd1ee26eadb403449f3d9ab9.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5153

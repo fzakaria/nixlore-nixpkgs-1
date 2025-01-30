@@ -1,51 +1,212 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] whatsapp-for-linux: rename to wasistlos
-Date: Thu, 30 Jan 2025 14:30:33 +0000
-Message-ID: <377990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] whatsapp-for-linux: rename to wasistlos
+Date: Thu, 30 Jan 2025 14:30:34 +0000
+Message-ID: <377990.patch.69b0d1d51014@nixpkgs.nixlore.dev>
+In-Reply-To: <377990@nixpkgs.nixlore.dev>
+References: <377990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377990/commits/69b0d1d5101498d13df2dd6630678526fbb6e0a3
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/377920.
-
-As said in the linked issue, upstream have renamed this program to `WasIstLos` and the owner also changed their GitHub username.
-
-Beside renaming the package and it's relevant parts, I also added an alias and updated the description to make it clearer that this is an unofficial program.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wa/wasistlos/package.nix         | 83 +++++++++++++++++++
+ .../by-name/wh/whatsapp-for-linux/package.nix | 83 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ 3 files changed, 84 insertions(+), 83 deletions(-)
+ create mode 100644 pkgs/by-name/wa/wasistlos/package.nix
+ delete mode 100644 pkgs/by-name/wh/whatsapp-for-linux/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/377990
-base-commit: da266ea1ed2379206577303730b51457be1382d3
+diff --git a/pkgs/by-name/wa/wasistlos/package.nix b/pkgs/by-name/wa/wasistlos/package.nix
+new file mode 100644
+index 000000000000..ff96d89d7d92
+--- /dev/null
++++ b/pkgs/by-name/wa/wasistlos/package.nix
+@@ -0,0 +1,83 @@
++{
++  fetchFromGitHub,
++  lib,
++  stdenv,
++  cmake,
++  glib-networking,
++  gst_all_1,
++  gtkmm3,
++  libayatana-appindicator,
++  libcanberra,
++  libepoxy,
++  libpsl,
++  libdatrie,
++  libdeflate,
++  libselinux,
++  libsepol,
++  libsysprof-capture,
++  libthai,
++  libxkbcommon,
++  sqlite,
++  pcre,
++  pcre2,
++  pkg-config,
++  webkitgtk_4_0,
++  wrapGAppsHook3,
++  xorg,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "wasistlos";
++  version = "1.7.0";
++
++  src = fetchFromGitHub {
++    owner = "xeco23";
++    repo = "WasIstLos";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-h07Qf34unwtyc1VDtCCkukgBDJIvYNgESwAylbsjVsQ=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    glib-networking
++    gst_all_1.gst-libav
++    gst_all_1.gst-plugins-bad
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-good
++    gtkmm3
++    libayatana-appindicator
++    libcanberra
++    libdatrie
++    libdeflate
++    libepoxy
++    libpsl
++    libselinux
++    libsepol
++    libsysprof-capture
++    libthai
++    libxkbcommon
++    pcre
++    pcre2
++    sqlite
++    webkitgtk_4_0
++    xorg.libXdmcp
++    xorg.libXtst
++  ];
++
++  meta = {
++    homepage = "https://github.com/xeco23/WasIstLos";
++    description = "Unofficial WhatsApp desktop application";
++    mainProgram = "wasistlos";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ bartuka ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
++  };
++})
+diff --git a/pkgs/by-name/wh/whatsapp-for-linux/package.nix b/pkgs/by-name/wh/whatsapp-for-linux/package.nix
+deleted file mode 100644
+index b7bd51e94a11..000000000000
+--- a/pkgs/by-name/wh/whatsapp-for-linux/package.nix
++++ /dev/null
+@@ -1,83 +0,0 @@
+-{
+-  fetchFromGitHub,
+-  lib,
+-  stdenv,
+-  cmake,
+-  glib-networking,
+-  gst_all_1,
+-  gtkmm3,
+-  libayatana-appindicator,
+-  libcanberra,
+-  libepoxy,
+-  libpsl,
+-  libdatrie,
+-  libdeflate,
+-  libselinux,
+-  libsepol,
+-  libsysprof-capture,
+-  libthai,
+-  libxkbcommon,
+-  sqlite,
+-  pcre,
+-  pcre2,
+-  pkg-config,
+-  webkitgtk_4_0,
+-  wrapGAppsHook3,
+-  xorg,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "whatsapp-for-linux";
+-  version = "1.7.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "eneshecan";
+-    repo = "whatsapp-for-linux";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-h07Qf34unwtyc1VDtCCkukgBDJIvYNgESwAylbsjVsQ=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    wrapGAppsHook3
+-  ];
+-
+-  buildInputs = [
+-    glib-networking
+-    gst_all_1.gst-libav
+-    gst_all_1.gst-plugins-bad
+-    gst_all_1.gst-plugins-base
+-    gst_all_1.gst-plugins-good
+-    gtkmm3
+-    libayatana-appindicator
+-    libcanberra
+-    libdatrie
+-    libdeflate
+-    libepoxy
+-    libpsl
+-    libselinux
+-    libsepol
+-    libsysprof-capture
+-    libthai
+-    libxkbcommon
+-    pcre
+-    pcre2
+-    sqlite
+-    webkitgtk_4_0
+-    xorg.libXdmcp
+-    xorg.libXtst
+-  ];
+-
+-  meta = {
+-    homepage = "https://github.com/eneshecan/whatsapp-for-linux";
+-    description = "Whatsapp desktop messaging app";
+-    mainProgram = "whatsapp-for-linux";
+-    license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [ bartuka ];
+-    platforms = [
+-      "x86_64-linux"
+-      "aarch64-linux"
+-    ];
+-  };
+-})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 54a3db7d0a87..41870783694f 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1497,6 +1497,7 @@ mapAliases {
+   webkitgtk = lib.warnOnInstantiate "Explicitly set the ABI version of 'webkitgtk'" webkitgtk_4_0;
+   webmetro = throw "'webmetro' has been removed due to lack of upstream maintenance"; # Added 2025-01-25
+   wg-bond = throw "'wg-bond' has been removed due to lack of upstream maintenance"; # Added 2025-01-25
++  whatsapp-for-linux = wasistlos; # Added 2025-01-30
+   wineWayland = wine-wayland;
+   win-virtio = virtio-win; # Added 2023-10-17
+   wireguard-vanity-address = throw "'wireguard-vanity-address' has been removed due to lack of upstream maintenance"; # Added 2025-01-26

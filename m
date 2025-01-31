@@ -1,46 +1,83 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_workout-tracker:_1.18.1_=E2=86=92_2.0.3?=
-Date: Fri, 31 Jan 2025 18:57:42 +0000
-Message-ID: <378339@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_workout-tracker:_1.18.1_=E2=86=92_2.0.3?=
+Date: Fri, 31 Jan 2025 18:57:43 +0000
+Message-ID: <378339.patch.c7677ad1cac7@nixpkgs.nixlore.dev>
+In-Reply-To: <378339@nixpkgs.nixlore.dev>
+References: <378339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378339/commits/c7677ad1cac7e99e094631ca097040732d7882f0
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jovandeginste/workout-tracker/releases
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wo/workout-tracker/package.nix | 23 ++++++++++++++++-----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378339
-base-commit: 1cbb69b28fcd087bbd087877b12dec35379fb74b
+diff --git a/pkgs/by-name/wo/workout-tracker/package.nix b/pkgs/by-name/wo/workout-tracker/package.nix
+index f1482b28540f..6b9f726735fd 100644
+--- a/pkgs/by-name/wo/workout-tracker/package.nix
++++ b/pkgs/by-name/wo/workout-tracker/package.nix
+@@ -9,20 +9,21 @@
+ }:
+ let
+   pname = "workout-tracker";
+-  version = "1.18.1";
++  version = "2.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "jovandeginste";
+     repo = "workout-tracker";
+     tag = "v${version}";
+-    hash = "sha256-Sn6SOHrsp1ZgsPntc2+cmlAEPVBUrYv1vKLKAQvT9m4=";
++    hash = "sha256-DJOYjKujb6mmqJcYhzPLv1uYgAIWW4hdH/gILlqkJXQ=";
+   };
+ 
+   assets = buildNpmPackage {
+     pname = "${pname}-assets";
+     inherit version src;
+-    npmDepsHash = "sha256-jHpvCMgjGvaAOfbslaIKfIRiPafScpn3WLnYamm+lbs=";
++    npmDepsHash = "sha256-/OBIRiLwUtXVmmg44FYqV0BptxQTg8bDuNMTj8IYwG0=";
+     dontNpmBuild = true;
++    makeCacheWritable = true;
+     postPatch = ''
+       rm Makefile
+     '';
+@@ -33,7 +34,7 @@ let
+     '';
+   };
+ in
+-buildGoModule rec {
++buildGoModule {
+   inherit pname version src;
+ 
+   vendorHash = null;
+@@ -43,6 +44,15 @@ buildGoModule rec {
+     make build-dist
+   '';
+ 
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.buildTime=1970-01-01T00:00:00Z"
++    "-X main.gitCommit=v${version}"
++    "-X main.gitRef=v${version}"
++    "-X main.gitRefName=v${version}"
++  ];
++
+   passthru.updateScript = nix-update-script { };
+ 
+   passthru.tests = {
+@@ -55,6 +65,9 @@ buildGoModule rec {
+     homepage = "https://github.com/jovandeginste/workout-tracker";
+     license = lib.licenses.mit;
+     mainProgram = "workout-tracker";
+-    maintainers = with lib.maintainers; [ bhankas ];
++    maintainers = with lib.maintainers; [
++      bhankas
++      sikmir
++    ];
+   };
+ }

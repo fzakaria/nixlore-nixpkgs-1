@@ -1,10 +1,10 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: yatool
-Date: Fri, 31 Jan 2025 07:45:52 +0000
-Message-ID: <378218@nixpkgs.nixlore.dev>
+Subject: Package request: perforator
+Date: Fri, 31 Jan 2025 07:49:33 +0000
+Message-ID: <378219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378219
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Content-Transfer-Encoding: 8bit
 
 ### Describe the package
 
-Cross-platform distribution, building, testing, and debugging toolkit focused on monorepositories.
+Continuous profiling application that analyzes CPU profiles to look for performance inefficiencies.
 
 ### Upstream homepage
 
@@ -24,19 +24,19 @@ _No response_
 
 ### Source URL
 
-https://github.com/yandex/yatool
+https://github.com/yandex/perforator
 
 ### License
 
-asl20
+mit
 
 ### Platforms
 
-x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin
+x86_64-linux, aarch64-linux
 
 ### Additional context
 
-https://github.com/yandex/yatool/blob/main/devtools/ya/bootstrap/README.md
+Needs https://github.com/NixOS/nixpkgs/issues/378218 for building.
 
 ### I assert that this issue is relevant for Nixpkgs
 
@@ -57,4 +57,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/378218
+GitHub: https://github.com/NixOS/nixpkgs/issues/378219

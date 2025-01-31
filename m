@@ -1,57 +1,38 @@
 From: "Johannes Arnold" <johannes@rnold.online>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] broadcom_sta: source kernel 6.12 patch from RPM Fusion
-Date: Fri, 31 Jan 2025 20:40:24 +0000
-Message-ID: <378349.patch.14aa3b042a08@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] broadcom_sta: add patch to compile on kernel 6.13
+Date: Fri, 31 Jan 2025 20:40:25 +0000
+Message-ID: <378349.patch.1fc5db0b9665@nixpkgs.nixlore.dev>
 In-Reply-To: <378349@nixpkgs.nixlore.dev>
 References: <378349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378349/commits/14aa3b042a08a49cb503a034b0ab73d4f10cec2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378349/commits/1fc5db0b96654083e3dcf6ab08787fb97e83a34c
 X-GitHub-Login: bpresles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6e25482792f78c5c449c8582e0e1340514ffd09f)
+(cherry picked from commit 2e337fa60004bbb600dc3a688bebd4665181972a)
 ---
- pkgs/os-specific/linux/broadcom-sta/default.nix | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ pkgs/os-specific/linux/broadcom-sta/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/broadcom-sta/default.nix b/pkgs/os-specific/linux/broadcom-sta/default.nix
-index 9d310b02e179..c609260ab7fc 100644
+index c609260ab7fc..753830c70049 100644
 --- a/pkgs/os-specific/linux/broadcom-sta/default.nix
 +++ b/pkgs/os-specific/linux/broadcom-sta/default.nix
-@@ -21,8 +21,8 @@ let
-   rpmFusionPatches = fetchFromGitHub {
-     owner = "rpmfusion";
-     repo = "wl-kmod";
--    rev = "a04330284bfc38fd91eade6f8b28fa63cfcdc95e";
--    hash = "sha256-c72Pr/v+nxZPLEeNKbWnSpbH3gqYZaTgzMO9PlYQkf0=";
-+    rev = "cb67598cbf5d8c5260b750d6f7e5c6a6599b7b85";
-+    hash = "sha256-g/j/LIZHG2Jl6UwnDNAlZpsuvjCyVzv4Qweog/tviqE=";
-   };
-   patchset = [
-     "wl-kmod-001_wext_workaround.patch"
-@@ -52,6 +52,7 @@ let
-     "wl-kmod-025_kernel_6.5_adaptation.patch"
-     "wl-kmod-026_kernel_6.10_fix_empty_body_in_if_warning.patch"
-     "wl-kmod-027_wpa_supplicant-2.11_add_max_scan_ie_len.patch"
-+    "wl-kmod-028_kernel_6.12_adaptation.patch"
-   ];
- in
- stdenv.mkDerivation {
-@@ -67,13 +68,7 @@ stdenv.mkDerivation {
+@@ -68,7 +68,13 @@ stdenv.mkDerivation {
  
    nativeBuildInputs = kernel.moduleBuildDependencies;
  
--  patches = map (patch: "${rpmFusionPatches}/${patch}") patchset ++ [
--    # Fix for Kernel 6.12 and later (5f60d5f6bbc1)
--    (fetchpatch2 {
--      url = "https://gist.githubusercontent.com/joanbm/20db669eed4d8367a457780747be8cb9/raw/5536ba1354b6b97013530e7345d3bf29e92225b1/broadcom-wl-fix-linux-6.12.patch";
--      hash = "sha256-Y5VgWp0m5tNp8lxDhIg7IodbqyUsJVHHiVIFgP9ioHE=";
--    })
--  ];
-+  patches = map (patch: "${rpmFusionPatches}/${patch}") patchset;
+-  patches = map (patch: "${rpmFusionPatches}/${patch}") patchset;
++  patches = map (patch: "${rpmFusionPatches}/${patch}") patchset ++ [
++    # Fix for Kernel 6.13
++    (fetchpatch2 {
++      url = "https://gist.githubusercontent.com/joanbm/72189c81ff67b39d36a660cf00483ccb/raw/17cae74c8d3ebb90e5bfcb84dc176c32f2519078/broadcom-wl-fix-linux-6.13.patch";
++      hash = "sha256-b4XE3Dys0d7finPmNhTtvQqxXBSX1CXEj2Krq7qGHAw=";
++    })
++  ];
  
    makeFlags = [ "KBASE=${kernel.dev}/lib/modules/${kernel.modDirVersion}" ];
  

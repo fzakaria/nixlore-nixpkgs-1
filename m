@@ -1,29 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Showing "No space left on device" even though clearly having enough space
-Date: Fri, 31 Jan 2025 11:35:04 +0000
-Message-ID: <368739.c2626995629@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jan 2025 17:41:51 +0000
+Message-ID: <368739.c2627887334@nixpkgs.nixlore.dev>
 In-Reply-To: <368739@nixpkgs.nixlore.dev>
 References: <368739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368739#issuecomment-2626995629
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368739#issuecomment-2627887334
+X-GitHub-Login: Rishik-Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > USB stick
 
-From experience, medium-term use of USB-drive-carried OS on a laptop works best if the drive is almost-flush with the port. Boot medium sticking out blocks some usecases and adds breakage risks. With an almost-sunk USB drive I could suspend-to-RAM and throw the laptop into the padded backpack pocket like normal.
+Ah I see, didn't factor those things before, will consider those things now.
 
-Obviously, update speeds will not be good.
+> physical/geometrical shape/size of the hull/external body of the laptops in question
 
-> lot of hulls?
+Ahh now i see what you mean, the physical dimensions of the drive isn't necessary to fit properly due to the confinement of the bottom cover regardless of compatibility being fine for everything.
 
-I have been in a situation where a specific 2.5'' HDD was usable with some laptops but not the others based on the physical/geometrical shape/size of the hull/external body of the laptops in question, and not based on anything like interface compatibility (everything was SATA, everything was fine, except that the failure to install some part of the bottom cover was not fine).
+> delete the sqlite file
 
-I meant that interface compatibility is not an issue for storage, but availability of enough space to fit the drive is.
-
-> simply delete the sqlite file
-
-Well, if you do, Nix will no longer be sure which files are valid and which are there after an unsuccesful attempt to build something locally. Nix not knowing which paths are valid / fully built — this is not a good situation.
+Not that i am complaining but wont nixos recreate the file again when i do nixos-rebuild switch?
+Assuming Nixos doesnt build properly or cant recreate the data, wouldnt the max loss be related to the pgadmin (postgreSQL) data?
+or is there something more to it?

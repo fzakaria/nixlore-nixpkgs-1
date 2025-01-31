@@ -1,17 +1,17 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] legcord: 1.0.6 -> 1.0.8
-Date: Fri, 31 Jan 2025 14:20:35 +0000
-Message-ID: <377320.r2586908797@nixpkgs.nixlore.dev>
-In-Reply-To: <377320@nixpkgs.nixlore.dev>
-References: <377320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ente-auth: 4.2.8 -> 4.3.2
+Date: Fri, 31 Jan 2025 14:22:23 +0000
+Message-ID: <377430.c2627473622@nixpkgs.nixlore.dev>
+In-Reply-To: <377430@nixpkgs.nixlore.dev>
+References: <377430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377320#pullrequestreview-2586908797
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377430#issuecomment-2627473622
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Also 4.3.2 is out
 
-Reviewed-by: wrmilling <wrmilling@users.noreply.github.com>
+Updated, and this PR also made me notice how easy it is to end up with stale FODs in Flutter packages. I now added a `fetch-git-hashes.py` script to the package that automatically takes care of this. As demonstration, I left the update commits as two separate commits. The `ente-auth: 4.3.1 -> 4.3.2` commit was created using nothing but `nix-update -u ente-auth`.

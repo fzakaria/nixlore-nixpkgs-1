@@ -1,96 +1,65 @@
 From: "Tert0" <tert0byte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] swaylock,swaybg: fix svg support
-Date: Fri, 31 Jan 2025 13:12:34 +0000
-Message-ID: <378270.patch.9051c1273dab@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests/{sway,swayfx}: fix pgrep commands to match wrapped swaylock
+Date: Fri, 31 Jan 2025 13:12:35 +0000
+Message-ID: <378270.patch.71ce1c341318@nixpkgs.nixlore.dev>
 In-Reply-To: <378270@nixpkgs.nixlore.dev>
 References: <378270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378270/commits/9051c1273dab6893e0a84eecb4b6dfeaad49487a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378270/commits/71ce1c341318bd839f0f5256d7f42621ab0e6aab
 X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sw/swaybg/package.nix   | 7 ++++++-
- pkgs/by-name/sw/swaylock/package.nix | 7 ++++++-
- 2 files changed, 12 insertions(+), 2 deletions(-)
+ nixos/tests/sway.nix   | 6 +++---
+ nixos/tests/swayfx.nix | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/sw/swaybg/package.nix b/pkgs/by-name/sw/swaybg/package.nix
-index 61632dffe77b..c65abd5bd7ca 100644
---- a/pkgs/by-name/sw/swaybg/package.nix
-+++ b/pkgs/by-name/sw/swaybg/package.nix
-@@ -11,6 +11,8 @@
-   cairo,
-   gdk-pixbuf,
-   wayland-scanner,
-+  wrapGAppsNoGuiHook,
-+  librsvg
- }:
+diff --git a/nixos/tests/sway.nix b/nixos/tests/sway.nix
+index 13fa5dacbd92..75035c5b9f65 100644
+--- a/nixos/tests/sway.nix
++++ b/nixos/tests/sway.nix
+@@ -192,15 +192,15 @@ import ./make-test-python.nix (
+         machine.screenshot("sway_exit")
  
- stdenv.mkDerivation rec {
-@@ -20,7 +22,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "swaywm";
-     repo = "swaybg";
--    rev = "v${version}";
-+    tag = "v${version}";
-     hash = "sha256-IJcPSBJErf8Dy9YhYAc9eg/llgaaLZCQSB0Brof+kpg=";
-   };
+         swaymsg("exec swaylock")
+-        machine.wait_until_succeeds("pgrep -x swaylock")
++        machine.wait_until_succeeds("pgrep -xf swaylock")
+         machine.sleep(3)
+         machine.send_chars("${nodes.machine.config.users.users.alice.password}")
+         machine.send_key("ret")
+-        machine.wait_until_fails("pgrep -x swaylock")
++        machine.wait_until_fails("pgrep -xf swaylock")
  
-@@ -32,12 +34,15 @@ stdenv.mkDerivation rec {
-     pkg-config
-     scdoc
-     wayland-scanner
-+    wrapGAppsNoGuiHook
-+    gdk-pixbuf
-   ];
-   buildInputs = [
-     wayland
-     wayland-protocols
-     cairo
-     gdk-pixbuf
-+    librsvg
-   ];
+         # Exit Sway and verify process exit status 0:
+         swaymsg("exit", succeed=False)
+-        machine.wait_until_fails("pgrep -x sway")
++        machine.wait_until_fails("pgrep -xf sway")
+         machine.wait_for_file("/tmp/sway-exit-ok")
+       '';
+   }
+diff --git a/nixos/tests/swayfx.nix b/nixos/tests/swayfx.nix
+index ba8408e20460..7fa5c602f520 100644
+--- a/nixos/tests/swayfx.nix
++++ b/nixos/tests/swayfx.nix
+@@ -190,15 +190,15 @@ import ./make-test-python.nix (
+         machine.screenshot("sway_exit")
  
-   mesonFlags = [
-diff --git a/pkgs/by-name/sw/swaylock/package.nix b/pkgs/by-name/sw/swaylock/package.nix
-index dd0730b291b6..b575c35be975 100644
---- a/pkgs/by-name/sw/swaylock/package.nix
-+++ b/pkgs/by-name/sw/swaylock/package.nix
-@@ -13,6 +13,8 @@
-   cairo,
-   gdk-pixbuf,
-   pam,
-+  wrapGAppsNoGuiHook,
-+  librsvg
- }:
+         swaymsg("exec swaylock")
+-        machine.wait_until_succeeds("pgrep -x swaylock")
++        machine.wait_until_succeeds("pgrep -xf swaylock")
+         machine.sleep(3)
+         machine.send_chars("${nodes.machine.users.users.alice.password}")
+         machine.send_key("ret")
+-        machine.wait_until_fails("pgrep -x swaylock")
++        machine.wait_until_fails("pgrep -xf swaylock")
  
- stdenv.mkDerivation rec {
-@@ -22,7 +24,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "swaywm";
-     repo = "swaylock";
--    rev = "v${version}";
-+    tag = "v${version}";
-     hash = "sha256-1+AXxw1gH0SKAxUa0JIhSzMbSmsfmBPCBY5IKaYtldg=";
-   };
- 
-@@ -34,6 +36,8 @@ stdenv.mkDerivation rec {
-     pkg-config
-     scdoc
-     wayland-scanner
-+    wrapGAppsNoGuiHook
-+    gdk-pixbuf
-   ];
-   buildInputs = [
-     wayland
-@@ -42,6 +46,7 @@ stdenv.mkDerivation rec {
-     cairo
-     gdk-pixbuf
-     pam
-+    librsvg
-   ];
- 
-   mesonFlags = [
+         # Exit Sway and verify process exit status 0:
+         swaymsg("exit", succeed=False)
+-        machine.wait_until_fails("pgrep -x sway")
++        machine.wait_until_fails("pgrep -xf sway")
+         machine.wait_for_file("/tmp/sway-exit-ok")
+       '';
+   }

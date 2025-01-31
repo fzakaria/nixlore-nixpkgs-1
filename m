@@ -1,17 +1,17 @@
-From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] patchy: 1.2.7 -> 1.3.0
-Date: Fri, 31 Jan 2025 18:39:13 +0000
-Message-ID: <378333.r2587531298@nixpkgs.nixlore.dev>
-In-Reply-To: <378333@nixpkgs.nixlore.dev>
-References: <378333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kuttl: 0.20.0 -> 0.21.0
+Date: Fri, 31 Jan 2025 18:39:28 +0000
+Message-ID: <378271.r2587531726@nixpkgs.nixlore.dev>
+In-Reply-To: <378271@nixpkgs.nixlore.dev>
+References: <378271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378333#pullrequestreview-2587531298
-X-GitHub-Login: louis-thevenet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378271#pullrequestreview-2587531726
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: louis-thevenet <louis-thevenet@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

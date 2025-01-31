@@ -1,52 +1,127 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "Tert0" <tert0byte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] swaylock,swaybg: fix svg support
-Date: Fri, 31 Jan 2025 13:12:32 +0000
-Message-ID: <378270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] swaylock,swaybg: nixfmt
+Date: Fri, 31 Jan 2025 13:12:33 +0000
+Message-ID: <378270.patch.e673b84266ee@nixpkgs.nixlore.dev>
+In-Reply-To: <378270@nixpkgs.nixlore.dev>
+References: <378270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378270/commits/e673b84266eec9d5c273d6ef10cf1c45fe7c829c
 X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Support svg images for `swaylock` and `swaybg`.
-Based on #355180
-
-On my systems svg images already work if `swaylock` is started by `sway` (or indirectly with an `terminal`).
-But they do not work when started by a systemd service like `swayidle`.
-To test the program I used this command:
-```bash
-systemd-run --user --pty --property=Environment="WAYLAND_DISPLAY=wayland-1" result/bin/swaylock --config none --image=$(nix build nixpkgs#gnome-backgrounds --no-link --print-out-paths)/share/backgrounds/gnome/blobs-d.svg
-```- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sw/swaybg/package.nix   | 35 ++++++++++++++++++++-----
+ pkgs/by-name/sw/swaylock/package.nix | 39 +++++++++++++++++++++++-----
+ 2 files changed, 61 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378270
-base-commit: 2b5331b146af2487829bfba45d01cd6904f4cccd
+diff --git a/pkgs/by-name/sw/swaybg/package.nix b/pkgs/by-name/sw/swaybg/package.nix
+index 6536847abbe4..61632dffe77b 100644
+--- a/pkgs/by-name/sw/swaybg/package.nix
++++ b/pkgs/by-name/sw/swaybg/package.nix
+@@ -1,7 +1,16 @@
+-{ lib, stdenv, fetchFromGitHub
+-, meson, ninja, pkg-config, scdoc
+-, wayland, wayland-protocols, cairo, gdk-pixbuf
+-, wayland-scanner
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  pkg-config,
++  scdoc,
++  wayland,
++  wayland-protocols,
++  cairo,
++  gdk-pixbuf,
++  wayland-scanner,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -17,11 +26,23 @@ stdenv.mkDerivation rec {
+ 
+   strictDeps = true;
+   depsBuildBuild = [ pkg-config ];
+-  nativeBuildInputs = [ meson ninja pkg-config scdoc wayland-scanner ];
+-  buildInputs = [ wayland wayland-protocols cairo gdk-pixbuf ];
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    scdoc
++    wayland-scanner
++  ];
++  buildInputs = [
++    wayland
++    wayland-protocols
++    cairo
++    gdk-pixbuf
++  ];
+ 
+   mesonFlags = [
+-    "-Dgdk-pixbuf=enabled" "-Dman-pages=enabled"
++    "-Dgdk-pixbuf=enabled"
++    "-Dman-pages=enabled"
+   ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/by-name/sw/swaylock/package.nix b/pkgs/by-name/sw/swaylock/package.nix
+index f76f7cdbf0b4..dd0730b291b6 100644
+--- a/pkgs/by-name/sw/swaylock/package.nix
++++ b/pkgs/by-name/sw/swaylock/package.nix
+@@ -1,6 +1,18 @@
+-{ lib, stdenv, fetchFromGitHub
+-, meson, ninja, pkg-config, scdoc, wayland-scanner
+-, wayland, wayland-protocols, libxkbcommon, cairo, gdk-pixbuf, pam
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  pkg-config,
++  scdoc,
++  wayland-scanner,
++  wayland,
++  wayland-protocols,
++  libxkbcommon,
++  cairo,
++  gdk-pixbuf,
++  pam,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -16,11 +28,26 @@ stdenv.mkDerivation rec {
+ 
+   strictDeps = true;
+   depsBuildBuild = [ pkg-config ];
+-  nativeBuildInputs = [ meson ninja pkg-config scdoc wayland-scanner ];
+-  buildInputs = [ wayland wayland-protocols libxkbcommon cairo gdk-pixbuf pam ];
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    scdoc
++    wayland-scanner
++  ];
++  buildInputs = [
++    wayland
++    wayland-protocols
++    libxkbcommon
++    cairo
++    gdk-pixbuf
++    pam
++  ];
+ 
+   mesonFlags = [
+-    "-Dpam=enabled" "-Dgdk-pixbuf=enabled" "-Dman-pages=enabled"
++    "-Dpam=enabled"
++    "-Dgdk-pixbuf=enabled"
++    "-Dman-pages=enabled"
+   ];
+ 
+   meta = with lib; {

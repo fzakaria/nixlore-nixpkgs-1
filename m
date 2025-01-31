@@ -1,19 +1,47 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iio-sensor-proxy: 3.5 -> 3.6
-Date: Fri, 31 Jan 2025 14:41:46 +0000
-Message-ID: <378163.r2586968544@nixpkgs.nixlore.dev>
-In-Reply-To: <378163@nixpkgs.nixlore.dev>
-References: <378163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuisky: 0.1.5 -> 0.2.0
+Date: Fri, 31 Jan 2025 14:44:03 +0000
+Message-ID: <378279.c2627519692@nixpkgs.nixlore.dev>
+In-Reply-To: <378279@nixpkgs.nixlore.dev>
+References: <378279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378163#pullrequestreview-2586968544
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378279#issuecomment-2627519692
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-lgtm
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: 999eagle <999eagle@users.noreply.github.com>
+Command: `nixpkgs-review pr 378279`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tuisky
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tuisky
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tuisky
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tuisky

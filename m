@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.torcheval: init at 0.0.7
-Date: Fri, 31 Jan 2025 22:09:01 +0000
-Message-ID: <376129.rc1938034758@nixpkgs.nixlore.dev>
-In-Reply-To: <376129.patch.72395f05c53e@nixpkgs.nixlore.dev>
-References: <376129@nixpkgs.nixlore.dev> <376129.patch.72395f05c53e@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jan 2025 22:47:52 +0000
+Message-ID: <376129.rc1938062948@nixpkgs.nixlore.dev>
+In-Reply-To: <376129.rc1938034758@nixpkgs.nixlore.dev>
+References: <376129@nixpkgs.nixlore.dev> <376129.rc1938034758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376129#discussion_r1938034758
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376129#discussion_r1938062948
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # as it is doubtful that this particular release of torchtnt is useful outside of this package.
 > +  torchtnt = callPackage ./torchtnt-nightly.nix { };
 
-It would be way better to bump `torchtnt` in nixpkgs.
+I'm not sure what you mean; the current version of torchtnt on nixpkgs is newer than the one that is needed by torcheval.

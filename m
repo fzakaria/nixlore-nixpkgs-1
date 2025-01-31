@@ -1,29 +1,47 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sbom4python: init at 0.12.1
-Date: Fri, 31 Jan 2025 15:34:02 +0000
-Message-ID: <378227.rc1937500389@nixpkgs.nixlore.dev>
-In-Reply-To: <378227.patch.d7268355b49c@nixpkgs.nixlore.dev>
-References: <378227@nixpkgs.nixlore.dev> <378227.patch.d7268355b49c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inv-sig-helper: 0-unstable-2024-12-17 -> 0-unstable-2025-01-31, add tests
+Date: Fri, 31 Jan 2025 15:34:37 +0000
+Message-ID: <378296.c2627633322@nixpkgs.nixlore.dev>
+In-Reply-To: <378296@nixpkgs.nixlore.dev>
+References: <378296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378227#discussion_r1937500389
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378296#issuecomment-2627633322
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sbom2dot/default.nix b/pkgs/development/python-modules/sbom2dot/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  pname = "sbom2dot";
-> +  version = "0.3.1";
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "anthonyharrison";
-> +    repo = "sbom2dot";
-> +    rev = "v${version}";
+## `nixpkgs-review` result
 
-```suggestion
-    tag = "v${version}";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378296`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- inv-sig-helper
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- inv-sig-helper
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- inv-sig-helper
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- inv-sig-helper

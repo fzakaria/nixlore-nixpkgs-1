@@ -1,17 +1,30 @@
-From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxPackages_xanmod_latest: Does not track latest version of xanmod kernel
-Date: Fri, 31 Jan 2025 00:19:31 +0000
-Message-ID: <378159.c2626003470@nixpkgs.nixlore.dev>
-In-Reply-To: <378159@nixpkgs.nixlore.dev>
-References: <378159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.78.1 -> 1.80.0
+Date: Fri, 31 Jan 2025 00:21:33 +0000
+Message-ID: <378141.c2626006027@nixpkgs.nixlore.dev>
+In-Reply-To: <378141@nixpkgs.nixlore.dev>
+References: <378141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378159#issuecomment-2626003470
-X-GitHub-Login: MithicSpirit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378141#issuecomment-2626006027
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Replying to https://github.com/NixOS/nixpkgs/issues/378159#issuecomment-2626000166
+## `nixpkgs-review` result
 
-That's understandable (especially the "third kernel build" part—I don't want to do it on my machine either lol), but then why isn't one of `_stable` or `_latest` deprecated? Having two things around with opposite names but the same definition is quite confusing imo.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378141`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- tailscale
+- tailscale-gitops-pusher
+- tailscale-nginx-auth
+- tailscale.derper
+- trayscale

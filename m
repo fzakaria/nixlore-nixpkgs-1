@@ -1,96 +1,62 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.lib4package: init at 0.3.1
-Date: Fri, 31 Jan 2025 08:41:29 +0000
-Message-ID: <378227.patch.cb61bb4dea85@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] sbom2dot: init at 0.3.1
+Date: Fri, 31 Jan 2025 08:41:30 +0000
+Message-ID: <378227.patch.d7268355b49c@nixpkgs.nixlore.dev>
 In-Reply-To: <378227@nixpkgs.nixlore.dev>
 References: <378227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378227/commits/cb61bb4dea8520055280d1557494c135b540e833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378227/commits/d7268355b49caae12b2f9d5fabeb5161f57530a0
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/lib4package/default.nix    | 40 ++++++++++++++++++
- .../python-modules/sbom4files/default.nix     | 42 +++++++++++++++++++
+ pkgs/by-name/sb/sbom2dot/package.nix          |  7 ++++
+ .../python-modules/sbom2dot/default.nix       | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 84 insertions(+)
- create mode 100644 pkgs/development/python-modules/lib4package/default.nix
- create mode 100644 pkgs/development/python-modules/sbom4files/default.nix
+ 3 files changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/sb/sbom2dot/package.nix
+ create mode 100644 pkgs/development/python-modules/sbom2dot/default.nix
 
-diff --git a/pkgs/development/python-modules/lib4package/default.nix b/pkgs/development/python-modules/lib4package/default.nix
+diff --git a/pkgs/by-name/sb/sbom2dot/package.nix b/pkgs/by-name/sb/sbom2dot/package.nix
 new file mode 100644
-index 000000000000..f0682f272979
+index 000000000000..f7f95abe2661
 --- /dev/null
-+++ b/pkgs/development/python-modules/lib4package/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/by-name/sb/sbom2dot/package.nix
+@@ -0,0 +1,7 @@
 +{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  requests,
++  python3Packages,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "lib4package";
-+  version = "0.3.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "anthonyharrison";
-+    repo = "lib4package";
-+    tag = "v${version}";
-+    hash = "sha256-ZU5Lne2/xBgaFrTumWpZsuL9ckqdACrb0iRraWo+Rk0=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    requests
-+  ];
-+
-+  pythonImportsCheck = [
-+    "lib4package"
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/anthonyharrison/lib4package/releases/tag/v${version}";
-+    description = "Utility for handling package metadata to include in Software Bill of Materials (SBOMs";
-+    homepage = "https://github.com/anthonyharrison/lib4package";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ drupol ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/sbom4files/default.nix b/pkgs/development/python-modules/sbom4files/default.nix
++(python3Packages.toPythonApplication python3Packages.sbom2dot).overrideAttrs (previousAttrs: {
++  meta.mainProgram = "sbom2dot";
++})
+diff --git a/pkgs/development/python-modules/sbom2dot/default.nix b/pkgs/development/python-modules/sbom2dot/default.nix
 new file mode 100644
-index 000000000000..b6639fec5065
+index 000000000000..e03d3801b0c0
 --- /dev/null
-+++ b/pkgs/development/python-modules/sbom4files/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/sbom2dot/default.nix
+@@ -0,0 +1,41 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
 +  lib4sbom,
-+  python-magic,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sbom4files";
-+  version = "0.4.5";
++  pname = "sbom2dot";
++  version = "0.3.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "anthonyharrison";
-+    repo = "sbom4files";
++    repo = "sbom2dot";
 +    tag = "v${version}";
-+    hash = "sha256-2J3JNFtau7U5mNkqxU8Y8wIg2JR7CUZUVX0A4F9tMLs=";
++    hash = "sha256-xrphhTbIyqe0CqQOpJSyzTWbGYFFOKdyWJTTAlURkoo=";
 +  };
 +
 +  build-system = [
@@ -99,31 +65,31 @@ index 000000000000..b6639fec5065
 +
 +  dependencies = [
 +    lib4sbom
-+    python-magic
 +  ];
 +
 +  pythonImportsCheck = [
-+    "sbom4files"
++    "sbom2dot"
 +  ];
 +
 +  meta = {
-+    changelog = "https://github.com/anthonyharrison/sbom4files/releases/tag/v${version}";
-+    description = "SBOM generator for files within a directory";
-+    homepage = "https://github.com/anthonyharrison/sbom4files";
++    changelog = "https://github.com/anthonyharrison/sbom2dot/releases/tag/v${version}";
++    description = "Create a dependency graph of the components within a SBOM";
++    homepage = "https://github.com/anthonyharrison/sbom2dot";
 +    license = lib.licenses.asl20;
++    mainProgram = "sbom2dot";
 +    maintainers = with lib.maintainers; [ drupol ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7375457cbb86..46c83ff0a9c5 100644
+index 46c83ff0a9c5..7cc8a2af2cf2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7264,6 +7264,8 @@ self: super: with self; {
-     inherit python;
-   });
+@@ -14510,6 +14510,8 @@ self: super: with self; {
  
-+  lib4package = callPackage ../development/python-modules/lib4package { };
+   sasmodels = callPackage ../development/python-modules/sasmodels { };
+ 
++  sbom2dot = callPackage ../development/python-modules/sbom2dot { };
 +
-   libagent = callPackage ../development/python-modules/libagent { };
+   scalene = callPackage ../development/python-modules/scalene { };
  
-   pa-ringbuffer = callPackage ../development/python-modules/pa-ringbuffer { };
+   scales = callPackage ../development/python-modules/scales { };

@@ -1,15 +1,26 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] brave: 1.74.48 -> 1.74.50
-Date: Fri, 31 Jan 2025 15:10:15 +0000
-Message-ID: <378142.merged.1738336215@nixpkgs.nixlore.dev>
-In-Reply-To: <378142@nixpkgs.nixlore.dev>
-References: <378142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetube: 0.22.1 -> 0.23.0
+Date: Fri, 31 Jan 2025 15:10:27 +0000
+Message-ID: <378291.c2627578127@nixpkgs.nixlore.dev>
+In-Reply-To: <378291@nixpkgs.nixlore.dev>
+References: <378291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378142
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378291#issuecomment-2627578127
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 65d64e820ed9d34d3a11bf9e517661fce57da5b6.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378291`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- freetube

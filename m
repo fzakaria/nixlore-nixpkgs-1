@@ -1,47 +1,42 @@
-From: "KSJ2000" <KSJ2000@users.noreply.github.com>
+From: "KSJ2000" <katsho123@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] renpy: 8.3.1.24090601 -> 8.3.4.24120703; modernize derivation
-Date: Fri, 31 Jan 2025 16:33:32 +0000
-Message-ID: <378312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] renpy: 8.3.1.24090601 -> 8.3.4.24120703
+Date: Fri, 31 Jan 2025 16:33:33 +0000
+Message-ID: <378312.patch.33c07e772529@nixpkgs.nixlore.dev>
+In-Reply-To: <378312@nixpkgs.nixlore.dev>
+References: <378312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378312/commits/33c07e7725294425774255ddfb57d78d8bb789eb
 X-GitHub-Login: KSJ2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs rebase on https://github.com/NixOS/nixpkgs/pull/374642
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/re/renpy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378312
-base-commit: 82a69073e942ebe09619d742dd5dac98a8d5116e
+diff --git a/pkgs/by-name/re/renpy/package.nix b/pkgs/by-name/re/renpy/package.nix
+index 49bd15debfce..f39f4e4e61d4 100644
+--- a/pkgs/by-name/re/renpy/package.nix
++++ b/pkgs/by-name/re/renpy/package.nix
+@@ -24,8 +24,8 @@ let
+   # base_version is of the form major.minor.patch
+   # vc_version is of the form YYMMDDCC
+   # version corresponds to the tag on GitHub
+-  base_version = "8.3.1";
+-  vc_version = "24090601";
++  base_version = "8.3.4";
++  vc_version = "24120703";
+   version = "${base_version}.${vc_version}";
+ in
+ stdenv.mkDerivation {
+@@ -36,7 +36,7 @@ stdenv.mkDerivation {
+     owner = "renpy";
+     repo = "renpy";
+     rev = version;
+-    hash = "sha256-k8mcDzaFngRF3Xl9cinUFU0T9sjxNIVrECUguARJVZ4=";
++    hash = "sha256-GM6cx9yP5bgKWMSYOkZS9hE33/HJnsv4KmlB23jbkqg=";
+   };
+ 
+   nativeBuildInputs = [

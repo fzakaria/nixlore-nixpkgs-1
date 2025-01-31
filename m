@@ -1,17 +1,23 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ayatana-indicator-messages: fix PIE hardening
-Date: Fri, 31 Jan 2025 09:48:53 +0000
-Message-ID: <372768.r2586142318@nixpkgs.nixlore.dev>
-In-Reply-To: <372768@nixpkgs.nixlore.dev>
-References: <372768@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jan 2025 14:56:27 +0000
+Message-ID: <372768.rc1937444932@nixpkgs.nixlore.dev>
+In-Reply-To: <372768.rc1936962308@nixpkgs.nixlore.dev>
+References: <372768@nixpkgs.nixlore.dev> <372768.rc1936962308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372768#pullrequestreview-2586142318
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372768#discussion_r1937444932
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ay/ayatana-indicator-messages/package.nix b/pkgs/by-name/ay/ayatana-indicator-messages/package.nix
+> @@ -40,6 +40,10 @@ stdenv.mkDerivation (finalAttrs: {
+>      "dev"
+>    ] ++ lib.optionals withDocumentation [ "devdoc" ];
+>  
+> +  patches = [
+> +    ./fix-pie.patch
 
-No reaction from upstream yet. I guess let's just go ahead with this for now.
+Done. By the way, we did not get around to enabling PIE this staging round. Maybe next time..

@@ -1,29 +1,20 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shtris: init at 3.0.0
-Date: Fri, 31 Jan 2025 16:00:54 +0000
-Message-ID: <378057.rc1937538690@nixpkgs.nixlore.dev>
-In-Reply-To: <378057.patch.0bbc1bae1b4f@nixpkgs.nixlore.dev>
-References: <378057@nixpkgs.nixlore.dev> <378057.patch.0bbc1bae1b4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] tangram: 3.1 -> 3.3
+Date: Fri, 31 Jan 2025 16:01:45 +0000
+Message-ID: <378303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378057#discussion_r1937538690
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378303
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shtris/package.nix b/pkgs/by-name/sh/shtris/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "Pure shell script (sh) that implements the Tetris game following the Tetris Guideline (2009)";
-> +    homepage = "https://github.com/ContentsViewer/shtris";
-> +    changelog = "https://github.com/ContentsViewer/shtris/releases/tag/v${finalAttrs.version}";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ xiaoxiangmoe ];
-> +    mainProgram = "tetris";
+Bot-based backport to `release-24.11`, triggered by a label in #378037.
 
-```suggestion
-    mainProgram = "shtris";
-```
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378303
+base-commit: 78d1dda54fe9e043e3bc0f63b6af8eeaa24e6707

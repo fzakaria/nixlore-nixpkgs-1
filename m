@@ -1,48 +1,61 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lyranico" <lyranico@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nfd: set withWebSocket default false
-Date: Fri, 31 Jan 2025 16:16:47 +0000
-Message-ID: <378308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nfd: format
+Date: Fri, 31 Jan 2025 16:16:48 +0000
+Message-ID: <378308.patch.103e437aae9c@nixpkgs.nixlore.dev>
+In-Reply-To: <378308@nixpkgs.nixlore.dev>
+References: <378308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378308/commits/103e437aae9ca15691ba94226db0759b2dc864f2
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #378280
-https://github.com/named-data/NFD/commit/7a6084665b36601c46ed761033728b0b510aca1a
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/nf/nfd/package.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378308
-base-commit: 772732cdd042f2fd7c1def35090ffd33ec1634f4
+diff --git a/pkgs/by-name/nf/nfd/package.nix b/pkgs/by-name/nf/nfd/package.nix
+index 203969852617..9b43e82ce16b 100644
+--- a/pkgs/by-name/nf/nfd/package.nix
++++ b/pkgs/by-name/nf/nfd/package.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "named-data";
+     repo = "NFD";
+-    rev = "NFD-${version}";
++    tag = "NFD-${version}";
+     hash = "sha256-HbKPO3gwQWOZf4QZE+N7tAiqsNl1GrcwE4EUGjWmf5s=";
+   };
+ 
+@@ -35,6 +35,7 @@ stdenv.mkDerivation rec {
+     sphinx
+     wafHook
+   ];
++
+   buildInputs =
+     [
+       libpcap
+@@ -43,16 +44,17 @@ stdenv.mkDerivation rec {
+     ]
+     ++ lib.optional withWebSocket websocketpp
+     ++ lib.optional withSystemd systemd;
++
+   wafConfigureFlags = [
+     "--boost-includes=${boost.dev}/include"
+     "--boost-libs=${boost.out}/lib"
+   ] ++ lib.optional (!withWebSocket) "--without-websocket";
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://named-data.net/";
+     description = "Named Data Networking (NDN) Forwarding Daemon";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ bertof ];
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ bertof ];
+   };
+ }

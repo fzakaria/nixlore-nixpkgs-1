@@ -1,17 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Emin017" <Emin017@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] electron_34{,-bin,chromedriver}: init at 34.0.2, electron: 33 -> 34
-Date: Fri, 31 Jan 2025 02:03:55 +0000
-Message-ID: <376770.c2626140880@nixpkgs.nixlore.dev>
-In-Reply-To: <376770@nixpkgs.nixlore.dev>
-References: <376770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add-determinism: init at 0.5.0
+Date: Fri, 31 Jan 2025 02:21:29 +0000
+Message-ID: <376957.rc1936592473@nixpkgs.nixlore.dev>
+In-Reply-To: <376957.rc1936528371@nixpkgs.nixlore.dev>
+References: <376957@nixpkgs.nixlore.dev> <376957.rc1936528371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376770#issuecomment-2626140880
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376957#discussion_r1936592473
+X-GitHub-Login: Emin017
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The podman-desktop pin is https://github.com/NixOS/nixpkgs/pull/378178
+> diff --git a/pkgs/by-name/ad/add-determinism/fix-darwin.patch b/pkgs/by-name/ad/add-determinism/fix-darwin.patch
 
-I will bump the podman-desktop itself to 1.16.x once electron_34 is merged (this version will require electron_34).
+Waiting for https://github.com/keszybz/add-determinism/pull/48

@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tektoncd-cli: 0.39.0 -> 0.39.1
-Date: Fri, 31 Jan 2025 00:57:29 +0000
-Message-ID: <378172.patch.464211e9b71c@nixpkgs.nixlore.dev>
-In-Reply-To: <378172@nixpkgs.nixlore.dev>
-References: <378172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pypdfium2: Fix incorrect hash
+Date: Fri, 31 Jan 2025 01:01:58 +0000
+Message-ID: <378156.rc1936518657@nixpkgs.nixlore.dev>
+In-Reply-To: <378156.patch.a01e54b03e47@nixpkgs.nixlore.dev>
+References: <378156@nixpkgs.nixlore.dev> <378156.patch.a01e54b03e47@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378172/commits/464211e9b71cb77989fd3e8ba2671df1e7476e02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378156#discussion_r1936518657
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/tektoncd-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pypdfium2/default.nix b/pkgs/development/python-modules/pypdfium2/default.nix
+> @@ -9,15 +9,14 @@
+> [...]
+>  
+>  let
+>    pdfiumVersion = "${pdfium-binaries.version}";
+>  
+>    headers = fetchurl {
+>      url = "https://pdfium.googlesource.com/pdfium/+archive/refs/heads/chromium/${pdfiumVersion}/public.tar.gz";
+> -    hash = "sha256-vKfs4Jd8LEtA3aTI+DcJMS0VOErq1IR1eThnMlxiER0=";
+> +    hash = "sha256-RJOhv9v/uI8jYh0hoM7FxGu2lcVV+7BjLkiZW0eX4hk=";
 
-diff --git a/pkgs/by-name/te/tektoncd-cli/package.nix b/pkgs/by-name/te/tektoncd-cli/package.nix
-index 22bb7b9de609..3737db2a3638 100644
---- a/pkgs/by-name/te/tektoncd-cli/package.nix
-+++ b/pkgs/by-name/te/tektoncd-cli/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "tektoncd-cli";
--  version = "0.39.0";
-+  version = "0.39.1";
- 
-   src = fetchFromGitHub {
-     owner = "tektoncd";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "sha256-yEtHPA1MG+Cud9KhTrsvhQp1Q+Mu073AoNwOvZH8xBU=";
-+    sha256 = "sha256-84pbohnO9AFrYDKGNKOEyuzKDa6xunXTrhQgwkQlia4=";
-   };
- 
-   vendorHash = null;
+This isn't even the hash obtained in https://github.com/NixOS/nixpkgs/issues/378154.

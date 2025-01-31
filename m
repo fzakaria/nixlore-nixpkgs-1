@@ -1,127 +1,96 @@
 From: "Tert0" <tert0byte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] swaylock,swaybg: nixfmt
-Date: Fri, 31 Jan 2025 13:12:33 +0000
-Message-ID: <378270.patch.e673b84266ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] swaylock,swaybg: fix svg support
+Date: Fri, 31 Jan 2025 13:12:34 +0000
+Message-ID: <378270.patch.9051c1273dab@nixpkgs.nixlore.dev>
 In-Reply-To: <378270@nixpkgs.nixlore.dev>
 References: <378270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378270/commits/e673b84266eec9d5c273d6ef10cf1c45fe7c829c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378270/commits/9051c1273dab6893e0a84eecb4b6dfeaad49487a
 X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sw/swaybg/package.nix   | 35 ++++++++++++++++++++-----
- pkgs/by-name/sw/swaylock/package.nix | 39 +++++++++++++++++++++++-----
- 2 files changed, 61 insertions(+), 13 deletions(-)
+ pkgs/by-name/sw/swaybg/package.nix   | 7 ++++++-
+ pkgs/by-name/sw/swaylock/package.nix | 7 ++++++-
+ 2 files changed, 12 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/sw/swaybg/package.nix b/pkgs/by-name/sw/swaybg/package.nix
-index 6536847abbe4..61632dffe77b 100644
+index 61632dffe77b..c65abd5bd7ca 100644
 --- a/pkgs/by-name/sw/swaybg/package.nix
 +++ b/pkgs/by-name/sw/swaybg/package.nix
-@@ -1,7 +1,16 @@
--{ lib, stdenv, fetchFromGitHub
--, meson, ninja, pkg-config, scdoc
--, wayland, wayland-protocols, cairo, gdk-pixbuf
--, wayland-scanner
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  scdoc,
-+  wayland,
-+  wayland-protocols,
-+  cairo,
-+  gdk-pixbuf,
-+  wayland-scanner,
+@@ -11,6 +11,8 @@
+   cairo,
+   gdk-pixbuf,
+   wayland-scanner,
++  wrapGAppsNoGuiHook,
++  librsvg
  }:
  
  stdenv.mkDerivation rec {
-@@ -17,11 +26,23 @@ stdenv.mkDerivation rec {
+@@ -20,7 +22,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "swaywm";
+     repo = "swaybg";
+-    rev = "v${version}";
++    tag = "v${version}";
+     hash = "sha256-IJcPSBJErf8Dy9YhYAc9eg/llgaaLZCQSB0Brof+kpg=";
+   };
  
-   strictDeps = true;
-   depsBuildBuild = [ pkg-config ];
--  nativeBuildInputs = [ meson ninja pkg-config scdoc wayland-scanner ];
--  buildInputs = [ wayland wayland-protocols cairo gdk-pixbuf ];
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    scdoc
-+    wayland-scanner
-+  ];
-+  buildInputs = [
-+    wayland
-+    wayland-protocols
-+    cairo
+@@ -32,12 +34,15 @@ stdenv.mkDerivation rec {
+     pkg-config
+     scdoc
+     wayland-scanner
++    wrapGAppsNoGuiHook
 +    gdk-pixbuf
-+  ];
- 
-   mesonFlags = [
--    "-Dgdk-pixbuf=enabled" "-Dman-pages=enabled"
-+    "-Dgdk-pixbuf=enabled"
-+    "-Dman-pages=enabled"
+   ];
+   buildInputs = [
+     wayland
+     wayland-protocols
+     cairo
+     gdk-pixbuf
++    librsvg
    ];
  
-   meta = with lib; {
+   mesonFlags = [
 diff --git a/pkgs/by-name/sw/swaylock/package.nix b/pkgs/by-name/sw/swaylock/package.nix
-index f76f7cdbf0b4..dd0730b291b6 100644
+index dd0730b291b6..b575c35be975 100644
 --- a/pkgs/by-name/sw/swaylock/package.nix
 +++ b/pkgs/by-name/sw/swaylock/package.nix
-@@ -1,6 +1,18 @@
--{ lib, stdenv, fetchFromGitHub
--, meson, ninja, pkg-config, scdoc, wayland-scanner
--, wayland, wayland-protocols, libxkbcommon, cairo, gdk-pixbuf, pam
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  scdoc,
-+  wayland-scanner,
-+  wayland,
-+  wayland-protocols,
-+  libxkbcommon,
-+  cairo,
-+  gdk-pixbuf,
-+  pam,
+@@ -13,6 +13,8 @@
+   cairo,
+   gdk-pixbuf,
+   pam,
++  wrapGAppsNoGuiHook,
++  librsvg
  }:
  
  stdenv.mkDerivation rec {
-@@ -16,11 +28,26 @@ stdenv.mkDerivation rec {
+@@ -22,7 +24,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "swaywm";
+     repo = "swaylock";
+-    rev = "v${version}";
++    tag = "v${version}";
+     hash = "sha256-1+AXxw1gH0SKAxUa0JIhSzMbSmsfmBPCBY5IKaYtldg=";
+   };
  
-   strictDeps = true;
-   depsBuildBuild = [ pkg-config ];
--  nativeBuildInputs = [ meson ninja pkg-config scdoc wayland-scanner ];
--  buildInputs = [ wayland wayland-protocols libxkbcommon cairo gdk-pixbuf pam ];
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    scdoc
-+    wayland-scanner
-+  ];
-+  buildInputs = [
-+    wayland
-+    wayland-protocols
-+    libxkbcommon
-+    cairo
+@@ -34,6 +36,8 @@ stdenv.mkDerivation rec {
+     pkg-config
+     scdoc
+     wayland-scanner
++    wrapGAppsNoGuiHook
 +    gdk-pixbuf
-+    pam
-+  ];
- 
-   mesonFlags = [
--    "-Dpam=enabled" "-Dgdk-pixbuf=enabled" "-Dman-pages=enabled"
-+    "-Dpam=enabled"
-+    "-Dgdk-pixbuf=enabled"
-+    "-Dman-pages=enabled"
+   ];
+   buildInputs = [
+     wayland
+@@ -42,6 +46,7 @@ stdenv.mkDerivation rec {
+     cairo
+     gdk-pixbuf
+     pam
++    librsvg
    ];
  
-   meta = with lib; {
+   mesonFlags = [

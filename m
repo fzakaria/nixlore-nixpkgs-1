@@ -1,19 +1,21 @@
-From: "three" <three@users.noreply.github.com>
+From: "omares" <omares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hoarder: init at 0.21.0
-Date: Fri, 31 Jan 2025 14:47:06 +0000
-Message-ID: <374312.rc1937431023@nixpkgs.nixlore.dev>
-In-Reply-To: <374312.rc1934543022@nixpkgs.nixlore.dev>
-References: <374312@nixpkgs.nixlore.dev> <374312.rc1934543022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/recyclarr: init module
+Date: Fri, 31 Jan 2025 16:41:11 +0000
+Message-ID: <374070.c2627777289@nixpkgs.nixlore.dev>
+In-Reply-To: <374070@nixpkgs.nixlore.dev>
+References: <374070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374312#discussion_r1937431023
-X-GitHub-Login: three
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374070#issuecomment-2627777289
+X-GitHub-Login: omares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/hoarder/patches/dont-lock-pnpm-version.patch b/pkgs/by-name/ho/hoarder/patches/dont-lock-pnpm-version.patch
-> @@ -0,0 +1,23 @@
-> +diff --git a/package.json b/package.json
+> > Would you mind resolving the conversations when you see the points completed?
+> 
+> Hmm you can't resolve them? Done.
 
-I've added descriptions to all patches
+Oh, I could, but for me, it's good etiquette to let the person who provided the feedback resolve the comments to confirm that their feedback is addressed.
+
+After approval, what are the next steps to merge the change?

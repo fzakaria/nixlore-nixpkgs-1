@@ -1,15 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.urllib3: 2.1.0 -> 2.2.3
-Date: Thu, 30 Jan 2025 23:02:10 +0000
-Message-ID: <377343.merged.1738278130@nixpkgs.nixlore.dev>
-In-Reply-To: <377343@nixpkgs.nixlore.dev>
-References: <377343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ente-auth: 4.2.8 -> 4.3.2
+Date: Fri, 31 Jan 2025 01:06:14 +0000
+Message-ID: <377430.r2585443033@nixpkgs.nixlore.dev>
+In-Reply-To: <377430@nixpkgs.nixlore.dev>
+References: <377430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377343
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377430#pullrequestreview-2585443033
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05447f3521e7ab8b952bcf80aa7eb3844377b0f7.
+Approved.
+
+Tested on x86_64-linux, looks good
+
+Also 4.3.2 is out
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

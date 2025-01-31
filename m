@@ -1,15 +1,16 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] doc: emphasize trade-off between versionCheckHook and testers.testVersion
-Date: Fri, 31 Jan 2025 17:10:07 +0000
-Message-ID: <377213.merged.1738343407@nixpkgs.nixlore.dev>
-In-Reply-To: <377213@nixpkgs.nixlore.dev>
-References: <377213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victoriametrics: 1.109.0 -> 1.110.0
+Date: Fri, 31 Jan 2025 18:44:11 +0000
+Message-ID: <377330.c2628064382@nixpkgs.nixlore.dev>
+In-Reply-To: <377330@nixpkgs.nixlore.dev>
+References: <377330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377213
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377330#issuecomment-2628064382
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 1a3b4a4bfb3af3955496927e218966ceba37c93e.
+Successfully created backport PR for `release-24.11`:
+- #378334

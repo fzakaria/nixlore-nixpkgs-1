@@ -1,92 +1,91 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.pyobjus: init at 1.2.3
-Date: Fri, 31 Jan 2025 23:42:11 +0000
-Message-ID: <378373.patch.74138493e8d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] sideband: init at 1.3.0
+Date: Fri, 31 Jan 2025 23:42:12 +0000
+Message-ID: <378373.patch.fea8dd62c0a3@nixpkgs.nixlore.dev>
 In-Reply-To: <378373@nixpkgs.nixlore.dev>
 References: <378373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378373/commits/74138493e8d7f3336bf06f0dd47fba760fe87ff5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378373/commits/fea8dd62c0a35911a3aa168ad0d937ff965841e9
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyobjus/default.nix        | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyobjus/default.nix
+ pkgs/by-name/si/sideband/package.nix | 66 ++++++++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+ create mode 100644 pkgs/by-name/si/sideband/package.nix
 
-diff --git a/pkgs/development/python-modules/pyobjus/default.nix b/pkgs/development/python-modules/pyobjus/default.nix
+diff --git a/pkgs/by-name/si/sideband/package.nix b/pkgs/by-name/si/sideband/package.nix
 new file mode 100644
-index 000000000000..c411554bd30a
+index 000000000000..2cd3b08e5438
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyobjus/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/by-name/si/sideband/package.nix
+@@ -0,0 +1,66 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3Packages,
 +  fetchFromGitHub,
-+
-+  # build-system
-+  cython,
-+  setuptools,
-+
-+  # buildInputs
-+  libffi,
-+  pytestCheckHook,
++  versionCheckHook,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "pyobjus";
-+  version = "1.2.3";
++python3Packages.buildPythonApplication rec {
++  pname = "sideband";
++  version = "1.3.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "kivy";
-+    repo = "pyobjus";
-+    tag = "v${version}";
-+    hash = "sha256-8abbxskM3uNNLVKP4Hp6xA9Z45pNNJQKShu+4lj1+4A=";
++    owner = "markqvist";
++    repo = "Sideband";
++    tag = version;
++    hash = "sha256-tTduoP6Gh/8uy1a/qp8ohGpdDmsS61sNyaAQjdvvvb8=";
 +  };
 +
-+  build-system = [
-+    cython
++  build-system = with python3Packages; [
 +    setuptools
 +  ];
 +
-+  buildInputs = [
-+    libffi
++  pythonRelaxDeps = [
++    "numpy"
 +  ];
 +
-+  pythonImportsCheck = [ "pyobjus" ];
++  dependencies =
++    with python3Packages;
++    [
++      rns
++      lxmf
++      kivy
++      pillow
++      qrcode
++      materialyoucolor
++      ffpyplayer
++      sh
++      numpy
++      mistune
++      beautifulsoup4
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      pycodec2
++      pyaudio
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      pyobjus
++    ];
 +
-+  preCheck = ''
-+    rm -rf pyobjus
-+  '';
++  pythonImportsCheck = [ "sbapp" ];
 +
 +  nativeCheckInputs = [
-+    pytestCheckHook
++    versionCheckHook
 +  ];
++  versionCheckProgramArg = [ "--version" ];
 +
 +  meta = {
-+    description = "Access Objective-C classes from Python";
-+    homepage = "https://github.com/kivy/pyobjus";
-+    changelog = "https://github.com/kivy/pyobjus/releases/tag/v${version}";
-+    license = lib.licenses.mit;
++    description = "LXMF client allowing you to communicate with people or LXMF-compatible systems over Reticulum networks";
++    homepage = "https://github.com/markqvist/Sideband";
++    changelog = "https://github.com/markqvist/Sideband/releases/tag/${version}";
++    license = lib.licenses.cc-by-nc-sa-40;
 +    maintainers = with lib.maintainers; [ GaetanLepage ];
++    mainProgram = "sideband";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8b1b2cacb7a9..f519a5eaeda1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10706,6 +10706,8 @@ self: super: with self; {
- 
-   pynx584 = callPackage ../development/python-modules/pynx584 { };
- 
-+  pyobjus = callPackage ../development/python-modules/pyobjus { };
-+
-   pyogrio = callPackage ../development/python-modules/pyogrio { };
- 
-   pyorthanc = callPackage ../development/python-modules/pyorthanc { };

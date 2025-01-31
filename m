@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luci-go: init at 0-unstable-2024-10-31
-Date: Fri, 31 Jan 2025 09:09:01 +0000
-Message-ID: <362006.merged.1738314541@nixpkgs.nixlore.dev>
-In-Reply-To: <362006@nixpkgs.nixlore.dev>
-References: <362006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdm-settings: 4.4 -> 5.0
+Date: Fri, 31 Jan 2025 15:46:36 +0000
+Message-ID: <361656.c2627659143@nixpkgs.nixlore.dev>
+In-Reply-To: <361656@nixpkgs.nixlore.dev>
+References: <361656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362006
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361656#issuecomment-2627659143
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e5fe0f5937a37c02c70bc963e198835d27716b1.
+Merge conflict from https://github.com/NixOS/nixpkgs/pull/368177

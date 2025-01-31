@@ -1,16 +1,19 @@
-From: "kr-nn" <kr-nn@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailrise: init at 1.4.0
-Date: Fri, 31 Jan 2025 22:02:08 +0000
-Message-ID: <378359.c2628473714@nixpkgs.nixlore.dev>
-In-Reply-To: <378359@nixpkgs.nixlore.dev>
-References: <378359@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dsview
+Date: Fri, 31 Jan 2025 22:07:22 +0000
+Message-ID: <378275.c2628480796@nixpkgs.nixlore.dev>
+In-Reply-To: <378275@nixpkgs.nixlore.dev>
+References: <378275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378359#issuecomment-2628473714
-X-GitHub-Login: kr-nn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378275#issuecomment-2628480796
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unsure how pkgs/development/python-modules/mailrise/default.nix: not formatted
-I did: nix run nixpkgs#nixpkgs-fmt -- ./pkgs/development/python-modules/mailrise/default.nix
+@0x2f2f Thanks for the detailed analysis. I think this should be fixed upstream.
+
+A quick check shows that some issues are already fixed on the [master](https://github.com/DreamSourceLab/DSView/tree/master) branch.
+
+Unfortunatly I currently won't have time to properly look into this.

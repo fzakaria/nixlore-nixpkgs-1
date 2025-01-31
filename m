@@ -1,42 +1,99 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.lightning-utilities: 0.11.9 -> 0.12.0
-Date: Fri, 31 Jan 2025 10:32:28 +0000
-Message-ID: <378243.patch.836718a18f9c@nixpkgs.nixlore.dev>
-In-Reply-To: <378243@nixpkgs.nixlore.dev>
-References: <378243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sbom4python: init at 0.12.1
+Date: Fri, 31 Jan 2025 10:37:41 +0000
+Message-ID: <378227.c2626886957@nixpkgs.nixlore.dev>
+In-Reply-To: <378227@nixpkgs.nixlore.dev>
+References: <378227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378243/commits/836718a18f9c0146d27021a27f3a03ec433fc98b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378227#issuecomment-2626886957
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Lightning-AI/utilities/compare/refs/tags/v0.11.9...v0.12.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/Lightning-AI/utilities/releases/tag/v0.12.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378227`
+
 ---
- .../python-modules/lightning-utilities/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/lightning-utilities/default.nix b/pkgs/development/python-modules/lightning-utilities/default.nix
-index 7b96e00577b0..f0a14e85611e 100644
---- a/pkgs/development/python-modules/lightning-utilities/default.nix
-+++ b/pkgs/development/python-modules/lightning-utilities/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "lightning-utilities";
--  version = "0.11.9";
-+  version = "0.12.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Lightning-AI";
-     repo = "utilities";
-     tag = "v${version}";
--    hash = "sha256-7fRn7KvB7CEq8keVR8nrf6IY2G8omAQqNX+DPEf+7nc=";
-+    hash = "sha256-Uu5VhrETDOYnTwjSSKkJx08yjt7cpgP2fmkpRyDepaI=";
-   };
- 
-   postPatch = ''
+  :white_check_mark: 14 packages built:
+
+- python312Packages.lib4package
+- python312Packages.lib4package.dist
+- sbom2dot (python312Packages.sbom2dot)
+- sbom2dot.dist (python312Packages.sbom2dot.dist)
+- sbom4files (python312Packages.sbom4files)
+- sbom4files.dist (python312Packages.sbom4files.dist)
+- python313Packages.lib4package
+- python313Packages.lib4package.dist
+- python313Packages.sbom2dot
+- python313Packages.sbom2dot.dist
+- python313Packages.sbom4files
+- python313Packages.sbom4files.dist
+- sbom4python
+- sbom4python.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- python312Packages.lib4package
+- python312Packages.lib4package.dist
+- sbom2dot (python312Packages.sbom2dot)
+- sbom2dot.dist (python312Packages.sbom2dot.dist)
+- sbom4files (python312Packages.sbom4files)
+- sbom4files.dist (python312Packages.sbom4files.dist)
+- python313Packages.lib4package
+- python313Packages.lib4package.dist
+- python313Packages.sbom2dot
+- python313Packages.sbom2dot.dist
+- python313Packages.sbom4files
+- python313Packages.sbom4files.dist
+- sbom4python
+- sbom4python.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 14 packages built:
+
+- python312Packages.lib4package
+- python312Packages.lib4package.dist
+- sbom2dot (python312Packages.sbom2dot)
+- sbom2dot.dist (python312Packages.sbom2dot.dist)
+- sbom4files (python312Packages.sbom4files)
+- sbom4files.dist (python312Packages.sbom4files.dist)
+- python313Packages.lib4package
+- python313Packages.lib4package.dist
+- python313Packages.sbom2dot
+- python313Packages.sbom2dot.dist
+- python313Packages.sbom4files
+- python313Packages.sbom4files.dist
+- sbom4python
+- sbom4python.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 14 packages built:
+
+- python312Packages.lib4package
+- python312Packages.lib4package.dist
+- sbom2dot (python312Packages.sbom2dot)
+- sbom2dot.dist (python312Packages.sbom2dot.dist)
+- sbom4files (python312Packages.sbom4files)
+- sbom4files.dist (python312Packages.sbom4files.dist)
+- python313Packages.lib4package
+- python313Packages.lib4package.dist
+- python313Packages.sbom2dot
+- python313Packages.sbom2dot.dist
+- python313Packages.sbom4files
+- python313Packages.sbom4files.dist
+- sbom4python
+- sbom4python.dist

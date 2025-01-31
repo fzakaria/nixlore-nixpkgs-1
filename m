@@ -1,60 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: video2x
-Date: Fri, 31 Jan 2025 10:11:21 +0000
-Message-ID: <378239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-search-tv: init at 1.0.0
+Date: Fri, 31 Jan 2025 10:11:52 +0000
+Message-ID: <378152.r2586194386@nixpkgs.nixlore.dev>
+In-Reply-To: <378152@nixpkgs.nixlore.dev>
+References: <378152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378239
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378152#pullrequestreview-2586194386
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Approved.
 
-- Unstable (25.05)
-
-### Describe the package
-
-A machine learning-based video super resolution and frame interpolation framework.
-
-### Upstream homepage
-
-https://video2x.org
-
-### Source URL
-
-https://github.com/k4yt3x/video2x
-
-### License
-
-agpl-3.0
-
-### Platforms
-
-x86_64-linux
-
-### Additional context
-
-_No response_
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### For this package's maintainers:
-
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/378239
+Reviewed-by: drupol <drupol@users.noreply.github.com>

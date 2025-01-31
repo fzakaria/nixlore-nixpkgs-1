@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mympd: fix cross build
-Date: Fri, 31 Jan 2025 19:10:10 +0000
-Message-ID: <377747.merged.1738350610@nixpkgs.nixlore.dev>
-In-Reply-To: <377747@nixpkgs.nixlore.dev>
-References: <377747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: 1.10.7 -> 1.11.0
+Date: Fri, 31 Jan 2025 19:12:59 +0000
+Message-ID: <377992.r2587590391@nixpkgs.nixlore.dev>
+In-Reply-To: <377992@nixpkgs.nixlore.dev>
+References: <377992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377747
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377992#pullrequestreview-2587590391
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb315fd73e39cdb22b56cc5d3b69483024277b3b.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

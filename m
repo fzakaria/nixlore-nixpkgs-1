@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivy: 0.58.2 -> 0.59.0
-Date: Fri, 31 Jan 2025 09:35:43 +0000
-Message-ID: <378174.merged.1738316143@nixpkgs.nixlore.dev>
-In-Reply-To: <378174@nixpkgs.nixlore.dev>
-References: <378174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tektoncd-cli: 0.39.0 -> 0.39.1
+Date: Fri, 31 Jan 2025 09:45:00 +0000
+Message-ID: <378172.r2586135916@nixpkgs.nixlore.dev>
+In-Reply-To: <378172@nixpkgs.nixlore.dev>
+References: <378172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378174
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378172#pullrequestreview-2586135916
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c89250bf8cf8debd9e46528f3c1e2738cc52a85e.
+Approved.
+
+LGTM 🐯
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>

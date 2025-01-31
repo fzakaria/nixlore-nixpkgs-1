@@ -1,45 +1,60 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] warp-terminal: 0.2025.01.08.08.02.stable_04 -> 0.2025.01.22.08.02.stable_05
-Date: Fri, 31 Jan 2025 10:10:41 +0000
-Message-ID: <378238.patch.691388d92674@nixpkgs.nixlore.dev>
-In-Reply-To: <378238@nixpkgs.nixlore.dev>
-References: <378238@nixpkgs.nixlore.dev>
+Subject: Package request: video2x
+Date: Fri, 31 Jan 2025 10:11:21 +0000
+Message-ID: <378239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378238/commits/691388d926748091be7a8e5f8a64c82dc37f06fa
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378239
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://docs.warp.dev/getting-started/changelog#id-2025.01.22-v0.2025.01.22.08.02
-(cherry picked from commit 34545da577530b60ddf702426417b346c8f8951f)
----
- pkgs/by-name/wa/warp-terminal/versions.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/wa/warp-terminal/versions.json b/pkgs/by-name/wa/warp-terminal/versions.json
-index 900d2a801a9d..bbad3c0b8d7d 100644
---- a/pkgs/by-name/wa/warp-terminal/versions.json
-+++ b/pkgs/by-name/wa/warp-terminal/versions.json
-@@ -1,14 +1,14 @@
- {
-   "darwin": {
--    "hash": "sha256-S1gNm8joPS2VKsTF2zUG9zSttFkSPBBOs4bpcph+saE=",
--    "version": "0.2025.01.08.08.02.stable_04"
-+    "hash": "sha256-OxBFw18XHLbR7HoJHYxVQVwkO14HvJjpjrWt8nQ+FDQ=",
-+    "version": "0.2025.01.22.08.02.stable_05"
-   },
-   "linux_x86_64": {
--    "hash": "sha256-HHQnH4Sqju68RCBZxUpmdlpN6xSMB+3al8wKgLuvPVs=",
--    "version": "0.2025.01.08.08.02.stable_04"
-+    "hash": "sha256-5Ro7nLGzmAWQGG0e2797LvvBW5nkB+OHSiw5hXw75wM=",
-+    "version": "0.2025.01.22.08.02.stable_05"
-   },
-   "linux_aarch64": {
--    "hash": "sha256-N0qHBTE6pczK5ceHXvCxNxWR9O7qcCtkgiPkGFUgNNE=",
--    "version": "0.2025.01.08.08.02.stable_04"
-+    "hash": "sha256-C00/LQc4AmB+8UcNENrt1Qrk6nZmPwQtHHa7SEvQ+GY=",
-+    "version": "0.2025.01.22.08.02.stable_05"
-   }
- }
+- Unstable (25.05)
+
+### Describe the package
+
+A machine learning-based video super resolution and frame interpolation framework.
+
+### Upstream homepage
+
+https://video2x.org
+
+### Source URL
+
+https://github.com/k4yt3x/video2x
+
+### License
+
+agpl-3.0
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/378239

@@ -1,59 +1,54 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python313Packages.boto3-stubs: 1.36.9 -> 1.36.10, python313Packages.botocore-stubs: 1.36.9 -> 1.36.10
-Date: Fri, 31 Jan 2025 23:36:43 +0000
-Message-ID: <378341.c2628570338@nixpkgs.nixlore.dev>
-In-Reply-To: <378341@nixpkgs.nixlore.dev>
-References: <378341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] sideband: init at 1.3.0
+Date: Fri, 31 Jan 2025 23:42:08 +0000
+Message-ID: <378373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378341#issuecomment-2628570338
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378373
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Add [sideband](https://github.com/markqvist/Sideband), an LXMF client allowing you to communicate with people or LXMF-compatible systems over Reticulum networks.
 
-Command: `nixpkgs-review pr 378341`
+- **python312Packages.ffpyplayer: init at 4.5.2**
+- **python312Packages.pycodec2: init at 4.0.0**
+- **python312Packages.pyobjus: init at 1.2.3**
+- **sideband: init at 1.3.0**
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 34 packages built:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.mypy-boto3-appstream
-- python312Packages.mypy-boto3-appstream.dist
-- python312Packages.mypy-boto3-ecr
-- python312Packages.mypy-boto3-ecr-public
-- python312Packages.mypy-boto3-ecr-public.dist
-- python312Packages.mypy-boto3-ecr.dist
-- python312Packages.mypy-boto3-mediatailor
-- python312Packages.mypy-boto3-mediatailor.dist
-- python312Packages.mypy-boto3-verifiedpermissions
-- python312Packages.mypy-boto3-verifiedpermissions.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.botocore-stubs
-- python313Packages.botocore-stubs.dist
-- python313Packages.mypy-boto3-appstream
-- python313Packages.mypy-boto3-appstream.dist
-- python313Packages.mypy-boto3-ecr
-- python313Packages.mypy-boto3-ecr-public
-- python313Packages.mypy-boto3-ecr-public.dist
-- python313Packages.mypy-boto3-ecr.dist
-- python313Packages.mypy-boto3-mediatailor
-- python313Packages.mypy-boto3-mediatailor.dist
-- python313Packages.mypy-boto3-verifiedpermissions
-- python313Packages.mypy-boto3-verifiedpermissions.dist
-- python313Packages.types-aiobotocore
-- python313Packages.types-aiobotocore.dist
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378373
+base-commit: b7210760d39fc24b77cde4e6b7a4a00011534ee8

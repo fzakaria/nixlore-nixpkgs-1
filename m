@@ -1,17 +1,27 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "obsoleszenz" <obsoleszenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gbl: remove
-Date: Fri, 31 Jan 2025 10:03:12 +0000
-Message-ID: <377091.c2626815792@nixpkgs.nixlore.dev>
-In-Reply-To: <377091@nixpkgs.nixlore.dev>
-References: <377091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xwax: init at version 1.9
+Date: Fri, 31 Jan 2025 11:45:16 +0000
+Message-ID: <377421.rc1937101352@nixpkgs.nixlore.dev>
+In-Reply-To: <377421.rc1934212617@nixpkgs.nixlore.dev>
+References: <377421@nixpkgs.nixlore.dev> <377421.rc1934212617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377091#issuecomment-2626815792
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377421#discussion_r1937101352
+X-GitHub-Login: obsoleszenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing gbl is the right call, since indeed it seems upstream disappeared.
+> diff --git a/pkgs/by-name/xw/xwax/package.nix b/pkgs/by-name/xw/xwax/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p $out/bin
+> +    cp xwax  $out/bin/xwax
+> +    runHook postInstall
+> +  '';
+> +
 
-If it's ever needed, as I didn't see any clear alternative, someone could revive the project from the archive at https://archive.softwareheritage.org/browse/origin/directory/?origin_url=https://github.com/dac-gmbh/gbl
+Nice that seems to work :)

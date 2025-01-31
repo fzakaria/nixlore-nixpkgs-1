@@ -1,84 +1,47 @@
-From: "pegahnikbakht" <pegahnikbakht@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Guest VM with SEV-SNP support
-Date: Fri, 31 Jan 2025 09:58:22 +0000
-Message-ID: <378235@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] raycast: 1.89.0 -> 1.90.0
+Date: Fri, 31 Jan 2025 10:01:13 +0000
+Message-ID: <378236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378235
-X-GitHub-Login: pegahnikbakht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378236
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+Changelog: https://www.raycast.com/changelog/1-90-0
 
-I have a host with Nixos that has support for SEV-SNP:
-```
-[root@nixos:~]# dmesg | grep -i sev
-[    0.000000] SEV-SNP: RMP table physical range [0x0000000098900000 - 0x00000000a8efffff]
-[    4.262831] ccp 0000:46:00.1: sev enabled
-[    5.270264] ccp 0000:46:00.1: SEV API:1.55 build:21
-[    5.270270] ccp 0000:46:00.1: SEV-SNP API:1.55 build:21
-[    5.283039] kvm_amd: SEV enabled (ASIDs 100 - 509)
-[    5.283041] kvm_amd: SEV-ES enabled (ASIDs 1 - 99)
-[    5.283042] kvm_amd: SEV-SNP enabled (ASIDs 1 - 99)
-```
-I want to setup a guest vm on that host with SNP support,
-I'm using this configuration:
-```
-{ config, pkgs, ... }:
-{
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+## Things done
 
-
-  boot.kernelPatches = [{
-    name = "kvm-amd-sev";
-    patch = null;
-    extraConfig = ''
-          CRYPTO_DEV_CCP y
-          AMD_MEM_ENCRYPT y
-          KVM_AMD_SEV y
-          SEV_GUEST m
-          '';
-  }];
-
-
-  services.xserver.enable = true;
-
-  services.xserver.displayManager.gdm.enable = true;
-  programs.sway.enable = true;
-
-  imports = [ <nixpkgs/nixos/modules/virtualisation/qemu-vm.nix> ];
-  virtualisation.qemu.options = [
-    "-device virtio-vga"
-    "-nographic"           # Disable graphical output and use serial console instead
-    "-serial" "mon:stdio"  # Attach the serial output to QEMU's monitor
-  ];
-
-
-  users.users.alice = {
-    isNormalUser = true;
-    extraGroups = [ "wheel" ];
-    initialPassword = "test";
-  };
-
-  system.stateVersion = "24.05";
-
-  # VM-specific settings (for headless mode)
-  boot.kernelParams = [ "console=ttyS0" "mem_encrypt=on"]; # Enable serial console
-
-
-  # Optionally, enable SSH for remote login
-  services.openssh.enable = true;
-
-  networking.firewall.allowedTCPPorts = [ 22 ];  # Allow SSH port
-}
-```
-and then I use this command to build the vm `nix-build '<nixpkgs/nixos>' -A vm -I nixpkgs=channel:nixos-24.05 -I nixos-config=./configuration.nix`
-
-But then when I ssh into the vm the SNP is not enabled, anything else I should add to the config file?
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/378235
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378236
+base-commit: f155be437ac1f1f5dfb2253021de0da5f0acd9da

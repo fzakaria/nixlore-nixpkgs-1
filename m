@@ -1,65 +1,65 @@
 From: "normalc" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] libmaddy-markdown: init at 1.3.0
-Date: Fri, 31 Jan 2025 20:44:01 +0000
-Message-ID: <378350.patch.eb1be194c333@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] libxmlxx5: init at 5.4
+Date: Fri, 31 Jan 2025 20:44:02 +0000
+Message-ID: <378350.patch.b857181f83c7@nixpkgs.nixlore.dev>
 In-Reply-To: <378350@nixpkgs.nixlore.dev>
 References: <378350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378350/commits/eb1be194c33310eabc1c04a397b4d5cc3b98434b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378350/commits/b857181f83c7f5f589a7e108b2a0d1bebca7834a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libmaddy-markdown/package.nix | 40 +++++++++++++++++++
+ pkgs/by-name/li/libxmlxx5/package.nix | 40 +++++++++++++++++++++++++++
  1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/li/libmaddy-markdown/package.nix
+ create mode 100644 pkgs/by-name/li/libxmlxx5/package.nix
 
-diff --git a/pkgs/by-name/li/libmaddy-markdown/package.nix b/pkgs/by-name/li/libmaddy-markdown/package.nix
+diff --git a/pkgs/by-name/li/libxmlxx5/package.nix b/pkgs/by-name/li/libxmlxx5/package.nix
 new file mode 100644
-index 000000000000..98a9ee3cff59
+index 000000000000..52704f127edb
 --- /dev/null
-+++ b/pkgs/by-name/li/libmaddy-markdown/package.nix
++++ b/pkgs/by-name/li/libxmlxx5/package.nix
 @@ -0,0 +1,40 @@
 +{
 +  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  nix-update-script,
++  stdenv,
++  fetchurl,
++  pkg-config,
++  libxml2,
++  glibmm,
++  meson,
++  ninja,
 +}:
 +
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "libmaddy-markdown";
-+  version = "1.3.0";
++stdenv.mkDerivation rec {
++  pname = "libxmlxx5";
++  version = "5.4";
 +
-+  src = fetchFromGitHub {
-+    owner = "progsource";
-+    repo = "maddy";
-+    tag = finalAttrs.version;
-+    hash = "sha256-sVUXACT94PSPcohnOyIp7KK8baCBuf6ZNMIyk6Cfdjg=";
++  src = fetchurl {
++    url = "https://download.gnome.org/sources/libxml++/${version}/libxml++-${lib.versions.pad 3 version}.tar.xz";
++    hash = "sha256-6aI8Q2aGqUaY0hOOa8uvhJEh1jv6D1DcNP77/XlWaEg=";
 +  };
 +
-+  dontBuild = true;
-+  dontConfigure = true;
++  nativeBuildInputs = [
++    pkg-config
++    meson
++    ninja
++  ];
 +
-+  installPhase = ''
-+    runHook preInstall
++  buildInputs = [ glibmm ];
 +
-+    mkdir -p $out/include/maddy
-+    install -Dm444 include/maddy/* -t $out/include/maddy
++  propagatedBuildInputs = [ libxml2 ];
 +
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
 +
 +  meta = {
-+    description = "C++ Markdown to HTML header-only parser library";
-+    homepage = "https://github.com/progsource/maddy";
-+    license = lib.licenses.mit;
++    description = "C++ wrapper for the libxml2 XML parser library";
++    homepage = "https://libxmlplusplus.sourceforge.net/";
++    license = lib.licenses.lgpl2Plus;
 +    maintainers = [ lib.maintainers.normalcea ];
 +    platforms = lib.platforms.unix;
 +  };
-+})
++}

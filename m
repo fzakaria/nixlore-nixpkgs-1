@@ -1,15 +1,19 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: fix/remove broken symlinks
-Date: Fri, 31 Jan 2025 16:06:47 +0000
-Message-ID: <378286.c2627702067@nixpkgs.nixlore.dev>
-In-Reply-To: <378286@nixpkgs.nixlore.dev>
-References: <378286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shtris: init at 3.0.0
+Date: Fri, 31 Jan 2025 16:07:12 +0000
+Message-ID: <378057.r2587179558@nixpkgs.nixlore.dev>
+In-Reply-To: <378057@nixpkgs.nixlore.dev>
+References: <378057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378286#issuecomment-2627702067
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378057#pullrequestreview-2587179558
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FliegendeWurst looks fine to me as a fix for now. If CI still hasn’t run all checks in a day or two, ping me again and I’ll merge it.
+Approved.
+
+Works on `x86_64-linux`.
+
+Reviewed-by: Tert0 <Tert0@users.noreply.github.com>

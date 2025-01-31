@@ -1,15 +1,17 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.postgresql.ensureUsers."[definition 1-entry 1]".ensurePermissions' does not exist
-Date: Fri, 31 Jan 2025 12:06:52 +0000
-Message-ID: <377980.closed.1738325212@nixpkgs.nixlore.dev>
-In-Reply-To: <377980@nixpkgs.nixlore.dev>
-References: <377980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-rebuild-ng: add --no-reexec flag, deprecate --fast
+Date: Fri, 31 Jan 2025 12:28:49 +0000
+Message-ID: <377957.r2586465854@nixpkgs.nixlore.dev>
+In-Reply-To: <377957@nixpkgs.nixlore.dev>
+References: <377957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377980
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377957#pullrequestreview-2586465854
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

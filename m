@@ -1,29 +1,121 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] simple-completion-language-server: init at 0-unstable-2025-01-31
-Date: Fri, 31 Jan 2025 20:53:50 +0000
-Message-ID: <378338.rc1937971045@nixpkgs.nixlore.dev>
-In-Reply-To: <378338.patch.7660fca7e3c9@nixpkgs.nixlore.dev>
-References: <378338@nixpkgs.nixlore.dev> <378338.patch.7660fca7e3c9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libphonenumber: 8.13.53 -> 8.13.55
+Date: Fri, 31 Jan 2025 20:54:49 +0000
+Message-ID: <378175.c2628382313@nixpkgs.nixlore.dev>
+In-Reply-To: <378175@nixpkgs.nixlore.dev>
+References: <378175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378338#discussion_r1937971045
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378175#issuecomment-2628382313
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/simple-completion-language-server/package.nix b/pkgs/by-name/si/simple-completion-language-server/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +
-> +  buildFeatures = lib.optional withCitation [ "citation" ];
-> +
-> +  meta = with lib; {
-> +    description = "Language server to enable word completion and snippets for Helix editor";
-> +    license = with licenses; [ mit ];
-> +    maintainers = with maintainers; [ kpbaks ];
-> +    mainProgram = "scls";
+## `nixpkgs-review` result
 
-```suggestion
-    mainProgram = "simple-completion-language-server";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378175`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- xmonad_log_applet
+
+  :white_check_mark: 92 packages built:
+
+- adapta-gtk-theme
+- almanah
+- ayatana-indicator-datetime
+- bubblemail
+- bubblemail.dist
+- calls
+- calls.devdoc
+- cinnamon-common
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- endeavour
+- evolution
+- evolution-data-server
+- evolution-data-server-gtk4
+- evolution-data-server-gtk4.dev
+- evolution-data-server.dev
+- evolution-ews
+- evolutionWithPlugins
+- folks
+- folks.dev
+- folks.devdoc
+- geary
+- gnome-applets
+- gnome-browser-connector
+- gnome-calendar
+- gnome-contacts
+- gnome-flashback
+- gnome-notes
+- gnome-panel
+- gnome-panel-with-modules
+- gnome-panel.dev
+- gnome-panel.man
+- gnome-session
+- gnome-session.debug
+- gnome-session.sessions
+- gnome-shell
+- gnome-shell.debug
+- gnome-shell.devdoc
+- gnome-tweaks
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- kdePackages.kdepim-addons
+- kdePackages.kdepim-addons.debug
+- kdePackages.kdepim-addons.dev
+- kdePackages.kdepim-addons.devtools
+- kdePackages.kitinerary
+- kdePackages.kitinerary.debug
+- kdePackages.kitinerary.dev
+- kdePackages.kitinerary.devtools
+- kdePackages.plasma-dialer
+- kdePackages.plasma-dialer.debug
+- kdePackages.plasma-dialer.dev
+- kdePackages.plasma-dialer.devtools
+- kdePackages.spacebar
+- kdePackages.spacebar.debug
+- kdePackages.spacebar.dev
+- kdePackages.spacebar.devtools
+- libphonenumber
+- libsForQt5.plasma-dialer
+- libsForQt5.plasma-mobile
+- libsForQt5.spacebar
+- lomiri.lomiri
+- lomiri.lomiri-history-service
+- lomiri.lomiri-history-service.dev
+- lomiri.lomiri-session
+- lomiri.lomiri-system-settings
+- lomiri.lomiri-system-settings-unwrapped
+- lomiri.lomiri-system-settings-unwrapped.dev
+- lomiri.lomiri-telephony-service
+- matrix-gtk-theme
+- mmsd-tng
+- mojave-gtk-theme
+- mympd
+- pantheon.elementary-calendar
+- pantheon.elementary-greeter
+- pantheon.elementary-mail
+- pantheon.elementary-session-settings
+- pantheon.elementary-tasks
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-with-indicators
+- phosh
+- phosh-mobile-settings
+- planify
+- pn
+- tokyonight-gtk-theme
+- valent
+- vimix-gtk-themes

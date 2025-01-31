@@ -1,19 +1,16 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Nobody-alias-N" <Nobody-alias-N@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Showing "No space left on device" even though clearly having enough space
-Date: Fri, 31 Jan 2025 18:05:39 +0000
-Message-ID: <368739.c2628003636@nixpkgs.nixlore.dev>
-In-Reply-To: <368739@nixpkgs.nixlore.dev>
-References: <368739@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_wlr-layout-ui_1.6.14_=E2=86=92_1.6.15?=
+Date: Fri, 31 Jan 2025 20:27:50 +0000
+Message-ID: <368908.c2628344975@nixpkgs.nixlore.dev>
+In-Reply-To: <368908@nixpkgs.nixlore.dev>
+References: <368908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368739#issuecomment-2628003636
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368908#issuecomment-2628344975
+X-GitHub-Login: Nobody-alias-N
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the issue will be like that: «I need to re-install _everything_ as no paths are valid» → «This includes a copy of Nix» → «Why is there another copy of Nix with unclear status in the way, and some of the files are in use».
-
-Not 100% sure what happens next, but probably more annoyance than the resizing dance.
-
-And even if the things work out, it will re-download everything because it won't know what of the stuff already there to trust.
+This issue can be closed :)
+The update happened in pr: #374129

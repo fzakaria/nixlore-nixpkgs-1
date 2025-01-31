@@ -1,20 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] matrix-synapse: fetchCargoTarball -> fetchCargoVendor
-Date: Fri, 31 Jan 2025 09:22:59 +0000
-Message-ID: <378234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-synapse: fetchCargoTarball -> fetchCargoVendor
+Date: Fri, 31 Jan 2025 09:23:00 +0000
+Message-ID: <378234.patch.d4e1a6513844@nixpkgs.nixlore.dev>
+In-Reply-To: <378234@nixpkgs.nixlore.dev>
+References: <378234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378234/commits/d4e1a6513844ee2e26c035ae8a6b2c31842ec5fb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #378020.
+Cargo 1.84.0 seems to have changed the output format of cargo vendor
+again, once again invalidating fetchCargoTarball FOD hashes.  It's
+time to fix this once and for all, switching across the board to
+fetchCargoVendor, which is not dependent on cargo vendor's output
+format.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit d1f5bf340833202b03d73b8fc0acd20b45787403)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/378234
-base-commit: 8ad8417ef807aa6fa874f3617d20392e4a840607
+ pkgs/servers/matrix-synapse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index 6013aeaac0d3..183953b7f6f6 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -28,10 +28,10 @@ python3.pkgs.buildPythonApplication rec {
+     hash = "sha256-pucGVKEjQNihlHmFxhgJSiX7sxpQYrCpSwhZByBtbe8=";
+   };
+ 
+-  cargoDeps = rustPlatform.fetchCargoTarball {
++  cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-AZi3QIPHqfxfCGcZAAD0rzmzLH6tUxhuq+Tc38qdUKc=";
++    hash = "sha256-1BFVW89+1js5mn/EPxkuHaUfkFn/dNlMlH1pN2lDcwE=";
+   };
+ 
+   postPatch = ''

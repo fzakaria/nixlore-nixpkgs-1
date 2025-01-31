@@ -1,17 +1,15 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-search-tv: init at 1.0.0
-Date: Fri, 31 Jan 2025 01:28:09 +0000
-Message-ID: <378152.r2585473552@nixpkgs.nixlore.dev>
-In-Reply-To: <378152@nixpkgs.nixlore.dev>
-References: <378152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode-extensions.platformio.platformio-vscode-ide: init at 3.3.4
+Date: Fri, 31 Jan 2025 01:29:49 +0000
+Message-ID: <378133.c2626094678@nixpkgs.nixlore.dev>
+In-Reply-To: <378133@nixpkgs.nixlore.dev>
+References: <378133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378152#pullrequestreview-2585473552
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378133#issuecomment-2626094678
+X-GitHub-Login: TheRobot2105
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nadir-ishiguro <nadir-ishiguro@users.noreply.github.com>
+I hope i did it correctly. Im very new to all things nix

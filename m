@@ -1,15 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnustep: move to by-name and propagate dependencies
-Date: Sat, 25 Jan 2025 23:27:54 +0000
-Message-ID: <276395.merged.1737847674@nixpkgs.nixlore.dev>
-In-Reply-To: <276395@nixpkgs.nixlore.dev>
-References: <276395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flaci: init at 0-unstable-2024-12-10
+Date: Fri, 31 Jan 2025 11:39:28 +0000
+Message-ID: <276142.rc1937095148@nixpkgs.nixlore.dev>
+In-Reply-To: <276142.patch.1431978735c1@nixpkgs.nixlore.dev>
+References: <276142@nixpkgs.nixlore.dev> <276142.patch.1431978735c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276395
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276142#discussion_r1937095148
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 619f5c6712e0ea29fc521cc75546a1502d19215c.
+> diff --git a/pkgs/by-name/fl/flaci/package.nix b/pkgs/by-name/fl/flaci/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  fetchFromGitHub,
+> +  makeWrapper,
+> +  electron,
+> +}:
+> +
+> +buildNpmPackage rec {
+> +  pname = "flaci";
+> +  version = "unstable-2024-12-10";
+
+```suggestion
+  version = "0-unstable-2024-12-10";
+```

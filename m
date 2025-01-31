@@ -1,37 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "natjw" <natjw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonpalace: init at 0.12.0
-Date: Fri, 31 Jan 2025 08:50:57 +0000
-Message-ID: <376098.rc1936885291@nixpkgs.nixlore.dev>
-In-Reply-To: <376098.patch.b789945ddb4c@nixpkgs.nixlore.dev>
-References: <376098@nixpkgs.nixlore.dev> <376098.patch.b789945ddb4c@nixpkgs.nixlore.dev>
+Subject: Re: gnome-control-center: takges ages to start up
+Date: Fri, 31 Jan 2025 09:05:10 +0000
+Message-ID: <376316.c2626701680@nixpkgs.nixlore.dev>
+In-Reply-To: <376316@nixpkgs.nixlore.dev>
+References: <376316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376098#discussion_r1936885291
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376316#issuecomment-2626701680
+X-GitHub-Login: natjw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/moonpalace/package.nix b/pkgs/by-name/mo/moonpalace/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +
-> +  passthru.tests.version = testers.testVersion {
-> +    package = moonpalace;
-> +    version = "v${moonpalace.version}";
-> +    command = "HOME=$(mktemp -d) moonpalace --version";
-> +  };
-> +
-> +  passthru.updateScript = nix-update-script { };
+The problem seems to be vulkan detecting my nvidia gpu and trying to use it, even though I disabled it.
+I have worked around this by adding the following line to my nix configuration for now.
 
-```suggestion
-  passthru = {
-    tests.version = testers.testVersion {
-      package = moonpalace;
-      version = "v${moonpalace.version}";
-      command = "HOME=$(mktemp -d) moonpalace --version";
-    };
-    updateScript = nix-update-script { };
-  };
+```nix
+{
+  environment.sessionVariables.VK_ICD_FILENAMES = "/run/opengl-driver/share/vulkan/icd.d/radeon_icd.x86_64.json";
+}
 ```
-nit
+
+This works for now but I would still like to figure out why vulkan detects the wrong gpu.

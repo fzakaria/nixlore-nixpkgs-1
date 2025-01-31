@@ -1,33 +1,52 @@
 From: "Martin Schwaighofer" <3856390+mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] rocmPackages: update release notes
-Date: Fri, 31 Jan 2025 08:38:53 +0000
-Message-ID: <378226.patch.8205de071130@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] magma: remove refrences to rocmPackages_5
+Date: Fri, 31 Jan 2025 08:38:54 +0000
+Message-ID: <378226.patch.a05662514578@nixpkgs.nixlore.dev>
 In-Reply-To: <378226@nixpkgs.nixlore.dev>
 References: <378226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378226/commits/8205de071130d5c6836aa9034e72ec7894c6c079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378226/commits/a0566251457882c5c2a33c0dfbbb2ebeaaab70fd
 X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2505.section.md | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../libraries/science/math/magma/generic.nix           | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index 453e0ed450bd..605ecc54d51b 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -337,6 +337,10 @@
+diff --git a/pkgs/development/libraries/science/math/magma/generic.nix b/pkgs/development/libraries/science/math/magma/generic.nix
+index e68949dd3290..53407ebe7bcb 100644
+--- a/pkgs/development/libraries/science/math/magma/generic.nix
++++ b/pkgs/development/libraries/science/math/magma/generic.nix
+@@ -16,7 +16,6 @@
+   fetchpatch,
+   gfortran,
+   gpuTargets ? [ ], # Non-CUDA targets, that is HIP
+-  rocmPackages_5 ? null,
+   rocmPackages,
+   lapack,
+   lib,
+@@ -49,7 +48,12 @@ let
+   inherit (effectiveCudaPackages) cudaAtLeast flags cudaOlder;
  
- - `python3Packages.jaeger-client` was removed because it was deprecated upstream. [OpenTelemetry](https://opentelemetry.io) is the recommended replacement.
+   effectiveRocmPackages =
+-    if strings.versionOlder version "2.8.0" then rocmPackages_5 else rocmPackages;
++    if strings.versionOlder version "2.8.0" then
++      throw ''
++        the required ROCm 5.7 version for magma ${version} has been removed
++      ''
++    else
++      rocmPackages;
  
-+- `rocmPackages_6` has been updated to ROCm 6.3.
-+
-+- `rocmPackages_5` has been removed.
-+
- - `rocmPackages.rocm-thunk` has been removed and its functionality has been integrated with the ROCm CLR. Use `rocmPackages.clr` instead.
- 
- - `rocmPackages.clang-ocl` has been removed. [It was deprecated by AMD in 2023.](https://github.com/ROCm/clang-ocl)
+   # NOTE: The lists.subtractLists function is perhaps a bit unintuitive. It subtracts the elements
+   #   of the first list *from* the second list. That means:
+@@ -254,6 +258,6 @@ stdenv.mkDerivation {
+       || !(cudaSupport || rocmSupport) # At least one back-end enabled
+       || (cudaSupport && rocmSupport) # Mutually exclusive
+       || (cudaSupport && strings.versionOlder version "2.7.1" && cudaPackages_11 == null)
+-      || (rocmSupport && strings.versionOlder version "2.8.0" && rocmPackages_5 == null);
++      || (rocmSupport && strings.versionOlder version "2.8.0");
+   };
+ }

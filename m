@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "jys1670" <jys1670@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hy3: 0.46.0 -> 0.47.0
-Date: Fri, 31 Jan 2025 18:15:35 +0000
-Message-ID: <378309.merged.1738347335@nixpkgs.nixlore.dev>
-In-Reply-To: <378309@nixpkgs.nixlore.dev>
-References: <378309@nixpkgs.nixlore.dev>
+Subject: Re: ghidra: don't ignore the GDK_SCALE variable to scale on Hidpi
+Date: Fri, 31 Jan 2025 18:16:03 +0000
+Message-ID: <378058.c2628020680@nixpkgs.nixlore.dev>
+In-Reply-To: <378058@nixpkgs.nixlore.dev>
+References: <378058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378309
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378058#issuecomment-2628020680
+X-GitHub-Login: jys1670
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b502ccc397be58ea3e4892b0c5112b4264ed231f.
+I think something like `_JAVA_OPTIONS="-Dsun.java2d.uiScale=2" ghidra` used to work as a workaround

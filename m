@@ -1,15 +1,17 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rocmPackages.rocblas: fails to install
-Date: Fri, 31 Jan 2025 16:58:23 +0000
-Message-ID: <378311.c2627810576@nixpkgs.nixlore.dev>
-In-Reply-To: <378311@nixpkgs.nixlore.dev>
-References: <378311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.php-codesniffer: 3.11.2 -> 3.11.3
+Date: Fri, 31 Jan 2025 17:00:38 +0000
+Message-ID: <378305.r2587304721@nixpkgs.nixlore.dev>
+In-Reply-To: <378305@nixpkgs.nixlore.dev>
+References: <378305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378311#issuecomment-2627810576
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378305#pullrequestreview-2587304721
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should already be fixed by #377629, but the `nixos-unstable`  channel hasn't advanced yet. You can track it at https://nixpk.gs/pr-tracker.html?pr=377629.
+Approved.
+
+Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>

@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] faiss: 1.9.0 -> 1.10.0
-Date: Fri, 31 Jan 2025 10:44:32 +0000
-Message-ID: <378223.r2586260910@nixpkgs.nixlore.dev>
-In-Reply-To: <378223@nixpkgs.nixlore.dev>
-References: <378223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashprog: switch over to Meson build system
+Date: Fri, 31 Jan 2025 10:44:36 +0000
+Message-ID: <378140.c2626901150@nixpkgs.nixlore.dev>
+In-Reply-To: <378140@nixpkgs.nixlore.dev>
+References: <378140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378223#pullrequestreview-2586260910
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378140#issuecomment-2626901150
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2222

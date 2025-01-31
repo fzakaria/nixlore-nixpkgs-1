@@ -1,38 +1,20 @@
-From: "Arsalan" <khalidarsalan106@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprlandPlugins.hy3: 0.46.0 -> 0.47.0
-Date: Fri, 31 Jan 2025 16:24:48 +0000
-Message-ID: <378309.patch.72abe3b87fa4@nixpkgs.nixlore.dev>
-In-Reply-To: <378309@nixpkgs.nixlore.dev>
-References: <378309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] gdm-settings: 4.4 -> 5.0
+Date: Fri, 31 Jan 2025 16:30:54 +0000
+Message-ID: <378310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378309/commits/72abe3b87fa4e98c2abb6ef94671ae5c536462cf
-X-GitHub-Login: Arsalan2356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378310
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../window-managers/hyprwm/hyprland-plugins/hy3.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #361656.
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix
-index d478a2e29a13..b9262fd6d216 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix
-@@ -8,13 +8,13 @@
- }:
- mkHyprlandPlugin hyprland rec {
-   pluginName = "hy3";
--  version = "0.46.0";
-+  version = "0.47.0";
- 
-   src = fetchFromGitHub {
-     owner = "outfoxxed";
-     repo = "hy3";
-     rev = "refs/tags/hl${version}";
--    hash = "sha256-etPkIYs38eDgJOpsFfgljlGIy0FPRXgU3DRWuib1wWc=";
-+    hash = "sha256-DicW4xltTHVk1L34xtEJwrKb9nSBWJ+zLVrh28Fr6Fg=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378310
+base-commit: 78d1dda54fe9e043e3bc0f63b6af8eeaa24e6707

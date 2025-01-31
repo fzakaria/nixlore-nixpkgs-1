@@ -1,47 +1,232 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] rustPlatform.fetchCargoTarball: deprecate
-Date: Fri, 31 Jan 2025 14:51:54 +0000
-Message-ID: <378288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustPlatform.fetchCargoTarball: deprecate
+Date: Fri, 31 Jan 2025 14:51:55 +0000
+Message-ID: <378288.patch.eda3147f3c12@nixpkgs.nixlore.dev>
+In-Reply-To: <378288@nixpkgs.nixlore.dev>
+References: <378288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378288/commits/eda3147f3c129cf254cb0e250c2e5c53eac10a40
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs to land at the same time as Cargo 1.84.0 to make sure nobody ends up making bad FODs.  Draft for now because there's still at least one remaining user in Nixpkgs.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/release-notes/rl-2505.section.md          |   4 +
+ .../rust/fetch-cargo-tarball/default.nix      | 190 +++++++++---------
+ 2 files changed, 103 insertions(+), 91 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378288
-base-commit: 2352d56aa0ba67f7d6dffe34eb5f503980c4ad3d
+diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
+index 437e4187fc3f..9c3a264db53e 100644
+--- a/doc/release-notes/rl-2505.section.md
++++ b/doc/release-notes/rl-2505.section.md
+@@ -8,6 +8,10 @@
+ 
+ - `services.rippleDataApi` has been removed, as `ripple-data-api` was broken and had not been updated since 2022.
+ 
++- The `rustPlatform.fetchCargoTarball` function is deprecated, because it relied on `cargo vendor` not changing its output format to keep fixed-output derivation hashes the same, which is a Nix invariant, and Cargo 1.84.0 changed `cargo vendor`'s output format.
++  It should generally be replaced with `rustPlatform.fetchCargoVendor`, but `rustPlatform.importCargoLock` may also be appropriate in some circumstances.
++  `rustPlatform.buildRustPackage` users must set `useFetchCargoVendor` to `true` and regenerate the `cargoHash`.
++
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
+ ### Titanium removed {#sec-nixpkgs-release-25.05-incompatibilities-titanium-removed}
+diff --git a/pkgs/build-support/rust/fetch-cargo-tarball/default.nix b/pkgs/build-support/rust/fetch-cargo-tarball/default.nix
+index 0821592e1fe1..c477262968af 100644
+--- a/pkgs/build-support/rust/fetch-cargo-tarball/default.nix
++++ b/pkgs/build-support/rust/fetch-cargo-tarball/default.nix
+@@ -69,94 +69,102 @@ let
+     else
+       throw "fetchCargoTarball requires a hash for ${name}";
+ in
+-stdenv.mkDerivation (
+-  {
+-    name = "${name}-vendor.tar.gz";
+-    nativeBuildInputs = [
+-      cacert
+-      git
+-      cargo-vendor-normalise
+-      cargo
+-    ] ++ nativeBuildInputs;
+-
+-    dontConfigure = true;
+-    buildPhase = ''
+-      runHook preBuild
+-
+-      # Ensure deterministic Cargo vendor builds
+-      export SOURCE_DATE_EPOCH=1
+-
+-      if [ -n "''${cargoRoot-}" ]; then
+-        cd "$cargoRoot"
+-      fi
+-
+-      if [[ ! -f Cargo.lock ]]; then
+-          echo
+-          echo "ERROR: The Cargo.lock file doesn't exist"
+-          echo
+-          echo "Cargo.lock is needed to make sure that cargoHash/cargoSha256 doesn't change"
+-          echo "when the registry is updated."
+-          echo
+-
+-          exit 1
+-      fi
+-
+-      # Keep the original around for copyLockfile
+-      cp Cargo.lock Cargo.lock.orig
+-
+-      export CARGO_HOME=$(mktemp -d cargo-home.XXX)
+-      CARGO_CONFIG=$(mktemp cargo-config.XXXX)
+-
+-      if [[ -n "$NIX_CRATES_INDEX" ]]; then
+-      cat >$CARGO_HOME/config.toml <<EOF
+-      [source.crates-io]
+-      replace-with = 'mirror'
+-      [source.mirror]
+-      registry = "$NIX_CRATES_INDEX"
+-      EOF
+-      fi
+-
+-      ${cargoUpdateHook}
+-
+-      # Override the `http.cainfo` option usually specified in `.cargo/config`.
+-      export CARGO_HTTP_CAINFO=${cacert}/etc/ssl/certs/ca-bundle.crt
+-
+-      if grep '^source = "git' Cargo.lock; then
+-          echo
+-          echo "ERROR: The Cargo.lock contains git dependencies"
+-          echo
+-          echo "This is not supported in the default fixed-output derivation fetcher."
+-          echo "Set \`useFetchCargoVendor = true\` / use fetchCargoVendor"
+-          echo "or use cargoLock.lockFile / importCargoLock instead."
+-          echo
+-
+-          exit 1
+-      fi
+-
+-      cargo vendor $name --respect-source-config | cargo-vendor-normalise > $CARGO_CONFIG
+-
+-      # Create an empty vendor directory when there is no dependency to vendor
+-      mkdir -p $name
+-      # Add the Cargo.lock to allow hash invalidation
+-      cp Cargo.lock.orig $name/Cargo.lock
+-
+-      # Packages with git dependencies generate non-default cargo configs, so
+-      # always install it rather than trying to write a standard default template.
+-      install -D $CARGO_CONFIG $name/.cargo/config
+-
+-      runHook postBuild
+-    '';
+-
+-    # Build a reproducible tar, per instructions at https://reproducible-builds.org/docs/archives/
+-    installPhase = ''
+-      tar --owner=0 --group=0 --numeric-owner --format=gnu \
+-          --sort=name --mtime="@$SOURCE_DATE_EPOCH" \
+-          -czf $out $name
+-    '';
+-
+-    inherit (hash_) outputHashAlgo outputHash;
+-
+-    impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [ "NIX_CRATES_INDEX" ];
+-  }
+-  // (removeAttrs args removedArgs)
+-)
++lib.warn
++  ''
++    rustPlatform.fetchCargoTarball is deprecated in favor of rustPlatform.fetchCargoVendor.
++    If you are using buildRustPackage, try setting useFetchCargoVendor = true and regenerating cargoHash.
++    See the 25.05 release notes for more information.
++  ''
++  (
++    stdenv.mkDerivation (
++      {
++        name = "${name}-vendor.tar.gz";
++        nativeBuildInputs = [
++          cacert
++          git
++          cargo-vendor-normalise
++          cargo
++        ] ++ nativeBuildInputs;
++
++        dontConfigure = true;
++        buildPhase = ''
++          runHook preBuild
++
++          # Ensure deterministic Cargo vendor builds
++          export SOURCE_DATE_EPOCH=1
++
++          if [ -n "''${cargoRoot-}" ]; then
++            cd "$cargoRoot"
++          fi
++
++          if [[ ! -f Cargo.lock ]]; then
++              echo
++              echo "ERROR: The Cargo.lock file doesn't exist"
++              echo
++              echo "Cargo.lock is needed to make sure that cargoHash/cargoSha256 doesn't change"
++              echo "when the registry is updated."
++              echo
++
++              exit 1
++          fi
++
++          # Keep the original around for copyLockfile
++          cp Cargo.lock Cargo.lock.orig
++
++          export CARGO_HOME=$(mktemp -d cargo-home.XXX)
++          CARGO_CONFIG=$(mktemp cargo-config.XXXX)
++
++          if [[ -n "$NIX_CRATES_INDEX" ]]; then
++          cat >$CARGO_HOME/config.toml <<EOF
++          [source.crates-io]
++          replace-with = 'mirror'
++          [source.mirror]
++          registry = "$NIX_CRATES_INDEX"
++          EOF
++          fi
++
++          ${cargoUpdateHook}
++
++          # Override the `http.cainfo` option usually specified in `.cargo/config`.
++          export CARGO_HTTP_CAINFO=${cacert}/etc/ssl/certs/ca-bundle.crt
++
++          if grep '^source = "git' Cargo.lock; then
++              echo
++              echo "ERROR: The Cargo.lock contains git dependencies"
++              echo
++              echo "This is not supported in the default fixed-output derivation fetcher."
++              echo "Set \`useFetchCargoVendor = true\` / use fetchCargoVendor"
++              echo "or use cargoLock.lockFile / importCargoLock instead."
++              echo
++
++              exit 1
++          fi
++
++          cargo vendor $name --respect-source-config | cargo-vendor-normalise > $CARGO_CONFIG
++
++          # Create an empty vendor directory when there is no dependency to vendor
++          mkdir -p $name
++          # Add the Cargo.lock to allow hash invalidation
++          cp Cargo.lock.orig $name/Cargo.lock
++
++          # Packages with git dependencies generate non-default cargo configs, so
++          # always install it rather than trying to write a standard default template.
++          install -D $CARGO_CONFIG $name/.cargo/config
++
++          runHook postBuild
++        '';
++
++        # Build a reproducible tar, per instructions at https://reproducible-builds.org/docs/archives/
++        installPhase = ''
++          tar --owner=0 --group=0 --numeric-owner --format=gnu \
++              --sort=name --mtime="@$SOURCE_DATE_EPOCH" \
++              -czf $out $name
++        '';
++
++        inherit (hash_) outputHashAlgo outputHash;
++
++        impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [ "NIX_CRATES_INDEX" ];
++      }
++      // (removeAttrs args removedArgs)
++    )
++  )

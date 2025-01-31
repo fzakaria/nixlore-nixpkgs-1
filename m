@@ -1,27 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.pypdfium2: pin to git revision
-Date: Fri, 31 Jan 2025 04:15:09 +0000
-Message-ID: <378177.rc1936655090@nixpkgs.nixlore.dev>
-In-Reply-To: <378177.patch.c04e1db9dcf2@nixpkgs.nixlore.dev>
-References: <378177@nixpkgs.nixlore.dev> <378177.patch.c04e1db9dcf2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sense-energy: 0.13.4 -> 0.13.5
+Date: Fri, 31 Jan 2025 04:26:24 +0000
+Message-ID: <378191.merged.1738297584@nixpkgs.nixlore.dev>
+In-Reply-To: <378191@nixpkgs.nixlore.dev>
+References: <378191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378177#discussion_r1936655090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378191
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pypdfium2/default.nix b/pkgs/development/python-modules/pypdfium2/default.nix
-> @@ -3,21 +3,22 @@
-> [...]
->  
-> -  headers = fetchurl {
-> -    url = "https://pdfium.googlesource.com/pdfium/+archive/refs/heads/chromium/${pdfiumVersion}/public.tar.gz";
-> -    hash = "sha256-vKfs4Jd8LEtA3aTI+DcJMS0VOErq1IR1eThnMlxiER0=";
-> +  headers = fetchgit {
-> +    url = "https://pdfium.googlesource.com/pdfium";
-> +    # The latest revision on the chromium/${pdfiumVersion} branch
-> +    rev = "f6da7d235728aeaff6586d2190badfb4290a9979";
-
-How do we make sure this is updated in tandem with pdfium-binaries?
+Merged into master as 9189ac18287c599860e878e905da550aa6dec1cd.

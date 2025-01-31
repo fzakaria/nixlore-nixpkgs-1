@@ -1,83 +1,100 @@
 From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.pgpy-dtc: init at 0.1.1
-Date: Fri, 31 Jan 2025 13:40:55 +0000
-Message-ID: <378273.patch.6fa6f314bb65@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.sectxt: init at 0.9.6
+Date: Fri, 31 Jan 2025 13:40:56 +0000
+Message-ID: <378273.patch.34e43a34d4e6@nixpkgs.nixlore.dev>
 In-Reply-To: <378273@nixpkgs.nixlore.dev>
 References: <378273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378273/commits/6fa6f314bb652ea2ba9931ab89a63e75b47c1453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378273/commits/34e43a34d4e61e07ead911adb313fc4884bb25ed
 X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pgpy-dtc/default.nix       | 44 +++++++++++++++++++
+ .../python-modules/sectxt/default.nix         | 61 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/pgpy-dtc/default.nix
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sectxt/default.nix
 
-diff --git a/pkgs/development/python-modules/pgpy-dtc/default.nix b/pkgs/development/python-modules/pgpy-dtc/default.nix
+diff --git a/pkgs/development/python-modules/sectxt/default.nix b/pkgs/development/python-modules/sectxt/default.nix
 new file mode 100644
-index 000000000000..f59c3b01c949
+index 000000000000..186ffe143690
 --- /dev/null
-+++ b/pkgs/development/python-modules/pgpy-dtc/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/sectxt/default.nix
+@@ -0,0 +1,61 @@
 +{
 +  lib,
-+  pythonOlder,
-+  fetchFromGitHub,
 +  buildPythonPackage,
++  fetchFromGitHub,
 +  setuptools,
-+  pyasn1,
-+  cryptography,
++  pythonOlder,
++  requests,
++  python-dateutil,
++  langcodes,
++  pgpy-dtc,
++  validators,
++  requests-mock,
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pgpy-dtc";
-+  version = "0.1.1";
++  pname = "sectxt";
++  version = "0.9.6";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
 +    owner = "DigitalTrustCenter";
-+    repo = "PGPy_dtc";
++    repo = "sectxt";
 +    tag = version;
-+    hash = "sha256-0zv2gtgp/iGDQescaDpng1gqbgjv7iXFvtwEt3YIPy4=";
++    hash = "sha256-49YxhcOpi1wofKMRuNxt8esBtfaSoBrGu+yBCRFWZYY=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    pyasn1
-+    cryptography
++    requests
++    python-dateutil
++    langcodes
++    pgpy-dtc
++    validators
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  pythonRelaxDeps = [
++    "requests"
++    "langcodes"
++    "pgpy-dtc"
++    "validators"
++  ];
 +
-+  pythonImportsCheck = [ "pgpy_dtc" ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    requests-mock
++  ];
++
++  pythonImportsCheck = [ "sectxt" ];
 +
 +  meta = {
-+    homepage = "https://github.com/DigitalTrustCenter/PGPy_dtc";
-+    changelog = "https://github.com/DigitalTrustCenter/PGPy_dtc/releases/tag/${src.tag}";
-+    description = "Pretty Good Privacy for Python";
++    homepage = "https://github.com/DigitalTrustCenter/sectxt";
++    changelog = "https://github.com/DigitalTrustCenter/sectxt/releases/tag/${src.tag}";
++    description = "security.txt parser and validator";
 +    license = lib.licenses.eupl12;
 +    maintainers = with lib.maintainers; [ networkexception ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a00e9a101d49..121f532055c8 100644
+index 121f532055c8..67f371aaf081 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10277,6 +10277,8 @@ self: super: with self; {
+@@ -14650,6 +14650,8 @@ self: super: with self; {
  
-   pgpy = callPackage ../development/python-modules/pgpy { };
+   sectools = callPackage ../development/python-modules/sectools { };
  
-+  pgpy-dtc = callPackage ../development/python-modules/pgpy-dtc { };
++  sectxt = callPackage ../development/python-modules/sectxt { };
 +
-   pgsanity = callPackage ../development/python-modules/pgsanity { };
+   seedir = callPackage ../development/python-modules/seedir { };
  
-   pgspecial = callPackage ../development/python-modules/pgspecial { };
+   seekpath = callPackage ../development/python-modules/seekpath { };

@@ -1,23 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dm-tree: 0.1.8 -> 0.1.9
-Date: Fri, 31 Jan 2025 17:39:32 +0000
-Message-ID: <378247.rc1937660316@nixpkgs.nixlore.dev>
-In-Reply-To: <378247.rc1937334534@nixpkgs.nixlore.dev>
-References: <378247@nixpkgs.nixlore.dev> <378247.rc1937334534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-term: Remove wrapped LD_LIBRARY_PATH and prefer --substitute-fail
+Date: Fri, 31 Jan 2025 17:42:09 +0000
+Message-ID: <378300.c2627887819@nixpkgs.nixlore.dev>
+In-Reply-To: <378300@nixpkgs.nixlore.dev>
+References: <378300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378247#discussion_r1937660316
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378300#issuecomment-2627887819
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dm-tree/default.nix b/pkgs/development/python-modules/dm-tree/default.nix
-> @@ -64,7 +56,7 @@ buildPythonPackage rec {
->  
->    build-system = [ setuptools ];
->  
-> -  nativeCheckInputs = [
-> +  dependencies = [
-
-Thanks @samuela. I added a comment.
+That would be amazing @a-kenji if you have the time!

@@ -1,17 +1,15 @@
-From: "iwanb" <iwanb@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jacktrip: 2.4.1 -> 2.5.1
-Date: Fri, 31 Jan 2025 17:56:05 +0000
-Message-ID: <377913.r2587460112@nixpkgs.nixlore.dev>
-In-Reply-To: <377913@nixpkgs.nixlore.dev>
-References: <377913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] mysql80: 8.0.40 -> 8.0.41, mysql84: 8.4.3 -> 8.4.4
+Date: Fri, 31 Jan 2025 18:51:03 +0000
+Message-ID: <377916.merged.1738349463@nixpkgs.nixlore.dev>
+In-Reply-To: <377916@nixpkgs.nixlore.dev>
+References: <377916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377913#pullrequestreview-2587460112
-X-GitHub-Login: iwanb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377916
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, that shows me the best practices :)
-
-Let me know if I can help debugging the build failure.
+Merged into release-24.11 as 86419b00a0c9bcc424aaf3a0ff884e1a49f4292a.

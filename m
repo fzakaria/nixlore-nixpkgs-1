@@ -1,13 +1,13 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetube: 0.22.1 -> 0.23.0
-Date: Fri, 31 Jan 2025 15:10:27 +0000
-Message-ID: <378291.c2627578127@nixpkgs.nixlore.dev>
-In-Reply-To: <378291@nixpkgs.nixlore.dev>
-References: <378291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuisky: 0.1.5 -> 0.2.0
+Date: Fri, 31 Jan 2025 15:12:06 +0000
+Message-ID: <378279.c2627582199@nixpkgs.nixlore.dev>
+In-Reply-To: <378279@nixpkgs.nixlore.dev>
+References: <378279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378291#issuecomment-2627578127
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378279#issuecomment-2627582199
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,32 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 378291`
+Command: `nixpkgs-review pr 378279`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- freetube
+- tuisky
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tuisky
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tuisky
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tuisky

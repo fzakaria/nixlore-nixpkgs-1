@@ -1,21 +1,34 @@
-From: "W3Max" <W3Max@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rocmPackages.rocblas: fails to install
-Date: Fri, 31 Jan 2025 18:58:54 +0000
-Message-ID: <378311.c2628090494@nixpkgs.nixlore.dev>
-In-Reply-To: <378311@nixpkgs.nixlore.dev>
-References: <378311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiosomecomfort: 0.0.30 -> 0.0.32
+Date: Fri, 31 Jan 2025 18:59:46 +0000
+Message-ID: <378168.r2587569131@nixpkgs.nixlore.dev>
+In-Reply-To: <378168@nixpkgs.nixlore.dev>
+References: <378168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378311#issuecomment-2628090494
-X-GitHub-Login: W3Max
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378168#pullrequestreview-2587569131
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mschwaig
+Approved.
 
-Yes, I am using flakes. I have switched to master and it works. Thank you!
+## `nixpkgs-review` result
 
-Out of curiosity, would it be possible to keep using nixos-unstable and manually configure specific packages? Or is there a dedicated channel for ROCm? I'm just trying to get a better understanding of NixOS.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Thanks!
+Command: `nixpkgs-review pr 378168`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.honeywell
+- python312Packages.aiosomecomfort
+- python312Packages.aiosomecomfort.dist
+- python313Packages.aiosomecomfort
+- python313Packages.aiosomecomfort.dist
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

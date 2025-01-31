@@ -1,31 +1,29 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iotas: add gnome-circle team to maintainers
-Date: Fri, 31 Jan 2025 23:09:01 +0000
-Message-ID: <378367.patch.31f4103cb430@nixpkgs.nixlore.dev>
-In-Reply-To: <378367@nixpkgs.nixlore.dev>
-References: <378367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cue: 0.11.2 -> 0.12.0
+Date: Fri, 31 Jan 2025 23:13:40 +0000
+Message-ID: <378363.rc1938078248@nixpkgs.nixlore.dev>
+In-Reply-To: <378363.patch.bae3d399e4ea@nixpkgs.nixlore.dev>
+References: <378363@nixpkgs.nixlore.dev> <378363.patch.bae3d399e4ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378367/commits/31f4103cb430fb55b3d4f853ed3f5b8059837432
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378363#discussion_r1938078248
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://thisweek.gnome.org/posts/2025/01/twig-185/#gnome-circle-apps-and-libraries
----
- pkgs/by-name/io/iotas/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/cu/cue/package.nix b/pkgs/by-name/cu/cue/package.nix
+> @@ -11,16 +11,16 @@
+> [...]
+>    pname = "cue";
+> -  version = "0.11.2";
+> +  version = "0.12.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "cue-lang";
+>      repo = "cue";
+>      rev = "v${version}";
 
-diff --git a/pkgs/by-name/io/iotas/package.nix b/pkgs/by-name/io/iotas/package.nix
-index 2563c175df51..c17fa9a21df1 100644
---- a/pkgs/by-name/io/iotas/package.nix
-+++ b/pkgs/by-name/io/iotas/package.nix
-@@ -75,6 +75,6 @@ python3.pkgs.buildPythonApplication rec {
-     license = lib.licenses.gpl3Plus;
-     platforms = lib.platforms.linux;
-     mainProgram = "iotas";
--    maintainers = with lib.maintainers; [ zendo ];
-+    maintainers = with lib.maintainers; [ zendo ] ++ lib.teams.gnome-circle.members;
-   };
- }
+```suggestion
+    tag = "v${version}";
+```

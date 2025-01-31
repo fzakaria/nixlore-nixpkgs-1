@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "olzemal" <olzemal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-01-24
-Date: Fri, 31 Jan 2025 13:52:45 +0000
-Message-ID: <376441.c2627407299@nixpkgs.nixlore.dev>
-In-Reply-To: <376441@nixpkgs.nixlore.dev>
-References: <376441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update zarf & fix ldflags
+Date: Fri, 31 Jan 2025 14:11:42 +0000
+Message-ID: <376168.c2627448954@nixpkgs.nixlore.dev>
+In-Reply-To: <376168@nixpkgs.nixlore.dev>
+References: <376168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376441#issuecomment-2627407299
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376168#issuecomment-2627448954
+X-GitHub-Login: olzemal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5157
+FYI @natsukium

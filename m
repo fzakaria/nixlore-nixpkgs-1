@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankama-launcher: 3.12.30 -> 3.12.31
-Date: Fri, 31 Jan 2025 08:13:38 +0000
-Message-ID: <378220.c2626580289@nixpkgs.nixlore.dev>
-In-Reply-To: <378220@nixpkgs.nixlore.dev>
-References: <378220@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages_xanmod_latest: Does not track latest version of xanmod kernel
+Date: Fri, 31 Jan 2025 08:15:57 +0000
+Message-ID: <378159.c2626588596@nixpkgs.nixlore.dev>
+In-Reply-To: <378159@nixpkgs.nixlore.dev>
+References: <378159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378220#issuecomment-2626580289
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378159#issuecomment-2626588596
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> my bump PRs don't get reviewed nor merged rn
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-378220-to-release-24.11 origin/release-24.11
-cd .worktree/backport-378220-to-release-24.11
-git switch --create backport-378220-to-release-24.11
-git cherry-pick -x 3bd87e94b67cda9394a8818206ced5f64e43dfec
-```
+yeah I get this, I have toned down my contributions cause it really sucks when I have to re-bump my PRs multiple times for this, (running nixpkgs-review takes too long with my hardware to warrant actively doing it)

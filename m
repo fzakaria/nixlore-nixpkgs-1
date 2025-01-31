@@ -1,10 +1,12 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] podman-desktop: pin to electron_33
-Date: Fri, 31 Jan 2025 02:02:55 +0000
-Message-ID: <378178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] podman-desktop: pin to electron_33
+Date: Fri, 31 Jan 2025 02:02:56 +0000
+Message-ID: <378178.patch.25017b649b9c@nixpkgs.nixlore.dev>
+In-Reply-To: <378178@nixpkgs.nixlore.dev>
+References: <378178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378178/commits/25017b649b9c3f8b3125d4e94d8f9d3283581ad1
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,37 +18,56 @@ There are plans [1] to bump electron to _34 by default, and the current
 [1] https://github.com/NixOS/nixpkgs/pull/376770
 
 Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../virtualization/podman-desktop/default.nix          | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378178
-base-commit: 5f6f520c921a4c4d69943b059bc37a940b33bdeb
+diff --git a/pkgs/applications/virtualization/podman-desktop/default.nix b/pkgs/applications/virtualization/podman-desktop/default.nix
+index c25dcc390f91..9445416c7fea 100644
+--- a/pkgs/applications/virtualization/podman-desktop/default.nix
++++ b/pkgs/applications/virtualization/podman-desktop/default.nix
+@@ -3,7 +3,7 @@
+ , fetchFromGitHub
+ , makeWrapper
+ , copyDesktopItems
+-, electron
++, electron_33
+ , nodejs
+ , pnpm_9
+ , makeDesktopItem
+@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildPhase = ''
+     runHook preBuild
+ 
+-    cp -r ${electron.dist} electron-dist
++    cp -r ${electron_33.dist} electron-dist
+     chmod -R u+w electron-dist
+ 
+     pnpm build
+@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+       --dir \
+       --config .electron-builder.config.cjs \
+       -c.electronDist=electron-dist \
+-      -c.electronVersion=${electron.version}
++      -c.electronVersion=${electron_33.version}
+ 
+     runHook postBuild
+   '';
+@@ -84,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     install -Dm644 buildResources/icon.svg "$out/share/icons/hicolor/scalable/apps/podman-desktop.svg"
+ 
+-    makeWrapper '${electron}/bin/electron' "$out/bin/podman-desktop" \
++    makeWrapper '${electron_33}/bin/electron' "$out/bin/podman-desktop" \
+       --add-flags "$out/share/lib/podman-desktop/resources/app.asar" \
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+       --inherit-argv0
+@@ -113,7 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
+     changelog = "https://github.com/containers/podman-desktop/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ booxter panda2134 ];
+-    inherit (electron.meta) platforms;
++    inherit (electron_33.meta) platforms;
+     mainProgram = "podman-desktop";
+   };
+ })

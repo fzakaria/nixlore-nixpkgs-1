@@ -1,43 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openpgp-card-tools: 0.11.7 -> 0.11.8
-Date: Fri, 31 Jan 2025 12:48:53 +0000
-Message-ID: <378265.patch.c69f0bedf5cd@nixpkgs.nixlore.dev>
-In-Reply-To: <378265@nixpkgs.nixlore.dev>
-References: <378265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] jenkins: 2.479.2 -> 2.479.3
+Date: Fri, 31 Jan 2025 12:57:28 +0000
+Message-ID: <378266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378265/commits/c69f0bedf5cd7aebd122442bccadd7862a6b42e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378266
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openpgp-card-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #377202.
 
-diff --git a/pkgs/by-name/op/openpgp-card-tools/package.nix b/pkgs/by-name/op/openpgp-card-tools/package.nix
-index 331b787bb2fd..c275ffb9d660 100644
---- a/pkgs/by-name/op/openpgp-card-tools/package.nix
-+++ b/pkgs/by-name/op/openpgp-card-tools/package.nix
-@@ -13,17 +13,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "openpgp-card-tools";
--  version = "0.11.7";
-+  version = "0.11.8";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "openpgp-card";
-     repo = "openpgp-card-tools";
-     rev = "v${version}";
--    hash = "sha256-sR+jBCSuDH4YdJz3YuvA4EE36RHV3m/xU8hIEXXsqKo=";
-+    hash = "sha256-pE7AAgps8LlsmM97q/XIi7If1UwNP/0uJH9wOeZ6neM=";
-   };
- 
--  cargoHash = "sha256-G5+lVK41hbzy/Ltc0EKoUfqF0M1OYu679jyVjYKJmn0=";
-+  cargoHash = "sha256-i+bTjiKSYY1ORWTsiOYHzdDOiibeK+Ko4jblFPd3lG8=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378266
+base-commit: b1ea0b02555ec4fed177acd53b365a799830e54f

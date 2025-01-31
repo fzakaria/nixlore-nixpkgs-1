@@ -1,31 +1,17 @@
-From: "guylamar2006" <guychronister@outlook.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update package.nix hash.
-Date: Fri, 31 Jan 2025 17:42:50 +0000
-Message-ID: <378325.patch.2322024bf090@nixpkgs.nixlore.dev>
-In-Reply-To: <378325@nixpkgs.nixlore.dev>
-References: <378325@nixpkgs.nixlore.dev>
+Subject: Re: rocmPackages.rocblas: fails to install
+Date: Fri, 31 Jan 2025 17:43:52 +0000
+Message-ID: <378311.c2627891760@nixpkgs.nixlore.dev>
+In-Reply-To: <378311@nixpkgs.nixlore.dev>
+References: <378311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378325/commits/2322024bf090c647415b443ec9c212349ec33f7d
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378311#issuecomment-2627891760
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/astroterm/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+If you're using flakes, you can switch from the `nixos-unstable` branch to `master` for the nixpkgs input, which will mean that you will have to rebuild a lot more stuff on your own machine, because the cache is not ready yet, but the fix will already be in.
 
-diff --git a/pkgs/by-name/as/astroterm/package.nix b/pkgs/by-name/as/astroterm/package.nix
-index 4316fd28bc23..bc5e88b15479 100644
---- a/pkgs/by-name/as/astroterm/package.nix
-+++ b/pkgs/by-name/as/astroterm/package.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "da-luce";
-     repo = "astroterm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CYKW/RAQ3a5238cojbpGfTenMQApfaZOHnQMrZ6LWzA=";
-+    hash = "sha256-BjqurPp0WI/wI5n2TibnyOqZ3NjRcLYB2MxqqNvTQtw=";
-   };
- 
-   bsc5File = fetchurl {
+Without flakes, I have no idea.

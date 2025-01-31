@@ -1,32 +1,30 @@
-From: "Johannes Arnold" <johannes@rnold.online>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] broadcom_sta: add j0hax as maintainer
-Date: Fri, 31 Jan 2025 20:40:26 +0000
-Message-ID: <378349.patch.fcef091b7b70@nixpkgs.nixlore.dev>
-In-Reply-To: <378349@nixpkgs.nixlore.dev>
-References: <378349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] simple-completion-language-server: init at 0-unstable-2025-01-31
+Date: Fri, 31 Jan 2025 20:41:26 +0000
+Message-ID: <378338.rc1937960178@nixpkgs.nixlore.dev>
+In-Reply-To: <378338.patch.7660fca7e3c9@nixpkgs.nixlore.dev>
+References: <378338@nixpkgs.nixlore.dev> <378338.patch.7660fca7e3c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378349/commits/fcef091b7b70b1d003c71a93f4d192ac918ea331
-X-GitHub-Login: bpresles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378338#discussion_r1937960178
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6603faa87233b492bbb4348370f4357c85403e08)
----
- pkgs/os-specific/linux/broadcom-sta/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/si/simple-completion-language-server/package.nix b/pkgs/by-name/si/simple-completion-language-server/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "simple-completion-language-server";
+> +  version = "0.1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "estin";
+> +    repo = pname;
 
-diff --git a/pkgs/os-specific/linux/broadcom-sta/default.nix b/pkgs/os-specific/linux/broadcom-sta/default.nix
-index 753830c70049..6748c98d9617 100644
---- a/pkgs/os-specific/linux/broadcom-sta/default.nix
-+++ b/pkgs/os-specific/linux/broadcom-sta/default.nix
-@@ -100,7 +100,7 @@ stdenv.mkDerivation {
-     description = "Kernel module driver for some Broadcom's wireless cards";
-     homepage = "http://www.broadcom.com/support/802.11/linux_sta.php";
-     license = lib.licenses.unfreeRedistributable;
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.j0hax ];
-     platforms = lib.platforms.linux;
-   };
- }
+```suggestion
+    repo = "simple-completion-language-sever";
+```
+See #277994

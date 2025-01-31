@@ -1,40 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.sense-energy: 0.13.4 -> 0.13.5
-Date: Fri, 31 Jan 2025 04:09:57 +0000
-Message-ID: <378191.patch.4244590a82cb@nixpkgs.nixlore.dev>
-In-Reply-To: <378191@nixpkgs.nixlore.dev>
-References: <378191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.pypdfium2: pin to git revision
+Date: Fri, 31 Jan 2025 04:13:33 +0000
+Message-ID: <378177.rc1936654249@nixpkgs.nixlore.dev>
+In-Reply-To: <378177.patch.c04e1db9dcf2@nixpkgs.nixlore.dev>
+References: <378177@nixpkgs.nixlore.dev> <378177.patch.c04e1db9dcf2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378191/commits/4244590a82cb8c7ca3729005060f0c0a5dc6940e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378177#discussion_r1936654249
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sense-energy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pypdfium2/default.nix b/pkgs/development/python-modules/pypdfium2/default.nix
+> @@ -84,8 +85,8 @@ buildPythonPackage rec {
+>      in
+>      ''
+>        # Preseed the headers and version file
+> -      mkdir -p ${headersDir}
+> -      tar -xf ${headers} -C ${headersDir}
+> +      mkdir -p ${bindingsDir}
+> +      cp -r ${headers}/public ${headersDir}
 
-diff --git a/pkgs/development/python-modules/sense-energy/default.nix b/pkgs/development/python-modules/sense-energy/default.nix
-index f851a547c16e..9a57ffadaa51 100644
---- a/pkgs/development/python-modules/sense-energy/default.nix
-+++ b/pkgs/development/python-modules/sense-energy/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "sense-energy";
--  version = "0.13.4";
-+  version = "0.13.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "scottbonline";
-     repo = "sense";
-     tag = version;
--    hash = "sha256-WzhLHFOL0DY6DfDxRZlhcXXfiHWAg1jzXHtXBmmbAbQ=";
-+    hash = "sha256-guGWvoR+T3rFumGdMNMKsEYgjpfdvHf9QI1JJ0T3ROE=";
-   };
- 
-   postPatch = ''
+If we only need that subdir we can use a sparse checkout.

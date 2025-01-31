@@ -1,33 +1,24 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krita: 5.2.6 -> 5.2.9
-Date: Fri, 31 Jan 2025 15:08:48 +0000
-Message-ID: <378295.patch.881280c26f55@nixpkgs.nixlore.dev>
-In-Reply-To: <378295@nixpkgs.nixlore.dev>
-References: <378295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] virtualbox: 7.1.4 -> 7.1.6a
+Date: Fri, 31 Jan 2025 15:09:07 +0000
+Message-ID: <378195.r2587034371@nixpkgs.nixlore.dev>
+In-Reply-To: <378195@nixpkgs.nixlore.dev>
+References: <378195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378295/commits/881280c26f55353c14dfe8fd0c0a77435a9e4505
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378195#pullrequestreview-2587034371
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3a8cd6f2c2cd0644db499c97414e04f5b38cf76b)
----
- pkgs/applications/graphics/krita/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
-index 631ee1843d2c..beb7a046b7bd 100644
---- a/pkgs/applications/graphics/krita/default.nix
-+++ b/pkgs/applications/graphics/krita/default.nix
-@@ -1,7 +1,7 @@
- { callPackage, ... }:
- 
- callPackage ./generic.nix {
--  version = "5.2.6";
-+  version = "5.2.9";
-   kde-channel = "stable";
--  hash = "sha256-SNcShVT99LTpLFSuMbUq95IfR6jabOyqBnRKu/yC1fs=";
-+  hash = "sha256-CMmvVW3r8mkxvWUGeS45G0t6MzSlog9RazJJBDNKy6Y=";
- }
+Quick test after cherry-picking the commit onto [current `nixos-24.11`](https://github.com/NixOS/nixpkgs/tree/59e618d90c065f55ae48446f307e8c09565d5ab0), with Plasma5/X11 in host and guest:
+
+* VM boots fine
+* shared folder read and write works
+* shared clipboard works
+* automatic guest screen resizing works
+
+Reviewed-by: Yarny0 <Yarny0@users.noreply.github.com>

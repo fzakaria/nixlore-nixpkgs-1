@@ -1,23 +1,26 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] stdenv: add no-broken-symlinks hook
-Date: Fri, 31 Jan 2025 16:31:23 +0000
-Message-ID: <370750.c2627757412@nixpkgs.nixlore.dev>
-In-Reply-To: <370750@nixpkgs.nixlore.dev>
-References: <370750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build-support: add new hooks
+Date: Fri, 31 Jan 2025 17:21:25 +0000
+Message-ID: <370869.rc1937639525@nixpkgs.nixlore.dev>
+In-Reply-To: <370869.patch.87521c59b636@nixpkgs.nixlore.dev>
+References: <370869@nixpkgs.nixlore.dev> <370869.patch.87521c59b636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370750#issuecomment-2627757412
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370869#discussion_r1937639525
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ConnorBaker
+> diff --git a/pkgs/build-support/setup-hooks/add-bin-to-path.sh b/pkgs/build-support/setup-hooks/add-bin-to-path.sh
+> @@ -0,0 +1,15 @@
+> +# shellcheck shell=bash
+> +# This setup hook add $out/bin to the PATH environment variable.
+> +
+> +export PATH
+> +
+> +addBinToPath () {
+> +    # shellcheck disable=SC2154
+> +    if [ -d "$out/bin" ]; then
 
-> any idea if that's to be expected?
-
-I'm not sure whether it is expected (even upstream info seems conflicted on this). It changed on Darwin some time last year, I think from #244633, but I have not verified this. Relevant upstream PR that forced `.so` for `p11-kit-client` (but not `p11-kit-trust`) is <https://github.com/p11-glue/p11-kit/pull/496> and <https://github.com/p11-glue/p11-kit/issues/612> may be relevant too for p11-kit-trust
-
-Either way, though, it is a behavior upstream seems to be keeping for meson-built p11-kit so we probably should fix the nixpkgs `nss` derivation to use `stdenv.hostPlatform.extensions.sharedLibrary` for `p11-kit-trust`:
-
-<https://github.com/NixOS/nixpkgs/blob/b55c7a9914e9b5b15d84ab0348932521a0f90184/pkgs/development/libraries/nss/generic.nix#L176-L179>
+Shouldn't we log something if the directory doesn't exist?

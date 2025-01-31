@@ -1,17 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.pypdfium2: Fix incorrect hash
-Date: Fri, 31 Jan 2025 01:08:25 +0000
-Message-ID: <378156.c2626064874@nixpkgs.nixlore.dev>
-In-Reply-To: <378156@nixpkgs.nixlore.dev>
-References: <378156@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jan 2025 01:09:15 +0000
+Message-ID: <378156.rc1936524192@nixpkgs.nixlore.dev>
+In-Reply-To: <378156.patch.a01e54b03e47@nixpkgs.nixlore.dev>
+References: <378156@nixpkgs.nixlore.dev> <378156.patch.a01e54b03e47@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378156#issuecomment-2626064874
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378156#discussion_r1936524192
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The problem is that we're not fetching from a fixed commit. It has nothing to do with different platforms.
+> diff --git a/pkgs/development/python-modules/pypdfium2/default.nix b/pkgs/development/python-modules/pypdfium2/default.nix
+> @@ -9,15 +9,14 @@
+> [...]
+> -  python,
+>  }:
+>  
+>  let
+>    pdfiumVersion = "${pdfium-binaries.version}";
+>  
+>    headers = fetchurl {
+>      url = "https://pdfium.googlesource.com/pdfium/+archive/refs/heads/chromium/${pdfiumVersion}/public.tar.gz";
 
-Good to know. I'm passing this back to the package maintainer.
+What's the difference between this URL and `https://pdfium.googlesource.com/pdfium/+archive/refs/heads/chromium/${pdfiumVersion}.tar.gz`?

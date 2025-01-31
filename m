@@ -1,15 +1,17 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cosmic-term: Remove wrapped LD_LIBRARY_PATH and prefer --substitute-fail
-Date: Fri, 31 Jan 2025 18:38:51 +0000
-Message-ID: <378300.c2628056151@nixpkgs.nixlore.dev>
-In-Reply-To: <378300@nixpkgs.nixlore.dev>
-References: <378300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] patchy: 1.2.7 -> 1.3.0
+Date: Fri, 31 Jan 2025 18:39:13 +0000
+Message-ID: <378333.r2587531298@nixpkgs.nixlore.dev>
+In-Reply-To: <378333@nixpkgs.nixlore.dev>
+References: <378333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378300#issuecomment-2628056151
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378333#pullrequestreview-2587531298
+X-GitHub-Login: louis-thevenet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao I looked into it but never got it to work personally but anyway this PR can be merged as-is and can fix it in another PR.
+Approved.
+
+Reviewed-by: louis-thevenet <louis-thevenet@users.noreply.github.com>

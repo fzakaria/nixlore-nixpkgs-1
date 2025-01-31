@@ -1,26 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "joshainglis" <joshainglis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdb-dashboard: init at 0.17.3
-Date: Fri, 31 Jan 2025 02:21:20 +0000
-Message-ID: <378042.c2626158835@nixpkgs.nixlore.dev>
-In-Reply-To: <378042@nixpkgs.nixlore.dev>
-References: <378042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.pgddl: init at 0.29
+Date: Fri, 31 Jan 2025 04:25:16 +0000
+Message-ID: <377938.rc1936659874@nixpkgs.nixlore.dev>
+In-Reply-To: <377938.rc1935827114@nixpkgs.nixlore.dev>
+References: <377938@nixpkgs.nixlore.dev> <377938.rc1935827114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378042#issuecomment-2626158835
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377938#discussion_r1936659874
+X-GitHub-Login: joshainglis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/servers/sql/postgresql/ext/pgddl/0001-replace-shebangs.diff b/pkgs/servers/sql/postgresql/ext/pgddl/0001-replace-shebangs.diff
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> + my $v1=`pg_config --version`;
+> + if($v1=~/(\d+)\.(\d+)/) {
+> +--- a/bin/pgsqlpp
+> ++++ b/bin/pgsqlpp
+> +@@ -1,4 +1,4 @@
+> +-#!/usr/bin/perl
+> ++#!@perl@
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 378042`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gdb-dashboard
+Updated to use `patchShebangs`. Much nicer. Thanks for pointing that one out!

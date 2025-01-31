@@ -1,23 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] treewide: use `writableTmpDirAsHomeHook`
-Date: Fri, 31 Jan 2025 08:39:47 +0000
-Message-ID: <378110.rc1936872252@nixpkgs.nixlore.dev>
-In-Reply-To: <378110.rc1936865138@nixpkgs.nixlore.dev>
-References: <378110@nixpkgs.nixlore.dev> <378110.rc1936865138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fractal: 9 -> 10
+Date: Fri, 31 Jan 2025 08:40:05 +0000
+Message-ID: <378066.c2626656171@nixpkgs.nixlore.dev>
+In-Reply-To: <378066@nixpkgs.nixlore.dev>
+References: <378066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110#discussion_r1936872252
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378066#issuecomment-2626656171
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apx/package.nix b/pkgs/by-name/ap/apx/package.nix
-> @@ -46,8 +46,6 @@ buildGoModule rec {
->      install -Dm444 README.md -t $out/share/docs/apx
->      install -Dm444 COPYING.md $out/share/licenses/apx/LICENSE
->  
-> -    # Create a temp writable home-dir so apx outputs completions without error
-> -    export HOME=$(mktemp -d)
+## `nixpkgs-review` result
 
-Indeed, it seems to be not needed anymore.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378066`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fractal

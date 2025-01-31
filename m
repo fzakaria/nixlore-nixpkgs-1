@@ -1,57 +1,27 @@
-From: "kpbaks" <kristoffer.pbs@tuta.io>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] simple-completion-language-server: init at version 0-unstable-2025-01-31
-Date: Fri, 31 Jan 2025 18:57:16 +0000
-Message-ID: <378338.patch.7660fca7e3c9@nixpkgs.nixlore.dev>
-In-Reply-To: <378338@nixpkgs.nixlore.dev>
-References: <378338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trdsql: init at 1.1.0
+Date: Fri, 31 Jan 2025 18:57:27 +0000
+Message-ID: <378213.rc1937779693@nixpkgs.nixlore.dev>
+In-Reply-To: <378213.patch.6f8174705943@nixpkgs.nixlore.dev>
+References: <378213@nixpkgs.nixlore.dev> <378213.patch.6f8174705943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378338/commits/7660fca7e3c9782120b599742b5a8c1b8f77e8d7
-X-GitHub-Login: kpbaks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378213#discussion_r1937779693
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../package.nix                               | 32 +++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/si/simple-completion-language-server/package.nix
+> diff --git a/pkgs/by-name/tr/trdsql/package.nix b/pkgs/by-name/tr/trdsql/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    repo = "trdsql";
+> +    tag = "v${version}";
+> +    hash = "sha256-MkjQAOIXnydEmOFnnYrvE2TF2I0GqSrSRUAjd+/hHwc=";
+> +  };
+> +
+> +  vendorHash = "sha256-PoIa58vdDPYGL9mjEeudRYqPfvvr3W+fX5c+NgRIoLg=";
+> +
+> +  doCheck = false; # panic: open /etc/protocols: operation not permitted
 
-diff --git a/pkgs/by-name/si/simple-completion-language-server/package.nix b/pkgs/by-name/si/simple-completion-language-server/package.nix
-new file mode 100644
-index 000000000000..34cd78cf894d
---- /dev/null
-+++ b/pkgs/by-name/si/simple-completion-language-server/package.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  withCitation ? true,
-+}:
-+
-+rustPlatform.buildRustPackage {
-+  pname = "simple-completion-language-server";
-+  version = "0-unstable-2025-01-31";
-+
-+  src = fetchFromGitHub {
-+    owner = "estin";
-+    repo = "simple-completion-language-server";
-+    rev = "f6ab8e8374d046e5c6ff36cc9804dfc708b56c02";
-+    hash = "sha256-ot2h85cn2ID7GAOSJvIeKcC3uUYzS3TWQ4Ql6MzPG50=";
-+  };
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-L0Xa+B5hMkVKdOD0YAyGErbgAY68CHzzeP0CLew0BMs=";
-+
-+  buildFeatures = lib.optional withCitation [ "citation" ];
-+
-+  meta = {
-+    description = "Language server to enable word completion and snippets for Helix editor";
-+    homepage = "https://github.com/estin/simple-completion-language-server";
-+    license = [ lib.licenses.mit ];
-+    maintainers = [ lib.maintainers.kpbaks ];
-+    mainProgram = "simple-completion-language-server";
-+    platforms = lib.platforms.all;
-+  };
-+}
+Can't reproduce this error on `x86_64-linux`

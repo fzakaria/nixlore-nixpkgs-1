@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] xonsh.xontribs.xontrib-*: init at various
-Date: Thu, 30 Jan 2025 22:45:51 +0000
-Message-ID: <354733.rc1936392091@nixpkgs.nixlore.dev>
-In-Reply-To: <354733.patch.c922aecbc361@nixpkgs.nixlore.dev>
-References: <354733@nixpkgs.nixlore.dev> <354733.patch.c922aecbc361@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jan 2025 04:30:35 +0000
+Message-ID: <354733.rc1936664115@nixpkgs.nixlore.dev>
+In-Reply-To: <354733.rc1936392091@nixpkgs.nixlore.dev>
+References: <354733@nixpkgs.nixlore.dev> <354733.rc1936392091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354733#discussion_r1936392091
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354733#discussion_r1936664115
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,16 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  '';
 > +
 
-```suggestion
+I swear every time I rebase onto a branch it scares me now. I don't want to mass ping... again...
 
-```
-
-
-
-You can use the brand new hooks: https://github.com/NixOS/nixpkgs/pull/370869
-
-```nix
-nativeCheckInputs = [
-  addBinToPathHook
-  writableTmpDirAsHomeHook
-];
+Rebased on the latest master and will use the writable home hook across the board

@@ -1,62 +1,113 @@
-From: "seth" <getchoo@tuta.io>
+From: "W3Max" <W3Max@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdm-settings: 4.4 -> 5.0
-Date: Fri, 31 Jan 2025 16:30:55 +0000
-Message-ID: <378310.patch.9dd629952113@nixpkgs.nixlore.dev>
-In-Reply-To: <378310@nixpkgs.nixlore.dev>
-References: <378310@nixpkgs.nixlore.dev>
+Subject: rocmPackages.rocblas: fails to install
+Date: Fri, 31 Jan 2025 16:32:07 +0000
+Message-ID: <378311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378310/commits/9dd6299521133d4522ac3471e230d282605a7687
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378311
+X-GitHub-Login: W3Max
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/gdm-settings/gdm-settings/releases/tag/v5.0
-Diff: https://github.com/gdm-settings/gdm-settings/compare/v4.4...v5.0
-(cherry picked from commit 5f9c601362b345735aa09a99f5c1307e34b94f54)
----
- pkgs/by-name/gd/gdm-settings/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/gd/gdm-settings/package.nix b/pkgs/by-name/gd/gdm-settings/package.nix
-index 2fab3fa7429f..8dfd34988f3b 100644
---- a/pkgs/by-name/gd/gdm-settings/package.nix
-+++ b/pkgs/by-name/gd/gdm-settings/package.nix
-@@ -1,16 +1,16 @@
- {
-   lib,
--  fetchFromGitHub,
--  python3Packages,
-   appstream,
-   blueprint-compiler,
-   desktop-file-utils,
--  glib,
-+  fetchFromGitHub,
-   gdm,
-+  glib,
-   libadwaita,
-   meson,
-   ninja,
-   pkg-config,
-+  python3Packages,
-   wrapGAppsHook4,
-   # gdm-settings needs to know where to look for themes
-   # This should work for most systems, but can be overridden if not
-@@ -23,14 +23,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "gdm-settings";
--  version = "4.4";
-+  version = "5.0";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "gdm-settings";
-     repo = "gdm-settings";
-     tag = "v${version}";
--    hash = "sha256-3Te8bhv2TkpJFz4llm1itRhzg9v64M7Drtrm4s9EyiQ=";
-+    hash = "sha256-x7w6m0+uwkm95onR+ioQAoLlaPoUmLc0+NgawQIIa/Y=";
-   };
- 
-   nativeBuildInputs = [
+- Unstable (25.05)
+
+### Describe the bug
+
+Hi!
+
+I am trying to install `Ollama` and the package `rocmPackages.rocblas` fails to install.
+
+It keeps on printing: `rocblas> WARNING: unexpect code flow` in a loop.
+
+I tried a lot of different configurations, but it always end in the same way.
+
+My GPU is `AMD Radeon RX 7900 XTX`.
+
+
+
+
+### Steps to reproduce
+
+`boot.initrd.kernelModules = [ "amdgpu" ];`
+
+```
+services = {
+    xserver = {
+      enable = true;
+      xkb.layout = "us,fr";
+      videoDrivers = [ "amdgpu" ];
+    };
+};
+```
+
+```
+services = {
+    # https://wiki.nixos.org/wiki/Ollama
+     ollama = {
+      enable = true;
+      acceleration = "rocm";
+      environmentVariables = {
+         HCC_AMDGPU_TARGET = "gfx1100"; # used to be necessary, but doesn't seem to anymore
+       };
+       rocmOverrideGfx = "11.0.0";
+     };
+  };
+```
+
+
+
+### Expected behaviour
+
+Ollama should install normally
+
+### Screenshots
+
+![Image](https://github.com/user-attachments/assets/1c7389a5-a944-4c98-ba16-26e3957f229e)
+
+![Image](https://github.com/user-attachments/assets/1c14778a-cbb9-4a68-92ad-518ad3e7321b)
+
+### Relevant log output
+
+```console
+It keeps on printing: `rocblas> WARNING: unexpect code flow` in a loop.
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.13.0, NixOS, 25.05 (Warbler), 25.05.20250129.9d3ae80`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - nixpkgs: `/nix/store/pgg4vm83q0kr4hxzcwhdgdiv2yfnh3dw-source`
+
+### Notify maintainers
+
+@Madouura 
+@mschwaig 
+@Flakebi 
+
+Any ideas with might be wrong? Thank you!
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/378311

@@ -1,15 +1,17 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-dawn: init at chromium/6988
-Date: Fri, 31 Jan 2025 14:06:29 +0000
-Message-ID: <378114.r2586843804@nixpkgs.nixlore.dev>
-In-Reply-To: <378114@nixpkgs.nixlore.dev>
-References: <378114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renpy: disable steam
+Date: Fri, 31 Jan 2025 14:10:11 +0000
+Message-ID: <378251.r2586873263@nixpkgs.nixlore.dev>
+In-Reply-To: <378251@nixpkgs.nixlore.dev>
+References: <378251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378114#pullrequestreview-2586843804
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378251#pullrequestreview-2586873263
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

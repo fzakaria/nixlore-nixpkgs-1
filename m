@@ -1,15 +1,27 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nyan: init at 0.3.1
-Date: Fri, 31 Jan 2025 07:45:54 +0000
-Message-ID: <373312.merged.1738309554@nixpkgs.nixlore.dev>
-In-Reply-To: <373312@nixpkgs.nixlore.dev>
-References: <373312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trojan-go: init at 0.10.6
+Date: Fri, 31 Jan 2025 07:52:03 +0000
+Message-ID: <373125.rc1936812630@nixpkgs.nixlore.dev>
+In-Reply-To: <373125.rc1930057544@nixpkgs.nixlore.dev>
+References: <373125@nixpkgs.nixlore.dev> <373125.rc1930057544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373125#discussion_r1936812630
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99f315bd7e240a92e0b7a1d28d133267765c6e69.
+> diff --git a/pkgs/by-name/tr/trojan-go/package.nix b/pkgs/by-name/tr/trojan-go/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    tag = "v${version}";
+> +    hash = "sha256-ZzIEKyLhHwYEWBfi6fHlCbkEImetEaRewbsHQEduB5Y=";
+> +  };
+> +
+> +  vendorHash = "sha256-c6H/8/dmCWasFKVR15U/kty4AzQAqmiL/VLKrPtH+s4=";
+> +
+> +  doCheck = false;
+> +
+
+@ethancedwards8 have you tried it ?

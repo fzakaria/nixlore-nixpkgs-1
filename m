@@ -1,71 +1,47 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.pypdfium2: pin to git revision
-Date: Fri, 31 Jan 2025 01:50:37 +0000
-Message-ID: <378177.patch.c04e1db9dcf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pdfium-binaries: add python3Packages.pypdfium2 to passthru.tests
+Date: Fri, 31 Jan 2025 01:50:38 +0000
+Message-ID: <378177.patch.138706cd3a86@nixpkgs.nixlore.dev>
 In-Reply-To: <378177@nixpkgs.nixlore.dev>
 References: <378177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378177/commits/c04e1db9dcf2b621bbb39fac61b14bea83cfc160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378177/commits/138706cd3a860b1fed1fec5e41b31e26a70d3535
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, we were fetching headers from a branch, not a fixed
-revision, so a new patch in the branch broke the build because hashes
-changed.
-
-Closes #378154
+This is to make sure pypdfium2 build is not broken on version update.
 
 Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
 ---
- .../python-modules/pypdfium2/default.nix       | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ pkgs/by-name/pd/pdfium-binaries/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pypdfium2/default.nix b/pkgs/development/python-modules/pypdfium2/default.nix
-index 1d1e9a0769b4..f883cfc54904 100644
---- a/pkgs/development/python-modules/pypdfium2/default.nix
-+++ b/pkgs/development/python-modules/pypdfium2/default.nix
-@@ -3,21 +3,25 @@
-   pkgs,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchurl,
-+  fetchgit,
-   setuptools-scm,
-   pdfium-binaries,
-   numpy,
-   pillow,
-   pytestCheckHook,
--  python,
+diff --git a/pkgs/by-name/pd/pdfium-binaries/package.nix b/pkgs/by-name/pd/pdfium-binaries/package.nix
+index 4ae0b7cac35b..95202c7ff11b 100644
+--- a/pkgs/by-name/pd/pdfium-binaries/package.nix
++++ b/pkgs/by-name/pd/pdfium-binaries/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   fetchzip,
+   stdenv,
++  python3Packages,
  }:
- 
  let
-   pdfiumVersion = "${pdfium-binaries.version}";
+   version = "6968";
+@@ -41,7 +42,12 @@ stdenv.mkDerivation {
+     runHook postInstall
+   '';
  
--  headers = fetchurl {
--    url = "https://pdfium.googlesource.com/pdfium/+archive/refs/heads/chromium/${pdfiumVersion}/public.tar.gz";
--    hash = "sha256-vKfs4Jd8LEtA3aTI+DcJMS0VOErq1IR1eThnMlxiER0=";
-+  headers = fetchgit {
-+    url = "https://pdfium.googlesource.com/pdfium";
-+    # The latest revision on the chromium/${pdfiumVersion} branch
-+    rev = "f6da7d235728aeaff6586d2190badfb4290a9979";
-+    hash = "sha256-xUylu//APbwpI+k6cQ7OrPCwDXp9qw0ZVaCba/d5zVg=";
-+    sparseCheckout = [
-+      "public"
-+    ];
-   };
+-  passthru.updateScript = ./update.sh;
++  passthru = {
++    updateScript = ./update.sh;
++    tests = {
++      inherit (python3Packages) pypdfium2;
++    };
++  };
  
-   # They demand their own fork of ctypesgen
-@@ -84,8 +88,8 @@ buildPythonPackage rec {
-     in
-     ''
-       # Preseed the headers and version file
--      mkdir -p ${headersDir}
--      tar -xf ${headers} -C ${headersDir}
-+      mkdir -p ${bindingsDir}
-+      cp -r ${headers}/public ${headersDir}
-       install -m 644 ${inputVersionFile} ${versionFile}
- 
-       # Make generated bindings consider pdfium derivation path when loading dynamic libraries
+   meta = {
+     description = "Binary distribution of PDFium";

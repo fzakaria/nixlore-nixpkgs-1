@@ -1,19 +1,27 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] victoriametrics: 1.109.0 -> 1.110.0
-Date: Fri, 31 Jan 2025 18:51:22 +0000
-Message-ID: <378334.r2587551269@nixpkgs.nixlore.dev>
-In-Reply-To: <378334@nixpkgs.nixlore.dev>
-References: <378334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.pypdfium2: pin to git revision
+Date: Fri, 31 Jan 2025 18:51:27 +0000
+Message-ID: <378177.rc1937773000@nixpkgs.nixlore.dev>
+In-Reply-To: <378177.rc1936655090@nixpkgs.nixlore.dev>
+References: <378177@nixpkgs.nixlore.dev> <378177.rc1936655090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378334#pullrequestreview-2587551269
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378177#discussion_r1937773000
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pypdfium2/default.nix b/pkgs/development/python-modules/pypdfium2/default.nix
+> @@ -3,21 +3,22 @@
+> [...]
+>  
+> -  headers = fetchurl {
+> -    url = "https://pdfium.googlesource.com/pdfium/+archive/refs/heads/chromium/${pdfiumVersion}/public.tar.gz";
+> -    hash = "sha256-vKfs4Jd8LEtA3aTI+DcJMS0VOErq1IR1eThnMlxiER0=";
+> +  headers = fetchgit {
+> +    url = "https://pdfium.googlesource.com/pdfium";
+> +    # The latest revision on the chromium/${pdfiumVersion} branch
+> +    rev = "f6da7d235728aeaff6586d2190badfb4290a9979";
 
-tested on my aarch instance which is running stable.
-
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+Another thing to do is adding pypdfium2 to pdfium-binaries' `passthru.tests`

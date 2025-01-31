@@ -1,282 +1,33 @@
 From: "Martin Schwaighofer" <3856390+mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] rocmPackages_5: remove
-Date: Fri, 31 Jan 2025 08:38:52 +0000
-Message-ID: <378226.patch.3a0ebd989e8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] rocmPackages: update release notes
+Date: Fri, 31 Jan 2025 08:38:53 +0000
+Message-ID: <378226.patch.8205de071130@nixpkgs.nixlore.dev>
 In-Reply-To: <378226@nixpkgs.nixlore.dev>
 References: <378226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378226/commits/3a0ebd989e8fbf5e4762ef44b1f0d147d15ee76f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378226/commits/8205de071130d5c6836aa9034e72ec7894c6c079
 X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../rocm-modules/5/clang-ocl/default.nix      |  46 -
- .../5/clr/add-missing-operators.patch         | 979 ------------------
- .../rocm-modules/5/clr/default.nix            | 200 ----
- .../rocm-modules/5/clr/static-functions.patch |  31 -
- .../5/clr/test-opencl-example.nix             |  88 --
- .../rocm-modules/5/clr/test-rocm-smi.nix      |  27 -
- .../5/composable_kernel/default.nix           | 102 --
- pkgs/development/rocm-modules/5/default.nix   | 686 ------------
- .../rocm-modules/5/half/default.nix           |  42 -
- .../rocm-modules/5/hip-common/default.nix     |  48 -
- .../rocm-modules/5/hipblas/default.nix        | 117 ---
- .../rocm-modules/5/hipcc/default.nix          |  50 -
- .../rocm-modules/5/hipcub/default.nix         | 106 --
- .../rocm-modules/5/hipfft/default.nix         | 128 ---
- .../rocm-modules/5/hipfort/default.nix        |  70 --
- .../rocm-modules/5/hipify/default.nix         |  53 -
- .../rocm-modules/5/hipsolver/default.nix      | 118 ---
- .../rocm-modules/5/hipsparse/default.nix      | 157 ---
- .../5/hsa-amd-aqlprofile-bin/default.nix      |  46 -
- .../5/hsa-amd-aqlprofile-bin/update.nix       |  61 --
- pkgs/development/rocm-modules/5/llvm/base.nix | 206 ----
- .../rocm-modules/5/llvm/default.nix           | 142 ---
- .../5/llvm/stage-1/clang-unwrapped.nix        |  48 -
- .../rocm-modules/5/llvm/stage-1/lld.nix       |  15 -
- .../rocm-modules/5/llvm/stage-1/llvm.nix      |  11 -
- .../rocm-modules/5/llvm/stage-1/runtimes.nix  |  32 -
- .../stage-2/1000-libcxx-failing-tests.list    | 176 ----
- .../5/llvm/stage-2/bintools-unwrapped.nix     |  29 -
- .../5/llvm/stage-2/compiler-rt.nix            |  64 --
- .../rocm-modules/5/llvm/stage-2/libc.nix      |  27 -
- .../rocm-modules/5/llvm/stage-2/libcxx.nix    |  43 -
- .../rocm-modules/5/llvm/stage-2/libcxxabi.nix |  38 -
- .../rocm-modules/5/llvm/stage-2/libunwind.nix |  27 -
- .../rocm-modules/5/llvm/stage-2/rstdenv.nix   |  37 -
- .../0000-mlir-fix-debugtranslation.patch      |  36 -
- .../stage-3/1000-openmp-failing-tests.list    | 122 ---
- .../llvm/stage-3/1001-mlir-failing-tests.list |  11 -
- .../5/llvm/stage-3/clang-tools-extra.nix      |  43 -
- .../rocm-modules/5/llvm/stage-3/clang.nix     |  77 --
- .../rocm-modules/5/llvm/stage-3/flang.nix     |  32 -
- .../rocm-modules/5/llvm/stage-3/libclc.nix    |  38 -
- .../rocm-modules/5/llvm/stage-3/lldb.nix      |  40 -
- .../rocm-modules/5/llvm/stage-3/mlir.nix      |  57 -
- .../rocm-modules/5/llvm/stage-3/openmp.nix    |  55 -
- .../rocm-modules/5/llvm/stage-3/polly.nix     |  19 -
- .../rocm-modules/5/llvm/stage-3/pstl.nix      |  16 -
- .../rocm-modules/5/migraphx/default.nix       | 189 ----
- .../rocm-modules/5/miopen/default.nix         | 273 -----
- .../rocm-modules/5/miopengemm/default.nix     | 150 ---
- .../rocm-modules/5/mivisionx/default.nix      | 164 ---
- .../rocm-modules/5/rccl/default.nix           | 104 --
- .../rocm-modules/5/rdc/default.nix            | 142 ---
- .../rocm-modules/5/rocalution/default.nix     | 132 ---
- .../rocm-modules/5/rocblas/default.nix        | 248 -----
- .../rocm-modules/5/rocdbgapi/default.nix      | 125 ---
- .../rocm-modules/5/rocfft/default.nix         | 177 ----
- .../rocm-modules/5/rocgdb/default.nix         |  64 --
- .../rocm-modules/5/rocm-cmake/default.nix     |  38 -
- .../rocm-modules/5/rocm-comgr/default.nix     |  63 --
- .../rocm-modules/5/rocm-core/default.nix      |  41 -
- .../5/rocm-device-libs/cmake.patch            |  43 -
- .../5/rocm-device-libs/default.nix            |  58 --
- .../rocm-modules/5/rocm-docs-core/default.nix |  70 --
- .../rocm-modules/5/rocm-runtime/default.nix   |  82 --
- .../rocm-modules/5/rocm-smi/cmake.patch       |  89 --
- .../rocm-modules/5/rocm-smi/default.nix       |  59 --
- .../rocm-modules/5/rocm-thunk/default.nix     |  61 --
- .../rocm-modules/5/rocminfo/default.nix       |  68 --
- .../rocm-modules/5/rocmlir/default.nix        | 149 ---
- .../rocm-modules/5/rocprim/default.nix        | 101 --
- .../0000-dont-install-tests-hsaco.patch       |  15 -
- .../rocprofiler/0001-fix-shell-scripts.patch  | 111 --
- .../rocm-modules/5/rocprofiler/default.nix    | 139 ---
- .../5/rocr-debug-agent/default.nix            |  62 --
- .../rocm-modules/5/rocrand/default.nix        | 103 --
- .../rocm-modules/5/rocsolver/default.nix      | 118 ---
- .../rocm-modules/5/rocsparse/default.nix      | 163 ---
- .../rocm-modules/5/rocsparse/deps.nix         | 223 ----
- .../rocm-modules/5/rocthrust/default.nix      | 101 --
- .../rocm-modules/5/roctracer/default.nix      | 123 ---
- .../rocwmma/0000-dont-fetch-googletest.patch  |  35 -
- .../rocm-modules/5/rocwmma/default.nix        | 122 ---
- .../rocm-modules/5/rpp/default.nix            | 103 --
- .../rocm-modules/5/tensile/default.nix        |  74 --
- pkgs/development/rocm-modules/5/update.nix    |  38 -
- pkgs/development/rocm-modules/6/default.nix   |   3 -
- pkgs/top-level/aliases.nix                    |   1 +
- pkgs/top-level/all-packages.nix               |   1 -
- 88 files changed, 1 insertion(+), 8820 deletions(-)
- delete mode 100644 pkgs/development/rocm-modules/5/clang-ocl/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/clr/add-missing-operators.patch
- delete mode 100644 pkgs/development/rocm-modules/5/clr/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/clr/static-functions.patch
- delete mode 100644 pkgs/development/rocm-modules/5/clr/test-opencl-example.nix
- delete mode 100644 pkgs/development/rocm-modules/5/clr/test-rocm-smi.nix
- delete mode 100644 pkgs/development/rocm-modules/5/composable_kernel/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/half/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/hip-common/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/hipblas/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/hipcc/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/hipcub/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/hipfft/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/hipfort/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/hipify/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/hipsolver/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/hipsparse/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/hsa-amd-aqlprofile-bin/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/hsa-amd-aqlprofile-bin/update.nix
- delete mode 100644 pkgs/development/rocm-modules/5/llvm/base.nix
- delete mode 100644 pkgs/development/rocm-modules/5/llvm/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/llvm/stage-1/clang-unwrapped.nix
- delete mode 100644 pkgs/development/rocm-modules/5/llvm/stage-1/lld.nix
- delete mode 100644 pkgs/development/rocm-modules/5/llvm/stage-1/llvm.nix
- delete mode 100644 pkgs/development/rocm-modules/5/llvm/stage-1/runtimes.nix
- delete mode 100644 pkgs/development/rocm-modules/5/llvm/stage-2/1000-libcxx-failing-tests.list
- delete mode 100644 pkgs/development/rocm-modules/5/llvm/stage-2/bintools-unwrapped.nix
- delete mode 100644 pkgs/development/rocm-modules/5/llvm/stage-2/compiler-rt.nix
- delete mode 100644 pkgs/development/rocm-modules/5/llvm/stage-2/libc.nix
- delete mode 100644 pkgs/development/rocm-modules/5/llvm/stage-2/libcxx.nix
- delete mode 100644 pkgs/development/rocm-modules/5/llvm/stage-2/libcxxabi.nix
- delete mode 100644 pkgs/development/rocm-modules/5/llvm/stage-2/libunwind.nix
- delete mode 100644 pkgs/development/rocm-modules/5/llvm/stage-2/rstdenv.nix
- delete mode 100644 pkgs/development/rocm-modules/5/llvm/stage-3/0000-mlir-fix-debugtranslation.patch
- delete mode 100644 pkgs/development/rocm-modules/5/llvm/stage-3/1000-openmp-failing-tests.list
- delete mode 100644 pkgs/development/rocm-modules/5/llvm/stage-3/1001-mlir-failing-tests.list
- delete mode 100644 pkgs/development/rocm-modules/5/llvm/stage-3/clang-tools-extra.nix
- delete mode 100644 pkgs/development/rocm-modules/5/llvm/stage-3/clang.nix
- delete mode 100644 pkgs/development/rocm-modules/5/llvm/stage-3/flang.nix
- delete mode 100644 pkgs/development/rocm-modules/5/llvm/stage-3/libclc.nix
- delete mode 100644 pkgs/development/rocm-modules/5/llvm/stage-3/lldb.nix
- delete mode 100644 pkgs/development/rocm-modules/5/llvm/stage-3/mlir.nix
- delete mode 100644 pkgs/development/rocm-modules/5/llvm/stage-3/openmp.nix
- delete mode 100644 pkgs/development/rocm-modules/5/llvm/stage-3/polly.nix
- delete mode 100644 pkgs/development/rocm-modules/5/llvm/stage-3/pstl.nix
- delete mode 100644 pkgs/development/rocm-modules/5/migraphx/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/miopen/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/miopengemm/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/mivisionx/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rccl/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rdc/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rocalution/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rocblas/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rocdbgapi/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rocfft/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rocgdb/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rocm-cmake/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rocm-comgr/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rocm-core/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rocm-device-libs/cmake.patch
- delete mode 100644 pkgs/development/rocm-modules/5/rocm-device-libs/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rocm-docs-core/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rocm-runtime/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rocm-smi/cmake.patch
- delete mode 100644 pkgs/development/rocm-modules/5/rocm-smi/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rocm-thunk/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rocminfo/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rocmlir/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rocprim/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rocprofiler/0000-dont-install-tests-hsaco.patch
- delete mode 100644 pkgs/development/rocm-modules/5/rocprofiler/0001-fix-shell-scripts.patch
- delete mode 100644 pkgs/development/rocm-modules/5/rocprofiler/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rocr-debug-agent/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rocrand/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rocsolver/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rocsparse/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rocsparse/deps.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rocthrust/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/roctracer/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rocwmma/0000-dont-fetch-googletest.patch
- delete mode 100644 pkgs/development/rocm-modules/5/rocwmma/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/rpp/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/tensile/default.nix
- delete mode 100644 pkgs/development/rocm-modules/5/update.nix
+ nixos/doc/manual/release-notes/rl-2505.section.md | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-[nixlore: this patch is 292349 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/rocm-modules/5/clang-ocl/default.nix b/pkgs/development/rocm-modules/5/clang-ocl/default.nix
-diff --git a/pkgs/development/rocm-modules/5/clr/add-missing-operators.patch b/pkgs/development/rocm-modules/5/clr/add-missing-operators.patch
-diff --git a/pkgs/development/rocm-modules/5/clr/default.nix b/pkgs/development/rocm-modules/5/clr/default.nix
-diff --git a/pkgs/development/rocm-modules/5/clr/static-functions.patch b/pkgs/development/rocm-modules/5/clr/static-functions.patch
-diff --git a/pkgs/development/rocm-modules/5/clr/test-opencl-example.nix b/pkgs/development/rocm-modules/5/clr/test-opencl-example.nix
-diff --git a/pkgs/development/rocm-modules/5/clr/test-rocm-smi.nix b/pkgs/development/rocm-modules/5/clr/test-rocm-smi.nix
-diff --git a/pkgs/development/rocm-modules/5/composable_kernel/default.nix b/pkgs/development/rocm-modules/5/composable_kernel/default.nix
-diff --git a/pkgs/development/rocm-modules/5/default.nix b/pkgs/development/rocm-modules/5/default.nix
-diff --git a/pkgs/development/rocm-modules/5/half/default.nix b/pkgs/development/rocm-modules/5/half/default.nix
-diff --git a/pkgs/development/rocm-modules/5/hip-common/default.nix b/pkgs/development/rocm-modules/5/hip-common/default.nix
-diff --git a/pkgs/development/rocm-modules/5/hipblas/default.nix b/pkgs/development/rocm-modules/5/hipblas/default.nix
-diff --git a/pkgs/development/rocm-modules/5/hipcc/default.nix b/pkgs/development/rocm-modules/5/hipcc/default.nix
-diff --git a/pkgs/development/rocm-modules/5/hipcub/default.nix b/pkgs/development/rocm-modules/5/hipcub/default.nix
-diff --git a/pkgs/development/rocm-modules/5/hipfft/default.nix b/pkgs/development/rocm-modules/5/hipfft/default.nix
-diff --git a/pkgs/development/rocm-modules/5/hipfort/default.nix b/pkgs/development/rocm-modules/5/hipfort/default.nix
-diff --git a/pkgs/development/rocm-modules/5/hipify/default.nix b/pkgs/development/rocm-modules/5/hipify/default.nix
-diff --git a/pkgs/development/rocm-modules/5/hipsolver/default.nix b/pkgs/development/rocm-modules/5/hipsolver/default.nix
-diff --git a/pkgs/development/rocm-modules/5/hipsparse/default.nix b/pkgs/development/rocm-modules/5/hipsparse/default.nix
-diff --git a/pkgs/development/rocm-modules/5/hsa-amd-aqlprofile-bin/default.nix b/pkgs/development/rocm-modules/5/hsa-amd-aqlprofile-bin/default.nix
-diff --git a/pkgs/development/rocm-modules/5/hsa-amd-aqlprofile-bin/update.nix b/pkgs/development/rocm-modules/5/hsa-amd-aqlprofile-bin/update.nix
-diff --git a/pkgs/development/rocm-modules/5/llvm/base.nix b/pkgs/development/rocm-modules/5/llvm/base.nix
-diff --git a/pkgs/development/rocm-modules/5/llvm/default.nix b/pkgs/development/rocm-modules/5/llvm/default.nix
-diff --git a/pkgs/development/rocm-modules/5/llvm/stage-1/clang-unwrapped.nix b/pkgs/development/rocm-modules/5/llvm/stage-1/clang-unwrapped.nix
-diff --git a/pkgs/development/rocm-modules/5/llvm/stage-1/lld.nix b/pkgs/development/rocm-modules/5/llvm/stage-1/lld.nix
-diff --git a/pkgs/development/rocm-modules/5/llvm/stage-1/llvm.nix b/pkgs/development/rocm-modules/5/llvm/stage-1/llvm.nix
-diff --git a/pkgs/development/rocm-modules/5/llvm/stage-1/runtimes.nix b/pkgs/development/rocm-modules/5/llvm/stage-1/runtimes.nix
-diff --git a/pkgs/development/rocm-modules/5/llvm/stage-2/1000-libcxx-failing-tests.list b/pkgs/development/rocm-modules/5/llvm/stage-2/1000-libcxx-failing-tests.list
-diff --git a/pkgs/development/rocm-modules/5/llvm/stage-2/bintools-unwrapped.nix b/pkgs/development/rocm-modules/5/llvm/stage-2/bintools-unwrapped.nix
-diff --git a/pkgs/development/rocm-modules/5/llvm/stage-2/compiler-rt.nix b/pkgs/development/rocm-modules/5/llvm/stage-2/compiler-rt.nix
-diff --git a/pkgs/development/rocm-modules/5/llvm/stage-2/libc.nix b/pkgs/development/rocm-modules/5/llvm/stage-2/libc.nix
-diff --git a/pkgs/development/rocm-modules/5/llvm/stage-2/libcxx.nix b/pkgs/development/rocm-modules/5/llvm/stage-2/libcxx.nix
-diff --git a/pkgs/development/rocm-modules/5/llvm/stage-2/libcxxabi.nix b/pkgs/development/rocm-modules/5/llvm/stage-2/libcxxabi.nix
-diff --git a/pkgs/development/rocm-modules/5/llvm/stage-2/libunwind.nix b/pkgs/development/rocm-modules/5/llvm/stage-2/libunwind.nix
-diff --git a/pkgs/development/rocm-modules/5/llvm/stage-2/rstdenv.nix b/pkgs/development/rocm-modules/5/llvm/stage-2/rstdenv.nix
-diff --git a/pkgs/development/rocm-modules/5/llvm/stage-3/0000-mlir-fix-debugtranslation.patch b/pkgs/development/rocm-modules/5/llvm/stage-3/0000-mlir-fix-debugtranslation.patch
-diff --git a/pkgs/development/rocm-modules/5/llvm/stage-3/1000-openmp-failing-tests.list b/pkgs/development/rocm-modules/5/llvm/stage-3/1000-openmp-failing-tests.list
-diff --git a/pkgs/development/rocm-modules/5/llvm/stage-3/1001-mlir-failing-tests.list b/pkgs/development/rocm-modules/5/llvm/stage-3/1001-mlir-failing-tests.list
-diff --git a/pkgs/development/rocm-modules/5/llvm/stage-3/clang-tools-extra.nix b/pkgs/development/rocm-modules/5/llvm/stage-3/clang-tools-extra.nix
-diff --git a/pkgs/development/rocm-modules/5/llvm/stage-3/clang.nix b/pkgs/development/rocm-modules/5/llvm/stage-3/clang.nix
-diff --git a/pkgs/development/rocm-modules/5/llvm/stage-3/flang.nix b/pkgs/development/rocm-modules/5/llvm/stage-3/flang.nix
-diff --git a/pkgs/development/rocm-modules/5/llvm/stage-3/libclc.nix b/pkgs/development/rocm-modules/5/llvm/stage-3/libclc.nix
-diff --git a/pkgs/development/rocm-modules/5/llvm/stage-3/lldb.nix b/pkgs/development/rocm-modules/5/llvm/stage-3/lldb.nix
-diff --git a/pkgs/development/rocm-modules/5/llvm/stage-3/mlir.nix b/pkgs/development/rocm-modules/5/llvm/stage-3/mlir.nix
-diff --git a/pkgs/development/rocm-modules/5/llvm/stage-3/openmp.nix b/pkgs/development/rocm-modules/5/llvm/stage-3/openmp.nix
-diff --git a/pkgs/development/rocm-modules/5/llvm/stage-3/polly.nix b/pkgs/development/rocm-modules/5/llvm/stage-3/polly.nix
-diff --git a/pkgs/development/rocm-modules/5/llvm/stage-3/pstl.nix b/pkgs/development/rocm-modules/5/llvm/stage-3/pstl.nix
-diff --git a/pkgs/development/rocm-modules/5/migraphx/default.nix b/pkgs/development/rocm-modules/5/migraphx/default.nix
-diff --git a/pkgs/development/rocm-modules/5/miopen/default.nix b/pkgs/development/rocm-modules/5/miopen/default.nix
-diff --git a/pkgs/development/rocm-modules/5/miopengemm/default.nix b/pkgs/development/rocm-modules/5/miopengemm/default.nix
-diff --git a/pkgs/development/rocm-modules/5/mivisionx/default.nix b/pkgs/development/rocm-modules/5/mivisionx/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rccl/default.nix b/pkgs/development/rocm-modules/5/rccl/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rdc/default.nix b/pkgs/development/rocm-modules/5/rdc/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocalution/default.nix b/pkgs/development/rocm-modules/5/rocalution/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocblas/default.nix b/pkgs/development/rocm-modules/5/rocblas/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocdbgapi/default.nix b/pkgs/development/rocm-modules/5/rocdbgapi/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocfft/default.nix b/pkgs/development/rocm-modules/5/rocfft/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocgdb/default.nix b/pkgs/development/rocm-modules/5/rocgdb/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocm-cmake/default.nix b/pkgs/development/rocm-modules/5/rocm-cmake/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocm-comgr/default.nix b/pkgs/development/rocm-modules/5/rocm-comgr/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocm-core/default.nix b/pkgs/development/rocm-modules/5/rocm-core/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocm-device-libs/cmake.patch b/pkgs/development/rocm-modules/5/rocm-device-libs/cmake.patch
-diff --git a/pkgs/development/rocm-modules/5/rocm-device-libs/default.nix b/pkgs/development/rocm-modules/5/rocm-device-libs/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocm-docs-core/default.nix b/pkgs/development/rocm-modules/5/rocm-docs-core/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocm-runtime/default.nix b/pkgs/development/rocm-modules/5/rocm-runtime/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocm-smi/cmake.patch b/pkgs/development/rocm-modules/5/rocm-smi/cmake.patch
-diff --git a/pkgs/development/rocm-modules/5/rocm-smi/default.nix b/pkgs/development/rocm-modules/5/rocm-smi/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocm-thunk/default.nix b/pkgs/development/rocm-modules/5/rocm-thunk/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocminfo/default.nix b/pkgs/development/rocm-modules/5/rocminfo/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocmlir/default.nix b/pkgs/development/rocm-modules/5/rocmlir/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocprim/default.nix b/pkgs/development/rocm-modules/5/rocprim/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocprofiler/0000-dont-install-tests-hsaco.patch b/pkgs/development/rocm-modules/5/rocprofiler/0000-dont-install-tests-hsaco.patch
-diff --git a/pkgs/development/rocm-modules/5/rocprofiler/0001-fix-shell-scripts.patch b/pkgs/development/rocm-modules/5/rocprofiler/0001-fix-shell-scripts.patch
-diff --git a/pkgs/development/rocm-modules/5/rocprofiler/default.nix b/pkgs/development/rocm-modules/5/rocprofiler/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocr-debug-agent/default.nix b/pkgs/development/rocm-modules/5/rocr-debug-agent/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocrand/default.nix b/pkgs/development/rocm-modules/5/rocrand/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocsolver/default.nix b/pkgs/development/rocm-modules/5/rocsolver/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocsparse/default.nix b/pkgs/development/rocm-modules/5/rocsparse/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocsparse/deps.nix b/pkgs/development/rocm-modules/5/rocsparse/deps.nix
-diff --git a/pkgs/development/rocm-modules/5/rocthrust/default.nix b/pkgs/development/rocm-modules/5/rocthrust/default.nix
-diff --git a/pkgs/development/rocm-modules/5/roctracer/default.nix b/pkgs/development/rocm-modules/5/roctracer/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocwmma/0000-dont-fetch-googletest.patch b/pkgs/development/rocm-modules/5/rocwmma/0000-dont-fetch-googletest.patch
-diff --git a/pkgs/development/rocm-modules/5/rocwmma/default.nix b/pkgs/development/rocm-modules/5/rocwmma/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rpp/default.nix b/pkgs/development/rocm-modules/5/rpp/default.nix
-diff --git a/pkgs/development/rocm-modules/5/tensile/default.nix b/pkgs/development/rocm-modules/5/tensile/default.nix
-diff --git a/pkgs/development/rocm-modules/5/update.nix b/pkgs/development/rocm-modules/5/update.nix
-diff --git a/pkgs/development/rocm-modules/6/default.nix b/pkgs/development/rocm-modules/6/default.nix
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/3a0ebd989e8fbf5e4762ef44b1f0d147d15ee76f.patch
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 453e0ed450bd..605ecc54d51b 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -337,6 +337,10 @@
+ 
+ - `python3Packages.jaeger-client` was removed because it was deprecated upstream. [OpenTelemetry](https://opentelemetry.io) is the recommended replacement.
+ 
++- `rocmPackages_6` has been updated to ROCm 6.3.
++
++- `rocmPackages_5` has been removed.
++
+ - `rocmPackages.rocm-thunk` has been removed and its functionality has been integrated with the ROCm CLR. Use `rocmPackages.clr` instead.
+ 
+ - `rocmPackages.clang-ocl` has been removed. [It was deprecated by AMD in 2023.](https://github.com/ROCm/clang-ocl)

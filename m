@@ -1,15 +1,17 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rocmPackages.rocblas: fails to install
-Date: Fri, 31 Jan 2025 17:18:05 +0000
-Message-ID: <378311.c2627846897@nixpkgs.nixlore.dev>
-In-Reply-To: <378311@nixpkgs.nixlore.dev>
-References: <378311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.lightning-utilities: 0.11.9 -> 0.12.0
+Date: Fri, 31 Jan 2025 17:19:01 +0000
+Message-ID: <378243.r2587339523@nixpkgs.nixlore.dev>
+In-Reply-To: <378243@nixpkgs.nixlore.dev>
+References: <378243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378311#issuecomment-2627846897
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378243#pullrequestreview-2587339523
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, that depends on your specific configuration! Your best bet is asking on the #users [NixOS matrix channel](https://nixos.wiki/wiki/Matrix).
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.castor: 0.22.0 -> 0.22.1
-Date: Fri, 31 Jan 2025 16:02:57 +0000
-Message-ID: <378304.patch.0d87476f6fb7@nixpkgs.nixlore.dev>
-In-Reply-To: <378304@nixpkgs.nixlore.dev>
-References: <378304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-term: Remove wrapped LD_LIBRARY_PATH and prefer --substitute-fail
+Date: Fri, 31 Jan 2025 16:05:18 +0000
+Message-ID: <378300.r2587174565@nixpkgs.nixlore.dev>
+In-Reply-To: <378300@nixpkgs.nixlore.dev>
+References: <378300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378304/commits/0d87476f6fb72d4209f1d74281e88b8fe288aa02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378300#pullrequestreview-2587174565
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/castor/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/php-packages/castor/default.nix b/pkgs/development/php-packages/castor/default.nix
-index 6ac00cf8cb2b..255e1b254935 100644
---- a/pkgs/development/php-packages/castor/default.nix
-+++ b/pkgs/development/php-packages/castor/default.nix
-@@ -9,16 +9,16 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "castor";
--  version = "0.22.0";
-+  version = "0.22.1";
- 
-   src = fetchFromGitHub {
-     owner = "jolicode";
-     repo = "castor";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-PJtl1/Eete7zK81grQHdWtr9PBbLL0lC3nwz0vxtFx0=";
-+    hash = "sha256-NzrLxzfw+GjBWIZuBgUg1TCsNjEUqONW60HBZuR9AME=";
-   };
- 
--  vendorHash = "sha256-TjvbuvOwML9v1fMOA+ld9PM2wyysgL4Ws9Swf+N2nwk=";
-+  vendorHash = "sha256-SWauMpiRdxXgCCYNCEMPujOQi1PzUYmYWWhjU6ClWzQ=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Yep it still builds here without issue though I can't test it yet as it does not open on Pop!_OS but that is not a new issue.
+
+Reviewed-by: ahoneybun <ahoneybun@users.noreply.github.com>

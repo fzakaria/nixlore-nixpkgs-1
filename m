@@ -1,30 +1,19 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.78.1 -> 1.80.0
-Date: Fri, 31 Jan 2025 00:21:33 +0000
-Message-ID: <378141.c2626006027@nixpkgs.nixlore.dev>
-In-Reply-To: <378141@nixpkgs.nixlore.dev>
-References: <378141@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages_xanmod_latest: Does not track latest version of xanmod kernel
+Date: Fri, 31 Jan 2025 00:21:41 +0000
+Message-ID: <378159.c2626006170@nixpkgs.nixlore.dev>
+In-Reply-To: <378159@nixpkgs.nixlore.dev>
+References: <378159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378141#issuecomment-2626006027
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378159#issuecomment-2626006170
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > Replying to [#378159 (comment)](https://github.com/NixOS/nixpkgs/issues/378159#issuecomment-2626000166)
+> 
+> That's understandable, but then why isn't one of `_stable` or `_latest` deprecated? Having two things around with opposite names but the same definition is quite confusing imo.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 378141`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- tailscale
-- tailscale-gitops-pusher
-- tailscale-nginx-auth
-- tailscale.derper
-- trayscale
+its only the same because 6.12 just so happened to be the newest lts kernel, both lts and main will lag behind eventually

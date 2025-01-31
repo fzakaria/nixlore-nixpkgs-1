@@ -1,29 +1,28 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cue: 0.11.2 -> 0.12.0
-Date: Fri, 31 Jan 2025 23:13:40 +0000
-Message-ID: <378363.rc1938078248@nixpkgs.nixlore.dev>
-In-Reply-To: <378363.patch.bae3d399e4ea@nixpkgs.nixlore.dev>
-References: <378363@nixpkgs.nixlore.dev> <378363.patch.bae3d399e4ea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.pypdfium2: pin to git revision
+Date: Fri, 31 Jan 2025 23:16:44 +0000
+Message-ID: <378177.rc1938079788@nixpkgs.nixlore.dev>
+In-Reply-To: <378177.patch.317696ace280@nixpkgs.nixlore.dev>
+References: <378177@nixpkgs.nixlore.dev> <378177.patch.317696ace280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378363#discussion_r1938078248
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378177#discussion_r1938079788
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/cue/package.nix b/pkgs/by-name/cu/cue/package.nix
-> @@ -11,16 +11,16 @@
-> [...]
->    pname = "cue";
-> -  version = "0.11.2";
-> +  version = "0.12.0";
->  
->    src = fetchFromGitHub {
->      owner = "cue-lang";
->      repo = "cue";
->      rev = "v${version}";
+> diff --git a/pkgs/by-name/pd/pdfium-binaries/package.nix b/pkgs/by-name/pd/pdfium-binaries/package.nix
+> @@ -2,6 +2,7 @@
+>    lib,
+>    fetchzip,
+>    stdenv,
+> +  python3Packages,
+>  }:
+>  let
+>    version = "6968";
 
 ```suggestion
-    tag = "v${version}";
+  # also update rev of headers in python3Packages.pypdfium2
+  version = "6968";
 ```

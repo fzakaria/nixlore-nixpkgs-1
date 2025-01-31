@@ -1,36 +1,34 @@
 From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/geth: remove obsolete networks
-Date: Fri, 31 Jan 2025 15:52:41 +0000
-Message-ID: <378301.patch.de9134175539@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] go-ethereum: fix incorrect license
+Date: Fri, 31 Jan 2025 15:52:42 +0000
+Message-ID: <378301.patch.cd1cf641441a@nixpkgs.nixlore.dev>
 In-Reply-To: <378301@nixpkgs.nixlore.dev>
 References: <378301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378301/commits/de9134175539a2bc14b25c6834aa4d7e692f4144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378301/commits/cd1cf641441a2fab192f2cd3574a4924014184cf
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These networks are not available anymore as flags, so allowing them would break the module at runtime.
+Cf. upstream at https://github.com/ethereum/go-ethereum/blob/master/README.md#license
 ---
- nixos/modules/services/blockchain/ethereum/geth.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/by-name/go/go-ethereum/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/blockchain/ethereum/geth.nix b/nixos/modules/services/blockchain/ethereum/geth.nix
-index 807d50f8aa7e..570c556ef849 100644
---- a/nixos/modules/services/blockchain/ethereum/geth.nix
-+++ b/nixos/modules/services/blockchain/ethereum/geth.nix
-@@ -126,12 +126,8 @@ let
-         network = lib.mkOption {
-           type = lib.types.nullOr (
-             lib.types.enum [
--              "goerli"
-               "holesky"
--              "rinkeby"
--              "ropsten"
-               "sepolia"
--              "yolov2"
-             ]
-           );
-           default = null;
+diff --git a/pkgs/by-name/go/go-ethereum/package.nix b/pkgs/by-name/go/go-ethereum/package.nix
+index bd9a740f73d4..abff2184e684 100644
+--- a/pkgs/by-name/go/go-ethereum/package.nix
++++ b/pkgs/by-name/go/go-ethereum/package.nix
+@@ -72,8 +72,8 @@ buildGoModule rec {
+     homepage = "https://geth.ethereum.org/";
+     description = "Official golang implementation of the Ethereum protocol";
+     license = with licenses; [
+-      lgpl3Plus
+-      gpl3Plus
++      lgpl3Only
++      gpl3Only
+     ];
+     maintainers = with maintainers; [ RaghavSood ];
+     mainProgram = "geth";

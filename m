@@ -1,65 +1,44 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] warp-terminal: 0.2024.12.10.15.55.stable_04 -> 0.2024.12.18.08.02.stable_03 (#366843)
-Date: Fri, 31 Jan 2025 10:10:38 +0000
-Message-ID: <378238.patch.1b81cb302b0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] warp-terminal: 0.2024.12.18.08.02.stable_03 -> 0.2024.12.18.08.02.stable_05
+Date: Fri, 31 Jan 2025 10:10:39 +0000
+Message-ID: <378238.patch.a67f7bf7b2b6@nixpkgs.nixlore.dev>
 In-Reply-To: <378238@nixpkgs.nixlore.dev>
 References: <378238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378238/commits/1b81cb302b0d549aecb61d04e14ccf98478aa1bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378238/commits/a67f7bf7b2b6815c43a566dc60d46007bdd6479a
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 63d59f32e7ead6c020a18acab1e8f33a7940c21b)
+(cherry picked from commit ea99748e2fb0233dc2a5b896d079eed8728102e6)
 ---
- pkgs/by-name/wa/warp-terminal/package.nix   |  2 ++
  pkgs/by-name/wa/warp-terminal/versions.json | 12 ++++++------
- 2 files changed, 8 insertions(+), 6 deletions(-)
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/wa/warp-terminal/package.nix b/pkgs/by-name/wa/warp-terminal/package.nix
-index 41d4a1cbe2e6..7aebef84c432 100644
---- a/pkgs/by-name/wa/warp-terminal/package.nix
-+++ b/pkgs/by-name/wa/warp-terminal/package.nix
-@@ -6,6 +6,7 @@
-   autoPatchelfHook,
-   undmg,
-   zstd,
-+  alsa-lib,
-   curl,
-   fontconfig,
-   libglvnd,
-@@ -48,6 +49,7 @@ let
-     ];
- 
-     buildInputs = [
-+      alsa-lib # libasound.so.2
-       curl
-       fontconfig
-       (lib.getLib stdenv.cc.cc) # libstdc++.so libgcc_s.so
 diff --git a/pkgs/by-name/wa/warp-terminal/versions.json b/pkgs/by-name/wa/warp-terminal/versions.json
-index 11b48e1fd5a4..bc2650a06601 100644
+index bc2650a06601..857823715da7 100644
 --- a/pkgs/by-name/wa/warp-terminal/versions.json
 +++ b/pkgs/by-name/wa/warp-terminal/versions.json
 @@ -1,14 +1,14 @@
  {
    "darwin": {
--    "hash": "sha256-NK9/YhnEWdoxF8fkGJvYVFCsNh0XPSheXbw89wNkaio=",
--    "version": "0.2024.12.10.15.55.stable_04"
-+    "hash": "sha256-CrRt7fLoZ9LR3fD7xXBzlRFf4CAjQjokU5UaHNJnVNA=",
-+    "version": "0.2024.12.18.08.02.stable_03"
+-    "hash": "sha256-CrRt7fLoZ9LR3fD7xXBzlRFf4CAjQjokU5UaHNJnVNA=",
+-    "version": "0.2024.12.18.08.02.stable_03"
++    "hash": "sha256-Un5dqYt3kGh3ODZnP2nskfzhma7KkpZXJTqPfwcZ4Dw=",
++    "version": "0.2024.12.18.08.02.stable_05"
    },
    "linux_x86_64": {
--    "hash": "sha256-wAzPAaigjaHl5JhuS92rkHXLZRAQtq7p8IB67sqPDlY=",
--    "version": "0.2024.12.10.15.55.stable_04"
-+    "hash": "sha256-0A9EPkDp77tpfrRuXV2rVPaXMYbY7erbKBd6IT9CTFQ=",
-+    "version": "0.2024.12.18.08.02.stable_03"
+-    "hash": "sha256-0A9EPkDp77tpfrRuXV2rVPaXMYbY7erbKBd6IT9CTFQ=",
+-    "version": "0.2024.12.18.08.02.stable_03"
++    "hash": "sha256-U14TFQg72vfizYu8qXjH+JafL5aWndz1sbMSF3TD/+E=",
++    "version": "0.2024.12.18.08.02.stable_05"
    },
    "linux_aarch64": {
--    "hash": "sha256-GbirEK2Jhfunj9ORWp5uW/QHUzSnJRQRh1ezApr1p00=",
--    "version": "0.2024.12.10.15.55.stable_04"
-+    "hash": "sha256-IlqpK8IbtSMKGNspKj2Rq2Jzlyc7RYcfRaoYY9Akhdk=",
-+    "version": "0.2024.12.18.08.02.stable_03"
+-    "hash": "sha256-IlqpK8IbtSMKGNspKj2Rq2Jzlyc7RYcfRaoYY9Akhdk=",
+-    "version": "0.2024.12.18.08.02.stable_03"
++    "hash": "sha256-lbZawoh9VUhNlbs+pxUu5pdWsizq9B1UPBsaNxUSs20=",
++    "version": "0.2024.12.18.08.02.stable_05"
    }
  }

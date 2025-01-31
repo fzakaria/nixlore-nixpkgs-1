@@ -1,16 +1,15 @@
-From: "DavidTruby" <DavidTruby@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gamescope cannot be used to launch Steam games
-Date: Mon, 27 Jan 2025 15:46:03 +0000
-Message-ID: <351516.c2616116672@nixpkgs.nixlore.dev>
-In-Reply-To: <351516@nixpkgs.nixlore.dev>
-References: <351516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backrest: 1.5.0 -> 1.7.1
+Date: Fri, 31 Jan 2025 11:14:02 +0000
+Message-ID: <351262.c2626958148@nixpkgs.nixlore.dev>
+In-Reply-To: <351262@nixpkgs.nixlore.dev>
+References: <351262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351516#issuecomment-2616116672
-X-GitHub-Login: DavidTruby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351262#issuecomment-2626958148
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like I'm getting these too. I did also notice the performance drop, so I guess ananicy isn't actually working.
-I wonder why it's doing anything with cgroups though?
+1.7.1 is out now

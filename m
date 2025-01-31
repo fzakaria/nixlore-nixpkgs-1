@@ -1,121 +1,45 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libphonenumber: 8.13.53 -> 8.13.55
-Date: Fri, 31 Jan 2025 20:54:49 +0000
-Message-ID: <378175.c2628382313@nixpkgs.nixlore.dev>
-In-Reply-To: <378175@nixpkgs.nixlore.dev>
-References: <378175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/incus: fix some nvidia container errors
+Date: Fri, 31 Jan 2025 20:55:47 +0000
+Message-ID: <378352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378175#issuecomment-2628382313
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378352
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 378175`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 1 package marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- xmonad_log_applet
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 92 packages built:
-
-- adapta-gtk-theme
-- almanah
-- ayatana-indicator-datetime
-- bubblemail
-- bubblemail.dist
-- calls
-- calls.devdoc
-- cinnamon-common
-- cinnamon-gsettings-overrides
-- cinnamon-screensaver
-- endeavour
-- evolution
-- evolution-data-server
-- evolution-data-server-gtk4
-- evolution-data-server-gtk4.dev
-- evolution-data-server.dev
-- evolution-ews
-- evolutionWithPlugins
-- folks
-- folks.dev
-- folks.devdoc
-- geary
-- gnome-applets
-- gnome-browser-connector
-- gnome-calendar
-- gnome-contacts
-- gnome-flashback
-- gnome-notes
-- gnome-panel
-- gnome-panel-with-modules
-- gnome-panel.dev
-- gnome-panel.man
-- gnome-session
-- gnome-session.debug
-- gnome-session.sessions
-- gnome-shell
-- gnome-shell.debug
-- gnome-shell.devdoc
-- gnome-tweaks
-- gnome.nixos-gsettings-overrides
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- gnomeExtensions.gsconnect.installedTests
-- kdePackages.kdepim-addons
-- kdePackages.kdepim-addons.debug
-- kdePackages.kdepim-addons.dev
-- kdePackages.kdepim-addons.devtools
-- kdePackages.kitinerary
-- kdePackages.kitinerary.debug
-- kdePackages.kitinerary.dev
-- kdePackages.kitinerary.devtools
-- kdePackages.plasma-dialer
-- kdePackages.plasma-dialer.debug
-- kdePackages.plasma-dialer.dev
-- kdePackages.plasma-dialer.devtools
-- kdePackages.spacebar
-- kdePackages.spacebar.debug
-- kdePackages.spacebar.dev
-- kdePackages.spacebar.devtools
-- libphonenumber
-- libsForQt5.plasma-dialer
-- libsForQt5.plasma-mobile
-- libsForQt5.spacebar
-- lomiri.lomiri
-- lomiri.lomiri-history-service
-- lomiri.lomiri-history-service.dev
-- lomiri.lomiri-session
-- lomiri.lomiri-system-settings
-- lomiri.lomiri-system-settings-unwrapped
-- lomiri.lomiri-system-settings-unwrapped.dev
-- lomiri.lomiri-telephony-service
-- matrix-gtk-theme
-- mmsd-tng
-- mojave-gtk-theme
-- mympd
-- pantheon.elementary-calendar
-- pantheon.elementary-greeter
-- pantheon.elementary-mail
-- pantheon.elementary-session-settings
-- pantheon.elementary-tasks
-- pantheon.switchboard-plug-onlineaccounts
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-datetime
-- pantheon.wingpanel-with-indicators
-- phosh
-- phosh-mobile-settings
-- planify
-- pn
-- tokyonight-gtk-theme
-- valent
-- vimix-gtk-themes
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378352
+base-commit: 135ca8c849b041beebc4682ded3557a2fb16848b

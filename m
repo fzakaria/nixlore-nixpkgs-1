@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] matrix-synapse: fetchCargoTarball -> fetchCargoVendor
-Date: Fri, 31 Jan 2025 10:44:38 +0000
-Message-ID: <378234.merged.1738320278@nixpkgs.nixlore.dev>
-In-Reply-To: <378234@nixpkgs.nixlore.dev>
-References: <378234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] faiss: 1.9.0 -> 1.10.0
+Date: Fri, 31 Jan 2025 10:44:53 +0000
+Message-ID: <378223.merged.1738320293@nixpkgs.nixlore.dev>
+In-Reply-To: <378223@nixpkgs.nixlore.dev>
+References: <378223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378234
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378223
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as adee5a51673bf519c91447e2dea9377ad6dcda35.
+Merged into master as af6a95b80022cc610cc5f17f1f4be1d2e9f0cc94.

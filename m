@@ -1,13 +1,13 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] notonoto: fix font installation issues, notonoto-hs: init at 0.0.3
-Date: Fri, 31 Jan 2025 08:41:04 +0000
-Message-ID: <359496.rc1936873793@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jan 2025 11:07:12 +0000
+Message-ID: <359496.rc1937059350@nixpkgs.nixlore.dev>
 In-Reply-To: <359496.rc1936315580@nixpkgs.nixlore.dev>
 References: <359496@nixpkgs.nixlore.dev> <359496.rc1936315580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359496#discussion_r1936873793
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359496#discussion_r1937059350
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    env.TTFAUTOHINTPY_BUNDLE_DLL = false;
 
-I'm not the package maintainer, just patched the libc path, @jopejoe1 is the maintainer.
+The `env` attrset is where environment variables used during the build process should go, which `TTFAUTOHINTPY_BUNDLE_DLL` is.

@@ -1,15 +1,15 @@
-From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode-extensions.platformio.platformio-vscode-ide: init at 3.3.4
-Date: Fri, 31 Jan 2025 01:29:49 +0000
-Message-ID: <378133.c2626094678@nixpkgs.nixlore.dev>
-In-Reply-To: <378133@nixpkgs.nixlore.dev>
-References: <378133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pypdfium2: Fix incorrect hash
+Date: Fri, 31 Jan 2025 01:30:19 +0000
+Message-ID: <378156.c2626095174@nixpkgs.nixlore.dev>
+In-Reply-To: <378156@nixpkgs.nixlore.dev>
+References: <378156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378133#issuecomment-2626094678
-X-GitHub-Login: TheRobot2105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378156#issuecomment-2626095174
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope i did it correctly. Im very new to all things nix
+I think the issue is that I erroneously refer to a branch, not a tag, so it can change. (I didn't realize that.) We will probably have to pin a particular revision.

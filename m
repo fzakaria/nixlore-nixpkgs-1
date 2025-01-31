@@ -1,27 +1,17 @@
-From: "obsoleszenz" <obsoleszenz@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xwax: init at version 1.9
-Date: Fri, 31 Jan 2025 11:45:16 +0000
-Message-ID: <377421.rc1937101352@nixpkgs.nixlore.dev>
-In-Reply-To: <377421.rc1934212617@nixpkgs.nixlore.dev>
-References: <377421@nixpkgs.nixlore.dev> <377421.rc1934212617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jenkins: 2.479.2 -> 2.479.3
+Date: Fri, 31 Jan 2025 12:19:11 +0000
+Message-ID: <377332.r2586446112@nixpkgs.nixlore.dev>
+In-Reply-To: <377332@nixpkgs.nixlore.dev>
+References: <377332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377421#discussion_r1937101352
-X-GitHub-Login: obsoleszenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377332#pullrequestreview-2586446112
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xw/xwax/package.nix b/pkgs/by-name/xw/xwax/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/bin
-> +    cp xwax  $out/bin/xwax
-> +    runHook postInstall
-> +  '';
-> +
+Approved.
 
-Nice that seems to work :)
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

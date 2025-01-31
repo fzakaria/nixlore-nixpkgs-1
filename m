@@ -1,40 +1,53 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.clustershell: 1.9.2 -> 1.9.3
-Date: Fri, 31 Jan 2025 17:09:04 +0000
-Message-ID: <378318.patch.ab644c33edd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.clustershell: install shell completion files
+Date: Fri, 31 Jan 2025 17:09:05 +0000
+Message-ID: <378318.patch.90f7153812c1@nixpkgs.nixlore.dev>
 In-Reply-To: <378318@nixpkgs.nixlore.dev>
 References: <378318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378318/commits/ab644c33edd60acdc3df8f4e123613c794a76eca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378318/commits/90f7153812c1eabbcf2b9a8071a8dbc9e9948e30
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cea-hpc/clustershell/releases/tag/v1.9.3
-(cherry picked from commit b2cd3eb31964cb9e999047d0bd3506c32f8e8614)
+Available since version 1.9.3.
+
+(cherry picked from commit c6ad98f23ab85872ea117fbc976d94acbe2e9c52)
 ---
- pkgs/development/python-modules/clustershell/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/clustershell/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/development/python-modules/clustershell/default.nix b/pkgs/development/python-modules/clustershell/default.nix
-index f52f290be8d5..fdc555498aab 100644
+index fdc555498aab..3c72369dcd44 100644
 --- a/pkgs/development/python-modules/clustershell/default.nix
 +++ b/pkgs/development/python-modules/clustershell/default.nix
-@@ -15,13 +15,13 @@
+@@ -8,6 +8,7 @@
+   pyyaml,
+   openssh,
+   unittestCheckHook,
++  installShellFiles,
+   bc,
+   hostname,
+   bash,
+@@ -51,6 +52,8 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "clustershell";
--  version = "1.9.2";
-+  version = "1.9.3";
-   pyproject = true;
+   propagatedBuildInputs = [ pyyaml ];
  
-   src = fetchPypi {
-     pname = "ClusterShell";
-     inherit version;
--    hash = "sha256-rsF/HG4GNBC+N49b+sDO2AyUI1G44wJNBUwQNPzShD0=";
-+    hash = "sha256-4oTA5rP+CgzWvmffcd+/aqMhGIlz22g6BX9WN1UvvIw=";
-   };
++  nativeBuildInputs = [ installShellFiles ];
++
+   nativeCheckInputs = [
+     bc
+     hostname
+@@ -80,6 +83,10 @@ buildPythonPackage rec {
+     rm tests/TreeGatewayTest.py
+   '';
  
-   build-system = [
++  postInstall = ''
++    installShellCompletion --bash bash_completion.d/*
++  '';
++
+   meta = with lib; {
+     broken = stdenv.hostPlatform.isDarwin;
+     description = "Scalable Python framework for cluster administration";

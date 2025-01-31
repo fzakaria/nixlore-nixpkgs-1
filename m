@@ -1,17 +1,18 @@
-From: "bricked-dev" <bricked-dev@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mission Center does not show GPU stats on AMD GPU
-Date: Wed, 29 Jan 2025 17:05:35 +0000
-Message-ID: <294143.c2622217795@nixpkgs.nixlore.dev>
-In-Reply-To: <294143@nixpkgs.nixlore.dev>
-References: <294143@nixpkgs.nixlore.dev>
+Subject: Re: llvmPackages.clang unable to find headers of compiler-rt
+Date: Fri, 31 Jan 2025 09:52:03 +0000
+Message-ID: <294281.c2626793377@nixpkgs.nixlore.dev>
+In-Reply-To: <294281@nixpkgs.nixlore.dev>
+References: <294281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294143#issuecomment-2622217795
-X-GitHub-Login: bricked-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294281#issuecomment-2626793377
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since the original issue with AMD cards is fixed for me, I'm going to close.
+Related, and I think the problem is described well here (if it is the same problem as I suppose):
+* https://github.com/NixOS/nixpkgs/issues/365325
 
-Do you know what fixed the issue? I experience this problem with my AMD Radeon RX 6600.
+Essentially it comes down to whether you're running the build hooks, which is the case if you're in a stdenv (as `nix develop` arranges).

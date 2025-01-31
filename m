@@ -1,49 +1,88 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rns: init at 0.9.1
-Date: Fri, 31 Jan 2025 22:15:53 +0000
-Message-ID: <378360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.rns: cleanup
+Date: Fri, 31 Jan 2025 22:15:54 +0000
+Message-ID: <378360.patch.295b03780caa@nixpkgs.nixlore.dev>
+In-Reply-To: <378360@nixpkgs.nixlore.dev>
+References: <378360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378360/commits/295b03780caa349d63389568727c1a0c4c43d45c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Declare [rns](https://reticulum.network), as a top-level package. This allows users to use the produced executables directly.
-
-cc @fabaff @qbit
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/rns/default.nix            | 39 +++++++++++--------
+ 1 file changed, 23 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378360
-base-commit: c33faa164dcf15076f9b14e04c216cfe0a308d82
+diff --git a/pkgs/development/python-modules/rns/default.nix b/pkgs/development/python-modules/rns/default.nix
+index 82e72af1446c..89dccd77fdb8 100644
+--- a/pkgs/development/python-modules/rns/default.nix
++++ b/pkgs/development/python-modules/rns/default.nix
+@@ -1,15 +1,21 @@
+ {
+   lib,
+-  bleak,
+   buildPythonPackage,
+-  cryptography,
+-  esptool,
+   fetchFromGitHub,
+-  netifaces,
+-  pyserial,
+-  pythonOlder,
+   replaceVars,
++  esptool,
++
++  # build-system
+   setuptools,
++
++  # dependencies
++  bleak,
++  cryptography,
++  netifaces,
++  pyserial,
++
++  # tests
++  versionCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -17,8 +23,6 @@ buildPythonPackage rec {
+   version = "0.9.1";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchFromGitHub {
+     owner = "markqvist";
+     repo = "Reticulum";
+@@ -41,17 +45,20 @@ buildPythonPackage rec {
+     pyserial
+   ];
+ 
+-  # Module has no tests
+-  doCheck = false;
+-
+   pythonImportsCheck = [ "RNS" ];
+ 
+-  meta = with lib; {
++  nativeCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgram = "${placeholder "out"}/bin/rncp";
++  versionCheckProgramArg = [ "--version" ];
++
++  meta = {
+     description = "Cryptography-based networking stack for wide-area networks";
+-    homepage = "https://github.com/markqvist/Reticulum";
+-    changelog = "https://github.com/markqvist/Reticulum/releases/tag/${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [
++    homepage = "https://reticulum.network";
++    changelog = "https://github.com/markqvist/Reticulum/blob/${version}/Changelog.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
+       fab
+       qbit
+     ];

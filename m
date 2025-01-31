@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] ghostty: 1.0.1 -> 1.1.0
-Date: Fri, 31 Jan 2025 02:46:34 +0000
-Message-ID: <378180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostty: 1.0.1 -> 1.1.0
+Date: Fri, 31 Jan 2025 02:46:35 +0000
+Message-ID: <378132.c2626183493@nixpkgs.nixlore.dev>
+In-Reply-To: <378132@nixpkgs.nixlore.dev>
+References: <378132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378132#issuecomment-2626183493
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #378132.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378180
-base-commit: 666e1b3f09c267afd66addebe80fb05a5ef2b554
+Successfully created backport PR for `release-24.11`:
+- #378180

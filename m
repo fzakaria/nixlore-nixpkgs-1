@@ -1,30 +1,23 @@
-From: "Dawid Dziurla" <dawidd0811@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/team-list: remove dawidd6 from gnome-circle
-Date: Fri, 31 Jan 2025 08:49:58 +0000
-Message-ID: <378229.patch.8703bf96db07@nixpkgs.nixlore.dev>
-In-Reply-To: <378229@nixpkgs.nixlore.dev>
-References: <378229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] treewide: use `writableTmpDirAsHomeHook`
+Date: Fri, 31 Jan 2025 08:51:03 +0000
+Message-ID: <378110.rc1936885420@nixpkgs.nixlore.dev>
+In-Reply-To: <378110.rc1936865138@nixpkgs.nixlore.dev>
+References: <378110@nixpkgs.nixlore.dev> <378110.rc1936865138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378229/commits/8703bf96db07518e4e3b4d3c2f683b0d5a15d3e5
-X-GitHub-Login: dawidd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110#discussion_r1936885420
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/team-list.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/by-name/ap/apx/package.nix b/pkgs/by-name/ap/apx/package.nix
+> @@ -46,8 +46,6 @@ buildGoModule rec {
+>      install -Dm444 README.md -t $out/share/docs/apx
+>      install -Dm444 COPYING.md $out/share/licenses/apx/LICENSE
+>  
+> -    # Create a temp writable home-dir so apx outputs completions without error
+> -    export HOME=$(mktemp -d)
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index f384eb18e747..39d5c9dcbece 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -470,7 +470,6 @@ with lib.maintainers;
-   gnome-circle = {
-     members = [
-       aleksana
--      dawidd6
-       getchoo
-       michaelgrahamevans
-     ];
+Actually no, now it is failing on my machine. Going to work on this.

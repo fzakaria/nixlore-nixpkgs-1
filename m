@@ -1,17 +1,27 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "deivpaukst" <deivpaukst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/recyclarr: init module
-Date: Fri, 31 Jan 2025 10:37:55 +0000
-Message-ID: <374070.r2586246809@nixpkgs.nixlore.dev>
-In-Reply-To: <374070@nixpkgs.nixlore.dev>
-References: <374070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] odin: 0-unstable-2024-10-12 -> 0-unstable-2025-01-15
+Date: Fri, 31 Jan 2025 11:54:31 +0000
+Message-ID: <374101.rc1937114958@nixpkgs.nixlore.dev>
+In-Reply-To: <374101.rc1935590089@nixpkgs.nixlore.dev>
+References: <374101@nixpkgs.nixlore.dev> <374101.rc1935590089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374070#pullrequestreview-2586246809
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374101#discussion_r1937114958
+X-GitHub-Login: deivpaukst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/od/odin/package.nix b/pkgs/by-name/od/odin/package.nix
+> @@ -15,13 +15,13 @@ let
+> [...]
+> +  version = "0-unstable-2025-01-15";
+>  
+>    src = fetchFromGitHub {
+>      owner = "odin-lang";
+>      repo = "Odin";
+> -    rev = "af9ae4897ad9e526d74489ddd12cfae179639ff3";
+> -    hash = "sha256-ky3jiVk2KfOW4JjXqiCTdnbEu7bnmTVupw2r5fwyB00=";
+> +    rev = "2aae4cfd461860bd10dcb922f867c98212a11449";
 
-Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>
+Yeah sure! I'll change it. I'll get the new hash in a moment and update it.

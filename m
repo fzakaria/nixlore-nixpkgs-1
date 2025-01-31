@@ -1,15 +1,27 @@
-From: "kggx" <kggx@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] diversion-cli: init at 0.7.195
-Date: Fri, 31 Jan 2025 06:07:13 +0000
-Message-ID: <372202.closed.1738303633@nixpkgs.nixlore.dev>
-In-Reply-To: <372202@nixpkgs.nixlore.dev>
-References: <372202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Modular services
+Date: Fri, 31 Jan 2025 12:24:33 +0000
+Message-ID: <372170.rc1937147876@nixpkgs.nixlore.dev>
+In-Reply-To: <372170.rc1907807066@nixpkgs.nixlore.dev>
+References: <372170@nixpkgs.nixlore.dev> <372170.rc1907807066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372202
-X-GitHub-Login: kggx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372170#discussion_r1937147876
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/system/service/systemd/service.nix b/nixos/modules/system/service/systemd/service.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +      description = ''
+> +        Declares systemd socket units. Names will be prefixed by the service name / path.
+> +
+> +        See {option}`systemd.services`.
+> +      '';
+> +      type = types.lazyAttrsOf types.deferredModule;
+> +      default = { };
+> +    };
+
+`systemd.path` is missing too

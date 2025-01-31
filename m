@@ -1,17 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xwax: init at version 1.9
-Date: Fri, 31 Jan 2025 22:35:35 +0000
-Message-ID: <377421.r2587999207@nixpkgs.nixlore.dev>
-In-Reply-To: <377421@nixpkgs.nixlore.dev>
-References: <377421@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_openafs:_1.8.13.1_=E2=86=92_1.8.13.2?=
+Date: Fri, 31 Jan 2025 23:29:10 +0000
+Message-ID: <377382.c2628563595@nixpkgs.nixlore.dev>
+In-Reply-To: <377382@nixpkgs.nixlore.dev>
+References: <377382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377421#pullrequestreview-2587999207
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377382#issuecomment-2628563595
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Please rebase so the maintainer list modification comes first with message `maintainers: add obsoleszenz`.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5158

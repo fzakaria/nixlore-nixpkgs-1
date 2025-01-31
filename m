@@ -1,34 +1,27 @@
-From: "adjivas" <adjivas@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nvim-ghost
-Date: Wed, 29 Jan 2025 18:36:56 +0000
-Message-ID: <332676.c2622532037@nixpkgs.nixlore.dev>
-In-Reply-To: <332676@nixpkgs.nixlore.dev>
-References: <332676@nixpkgs.nixlore.dev>
+Subject: Re: Limited number of Nextcloud apps available
+Date: Fri, 31 Jan 2025 11:44:30 +0000
+Message-ID: <332780.c2627011580@nixpkgs.nixlore.dev>
+In-Reply-To: <332780@nixpkgs.nixlore.dev>
+References: <332780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332676#issuecomment-2622532037
-X-GitHub-Login: adjivas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332780#issuecomment-2627011580
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, there is any new about this issue? Or any idea about how we can enable this ghost_text plugin?
+So, I had an interesting chat a few days ago with @britter where I got asked how we test nextcloud apps: what I basically do is checking if they all build and if we can package those w/o additional customizations (such as recognize) and that's pretty much it since it's pretty safe to assume that these will just work with our integration.
+So the guarantee we effectively give is, it's as functional (or as broken) as in a stock Nextcloud installation.
 
-I added it to my Nix like this:
-```
-programs.nixvim = {
-  enable = true;
-  # ...
-  extraPlugins = [
-    (pkgs.vimUtils.buildVimPlugin {
-      name = "nvim-ghost.nvim";
-      src = builtins.fetchTarball {
-        url = "https://objects.githubusercontent.com/github-production-release-asset-2e65be/301036825/a32049f0-83e3-42b9-89bb-c1d48e2cafa6?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=releaseassetproduction%2F20250129%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20250129T182705Z&X-Amz-Expires=300&X-Amz-Signature=a40d144f5125eb6f41f6b75051ff2eedca0a333a0977d0d1d60aa9c043b09c2a&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3Dnvim-ghost-linux.tar.gz&response-content-type=application%2Foctet-stream";
-        sha256 = "0wxm0gh9gvsibc20ml0zw3nijjgdf2m835z4iyrp7ssplkq41p8s";
-      };
-    })
-  ];
-  # ...
-```
+Now, one may argue that distributions should provide a somewhat curated package-set which is something I don't consider realistic here at all. If we're all fine with that (I am!), I'd say carry on. Mostly bringing this up because I talked about it recently and to see if others disagree (cc @dotlambda @bachp @onny).
 
-It's add it to my /nix/store, but I'm unsure of how enable it from nixvim now
+> and unmaintained apps are not going to get updated
+
+I assume these get rotated out of our package set when they don't update `appinfo/info.xml` anymore (because of being unmaintained), right? Is there another way to derive that an app is unmaintained from the metadata? Because if an app is actually unmaintained, that would still be a reason for me to drop it.
+
+> apps that don't work OOTB like recognize, but that should be doable.
+
+Is there any way to find out if something has external dependencies (even if these get magically installed by default) in some of the appstore metadata? Didn't find anything helpful in `info.xml`.
+Also, what's the growth rate of Nextcloud the appstore btw? If we're talking about <3 new apps per update from us we'd have to check for external dependencies, I might be OK with that. But for more I'm not sure if we'll actually want to do that (happy to get more opinions, especially on that).

@@ -1,51 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] av1an: 0.4.3 -> 0.4.4
-Date: Fri, 31 Jan 2025 21:10:51 +0000
-Message-ID: <370509.c2628404373@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jan 2025 21:16:22 +0000
+Message-ID: <370509.c2628412405@nixpkgs.nixlore.dev>
 In-Reply-To: <370509@nixpkgs.nixlore.dev>
 References: <370509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370509#issuecomment-2628404373
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370509#issuecomment-2628412405
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370509`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- av1an
-- av1an-unwrapped
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- av1an
-- av1an-unwrapped
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- av1an
-- av1an-unwrapped
-
----
-### `aarch64-darwin`
-
-  :x: 2 packages failed to build:
-
-- av1an
-- av1an-unwrapped
+No clue how that hash worked on a remote builder as well :/

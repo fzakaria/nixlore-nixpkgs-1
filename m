@@ -1,12 +1,12 @@
 From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] filen-cli: init at 0.0.29
-Date: Fri, 31 Jan 2025 19:54:25 +0000
-Message-ID: <375965.rc1937889455@nixpkgs.nixlore.dev>
-In-Reply-To: <375965.rc1937423213@nixpkgs.nixlore.dev>
-References: <375965@nixpkgs.nixlore.dev> <375965.rc1937423213@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jan 2025 19:56:55 +0000
+Message-ID: <375965.rc1937899416@nixpkgs.nixlore.dev>
+In-Reply-To: <375965.rc1937429814@nixpkgs.nixlore.dev>
+References: <375965@nixpkgs.nixlore.dev> <375965.rc1937429814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375965#discussion_r1937889455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375965#discussion_r1937899416
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/fi/filen-cli/package.nix b/pkgs/by-name/fi/filen-cli/package.nix
 > @@ -0,0 +1,59 @@
 > [...]
+> +  env.FILEN_CLI_CRYPTO_BASE_KEY = "f47fb2011c90d8aad21f7415d19989cea2c1ac8bc674daf36af48de8697a83e0";
+> +
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgram = "${placeholder "out"}/bin/filen";
 > +  versionCheckProgramArg = [ "--version" ];
 > +
 > +  # Writes $HOME/Library/Application Support on darwin
 > +  doInstallCheck = !stdenv.hostPlatform.isDarwin;
-> +
-> +  passthru.updateScript = nix-update-script {
-> +    extraArgs = [ "--version-regex=^v([0-9.]+)$" ];
-> +  };
 
-Ah, didn't see there are tags like these as well. I'm not sure if nix-update ignores them, so let's keep the regex
+Right, that makes sense. Would be nice if there was a way to tell `versionCheckHook` to not ignore some environment variables...

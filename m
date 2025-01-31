@@ -1,49 +1,57 @@
-From: "bpresles" <bpresles@users.noreply.github.com>
+From: "Johannes Arnold" <johannes@rnold.online>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [24.11] Backport broadcom_sta: add patch to compile on kernel 6.13
-Date: Fri, 31 Jan 2025 20:40:23 +0000
-Message-ID: <378349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] broadcom_sta: source kernel 6.12 patch from RPM Fusion
+Date: Fri, 31 Jan 2025 20:40:24 +0000
+Message-ID: <378349.patch.14aa3b042a08@nixpkgs.nixlore.dev>
+In-Reply-To: <378349@nixpkgs.nixlore.dev>
+References: <378349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378349/commits/14aa3b042a08a49cb503a034b0ab73d4f10cec2b
 X-GitHub-Login: bpresles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #375808
-
-cc @fpletz
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 6e25482792f78c5c449c8582e0e1340514ffd09f)
 ---
+ pkgs/os-specific/linux/broadcom-sta/default.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378349
-base-commit: 5e3e1fa76eadb398ec0d333e1240367531df478f
+diff --git a/pkgs/os-specific/linux/broadcom-sta/default.nix b/pkgs/os-specific/linux/broadcom-sta/default.nix
+index 9d310b02e179..c609260ab7fc 100644
+--- a/pkgs/os-specific/linux/broadcom-sta/default.nix
++++ b/pkgs/os-specific/linux/broadcom-sta/default.nix
+@@ -21,8 +21,8 @@ let
+   rpmFusionPatches = fetchFromGitHub {
+     owner = "rpmfusion";
+     repo = "wl-kmod";
+-    rev = "a04330284bfc38fd91eade6f8b28fa63cfcdc95e";
+-    hash = "sha256-c72Pr/v+nxZPLEeNKbWnSpbH3gqYZaTgzMO9PlYQkf0=";
++    rev = "cb67598cbf5d8c5260b750d6f7e5c6a6599b7b85";
++    hash = "sha256-g/j/LIZHG2Jl6UwnDNAlZpsuvjCyVzv4Qweog/tviqE=";
+   };
+   patchset = [
+     "wl-kmod-001_wext_workaround.patch"
+@@ -52,6 +52,7 @@ let
+     "wl-kmod-025_kernel_6.5_adaptation.patch"
+     "wl-kmod-026_kernel_6.10_fix_empty_body_in_if_warning.patch"
+     "wl-kmod-027_wpa_supplicant-2.11_add_max_scan_ie_len.patch"
++    "wl-kmod-028_kernel_6.12_adaptation.patch"
+   ];
+ in
+ stdenv.mkDerivation {
+@@ -67,13 +68,7 @@ stdenv.mkDerivation {
+ 
+   nativeBuildInputs = kernel.moduleBuildDependencies;
+ 
+-  patches = map (patch: "${rpmFusionPatches}/${patch}") patchset ++ [
+-    # Fix for Kernel 6.12 and later (5f60d5f6bbc1)
+-    (fetchpatch2 {
+-      url = "https://gist.githubusercontent.com/joanbm/20db669eed4d8367a457780747be8cb9/raw/5536ba1354b6b97013530e7345d3bf29e92225b1/broadcom-wl-fix-linux-6.12.patch";
+-      hash = "sha256-Y5VgWp0m5tNp8lxDhIg7IodbqyUsJVHHiVIFgP9ioHE=";
+-    })
+-  ];
++  patches = map (patch: "${rpmFusionPatches}/${patch}") patchset;
+ 
+   makeFlags = [ "KBASE=${kernel.dev}/lib/modules/${kernel.modDirVersion}" ];
+ 

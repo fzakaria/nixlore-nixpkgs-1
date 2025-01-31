@@ -1,17 +1,17 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxPackages_xanmod_latest: Does not track latest version of xanmod kernel
-Date: Fri, 31 Jan 2025 01:07:42 +0000
-Message-ID: <378159.c2626064096@nixpkgs.nixlore.dev>
-In-Reply-To: <378159@nixpkgs.nixlore.dev>
-References: <378159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pypdfium2: Fix incorrect hash
+Date: Fri, 31 Jan 2025 01:08:25 +0000
+Message-ID: <378156.c2626064874@nixpkgs.nixlore.dev>
+In-Reply-To: <378156@nixpkgs.nixlore.dev>
+References: <378156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378159#issuecomment-2626064096
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378156#issuecomment-2626064874
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`linux_xanmod` would be the one to go if that was the case, but I would rather keep that as a catch-all alias for people looking for xanmod
+> The problem is that we're not fetching from a fixed commit. It has nothing to do with different platforms.
 
-would like to hear from the other 5 maintainers if they want to mess with those
+Good to know. I'm passing this back to the package maintainer.

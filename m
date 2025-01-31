@@ -1,27 +1,35 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.podgen: init at 1.1.0
-Date: Fri, 31 Jan 2025 01:59:26 +0000
-Message-ID: <371959.c2626126492@nixpkgs.nixlore.dev>
-In-Reply-To: <371959@nixpkgs.nixlore.dev>
-References: <371959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tivars: init at 0.9.2
+Date: Fri, 31 Jan 2025 08:04:51 +0000
+Message-ID: <371840.rc1936825411@nixpkgs.nixlore.dev>
+In-Reply-To: <371840.patch.b87aec3187bb@nixpkgs.nixlore.dev>
+References: <371840@nixpkgs.nixlore.dev> <371840.patch.b87aec3187bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371959#issuecomment-2626126492
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371840#discussion_r1936825411
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/tivars/default.nix b/pkgs/development/python-modules/tivars/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  };
+> +
+> +  build-system = [
+> +    setuptools
+> +  ];
+> +
+> +  pythonImportsCheck = [ "tivars" ];
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+  pythonImportsCheck = [ "tivars" ];
 
-Command: `nixpkgs-review pr 371959`
+  nativeCheckInputs = [
+    pytestCheckHook
+  ];
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.podgen
-- python312Packages.podgen.dist
+```
+Please try to run the tests.

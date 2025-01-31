@@ -1,27 +1,27 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "kr-nn" <kr-nn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] movim: switch to buldComposerProject2
-Date: Fri, 31 Jan 2025 22:40:53 +0000
-Message-ID: <378364.c2628518617@nixpkgs.nixlore.dev>
-In-Reply-To: <378364@nixpkgs.nixlore.dev>
-References: <378364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailrise: init at 1.4.0
+Date: Fri, 31 Jan 2025 22:41:43 +0000
+Message-ID: <378359.rc1938059389@nixpkgs.nixlore.dev>
+In-Reply-To: <378359.patch.e00db38290d3@nixpkgs.nixlore.dev>
+References: <378359@nixpkgs.nixlore.dev> <378359.patch.e00db38290d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378364#issuecomment-2628518617
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378359#discussion_r1938059389
+X-GitHub-Login: kr-nn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I run `nix-build -A nixosTests.movim`:
+> diff --git a/pkgs/development/python-modules/mailrise/default.nix b/pkgs/development/python-modules/mailrise/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +     aiosmtpd
+> +     pyaml
+> +  ];
+> +  src = fetchFromGithub {
+> +    owner = "YoRyan";
+> +    repo = "mailrise";
+> +    tag = version;
+> +    sha256 = "sha256-4y15hENo7tKLTamHKKJ94RES3XUldj1pe+VU6AnLKPE=";
 
-```
-(finished: must succeed: curl -L --fail-with-body --max-redirs 1 -b /tmp/cookies http://movim.local/chat, in 0.64 seconds)
-(finished: run the VM test script, in 74.56 seconds)
-test script finished in 74.76s
-cleanup
-kill machine (pid 11)
-qemu-system-x86_64: terminating on signal 15 from pid 8 (/nix/store/qrc496n6fsqp4p5m5h8wmw5d5jwyw5mr-python3-3.12.8/bin/python3.12)
-kill vlan (pid 9)
-(finished: cleanup, in 0.01 seconds)
-/nix/store/8v445x55541igsijffc9v0hcpq5kx50p-vm-test-run-movim-standard
-```
+why the need to change that to hash?

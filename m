@@ -1,15 +1,15 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbitcoin-{blockchain,consensus,database,node,server}: init at 3.8.0
-Date: Fri, 31 Jan 2025 01:18:55 +0000
-Message-ID: <353535.closed.1738286335@nixpkgs.nixlore.dev>
-In-Reply-To: <353535@nixpkgs.nixlore.dev>
-References: <353535@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_freedv:_clean_up_and_add_pre=E2=80=90release_ve?= =?utf-8?q?rsion?=
+Date: Fri, 31 Jan 2025 13:01:56 +0000
+Message-ID: <353355.c2627274730@nixpkgs.nixlore.dev>
+In-Reply-To: <353355@nixpkgs.nixlore.dev>
+References: <353355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353535
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353355#issuecomment-2627274730
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+There is a new pre‐release available, but external RADE build is still unsolved: https://github.com/drowe67/freedv-gui/blob/v2.0.0-20250130/CMakeLists.txt#L329

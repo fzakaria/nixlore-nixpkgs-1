@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] kanidm: 1.4.5 -> 1.4.6
-Date: Fri, 31 Jan 2025 18:53:49 +0000
-Message-ID: <376286.merged.1738349629@nixpkgs.nixlore.dev>
-In-Reply-To: <376286@nixpkgs.nixlore.dev>
-References: <376286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openusd: 24.08 -> 24.11
+Date: Fri, 31 Jan 2025 20:43:22 +0000
+Message-ID: <376119.merged.1738356202@nixpkgs.nixlore.dev>
+In-Reply-To: <376119@nixpkgs.nixlore.dev>
+References: <376119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376286
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376119
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as d43804d56fa1c60c987ec2ef378df32866d59f9b.
+Merged into master as 2e5feb9fb3436ddb71609e8f2c29e1622ffa8fd9.

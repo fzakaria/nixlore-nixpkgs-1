@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] katawa-shoujo-re-engineered: 1.4.9 -> 2.0.0
-Date: Fri, 31 Jan 2025 14:44:48 +0000
-Message-ID: <376943.c2627521303@nixpkgs.nixlore.dev>
-In-Reply-To: <376943@nixpkgs.nixlore.dev>
-References: <376943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.lze: 0.4.5 -> 0.6.3
+Date: Fri, 31 Jan 2025 14:57:04 +0000
+Message-ID: <376962.r2587005922@nixpkgs.nixlore.dev>
+In-Reply-To: <376962@nixpkgs.nixlore.dev>
+References: <376962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376943#issuecomment-2627521303
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376962#pullrequestreview-2587005922
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>

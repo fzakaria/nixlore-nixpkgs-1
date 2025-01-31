@@ -1,66 +1,45 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/incus: condition nvidia support, ensuring nvidia_uvm module is enabled
-Date: Fri, 31 Jan 2025 20:55:49 +0000
-Message-ID: <378352.patch.0619ac75c27d@nixpkgs.nixlore.dev>
-In-Reply-To: <378352@nixpkgs.nixlore.dev>
-References: <378352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kimai: switch to buildComposerProject2 and tag
+Date: Fri, 31 Jan 2025 21:01:33 +0000
+Message-ID: <378353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378352/commits/0619ac75c27dcda2fa19f48623e2a402b8a8acba
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378353
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/incus.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
-index 065cd1213b9a..003d7dd9f702 100644
---- a/nixos/modules/virtualisation/incus.nix
-+++ b/nixos/modules/virtualisation/incus.nix
-@@ -9,6 +9,8 @@ let
-   cfg = config.virtualisation.incus;
-   preseedFormat = pkgs.formats.yaml { };
- 
-+  nvidiaEnabled = (lib.elem "nvidia" config.services.xserver.videoDrivers);
-+
-   serverBinPath = ''/run/wrappers/bin:${pkgs.qemu_kvm}/libexec:${
-     lib.makeBinPath (
-       with pkgs;
-@@ -26,6 +28,7 @@ let
-         e2fsprogs
-         findutils
-         getent
-+        gawk
-         gnugrep
-         gnused
-         gnutar
-@@ -35,7 +38,6 @@ let
-         iptables
-         iw
-         kmod
--        libnvidia-container
-         libxfs
-         lvm2
-         lxcfs
-@@ -73,6 +75,9 @@ let
-         config.boot.zfs.package
-         "${config.boot.zfs.package}/lib/udev"
-       ]
-+      ++ lib.optionals nvidiaEnabled [
-+        libnvidia-container
-+      ]
-     )
-   }'';
- 
-@@ -309,7 +314,7 @@ in
-       "xt_CHECKSUM"
-       "xt_MASQUERADE"
-       "vhost_vsock"
--    ] ++ lib.optionals (!config.networking.nftables.enable) [ "iptable_mangle" ];
-+    ] ++ lib.optionals nvidiaEnabled [ "nvidia_uvm" ];
- 
-     environment.systemPackages = [
-       cfg.clientPackage
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378353
+base-commit: 135ca8c849b041beebc4682ded3557a2fb16848b

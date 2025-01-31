@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fb303: 2025.01.06.00 -> 2025.01.27.00
-Date: Fri, 31 Jan 2025 17:47:17 +0000
-Message-ID: <378328.patch.51906a01b5cf@nixpkgs.nixlore.dev>
-In-Reply-To: <378328@nixpkgs.nixlore.dev>
-References: <378328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.pypdfium2: pin to git revision
+Date: Fri, 31 Jan 2025 17:52:38 +0000
+Message-ID: <378177.rc1937705946@nixpkgs.nixlore.dev>
+In-Reply-To: <378177.rc1936655090@nixpkgs.nixlore.dev>
+References: <378177@nixpkgs.nixlore.dev> <378177.rc1936655090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378328/commits/51906a01b5cf41f05eebdff69b5cad04b2cca4a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378177#discussion_r1937705946
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fb/fb303/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pypdfium2/default.nix b/pkgs/development/python-modules/pypdfium2/default.nix
+> @@ -3,21 +3,22 @@
+> [...]
+>  
+> -  headers = fetchurl {
+> -    url = "https://pdfium.googlesource.com/pdfium/+archive/refs/heads/chromium/${pdfiumVersion}/public.tar.gz";
+> -    hash = "sha256-vKfs4Jd8LEtA3aTI+DcJMS0VOErq1IR1eThnMlxiER0=";
+> +  headers = fetchgit {
+> +    url = "https://pdfium.googlesource.com/pdfium";
+> +    # The latest revision on the chromium/${pdfiumVersion} branch
+> +    rev = "f6da7d235728aeaff6586d2190badfb4290a9979";
 
-diff --git a/pkgs/by-name/fb/fb303/package.nix b/pkgs/by-name/fb/fb303/package.nix
-index c8f621acd987..ff773b58e27b 100644
---- a/pkgs/by-name/fb/fb303/package.nix
-+++ b/pkgs/by-name/fb/fb303/package.nix
-@@ -19,7 +19,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fb303";
--  version = "2025.01.06.00";
-+  version = "2025.01.27.00";
- 
-   outputs = [
-     "out"
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "facebook";
-     repo = "fb303";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SW1dRo1Wr14eHzYPg7Wm4QypFpNGXeaFlreEVWWyWgs=";
-+    hash = "sha256-xSE+3fJiwNJT3tzZWighX/Qe/sCXg18arMR2csUAPbs=";
-   };
- 
-   patches = [
+Would an update script be reasonable? I can add one in a subsequent PR.

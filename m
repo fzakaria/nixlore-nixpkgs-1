@@ -1,16 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_20: 20.18.1 -> 20.18.2
-Date: Thu, 30 Jan 2025 22:44:58 +0000
-Message-ID: <375595.c2625767112@nixpkgs.nixlore.dev>
-In-Reply-To: <375595@nixpkgs.nixlore.dev>
-References: <375595@nixpkgs.nixlore.dev>
+Subject: Re: Package request: touying
+Date: Fri, 31 Jan 2025 01:05:44 +0000
+Message-ID: <375811.c2626061830@nixpkgs.nixlore.dev>
+In-Reply-To: <375811@nixpkgs.nixlore.dev>
+References: <375811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375595#issuecomment-2625767112
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375811#issuecomment-2626061830
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-24.11`:
-- #378145
+@OrangeX4 Why we need https://github.com/touying-typ/touying-exporter/blob/main/pyproject.toml#L16 ?
+I remember python has builtin argparse.

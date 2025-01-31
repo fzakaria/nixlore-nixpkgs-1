@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victoriametrics: 1.109.0 -> 1.110.0
-Date: Fri, 31 Jan 2025 18:44:11 +0000
-Message-ID: <377330.c2628064382@nixpkgs.nixlore.dev>
-In-Reply-To: <377330@nixpkgs.nixlore.dev>
-References: <377330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [24.11] gitlab: 17.7.1 -> 17.8.0
+Date: Fri, 31 Jan 2025 18:46:09 +0000
+Message-ID: <377301.merged.1738349169@nixpkgs.nixlore.dev>
+In-Reply-To: <377301@nixpkgs.nixlore.dev>
+References: <377301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377330#issuecomment-2628064382
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377301
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #378334
+Merged into release-24.11 as 117a8408bf662b95a212347bfc26da9b99c9c890.

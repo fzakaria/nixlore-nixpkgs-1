@@ -1,31 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.podgen: init at 1.1.0
-Date: Fri, 31 Jan 2025 08:53:20 +0000
-Message-ID: <371959.rc1936888298@nixpkgs.nixlore.dev>
-In-Reply-To: <371959.patch.1f95d5851082@nixpkgs.nixlore.dev>
-References: <371959@nixpkgs.nixlore.dev> <371959.patch.1f95d5851082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tivars: init at 0.9.2
+Date: Fri, 31 Jan 2025 13:39:46 +0000
+Message-ID: <371840.rc1937337670@nixpkgs.nixlore.dev>
+In-Reply-To: <371840.rc1936825411@nixpkgs.nixlore.dev>
+References: <371840@nixpkgs.nixlore.dev> <371840.rc1936825411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371959#discussion_r1936888298
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371840#discussion_r1937337670
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/podgen/default.nix b/pkgs/development/python-modules/podgen/default.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/development/python-modules/tivars/default.nix b/pkgs/development/python-modules/tivars/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +    pytz
-> +    requests
-> +    tinytag
+> +  };
+> +
+> +  build-system = [
+> +    setuptools
 > +  ];
 > +
-> +  pythonImportsCheck = [ "podgen" ];
+> +  pythonImportsCheck = [ "tivars" ];
 > +
-> +  nativeCheckInputs = [
 
-```suggestion
-  nativeCheckInputs = [
-    pytestCheckHook
-```
-Keep this one too ;)
+There are no pytest tests.

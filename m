@@ -1,48 +1,31 @@
 From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kimai: switch to buildComposerProject2
-Date: Fri, 31 Jan 2025 21:01:34 +0000
-Message-ID: <378353.patch.2e73e2eb1d9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kimai: switch to tag
+Date: Fri, 31 Jan 2025 21:01:35 +0000
+Message-ID: <378353.patch.6b78cb2bf53d@nixpkgs.nixlore.dev>
 In-Reply-To: <378353@nixpkgs.nixlore.dev>
 References: <378353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378353/commits/2e73e2eb1d9e57df995940c9501e375fdebf97ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378353/commits/6b78cb2bf53dd1c66b43eb2b375f4ac506461174
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ki/kimai/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/by-name/ki/kimai/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ki/kimai/package.nix b/pkgs/by-name/ki/kimai/package.nix
-index 266ba0f87a9e..302b7113662f 100644
+index 302b7113662f..f038f7d3b079 100644
 --- a/pkgs/by-name/ki/kimai/package.nix
 +++ b/pkgs/by-name/ki/kimai/package.nix
-@@ -5,7 +5,7 @@
-   nixosTests,
- }:
- 
--php.buildComposerProject (finalAttrs: {
-+php.buildComposerProject2 (finalAttrs: {
-   pname = "kimai";
-   version = "2.28.0";
- 
-@@ -26,7 +26,6 @@ php.buildComposerProject (finalAttrs: {
-         mbstring
-         pdo
-         tokenizer
--        xml
-         xsl
-         zip
-       ])
-@@ -39,7 +38,7 @@ php.buildComposerProject (finalAttrs: {
-     '';
+@@ -12,7 +12,7 @@ php.buildComposerProject2 (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "kimai";
+     repo = "kimai";
+-    rev = finalAttrs.version;
++    tag = finalAttrs.version;
+     hash = "sha256-z8NyPpaG6wNxQ7SSEdtVM/gFTOzxjclhE/Y++M4wN5I=";
    };
  
--  vendorHash = "sha256-xa0vdlCxKe5QPsqVZ61HcUcxnYYbb7w+Qn3PBEmUkH0=";
-+  vendorHash = "sha256-E0l6eeMlXFmsZ1v27/v4DbbmiINxXf+t2H/Xcr/hocs=";
- 
-   composerNoPlugins = false;
-   composerNoScripts = false;

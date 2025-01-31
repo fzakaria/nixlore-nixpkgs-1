@@ -1,31 +1,28 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] simplesamlphp: switch to tag
-Date: Fri, 31 Jan 2025 20:38:14 +0000
-Message-ID: <378348.patch.47a13a10083c@nixpkgs.nixlore.dev>
-In-Reply-To: <378348@nixpkgs.nixlore.dev>
-References: <378348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] simple-completion-language-server: init at 0-unstable-2025-01-31
+Date: Fri, 31 Jan 2025 20:39:30 +0000
+Message-ID: <378338.rc1937958417@nixpkgs.nixlore.dev>
+In-Reply-To: <378338.patch.7660fca7e3c9@nixpkgs.nixlore.dev>
+References: <378338@nixpkgs.nixlore.dev> <378338.patch.7660fca7e3c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378348/commits/47a13a10083c1ceffabf579308b46e296991d072
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378338#discussion_r1937958417
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/simplesamlphp/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/si/simple-completion-language-server/package.nix b/pkgs/by-name/si/simple-completion-language-server/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    hash = "sha256-ot2h85cn2ID7GAOSJvIeKcC3uUYzS3TWQ4Ql6MzPG50=";
+> +  };
+> +
+> +  cargoHash = "sha256-OuXKiWyHQtVQrpa20SwSYFe38h/Tcu/DypM+65NyVSk=";
+> +
+> +  buildFeatures = lib.optional withCitation [ "citation" ];
+> +
+> +  meta = with lib; {
 
-diff --git a/pkgs/by-name/si/simplesamlphp/package.nix b/pkgs/by-name/si/simplesamlphp/package.nix
-index 4146935f7b5e..835c007c7afe 100644
---- a/pkgs/by-name/si/simplesamlphp/package.nix
-+++ b/pkgs/by-name/si/simplesamlphp/package.nix
-@@ -10,7 +10,7 @@ php.buildComposerProject2 (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "simplesamlphp";
-     repo = "simplesamlphp";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-Qmy9fuZq8MBqvYV6/u3Dg92pHHicuUhdNeB22u4hwwA=";
-   };
- 
+Consider removing `with lib`
+See #208242

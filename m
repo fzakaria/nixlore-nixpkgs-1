@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jenkins: 2.479.2 -> 2.479.3
-Date: Fri, 31 Jan 2025 12:57:29 +0000
-Message-ID: <378266.patch.277b23e2e213@nixpkgs.nixlore.dev>
-In-Reply-To: <378266@nixpkgs.nixlore.dev>
-References: <378266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] jenkins: 2.479.2 -> 2.479.3
+Date: Fri, 31 Jan 2025 12:58:24 +0000
+Message-ID: <378256.c2627263056@nixpkgs.nixlore.dev>
+In-Reply-To: <378256@nixpkgs.nixlore.dev>
+References: <378256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378266/commits/277b23e2e213872472348dfd06c8017e0f57f1a4
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378256#issuecomment-2627263056
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 975fb8eb47e15b77ebbc102577204becf79bf249)
----
- pkgs/by-name/je/jenkins/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/je/jenkins/package.nix b/pkgs/by-name/je/jenkins/package.nix
-index c0f90732706e..560a83553fb5 100644
---- a/pkgs/by-name/je/jenkins/package.nix
-+++ b/pkgs/by-name/je/jenkins/package.nix
-@@ -19,11 +19,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jenkins";
--  version = "2.479.2";
-+  version = "2.479.3";
- 
-   src = fetchurl {
-     url = "https://get.jenkins.io/war-stable/${version}/jenkins.war";
--    hash = "sha256-F3wsAz8NOuQUjmAdD9raYBEtg/JQUh86Cg/ZfLsTjb0=";
-+    hash = "sha256-MEyFkoYNWwPewnyWteiexY/HRPeBYcU/ejRKC/fOkgM=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+The cherry-pick CI check fails because https://github.com/NixOS/nixpkgs/pull/377202 was merged before https://github.com/NixOS/nixpkgs/pull/377332. Dropping this and backporting the original (first) PR instead.

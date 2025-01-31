@@ -1,15 +1,15 @@
-From: "andrew-myer" <andrew-myer@users.noreply.github.com>
+From: "lilith-aster" <lilith-aster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semgrep{,-core}: 1.74.0 -> 1.104.0
-Date: Mon, 27 Jan 2025 23:30:32 +0000
-Message-ID: <355763.c2617129200@nixpkgs.nixlore.dev>
-In-Reply-To: <355763@nixpkgs.nixlore.dev>
-References: <355763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/alist: init
+Date: Fri, 31 Jan 2025 02:07:13 +0000
+Message-ID: <355716.c2626143917@nixpkgs.nixlore.dev>
+In-Reply-To: <355716@nixpkgs.nixlore.dev>
+References: <355716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355763#issuecomment-2617129200
-X-GitHub-Login: andrew-myer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355716#issuecomment-2626143917
+X-GitHub-Login: lilith-aster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running `nixpkgs-review` on the `python312` and `python313` versions separately looks to be working. When `nixpkgs-review` is run for both, the `PYTHONPATH` only has references to the python13 packages.
+Is this pr still active? I'm willing to help.

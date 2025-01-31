@@ -1,15 +1,19 @@
-From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] naps2: 7.4.3 -> 7.5.3 and use non-EOL dotnet
-Date: Fri, 31 Jan 2025 18:25:56 +0000
-Message-ID: <378332.c2628036078@nixpkgs.nixlore.dev>
-In-Reply-To: <378332@nixpkgs.nixlore.dev>
-References: <378332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 1.8.3 -> 1.8.4
+Date: Fri, 31 Jan 2025 18:27:01 +0000
+Message-ID: <378323.r2587511160@nixpkgs.nixlore.dev>
+In-Reply-To: <378323@nixpkgs.nixlore.dev>
+References: <378323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378332#issuecomment-2628036078
-X-GitHub-Login: elfenermarcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378323#pullrequestreview-2587511160
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, someone should close https://github.com/NixOS/nixpkgs/issues/249522 (It seems it wasn't closed when NAPS2 was originally packaged)
+Approved.
+
+tested on x86_64-linux
+
+Reviewed-by: Defelo <Defelo@users.noreply.github.com>

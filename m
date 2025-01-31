@@ -1,15 +1,51 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: use full pathnames in libraries
-Date: Fri, 31 Jan 2025 06:20:36 +0000
-Message-ID: <370526.closed.1738304436@nixpkgs.nixlore.dev>
-In-Reply-To: <370526@nixpkgs.nixlore.dev>
-References: <370526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] av1an: 0.4.3 -> 0.4.4
+Date: Fri, 31 Jan 2025 15:49:58 +0000
+Message-ID: <370509.c2627666005@nixpkgs.nixlore.dev>
+In-Reply-To: <370509@nixpkgs.nixlore.dev>
+References: <370509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370526
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370509#issuecomment-2627666005
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370509`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- av1an
+- av1an-unwrapped
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- av1an
+- av1an-unwrapped
+
+---
+### `x86_64-darwin`
+
+  :x: 2 packages failed to build:
+
+- av1an
+- av1an-unwrapped
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- av1an
+- av1an-unwrapped

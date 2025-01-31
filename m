@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.openstep-plist: 0.4.0 -> 0.5.0
-Date: Fri, 31 Jan 2025 21:31:07 +0000
-Message-ID: <378356.patch.62faa8bc5065@nixpkgs.nixlore.dev>
-In-Reply-To: <378356@nixpkgs.nixlore.dev>
-References: <378356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.equations: 1.3.1+8.20 -> 1.3.1+9.0
+Date: Fri, 31 Jan 2025 21:43:11 +0000
+Message-ID: <378299.c2628449976@nixpkgs.nixlore.dev>
+In-Reply-To: <378299@nixpkgs.nixlore.dev>
+References: <378299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378356/commits/62faa8bc50651d7d6a5e1b451bab2dfc98ba79eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378299#issuecomment-2628449976
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/openstep-plist/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/openstep-plist/default.nix b/pkgs/development/python-modules/openstep-plist/default.nix
-index 775467ef30a6..eca377b4b738 100644
---- a/pkgs/development/python-modules/openstep-plist/default.nix
-+++ b/pkgs/development/python-modules/openstep-plist/default.nix
-@@ -10,13 +10,13 @@
- 
- buildPythonPackage rec {
-   pname = "openstep-plist";
--  version = "0.4.0";
-+  version = "0.5.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "openstep_plist";
-     inherit version;
--    hash = "sha256-RTpWzfU0xvQtJJNNLtf5W8d8PRqKy8GIGkqgYafWAaI=";
-+    hash = "sha256-2vOGZSrghrzosYeExZqCUlI/rKOx3th2u/OTWU2GK3g=";
-   };
- 
-   build-system = [
+Thanks

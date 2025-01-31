@@ -1,12 +1,12 @@
 From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] display3d: init at 0.2.1
-Date: Fri, 31 Jan 2025 23:02:24 +0000
-Message-ID: <365657.rc1938071657@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jan 2025 23:02:45 +0000
+Message-ID: <365657.rc1938072477@nixpkgs.nixlore.dev>
 In-Reply-To: <365657.patch.c569f990dfab@nixpkgs.nixlore.dev>
 References: <365657@nixpkgs.nixlore.dev> <365657.patch.c569f990dfab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365657#discussion_r1938071657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365657#discussion_r1938072477
 X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/di/display3d/package.nix b/pkgs/by-name/di/display3d/package.nix
 > @@ -0,0 +1,27 @@
 > [...]
-> +
 > +rustPlatform.buildRustPackage rec {
 > +  pname = "display3d";
 > +  version = "0.2.0";
@@ -23,8 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchFromGitHub {
 > +    owner = "renpenguin";
 > +    repo = pname;
+> +    rev = "v${version}";
 
 ```suggestion
-    repo = "display3d";
+    tag = "v${version}";
 ```
-See #277994

@@ -1,38 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python312Packages.llama-index-vector-stores-postgres: 0.4.1 -> 0.4.2
-Date: Sat, 01 Feb 2025 11:55:23 +0000
-Message-ID: <378532.patch.e4e03c37ca47@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python312Packages.llama-index-readers-file: 0.4.3 -> 0.4.4
+Date: Sat, 01 Feb 2025 11:55:24 +0000
+Message-ID: <378532.patch.daa0f69998ce@nixpkgs.nixlore.dev>
 In-Reply-To: <378532@nixpkgs.nixlore.dev>
 References: <378532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378532/commits/e4e03c37ca47911a468dc1f1b507ab64670d8221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378532/commits/daa0f69998ce8d88b83261768f979466763147d4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../llama-index-vector-stores-postgres/default.nix            | 4 ++--
+ .../python-modules/llama-index-readers-file/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix b/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix
-index 32e3900c97d1..ac33f12511f8 100644
---- a/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix
-+++ b/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/development/python-modules/llama-index-readers-file/default.nix b/pkgs/development/python-modules/llama-index-readers-file/default.nix
+index 45aa2dad93e8..e02618898251 100644
+--- a/pkgs/development/python-modules/llama-index-readers-file/default.nix
++++ b/pkgs/development/python-modules/llama-index-readers-file/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "llama-index-vector-stores-postgres";
--  version = "0.4.1";
-+  version = "0.4.2";
+   pname = "llama-index-readers-file";
+-  version = "0.4.3";
++  version = "0.4.4";
    pyproject = true;
  
+   disabled = pythonOlder "3.8";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "llama_index_vector_stores_postgres";
+     pname = "llama_index_readers_file";
      inherit version;
--    hash = "sha256-4bbjXMH4T/BRJ/l+vDOYqbv2nn0HE9953h4qFRXFlXQ=";
-+    hash = "sha256-RxmlwcxPmqc4ILzG0112Pp16960Lbf2113aDavDqDgA=";
+-    hash = "sha256-B1FL6+185DHBs++SedCao9G7qONC1mGGCgMzVbmPszo=";
++    hash = "sha256-4Haz+h5o7qFZTUfOwfZLOE+2Bn8ml8qKriK0ohrSfKc=";
    };
  
-   pythonRemoveDeps = [ "psycopg2-binary" ];
+   pythonRelaxDeps = [

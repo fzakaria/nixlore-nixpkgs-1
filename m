@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cups-brother-dcpl3550cdw: init at 1.0.2-0
-Date: Fri, 31 Jan 2025 23:45:02 +0000
-Message-ID: <368205.c2628577868@nixpkgs.nixlore.dev>
-In-Reply-To: <368205@nixpkgs.nixlore.dev>
-References: <368205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pgrouting: 3.7.0 -> 3.7.1
+Date: Sat, 01 Feb 2025 10:04:20 +0000
+Message-ID: <368227.c2628886402@nixpkgs.nixlore.dev>
+In-Reply-To: <368227@nixpkgs.nixlore.dev>
+References: <368227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368205#issuecomment-2628577868
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368227#issuecomment-2628886402
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2225
+Successfully created backport PR for `release-24.11`:
+- #378486

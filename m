@@ -1,15 +1,17 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeroad: 0.0.26 -> 0.27.0
-Date: Sat, 01 Feb 2025 13:03:26 +0000
-Message-ID: <378176.c2628945746@nixpkgs.nixlore.dev>
-In-Reply-To: <378176@nixpkgs.nixlore.dev>
-References: <378176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] av1an: 0.4.3 -> 0.4.4
+Date: Sat, 01 Feb 2025 13:05:50 +0000
+Message-ID: <378541.r2588335265@nixpkgs.nixlore.dev>
+In-Reply-To: <378541@nixpkgs.nixlore.dev>
+References: <378541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378176#issuecomment-2628945746
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378541#pullrequestreview-2588335265
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did some testing and was able to play a full game. The editor also loaded without any issues for me.
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

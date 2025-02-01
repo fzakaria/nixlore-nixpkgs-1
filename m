@@ -1,12 +1,12 @@
 From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mautrix-slack: init at 0.1.4
-Date: Sat, 01 Feb 2025 15:01:26 +0000
-Message-ID: <358856.rc1938289155@nixpkgs.nixlore.dev>
+Date: Sat, 01 Feb 2025 15:05:40 +0000
+Message-ID: <358856.rc1938289747@nixpkgs.nixlore.dev>
 In-Reply-To: <358856.patch.5837cd48c2d5@nixpkgs.nixlore.dev>
 References: <358856@nixpkgs.nixlore.dev> <358856.patch.5837cd48c2d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358856#discussion_r1938289155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358856#discussion_r1938289747
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ma/mautrix-slack/package.nix b/pkgs/by-name/ma/mautrix-slack/package.nix
 > @@ -0,0 +1,51 @@
-> +{
-> +  lib,
-> +  buildGoModule,
-> +  fetchFromGitHub,
-> +  olm,
-> +  nix-update-script,
-> +  testers,
-> +  mautrix-slack,
+> [...]
+> +  tags = lib.optional withGoolm "goolm";
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +  };
+> +
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgramArg = [ "--version" ];
 
 ```suggestion
+  versionCheckProgramArg = [ "--version" ];
+  doInstallCheck = true;
 ```
 
-not used anymore
+otherwise the `versionCheckHook` is not executed

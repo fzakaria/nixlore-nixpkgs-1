@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uxn: 1.0-unstable-2025-01-19 -> 1.0-unstable-2025-01-31
-Date: Sat, 01 Feb 2025 18:59:46 +0000
-Message-ID: <378607.patch.84b88765431b@nixpkgs.nixlore.dev>
-In-Reply-To: <378607@nixpkgs.nixlore.dev>
-References: <378607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] privatebin: 1.7.5 -> 1.7.6 and refactor
+Date: Sat, 01 Feb 2025 19:06:05 +0000
+Message-ID: <378559.rc1938327968@nixpkgs.nixlore.dev>
+In-Reply-To: <378559.patch.eaebf07e0329@nixpkgs.nixlore.dev>
+References: <378559@nixpkgs.nixlore.dev> <378559.patch.eaebf07e0329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378607/commits/84b88765431b057da94aabf950bed8c0f83128a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378559#discussion_r1938327968
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ux/uxn/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/pr/privatebin/package.nix b/pkgs/by-name/pr/privatebin/package.nix
+> @@ -22,13 +24,19 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+> +  passthru = {
+> +    tests = nixosTests.privatebin;
+> +    updateScript = nix-update-script { };
+> +  };
+>  
+>    meta = {
+>      changelog = "https://github.com/PrivateBin/PrivateBin/releases/tag/${finalAttrs.version}";
+>      description = "Minimalist, open source online pastebin where the server has zero knowledge of pasted data.";
 
-diff --git a/pkgs/by-name/ux/uxn/package.nix b/pkgs/by-name/ux/uxn/package.nix
-index 71c8870d12c6..c501306b1a02 100644
---- a/pkgs/by-name/ux/uxn/package.nix
-+++ b/pkgs/by-name/ux/uxn/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "uxn";
--  version = "1.0-unstable-2025-01-19";
-+  version = "1.0-unstable-2025-01-31";
- 
-   src = fetchFromSourcehut {
-     owner = "~rabbits";
-     repo = "uxn";
--    rev = "e2ab8811f85d8420e580dec08c53fe588ba96f05";
--    hash = "sha256-/1I//qyz8VbLPSuJbVYNeVKQjwMHKK/ojO57F6qrIAY=";
-+    rev = "5829f7da504f77dbc44037250871befd64da79b3";
-+    hash = "sha256-7dXHcIFw3knxuib1BbdLyF+LNdBrFAQMNQkk+S5XmlY=";
-   };
- 
-   outputs = [
+```suggestion
+    description = "Minimalist, open source online pastebin where the server has zero knowledge of pasted data";
+```

@@ -1,47 +1,67 @@
-From: "qxrein" <qxrein@users.noreply.github.com>
+From: "rein" <manavrj.07@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adwaita-fonts: init at v48.2
-Date: Sat, 01 Feb 2025 21:01:28 +0000
-Message-ID: <378641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adwaita-fonts: init at v48.2
+Date: Sat, 01 Feb 2025 21:01:29 +0000
+Message-ID: <378641.patch.42d5c4966534@nixpkgs.nixlore.dev>
+In-Reply-To: <378641@nixpkgs.nixlore.dev>
+References: <378641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378641/commits/42d5c4966534e768e9db3218a78654da0f908644
 X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-RESOLVES #378562
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ad/adwaita-fonts/package.nix | 42 +++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/ad/adwaita-fonts/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378641
-base-commit: ff42a4a321f57ad20e34be90c190d4e8caa10d47
+diff --git a/pkgs/by-name/ad/adwaita-fonts/package.nix b/pkgs/by-name/ad/adwaita-fonts/package.nix
+new file mode 100644
+index 000000000000..9eb7280d2c0b
+--- /dev/null
++++ b/pkgs/by-name/ad/adwaita-fonts/package.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  pkg-config,
++  meson,
++  ninja,
++  glib,
++  gnome-common,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "adwaita-fonts";
++  version = "48.2";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "GNOME";
++    repo = "adwaita-fonts";
++    tag = "${finalAttrs.version}";
++    hash = "sha256-rXr4U5k0MUz766F5kVssZfM6Ra/hQOe/HLpGss2aZuo=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++    meson
++    ninja
++  ];
++
++  buildInputs = [
++    glib
++    gnome-common
++  ];
++
++  meta = {
++    description = "Adwaita Sans, a variation of Inter, and Adwaita Mono, Iosevka customized to match Inter";
++    homepage = "https://gitlab.gnome.org/GNOME/adwaita-fonts";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++    maintainers = [ lib.maintainers.qxrein ];
++  };
++})

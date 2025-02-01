@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snipe-it: 7.1.15 -> 7.1.16
-Date: Sat, 01 Feb 2025 16:41:42 +0000
-Message-ID: <378576.patch.a758eef1f6ce@nixpkgs.nixlore.dev>
-In-Reply-To: <378576@nixpkgs.nixlore.dev>
-References: <378576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/labeler-no-sync: fix backport labelling
+Date: Sat, 01 Feb 2025 16:45:19 +0000
+Message-ID: <378567.c2629022692@nixpkgs.nixlore.dev>
+In-Reply-To: <378567@nixpkgs.nixlore.dev>
+References: <378567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378576/commits/a758eef1f6ce4666f7e3e5a2888c823eba659ed0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378567#issuecomment-2629022692
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snipe-it/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/sn/snipe-it/package.nix b/pkgs/by-name/sn/snipe-it/package.nix
-index 126f51cdfc57..b3e0d3de2074 100644
---- a/pkgs/by-name/sn/snipe-it/package.nix
-+++ b/pkgs/by-name/sn/snipe-it/package.nix
-@@ -8,16 +8,16 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "snipe-it";
--  version = "7.1.15";
-+  version = "7.1.16";
- 
-   src = fetchFromGitHub {
-     owner = "snipe";
-     repo = "snipe-it";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-+MMu42HsaIqNKcIJAyBI40AqQIpOPK0ZMtAAd/EflT4=";
-+    hash = "sha256-TGa/zI1hpF17EdyohGo4Lu+yAiF2gp6ZQACk7Tqq880=";
-   };
- 
--  vendorHash = "sha256-9qnEsI5R28aqMNE7KbvOp9Kev+JNXvIsDIbPyAa41Go=";
-+  vendorHash = "sha256-jINYWbQ2jdYbG9YdP2elqm9Zk5X8/ksUZqLHkH/l6Gw=";
- 
-   postInstall = ''
-     snipe_it_out="$out/share/php/snipe-it"
+Nah I think it was just for cosmetic reasons (why hide OWNERS in a dotfile?), so this seems fine.

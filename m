@@ -1,36 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xwax: init at version 1.9
-Date: Sat, 01 Feb 2025 13:15:49 +0000
-Message-ID: <377421.rc1938274376@nixpkgs.nixlore.dev>
-In-Reply-To: <377421.patch.d8fbfa958a28@nixpkgs.nixlore.dev>
-References: <377421@nixpkgs.nixlore.dev> <377421.patch.d8fbfa958a28@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyradio: 0.9.3.11.3 -> 0.9.3.11.4
+Date: Sat, 01 Feb 2025 14:16:45 +0000
+Message-ID: <377411.r2588344972@nixpkgs.nixlore.dev>
+In-Reply-To: <377411@nixpkgs.nixlore.dev>
+References: <377411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377421#discussion_r1938274376
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377411#pullrequestreview-2588344972
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xw/xwax/package.nix b/pkgs/by-name/xw/xwax/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +  meta = with lib; {
-> +    homepage = "https://xwax.org";
-> +    description = "Digital vinyl on Linux";
-> +    mainProgram = "xwax";
-> +    license = licenses.gpl3Only;
-> +    maintainers = with maintainers; [ obsoleszenz ];
-> +    platforms = platforms.linux;
-> +  };
+Approved.
 
-```suggestion
-  meta = {
-    homepage = "https://xwax.org";
-    description = "Digital vinyl on Linux";
-    mainProgram = "xwax";
-    license = lib.licenses.gpl3Only;
-    maintainers = with lib.maintainers; [ obsoleszenz ];
-    platforms = lib.platforms.linux;
-  };
-```
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>

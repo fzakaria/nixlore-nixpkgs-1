@@ -1,25 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owncloud-client: 5.3.1 -> 5.3.2
-Date: Sat, 01 Feb 2025 20:13:10 +0000
-Message-ID: <378553.rc1938337929@nixpkgs.nixlore.dev>
-In-Reply-To: <378553.patch.a9c69c0691f2@nixpkgs.nixlore.dev>
-References: <378553@nixpkgs.nixlore.dev> <378553.patch.a9c69c0691f2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trdsql: init at 1.1.0
+Date: Sat, 01 Feb 2025 20:13:40 +0000
+Message-ID: <378213.rc1938337970@nixpkgs.nixlore.dev>
+In-Reply-To: <378213.patch.6f8174705943@nixpkgs.nixlore.dev>
+References: <378213@nixpkgs.nixlore.dev> <378213.patch.6f8174705943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378553#discussion_r1938337929
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378213#discussion_r1938337970
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ow/owncloud-client/package.nix b/pkgs/by-name/ow/owncloud-client/package.nix
-> @@ -2,29 +2,33 @@
->    lib,
->    stdenv,
->    fetchFromGitHub,
-> +  nix-update-script,
-> +  # qt
-> +  qt6,
-> +  qt6Packages,
+> diff --git a/pkgs/by-name/tr/trdsql/package.nix b/pkgs/by-name/tr/trdsql/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +
+> +    runHook postInstallCheck
+> +  '';
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "CLI tool that can execute SQL queries on CSV, LTSV, JSON, YAML and TBLN. Can output to various formats.";
 
-Can we only use one of those?
+Please change so that it fits the [conventions](https://nixos.org/manual/nixpkgs/stable/#var-meta-description)

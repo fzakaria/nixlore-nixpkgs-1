@@ -1,59 +1,30 @@
 From: "Greg Hellings" <greg.hellings@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] kiwix: 2.3.1-unstable-2024-02-20 -> 2.4.1
-Date: Sat, 01 Feb 2025 08:22:34 +0000
-Message-ID: <378470.patch.0190871d6cb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] kiwix: add greg as maintainer
+Date: Sat, 01 Feb 2025 08:22:35 +0000
+Message-ID: <378470.patch.b54190fc3a5a@nixpkgs.nixlore.dev>
 In-Reply-To: <378470@nixpkgs.nixlore.dev>
 References: <378470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/0190871d6cb51a76288f8570cc43f1342421f5e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/b54190fc3a5a0ac9dceadb0dc6e38ee0b89f431c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/kiwix/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/kiwix/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/kiwix/default.nix b/pkgs/applications/misc/kiwix/default.nix
-index 2c9eafb16c11..bc78318d075e 100644
+index bc78318d075e..bb52de44c15d 100644
 --- a/pkgs/applications/misc/kiwix/default.nix
 +++ b/pkgs/applications/misc/kiwix/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   mkDerivation,
-   fetchFromGitHub,
-+  nix-update-script,
-   libkiwix,
-   pkg-config,
-   qmake,
-@@ -12,15 +13,15 @@
-   aria2,
- }:
- 
--mkDerivation {
-+mkDerivation rec {
-   pname = "kiwix";
--  version = "2.3.1-unstable-2024-02-20";
-+  version = "2.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "kiwix";
-     repo = "kiwix-desktop";
--    rev = "17ac566b07814aefb1decf108e4ba6d7ad9ef7bc";
--    hash = "sha256-BZzFnQE8/dyZkpY0X3zZ6yC6yLZ002Q/RoDzEhSOa/g=";
-+    rev = version;
-+    hash = "sha256-B3RcYr/b8pZTJV35BWuqmWbq+C2WkkcwBR0oNaUXPRw=";
+@@ -49,6 +49,6 @@ mkDerivation rec {
+     homepage = "https://kiwix.org";
+     license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+-    maintainers = [ ];
++    maintainers = with maintainers; [ greg ];
    };
- 
-   nativeBuildInputs = [
-@@ -40,6 +41,8 @@ mkDerivation {
-     "--prefix PATH : ${lib.makeBinPath [ aria2 ]}"
-   ];
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = with lib; {
-     description = "Offline reader for Web content";
-     mainProgram = "kiwix-desktop";
+ }

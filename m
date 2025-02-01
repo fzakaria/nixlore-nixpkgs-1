@@ -1,50 +1,54 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python312Packages.aiowithings: migrate to pytest-cov-stub
-Date: Sat, 01 Feb 2025 08:22:22 +0000
-Message-ID: <378470.patch.fbd6497301e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python312Packages.censys: migrate to pytest-cov-stub
+Date: Sat, 01 Feb 2025 08:22:23 +0000
+Message-ID: <378470.patch.e6c34cc6ccb8@nixpkgs.nixlore.dev>
 In-Reply-To: <378470@nixpkgs.nixlore.dev>
 References: <378470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/fbd6497301e829d6819c61b52ab4d52af11d3656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/e6c34cc6ccb8182c71bf76d291f43ee181ede268
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiowithings/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/censys/default.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiowithings/default.nix b/pkgs/development/python-modules/aiowithings/default.nix
-index abf160e603dc..527072eb4824 100644
---- a/pkgs/development/python-modules/aiowithings/default.nix
-+++ b/pkgs/development/python-modules/aiowithings/default.nix
-@@ -6,6 +6,7 @@
-   fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/censys/default.nix b/pkgs/development/python-modules/censys/default.nix
+index e06a37721a53..62defd84ef41 100644
+--- a/pkgs/development/python-modules/censys/default.nix
++++ b/pkgs/development/python-modules/censys/default.nix
+@@ -8,6 +8,7 @@
+   parameterized,
    poetry-core,
-   pytest-asyncio,
+   pytest-mock,
 +  pytest-cov-stub,
    pytestCheckHook,
    pythonOlder,
-   syrupy,
-@@ -26,11 +27,6 @@ buildPythonPackage rec {
-     hash = "sha256-YC1rUyPXWbJ/xfUus5a7vw44gw7PIAdwhrUstXB/+nI=";
+   requests,
+@@ -30,14 +31,7 @@ buildPythonPackage rec {
+     hash = "sha256-OP7+jSt4xS71Kcjy5hFzeZ5rlTPtDx22rPr3UwjI5dk=";
    };
  
 -  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace "--cov" ""
+-    substituteInPlace pytest.ini \
+-      --replace-fail "--cov" ""
 -  '';
 -
-   build-system = [ poetry-core ];
+-  build-system = [
+-    poetry-core
+-  ];
++  build-system = [ poetry-core ];
  
    dependencies = [
-@@ -41,6 +37,7 @@ buildPythonPackage rec {
+     argcomplete
+@@ -50,6 +44,7 @@ buildPythonPackage rec {
    nativeCheckInputs = [
-     aioresponses
-     pytest-asyncio
+     parameterized
+     pytest-mock
 +    pytest-cov-stub
      pytestCheckHook
-     syrupy
-   ];
+     requests-mock
+     responses

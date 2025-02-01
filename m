@@ -1,21 +1,17 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Cross-reference roles syntax doc & implementation
-Date: Fri, 31 Jan 2025 22:54:37 +0000
-Message-ID: <374035.r2588016596@nixpkgs.nixlore.dev>
-In-Reply-To: <374035@nixpkgs.nixlore.dev>
-References: <374035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] workflows: switch to NIXPKGS_CI specific variables
+Date: Sat, 01 Feb 2025 11:28:02 +0000
+Message-ID: <373935.c2628913928@nixpkgs.nixlore.dev>
+In-Reply-To: <373935@nixpkgs.nixlore.dev>
+References: <373935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374035#pullrequestreview-2588016596
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373935#issuecomment-2628913928
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> As this is not backported, this action now fails with (some?) backport PRs after they're merged:
 
-Looks good, at least not wrong - I'm not an expert on this code. 
-
-Not exactly sure, but the long term correct way to do this may be some sort of auto generation of docs, but that would likely require tearing apart all of the code.
-
-Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
+I had the same errors on every backport PR I did. After doing the backport of this in #378508, those seem to be gone now.

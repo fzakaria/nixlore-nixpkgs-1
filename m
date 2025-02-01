@@ -1,20 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] postgresqlPackages.citus: 12.1.6 -> 13.0.0
-Date: Sat, 01 Feb 2025 10:03:05 +0000
-Message-ID: <378485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.citus: 12.1.6 -> 13.0.0
+Date: Sat, 01 Feb 2025 10:03:06 +0000
+Message-ID: <378485.patch.ab0ac618ddc4@nixpkgs.nixlore.dev>
+In-Reply-To: <378485@nixpkgs.nixlore.dev>
+References: <378485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378485/commits/ab0ac618ddc4a038be129cc255aad4a78b12124f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #377681.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit fd574fbfc4818f5820c6865742ba7dd2bf87b841)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/378485
-base-commit: 90ba8b09f3e1122996a074dddf6d5f713ea16c57
+ pkgs/servers/sql/postgresql/ext/citus.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/ext/citus.nix b/pkgs/servers/sql/postgresql/ext/citus.nix
+index ec5aa5f90fcf..7877f48a7620 100644
+--- a/pkgs/servers/sql/postgresql/ext/citus.nix
++++ b/pkgs/servers/sql/postgresql/ext/citus.nix
+@@ -10,13 +10,13 @@
+ 
+ buildPostgresqlExtension rec {
+   pname = "citus";
+-  version = "12.1.6";
++  version = "13.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "citusdata";
+     repo = "citus";
+     rev = "v${version}";
+-    hash = "sha256-PYABH4e5Wp5hMvEQMRHjPL7gDVu8Wud6d+BzrBBMjIQ=";
++    hash = "sha256-1if/rYMQV1RG4ZkjqTFuFYu5f1JhJiMF4rCVo8gp7+8=";
+   };
+ 
+   buildInputs = [

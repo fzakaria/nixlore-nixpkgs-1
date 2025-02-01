@@ -1,49 +1,28 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zed-editor: 0.171.4 -> 0.171.6
-Date: Sat, 01 Feb 2025 19:22:39 +0000
-Message-ID: <378610.patch.f390e8571cf7@nixpkgs.nixlore.dev>
-In-Reply-To: <378610@nixpkgs.nixlore.dev>
-References: <378610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] privatebin: 1.7.5 -> 1.7.6 and refactor
+Date: Sat, 01 Feb 2025 19:24:04 +0000
+Message-ID: <378559.rc1938330564@nixpkgs.nixlore.dev>
+In-Reply-To: <378559.patch.eaebf07e0329@nixpkgs.nixlore.dev>
+References: <378559@nixpkgs.nixlore.dev> <378559.patch.eaebf07e0329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378610/commits/f390e8571cf74a8bdfe258cc8794099f98316a00
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378559#discussion_r1938330564
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zed-editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/pr/privatebin/package.nix b/pkgs/by-name/pr/privatebin/package.nix
+> @@ -22,13 +24,19 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+>  
+>    meta = {
+>      changelog = "https://github.com/PrivateBin/PrivateBin/releases/tag/${finalAttrs.version}";
+>      description = "Minimalist, open source online pastebin where the server has zero knowledge of pasted data.";
+>      homepage = "https://privatebin.info";
+> -    license = lib.licenses.gpl2;
+> -    maintainers = [ lib.maintainers.savyajha ];
+> +    license = lib.licenses.gpl2Only;
 
-diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index b8371f5690f1..e13019f528be 100644
---- a/pkgs/by-name/ze/zed-editor/package.nix
-+++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -95,7 +95,7 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "zed-editor";
--  version = "0.171.4";
-+  version = "0.171.6";
- 
-   outputs = [ "out" ] ++ lib.optional buildRemoteServer "remote_server";
- 
-@@ -103,7 +103,7 @@ rustPlatform.buildRustPackage rec {
-     owner = "zed-industries";
-     repo = "zed";
-     tag = "v${version}";
--    hash = "sha256-DeZHXU106uqCyqjdF+rMdnFifra9ug9Dzosg+PcD8Nw=";
-+    hash = "sha256-OQE/6bNGogcDpZOEUXq33E98/t1HKelTTX48X4wo2MI=";
-   };
- 
-   patches = [
-@@ -123,7 +123,7 @@ rustPlatform.buildRustPackage rec {
-   '';
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-uB6CM3KSr57sfbh81rXBhNq8LChme5+WHVIjwZrSso4=";
-+  cargoHash = "sha256-lucQTqTc63a3HvqwWVosqxMzy4TgC+Mj77rFzVbwBR8=";
- 
-   nativeBuildInputs =
-     [
+The license of `privatebin` seems to be `zlib`. Additionally I think GPLv2, MIT, BSD3, Apache 2 and CC-BY should be included because the dependencies are directly included in the repo and this package.
+https://github.com/PrivateBin/PrivateBin/blob/master/LICENSE.md

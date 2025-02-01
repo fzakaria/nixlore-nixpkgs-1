@@ -1,234 +1,64 @@
-From: "Linus Karl" <linus@lotz.li>
+From: "dasehak" <dasehak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] indilib, indi-3rdparty: 2.1.1 -> 2.1.2.1
-Date: Sat, 01 Feb 2025 14:48:00 +0000
-Message-ID: <378557.patch.0e7f27aa1921@nixpkgs.nixlore.dev>
-In-Reply-To: <378557@nixpkgs.nixlore.dev>
-References: <378557@nixpkgs.nixlore.dev>
+Subject: Package request: privacybrowser
+Date: Sat, 01 Feb 2025 14:50:24 +0000
+Message-ID: <378558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378557/commits/0e7f27aa1921b172187c839627e205d821486a7b
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378558
+X-GitHub-Login: dasehak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/astronomy/indilib/default.nix     | 63 ++++++++++---------
- .../astronomy/indilib/indi-3rdparty.nix       | 47 ++++++++++----
- 2 files changed, 69 insertions(+), 41 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/libraries/science/astronomy/indilib/default.nix b/pkgs/development/libraries/science/astronomy/indilib/default.nix
-index e318aa231345..405f12dc34b0 100644
---- a/pkgs/development/libraries/science/astronomy/indilib/default.nix
-+++ b/pkgs/development/libraries/science/astronomy/indilib/default.nix
-@@ -1,32 +1,33 @@
--{ stdenv
--, lib
--, fetchFromGitHub
--, bash
--, cmake
--, cfitsio
--, libusb1
--, kmod
--, zlib
--, boost
--, libev
--, libnova
--, curl
--, libjpeg
--, gsl
--, fftw
--, gtest
--, indi-full
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  bash,
-+  cmake,
-+  cfitsio,
-+  libusb1,
-+  kmod,
-+  zlib,
-+  boost,
-+  libev,
-+  libnova,
-+  curl,
-+  libjpeg,
-+  gsl,
-+  fftw,
-+  gtest,
-+  indi-full,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "indilib";
--  version = "2.1.1";
-+  version = "2.1.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "indilib";
-     repo = "indi";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-S9FXa+yBA4IYPOiiFkLUNdEFZPraVV5vjtgwDQ/FbNY=";
-+    hash = "sha256-EaLmwPyoQfdTUURKb6bBhg9kz7wSEzRdH3QQkayJDjA=";
-   };
- 
-   nativeBuildInputs = [
-@@ -46,13 +47,15 @@ stdenv.mkDerivation (finalAttrs: {
-     fftw
-   ];
- 
--  cmakeFlags = [
--    "-DCMAKE_INSTALL_LIBDIR=lib"
--    "-DUDEVRULES_INSTALL_DIR=lib/udev/rules.d"
--  ] ++ lib.optional finalAttrs.finalPackage.doCheck [
--    "-DINDI_BUILD_UNITTESTS=ON"
--    "-DINDI_BUILD_INTEGTESTS=ON"
--  ];
-+  cmakeFlags =
-+    [
-+      "-DCMAKE_INSTALL_LIBDIR=lib"
-+      "-DUDEVRULES_INSTALL_DIR=lib/udev/rules.d"
-+    ]
-+    ++ lib.optional finalAttrs.finalPackage.doCheck [
-+      "-DINDI_BUILD_UNITTESTS=ON"
-+      "-DINDI_BUILD_INTEGTESTS=ON"
-+    ];
- 
-   checkInputs = [ gtest ];
- 
-@@ -81,7 +84,11 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Implementation of the INDI protocol for POSIX operating systems";
-     changelog = "https://github.com/indilib/indi/releases/tag/v${finalAttrs.version}";
-     license = licenses.lgpl2Plus;
--    maintainers = with maintainers; [ hjones2199 sheepforce returntoreality ];
-+    maintainers = with maintainers; [
-+      hjones2199
-+      sheepforce
-+      returntoreality
-+    ];
-     platforms = platforms.unix;
-   };
- })
-diff --git a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
-index f009aef6d5d4..91cf70ffc4ab 100644
---- a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
-+++ b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
-@@ -45,7 +45,7 @@ let
-     owner = "indilib";
-     repo = "indi-3rdparty";
-     rev = "v${indilib.version}";
--    hash = "sha256-J9WPoaULH6UXL1q1O76+IDW97ydQWkHIID6n7wvOdE4=";
-+    hash = "sha256-WYvinfAbMxgF5Q9iB/itQTMsVmG83lY45JriUo3kzFg=";
-   };
- 
-   buildIndi3rdParty =
-@@ -172,8 +172,9 @@ let
- 
-     postPatch = ''
-       substituteInPlace 99-asi.rules \
--        --replace-fail "/bin/echo" "${coreutils}/bin/echo" \
--        --replace-fail "/bin/sh" "${bash}/bin/sh"
-+        --replace-fail "/bin/echo" "${lib.getBin coreutils}/bin/echo" \
-+        --replace-fail "/bin/sh" "${lib.getExe bash}" \
-+        --replace-fail "/bin/chmod" "${lib.getBin coreutils}/bin/chmod"
-     '';
- 
-     buildInputs = [
-@@ -350,8 +351,8 @@ let
-     pname = "libplayerone";
-     postPatch = ''
-       substituteInPlace 99-player_one_astronomy.rules \
--        --replace-fail "/bin/echo" "${coreutils}/bin/echo" \
--        --replace-fail "/bin/sh" "${bash}/bin/sh"
-+        --replace-fail "/bin/echo" "${lib.getBin coreutils}/bin/echo" \
-+        --replace-fail "/bin/sh" "${lib.getExe bash}"
-     '';
- 
-     buildInputs = [
-@@ -376,7 +377,7 @@ let
-       substituteInPlace 85-qhyccd.rules \
-         --replace-fail "/sbin/fxload" "${fxload}/sbin/fxload" \
-         --replace-fail "/lib/firmware" "$out/lib/firmware" \
--        --replace-fail "/bin/sleep" "${coreutils}/bin/sleep"
-+        --replace-fail "/bin/sleep" "${lib.getBin coreutils}/bin/sleep"
- 
-       sed -e 's|-D $env{DEVNAME}|-p $env{BUSNUM},$env{DEVNUM}|' -i 85-qhyccd.rules
-     '';
-@@ -464,6 +465,15 @@ let
-     };
-   };
- 
-+  libsvbonycam = buildIndi3rdParty {
-+    pname = "libsvbonycam";
-+    nativeBuildInputs = [ autoPatchelfHook ];
-+    meta = with lib; {
-+      license = lib.licenses.unfreeRedistributable;
-+      platforms = with platforms; x86_64 ++ aarch64 ++ arm;
-+    };
-+  };
-+
-   libtoupcam = buildIndi3rdParty {
-     pname = "libtoupcam";
-     nativeBuildInputs = [ autoPatchelfHook ];
-@@ -490,12 +500,21 @@ in
-     buildInputs = [ indilib ];
-   };
- 
--  # libahc-xc needs libdfu, which is not packaged
--  # indi-ahp-xc = buildIndi3rdParty {
--  #   pname = "indi-ahp-xc";
--  #   buildInputs = [ cfitsio indilib libahp-xc libnova zlib ];
--  #   meta.platforms = libahp-xc.meta.platforms;
--  # };
-+  indi-ahp-xc = buildIndi3rdParty {
-+    pname = "indi-ahp-xc";
-+    buildInputs = [
-+      cfitsio
-+      indilib
-+      libahp-xc
-+      libnova
-+      zlib
-+    ];
-+    meta = {
-+      platforms = libahp-xc.meta.platforms;
-+      # libahc-xc needs libdfu, which is not packaged
-+      broken = true;
-+    };
-+  };
- 
-   indi-aok = buildIndi3rdParty {
-     pname = "indi-aok";
-@@ -762,7 +781,6 @@ in
-     meta.platforms = libinovasdk.meta.platforms;
-   };
- 
--  # broken, wants rpicam-apps
-   indi-libcamera = buildIndi3rdParty {
-     pname = "indi-libcamera";
-     buildInputs = [
-@@ -778,6 +796,7 @@ in
-       zlib
-     ];
-     meta.platforms = [ ];
-+    # broken, wants rpicam-apps
-     meta.broken = true;
-   };
- 
-@@ -879,6 +898,7 @@ in
-       cfitsio
-       indilib
-       libraw
-+      libjpeg
-       zlib
-     ];
-     propagatedBuildInputs = [
-@@ -1041,6 +1061,7 @@ in
-       libogmacam
-       libomegonprocam
-       libstarshootg
-+      libsvbonycam
-       libtoupcam
-       libtscam
-     ];
+- Unstable (25.05)
+
+### Describe the package
+
+Privacy Browser PC is an open source web browser focused on user privacy based on Qt WebEgnine. It is released under the GPLv3+ license. The source code can be viewed at gitweb.stoutner.com.
+
+Privacy Browser has two primary goals:
+1. Minimize the data that is sent to the internet.
+2. Minimize the data that is stored on the device.
+
+### Upstream homepage
+
+https://www.stoutner.com/privacy-browser-pc/
+
+### Source URL
+
+https://gitweb.stoutner.com/?p=PrivacyBrowserPC.git;a=summary
+
+### License
+
+GPLv3+ license
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/378558

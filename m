@@ -1,37 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] glamoroustoolkit: 1.1.13 -> 1.1.14
-Date: Sat, 01 Feb 2025 08:21:13 +0000
-Message-ID: <378470.patch.c7c018b085ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] ets: 0.3.0 -> 0.3.1
+Date: Sat, 01 Feb 2025 08:21:14 +0000
+Message-ID: <378470.patch.25db02aa1af8@nixpkgs.nixlore.dev>
 In-Reply-To: <378470@nixpkgs.nixlore.dev>
 References: <378470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/c7c018b085ed4386f0b907063d16195fb161d80e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/25db02aa1af819e73800bb5e74231fdbe260be33
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gl/glamoroustoolkit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/et/ets/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gl/glamoroustoolkit/package.nix b/pkgs/by-name/gl/glamoroustoolkit/package.nix
-index 6401cabf738f..2082c57b49a0 100644
---- a/pkgs/by-name/gl/glamoroustoolkit/package.nix
-+++ b/pkgs/by-name/gl/glamoroustoolkit/package.nix
-@@ -29,12 +29,12 @@
+diff --git a/pkgs/by-name/et/ets/package.nix b/pkgs/by-name/et/ets/package.nix
+index d2ae7d35c340..66ed5045dd61 100644
+--- a/pkgs/by-name/et/ets/package.nix
++++ b/pkgs/by-name/et/ets/package.nix
+@@ -7,16 +7,16 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "glamoroustoolkit";
--  version = "1.1.13";
-+  version = "1.1.14";
+ buildGoModule rec {
+   pname = "ets";
+-  version = "0.3.0";
++  version = "0.3.1";
  
-   src = fetchzip {
-     url = "https://github.com/feenkcom/gtoolkit-vm/releases/download/v${finalAttrs.version}/GlamorousToolkit-x86_64-unknown-linux-gnu.zip";
-     stripRoot = false;
--    hash = "sha256-2Rr5x7gVwyksJ19t6Ho8UQGbTmv0yvZuZou1FTfHUbE=";
-+    hash = "sha256-3W3UgJiXN2ryL5MXkf7ZMtlBndp8Iy7jP2CfSWm4c9s=";
+   src = fetchFromGitHub {
+     owner = "gdubicki";
+     repo = "ets";
+     rev = "v${version}";
+-    hash = "sha256-PowJ3ig8TfGx9P/PJPVBL8GsMh+gGZVt9l4Rf7Mqk00=";
++    hash = "sha256-LnNd4rAMJliWKbL4uVl11BAa9FPUcLwVSWnFe1vEk7g=";
    };
  
-   nativeBuildInputs = [
+-  vendorHash = "sha256-XHgdiXdp9aNEAc/Apvb64ExnpywjddWOw1scNKy+ico=";
++  vendorHash = "sha256-lzukgI/7gxlWHY81MkK1CzpUUaZ4B+4xZ0RSZUpL62c=";
+ 
+   ldflags = [
+     "-s"

@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] socalabs-papu: init at 1.2.0
-Date: Sat, 01 Feb 2025 20:37:10 +0000
-Message-ID: <376524.r2588401280@nixpkgs.nixlore.dev>
-In-Reply-To: <376524@nixpkgs.nixlore.dev>
-References: <376524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] winePackages.{stable,unstable,staging,wayland}: * -> 10.0
+Date: Sat, 01 Feb 2025 20:50:39 +0000
+Message-ID: <376220.c2629108512@nixpkgs.nixlore.dev>
+In-Reply-To: <376220@nixpkgs.nixlore.dev>
+References: <376220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376524#pullrequestreview-2588401280
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376220#issuecomment-2629108512
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Considering that it breaks other packages, probably not.

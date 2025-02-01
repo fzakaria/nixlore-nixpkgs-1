@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lug-helper: 3.6 -> 3.7
-Date: Sat, 01 Feb 2025 17:34:15 +0000
-Message-ID: <378555.merged.1738431255@nixpkgs.nixlore.dev>
-In-Reply-To: <378555@nixpkgs.nixlore.dev>
-References: <378555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oha: 1.6.0 -> 1.7.0
+Date: Sat, 01 Feb 2025 17:35:27 +0000
+Message-ID: <378538.r2588373926@nixpkgs.nixlore.dev>
+In-Reply-To: <378538@nixpkgs.nixlore.dev>
+References: <378538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378538#pullrequestreview-2588373926
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12f53ad43af32c13732405cc77f89d437dc9602d.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

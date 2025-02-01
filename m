@@ -1,73 +1,63 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exposor: init at 1.0.0
-Date: Sat, 01 Feb 2025 21:10:54 +0000
-Message-ID: <378647.patch.88178d42b076@nixpkgs.nixlore.dev>
-In-Reply-To: <378647@nixpkgs.nixlore.dev>
-References: <378647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.{type-infer,dataprep-ml,diffenator2,ibis-framework}: relax dependencies
+Date: Sat, 01 Feb 2025 21:14:17 +0000
+Message-ID: <378636.c2629116898@nixpkgs.nixlore.dev>
+In-Reply-To: <378636@nixpkgs.nixlore.dev>
+References: <378636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378647/commits/88178d42b07606d429c8b6ecb8cac91bd07b25f2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378636#issuecomment-2629116898
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tool using internet search engines to detect exposed technologies with a unified syntax
+## `nixpkgs-review` result
 
-https://github.com/abuyv/exposor
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378636`
+
 ---
- pkgs/by-name/ex/exposor/package.nix | 45 +++++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/ex/exposor/package.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ex/exposor/package.nix b/pkgs/by-name/ex/exposor/package.nix
-new file mode 100644
-index 000000000000..bfb81bb2ef9b
---- /dev/null
-+++ b/pkgs/by-name/ex/exposor/package.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  python3,
-+  fetchFromGitHub,
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "exposor";
-+  version = "1.0.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "abuyv";
-+    repo = "exposor";
-+    tag = "v${version}";
-+    hash = "sha256-D/AMoLMUUjiKbrDS90GkVLHncMHSmtfjLINf97LEU1w=";
-+  };
-+
-+  postPatch = ''
-+    # File contains unknown property
-+    rm pyproject.toml
-+  '';
-+
-+  build-system = with python3.pkgs; [ setuptools ];
-+
-+  dependencies = with python3.pkgs; [
-+    python-dotenv
-+    pyyaml
-+    requests
-+  ];
-+
-+  # Project has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "exposor" ];
-+
-+  meta = {
-+    description = "Tool using internet search engines to detect exposed technologies with a unified syntax";
-+    homepage = "https://github.com/abuyv/exposor";
-+    changelog = "https://github.com/abuyv/exposor/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "exposor";
-+  };
-+}
+  :x: 8 packages failed to build:
+
+- python313Packages.dataprep-ml
+- python313Packages.dataprep-ml.dist
+- python313Packages.ibis-framework
+- python313Packages.ibis-framework.dist
+- python313Packages.mindsdb-evaluator
+- python313Packages.mindsdb-evaluator.dist
+- python313Packages.type-infer
+- python313Packages.type-infer.dist
+
+  :white_check_mark: 27 packages built:
+
+- fira-math
+- python312Packages.dataprep-ml
+- python312Packages.dataprep-ml.dist
+- python312Packages.diffenator2
+- python312Packages.diffenator2.dist
+- python312Packages.fontmake
+- python312Packages.fontmake.dist
+- python312Packages.gftools
+- python312Packages.gftools.dist
+- python312Packages.ibis-framework
+- python312Packages.ibis-framework.dist
+- python312Packages.mindsdb-evaluator
+- python312Packages.mindsdb-evaluator.dist
+- python312Packages.notobuilder
+- python312Packages.notobuilder.dist
+- python312Packages.type-infer
+- python312Packages.type-infer.dist
+- python313Packages.diffenator2
+- python313Packages.diffenator2.dist
+- python313Packages.fontmake
+- python313Packages.fontmake.dist
+- python313Packages.gftools
+- python313Packages.gftools.dist
+- python313Packages.notobuilder
+- python313Packages.notobuilder.dist
+- smc-chilanka
+- smc-manjari

@@ -1,46 +1,60 @@
 From: "Greg Hellings" <greg.hellings@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] libzim: Add upstream icu76 compat patch
-Date: Sat, 01 Feb 2025 08:22:32 +0000
-Message-ID: <378470.patch.5ad953bbbff4@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] libkiwix: 13.1.0 -> 14.0.0
+Date: Sat, 01 Feb 2025 08:22:33 +0000
+Message-ID: <378470.patch.94cc36629f13@nixpkgs.nixlore.dev>
 In-Reply-To: <378470@nixpkgs.nixlore.dev>
 References: <378470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/5ad953bbbff49e2f49f8c3efc7c1ac81b2194d29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/94cc36629f13687c42574f6d1182008beb58f167
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libzim/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/applications/misc/kiwix/lib.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libzim/package.nix b/pkgs/by-name/li/libzim/package.nix
-index d9366ccffca9..288eb8eab8dc 100644
---- a/pkgs/by-name/li/libzim/package.nix
-+++ b/pkgs/by-name/li/libzim/package.nix
+diff --git a/pkgs/applications/misc/kiwix/lib.nix b/pkgs/applications/misc/kiwix/lib.nix
+index dfaddd3212af..93381ecce06b 100644
+--- a/pkgs/applications/misc/kiwix/lib.nix
++++ b/pkgs/applications/misc/kiwix/lib.nix
 @@ -2,6 +2,7 @@
    lib,
    stdenv,
    fetchFromGitHub,
-+  fetchpatch,
-   icu,
++  nix-update-script,
    meson,
    ninja,
-@@ -23,6 +24,15 @@ stdenv.mkDerivation rec {
-     hash = "sha256-z22+cDlFQtLMLFh5+7Nt9LsGFyBPi3HeZhYb0LK86Oc=";
+   pkg-config,
+@@ -18,13 +19,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libkiwix";
+-  version = "13.1.0";
++  version = "14.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "kiwix";
+     repo = "libkiwix";
+     rev = finalAttrs.version;
+-    hash = "sha256-DKOwzfGyad/3diOaV1K8hXqT8YGfqCP6QDKDkxWu/1U=";
++    hash = "sha256-QP23ZS0FJsMVtnWOofywaAPIU0GJ2L+hLP/x0LXMKiU=";
    };
  
-+  patches = [
-+    # Upstream patch for ICU76 compatibility.
-+    # https://github.com/openzim/libzim/pull/936
-+    (fetchpatch {
-+      url = "https://github.com/openzim/libzim/commit/4a42b3c6971c9534b104f48f6d13db8630a97d2f.patch";
-+      hash = "sha256-FjaGZ2bI1ROLg3rvWIGLbVoImGr51MbWjbBj+lGj1rs=";
-+    })
-+  ];
-+
    nativeBuildInputs = [
-     ninja
-     meson
+@@ -55,8 +56,13 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postPatch = ''
+     patchShebangs scripts
++    substituteInPlace meson.build \
++        --replace-fail "libicu_dep = dependency('icu-i18n', static:static_deps)" \
++                       "libicu_dep = [dependency('icu-i18n', static:static_deps), dependency('icu-uc', static:static_deps)]"
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = with lib; {
+     description = "Common code base for all Kiwix ports";
+     homepage = "https://kiwix.org";

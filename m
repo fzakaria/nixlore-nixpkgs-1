@@ -1,48 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python312Packages.diffenator2: 0.4.5 -> 0.4.8
-Date: Sat, 01 Feb 2025 08:21:31 +0000
-Message-ID: <378470.patch.ee1c7fac2bda@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] gitlab: update ruby and downgrade nodejs to meet upstreams recommendations
+Date: Sat, 01 Feb 2025 08:21:32 +0000
+Message-ID: <378470.patch.a284fec7ebdc@nixpkgs.nixlore.dev>
 In-Reply-To: <378470@nixpkgs.nixlore.dev>
 References: <378470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/ee1c7fac2bda967a97117c6df0d67c28f0b5735f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/a284fec7ebdc7acd700f195b3b6f8f42788534fe
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/diffenator2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/version-management/gitlab/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/diffenator2/default.nix b/pkgs/development/python-modules/diffenator2/default.nix
-index 2cef0d7db511..c1c449ab976c 100644
---- a/pkgs/development/python-modules/diffenator2/default.nix
-+++ b/pkgs/development/python-modules/diffenator2/default.nix
-@@ -26,14 +26,14 @@
+diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
+index a784b9e22780..e74b60d0e0df 100644
+--- a/pkgs/applications/version-management/gitlab/default.nix
++++ b/pkgs/applications/version-management/gitlab/default.nix
+@@ -11,9 +11,9 @@
+   makeWrapper,
+   nettools,
+   nixosTests,
+-  nodejs,
++  nodejs_20,
+   replace,
+-  ruby_3_2,
++  ruby_3_3,
+   stdenv,
+   tzdata,
+   yarn,
+@@ -53,7 +53,7 @@ let
  
- buildPythonPackage rec {
-   pname = "diffenator2";
--  version = "0.4.5";
-+  version = "0.4.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "googlefonts";
-     repo = "diffenator2";
-     tag = "v${version}";
--    hash = "sha256-Iu6ZA8s6XnOYSOwlt8WTmYW6oUTvcm4vLhYvVATOlBA=";
-+    hash = "sha256-DazI5YxNQIdkzCuC5T3JFwfYBDXbeWnyQgwWdndWMhA=";
-   };
- 
-   env.PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION = "python";
-@@ -91,7 +91,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Font comparison tool that will not stop until your fonts are exhaustively compared";
-     homepage = "https://github.com/googlefonts/diffenator2";
--    changelog = "https://github.com/googlefonts/diffenator2/releases/tag/v${version}";
-+    changelog = "https://github.com/googlefonts/diffenator2/releases/tag/${src.tag}";
-     license = lib.licenses.asl20;
-     mainProgram = "diffenator2";
-     maintainers = with lib.maintainers; [ jopejoe1 ];
+   rubyEnv = bundlerEnv rec {
+     name = "gitlab-env-${version}";
+-    ruby = ruby_3_2;
++    ruby = ruby_3_3;
+     gemdir = ./rubyEnv;
+     gemset = import (gemdir + "/gemset.nix") src;
+     gemConfig = defaultGemConfig // {
+@@ -150,7 +150,7 @@ let
+     nativeBuildInputs = [
+       rubyEnv.wrappedRuby
+       rubyEnv.bundler
+-      nodejs
++      nodejs_20
+       yarn
+       git
+       cacert

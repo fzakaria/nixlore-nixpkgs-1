@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kittywitch" <kittywitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.angr: 9.2.137 -> 9.2.138
-Date: Fri, 31 Jan 2025 23:30:43 +0000
-Message-ID: <377501.merged.1738366243@nixpkgs.nixlore.dev>
-In-Reply-To: <377501@nixpkgs.nixlore.dev>
-References: <377501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] python3Packages.cppyy: init at 3.5.0
+Date: Sat, 01 Feb 2025 00:32:46 +0000
+Message-ID: <377524.c2628619969@nixpkgs.nixlore.dev>
+In-Reply-To: <377524@nixpkgs.nixlore.dev>
+References: <377524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377501
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377524#issuecomment-2628619969
+X-GitHub-Login: kittywitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c57c7c149976278c1fed310f193c86b4d9994778.
+I have tested this on x86_64-darwin now
+
+(did so again after more changes, need to commit real quick x.x)

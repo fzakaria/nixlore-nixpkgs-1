@@ -1,17 +1,15 @@
-From: "megheaiulian" <megheaiulian@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/incus: fix some nvidia container errors
-Date: Sat, 01 Feb 2025 15:48:54 +0000
-Message-ID: <378352.r2588356924@nixpkgs.nixlore.dev>
-In-Reply-To: <378352@nixpkgs.nixlore.dev>
-References: <378352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiovodafone: 0.8.2 -> 0.9.0
+Date: Sat, 01 Feb 2025 15:55:40 +0000
+Message-ID: <378505.merged.1738425340@nixpkgs.nixlore.dev>
+In-Reply-To: <378505@nixpkgs.nixlore.dev>
+References: <378505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378352#pullrequestreview-2588356924
-X-GitHub-Login: megheaiulian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378505
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: megheaiulian <megheaiulian@users.noreply.github.com>
+Merged into master as d38a73edb8c21b060aee891da1ab3e2cd9282661.

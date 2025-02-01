@@ -1,27 +1,26 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nps: init at 0.2.9
-Date: Sat, 01 Feb 2025 20:14:31 +0000
-Message-ID: <376969.rc1938338071@nixpkgs.nixlore.dev>
-In-Reply-To: <376969.patch.cd243f587417@nixpkgs.nixlore.dev>
-References: <376969@nixpkgs.nixlore.dev> <376969.patch.cd243f587417@nixpkgs.nixlore.dev>
+Date: Sat, 01 Feb 2025 20:15:02 +0000
+Message-ID: <376969.c2629096064@nixpkgs.nixlore.dev>
+In-Reply-To: <376969@nixpkgs.nixlore.dev>
+References: <376969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376969#discussion_r1938338071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376969#issuecomment-2629096064
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/np/nps/package.nix b/pkgs/by-name/np/nps/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +        exact     SEARCH_TERM (PACKAGE_NAME is exactly SEARCH_TERM)
-> +    '';
-> +    changelog = "https://github.com/OleMussmann/nps/releases/tag/v${version}";
-> +    homepage = "https://github.com/OleMussmann/nps";
-> +    license = lib.licenses.mit;
-> +    mainProgram = "nps";
-> +    maintainers = with lib.maintainers; [ olemussmann ];
-> +    platforms = with lib.platforms; (darwin ++ linux);
+## `nixpkgs-review` result
 
-why not lib.platforms.unix?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376969`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nps

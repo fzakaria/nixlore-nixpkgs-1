@@ -1,20 +1,27 @@
-From: "aos" <aos@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llm-anthropic: init at 0.11
-Date: Sat, 01 Feb 2025 14:49:59 +0000
-Message-ID: <373495.c2628981800@nixpkgs.nixlore.dev>
-In-Reply-To: <373495@nixpkgs.nixlore.dev>
-References: <373495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.json-stream: 2.3.2 -> 2.3.3
+Date: Sat, 01 Feb 2025 16:33:18 +0000
+Message-ID: <373396.rc1938302609@nixpkgs.nixlore.dev>
+In-Reply-To: <373396.rc1913338905@nixpkgs.nixlore.dev>
+References: <373396@nixpkgs.nixlore.dev> <373396.rc1913338905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373495#issuecomment-2628981800
-X-GitHub-Login: aos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373396#discussion_r1938302609
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Erethon good to know. Thanks. I tried updating this PR to use 0.12, but it looks like it needs a newer version of the `anthropic` dep:
-```
-> Checking runtime dependencies for llm_anthropic-0.12-py3-none-any.whl
->   - anthropic>=0.45.2 not satisfied by version 0.42.0
-```
-Looks like nixpkgs is still on anthropic `0.42.0`. I think we'd need to bring that forward first, and then we can update this. :-)
+> diff --git a/pkgs/development/python-modules/json-stream/default.nix b/pkgs/development/python-modules/json-stream/default.nix
+> @@ -13,24 +14,27 @@
+> [...]
+> +    inherit version;
+> +    hash = "sha256-iURExowzEXSSZ2PiJPs0t+0/kHSdHBZa/Q9ZMCB1NMQ=";
+>    };
+>  
+> -  nativeBuildInputs = [ setuptools ];
+> +  build-system = [ setuptools ];
+>  
+>    buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ iconv ];
+
+No, it's not.

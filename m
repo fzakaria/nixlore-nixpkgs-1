@@ -1,17 +1,21 @@
-From: "srd424" <srd424@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] incus: 6.8.0 -> 6.9.0
-Date: Sat, 01 Feb 2025 09:15:56 +0000
-Message-ID: <376767.c2628870112@nixpkgs.nixlore.dev>
-In-Reply-To: <376767@nixpkgs.nixlore.dev>
-References: <376767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgs/top-level: make package sets composable (reapply)
+Date: Sat, 01 Feb 2025 11:07:02 +0000
+Message-ID: <376988.c2628907195@nixpkgs.nixlore.dev>
+In-Reply-To: <376988@nixpkgs.nixlore.dev>
+References: <376988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376767#issuecomment-2628870112
-X-GitHub-Login: srd424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376988#issuecomment-2628907195
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't think of a general solution that wouldn't involve throwing errors on upgrade to force the users to specifically consent to the schema update, and that doesn't feel like it's "the nixos way" :(
+I don't really want to delay this PR much more, because the merge conflicts last time, after a new package set had been added, were annoying. Since I don't seem to get any feedback on this, I'll need to handle this to the best of my knowledge.
 
-The only thing that did occur to me is a way to request a minimum incus version, e.g. if you need a specific feature like I did. That could always select LTS where possible, and only non-LTS where necessary, eventually switching the user back to a later LTS when it had 'caught up.' But if I'm the only person doing weird things that may still be overkill :)
+I'm sure I fixed the problem with failing tests, that lead to the revert. I'm fairly sure my changes to the nixos/nixpkgs module make sense.
+
+My best course of action right now seems to be to merge and hope it doesn't need to be reverted again.
+
+I rebased this on latest master again, to confirm that eval still passes. I intend to merge this in the next couple of days, either tomorrow or Monday.

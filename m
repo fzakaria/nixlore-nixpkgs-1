@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easyrsa: 3.2.1 -> 3.2.2
-Date: Sat, 01 Feb 2025 22:50:51 +0000
-Message-ID: <378671.c2629148665@nixpkgs.nixlore.dev>
-In-Reply-To: <378671@nixpkgs.nixlore.dev>
-References: <378671@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_[Backport_release-24.11]_mozillavpn:_2.24.3_?= =?utf-8?q?=E2=86=92_2.25.0?=
+Date: Sat, 01 Feb 2025 22:51:08 +0000
+Message-ID: <378648.r2588424941@nixpkgs.nixlore.dev>
+In-Reply-To: <378648@nixpkgs.nixlore.dev>
+References: <378648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378671#issuecomment-2629148665
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378648#pullrequestreview-2588424941
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+Approved.
+
+Reviewed-by: andersk <andersk@users.noreply.github.com>

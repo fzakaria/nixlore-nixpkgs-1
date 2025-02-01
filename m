@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frigate: fix missing path substitution
-Date: Sat, 01 Feb 2025 22:14:34 +0000
-Message-ID: <378589.c2629138129@nixpkgs.nixlore.dev>
-In-Reply-To: <378589@nixpkgs.nixlore.dev>
-References: <378589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] frigate: fix missing path substitution
+Date: Sat, 01 Feb 2025 22:15:28 +0000
+Message-ID: <378673.merged.1738448128@nixpkgs.nixlore.dev>
+In-Reply-To: <378673@nixpkgs.nixlore.dev>
+References: <378673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378589#issuecomment-2629138129
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378673
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+Merged into release-24.11 as 9690658c0a9f5071da697efc447f12694df2e0f7.

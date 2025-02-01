@@ -1,47 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "orvitpng" <orvitpng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ts_query_ls: 1.4.2 -> 1.5.0
-Date: Sat, 01 Feb 2025 05:44:48 +0000
-Message-ID: <378451.patch.256b6806c2c2@nixpkgs.nixlore.dev>
-In-Reply-To: <378451@nixpkgs.nixlore.dev>
-References: <378451@nixpkgs.nixlore.dev>
+Subject: Package request: wikie
+Date: Sat, 01 Feb 2025 05:48:07 +0000
+Message-ID: <378452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378451/commits/256b6806c2c298a8c2545ff053166ddd5384f5ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378452
+X-GitHub-Login: orvitpng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ts/ts_query_ls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ts/ts_query_ls/package.nix b/pkgs/by-name/ts/ts_query_ls/package.nix
-index 0846fe493bd8..035c2a18eadc 100644
---- a/pkgs/by-name/ts/ts_query_ls/package.nix
-+++ b/pkgs/by-name/ts/ts_query_ls/package.nix
-@@ -6,7 +6,7 @@
- }:
- let
-   pname = "ts_query_ls";
--  version = "1.4.2";
-+  version = "1.5.0";
- in
- rustPlatform.buildRustPackage {
-   inherit pname version;
-@@ -15,13 +15,13 @@ rustPlatform.buildRustPackage {
-     owner = "ribru17";
-     repo = "ts_query_ls";
-     rev = "v${version}";
--    hash = "sha256-h5ZxtFz70HXqAh9c+A350TKQTMv+PsV7tPzmJisLQ/I=";
-+    hash = "sha256-XcW5A3l+qAm4PcXX23D7B2/0VVjBYBQFukni5Fo5qHk=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-/Xd++vGhv6SLpjqqjTEWwAJBAu34mTTOiJ+zdwgBs2k=";
-+  cargoHash = "sha256-t5VPev32fAQbBf2NAtLOUizmLLzVPochwWMy8BhuitM=";
- 
-   meta = {
-     description = "LSP implementation for Tree-sitter's query files";
+- Unstable (25.05)
+
+### Describe the package
+
+Wike is a Wikipedia reader for the GNOME Desktop. Provides access to all the content of this online encyclopedia in a native application, with a simpler and distraction-free view of articles.
+
+### Upstream homepage
+
+_No response_
+
+### Source URL
+
+https://github.com/hugolabe/Wike
+
+### License
+
+GPL-3.0
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/378452

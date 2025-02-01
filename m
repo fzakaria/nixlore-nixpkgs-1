@@ -1,30 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.reolink-aio: 0.11.7 -> 0.11.8
-Date: Sat, 01 Feb 2025 11:13:17 +0000
-Message-ID: <378516.c2628909138@nixpkgs.nixlore.dev>
-In-Reply-To: <378516@nixpkgs.nixlore.dev>
-References: <378516@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] postgresqlPackages.pgrouting: 3.7.1 -> 3.7.2
+Date: Sat, 01 Feb 2025 11:13:23 +0000
+Message-ID: <378518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378516#issuecomment-2628909138
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378518
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #377756.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 378516`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.reolink
-- python312Packages.reolink-aio
-- python312Packages.reolink-aio.dist
-- python313Packages.reolink-aio
-- python313Packages.reolink-aio.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/378518
+base-commit: 6aa7521ece25822fab3a165872243e00ba5c20a2

@@ -1,15 +1,23 @@
-From: "Erethon" <Erethon@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llm-anthropic: init at 0.11
-Date: Fri, 31 Jan 2025 19:55:30 +0000
-Message-ID: <373495.c2628270284@nixpkgs.nixlore.dev>
-In-Reply-To: <373495@nixpkgs.nixlore.dev>
-References: <373495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cffi: disable checks for `pkgsLLVM` build
+Date: Sat, 01 Feb 2025 00:48:09 +0000
+Message-ID: <373301.rc1938125536@nixpkgs.nixlore.dev>
+In-Reply-To: <373301.patch.a22671fab0d4@nixpkgs.nixlore.dev>
+References: <373301@nixpkgs.nixlore.dev> <373301.patch.a22671fab0d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373495#issuecomment-2628270284
-X-GitHub-Login: Erethon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373301#discussion_r1938125536
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW version [0.12 got released an hour ago](https://github.com/simonw/llm-anthropic/releases/tag/0.12)
+> diff --git a/pkgs/development/python-modules/cffi/default.nix b/pkgs/development/python-modules/cffi/default.nix
+> @@ -49,7 +49,7 @@ else
+>      # The tests use -Werror but with python3.6 clang detects some unreachable code.
+>      env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-unused-command-line-argument -Wno-unreachable-code -Wno-c++11-narrowing";
+>  
+> -    doCheck = !stdenv.hostPlatform.isMusl;
+> +    doCheck = !(stdenv.hostPlatform.isMusl || stdenv.hostPlatform.useLLVM or false);
+
+I think this needs to be `doInstallCheck`

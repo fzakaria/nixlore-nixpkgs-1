@@ -1,17 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctags-lsp: init at 0.6.1
-Date: Sat, 01 Feb 2025 20:09:03 +0000
-Message-ID: <377695.r2588397455@nixpkgs.nixlore.dev>
-In-Reply-To: <377695@nixpkgs.nixlore.dev>
-References: <377695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-support/rust/sysroot: remove
+Date: Sat, 01 Feb 2025 20:09:26 +0000
+Message-ID: <378006.r2588397506@nixpkgs.nixlore.dev>
+In-Reply-To: <378006@nixpkgs.nixlore.dev>
+References: <378006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377695#pullrequestreview-2588397455
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378006#pullrequestreview-2588397506
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>

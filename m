@@ -1,47 +1,95 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lyranico" <lyranico@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shadowsocks-rust: 1.21.2 -> 1.22.0
-Date: Sat, 01 Feb 2025 19:26:28 +0000
-Message-ID: <378613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shadowsocks-rust: 1.21.2 -> 1.22.0
+Date: Sat, 01 Feb 2025 19:26:29 +0000
+Message-ID: <378613.patch.4fe1365eba1b@nixpkgs.nixlore.dev>
+In-Reply-To: <378613@nixpkgs.nixlore.dev>
+References: <378613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378613/commits/4fe1365eba1b0d129bfc3eabeb0a82c951156f2b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/shadowsocks/shadowsocks-rust/releases/tag/v1.22.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/shadowsocks-rust/default.nix   | 29 ++++++++++++-------
+ pkgs/top-level/all-packages.nix               |  4 +--
+ 2 files changed, 19 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378613
-base-commit: e1677fa3aad36605c0c1bec0983b942443378b27
+diff --git a/pkgs/tools/networking/shadowsocks-rust/default.nix b/pkgs/tools/networking/shadowsocks-rust/default.nix
+index c49f03cc8342..ddb4e0ddfc22 100644
+--- a/pkgs/tools/networking/shadowsocks-rust/default.nix
++++ b/pkgs/tools/networking/shadowsocks-rust/default.nix
+@@ -1,26 +1,33 @@
+-{ lib, stdenv, fetchFromGitHub, rustPlatform, pkg-config, openssl, Security, CoreServices }:
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  rustPlatform,
++  pkg-config,
++  openssl,
++}:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "shadowsocks-rust";
+-  version = "1.21.2";
++  version = "1.22.0";
+ 
+   src = fetchFromGitHub {
+-    rev = "v${version}";
+     owner = "shadowsocks";
+-    repo = pname;
+-    hash = "sha256-bvYp25EPKtkuZzplVYK4Cwd0mm4UuyN1LMiDAkgMIAc=";
++    repo = "shadowsocks-rust";
++    tag = "v${version}";
++    hash = "sha256-rufOrNwUp8h0LoBKPyDV63WAYTLJbctWrq5Ghj6ODB4=";
+   };
+ 
+-  cargoHash = "sha256-zmyce0Dt9ai4pNQi+b37KrCDqdjT9tQ8k2yHLDWDTXY=";
++  useFetchCargoVendor = true;
++
++  cargoHash = "sha256-hdHCpER4qs8W6rMmwys2KhaGDiTWcnntAL3ZeTBgt84=";
+ 
+   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ openssl ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [ Security CoreServices ];
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ openssl ];
+ 
+   buildFeatures = [
+     "trust-dns"
+-    "local-http-native-tls"
+     "local-tunnel"
+     "local-socks4"
+     "local-redir"
+@@ -47,11 +54,11 @@ rustPlatform.buildRustPackage rec {
+   # timeouts in sandbox
+   doCheck = false;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Rust port of Shadowsocks";
+     homepage = "https://github.com/shadowsocks/shadowsocks-rust";
+     changelog = "https://github.com/shadowsocks/shadowsocks-rust/raw/v${version}/debian/changelog";
+-    license = licenses.mit;
++    license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aa4973835d87..aa6cdc64dc4f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4973,9 +4973,7 @@ with pkgs;
+ 
+   seqdiag = with python3Packages; toPythonApplication seqdiag;
+ 
+-  shadowsocks-rust = callPackage ../tools/networking/shadowsocks-rust {
+-    inherit (darwin.apple_sdk.frameworks) Security CoreServices;
+-  };
++  shadowsocks-rust = callPackage ../tools/networking/shadowsocks-rust { };
+ 
+   shellify = haskellPackages.shellify.bin;
+ 

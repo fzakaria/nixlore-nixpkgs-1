@@ -1,15 +1,29 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_prisma_6.0.1_=E2=86=92_6.3.0?=
-Date: Sat, 01 Feb 2025 23:16:57 +0000
-Message-ID: <376280.closed.1738451817@nixpkgs.nixlore.dev>
-In-Reply-To: <376280@nixpkgs.nixlore.dev>
-References: <376280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalene: 1.5.49 -> 1.5.51
+Date: Sat, 01 Feb 2025 23:29:51 +0000
+Message-ID: <376439.c2629160187@nixpkgs.nixlore.dev>
+In-Reply-To: <376439@nixpkgs.nixlore.dev>
+References: <376439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376280
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376439#issuecomment-2629160187
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376439`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- scalene (python312Packages.scalene)
+- scalene.dist (python312Packages.scalene.dist)
+- python313Packages.scalene
+- python313Packages.scalene.dist

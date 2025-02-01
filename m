@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fisuri" <fisuri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ananicy-rules-cachyos: 0-unstable-2025-01-13 -> 0-unstable-2025-01-25
-Date: Sat, 01 Feb 2025 15:24:45 +0000
-Message-ID: <378561.patch.36d74a223d70@nixpkgs.nixlore.dev>
-In-Reply-To: <378561@nixpkgs.nixlore.dev>
-References: <378561@nixpkgs.nixlore.dev>
+Subject: Package request: adwaita-fonts
+Date: Sat, 01 Feb 2025 15:28:06 +0000
+Message-ID: <378562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378561/commits/36d74a223d70215f11077f2439549081bc0eaf35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378562
+X-GitHub-Login: fisuri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/ananicy-rules-cachyos/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/an/ananicy-rules-cachyos/package.nix b/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
-index fca3162a5f31..e494bd5baf70 100644
---- a/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
-+++ b/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "ananicy-rules-cachyos";
--  version = "0-unstable-2025-01-13";
-+  version = "0-unstable-2025-01-25";
- 
-   src = fetchFromGitHub {
-     owner = "CachyOS";
-     repo = "ananicy-rules";
--    rev = "09e6e86c7690418737847456ed764a7dce4d2e52";
--    hash = "sha256-9Ew7HhiuvAUipnJwoEs+tnf2UZS0U83k5VWFgLayFmw=";
-+    rev = "03cc642f7b8e38d3d3c4e9bb8754659c8c64fd38";
-+    hash = "sha256-OoyQKuEzxNmrbNX5d3tzofH2Xvxi/T8bbe03So5CiuI=";
-   };
- 
-   dontConfigure = true;
+- Stable (24.11)
+
+### Describe the package
+
+Adwaita Sans, a variation of [Inter](https://rsms.me/inter/), and Adwaita Mono, [Iosevka](https://typeof.net/Iosevka/) customized to match Inter.
+
+### Upstream homepage
+
+https://gitlab.gnome.org/GNOME/adwaita-fonts
+
+### Source URL
+
+https://gitlab.gnome.org/GNOME/adwaita-fonts
+
+### License
+
+GNU General Public License v3.0 or later
+
+### Platforms
+
+x86_64-linux, aarch64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/378562

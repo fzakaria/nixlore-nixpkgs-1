@@ -1,40 +1,36 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] workflows/periodic-merges: explicitly inherit the secrets
-Date: Sat, 01 Feb 2025 10:47:03 +0000
-Message-ID: <378508.patch.0e8dc9b92773@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] workflows/backport: switch to new variables
+Date: Sat, 01 Feb 2025 10:47:04 +0000
+Message-ID: <378508.patch.85ff67a2c2d3@nixpkgs.nixlore.dev>
 In-Reply-To: <378508@nixpkgs.nixlore.dev>
 References: <378508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378508/commits/0e8dc9b9277345f4089b08c392f3f85661a3e1d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378508/commits/85ff67a2c2d3ba28bfc126291fd560f66806258a
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently since we are callling a reusable workflow here, we need to explicitly pass the secrets. :(
+As per https://github.com/NixOS/org/issues/54, new variables are now NIXPKGS_CI_APP_ID and NIXPKGS_CI_APP_PRIVATE_KEY.
 
-(cherry picked from commit 38ebbf7c4fc018170ac80582f83eb076694ab010)
+(cherry picked from commit f6976283058deb6d6eaa30967c09b4ee471e3193)
 ---
- .github/workflows/periodic-merge-24h.yml | 1 +
- .github/workflows/periodic-merge-6h.yml  | 1 +
- 2 files changed, 2 insertions(+)
+ .github/workflows/backport.yml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/.github/workflows/periodic-merge-24h.yml b/.github/workflows/periodic-merge-24h.yml
-index c2bae9d5b9b9..9090eb17a965 100644
---- a/.github/workflows/periodic-merge-24h.yml
-+++ b/.github/workflows/periodic-merge-24h.yml
-@@ -37,3 +37,4 @@ jobs:
-     with:
-       from: ${{ matrix.pairs.from }}
-       into: ${{ matrix.pairs.into }}
-+    secrets: inherit
-diff --git a/.github/workflows/periodic-merge-6h.yml b/.github/workflows/periodic-merge-6h.yml
-index fcdc3994b7f7..f7ffec99a4df 100644
---- a/.github/workflows/periodic-merge-6h.yml
-+++ b/.github/workflows/periodic-merge-6h.yml
-@@ -35,3 +35,4 @@ jobs:
-     with:
-       from: ${{ matrix.pairs.from }}
-       into: ${{ matrix.pairs.into }}
-+    secrets: inherit
+diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+index bae29bc9428b..8e95a9a21a97 100644
+--- a/.github/workflows/backport.yml
++++ b/.github/workflows/backport.yml
+@@ -22,8 +22,8 @@ jobs:
+       - uses: actions/create-github-app-token@c1a285145b9d317df6ced56c09f525b5c2b6f755 # v1.11.1
+         id: app-token
+         with:
+-          app-id: ${{ vars.BACKPORT_APP_ID }}
+-          private-key: ${{ secrets.BACKPORT_PRIVATE_KEY }}
++          app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
++          private-key: ${{ secrets.NIXPKGS_CI_APP_PRIVATE_KEY }}
+ 
+       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+         with:

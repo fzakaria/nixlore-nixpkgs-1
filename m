@@ -1,47 +1,76 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lyranico" <lyranico@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aliyun-cli: 3.0.211 -> 3.0.251
-Date: Sat, 01 Feb 2025 00:38:00 +0000
-Message-ID: <378385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aliyun-cli: 3.0.211 -> 3.0.252
+Date: Sat, 01 Feb 2025 00:38:01 +0000
+Message-ID: <378385.patch.fc1f0026fc1d@nixpkgs.nixlore.dev>
+In-Reply-To: <378385@nixpkgs.nixlore.dev>
+References: <378385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378385/commits/fc1f0026fc1dfc626e9e8d54057ab4b882e3737c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/aliyun/aliyun-cli/releases/tag/v3.0.251
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/al/aliyun-cli/package.nix | 24 +++++++++++++++---------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378385
-base-commit: fc04e24292037cb62c71faed8b0eeb61ad2f536a
+diff --git a/pkgs/by-name/al/aliyun-cli/package.nix b/pkgs/by-name/al/aliyun-cli/package.nix
+index 3953e3634efc..28dd1e64d091 100644
+--- a/pkgs/by-name/al/aliyun-cli/package.nix
++++ b/pkgs/by-name/al/aliyun-cli/package.nix
+@@ -2,21 +2,23 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
++  writableTmpDirAsHomeHook,
++  nix-update-script,
+ }:
+ 
+ buildGoModule rec {
+   pname = "aliyun-cli";
+-  version = "3.0.211";
++  version = "3.0.252";
+ 
+   src = fetchFromGitHub {
+-    rev = "v${version}";
+     owner = "aliyun";
+-    repo = pname;
++    repo = "aliyun-cli";
++    tag = "v${version}";
++    hash = "sha256-BNoNO8HQQGkUTR2MfpolF+PRo7YgT0hUbi5n+zPst6c=";
+     fetchSubmodules = true;
+-    hash = "sha256-6msh6bGL++nXVzwwNW6fFZbkN40ieL+SpgRownIs9aE=";
+   };
+ 
+-  vendorHash = "sha256-wHdSDBxDArVbD5+EgGcIpQ+NLg5BKXo2v3WM4ni1efc=";
++  vendorHash = "sha256-xwhq1UJ73Xxmt3NkpQMCrcl9N0F833N3/V+O+w1SVrQ=";
+ 
+   subPackages = [ "main" ];
+ 
+@@ -26,16 +28,20 @@ buildGoModule rec {
+     "-X github.com/aliyun/aliyun-cli/cli.Version=${version}"
+   ];
+ 
++  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
++
+   postInstall = ''
+-    mv $out/bin/main $out/bin/aliyun
++    install -Dm755 $out/bin/main $out/bin/aliyun
+   '';
+ 
+-  meta = with lib; {
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
+     description = "Tool to manage and use Alibaba Cloud resources through a command line interface";
+     homepage = "https://github.com/aliyun/aliyun-cli";
+     changelog = "https://github.com/aliyun/aliyun-cli/releases/tag/v${version}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ ornxka ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ ornxka ];
+     mainProgram = "aliyun";
+   };
+ }

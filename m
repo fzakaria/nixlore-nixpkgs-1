@@ -1,46 +1,52 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python312Packages.wled: migrate to pytest-cov-stub
-Date: Sat, 01 Feb 2025 08:22:19 +0000
-Message-ID: <378470.patch.a4e3806305e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python312Packages.ssdp: migrate to pytest-cov-stub
+Date: Sat, 01 Feb 2025 08:22:20 +0000
+Message-ID: <378470.patch.3583f553397d@nixpkgs.nixlore.dev>
 In-Reply-To: <378470@nixpkgs.nixlore.dev>
 References: <378470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/a4e3806305e84cb0b305deb473fad3e5007ac3ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/3583f553397dd2ee2fc729b937f8eac0100c50f0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/wled/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/ssdp/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wled/default.nix b/pkgs/development/python-modules/wled/default.nix
-index 2b81d25d30a8..d950cc72d0a2 100644
---- a/pkgs/development/python-modules/wled/default.nix
-+++ b/pkgs/development/python-modules/wled/default.nix
-@@ -11,6 +11,7 @@
-   orjson,
-   poetry-core,
-   pytest-asyncio,
+diff --git a/pkgs/development/python-modules/ssdp/default.nix b/pkgs/development/python-modules/ssdp/default.nix
+index c34c46c7c08c..7bf148a7eca8 100644
+--- a/pkgs/development/python-modules/ssdp/default.nix
++++ b/pkgs/development/python-modules/ssdp/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   flit-core,
+   flit-scm,
 +  pytest-cov-stub,
-   pytest-xdist,
    pytestCheckHook,
    pythonOlder,
-@@ -37,7 +38,6 @@ buildPythonPackage rec {
-     # Upstream doesn't set a version for the pyproject.toml
-     substituteInPlace pyproject.toml \
-       --replace-fail "0.0.0" "${version}" \
--      --replace-fail "--cov" ""
-   '';
+ }:
+@@ -22,17 +23,15 @@ buildPythonPackage rec {
+     hash = "sha256-mORjMEg7Q/2CKZBLICSGF8dcdl98S6mBgJ4jujPGs6M=";
+   };
  
-   build-system = [ poetry-core ];
-@@ -62,6 +62,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     aresponses
-     pytest-asyncio
-+    pytest-cov-stub
-     pytest-xdist
-     pytestCheckHook
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace "--cov" ""
+-  '';
+-
+   nativeBuildInputs = [
+     flit-core
+     flit-scm
    ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytest-cov-stub
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "ssdp" ];
+ 

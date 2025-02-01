@@ -1,27 +1,15 @@
-From: "joshainglis" <joshainglis@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresqlPackages.pgddl: init at 0.29
-Date: Sat, 01 Feb 2025 01:47:57 +0000
-Message-ID: <377938.rc1938151338@nixpkgs.nixlore.dev>
-In-Reply-To: <377938.rc1937056263@nixpkgs.nixlore.dev>
-References: <377938@nixpkgs.nixlore.dev> <377938.rc1937056263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jobspy: init at 1.1.75
+Date: Sat, 01 Feb 2025 03:31:02 +0000
+Message-ID: <377584.c2628741444@nixpkgs.nixlore.dev>
+In-Reply-To: <377584@nixpkgs.nixlore.dev>
+References: <377584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377938#discussion_r1938151338
-X-GitHub-Login: joshainglis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377584#issuecomment-2628741444
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pgddl.nix b/pkgs/servers/sql/postgresql/ext/pgddl.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "lacanoid";
-> +    repo = "pgddl";
-> +    tag = finalAttrs.version;
-> +    hash = "sha256-W3G6TGtkj+zXXdGZZR0bmZhsLuFJvuGTlDoo8kL8sf0=";
-> +  };
-> +
-> +  buildInputs = [ perl ];
-
-Updated to include `strictDeps = true` and moved to `nativeBuildInputs`
+@Defelo I've seen you around a bit. Anything I should change?

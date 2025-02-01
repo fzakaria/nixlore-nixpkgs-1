@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.tailwindcss: drop and replace with alias to pkgs.tailwindcss
-Date: Sat, 01 Feb 2025 10:54:38 +0000
-Message-ID: <364323.c2628902991@nixpkgs.nixlore.dev>
-In-Reply-To: <364323@nixpkgs.nixlore.dev>
-References: <364323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/perlless: disable NixOS documentation
+Date: Sat, 01 Feb 2025 16:45:23 +0000
+Message-ID: <364544.r2588364940@nixpkgs.nixlore.dev>
+In-Reply-To: <364544@nixpkgs.nixlore.dev>
+References: <364544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364323#issuecomment-2628902991
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364544#pullrequestreview-2588364940
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears that the difference between the versions is the naming of the main executable, so the newer is not a direct replacement. The haskell package was broken as a result: <https://hydra.nixos.org/build/287389290>.
+Approved.
+
+Thx!
+
+Reviewed-by: nikstur <nikstur@users.noreply.github.com>

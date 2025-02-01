@@ -1,47 +1,39 @@
 From: =?utf-8?q?Ga=C3=ABl_James?= <gaeljames@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] oterm: 0.7.3 -> 0.8.0
-Date: Sat, 01 Feb 2025 01:30:34 +0000
-Message-ID: <378400.patch.47a985496972@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] oterm: 0.8.0 -> 0.8.1
+Date: Sat, 01 Feb 2025 01:30:35 +0000
+Message-ID: <378400.patch.f8a5af2c61ad@nixpkgs.nixlore.dev>
 In-Reply-To: <378400@nixpkgs.nixlore.dev>
 References: <378400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378400/commits/47a98549697263e82475b06fbaa240f1bbf99ddb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378400/commits/f8a5af2c61adde372256194b4ef27f5dd71b41b0
 X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ot/oterm/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/by-name/ot/oterm/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ot/oterm/package.nix b/pkgs/by-name/ot/oterm/package.nix
-index bb998fba57ce..bfa58eeb2bbd 100644
+index bfa58eeb2bbd..f923bcba7d05 100644
 --- a/pkgs/by-name/ot/oterm/package.nix
 +++ b/pkgs/by-name/ot/oterm/package.nix
 @@ -6,14 +6,14 @@
  
  python3Packages.buildPythonApplication rec {
    pname = "oterm";
--  version = "0.7.3";
-+  version = "0.8.0";
+-  version = "0.8.0";
++  version = "0.8.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "ggozad";
      repo = "oterm";
      tag = version;
--    hash = "sha256-COIvnn6qDG9srv4ByWTBoRHfIva3a2dLS+yIZDguo+M=";
-+    hash = "sha256-YKzC7GzRMFQ3zuVrbsiKCW9o8iCAR3PzSYP1ufRspDQ=";
+-    hash = "sha256-YKzC7GzRMFQ3zuVrbsiKCW9o8iCAR3PzSYP1ufRspDQ=";
++    hash = "sha256-JE9WgAtCDksfVq17LIDdfvjR9IW02vkH2JhY7eLOgF0=";
    };
  
    pythonRelaxDeps = [
-@@ -33,6 +33,7 @@ python3Packages.buildPythonApplication rec {
-     aiosql
-     aiosqlite
-     httpx
-+    mcp
-     ollama
-     packaging
-     pillow

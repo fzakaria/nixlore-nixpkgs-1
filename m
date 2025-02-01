@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.branca: disable failing tests, python313Packages.folium: disable failing tests
-Date: Sat, 01 Feb 2025 19:42:58 +0000
-Message-ID: <378527.merged.1738438978@nixpkgs.nixlore.dev>
-In-Reply-To: <378527@nixpkgs.nixlore.dev>
-References: <378527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rns: init at 0.9.1
+Date: Sat, 01 Feb 2025 19:44:21 +0000
+Message-ID: <378360.r2588394095@nixpkgs.nixlore.dev>
+In-Reply-To: <378360@nixpkgs.nixlore.dev>
+References: <378360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378527
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378360#pullrequestreview-2588394095
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b39822a1989719926d14c5f47c30fcc34f2f1194.
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

@@ -1,150 +1,118 @@
 From: "sinanmohd" <sinan@sinanmohd.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nocodb: init at 0.262.5
-Date: Sat, 01 Feb 2025 13:22:52 +0000
-Message-ID: <378544.patch.a1703b181969@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/nocodb: init
+Date: Sat, 01 Feb 2025 13:22:53 +0000
+Message-ID: <378544.patch.0614426abdcf@nixpkgs.nixlore.dev>
 In-Reply-To: <378544@nixpkgs.nixlore.dev>
 References: <378544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378544/commits/a1703b18196926d22fdec8ca02cb9c44b8136790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378544/commits/0614426abdcfb6954c717f94a4bcff68e0342675
 X-GitHub-Login: sinanmohd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/no/nocodb/package.nix | 125 +++++++++++++++++++++++++++++
- 1 file changed, 125 insertions(+)
- create mode 100644 pkgs/by-name/no/nocodb/package.nix
+ .../manual/release-notes/rl-2505.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/services/misc/nocodb.nix        | 66 +++++++++++++++++++
+ 3 files changed, 69 insertions(+)
+ create mode 100644 nixos/modules/services/misc/nocodb.nix
 
-diff --git a/pkgs/by-name/no/nocodb/package.nix b/pkgs/by-name/no/nocodb/package.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index d3df5e9d1ffe..572b367e94d4 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -65,6 +65,8 @@
+ 
+ - [Homer](https://homer-demo.netlify.app/), a very simple static homepage for your server. Available as [services.homer](options.html#opt-services.homer).
+ 
++- [NocoDB](https://nocodb.com/), NocoDB allows building no-code database solutions with ease of spreadsheets. Available as [services.nocodb](options.html#opt-services.nocodb).
++
+ - [Omnom](https://github.com/asciimoo/omnom), a webpage bookmarking and snapshotting service. Available as [services.omnom](options.html#opt-services.omnom.enable).
+ 
+ - [Yggdrasil-Jumper](https://github.com/one-d-wide/yggdrasil-jumper) is an independent project that aims to transparently reduce latency of a connection over Yggdrasil network, utilizing NAT traversal to automatically bypass intermediary nodes.
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 05418ae2764e..59d53d7b1f9f 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -832,6 +832,7 @@
+   ./services/misc/nix-optimise.nix
+   ./services/misc/nix-ssh-serve.nix
+   ./services/misc/novacomd.nix
++  ./services/misc/nocodb.nix
+   ./services/misc/ntfy-sh.nix
+   ./services/misc/nzbget.nix
+   ./services/misc/nzbhydra2.nix
+diff --git a/nixos/modules/services/misc/nocodb.nix b/nixos/modules/services/misc/nocodb.nix
 new file mode 100644
-index 000000000000..c75d285b31b9
+index 000000000000..0494faaedcc1
 --- /dev/null
-+++ b/pkgs/by-name/no/nocodb/package.nix
-@@ -0,0 +1,125 @@
++++ b/nixos/modules/services/misc/nocodb.nix
+@@ -0,0 +1,66 @@
 +{
++  config,
 +  lib,
-+  stdenv,
-+  nodejs,
-+  pnpm,
-+  sqlite,
-+  pkg-config,
-+  rsync,
-+  makeWrapper,
-+  node-gyp,
-+  vips,
-+  fetchFromGitHub,
-+  nix-update-script,
++  pkgs,
++  ...
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "nocodb";
-+  version = "0.260.5";
++let
++  cfg = config.services.nocodb;
 +
-+  src = fetchFromGitHub {
-+    owner = "nocodb";
-+    repo = "nocodb";
-+    tag = finalAttrs.version;
-+    hash = "sha256-PtGrVLMZDfWykIEKHJerwnlS/UNjPhykoYYI/Ql1LtI=";
++  defaultEnvs = {
++    DATABASE_URL = "sqlite:///%S/nocodb/sqlite.db";
++    PORT = builtins.toString cfg.port;
++  };
++in
++{
++  meta.maintainers = with lib.maintainers; [ sinanmohd ];
++
++  options.services.nocodb = {
++    enable = lib.mkEnableOption "nocodb";
++    package = lib.mkPackageOption pkgs "nocodb" { };
++
++    port = lib.mkOption {
++      type = lib.types.port;
++      default = 8080;
++      description = "The port nocodb should be reachable from.";
++    };
++    environment = lib.mkOption {
++      default = { };
++      type = lib.types.attrsOf lib.types.str;
++      description = ''
++        Environment variables as defined in https://docs.nocodb.com/getting-started/self-hosted/environment-variables/.
++      '';
++    };
++    environmentFile = lib.mkOption {
++      type = lib.types.nullOr lib.types.path;
++      example = "/var/lib/nocodb/secrets";
++      default = null;
++      description = ''
++        Environment variables as defined in https://docs.nocodb.com/getting-started/self-hosted/environment-variables/.
++        Secrets may be passed to the service without adding them to the world-readable Nix store using this option.
++      '';
++    };
 +  };
 +
-+  patchPhase = ''
-+    sed -i '/use-node-version/d' .npmrc
-+  '';
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
 +
-+  buildPhase = ''
-+    export NODE_OPTIONS="--max_old_space_size=16384"
-+    export NUXT_TELEMETRY_DISABLED=1
-+    export npm_config_nodedir=${nodejs}
++    systemd.services.nocodb = {
++      description = "NocoDB allows building no-code database solutions with ease of spreadsheets";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network-online.target" ];
++      wants = [ "network-online.target" ];
++      environment = defaultEnvs // cfg.environment;
 +
-+    pnpm --filter=nocodb-sdk run build
-+    pnpm run registerIntegrations
-+    pnpm --filter=nc-gui run build:copy
-+    pnpm --filter=nocodb run docker:build
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/share/nocodb/packages/nocodb
-+    cp -v ./packages/nocodb/docker/main.js $out/share/nocodb/packages/nocodb/index.js
-+
-+    # only ship nocodb workspace prod deps with node_modules (1.9GB -> 400MB)
-+    rm -rf ./node_modules ./packages/nocodb/node_modules
-+    pnpm install \
-+      --offline \
-+      --prod \
-+      --ignore-scripts \
-+      --filter=nocodb \
-+      --frozen-lockfile
-+    # waiting on upstream to add node-gyp scripts to
-+    # pnpm.onlyBuiltDependencies. let's handle it manually until then.
-+    # pnpm rebuild -r --verbose --reporter=append-only
-+    for package in $(find -L packages/nocodb/node_modules -name binding.gyp -type f); do
-+      cd "$(dirname "$package")"
-+      node-gyp rebuild
-+      cd -
-+    done
-+
-+    # ever since nodejs 22.12.0 -> 22.13.1, pnpm keeps symlinks to unrelated
-+    # packages in ../packages/* in node_modules let's get rid of them manaully
-+    rm ./packages/nocodb/node_modules/nocodb-sdk
-+    for dep in ./node_modules/*; do
-+        [ ! -L "$dep" ] && continue;
-+
-+        case "$(readlink "$dep")" in
-+            ../packages/*) : ;;
-+            ../tests/*) : ;;
-+            *) continue ;;
-+        esac
-+
-+        rm $dep
-+    done
-+
-+    cp -r ./node_modules $out/share/nocodb/node_modules
-+    cp -r ./packages/nocodb/node_modules $out/share/nocodb/packages/nocodb/node_modules
-+
-+    makeWrapper "${lib.getExe nodejs}" "$out/bin/nocodb" \
-+      --set NODE_ENV production \
-+      --add-flags "$out/share/nocodb/packages/nocodb/index.js"
-+  '';
-+
-+  nativeBuildInputs = [
-+    pnpm
-+    pnpm.configHook
-+    node-gyp
-+
-+    rsync
-+    makeWrapper
-+    pkg-config
-+    (nodejs.python.withPackages (p: [
-+      p.distutils
-+    ]))
-+  ];
-+
-+  buildInputs = [
-+    nodejs
-+    sqlite
-+    vips
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  pnpmDeps = pnpm.fetchDeps {
-+    inherit (finalAttrs)
-+      pname
-+      version
-+      src
-+      patchPhase
-+      ;
-+    hash = "sha256-Nc97g7c5bn49tUZKYDS/UIQDZ9rpTo1AmCgkzAgQ/94=";
++      serviceConfig = {
++        Type = "simple";
++        DynamicUser = true;
++        StateDirectory = "nocodb";
++        Restart = "on-failure";
++        EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
++        ExecStart = lib.getExe cfg.package;
++      };
++    };
 +  };
-+
-+  meta = {
-+    description = "NocoDB allows building no-code database solutions with ease of spreadsheets";
-+    homepage = "https://nocodb.com/";
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    license = lib.licenses.agpl3Plus;
-+    mainProgram = "nocodb";
-+    maintainers = with lib.maintainers; [ sinanmohd ];
-+  };
-+})
++}

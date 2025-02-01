@@ -1,15 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/image: added the option to compress to qcow2
-Date: Sat, 01 Feb 2025 15:11:07 +0000
-Message-ID: <359588.c2628989384@nixpkgs.nixlore.dev>
-In-Reply-To: <359588@nixpkgs.nixlore.dev>
-References: <359588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] docling: init at 2.17.0
+Date: Sat, 01 Feb 2025 15:27:32 +0000
+Message-ID: <359783.c2628995482@nixpkgs.nixlore.dev>
+In-Reply-To: <359783@nixpkgs.nixlore.dev>
+References: <359783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359588#issuecomment-2628989384
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359783#issuecomment-2628995482
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be done in a separate derivation. You should first build an uncompressed image and then convert it to a compressed qcow in this second derivation.
+@booxter thanks again for doing the hard work of packaging deepsearch-glm and pypdfium2

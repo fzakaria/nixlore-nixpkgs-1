@@ -1,69 +1,38 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] privatebin: refactor
-Date: Sat, 01 Feb 2025 14:56:31 +0000
-Message-ID: <378559.patch.277e7814853e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] privatebin: 1.7.5 -> 1.7.6
+Date: Sat, 01 Feb 2025 14:56:32 +0000
+Message-ID: <378559.patch.eaebf07e0329@nixpkgs.nixlore.dev>
 In-Reply-To: <378559@nixpkgs.nixlore.dev>
 References: <378559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378559/commits/277e7814853e3ad5020d0f5f8323c83c4216fffa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378559/commits/eaebf07e03290d6a25ce30cf1ac541d451139b4a
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/privatebin/package.nix | 25 +++++++++++++++++++++----
- 1 file changed, 21 insertions(+), 4 deletions(-)
+ pkgs/by-name/pr/privatebin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/pr/privatebin/package.nix b/pkgs/by-name/pr/privatebin/package.nix
-index 4f71ef5cf813..c8efe2675dd8 100644
+index c8efe2675dd8..1c9f228d0376 100644
 --- a/pkgs/by-name/pr/privatebin/package.nix
 +++ b/pkgs/by-name/pr/privatebin/package.nix
-@@ -3,11 +3,13 @@
-   stdenvNoCC,
-   fetchFromGitHub,
-   nixosTests,
-+  nix-update-script,
- }:
+@@ -8,13 +8,13 @@
  
  stdenvNoCC.mkDerivation (finalAttrs: {
    pname = "privatebin";
-   version = "1.7.5";
-+
+-  version = "1.7.5";
++  version = "1.7.6";
+ 
    src = fetchFromGitHub {
      owner = "PrivateBin";
      repo = "PrivateBin";
-@@ -22,13 +24,28 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
--  passthru.tests = nixosTests.privatebin;
-+  passthru = {
-+    tests = nixosTests.privatebin;
-+    updateScript = nix-update-script { };
-+  };
- 
-   meta = {
-     changelog = "https://github.com/PrivateBin/PrivateBin/releases/tag/${finalAttrs.version}";
--    description = "Minimalist, open source online pastebin where the server has zero knowledge of pasted data.";
-+    description = "Minimalist, open source online pastebin where the server has zero knowledge of pasted data";
-     homepage = "https://privatebin.info";
--    license = lib.licenses.gpl2;
--    maintainers = [ lib.maintainers.savyajha ];
-+    license = with lib.licenses; [
-+      # privatebin
-+      zlib
-+      # dependencies, see https://github.com/PrivateBin/PrivateBin/blob/master/LICENSE.md
-+      gpl2Only
-+      bsd3
-+      mit
-+      asl20
-+      cc-by-40
-+    ];
-+    maintainers = with lib.maintainers; [
-+      savyajha
-+      defelo
-+    ];
+     tag = finalAttrs.version;
+-    hash = "sha256-LdTteUED/pq4Z4IOBttLPm3K9gx1xVqP24QQ48uvuyI=";
++    hash = "sha256-tKzuPpll1GOMlaIDfs5udXrHcTko6jmWJq4dPuPYy6Y=";
    };
- })
+ 
+   installPhase = ''

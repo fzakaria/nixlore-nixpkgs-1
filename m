@@ -1,38 +1,17 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs/top-level/all-packages.nix: add gnuStdenv
-Date: Sat, 01 Feb 2025 01:56:29 +0000
-Message-ID: <378409.patch.c925981622f5@nixpkgs.nixlore.dev>
-In-Reply-To: <378409@nixpkgs.nixlore.dev>
-References: <378409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-dawn: init at chromium/6988
+Date: Sat, 01 Feb 2025 01:57:24 +0000
+Message-ID: <378114.c2628682079@nixpkgs.nixlore.dev>
+In-Reply-To: <378114@nixpkgs.nixlore.dev>
+References: <378114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378409/commits/c925981622f58a8faedafeaafaf6f135bfabb81f
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378114#issuecomment-2628682079
+X-GitHub-Login: junjihashimoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 609bd3827562..f111edc3875a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5839,6 +5839,15 @@ with pkgs;
-       };
-     }) else ccWrapper;
- 
-+  gnuStdenv =
-+    if stdenv.cc.isGNU
-+    then stdenv
-+    else gccStdenv.override {
-+      cc = gccStdenv.cc.override {
-+        bintools = buildPackages.binutils;
-+      };
-+    };
-+
-   gccStdenv =
-     if stdenv.cc.isGNU
-     then stdenv
+@Tert0 
+Thank you for your review!
+I have made the corrections based on your feedback. Could you please review them again?

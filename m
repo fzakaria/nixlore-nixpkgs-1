@@ -1,40 +1,43 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] adwsteamgtk: 0.7.2 -> 0.8.0
-Date: Sat, 01 Feb 2025 08:21:16 +0000
-Message-ID: <378470.patch.9211cb259ed7@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] cargo-modules: 0.22.0 -> 0.22.1
+Date: Sat, 01 Feb 2025 08:21:17 +0000
+Message-ID: <378470.patch.70316f959ed0@nixpkgs.nixlore.dev>
 In-Reply-To: <378470@nixpkgs.nixlore.dev>
 References: <378470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/9211cb259ed7306d06a9d3aa89171a8de62090ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/70316f959ed0c8b00ab2f618f011fe636ce600ae
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ad/adwsteamgtk/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ca/cargo-modules/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ad/adwsteamgtk/package.nix b/pkgs/by-name/ad/adwsteamgtk/package.nix
-index 2818f3843078..6d8f07f8ac08 100644
---- a/pkgs/by-name/ad/adwsteamgtk/package.nix
-+++ b/pkgs/by-name/ad/adwsteamgtk/package.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/by-name/ca/cargo-modules/package.nix b/pkgs/by-name/ca/cargo-modules/package.nix
+index 925e6dd75d94..26a763edeb15 100644
+--- a/pkgs/by-name/ca/cargo-modules/package.nix
++++ b/pkgs/by-name/ca/cargo-modules/package.nix
+@@ -6,17 +6,17 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-modules";
+-  version = "0.22.0";
++  version = "0.22.1";
  
- python3Packages.buildPythonApplication rec {
-   pname = "adwsteamgtk";
--  version = "0.7.2";
-+  version = "0.8.0";
-   # built with meson, not a python format
-   format = "other";
- 
-@@ -21,7 +21,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "Foldex";
-     repo = "AdwSteamGtk";
+   src = fetchFromGitHub {
+     owner = "regexident";
+     repo = "cargo-modules";
      tag = "v${version}";
--    hash = "sha256-DI5WK8CtoyH8hSogQx5/oDCrGoLxE06cy63ubU+e3bQ=";
-+    hash = "sha256-n+BNqa+SHB1V1INHooc0VpeqZ2Dy1Byt7mrbJc2MXts=";
+-    hash = "sha256-dtL4vcNPtZc1FQ6LnlovXX0bQkyzkfhPDaJvf/SVmaU=";
++    hash = "sha256-TlnuEurPCcQb3CXr1ffmDv3WQxSZ27qG9erLyHgF7nk=";
    };
  
-   buildInputs = [
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-Mc+fAb46JiS2wH1Ybksj75qHf6JU26NFrHUv/drca5k=";
++  cargoHash = "sha256-42nhyEAC9KKD3of0BBTYoVpFYx/+oXS7Ro1Hzxgvr+E=";
+ 
+   checkFlags = [
+     "--skip=cfg_test::with_tests::smoke"

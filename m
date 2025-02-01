@@ -1,15 +1,17 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetube: 0.22.1 -> 0.23.0
-Date: Sat, 01 Feb 2025 08:28:18 +0000
-Message-ID: <378291.closed.1738398498@nixpkgs.nixlore.dev>
-In-Reply-To: <378291@nixpkgs.nixlore.dev>
-References: <378291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] rustPlatform.fetchCargoTarball: deprecate
+Date: Sat, 01 Feb 2025 08:29:13 +0000
+Message-ID: <378288.c2628853147@nixpkgs.nixlore.dev>
+In-Reply-To: <378288@nixpkgs.nixlore.dev>
+References: <378288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378291
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378288#issuecomment-2628853147
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Since people don't often use fetchCargoTarball by itself, maybe buildRustPackage's boolean flag should be mentioned in the warning.
+
+Or maybe just add another warning into buildRustPackage when the boolean flag is set to false.

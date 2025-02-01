@@ -1,60 +1,46 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] swc: 0.91.369 -> 0.91.495
-Date: Sat, 01 Feb 2025 08:21:00 +0000
-Message-ID: <378470.patch.b3dc4e76837b@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python313Packages.servefile: fix build
+Date: Sat, 01 Feb 2025 08:21:01 +0000
+Message-ID: <378470.patch.1fd0c9b972f5@nixpkgs.nixlore.dev>
 In-Reply-To: <378470@nixpkgs.nixlore.dev>
 References: <378470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/b3dc4e76837b7011ce03a32cf120000ca3b5f74e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/1fd0c9b972f583b6e11ceeedf46690c7367bfd58
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fixes https://hydra.nixos.org/build/290702043
 ---
- pkgs/by-name/sw/swc/package.nix | 20 +++++++++-----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/servefile/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sw/swc/package.nix b/pkgs/by-name/sw/swc/package.nix
-index ae2a069a9bd3..3c23293878dc 100644
---- a/pkgs/by-name/sw/swc/package.nix
-+++ b/pkgs/by-name/sw/swc/package.nix
-@@ -6,28 +6,26 @@
+diff --git a/pkgs/development/python-modules/servefile/default.nix b/pkgs/development/python-modules/servefile/default.nix
+index 82451b5d8716..a74fc852bc12 100644
+--- a/pkgs/development/python-modules/servefile/default.nix
++++ b/pkgs/development/python-modules/servefile/default.nix
+@@ -1,9 +1,11 @@
+ {
+   buildPythonPackage,
+   fetchFromGitHub,
++  legacy-cgi,
+   lib,
+   pyopenssl,
+   pytestCheckHook,
++  pythonAtLeast,
+   requests,
+ }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "swc";
--  version = "0.91.369";
--
--  env = {
--    # swc depends on nightly features
--    RUSTC_BOOTSTRAP = 1;
--  };
-+  version = "0.91.495";
- 
-   src = fetchCrate {
-     pname = "swc_cli";
-     inherit version;
--    hash = "sha256-6n6zHMV87h1kmjzEmdE86/toHI99q2HO1EEGHUE9sg8=";
-+    hash = "sha256-th+VLeKdTqyAjyRer0GeGLprBX0XhYTd9F7kwBDrzLo=";
+@@ -19,7 +21,9 @@ buildPythonPackage rec {
+     hash = "sha256-hIqXwhmvstCslsCO973oK5FF2c8gZJ0wNUI/z8W+OjU=";
    };
  
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-YuqoT5vGuUZfTenSgPPrC/7bTC0syiiiMYF/y0szG4Q=";
-+  cargoHash = "sha256-mIFZ9F0XS16OGSQlzu7H2wQZN4YUEKJlK+KHmkrc12w=";
-+
-+  # swc depends on nightly features
-+  env.RUSTC_BOOTSTRAP = 1;
+-  propagatedBuildInputs = [ pyopenssl ];
++  dependencies = [
++    pyopenssl
++  ] ++ lib.optionals (pythonAtLeast "3.13") [ legacy-cgi ];
  
--  meta = with lib; {
-+  meta = {
-     description = "Rust-based platform for the Web";
-     mainProgram = "swc";
-     homepage = "https://github.com/swc-project/swc";
--    license = licenses.asl20;
--    maintainers = with maintainers; [
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-       dit7ya
-       kashw2
-     ];
+   nativeCheckInputs = [
+     pytestCheckHook

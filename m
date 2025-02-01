@@ -1,21 +1,15 @@
-From: "Shlok-Bhakta" <Shlok-Bhakta@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Blender 4.3.2 crashes under certain conditions
-Date: Sat, 01 Feb 2025 16:59:29 +0000
-Message-ID: <369850.c2629027439@nixpkgs.nixlore.dev>
-In-Reply-To: <369850@nixpkgs.nixlore.dev>
-References: <369850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ld64: 951.9 -> 954.16
+Date: Sat, 01 Feb 2025 21:29:33 +0000
+Message-ID: <369988.c2629122152@nixpkgs.nixlore.dev>
+In-Reply-To: <369988@nixpkgs.nixlore.dev>
+References: <369988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369850#issuecomment-2629027439
-X-GitHub-Login: Shlok-Bhakta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369988#issuecomment-2629122152
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I found a fix
-
-In the file viewer, if I double click anything like an obj it will crash. 
-
-But if I click on the obj and then click the load button in the bottom right corner then it seems to be fine. 
-
-Does this work for anyone else??
+@emilazy I updated the patch set to drop the LLVM header deletions.

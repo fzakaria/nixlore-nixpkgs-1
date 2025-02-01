@@ -1,47 +1,79 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.deebot-client: 11.0.0 -> 11.1.0b2
-Date: Sat, 01 Feb 2025 08:20:32 +0000
-Message-ID: <378469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.deebot-client: 11.0.0 -> 11.1.0b2
+Date: Sat, 01 Feb 2025 08:20:33 +0000
+Message-ID: <378469.patch.99055465f6ce@nixpkgs.nixlore.dev>
+In-Reply-To: <378469@nixpkgs.nixlore.dev>
+References: <378469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378469/commits/99055465f6ce389f2eed4ca966e33167b5159224
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/DeebotUniverse/client.py/releases/tag/11.1.0b2
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/deebot-client/default.nix     | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378469
-base-commit: 6b9a5de0fd0927350784d34752a29a5cb8d692f9
+diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
+index 2260e5ce30a7..f3c63d63c540 100644
+--- a/pkgs/development/python-modules/deebot-client/default.nix
++++ b/pkgs/development/python-modules/deebot-client/default.nix
+@@ -12,6 +12,7 @@
+   pkg-config,
+   pycountry,
+   pytest-asyncio,
++  pytest-codspeed,
+   pytestCheckHook,
+   pythonOlder,
+   rustPlatform,
+@@ -22,7 +23,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "deebot-client";
+-  version = "11.0.0";
++  version = "11.1.0b2";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.12";
+@@ -31,12 +32,12 @@ buildPythonPackage rec {
+     owner = "DeebotUniverse";
+     repo = "client.py";
+     tag = version;
+-    hash = "sha256-G8NLirz81+b2YJBvxmfCEPpy2M9MMvs3n6JmdXR+3oc=";
++    hash = "sha256-nvuIjVf7r2CcuHWyIox1P8nuBB4DReV6jrwr4SLJhHA=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit pname version src;
+-    hash = "sha256-9rXd5FFR+Ma0LJfKXwkDqZp096PA34V7TzPe/tahE7c=";
++    hash = "sha256-KmY8fWvfEkCx+Q3OOgqI/5+PCr3ZNYAHweabwIBd+DA=";
+   };
+ 
+   pythonRelaxDeps = [
+@@ -49,13 +50,9 @@ buildPythonPackage rec {
+     maturinBuildHook
+   ];
+ 
+-  nativeBuildInputs = [
+-    pkg-config
+-  ];
++  nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [
+-    xz
+-  ];
++  buildInputs = [ xz ];
+ 
+   dependencies = [
+     aiohttp
+@@ -71,6 +68,7 @@ buildPythonPackage rec {
+     docker
+     pycountry
+     pytest-asyncio
++    pytest-codspeed
+     pytestCheckHook
+     testfixtures
+   ];

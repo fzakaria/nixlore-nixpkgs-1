@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pgsql-http: 1.6.1 -> 1.6.2
-Date: Sat, 01 Feb 2025 10:01:26 +0000
-Message-ID: <378483.patch.bcc6ca247f80@nixpkgs.nixlore.dev>
-In-Reply-To: <378483@nixpkgs.nixlore.dev>
-References: <378483@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] postgresqlPackages.postgis: 3.5.0 -> 3.5.2
+Date: Sat, 01 Feb 2025 10:01:51 +0000
+Message-ID: <378484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378483/commits/bcc6ca247f80d2bf8cb990e496f24518a6fedbbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378484
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cd565f7da304e3e4ff159633fcbcbf0e7cb77d98)
----
- pkgs/servers/sql/postgresql/ext/pgsql-http.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #375290.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgsql-http.nix b/pkgs/servers/sql/postgresql/ext/pgsql-http.nix
-index 50daa0d3e826..6eb36eebfa4b 100644
---- a/pkgs/servers/sql/postgresql/ext/pgsql-http.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgsql-http.nix
-@@ -9,13 +9,13 @@
- 
- buildPostgresqlExtension rec {
-   pname = "pgsql-http";
--  version = "1.6.1";
-+  version = "1.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "pramsey";
-     repo = "pgsql-http";
-     rev = "v${version}";
--    hash = "sha256-C8eqi0q1dnshUAZjIsZFwa5FTYc7vmATF3vv2CReWPM=";
-+    hash = "sha256-I9NDCXA6jColx/iFsvc3ujVbh3tjpqTgoW9VIzD2OTk=";
-   };
- 
-   buildInputs = [ curl ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378484
+base-commit: 90ba8b09f3e1122996a074dddf6d5f713ea16c57

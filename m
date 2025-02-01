@@ -1,23 +1,27 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] oterm: 0.7.3 -> 0.8.3
-Date: Sat, 01 Feb 2025 22:25:36 +0000
-Message-ID: <378400.rc1938356745@nixpkgs.nixlore.dev>
-In-Reply-To: <378400.rc1938342341@nixpkgs.nixlore.dev>
-References: <378400@nixpkgs.nixlore.dev> <378400.rc1938342341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_23: 23.6.1 -> 23.7.0
+Date: Sat, 01 Feb 2025 22:32:14 +0000
+Message-ID: <378075.rc1938357546@nixpkgs.nixlore.dev>
+In-Reply-To: <378075.rc1938347280@nixpkgs.nixlore.dev>
+References: <378075@nixpkgs.nixlore.dev> <378075.rc1938347280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378400#discussion_r1938356745
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378075#discussion_r1938357546
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydantic-settings/default.nix b/pkgs/development/python-modules/pydantic-settings/default.nix
-> @@ -14,7 +14,7 @@
->  let
->    self = buildPythonPackage rec {
->      pname = "pydantic-settings";
-> -    version = "2.5.2";
-> +    version = "2.7.1";
+> diff --git a/pkgs/development/web/nodejs/v23.nix b/pkgs/development/web/nodejs/v23.nix
+> @@ -25,16 +26,12 @@ buildNodejs {
+> [...]
+> -    })
+> -    # test-icu-env is failing on ICU 74.2
+> -    # FIXME: remove once https://github.com/nodejs/node/pull/56661 is included in a next release
+> -    (fetchpatch2 {
+> -      url = "https://github.com/nodejs/node/commit/a364ec1d1cbbd5a6d20ee54d4f8648dd7592ebcd.patch?full_index=1";
+> -      hash = "sha256-EL1NgCBzz5O1spwHgocLm5mkORAiqGFst0N6pc3JvFg=";
+> +      url =
+> +        "https://github.com/nodejs/node/commit/869d0cbca3b0b5e594b3254869a34d549664e089.patch?full_index=1";
 
-Yes, MCP needed this version to build unfortunately.
+~I had to revert it as otherwise https://github.com/NixOS/nixpkgs/actions/runs/13092784456/job/36531408869 is failing~ nevermind, I was not using the correct `nixfmt`

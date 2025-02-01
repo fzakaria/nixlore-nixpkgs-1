@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python312Packages.llama-index-llms-openai: 0.3.13 -> 0.3.15
-Date: Sat, 01 Feb 2025 11:55:26 +0000
-Message-ID: <378532.patch.a69778f34ed4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python312Packages.llama-index-embeddings-huggingface: 0.5.0 -> 0.5.1
+Date: Sat, 01 Feb 2025 11:55:27 +0000
+Message-ID: <378532.patch.9b3f7d9ee532@nixpkgs.nixlore.dev>
 In-Reply-To: <378532@nixpkgs.nixlore.dev>
 References: <378532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378532/commits/a69778f34ed4a54ccb00062d6c0883038692a66b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378532/commits/9b3f7d9ee53277f215d0c9bc217fe0db1dc989b0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llama-index-llms-openai/default.nix        | 4 ++--
+ .../llama-index-embeddings-huggingface/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-llms-openai/default.nix b/pkgs/development/python-modules/llama-index-llms-openai/default.nix
-index e56cdec6c7a4..7ca288f5b553 100644
---- a/pkgs/development/python-modules/llama-index-llms-openai/default.nix
-+++ b/pkgs/development/python-modules/llama-index-llms-openai/default.nix
+diff --git a/pkgs/development/python-modules/llama-index-embeddings-huggingface/default.nix b/pkgs/development/python-modules/llama-index-embeddings-huggingface/default.nix
+index 0a48e4709d86..0d9e70702077 100644
+--- a/pkgs/development/python-modules/llama-index-embeddings-huggingface/default.nix
++++ b/pkgs/development/python-modules/llama-index-embeddings-huggingface/default.nix
 @@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "llama-index-llms-openai";
--  version = "0.3.13";
-+  version = "0.3.15";
+   pname = "llama-index-embeddings-huggingface";
+-  version = "0.5.0";
++  version = "0.5.1";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
 @@ -18,7 +18,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "llama_index_llms_openai";
+     pname = "llama_index_embeddings_huggingface";
      inherit version;
--    hash = "sha256-Ud2iQNrnZxw36Eu1D+d/5rtYqbKn4z3M2ERzyZmK/Oo=";
-+    hash = "sha256-ytx+dLSjWdw4s0Ccr4MifivIRfWFoYKoBzC+dd+ue1Y=";
+-    hash = "sha256-u3WSS9UmMTZL07GksKt4dToL7wAhDyditCXL0F9Opg4=";
++    hash = "sha256-3vFjm6uFEeOsAoRSAQSwxtzpvAU7Tc44wSe9Yrwo9/w=";
    };
  
-   pythonRemoveDeps = [
+   build-system = [ poetry-core ];

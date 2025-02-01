@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brev-cli: 0.6.302 -> 0.6.304
-Date: Sat, 01 Feb 2025 16:50:42 +0000
-Message-ID: <378412.merged.1738428642@nixpkgs.nixlore.dev>
-In-Reply-To: <378412@nixpkgs.nixlore.dev>
-References: <378412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] simple-completion-language-server: init at 0-unstable-2025-01-31
+Date: Sat, 01 Feb 2025 16:56:28 +0000
+Message-ID: <378338.c2629026483@nixpkgs.nixlore.dev>
+In-Reply-To: <378338@nixpkgs.nixlore.dev>
+References: <378338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378412
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378338#issuecomment-2629026483
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9d5e2c7225342a1618d9b5938dc5402a8a12e33.
+Please squash the fixup commit.
+
+(`git rebase -i` can be used)

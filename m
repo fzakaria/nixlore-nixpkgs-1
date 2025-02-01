@@ -1,41 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python313Packages.ailment: 9.2.138 -> 9.2.139
-Date: Sat, 01 Feb 2025 09:20:53 +0000
-Message-ID: <378479.patch.ac347bccb35b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python313Packages.pyvex: 9.2.138 -> 9.2.139
+Date: Sat, 01 Feb 2025 09:20:54 +0000
+Message-ID: <378479.patch.610a1f338fab@nixpkgs.nixlore.dev>
 In-Reply-To: <378479@nixpkgs.nixlore.dev>
 References: <378479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378479/commits/ac347bccb35b1405b06bdc9ff851ab4a531f2412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378479/commits/610a1f338fabd19f39be2f2749c9c6758d53752a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/angr/ailment/compare/refs/tags/v9.2.138...v9.2.139
 ---
- pkgs/development/python-modules/ailment/default.nix | 4 ++--
+ pkgs/development/python-modules/pyvex/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ailment/default.nix b/pkgs/development/python-modules/ailment/default.nix
-index 2e2645e304f4..db9d807a0894 100644
---- a/pkgs/development/python-modules/ailment/default.nix
-+++ b/pkgs/development/python-modules/ailment/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
+index af7113835a74..9e2ceb2cda9c 100644
+--- a/pkgs/development/python-modules/pyvex/default.nix
++++ b/pkgs/development/python-modules/pyvex/default.nix
+@@ -13,14 +13,14 @@
  
  buildPythonPackage rec {
-   pname = "ailment";
+   pname = "pyvex";
 -  version = "9.2.138";
 +  version = "9.2.139";
    pyproject = true;
  
    disabled = pythonOlder "3.11";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "angr";
-     repo = "ailment";
-     tag = "v${version}";
--    hash = "sha256-EFynGM265FNUgBrofp0nFhamom26yse9sMDympXM1rk=";
-+    hash = "sha256-VFW/PMUELijG+vrs6rtmXE340wcVtIwTMpyJ6Of/lIU=";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-2cO6uTlD2IuufCSBpoyP7JsK+0ON06yn2tuV004NjaU=";
++    hash = "sha256-nzU1UgBXvAMlpgtV+RVqqaJ7RoZLBC7MZva0PJ7UlUA=";
    };
  
    build-system = [ setuptools ];

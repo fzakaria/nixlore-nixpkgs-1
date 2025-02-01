@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Saeverix" <Saeverix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fastfetch: 2.34.1 -> 2.35.0
-Date: Sat, 01 Feb 2025 13:01:17 +0000
-Message-ID: <377025.c2628945017@nixpkgs.nixlore.dev>
+Date: Sat, 01 Feb 2025 13:15:30 +0000
+Message-ID: <377025.c2628949706@nixpkgs.nixlore.dev>
 In-Reply-To: <377025@nixpkgs.nixlore.dev>
 References: <377025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377025#issuecomment-2628945017
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377025#issuecomment-2628949706
+X-GitHub-Login: Saeverix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-377025-to-release-24.11 origin/release-24.11
-cd .worktree/backport-377025-to-release-24.11
-git switch --create backport-377025-to-release-24.11
-git cherry-pick -x 1c2a0941f8113ec0e18f4303976ce2a51bd1796c
-```
+Okay last resort manual PR it is... I will create one later this weekend. Thanks for trying though.

@@ -1,33 +1,62 @@
-From: "NAHO" <90870942+trueNAHO@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] workflows: update Ubuntu runner to ubuntu-24.04
-Date: Sat, 01 Feb 2025 10:46:57 +0000
-Message-ID: <378508.patch.d73550426d22@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] workflows: basic consistency in formatting workflows
+Date: Sat, 01 Feb 2025 10:46:58 +0000
+Message-ID: <378508.patch.ad26714e776f@nixpkgs.nixlore.dev>
 In-Reply-To: <378508@nixpkgs.nixlore.dev>
 References: <378508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378508/commits/d73550426d2200370199ed538ee87d9fd14347f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378508/commits/ad26714e776fa78d73dc9807ff494acd8e96c77b
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Link: https://github.com/actions/runner-images/issues/10636
-(cherry picked from commit fcfbe6fff4a4daef98bf7e274739553489b55d67)
----
- .github/workflows/periodic-merge-haskell-updates.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Same top-level ordering of keys / empty lines and same indentation for
+yaml lists. One blank line between each step.
 
+Makes it easier to read and compare the workflows.
+
+(cherry picked from commit 88afad8833aba51d5d24d2f667ab8eea2f9508cd)
+---
+ .github/workflows/periodic-merge-24h.yml             | 1 -
+ .github/workflows/periodic-merge-6h.yml              | 1 -
+ .github/workflows/periodic-merge-haskell-updates.yml | 1 -
+ 3 files changed, 3 deletions(-)
+
+diff --git a/.github/workflows/periodic-merge-24h.yml b/.github/workflows/periodic-merge-24h.yml
+index 61b7f06379c4..d4b9f889f3f1 100644
+--- a/.github/workflows/periodic-merge-24h.yml
++++ b/.github/workflows/periodic-merge-24h.yml
+@@ -7,7 +7,6 @@
+ 
+ name: "Periodic Merges (24h)"
+ 
+-
+ on:
+   schedule:
+     # * is a special character in YAML so you have to quote this string
+diff --git a/.github/workflows/periodic-merge-6h.yml b/.github/workflows/periodic-merge-6h.yml
+index 06dbdd378107..ba70a274adfb 100644
+--- a/.github/workflows/periodic-merge-6h.yml
++++ b/.github/workflows/periodic-merge-6h.yml
+@@ -7,7 +7,6 @@
+ 
+ name: "Periodic Merges (6h)"
+ 
+-
+ on:
+   schedule:
+     # * is a special character in YAML so you have to quote this string
 diff --git a/.github/workflows/periodic-merge-haskell-updates.yml b/.github/workflows/periodic-merge-haskell-updates.yml
-index 6e9268f01117..32d9c54d8593 100644
+index 32d9c54d8593..cae2c12f2ae3 100644
 --- a/.github/workflows/periodic-merge-haskell-updates.yml
 +++ b/.github/workflows/periodic-merge-haskell-updates.yml
-@@ -26,7 +26,7 @@ jobs:
-       contents: write  # for devmasx/merge-branch to merge branches
-       pull-requests: write  # for peter-evans/create-or-update-comment to create or update comment
-     if: github.repository_owner == 'NixOS'
--    runs-on: ubuntu-22.04
-+    runs-on: ubuntu-24.04
-     name: git merge-base master staging → haskell-updates
-     steps:
-       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+@@ -9,7 +9,6 @@
+ 
+ name: "Periodic Merges (haskell-updates)"
+ 
+-
+ on:
+   schedule:
+     # * is a special character in YAML so you have to quote this string

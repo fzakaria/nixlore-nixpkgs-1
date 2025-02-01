@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.{type-infer,dataprep-ml,diffenator2,ibis-framework}: relax dependencies
-Date: Sat, 01 Feb 2025 22:52:19 +0000
-Message-ID: <378636.merged.1738450339@nixpkgs.nixlore.dev>
-In-Reply-To: <378636@nixpkgs.nixlore.dev>
-References: <378636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprdim: 3.0.0 -> 3.0.1
+Date: Sat, 01 Feb 2025 22:56:35 +0000
+Message-ID: <378603.r2588425532@nixpkgs.nixlore.dev>
+In-Reply-To: <378603@nixpkgs.nixlore.dev>
+References: <378603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378603#pullrequestreview-2588425532
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d24ab0e09904a1bc4fe01e16b14a2087c116a08.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

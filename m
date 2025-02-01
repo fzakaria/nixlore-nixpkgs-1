@@ -1,20 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] postgresqlPackages.plpgsql_check: 2.7.12 -> 2.7.13
-Date: Sat, 01 Feb 2025 10:05:20 +0000
-Message-ID: <378487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.plpgsql_check: 2.7.12 -> 2.7.13
+Date: Sat, 01 Feb 2025 10:05:21 +0000
+Message-ID: <378487.patch.1e36a67e2352@nixpkgs.nixlore.dev>
+In-Reply-To: <378487@nixpkgs.nixlore.dev>
+References: <378487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378487/commits/1e36a67e2352ca923584b48c0766bd98afd27cc0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #368218.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit cc0b31cbce08067180da050f1e9062dba6685c10)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/378487
-base-commit: 90ba8b09f3e1122996a074dddf6d5f713ea16c57
+ pkgs/servers/sql/postgresql/ext/plpgsql_check.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
+index 86095dd7a6e5..e3b93c16d1be 100644
+--- a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
++++ b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
+@@ -9,13 +9,13 @@
+ 
+ buildPostgresqlExtension (finalAttrs: {
+   pname = "plpgsql-check";
+-  version = "2.7.12";
++  version = "2.7.13";
+ 
+   src = fetchFromGitHub {
+     owner = "okbob";
+     repo = "plpgsql_check";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-sLakN4595z+Smt7oaK7IPIJZp/JIGwL5UB4OXQek7JU=";
++    hash = "sha256-9xfL/nhjvVb2hQj0OLOFYdpRfuEXikgTC7rSsEZ8ws8=";
+   };
+ 
+   passthru.tests.extension = postgresqlTestExtension {

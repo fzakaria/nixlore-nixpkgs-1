@@ -1,17 +1,28 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] a-keys-path: init at 0.7.1
-Date: Sat, 01 Feb 2025 20:56:21 +0000
-Message-ID: <373994.r2588403932@nixpkgs.nixlore.dev>
-In-Reply-To: <373994@nixpkgs.nixlore.dev>
-References: <373994@nixpkgs.nixlore.dev>
+Date: Sat, 01 Feb 2025 21:06:40 +0000
+Message-ID: <373994.rc1938345866@nixpkgs.nixlore.dev>
+In-Reply-To: <373994.patch.ed500e2ebe6e@nixpkgs.nixlore.dev>
+References: <373994@nixpkgs.nixlore.dev> <373994.patch.ed500e2ebe6e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373994#pullrequestreview-2588403932
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373994#discussion_r1938345866
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/a-/a-keys-path/package.nix b/pkgs/by-name/a-/a-keys-path/package.nix
+> @@ -0,0 +1,120 @@
+> [...]
+> +
+> +  runtimeDependencies = map lib.getLib [
+> +    alsa-lib
+> +  ];
+> +
+> +  meta = {
+> +    homepage = "https://geegaz.itch.io/out-of-controls";
+> +    description = "A short puzzle-platformer game made with Godot, running on GLES 2.0.";
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+The description should not start with `A` and should not end with `.`
+See https://nixos.org/manual/nixpkgs/stable/#var-meta-description

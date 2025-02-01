@@ -1,19 +1,17 @@
-From: "codifryed" <codifryed@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_python3.pkgs.dataclass-wizard:_0.22.2_=E2=86=92?= =?utf-8?q?_0.35.0?=
-Date: Sat, 01 Feb 2025 12:03:58 +0000
-Message-ID: <376785.r2588326726@nixpkgs.nixlore.dev>
-In-Reply-To: <376785@nixpkgs.nixlore.dev>
-References: <376785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.34.1 -> 2.35.0
+Date: Sat, 01 Feb 2025 12:21:21 +0000
+Message-ID: <377025.c2628931388@nixpkgs.nixlore.dev>
+In-Reply-To: <377025@nixpkgs.nixlore.dev>
+References: <377025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376785#pullrequestreview-2588326726
-X-GitHub-Login: codifryed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377025#issuecomment-2628931388
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @nbraud,
+@Saeverix see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests
 
-Thanks for this update. 
-It looks like nixfmt is complaining in the pipeline about formatting. Would you mind fixing that?
-https://github.com/NixOS/nixpkgs/actions/runs/12967824648/job/36170133920?pr=376785
+If I understand correctly, @khaneliman or @luftmensch-luftmensch  can add the backport label to automatically create a backport or anyone else can manually create a backport PR as described in the instruction linked above.

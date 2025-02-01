@@ -1,43 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] reindeer: 2025.02.17.00 -> 2025.02.24.00
-Date: Sat, 01 Feb 2025 08:21:45 +0000
-Message-ID: <378470.patch.f9dd8e3c765c@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] python312Packages.iaqualink: refactor
+Date: Sat, 01 Feb 2025 08:21:46 +0000
+Message-ID: <378470.patch.9cdb2f11f8fa@nixpkgs.nixlore.dev>
 In-Reply-To: <378470@nixpkgs.nixlore.dev>
 References: <378470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/f9dd8e3c765cd0ce7e2987a2fb74b47524a62d5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/9cdb2f11f8fa7901237ad0b21a9fe1a1c4cb3bae
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- migrate to pytest-cov-stub
+- add changelog to meta
 ---
- pkgs/by-name/re/reindeer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/iaqualink/default.nix         | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/re/reindeer/package.nix b/pkgs/by-name/re/reindeer/package.nix
-index 6a4027a02325..89b581079805 100644
---- a/pkgs/by-name/re/reindeer/package.nix
-+++ b/pkgs/by-name/re/reindeer/package.nix
-@@ -9,17 +9,17 @@
+diff --git a/pkgs/development/python-modules/iaqualink/default.nix b/pkgs/development/python-modules/iaqualink/default.nix
+index e436b599d95d..c591c3887e28 100644
+--- a/pkgs/development/python-modules/iaqualink/default.nix
++++ b/pkgs/development/python-modules/iaqualink/default.nix
+@@ -5,6 +5,7 @@
+   hatch-vcs,
+   hatchling,
+   httpx,
++  pytest-cov-stub,
+   pytestCheckHook,
+   pythonOlder,
+   respx,
+@@ -13,7 +14,7 @@
+ buildPythonPackage rec {
+   pname = "iaqualink";
+   version = "0.5.0";
+-  format = "pyproject";
++  pyproject = true;
  
- rustPlatform.buildRustPackage rec {
-   pname = "reindeer";
--  version = "2025.02.17.00";
-+  version = "2025.02.24.00";
+   disabled = pythonOlder "3.8";
  
-   src = fetchFromGitHub {
-     owner = "facebookincubator";
-     repo = "reindeer";
-     tag = "v${version}";
--    hash = "sha256-ANoqccJaVVybRZ9al2PAoWSDgYscSKJNZEp/2kxDNwg=";
-+    hash = "sha256-+uiVUEaBDO7c2QYo0NcCy9Ms+wz+09p6kD0muRAvOlo=";
+@@ -24,29 +25,26 @@ buildPythonPackage rec {
+     hash = "sha256-ewPP2Xq+ecZGc5kokvLEsRokGqTWlymrzkwk480tapk=";
    };
  
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-3dYg2FqTj73L/EpUNEt9PhkRXyAUxeKT2n9/IDi9QPM=";
-+  cargoHash = "sha256-G+NAljFX0R73+sj30KHHkU78AfQCg7e3PM5oOB9iTbE=";
+-  nativeBuildInputs = [
++  build-system = [
+     hatch-vcs
+     hatchling
+   ];
  
-   nativeBuildInputs = [ pkg-config ];
+-  propagatedBuildInputs = [ httpx ] ++ httpx.optional-dependencies.http2;
++  dependencies = [ httpx ] ++ httpx.optional-dependencies.http2;
  
+   nativeCheckInputs = [
++    pytest-cov-stub
+     pytestCheckHook
+     respx
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace "pytest --cov-config=pyproject.toml --cov-report=xml --cov-report=term --cov=src --cov=tests" ""
+-  '';
+-
+   pythonImportsCheck = [ "iaqualink" ];
+ 
+   meta = with lib; {
+     description = "Python library for Jandy iAqualink";
+     homepage = "https://github.com/flz/iaqualink-py";
+-    license = with licenses; [ bsd3 ];
++    changelog = "https://github.com/flz/iaqualink-py/releases/tag/v${version}";
++    license = licenses.bsd3;
+     maintainers = with maintainers; [ fab ];
+   };
+ }

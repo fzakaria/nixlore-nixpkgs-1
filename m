@@ -1,54 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python312Packages.censys: migrate to pytest-cov-stub
-Date: Sat, 01 Feb 2025 08:22:23 +0000
-Message-ID: <378470.patch.e6c34cc6ccb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] fclones: 0.34.0 -> 0.35.0
+Date: Sat, 01 Feb 2025 08:22:24 +0000
+Message-ID: <378470.patch.7fdaa5d19cd5@nixpkgs.nixlore.dev>
 In-Reply-To: <378470@nixpkgs.nixlore.dev>
 References: <378470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/e6c34cc6ccb8182c71bf76d291f43ee181ede268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/7fdaa5d19cd55ebf948330a9f77df29d728646e3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/censys/default.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+ pkgs/tools/misc/fclones/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/censys/default.nix b/pkgs/development/python-modules/censys/default.nix
-index e06a37721a53..62defd84ef41 100644
---- a/pkgs/development/python-modules/censys/default.nix
-+++ b/pkgs/development/python-modules/censys/default.nix
-@@ -8,6 +8,7 @@
-   parameterized,
-   poetry-core,
-   pytest-mock,
-+  pytest-cov-stub,
-   pytestCheckHook,
-   pythonOlder,
-   requests,
-@@ -30,14 +31,7 @@ buildPythonPackage rec {
-     hash = "sha256-OP7+jSt4xS71Kcjy5hFzeZ5rlTPtDx22rPr3UwjI5dk=";
+diff --git a/pkgs/tools/misc/fclones/default.nix b/pkgs/tools/misc/fclones/default.nix
+index 901f6c28df65..8f896ec44cae 100644
+--- a/pkgs/tools/misc/fclones/default.nix
++++ b/pkgs/tools/misc/fclones/default.nix
+@@ -8,17 +8,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "fclones";
+-  version = "0.34.0";
++  version = "0.35.0";
+ 
+   src = fetchFromGitHub {
+     owner = "pkolaczk";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-JgeajCubRz9hR6uvRAw1HXdKa6Ua+l/Im/bYXdx1gL0=";
++    hash = "sha256-OCRfJh6vfAkL86J1GuLgfs57from3fx0NS1Bh1+/oXE=";
    };
  
--  postPatch = ''
--    substituteInPlace pytest.ini \
--      --replace-fail "--cov" ""
--  '';
--
--  build-system = [
--    poetry-core
--  ];
-+  build-system = [ poetry-core ];
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-LOEsxqRlGL2B/ruBb/4XoCYZk5hBf2vPvcj+tT/UcA0=";
++  cargoHash = "sha256-aEjsBhm0iPysA1Wz1Ea7rtX0g/yH/rklUkYV/Elxcq8=";
  
-   dependencies = [
-     argcomplete
-@@ -50,6 +44,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     parameterized
-     pytest-mock
-+    pytest-cov-stub
-     pytestCheckHook
-     requests-mock
-     responses
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+     darwin.apple_sdk_11_0.frameworks.AppKit

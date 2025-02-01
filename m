@@ -1,33 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pubnub: 9.1.0 -> 10.1.0
-Date: Sat, 01 Feb 2025 10:58:17 +0000
-Message-ID: <378493.c2628904167@nixpkgs.nixlore.dev>
-In-Reply-To: <378493@nixpkgs.nixlore.dev>
-References: <378493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] workflows/eval: no maintainer reviews in draft mode
+Date: Sat, 01 Feb 2025 10:59:24 +0000
+Message-ID: <378512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378493#issuecomment-2628904167
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378512
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #372479.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 378493`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.pubnub
-- python312Packages.pubnub.dist
-- python312Packages.pubnubsub-handler
-- python312Packages.pubnubsub-handler.dist
-- python313Packages.pubnub
-- python313Packages.pubnub.dist
-- python313Packages.pubnubsub-handler
-- python313Packages.pubnubsub-handler.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/378512
+base-commit: ac3927f378df97493ec4fd3db770043ba05dd574

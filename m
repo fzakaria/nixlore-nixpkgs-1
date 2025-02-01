@@ -1,17 +1,60 @@
-From: "neio4" <neio4@users.noreply.github.com>
+From: "xescure" <xescure@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waytrogen: 0.6.3 -> 0.6.7
-Date: Sat, 01 Feb 2025 21:18:48 +0000
-Message-ID: <378630.r2588406881@nixpkgs.nixlore.dev>
-In-Reply-To: <378630@nixpkgs.nixlore.dev>
-References: <378630@nixpkgs.nixlore.dev>
+Subject: Package request: Nault
+Date: Sat, 01 Feb 2025 21:21:26 +0000
+Message-ID: <378652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378630#pullrequestreview-2588406881
-X-GitHub-Login: neio4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378652
+X-GitHub-Login: xescure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Nixpkgs version
 
-Reviewed-by: neio4 <neio4@users.noreply.github.com>
+- Unstable (25.05)
+
+### Describe the package
+
+Nault is the go-to Desktop wallet for the nano currency. It allows a user to send and receive transactions on the nano network. It's non-custodial and supports Ledger wallets.
+
+### Upstream homepage
+
+https://nault.cc
+
+### Source URL
+
+https://github.com/Nault/Nault
+
+### License
+
+MIT
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+For some context, nano's network node is already packaged under `nano-wallet`. 
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/378652

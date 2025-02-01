@@ -1,27 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] dm-media-converter: init at 2.5.5
-Date: Sat, 01 Feb 2025 19:35:33 +0000
-Message-ID: <373921.rc1938332231@nixpkgs.nixlore.dev>
-In-Reply-To: <373921.rc1938312007@nixpkgs.nixlore.dev>
-References: <373921@nixpkgs.nixlore.dev> <373921.rc1938312007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] a-keys-path: init at 0.7.1
+Date: Sat, 01 Feb 2025 20:46:54 +0000
+Message-ID: <373994.c2629107133@nixpkgs.nixlore.dev>
+In-Reply-To: <373994@nixpkgs.nixlore.dev>
+References: <373994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373921#discussion_r1938332231
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373994#issuecomment-2629107133
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dm/dm-media-converter/package.nix b/pkgs/by-name/dm/dm-media-converter/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  unpackCmd = "tar -xzf $src --strip-components=1";
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin
-> +
-> +    mv dmMediaConverter bin --target-directory $out/bin
+## `nixpkgs-review` result
 
-Or which error are you getting?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373994`

@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dartsim: init at 6.15.0
-Date: Sat, 01 Feb 2025 20:40:38 +0000
-Message-ID: <375590.r2588401890@nixpkgs.nixlore.dev>
-In-Reply-To: <375590@nixpkgs.nixlore.dev>
-References: <375590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fourmolu: init at 0.14.0.0
+Date: Sat, 01 Feb 2025 20:45:18 +0000
+Message-ID: <375608.merged.1738442718@nixpkgs.nixlore.dev>
+In-Reply-To: <375608@nixpkgs.nixlore.dev>
+References: <375608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375590#pullrequestreview-2588401890
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375608
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Merged into master as b9ed10b68f07e14fdc018033850b20ba7d8899ab.

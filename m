@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rns: init at 0.9.1
-Date: Sat, 01 Feb 2025 20:05:13 +0000
-Message-ID: <378360.c2629092767@nixpkgs.nixlore.dev>
-In-Reply-To: <378360@nixpkgs.nixlore.dev>
-References: <378360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] leo-lang: init at 3.4.0
+Date: Sat, 01 Feb 2025 20:07:03 +0000
+Message-ID: <378105.c2629093490@nixpkgs.nixlore.dev>
+In-Reply-To: <378105@nixpkgs.nixlore.dev>
+References: <378105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378360#issuecomment-2629092767
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378105#issuecomment-2629093490
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,40 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 378360`
+Command: `nixpkgs-review pr 378105`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 12 packages built:
+  :x: 1 package failed to build:
 
-- python312Packages.lxmf
-- python312Packages.lxmf.dist
-- python312Packages.nomadnet
-- python312Packages.nomadnet.dist
-- rns (python312Packages.rns)
-- rns.dist (python312Packages.rns.dist)
-- python313Packages.lxmf
-- python313Packages.lxmf.dist
-- python313Packages.nomadnet
-- python313Packages.nomadnet.dist
-- python313Packages.rns
-- python313Packages.rns.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.lxmf
-- python312Packages.lxmf.dist
-- python312Packages.nomadnet
-- python312Packages.nomadnet.dist
-- rns (python312Packages.rns)
-- rns.dist (python312Packages.rns.dist)
-- python313Packages.lxmf
-- python313Packages.lxmf.dist
-- python313Packages.nomadnet
-- python313Packages.nomadnet.dist
-- python313Packages.rns
-- python313Packages.rns.dist
+- leo-lang

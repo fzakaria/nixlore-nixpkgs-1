@@ -1,52 +1,36 @@
 From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] gitlab: update ruby and downgrade nodejs to meet upstreams recommendations
-Date: Sat, 01 Feb 2025 08:21:32 +0000
-Message-ID: <378470.patch.a284fec7ebdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] gitlab: fix merge requests pages by running script of vue-demi
+Date: Sat, 01 Feb 2025 08:21:33 +0000
+Message-ID: <378470.patch.34d574afb2f6@nixpkgs.nixlore.dev>
 In-Reply-To: <378470@nixpkgs.nixlore.dev>
 References: <378470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/a284fec7ebdc7acd700f195b3b6f8f42788534fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/34d574afb2f6c96c7d3010df488133d6df5edfde
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.com/gitlab-org/gitlab/-/issues/522960
 ---
- pkgs/applications/version-management/gitlab/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/version-management/gitlab/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
-index a784b9e22780..e74b60d0e0df 100644
+index e74b60d0e0df..fc0c34474d4f 100644
 --- a/pkgs/applications/version-management/gitlab/default.nix
 +++ b/pkgs/applications/version-management/gitlab/default.nix
-@@ -11,9 +11,9 @@
-   makeWrapper,
-   nettools,
-   nixosTests,
--  nodejs,
-+  nodejs_20,
-   replace,
--  ruby_3_2,
-+  ruby_3_3,
-   stdenv,
-   tzdata,
-   yarn,
-@@ -53,7 +53,7 @@ let
+@@ -200,6 +200,12 @@ let
+       patchShebangs node_modules/
+       patchShebangs scripts/frontend/
  
-   rubyEnv = bundlerEnv rec {
-     name = "gitlab-env-${version}";
--    ruby = ruby_3_2;
-+    ruby = ruby_3_3;
-     gemdir = ./rubyEnv;
-     gemset = import (gemdir + "/gemset.nix") src;
-     gemConfig = defaultGemConfig // {
-@@ -150,7 +150,7 @@ let
-     nativeBuildInputs = [
-       rubyEnv.wrappedRuby
-       rubyEnv.bundler
--      nodejs
-+      nodejs_20
-       yarn
-       git
-       cacert
++      # TODO: Try to remove --ignore-scripts
++      # Needed for the js dependency pinia to work
++      pushd node_modules/vue-demi
++      yarn run postinstall
++      popd
++
+       runHook postConfigure
+     '';
+ 

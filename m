@@ -1,27 +1,19 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_23: 23.6.1 -> 23.7.0
-Date: Sat, 01 Feb 2025 21:53:51 +0000
-Message-ID: <378075.rc1938352414@nixpkgs.nixlore.dev>
-In-Reply-To: <378075.rc1938347280@nixpkgs.nixlore.dev>
-References: <378075@nixpkgs.nixlore.dev> <378075.rc1938347280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fum: 0.6.4 -> 0.9.17
+Date: Sat, 01 Feb 2025 22:21:00 +0000
+Message-ID: <378096.c2629140140@nixpkgs.nixlore.dev>
+In-Reply-To: <378096@nixpkgs.nixlore.dev>
+References: <378096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378075#discussion_r1938352414
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378096#issuecomment-2629140140
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/v23.nix b/pkgs/development/web/nodejs/v23.nix
-> @@ -25,16 +26,12 @@ buildNodejs {
-> [...]
-> -    })
-> -    # test-icu-env is failing on ICU 74.2
-> -    # FIXME: remove once https://github.com/nodejs/node/pull/56661 is included in a next release
-> -    (fetchpatch2 {
-> -      url = "https://github.com/nodejs/node/commit/a364ec1d1cbbd5a6d20ee54d4f8648dd7592ebcd.patch?full_index=1";
-> -      hash = "sha256-EL1NgCBzz5O1spwHgocLm5mkORAiqGFst0N6pc3JvFg=";
-> +      url =
-> +        "https://github.com/nodejs/node/commit/869d0cbca3b0b5e594b3254869a34d549664e089.patch?full_index=1";
+> > Diff LGTM, but please split refactors and updates into separate commits
+> 
+> it's only a small "refactor". I didn't know that something so tiny had to be separated into commits.
 
-FWIW this change was made by `nixfmt` – but I also prefer it on one line
+I think it's just good practice to split different kinds of changes into different commits. Of course, for very small changes it's not *that* critical, but in general it makes it easier both to review a PR and to revert only parts of a PR later, in case that's necessary for whatever reason. In this case specifically I think that adding an `updateScript` and a changelog is different enough from a simple version bump, so splitting this into two commits would make sense to me...

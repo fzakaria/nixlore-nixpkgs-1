@@ -1,17 +1,17 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] backport [24.11]: microsoft-identity-broker: fix hash mismatch
-Date: Sat, 01 Feb 2025 15:26:00 +0000
-Message-ID: <378465.r2588353823@nixpkgs.nixlore.dev>
-In-Reply-To: <378465@nixpkgs.nixlore.dev>
-References: <378465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/incus: fix some nvidia container errors
+Date: Sat, 01 Feb 2025 15:48:54 +0000
+Message-ID: <378352.r2588356924@nixpkgs.nixlore.dev>
+In-Reply-To: <378352@nixpkgs.nixlore.dev>
+References: <378352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378465#pullrequestreview-2588353823
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378352#pullrequestreview-2588356924
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: NobbZ <NobbZ@users.noreply.github.com>
+Reviewed-by: megheaiulian <megheaiulian@users.noreply.github.com>

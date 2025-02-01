@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nextcloud: Update logreader warning description
-Date: Sat, 01 Feb 2025 21:56:45 +0000
-Message-ID: <372187.rc1938352854@nixpkgs.nixlore.dev>
-In-Reply-To: <372187.patch.94307683c174@nixpkgs.nixlore.dev>
-References: <372187@nixpkgs.nixlore.dev> <372187.patch.94307683c174@nixpkgs.nixlore.dev>
+Date: Sat, 01 Feb 2025 22:14:51 +0000
+Message-ID: <372187.rc1938355491@nixpkgs.nixlore.dev>
+In-Reply-To: <372187.rc1938352854@nixpkgs.nixlore.dev>
+References: <372187@nixpkgs.nixlore.dev> <372187.rc1938352854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372187#discussion_r1938352854
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372187#discussion_r1938355491
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > -The logreader application doesn't work, as it was the case before. The only change is that
 
-I think this sentence doesn't fit here anymore, does it?
+I'm not sure what you mean? I removed the sentence, so yes it doesn't fit anymore.

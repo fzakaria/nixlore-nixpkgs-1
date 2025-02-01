@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "DavSanchez" <DavSanchez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prrte: fix to make multi-node openmpi jobs work out-of-the-box
-Date: Sat, 01 Feb 2025 16:02:44 +0000
-Message-ID: <377967.c2629007586@nixpkgs.nixlore.dev>
-In-Reply-To: <377967@nixpkgs.nixlore.dev>
-References: <377967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sso-util: builds on darwin
+Date: Sat, 01 Feb 2025 16:08:51 +0000
+Message-ID: <377979.c2629009760@nixpkgs.nixlore.dev>
+In-Reply-To: <377979@nixpkgs.nixlore.dev>
+References: <377979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377967#issuecomment-2629007586
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377979#issuecomment-2629009760
+X-GitHub-Login: DavSanchez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow well done for the investigation! Do you think upstream would like to patch that `runtime/prte_mca_params.c` file to make it not silently fail, but fail in a slightly more communicative manner? If such a patch would have been applied, I would have preferred either of the alternatives considered.
+> wouldn't it be a good idea to just replace `++ [ "aarch64-darwin" ];` by `++ lib.platforms.darwin;` ?
+
+I don't have an Intel Mac to test, but I'd assume it works the same. I'll change it!

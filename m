@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/labeler-no-sync: fix backport labelling
-Date: Sat, 01 Feb 2025 16:12:58 +0000
-Message-ID: <378567.c2629011458@nixpkgs.nixlore.dev>
-In-Reply-To: <378567@nixpkgs.nixlore.dev>
-References: <378567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildPython*: minor changes to prepare for restructuring
+Date: Sat, 01 Feb 2025 16:13:51 +0000
+Message-ID: <378566.c2629011840@nixpkgs.nixlore.dev>
+In-Reply-To: <378566@nixpkgs.nixlore.dev>
+References: <378566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378567#issuecomment-2629011458
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378566#issuecomment-2629011840
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The codeowners check job must fail here, because it's still looking in `ci/OWNERS` as defined on master.
+@wolfgangwalther, do you know why the github-actions bot adds the backport label automatically?
+
+Update: I know it is caused by #374921 after consulting people in the Nix Development Matrix room.

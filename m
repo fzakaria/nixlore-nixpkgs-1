@@ -1,49 +1,56 @@
-From: "justinkb" <justinkb@users.noreply.github.com>
+From: "Paul Mulders" <justinkb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mathematica: fix non-webdoc installs
-Date: Sat, 01 Feb 2025 09:40:27 +0000
-Message-ID: <378480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mathematica: fix non-webdoc installs
+Date: Sat, 01 Feb 2025 09:40:28 +0000
+Message-ID: <378480.patch.08e5c844405c@nixpkgs.nixlore.dev>
+In-Reply-To: <378480@nixpkgs.nixlore.dev>
+References: <378480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378480/commits/08e5c844405c36fcbd845374d0c5fef2970dc733
 X-GitHub-Login: justinkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #376429
-
-Needs testing with older installers, but should be fine.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/math/mathematica/generic.nix            | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378480
-base-commit: 95e145c44b51ad89c8f93c1fa84e021bb67b86d8
+diff --git a/pkgs/applications/science/math/mathematica/generic.nix b/pkgs/applications/science/math/mathematica/generic.nix
+index c734e891f39c..b30d09e73689 100644
+--- a/pkgs/applications/science/math/mathematica/generic.nix
++++ b/pkgs/applications/science/math/mathematica/generic.nix
+@@ -49,6 +49,7 @@
+   zlib,
+   # options
+   cudaSupport,
++  rsync,
+ }:
+ 
+ let
+@@ -82,6 +83,7 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [
+     autoPatchelfHook
+     makeWrapper
++    rsync
+   ] ++ lib.optional cudaSupport addDriverRunpath;
+ 
+   buildInputs =
+@@ -201,6 +203,17 @@ stdenv.mkDerivation {
+     XDG_DATA_HOME="$out/share" HOME="$TMPDIR/home" vernierLink=y \
+       ./$INSTALLER -execdir="$out/bin" -targetdir="$out/libexec/Mathematica" -auto -verbose -createdir=y
+ 
++    DOC_INSTALLER_BUNDLE_DIR="$TMPDIR/Unix/.bundle/Unix/Installer"
++    if [ -d "$DOC_INSTALLER_BUNDLE_DIR" ]; then
++      # newer installer, bundles Documentation installer separately
++      cd "$DOC_INSTALLER_BUNDLE_DIR"
++      DOCTMP=$(mktemp -d -p "$TMPDIR")
++      patchShebangs ./MathInstaller
++      sed -i 's/`hostname`/""/' ./MathInstaller
++      HOME="$TMPDIR/home" ./MathInstaller -targetdir="$DOCTMP" -auto -verbose
++      rsync -a "$DOCTMP/Documentation/English" "$out/libexec/Mathematica/Documentation/"
++    fi
++
+     # Check if Installer produced any errors
+     errLog="$out/libexec/Mathematica/InstallErrors"
+     if [ -f "$errLog" ]; then

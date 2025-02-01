@@ -1,138 +1,45 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freefilesync: 13.9 -> 14.0
-Date: Sat, 01 Feb 2025 17:16:21 +0000
-Message-ID: <378584.patch.fb3a809479be@nixpkgs.nixlore.dev>
-In-Reply-To: <378584@nixpkgs.nixlore.dev>
-References: <378584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] masterpdfeditor: 5.9.82 -> 5.9.86
+Date: Sat, 01 Feb 2025 17:17:50 +0000
+Message-ID: <378585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378584/commits/fb3a809479bed991e35fc4a05d932d261e9434de
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378585
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/freefilesync/package.nix      | 28 +++++++++--
- .../by-name/fr/freefilesync/wxcolorhook.patch | 50 +++++++++++++++++++
- 2 files changed, 75 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/fr/freefilesync/wxcolorhook.patch
+## Things done
 
-diff --git a/pkgs/by-name/fr/freefilesync/package.nix b/pkgs/by-name/fr/freefilesync/package.nix
-index 0eb7a56ce9ea..d44beae80ccc 100644
---- a/pkgs/by-name/fr/freefilesync/package.nix
-+++ b/pkgs/by-name/fr/freefilesync/package.nix
-@@ -4,6 +4,7 @@
-   fetchurl,
-   fetchpatch,
-   fetchDebianPatch,
-+  fetchFromGitHub,
-   copyDesktopItems,
-   pkg-config,
-   wrapGAppsHook3,
-@@ -17,9 +18,30 @@
-   makeDesktopItem,
- }:
- 
-+let
-+  wxwidgets_3_3 = wxGTK32.overrideAttrs (
-+    finalAttrs: previousAttrs: {
-+      version = "3.3.0-unstable-2025-02-02";
-+      src = fetchFromGitHub {
-+        owner = "wxWidgets";
-+        repo = "wxWidgets";
-+        rev = "969c5a46b5c1da57836f721a4ce5df9feaa437f9";
-+        fetchSubmodules = true;
-+        hash = "sha256-ODPE896xc5RxdyfIzdPB5fsTeBm3O+asYJd99fuW6AY=";
-+      };
-+      patches = [
-+        ./wxcolorhook.patch
-+      ];
-+      configureFlags = lib.subtractLists [
-+        "--disable-compat28"
-+        "--enable-unicode"
-+      ] previousAttrs.configureFlags;
-+    }
-+  );
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "freefilesync";
--  version = "13.9";
-+  version = "14.0";
- 
-   src = fetchurl {
-     url = "https://freefilesync.org/download/FreeFileSync_${finalAttrs.version}_Source.zip";
-@@ -28,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-       rm -f $out
-       tryDownload "$url"
-     '';
--    hash = "sha256-53UPGg02JZr15r99ntkpZKqB/DgPjkGTQyuMt703t6s=";
-+    hash = "sha256-qxt6fpJT0jKcSYJ+WVneks6PI18/wwSc5H84qICegag=";
-   };
- 
-   sourceRoot = ".";
-@@ -72,7 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
-     gtk3
-     libssh2
-     openssl
--    wxGTK32
-+    wxwidgets_3_3
-   ];
- 
-   env.NIX_CFLAGS_COMPILE = toString [
-diff --git a/pkgs/by-name/fr/freefilesync/wxcolorhook.patch b/pkgs/by-name/fr/freefilesync/wxcolorhook.patch
-new file mode 100644
-index 000000000000..9c93bf1209cb
---- /dev/null
-+++ b/pkgs/by-name/fr/freefilesync/wxcolorhook.patch
-@@ -0,0 +1,50 @@
-+diff --git a/include/wx/settings.h b/include/wx/settings.h
-+index 3967b98b46..8d7f3d2870 100644
-+--- a/include/wx/settings.h
-++++ b/include/wx/settings.h
-+@@ -13,6 +13,8 @@
-+ #include "wx/colour.h"
-+ #include "wx/font.h"
-+ 
-++#include <memory>
-++
-+ class WXDLLIMPEXP_FWD_CORE wxWindow;
-+ 
-+ // possible values for wxSystemSettings::GetFont() parameter
-+@@ -241,9 +243,28 @@ public:
-+ // include the declaration of the real platform-dependent class
-+ // ----------------------------------------------------------------------------
-+ 
-++struct wxColorHook
-++{
-++    virtual ~wxColorHook() {}
-++    virtual wxColor getColor(wxSystemColour index) const = 0;
-++};
-++WXDLLIMPEXP_CORE inline std::unique_ptr<wxColorHook>& refGlobalColorHook()
-++{
-++    static std::unique_ptr<wxColorHook> globalColorHook;
-++    return globalColorHook;
-++}
-++
-+ class WXDLLIMPEXP_CORE wxSystemSettings : public wxSystemSettingsNative
-+ {
-+ public:
-++    static wxColour GetColour(wxSystemColour index)
-++    {
-++        if (refGlobalColorHook())
-++			return refGlobalColorHook()->getColor(index);
-++
-++        return wxSystemSettingsNative::GetColour(index);
-++    }
-++
-+ #ifdef __WXUNIVERSAL__
-+     // in wxUniversal we want to use the theme standard colours instead of the
-+     // system ones, otherwise wxSystemSettings is just the same as
-+@@ -264,7 +285,6 @@ public:
-+ 
-+     // Value
-+     static wxSystemScreenType ms_screen;
-+-
-+ };
-+ 
-+ #endif
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378585
+base-commit: fd527aacc0ad97ebc5bf3886a3459e9ab3f412f2

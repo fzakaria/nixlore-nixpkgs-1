@@ -1,48 +1,51 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "Mutsuha Asada" <me@momee.mt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages.color: 0.2.0 -> 0.3.0
-Date: Sat, 01 Feb 2025 14:05:26 +0000
-Message-ID: <378550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.color: 0.2.0 -> 0.3.0 Changelog: https://github.com/anuragsoni/color/releases/tag/0.3.0 Diff: https://github.com/anuragsoni/color/compare/0.2.0...0.3.0
+Date: Sat, 01 Feb 2025 14:05:27 +0000
+Message-ID: <378550.patch.486b5f0db495@nixpkgs.nixlore.dev>
+In-Reply-To: <378550@nixpkgs.nixlore.dev>
+References: <378550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378550/commits/486b5f0db4950cf83ce2d52cb6cb0ecc0b72ca82
 X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/anuragsoni/color/releases/tag/0.3.0
-Diff: https://github.com/anuragsoni/color/compare/0.2.0...0.3.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/color/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378550
-base-commit: c6a9c1aefe7dbcfa7e9890d0fbbad8a3af662aff
+diff --git a/pkgs/development/ocaml-modules/color/default.nix b/pkgs/development/ocaml-modules/color/default.nix
+index 53a1c5273f8c..dee46cedade1 100644
+--- a/pkgs/development/ocaml-modules/color/default.nix
++++ b/pkgs/development/ocaml-modules/color/default.nix
+@@ -1,20 +1,21 @@
+ {
+   lib,
+-  fetchurl,
++  fetchFromGitHub,
+   buildDunePackage,
+   gg,
+ }:
+ 
+ buildDunePackage rec {
+   pname = "color";
+-  version = "0.2.0";
++  version = "0.3.0";
+ 
+-  useDune2 = true;
+-  minimalOCamlVersion = "4.05";
++  minimalOCamlVersion = "4.08";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/anuragsoni/color/releases/download/${version}/color-${version}.tbz";
+-    sha256 = "0wg3a36i1a7fnz5pf57qzbdghwr6dzp7nnxyrz9m9765lxsn65ph";
++  src = fetchFromGitHub {
++    owner = "anuragsoni";
++    repo = "color";
++    tag = version;
++    hash = "sha256-MuCzQsTOz31iQVrwg6WosWjj15730X6D1q6+eeApcmQ=";
+   };
+ 
+   propagatedBuildInputs = [

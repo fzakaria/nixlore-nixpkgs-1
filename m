@@ -1,28 +1,57 @@
-From: "L-Trump" <L-Trump@users.noreply.github.com>
+From: "patryk4815" <patryk4815@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxPackages.ipu6-drivers:
-Date: Sat, 01 Feb 2025 05:17:29 +0000
-Message-ID: <377292.c2628781806@nixpkgs.nixlore.dev>
-In-Reply-To: <377292@nixpkgs.nixlore.dev>
-References: <377292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages.tblgen: fix build on darwin
+Date: Sat, 01 Feb 2025 06:11:10 +0000
+Message-ID: <377225.rc1938208777@nixpkgs.nixlore.dev>
+In-Reply-To: <377225.rc1930704334@nixpkgs.nixlore.dev>
+References: <377225@nixpkgs.nixlore.dev> <377225.rc1930704334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377292#issuecomment-2628781806
-X-GitHub-Login: L-Trump
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377225#discussion_r1938208777
+X-GitHub-Login: patryk4815
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we should wait for upstream to merge this patch. Overlay for those who want to temporarily fix builds:
-```nix
-  linuxPackages_latest = pkgs.linuxPackages_latest.extend (_: prev: {
-    ipu6-drivers = prev.ipu6-drivers.overrideAttrs (_: _: {
-      src = fetchFromGitHub {
-        owner = "intel";
-        repo = "ipu6-drivers";
-        rev = "e2136ae84dac25d6e0be071bda460d852bb975d1";
-        hash = "sha256-HLo3gC61+nRUMzonc3d5uwy+OmWQMQkLAGj15Ynbcoc=";
-      };
-    });
-  });
+> diff --git a/pkgs/development/compilers/llvm/common/tblgen.nix b/pkgs/development/compilers/llvm/common/tblgen.nix
+> @@ -78,27 +79,37 @@ let
+> [...]
+> +          )
+> +        }"
+> +      ]
+> +      # LLDB test suite requires libc++ on darwin, but we need compile only lldb-tblgen
+> +      # These flags are needed only for evaluating the CMake file.
+> +      ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> +        "-DLLDB_INCLUDE_TESTS=OFF"
+> +        "-DLIBXML2_INCLUDE_DIR=/non-existent"
 
+Without `LIBXML2_INCLUDE_DIR ` it is not possible to build:
 ```
+error: builder for '/nix/store/vi7vr3akzqyjwdrgrkaynhmm2c80miql-llvm-tblgen-19.1.6.drv' failed with exit code 1;
+       last 25 log lines:
+       >
+       > CMake Error in /tmp/nix-build-llvm-tblgen-19.1.6.drv-0/llvm-tblgen-src-19.1.6/lldb/tools/lldb-server/CMakeLists.txt:
+       >   Found relative path while evaluating include directories of "lldb-server":
+       >
+       >     "LIBXML2_INCLUDE_DIR-NOTFOUND"
+       >
+       >
+       >
+       > CMake Error in /tmp/nix-build-llvm-tblgen-19.1.6.drv-0/llvm-tblgen-src-19.1.6/lldb/tools/lldb-server/CMakeLists.txt:
+       >   Found relative path while evaluating include directories of "lldb-server":
+       >
+       >     "LIBXML2_INCLUDE_DIR-NOTFOUND"
+       >
+       >
+       >
+       > -- Generating done (4.5s)
+       > CMake Warning:
+       >   Manually-specified variables were not used by the project:
+       >
+       >     BUILD_TESTING
+       >     CMAKE_EXPORT_NO_PACKAGE_REGISTRY
+       >     CMAKE_POLICY_DEFAULT_CMP0025
+       >
+       >
+       > CMake Generate step failed.  Build files cannot be regenerated correctly.
+       For full logs, run 'nix log /nix/store/vi7vr3akzqyjwdrgrkaynhmm2c80miql-llvm-tblgen-19.1.6.drv'.
+ ```

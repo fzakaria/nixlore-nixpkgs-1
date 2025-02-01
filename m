@@ -1,15 +1,20 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srb2: 2.2.13 -> 2.2.15
-Date: Sat, 01 Feb 2025 10:24:11 +0000
-Message-ID: <378330.c2628893126@nixpkgs.nixlore.dev>
-In-Reply-To: <378330@nixpkgs.nixlore.dev>
-References: <378330@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] Improve compare performance
+Date: Sat, 01 Feb 2025 10:26:29 +0000
+Message-ID: <378490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378330#issuecomment-2628893126
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378490
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. Really appreciate everyone helping out here.
+Bot-based backport to `release-24.11`, triggered by a label in #377434.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378490
+base-commit: 90ba8b09f3e1122996a074dddf6d5f713ea16c57

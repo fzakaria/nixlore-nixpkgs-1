@@ -1,52 +1,48 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] xdg-desktop-portal-cosmic: replace `rec` with `finalAttrs`
-Date: Sat, 01 Feb 2025 08:21:55 +0000
-Message-ID: <378470.patch.bbb9c36d3a01@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] xdg-desktop-portal-cosmic: fix package tests after ashpd API updates
+Date: Sat, 01 Feb 2025 08:21:56 +0000
+Message-ID: <378470.patch.e267acd67c99@nixpkgs.nixlore.dev>
 In-Reply-To: <378470@nixpkgs.nixlore.dev>
 References: <378470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/bbb9c36d3a0117d82535fd38799c8d5dcd639ad2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/e267acd67c99a746d82a2142d8f397a80b2a0044
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Apply upstream patch to fix compilation errors in example code that were causing
+test failures. The issues were related to API changes in the ashpd dependency
 ---
- pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-index 763f2af42921..24ff66d7fc0c 100644
+index 24ff66d7fc0c..abe32972b3b6 100644
 --- a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
 +++ b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-@@ -13,20 +13,20 @@
-   nix-update-script,
- }:
+@@ -3,6 +3,7 @@
+   stdenv,
+   rustPlatform,
+   fetchFromGitHub,
++  fetchpatch,
+   libcosmicAppHook,
+   pkg-config,
+   util-linux,
+@@ -48,6 +49,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "xdg-desktop-portal-cosmic";
-   version = "1.0.0-alpha.6";
+   checkInputs = [ gst_all_1.gstreamer ];
  
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "xdg-desktop-portal-cosmic";
--    tag = "epoch-${version}";
-+    tag = "epoch-${finalAttrs.version}";
-     hash = "sha256-ymBmnSEXGCNbLTIVzHP3tjKAG0bgvEFU1C8gnxiow98=";
-   };
- 
-   env = {
-     VERGEN_GIT_COMMIT_DATE = "2025-02-20";
--    VERGEN_GIT_SHA = src.rev;
-+    VERGEN_GIT_SHA = finalAttrs.src.rev;
-   };
- 
-   useFetchCargoVendor = true;
-@@ -81,4 +81,4 @@ rustPlatform.buildRustPackage rec {
-     mainProgram = "xdg-desktop-portal-cosmic";
-     platforms = lib.platforms.linux;
-   };
--}
-+})
++  # TODO: Remove this when updating to the next version
++  patches = [
++    (fetchpatch {
++      name = "cosmic-portal-fix-examples-after-ashpd-api-update.patch";
++      url = "https://github.com/pop-os/xdg-desktop-portal-cosmic/commit/df831ce7a48728aa9094fa1f30aed61cf1cc6ac3.diff?full_index=1";
++      hash = "sha256-yRrB3ds9TtN1OBZEZbnE6h2fkPyP4PP2IJ17n+0ugEo=";
++    })
++  ];
++
+   # Also modifies the functionality by replacing 'false' with 'true' to enable the portal to start properly.
+   postPatch = ''
+     substituteInPlace data/org.freedesktop.impl.portal.desktop.cosmic.service \

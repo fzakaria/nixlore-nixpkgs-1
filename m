@@ -1,38 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] coroot-node-agent: 1.23.11 -> 1.23.12
-Date: Sat, 01 Feb 2025 08:21:38 +0000
-Message-ID: <378470.patch.e5020c1c180a@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] python312Packages.asteval: migrate to pytest-cov-stub
+Date: Sat, 01 Feb 2025 08:21:39 +0000
+Message-ID: <378470.patch.b5cdf7674e5b@nixpkgs.nixlore.dev>
 In-Reply-To: <378470@nixpkgs.nixlore.dev>
 References: <378470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/e5020c1c180abdbcd775ae67d374ef91230224fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/b5cdf7674e5b3f7132c4140dd14c0928a0e70085
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/coroot-node-agent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/asteval/default.nix            | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/co/coroot-node-agent/package.nix b/pkgs/by-name/co/coroot-node-agent/package.nix
-index 96cb121f81aa..d3245d55e056 100644
---- a/pkgs/by-name/co/coroot-node-agent/package.nix
-+++ b/pkgs/by-name/co/coroot-node-agent/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/asteval/default.nix b/pkgs/development/python-modules/asteval/default.nix
+index be1ae7a2bdba..bed12430810d 100644
+--- a/pkgs/development/python-modules/asteval/default.nix
++++ b/pkgs/development/python-modules/asteval/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  pytest-cov-stub,
+   pytestCheckHook,
+   pythonOlder,
+   setuptools-scm,
+@@ -12,7 +13,7 @@ buildPythonPackage rec {
+   version = "1.0.6";
+   pyproject = true;
  
- buildGoModule rec {
-   pname = "coroot-node-agent";
--  version = "1.23.11";
-+  version = "1.23.12";
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
  
    src = fetchFromGitHub {
-     owner = "coroot";
-     repo = "coroot-node-agent";
-     rev = "v${version}";
--    hash = "sha256-gO7vuaGSsxvF8ltuAlx8b6pbovauX0GVAqYcBseXAd8=";
-+    hash = "sha256-LIDb3kMaJzYqAo2RR1pVtNwu7WPh5+2U/D27ZiRUMrI=";
+     owner = "lmfit";
+@@ -21,14 +22,12 @@ buildPythonPackage rec {
+     hash = "sha256-DzLVe8TlWAPQXzai9CJlDAow6UTSmkA/DW3fT30YfZY=";
    };
  
-   vendorHash = "sha256-SxyIlyDHuu8Ls1+/rujWE9elZiTfSYWIrV8vP5xsqTU=";
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "--cov=asteval --cov-report html" ""
+-  '';
+-
+   build-system = [ setuptools-scm ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytest-cov-stub
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "asteval" ];
+ 
+@@ -41,7 +40,7 @@ buildPythonPackage rec {
+     description = "AST evaluator of Python expression using ast module";
+     homepage = "https://github.com/lmfit/asteval";
+     changelog = "https://github.com/lmfit/asteval/releases/tag/${version}";
+-    license = with licenses; [ mit ];
++    license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
+ }

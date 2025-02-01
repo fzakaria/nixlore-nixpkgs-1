@@ -1,36 +1,28 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] workflows/backport: switch to new variables
-Date: Sat, 01 Feb 2025 10:47:04 +0000
-Message-ID: <378508.patch.85ff67a2c2d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] add python-updates to dev branches
+Date: Sat, 01 Feb 2025 10:47:05 +0000
+Message-ID: <378508.patch.2affe0326d7e@nixpkgs.nixlore.dev>
 In-Reply-To: <378508@nixpkgs.nixlore.dev>
 References: <378508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378508/commits/85ff67a2c2d3ba28bfc126291fd560f66806258a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378508/commits/2affe0326d7e558eecc964bc4feea42233497049
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As per https://github.com/NixOS/org/issues/54, new variables are now NIXPKGS_CI_APP_ID and NIXPKGS_CI_APP_PRIVATE_KEY.
-
-(cherry picked from commit f6976283058deb6d6eaa30967c09b4ee471e3193)
+(cherry picked from commit 668d72c474b12cbe35fb7f875145b832e59e6115)
 ---
- .github/workflows/backport.yml | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ ci/request-reviews/dev-branches.txt | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-index bae29bc9428b..8e95a9a21a97 100644
---- a/.github/workflows/backport.yml
-+++ b/.github/workflows/backport.yml
-@@ -22,8 +22,8 @@ jobs:
-       - uses: actions/create-github-app-token@c1a285145b9d317df6ced56c09f525b5c2b6f755 # v1.11.1
-         id: app-token
-         with:
--          app-id: ${{ vars.BACKPORT_APP_ID }}
--          private-key: ${{ secrets.BACKPORT_PRIVATE_KEY }}
-+          app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
-+          private-key: ${{ secrets.NIXPKGS_CI_APP_PRIVATE_KEY }}
- 
-       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-         with:
+diff --git a/ci/request-reviews/dev-branches.txt b/ci/request-reviews/dev-branches.txt
+index b34092546f18..9e0609e325ec 100644
+--- a/ci/request-reviews/dev-branches.txt
++++ b/ci/request-reviews/dev-branches.txt
+@@ -6,3 +6,4 @@ staging
+ release-*
+ staging-*
+ haskell-updates
++python-updates

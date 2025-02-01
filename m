@@ -1,39 +1,50 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Piecuuu" <Piecuuu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.branca: disable failing tests, python313Packages.folium: disable failing tests
-Date: Sat, 01 Feb 2025 13:09:57 +0000
-Message-ID: <378527.c2628947897@nixpkgs.nixlore.dev>
-In-Reply-To: <378527@nixpkgs.nixlore.dev>
-References: <378527@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] glfw3-minecraft: Fix startup crash on Forge 1.20.1 on Wayland
+Date: Sat, 01 Feb 2025 13:18:49 +0000
+Message-ID: <378543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378527#issuecomment-2628947897
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378543
+X-GitHub-Login: Piecuuu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This is a patch from https://github.com/BoyOrigin/glfw-wayland/blob/main/patches/0005-Avoid-error-on-startup.patch
+It fixes an error on Wayland that makes Forge 1.20.1 crash on startup.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 378527`
+Added one patch that fixes the aforementioned error.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.msticpy
-- python312Packages.msticpy.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 9 packages built:
-
-- home-assistant-component-tests.azure_data_explorer
-- python312Packages.azure-kusto-data
-- python312Packages.azure-kusto-data.dist
-- python312Packages.azure-kusto-ingest
-- python312Packages.azure-kusto-ingest.dist
-- python313Packages.azure-kusto-data
-- python313Packages.azure-kusto-data.dist
-- python313Packages.azure-kusto-ingest
-- python313Packages.azure-kusto-ingest.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378543
+base-commit: baee34e6a4d1e10fde6754d999d072c2a55d2b6c

@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gopeed: 1.6.6 -> 1.6.8 and add update script
-Date: Sat, 01 Feb 2025 21:11:52 +0000
-Message-ID: <378261.merged.1738444312@nixpkgs.nixlore.dev>
-In-Reply-To: <378261@nixpkgs.nixlore.dev>
-References: <378261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashprog: switch over to Meson build system
+Date: Sat, 01 Feb 2025 21:14:17 +0000
+Message-ID: <378140.merged.1738444457@nixpkgs.nixlore.dev>
+In-Reply-To: <378140@nixpkgs.nixlore.dev>
+References: <378140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378140
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 198706ba2ea595acad90bbe2b1a574fde368750a.
+Merged into master as 70d7943da74b493e962137129b6acf993a61e6d7.

@@ -1,17 +1,26 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] rustPlatform.fetchCargoTarball: deprecate
-Date: Sat, 01 Feb 2025 08:29:13 +0000
-Message-ID: <378288.c2628853147@nixpkgs.nixlore.dev>
-In-Reply-To: <378288@nixpkgs.nixlore.dev>
-References: <378288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetube: 0.22.1 -> 0.23.1
+Date: Sat, 01 Feb 2025 08:33:17 +0000
+Message-ID: <378471.c2628854960@nixpkgs.nixlore.dev>
+In-Reply-To: <378471@nixpkgs.nixlore.dev>
+References: <378471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378288#issuecomment-2628853147
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378471#issuecomment-2628854960
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since people don't often use fetchCargoTarball by itself, maybe buildRustPackage's boolean flag should be mentioned in the warning.
+## `nixpkgs-review` result
 
-Or maybe just add another warning into buildRustPackage when the boolean flag is set to false.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378471`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- freetube

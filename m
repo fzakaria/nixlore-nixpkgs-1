@@ -1,43 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wizzup" <wizzup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.githubkit: 0.12.5 -> 0.12.6
-Date: Sat, 01 Feb 2025 11:47:48 +0000
-Message-ID: <378531.patch.6421acd7fb01@nixpkgs.nixlore.dev>
-In-Reply-To: <378531@nixpkgs.nixlore.dev>
-References: <378531@nixpkgs.nixlore.dev>
+Subject: Re: nixos/btrfs: space_cache v2 warning in journalctl
+Date: Sat, 01 Feb 2025 11:51:25 +0000
+Message-ID: <378203.c2628921401@nixpkgs.nixlore.dev>
+In-Reply-To: <378203@nixpkgs.nixlore.dev>
+References: <378203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378531/commits/6421acd7fb0104f5f801b913938b227347783498
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378203#issuecomment-2628921401
+X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/yanyongyu/githubkit/compare/refs/tags/v0.12.5...v0.12.6
-
-Changelog: https://github.com/yanyongyu/githubkit/releases/tag/v0.12.6
----
- pkgs/development/python-modules/githubkit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/githubkit/default.nix b/pkgs/development/python-modules/githubkit/default.nix
-index 82fe08cad71c..5374679c68ce 100644
---- a/pkgs/development/python-modules/githubkit/default.nix
-+++ b/pkgs/development/python-modules/githubkit/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "githubkit";
--  version = "0.12.5";
-+  version = "0.12.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "yanyongyu";
-     repo = "githubkit";
-     tag = "v${version}";
--    hash = "sha256-g+OffaeDCYj01e1lFudlDL1+8fXy4Rs9r0z8exVaxxk=";
-+    hash = "sha256-JqnQ1cO5cbgRRyLSC+0LvYui/GVad3dBSSr/aTNw/yM=";
-   };
- 
-   pythonRelaxDeps = [ "hishel" ];
+Turnout it is because my btrfs devices was very old, after upgrade the cache by cleaning the old one and re-mount with `-o space_cache=v2` once. The warning is gone.

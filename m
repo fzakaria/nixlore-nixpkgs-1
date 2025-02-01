@@ -1,13 +1,13 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mautrix-slack: init at 0.1.4
-Date: Sat, 01 Feb 2025 15:05:40 +0000
-Message-ID: <358856.rc1938289747@nixpkgs.nixlore.dev>
-In-Reply-To: <358856.patch.5837cd48c2d5@nixpkgs.nixlore.dev>
-References: <358856@nixpkgs.nixlore.dev> <358856.patch.5837cd48c2d5@nixpkgs.nixlore.dev>
+Date: Sat, 01 Feb 2025 15:07:50 +0000
+Message-ID: <358856.rc1938290003@nixpkgs.nixlore.dev>
+In-Reply-To: <358856.rc1938289747@nixpkgs.nixlore.dev>
+References: <358856@nixpkgs.nixlore.dev> <358856.rc1938289747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358856#discussion_r1938289747
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358856#discussion_r1938290003
+X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeInstallCheckInputs = [ versionCheckHook ];
 > +  versionCheckProgramArg = [ "--version" ];
 
-```suggestion
-  versionCheckProgramArg = [ "--version" ];
-  doInstallCheck = true;
-```
-
-otherwise the `versionCheckHook` is not executed
+I've seen that you have to do it, but then I took a peak at random package `python-modules/spsdk` and it doesn't do that. Maybe bug?

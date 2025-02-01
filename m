@@ -1,41 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.azure-mgmt-compute: 33.1.0 -> 34.0.0
-Date: Sat, 01 Feb 2025 11:35:42 +0000
-Message-ID: <378528.patch.b9eb529b2363@nixpkgs.nixlore.dev>
-In-Reply-To: <378528@nixpkgs.nixlore.dev>
-References: <378528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.azure-mgmt-containerservice: 33.0.0 -> 34.0.0
+Date: Sat, 01 Feb 2025 11:40:05 +0000
+Message-ID: <378526.c2628918126@nixpkgs.nixlore.dev>
+In-Reply-To: <378526@nixpkgs.nixlore.dev>
+References: <378526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378528/commits/b9eb529b23637b7c7ca369e84da16c35560d773a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378526#issuecomment-2628918126
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-compute_34.0.0/sdk/compute/azure-mgmt-compute/CHANGELOG.md
----
- .../development/python-modules/azure-mgmt-compute/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-compute/default.nix b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-index 8094b0b49d57..5ede46c1c1d4 100644
---- a/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-compute";
--  version = "33.1.0";
-+  version = "34.0.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "azure_mgmt_compute";
-     inherit version;
--    hash = "sha256-9aXhilp6A1RWK7+libXbSq8eisOhlKKpENtVkA0lNek=";
-+    hash = "sha256-WM0B0CXvoChwuE2/tpg0o7I1AaE1ZYwDhU0kNOjf7h4=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378526`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- prowler
+- prowler.dist
+- python312Packages.azure-mgmt-containerservice
+- python312Packages.azure-mgmt-containerservice.dist
+- python313Packages.azure-mgmt-containerservice
+- python313Packages.azure-mgmt-containerservice.dist

@@ -1,15 +1,26 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "wattmto" <wattmto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
-Date: Sat, 01 Feb 2025 08:59:40 +0000
-Message-ID: <369283.c2628864401@nixpkgs.nixlore.dev>
-In-Reply-To: <369283@nixpkgs.nixlore.dev>
-References: <369283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 6.3.6.6315 -> 6.3.10.7150
+Date: Sat, 01 Feb 2025 16:39:37 +0000
+Message-ID: <369514.c2629020935@nixpkgs.nixlore.dev>
+In-Reply-To: <369514@nixpkgs.nixlore.dev>
+References: <369514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#issuecomment-2628864401
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369514#issuecomment-2629020935
+X-GitHub-Login: wattmto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now, we have an example of a license not found by its SPDX ID: packages licensed under `EUPL-1.2+` couldn't find a suitable license representation under `lib.licenses`. Even though I think the `EUPL-1.2+` case should be fixed from the `lib.licenses` side, `typstPackages` should also offer a way to handle such an exception.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369514`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- zoom-us

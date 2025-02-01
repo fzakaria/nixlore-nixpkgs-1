@@ -1,47 +1,34 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] buildPython*: prioritize user-specified passthru attrs
-Date: Sat, 01 Feb 2025 16:04:23 +0000
-Message-ID: <378566.patch.d6a757bb01b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] buildPython*: move the format'-related assertion down to its value
+Date: Sat, 01 Feb 2025 16:04:24 +0000
+Message-ID: <378566.patch.617bc74413bb@nixpkgs.nixlore.dev>
 In-Reply-To: <378566@nixpkgs.nixlore.dev>
 References: <378566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378566/commits/d6a757bb01b6eaa28ee5fb100b7d9fd2bc29c3f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378566/commits/617bc74413bb92c9b06446e78da1b7897a64885b
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../interpreters/python/mk-python-derivation.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/interpreters/python/mk-python-derivation.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index 24791a6c41ea..0c1a1cf33ddb 100644
+index 0c1a1cf33ddb..aa304ecf2eed 100644
 --- a/pkgs/development/interpreters/python/mk-python-derivation.nix
 +++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -400,13 +400,12 @@ let
-           {
-             inherit disabled;
-           }
--          // attrs.passthru or { }
-           // {
-             updateScript =
-               let
-                 filename = head (splitString ":" self.meta.position);
-               in
--              attrs.passthru.updateScript or [
-+              [
-                 update-python-libraries
-                 filename
-               ];
-@@ -419,7 +418,8 @@ let
-           }
-           // optionalAttrs (build-system != [ ]) {
-             inherit build-system;
--          };
-+          }
-+          // attrs.passthru or { };
+@@ -205,10 +205,9 @@ in
+   ...
+ }@attrs:
  
-         meta = {
-           # default to python's platforms
+-assert (pyproject != null) -> (format == null);
+-
+ let
+   format' =
++    assert (pyproject != null) -> (format == null);
+     if pyproject != null then
+       if pyproject then "pyproject" else "other"
+     else if format != null then

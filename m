@@ -1,83 +1,94 @@
-From: "Rebecca Turner" <rbt@sent.as>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] git-revise: macOS: Skip failing GPG test
-Date: Sat, 01 Feb 2025 08:21:03 +0000
-Message-ID: <378470.patch.433491bd6b9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] build(deps): bump actions/create-github-app-token from 1.11.5 to 1.11.6
+Date: Sat, 01 Feb 2025 08:21:04 +0000
+Message-ID: <378470.patch.70d355786b54@nixpkgs.nixlore.dev>
 In-Reply-To: <378470@nixpkgs.nixlore.dev>
 References: <378470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/433491bd6b9ae62499e890e85fb9f1c3ce958e4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/70d355786b54ddfae841608bfd27d7adc6585efa
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a failure due to no GPG agent being run for the test suite:
+Bumps [actions/create-github-app-token](https://github.com/actions/create-github-app-token) from 1.11.5 to 1.11.6.
+- [Release notes](https://github.com/actions/create-github-app-token/releases)
+- [Commits](https://github.com/actions/create-github-app-token/compare/0d564482f06ca65fa9e77e2510873638c82206f2...21cfef2b496dd8ef5b904c159339626a10ad380e)
 
-```
-E               subprocess.CalledProcessError: Command '['gpg', '--batch', '--passphrase', '', '--quick-gen-key', b'Test User <test@example.com>']' returned non-zero exit status 2.
-
-/nix/store/wwqdmdr2f5wrjnsjs64bny8df471rh9b-python3-3.12.9/lib/python3.12/subprocess.py:573: CalledProcessError
------------------------------ Captured stdout call -----------------------------
-[master (root-commit) 5aa2dc9] commit 1
- Author: Bash Author <bash_author@example.com>
------------------------------ Captured stderr call -----------------------------
-gpg: keybox '/private/tmp/nix-build-python3.12-git-revise-0.7.0-unstable-2025-01-28.drv-0/tmpfmshzluc/pubring.kbx' created
-gpg: error running '/nix/store/69pwwprid9rhgkz9ip9nq71p0r2b73b7-gnupg-2.4.7/bin/gpg-agent': exit status 2
-gpg: failed to start gpg-agent '/nix/store/69pwwprid9rhgkz9ip9nq71p0r2b73b7-gnupg-2.4.7/bin/gpg-agent': General error
-gpg: can't connect to the gpg-agent: General error
-gpg: agent_genkey failed: No agent running
-gpg: key generation failed: No agent running
-=========================== short test summary info ============================
-FAILED tests/test_gpgsign.py::test_gpgsign - subprocess.CalledProcessError: Command '['gpg', '--batch', '--passphrase', ...
-======================== 1 failed, 37 passed in 20.81s =========================
-```
-
-I've also marked myself as a maintiner, as @emilazy no longer uses Git
-directly.
 ---
- .../python-modules/git-revise/default.nix     | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+updated-dependencies:
+- dependency-name: actions/create-github-app-token
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
 
-diff --git a/pkgs/development/python-modules/git-revise/default.nix b/pkgs/development/python-modules/git-revise/default.nix
-index 8e796abdf3c7..3f3526b70481 100644
---- a/pkgs/development/python-modules/git-revise/default.nix
-+++ b/pkgs/development/python-modules/git-revise/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   pythonOlder,
-   git,
-@@ -23,10 +24,18 @@ buildPythonPackage rec {
+Signed-off-by: dependabot[bot] <support@github.com>
+---
+ .github/workflows/backport.yml       | 2 +-
+ .github/workflows/codeowners-v2.yml  | 4 ++--
+ .github/workflows/eval.yml           | 2 +-
+ .github/workflows/periodic-merge.yml | 2 +-
+ 4 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+index 048321635e8b..8dbce1c43b8c 100644
+--- a/.github/workflows/backport.yml
++++ b/.github/workflows/backport.yml
+@@ -19,7 +19,7 @@ jobs:
+     steps:
+       # Use a GitHub App to create the PR so that CI gets triggered
+       # The App is scoped to Repository > Contents and Pull Requests: write for Nixpkgs
+-      - uses: actions/create-github-app-token@0d564482f06ca65fa9e77e2510873638c82206f2 # v1.11.5
++      - uses: actions/create-github-app-token@21cfef2b496dd8ef5b904c159339626a10ad380e # v1.11.6
+         id: app-token
+         with:
+           app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
+diff --git a/.github/workflows/codeowners-v2.yml b/.github/workflows/codeowners-v2.yml
+index f9fd85a58dab..3de5b90203c3 100644
+--- a/.github/workflows/codeowners-v2.yml
++++ b/.github/workflows/codeowners-v2.yml
+@@ -63,7 +63,7 @@ jobs:
+       - name: Build codeowners validator
+         run: nix-build base/ci -A codeownersValidator
  
-   disabled = pythonOlder "3.8";
+-      - uses: actions/create-github-app-token@0d564482f06ca65fa9e77e2510873638c82206f2 # v1.11.5
++      - uses: actions/create-github-app-token@21cfef2b496dd8ef5b904c159339626a10ad380e # v1.11.6
+         id: app-token
+         with:
+           app-id: ${{ vars.OWNER_RO_APP_ID }}
+@@ -96,7 +96,7 @@ jobs:
+       # This is intentional, because we need to request the review of owners as declared in the base branch.
+       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
  
--  nativeCheckInputs = [
--    git
--    gnupg
--    pytestCheckHook
-+  nativeCheckInputs =
-+    [
-+      git
-+      pytestCheckHook
-+    ]
-+    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-+      gnupg
-+    ];
-+
-+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # `gpg: agent_genkey failed: No agent running`
-+    "test_gpgsign"
-   ];
- 
-   meta = with lib; {
-@@ -35,6 +44,6 @@ buildPythonPackage rec {
-     changelog = "https://github.com/mystor/git-revise/blob/${version}/CHANGELOG.md";
-     license = licenses.mit;
-     mainProgram = "git-revise";
--    maintainers = with maintainers; [ emily ];
-+    maintainers = with maintainers; [ _9999years ];
-   };
- }
+-      - uses: actions/create-github-app-token@0d564482f06ca65fa9e77e2510873638c82206f2 # v1.11.5
++      - uses: actions/create-github-app-token@21cfef2b496dd8ef5b904c159339626a10ad380e # v1.11.6
+         id: app-token
+         with:
+           app-id: ${{ vars.OWNER_APP_ID }}
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index 9e9b6b834ede..4e6735f3b48e 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -241,7 +241,7 @@ jobs:
+     steps:
+       # See ./codeowners-v2.yml, reuse the same App because we need the same permissions
+       # Can't use the token received from permissions above, because it can't get enough permissions
+-      - uses: actions/create-github-app-token@0d564482f06ca65fa9e77e2510873638c82206f2 # v1.11.5
++      - uses: actions/create-github-app-token@21cfef2b496dd8ef5b904c159339626a10ad380e # v1.11.6
+         id: app-token
+         with:
+           app-id: ${{ vars.OWNER_APP_ID }}
+diff --git a/.github/workflows/periodic-merge.yml b/.github/workflows/periodic-merge.yml
+index 84ef484d969f..7ce6036b6808 100644
+--- a/.github/workflows/periodic-merge.yml
++++ b/.github/workflows/periodic-merge.yml
+@@ -19,7 +19,7 @@ jobs:
+     steps:
+       # Use a GitHub App to create the PR so that CI gets triggered
+       # The App is scoped to Repository > Contents and Pull Requests: write for Nixpkgs
+-      - uses: actions/create-github-app-token@0d564482f06ca65fa9e77e2510873638c82206f2 # v1.11.5
++      - uses: actions/create-github-app-token@21cfef2b496dd8ef5b904c159339626a10ad380e # v1.11.6
+         id: app-token
+         with:
+           app-id: ${{ vars.NIXPKGS_CI_APP_ID }}

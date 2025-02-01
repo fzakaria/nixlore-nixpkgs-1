@@ -1,51 +1,125 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers.nix: Remove unused code
-Date: Sat, 01 Feb 2025 10:26:30 +0000
-Message-ID: <378490.patch.cfba7d138ea1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ci/eval/compare: Improve performance and avoid large stacks
+Date: Sat, 01 Feb 2025 10:26:31 +0000
+Message-ID: <378490.patch.cfbab720d834@nixpkgs.nixlore.dev>
 In-Reply-To: <378490@nixpkgs.nixlore.dev>
 References: <378490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378490/commits/cfba7d138ea1a0a65160e791d7c55cea610a955a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378490/commits/cfbab720d834784c0b8e5ec92cf021967251bfd6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0fe2e3f0e3d89f4412940ebff28afea7dfd08390)
----
- ci/eval/compare/maintainers.nix | 14 --------------
- 1 file changed, 14 deletions(-)
+Various improvements such as:
+1. Avoiding deduplications when there can't be any duplicates
+2. Avoiding O(n^2) deduplications
+3. Using builtins.any to avoid list allocations
+4. Using builtins.concatMap instead of lib.flatten when it's known that there's only one level of nesting
+5. Using builtins.groupBy instead of folding with an accumulator
 
+In particular 5. should fix CI exceeding the stack size on staging: https://github.com/NixOS/nixpkgs/actions/runs/12989244871/job/36240781244?pr=377253
+
+While 2. in particular should make CI a lot faster.
+
+(cherry picked from commit 80e011146bf92416ce58ffd62c191875f566810c)
+---
+ ci/eval/compare/default.nix     |  5 ++--
+ ci/eval/compare/maintainers.nix | 43 +++++++++++----------------------
+ 2 files changed, 16 insertions(+), 32 deletions(-)
+
+diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
+index 0c55b01c7160..b844d45f5902 100644
+--- a/ci/eval/compare/default.nix
++++ b/ci/eval/compare/default.nix
+@@ -69,7 +69,6 @@ let
+     groupByPlatform
+     extractPackageNames
+     getLabels
+-    uniqueStrings
+     ;
+ 
+   getAttrs = dir: builtins.fromJSON (builtins.readFile "${dir}/outpaths.json");
+@@ -81,7 +80,7 @@ let
+   # - values: lists of `packagePlatformPath`s
+   diffAttrs = diff beforeAttrs afterAttrs;
+ 
+-  rebuilds = uniqueStrings (diffAttrs.added ++ diffAttrs.changed);
++  rebuilds = diffAttrs.added ++ diffAttrs.changed;
+   rebuildsPackagePlatformAttrs = convertToPackagePlatformAttrs rebuilds;
+ 
+   changed-paths =
+@@ -110,7 +109,7 @@ let
+     );
+ 
+   maintainers = import ./maintainers.nix {
+-    changedattrs = lib.unique (map (a: a.packagePath) rebuildsPackagePlatformAttrs);
++    changedattrs = lib.attrNames (lib.groupBy (a: a.name) rebuildsPackagePlatformAttrs);
+     changedpathsjson = touchedFilesJson;
+   };
+ in
 diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
-index 6728929952d4..188d8b635729 100644
+index 188d8b635729..64025c066f96 100644
 --- a/ci/eval/compare/maintainers.nix
 +++ b/ci/eval/compare/maintainers.nix
-@@ -45,14 +45,6 @@ let
-     pkg: pkg // { maintainers = (pkg.package.meta or { }).maintainers or [ ]; }
-   ) attrsWithPackages;
+@@ -11,17 +11,13 @@ let
+   changedpaths = builtins.fromJSON (builtins.readFile changedpathsjson);
  
--  attrsWeCanPing = builtins.filter (
--    pkg:
--    if (builtins.length pkg.maintainers) > 0 then
--      true
--    else
--      builtins.trace "Package has no maintainers: ${pkg.name}" false
--  ) attrsWithMaintainers;
--
-   relevantFilenames =
-     drv:
-     (lib.lists.unique (
-@@ -109,12 +101,6 @@ let
-     }
-   ) { } listToPing;
+   anyMatchingFile =
+-    filename:
+-    let
+-      matching = builtins.filter (changed: lib.strings.hasSuffix changed filename) changedpaths;
+-    in
+-    (builtins.length matching) > 0;
++    filename: builtins.any (changed: lib.strings.hasSuffix changed filename) changedpaths;
  
--  textForPackages =
--    packages: lib.strings.concatStringsSep ", " (builtins.map (pkg: pkg.packageName) packages);
+-  anyMatchingFiles = files: (builtins.length (builtins.filter anyMatchingFile files)) > 0;
++  anyMatchingFiles = files: builtins.any anyMatchingFile files;
+ 
+-  enrichedAttrs = builtins.map (path: {
+-    path = path;
+-    name = builtins.concatStringsSep "." path;
++  enrichedAttrs = builtins.map (name: {
++    path = lib.splitString "." name;
++    name = name;
+   }) changedattrs;
+ 
+   validPackageAttributes = builtins.filter (
+@@ -80,27 +76,16 @@ let
+ 
+   attrsWithModifiedFiles = builtins.filter (pkg: anyMatchingFiles pkg.filenames) attrsWithFilenames;
+ 
+-  listToPing = lib.lists.flatten (
+-    builtins.map (
+-      pkg:
+-      builtins.map (maintainer: {
+-        id = maintainer.githubId;
+-        packageName = pkg.name;
+-        dueToFiles = pkg.filenames;
+-      }) pkg.maintainers
+-    ) attrsWithModifiedFiles
+-  );
 -
--  textPerMaintainer = lib.attrsets.mapAttrs (
--    maintainer: packages: "- @${maintainer} for ${textForPackages packages}"
--  ) byMaintainer;
+-  byMaintainer = lib.lists.foldr (
+-    ping: collector:
+-    collector
+-    // {
+-      "${toString ping.id}" = [
+-        { inherit (ping) packageName dueToFiles; }
+-      ] ++ (collector."${toString ping.id}" or [ ]);
+-    }
+-  ) { } listToPing;
++  listToPing = lib.concatMap (
++    pkg:
++    builtins.map (maintainer: {
++      id = maintainer.githubId;
++      packageName = pkg.name;
++      dueToFiles = pkg.filenames;
++    }) pkg.maintainers
++  ) attrsWithModifiedFiles;
+ 
++  byMaintainer = lib.groupBy (ping: toString ping.id) listToPing;
  
    packagesPerMaintainer = lib.attrsets.mapAttrs (
      maintainer: packages: builtins.map (pkg: pkg.packageName) packages

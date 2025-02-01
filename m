@@ -1,30 +1,28 @@
-From: "Morgan Jones" <me@numin.it>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermost: add goModules attribute for update script
-Date: Sat, 01 Feb 2025 22:05:58 +0000
-Message-ID: <378667.patch.0b0e3a872fa0@nixpkgs.nixlore.dev>
-In-Reply-To: <378667@nixpkgs.nixlore.dev>
-References: <378667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [staging-next] python312Packages.types-lxml: fix tests
+Date: Sat, 01 Feb 2025 22:07:09 +0000
+Message-ID: <378668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378667/commits/0b0e3a872fa005b9f4b998a10c26f7b6f11f5b61
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378668
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mattermost/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Broken since #375144
 
-diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
-index 534fa7759184..03763b6f3f16 100644
---- a/pkgs/by-name/ma/mattermost/package.nix
-+++ b/pkgs/by-name/ma/mattermost/package.nix
-@@ -49,6 +49,7 @@ let
-             pname
-             version
-             src
-+            goModules
-             npmDeps
-             webapp
-             meta
+Two tests had to be disabled. Since upstream is planning to rework their tests anyhow (https://github.com/abelcheung/types-lxml/issues/75) I did not investigate further.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378668
+base-commit: d44bbfd49ca890b26a28a048f7f350bb8de49385

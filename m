@@ -1,47 +1,65 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ripunzip: 2.0.0 -> 2.0.1
-Date: Sat, 01 Feb 2025 10:21:28 +0000
-Message-ID: <378489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ripunzip: 2.0.0 -> 2.0.1
+Date: Sat, 01 Feb 2025 10:21:29 +0000
+Message-ID: <378489.patch.3f07e819c0d5@nixpkgs.nixlore.dev>
+In-Reply-To: <378489@nixpkgs.nixlore.dev>
+References: <378489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378489/commits/3f07e819c0d59ba37b633abce4c0a508e4be2bf7
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/google/ripunzip/releases/tag/v2.0.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ri/ripunzip/package.nix | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378489
-base-commit: aedbfbb62892ddda99185685105a5a198e8414ea
+diff --git a/pkgs/by-name/ri/ripunzip/package.nix b/pkgs/by-name/ri/ripunzip/package.nix
+index 5071f03953dd..55414588e632 100644
+--- a/pkgs/by-name/ri/ripunzip/package.nix
++++ b/pkgs/by-name/ri/ripunzip/package.nix
+@@ -13,16 +13,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "ripunzip";
+-  version = "2.0.0";
++  version = "2.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "ripunzip";
+     rev = "v${version}";
+-    hash = "sha256-O9R7SmhKQ6VB9TWbLsQmK/0tDWhJ1QWIPwW7VtibqAk=";
++    hash = "sha256-Y4p3CFE8MyEQJ/af0g2/EL4kto/VZABvD5OS0rRuo8g=";
+   };
+ 
+-  cargoHash = "sha256-1ZHAbJIWRQh876rshMYeuCz7UMlwdqrScO0eIkGjZao=";
++  cargoHash = "sha256-5KHF5x4papscMFeXbFYQ+Qyso5YtMoIOO+cq8Omrbs8=";
+ 
+   buildInputs =
+     [ openssl ]
+@@ -35,6 +35,21 @@ rustPlatform.buildRustPackage rec {
+     );
+   nativeBuildInputs = [ pkg-config ];
+ 
++  checkFlags = [
++    # Skip tests involving network
++    "--skip=unzip::http_range_reader::tests::test_with_accept_range"
++    "--skip=unzip::http_range_reader::tests::test_without_accept_range"
++    "--skip=unzip::seekable_http_reader::tests::test_big_readahead"
++    "--skip=unzip::seekable_http_reader::tests::test_random_access"
++    "--skip=unzip::seekable_http_reader::tests::test_small_readahead"
++    "--skip=unzip::seekable_http_reader::tests::test_unlimited_readahead"
++    "--skip=unzip::tests::test_extract_biggish_zip_from_ranges_server"
++    "--skip=unzip::tests::test_extract_from_server"
++    "--skip=unzip::tests::test_small_zip_from_no_content_length_server"
++    "--skip=unzip::tests::test_small_zip_from_no_range_server"
++    "--skip=unzip::tests::test_small_zip_from_ranges_server"
++  ];
++
+   setupHook = ./setup-hook.sh;
+ 
+   passthru.tests = {

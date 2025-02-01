@@ -1,26 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetube: 0.22.1 -> 0.23.1
-Date: Sat, 01 Feb 2025 08:33:17 +0000
-Message-ID: <378471.c2628854960@nixpkgs.nixlore.dev>
-In-Reply-To: <378471@nixpkgs.nixlore.dev>
-References: <378471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] rustPlatform.fetchCargoTarball: deprecate
+Date: Sat, 01 Feb 2025 08:41:28 +0000
+Message-ID: <378288.c2628858060@nixpkgs.nixlore.dev>
+In-Reply-To: <378288@nixpkgs.nixlore.dev>
+References: <378288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378471#issuecomment-2628854960
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378288#issuecomment-2628858060
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 378471`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- freetube
+The more information we put in the warning, the less likely people are to read the full explanation in the release notes, but I suppose it's worth it for buildRustPackage since it's so common.

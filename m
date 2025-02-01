@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] portfolio-filemanager: 1.0.1 -> 1.0.2
-Date: Sat, 01 Feb 2025 08:22:25 +0000
-Message-ID: <378470.patch.c27708327d25@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] signalbackup-tools: 20250224-1 -> 20250303-2
+Date: Sat, 01 Feb 2025 08:22:26 +0000
+Message-ID: <378470.patch.18f858d8b4bb@nixpkgs.nixlore.dev>
 In-Reply-To: <378470@nixpkgs.nixlore.dev>
 References: <378470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/c27708327d250b7b72b160eb53e320e2b2cedbe6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/18f858d8b4bb9121d517c472d59892a1d0598050
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/bepaald/signalbackup-tools/compare/20250224-1...20250303-2
 ---
- pkgs/by-name/po/portfolio-filemanager/package.nix | 4 ++--
+ pkgs/by-name/si/signalbackup-tools/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/po/portfolio-filemanager/package.nix b/pkgs/by-name/po/portfolio-filemanager/package.nix
-index 04bb70bd0c71..dcba59036fd6 100644
---- a/pkgs/by-name/po/portfolio-filemanager/package.nix
-+++ b/pkgs/by-name/po/portfolio-filemanager/package.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/by-name/si/signalbackup-tools/package.nix b/pkgs/by-name/si/signalbackup-tools/package.nix
+index 886089472d2b..0cb2e1b63136 100644
+--- a/pkgs/by-name/si/signalbackup-tools/package.nix
++++ b/pkgs/by-name/si/signalbackup-tools/package.nix
+@@ -13,13 +13,13 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "portfolio";
--  version = "1.0.1";
-+  version = "1.0.2";
+ stdenv.mkDerivation rec {
+   pname = "signalbackup-tools";
+-  version = "20250224-1";
++  version = "20250303-2";
  
-   format = "other";
- 
-@@ -26,7 +26,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "tchx84";
-     repo = "Portfolio";
-     rev = "v${version}";
--    hash = "sha256-IbzAkHlD6duXkPJRSyD9HJ/JHP8+IR7vIGFp2ESbBug=";
-+    hash = "sha256-v86pQbj5+SqdzsW0Ko5TW/12NsFVNSPyX6g0e+MdzHE=";
+   src = fetchFromGitHub {
+     owner = "bepaald";
+     repo = "signalbackup-tools";
+     rev = version;
+-    hash = "sha256-HUwx+Vt+o68Zo+dKa7E5wDkYK12kGqntlImD86fqOLw=";
++    hash = "sha256-sBhkD68SC5puovPe8XyiBFWYAt/ADddVyKm4thB9dtw=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [

@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpipe: 14.0 -> 14.2
-Date: Sat, 01 Feb 2025 17:00:56 +0000
-Message-ID: <377705.merged.1738429256@nixpkgs.nixlore.dev>
-In-Reply-To: <377705@nixpkgs.nixlore.dev>
-References: <377705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.uv-dynamic-versioning: init at 0.4.0
+Date: Sat, 01 Feb 2025 18:30:54 +0000
+Message-ID: <378054.rc1938322779@nixpkgs.nixlore.dev>
+In-Reply-To: <378054.patch.d1a4262abb79@nixpkgs.nixlore.dev>
+References: <378054@nixpkgs.nixlore.dev> <378054.patch.d1a4262abb79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377705
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378054#discussion_r1938322779
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44c08bcfd7a9cd4886eac068b81d94f58275de75.
+> diff --git a/pkgs/development/python-modules/uv-dynamic-versioning/default.nix b/pkgs/development/python-modules/uv-dynamic-versioning/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +    hash = "sha256-5pc05yazeHyQvmNk0uy6XkLrmX4ZQF6Lj7fDDtVcpu4=";
+> +  };
+> +
+> +  build-system = [
+> +    hatchling
+> +  ];
+> +
+> +  pythonRemoveDeps = [ "uv_dynamic_versioning" ];
+
+Wait what?

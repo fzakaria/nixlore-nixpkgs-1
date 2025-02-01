@@ -1,15 +1,15 @@
-From: "TLATER" <TLATER@users.noreply.github.com>
+From: "malte-v" <malte-v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module request: crowdsec firewall bouncer
-Date: Tue, 28 Jan 2025 17:19:21 +0000
-Message-ID: <358457.c2619617670@nixpkgs.nixlore.dev>
-In-Reply-To: <358457@nixpkgs.nixlore.dev>
-References: <358457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rmfakecloud: 0.0.21 -> 0.0.23
+Date: Sat, 01 Feb 2025 17:33:19 +0000
+Message-ID: <358324.c2629039626@nixpkgs.nixlore.dev>
+In-Reply-To: <358324@nixpkgs.nixlore.dev>
+References: <358324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358457#issuecomment-2619617670
-X-GitHub-Login: TLATER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358324#issuecomment-2629039626
+X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm working on adding one (figured out that the whole package repository is just a small git repo, looking forward to making this nice), but the crowdsec package is currently fundamentally broken. Mind helping with a quick review on #377593 ?
+Is this ready to be merged? Would be happy to pick it up if there still is work to be done

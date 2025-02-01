@@ -1,17 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] parabolic: 2024.5.0 -> 2025.1.4
-Date: Sat, 01 Feb 2025 23:08:37 +0000
-Message-ID: <378350.c2629153888@nixpkgs.nixlore.dev>
-In-Reply-To: <378350@nixpkgs.nixlore.dev>
-References: <378350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] oterm: 0.7.3 -> 0.8.3
+Date: Sat, 01 Feb 2025 23:20:14 +0000
+Message-ID: <378400.rc1938363485@nixpkgs.nixlore.dev>
+In-Reply-To: <378400.rc1938342286@nixpkgs.nixlore.dev>
+References: <378400@nixpkgs.nixlore.dev> <378400.rc1938342286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378350#issuecomment-2629153888
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378400#discussion_r1938363485
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Implemented all recommendations and added myself to the maintainers list of the above packages. 
+> diff --git a/pkgs/development/python-modules/mcp/default.nix b/pkgs/development/python-modules/mcp/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    sse-starlette
+> +    starlette
+> +    uvicorn
+> +  ];
+> +
+> +  pythonImportsCheck = [ "mcp" ];
+> +
+> +  # no tests implemented
 
-@SuperSandro2000 Thank you for the code review.
+Thanks for pointing this out ; i fixed this oversight

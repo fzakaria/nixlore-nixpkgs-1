@@ -1,47 +1,72 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lyranico" <lyranico@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clapper: 0.6.1 -> 0.8.0
-Date: Sat, 01 Feb 2025 01:54:22 +0000
-Message-ID: <378407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clapper: 0.6.1 -> 0.8.0
+Date: Sat, 01 Feb 2025 01:54:23 +0000
+Message-ID: <378407.patch.60e88964b34c@nixpkgs.nixlore.dev>
+In-Reply-To: <378407@nixpkgs.nixlore.dev>
+References: <378407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378407/commits/60e88964b34c2ac90f615c60bc167ffeb2b08ed6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Rafostar/clapper/releases/tag/0.8.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cl/clapper/package.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378407
-base-commit: fc04e24292037cb62c71faed8b0eeb61ad2f536a
+diff --git a/pkgs/by-name/cl/clapper/package.nix b/pkgs/by-name/cl/clapper/package.nix
+index 9d23eda1830c..b1219422261a 100644
+--- a/pkgs/by-name/cl/clapper/package.nix
++++ b/pkgs/by-name/cl/clapper/package.nix
+@@ -20,17 +20,18 @@
+   libmicrodns,
+   gtuber,
+   glib-networking,
++  libpeas2,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "clapper";
+-  version = "0.6.1";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Rafostar";
+     repo = "clapper";
+-    rev = finalAttrs.version;
+-    hash = "sha256-IQJTnLB6FzYYPONOqBkvi89iF0U6fx/aWYvNOOJpBvc=";
++    tag = finalAttrs.version;
++    hash = "sha256-Yb2fWsdd8jhxkGWKanLn7CAuF4MjyQ27XTrO8ja3hfs=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -59,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libadwaita
+     libsoup_3
+     libmicrodns
++    libpeas2
+   ];
+ 
+   postPatch = ''
+@@ -72,15 +74,15 @@ stdenv.mkDerivation (finalAttrs: {
+     )
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "GNOME media player built using GTK4 toolkit and powered by GStreamer with OpenGL rendering";
+     longDescription = ''
+       Clapper is a GNOME media player built using the GTK4 toolkit.
+       The media player is using GStreamer as a media backend.
+     '';
+     homepage = "https://github.com/Rafostar/clapper";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ aleksana ];
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ aleksana ];
++    platforms = lib.platforms.linux;
+   };
+ })

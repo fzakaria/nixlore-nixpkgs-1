@@ -1,34 +1,18 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] affine: 0.18.1 -> 0.19.6
-Date: Sat, 01 Feb 2025 10:25:45 +0000
-Message-ID: <376156.rc1938246925@nixpkgs.nixlore.dev>
-In-Reply-To: <376156.rc1938237242@nixpkgs.nixlore.dev>
-References: <376156@nixpkgs.nixlore.dev> <376156.rc1938237242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prisma,prisma-engines: 6.0.1 -> 6.3.0
+Date: Sat, 01 Feb 2025 11:19:04 +0000
+Message-ID: <376285.c2628910946@nixpkgs.nixlore.dev>
+In-Reply-To: <376285@nixpkgs.nixlore.dev>
+References: <376285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376156#discussion_r1938246925
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376285#issuecomment-2628910946
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/af/affine/package.nix b/pkgs/by-name/af/affine/package.nix
-> @@ -35,212 +36,208 @@ let
-> [...]
-> +    ''
-> +      runHook preConfigurePhase
-> +
-> +      export CI=1
-> +
-> +      # cargo config
-> +      mkdir -p .cargo
-> +      cat $cargoDeps/.cargo/config.toml >> .cargo/config.toml
+Unrelated to the update, but needs to be fixed soon-ish: there are a lot of broken symlinks installed in `$out`. ([full list](https://paste.fliegendewurst.eu/Vjn2Oc.log#L943))
+`ERROR: noBrokenSymlinks: the symlink /nix/store/7ly5f9wmnrllyj9p8l3s2a985qb1kch4-prisma-6.3.0/lib/prisma/packages/get-platform/node_modules/@types/node points to a missing target /nix/store/7ly5f9wmnrllyj9p8l3s2a985qb1kch4-prisma-6.3.0/lib/prisma/node_modules/.pnpm/@types+node@18.19.31/node_modules/@types/node`
 
-``` 
-error: failed to get `chrono` as a dependency of package `affine_server_native v1.0.0 (/private/tmp/nix-build-affine-0.19.6.drv-0/source/packages/backend/native)`
-
-Caused by:
-  failed to load source for dependency `chrono`
-```
-
-So I can't change this to ~/.cargo/config.toml
+Meaning the package will break once #370750 reaches master.

@@ -1,39 +1,30 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] buildPython*: use finalAttrs.finalPackage for passthru attribute values
-Date: Sat, 01 Feb 2025 16:04:25 +0000
-Message-ID: <378566.patch.cbd527c8adbf@nixpkgs.nixlore.dev>
-In-Reply-To: <378566@nixpkgs.nixlore.dev>
-References: <378566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] .github/labeler-no-sync: fix backport labelling
+Date: Sat, 01 Feb 2025 16:10:45 +0000
+Message-ID: <378567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378566/commits/cbd527c8adbf01920250a8e2681ae93eaa7dd5d4
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378567
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/python/mk-python-derivation.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+This broken in https://github.com/NixOS/nixpkgs/pull/374921#issuecomment-2628927702 - and results in labelling every incoming PR.
 
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index aa304ecf2eed..11bb1af773ee 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -273,6 +273,7 @@ let
-   # Keep extra attributes from `attrs`, e.g., `patchPhase', etc.
-   self = toPythonModule (
-     stdenv.mkDerivation (
-+      finalAttrs:
-       (cleanAttrs attrs)
-       // {
- 
-@@ -402,7 +403,7 @@ let
-           // {
-             updateScript =
-               let
--                filename = head (splitString ":" self.meta.position);
-+                filename = head (splitString ":" finalAttrs.finalPackage.meta.position);
-               in
-               [
-                 update-python-libraries
+Moving the OWNERS file away seems to be the only way to get the desired behavior. GitHub should only react to `CODEOWNERS`, so we should be safe by putting it into `.github/OWNERS`, right?
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378567
+base-commit: 5229a43439e12bd46ae1ee6a22dc3e0286fdb3b4

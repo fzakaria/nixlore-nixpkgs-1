@@ -1,48 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] papis: 0.14 -> 0.14.1
-Date: Sat, 01 Feb 2025 08:21:05 +0000
-Message-ID: <378470.patch.f23cbfaa4024@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] mangojuice: add pciutils to $PATH
+Date: Sat, 01 Feb 2025 08:21:06 +0000
+Message-ID: <378470.patch.a4fc173e1a04@nixpkgs.nixlore.dev>
 In-Reply-To: <378470@nixpkgs.nixlore.dev>
 References: <378470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/f23cbfaa402482e91147219109014e36ca6036f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/a4fc173e1a04a34f5ca58850e9de164a6deb2ab3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/radiolamp/mangojuice/blob/3cd2df5b11e7d77c9222db3034753c1aa7f70611/src/mangojuice.vala#L2173-L2199
 ---
- pkgs/development/python-modules/papis/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ma/mangojuice/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/papis/default.nix b/pkgs/development/python-modules/papis/default.nix
-index 3b99c37be970..15ec1e8c14d3 100644
---- a/pkgs/development/python-modules/papis/default.nix
-+++ b/pkgs/development/python-modules/papis/default.nix
-@@ -36,14 +36,14 @@
- }:
- buildPythonPackage rec {
-   pname = "papis";
--  version = "0.14";
-+  version = "0.14.1";
-   pyproject = true;
+diff --git a/pkgs/by-name/ma/mangojuice/package.nix b/pkgs/by-name/ma/mangojuice/package.nix
+index 2f89d5d72f38..ae807d65288b 100644
+--- a/pkgs/by-name/ma/mangojuice/package.nix
++++ b/pkgs/by-name/ma/mangojuice/package.nix
+@@ -12,6 +12,7 @@
+   libadwaita,
+   glib,
+   libgee,
++  pciutils,
+   wrapGAppsHook4,
  
-   src = fetchFromGitHub {
-     owner = "papis";
-     repo = "papis";
-     tag = "v${version}";
--    hash = "sha256-UpZoMYk4URN8tSFGIynVzWMk+9S0izROAgbx6uI2cN8=";
-+    hash = "sha256-V4YswLNYwfBYe/Td0PEeDG++ClZoF08yxXjUXuyppPI=";
-   };
- 
-   build-system = [ hatchling ];
-@@ -109,7 +109,7 @@ buildPythonPackage rec {
-     description = "Powerful command-line document and bibliography manager";
-     mainProgram = "papis";
-     homepage = "https://papis.readthedocs.io/";
--    changelog = "https://github.com/papis/papis/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/papis/papis/blob/${src.tag}/CHANGELOG.md";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [
-       nico202
+   mangohud,
+@@ -55,8 +56,9 @@ stdenv.mkDerivation (finalAttrs: {
+     let
+       path = lib.makeBinPath [
+         mangohud
+-        mesa-demos
+-        vulkan-tools
++        mesa-demos # glxgears
++        pciutils # lspci
++        vulkan-tools # vkcube
+       ];
+     in
+     ''

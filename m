@@ -1,26 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] code-cursor: add Darwin support, bump to 0.45.8
-Date: Sat, 01 Feb 2025 20:29:39 +0000
-Message-ID: <374944.c2629100746@nixpkgs.nixlore.dev>
+Date: Sat, 01 Feb 2025 20:37:31 +0000
+Message-ID: <374944.r2588401345@nixpkgs.nixlore.dev>
 In-Reply-To: <374944@nixpkgs.nixlore.dev>
 References: <374944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374944#issuecomment-2629100746
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374944#pullrequestreview-2588401345
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 374944`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- code-cursor
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

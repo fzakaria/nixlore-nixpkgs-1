@@ -1,48 +1,71 @@
-From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] xdg-desktop-portal-cosmic: fix package tests after ashpd API updates
-Date: Sat, 01 Feb 2025 08:21:56 +0000
-Message-ID: <378470.patch.e267acd67c99@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python312Packages.elgato: refactor
+Date: Sat, 01 Feb 2025 08:21:57 +0000
+Message-ID: <378470.patch.53a36871a678@nixpkgs.nixlore.dev>
 In-Reply-To: <378470@nixpkgs.nixlore.dev>
 References: <378470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/e267acd67c99a746d82a2142d8f397a80b2a0044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/53a36871a678559e533dde125277196751a8e6d5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apply upstream patch to fix compilation errors in example code that were causing
-test failures. The issues were related to API changes in the ashpd dependency
 ---
- pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/python-modules/elgato/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-index 24ff66d7fc0c..abe32972b3b6 100644
---- a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-+++ b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   rustPlatform,
-   fetchFromGitHub,
-+  fetchpatch,
-   libcosmicAppHook,
-   pkg-config,
-   util-linux,
-@@ -48,6 +49,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+diff --git a/pkgs/development/python-modules/elgato/default.nix b/pkgs/development/python-modules/elgato/default.nix
+index 8da6e8bd1042..6744422eb8bf 100644
+--- a/pkgs/development/python-modules/elgato/default.nix
++++ b/pkgs/development/python-modules/elgato/default.nix
+@@ -8,6 +8,7 @@
+   orjson,
+   poetry-core,
+   pytest-asyncio,
++  pytest-cov-stub,
+   pytestCheckHook,
+   pythonOlder,
+   yarl,
+@@ -16,7 +17,7 @@
+ buildPythonPackage rec {
+   pname = "elgato";
+   version = "5.1.2";
+-  format = "pyproject";
++  pyproject = true;
  
-   checkInputs = [ gst_all_1.gstreamer ];
+   disabled = pythonOlder "3.11";
  
-+  # TODO: Remove this when updating to the next version
-+  patches = [
-+    (fetchpatch {
-+      name = "cosmic-portal-fix-examples-after-ashpd-api-update.patch";
-+      url = "https://github.com/pop-os/xdg-desktop-portal-cosmic/commit/df831ce7a48728aa9094fa1f30aed61cf1cc6ac3.diff?full_index=1";
-+      hash = "sha256-yRrB3ds9TtN1OBZEZbnE6h2fkPyP4PP2IJ17n+0ugEo=";
-+    })
-+  ];
-+
-   # Also modifies the functionality by replacing 'false' with 'true' to enable the portal to start properly.
-   postPatch = ''
-     substituteInPlace data/org.freedesktop.impl.portal.desktop.cosmic.service \
+@@ -31,12 +32,11 @@ buildPythonPackage rec {
+     # Upstream doesn't set a version for the pyproject.toml
+     substituteInPlace pyproject.toml \
+       --replace "0.0.0" "${version}" \
+-      --replace "--cov" ""
+   '';
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiohttp
+     mashumaro
+     orjson
+@@ -46,6 +46,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     aresponses
+     pytest-asyncio
++    pytest-cov-stub
+     pytestCheckHook
+   ];
+ 
+@@ -55,7 +56,7 @@ buildPythonPackage rec {
+     description = "Python client for Elgato Key Lights";
+     homepage = "https://github.com/frenck/python-elgato";
+     changelog = "https://github.com/frenck/python-elgato/releases/tag/v${version}";
+-    license = with licenses; [ mit ];
++    license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
+ }

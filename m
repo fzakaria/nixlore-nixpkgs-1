@@ -1,31 +1,17 @@
-From: "Matt Wittmann" <mcwitt@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frigate: fix missing path substitution
-Date: Sat, 01 Feb 2025 17:39:43 +0000
-Message-ID: <378589.patch.43abbf7606a1@nixpkgs.nixlore.dev>
-In-Reply-To: <378589@nixpkgs.nixlore.dev>
-References: <378589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ananicy-rules-cachyos: 0-unstable-2025-01-13 -> 0-unstable-2025-01-25
+Date: Sat, 01 Feb 2025 17:40:00 +0000
+Message-ID: <378561.r2588374691@nixpkgs.nixlore.dev>
+In-Reply-To: <378561@nixpkgs.nixlore.dev>
+References: <378561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378589/commits/43abbf7606a1de6fcfd873a27a69d02bed3ead5a
-X-GitHub-Login: mcwitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378561#pullrequestreview-2588374691
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/frigate/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/fr/frigate/package.nix b/pkgs/by-name/fr/frigate/package.nix
-index cd6479686710..590a483444a0 100644
---- a/pkgs/by-name/fr/frigate/package.nix
-+++ b/pkgs/by-name/fr/frigate/package.nix
-@@ -79,7 +79,7 @@ python.pkgs.buildPythonApplication rec {
-     substituteInPlace frigate/detectors/detector_config.py \
-       --replace-fail "/labelmap.txt" "${placeholder "out"}/share/frigate/labelmap.txt"
- 
--    substituteInPlace frigate/output/birdseye.py \
-+    substituteInPlace frigate/output/birdseye.py frigate/api/media.py \
-       --replace-fail "/opt/frigate/" "${placeholder "out"}/${python.sitePackages}/"
- 
-     # work around onvif-zeep idiosyncrasy
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,17 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] usbip-ssh: init at 0-unstable-2024-10-09
-Date: Sat, 01 Feb 2025 17:29:46 +0000
-Message-ID: <374864.r2588372883@nixpkgs.nixlore.dev>
-In-Reply-To: <374864@nixpkgs.nixlore.dev>
-References: <374864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: add Darwin support, bump to 0.45.8
+Date: Sat, 01 Feb 2025 19:55:04 +0000
+Message-ID: <374944.c2629089425@nixpkgs.nixlore.dev>
+In-Reply-To: <374944@nixpkgs.nixlore.dev>
+References: <374944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374864#pullrequestreview-2588372883
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374944#issuecomment-2629089425
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@TomaSajt @Samasaur1 @ethancedwards8 @aspauldingcode I'm about to force-push an update with all of your suggestions. It's a single package.nix file that combines the Darwin and Linux builds and fixes the issue @georgewhewell found. I'm also going to ask you for new reviews so we can finally put this to bed.
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Thanks for all your help. Time to land this.

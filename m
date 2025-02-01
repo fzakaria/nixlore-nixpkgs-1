@@ -1,74 +1,169 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: virt-manager: usb redirect
-Date: Sat, 01 Feb 2025 00:34:33 +0000
-Message-ID: <378384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faiss: update hash
+Date: Sat, 01 Feb 2025 00:35:30 +0000
+Message-ID: <378376.c2628622000@nixpkgs.nixlore.dev>
+In-Reply-To: <378376@nixpkgs.nixlore.dev>
+References: <378376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378384
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378376#issuecomment-2628622000
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
-
-![Image](https://github.com/user-attachments/assets/c69bcec8-9532-44c9-a577-83d23cc7ed78)
-
-### Steps to reproduce
-
-Install virt-manager and redirect use device
-
-### Expected behaviour
-
-Run correctly.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.13.0, NixOS, 25.05 (Warbler), 25.05.20250129.9a5db31`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.12`
- - nixpkgs: `/nix/store/53znqsskx13d1080rc625sps9fhkqckj-source`
-
-### Notify maintainers
-
+Command: `nixpkgs-review pr 378376`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :fast_forward: 1 package marked as broken and skipped:
 
+- sqlite-vss
 
-### I assert that this issue is relevant for Nixpkgs
+  :white_check_mark: 28 packages built:
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- faiss
+- faiss.dist
+- faissWithCuda
+- faissWithCuda.dist
+- open-webui
+- open-webui.dist
+- python312Packages.autofaiss
+- python312Packages.autofaiss.dist
+- python312Packages.colbert-ai
+- python312Packages.colbert-ai.dist
+- python312Packages.faiss
+- python312Packages.faiss.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pytorch-metric-learning
+- python312Packages.pytorch-metric-learning.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- python313Packages.autofaiss
+- python313Packages.autofaiss.dist
+- python313Packages.colbert-ai
+- python313Packages.colbert-ai.dist
+- python313Packages.faiss
+- python313Packages.faiss.dist
+- python313Packages.pytorch-metric-learning
+- python313Packages.pytorch-metric-learning.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/378384
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- sqlite-vss
+
+  :white_check_mark: 24 packages built:
+
+- faiss
+- faiss.dist
+- faissWithCuda
+- faissWithCuda.dist
+- python312Packages.autofaiss
+- python312Packages.autofaiss.dist
+- python312Packages.colbert-ai
+- python312Packages.colbert-ai.dist
+- python312Packages.faiss
+- python312Packages.faiss.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pytorch-metric-learning
+- python312Packages.pytorch-metric-learning.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- python313Packages.autofaiss
+- python313Packages.autofaiss.dist
+- python313Packages.colbert-ai
+- python313Packages.colbert-ai.dist
+- python313Packages.faiss
+- python313Packages.faiss.dist
+- python313Packages.pytorch-metric-learning
+- python313Packages.pytorch-metric-learning.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- faissWithCuda
+- faissWithCuda.dist
+- sqlite-vss
+
+  :x: 2 packages failed to build:
+
+- python312Packages.txtai
+- python312Packages.txtai.dist
+
+  :white_check_mark: 20 packages built:
+
+- faiss
+- faiss.dist
+- open-webui
+- open-webui.dist
+- python312Packages.autofaiss
+- python312Packages.autofaiss.dist
+- python312Packages.colbert-ai
+- python312Packages.colbert-ai.dist
+- python312Packages.faiss
+- python312Packages.faiss.dist
+- python312Packages.pytorch-metric-learning
+- python312Packages.pytorch-metric-learning.dist
+- python313Packages.autofaiss
+- python313Packages.autofaiss.dist
+- python313Packages.colbert-ai
+- python313Packages.colbert-ai.dist
+- python313Packages.faiss
+- python313Packages.faiss.dist
+- python313Packages.pytorch-metric-learning
+- python313Packages.pytorch-metric-learning.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- faissWithCuda
+- faissWithCuda.dist
+- sqlite-vss
+
+  :x: 2 packages failed to build:
+
+- python312Packages.txtai
+- python312Packages.txtai.dist
+
+  :white_check_mark: 24 packages built:
+
+- faiss
+- faiss.dist
+- open-webui
+- open-webui.dist
+- python312Packages.autofaiss
+- python312Packages.autofaiss.dist
+- python312Packages.colbert-ai
+- python312Packages.colbert-ai.dist
+- python312Packages.faiss
+- python312Packages.faiss.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pytorch-metric-learning
+- python312Packages.pytorch-metric-learning.dist
+- python313Packages.autofaiss
+- python313Packages.autofaiss.dist
+- python313Packages.colbert-ai
+- python313Packages.colbert-ai.dist
+- python313Packages.faiss
+- python313Packages.faiss.dist
+- python313Packages.pytorch-metric-learning
+- python313Packages.pytorch-metric-learning.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist

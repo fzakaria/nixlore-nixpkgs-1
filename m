@@ -1,111 +1,159 @@
 From: =?utf-8?q?Martin_Ha=CC=88cker?= <mhaecker@mac.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] pothos: fix the build against poco-1.14
-Date: Sat, 01 Feb 2025 08:22:04 +0000
-Message-ID: <378470.patch.ef773fe45c3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] craftos-pc: fix the build against poco-1.14
+Date: Sat, 01 Feb 2025 08:22:05 +0000
+Message-ID: <378470.patch.29dc5302fd71@nixpkgs.nixlore.dev>
 In-Reply-To: <378470@nixpkgs.nixlore.dev>
 References: <378470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/ef773fe45c3cca503d19fcce39fd2453ddd56283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/29dc5302fd71aceb286bbddc5483aed97b379790
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Upstream seems to have errors, where it doesn't
+include all the poco headers it requires for it
+to build. I've provided a patch and
+opened a pull request upstream to get it
+merged: https://github.com/MCJack123/craftos2/issues/391
 ---
- pkgs/applications/radio/pothos/cstring.patch | 50 ++++++++++++++++++++
- pkgs/applications/radio/pothos/default.nix   |  8 ++++
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/applications/radio/pothos/cstring.patch
+ .../craftos-pc/fix-poco-header-includes.patch | 37 +++++++++++
+ pkgs/by-name/cr/craftos-pc/package.nix        | 61 +++++++++++++------
+ 2 files changed, 80 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/by-name/cr/craftos-pc/fix-poco-header-includes.patch
 
-diff --git a/pkgs/applications/radio/pothos/cstring.patch b/pkgs/applications/radio/pothos/cstring.patch
+diff --git a/pkgs/by-name/cr/craftos-pc/fix-poco-header-includes.patch b/pkgs/by-name/cr/craftos-pc/fix-poco-header-includes.patch
 new file mode 100644
-index 000000000000..4e8957c3f122
+index 000000000000..6eba17581e0b
 --- /dev/null
-+++ b/pkgs/applications/radio/pothos/cstring.patch
-@@ -0,0 +1,50 @@
-+Submodule blocks contains modified content
-+diff --git a/blocks/file/BinaryFileSink.cpp b/blocks/file/BinaryFileSink.cpp
-+index 31c9a41..0083b0d 100644
-+--- a/blocks/file/BinaryFileSink.cpp
-++++ b/blocks/file/BinaryFileSink.cpp
-+@@ -13,6 +13,7 @@
-+ #endif //_MSC_VER
-+ #include <stdio.h>
-+ #include <cerrno>
-++#include <cstring>
-+
-+ #ifndef O_BINARY
-+ #define O_BINARY 0
-+diff --git a/blocks/file/BinaryFileSource.cpp b/blocks/file/BinaryFileSource.cpp
-+index 0151231..379d383 100644
-+--- a/blocks/file/BinaryFileSource.cpp
-++++ b/blocks/file/BinaryFileSource.cpp
-+@@ -13,6 +13,7 @@
-+ #endif //_MSC_VER
-+ #include <stdio.h>
-+ #include <cerrno>
-++#include <cstring>
-+
-+ #ifndef O_BINARY
-+ #define O_BINARY 0
-+diff --git a/blocks/file/TextFileSink.cpp b/blocks/file/TextFileSink.cpp
-+index b4b2f08..2be66e2 100644
-+--- a/blocks/file/TextFileSink.cpp
-++++ b/blocks/file/TextFileSink.cpp
-+@@ -6,6 +6,7 @@
-+ #include <complex>
++++ b/pkgs/by-name/cr/craftos-pc/fix-poco-header-includes.patch
+@@ -0,0 +1,37 @@
++diff --git a/src/configuration.cpp b/src/configuration.cpp
++index 2196121..0c5cf27 100644
++--- a/src/configuration.cpp
+++++ b/src/configuration.cpp
++@@ -11,6 +11,7 @@
 + #include <fstream>
-+ #include <cerrno>
-++#include <cstring>
-+
-+ /***********************************************************************
-+  * |PothosDoc Text File Sink
-+Submodule soapy contains modified content
-+diff --git a/soapy/DemoController.cpp b/soapy/DemoController.cpp
-+index 4ce8ead..9a4e742 100644
-+--- a/soapy/DemoController.cpp
-++++ b/soapy/DemoController.cpp
-+@@ -6,6 +6,7 @@
-+ #include <iostream>
-+ #include <chrono>
-+ #include <algorithm> //min/max
-++#include <cstring>
-+
-+ /***********************************************************************
-+  * |PothosDoc SDR Demo Controller
-diff --git a/pkgs/applications/radio/pothos/default.nix b/pkgs/applications/radio/pothos/default.nix
-index 641df521c7fd..afa1fcf14bc8 100644
---- a/pkgs/applications/radio/pothos/default.nix
-+++ b/pkgs/applications/radio/pothos/default.nix
-@@ -18,6 +18,7 @@
-   alsa-lib,
-   muparserx,
-   python3,
-+  utf8proc,
++ #include <unordered_map>
++ #include <configuration.hpp>
+++#include <Poco/JSON/JSONException.h>
++ #include "platform.hpp"
++ #include "runtime.hpp"
++ #include "terminal/SDLTerminal.hpp"
++diff --git a/src/main.cpp b/src/main.cpp
++index 9ab0814..38976a2 100644
++--- a/src/main.cpp
+++++ b/src/main.cpp
++@@ -34,6 +34,7 @@ static void* releaseNotesThread(void* data);
++ #include <Poco/URI.h>
++ #include <Poco/Checksum.h>
++ #include <Poco/JSON/Parser.h>
+++#include <Poco/JSON/JSONException.h>
++ #ifndef __EMSCRIPTEN__
++ #include <Poco/Net/HTTPSClientSession.h>
++ #include <Poco/Net/HTTPRequest.h>
++diff --git a/src/util.hpp b/src/util.hpp
++index b8ab2d1..c643b96 100644
++--- a/src/util.hpp
+++++ b/src/util.hpp
++@@ -21,6 +21,8 @@ extern "C" {
++ #include <string>
++ #include <vector>
++ #include <Poco/JSON/JSON.h>
+++#include <Poco/JSON/Object.h>
+++#include <Poco/JSON/Array.h>
++ #include <Poco/JSON/Parser.h>
++ #include <Poco/Net/HTTPResponse.h>
++ #include <Computer.hpp>
+diff --git a/pkgs/by-name/cr/craftos-pc/package.nix b/pkgs/by-name/cr/craftos-pc/package.nix
+index 535b50b0f138..24ea3494efcf 100644
+--- a/pkgs/by-name/cr/craftos-pc/package.nix
++++ b/pkgs/by-name/cr/craftos-pc/package.nix
+@@ -1,17 +1,18 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, callPackage
+-, patchelf
+-, unzip
+-, poco
+-, openssl
+-, SDL2
+-, SDL2_mixer
+-, ncurses
+-, libpng
+-, pngpp
+-, libwebp
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  callPackage,
++  patchelf,
++  unzip,
++  poco,
++  openssl,
++  SDL2,
++  SDL2_mixer,
++  ncurses,
++  libpng,
++  pngpp,
++  libwebp,
  }:
  
- mkDerivation rec {
-@@ -41,8 +42,14 @@ mkDerivation rec {
-       url = "https://github.com/pothosware/PothosCore/commit/092d1209b0fd0aa8a1733706c994fa95e66fd017.patch";
-       hash = "sha256-bZXG8kD4+1LgDV8viZrJ/DMjg8UvW7b5keJQDXurfkA=";
-     })
-+    # various source files are missing imports of <cstring>
-+    # https://github.com/pothosware/PothosBlocks/issues/80
-+    ./cstring.patch
-   ];
+ let
+@@ -41,8 +42,20 @@ stdenv.mkDerivation rec {
+     hash = "sha256-DbxAsXxpsa42dF6DaLmgIa+Hs/PPqJ4dE97PoKxG2Ig=";
+   };
  
-+  # poco 1.14 requires c++17
-+  NIX_CFLAGS_COMPILE = [ "-std=gnu++17" ];
+-  nativeBuildInputs = [ patchelf unzip ];
+-  buildInputs = [ poco openssl SDL2 SDL2_mixer ncurses libpng pngpp libwebp ];
++  nativeBuildInputs = [
++    patchelf
++    unzip
++  ];
++  buildInputs = [
++    poco
++    openssl
++    SDL2
++    SDL2_mixer
++    ncurses
++    libpng
++    pngpp
++    libwebp
++  ];
+   strictDeps = true;
+ 
+   preBuild = ''
+@@ -57,6 +70,12 @@ stdenv.mkDerivation rec {
+     runHook postBuild
+   '';
+ 
++  patches = [
++    # fix includes of poco headers
++    # https://github.com/MCJack123/craftos2/issues/391
++    ./fix-poco-header-includes.patch
++  ];
 +
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-@@ -62,6 +69,7 @@ mkDerivation rec {
-     alsa-lib
-     muparserx
-     python3
-+    utf8proc
-   ];
+   dontStrip = true;
  
-   postInstall = ''
+   installPhase = ''
+@@ -87,9 +106,15 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Implementation of the CraftOS-PC API written in C++ using SDL";
+     homepage = "https://www.craftos-pc.cc";
+-    license = with licenses; [ mit free ];
++    license = with licenses; [
++      mit
++      free
++    ];
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ siraben tomodachi94 ];
++    maintainers = with maintainers; [
++      siraben
++      tomodachi94
++    ];
+     mainProgram = "craftos";
+   };
+ }

@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] soplex: 712 -> 713
-Date: Sat, 01 Feb 2025 05:00:05 +0000
-Message-ID: <378446.patch.5f9e5f8a9876@nixpkgs.nixlore.dev>
-In-Reply-To: <378446@nixpkgs.nixlore.dev>
-References: <378446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iperf2: 2.1.4 -> 2.2.1
+Date: Sat, 01 Feb 2025 05:00:57 +0000
+Message-ID: <378166.rc1938197870@nixpkgs.nixlore.dev>
+In-Reply-To: <378166.patch.34ae57af26df@nixpkgs.nixlore.dev>
+References: <378166@nixpkgs.nixlore.dev> <378166.patch.34ae57af26df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378446/commits/5f9e5f8a9876a92282e5e86cdc63f48c32b67536
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378166#discussion_r1938197870
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/soplex/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/iperf/2.nix b/pkgs/tools/networking/iperf/2.nix
+> @@ -6,11 +6,11 @@
+>  
+>  stdenv.mkDerivation rec {
 
-diff --git a/pkgs/by-name/so/soplex/package.nix b/pkgs/by-name/so/soplex/package.nix
-index 2ee0976e6c9d..a9c44d88a836 100644
---- a/pkgs/by-name/so/soplex/package.nix
-+++ b/pkgs/by-name/so/soplex/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "soplex";
--  version = "712";
-+  version = "713";
- 
-   src = fetchFromGitHub {
-     owner = "scipopt";
-     repo = "soplex";
-     rev = "release-${builtins.replaceStrings [ "." ] [ "" ] finalAttrs.version}";
--    hash = "sha256-8muN9wYDQX5CULifKBYO/t9whS2LsatrYB2khlV0akg=";
-+    hash = "sha256-qI7VGPAm3ALzeiD/OgvlZ1w2GzHRYdBajTW5XdIN9pU=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+would be nice to get rid of `rec` using the `finalAttrs` pattern . I also think the use of pname in src.url is discouraged in nixpkgs (for instance I sometimes change pname when overriding a software, which could break here).

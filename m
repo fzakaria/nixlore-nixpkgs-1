@@ -1,15 +1,16 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "taha-yassine" <taha-yassine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_freedv:_clean_up_and_add_pre=E2=80=90release_ve?= =?utf-8?q?rsion?=
-Date: Fri, 31 Jan 2025 13:01:56 +0000
-Message-ID: <353355.c2627274730@nixpkgs.nixlore.dev>
-In-Reply-To: <353355@nixpkgs.nixlore.dev>
-References: <353355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] posting: init at 2.3.0
+Date: Sat, 01 Feb 2025 00:21:41 +0000
+Message-ID: <353386.c2628610122@nixpkgs.nixlore.dev>
+In-Reply-To: <353386@nixpkgs.nixlore.dev>
+References: <353386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353355#issuecomment-2627274730
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353386#issuecomment-2628610122
+X-GitHub-Login: taha-yassine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a new pre‐release available, but external RADE build is still unsolved: https://github.com/drowe67/freedv-gui/blob/v2.0.0-20250130/CMakeLists.txt#L329
+If this PR is ready can it be merged?
+@Aleksanaa

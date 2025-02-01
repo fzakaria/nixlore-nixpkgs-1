@@ -1,17 +1,26 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: add Darwin support, bump to 0.45.8
-Date: Fri, 31 Jan 2025 23:23:00 +0000
-Message-ID: <374944.c2628558223@nixpkgs.nixlore.dev>
-In-Reply-To: <374944@nixpkgs.nixlore.dev>
-References: <374944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] .github/labeler.yml: automatically add backport label for PRs touching `ci/`
+Date: Sat, 01 Feb 2025 10:52:57 +0000
+Message-ID: <374921.rc1938251652@nixpkgs.nixlore.dev>
+In-Reply-To: <374921.rc1921506723@nixpkgs.nixlore.dev>
+References: <374921@nixpkgs.nixlore.dev> <374921.rc1921506723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374944#issuecomment-2628558223
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374921#discussion_r1938251652
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One last wafer-thin change -- the cli command was opening `installPhase` due to a mistaken interpretation of `"$@"`. Escaped the $ and all works. 
+> diff --git a/.github/labeler.yml b/.github/labeler.yml
+> @@ -28,6 +28,12 @@
+>        - any-glob-to-any-file:
+>          - .github/**/*
+>          - ci/**/*
+> +"backport: release-24.11":
+> +  - any:
+> +    - changed-files:
+> +      - any-glob-to-any-file:
+> +        - .github/**/*
 
-Now I get to find other apps using that approach and see if they exhibit the same bug.
+Backporting those changes in #378508 to make this work seamlessly.

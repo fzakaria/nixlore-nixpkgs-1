@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exposor: init at 1.0.0
-Date: Sat, 01 Feb 2025 21:10:53 +0000
-Message-ID: <378647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exposor: init at 1.0.0
+Date: Sat, 01 Feb 2025 21:10:54 +0000
+Message-ID: <378647.patch.88178d42b076@nixpkgs.nixlore.dev>
+In-Reply-To: <378647@nixpkgs.nixlore.dev>
+References: <378647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378647/commits/88178d42b07606d429c8b6ecb8cac91bd07b25f2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,59 @@ Content-Transfer-Encoding: 8bit
 Tool using internet search engines to detect exposed technologies with a unified syntax
 
 https://github.com/abuyv/exposor
-
-Related https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ex/exposor/package.nix | 45 +++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/ex/exposor/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378647
-base-commit: bc32400f0ddc7a54f42ca695d3d57f32cfc2d81b
+diff --git a/pkgs/by-name/ex/exposor/package.nix b/pkgs/by-name/ex/exposor/package.nix
+new file mode 100644
+index 000000000000..bfb81bb2ef9b
+--- /dev/null
++++ b/pkgs/by-name/ex/exposor/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  python3,
++  fetchFromGitHub,
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "exposor";
++  version = "1.0.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "abuyv";
++    repo = "exposor";
++    tag = "v${version}";
++    hash = "sha256-D/AMoLMUUjiKbrDS90GkVLHncMHSmtfjLINf97LEU1w=";
++  };
++
++  postPatch = ''
++    # File contains unknown property
++    rm pyproject.toml
++  '';
++
++  build-system = with python3.pkgs; [ setuptools ];
++
++  dependencies = with python3.pkgs; [
++    python-dotenv
++    pyyaml
++    requests
++  ];
++
++  # Project has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "exposor" ];
++
++  meta = {
++    description = "Tool using internet search engines to detect exposed technologies with a unified syntax";
++    homepage = "https://github.com/abuyv/exposor";
++    changelog = "https://github.com/abuyv/exposor/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "exposor";
++  };
++}

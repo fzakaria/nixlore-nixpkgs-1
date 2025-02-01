@@ -1,16 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.castor: 0.22.0 -> 0.22.1
-Date: Sat, 01 Feb 2025 10:15:13 +0000
-Message-ID: <378304.c2628890250@nixpkgs.nixlore.dev>
-In-Reply-To: <378304@nixpkgs.nixlore.dev>
-References: <378304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.78.1 -> 1.80.0
+Date: Sat, 01 Feb 2025 10:17:01 +0000
+Message-ID: <378141.r2588310408@nixpkgs.nixlore.dev>
+In-Reply-To: <378141@nixpkgs.nixlore.dev>
+References: <378141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378304#issuecomment-2628890250
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378141#pullrequestreview-2588310408
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gaelreyrol merge not permitted (#305350): 
-pkgs/development/php-packages/castor/default.nix is not in pkgs/by-name/
+I checked the source hash manually using nix-prefetch-github.
+
+I checked the repository https://github.com/tailscale/tailscale/releases to ensure that the tag `v1.80.0` belongs to the official repository.
+
+The store path of `goModules` gets invalidated as the main `version` changes. It's build should be enough to prove that `vendorHash` is up-to-date.

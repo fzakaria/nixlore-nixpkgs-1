@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "anonimow7" <anonimow7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Replacing ofBorg with GitHub Actions
-Date: Fri, 31 Jan 2025 18:41:23 +0000
-Message-ID: <355847.c2628060000@nixpkgs.nixlore.dev>
-In-Reply-To: <355847@nixpkgs.nixlore.dev>
-References: <355847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] porn-vault: init at 0.30.0-rc.11
+Date: Sat, 01 Feb 2025 22:06:07 +0000
+Message-ID: <355785.r2588418606@nixpkgs.nixlore.dev>
+In-Reply-To: <355785@nixpkgs.nixlore.dev>
+References: <355785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2628060000
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355785#pullrequestreview-2588418606
+X-GitHub-Login: anonimow7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs to be fixed still: https://github.com/NixOS/nixpkgs/issues/371223
+..

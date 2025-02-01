@@ -1,60 +1,83 @@
-From: "Alexnortung" <Alexnortung@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: nakama
-Date: Sat, 01 Feb 2025 10:26:43 +0000
-Message-ID: <378491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] postgresqlPackages.pgsql-http: 1.6.1 -> 1.6.2
+Date: Sat, 01 Feb 2025 10:26:55 +0000
+Message-ID: <378483.c2628893950@nixpkgs.nixlore.dev>
+In-Reply-To: <378483@nixpkgs.nixlore.dev>
+References: <378483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378491
-X-GitHub-Login: Alexnortung
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378483#issuecomment-2628893950
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (24.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the package
-
-A distributed server for social and realtime games and apps.
-
-### Upstream homepage
-
-https://heroiclabs.com/nakama/
-
-### Source URL
-
-https://github.com/heroiclabs/nakama
-
-### License
-
-Apache 2.0
-
-### Platforms
-
-x86_64-linux
-
-### Additional context
-
-_No response_
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### For this package's maintainers:
-
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Command: `nixpkgs-review pr 378483`
 
 ---
+### `x86_64-linux`
 
-Add a :+1: [reaction] to [issues you find important].
+  :white_check_mark: 10 packages built:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- postgresql13JitPackages.pgsql-http
+- postgresql13Packages.pgsql-http
+- postgresql14JitPackages.pgsql-http
+- postgresql14Packages.pgsql-http
+- postgresql15JitPackages.pgsql-http
+- postgresql15Packages.pgsql-http
+- postgresqlJitPackages.pgsql-http (postgresql16JitPackages.pgsql-http)
+- postgresqlPackages.pgsql-http (postgresql16Packages.pgsql-http)
+- postgresql17JitPackages.pgsql-http
+- postgresql17Packages.pgsql-http
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/378491
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- postgresql13JitPackages.pgsql-http
+- postgresql13Packages.pgsql-http
+- postgresql14JitPackages.pgsql-http
+- postgresql14Packages.pgsql-http
+- postgresql15JitPackages.pgsql-http
+- postgresql15Packages.pgsql-http
+- postgresqlJitPackages.pgsql-http (postgresql16JitPackages.pgsql-http)
+- postgresqlPackages.pgsql-http (postgresql16Packages.pgsql-http)
+- postgresql17JitPackages.pgsql-http
+- postgresql17Packages.pgsql-http
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- postgresql13JitPackages.pgsql-http
+- postgresql13Packages.pgsql-http
+- postgresql14JitPackages.pgsql-http
+- postgresql14Packages.pgsql-http
+- postgresql15JitPackages.pgsql-http
+- postgresql15Packages.pgsql-http
+- postgresqlJitPackages.pgsql-http (postgresql16JitPackages.pgsql-http)
+- postgresqlPackages.pgsql-http (postgresql16Packages.pgsql-http)
+- postgresql17JitPackages.pgsql-http
+- postgresql17Packages.pgsql-http
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- postgresql13JitPackages.pgsql-http
+- postgresql13Packages.pgsql-http
+- postgresql14JitPackages.pgsql-http
+- postgresql14Packages.pgsql-http
+- postgresql15JitPackages.pgsql-http
+- postgresql15Packages.pgsql-http
+- postgresqlJitPackages.pgsql-http (postgresql16JitPackages.pgsql-http)
+- postgresqlPackages.pgsql-http (postgresql16Packages.pgsql-http)
+- postgresql17JitPackages.pgsql-http
+- postgresql17Packages.pgsql-http

@@ -1,32 +1,28 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] ci: Update pinned Nixpkgs
-Date: Sat, 01 Feb 2025 10:47:06 +0000
-Message-ID: <378508.patch.3945055b4094@nixpkgs.nixlore.dev>
-In-Reply-To: <378508@nixpkgs.nixlore.dev>
-References: <378508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] OWNERS: add wolfgangwalther to ci/workflows
+Date: Sat, 01 Feb 2025 10:50:45 +0000
+Message-ID: <378509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378508/commits/3945055b40942a3b7515d43b2eef9db4431cdcae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378509
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the nixpkgs-unstable channel: https://hydra.nixos.org/eval/1811194#tabs-inputs
+I care about CI and would like to stay involved.
 
-(cherry picked from commit d51aeeb1fbc7c724505dd4872e11ccdf36a3ea74)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- ci/pinned-nixpkgs.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/ci/pinned-nixpkgs.json b/ci/pinned-nixpkgs.json
-index cc8e12a1b0a8..83a1e733ff05 100644
---- a/ci/pinned-nixpkgs.json
-+++ b/ci/pinned-nixpkgs.json
-@@ -1,4 +1,4 @@
- {
--  "rev": "929116e316068c7318c54eb4d827f7d9756d5e9c",
--  "sha256": "1am61kcakn9j47435k4cgsarvypb8klv4avszxza0jn362hp3ck8"
-+  "rev": "5757bbb8bd7c0630a0cc4bb19c47e588db30b97c",
-+  "sha256": "0px0lr7ad2zrws400507c9w5nnaffz9mp9hqssm64icdm6f6h0fz"
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378509
+base-commit: aedbfbb62892ddda99185685105a5a198e8414ea

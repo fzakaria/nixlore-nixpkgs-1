@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rns: init at 0.9.1
-Date: Sat, 01 Feb 2025 19:58:02 +0000
-Message-ID: <378360.c2629090329@nixpkgs.nixlore.dev>
-In-Reply-To: <378360@nixpkgs.nixlore.dev>
-References: <378360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snarkvm: init at 1.2.1
+Date: Sat, 01 Feb 2025 20:00:05 +0000
+Message-ID: <378103.r2588396167@nixpkgs.nixlore.dev>
+In-Reply-To: <378103@nixpkgs.nixlore.dev>
+References: <378103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378360#issuecomment-2629090329
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378103#pullrequestreview-2588396167
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please split the changes into two commits.
+Approved.
 
-Done !
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

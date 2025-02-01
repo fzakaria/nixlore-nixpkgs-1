@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "immae" <immae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gurobi: 12.0.0 -> 12.0.1
-Date: Sat, 01 Feb 2025 15:12:03 +0000
-Message-ID: <377852.merged.1738422723@nixpkgs.nixlore.dev>
-In-Reply-To: <377852@nixpkgs.nixlore.dev>
-References: <377852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Allow "package" key in Cargo.toml dependencies
+Date: Sat, 01 Feb 2025 15:42:20 +0000
+Message-ID: <377721.c2629000481@nixpkgs.nixlore.dev>
+In-Reply-To: <377721@nixpkgs.nixlore.dev>
+References: <377721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377852
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377721#issuecomment-2629000481
+X-GitHub-Login: immae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 102a39bfee444533e6b4e8611d7e92aa39b7bec1.
+@K900 @winterqt @figsoda @zowoq is there anything blocking to have this simple patch merged?
+ (pinging you because you were selected by the bots, I don’t know who should really be pinged for that)

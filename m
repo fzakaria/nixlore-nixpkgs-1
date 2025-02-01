@@ -1,48 +1,111 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.{pdfplumber,unstructured-api}: require pypdfium2
-Date: Sat, 01 Feb 2025 21:17:17 +0000
-Message-ID: <378649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.pdfplumber: fix dependencies
+Date: Sat, 01 Feb 2025 21:17:18 +0000
+Message-ID: <378649.patch.8f94e4b51a6c@nixpkgs.nixlore.dev>
+In-Reply-To: <378649@nixpkgs.nixlore.dev>
+References: <378649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378649/commits/8f94e4b51a6c9fb06f8ba0dce6bca9cfc51303d3
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **python312Packages.pdfplumber: fix dependencies**
-- **unstructured-api: add missing pypdfium2 dependency**
+The version depends on pypdfium2, not wand. Now that pypdfium2 is
+packaged for nixpkgs, this patch updates to pull it. We can now execute
+their test suite too.
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
 ---
+ .../python-modules/pdfplumber/default.nix     | 37 ++++++-------------
+ 1 file changed, 11 insertions(+), 26 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378649
-base-commit: d838b31efd481c164d41eab0a785aeba895252ea
+diff --git a/pkgs/development/python-modules/pdfplumber/default.nix b/pkgs/development/python-modules/pdfplumber/default.nix
+index fd1881adf6a7..5130c287c9c1 100644
+--- a/pkgs/development/python-modules/pdfplumber/default.nix
++++ b/pkgs/development/python-modules/pdfplumber/default.nix
+@@ -9,11 +9,11 @@
+   pandas-stubs,
+   pdfminer-six,
+   pillow,
++  pypdfium2,
++  pytest-cov,
+   pytest-parallel,
+   pytestCheckHook,
+-  pythonOlder,
+   types-pillow,
+-  wand,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -21,8 +21,6 @@ buildPythonPackage rec {
+   version = "0.11.5";
+   format = "setuptools";
+ 
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchFromGitHub {
+     owner = "jsvine";
+     repo = "pdfplumber";
+@@ -30,19 +28,17 @@ buildPythonPackage rec {
+     hash = "sha256-oe6lZyQKXASzG7Ho6o7mlXY+BOgVBaACebxbYD+1+x0=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "--cov=pdfplumber --cov-report xml:coverage.xml --cov-report term" ""
+-  '';
+-
+-  propagatedBuildInputs = [
++  dependencies = [
+     pdfminer-six
+     pillow
+-    wand
++    pypdfium2
+   ];
+ 
+   preCheck = ''
+     export HOME=$(mktemp -d)
++    # test_issue_1089 assumes the soft limit on open files is "low", otherwise it never completes
++    # reported at: https://github.com/jsvine/pdfplumber/issues/1263
++    ulimit -n 1024
+   '';
+ 
+   nativeCheckInputs = [
+@@ -51,6 +47,7 @@ buildPythonPackage rec {
+     nbexec
+     pandas
+     pandas-stubs
++    pytest-cov
+     pytest-parallel
+     pytestCheckHook
+     types-pillow
+@@ -58,24 +55,12 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "pdfplumber" ];
+ 
+-  disabledTests = [
+-    # flaky
+-    "test__repr_png_"
+-  ];
+-
+-  disabledTestPaths = [
+-    # Tests requires pypdfium2
+-    "tests/test_display.py"
+-    # Tests requires pypdfium2
+-    "tests/test_issues.py"
+-  ];
+-
+-  meta = with lib; {
++  meta = {
+     description = "Plumb a PDF for detailed information about each char, rectangle, line, et cetera — and easily extract text and tables";
+     mainProgram = "pdfplumber";
+     homepage = "https://github.com/jsvine/pdfplumber";
+     changelog = "https://github.com/jsvine/pdfplumber/releases/tag/v${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ happysalada ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ happysalada ];
+   };
+ }

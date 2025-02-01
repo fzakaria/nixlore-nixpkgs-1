@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ptext: init at 0-unstable-2024-08-19
-Date: Sat, 04 Jan 2025 16:11:16 +0000
-Message-ID: <336396.merged.1736007076@nixpkgs.nixlore.dev>
-In-Reply-To: <336396@nixpkgs.nixlore.dev>
-References: <336396@nixpkgs.nixlore.dev>
+Subject: Re: Package request: TagStudio
+Date: Sat, 01 Feb 2025 04:21:58 +0000
+Message-ID: <336390.c2628760249@nixpkgs.nixlore.dev>
+In-Reply-To: <336390@nixpkgs.nixlore.dev>
+References: <336390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336396
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336390#issuecomment-2628760249
+X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 963c58df5464a50973efebd1827c97e02eeb689b.
+Has there been any progress on this? (@Sigmanificient, or others?). May be best to wait for/update to Alpha 9.5.x once it is fully released?
+
+Edit:
+
+Alpha 9.5.0 was released a bit ago, and more recently the flake package was fixed up (at least up to [this commit](https://github.com/TagStudioDev/TagStudio/commit/e1127884668bccfe238f16941b2e23f28069aecc)). Probably actually worth looking into now.

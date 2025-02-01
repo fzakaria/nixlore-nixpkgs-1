@@ -1,27 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] g3proxy: init at 1.10.4
-Date: Sat, 01 Feb 2025 14:35:31 +0000
-Message-ID: <378059.rc1938285490@nixpkgs.nixlore.dev>
-In-Reply-To: <378059.rc1938279538@nixpkgs.nixlore.dev>
-References: <378059@nixpkgs.nixlore.dev> <378059.rc1938279538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sarasa-gothic: 1.0.27 -> 1.0.28
+Date: Sat, 01 Feb 2025 14:37:28 +0000
+Message-ID: <378546.c2628977715@nixpkgs.nixlore.dev>
+In-Reply-To: <378546@nixpkgs.nixlore.dev>
+References: <378546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378059#discussion_r1938285490
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378546#issuecomment-2628977715
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/g3proxy.nix b/nixos/modules/services/networking/g3proxy.nix
-> @@ -0,0 +1,93 @@
-> [...]
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    systemd.services.g3proxy = {
-> +      description = "g3proxy server";
-> +      wantedBy = [ "multi-user.target" ];
-> +      after = [ "network.target" ];
-
-ok boss
+@NixOS/nixpkgs-merge-bot merge

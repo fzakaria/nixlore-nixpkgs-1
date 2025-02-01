@@ -1,59 +1,55 @@
-From: "Arne Keller" <arne.keller@posteo.de>
+From: "TYTheBeast" <TYTheBeast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.conda: fix hash
-Date: Sat, 01 Feb 2025 17:12:21 +0000
-Message-ID: <378582.patch.1734a0f6212f@nixpkgs.nixlore.dev>
-In-Reply-To: <378582@nixpkgs.nixlore.dev>
-References: <378582@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_freecad_1.0.0_=E2=86=92_40041?=
+Date: Sat, 01 Feb 2025 17:12:28 +0000
+Message-ID: <378583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378582/commits/1734a0f6212fe419444739925b401b9123c7de46
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378583
+X-GitHub-Login: TYTheBeast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/conda/0001-conda_exe.patch | 5 ++---
- pkgs/development/python-modules/conda/default.nix          | 2 +-
- 2 files changed, 3 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/conda/0001-conda_exe.patch b/pkgs/development/python-modules/conda/0001-conda_exe.patch
-index 12ea4bc5ab0d..4333da45e0a2 100644
---- a/pkgs/development/python-modules/conda/0001-conda_exe.patch
-+++ b/pkgs/development/python-modules/conda/0001-conda_exe.patch
-@@ -9,7 +9,7 @@
- 
-      @property
-      @deprecated(
--@@ -787,28 +787,17 @@
-+@@ -787,27 +787,17 @@
-          The vars can refer to each other if necessary since the dict is ordered.
-          None means unset it.
-          """
-@@ -25,12 +25,11 @@
- -                "CONDA_PYTHON_EXE": sys.executable,
- -            }
- -        else:
---            bin_dir = "Scripts" if on_win else "bin"
- -            exe = "conda.exe" if on_win else "conda"
- -            # I was going to use None to indicate a variable to unset, but that gets tricky with
- -            # error-on-undefined.
- -            return {
---                "CONDA_EXE": os.path.join(sys.prefix, bin_dir, exe),
-+-                "CONDA_EXE": os.path.join(sys.prefix, BIN_DIRECTORY, exe),
- -                "_CE_M": "",
- -                "_CE_CONDA": "",
- -                "CONDA_PYTHON_EXE": sys.executable,
-diff --git a/pkgs/development/python-modules/conda/default.nix b/pkgs/development/python-modules/conda/default.nix
-index 7de7e1477687..aa191d571fe1 100644
---- a/pkgs/development/python-modules/conda/default.nix
-+++ b/pkgs/development/python-modules/conda/default.nix
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
-     owner = "conda";
-     repo = "conda";
-     tag = version;
--    hash = "sha256-JyAdGVddxUaFWWgReQxMeGI//mvKJUdxEFv6G0A9z3U=";
-+    hash = "sha256-dFj9ob9RRmeaaVDJeDOVLe06fBkCGEWhavLFKytJ8Mo=";
-   };
- 
-   build-system = [
+- Unstable (25.05)
+
+### Package name
+
+freecad
+
+### Upstream version
+
+40041
+
+### Nixpkgs version
+
+1.0.0
+
+### Changelog
+
+https://github.com/FreeCAD/FreeCAD-Bundle/releases/tag/weekly-builds
+
+### Notify maintainers
+
+@gebner @srounce 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/378583

@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xwax: init at version 1.9
-Date: Sat, 01 Feb 2025 17:32:32 +0000
-Message-ID: <377421.merged.1738431152@nixpkgs.nixlore.dev>
-In-Reply-To: <377421@nixpkgs.nixlore.dev>
-References: <377421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maa-cli: 0.5.1 -> 0.5.3
+Date: Sat, 01 Feb 2025 17:49:17 +0000
+Message-ID: <377498.c2629045105@nixpkgs.nixlore.dev>
+In-Reply-To: <377498@nixpkgs.nixlore.dev>
+References: <377498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377421
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377498#issuecomment-2629045105
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6c18fb51c3aee479ded6e672dc8be79dd9a1808.
+@NixOS/nixpkgs-merge-bot merge

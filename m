@@ -1,13 +1,13 @@
-From: "XBagon" <XBagon@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuxedo-drivers: 4.11.3 -> 4.12.1
-Date: Sat, 01 Feb 2025 20:06:51 +0000
-Message-ID: <378627.c2629093426@nixpkgs.nixlore.dev>
-In-Reply-To: <378627@nixpkgs.nixlore.dev>
-References: <378627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-motionmount: 2.2.0 -> 2.3.0
+Date: Sat, 01 Feb 2025 20:09:45 +0000
+Message-ID: <378626.c2629094368@nixpkgs.nixlore.dev>
+In-Reply-To: <378626@nixpkgs.nixlore.dev>
+References: <378626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378627#issuecomment-2629093426
-X-GitHub-Login: XBagon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378626#issuecomment-2629094368
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,37 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review`
+Command: `nixpkgs-review pr 378626`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+  :white_check_mark: 5 packages built:
 
-- linuxKernel.packages.linux_5_4.tuxedo-drivers
-- linuxKernel.packages.linux_5_4_hardened.tuxedo-drivers
-
-  :x: 3 packages failed to build:
-
-- linuxKernel.packages.linux_5_10.tuxedo-drivers
-- linuxKernel.packages.linux_5_10_hardened.tuxedo-drivers
-- linuxKernel.packages.linux_latest_libre.tuxedo-drivers
-
-  :white_check_mark: 16 packages built:
-
-- linuxKernel.packages.linux_5_15.tuxedo-drivers
-- linuxKernel.packages.linux_5_15_hardened.tuxedo-drivers
-- linuxKernel.packages.linux_6_1.tuxedo-drivers
-- linuxKernel.packages.linux_6_11.tuxedo-drivers
-- linuxKernel.packages.linux_6_11_hardened.tuxedo-drivers
-- linuxKernel.packages.linux_6_12.tuxedo-drivers
-- linuxKernel.packages.linux_hardened.tuxedo-drivers (linuxKernel.packages.linux_6_12_hardened.tuxedo-drivers)
-- linuxKernel.packages.linux_6_13.tuxedo-drivers
-- linuxKernel.packages.linux_6_1_hardened.tuxedo-drivers
-- linuxKernel.packages.linux_6_6.tuxedo-drivers
-- linuxKernel.packages.linux_6_6_hardened.tuxedo-drivers
-- linuxKernel.packages.linux_libre.tuxedo-drivers
-- linuxKernel.packages.linux_lqx.tuxedo-drivers
-- linuxKernel.packages.linux_xanmod.tuxedo-drivers
-- linuxKernel.packages.linux_xanmod_latest.tuxedo-drivers (linuxKernel.packages.linux_xanmod_stable.tuxedo-drivers)
-- linuxKernel.packages.linux_zen.tuxedo-drivers
+- home-assistant-component-tests.motionmount
+- python312Packages.python-motionmount
+- python312Packages.python-motionmount.dist
+- python313Packages.python-motionmount
+- python313Packages.python-motionmount.dist

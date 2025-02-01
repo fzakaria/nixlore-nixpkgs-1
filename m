@@ -1,49 +1,150 @@
-From: "sinanmohd" <sinanmohd@users.noreply.github.com>
+From: "sinanmohd" <sinan@sinanmohd.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/nocodb: init
-Date: Sat, 01 Feb 2025 13:22:51 +0000
-Message-ID: <378544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nocodb: init at 0.262.5
+Date: Sat, 01 Feb 2025 13:22:52 +0000
+Message-ID: <378544.patch.a1703b181969@nixpkgs.nixlore.dev>
+In-Reply-To: <378544@nixpkgs.nixlore.dev>
+References: <378544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378544/commits/a1703b18196926d22fdec8ca02cb9c44b8136790
 X-GitHub-Login: sinanmohd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes #153512
-
-[NocoDB](https://github.com/nocodb/nocodb/) allows building no-code database solutions with ease of spreadsheets
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/no/nocodb/package.nix | 125 +++++++++++++++++++++++++++++
+ 1 file changed, 125 insertions(+)
+ create mode 100644 pkgs/by-name/no/nocodb/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378544
-base-commit: 475f0b3fcc2926bc185018e517a6dc1b963defc2
+diff --git a/pkgs/by-name/no/nocodb/package.nix b/pkgs/by-name/no/nocodb/package.nix
+new file mode 100644
+index 000000000000..c75d285b31b9
+--- /dev/null
++++ b/pkgs/by-name/no/nocodb/package.nix
+@@ -0,0 +1,125 @@
++{
++  lib,
++  stdenv,
++  nodejs,
++  pnpm,
++  sqlite,
++  pkg-config,
++  rsync,
++  makeWrapper,
++  node-gyp,
++  vips,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "nocodb";
++  version = "0.260.5";
++
++  src = fetchFromGitHub {
++    owner = "nocodb";
++    repo = "nocodb";
++    tag = finalAttrs.version;
++    hash = "sha256-PtGrVLMZDfWykIEKHJerwnlS/UNjPhykoYYI/Ql1LtI=";
++  };
++
++  patchPhase = ''
++    sed -i '/use-node-version/d' .npmrc
++  '';
++
++  buildPhase = ''
++    export NODE_OPTIONS="--max_old_space_size=16384"
++    export NUXT_TELEMETRY_DISABLED=1
++    export npm_config_nodedir=${nodejs}
++
++    pnpm --filter=nocodb-sdk run build
++    pnpm run registerIntegrations
++    pnpm --filter=nc-gui run build:copy
++    pnpm --filter=nocodb run docker:build
++  '';
++
++  installPhase = ''
++    mkdir -p $out/share/nocodb/packages/nocodb
++    cp -v ./packages/nocodb/docker/main.js $out/share/nocodb/packages/nocodb/index.js
++
++    # only ship nocodb workspace prod deps with node_modules (1.9GB -> 400MB)
++    rm -rf ./node_modules ./packages/nocodb/node_modules
++    pnpm install \
++      --offline \
++      --prod \
++      --ignore-scripts \
++      --filter=nocodb \
++      --frozen-lockfile
++    # waiting on upstream to add node-gyp scripts to
++    # pnpm.onlyBuiltDependencies. let's handle it manually until then.
++    # pnpm rebuild -r --verbose --reporter=append-only
++    for package in $(find -L packages/nocodb/node_modules -name binding.gyp -type f); do
++      cd "$(dirname "$package")"
++      node-gyp rebuild
++      cd -
++    done
++
++    # ever since nodejs 22.12.0 -> 22.13.1, pnpm keeps symlinks to unrelated
++    # packages in ../packages/* in node_modules let's get rid of them manaully
++    rm ./packages/nocodb/node_modules/nocodb-sdk
++    for dep in ./node_modules/*; do
++        [ ! -L "$dep" ] && continue;
++
++        case "$(readlink "$dep")" in
++            ../packages/*) : ;;
++            ../tests/*) : ;;
++            *) continue ;;
++        esac
++
++        rm $dep
++    done
++
++    cp -r ./node_modules $out/share/nocodb/node_modules
++    cp -r ./packages/nocodb/node_modules $out/share/nocodb/packages/nocodb/node_modules
++
++    makeWrapper "${lib.getExe nodejs}" "$out/bin/nocodb" \
++      --set NODE_ENV production \
++      --add-flags "$out/share/nocodb/packages/nocodb/index.js"
++  '';
++
++  nativeBuildInputs = [
++    pnpm
++    pnpm.configHook
++    node-gyp
++
++    rsync
++    makeWrapper
++    pkg-config
++    (nodejs.python.withPackages (p: [
++      p.distutils
++    ]))
++  ];
++
++  buildInputs = [
++    nodejs
++    sqlite
++    vips
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  pnpmDeps = pnpm.fetchDeps {
++    inherit (finalAttrs)
++      pname
++      version
++      src
++      patchPhase
++      ;
++    hash = "sha256-Nc97g7c5bn49tUZKYDS/UIQDZ9rpTo1AmCgkzAgQ/94=";
++  };
++
++  meta = {
++    description = "NocoDB allows building no-code database solutions with ease of spreadsheets";
++    homepage = "https://nocodb.com/";
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    license = lib.licenses.agpl3Plus;
++    mainProgram = "nocodb";
++    maintainers = with lib.maintainers; [ sinanmohd ];
++  };
++})

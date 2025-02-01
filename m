@@ -1,70 +1,105 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] xdg-desktop-portal-cosmic: use libcosmicAppHook
-Date: Sat, 01 Feb 2025 08:21:49 +0000
-Message-ID: <378470.patch.fcea0b3b579b@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] xdg-desktop-portal-cosmic: refactor
+Date: Sat, 01 Feb 2025 08:21:50 +0000
+Message-ID: <378470.patch.91385c40b198@nixpkgs.nixlore.dev>
 In-Reply-To: <378470@nixpkgs.nixlore.dev>
 References: <378470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/fcea0b3b579b64842690a07a6dfac28748074ff0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470/commits/91385c40b198c0a948452d379f06b2421f7446a3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../xd/xdg-desktop-portal-cosmic/package.nix  | 24 +++++--------------
- 1 file changed, 6 insertions(+), 18 deletions(-)
+ pkgs/by-name/co/cosmic-session/package.nix    |  2 +-
+ .../xd/xdg-desktop-portal-cosmic/package.nix  | 32 +++++++++++--------
+ 2 files changed, 19 insertions(+), 15 deletions(-)
 
+diff --git a/pkgs/by-name/co/cosmic-session/package.nix b/pkgs/by-name/co/cosmic-session/package.nix
+index 2e802f8508e2..389ca1560a9b 100644
+--- a/pkgs/by-name/co/cosmic-session/package.nix
++++ b/pkgs/by-name/co/cosmic-session/package.nix
+@@ -43,7 +43,7 @@ rustPlatform.buildRustPackage rec {
+     (placeholder "out")
+   ];
+ 
+-  env.XDP_COSMIC = lib.getExe xdg-desktop-portal-cosmic;
++  env.XDP_COSMIC = "${xdg-desktop-portal-cosmic}/libexec/xdg-desktop-portal-cosmic";
+ 
+   passthru.providedSessions = [ "cosmic" ];
+ 
 diff --git a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-index 32802ddbd60b..286cc25bac9c 100644
+index 286cc25bac9c..9405db40d097 100644
 --- a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
 +++ b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-@@ -2,13 +2,11 @@
+@@ -1,9 +1,11 @@
+ {
    lib,
++  stdenv,
    rustPlatform,
    fetchFromGitHub,
--  gst_all_1,
--  libgbm,
-+  libcosmicAppHook,
+   libcosmicAppHook,
    pkg-config,
--  libglvnd,
--  libxkbcommon,
-+  libgbm,
++  util-linux,
+   libgbm,
    pipewire,
--  wayland,
-+  gst_all_1,
- }:
+   gst_all_1,
+@@ -16,12 +18,14 @@ rustPlatform.buildRustPackage rec {
+   src = fetchFromGitHub {
+     owner = "pop-os";
+     repo = "xdg-desktop-portal-cosmic";
+-    rev = "epoch-${version}";
++    tag = "epoch-${version}";
+     hash = "sha256-wff805IIXrXC/kn5l4HrYenxNRTGDYHPmT7qTTtBi/c=";
+   };
  
- rustPlatform.buildRustPackage rec {
-@@ -31,27 +29,17 @@ rustPlatform.buildRustPackage rec {
-   separateDebugInfo = true;
+-  env.VERGEN_GIT_COMMIT_DATE = "2025-01-14";
+-  env.VERGEN_GIT_SHA = src.rev;
++  env = {
++    VERGEN_GIT_COMMIT_DATE = "2025-01-14";
++    VERGEN_GIT_SHA = src.rev;
++  };
  
-   nativeBuildInputs = [
-+    libcosmicAppHook
+   useFetchCargoVendor = true;
+   cargoHash = "sha256-Dwlow5nUl7qHLfu4Acic2CRCJViylpPLyLBVtBgWd9A=";
+@@ -32,6 +36,7 @@ rustPlatform.buildRustPackage rec {
+     libcosmicAppHook
      rustPlatform.bindgenHook
      pkg-config
++    util-linux
    ];
-+
+ 
    buildInputs = [
--    libglvnd
--    libxkbcommon
-     libgbm
-     pipewire
--    wayland
-   ];
--  checkInputs = [ gst_all_1.gstreamer ];
+@@ -41,20 +46,19 @@ rustPlatform.buildRustPackage rec {
  
--  # Force linking to libEGL, which is always dlopen()ed, and to
--  # libwayland-client, which is always dlopen()ed except by the
--  # obscure winit backend.
--  RUSTFLAGS = map (a: "-C link-arg=${a}") [
--    "-Wl,--push-state,--no-as-needed"
--    "-lEGL"
--    "-lwayland-client"
--    "-Wl,--pop-state"
--  ];
-+  checkInputs = [ gst_all_1.gstreamer ];
+   checkInputs = [ gst_all_1.gstreamer ];
  
-   postInstall = ''
-     mkdir -p $out/share/{dbus-1/services,icons,xdg-desktop-portal/portals}
+-  postInstall = ''
+-    mkdir -p $out/share/{dbus-1/services,icons,xdg-desktop-portal/portals}
+-    cp -r data/icons $out/share/icons/hicolor
+-    cp data/*.service $out/share/dbus-1/services/
+-    cp data/cosmic-portals.conf $out/share/xdg-desktop-portal/
+-    cp data/cosmic.portal $out/share/xdg-desktop-portal/portals/
+-  '';
++  dontCargoInstall = true;
++
++  makeFlags = [
++    "prefix=${placeholder "out"}"
++    "CARGO_TARGET_DIR=target/${stdenv.hostPlatform.rust.cargoShortTarget}"
++  ];
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/pop-os/xdg-desktop-portal-cosmic";
+     description = "XDG Desktop Portal for the COSMIC Desktop Environment";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ nyabinary ];
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ nyabinary ];
+     mainProgram = "xdg-desktop-portal-cosmic";
+-    platforms = platforms.linux;
++    platforms = lib.platforms.linux;
+   };
+ }

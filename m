@@ -1,109 +1,51 @@
-From: "a-chaudhari" <a-chaudhari@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mdevctl: required directories do not exist
-Date: Sat, 01 Feb 2025 21:10:46 +0000
-Message-ID: <378646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exposor: init at 1.0.0
+Date: Sat, 01 Feb 2025 21:10:53 +0000
+Message-ID: <378647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378646
-X-GitHub-Login: a-chaudhari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378647
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Tool using internet search engines to detect exposed technologies with a unified syntax
 
-- Stable (24.11)
+https://github.com/abuyv/exposor
 
-### Describe the bug
+Related https://github.com/NixOS/nixpkgs/issues/81418
 
-running mdevctl results in an error:
-```
-Error: Required directory "/usr/lib/mdevctl/scripts.d/callouts" doesn't exist. This may indicate a packaging or installation error
-```
+## Things done
 
-It appears version 1.3.0 added additional directories.  accoring to the man page:
-```
-FILES
-       /etc/mdevctl.d/*
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-       Configuration files are in one subdirectory per parent device and named by UUID.
-
-       /usr/lib/mdevctl/scripts.d/callouts/*
-
-       Scripts for pre/post/get call-out events. NOTE: these scripts were previously located at /etc/mdevctl.d/scripts.d/callouts/*, but that location is now deprecated.
-
-       /usr/lib/mdevctl/scripts.d/notifiers/*
-
-       Scripts for notification call-out events. NOTE: these scripts were previously located at /etc/mdevctl.d/scripts.d/notifiers/*, but that location is now deprecated.
-```
-manually creating the required directories allows the command to work correctly
-```
-sudo mkdir -p /usr/lib/mdevctl/scripts.d/notifiers
-sudo mkdir -p /usr/lib/mdevctl/scripts.d/callouts
-```
-
-It appears 1.3.0 was reverted due to this error.  https://github.com/NixOS/nixpkgs/pull/283817    but was later re-upgraded automatically https://github.com/NixOS/nixpkgs/pull/285057
-
-1.4.0 is in review for automatic upgrade as well.  https://github.com/NixOS/nixpkgs/pull/376562
-
-### Steps to reproduce
-
-```
-  environment.systemPackages = with pkgs; [
-    mdevctl
-  ];
-
-  programs.mdevctl.enable = true;
-```
-
-### Expected behaviour
-
-mdevctl should run without an error
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.74, NixOS, 24.11 (Vicuna), 24.11.713818.59e618d90c06`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.12`
- - channels(root): `"home-manager-24.11.tar.gz, nixos-24.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-### Notify maintainers
-
-@edwtjo 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/378646
+GitHub: https://github.com/NixOS/nixpkgs/pull/378647
+base-commit: bc32400f0ddc7a54f42ca695d3d57f32cfc2d81b

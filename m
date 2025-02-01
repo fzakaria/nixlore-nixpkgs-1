@@ -1,17 +1,15 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "gmile" <gmile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] adaptivecpp: init at 24.06.0
-Date: Sat, 01 Feb 2025 19:18:25 +0000
-Message-ID: <360893.c2629077719@nixpkgs.nixlore.dev>
-In-Reply-To: <360893@nixpkgs.nixlore.dev>
-References: <360893@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sonarr
+Date: Sat, 01 Feb 2025 21:26:19 +0000
+Message-ID: <360592.c2629121100@nixpkgs.nixlore.dev>
+In-Reply-To: <360592@nixpkgs.nixlore.dev>
+References: <360592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360893#issuecomment-2629077719
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360592#issuecomment-2629121100
+X-GitHub-Login: gmile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I'm concerned, it's ready to merge. It just needs a review.
-
-Since it's a new package as far as nix is concerned (as opposed to just an update to opensycl) it needs approval.
+I am only NixOS beginner, so asking out of curiosity: should it not be possible to use nix language to override the source of sonarr - to point it the latest sha on GitHub? So that the latest version of Sonarr is pulled and built on the fly, while evaluation the configuration 🤔 (ofc one would need to accept that the un-released Sonarr may be unstable)

@@ -1,47 +1,48 @@
-From: "florianvazelle" <florianvazelle@users.noreply.github.com>
+From: "florianvazelle" <ponythugflorian@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gum: fix cross build
-Date: Sat, 01 Feb 2025 12:41:22 +0000
-Message-ID: <378534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gum: fix cross build
+Date: Sat, 01 Feb 2025 12:41:23 +0000
+Message-ID: <378534.patch.cab3383aa454@nixpkgs.nixlore.dev>
+In-Reply-To: <378534@nixpkgs.nixlore.dev>
+References: <378534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378534/commits/cab3383aa45467c50ff7f92cbe16cdacddc6b0b6
 X-GitHub-Login: florianvazelle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi :wave: 
-
-I submit a PR because I'm experiencing issue during cross compilation of the `gum` package, from x86_64-linux to aarch64-linux.
-
-From what I understand of https://github.com/NixOS/nixpkgs/issues/308283, we cannot run the binary that we currently building, so I move the condition to avoid running the `postInstall` phase during cross compilation.
-
-
-## Logs
-```
-error: builder for '/nix/store/26faz5v7z5xcrnw06vpacdgks3m50dly-gum-aarch64-unknown-linux-gnu-0.15.1.drv' failed with exit code 126;
-       last 10 log lines:
-       > Building subPackage ./log
-       > Building subPackage ./man
-       > Building subPackage ./pager
-       > Building subPackage ./spin
-       > Building subPackage ./style
-       > Building subPackage ./table
-       > Building subPackage ./version
-       > Building subPackage ./write
-       > Running phase: installPhase
-       > /nix/store/iczl70kzlylwq2p5sx27046rvslcgx9x-stdenv-linux/setup: line 227: /nix/store/k7camhybpxa4y3rm3ckg5ff1vypgh9a7-gum-aarch64-unknown-linux-gnu-0.15.1/bin/gum: cannot execute binary file: Exec format error
-       For full logs, run 'nix-store -l /nix/store/26faz5v7z5xcrnw06vpacdgks3m50dly-gum-aarch64-unknown-linux-gnu-0.15.1.drv'.
-```
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux: and cross to aarch64
-  - [ ] aarch64-linux
-  - [ ]  x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/378534
-base-commit: b551ebd09997dbd595a1a096aef36f68dd659ce2
+ pkgs/by-name/gu/gum/package.nix | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/gu/gum/package.nix b/pkgs/by-name/gu/gum/package.nix
+index 31e1d6462a6d..72e95817a892 100644
+--- a/pkgs/by-name/gu/gum/package.nix
++++ b/pkgs/by-name/gu/gum/package.nix
+@@ -29,17 +29,14 @@ buildGoModule rec {
+     "-X=main.Version=${version}"
+   ];
+ 
+-  postInstall =
+-    ''
+-      $out/bin/gum man > gum.1
+-      installManPage gum.1
+-    ''
+-    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-      installShellCompletion --cmd gum \
+-        --bash <($out/bin/gum completion bash) \
+-        --fish <($out/bin/gum completion fish) \
+-        --zsh <($out/bin/gum completion zsh)
+-    '';
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    $out/bin/gum man > gum.1
++    installManPage gum.1
++    installShellCompletion --cmd gum \
++      --bash <($out/bin/gum completion bash) \
++      --fish <($out/bin/gum completion fish) \
++      --zsh <($out/bin/gum completion zsh)
++  '';
+ 
+   meta = with lib; {
+     description = "Tasty Bubble Gum for your shell";

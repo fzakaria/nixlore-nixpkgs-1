@@ -1,15 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/rust/sysroot: remove
-Date: Sat, 01 Feb 2025 20:09:35 +0000
-Message-ID: <378006.merged.1738440575@nixpkgs.nixlore.dev>
-In-Reply-To: <378006@nixpkgs.nixlore.dev>
-References: <378006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prrte: fix to make multi-node openmpi jobs work out-of-the-box
+Date: Sat, 01 Feb 2025 20:18:01 +0000
+Message-ID: <377967.c2629096977@nixpkgs.nixlore.dev>
+In-Reply-To: <377967@nixpkgs.nixlore.dev>
+References: <377967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378006
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377967#issuecomment-2629096977
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d0d52aebb2851a78b5e54e8fd075928c92970ca.
+> I'm pretty sure that just for the sake of making the whole world a bit better (and not only our own little corner), it would have been nice if upstream wouldn't have silently fail like that.
+
+I totally agree. I'll open an upstream issue.

@@ -1,17 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] privatebin: 1.7.5 -> 1.7.6 and refactor
-Date: Sat, 01 Feb 2025 20:12:30 +0000
-Message-ID: <378559.r2588397899@nixpkgs.nixlore.dev>
-In-Reply-To: <378559@nixpkgs.nixlore.dev>
-References: <378559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-kasa: 0.9.1 -> 0.10.0
+Date: Sat, 01 Feb 2025 20:13:09 +0000
+Message-ID: <378624.c2629095532@nixpkgs.nixlore.dev>
+In-Reply-To: <378624@nixpkgs.nixlore.dev>
+References: <378624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378559#pullrequestreview-2588397899
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378624#issuecomment-2629095532
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378624`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- home-assistant-component-tests.tplink
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.python-kasa
+- python312Packages.python-kasa.dist
+- python313Packages.python-kasa
+- python313Packages.python-kasa.dist

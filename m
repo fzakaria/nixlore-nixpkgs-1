@@ -1,27 +1,36 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.uv-dynamic-versioning: init at 0.4.0
-Date: Sat, 01 Feb 2025 18:30:54 +0000
-Message-ID: <378054.rc1938322779@nixpkgs.nixlore.dev>
-In-Reply-To: <378054.patch.d1a4262abb79@nixpkgs.nixlore.dev>
-References: <378054@nixpkgs.nixlore.dev> <378054.patch.d1a4262abb79@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.azure-kusto-{data,ingest}: 4.6.1 -> 4.6.3
+Date: Sat, 01 Feb 2025 19:43:31 +0000
+Message-ID: <377673.c2629085803@nixpkgs.nixlore.dev>
+In-Reply-To: <377673@nixpkgs.nixlore.dev>
+References: <377673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378054#discussion_r1938322779
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377673#issuecomment-2629085803
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/uv-dynamic-versioning/default.nix b/pkgs/development/python-modules/uv-dynamic-versioning/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +    hash = "sha256-5pc05yazeHyQvmNk0uy6XkLrmX4ZQF6Lj7fDDtVcpu4=";
-> +  };
-> +
-> +  build-system = [
-> +    hatchling
-> +  ];
-> +
-> +  pythonRemoveDeps = [ "uv_dynamic_versioning" ];
+## `nixpkgs-review` result
 
-Wait what?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377673`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- home-assistant-component-tests.azure_data_explorer
+- python312Packages.azure-kusto-data
+- python312Packages.azure-kusto-data.dist
+- python312Packages.azure-kusto-ingest
+- python312Packages.azure-kusto-ingest.dist
+- python312Packages.msticpy
+- python312Packages.msticpy.dist
+- python313Packages.azure-kusto-data
+- python313Packages.azure-kusto-data.dist
+- python313Packages.azure-kusto-ingest
+- python313Packages.azure-kusto-ingest.dist

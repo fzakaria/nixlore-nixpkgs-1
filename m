@@ -1,45 +1,62 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pb: 0.5.2 -> 0.6.0
-Date: Sat, 01 Feb 2025 03:07:29 +0000
-Message-ID: <378430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pb: 0.5.2 -> 0.6.0
+Date: Sat, 01 Feb 2025 03:07:30 +0000
+Message-ID: <378430.patch.f4684aef5730@nixpkgs.nixlore.dev>
+In-Reply-To: <378430@nixpkgs.nixlore.dev>
+References: <378430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378430/commits/f4684aef57303a5398cb5261e89b299142abf77d
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pb/pb/package.nix | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378430
-base-commit: 2dcc7bb1cb408d160e6dd49abeef025a7c131a75
+diff --git a/pkgs/by-name/pb/pb/package.nix b/pkgs/by-name/pb/pb/package.nix
+index d765030fae8b..d9508ef6cb33 100644
+--- a/pkgs/by-name/pb/pb/package.nix
++++ b/pkgs/by-name/pb/pb/package.nix
+@@ -2,22 +2,20 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
+-  testers,
+-  pb,
+ }:
+ 
+ buildGoModule rec {
+   pname = "pb";
+-  version = "0.5.2";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "parseablehq";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-KedO/ngAlabuf3/NPKhutnzLphz6/VxJ+XJvADIP3PQ=";
++    repo = "pb";
++    tag = "v${version}";
++    hash = "sha256-OXxLHi7v/xJZVvxHZvJ0eH4MYrlLFxDAMT9CVG2mWTM=";
+   };
+ 
+-  vendorHash = "sha256-RAb2OvN3DF54fsVI5tRtNp1BYwB2qfYome7tj8zxxCY=";
++  vendorHash = "sha256-N6m0qvj65Ls3yQmVGw0AklsO1zs1KHdi/Y6FZRghnCs=";
+ 
+   ldflags = [
+     "-s"
+@@ -27,10 +25,7 @@ buildGoModule rec {
+ 
+   tags = [ "kqueue" ];
+ 
+-  passthru.tests.version = testers.testVersion {
+-    package = pb;
+-    command = "pb version";
+-  };
++  # Version test has been removed since it requires network access.
+ 
+   meta = {
+     homepage = "https://github.com/parseablehq/pb";

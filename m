@@ -1,30 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mkdocs-glightbox: init at 0.4.0
-Date: Sat, 01 Feb 2025 23:18:10 +0000
-Message-ID: <376757.rc1938363259@nixpkgs.nixlore.dev>
-In-Reply-To: <376757.patch.11f3471ad45e@nixpkgs.nixlore.dev>
-References: <376757@nixpkgs.nixlore.dev> <376757.patch.11f3471ad45e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: replace substituteAll with replaceVars (the end)
+Date: Sat, 01 Feb 2025 23:21:14 +0000
+Message-ID: <376800.rc1938363549@nixpkgs.nixlore.dev>
+In-Reply-To: <376800.patch.b19d0f6d3d46@nixpkgs.nixlore.dev>
+References: <376800@nixpkgs.nixlore.dev> <376800.patch.b19d0f6d3d46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376757#discussion_r1938363259
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376800#discussion_r1938363549
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mkdocs-glightbox/default.nix b/pkgs/development/python-modules/mkdocs-glightbox/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  pythonImportsCheck = [
-> +    "mkdocs_glightbox"
-> +  ];
-> +
-> +  meta = {
-> +    description = "MkDocs plugin supports image lightbox (zoom effect) with GLightbox";
-> +    homepage = "https://github.com/blueswen/mkdocs-glightbox";
-> +    changelog = "https://github.com/blueswen/mkdocs-glightbox/blob/${src.rev}/CHANGELOG";
+> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
 
-```suggestion
-    changelog = "https://github.com/blueswen/mkdocs-glightbox/blob/v${version}/CHANGELOG";
+Tested with `nix-build nixos/release.nix -A iso_minimal.x86_64-linux` :x:
+
 ```
-Better not to rely on `src` attributes here.
+substituteStream() in derivation bpcacbjwamkxnnsai7azykm61v13y9cg-isolinux.cfg-in: ERROR: pattern @bootRoot@ doesn't match anything in file '/nix/store/bpcacbjwamkxnnsai7azykm61v13y9cg-isolinux.cfg-in'
+```

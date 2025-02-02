@@ -1,67 +1,81 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.ovld: init at 0.3.2
-Date: Sun, 02 Feb 2025 21:39:54 +0000
-Message-ID: <378941.patch.2d4fc0ebdba8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.varname: init at 0.8.1
+Date: Sun, 02 Feb 2025 21:39:55 +0000
+Message-ID: <378941.patch.78d310bfba44@nixpkgs.nixlore.dev>
 In-Reply-To: <378941@nixpkgs.nixlore.dev>
 References: <378941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378941/commits/2d4fc0ebdba805fa14ac0a07ca7cbf17ac6d2538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378941/commits/78d310bfba4447f7b5b3fc585d42562d41a3d74c
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ovld/default.nix           | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/ovld/default.nix
+ .../python-modules/varname/default.nix        | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/varname/default.nix
 
-diff --git a/pkgs/development/python-modules/ovld/default.nix b/pkgs/development/python-modules/ovld/default.nix
+diff --git a/pkgs/development/python-modules/varname/default.nix b/pkgs/development/python-modules/varname/default.nix
 new file mode 100644
-index 000000000000..0ec97e1f73c1
+index 000000000000..e67efddec616
 --- /dev/null
-+++ b/pkgs/development/python-modules/ovld/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/varname/default.nix
+@@ -0,0 +1,42 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
-+  hatchling,
++  poetry-core,
++  asttokens,
++  executing,
++  pure-eval,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ovld";
-+  version = "0.4.6";
++  pname = "varname";
++  version = "0.14.0";
 +  format = "pyproject";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-eJEIbQTjRkGhHYCI8oQmtKVZcfVPVbf1J4c546iScWg=";
++    hash = "sha256-NThGd+CDICpgqO0Y/zNgIOXQF8+NwWkdCUhVOcRao4s=";
 +  };
 +
-+  build-system = [ hatchling ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace "poetry.masonry.api" "poetry.core.masonry.api"
++  '';
 +
-+  pythonImportsCheck = [ "ovld" ];
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    asttokens
++    executing
++    pure-eval
++  ];
++
++  pythonImportsCheck = [ "varname" ];
 +
 +  meta = {
-+    description = "Advanced multiple dispatch for Python functions";
-+    homepage = "https://github.com/breuleux/ovld";
++    description = "Reactive logging";
++    homepage = "https://github.com/pwwang/python-varname";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ veprbl ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index da792c52dacf..38ae459769ed 100644
+index 38ae459769ed..f0bb917d4e2d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9973,6 +9973,8 @@ self: super: with self; {
+@@ -17834,6 +17834,8 @@ self: super: with self; {
  
-   ovoenergy = callPackage ../development/python-modules/ovoenergy { };
+   vat-moss = callPackage ../development/python-modules/vat-moss { };
  
-+  ovld = callPackage ../development/python-modules/ovld { };
++  varname = callPackage ../development/python-modules/varname { };
 +
-   owslib = callPackage ../development/python-modules/owslib { };
+   vbuild = callPackage ../development/python-modules/vbuild { };
  
-   oyaml = callPackage ../development/python-modules/oyaml { };
+   vcard = callPackage ../development/python-modules/vcard { };

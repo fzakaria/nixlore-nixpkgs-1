@@ -1,49 +1,88 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arrow-cpp: 18.1.0 -> 19.0.0
-Date: Sun, 02 Feb 2025 10:01:33 +0000
-Message-ID: <378768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arrow-cpp: 18.1.0 -> 19.0.0
+Date: Sun, 02 Feb 2025 10:01:34 +0000
+Message-ID: <378768.patch.5fa945ee36cb@nixpkgs.nixlore.dev>
+In-Reply-To: <378768@nixpkgs.nixlore.dev>
+References: <378768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378768/commits/5fa945ee36cbcf15100281d32d4cc2873fc021aa
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://arrow.apache.org/release/19.0.0.html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ar/arrow-cpp/package.nix | 32 ++++-----------------------
+ 1 file changed, 4 insertions(+), 28 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-Fixes https://github.com/NixOS/nixpkgs/issues/378638.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378768
-base-commit: 7e26be4395f18f0aaaab3d704a55791f19764edd
+diff --git a/pkgs/by-name/ar/arrow-cpp/package.nix b/pkgs/by-name/ar/arrow-cpp/package.nix
+index c5caee1a22e7..7ac88506202f 100644
+--- a/pkgs/by-name/ar/arrow-cpp/package.nix
++++ b/pkgs/by-name/ar/arrow-cpp/package.nix
+@@ -3,7 +3,6 @@
+   lib,
+   fetchurl,
+   fetchFromGitHub,
+-  fetchpatch,
+   fixDarwinDylibNames,
+   autoconf,
+   aws-sdk-cpp,
+@@ -57,11 +56,6 @@
+   enableGcs ? !stdenv.hostPlatform.isDarwin,
+ }:
+ 
+-assert lib.asserts.assertMsg (
+-  (enableS3 && stdenv.hostPlatform.isDarwin)
+-  -> (lib.versionOlder boost.version "1.69" || lib.versionAtLeast boost.version "1.70")
+-) "S3 on Darwin requires Boost != 1.69";
+-
+ let
+   arrow-testing = fetchFromGitHub {
+     name = "arrow-testing";
+@@ -75,11 +69,11 @@ let
+     name = "parquet-testing";
+     owner = "apache";
+     repo = "parquet-testing";
+-    rev = "a7f1d288e693dbb08e3199851c4eb2140ff8dff2";
+-    hash = "sha256-zLWJOWcW7OYL32OwBm9VFtHbmG+ibhteRfHlKr9G3CQ=";
++    rev = "c7cf1374cf284c0c73024cd1437becea75558bf8";
++    hash = "sha256-DThjyZ34LajHwXZy1IhYKUGUG/ejQ9WvBNuI8eUKmSs=";
+   };
+ 
+-  version = "18.1.0";
++  version = "19.0.0";
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "arrow-cpp";
+@@ -89,29 +83,11 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "apache";
+     repo = "arrow";
+     rev = "apache-arrow-${version}";
+-    hash = "sha256-Jo3be5bVuDaDcSbW3pS8y9Wc2sz1W2tS6QTwf0XpODA";
++    hash = "sha256-rjU/D362QfmejzjIsYaEwTMcLADbNf/pQohb323ifZI=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/cpp";
+ 
+-  patches = [
+-    # fixes build with libcxx-19 (llvm-19) remove on update
+-    (fetchpatch {
+-      name = "libcxx-19-fixes.patch";
+-      url = "https://github.com/apache/arrow/commit/29e8ea011045ba4318a552567a26b2bb0a7d3f05.patch";
+-      relative = "cpp";
+-      includes = [ "src/arrow/buffer_test.cc" ];
+-      hash = "sha256-ZHkznOilypi1J22d56PhLlw/hbz8RqwsOGDMqI1NsMs=";
+-    })
+-    # https://github.com/apache/arrow/pull/45057 remove on update
+-    (fetchpatch {
+-      name = "boost-187.patch";
+-      url = "https://github.com/apache/arrow/commit/5ec8b64668896ff06a86b6a41e700145324e1e34.patch";
+-      relative = "cpp";
+-      hash = "sha256-GkB7u4YnnaCApOMQPYFJuLdY7R2LtLzKccMEpKCO9ic=";
+-    })
+-  ];
+-
+   # versions are all taken from
+   # https://github.com/apache/arrow/blob/apache-arrow-${version}/cpp/thirdparty/versions.txt
+ 

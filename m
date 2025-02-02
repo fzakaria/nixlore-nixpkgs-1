@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] linkding: init at 1.36.0
-Date: Sun, 02 Feb 2025 16:07:53 +0000
-Message-ID: <341963.rc1938525594@nixpkgs.nixlore.dev>
+Date: Sun, 02 Feb 2025 16:13:09 +0000
+Message-ID: <341963.rc1938526434@nixpkgs.nixlore.dev>
 In-Reply-To: <341963.rc1938519951@nixpkgs.nixlore.dev>
 References: <341963@nixpkgs.nixlore.dev> <341963.rc1938519951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341963#discussion_r1938525594
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341963#discussion_r1938526434
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  disabled = pythonOlder "3.9" || pythonAtLeast "3.13";
 > +
 
-Yes, we still have a lot. It's not a big deal ofc.
+OK, I'll just leave it for now then. Thanks for taking the time!

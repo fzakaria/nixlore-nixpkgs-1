@@ -1,45 +1,57 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rust-hypervisor-firmware: 0.4.2 -> 0.5.0
-Date: Sun, 02 Feb 2025 00:28:51 +0000
-Message-ID: <378694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rust-hypervisor-firmware: 0.4.2 -> 0.5.0
+Date: Sun, 02 Feb 2025 00:28:52 +0000
+Message-ID: <378694.patch.bd37a0f0bedb@nixpkgs.nixlore.dev>
+In-Reply-To: <378694@nixpkgs.nixlore.dev>
+References: <378694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378694/commits/bd37a0f0bedb90eb841461f8d886762238b8ef98
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../rust-hypervisor-firmware/default.nix               | 10 +++++-----
+ .../rust-hypervisor-firmware/x86_64-unknown-none.json  |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378694
-base-commit: 730c3a8ddf044683369f6184e47a23431f19823d
+diff --git a/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix b/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix
+index b7cd6f438661..89509aecf28a 100644
+--- a/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix
++++ b/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix
+@@ -29,16 +29,16 @@ in
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rust-hypervisor-firmware";
+-  version = "0.4.2";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cloud-hypervisor";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "sha256-hKk5pcop8rb5Q+IVchcl+XhMc3DCBBPn5P+AkAb9XxI=";
++    repo = "rust-hypervisor-firmware";
++    tag = version;
++    sha256 = "sha256-iLYmPBJH7I6EJ8VTUbR0+lZaebvbZlRv2KglbjKX76Q=";
+   };
+ 
+-  cargoHash = "sha256-edi6/Md6KebKM3wHArZe1htUCg0/BqMVZKA4xEH25GI=";
++  cargoHash = "sha256-tNtTFYCH7Ww+Tfrxbn8uxIRBG341d77iPoEz+LY3BeU=";
+ 
+   # lld: error: unknown argument '-Wl,--undefined=AUDITABLE_VERSION_INFO'
+   # https://github.com/cloud-hypervisor/rust-hypervisor-firmware/issues/249
+diff --git a/pkgs/applications/virtualization/rust-hypervisor-firmware/x86_64-unknown-none.json b/pkgs/applications/virtualization/rust-hypervisor-firmware/x86_64-unknown-none.json
+index f42155ae32ee..dab5ec84bf1a 100644
+--- a/pkgs/applications/virtualization/rust-hypervisor-firmware/x86_64-unknown-none.json
++++ b/pkgs/applications/virtualization/rust-hypervisor-firmware/x86_64-unknown-none.json
+@@ -1,6 +1,6 @@
+ {
+   "llvm-target": "x86_64-unknown-none",
+-  "data-layout": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-f80:128-n8:16:32:64-S128",
++  "data-layout": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+   "arch": "x86_64",
+   "target-endian": "little",
+   "target-pointer-width": "64",

@@ -1,29 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] restinio: fix build
-Date: Sun, 02 Feb 2025 15:14:12 +0000
-Message-ID: <375955.rc1938514425@nixpkgs.nixlore.dev>
-In-Reply-To: <375955.rc1938499995@nixpkgs.nixlore.dev>
-References: <375955@nixpkgs.nixlore.dev> <375955.rc1938499995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.dlinfo: 1.2.1 -> 2.0.0
+Date: Sun, 02 Feb 2025 15:21:58 +0000
+Message-ID: <375703.merged.1738509718@nixpkgs.nixlore.dev>
+In-Reply-To: <375703@nixpkgs.nixlore.dev>
+References: <375703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375955#discussion_r1938514425
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375703
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/restinio/package.nix b/pkgs/by-name/re/restinio/package.nix
-> @@ -30,6 +30,14 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    };
->  
-> +  # https://www.github.com/Stiffstream/restinio/issues/230
-> +  # > string sub-command JSON failed parsing json string: * Line 1, Column 1
-> +  # > Syntax error: value, object or array expected.
-> +  postPatch = ''
-> +    substituteInPlace dev/test/CMakeLists.txt --replace-fail \
-> +      "add_subdirectory(metaprogramming)" ""
-
-> I guess it's useful to make diffs cleaner and reduce merge conflicts in case more substitutions are added.
-
-Yes, that's the motive for this one.
+Merged into master as a608eba0fbd5fdc004aad113360891f633fa1068.

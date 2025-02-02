@@ -1,27 +1,27 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torcheval: init at 0.0.7
-Date: Sun, 02 Feb 2025 20:56:20 +0000
-Message-ID: <376129.c2629551766@nixpkgs.nixlore.dev>
-In-Reply-To: <376129@nixpkgs.nixlore.dev>
-References: <376129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/immich: Add accelerationDevices config option for hardware acceleration
+Date: Sun, 02 Feb 2025 21:28:46 +0000
+Message-ID: <376339.rc1938583720@nixpkgs.nixlore.dev>
+In-Reply-To: <376339.patch.c397110901d8@nixpkgs.nixlore.dev>
+References: <376339@nixpkgs.nixlore.dev> <376339.patch.c397110901d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376129#issuecomment-2629551766
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376339#discussion_r1938583720
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
+> @@ -20,7 +20,8 @@ let
+>      NoNewPrivileges = true;
+>      PrivateUsers = true;
+>      PrivateTmp = true;
+> -    PrivateDevices = true;
+> +    PrivateDevices = cfg.accelerationDevices == null;
+> +    DeviceAllow = mkIf (cfg.accelerationDevices != null) cfg.accelerationDevices;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 376129`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.torcheval
-- python312Packages.torcheval.dist
+```suggestion
+    PrivateDevices = cfg.accelerationDevices == [ ];
+    DeviceAllow = mkIf (cfg.accelerationDevices != null) cfg.accelerationDevices;
+```

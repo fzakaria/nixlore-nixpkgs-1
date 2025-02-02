@@ -1,26 +1,36 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdb-dashboard: init at 0.17.3
-Date: Sun, 02 Feb 2025 03:16:11 +0000
-Message-ID: <378042.c2629222442@nixpkgs.nixlore.dev>
-In-Reply-To: <378042@nixpkgs.nixlore.dev>
-References: <378042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.types.submodule: deprecate the submodule family
+Date: Sun, 02 Feb 2025 03:18:18 +0000
+Message-ID: <377718.c2629222971@nixpkgs.nixlore.dev>
+In-Reply-To: <377718@nixpkgs.nixlore.dev>
+References: <377718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378042#issuecomment-2629222442
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377718#issuecomment-2629222971
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Problem: as described in #377575
+> The following code behaves inconsistently.
+> [...]
+> While using the exact same code `submoduleWith` resolves the `imports`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+So, essentially we're just changing `submodule` to use `shorthandOnlyDefinesConfig`'s default (false) instead of arbitrarily setting it to true.
 
-Command: `nixpkgs-review pr 378042`
+And renaming the option-type to a) draw attention to the semantic change and b) take the opportunity to improve its name.
 
----
-### `aarch64-linux`
+Quoting [the manual](https://nixos.org/manual/nixos/unstable/#sec-option-types-submodule):
 
-  :white_check_mark: 1 package built:
+> Enabling this only has a benefit when the submodule defines an option named `config` or `options`.
 
-- gdb-dashboard
+So it always felt strange to me that it was enabled in `lib.submodule` and disabled by default in `lib.submoduleWith`...
+
+> I would definitely block it on #334680 (records) anyway, because it provides a slightly better alternative for many submodules.
+
+While they may solve similar problems in many cases, records and submodules (subconfigurations) are very different _tools_ in the _toolbox_, IMO. I don't know if I agree that records should block improving how submodules/configurations are dealt with?
+
+> Arguably a submodule is not a module but a _configuration_, so I would suggest _subconfiguration_ if we were to rename it.
+
+Agreed, if a little verbose.

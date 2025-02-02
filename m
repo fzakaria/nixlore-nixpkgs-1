@@ -1,31 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.yfinance: 0.2.51 -> 0.2.52
-Date: Sun, 02 Feb 2025 04:34:39 +0000
-Message-ID: <378628.c2629238617@nixpkgs.nixlore.dev>
-In-Reply-To: <378628@nixpkgs.nixlore.dev>
-References: <378628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] phpunit: 11.5.3 -> 11.5.6
+Date: Sun, 02 Feb 2025 04:36:13 +0000
+Message-ID: <378604.merged.1738470973@nixpkgs.nixlore.dev>
+In-Reply-To: <378604@nixpkgs.nixlore.dev>
+References: <378604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378628#issuecomment-2629238617
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378604
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 378628`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- cgt-calc
-- cgt-calc.dist
-- python312Packages.yfinance
-- python312Packages.yfinance.dist
-- python313Packages.yfinance
-- python313Packages.yfinance.dist
+Merged into release-24.11 as a8bcc34cbf6372c672a0b2d4eab8990a1cb1ecdf.

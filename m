@@ -1,15 +1,27 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalene: 1.5.49 -> 1.5.51
-Date: Sun, 02 Feb 2025 20:39:59 +0000
-Message-ID: <376439.merged.1738528799@nixpkgs.nixlore.dev>
-In-Reply-To: <376439@nixpkgs.nixlore.dev>
-References: <376439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torcheval: init at 0.0.7
+Date: Sun, 02 Feb 2025 20:43:12 +0000
+Message-ID: <376129.rc1938575891@nixpkgs.nixlore.dev>
+In-Reply-To: <376129.patch.72395f05c53e@nixpkgs.nixlore.dev>
+References: <376129@nixpkgs.nixlore.dev> <376129.patch.72395f05c53e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376129#discussion_r1938575891
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21239b64b436462af4e79ae2b988eb4d665f8a72.
+> diff --git a/pkgs/development/python-modules/torcheval/default.nix b/pkgs/development/python-modules/torcheval/default.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +  '';
+> +
+> +  dependencies = [
+> +    torchtnt-nightly
+> +    typing-extensions
+> +  ];
+> +
+> +  build-system = [ setuptools ];
+
+This should go right above `dependencies` (we're almost there !)

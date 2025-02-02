@@ -1,39 +1,94 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jean-Baptiste G." <jb@giraudeau.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] mpris-timer: 2.0.5 -> 2.1.1
-Date: Sun, 02 Feb 2025 10:16:43 +0000
-Message-ID: <378775.patch.34c2c46d14dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] gancio: add generic updateScript and update to 1.21.0 (#360430)
+Date: Sun, 02 Feb 2025 10:16:44 +0000
+Message-ID: <378775.patch.3eaaa4319eb5@nixpkgs.nixlore.dev>
 In-Reply-To: <378775@nixpkgs.nixlore.dev>
 References: <378775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/34c2c46d14dceceb43971b0e9410a6789db91e89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/3eaaa4319eb5af8aa8cdcb3bdb696fd0ff0a7e41
 X-GitHub-Login: fuu0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9d33d12d217c07cbeba90b96d009ab3e351698c4)
----
- pkgs/by-name/mp/mpris-timer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+* gancio: add generic updateScript
 
-diff --git a/pkgs/by-name/mp/mpris-timer/package.nix b/pkgs/by-name/mp/mpris-timer/package.nix
-index e957925af3a8..245452ea1b72 100644
---- a/pkgs/by-name/mp/mpris-timer/package.nix
-+++ b/pkgs/by-name/mp/mpris-timer/package.nix
-@@ -14,13 +14,13 @@
+* gancio: 1.19.4 -> 1.21.0
+
+* gancioPlugins.telegram-bridge: 1.0.4 -> 1.0.5
+
+(cherry picked from commit 4fbf61a2b62a56697df39513551ce444c17ea8f0)
+---
+ pkgs/by-name/ga/gancio/package.nix                        | 6 ++++--
+ pkgs/by-name/ga/gancio/plugin-telegram-bridge/default.nix | 6 ++++--
+ 2 files changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ga/gancio/package.nix b/pkgs/by-name/ga/gancio/package.nix
+index be6523319ee2..7c3c207779c0 100644
+--- a/pkgs/by-name/ga/gancio/package.nix
++++ b/pkgs/by-name/ga/gancio/package.nix
+@@ -14,18 +14,19 @@
+   sqlite,
  
- buildGoModule rec {
-   pname = "mpris-timer";
--  version = "2.0.5";
-+  version = "2.1.1";
+   nixosTests,
++  nix-update-script,
+ }:
  
-   src = fetchFromGitHub {
-     owner = "efogdev";
-     repo = "mpris-timer";
-     tag = version;
--    hash = "sha256-LNaf+nTQHpHOvUXdNzKexXGa0petWp+26UeLqfmjpZw=";
-+    hash = "sha256-uFQJSKQ9k0fiOhzydJ7frs2kns9pSdZGILPGCW3QA1w=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gancio";
+-  version = "1.19.4";
++  version = "1.21.0";
+ 
+   src = fetchFromGitLab {
+     domain = "framagit.org";
+     owner = "les";
+     repo = "gancio";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-x8s7eBVmHCY3kAjHjACotCncvZq6OBiLPJGF6hvfawE=";
++    hash = "sha256-hpOTiGU2DGOeKqggYQhdBZgFBp6S0CAQ2stpr9zzItg=";
    };
  
-   vendorHash = "sha256-vCzQiQsljNyI7nBYvq+C/dv0T186Lsj7rOq5xHMs3c0=";
+   offlineCache = fetchYarnDeps {
+@@ -69,6 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
+     tests = {
+       inherit (nixosTests) gancio;
+     };
++    updateScript = nix-update-script { };
+   };
+ 
+   meta = {
+diff --git a/pkgs/by-name/ga/gancio/plugin-telegram-bridge/default.nix b/pkgs/by-name/ga/gancio/plugin-telegram-bridge/default.nix
+index 8cd55fd38197..989ad2354952 100644
+--- a/pkgs/by-name/ga/gancio/plugin-telegram-bridge/default.nix
++++ b/pkgs/by-name/ga/gancio/plugin-telegram-bridge/default.nix
+@@ -6,18 +6,19 @@
+   yarnConfigHook,
+   yarnInstallHook,
+   nodejs,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "gancio-plugin-telegram-bridge";
+-  version = "1.0.4";
++  version = "1.0.5";
+ 
+   src = fetchFromGitLab {
+     domain = "framagit.org";
+     owner = "bcn.convocala";
+     repo = "gancio-plugin-telegram-bridge";
+     rev = "v${version}";
+-    hash = "sha256-Da8PxCX1Z1dKJu9AiwdRDfb1r1P2KiZe8BClYB9Rz48=";
++    hash = "sha256-URiyV7bl8t25NlVJM/gEqPB67TZ4vQdfu4mvHITteSQ=";
+   };
+ 
+   # upstream doesn't provide a yarn.lock file
+@@ -43,6 +44,7 @@ stdenv.mkDerivation rec {
+ 
+   passthru = {
+     inherit nodejs;
++    updateScript = nix-update-script { };
+   };
+ 
+   meta = {

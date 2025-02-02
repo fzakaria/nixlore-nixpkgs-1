@@ -1,27 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] hylafaxplus: 7.0.9 -> 7.0.10, misc improvements (also module)
-Date: Sun, 02 Feb 2025 19:43:01 +0000
-Message-ID: <376418.rc1938563205@nixpkgs.nixlore.dev>
-In-Reply-To: <376418.patch.39003ad9d710@nixpkgs.nixlore.dev>
-References: <376418@nixpkgs.nixlore.dev> <376418.patch.39003ad9d710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalene: 1.5.49 -> 1.5.51
+Date: Sun, 02 Feb 2025 19:55:36 +0000
+Message-ID: <376439.rc1938565661@nixpkgs.nixlore.dev>
+In-Reply-To: <376439.rc1938490204@nixpkgs.nixlore.dev>
+References: <376439@nixpkgs.nixlore.dev> <376439.rc1938490204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376418#discussion_r1938563205
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376439#discussion_r1938565661
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/hylafax/systemd.nix b/nixos/modules/services/networking/hylafax/systemd.nix
-> @@ -7,12 +7,30 @@
-> [...]
->  
->    cfg = config.services.hylafax;
->    mapModems = lib.forEach (lib.attrValues cfg.modems);
->  
-> +  mkSpoolCmd =
-> +    prefix: program: posArg: options:
-> +    let
-> +      start = "${prefix}${pkgs.hylafaxplus}/spool/bin/${program}";
+> diff --git a/pkgs/development/python-modules/scalene/default.nix b/pkgs/development/python-modules/scalene/default.nix
+> @@ -109,5 +109,15 @@ buildPythonPackage rec {
+>      mainProgram = "scalene";
+>      license = licenses.asl20;
+>      maintainers = with maintainers; [ sarahec ];
+> +    platforms = [ "x86_64-linux" ];
 
-Do we have no package option here?
+Done.

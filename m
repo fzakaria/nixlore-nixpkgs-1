@@ -1,26 +1,15 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: add Darwin support, bump to 0.45.8
-Date: Sun, 02 Feb 2025 02:31:19 +0000
-Message-ID: <374944.c2629210763@nixpkgs.nixlore.dev>
-In-Reply-To: <374944@nixpkgs.nixlore.dev>
-References: <374944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pahole: 1.27 -> 1.29
+Date: Sun, 02 Feb 2025 11:55:54 +0000
+Message-ID: <374731.merged.1738497354@nixpkgs.nixlore.dev>
+In-Reply-To: <374731@nixpkgs.nixlore.dev>
+References: <374731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374944#issuecomment-2629210763
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374731
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 374944`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- code-cursor
+Merged into staging as b5b160107e3c30dd21d29ef38cffafc4a8870470.

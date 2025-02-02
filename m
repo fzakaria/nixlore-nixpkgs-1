@@ -1,23 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 8.10.1 -> 8.11.0
-Date: Mon, 27 Jan 2025 19:58:11 +0000
-Message-ID: <353968.c2616767052@nixpkgs.nixlore.dev>
-In-Reply-To: <353968@nixpkgs.nixlore.dev>
-References: <353968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nebula: add CAP_NET_BIND_SERVICE when lighthouse node serves DNS
+Date: Sun, 02 Feb 2025 04:00:19 +0000
+Message-ID: <353665.r2588454545@nixpkgs.nixlore.dev>
+In-Reply-To: <353665@nixpkgs.nixlore.dev>
+References: <353665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353968#issuecomment-2616767052
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353665#pullrequestreview-2588454545
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have _no_ idea why this is, but it's quite repeatable: c55530f978aa fails to build `nixStatic`, and ca614aa53a45ba40146e3698715ddaa15b5e6397 (its parent) builds it successfully.
+Approved.
 
-The failure mode is:
-
-```
-make: /nix/store/k451in7mfax06rbh8z1mv8734ismkgr1-bash-5.2p37/bin/bash: Argument list too long
-```
-
-This must have tipped something over the line?!
+Reviewed-by: numinit <numinit@users.noreply.github.com>

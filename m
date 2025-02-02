@@ -1,43 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libadwaita: 1.6.3 -> 1.6.4
-Date: Sun, 02 Feb 2025 19:34:32 +0000
-Message-ID: <378914.patch.1d62c6da413c@nixpkgs.nixlore.dev>
-In-Reply-To: <378914@nixpkgs.nixlore.dev>
-References: <378914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glog: patch /usr/bin/true in tests
+Date: Sun, 02 Feb 2025 19:34:37 +0000
+Message-ID: <378903.rc1938561713@nixpkgs.nixlore.dev>
+In-Reply-To: <378903.patch.4f680c2bf76e@nixpkgs.nixlore.dev>
+References: <378903@nixpkgs.nixlore.dev> <378903.patch.4f680c2bf76e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378914/commits/1d62c6da413c497961c8e44805b956ab081a4b51
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378903#discussion_r1938561713
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.gnome.org/GNOME/libadwaita/-/compare/1.6.3...1.6.4
+> diff --git a/pkgs/by-name/gl/glog/package.nix b/pkgs/by-name/gl/glog/package.nix
+> @@ -6,6 +6,7 @@
+>    gflags,
+>    gtest,
+>    perl,
+> +  coreutils,
 
-Changelog: https://gitlab.gnome.org/GNOME/libadwaita/-/blob/1.6.4/NEWS
----
- pkgs/development/libraries/libadwaita/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libadwaita/default.nix b/pkgs/development/libraries/libadwaita/default.nix
-index f34c14e79d27..42d7be0c068c 100644
---- a/pkgs/development/libraries/libadwaita/default.nix
-+++ b/pkgs/development/libraries/libadwaita/default.nix
-@@ -25,7 +25,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libadwaita";
--  version = "1.6.3";
-+  version = "1.6.4";
- 
-   outputs = [
-     "out"
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "GNOME";
-     repo = "libadwaita";
-     rev = finalAttrs.version;
--    hash = "sha256-4rYiNI6Oj++iqbPIwe8KvwviGnh93sAZ9wp1cIPZcBA=";
-+    hash = "sha256-7AI8Eb6o/Gysli9CprwsgAzz1cGmNU79Qm7OzlsaTFw=";
-   };
- 
-   depsBuildBuild = [
+```suggestion
+  pkgsBuildHost,
+```

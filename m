@@ -1,95 +1,15 @@
-From: "Augustin Trancart" <augustin.trancart@gmail.com>
+From: "fuu0" <fuu0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] kio-extras, kio-extras-kf5: switch to openexr_3
-Date: Sun, 02 Feb 2025 10:17:57 +0000
-Message-ID: <378775.patch.7915fc23c62a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_088/100]_[Backport_release-24.11]_incus:_fix_instance_un?= =?utf-8?q?clean_shutdown,_add_pe=E2=80=A6?=
+Date: Sun, 02 Feb 2025 10:17:58 +0000
+Message-ID: <378775.patch.339641b9f2cd@nixpkgs.nixlore.dev>
 In-Reply-To: <378775@nixpkgs.nixlore.dev>
 References: <378775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/7915fc23c62a8d5dcaa75bebaa0bba230d0cbe36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/339641b9f2cd4c05c3789c06759f4954b5598140
 X-GitHub-Login: fuu0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ab8ef860868be691c6c3ae966a22dcd3827fbbae)
----
- pkgs/applications/kde/kio-extras.nix     | 6 ++----
- pkgs/kde/gear/kio-extras/default.nix     | 4 ++--
- pkgs/kde/misc/kio-extras-kf5/default.nix | 4 ++--
- 3 files changed, 6 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/applications/kde/kio-extras.nix b/pkgs/applications/kde/kio-extras.nix
-index 21738a1ac142..91d80677bb16 100644
---- a/pkgs/applications/kde/kio-extras.nix
-+++ b/pkgs/applications/kde/kio-extras.nix
-@@ -24,9 +24,8 @@
-   syntax-highlighting,
-   libmtp,
-   libssh,
--  openexr,
-+  openexr_3,
-   libtirpc,
--  ilmbase,
-   phonon,
-   qtsvg,
-   samba,
-@@ -72,7 +71,7 @@ mkDerivation {
-     syntax-highlighting
-     libmtp
-     libssh
--    openexr
-+    openexr_3
-     libtirpc
-     phonon
-     qtsvg
-@@ -90,5 +89,4 @@ mkDerivation {
-       --replace Exec=$out Exec=${kio}
-   '';
- 
--  CXXFLAGS = [ "-I${ilmbase.dev}/include/OpenEXR" ];
- }
-diff --git a/pkgs/kde/gear/kio-extras/default.nix b/pkgs/kde/gear/kio-extras/default.nix
-index 2260feeac62c..0e3702ce7360 100644
---- a/pkgs/kde/gear/kio-extras/default.nix
-+++ b/pkgs/kde/gear/kio-extras/default.nix
-@@ -9,7 +9,7 @@
-   libimobiledevice,
-   gperf,
-   libtirpc,
--  openexr,
-+  openexr_3,
-   taglib,
-   shared-mime-info,
-   libappimage,
-@@ -34,7 +34,7 @@ mkKdeDerivation {
-     libimobiledevice
-     gperf
-     libtirpc
--    openexr
-+    openexr_3
-     taglib
-     libappimage
-     xorg.libXcursor
-diff --git a/pkgs/kde/misc/kio-extras-kf5/default.nix b/pkgs/kde/misc/kio-extras-kf5/default.nix
-index 886ae1a62777..add6b08de399 100644
---- a/pkgs/kde/misc/kio-extras-kf5/default.nix
-+++ b/pkgs/kde/misc/kio-extras-kf5/default.nix
-@@ -10,7 +10,7 @@
-   libimobiledevice,
-   gperf,
-   libtirpc,
--  openexr,
-+  openexr_3,
-   taglib,
-   libappimage,
- }:
-@@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
-     libimobiledevice
-     gperf
-     libtirpc
--    openexr
-+    openexr_3
-     taglib
-     libappimage
-   ];
+[nixlore: commit 339641b9f2cd4c05c3789c06759f4954b5598140 is a merge and has no patch of its own.]

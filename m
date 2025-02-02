@@ -1,44 +1,36 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] qrcp: 0.11.3 -> 0.11.4
-Date: Sun, 02 Feb 2025 10:17:06 +0000
-Message-ID: <378775.patch.3c1622695f65@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] vcard: fix disabled specification
+Date: Sun, 02 Feb 2025 10:17:07 +0000
+Message-ID: <378775.patch.553ba07baabc@nixpkgs.nixlore.dev>
 In-Reply-To: <378775@nixpkgs.nixlore.dev>
 References: <378775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/3c1622695f655313bb3d4168a809f929308173c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/553ba07baabca62d751f3acf3b7c575f82c76ecf
 X-GitHub-Login: fuu0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6f5455cbc997702c7845e24d6094e9c6b6b235d5)
----
- pkgs/by-name/qr/qrcp/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+vcard 0.16.1 supports Python 3.12.
 
-diff --git a/pkgs/by-name/qr/qrcp/package.nix b/pkgs/by-name/qr/qrcp/package.nix
-index 1e965ad41bdd..7b4bee0d3be1 100644
---- a/pkgs/by-name/qr/qrcp/package.nix
-+++ b/pkgs/by-name/qr/qrcp/package.nix
-@@ -8,16 +8,16 @@
+See https://gitlab.com/engmark/vcard/-/blob/v0.16.1/setup.py?ref_type=tags
+
+(cherry picked from commit dd54e329bc6315184439f0f8dcb97aa887e4fc50)
+---
+ pkgs/development/python-modules/vcard/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/vcard/default.nix b/pkgs/development/python-modules/vcard/default.nix
+index 11d8c496a706..16568030e235 100644
+--- a/pkgs/development/python-modules/vcard/default.nix
++++ b/pkgs/development/python-modules/vcard/default.nix
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
+   version = "0.16.1";
+   pyproject = true;
  
- buildGoModule rec {
-   pname = "qrcp";
--  version = "0.11.3";
-+  version = "0.11.4";
+-  disabled = pythonOlder "3.8" || pythonAtLeast "3.12";
++  disabled = pythonOlder "3.8" || pythonAtLeast "3.13";
  
-   src = fetchFromGitHub {
-     owner = "claudiodangelis";
-     repo = "qrcp";
--    rev = version;
--    hash = "sha256-MmWBcDtZUDX5IV7XXifBp7KfeRh+0qU4vdfCoMv/UNk=";
-+    tag = "v${version}";
-+    hash = "sha256-Ueow5lFnLLeJxk1+hcH4bhwrNu17pgJ50CXd2Adswvg=";
-   };
- 
--  vendorHash = "sha256-lqGPPyoSO12MyeYIuYcqDVHukj7oR3zmHgsS6SxY3yo=";
-+  vendorHash = "sha256-0x35Ds3v5youpSBapgkP8R7YW3FuninFM5pyd2PJRP4=";
- 
-   subPackages = [ "." ];
- 
+   src = fetchFromGitLab {
+     owner = "engmark";

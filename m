@@ -1,40 +1,15 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "fuu0" <fuu0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] linux/hardened/patches/6.6: v6.6.69-hardened1 -> v6.6.73-hardened1
-Date: Sun, 02 Feb 2025 10:16:34 +0000
-Message-ID: <378775.patch.aaef62dcc086@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_005/100]_[Backport_release-24.11]_python3.pkgs.w3lib:_fi?= =?utf-8?q?x_build_with_python_3.=E2=80=A6?=
+Date: Sun, 02 Feb 2025 10:16:35 +0000
+Message-ID: <378775.patch.e9580f5dcb11@nixpkgs.nixlore.dev>
 In-Reply-To: <378775@nixpkgs.nixlore.dev>
 References: <378775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/aaef62dcc086c1469b2a1a4b584d2eeec51897fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/e9580f5dcb11190bed92504b7171add536a2570f
 X-GitHub-Login: fuu0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6e267c2538bdbdb917f5eb2d30a7b1391d9bdbf2)
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index bdd3d30457ef..c14ac3ab6357 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -62,11 +62,11 @@
-     "6.6": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-v6.6.69-hardened1.patch",
--            "sha256": "06rr4r927sdzlyixs4blwxdgygb5akm76a81px5xj8a754iaws8x",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/v6.6.69-hardened1/linux-hardened-v6.6.69-hardened1.patch"
-+            "name": "linux-hardened-v6.6.73-hardened1.patch",
-+            "sha256": "18jy2acz7gh4f8gqc6ifq1rkgxqlc53wmrhs0m8ndi5p70wswr6v",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/v6.6.73-hardened1/linux-hardened-v6.6.73-hardened1.patch"
-         },
--        "sha256": "0d2gilgh8myavzfdjnx7az4dbwvkk7irvsz6rla9bnbmgdb0aqww",
--        "version": "6.6.69"
-+        "sha256": "141428a3bxks9w5jj17w8jmp7zp90p3v33dyk046a0f2j2qqs0nj",
-+        "version": "6.6.73"
-     }
- }
+[nixlore: commit e9580f5dcb11190bed92504b7171add536a2570f is a merge and has no patch of its own.]

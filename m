@@ -1,15 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "midnightveil" <midnightveil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zizmor: 1.2.2 -> 1.3.0
-Date: Sun, 02 Feb 2025 23:00:37 +0000
-Message-ID: <378847.merged.1738537237@nixpkgs.nixlore.dev>
-In-Reply-To: <378847@nixpkgs.nixlore.dev>
-References: <378847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: disable hardening for embedded (kernel=none) targets
+Date: Sun, 02 Feb 2025 23:01:54 +0000
+Message-ID: <378825.c2629602126@nixpkgs.nixlore.dev>
+In-Reply-To: <378825@nixpkgs.nixlore.dev>
+References: <378825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378847
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378825#issuecomment-2629602126
+X-GitHub-Login: midnightveil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6c97276f9933d97366fc3fcef3c44562e0c8f2d.
+> @midnightveil Thank you! I do this all the time for embedded targets, this is a net positive in usability of Nix for niche target environments
+
+Yep, I know :)
+
+~~I have a suspicion that it might need to be targetPlatform instead of hostPlatform (or that it might not work since the mkShell is usually a non-cross stdenv and might override the compiler)... unfortunately it rebuilds the universe since it modifies most of the target's packages which will take a while.~~ No, that's right, if we have a cross stdenv then we want hostPlatform. I've added a second commit which handles the cross-compiler case. (targetPlatform).

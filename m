@@ -1,45 +1,35 @@
-From: "sgvictorino" <sgvictorino@users.noreply.github.com>
+From: "Solomon Victorino" <git@solomonvictorino.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/openssh: add post-quantum KexAlgorithms introduced in v9.9
-Date: Sun, 02 Feb 2025 16:51:48 +0000
-Message-ID: <378875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/openssh: add post-quantum KexAlgorithms introduced in v9.9
+Date: Sun, 02 Feb 2025 16:51:49 +0000
+Message-ID: <378875.patch.1b14de6df34f@nixpkgs.nixlore.dev>
+In-Reply-To: <378875@nixpkgs.nixlore.dev>
+References: <378875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378875/commits/1b14de6df34f9db80962905c13796feddca1e18a
 X-GitHub-Login: sgvictorino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+`mlkem768x25519-sha256` and the vendor-neutral `sntrup761x25519-sha512`
+name are new in OpenSSH 9.9 <https://www.openssh.com/txt/release-9.9>
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Mynacol <Mynacol@users.noreply.github.com>
 ---
+ nixos/modules/services/networking/ssh/sshd.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378875
-base-commit: f0204ef4baa3b6317dee1c84ddeffbd293638836
+diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+index 26ca39f73d39..e05eb7047a4f 100644
+--- a/nixos/modules/services/networking/ssh/sshd.nix
++++ b/nixos/modules/services/networking/ssh/sshd.nix
+@@ -415,6 +415,8 @@ in
+             KexAlgorithms = lib.mkOption {
+               type = lib.types.nullOr (lib.types.listOf lib.types.str);
+               default = [
++                "mlkem768x25519-sha256"
++                "sntrup761x25519-sha512"
+                 "sntrup761x25519-sha512@openssh.com"
+                 "curve25519-sha256"
+                 "curve25519-sha256@libssh.org"

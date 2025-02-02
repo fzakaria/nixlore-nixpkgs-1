@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] httm: 0.45.0 -> 0.45.6
-Date: Sun, 02 Feb 2025 10:05:41 +0000
-Message-ID: <378773.patch.cd5d00c1651f@nixpkgs.nixlore.dev>
-In-Reply-To: <378773@nixpkgs.nixlore.dev>
-References: <378773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basex: 11.6 -> 11.7
+Date: Sun, 02 Feb 2025 10:08:42 +0000
+Message-ID: <378710.r2588514685@nixpkgs.nixlore.dev>
+In-Reply-To: <378710@nixpkgs.nixlore.dev>
+References: <378710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378773/commits/cd5d00c1651fd7ec70098d145c65e4e85d249848
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378710#pullrequestreview-2588514685
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ht/httm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ht/httm/package.nix b/pkgs/by-name/ht/httm/package.nix
-index 5125b66b1b69..8271b9ce9c02 100644
---- a/pkgs/by-name/ht/httm/package.nix
-+++ b/pkgs/by-name/ht/httm/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "httm";
--  version = "0.45.0";
-+  version = "0.45.6";
- 
-   src = fetchFromGitHub {
-     owner = "kimono-koans";
-     repo = pname;
-     rev = version;
--    hash = "sha256-g+UUiFgOTuSNymg3OcIsoTqWA/OOZzwFCUQ7YxW1AzE=";
-+    hash = "sha256-dNiF1MbDhQKETQf3O+5joFR82cQsQezSayEwY2YJeNs=";
-   };
- 
--  cargoHash = "sha256-+ygXGSnhs9N7oHGqVA7Bo3JIgR8TZpY9y4tkBd4vZy8=";
-+  cargoHash = "sha256-EYStaSZdaJRirdZr5eMdcrrUAZkiiqmWAxzelSFra8M=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+basexgui opens.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

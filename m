@@ -1,104 +1,17 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/homepage-dashboard: fix links
-Date: Sun, 02 Feb 2025 04:32:12 +0000
-Message-ID: <378728.patch.ebba6d1b770e@nixpkgs.nixlore.dev>
-In-Reply-To: <378728@nixpkgs.nixlore.dev>
-References: <378728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zathura: correctly read global configuration file at /etc/zathurarc
+Date: Sun, 02 Feb 2025 04:34:05 +0000
+Message-ID: <378620.r2588457336@nixpkgs.nixlore.dev>
+In-Reply-To: <378620@nixpkgs.nixlore.dev>
+References: <378620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378728/commits/ebba6d1b770e56efed9b4ef1d161c561be2f588a
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378620#pullrequestreview-2588457336
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These links were returning 404 not found.
----
- .../services/misc/homepage-dashboard.nix       | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+Approved.
 
-diff --git a/nixos/modules/services/misc/homepage-dashboard.nix b/nixos/modules/services/misc/homepage-dashboard.nix
-index 35908488f487..d4f601700ad3 100644
---- a/nixos/modules/services/misc/homepage-dashboard.nix
-+++ b/nixos/modules/services/misc/homepage-dashboard.nix
-@@ -38,7 +38,7 @@ in
- 
-           See the upstream documentation:
- 
--          https://gethomepage.dev/latest/installation/docker/#using-environment-secrets
-+          https://gethomepage.dev/installation/docker/#using-environment-secrets
-         '';
-         default = "";
-       };
-@@ -48,7 +48,7 @@ in
-         description = ''
-           Custom CSS for styling Homepage.
- 
--          See https://gethomepage.dev/latest/configs/custom-css-js/.
-+          See https://gethomepage.dev/configs/custom-css-js/.
-         '';
-         default = "";
-       };
-@@ -58,7 +58,7 @@ in
-         description = ''
-           Custom Javascript for Homepage.
- 
--          See https://gethomepage.dev/latest/configs/custom-css-js/.
-+          See https://gethomepage.dev/configs/custom-css-js/.
-         '';
-         default = "";
-       };
-@@ -68,7 +68,7 @@ in
-         description = ''
-           Homepage bookmarks configuration.
- 
--          See https://gethomepage.dev/latest/configs/bookmarks/.
-+          See https://gethomepage.dev/configs/bookmarks/.
-         '';
-         # Defaults: https://github.com/gethomepage/homepage/blob/main/src/skeleton/bookmarks.yaml
-         example = [
-@@ -105,7 +105,7 @@ in
-         description = ''
-           Homepage services configuration.
- 
--          See https://gethomepage.dev/latest/configs/services/.
-+          See https://gethomepage.dev/configs/services/.
-         '';
-         # Defaults: https://github.com/gethomepage/homepage/blob/main/src/skeleton/services.yaml
-         example = [
-@@ -138,7 +138,7 @@ in
-         description = ''
-           Homepage widgets configuration.
- 
--          See https://gethomepage.dev/latest/configs/service-widgets/.
-+          See https://gethomepage.dev/widgets/.
-         '';
-         # Defaults: https://github.com/gethomepage/homepage/blob/main/src/skeleton/widgets.yaml
-         example = [
-@@ -164,7 +164,7 @@ in
-         description = ''
-           Homepage kubernetes configuration.
- 
--          See https://gethomepage.dev/latest/configs/kubernetes/.
-+          See https://gethomepage.dev/configs/kubernetes/.
-         '';
-         default = { };
-       };
-@@ -174,7 +174,7 @@ in
-         description = ''
-           Homepage docker configuration.
- 
--          See https://gethomepage.dev/latest/configs/docker/.
-+          See https://gethomepage.dev/configs/docker/.
-         '';
-         default = { };
-       };
-@@ -184,7 +184,7 @@ in
-         description = ''
-           Homepage settings.
- 
--          See https://gethomepage.dev/latest/configs/settings/.
-+          See https://gethomepage.dev/configs/settings/.
-         '';
-         # Defaults: https://github.com/gethomepage/homepage/blob/main/src/skeleton/settings.yaml
-         default = { };
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

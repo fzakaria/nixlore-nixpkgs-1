@@ -1,29 +1,15 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] a-keys-path: init at 0.7.1
-Date: Sat, 01 Feb 2025 21:18:30 +0000
-Message-ID: <373994.rc1938347489@nixpkgs.nixlore.dev>
-In-Reply-To: <373994.patch.ed500e2ebe6e@nixpkgs.nixlore.dev>
-References: <373994@nixpkgs.nixlore.dev> <373994.patch.ed500e2ebe6e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flatpak: 1.14.10 -> 1.16.0
+Date: Sun, 02 Feb 2025 06:28:32 +0000
+Message-ID: <373891.c2629264747@nixpkgs.nixlore.dev>
+In-Reply-To: <373891@nixpkgs.nixlore.dev>
+References: <373891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373994#discussion_r1938347489
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373891#issuecomment-2629264747
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/a-/a-keys-path/package.nix b/pkgs/by-name/a-/a-keys-path/package.nix
-> @@ -0,0 +1,120 @@
-> [...]
-> +    alsa-lib
-> +  ];
-> +
-> +  meta = {
-> +    homepage = "https://geegaz.itch.io/out-of-controls";
-> +    description = "A short puzzle-platformer game made with Godot, running on GLES 2.0.";
-> +    mainProgram = "a-keys-path";
-> +    license = [ lib.licenses.gpl3Plus ];
-
-Please add `CC-BY-SA 4.0` and `CC0`. (Licenses of the assets)
-
-(Also I am not sure if `gpl3Plus` or `gpl3Only` is correct)
+Been using this for a few days and all seems well

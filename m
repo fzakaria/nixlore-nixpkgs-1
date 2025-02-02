@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] linkding: init at 1.36.0
-Date: Sun, 02 Feb 2025 16:17:00 +0000
-Message-ID: <341963.rc1938527019@nixpkgs.nixlore.dev>
-In-Reply-To: <341963.patch.548563bd0e12@nixpkgs.nixlore.dev>
-References: <341963@nixpkgs.nixlore.dev> <341963.patch.548563bd0e12@nixpkgs.nixlore.dev>
+Date: Sun, 02 Feb 2025 16:20:23 +0000
+Message-ID: <341963.rc1938527737@nixpkgs.nixlore.dev>
+In-Reply-To: <341963.rc1938527019@nixpkgs.nixlore.dev>
+References: <341963@nixpkgs.nixlore.dev> <341963.rc1938527019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341963#discussion_r1938527019
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341963#discussion_r1938527737
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  stdenvNoCC,
 > +  uwsgi,
 
-Please, sort inputs by order of apparition in the derivation.
-Exceptions: `lib` and `stdenv` (`stdenvNoCC` here) should be at the very top.
+I prefer to sort them alphabetically, to make it easier to find whether a specific entry is in the list, rather than by order of appearance, because I don't know how the latter helps anyone read the code. But I'll move `lib` and `stdenvNoCC`, and I'd be willing to listen to arguments for why order of appearance is useful :smile:.

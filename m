@@ -1,13 +1,13 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] treewide: use `writableTmpDirAsHomeHook`
-Date: Sun, 02 Feb 2025 15:43:02 +0000
-Message-ID: <378110.rc1938520746@nixpkgs.nixlore.dev>
-In-Reply-To: <378110.patch.6f6f5736b38a@nixpkgs.nixlore.dev>
-References: <378110@nixpkgs.nixlore.dev> <378110.patch.6f6f5736b38a@nixpkgs.nixlore.dev>
+Date: Sun, 02 Feb 2025 15:44:19 +0000
+Message-ID: <378110.rc1938520954@nixpkgs.nixlore.dev>
+In-Reply-To: <378110.rc1938520746@nixpkgs.nixlore.dev>
+References: <378110@nixpkgs.nixlore.dev> <378110.rc1938520746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110#discussion_r1938520746
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110#discussion_r1938520954
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,5 @@ Content-Transfer-Encoding: 8bit
 > +    writableTmpDirAsHomeHook
 > +  ];
 
-I find that this pattern does not work for go packages.  The `writableTmpDirAsHome` bash function is never called and `$HOME` remains to be `HOME=/homeless-shelter`.  Any ideas?  cc @ShamrockLee
+Have you tried recently ?
+The hook was initially broken but got fixed afterwards.

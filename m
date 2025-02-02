@@ -1,19 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] buildPython*: restructure in preparation for fixed-point argument support and `overridePythonAttrs` deprecation
-Date: Sun, 02 Feb 2025 16:05:15 +0000
-Message-ID: <375921.r2588585660@nixpkgs.nixlore.dev>
+Date: Sun, 02 Feb 2025 16:16:27 +0000
+Message-ID: <375921.c2629457780@nixpkgs.nixlore.dev>
 In-Reply-To: <375921@nixpkgs.nixlore.dev>
 References: <375921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375921#pullrequestreview-2588585660
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375921#issuecomment-2629457780
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@philiptaron Thank you for review and approval.
 
-After staring at it for a while and going through the commits one by one as suggested, this change makes sense to me and has no rebuilds.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+As this PR might not be an easy merge into staging (due to the reformatting here and the `__structuredAttrs` refactoring on staging), and that it conflicts with #376419. How about merging #376419 first and rebasing this one to make it easier for the staging people?

@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fuu0" <fuu0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] knot-dns: 3.4.3 -> 3.4.4
-Date: Sun, 02 Feb 2025 10:16:56 +0000
-Message-ID: <378775.patch.1753340a7a93@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_027/100]_[Backport_release-24.11]_apacheHttpdPackages.ph?= =?utf-8?q?p:_8.3.15_->_8.3.16_(#=E2=80=A6?=
+Date: Sun, 02 Feb 2025 10:16:57 +0000
+Message-ID: <378775.patch.e35097d873f2@nixpkgs.nixlore.dev>
 In-Reply-To: <378775@nixpkgs.nixlore.dev>
 References: <378775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/1753340a7a9328fee4ab1a954a6f563d0eea75cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/e35097d873f230d21677374af4073878b71c6639
 X-GitHub-Login: fuu0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 141d9c1b2cf98fd2e81a71e1c323b94914af4b54)
----
- pkgs/by-name/kn/knot-dns/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/kn/knot-dns/package.nix b/pkgs/by-name/kn/knot-dns/package.nix
-index 449304dc5c1e..14c73156648f 100644
---- a/pkgs/by-name/kn/knot-dns/package.nix
-+++ b/pkgs/by-name/kn/knot-dns/package.nix
-@@ -33,11 +33,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "knot-dns";
--  version = "3.4.3";
-+  version = "3.4.4";
- 
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
--    sha256 = "sha256-+xU/B4BfRnnoNvFDp09c0gSuccOsvqerBe+OASxukFw=";
-+    sha256 = "sha256-59nW3pfyG/M+kHvZhqQDgCXzlIea8KX9GXhyA6w7ITE=";
-   };
- 
-   outputs = [
+[nixlore: commit e35097d873f230d21677374af4073878b71c6639 is a merge and has no patch of its own.]

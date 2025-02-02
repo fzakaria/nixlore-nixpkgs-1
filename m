@@ -1,36 +1,40 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python3Packages.uvloop: avoid test_dns (on darwin)
-Date: Sun, 02 Feb 2025 10:17:32 +0000
-Message-ID: <378775.patch.4e5627e01c11@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] openasar: 0-unstable-2025-01-10 -> 0-unstable-2025-01-20
+Date: Sun, 02 Feb 2025 10:17:33 +0000
+Message-ID: <378775.patch.3b1c33ca7aec@nixpkgs.nixlore.dev>
 In-Reply-To: <378775@nixpkgs.nixlore.dev>
 References: <378775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/4e5627e01c11e7d8917f86d27d56755d96f288cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/3b1c33ca7aec11a22a45a9a567fd322f52957b23
 X-GitHub-Login: fuu0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Example issues:
-https://hydra.nixos.org/build/286095873/nixlog/2/tail
-
-(cherry picked from commit e3ad49cbc42c2afcaa30de300e58d142effd03cc)
-Only applied on darwin, as linux is probably safe (+avoid rebuilds).
+(cherry picked from commit 63096cf3310900617fdb332d77ee98e326a616aa)
 ---
- pkgs/development/python-modules/uvloop/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/op/openasar/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uvloop/default.nix b/pkgs/development/python-modules/uvloop/default.nix
-index 8ef7730047d5..98118537bddf 100644
---- a/pkgs/development/python-modules/uvloop/default.nix
-+++ b/pkgs/development/python-modules/uvloop/default.nix
-@@ -69,6 +69,8 @@ buildPythonPackage rec {
-       "--deselect=tests/test_fs_event.py::Test_UV_FS_EVENT_RENAME::test_fs_event_rename"
-       # Broken: https://github.com/NixOS/nixpkgs/issues/160904
-       "--deselect=tests/test_context.py::Test_UV_Context::test_create_ssl_server_manual_connection_lost"
-+      # Pointless and flaky (depending on the sandbox perhaps)
-+      "--deselect=tests/test_dns.py"
-     ];
+diff --git a/pkgs/by-name/op/openasar/package.nix b/pkgs/by-name/op/openasar/package.nix
+index f12a4c8c47ef..d37f6feb246a 100644
+--- a/pkgs/by-name/op/openasar/package.nix
++++ b/pkgs/by-name/op/openasar/package.nix
+@@ -10,13 +10,13 @@
  
-   disabledTestPaths = [
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "openasar";
+-  version = "0-unstable-2025-01-10";
++  version = "0-unstable-2025-01-20";
+ 
+   src = fetchFromGitHub {
+     owner = "GooseMod";
+     repo = "OpenAsar";
+-    rev = "4ed9e52d42501927b60354fcc456da50ed41cde2";
+-    hash = "sha256-3b31iEmNUlBLc47Cw7EtMMgc+oPr1V6oqNTKRemXJfA=";
++    rev = "e88eebf440866a06f3eca3b4fe2a8cc07818ee61";
++    hash = "sha256-SejlIm9AIK09grP8j5h0O8DxIv85zGssr170xskGx2I=";
+   };
+ 
+   postPatch = ''

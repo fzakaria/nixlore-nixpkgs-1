@@ -1,190 +1,65 @@
 From: "lyranico" <lyranico@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] clementine: format
-Date: Sun, 02 Feb 2025 15:10:32 +0000
-Message-ID: <378848.patch.b337251b1807@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] clementine: refactor
+Date: Sun, 02 Feb 2025 15:10:33 +0000
+Message-ID: <378848.patch.0a89369b248b@nixpkgs.nixlore.dev>
 In-Reply-To: <378848@nixpkgs.nixlore.dev>
 References: <378848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378848/commits/b337251b1807f5d503cbdf82e1fda8e23203a4c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378848/commits/0a89369b248b99b9e87cd292a600e97a616d4651
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/audio/clementine/default.nix | 150 +++++++++---------
- 1 file changed, 76 insertions(+), 74 deletions(-)
+ pkgs/applications/audio/clementine/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/applications/audio/clementine/default.nix b/pkgs/applications/audio/clementine/default.nix
-index c0f7c3cbc82a..363ac4f323ef 100644
+index 363ac4f323ef..886d52a948eb 100644
 --- a/pkgs/applications/audio/clementine/default.nix
 +++ b/pkgs/applications/audio/clementine/default.nix
-@@ -1,45 +1,44 @@
--{ lib
--, mkDerivation
--, fetchFromGitHub
--, boost
--, cmake
--, chromaprint
--, gettext
--, gst_all_1
--, liblastfm
--, qtbase
--, qtx11extras
--, qttools
--, taglib
--, fftw
--, glew
--, qjson
--, sqlite
--, libgpod
--, libplist
--, usbmuxd
--, libmtp
--, libpulseaudio
--, gvfs
--, libcdio
--, pcre
--, projectm
--, protobuf
--, qca-qt5
--, pkg-config
--, sparsehash
--, config
--, makeWrapper
--, gst_plugins
--
--, util-linux
--, libunwind
--, libselinux
--, elfutils
--, libsepol
--, orc
--
--, alsa-lib
-+{
-+  lib,
-+  mkDerivation,
-+  fetchFromGitHub,
-+  boost,
-+  cmake,
-+  chromaprint,
-+  gettext,
-+  gst_all_1,
-+  liblastfm,
-+  qtbase,
-+  qtx11extras,
-+  qttools,
-+  taglib,
-+  fftw,
-+  glew,
-+  qjson,
-+  sqlite,
-+  libgpod,
-+  libplist,
-+  usbmuxd,
-+  libmtp,
-+  libpulseaudio,
-+  gvfs,
-+  libcdio,
-+  pcre,
-+  projectm,
-+  protobuf,
-+  qca-qt5,
-+  pkg-config,
-+  sparsehash,
-+  config,
-+  makeWrapper,
-+  gst_plugins,
-+  util-linux,
-+  libunwind,
-+  libselinux,
-+  elfutils,
-+  libsepol,
-+  orc,
-+  alsa-lib,
- }:
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  mkDerivation,
++  stdenv,
+   fetchFromGitHub,
+   boost,
+   cmake,
+@@ -47,7 +47,7 @@ let
+   withCD = config.clementine.cd or true;
+   withCloud = config.clementine.cloud or true;
+ in
+-mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "clementine";
+   version = "1.4.rc2-unstable-2024-05-12";
  
- let
-@@ -63,7 +62,6 @@ mkDerivation {
-     cmake
-     pkg-config
-     makeWrapper
--
-     util-linux
-     libunwind
-     libselinux
-@@ -72,37 +70,41 @@ mkDerivation {
-     orc
-   ];
+@@ -55,7 +55,7 @@ mkDerivation {
+     owner = "clementine-player";
+     repo = "Clementine";
+     rev = "7607ddcb96e79d373c4b60d9de21f3315719c7d8";
+-    sha256 = "sha256-yOG/Je6N8YEsu5AOtxOFgDl3iqb97assYMZYMSwQqqk=";
++    hash = "sha256-yOG/Je6N8YEsu5AOtxOFgDl3iqb97assYMZYMSwQqqk=";
+   };
  
--  buildInputs = [
--    boost
--    chromaprint
--    fftw
--    gettext
--    glew
--    gst_all_1.gst-plugins-base
--    gst_all_1.gst-plugins-bad
--    gst_all_1.gstreamer
--    gvfs
--    liblastfm
--    libpulseaudio
--    pcre
--    projectm
--    protobuf
--    qca-qt5
--    qjson
--    qtbase
--    qtx11extras
--    qttools
--    sqlite
--    taglib
--
--    alsa-lib
--  ]
--  # gst_plugins needed for setup-hooks
--  ++ gst_plugins
--  ++ lib.optionals (withIpod) [ libgpod libplist usbmuxd ]
--  ++ lib.optionals (withMTP) [ libmtp ]
--  ++ lib.optionals (withCD) [ libcdio ]
--  ++ lib.optionals (withCloud) [ sparsehash ];
-+  buildInputs =
-+    [
-+      boost
-+      chromaprint
-+      fftw
-+      gettext
-+      glew
-+      gst_all_1.gst-plugins-base
-+      gst_all_1.gst-plugins-bad
-+      gst_all_1.gstreamer
-+      gvfs
-+      liblastfm
-+      libpulseaudio
-+      pcre
-+      projectm
-+      protobuf
-+      qca-qt5
-+      qjson
-+      qtbase
-+      qtx11extras
-+      qttools
-+      sqlite
-+      taglib
-+      alsa-lib
-+    ]
-+    # gst_plugins needed for setup-hooks
-+    ++ gst_plugins
-+    ++ lib.optionals (withIpod) [
-+      libgpod
-+      libplist
-+      usbmuxd
-+    ]
-+    ++ lib.optionals (withMTP) [ libmtp ]
-+    ++ lib.optionals (withCD) [ libcdio ]
-+    ++ lib.optionals (withCloud) [ sparsehash ];
+   nativeBuildInputs = [
+@@ -130,11 +130,11 @@ mkDerivation {
+       --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0"
+   '';
  
-   postPatch = ''
-     sed -i src/CMakeLists.txt \
+-  meta = with lib; {
++  meta = {
+     homepage = "https://www.clementine-player.org";
+     description = "Multiplatform music player";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
+-    maintainers = [ maintainers.ttuegel ];
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ ttuegel ];
+   };
+-}
++})

@@ -1,15 +1,15 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeroad: 0.0.26 -> 0.27.0
-Date: Sun, 02 Feb 2025 20:00:56 +0000
-Message-ID: <378176.c2629533898@nixpkgs.nixlore.dev>
-In-Reply-To: <378176@nixpkgs.nixlore.dev>
-References: <378176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_23: 23.6.1 -> 23.7.0
+Date: Sun, 02 Feb 2025 20:20:39 +0000
+Message-ID: <378075.merged.1738527639@nixpkgs.nixlore.dev>
+In-Reply-To: <378075@nixpkgs.nixlore.dev>
+References: <378075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378176#issuecomment-2629533898
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378075
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah yeah, didn't check the ActorEditor, we shouldn't care about that one.
+Merged into master as 06a71a2f5b00d63a63ca72f886c51125328991a3.

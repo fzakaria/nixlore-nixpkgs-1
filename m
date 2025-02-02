@@ -1,62 +1,53 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.langgraph-sdk: 0.1.46 -> 0.1.51
-Date: Sun, 02 Feb 2025 23:49:04 +0000
-Message-ID: <378968.patch.40b72309ebcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.langgraph-checkpoint: 2.0.8 -> 2.0.10
+Date: Sun, 02 Feb 2025 23:49:05 +0000
+Message-ID: <378968.patch.2529ca71c17a@nixpkgs.nixlore.dev>
 In-Reply-To: <378968@nixpkgs.nixlore.dev>
 References: <378968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378968/commits/40b72309ebcbaf7116fbd1c1ffd4390645873d03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378968/commits/2529ca71c17aa2efba2062cbb1f8673056c53af0
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langgraph-sdk/default.nix           | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../python-modules/langgraph-checkpoint/default.nix   | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langgraph-sdk/default.nix b/pkgs/development/python-modules/langgraph-sdk/default.nix
-index beadf9aedf71..71a8e443c88d 100644
---- a/pkgs/development/python-modules/langgraph-sdk/default.nix
-+++ b/pkgs/development/python-modules/langgraph-sdk/default.nix
-@@ -10,6 +10,7 @@
-   httpx,
-   httpx-sse,
-   orjson,
-+  typing-extensions,
- 
-   # passthru
-   writeScript,
-@@ -17,14 +18,14 @@
+diff --git a/pkgs/development/python-modules/langgraph-checkpoint/default.nix b/pkgs/development/python-modules/langgraph-checkpoint/default.nix
+index 02d936c7f17a..d8b74d1e8ec5 100644
+--- a/pkgs/development/python-modules/langgraph-checkpoint/default.nix
++++ b/pkgs/development/python-modules/langgraph-checkpoint/default.nix
+@@ -10,21 +10,18 @@
+   pytest-asyncio,
+   pytest-mock,
+   pytestCheckHook,
+-  pythonOlder,
+ }:
  
  buildPythonPackage rec {
-   pname = "langgraph-sdk";
--  version = "0.1.43";
-+  version = "0.1.51";
+   pname = "langgraph-checkpoint";
+-  version = "2.0.8";
++  version = "2.0.10";
    pyproject = true;
  
+-  disabled = pythonOlder "3.9";
+-
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langgraph";
-     tag = "sdk==${version}";
--    hash = "sha256-mG04V36Aa5Df5pUgr+xWej8i2XYx+O/N61sSzxwN9Go=";
-+    hash = "sha256-BkwH9O59gG/OtnFWYEFe2WD0sIidptlkPACX9i7kCb8=";
+     tag = "checkpoint==${version}";
+-    hash = "sha256-obDK6wn+oo8zDQsidogwKTIgT5wuUH/l4y+12cttkd0=";
++    hash = "sha256-Bs8XWSyI/6a756iWXT40vvNIe/XZ/vnMsZbXjTW3770=";
    };
  
-   sourceRoot = "${src.name}/libs/sdk-py";
-@@ -35,6 +36,7 @@ buildPythonPackage rec {
-     httpx
-     httpx-sse
-     orjson
-+    typing-extensions
-   ];
+   sourceRoot = "${src.name}/libs/checkpoint";
+@@ -53,9 +50,7 @@ buildPythonPackage rec {
  
-   disabledTests = [ "test_aevaluate_results" ]; # Compares execution time to magic number
-@@ -54,9 +56,7 @@ buildPythonPackage rec {
-       nix-update --commit --version-regex 'checkpointpostgres==(.*)' python3Packages.langgraph-checkpoint-postgres
-       nix-update --commit --version-regex 'checkpointsqlite==(.*)' python3Packages.langgraph-checkpoint-sqlite
-     '';
+   passthru = {
+     updateScript = langgraph-sdk.updateScript;
 -
 -    # multiple tags confuse the bulk updater
 -    skipBulkUpdate = true;

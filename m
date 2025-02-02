@@ -1,15 +1,56 @@
-From: "fuu0" <fuu0@users.noreply.github.com>
+From: "Guillaume Fournier" <me@guif.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_040/100]_[Backport_release-24.11]_python3Packages.vcard:?= =?utf-8?q?_fix_`disabled`_specif=E2=80=A6?=
-Date: Sun, 02 Feb 2025 10:17:10 +0000
-Message-ID: <378775.patch.5d753d557fed@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] stalwart-cli: init at 0.10.7
+Date: Sun, 02 Feb 2025 10:17:11 +0000
+Message-ID: <378775.patch.ff94928c83e0@nixpkgs.nixlore.dev>
 In-Reply-To: <378775@nixpkgs.nixlore.dev>
 References: <378775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/5d753d557fed0081d4596cfd282cb10a151eb8af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/ff94928c83e0cb152a90d69b4601afa8905e9187
 X-GitHub-Login: fuu0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5d753d557fed0081d4596cfd282cb10a151eb8af is a merge and has no patch of its own.]
+(cherry picked from commit 9d514ed45c9970a43cfa3d7e9add15e116a108a7)
+---
+ pkgs/by-name/st/stalwart-cli/package.nix | 30 ++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/st/stalwart-cli/package.nix
+
+diff --git a/pkgs/by-name/st/stalwart-cli/package.nix b/pkgs/by-name/st/stalwart-cli/package.nix
+new file mode 100644
+index 000000000000..1569f36a82aa
+--- /dev/null
++++ b/pkgs/by-name/st/stalwart-cli/package.nix
+@@ -0,0 +1,30 @@
++{
++  lib,
++  rustPlatform,
++  versionCheckHook,
++  stalwart-mail,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "stalwart-cli";
++  version = stalwart-mail.version;
++  src = stalwart-mail.src;
++
++  buildAndTestSubdir = "crates/cli";
++  cargoHash = "sha256-9gqk26qCic1N8LHXLX3fWyk/oQr3QifbmPzAEWL6ZHo=";
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = [ "--version" ];
++
++  meta = {
++    description = "Stalwart Mail Server CLI";
++    homepage = "https://github.com/stalwartlabs/mail-server";
++    changelog = "https://github.com/stalwartlabs/mail-server/blob/v${version}/CHANGELOG.md";
++    license = lib.licenses.agpl3Only;
++    mainProgram = "stalwart-cli";
++    maintainers = with lib.maintainers; [
++      giomf
++    ];
++  };
++}

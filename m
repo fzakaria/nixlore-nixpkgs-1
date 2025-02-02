@@ -1,27 +1,26 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rutabaga_gfx: fix building with llvm
-Date: Sun, 02 Feb 2025 18:15:42 +0000
-Message-ID: <376889.rc1938547990@nixpkgs.nixlore.dev>
-In-Reply-To: <376889.rc1938474822@nixpkgs.nixlore.dev>
-References: <376889@nixpkgs.nixlore.dev> <376889.rc1938474822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-gei: 1.11.0 -> 1.12.0
+Date: Sun, 02 Feb 2025 19:17:29 +0000
+Message-ID: <376716.c2629520433@nixpkgs.nixlore.dev>
+In-Reply-To: <376716@nixpkgs.nixlore.dev>
+References: <376716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376889#discussion_r1938547990
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376716#issuecomment-2629520433
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rutabaga_gfx/package.nix b/pkgs/by-name/ru/rutabaga_gfx/package.nix
-> @@ -40,8 +40,19 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      decode = "base64 -d";
-> +      hash = "sha256-RL9W2nU3bVuNu23eNOyY6Ne6Lm5xz8bBvTqvyskFSPc=";
-> +    })
->    ];
->  
-> +  preConfigure = lib.optionalString stdenv.hostPlatform.useLLVM ''
-> +    export USE_CLANG=1
-> +  '';
+## `nixpkgs-review` result
 
-I forgot that was an option
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376716`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gh-gei

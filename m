@@ -1,24 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] treewide: use `writableTmpDirAsHomeHook`
-Date: Sun, 02 Feb 2025 18:10:32 +0000
-Message-ID: <378110.rc1938547218@nixpkgs.nixlore.dev>
-In-Reply-To: <378110.rc1938520746@nixpkgs.nixlore.dev>
-References: <378110@nixpkgs.nixlore.dev> <378110.rc1938520746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] separateDebugInfo: don't create broken symlinks
+Date: Sun, 02 Feb 2025 18:13:54 +0000
+Message-ID: <378316.rc1938547734@nixpkgs.nixlore.dev>
+In-Reply-To: <378316.rc1938474246@nixpkgs.nixlore.dev>
+References: <378316@nixpkgs.nixlore.dev> <378316.rc1938474246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110#discussion_r1938547218
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378316#discussion_r1938547734
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apx/package.nix b/pkgs/by-name/ap/apx/package.nix
-> @@ -26,6 +27,10 @@ buildGoModule rec {
->      podman
->    ];
->  
-> +  nativeCheckInputs = [
-> +    writableTmpDirAsHomeHook
-> +  ];
+> diff --git a/pkgs/build-support/setup-hooks/separate-debug-info.sh b/pkgs/build-support/setup-hooks/separate-debug-info.sh
+> @@ -43,10 +43,11 @@ _separateDebugInfo() {
+> [...]
+> -            $OBJCOPY --only-keep-debug "$i" "$dst/${id:0:2}/${id:2}.debug"
+> -
+> -            # Also a create a symlink <original-name>.debug.
+> -            ln -sfn ".build-id/${id:0:2}/${id:2}.debug" "$dst/../$(basename "$i")"
+> +            (
+> +                $OBJCOPY --only-keep-debug "$i" "$dst/${id:0:2}/${id:2}.debug" &&
+> +                # Also a create a symlink <original-name>.debug.
+> +                ln -sfn ".build-id/${id:0:2}/${id:2}.debug" "$dst/../$(basename "$i")"
 
-To be honest, I have no clue who to contact. Can you ping the relevant nicknames here perhaps?
+So it's not -e inside the subshell?

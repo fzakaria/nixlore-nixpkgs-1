@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripgrep: fix Windows build and set meta.platforms
-Date: Sun, 02 Feb 2025 22:39:43 +0000
-Message-ID: <378959.r2588660859@nixpkgs.nixlore.dev>
-In-Reply-To: <378959@nixpkgs.nixlore.dev>
-References: <378959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] torch: enable autoAddCudaCompatRunpath on Jetsons
+Date: Sun, 02 Feb 2025 22:44:18 +0000
+Message-ID: <378960.merged.1738536258@nixpkgs.nixlore.dev>
+In-Reply-To: <378960@nixpkgs.nixlore.dev>
+References: <378960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378959#pullrequestreview-2588660859
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378960
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 56291f2eb3701183f871245c6aafd4f822f30a80.

@@ -1,198 +1,47 @@
-From: "Peter Retzlaff" <pe.retzlaff@gmail.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hey-mail: init at 1.2.16
-Date: Sun, 02 Feb 2025 22:06:41 +0000
-Message-ID: <378952.patch.8761e7bf1e32@nixpkgs.nixlore.dev>
-In-Reply-To: <378952@nixpkgs.nixlore.dev>
-References: <378952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] komac: 2.9.0 -> 2.10.0
+Date: Sun, 02 Feb 2025 22:09:48 +0000
+Message-ID: <378953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378952/commits/8761e7bf1e32d5abe41eb6ebba67ffbcb9f8aec2
-X-GitHub-Login: peret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378953
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/hey-mail/package.nix | 173 +++++++++++++++++++++++++++
- 1 file changed, 173 insertions(+)
- create mode 100644 pkgs/by-name/he/hey-mail/package.nix
+Changelog: https://github.com/russellbanks/Komac/releases/tag/v2.10.0
 
-diff --git a/pkgs/by-name/he/hey-mail/package.nix b/pkgs/by-name/he/hey-mail/package.nix
-new file mode 100644
-index 000000000000..4278b4ca5656
---- /dev/null
-+++ b/pkgs/by-name/he/hey-mail/package.nix
-@@ -0,0 +1,173 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  squashfsTools,
-+  makeWrapper,
-+  autoPatchelfHook,
-+  c-ares,
-+  gtk3-x11,
-+  glib,
-+  imagemagick,
-+  libevent,
-+  libdrm,
-+  libvpx,
-+  libxslt,
-+  libnotify,
-+  libappindicator-gtk2,
-+  libappindicator-gtk3,
-+  libxkbcommon,
-+  libGL,
-+  wrapGAppsHook3,
-+  writeScript,
-+  atk,
-+  mesa,
-+  cups,
-+  systemd,
-+  alsa-lib,
-+  at-spi2-atk,
-+  at-spi2-core,
-+  gdk-pixbuf,
-+  pango,
-+  cairo,
-+  xorg,
-+  ffmpeg,
-+  http-parser,
-+  nss,
-+  nspr,
-+  dbus,
-+  expat,
-+}:
-+let
-+  deps = [
-+    c-ares
-+    gtk3-x11
-+    glib
-+    libevent
-+    libdrm
-+    libvpx
-+    libxslt
-+    libnotify
-+    libappindicator-gtk2
-+    libappindicator-gtk3
-+    libxkbcommon
-+    libGL
-+    atk
-+    mesa
-+    cups
-+    systemd
-+    alsa-lib
-+    at-spi2-atk
-+    at-spi2-core
-+    gdk-pixbuf
-+    pango
-+    cairo
-+    xorg.libxcb
-+    xorg.libX11
-+    xorg.libXcomposite
-+    xorg.libXcursor
-+    xorg.libXdamage
-+    xorg.libXext
-+    xorg.libXfixes
-+    xorg.libXi
-+    xorg.libXrender
-+    xorg.libXtst
-+    xorg.libXrandr
-+    ffmpeg
-+    http-parser
-+    nss
-+    nspr
-+    dbus
-+    expat
-+    stdenv.cc.cc
-+  ];
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "hey-mail";
-+  version = "1.2.16";
-+  rev = "27";
-+
-+  src = fetchurl {
-+    url = "https://api.snapcraft.io/api/v1/snaps/download/lfWUNpR7PrPGsDfuxIhVxbj0wZHoH7bK_${finalAttrs.rev}.snap";
-+    hash = "sha512-kq/AkJMzhd4B82TZ9r1JYOd+QJLDtdp3IEvkiACNVgVVOMSbfKHd93a38X9SGxntmnuwoFGZVYh18KjAkOU6XA==";
-+  };
-+
-+  nativeBuildInputs = [
-+    squashfsTools
-+    makeWrapper
-+    autoPatchelfHook
-+    wrapGAppsHook3
-+    imagemagick
-+  ];
-+
-+  buildInputs = deps;
-+
-+  unpackPhase = ''
-+    runHook preUnpack
-+    unsquashfs "$src"
-+    cd squashfs-root
-+    runHook postUnpack
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/lib $out/share/applications/ $out/share/icons/ $out/bin
-+    mv ./* $out/
-+
-+    ln -s $out/meta/snap.yaml $out/snap.yaml
-+
-+    librarypath="${lib.makeLibraryPath deps}"
-+
-+    wrapProgram $out/hey-mail \
-+      --prefix LD_LIBRARY_PATH : "$librarypath"
-+
-+    ln -s $out/hey-mail $out/bin/hey-mail
-+
-+    # fix icon line in the desktop file
-+    sed -i "s:^Icon=.*:Icon=hey-mail:" "$out/meta/gui/hey-mail.desktop"
-+
-+    # Copy desktop file
-+    cp "$out/meta/gui/hey-mail.desktop" "$out/share/applications/"
-+
-+    runHook postInstall
-+  '';
-+
-+  postInstall = ''
-+    for i in 16 24 32 48 64 96 128 256 512; do
-+      mkdir -p $out/share/icons/hicolor/''${i}x''${i}/apps
-+      magick $out/meta/gui/icon.png -background none -resize ''${i}x''${i} $out/share/icons/hicolor/''${i}x''${i}/apps/hey-mail.png
-+    done
-+  '';
-+
-+  passthru.updateScript = writeScript "update-hey-mail" ''
-+    #!/usr/bin/env nix-shell
-+    #!nix-shell -i bash -p common-updater-scripts curl jq
-+
-+    set -eu -o pipefail
-+
-+    data=$(curl -H 'X-Ubuntu-Series: 16' \
-+    'https://api.snapcraft.io/api/v1/snaps/details/hey-mail?fields=download_sha512,revision,version')
-+
-+    version=$(jq -r .version <<<"$data")
-+
-+    if [[ "x$UPDATE_NIX_OLD_VERSION" != "x$version" ]]; then
-+
-+        revision=$(jq -r .revision <<<"$data")
-+        hash=$(nix hash to-sri "sha512:$(jq -r .download_sha512 <<<"$data")")
-+
-+        update-source-version "$UPDATE_NIX_ATTR_PATH" "$version" "$hash"
-+        update-source-version --ignore-same-hash --version-key=rev "$UPDATE_NIX_ATTR_PATH" "$revision" "$hash"
-+
-+    fi
-+  '';
-+
-+  meta = {
-+    homepage = "https://hey.com";
-+    description = "Desktop client for HEY email";
-+    license = lib.licenses.unfree;
-+    mainProgram = "hey-mail";
-+    maintainers = [ lib.maintainers.peret ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378953
+base-commit: 2200f3e6a0895d2fa55a3a64ba98b2d2c86129fe

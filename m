@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: 2.321.0 -> 2.322.0
-Date: Sun, 02 Feb 2025 22:05:18 +0000
-Message-ID: <376406.c2629577695@nixpkgs.nixlore.dev>
-In-Reply-To: <376406@nixpkgs.nixlore.dev>
-References: <376406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPython*: pass check-related args whenever specified
+Date: Sun, 02 Feb 2025 23:01:20 +0000
+Message-ID: <376060.c2629601918@nixpkgs.nixlore.dev>
+In-Reply-To: <376060@nixpkgs.nixlore.dev>
+References: <376060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376406#issuecomment-2629577695
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376060#issuecomment-2629601918
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #378951
+> I guess they didn't think to guard the flags because it was also a known hack to avoid circular imports.
+
+This means we must transit all the packages currently using such a hack before merging this PR to avoid breakage.

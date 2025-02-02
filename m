@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Nishimara" <Nishimara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papirus-icon-theme: 20240501 -> 20250201
-Date: Sun, 02 Feb 2025 12:35:16 +0000
-Message-ID: <378688.merged.1738499716@nixpkgs.nixlore.dev>
-In-Reply-To: <378688@nixpkgs.nixlore.dev>
-References: <378688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapret: 69.9 -> 70
+Date: Sun, 02 Feb 2025 12:36:14 +0000
+Message-ID: <378563.c2629379008@nixpkgs.nixlore.dev>
+In-Reply-To: <378563@nixpkgs.nixlore.dev>
+References: <378563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378688
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378563#issuecomment-2629379008
+X-GitHub-Login: Nishimara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc7039f009a6c85dfedffbc7f70479a380a5b973.
+@NixOS/nixpkgs-merge-bot merge

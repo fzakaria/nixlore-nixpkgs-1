@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fna3d: 25.01 -> 25.02
+Subject: Re: [PATCH 0/1] protobufc: 1.5.0 -> 1.5.1
 Date: Sun, 02 Feb 2025 13:50:22 +0000
-Message-ID: <378676.merged.1738504222@nixpkgs.nixlore.dev>
-In-Reply-To: <378676@nixpkgs.nixlore.dev>
-References: <378676@nixpkgs.nixlore.dev>
+Message-ID: <378801.r2588558913@nixpkgs.nixlore.dev>
+In-Reply-To: <378801@nixpkgs.nixlore.dev>
+References: <378801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378676
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378801#pullrequestreview-2588558913
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b08d83d36972c67a98170d34c464627231c7e4ee.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

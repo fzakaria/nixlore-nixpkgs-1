@@ -1,81 +1,76 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.varname: init at 0.8.1
-Date: Sun, 02 Feb 2025 21:39:55 +0000
-Message-ID: <378941.patch.78d310bfba44@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.giving: init at 0.3.6
+Date: Sun, 02 Feb 2025 21:39:56 +0000
+Message-ID: <378941.patch.54cf86fd2cb0@nixpkgs.nixlore.dev>
 In-Reply-To: <378941@nixpkgs.nixlore.dev>
 References: <378941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378941/commits/78d310bfba4447f7b5b3fc585d42562d41a3d74c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378941/commits/54cf86fd2cb0d535cff4d5bc9d9e1f0a393728a6
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/varname/default.nix        | 42 +++++++++++++++++++
+ .../python-modules/giving/default.nix         | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/varname/default.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/giving/default.nix
 
-diff --git a/pkgs/development/python-modules/varname/default.nix b/pkgs/development/python-modules/varname/default.nix
+diff --git a/pkgs/development/python-modules/giving/default.nix b/pkgs/development/python-modules/giving/default.nix
 new file mode 100644
-index 000000000000..e67efddec616
+index 000000000000..41ee9c8f6162
 --- /dev/null
-+++ b/pkgs/development/python-modules/varname/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/giving/default.nix
+@@ -0,0 +1,37 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
-+  poetry-core,
 +  asttokens,
-+  executing,
-+  pure-eval,
++  hatchling,
++  reactivex,
++  varname,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "varname";
-+  version = "0.14.0";
++  pname = "giving";
++  version = "0.4.3";
 +  format = "pyproject";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-NThGd+CDICpgqO0Y/zNgIOXQF8+NwWkdCUhVOcRao4s=";
++    hash = "sha256-M3J/sFJfXZJyV8aOewJFx4n567nOY+QgwG5Aa+8KxsI=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace "poetry.masonry.api" "poetry.core.masonry.api"
-+  '';
-+
-+  build-system = [ poetry-core ];
++  build-system = [ hatchling ];
 +
 +  dependencies = [
 +    asttokens
-+    executing
-+    pure-eval
++    reactivex
++    varname
 +  ];
 +
-+  pythonImportsCheck = [ "varname" ];
++  pythonImportsCheck = [ "giving" ];
 +
 +  meta = {
 +    description = "Reactive logging";
-+    homepage = "https://github.com/pwwang/python-varname";
++    homepage = "https://github.com/breuleux/giving";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ veprbl ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 38ae459769ed..f0bb917d4e2d 100644
+index f0bb917d4e2d..3ac66f4eb621 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17834,6 +17834,8 @@ self: super: with self; {
+@@ -5339,6 +5339,8 @@ self: super: with self; {
  
-   vat-moss = callPackage ../development/python-modules/vat-moss { };
+   glymur = callPackage ../development/python-modules/glymur { };
  
-+  varname = callPackage ../development/python-modules/varname { };
++  giving = callPackage ../development/python-modules/giving { };
 +
-   vbuild = callPackage ../development/python-modules/vbuild { };
+   gmpy2 = callPackage ../development/python-modules/gmpy2 { };
  
-   vcard = callPackage ../development/python-modules/vcard { };
+   gmpy = callPackage ../development/python-modules/gmpy { };

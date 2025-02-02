@@ -1,48 +1,91 @@
-From: "ilyist" <ilyist@users.noreply.github.com>
+From: "ilys" <185637611+ilyist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] moonlight: init at 1.3.9; discord: added option to inject moonlight client mod; maintainers: add ilys
-Date: Sun, 02 Feb 2025 02:29:35 +0000
-Message-ID: <378711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] moonlight: init at 1.3.9
+Date: Sun, 02 Feb 2025 02:29:36 +0000
+Message-ID: <378711.patch.ab3bdb072013@nixpkgs.nixlore.dev>
+In-Reply-To: <378711@nixpkgs.nixlore.dev>
+References: <378711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378711/commits/ab3bdb072013d6c303982bbc6c8529aac6f9f7f2
 X-GitHub-Login: ilyist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moonlight has been packaged; an option to inject moonlight into Discord has been added; ilys has been added as maintainer to the moonlight package and nixpkgs.
-
-ilys is not sure if the `nix-update-update` script is correct though.
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mo/moonlight/package.nix | 66 +++++++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+ create mode 100644 pkgs/by-name/mo/moonlight/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378711
-base-commit: e6895daf6efdd2e476c42476c5c9836ecd17fc4c
+diff --git a/pkgs/by-name/mo/moonlight/package.nix b/pkgs/by-name/mo/moonlight/package.nix
+new file mode 100644
+index 000000000000..1a08a488d80d
+--- /dev/null
++++ b/pkgs/by-name/mo/moonlight/package.nix
+@@ -0,0 +1,66 @@
++{
++  lib,
++  stdenv,
++  nodejs,
++  pnpm_9,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "moonlight";
++  version = "1.3.9";
++
++  src = fetchFromGitHub {
++    owner = "moonlight-mod";
++    repo = "moonlight";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-WhPQ7JYfE8RBhDknBunKdW1VBxrklb3UGnMgk5LFVFA=";
++  };
++
++  nativeBuildInputs = [
++    nodejs
++    pnpm_9.configHook
++  ];
++
++  pnpmDeps = pnpm_9.fetchDeps {
++    inherit (finalAttrs) pname version src;
++
++    hash = "sha256-KZFHcW/OVjTDXZltxPYGuO+NWjuD5o6HE/E9JQZmrG8=";
++  };
++
++  buildPhase = ''
++    runHook preBuild
++
++    pnpm run build
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    cp -r dist $out
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = with lib; {
++    description = "Discord client modification, focused on enhancing user and developer experience";
++    longDescription = ''
++      Moonlight is a ***passion project***—yet another Discord client mod—focused on providing a decent user
++      and developer experience. Heavily inspired by hh3 (a private client mod) and the projects before it, namely EndPwn.
++      All core code is original or used with permission from their respective authors where not copyleft.
++    '';
++    homepage = "https://moonlight-mod.github.io";
++    changelog = "https://github.com/moonlight-mod/moonlight/blob/main/CHANGELOG.md";
++
++    license = licenses.lgpl3;
++    maintainers = with maintainers; [
++      ilys
++      donteatoreo
++    ];
++  };
++})

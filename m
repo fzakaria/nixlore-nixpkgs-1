@@ -1,41 +1,41 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] discord-canary: 0.0.569 -> 0.0.574
-Date: Sun, 02 Feb 2025 10:17:27 +0000
-Message-ID: <378775.patch.8c5773d5d936@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] nitrokey: 0.2.3 -> 0.2.4
+Date: Sun, 02 Feb 2025 10:17:28 +0000
+Message-ID: <378775.patch.07e1494ef68b@nixpkgs.nixlore.dev>
 In-Reply-To: <378775@nixpkgs.nixlore.dev>
 References: <378775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/8c5773d5d936d0a5f0e35c442aeb1c5007f3fc87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/07e1494ef68b505111843bcd343a1085cb3d1115
 X-GitHub-Login: fuu0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ee38dc95517b241df18892594ff902125fdac0e1)
+This fixes the build failure on master,
+see https://github.com/Nitrokey/nitrokey-sdk-py/issues/60
+
+(cherry picked from commit e171f540ea5e851abd0559abedc9bf5c063ef179)
 ---
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
+ pkgs/development/python-modules/nitrokey/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 7c2070ce9210..948adfaa93c6 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -11,7 +11,7 @@ let
-       {
-         stable = "0.0.81";
-         ptb = "0.0.127";
--        canary = "0.0.569";
-+        canary = "0.0.574";
-         development = "0.0.67";
-       }
-     else
-@@ -34,7 +34,7 @@ let
-       };
-       canary = fetchurl {
-         url = "https://canary.dl2.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--        hash = "sha256-akbcAPuxF1pl4u2Cw/I7rlv8WVDsIZDPPpGRUt1qQvA=";
-+        hash = "sha256-pZdHl7U3aNmxe6PtaK7JbQ7XdAPtlTAUuGcBRFkQI3s=";
-       };
-       development = fetchurl {
-         url = "https://development.dl2.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
+diff --git a/pkgs/development/python-modules/nitrokey/default.nix b/pkgs/development/python-modules/nitrokey/default.nix
+index b6426fe8b1ec..6e1f0ac7d7d6 100644
+--- a/pkgs/development/python-modules/nitrokey/default.nix
++++ b/pkgs/development/python-modules/nitrokey/default.nix
+@@ -17,12 +17,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "nitrokey";
+-  version = "0.2.3";
++  version = "0.2.4";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-8Ig2LI7waU/IbUwApyFI2TwtarT5bYolgeq14SgmbEo=";
++    hash = "sha256-XDlcOfOTGgYsg5DLsy1wJd3AzuvWSvqyFSEYrDOp0Ic=";
+   };
+ 
+   disabled = pythonOlder "3.9";

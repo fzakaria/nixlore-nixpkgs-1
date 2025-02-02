@@ -1,17 +1,26 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logica: init at 1.3.14159265358
-Date: Sun, 02 Feb 2025 16:55:31 +0000
-Message-ID: <378389.r2588594508@nixpkgs.nixlore.dev>
-In-Reply-To: <378389@nixpkgs.nixlore.dev>
-References: <378389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] treewide: use `writableTmpDirAsHomeHook`
+Date: Sun, 02 Feb 2025 16:56:31 +0000
+Message-ID: <378110.rc1938534401@nixpkgs.nixlore.dev>
+In-Reply-To: <378110.rc1938520746@nixpkgs.nixlore.dev>
+References: <378110@nixpkgs.nixlore.dev> <378110.rc1938520746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378389#pullrequestreview-2588594508
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110#discussion_r1938534401
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ap/apx/package.nix b/pkgs/by-name/ap/apx/package.nix
+> @@ -26,6 +27,10 @@ buildGoModule rec {
+>      podman
+>    ];
+>  
+> +  nativeCheckInputs = [
+> +    writableTmpDirAsHomeHook
+> +  ];
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+> The tricky thing is that this pattern works for both python and rust packages but does not work for go packages.
+
+It just occurred to me that both Python and Rust get their own package sets (`python3Packages` and `rustPackages`), and the splicing and scoping dark magic are performed during their definition. Maybe something hidden in the package set definition causes the difference.

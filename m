@@ -1,15 +1,29 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/incus: fix some nvidia container errors
-Date: Sun, 02 Feb 2025 19:31:29 +0000
-Message-ID: <378352.merged.1738524689@nixpkgs.nixlore.dev>
-In-Reply-To: <378352@nixpkgs.nixlore.dev>
-References: <378352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] parabolic: 2024.5.0 -> 2025.1.4
+Date: Sun, 02 Feb 2025 19:48:55 +0000
+Message-ID: <378350.rc1938564625@nixpkgs.nixlore.dev>
+In-Reply-To: <378350.patch.b857181f83c7@nixpkgs.nixlore.dev>
+References: <378350@nixpkgs.nixlore.dev> <378350.patch.b857181f83c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378352
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378350#discussion_r1938564625
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a982a65fec34a255424a93d03f13e59fe897960.
+> diff --git a/pkgs/by-name/li/libxmlxx5/package.nix b/pkgs/by-name/li/libxmlxx5/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "libxmlxx5";
+> +  version = "5.4";
+> +
+> +  src = fetchurl {
+> +    url = "https://download.gnome.org/sources/libxml++/${version}/libxml++-${lib.versions.pad 3 version}.tar.xz";
+> +    sha256 = "sha256-6aI8Q2aGqUaY0hOOa8uvhJEh1jv6D1DcNP77/XlWaEg=";
+
+```suggestion
+    hash = "sha256-6aI8Q2aGqUaY0hOOa8uvhJEh1jv6D1DcNP77/XlWaEg=";
+```

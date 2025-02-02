@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flare-signal: 0.15.7 -> 0.15.8
-Date: Sun, 02 Feb 2025 15:20:50 +0000
-Message-ID: <378173.merged.1738509650@nixpkgs.nixlore.dev>
-In-Reply-To: <378173@nixpkgs.nixlore.dev>
-References: <378173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] oterm: 0.7.3 -> 0.8.3
+Date: Sun, 02 Feb 2025 15:22:44 +0000
+Message-ID: <378400.r2588577651@nixpkgs.nixlore.dev>
+In-Reply-To: <378400@nixpkgs.nixlore.dev>
+References: <378400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378173
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378400#pullrequestreview-2588577651
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b31d5855e26c9ad1e1e75ceeb4b96426324c9df.
+Approved.
+
+Reviewed-by: suhr <suhr@users.noreply.github.com>

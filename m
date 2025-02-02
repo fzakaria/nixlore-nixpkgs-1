@@ -1,27 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CI does not request review on some prs
-Date: Sun, 02 Feb 2025 19:04:49 +0000
-Message-ID: <378595.c2629515993@nixpkgs.nixlore.dev>
-In-Reply-To: <378595@nixpkgs.nixlore.dev>
-References: <378595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdftricks: init at 0.4.1
+Date: Sun, 02 Feb 2025 19:06:39 +0000
+Message-ID: <378896.rc1938556580@nixpkgs.nixlore.dev>
+In-Reply-To: <378896.patch.a7493a6a7c86@nixpkgs.nixlore.dev>
+References: <378896@nixpkgs.nixlore.dev> <378896.patch.a7493a6a7c86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378595#issuecomment-2629515993
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378896#discussion_r1938556580
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> also other packages like proton-ge ( [#378855](https://github.com/NixOS/nixpkgs/pull/378855) ) seem to be affected too.
+> diff --git a/pkgs/by-name/pd/pdftricks/package.nix b/pkgs/by-name/pd/pdftricks/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Simple, efficient application for small manipulations in PDF files using Ghostscript";
+> +    homepage = "https://github.com/muriloventuroso/pdftricks";
+> +    changelog = "https://github.com/muriloventuroso/pdftricks/releases";
+> +    license = lib.licenses.gpl3Plus;
+> +    maintainers = with lib.maintainers; [ theobori ];
+> +    platforms = lib.platforms.unix;
 
-This one is odd, the `maintainers.json` is empty.
+I think this package only works on linux.
 
-> If [#376441](https://github.com/NixOS/nixpkgs/pull/376441) would have caused a ping, i would have bet, that its related to non-rebuild prs, but still idk what could be the issue.
-
-This one is because the "Eval / Tag" job was skipped, because the "Eval / Comparison" couldn't find a successful eval run on the commit from the target branch to compare against. I really dislike the fact, that the job silently succeeds in this case...
-
-> But also something like [#378867](https://github.com/NixOS/nixpkgs/pull/378867) seems not to have pinged.
-
-This one seems to be a different problem: GitHub Actions didn't run at all here. GHA has a lot of random failures the last couple of weeks, sometimes CI doesn't run at all. Also a problem, but likely nothing we can do anything about and unrelated to the maintainers.
-
-Will further look into it.
+(`pantheon.granite` only supports `lib.platforms.linux`)

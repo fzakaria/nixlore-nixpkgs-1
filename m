@@ -1,17 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "cideM" <cideM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] docling: init at 2.17.0
-Date: Sun, 02 Feb 2025 13:57:17 +0000
-Message-ID: <359783.c2629407305@nixpkgs.nixlore.dev>
-In-Reply-To: <359783@nixpkgs.nixlore.dev>
-References: <359783@nixpkgs.nixlore.dev>
+Subject: Re: Git output uncolored, unscrollable
+Date: Sun, 02 Feb 2025 20:59:55 +0000
+Message-ID: <359826.c2629552957@nixpkgs.nixlore.dev>
+In-Reply-To: <359826@nixpkgs.nixlore.dev>
+References: <359826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359783#issuecomment-2629407305
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359826#issuecomment-2629552957
+X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The other way around makes more sense i think to have the module in the module and then have a topythonapplication
-
-I didnt know it was a module as well, noted !
+This has been fixed in the meantime

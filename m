@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.json-stream: 2.3.2 -> 2.3.3
-Date: Sat, 01 Feb 2025 16:41:14 +0000
-Message-ID: <373396.merged.1738428074@nixpkgs.nixlore.dev>
-In-Reply-To: <373396@nixpkgs.nixlore.dev>
-References: <373396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cffi: disable checks for `pkgsLLVM` build
+Date: Sun, 02 Feb 2025 03:47:18 +0000
+Message-ID: <373301.r2588453577@nixpkgs.nixlore.dev>
+In-Reply-To: <373301@nixpkgs.nixlore.dev>
+References: <373301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373396
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373301#pullrequestreview-2588453577
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9828aea0e2211814ae956bfc7652c1ba30330bbe.
+Approved.
+
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

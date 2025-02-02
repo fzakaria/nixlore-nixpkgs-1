@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-cli: 2024.12.0 -> 2025.1.2
-Date: Sun, 02 Feb 2025 22:56:38 +0000
-Message-ID: <378937.c2629600329@nixpkgs.nixlore.dev>
-In-Reply-To: <378937@nixpkgs.nixlore.dev>
-References: <378937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: disable hardening for embedded (kernel=none) targets
+Date: Sun, 02 Feb 2025 22:58:09 +0000
+Message-ID: <378825.c2629600796@nixpkgs.nixlore.dev>
+In-Reply-To: <378825@nixpkgs.nixlore.dev>
+References: <378825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378937#issuecomment-2629600329
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378825#issuecomment-2629600796
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build fails. See [recent vaultwarden changes](https://github.com/NixOS/nixpkgs/pull/376765) for a possible fix.
+@midnightveil Thank you! I do this all the time for embedded targets, this is a net positive in usability of Nix for niche target environments

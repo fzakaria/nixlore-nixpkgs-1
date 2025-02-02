@@ -1,57 +1,40 @@
-From: "midnightveil" <midnightveil@users.noreply.github.com>
+From: "midnightveil" <midnight@trainwit.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stdenv: disable hardening for embedded (kernel=none) targets
-Date: Sun, 02 Feb 2025 13:56:05 +0000
-Message-ID: <378825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stdenv: disable hardening for embedded (kernel=none) targets
+Date: Sun, 02 Feb 2025 13:56:06 +0000
+Message-ID: <378825.patch.8545b2e594c8@nixpkgs.nixlore.dev>
+In-Reply-To: <378825@nixpkgs.nixlore.dev>
+References: <378825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378825/commits/8545b2e594c8d8a82dfe248e186e980f99a8f272
 X-GitHub-Login: midnightveil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A very partial fix for [#18995]. This should make the relatively common case of embedded targets Just Work™, since these systems rarely are setup in the standard way.
+A very partial fix for [#18995]. This should make the relatively
+common case of embedded targets Just Work™, since these systems rarely
+are setup in the standard way.
 
-I've often seen __stack__chk failures when building for embedded systems, enabling this should make these architectures usable without needing to do crimes in nix shells / build environments.
+I've often seen __stack__chk failures when building for embedded systems,
+enabling this should make these architectures usable without needing
+to do crimes in nix shells / build environments.
 
 [#18995]: https://github.com/NixOS/nixpkgs/issues/18995
-
 ---
+ pkgs/stdenv/generic/make-derivation.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-**DRAFT**, because I need to make sure this works as expected, i.e. I can build things without adding `hardeningDisable` to nix-shells for embedded work.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-cc @wucke13 since this might be of shared interest
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378825
-base-commit: bc411b49876461723c419c8dacf160aa551b374d
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 2e0322970289..f1081ce4bbcc 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -451,7 +451,7 @@ else let
+       inherit enableParallelBuilding;
+       enableParallelChecking = attrs.enableParallelChecking or true;
+       enableParallelInstalling = attrs.enableParallelInstalling or true;
+-    } // optionalAttrs (hardeningDisable != [] || hardeningEnable != [] || stdenv.hostPlatform.isMusl) {
++    } // optionalAttrs (hardeningDisable != [] || hardeningEnable != [] || stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isNone) {
+       NIX_HARDENING_ENABLE = builtins.concatStringsSep " " enabledHardeningOptions;
+     } // optionalAttrs (stdenv.hostPlatform.isx86_64 && stdenv.hostPlatform ? gcc.arch) {
+       requiredSystemFeatures = attrs.requiredSystemFeatures or [] ++ [ "gccarch-${stdenv.hostPlatform.gcc.arch}" ];

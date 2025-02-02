@@ -1,27 +1,19 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] valhalla: 3.4.0 -> 3.5.1
-Date: Sun, 02 Feb 2025 19:15:21 +0000
-Message-ID: <375449.rc1938558367@nixpkgs.nixlore.dev>
-In-Reply-To: <375449.rc1938495771@nixpkgs.nixlore.dev>
-References: <375449@nixpkgs.nixlore.dev> <375449.rc1938495771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: Fix locale archive path
+Date: Sun, 02 Feb 2025 19:21:56 +0000
+Message-ID: <375062.c2629521853@nixpkgs.nixlore.dev>
+In-Reply-To: <375062@nixpkgs.nixlore.dev>
+References: <375062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375449#discussion_r1938558367
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375062#issuecomment-2629521853
+X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/valhalla/default.nix b/pkgs/development/libraries/valhalla/default.nix
-> @@ -59,34 +47,27 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    "-DENABLE_BENCHMARKS=OFF"
-> -  ];
-> -
-> -  env.NIX_CFLAGS_COMPILE = toString [
-> -    # Needed for date submodule with GCC 12 https://github.com/HowardHinnant/date/issues/750
-> -    "-Wno-error=stringop-overflow"
-> +    "-DENABLE_SINGLE_FILES_WERROR=OFF"
-> +    "-DPREFER_EXTERNAL_DEPS=ON"
+Don't think this is a good way to do it. On NixOS, not a single thing touches `/usr` except `/usr/bin/env`.
 
-I don't want to spend time arguing over this, so I accept the suggestion.
+I also don't think it would break functionality for a lot of non-nixos users, as they can't be running `systemd` from nix. So they might as well use their native `localectl` implementation.
+
+The proper way to fix it is to upstream a fix into systemd. I know that would take a lot of time, so I think patching systemd is a better solution.

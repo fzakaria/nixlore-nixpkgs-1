@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.strip-tags: Init at 0.5.1
-Date: Sun, 02 Feb 2025 21:38:58 +0000
-Message-ID: <375957.rc1938585742@nixpkgs.nixlore.dev>
-In-Reply-To: <375957.patch.3442181eb988@nixpkgs.nixlore.dev>
-References: <375957@nixpkgs.nixlore.dev> <375957.patch.3442181eb988@nixpkgs.nixlore.dev>
+Date: Sun, 02 Feb 2025 21:45:04 +0000
+Message-ID: <375957.rc1938587377@nixpkgs.nixlore.dev>
+In-Reply-To: <375957.rc1938585742@nixpkgs.nixlore.dev>
+References: <375957@nixpkgs.nixlore.dev> <375957.rc1938585742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375957#discussion_r1938585742
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375957#discussion_r1938587377
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +    pyyaml
 > +  ];
 
-```suggestion
-    pyyaml
-    versionCheckHook
-  ];
-  versionCheckProgramArg = [ "--version" ];
-
+I should have figured out that `versionCheckHook` wouldn't work automagically without some setting up first. Have confirmed that I see
 ```
+Successfully managed to find version 0.5.1 in the output of the command /nix/store/j1553bf5g4nz1k7cwpcpil3ck35v4631-strip-tags-0.5.1/bin/strip-tags --version
+strip-tags, version 0.5.1
+```
+in the output now. Thank you for the guidance!

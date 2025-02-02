@@ -1,55 +1,15 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_python312Packages.nvidia-ml-py_12.560.30_?= =?utf-8?q?=E2=86=92_12.570.86?=
-Date: Sun, 02 Feb 2025 22:11:26 +0000
-Message-ID: <378954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.django-registration: remove (incorrect) disabled attribute
+Date: Sun, 02 Feb 2025 22:12:58 +0000
+Message-ID: <378944.merged.1738534378@nixpkgs.nixlore.dev>
+In-Reply-To: <378944@nixpkgs.nixlore.dev>
+References: <378944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378954
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378944
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (25.05)
-
-### Package name
-
-python312Packages.nvidia-ml-py
-
-### Upstream version
-
-12.570.86
-
-### Nixpkgs version
-
-12.560.30
-
-### Changelog
-
-_No response_
-
-### Notify maintainers
-
-@GaetanLepage 
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/378954
+Merged into master as 2703e51ab5fe34f0124d6241a61580302820d2ec.

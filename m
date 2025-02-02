@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.azure-mgmt-compute: 33.1.0 -> 34.0.0
-Date: Sun, 02 Feb 2025 09:45:23 +0000
-Message-ID: <377733.closed.1738489523@nixpkgs.nixlore.dev>
-In-Reply-To: <377733@nixpkgs.nixlore.dev>
-References: <377733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.sonarlint-nvim: init at 0-unstable-2025-04-18
+Date: Sun, 02 Feb 2025 10:00:59 +0000
+Message-ID: <377720.r2588512753@nixpkgs.nixlore.dev>
+In-Reply-To: <377720@nixpkgs.nixlore.dev>
+References: <377720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377733
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377720#pullrequestreview-2588512753
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+Also, all new non-github plugins should go to `pkgs/applications/editors/vim/plugins/non-generated` (#376366)

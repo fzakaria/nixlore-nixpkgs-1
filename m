@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresqlPackages: enable strictDeps
-Date: Sun, 02 Feb 2025 09:50:16 +0000
-Message-ID: <378482.merged.1738489816@nixpkgs.nixlore.dev>
-In-Reply-To: <378482@nixpkgs.nixlore.dev>
-References: <378482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpython: patch CVE-2025-0938
+Date: Sun, 02 Feb 2025 09:58:37 +0000
+Message-ID: <378410.r2588512313@nixpkgs.nixlore.dev>
+In-Reply-To: <378410@nixpkgs.nixlore.dev>
+References: <378410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378482
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378410#pullrequestreview-2588512313
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34949ce0c867a5cb5ba39fefad13b38754f3ed4a.
+Approved.
+
+LGTM
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

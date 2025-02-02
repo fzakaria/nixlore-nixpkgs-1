@@ -1,12 +1,12 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.yeelight: 0.7.14 -> 0.7.16
-Date: Sun, 02 Feb 2025 04:34:37 +0000
-Message-ID: <378629.c2629238611@nixpkgs.nixlore.dev>
-In-Reply-To: <378629@nixpkgs.nixlore.dev>
-References: <378629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.yfinance: 0.2.51 -> 0.2.52
+Date: Sun, 02 Feb 2025 04:34:39 +0000
+Message-ID: <378628.c2629238617@nixpkgs.nixlore.dev>
+In-Reply-To: <378628@nixpkgs.nixlore.dev>
+References: <378628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378629#issuecomment-2629238611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378628#issuecomment-2629238617
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 378629`
+Command: `nixpkgs-review pr 378628`
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 6 packages built:
 
-- home-assistant-component-tests.yeelight
-- python312Packages.yeelight
-- python312Packages.yeelight.dist
-- python313Packages.yeelight
-- python313Packages.yeelight.dist
+- cgt-calc
+- cgt-calc.dist
+- python312Packages.yfinance
+- python312Packages.yfinance.dist
+- python313Packages.yfinance
+- python313Packages.yfinance.dist

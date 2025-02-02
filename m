@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "traxys" <traxys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] discord: bump all versions
-Date: Sun, 02 Feb 2025 22:45:11 +0000
-Message-ID: <378861.c2629593785@nixpkgs.nixlore.dev>
-In-Reply-To: <378861@nixpkgs.nixlore.dev>
-References: <378861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fittrackee: 0.8.12 -> 0.9.1
+Date: Sun, 02 Feb 2025 22:47:16 +0000
+Message-ID: <378955.c2629594574@nixpkgs.nixlore.dev>
+In-Reply-To: <378955@nixpkgs.nixlore.dev>
+References: <378955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378861#issuecomment-2629593785
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378955#issuecomment-2629594574
+X-GitHub-Login: traxys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #378961
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378955`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fittrackee
+- fittrackee.dist

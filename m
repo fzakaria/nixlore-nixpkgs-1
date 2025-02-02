@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eigenlayer: 0.11.0 -> 0.11.1
-Date: Sun, 02 Feb 2025 14:26:59 +0000
-Message-ID: <378727.merged.1738506419@nixpkgs.nixlore.dev>
-In-Reply-To: <378727@nixpkgs.nixlore.dev>
-References: <378727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/homepage-dashboard: fix links
+Date: Sun, 02 Feb 2025 14:27:37 +0000
+Message-ID: <378728.c2629418744@nixpkgs.nixlore.dev>
+In-Reply-To: <378728@nixpkgs.nixlore.dev>
+References: <378728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378727
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378728#issuecomment-2629418744
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13edb4fa626b49e5b0c34070187f84b0ded5e81e.
+Successfully created backport PR for `release-24.11`:
+- #378835

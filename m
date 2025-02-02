@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] treewide: use `writableTmpDirAsHomeHook`
-Date: Sun, 02 Feb 2025 17:59:23 +0000
-Message-ID: <378110.rc1938545468@nixpkgs.nixlore.dev>
+Date: Sun, 02 Feb 2025 18:09:29 +0000
+Message-ID: <378110.rc1938546985@nixpkgs.nixlore.dev>
 In-Reply-To: <378110.rc1938520746@nixpkgs.nixlore.dev>
 References: <378110@nixpkgs.nixlore.dev> <378110.rc1938520746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110#discussion_r1938545468
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110#discussion_r1938546985
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    writableTmpDirAsHomeHook
 > +  ];
 
-What can I do to fix the issue as it should be?
+At least we know that the issue is not `writableTmpDirAsHomeHook`-specific. How about consulting the infrastructure people?

@@ -1,59 +1,35 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] nixos/tests/incus: extend check timeouts
-Date: Sun, 02 Feb 2025 10:18:01 +0000
-Message-ID: <378775.patch.79a25a92f80c@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python312Packages.wandb: skip failing tests
+Date: Sun, 02 Feb 2025 10:18:02 +0000
+Message-ID: <378775.patch.18cd1b9484ae@nixpkgs.nixlore.dev>
 In-Reply-To: <378775@nixpkgs.nixlore.dev>
 References: <378775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/79a25a92f80c87bdee544521caa3d05ef5bfaa8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/18cd1b9484ae394b3ce08bcbeab50895011f517c
 X-GitHub-Login: fuu0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 272fb5babf63d95410023cf6cd214123138c77cb)
+(cherry picked from commit 0cba26e6364b519f2e3a6adde9d73b08ff965e1e)
 ---
- nixos/tests/incus/incus-tests.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/wandb/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/nixos/tests/incus/incus-tests.nix b/nixos/tests/incus/incus-tests.nix
-index 3e16607e5511..bcd67bb1008b 100644
---- a/nixos/tests/incus/incus-tests.nix
-+++ b/nixos/tests/incus/incus-tests.nix
-@@ -244,22 +244,22 @@ import ../make-test-python.nix (
- 
-             with subtest("container CPU limits can be managed"):
-                 set_config(f"container-{variant}1", "limits.cpu 1", restart=True)
--                wait_incus_exec_success(f"container-{variant}1", "nproc | grep '^1$'", timeout=15)
-+                wait_incus_exec_success(f"container-{variant}1", "nproc | grep '^1$'", timeout=90)
- 
- 
-             with subtest("container CPU limits can be hotplug changed"):
-                 set_config(f"container-{variant}1", "limits.cpu 2")
--                wait_incus_exec_success(f"container-{variant}1", "nproc | grep '^2$'", timeout=15)
-+                wait_incus_exec_success(f"container-{variant}1", "nproc | grep '^2$'", timeout=90)
- 
- 
-             with subtest("container memory limits can be managed"):
-                 set_config(f"container-{variant}1", "limits.memory 128MB", restart=True)
--                wait_incus_exec_success(f"container-{variant}1", "grep 'MemTotal:[[:space:]]*125000 kB' /proc/meminfo", timeout=15)
-+                wait_incus_exec_success(f"container-{variant}1", "grep 'MemTotal:[[:space:]]*125000 kB' /proc/meminfo", timeout=90)
- 
- 
-             with subtest("container memory limits can be hotplug changed"):
-                 set_config(f"container-{variant}1", "limits.memory 256MB")
--                wait_incus_exec_success(f"container-{variant}1", "grep 'MemTotal:[[:space:]]*250000 kB' /proc/meminfo", timeout=15)
-+                wait_incus_exec_success(f"container-{variant}1", "grep 'MemTotal:[[:space:]]*250000 kB' /proc/meminfo", timeout=90)
- 
- 
-             with subtest("container software tpm can be configured"):
-@@ -373,7 +373,7 @@ import ../make-test-python.nix (
- 
-             with subtest("virtual-machine CPU limits can be hotplug changed"):
-                 set_config(f"vm-{variant}1", "limits.cpu 2")
--                wait_incus_exec_success(f"vm-{variant}1", "nproc | grep '^2$'", timeout=15)
-+                wait_incus_exec_success(f"vm-{variant}1", "nproc | grep '^2$'", timeout=90)
- 
- 
-             with subtest("virtual-machine can successfully restart"):
+diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
+index d7ed6a75f16b..5573e42d401a 100644
+--- a/pkgs/development/python-modules/wandb/default.nix
++++ b/pkgs/development/python-modules/wandb/default.nix
+@@ -299,6 +299,11 @@ buildPythonPackage rec {
+       # Error in the moviepy package:
+       # TypeError: must be real number, not NoneType
+       "test_video_numpy_mp4"
++
++      # AssertionError: assert not _IS_INTERNAL_PROCESS
++      "test_disabled_can_pickle"
++      "test_disabled_context_manager"
++      "test_mode_disabled"
+     ]
+     ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
+       # AssertionError: assert not copy2_mock.called

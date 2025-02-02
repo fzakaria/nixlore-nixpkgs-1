@@ -1,52 +1,54 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "Sergei Zimmerman" <145775305+xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rzip: fix build
-Date: Sun, 02 Feb 2025 10:24:09 +0000
-Message-ID: <378777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rzip: fix build
+Date: Sun, 02 Feb 2025 10:24:10 +0000
+Message-ID: <378777.patch.17c1a57c962e@nixpkgs.nixlore.dev>
+In-Reply-To: <378777@nixpkgs.nixlore.dev>
+References: <378777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378777/commits/17c1a57c962eccb76649c61697a234e503ed324c
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The pregenerated configure script is too old and fails with:
+
 ```
 configure:658:1: error: return type defaults to 'int' [-Wimplicit-int]
   658 | main(){return(0);}
 ```
-Fixes https://github.com/NixOS/nixpkgs/issues/370348.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/rz/rzip/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378777
-base-commit: 7abfe415360545836eded3dc9a4ebe08e637fd1c
+diff --git a/pkgs/by-name/rz/rzip/package.nix b/pkgs/by-name/rz/rzip/package.nix
+index cd2c4b42ba7a..b1bb25c7fb24 100644
+--- a/pkgs/by-name/rz/rzip/package.nix
++++ b/pkgs/by-name/rz/rzip/package.nix
+@@ -4,6 +4,7 @@
+   fetchurl,
+   fetchpatch,
+   bzip2,
++  autoreconfHook,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -14,6 +15,8 @@ stdenv.mkDerivation rec {
+     url = "mirror://samba/rzip/rzip-${version}.tar.gz";
+     sha256 = "4bb96f4d58ccf16749ed3f836957ce97dbcff3e3ee5fd50266229a48f89815b7";
+   };
++
++  nativeBuildInputs = [ autoreconfHook ];
+   buildInputs = [ bzip2 ];
+ 
+   patches = [
+@@ -24,8 +27,6 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=implicit-int";
+-
+   meta = with lib; {
+     homepage = "https://rzip.samba.org/";
+     description = "Compression program";

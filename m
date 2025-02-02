@@ -1,19 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fenics: pin boost186, add patches
-Date: Sun, 02 Feb 2025 14:07:47 +0000
-Message-ID: <375132.r2588562604@nixpkgs.nixlore.dev>
-In-Reply-To: <375132@nixpkgs.nixlore.dev>
-References: <375132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] valhalla: 3.4.0 -> 3.5.1
+Date: Sun, 02 Feb 2025 14:14:32 +0000
+Message-ID: <375449.rc1938502145@nixpkgs.nixlore.dev>
+In-Reply-To: <375449.rc1938495771@nixpkgs.nixlore.dev>
+References: <375449@nixpkgs.nixlore.dev> <375449.rc1938495771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375132#pullrequestreview-2588562604
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375449#discussion_r1938502145
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/valhalla/default.nix b/pkgs/development/libraries/valhalla/default.nix
+> @@ -59,34 +47,27 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    "-DENABLE_BENCHMARKS=OFF"
+> -  ];
+> -
+> -  env.NIX_CFLAGS_COMPILE = toString [
+> -    # Needed for date submodule with GCC 12 https://github.com/HowardHinnant/date/issues/750
+> -    "-Wno-error=stringop-overflow"
+> +    "-DENABLE_SINGLE_FILES_WERROR=OFF"
+> +    "-DPREFER_EXTERNAL_DEPS=ON"
 
-Thanks, LGTM
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+It adds extra work for the evaluator tho. Why should we introduce this downside when there is no upside?

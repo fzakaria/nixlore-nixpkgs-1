@@ -1,45 +1,37 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] precice: fix boost 1.87 compat
-Date: Sun, 02 Feb 2025 16:26:26 +0000
-Message-ID: <378870.patch.0a9f9e1c6191@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] precice: use lib.cmake* for cmake flags
+Date: Sun, 02 Feb 2025 16:26:27 +0000
+Message-ID: <378870.patch.2e71cf50505d@nixpkgs.nixlore.dev>
 In-Reply-To: <378870@nixpkgs.nixlore.dev>
 References: <378870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378870/commits/0a9f9e1c61915d19091723d4355e6febdbb6043e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378870/commits/2e71cf50505deb784d3d2e47226416e852b24f77
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/precice/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/pr/precice/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/pr/precice/package.nix b/pkgs/by-name/pr/precice/package.nix
-index 2f5572a2eab7..115e9a0d68d7 100644
+index 115e9a0d68d7..215ffeb69804 100644
 --- a/pkgs/by-name/pr/precice/package.nix
 +++ b/pkgs/by-name/pr/precice/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   cmake,
-   gcc,
-   boost,
-@@ -24,6 +25,14 @@ stdenv.mkDerivation rec {
-     hash = "sha256-KpmcQj8cv5V5OXCMhe2KLTsqUzKWtTeQyP+zg+Y+yd0=";
-   };
+@@ -34,10 +34,10 @@ stdenv.mkDerivation rec {
+   ];
  
-+  patches = lib.optionals (!lib.versionOlder "3.1.2" version) [
-+    (fetchpatch {
-+      name = "boost-187-fixes.patch";
-+      url = "https://github.com/precice/precice/commit/23788e9eeac49a2069e129a0cb1ac846e8cbeb9f.patch";
-+      hash = "sha256-Z8qOGOkXoCui8Wy0H/OeE+NaTDvyRuPm2A+VJKtjH4s=";
-+    })
-+  ];
-+
    cmakeFlags = [
-     "-DPRECICE_PETScMapping=OFF"
-     "-DBUILD_SHARED_LIBS=ON"
+-    "-DPRECICE_PETScMapping=OFF"
+-    "-DBUILD_SHARED_LIBS=ON"
+-    "-DPYTHON_LIBRARIES=${python3.libPrefix}"
+-    "-DPYTHON_INCLUDE_DIR=${python3}/include/${python3.libPrefix}"
++    (lib.cmakeBool "PRECICE_PETScMapping" false)
++    (lib.cmakeBool "BUILD_SHARED_LIBS" true)
++    (lib.cmakeFeature "PYTHON_LIBRARIES" python3.libPrefix)
++    (lib.cmakeFeature "PYTHON_INCLUDE_DIR" "${python3}/include/${python3.libPrefix}")
+   ];
+ 
+   env.NIX_CFLAGS_COMPILE = toString (

@@ -1,32 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 285 -> 287
-Date: Sun, 02 Feb 2025 07:09:30 +0000
-Message-ID: <376528.c2629275140@nixpkgs.nixlore.dev>
-In-Reply-To: <376528@nixpkgs.nixlore.dev>
-References: <376528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immer: 0.8.0 -> 0.8.1; add update script
+Date: Sun, 02 Feb 2025 11:58:03 +0000
+Message-ID: <376457.rc1938474116@nixpkgs.nixlore.dev>
+In-Reply-To: <376457.patch.0805e5aaac13@nixpkgs.nixlore.dev>
+References: <376457@nixpkgs.nixlore.dev> <376457.patch.0805e5aaac13@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376528#issuecomment-2629275140
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376457#discussion_r1938474116
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/im/immer/package.nix b/pkgs/by-name/im/immer/package.nix
+> @@ -1,25 +1,33 @@
+> [...]
+> +    tag = "v${version}";
+> +    hash = "sha256-Tyj2mNyLhrcFNQEn4xHC8Gz7/jtA4Dnkjtk8AAXJEw8=";
+>    };
+>  
+> -  nativeBuildInputs = [ cmake ];
+> +  nativeBuildInputs = [
+> +    cmake
+> +    catch2
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 376528`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- diffoscopeMinimal
-- diffoscopeMinimal.dist
-- diffoscopeMinimal.man
-- garble
+You need to add catch2 to `buildInputs` too, otherwise the build will fail for `strictDeps = true`. (#178468)

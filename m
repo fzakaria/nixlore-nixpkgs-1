@@ -1,76 +1,85 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.giving: init at 0.3.6
-Date: Sun, 02 Feb 2025 21:39:56 +0000
-Message-ID: <378941.patch.54cf86fd2cb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.jurigged: init at 0.4.1
+Date: Sun, 02 Feb 2025 21:39:57 +0000
+Message-ID: <378941.patch.fec459d042cf@nixpkgs.nixlore.dev>
 In-Reply-To: <378941@nixpkgs.nixlore.dev>
 References: <378941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378941/commits/54cf86fd2cb0d535cff4d5bc9d9e1f0a393728a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378941/commits/fec459d042cfba39b8907697fcf23168ba40195a
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/giving/default.nix         | 37 +++++++++++++++++++
+ .../python-modules/jurigged/default.nix       | 46 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/giving/default.nix
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jurigged/default.nix
 
-diff --git a/pkgs/development/python-modules/giving/default.nix b/pkgs/development/python-modules/giving/default.nix
+diff --git a/pkgs/development/python-modules/jurigged/default.nix b/pkgs/development/python-modules/jurigged/default.nix
 new file mode 100644
-index 000000000000..41ee9c8f6162
+index 000000000000..58be5497d9bd
 --- /dev/null
-+++ b/pkgs/development/python-modules/giving/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/jurigged/default.nix
+@@ -0,0 +1,46 @@
 +{
 +  lib,
 +  buildPythonPackage,
++  pythonAtLeast,
 +  fetchPypi,
-+  asttokens,
++  blessed,
++  codefind,
++  giving,
 +  hatchling,
-+  reactivex,
-+  varname,
++  ovld,
++  pygments,
++  rich,
++  watchdog,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "giving";
-+  version = "0.4.3";
++  pname = "jurigged";
++  version = "0.6.0";
 +  format = "pyproject";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-M3J/sFJfXZJyV8aOewJFx4n567nOY+QgwG5Aa+8KxsI=";
++    hash = "sha256-MB045JdHSr0nwpBuP3ThrSaDZ3HRMQjGzNjANZizXTo=";
 +  };
 +
 +  build-system = [ hatchling ];
 +
 +  dependencies = [
-+    asttokens
-+    reactivex
-+    varname
++    blessed
++    codefind
++    giving
++    ovld
++    pygments
++    rich
++    watchdog
 +  ];
 +
-+  pythonImportsCheck = [ "giving" ];
++  pythonImportsCheck = [ "jurigged" ];
 +
 +  meta = {
-+    description = "Reactive logging";
-+    homepage = "https://github.com/breuleux/giving";
++    description = "Hot reloading for Python";
++    homepage = "https://github.com/breuleux/jurigged";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ veprbl ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f0bb917d4e2d..3ac66f4eb621 100644
+index 3ac66f4eb621..edb09a75f622 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5339,6 +5339,8 @@ self: super: with self; {
+@@ -6898,6 +6898,8 @@ self: super: with self; {
  
-   glymur = callPackage ../development/python-modules/glymur { };
+   jupytext = callPackage ../development/python-modules/jupytext { };
  
-+  giving = callPackage ../development/python-modules/giving { };
++  jurigged = callPackage ../development/python-modules/jurigged { };
 +
-   gmpy2 = callPackage ../development/python-modules/gmpy2 { };
+   justbackoff = callPackage ../development/python-modules/justbackoff { };
  
-   gmpy = callPackage ../development/python-modules/gmpy { };
+   justbases = callPackage ../development/python-modules/justbases { };

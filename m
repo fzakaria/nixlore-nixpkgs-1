@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-judge: 1.8.5 -> 1.8.6
-Date: Sun, 02 Feb 2025 19:32:50 +0000
-Message-ID: <376967.closed.1738524770@nixpkgs.nixlore.dev>
-In-Reply-To: <376967@nixpkgs.nixlore.dev>
-References: <376967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firebase-tools: 13.29.1 -> 13.29.2
+Date: Sun, 02 Feb 2025 20:10:46 +0000
+Message-ID: <376801.c2629537563@nixpkgs.nixlore.dev>
+In-Reply-To: <376801@nixpkgs.nixlore.dev>
+References: <376801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376967
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376801#issuecomment-2629537563
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks for the merge. Sorry I missed your requests for the version bump -- I was still asleep!

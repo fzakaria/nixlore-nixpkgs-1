@@ -1,30 +1,15 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] diebahn: 2.7.2 -> 2.7.3
-Date: Sun, 02 Feb 2025 04:02:06 +0000
-Message-ID: <378718.r2588454655@nixpkgs.nixlore.dev>
+Date: Sun, 02 Feb 2025 04:02:23 +0000
+Message-ID: <378718.merged.1738468943@nixpkgs.nixlore.dev>
 In-Reply-To: <378718@nixpkgs.nixlore.dev>
 References: <378718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378718#pullrequestreview-2588454655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378718
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 378718`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- diebahn
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+Merged into master as 4694fa695ce7195446b07d507c2f1ffe3b3037fc.

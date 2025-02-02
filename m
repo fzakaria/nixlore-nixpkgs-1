@@ -1,60 +1,66 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python3Packages.langgraph: 0.2.56 -> 0.2.70
-Date: Sun, 02 Feb 2025 23:49:03 +0000
-Message-ID: <378968.patch.417aac8ea5d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.langgraph-sdk: 0.1.46 -> 0.1.51
+Date: Sun, 02 Feb 2025 23:49:04 +0000
+Message-ID: <378968.patch.40b72309ebcb@nixpkgs.nixlore.dev>
 In-Reply-To: <378968@nixpkgs.nixlore.dev>
 References: <378968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378968/commits/417aac8ea5d4dd4c7a6590c67b39362d4f749812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378968/commits/40b72309ebcbaf7116fbd1c1ffd4390645873d03
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/langchain-ai/langgraph/releases/tag/0.2.70
 ---
- .../python-modules/langgraph/default.nix         | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ .../python-modules/langgraph-sdk/default.nix           | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langgraph/default.nix b/pkgs/development/python-modules/langgraph/default.nix
-index 251da435a1ee..c2a4326df3d2 100644
---- a/pkgs/development/python-modules/langgraph/default.nix
-+++ b/pkgs/development/python-modules/langgraph/default.nix
-@@ -35,14 +35,14 @@
+diff --git a/pkgs/development/python-modules/langgraph-sdk/default.nix b/pkgs/development/python-modules/langgraph-sdk/default.nix
+index beadf9aedf71..71a8e443c88d 100644
+--- a/pkgs/development/python-modules/langgraph-sdk/default.nix
++++ b/pkgs/development/python-modules/langgraph-sdk/default.nix
+@@ -10,6 +10,7 @@
+   httpx,
+   httpx-sse,
+   orjson,
++  typing-extensions,
+ 
+   # passthru
+   writeScript,
+@@ -17,14 +18,14 @@
  
  buildPythonPackage rec {
-   pname = "langgraph";
--  version = "0.2.56";
-+  version = "0.2.70";
+   pname = "langgraph-sdk";
+-  version = "0.1.43";
++  version = "0.1.51";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langgraph";
--    tag = version;
--    hash = "sha256-X/IMNEmggu9bSJFUaTohbFYxGZBguf+eFb3ObmQGplk=";
-+    tag = "${version}";
-+    hash = "sha256-Vz2ZoikEZuMvt3j9tvBIcXCwWSrCV8MI7x9PIHodl8Y=";
+     tag = "sdk==${version}";
+-    hash = "sha256-mG04V36Aa5Df5pUgr+xWej8i2XYx+O/N61sSzxwN9Go=";
++    hash = "sha256-BkwH9O59gG/OtnFWYEFe2WD0sIidptlkPACX9i7kCb8=";
    };
  
-   postgresqlTestSetupPost = ''
-@@ -112,12 +112,14 @@ buildPythonPackage rec {
-     # psycopg.errors.InsufficientPrivilege: permission denied to create database
-     "tests/test_pregel_async.py"
-     "tests/test_pregel.py"
-+    "tests/test_large_cases.py"
-+    "tests/test_large_cases_async.py"
+   sourceRoot = "${src.name}/libs/sdk-py";
+@@ -35,6 +36,7 @@ buildPythonPackage rec {
+     httpx
+     httpx-sse
+     orjson
++    typing-extensions
    ];
  
--  passthru.updateScript = langgraph-sdk.updateScript;
+   disabledTests = [ "test_aevaluate_results" ]; # Compares execution time to magic number
+@@ -54,9 +56,7 @@ buildPythonPackage rec {
+       nix-update --commit --version-regex 'checkpointpostgres==(.*)' python3Packages.langgraph-checkpoint-postgres
+       nix-update --commit --version-regex 'checkpointsqlite==(.*)' python3Packages.langgraph-checkpoint-sqlite
+     '';
 -
--  # multiple tags confuse the bulk updater
--  passthru.skipBulkUpdate = true;
-+  passthru = {
-+    inherit (langgraph-sdk) updateScript;
+-    # multiple tags confuse the bulk updater
+-    skipBulkUpdate = true;
 +    skipBulkUpdate = true; # Broken, see https://github.com/NixOS/nixpkgs/issues/379898
-+  };
+   };
  
    meta = {
-     description = "Build resilient language agents as graphs";

@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] separateDebugInfo: don't create broken symlinks
-Date: Sun, 02 Feb 2025 12:05:58 +0000
-Message-ID: <378316.rc1938475520@nixpkgs.nixlore.dev>
+Date: Sun, 02 Feb 2025 12:07:26 +0000
+Message-ID: <378316.rc1938475715@nixpkgs.nixlore.dev>
 In-Reply-To: <378316.rc1938474246@nixpkgs.nixlore.dev>
 References: <378316@nixpkgs.nixlore.dev> <378316.rc1938474246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378316#discussion_r1938475520
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378316#discussion_r1938475715
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +                # Also a create a symlink <original-name>.debug.
 > +                ln -sfn ".build-id/${id:0:2}/${id:2}.debug" "$dst/../$(basename "$i")"
 
-But like half of Nixpkgs requires on build failing if a shell command does
+https://github.com/NixOS/nixpkgs/blob/25f794db5887e7edf40afc3b1f0593d3d7de4ef8/pkgs/build-support/setup-hooks/separate-debug-info.sh#L51
+
+oops.

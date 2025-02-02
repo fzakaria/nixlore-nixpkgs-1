@@ -1,27 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs/top-level: make package sets composable (reapply)
-Date: Sun, 02 Feb 2025 21:08:46 +0000
-Message-ID: <376988.c2629555981@nixpkgs.nixlore.dev>
-In-Reply-To: <376988@nixpkgs.nixlore.dev>
-References: <376988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatcam: drop
+Date: Sun, 02 Feb 2025 21:20:35 +0000
+Message-ID: <376771.merged.1738531235@nixpkgs.nixlore.dev>
+In-Reply-To: <376771@nixpkgs.nixlore.dev>
+References: <376771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376988#issuecomment-2629555981
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376771
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This broke the `userborn-*` tests. They set `nixpkgs.hostPlatform = config.nixpkgs.hostPlatform` which doesn't work anymore. Setting it to `pkgs.stdenv.hostPlatform` also doesn't work, however.
-
-This seems to work for me:
-
-```nix
-          nixpkgs = {
-            hostPlatform = {
-              inherit (pkgs.stdenv.hostPlatform) system;
-            };
-          };
-```
-
-I can open a PR tomorrow, if you don't beat me to it, @nikstur.
+Merged into master as bcc3a9b0b6d74c8c555465cdf745ce45aa64e117.

@@ -1,19 +1,51 @@
-From: "midnightveil" <midnightveil@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: disable hardening for embedded (kernel=none) targets
-Date: Sun, 02 Feb 2025 23:01:54 +0000
-Message-ID: <378825.c2629602126@nixpkgs.nixlore.dev>
-In-Reply-To: <378825@nixpkgs.nixlore.dev>
-References: <378825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fittrackee: 0.8.12 -> 0.9.1
+Date: Sun, 02 Feb 2025 23:05:04 +0000
+Message-ID: <378955.c2629603404@nixpkgs.nixlore.dev>
+In-Reply-To: <378955@nixpkgs.nixlore.dev>
+References: <378955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378825#issuecomment-2629602126
-X-GitHub-Login: midnightveil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378955#issuecomment-2629603404
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @midnightveil Thank you! I do this all the time for embedded targets, this is a net positive in usability of Nix for niche target environments
+## `nixpkgs-review` result
 
-Yep, I know :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-~~I have a suspicion that it might need to be targetPlatform instead of hostPlatform (or that it might not work since the mkShell is usually a non-cross stdenv and might override the compiler)... unfortunately it rebuilds the universe since it modifies most of the target's packages which will take a while.~~ No, that's right, if we have a cross stdenv then we want hostPlatform. I've added a second commit which handles the cross-compiler case. (targetPlatform).
+Command: `nixpkgs-review pr 378955`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fittrackee
+- fittrackee.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fittrackee
+- fittrackee.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 2 packages failed to build:
+
+- fittrackee
+- fittrackee.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- fittrackee
+- fittrackee.dist

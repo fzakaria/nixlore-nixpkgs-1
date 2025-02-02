@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spdlog: 1.15.0 -> 1.15.1
-Date: Sun, 02 Feb 2025 18:53:32 +0000
-Message-ID: <378905.patch.d72d8e0f4736@nixpkgs.nixlore.dev>
-In-Reply-To: <378905@nixpkgs.nixlore.dev>
-References: <378905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.django-registration: init at 5.1.0
+Date: Sun, 02 Feb 2025 18:54:45 +0000
+Message-ID: <378904.rc1938554632@nixpkgs.nixlore.dev>
+In-Reply-To: <378904.patch.93342e3e44cb@nixpkgs.nixlore.dev>
+References: <378904@nixpkgs.nixlore.dev> <378904.patch.93342e3e44cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378905/commits/d72d8e0f4736c543ac1c39463c8ff3ad0d8dbc71
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378904#discussion_r1938554632
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spdlog/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/django-registration/default.nix b/pkgs/development/python-modules/django-registration/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  ];
+> +
+> +  pythonImportsCheck = [ "django_registration" ];
+> +
+> +  meta = {
+> +    changelog = "https://github.com/ubernostrum/django-registration/blob/${version}/docs/changelog.rst";
+> +    description = "User registration app for Django";
+> +    downloadPage = "https://github.com/ubernostrum/django-registration";
 
-diff --git a/pkgs/by-name/sp/spdlog/package.nix b/pkgs/by-name/sp/spdlog/package.nix
-index 802c8fe5f0d7..da33fbf60333 100644
---- a/pkgs/by-name/sp/spdlog/package.nix
-+++ b/pkgs/by-name/sp/spdlog/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "spdlog";
--  version = "1.15.0";
-+  version = "1.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "gabime";
-     repo  = "spdlog";
-     rev   = "v${version}";
--    hash  = "sha256-HCpnN28qWreg0NvL6Q9pfSSxOTHgV6glHt6P0FbH/Cw=";
-+    hash  = "sha256-4QZVCounDbtkP+58fejHGWjquWT3b03b9TNGs45dN7c=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Is this a replacement for `homepage` ?

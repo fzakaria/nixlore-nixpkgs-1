@@ -1,47 +1,105 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] new packages for vllm dependencies
-Date: Sun, 02 Feb 2025 10:59:01 +0000
-Message-ID: <378782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.compressed-tensors: init at 0.9.1
+Date: Sun, 02 Feb 2025 10:59:02 +0000
+Message-ID: <378782.patch.9abe16fad92d@nixpkgs.nixlore.dev>
+In-Reply-To: <378782@nixpkgs.nixlore.dev>
+References: <378782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378782/commits/9abe16fad92dfe378a511a10d638a4c667948325
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- extracted from https://github.com/NixOS/nixpkgs/pull/359609 and https://github.com/NixOS/nixpkgs/pull/351805
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../compressed-tensors/default.nix            | 66 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/python-modules/compressed-tensors/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378782
-base-commit: 8b564bb222b97252981b4c4fcd79659b4c8de40c
+diff --git a/pkgs/development/python-modules/compressed-tensors/default.nix b/pkgs/development/python-modules/compressed-tensors/default.nix
+new file mode 100644
+index 000000000000..450b87278c0c
+--- /dev/null
++++ b/pkgs/development/python-modules/compressed-tensors/default.nix
+@@ -0,0 +1,66 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  pydantic,
++  torch,
++  transformers,
++  nbconvert,
++  nbformat,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "compressed-tensors";
++  version = "0.9.1";
++  pyproject = true;
++
++  # Release on PyPI is missing the `utils` directory, which `setup.py` wants to import
++  src = fetchFromGitHub {
++    owner = "neuralmagic";
++    repo = pname;
++    tag = version;
++    hash = "sha256-AsbNFBvHxjiLl0T4JnQ5QrZdERUUYgS4iJvMRQytzN4=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    pydantic
++    torch
++    transformers
++  ];
++
++  doCheck = true;
++
++  pythonImportsCheck = [ "compressed_tensors" ];
++
++  nativeCheckInputs = [
++    nbconvert
++    nbformat
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # these try to download models from HF Hub
++    "test_get_observer_token_count"
++    "test_kv_cache_quantization"
++    "test_target_prioritization"
++    "test_load_compressed_sharded"
++    "test_save_compressed_model"
++    "test_apply_tinyllama_dynamic_activations"
++  ];
++
++  disabledTestPaths = [
++    # these try to download models from HF Hub
++    "tests/test_quantization/lifecycle/test_apply.py"
++  ];
++
++  meta = with lib; {
++    description = "A safetensors extension to efficiently store sparse quantized tensors on disk";
++    homepage = "https://github.com/neuralmagic/compressed-tensors";
++    license = licenses.asl20;
++    maintainers = [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5c3dce22e736..6aef54ccfe51 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2586,6 +2586,8 @@ self: super: with self; {
+ 
+   compressed-rtf = callPackage ../development/python-modules/compressed-rtf { };
+ 
++  compressed-tensors = callPackage ../development/python-modules/compressed-tensors { };
++
+   concurrent-log-handler = callPackage ../development/python-modules/concurrent-log-handler { };
+ 
+   conda = callPackage ../development/python-modules/conda { };

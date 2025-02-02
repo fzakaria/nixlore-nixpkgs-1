@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eigenlayer: 0.11.0 -> 0.11.1
-Date: Sun, 02 Feb 2025 04:29:47 +0000
-Message-ID: <378727.patch.d33d8fdcc813@nixpkgs.nixlore.dev>
-In-Reply-To: <378727@nixpkgs.nixlore.dev>
-References: <378727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.yfinance: 0.2.51 -> 0.2.52
+Date: Sun, 02 Feb 2025 04:30:21 +0000
+Message-ID: <378628.c2629237647@nixpkgs.nixlore.dev>
+In-Reply-To: <378628@nixpkgs.nixlore.dev>
+References: <378628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378727/commits/d33d8fdcc813ac9fe4b7bc5110c9011a5ee1c28b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378628#issuecomment-2629237647
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ei/eigenlayer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ei/eigenlayer/package.nix b/pkgs/by-name/ei/eigenlayer/package.nix
-index 9d14f03bbbb3..8602a70110ad 100644
---- a/pkgs/by-name/ei/eigenlayer/package.nix
-+++ b/pkgs/by-name/ei/eigenlayer/package.nix
-@@ -6,16 +6,16 @@
- }:
- buildGoModule rec {
-   pname = "eigenlayer";
--  version = "0.11.0";
-+  version = "0.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "Layr-Labs";
-     repo = "eigenlayer-cli";
-     rev = "v${version}";
--    hash = "sha256-NIie5x7gaveUFkKPP6BXtrFfnjYmwV0NbsTGufmMw1A=";
-+    hash = "sha256-CqEHf19Xup2p+pBRZQUnh+hapSJxgo26xz7WcAH4iQM=";
-   };
- 
--  vendorHash = "sha256-cKESs8W0q25KRlEPEqkcV7bMcknti28OkF/LmmZ0vO0=";
-+  vendorHash = "sha256-CUCxGSZ7NxCu3uQswp2mrcJClCTQtLnCvpO/KdKZAZo=";
- 
-   ldflags = ["-s" "-w"];
-   subPackages = ["cmd/eigenlayer"];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378628`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- cgt-calc
+- cgt-calc.dist
+- python312Packages.yfinance
+- python312Packages.yfinance.dist
+- python313Packages.yfinance
+- python313Packages.yfinance.dist

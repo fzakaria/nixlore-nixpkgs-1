@@ -1,85 +1,48 @@
-From: "ilys" <185637611+ilyist@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] discord: add option to install moonlight client mod Co-authored-by: DontEatOreo <57304299+DontEatOreo@users.noreply.github.com>
-Date: Sun, 02 Feb 2025 02:29:38 +0000
-Message-ID: <378711.patch.c13d37adc328@nixpkgs.nixlore.dev>
-In-Reply-To: <378711@nixpkgs.nixlore.dev>
-References: <378711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyprland: 0.47.1 -> 0.47.2
+Date: Sun, 02 Feb 2025 02:30:27 +0000
+Message-ID: <378712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378711/commits/c13d37adc3287dfd94e22aa085ac7b9b24f9c2f7
-X-GitHub-Login: ilyist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378712
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/discord/darwin.nix           | 13 +++++++++++++
- .../networking/instant-messengers/discord/linux.nix | 12 ++++++++++++
- 2 files changed, 25 insertions(+)
+Changelog: https://github.com/hyprwm/Hyprland/releases/tag/v0.47.2
+Diff: https://github.com/hyprwm/Hyprland/compare/v0.47.1...v0.47.2
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/darwin.nix b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-index e81f1f488c07..46ef6977cc75 100644
---- a/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-@@ -17,8 +17,14 @@
-   openasar,
-   withVencord ? false,
-   vencord,
-+  withMoonlight ? false,
-+  moonlight,
- }:
- 
-+assert lib.assertMsg (
-+  !(withMoonlight && withVencord)
-+) "discord: Moonlight and Vencord can not be enabled at the same time";
-+
- let
-   disableBreakingUpdates =
-     runCommand "disable-breaking-updates.py"
-@@ -72,6 +78,13 @@ stdenv.mkDerivation {
-       mkdir $out/Applications/${desktopName}.app/Contents/Resources/app.asar
-       echo '{"name":"discord","main":"index.js"}' > $out/Applications/${desktopName}.app/Contents/Resources/app.asar/package.json
-       echo 'require("${vencord}/patcher.js")' > $out/Applications/${desktopName}.app/Contents/Resources/app.asar/index.js
-+    ''
-+
-+    + lib.strings.optionalString withMoonlight ''
-+      mv $out/Applications/${desktopName}.app/Contents/Resources/app.asar $out/Applications/${desktopName}.app/Contents/Resources/_app.asar
-+      mkdir $out/Applications/${desktopName}.app/Contents/Resources/app.asar
-+      echo '{"name":"discord","main":"injector.js","private": true}' > $out/Applications/${desktopName}.app/Contents/Resources/app.asar/package.json
-+      echo 'require("${moonlight}/injector.js").inject(require("path").join(__dirname, "../_app.asar"));' > $out/Applications/${desktopName}.app/Contents/Resources/app.asar/injector.js
-     '';
- 
-   passthru = {
-diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-index a0870e86efcd..b513aa380489 100644
---- a/pkgs/applications/networking/instant-messengers/discord/linux.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-@@ -62,9 +62,15 @@
-   openasar,
-   withVencord ? false,
-   vencord,
-+  withMoonlight ? false,
-+  moonlight,
-   withTTS ? true,
- }:
- 
-+assert lib.assertMsg (
-+  !(withMoonlight && withVencord)
-+) "discord: Moonlight and Vencord can not be enabled at the same time";
-+
- let
-   disableBreakingUpdates =
-     runCommand "disable-breaking-updates.py"
-@@ -195,6 +201,12 @@ stdenv.mkDerivation rec {
-       mkdir $out/opt/${binaryName}/resources/app.asar
-       echo '{"name":"discord","main":"index.js"}' > $out/opt/${binaryName}/resources/app.asar/package.json
-       echo 'require("${vencord}/patcher.js")' > $out/opt/${binaryName}/resources/app.asar/index.js
-+    ''
-+    + lib.strings.optionalString withMoonlight ''
-+      mv $out/opt/${binaryName}/resources/app.asar $out/opt/${binaryName}/resources/_app.asar
-+      mkdir $out/opt/${binaryName}/resources/app
-+      echo '{"name":"discord","main":"injector.js","private": true}' > $out/opt/${binaryName}/resources/app/package.json
-+      echo 'require("${moonlight}/injector.js").inject(require("path").join(__dirname, "../_app.asar"));' > $out/opt/${binaryName}/resources/app/injector.js
-     '';
- 
-   desktopItem = makeDesktopItem {
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378712
+base-commit: b29c6f5a4a438b94ff5726d631752c402d2fe5ab

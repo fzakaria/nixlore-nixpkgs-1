@@ -1,13 +1,13 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] treewide: use `writableTmpDirAsHomeHook`
-Date: Sun, 02 Feb 2025 16:37:16 +0000
-Message-ID: <378110.rc1938530550@nixpkgs.nixlore.dev>
+Date: Sun, 02 Feb 2025 16:38:30 +0000
+Message-ID: <378110.rc1938530835@nixpkgs.nixlore.dev>
 In-Reply-To: <378110.rc1938520746@nixpkgs.nixlore.dev>
 References: <378110@nixpkgs.nixlore.dev> <378110.rc1938520746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110#discussion_r1938530550
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110#discussion_r1938530835
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    writableTmpDirAsHomeHook
 > +  ];
 
-> how do you explain this?
-
-Explain what? 😅
+When I use `nix log`, I see a failure. When I use `nix build`, I don't and everything is fine.

@@ -1,74 +1,32 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-connections: 47.0 -> 47.2.1
-Date: Sun, 02 Feb 2025 01:55:44 +0000
-Message-ID: <378704.patch.0589687252a9@nixpkgs.nixlore.dev>
-In-Reply-To: <378704@nixpkgs.nixlore.dev>
-References: <378704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: 1.32.0+k3s1 -> 1.32.1+k3s1
+Date: Sun, 02 Feb 2025 01:56:12 +0000
+Message-ID: <378666.r2588443651@nixpkgs.nixlore.dev>
+In-Reply-To: <378666@nixpkgs.nixlore.dev>
+References: <378666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378704/commits/0589687252a9f59dc38055ae6af0fc69903ed308
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378666#pullrequestreview-2588443651
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The GNOME connections project is experiencing an issue with publishing
-their releases: https://gitlab.gnome.org/GNOME/connections/-/issues/172
+Approved.
 
-Changes: https://gitlab.gnome.org/GNOME/connections/-/compare/47.2.1..47.0
+LGTM
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378666`
+
 ---
- pkgs/by-name/gn/gnome-connections/package.nix | 21 +++++++++----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/gn/gnome-connections/package.nix b/pkgs/by-name/gn/gnome-connections/package.nix
-index f5107d43db55..01dc51c7ee02 100644
---- a/pkgs/by-name/gn/gnome-connections/package.nix
-+++ b/pkgs/by-name/gn/gnome-connections/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchFromGitLab,
-   meson,
-   ninja,
-   pkg-config,
-@@ -20,13 +20,16 @@
-   gnome,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-connections";
--  version = "47.0";
-+  version = "47.2.1";
- 
--  src = fetchurl {
--    url = "mirror://gnome/sources/gnome-connections/${lib.versions.major version}/gnome-connections-${version}.tar.xz";
--    hash = "sha256-lT4jQ8C9SRawLtE6Ce8Rhv6WmSSSct/tuKI9ibQ3Lm0=";
-+  src = fetchFromGitLab {
-+    domain = "gitlab.gnome.org";
-+    owner = "GNOME";
-+    repo = "connections";
-+    rev = finalAttrs.version;
-+    hash = "sha256-myrh6m+z8tiAfuvYZlAwiARrbGK5Iu4gica0rJRgLWk=";
-   };
- 
-   nativeBuildInputs = [
-@@ -51,10 +54,6 @@ stdenv.mkDerivation rec {
-     gtk-frdp
-   ];
- 
--  passthru = {
--    updateScript = gnome.updateScript { packageName = "gnome-connections"; };
--  };
--
-   meta = with lib; {
-     homepage = "https://gitlab.gnome.org/GNOME/connections";
-     changelog = "https://gitlab.gnome.org/GNOME/connections/-/blob/${version}/NEWS?ref_type=tags";
-@@ -64,4 +63,4 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3Plus;
-     platforms = platforms.linux;
-   };
--}
-+})
+  :white_check_mark: 1 package built:
+
+- k3s
+
+Reviewed-by: wrmilling <wrmilling@users.noreply.github.com>

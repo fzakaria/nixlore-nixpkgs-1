@@ -1,19 +1,17 @@
-From: "klockeph" <klockeph@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Graphical install fails: error: attribute 'fileSystems."/boot".options' already defined
-Date: Sun, 02 Feb 2025 14:28:11 +0000
-Message-ID: <378836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flameshot: 12.1.0-unstable-2025-01-19 -> 12.1.0-unstable-2025-02-01
+Date: Sun, 02 Feb 2025 14:28:19 +0000
+Message-ID: <378719.r2588566738@nixpkgs.nixlore.dev>
+In-Reply-To: <378719@nixpkgs.nixlore.dev>
+References: <378719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378836
-X-GitHub-Login: klockeph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378719#pullrequestreview-2588566738
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Full log: https://termbin.com/mkiq
+Approved.
 
-I'm trying to install NixOS on a separate SSD as a dual boot option next to an existing Windows 11 (on a different SSD).
-My idea was to have 2 EFI partitions, one on each SSD. Maybe that is the issue?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/378836
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

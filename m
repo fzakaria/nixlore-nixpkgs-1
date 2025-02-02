@@ -1,15 +1,15 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryubing: 1.2.80 -> 1.2.81
-Date: Sun, 02 Feb 2025 19:54:01 +0000
-Message-ID: <378879.merged.1738526041@nixpkgs.nixlore.dev>
-In-Reply-To: <378879@nixpkgs.nixlore.dev>
-References: <378879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo,clippy,rustfmt,rustc: 1.84.0 -> 1.84.1
+Date: Sun, 02 Feb 2025 19:54:02 +0000
+Message-ID: <378783.c2629531787@nixpkgs.nixlore.dev>
+In-Reply-To: <378783@nixpkgs.nixlore.dev>
+References: <378783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378879
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378783#issuecomment-2629531787
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdc00ec0f2312f2a867d3bab182a5ac07417d071.
+Will need help with darwin builds.

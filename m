@@ -1,56 +1,27 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_vscode-runner_1.6.1_=E2=86=92_1.7.0?=
-Date: Sun, 02 Feb 2025 00:58:02 +0000
-Message-ID: <378696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alisthelper: init at 0.2.0-unstable-2025-01-04
+Date: Sun, 02 Feb 2025 01:00:20 +0000
+Message-ID: <378657.rc1938375211@nixpkgs.nixlore.dev>
+In-Reply-To: <378657.patch.445d9145ceea@nixpkgs.nixlore.dev>
+References: <378657@nixpkgs.nixlore.dev> <378657.patch.445d9145ceea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378696
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378657#discussion_r1938375211
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/by-name/al/alisthelper/package.nix b/pkgs/by-name/al/alisthelper/package.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +  };
+> +
+> +  meta = {
+> +    description = "Designed to simplify the use of the desktop version of alist";
+> +    homepage = "https://github.com/Xmarmalade/alisthelper";
+> +    mainProgram = "alisthelper";
+> +    license = with lib.licenses; [ gpl3Plus ];
+> +    maintainers = with lib.maintainers; [ ];
 
-- Unstable (25.05)
-
-### Package name
-
-vscode-runner
-
-### Upstream version
-
-1.7.0
-
-### Nixpkgs version
-
-1.6.1
-
-### Changelog
-
-https://github.com/Merrit/vscode-runner/releases/tag/v1.7.0
-
-### Notify maintainers
-
-@pinage404 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/378696
+add yourself as a maintainer or find someone to adopt it please

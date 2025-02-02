@@ -1,50 +1,343 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: systemd hardening in NixOS
-Date: Sun, 02 Feb 2025 21:04:59 +0000
-Message-ID: <377827.c2629554793@nixpkgs.nixlore.dev>
-In-Reply-To: <377827@nixpkgs.nixlore.dev>
-References: <377827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] akkuPackages: update
+Date: Sun, 02 Feb 2025 21:17:04 +0000
+Message-ID: <377888.c2629558686@nixpkgs.nixlore.dev>
+In-Reply-To: <377888@nixpkgs.nixlore.dev>
+References: <377888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377827#issuecomment-2629554793
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377888#issuecomment-2629558686
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi, if you intend to push a large scale effort to generalize systemd hardening, can we agree on some guidelines like discouraging SystemCallFilter ? it is very very error prone. A quick search suggests it has caused countless issues:
-> 
->     * [nixos.matrix-appservice-irc: systemd hardening breaks ExecStartPre script #273929](https://github.com/NixOS/nixpkgs/issues/273929)
-> 
->     * [nixos.photoprism: Rotating images fails. #249120](https://github.com/NixOS/nixpkgs/issues/249120)
-> 
->     * [Grafana (with protocol = socket) dies after a few seconds #207824](https://github.com/NixOS/nixpkgs/issues/207824)
-> 
->     * [botamusique: too strict systemd hardening #205702](https://github.com/NixOS/nixpkgs/issues/205702)
-> 
->     * [sourcehut: go binaries (metasrht-api etc.) crash #199778](https://github.com/NixOS/nixpkgs/issues/199778)
-> 
->     * [nixos/paperless-ng: Unable to consume documents when classification model is present #164615](https://github.com/NixOS/nixpkgs/issues/164615)
-> 
->     * [github-runner: systemd hardening too restrictive #181573](https://github.com/NixOS/nixpkgs/issues/181573)
-> 
->     * [Go 1.19 binaries that use `@resources` SystemCallFilter crashing on startup due to SECCOMP failure #197443](https://github.com/NixOS/nixpkgs/issues/197443)
-> 
->     * [gitea startup is broken #74849](https://github.com/NixOS/nixpkgs/issues/74849)
-> 
->     * [Gitea v1.17.3: "159 bad syscall" when running systemd pre-exec script #199234](https://github.com/NixOS/nixpkgs/issues/199234)
-> 
->     * [logrotate: Crashes #345602](https://github.com/NixOS/nixpkgs/issues/345602)
-> 
-> 
-> [#197443](https://github.com/NixOS/nixpkgs/issues/197443) is interesting: the value of SystemCallFilter was correct until a go update, and it broke. It seems very challenging to determine the correct value for SystemCallFilter.
-> 
-> There may be other frequently problematic options, but I mostly noticed this with systemcallfilter.
+## `nixpkgs-review` result
 
-I very much disagree with this take. Yes, hardening *will* break stuff by accident. Either at introduction, or at some random update. But i don't think we should compromise on security for convenience here, if fixing these things is trivial.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-You might persuade me to limit system call filters to groups (`@system-service`, `@mount`, `@privileged`), but not doing system call filters at all is a dangerous limitation.
+Command: `nixpkgs-review pr 377888`
 
-That being said: the breakage should be obvious. Hence it makes sense to set `SystemCallErrorNumber` when doing system call filtering, as is proposed in https://github.com/NixOS/nixpkgs/pull/377958/files#diff-4d95b0a47116c34d3f39bfa6a87e2dc776bb8007858ae4fee861f605dbf61edaR109
+---
+### `x86_64-darwin`
 
-Keep in mind: any update of a package that adds systemcalls is changing ABI and shouldn't really make it to stable in the first place. And any update to the hardening is *potentially* breaking and shouldn't make it to backports. So realistically, this should only ever affect unstable, and ideally the failures should be made loud. But compromising here is not really an option imo.
+  :fast_forward: 55 packages marked as broken and skipped:
+
+- akkuPackages.ac-d-bus
+- akkuPackages.agave
+- akkuPackages.box2d-lite
+- akkuPackages.chez-soop
+- akkuPackages.chez-stats
+- akkuPackages.chez-tk
+- akkuPackages.chibi-math-linalg
+- akkuPackages.chibi-mecab
+- akkuPackages.chibi-ssl
+- akkuPackages.chibi-voting
+- akkuPackages.chibi-xgboost
+- akkuPackages.dataframe
+- akkuPackages.dockerfile
+- akkuPackages.dorodango
+- akkuPackages.fs-fatfs
+- akkuPackages.fs-partitions
+- akkuPackages.gnuplot-pipe
+- akkuPackages.http-pixiu
+- akkuPackages.in-progress-hash-bimaps
+- akkuPackages.in-progress-hash-tables
+- akkuPackages.influx-client
+- akkuPackages.linenoise
+- akkuPackages.loko-srfi
+- akkuPackages.mummel
+- akkuPackages.ocelotl
+- akkuPackages.r6rs-coap
+- akkuPackages.r6rs-msgpack
+- akkuPackages.rapid-analyze-library
+- akkuPackages.rapid-args-fold
+- akkuPackages.rapid-eliminate-mutable-variables
+- akkuPackages.rapid-fix-letrec
+- akkuPackages.rapid-graph
+- akkuPackages.rapid-library-definition
+- akkuPackages.rapid-mapping
+- akkuPackages.rapid-read
+- akkuPackages.rapid-set
+- akkuPackages.rapid-syntax
+- akkuPackages.read-char-if
+- akkuPackages.scheme-bytestructures
+- akkuPackages.scheme-langserver
+- akkuPackages.shell-quote
+- akkuPackages.srfi-179
+- akkuPackages.srfi-19
+- akkuPackages.srfi-64
+- akkuPackages.string-inflection
+- akkuPackages.tex-parser
+- akkuPackages.text-mode
+- akkuPackages.trivial-tar-writer
+- akkuPackages.ufo-thread-pool
+- akkuPackages.ufo-threaded-function
+- akkuPackages.ufo-timer
+- akkuPackages.unpack-assoc
+- akkuPackages.wak-ssax
+- akkuPackages.wak-sxml-tools
+- akkuPackages.yxskaft
+
+  :x: 1 package failed to build:
+
+- akkuPackages.xyz-modem
+
+  :white_check_mark: 256 packages built:
+
+- akkuPackages.TerribleTLS
+- akkuPackages.aeolus
+- akkuPackages.akku
+- akkuPackages.akku-r7rs
+- akkuPackages.arew-json
+- akkuPackages.arvyy-interface
+- akkuPackages.arvyy-mustache
+- akkuPackages.bcaine-defstruct
+- akkuPackages.bcaine-format
+- akkuPackages.bcaine-misc-util
+- akkuPackages.bcaine-obj
+- akkuPackages.bcaine-sld-stub-expand
+- akkuPackages.chez-cmark
+- akkuPackages.chez-csv
+- akkuPackages.chez-docs
+- akkuPackages.chez-matrices
+- akkuPackages.chez-mit
+- akkuPackages.chez-scmutils
+- akkuPackages.chez-srfi
+- akkuPackages.chibi-app
+- akkuPackages.chibi-assert
+- akkuPackages.chibi-base64
+- akkuPackages.chibi-binary-record
+- akkuPackages.chibi-bytevector
+- akkuPackages.chibi-char-set
+- akkuPackages.chibi-config
+- akkuPackages.chibi-crypto-md5
+- akkuPackages.chibi-crypto-rsa
+- akkuPackages.chibi-crypto-sha2
+- akkuPackages.chibi-diff
+- akkuPackages.chibi-edit-distance
+- akkuPackages.chibi-filesystem
+- akkuPackages.chibi-html-parser
+- akkuPackages.chibi-irregex
+- akkuPackages.chibi-iset
+- akkuPackages.chibi-locale
+- akkuPackages.chibi-match
+- akkuPackages.chibi-math-prime
+- akkuPackages.chibi-math-stats
+- akkuPackages.chibi-mime
+- akkuPackages.chibi-monad-environment
+- akkuPackages.chibi-net-dns
+- akkuPackages.chibi-net-smtp
+- akkuPackages.chibi-optional
+- akkuPackages.chibi-parse
+- akkuPackages.chibi-pathname
+- akkuPackages.chibi-quoted-printable
+- akkuPackages.chibi-regexp
+- akkuPackages.chibi-scribble
+- akkuPackages.chibi-show
+- akkuPackages.chibi-snow-commands
+- akkuPackages.chibi-sqlite3
+- akkuPackages.chibi-string
+- akkuPackages.chibi-sxml
+- akkuPackages.chibi-tar
+- akkuPackages.chibi-temp-file
+- akkuPackages.chibi-term-ansi
+- akkuPackages.chibi-term-edit-line
+- akkuPackages.chibi-test
+- akkuPackages.chibi-uri
+- akkuPackages.chrisoei-cint
+- akkuPackages.chrisoei-test
+- akkuPackages.comparators
+- akkuPackages.compression
+- akkuPackages.conjure
+- akkuPackages.cyclone-iset
+- akkuPackages.cyclone-iset-base
+- akkuPackages.cyclone-iset-constructors
+- akkuPackages.cyclone-iset-iterators
+- akkuPackages.cyclone-iset-optimize
+- akkuPackages.edn
+- akkuPackages.fisherro-pipe
+- akkuPackages.generators
+- akkuPackages.hashing
+- akkuPackages.ijputils
+- akkuPackages.image-formats
+- akkuPackages.independentresearch-xattr
+- akkuPackages.industria
+- akkuPackages.ip-address
+- akkuPackages.irc-protocol
+- akkuPackages.iteratees
+- akkuPackages.jkode-sassy
+- akkuPackages.json-tools
+- akkuPackages.laesare
+- akkuPackages.lassik-dockerfile
+- akkuPackages.lassik-shell-quote
+- akkuPackages.lassik-string-inflection
+- akkuPackages.lassik-trivial-tar-writer
+- akkuPackages.lassik-unpack-assoc
+- akkuPackages.lightweight-testing
+- akkuPackages.macduffie-json
+- akkuPackages.machine-code
+- akkuPackages.monad
+- akkuPackages.nytpu-contracts
+- akkuPackages.nytpu-getopt
+- akkuPackages.okmij-ssax
+- akkuPackages.oleg
+- akkuPackages.packrat
+- akkuPackages.pfds-alist
+- akkuPackages.pfds-bitwise
+- akkuPackages.pfds-bounded-balance-tree
+- akkuPackages.pfds-deque
+- akkuPackages.pfds-difference-list
+- akkuPackages.pfds-fector
+- akkuPackages.pfds-fingertree
+- akkuPackages.pfds-hash-array-mapped-trie
+- akkuPackages.pfds-heap
+- akkuPackages.pfds-lazy-list
+- akkuPackages.pfds-list-helpers
+- akkuPackages.pfds-priority-search-queue
+- akkuPackages.pfds-queue
+- akkuPackages.pfds-sequence
+- akkuPackages.pfds-set
+- akkuPackages.pfds-vector
+- akkuPackages.postgresql
+- akkuPackages.r6rs-arithmetic-fixnums
+- akkuPackages.r6rs-control
+- akkuPackages.r6rs-eval
+- akkuPackages.r6rs-exceptions
+- akkuPackages.r6rs-files
+- akkuPackages.r6rs-hashtables
+- akkuPackages.r6rs-io-simple
+- akkuPackages.r6rs-mongodb
+- akkuPackages.r6rs-mutable-pairs
+- akkuPackages.r6rs-mutable-strings
+- akkuPackages.r6rs-pffi
+- akkuPackages.r6rs-programs
+- akkuPackages.r6rs-protobuf
+- akkuPackages.r6rs-psystem
+- akkuPackages.r6rs-r5rs
+- akkuPackages.r6rs-redis
+- akkuPackages.r6rs-slice
+- akkuPackages.r6rs-thrift
+- akkuPackages.r6rs-unicode-reference-unicode0
+- akkuPackages.r6rs-unicode-reference-unicode1
+- akkuPackages.r6rs-unicode-reference-unicode2
+- akkuPackages.r6rs-unicode-reference-unicode3
+- akkuPackages.r6rs-unicode-reference-unicode4
+- akkuPackages.r6rs-usocket
+- akkuPackages.rapid-and-let
+- akkuPackages.rapid-assume
+- akkuPackages.rapid-box
+- akkuPackages.rapid-comparator
+- akkuPackages.rapid-format
+- akkuPackages.rapid-generator
+- akkuPackages.rapid-identity
+- akkuPackages.rapid-list
+- akkuPackages.rapid-match
+- akkuPackages.rapid-quasiquote
+- akkuPackages.rapid-rbtree
+- akkuPackages.rapid-receive
+- akkuPackages.rapid-test
+- akkuPackages.rapid-vector
+- akkuPackages.rapid-vicinity
+- akkuPackages.rebottled-cl-pdf
+- akkuPackages.rebottled-pregexp
+- akkuPackages.rebottled-pstk
+- akkuPackages.rebottled-schelog
+- akkuPackages.retropikzel-scgi
+- akkuPackages.riastradh
+- akkuPackages.robin-abbrev
+- akkuPackages.robin-directory
+- akkuPackages.robin-disjoint-set
+- akkuPackages.robin-logger
+- akkuPackages.robin-statistics
+- akkuPackages.robin-text
+- akkuPackages.scheme-specs
+- akkuPackages.sdl2
+- akkuPackages.sdl2-image
+- akkuPackages.sdl2-obj
+- akkuPackages.semver
+- akkuPackages.slib-alist
+- akkuPackages.slib-array-for-each
+- akkuPackages.slib-array-interpolate
+- akkuPackages.slib-byte
+- akkuPackages.slib-byte-number
+- akkuPackages.slib-chapter-order
+- akkuPackages.slib-charplot
+- akkuPackages.slib-coerce
+- akkuPackages.slib-color
+- akkuPackages.slib-color-space
+- akkuPackages.slib-common
+- akkuPackages.slib-common-lisp-time
+- akkuPackages.slib-common-list-functions
+- akkuPackages.slib-daylight
+- akkuPackages.slib-determinant
+- akkuPackages.slib-directory
+- akkuPackages.slib-dynamic
+- akkuPackages.slib-factor
+- akkuPackages.slib-filename
+- akkuPackages.slib-format
+- akkuPackages.slib-fourier-transform
+- akkuPackages.slib-generic-write
+- akkuPackages.slib-line-io
+- akkuPackages.slib-math-integer
+- akkuPackages.slib-math-real
+- akkuPackages.slib-minimize
+- akkuPackages.slib-modular
+- akkuPackages.slib-nbs-iscc
+- akkuPackages.slib-posix-time
+- akkuPackages.slib-pprint-file
+- akkuPackages.slib-pretty-print
+- akkuPackages.slib-printf
+- akkuPackages.slib-queue
+- akkuPackages.slib-random-inexact
+- akkuPackages.slib-rationalize
+- akkuPackages.slib-resene
+- akkuPackages.slib-rev2-procedures
+- akkuPackages.slib-saturate
+- akkuPackages.slib-scanf
+- akkuPackages.slib-soundex
+- akkuPackages.slib-string-case
+- akkuPackages.slib-string-port
+- akkuPackages.slib-string-search
+- akkuPackages.slib-subarray
+- akkuPackages.slib-time-core
+- akkuPackages.slib-time-zone
+- akkuPackages.slib-topological-sort
+- akkuPackages.slib-tree
+- akkuPackages.slib-tzfile
+- akkuPackages.slib-uri
+- akkuPackages.slib-wt-tree
+- akkuPackages.slib-xml-parse
+- akkuPackages.spdx
+- akkuPackages.spells
+- akkuPackages.srfi-156
+- akkuPackages.srfi-166
+- akkuPackages.srfi-175
+- akkuPackages.srfi-180
+- akkuPackages.srfi-197
+- akkuPackages.srfi-235
+- akkuPackages.srfi-28
+- akkuPackages.srfi-42
+- akkuPackages.srfi-60
+- akkuPackages.srfi-63
+- akkuPackages.srfi-78
+- akkuPackages.struct-pack
+- akkuPackages.thunknyc-expand-braces
+- akkuPackages.thunknyc-json
+- akkuPackages.ufo-coroutines
+- akkuPackages.ufo-match
+- akkuPackages.ufo-socket
+- akkuPackages.ufo-try
+- akkuPackages.uuid
+- akkuPackages.wak-fmt
+- akkuPackages.wak-foof-loop
+- akkuPackages.wak-htmlprag
+- akkuPackages.wak-parscheme
+- akkuPackages.wak-prometheus
+- akkuPackages.wak-riastreams
+- akkuPackages.wak-testeez
+- akkuPackages.wak-trc-testing
+- akkuPackages.xitomatl
+- akkuPackages.yasos
+- akkuPackages.zabavno
+- tests.writers.simple.guileR6RS

@@ -1,41 +1,37 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] nitrokey: 0.2.3 -> 0.2.4
-Date: Sun, 02 Feb 2025 10:17:28 +0000
-Message-ID: <378775.patch.07e1494ef68b@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] dataexplorer: 3.9.0 -> 3.9.3
+Date: Sun, 02 Feb 2025 10:17:29 +0000
+Message-ID: <378775.patch.e744d3e607c1@nixpkgs.nixlore.dev>
 In-Reply-To: <378775@nixpkgs.nixlore.dev>
 References: <378775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/07e1494ef68b505111843bcd343a1085cb3d1115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/e744d3e607c1fd057db5ee73e143d4838a86ec4f
 X-GitHub-Login: fuu0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the build failure on master,
-see https://github.com/Nitrokey/nitrokey-sdk-py/issues/60
-
-(cherry picked from commit e171f540ea5e851abd0559abedc9bf5c063ef179)
+(cherry picked from commit bc966cb3e318040876453732ea97500ce1b5aac6)
 ---
- pkgs/development/python-modules/nitrokey/default.nix | 4 ++--
+ pkgs/by-name/da/dataexplorer/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nitrokey/default.nix b/pkgs/development/python-modules/nitrokey/default.nix
-index b6426fe8b1ec..6e1f0ac7d7d6 100644
---- a/pkgs/development/python-modules/nitrokey/default.nix
-+++ b/pkgs/development/python-modules/nitrokey/default.nix
-@@ -17,12 +17,12 @@
+diff --git a/pkgs/by-name/da/dataexplorer/package.nix b/pkgs/by-name/da/dataexplorer/package.nix
+index 10e77127efca..eaaf050368cc 100644
+--- a/pkgs/by-name/da/dataexplorer/package.nix
++++ b/pkgs/by-name/da/dataexplorer/package.nix
+@@ -14,11 +14,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dataexplorer";
+-  version = "3.9.0";
++  version = "3.9.3";
  
- buildPythonPackage rec {
-   pname = "nitrokey";
--  version = "0.2.3";
-+  version = "0.2.4";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-8Ig2LI7waU/IbUwApyFI2TwtarT5bYolgeq14SgmbEo=";
-+    hash = "sha256-XDlcOfOTGgYsg5DLsy1wJd3AzuvWSvqyFSEYrDOp0Ic=";
+   src = fetchurl {
+     url = "mirror://savannah/dataexplorer/dataexplorer-${finalAttrs.version}-src.tar.gz";
+-    hash = "sha256-MQAnLCkcs3r8/2j4zYaMC/JM8nBCEvqHKk8lv+7b9KE=";
++    hash = "sha256-NfbhamhRx78MW5H4BpKMDfrV2d082UkaIBFfbemOSOY=";
    };
  
-   disabled = pythonOlder "3.9";
+   nativeBuildInputs = [

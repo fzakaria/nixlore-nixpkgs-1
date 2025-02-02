@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lief: 0.16.2 -> 0.16.3
-Date: Sun, 02 Feb 2025 13:50:15 +0000
-Message-ID: <378823.patch.36f1c1a660d7@nixpkgs.nixlore.dev>
-In-Reply-To: <378823@nixpkgs.nixlore.dev>
-References: <378823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fna3d: 25.01 -> 25.02
+Date: Sun, 02 Feb 2025 13:50:22 +0000
+Message-ID: <378676.merged.1738504222@nixpkgs.nixlore.dev>
+In-Reply-To: <378676@nixpkgs.nixlore.dev>
+References: <378676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378823/commits/36f1c1a660d72d64b688204e099ac106d17d2740
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378676
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/lief/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/lief/default.nix b/pkgs/development/libraries/lief/default.nix
-index 209c9b194ddf..3f618f6a6740 100644
---- a/pkgs/development/libraries/lief/default.nix
-+++ b/pkgs/development/libraries/lief/default.nix
-@@ -11,13 +11,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "lief";
--  version = "0.16.2";
-+  version = "0.16.3";
- 
-   src = fetchFromGitHub {
-     owner = "lief-project";
-     repo = "LIEF";
-     rev = version;
--    sha256 = "sha256-5T/lTtmm3jwkxoFU/8Cl+hPcysZOwnWWqVQ91D5G0LA=";
-+    sha256 = "sha256-tV9L4UUl+gwpzJIqrMsNeCCtcxX+wsHvPxNTqtvsoV0=";
-   };
- 
-   outputs = [ "out" "py" ];
+Merged into master as b08d83d36972c67a98170d34c464627231c7e4ee.

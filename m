@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] treewide: use `writableTmpDirAsHomeHook`
-Date: Sun, 02 Feb 2025 15:44:19 +0000
-Message-ID: <378110.rc1938520954@nixpkgs.nixlore.dev>
+Date: Sun, 02 Feb 2025 15:46:17 +0000
+Message-ID: <378110.rc1938521326@nixpkgs.nixlore.dev>
 In-Reply-To: <378110.rc1938520746@nixpkgs.nixlore.dev>
 References: <378110@nixpkgs.nixlore.dev> <378110.rc1938520746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110#discussion_r1938520954
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110#discussion_r1938521326
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,5 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    writableTmpDirAsHomeHook
 > +  ];
 
-Have you tried recently ?
-The hook was initially broken but got fixed afterwards.
+My test is on the master branch 8b564bb222b9.

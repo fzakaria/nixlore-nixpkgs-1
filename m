@@ -1,27 +1,28 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovftool: 4.6.2 -> 4.6.3
-Date: Sun, 02 Feb 2025 01:03:46 +0000
-Message-ID: <378697.rc1938375565@nixpkgs.nixlore.dev>
-In-Reply-To: <378697.patch.d98fdea0270f@nixpkgs.nixlore.dev>
-References: <378697@nixpkgs.nixlore.dev> <378697.patch.d98fdea0270f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alisthelper: init at 0.2.0-unstable-2025-01-04
+Date: Sun, 02 Feb 2025 01:05:59 +0000
+Message-ID: <378657.c2629187432@nixpkgs.nixlore.dev>
+In-Reply-To: <378657@nixpkgs.nixlore.dev>
+References: <378657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378697#discussion_r1938375565
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378657#issuecomment-2629187432
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ov/ovftool/package.nix b/pkgs/by-name/ov/ovftool/package.nix
-> @@ -1,62 +1,127 @@
-> [...]
-> +      curlOptsList = [
-> +        "--json"
-> +        requestJson
-> +      ];
-> +      downloadToTemp = true;
-> +      nativeBuildInputs = [ jq ];
-> +      postFetch = ''
-> +        # Remove the specified curlOptsList from the curl opts.
+## `nixpkgs-review` result
 
-I had no idea how to do this without IFD...
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378657`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- alisthelper
+- alisthelper.debug
+- alisthelper.pubcache

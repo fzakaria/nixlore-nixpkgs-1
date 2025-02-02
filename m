@@ -1,27 +1,15 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pixivfe: init
-Date: Mon, 27 Jan 2025 13:50:57 +0000
-Message-ID: <308720.rc1930561862@nixpkgs.nixlore.dev>
-In-Reply-To: <308720.rc1930505090@nixpkgs.nixlore.dev>
-References: <308720@nixpkgs.nixlore.dev> <308720.rc1930505090@nixpkgs.nixlore.dev>
+Subject: Re: Package request: carburetor
+Date: Sun, 02 Feb 2025 09:45:13 +0000
+Message-ID: <308739.closed.1738489513@nixpkgs.nixlore.dev>
+In-Reply-To: <308739@nixpkgs.nixlore.dev>
+References: <308739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308720#discussion_r1930561862
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308739
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/pixivfe.nix b/nixos/modules/services/web-apps/pixivfe.nix
-> @@ -0,0 +1,126 @@
-> [...]
-> +      {
-> +        assertion = cfg.openFirewall -> (cfg.settings ? port);
-> +        message = ''
-> +          `servires.pixivfe.settings.port` must be specified for NixOS to open a port.
-> +
-> +          See https://pixivfe-docs.pages.dev/hosting/configuration-options/ for more information.
-> +        '';
-> +      }
-
-Sorry, I didn't understand this, can you explain?
+Closed.

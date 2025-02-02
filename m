@@ -1,44 +1,24 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.141.0 -> 0.143.0
-Date: Sun, 02 Feb 2025 20:18:34 +0000
-Message-ID: <378822.r2588629287@nixpkgs.nixlore.dev>
-In-Reply-To: <378822@nixpkgs.nixlore.dev>
-References: <378822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/snapserver: add extraConfig option
+Date: Sun, 02 Feb 2025 20:18:55 +0000
+Message-ID: <378693.rc1938571152@nixpkgs.nixlore.dev>
+In-Reply-To: <378693.patch.ede014e9a7c7@nixpkgs.nixlore.dev>
+References: <378693@nixpkgs.nixlore.dev> <378693.patch.ede014e9a7c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378822#pullrequestreview-2588629287
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378693#discussion_r1938571152
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/audio/snapserver.nix b/nixos/modules/services/audio/snapserver.nix
+> @@ -71,6 +71,7 @@ let
+>        "--http.port=${toString cfg.http.port}"
+>      ]
+>      ++ lib.optional (cfg.http.docRoot != null) "--http.doc_root=\"${toString cfg.http.docRoot}\""
+> +    ++ lib.optional (cfg.extraConfig != "") cfg.extraConfig
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 378822`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hugo
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- hugo
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- hugo
-
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+```suggestion
+    ++ cfg.extraArgs
+```

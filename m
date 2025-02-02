@@ -1,52 +1,51 @@
-From: "bryanster" <45668775+bryanster@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] style: format
-Date: Sun, 02 Feb 2025 17:07:14 +0000
-Message-ID: <378877.patch.08488fb8b639@nixpkgs.nixlore.dev>
-In-Reply-To: <378877@nixpkgs.nixlore.dev>
-References: <378877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pairdrop: 1.7.6 -> 1.10.11
+Date: Sun, 02 Feb 2025 17:08:40 +0000
+Message-ID: <378874.c2629475234@nixpkgs.nixlore.dev>
+In-Reply-To: <378874@nixpkgs.nixlore.dev>
+References: <378874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378877/commits/08488fb8b6391964836e8f6975a3ab1c7b20f81b
-X-GitHub-Login: bryanster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378874#issuecomment-2629475234
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ev/evilginx2/package.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ev/evilginx2/package.nix b/pkgs/by-name/ev/evilginx2/package.nix
-index 6686d3260c31..f7dbcbd8b4b5 100644
---- a/pkgs/by-name/ev/evilginx2/package.nix
-+++ b/pkgs/by-name/ev/evilginx2/package.nix
-@@ -1,4 +1,9 @@
--{ stdenv, fetchzip, unzip, lib }:
-+{
-+  stdenv,
-+  fetchzip,
-+  unzip,
-+  lib,
-+}:
- stdenv.mkDerivation {
-   pname = "evilginx2";
-   version = "3.3.0";
-@@ -15,14 +20,14 @@ stdenv.mkDerivation {
-   meta = with lib; {
-     description = "a man-in-the-middle attack framework used for phishing login credentials along with session cookies";
-     longDescription = ''
--    **Evilginx** is a man-in-the-middle attack framework used for phishing login credentials along with session cookies, which in turn allows to bypass 2-factor authentication protection.
-+      **Evilginx** is a man-in-the-middle attack framework used for phishing login credentials along with session cookies, which in turn allows to bypass 2-factor authentication protection.
- 
--    This tool is a successor to [Evilginx](https://github.com/kgretzky/evilginx), released in 2017, which used a custom version of nginx HTTP server to provide man-in-the-middle functionality to act as a proxy between a browser and phished website.
--    Present version is fully written in GO as a standalone application, which implements its own HTTP and DNS server, making it extremely easy to set up and use.
-+      This tool is a successor to [Evilginx](https://github.com/kgretzky/evilginx), released in 2017, which used a custom version of nginx HTTP server to provide man-in-the-middle functionality to act as a proxy between a browser and phished website.
-+      Present version is fully written in GO as a standalone application, which implements its own HTTP and DNS server, making it extremely easy to set up and use.
-     '';
-     homepage = "https://github.com/kgretzky/evilginx2";
-     license = licenses.bsd3;
--    mainProgram = "evilginx";
-+    mainProgram = "evilginx2";
-     platforms = with lib.platforms; [ "x86_64-linux" ];
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378874`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pairdrop
+
+### Reviewed points
+
+  :white_check_mark: 14 | :grey_question: 0 | :red_circle: 0
+- [x] Package name [fits the guidelines](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming).
+  - [x] Package version [fits the guidelines](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning).
+  - [x] The commit text [fits the guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions).
+  - [x] Package maintainers are notified.
+    - The continuous integration system will make GitHub notify users based on the submitted changes, but it can happen that it misses some of the package maintainers.
+  - [x] `meta` field information [fits the guidelines](https://github.com/NixOS/nixpkgs/edit/master/pkgs/README.md#meta-attributes) and contain the correct information:
+    - [x] License can change with version updates, so it should be checked to match the upstream license.
+    - [x] If the package has no maintainer, a maintainer must be set. This can be the update submitter or a community member that accepts to take maintainership of the package.
+  - [x] The code contains no typos.
+  - [x] The package builds locally on x86_64-linux.
+  - [x] All executables run on x86_64-linux.
+  - [x] All executables tested on x86_64-linux.
+  - [x] All depending packages build.
+  - [x] Patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed.
+  - [x] Patches that are remotely available are fetched rather than vendored.
+
+##### Possible improvements
+
+##### Comments
+
+LGTM.

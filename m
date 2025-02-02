@@ -1,45 +1,137 @@
-From: "shimunn" <shimunn@users.noreply.github.com>
+From: "shimun" <shimun@shimun.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] synochat: init at 1.2.3-0232
-Date: Sun, 02 Feb 2025 17:14:43 +0000
-Message-ID: <378881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] synochat: init at 1.2.3-0232
+Date: Sun, 02 Feb 2025 17:14:44 +0000
+Message-ID: <378881.patch.8ceec95a5528@nixpkgs.nixlore.dev>
+In-Reply-To: <378881@nixpkgs.nixlore.dev>
+References: <378881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378881/commits/8ceec95a552859ca61dfa6739b3dbef58035d164
 X-GitHub-Login: shimunn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sy/synochat/package.nix | 112 +++++++++++++++++++++++++++
+ 1 file changed, 112 insertions(+)
+ create mode 100644 pkgs/by-name/sy/synochat/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378881
-base-commit: e609e00221c3a226c047dc006b9a547b5e57be02
+diff --git a/pkgs/by-name/sy/synochat/package.nix b/pkgs/by-name/sy/synochat/package.nix
+new file mode 100644
+index 000000000000..ea68fa625909
+--- /dev/null
++++ b/pkgs/by-name/sy/synochat/package.nix
+@@ -0,0 +1,112 @@
++{
++  stdenv,
++  fetchurl,
++  alsa-lib,
++  nss,
++  libdrm,
++  mesa,
++  glib,
++  nspr,
++  atk,
++  cups,
++  dbus,
++  gtk3,
++  pango,
++  cairo,
++  gdk-pixbuf,
++  xorg,
++  expat,
++  libxkbcommon,
++  gnome,
++  harfbuzzFull,
++  dpkg,
++  makeWrapper,
++  autoPatchelfHook,
++  patchelf,
++  lsb-release,
++  xdg-utils,
++  xdg-user-dirs,
++  lib,
++  udev,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  name = "SynologyChat";
++  version = "1.2.3-0232";
++
++  src = fetchurl {
++    url = "https://global.download.synology.com/download/Utility/ChatClient/${finalAttrs.version}/Ubuntu/x86_64/Synology%20Chat%20Client-${finalAttrs.version}.deb";
++    # sha512 can be obtained from Arch AUR, converted using
++    # $ nix hash convert --from base16 --hash-algo sha512 --to sri <hash>
++    hash = "sha512-+UEX74s7spnZb7zm97gCrhjNQ2F2UC6hOGTHnMCGFpZxrGFUkB0/165X3hHd+hd9S/FIrpm70zlj4+xTF/Lk7w==";
++  };
++
++  binary = "$out/opt/Synology\\ Chat/synochat";
++
++  nativeBuildInputs = [
++    dpkg
++    makeWrapper
++    patchelf
++    autoPatchelfHook
++  ];
++
++  runtimeInputs = [
++    lsb-release
++    xdg-utils
++    xdg-user-dirs
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/bin
++    cp -R opt usr/share $out/
++    substituteInPlace $out/share/applications/synochat.desktop \
++      --replace-fail 'Exec="/opt/Synology Chat/synochat"' "Exec=synochat"
++    # fix the path in the desktop file
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    makeWrapper ${finalAttrs.binary} $out/bin/synochat \
++     --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.buildInputs}:$out/opt/Synology\ Chat \
++     --prefix PATH : ${lib.makeBinPath finalAttrs.runtimeInputs} \
++     --add-flags "$out/opt/Synology Chat/resources/app.asar"
++  '';
++  buildInputs = [
++    stdenv.cc.cc
++    stdenv.cc.cc.lib
++    alsa-lib
++    nss
++    libdrm
++    mesa
++    glib
++    nspr
++    atk
++    cups
++    dbus
++    gtk3
++    pango
++    cairo
++    gdk-pixbuf
++    xorg.libX11
++    xorg.libXcomposite
++    xorg.libXdamage
++    xorg.libXext
++    xorg.libXfixes
++    xorg.libXrandr
++    xorg.libxcb
++    xorg.libXtst
++    expat
++    libxkbcommon
++    gnome.gvfs
++    harfbuzzFull
++    udev
++  ];
++  meta = {
++    description = "Synology NAS Chat application";
++    homepage = "https://www.synology.com/en-us/dsm/feature/chat";
++    license = lib.licenses.unfree;
++    platforms = lib.platforms.linux;
++    maintainers = [ lib.maintainers.shimun ];
++    mainProgram = "synochat";
++  };
++})

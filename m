@@ -1,27 +1,31 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtfm: 0.5.0 -> 0.6.0
-Date: Sun, 02 Feb 2025 07:07:52 +0000
-Message-ID: <378466.rc1938419804@nixpkgs.nixlore.dev>
-In-Reply-To: <378466.rc1938341969@nixpkgs.nixlore.dev>
-References: <378466@nixpkgs.nixlore.dev> <378466.rc1938341969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] parabolic: 2024.5.0 -> 2025.1.4
+Date: Sun, 02 Feb 2025 07:34:32 +0000
+Message-ID: <378350.rc1938424044@nixpkgs.nixlore.dev>
+In-Reply-To: <378350.patch.c823d3ae1a9f@nixpkgs.nixlore.dev>
+References: <378350@nixpkgs.nixlore.dev> <378350.patch.c823d3ae1a9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378466#discussion_r1938419804
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378350#discussion_r1938424044
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rt/rtfm/package.nix b/pkgs/by-name/rt/rtfm/package.nix
-> @@ -10,44 +10,59 @@
+> diff --git a/pkgs/by-name/li/libnick/package.nix b/pkgs/by-name/li/libnick/package.nix
+> @@ -0,0 +1,81 @@
 > [...]
-> -  shardsFile = ./shards.nix;
-> -  copyShardDeps = true;
-> +  preBuild = ''
-> +    cd lib/gi-crystal && shards build -Dpreview_mt --release --no-debug
-> +    cd ../.. && mkdir bin/ && cp lib/gi-crystal/bin/gi-crystal bin/
+> +    (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
+> +    (lib.cmakeFeature "USE_LIBSECRET" "true")
+> +  ];
 > +
-> +    mkdir -p gtk-doc
-> +    for devdoc in "${gtk4'.devdoc}" "${pango'.devdoc}" "${libadwaita.devdoc}" "${webkitgtk_6_0.devdoc}" "${glib.devdoc}"; do
+> +  postPatch = ''
+> +    substituteInPlace cmake/libnick.pc.in \
+> +    --replace-fail 'libdir=''${exec_prefix}/@CMAKE_INSTALL_LIBDIR@' 'libdir=@CMAKE_INSTALL_FULL_LIBDIR' \
+> +    --replace-fail 'includedir=''${prefix}/@CMAKE_INSTALL_INCLUDEDIR@' 'includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR'
 
-`lib.makeSearchPathOutput` does not work for this case, because `create_gtk_docset.cr` expects a directory, not a path. But  `symlinkJoin` fits good.
+```suggestion
+    --replace-fail 'libdir=''${exec_prefix}/@CMAKE_INSTALL_LIBDIR@' 'libdir=@CMAKE_INSTALL_FULL_LIBDIR@' \
+    --replace-fail 'includedir=''${prefix}/@CMAKE_INSTALL_INCLUDEDIR@' 'includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@'
+```
+I'm *pretty sure* these are needed

@@ -1,29 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] separateDebugInfo: don't create broken symlinks
-Date: Sun, 02 Feb 2025 12:07:26 +0000
-Message-ID: <378316.rc1938475715@nixpkgs.nixlore.dev>
-In-Reply-To: <378316.rc1938474246@nixpkgs.nixlore.dev>
-References: <378316@nixpkgs.nixlore.dev> <378316.rc1938474246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glfw3-minecraft: Fix startup crash on Forge 1.20.1 on Wayland
+Date: Sun, 02 Feb 2025 13:03:21 +0000
+Message-ID: <378543.c2629388377@nixpkgs.nixlore.dev>
+In-Reply-To: <378543@nixpkgs.nixlore.dev>
+References: <378543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378316#discussion_r1938475715
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378543#issuecomment-2629388377
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/separate-debug-info.sh b/pkgs/build-support/setup-hooks/separate-debug-info.sh
-> @@ -43,10 +43,11 @@ _separateDebugInfo() {
-> [...]
-> -            $OBJCOPY --only-keep-debug "$i" "$dst/${id:0:2}/${id:2}.debug"
-> -
-> -            # Also a create a symlink <original-name>.debug.
-> -            ln -sfn ".build-id/${id:0:2}/${id:2}.debug" "$dst/../$(basename "$i")"
-> +            (
-> +                $OBJCOPY --only-keep-debug "$i" "$dst/${id:0:2}/${id:2}.debug" &&
-> +                # Also a create a symlink <original-name>.debug.
-> +                ln -sfn ".build-id/${id:0:2}/${id:2}.debug" "$dst/../$(basename "$i")"
-
-https://github.com/NixOS/nixpkgs/blob/25f794db5887e7edf40afc3b1f0593d3d7de4ef8/pkgs/build-support/setup-hooks/separate-debug-info.sh#L51
-
-oops.
+Hmm. It seems like the game still crashes for me despite this patch. See https://mclo.gs/4MGLyrt

@@ -1,56 +1,47 @@
-From: "Oughie" <montgalletsabinpantin@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clock-rs: 0.1.213 -> 0.1.214
-Date: Sun, 02 Feb 2025 13:30:30 +0000
-Message-ID: <378820.patch.9c2e004a562e@nixpkgs.nixlore.dev>
-In-Reply-To: <378820@nixpkgs.nixlore.dev>
-References: <378820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.experiment-utilities: 0.3.8 -> 0.3.9
+Date: Sun, 02 Feb 2025 13:32:59 +0000
+Message-ID: <378821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378820/commits/9c2e004a562ed584310aa97854687371a92f29e9
-X-GitHub-Login: Oughie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378821
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clock-rs/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/cl/clock-rs/package.nix b/pkgs/by-name/cl/clock-rs/package.nix
-index 089223d9093b..dc657cba17c9 100644
---- a/pkgs/by-name/cl/clock-rs/package.nix
-+++ b/pkgs/by-name/cl/clock-rs/package.nix
-@@ -6,17 +6,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "clock-rs";
--  version = "0.1.213";
-+  version = "0.1.214";
- 
-   src = fetchFromGitHub {
-     owner = "Oughie";
-     repo = "clock-rs";
-     tag = "v${version}";
--    sha256 = "06spnadlgy7902bqhhi6019ay5y55qfrarsfidp938icali9q5pi";
-+    sha256 = "sha256-D0Wywl20TFIy8aQ9UkcI6T+5huyRuCCPc+jTeXsZd8g=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-3XIPrKt6oYugIo5erBE/od55AvBGEZe46l8DMXhhzF4=";
-+  cargoHash = "sha256-W4m4JffqNwebGWYNsMF6U0bDroqXJAixmcmqcqYjyzw=";
- 
-   meta = {
-     description = "Modern, digital clock that effortlessly runs in your terminal";
-@@ -24,9 +24,9 @@ rustPlatform.buildRustPackage rec {
-       clock-rs is a terminal-based clock written in Rust, designed to be a new alternative to tty-clock.
-       It supports all major platforms and offers several improvements, which include:
- 
--      The use of a single configuration file to manage its settings, with the ability to overwrite them through the command line,
--      Many additional features such as a timer and a stopwatch,
--      And greater flexibility as well as better user experience!
-+      - The use of a single configuration file to manage its settings, with the ability to overwrite them through the command line,
-+      - Many additional features such as a timer and a stopwatch,
-+      - And greater flexibility as well as better user experience!
-     '';
-     homepage = "https://github.com/Oughie/clock-rs";
-     license = lib.licenses.asl20;
+Changelog: https://github.com/ChrisReinke/exputils/releases/tag/v0.3.9
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378821
+base-commit: f1fdef54b12c89dedd32ecba3b8390aa00844513

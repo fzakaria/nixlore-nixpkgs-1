@@ -1,17 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPython*: pass check-related args whenever specified
-Date: Sun, 02 Feb 2025 14:34:12 +0000
-Message-ID: <376060.r2588568017@nixpkgs.nixlore.dev>
-In-Reply-To: <376060@nixpkgs.nixlore.dev>
-References: <376060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torcheval: init at 0.0.7
+Date: Sun, 02 Feb 2025 14:36:28 +0000
+Message-ID: <376129.rc1938506492@nixpkgs.nixlore.dev>
+In-Reply-To: <376129.patch.72395f05c53e@nixpkgs.nixlore.dev>
+References: <376129@nixpkgs.nixlore.dev> <376129.patch.72395f05c53e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376060#pullrequestreview-2588568017
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376129#discussion_r1938506492
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/torcheval/default.nix b/pkgs/development/python-modules/torcheval/default.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +  pytestFlagsArray = [
+> +    "tests/"
+> +
+> +    # -- tests/tools/test_module_summary.py --
+> +    # models.alexnet(pretrained=True) -> PermissionError: [Errno 13] Permission denied: '/homeless-shelter'
+> +    #
+> +    # Working around this with `preBuild = "export HOME=$(mktemp -d)";` would not help either,
+> +    # as the tests then reach out to `download.pytorch.org`, which will never work.
 
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+`# Require network access` would have been enough ;P

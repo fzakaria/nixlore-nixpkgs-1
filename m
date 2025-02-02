@@ -1,15 +1,27 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.meson: 1.6.1 -> 1.7.0
-Date: Sun, 02 Feb 2025 12:03:16 +0000
-Message-ID: <378417.closed.1738497796@nixpkgs.nixlore.dev>
-In-Reply-To: <378417@nixpkgs.nixlore.dev>
-References: <378417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] separateDebugInfo: don't create broken symlinks
+Date: Sun, 02 Feb 2025 12:05:58 +0000
+Message-ID: <378316.rc1938475520@nixpkgs.nixlore.dev>
+In-Reply-To: <378316.rc1938474246@nixpkgs.nixlore.dev>
+References: <378316@nixpkgs.nixlore.dev> <378316.rc1938474246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378316#discussion_r1938475520
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/build-support/setup-hooks/separate-debug-info.sh b/pkgs/build-support/setup-hooks/separate-debug-info.sh
+> @@ -43,10 +43,11 @@ _separateDebugInfo() {
+> [...]
+> -            $OBJCOPY --only-keep-debug "$i" "$dst/${id:0:2}/${id:2}.debug"
+> -
+> -            # Also a create a symlink <original-name>.debug.
+> -            ln -sfn ".build-id/${id:0:2}/${id:2}.debug" "$dst/../$(basename "$i")"
+> +            (
+> +                $OBJCOPY --only-keep-debug "$i" "$dst/${id:0:2}/${id:2}.debug" &&
+> +                # Also a create a symlink <original-name>.debug.
+> +                ln -sfn ".build-id/${id:0:2}/${id:2}.debug" "$dst/../$(basename "$i")"
+
+But like half of Nixpkgs requires on build failing if a shell command does

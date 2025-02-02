@@ -1,19 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/eval: make eval for non-native platforms less incorrect
-Date: Sun, 02 Feb 2025 20:28:59 +0000
-Message-ID: <378922.r2588631121@nixpkgs.nixlore.dev>
-In-Reply-To: <378922@nixpkgs.nixlore.dev>
-References: <378922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] test
+Date: Sun, 02 Feb 2025 20:31:31 +0000
+Message-ID: <378906.c2629543920@nixpkgs.nixlore.dev>
+In-Reply-To: <378906@nixpkgs.nixlore.dev>
+References: <378906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378922#pullrequestreview-2588631121
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378906#issuecomment-2629543920
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Seems reasonable to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Command: `nixpkgs-review pr 378906`

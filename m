@@ -1,46 +1,37 @@
-From: "Conroy Cheers" <conroy@dromeda.com.au>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.cupy: make cuda_nvprof, cutensor and nccl optional
-Date: Sun, 02 Feb 2025 22:25:11 +0000
-Message-ID: <378958.patch.c26df0c165ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.cupy: drop upstreamed patch
+Date: Sun, 02 Feb 2025 22:25:12 +0000
+Message-ID: <378958.patch.f7f3f15f7f32@nixpkgs.nixlore.dev>
 In-Reply-To: <378958@nixpkgs.nixlore.dev>
 References: <378958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378958/commits/c26df0c165ac0340d030cae36d6f7de7315f776c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378958/commits/f7f3f15f7f32356e0f8fd851ced90a3dc9a3543e
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cupy/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/cupy/default.nix | 8 --------
+ 1 file changed, 8 deletions(-)
 
 diff --git a/pkgs/development/python-modules/cupy/default.nix b/pkgs/development/python-modules/cupy/default.nix
-index 525b593f23e5..1d7cf072fbcc 100644
+index 1d7cf072fbcc..b9a1ba20b52a 100644
 --- a/pkgs/development/python-modules/cupy/default.nix
 +++ b/pkgs/development/python-modules/cupy/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-   cython_0,
-@@ -17,7 +18,15 @@
- }:
+@@ -66,14 +66,6 @@ buildPythonPackage rec {
+     fetchSubmodules = true;
+   };
  
- let
--  inherit (cudaPackages) cudnn cutensor nccl;
-+  inherit (cudaPackages) cudnn;
-+
-+  shouldUsePkg = pkg: if pkg != null && lib.meta.availableOn stdenv.hostPlatform pkg then pkg else null;
-+
-+  # some packages are not available on all platforms
-+  cuda_nvprof = shouldUsePkg (cudaPackages.nvprof or null);
-+  cutensor = shouldUsePkg (cudaPackages.cutensor or null);
-+  nccl = shouldUsePkg (cudaPackages.nccl or null);
-+
-   outpaths = with cudaPackages; [
-       cuda_cccl # <nv/target>
-       cuda_cudart
+-  patches = [
+-    (fetchpatch {
+-      url =
+-        "https://github.com/cfhammill/cupy/commit/67526c756e4a0a70f0420bf0e7f081b8a35a8ee5.patch";
+-      hash = "sha256-WZgexBdM9J0ep5s+9CGZriVq0ZidCRccox+g0iDDywQ=";
+-    })
+-  ];
+-
+   # See https://docs.cupy.dev/en/v10.2.0/reference/environment.html. Seting both
+   # CUPY_NUM_BUILD_JOBS and CUPY_NUM_NVCC_THREADS to NIX_BUILD_CORES results in
+   # a small amount of thrashing but it turns out there are a large number of

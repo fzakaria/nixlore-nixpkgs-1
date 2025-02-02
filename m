@@ -1,15 +1,29 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.wandb: 0.18.5 -> 0.19.5
-Date: Sun, 02 Feb 2025 21:37:26 +0000
-Message-ID: <373808.c2629565396@nixpkgs.nixlore.dev>
-In-Reply-To: <373808@nixpkgs.nixlore.dev>
-References: <373808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] dm-media-converter: init at 2.5.5
+Date: Sun, 02 Feb 2025 22:14:53 +0000
+Message-ID: <373921.rc1938593542@nixpkgs.nixlore.dev>
+In-Reply-To: <373921.rc1938312007@nixpkgs.nixlore.dev>
+References: <373921@nixpkgs.nixlore.dev> <373921.rc1938312007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373808#issuecomment-2629565396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373921#discussion_r1938593542
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right. It should be pytestFlag**s**Array. I'll also look into new test failures due to the recent moviepy upgrade #375144.
+> diff --git a/pkgs/by-name/dm/dm-media-converter/package.nix b/pkgs/by-name/dm/dm-media-converter/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  unpackCmd = "tar -xzf $src --strip-components=1";
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/bin
+> +
+> +    mv dmMediaConverter bin --target-directory $out/bin
+
+Oh right. I forgot, ffprobe is also supplied by ffmpeg.
+
+So you need `${lib.getExe' ffmpeg "ffprobe"}`.

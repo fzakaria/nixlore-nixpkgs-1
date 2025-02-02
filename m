@@ -1,76 +1,47 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nomad_1_{4,5,6}: move depreciation to aliases.nix
-Date: Sun, 02 Feb 2025 22:01:45 +0000
-Message-ID: <378948.patch.0f138da96232@nixpkgs.nixlore.dev>
-In-Reply-To: <378948@nixpkgs.nixlore.dev>
-References: <378948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] SDL2: 2.30.11 -> 2.30.12
+Date: Sun, 02 Feb 2025 22:04:13 +0000
+Message-ID: <378949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378948/commits/0f138da96232706dae2b83be512dd52c2b952391
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378949
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/nomad/default.nix | 10 ----------
- pkgs/top-level/aliases.nix                             |  3 +++
- pkgs/top-level/all-packages.nix                        |  3 ---
- 3 files changed, 3 insertions(+), 13 deletions(-)
+Changes: https://github.com/libsdl-org/SDL/releases/tag/release-2.30.12
 
-diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
-index c8618f1fb9fb..b8d547a21b18 100644
---- a/pkgs/applications/networking/cluster/nomad/default.nix
-+++ b/pkgs/applications/networking/cluster/nomad/default.nix
-@@ -74,10 +74,6 @@ let
-       }
-       // attrs'
-     );
--
--  throwUnsupportaed =
--    version:
--    "${version} is no longer supported upstream. You can switch to using a newer version of the nomad package, or revert to older nixpkgs if you cannot upgrade";
- in
- rec {
-   # Nomad never updates major go versions within a release series and is unsupported
-@@ -88,12 +84,6 @@ rec {
- 
-   nomad = nomad_1_8;
- 
--  nomad_1_4 = throwUnsupportaed "nomad_1_4";
--
--  nomad_1_5 = throwUnsupportaed "nomad_1_5";
--
--  nomad_1_6 = throwUnsupportaed "nomad_1_6";
--
-   nomad_1_7 = generic {
-     buildGoModule = buildGo122Module;
-     version = "1.7.7";
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 3f03fb671740..f2d19e6c2410 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -988,6 +988,9 @@ mapAliases {
-   nmap-unfree = throw "'nmap-unfree' has been renamed to/replaced by 'nmap'"; # Converted to throw 2024-10-17
-   nodejs-18_x = nodejs_18; # Added 2022-11-06
-   nodejs-slim-18_x = nodejs-slim_18; # Added 2022-11-06
-+  nomad_1_4 = throw "nomad_1_4 is no longer supported upstream. You can switch to using a newer version of the nomad package, or revert to older nixpkgs if you cannot upgrade"; # Added 2025-02-02
-+  nomad_1_5 = throw "nomad_1_5 is no longer supported upstream. You can switch to using a newer version of the nomad package, or revert to older nixpkgs if you cannot upgrade"; # Added 2025-02-02
-+  nomad_1_6 = throw "nomad_1_6 is no longer supported upstream. You can switch to using a newer version of the nomad package, or revert to older nixpkgs if you cannot upgrade"; # Added 2025-02-02
-   noto-fonts-cjk = throw "'noto-fonts-cjk' has been renamed to/replaced by 'noto-fonts-cjk-sans'"; # Converted to throw 2024-10-17
-   noto-fonts-emoji = noto-fonts-color-emoji; # Added 2023-09-09
-   noto-fonts-extra = noto-fonts; # Added 2023-04-08
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 460225825c5d..a7a7fdf04a07 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4351,9 +4351,6 @@ with pkgs;
- 
-   inherit (callPackages ../applications/networking/cluster/nomad { })
-     nomad
--    nomad_1_4
--    nomad_1_5
--    nomad_1_6
-     nomad_1_7
-     nomad_1_8
-     nomad_1_9
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378949
+base-commit: 77653cd5174c9269eca41451dd9c9bd0f0ed4fed

@@ -1,17 +1,24 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snapcast: 0.30.0 -> 0.31.0
-Date: Sun, 02 Feb 2025 15:41:53 +0000
-Message-ID: <378192.c2629445709@nixpkgs.nixlore.dev>
-In-Reply-To: <378192@nixpkgs.nixlore.dev>
-References: <378192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] treewide: use `writableTmpDirAsHomeHook`
+Date: Sun, 02 Feb 2025 15:43:02 +0000
+Message-ID: <378110.rc1938520746@nixpkgs.nixlore.dev>
+In-Reply-To: <378110.patch.6f6f5736b38a@nixpkgs.nixlore.dev>
+References: <378110@nixpkgs.nixlore.dev> <378110.patch.6f6f5736b38a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378192#issuecomment-2629445709
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110#discussion_r1938520746
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hardcoded `plugin_dir` should be patched.
+> diff --git a/pkgs/by-name/ap/apx/package.nix b/pkgs/by-name/ap/apx/package.nix
+> @@ -26,6 +27,10 @@ buildGoModule rec {
+>      podman
+>    ];
+>  
+> +  nativeCheckInputs = [
+> +    writableTmpDirAsHomeHook
+> +  ];
 
-Why would you want to delay a version bump for that? The bot isn't able to comply to that anyways.
+I find that this pattern does not work for go packages.  The `writableTmpDirAsHome` bash function is never called and `$HOME` remains to be `HOME=/homeless-shelter`.  Any ideas?  cc @ShamrockLee

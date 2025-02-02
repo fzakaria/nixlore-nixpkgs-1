@@ -1,51 +1,19 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.strip-tags: Init at 0.5.1
-Date: Sun, 02 Feb 2025 21:55:32 +0000
-Message-ID: <375957.c2629573760@nixpkgs.nixlore.dev>
+Date: Sun, 02 Feb 2025 21:55:34 +0000
+Message-ID: <375957.r2588648069@nixpkgs.nixlore.dev>
 In-Reply-To: <375957@nixpkgs.nixlore.dev>
 References: <375957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375957#issuecomment-2629573760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375957#pullrequestreview-2588648069
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM !
 
-Command: `nixpkgs-review pr 375957`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- strip-tags
-- strip-tags.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- strip-tags
-- strip-tags.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- strip-tags
-- strip-tags.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- strip-tags
-- strip-tags.dist
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

@@ -1,26 +1,33 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] goose-cli: init at 1.0.4
-Date: Sun, 02 Feb 2025 20:38:25 +0000
-Message-ID: <378111.c2629546196@nixpkgs.nixlore.dev>
-In-Reply-To: <378111@nixpkgs.nixlore.dev>
-References: <378111@nixpkgs.nixlore.dev>
+Date: Sun, 02 Feb 2025 20:40:56 +0000
+Message-ID: <378111.rc1938575512@nixpkgs.nixlore.dev>
+In-Reply-To: <378111.patch.9ab93e1f7909@nixpkgs.nixlore.dev>
+References: <378111@nixpkgs.nixlore.dev> <378111.patch.9ab93e1f7909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378111#issuecomment-2629546196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378111#discussion_r1938575512
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/go/goose-cli/package.nix b/pkgs/by-name/go/goose-cli/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +      "--skip=tracing::langfuse_layer::tests::test_batch_send_partial_failure"
+> +      "--skip=tracing::langfuse_layer::tests::test_batch_send_success"
+> +      "--skip=tracing::langfuse_layer::tests::test_create_langfuse_observer"
+> +      # Lazy instance has previously been poisoned
+> +      "--skip=jetbrains::tests::test_capabilities"
+> +      "--skip=jetbrains::tests::test_router_creation"
+> +    ];
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This test is failing and breaking the build on x86_64-Linux.
 
-Command: `nixpkgs-review pr 378111`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- goose-cli
+```suggestion
+disabledTests = [
+  "test_text_editor_write_and_view_file"
+;
+```

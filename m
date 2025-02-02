@@ -1,27 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.django-registration: init at 5.1.0
-Date: Sun, 02 Feb 2025 21:53:18 +0000
-Message-ID: <378904.rc1938589004@nixpkgs.nixlore.dev>
-In-Reply-To: <378904.rc1938588405@nixpkgs.nixlore.dev>
-References: <378904@nixpkgs.nixlore.dev> <378904.rc1938588405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.weasyprint: fix broken tests due to last update
+Date: Sun, 02 Feb 2025 21:56:33 +0000
+Message-ID: <378945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378904#discussion_r1938589004
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378945
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-registration/default.nix b/pkgs/development/python-modules/django-registration/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "django-registration";
-> +  version = "5.1.0";
-> +  pyproject = true;
-> +
-> +  disabled = pythonOlder "3.9" || pythonAtLeast "3.13";
+Just updated in #375144
 
-#378944
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378945
+base-commit: ce26e2f25aa231ea15b39e582739689fc9705c6a

@@ -1,35 +1,45 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-alloy: 1.5.1 -> 1.6.1
-Date: Sun, 02 Feb 2025 21:38:03 +0000
-Message-ID: <378611.rc1938585500@nixpkgs.nixlore.dev>
-In-Reply-To: <378611.rc1938577800@nixpkgs.nixlore.dev>
-References: <378611@nixpkgs.nixlore.dev> <378611.rc1938577800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python3Packages.jurigged: init at 0.6.0
+Date: Sun, 02 Feb 2025 21:39:52 +0000
+Message-ID: <378941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378611#discussion_r1938585500
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378941
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grafana-alloy/package.nix b/pkgs/by-name/gr/grafana-alloy/package.nix
-> @@ -17,17 +17,23 @@
-> [...]
-> +    hash = "sha256-7NcSe+6MqS5Bxu64qaJKKxSsQYYEqeGGRgDpcag8t1I=";
->    };
->  
->    proxyVendor = true;
-> -  vendorHash = "sha256-YreRPoAxPuuulsqtWix1ZumpKUJb32iTNe0ZiIBYhY0=";
-> +  vendorHash = "sha256-DmSyEgEIJEMOOfOQxDZUGT81Iw6QO0gOhSkXSilL16g=";
-> +
-> +  # At the time of writing, go 1.23.5 is still in staging-next and as such is not yet
+## Things done
 
-As per https://go.dev/doc/devel/release#go1.23.0, go 1.23.5 is mostly a security release: https://github.com/golang/go/issues?q=milestone%3AGo1.23.5+label%3ACherryPickApproved
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-And Grafana Labs maintains their own Go Docker images and pins the version to whatever is in there.
+---
 
-For reference, `pkgs.grafana` gained a similar `postPatch` in #378017: 43ff2cea63af829c5cb0da73dc973ef843c02dcd
+Add a :+1: [reaction] to [pull requests you find important].
 
-So I don't think we risk breaking something due to this, even considering <https://github.com/grafana/agent/issues/6972>.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-But up to you. I can wait :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378941
+base-commit: d811e588ebc6b1306ec8aa3c9129c08ee901680f

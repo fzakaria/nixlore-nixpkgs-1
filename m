@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "klockeph" <klockeph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.artifactory: 12.8.1 -> 12.8.3
-Date: Sun, 02 Feb 2025 14:27:51 +0000
-Message-ID: <378720.merged.1738506471@nixpkgs.nixlore.dev>
-In-Reply-To: <378720@nixpkgs.nixlore.dev>
-References: <378720@nixpkgs.nixlore.dev>
+Subject: Graphical install fails: error: attribute 'fileSystems."/boot".options' already defined
+Date: Sun, 02 Feb 2025 14:28:11 +0000
+Message-ID: <378836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378720
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378836
+X-GitHub-Login: klockeph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 534a09163a4a96f213a91642e3902e2ad3fe18ef.
+Full log: https://termbin.com/mkiq
+
+I'm trying to install NixOS on a separate SSD as a dual boot option next to an existing Windows 11 (on a different SSD).
+My idea was to have 2 EFI partitions, one on each SSD. Maybe that is the issue?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/378836

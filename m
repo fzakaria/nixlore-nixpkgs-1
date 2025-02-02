@@ -1,30 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] valhalla: 3.4.0 -> 3.5.1
-Date: Sun, 02 Feb 2025 13:44:34 +0000
-Message-ID: <375449.rc1938495771@nixpkgs.nixlore.dev>
-In-Reply-To: <375449.patch.afc3d4a3d324@nixpkgs.nixlore.dev>
-References: <375449@nixpkgs.nixlore.dev> <375449.patch.afc3d4a3d324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.jax: add missing cuda libraries
+Date: Sun, 02 Feb 2025 13:48:29 +0000
+Message-ID: <375186.c2629404360@nixpkgs.nixlore.dev>
+In-Reply-To: <375186@nixpkgs.nixlore.dev>
+References: <375186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375449#discussion_r1938495771
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375186#issuecomment-2629404360
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/valhalla/default.nix b/pkgs/development/libraries/valhalla/default.nix
-> @@ -59,34 +47,27 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    "-DENABLE_BENCHMARKS=OFF"
-> -  ];
-> -
-> -  env.NIX_CFLAGS_COMPILE = toString [
-> -    # Needed for date submodule with GCC 12 https://github.com/HowardHinnant/date/issues/750
-> -    "-Wno-error=stringop-overflow"
-> +    "-DENABLE_SINGLE_FILES_WERROR=OFF"
-> +    "-DPREFER_EXTERNAL_DEPS=ON"
+> I would also like to test xla custom calls, but as mentioned in the PR body I don't have a clean minimum working example for this. I'm planning on submitting a PR for [jax-triton](https://jax-ml.github.io/jax-triton/) (which I think is an independently useful piece of software) and can test it there with a cuda test like jax's.
 
-```suggestion
-    (lib.cmakeBool "ENABLE_SINGLE_FILES_WERROR" false)
-    (lib.cmakeBool "PREFER_EXTERNAL_DEPS" true)
-```
+[Pallas](https://jax.readthedocs.io/en/latest/pallas/index.html) is also an option and built in to JAX if you would like to test this without depending on jax-triton.

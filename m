@@ -1,45 +1,67 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.jurigged: init at 0.6.0
-Date: Sun, 02 Feb 2025 21:39:52 +0000
-Message-ID: <378941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.codefind: init at 0.1.3
+Date: Sun, 02 Feb 2025 21:39:53 +0000
+Message-ID: <378941.patch.38fb6def39f4@nixpkgs.nixlore.dev>
+In-Reply-To: <378941@nixpkgs.nixlore.dev>
+References: <378941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378941/commits/38fb6def39f4a5ef66f7da53b89193ba037e7621
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/codefind/default.nix       | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/codefind/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378941
-base-commit: d811e588ebc6b1306ec8aa3c9129c08ee901680f
+diff --git a/pkgs/development/python-modules/codefind/default.nix b/pkgs/development/python-modules/codefind/default.nix
+new file mode 100644
+index 000000000000..13a603819f58
+--- /dev/null
++++ b/pkgs/development/python-modules/codefind/default.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  hatchling,
++}:
++
++buildPythonPackage rec {
++  pname = "codefind";
++  version = "0.1.7";
++  format = "pyproject";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-ouyKLAGAOZ6oON/NzDRMqJ+XuKopO8F7IrLAI6ugb7w=";
++  };
++
++  build-system = [ hatchling ];
++
++  pythonImportsCheck = [ "codefind" ];
++
++  meta = {
++    description = "Find code objects and their referents";
++    homepage = "https://github.com/breuleux/codefind";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ veprbl ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e06c9c267787..da792c52dacf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2506,6 +2506,8 @@ self: super: with self; {
+ 
+   cobble = callPackage ../development/python-modules/cobble { };
+ 
++  codefind = callPackage ../development/python-modules/codefind { };
++
+   coconut = callPackage ../development/python-modules/coconut { };
+ 
+   cocotb = callPackage ../development/python-modules/cocotb { };

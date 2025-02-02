@@ -1,47 +1,72 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.qbusmqttapi: init at 1.2.4
-Date: Sun, 02 Feb 2025 19:49:32 +0000
-Message-ID: <378917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.qbusmqttapi: init at 1.2.4
+Date: Sun, 02 Feb 2025 19:49:33 +0000
+Message-ID: <378917.patch.71311029ce01@nixpkgs.nixlore.dev>
+In-Reply-To: <378917@nixpkgs.nixlore.dev>
+References: <378917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378917/commits/71311029ce01343287ba763b5dffbfa64a44d7a2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-will become a Home Assistant dependency: https://github.com/home-assistant/core/pull/127280
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/qbusmqttapi/default.nix    | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/qbusmqttapi/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378917
-base-commit: a56d937af490e2af70428c6865ce22143a034d51
+diff --git a/pkgs/development/python-modules/qbusmqttapi/default.nix b/pkgs/development/python-modules/qbusmqttapi/default.nix
+new file mode 100644
+index 000000000000..0aaa681a024d
+--- /dev/null
++++ b/pkgs/development/python-modules/qbusmqttapi/default.nix
+@@ -0,0 +1,33 @@
++{
++  buildPythonPackage,
++  fetchFromGitHub,
++  lib,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "qbusmqttapi";
++  version = "1.2.4";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "Qbus-iot";
++    repo = "qbusmqttapi";
++    tag = "v${version}";
++    hash = "sha256-daa+AwoOLJRaMzaUCai6pbYd8ux9v8NTR/mnsss/r4c=";
++  };
++
++  build-system = [ setuptools ];
++
++  pythonImportsCheck = [ "qbusmqttapi" ];
++
++  # upstream has no tests
++  doCheck = false;
++
++  meta = {
++    description = "MQTT API for Qbus Home Automation";
++    homepage = "https://github.com/Qbus-iot/qbusmqttapi";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fbb6c7877c80..c956361577ce 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13726,6 +13726,8 @@ self: super: with self; {
+ 
+   qasync = callPackage ../development/python-modules/qasync { };
+ 
++  qbusmqttapi = callPackage ../development/python-modules/qbusmqttapi { };
++
+   qcelemental = callPackage ../development/python-modules/qcelemental { };
+ 
+   qcengine = callPackage ../development/python-modules/qcengine { };

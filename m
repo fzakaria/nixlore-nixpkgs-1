@@ -1,19 +1,29 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: standardize JDKs on darwin
-Date: Sun, 02 Feb 2025 02:35:26 +0000
-Message-ID: <375212.c2629212103@nixpkgs.nixlore.dev>
-In-Reply-To: <375212@nixpkgs.nixlore.dev>
-References: <375212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.firebase-admin: init at 6.6.0
+Date: Sun, 02 Feb 2025 02:40:29 +0000
+Message-ID: <375130.c2629213413@nixpkgs.nixlore.dev>
+In-Reply-To: <375130@nixpkgs.nixlore.dev>
+References: <375130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375212#issuecomment-2629212103
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375130#issuecomment-2629213413
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Out of those 151 reported failing packages on x86_64-darwin, hydra-check only reports the following as successful:
-- python312Packages.mapclassify
-- python312Packages.mlt
-- python312Packages.momepy
-- python313Packages.radian
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375130`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.firebase-admin
+- python312Packages.firebase-admin.dist
+- python313Packages.firebase-admin
+- python313Packages.firebase-admin.dist

@@ -1,35 +1,44 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python312Packages.wandb: skip failing tests
-Date: Sun, 02 Feb 2025 10:18:02 +0000
-Message-ID: <378775.patch.18cd1b9484ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] lockbook-desktop: 0.9.16 -> 0.9.17
+Date: Sun, 02 Feb 2025 10:18:03 +0000
+Message-ID: <378775.patch.f51be2c7d814@nixpkgs.nixlore.dev>
 In-Reply-To: <378775@nixpkgs.nixlore.dev>
 References: <378775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/18cd1b9484ae394b3ce08bcbeab50895011f517c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/f51be2c7d814e2bb12169034cfadb6049cf7c053
 X-GitHub-Login: fuu0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0cba26e6364b519f2e3a6adde9d73b08ff965e1e)
+(cherry picked from commit 2681970be69d88810ef13a5580edf649cbf4cf4c)
 ---
- pkgs/development/python-modules/wandb/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/lo/lockbook-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
-index d7ed6a75f16b..5573e42d401a 100644
---- a/pkgs/development/python-modules/wandb/default.nix
-+++ b/pkgs/development/python-modules/wandb/default.nix
-@@ -299,6 +299,11 @@ buildPythonPackage rec {
-       # Error in the moviepy package:
-       # TypeError: must be real number, not NoneType
-       "test_video_numpy_mp4"
-+
-+      # AssertionError: assert not _IS_INTERNAL_PROCESS
-+      "test_disabled_can_pickle"
-+      "test_disabled_context_manager"
-+      "test_mode_disabled"
-     ]
-     ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
-       # AssertionError: assert not copy2_mock.called
+diff --git a/pkgs/by-name/lo/lockbook-desktop/package.nix b/pkgs/by-name/lo/lockbook-desktop/package.nix
+index 5d511b16e05b..febc2b7c2f80 100644
+--- a/pkgs/by-name/lo/lockbook-desktop/package.nix
++++ b/pkgs/by-name/lo/lockbook-desktop/package.nix
+@@ -18,17 +18,17 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "lockbook-desktop";
+-  version = "0.9.16";
++  version = "0.9.17";
+ 
+   src = fetchFromGitHub {
+     owner = "lockbook";
+     repo = "lockbook";
+     tag = version;
+-    hash = "sha256-FHD84IJ2ahxB8L75xep+TSb8e+DtUsjEyHc6P/SFi9c=";
++    hash = "sha256-AwzescNVsHt1bJFX+TjHtIAxZGzbpGxxb2xSx0mAVQ8=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-z00WBA/51zmqFCBX1hD3dLKvuvxQvuyvtBGrxxAr7FE=";
++  cargoHash = "sha256-oWcGN3WtMCC9LPmVmljXQPQap9JskSTuUTV7XFYiOGI=";
+ 
+   nativeBuildInputs = [
+     pkg-config

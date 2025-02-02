@@ -1,15 +1,21 @@
-From: "anonimow7" <anonimow7@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] porn-vault: init at 0.30.0-rc.11
-Date: Sat, 01 Feb 2025 22:06:07 +0000
-Message-ID: <355785.r2588418606@nixpkgs.nixlore.dev>
-In-Reply-To: <355785@nixpkgs.nixlore.dev>
-References: <355785@nixpkgs.nixlore.dev>
+Subject: Re: Replacing ofBorg with GitHub Actions
+Date: Sun, 02 Feb 2025 19:09:21 +0000
+Message-ID: <355847.c2629517606@nixpkgs.nixlore.dev>
+In-Reply-To: <355847@nixpkgs.nixlore.dev>
+References: <355847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355785#pullrequestreview-2588418606
-X-GitHub-Login: anonimow7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2629517606
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-..
+When "Eval / Comparison" can't find the "run" on the target commit, it will silently **pass** the job, but "Eval / Tag" will be skipped. In this case, we don't get any rebuild labels, rebuild status, maintainer pings.
+
+Random example: https://github.com/NixOS/nixpkgs/actions/runs/12954374703/job/36136463837
+
+I'd argue that we should **fail** in this case, because this is not expected.
+
+Edit: Opened #378909 to do just that.

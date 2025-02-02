@@ -1,15 +1,26 @@
-From: "igorgue" <igorgue@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxPackages_6_{6,11,12,13}.nvidia_dc_535: build failure
-Date: Sun, 02 Feb 2025 22:02:00 +0000
-Message-ID: <377532.c2629576110@nixpkgs.nixlore.dev>
-In-Reply-To: <377532@nixpkgs.nixlore.dev>
-References: <377532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-component.epex_spot: 2.3.9 -> 3.0.0
+Date: Sun, 02 Feb 2025 22:18:50 +0000
+Message-ID: <377522.c2629582923@nixpkgs.nixlore.dev>
+In-Reply-To: <377522@nixpkgs.nixlore.dev>
+References: <377522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377532#issuecomment-2629576110
-X-GitHub-Login: igorgue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377522#issuecomment-2629582923
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The combination of `pkgs.linuxPackages_latest` and any nvidia drivers fail to compile as well...
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377522`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-components.epex_spot

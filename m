@@ -1,24 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetube: 0.22.1 -> 0.23.1
-Date: Sun, 02 Feb 2025 16:25:43 +0000
-Message-ID: <378471.c2629460893@nixpkgs.nixlore.dev>
-In-Reply-To: <378471@nixpkgs.nixlore.dev>
-References: <378471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] treewide: use `writableTmpDirAsHomeHook`
+Date: Sun, 02 Feb 2025 16:33:26 +0000
+Message-ID: <378110.rc1938529916@nixpkgs.nixlore.dev>
+In-Reply-To: <378110.rc1938520746@nixpkgs.nixlore.dev>
+References: <378110@nixpkgs.nixlore.dev> <378110.rc1938520746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378471#issuecomment-2629460893
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110#discussion_r1938529916
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/ap/apx/package.nix b/pkgs/by-name/ap/apx/package.nix
+> @@ -26,6 +27,10 @@ buildGoModule rec {
+>      podman
+>    ];
+>  
+> +  nativeCheckInputs = [
+> +    writableTmpDirAsHomeHook
+> +  ];
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-378471-to-release-24.11 origin/release-24.11
-cd .worktree/backport-378471-to-release-24.11
-git switch --create backport-378471-to-release-24.11
-git cherry-pick -x abd66a4662ed33261a3d7c2dfd522924653dac08
-```
+You're right indeed. All I can tell you is that it was working before I committed. I will investigate further.

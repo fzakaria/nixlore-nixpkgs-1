@@ -1,15 +1,26 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go 1.23.4 -> 1.23.5
-Date: Sat, 01 Feb 2025 23:42:37 +0000
-Message-ID: <378690.closed.1738453357@nixpkgs.nixlore.dev>
-In-Reply-To: <378690@nixpkgs.nixlore.dev>
-References: <378690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.cramjam: 2.8.3 -> 2.9.1
+Date: Sun, 02 Feb 2025 00:01:57 +0000
+Message-ID: <378691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378690
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378691
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Targeting staging-next to avoid merge conflicts
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378691
+base-commit: 550e11f27ba790351d390d9eca3b80ad0f0254e7

@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "someonewithpc" <someonewithpc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pds (Bluesky Personal Data Server)
-Date: Mon, 27 Jan 2025 12:54:10 +0000
-Message-ID: <357466.closed.1737982450@nixpkgs.nixlore.dev>
-In-Reply-To: <357466@nixpkgs.nixlore.dev>
-References: <357466@nixpkgs.nixlore.dev>
+Subject: Re: Ollama does not use gpu acceleration on 7900xtx
+Date: Sun, 02 Feb 2025 00:51:47 +0000
+Message-ID: <357345.c2629184064@nixpkgs.nixlore.dev>
+In-Reply-To: <357345@nixpkgs.nixlore.dev>
+References: <357345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357466
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357345#issuecomment-2629184064
+X-GitHub-Login: someonewithpc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+For me, this was needed to even get it to build, fixing an exception thrown when building Tensile

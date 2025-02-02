@@ -1,84 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] pretix: 2024.11.0 -> 2025.1.0
-Date: Sun, 02 Feb 2025 01:31:12 +0000
-Message-ID: <378701.patch.bce9b0fde9d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] pretix.plugins.mollie: 2.2.1 -> 2.2.2
+Date: Sun, 02 Feb 2025 01:31:13 +0000
+Message-ID: <378701.patch.7f1052a12c58@nixpkgs.nixlore.dev>
 In-Reply-To: <378701@nixpkgs.nixlore.dev>
 References: <378701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378701/commits/bce9b0fde9d50fa2db330fbd1de51a7bc2d49e2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378701/commits/7f1052a12c58a9e942981d952dc3b0a91fe1025e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://pretix.eu/about/en/blog/20250131-release-2025-1-0/
-https://github.com/pretix/pretix/compare/refs/tags/v2024.11.0...v2025.1.0
+https://github.com/pretix/pretix-mollie/compare/refs/tags/v2.2.1...v2.2.2
 ---
- nixos/modules/services/web-apps/pretix.nix |  2 +-
- pkgs/by-name/pr/pretix/package.nix         | 13 +++----------
- 2 files changed, 4 insertions(+), 11 deletions(-)
+ pkgs/by-name/pr/pretix/plugins/mollie.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/pretix.nix b/nixos/modules/services/web-apps/pretix.nix
-index 68b65e2260d2..75c95464d6fa 100644
---- a/nixos/modules/services/web-apps/pretix.nix
-+++ b/nixos/modules/services/web-apps/pretix.nix
-@@ -439,7 +439,7 @@ in
-                 expires 7d;
-               '';
-             };
--            "^~ /media/(cachedfiles|invoices)" = {
-+            "^~ (/media/(cachedfiles|invoices)|/static/(staticfiles.json|CACHE/manifest.json))" = {
-               extraConfig = ''
-                 deny all;
-                 return 404;
-diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
-index 2cb5569135a5..95aa85019412 100644
---- a/pkgs/by-name/pr/pretix/package.nix
-+++ b/pkgs/by-name/pr/pretix/package.nix
-@@ -3,7 +3,6 @@
-   buildNpmPackage,
-   fetchFromGitHub,
-   fetchPypi,
--  fetchpatch2,
-   nodejs,
-   python3,
-   gettext,
-@@ -43,13 +42,13 @@ let
-   };
+diff --git a/pkgs/by-name/pr/pretix/plugins/mollie.nix b/pkgs/by-name/pr/pretix/plugins/mollie.nix
+index da15098b01d2..e843a85c9329 100644
+--- a/pkgs/by-name/pr/pretix/plugins/mollie.nix
++++ b/pkgs/by-name/pr/pretix/plugins/mollie.nix
+@@ -8,14 +8,14 @@
  
-   pname = "pretix";
--  version = "2024.11.0";
-+  version = "2025.1.0";
+ buildPythonPackage rec {
+   pname = "pretix-mollie";
+-  version = "2.2.1";
++  version = "2.2.2";
+   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "pretix";
-     repo = "pretix";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-vmk7oW9foXkZdt3XOLJDbPldX2TruJOgd8mmi5tGqNw=";
-+    hash = "sha256-azJFXuoV+9qs5MJQTkc1+ZiJb6UKwEa0Ow0p31CkHqI=";
+     repo = "pretix-mollie";
+     tag = "v${version}";
+-    hash = "sha256-utrdFrE4XHDTi/45gUTFarD+PQoGIHc4gTkDR8dGu40=";
++    hash = "sha256-yc4t+XtHk7u3KcfeS+0CSTrBJ6e6SyLRpaQBHAKYVvo=";
    };
  
-   npmDeps = buildNpmPackage {
-@@ -57,7 +56,7 @@ let
-     inherit version src;
- 
-     sourceRoot = "${src.name}/src/pretix/static/npm_dir";
--    npmDepsHash = "sha256-4PrOrI2cykkuzob+DMeAu/GF5OMCho40G3BjCwVW/tE=";
-+    npmDepsHash = "sha256-oo9fo3MjwKYA8gueJ5otIPawORaVNj/Js3y8ZuCZ4qQ=";
- 
-     dontBuild = true;
- 
-@@ -79,12 +78,6 @@ python.pkgs.buildPythonApplication rec {
-     # Discover pretix.plugin entrypoints during build and add them into
-     # INSTALLED_APPS, so that their static files are collected.
-     ./plugin-build.patch
--
--    (fetchpatch2 {
--      # fix tests after 2025-01-01
--      url = "https://github.com/pretix/pretix/commit/5a5a551c21461d9ef36337480c9874d65a9fdba9.patch";
--      hash = "sha256-ZtSVI6nVlJtNrnBZ9ktIqFGtNf+oWtvNsgCWwOUwVug=";
--    })
-   ];
- 
-   pythonRelaxDeps = [
+   build-system = [

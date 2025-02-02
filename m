@@ -1,42 +1,51 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "mbrola: Fix compilation on Darwin"
-Date: Sun, 02 Feb 2025 17:24:54 +0000
-Message-ID: <378884.patch.90160dbd1055@nixpkgs.nixlore.dev>
-In-Reply-To: <378884@nixpkgs.nixlore.dev>
-References: <378884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.terminal-nvim: init at 2024-10-14
+Date: Sun, 02 Feb 2025 17:25:12 +0000
+Message-ID: <378883.c2629480548@nixpkgs.nixlore.dev>
+In-Reply-To: <378883@nixpkgs.nixlore.dev>
+References: <378883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378884/commits/90160dbd10552a81803eca55d68d13d16b29ec01
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378883#issuecomment-2629480548
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 479d8786151352de75ea8198ec40624ee18f1f00.
+## `nixpkgs-review` result
 
-This is not required any longer, after bumping mbrola to an unstable
-version that contains these fixes.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378883`
+
 ---
- pkgs/applications/audio/mbrola/default.nix | 9 ---------
- 1 file changed, 9 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/applications/audio/mbrola/default.nix b/pkgs/applications/audio/mbrola/default.nix
-index 51758aeb1399..e025827fed7a 100644
---- a/pkgs/applications/audio/mbrola/default.nix
-+++ b/pkgs/applications/audio/mbrola/default.nix
-@@ -29,15 +29,6 @@ let
-       hash = "sha256-ZjCl1gx/6sGtpXAYO4sAh6dutjwzClQ7kZoq0WaaBlU=";
-     };
- 
--    postPatch = ''
--      substituteInPlace Makefile \
--        --replace-fail 'O6' 'O3'
--      substituteInPlace Misc/common.h \
--        --replace-fail '|| defined(TARGET_OS_MAC)' ""
--      substituteInPlace Misc/common.c \
--        --replace-fail '|| defined(TARGET_OS_MAC)' ""
--    '';
--
-     # required for cross compilation
-     makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
- 
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.terminal-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.terminal-nvim
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.terminal-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.terminal-nvim
+- vimPluginsUpdater

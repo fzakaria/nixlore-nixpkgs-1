@@ -1,34 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] apacheHttpdPackages.php: 8.3.15 -> 8.3.16
-Date: Sun, 02 Feb 2025 10:16:55 +0000
-Message-ID: <378775.patch.69ccc951cf02@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] knot-dns: 3.4.3 -> 3.4.4
+Date: Sun, 02 Feb 2025 10:16:56 +0000
+Message-ID: <378775.patch.1753340a7a93@nixpkgs.nixlore.dev>
 In-Reply-To: <378775@nixpkgs.nixlore.dev>
 References: <378775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/69ccc951cf0222dd1f00e3fc0327675fd0b6eb8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/1753340a7a9328fee4ab1a954a6f563d0eea75cb
 X-GitHub-Login: fuu0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c2d02f132bd194e2c27953298266beecb31953cc)
+(cherry picked from commit 141d9c1b2cf98fd2e81a71e1c323b94914af4b54)
 ---
- pkgs/development/interpreters/php/8.3.nix | 4 ++--
+ pkgs/by-name/kn/knot-dns/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/8.3.nix b/pkgs/development/interpreters/php/8.3.nix
-index aa87f534dc70..7b4b5c6d438b 100644
---- a/pkgs/development/interpreters/php/8.3.nix
-+++ b/pkgs/development/interpreters/php/8.3.nix
-@@ -4,8 +4,8 @@ let
-   base = callPackage ./generic.nix (
-     _args
-     // {
--      version = "8.3.15";
--      hash = "sha256-sWdaT/cwtYEbjmp2h0iMQug14Vapl3aqPm8Ber2jvpg=";
-+      version = "8.3.16";
-+      hash = "sha256-6SCCGMvcuBaDS2xe2N3FdI+xL/d3z54OA7tIlidmCLY=";
-     }
-   );
- in
+diff --git a/pkgs/by-name/kn/knot-dns/package.nix b/pkgs/by-name/kn/knot-dns/package.nix
+index 449304dc5c1e..14c73156648f 100644
+--- a/pkgs/by-name/kn/knot-dns/package.nix
++++ b/pkgs/by-name/kn/knot-dns/package.nix
+@@ -33,11 +33,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "knot-dns";
+-  version = "3.4.3";
++  version = "3.4.4";
+ 
+   src = fetchurl {
+     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
+-    sha256 = "sha256-+xU/B4BfRnnoNvFDp09c0gSuccOsvqerBe+OASxukFw=";
++    sha256 = "sha256-59nW3pfyG/M+kHvZhqQDgCXzlIea8KX9GXhyA6w7ITE=";
+   };
+ 
+   outputs = [

@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] separateDebugInfo: don't create broken symlinks
-Date: Sun, 02 Feb 2025 11:59:10 +0000
-Message-ID: <378316.rc1938474246@nixpkgs.nixlore.dev>
-In-Reply-To: <378316.patch.6a12ab0c22e8@nixpkgs.nixlore.dev>
-References: <378316@nixpkgs.nixlore.dev> <378316.patch.6a12ab0c22e8@nixpkgs.nixlore.dev>
+Date: Sun, 02 Feb 2025 12:00:24 +0000
+Message-ID: <378316.rc1938474428@nixpkgs.nixlore.dev>
+In-Reply-To: <378316.rc1938474246@nixpkgs.nixlore.dev>
+References: <378316@nixpkgs.nixlore.dev> <378316.rc1938474246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378316#discussion_r1938474246
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378316#discussion_r1938474428
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                # Also a create a symlink <original-name>.debug.
 > +                ln -sfn ".build-id/${id:0:2}/${id:2}.debug" "$dst/../$(basename "$i")"
 
-I don't understand why we need to do this.  Isn't stdenv -e by default?
+I assume not? Because this does not hard fail the build, but it does fail to create the debug info file, which results in a dangling symlink.

@@ -1,30 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-hass-agent: init at 11.1.2
-Date: Sun, 02 Feb 2025 19:34:06 +0000
-Message-ID: <374215.rc1938561660@nixpkgs.nixlore.dev>
-In-Reply-To: <374215.patch.3fae2f4a2797@nixpkgs.nixlore.dev>
-References: <374215@nixpkgs.nixlore.dev> <374215.patch.3fae2f4a2797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minizip-ng: fix darwin build
+Date: Sun, 02 Feb 2025 20:17:55 +0000
+Message-ID: <374521.merged.1738527475@nixpkgs.nixlore.dev>
+In-Reply-To: <374521@nixpkgs.nixlore.dev>
+References: <374521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374215#discussion_r1938561660
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374521
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/go-hass-agent/package.nix b/pkgs/by-name/go/go-hass-agent/package.nix
-> @@ -0,0 +1,115 @@
-> [...]
-> +      '';
-> +    in
-> +    [
-> +      pkg-config
-> +      gcc
-> +      mage
-> +      fakeGit
-> +    ];
-
-```suggestion
-    ];
-
-```
+Merged into master as 75284e74e8a2898d09fc498bd48df35fead24c04.

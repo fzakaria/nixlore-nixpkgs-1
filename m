@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simple64-netplay-server: 2025.01.1 -> 2025.01.3
-Date: Sun, 02 Feb 2025 17:56:32 +0000
-Message-ID: <378890.patch.2fdd0db80cb9@nixpkgs.nixlore.dev>
-In-Reply-To: <378890@nixpkgs.nixlore.dev>
-References: <378890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] freetube: 0.22.1 -> 0.23.1; build from source
+Date: Sun, 02 Feb 2025 17:56:34 +0000
+Message-ID: <378887.c2629492295@nixpkgs.nixlore.dev>
+In-Reply-To: <378887@nixpkgs.nixlore.dev>
+References: <378887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378890/commits/2fdd0db80cb9c05437ccf6c60e6dfff8f2efbae3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378887#issuecomment-2629492295
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/simple64-netplay-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/si/simple64-netplay-server/package.nix b/pkgs/by-name/si/simple64-netplay-server/package.nix
-index c352125b42ea..9b03d00e6655 100644
---- a/pkgs/by-name/si/simple64-netplay-server/package.nix
-+++ b/pkgs/by-name/si/simple64-netplay-server/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "simple64-netplay-server";
--  version = "2025.01.1";
-+  version = "2025.01.3";
- 
-   src = fetchFromGitHub {
-     owner = "simple64";
-     repo = "simple64-netplay-server";
-     tag = "v${version}";
--    hash = "sha256-mE6cm1/xxQvcQykKDfO9dDK3J6TOE3POaDuYB0tNRPk=";
-+    hash = "sha256-6+apLOy/hlLkvQjVxi4qpIVhfImdevyCFGAo6rBCc6k=";
-   };
- 
-   vendorHash = "sha256-lcKOAPCyWKNg+l1YjziaMTn4DjLB0P+dz3FqyAy0sFk=";
+For the [cherry-pick check failure](https://github.com/NixOS/nixpkgs/actions/runs/13101006222/job/36549232574?pr=378887#step:3:38), I think it's because there were changes to `postFixup` that were not backported to stable (like https://github.com/NixOS/nixpkgs/commit/8ae2932d567cbe792ddfebd537be6fd66f594179 and https://github.com/NixOS/nixpkgs/commit/d637b85e25894c4039026967e7105c82d32ceab1). That said, this won't be a problem since we're removing `postFixup` entirely, since we're building from source now.

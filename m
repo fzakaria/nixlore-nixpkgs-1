@@ -1,15 +1,176 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/programs.hyprland: brightness doesn't work by default
-Date: Sun, 02 Feb 2025 07:41:07 +0000
-Message-ID: <378681.c2629283177@nixpkgs.nixlore.dev>
-In-Reply-To: <378681@nixpkgs.nixlore.dev>
-References: <378681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mujs: 1.3.5 -> 1.3.6
+Date: Sun, 02 Feb 2025 07:48:14 +0000
+Message-ID: <378743.c2629285019@nixpkgs.nixlore.dev>
+In-Reply-To: <378743@nixpkgs.nixlore.dev>
+References: <378743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378681#issuecomment-2629283177
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378743#issuecomment-2629285019
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Installing extra programs is left to the user, as we don't want to force people to have programs that they don't need. `brightnessctl` is simply what vaxry uses and what he put in the generated config file. That's why Hyprland explicitly notifies that it is using a generated config, and it should be modified as needed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378743`
+
+---
+### `x86_64-linux`
+
+  :x: 12 packages failed to build:
+
+- python312Packages.flet-cli
+- python312Packages.flet-cli.dist
+- python312Packages.flet-desktop
+- python312Packages.flet-desktop.dist
+- python312Packages.flet-web
+- python312Packages.flet-web.dist
+- python313Packages.flet-cli
+- python313Packages.flet-cli.dist
+- python313Packages.flet-desktop
+- python313Packages.flet-desktop.dist
+- python313Packages.flet-web
+- python313Packages.flet-web.dist
+
+  :white_check_mark: 136 packages built:
+
+- adl
+- ani-cli
+- anilibria-winmaclinux
+- anime-downloader
+- anime-downloader.dist
+- anki
+- anki.dist
+- anki.doc
+- anki.man
+- bloomeetunes
+- bloomeetunes.debug
+- bloomeetunes.pubcache
+- castero
+- castero.dist
+- celluloid
+- cplay-ng
+- cplay-ng.dist
+- curseradio
+- curseradio.dist
+- delfin
+- dmlive
+- dra-cla
+- ff2mpv
+- ff2mpv-go
+- finamp
+- finamp.debug
+- finamp.pubcache
+- flet-client-flutter
+- flet-client-flutter.debug
+- flet-client-flutter.pubcache
+- gonic
+- gtk-pipe-viewer
+- gtk-pipe-viewer.devdoc
+- harmony-music
+- harmony-music.debug
+- harmony-music.pubcache
+- haruna
+- hydrus
+- hydrus.doc
+- hypnotix
+- invidtui
+- jellyfin-media-player
+- jellyfin-mpv-shim
+- jellyfin-mpv-shim.dist
+- jellyfin-tui
+- jftui
+- kazumi
+- kazumi.debug
+- kazumi.pubcache
+- kdePackages.mpvqt
+- kdePackages.mpvqt.debug
+- kdePackages.mpvqt.dev
+- kdePackages.mpvqt.devtools
+- kdePackages.plasmatube
+- kdePackages.plasmatube.debug
+- kdePackages.plasmatube.dev
+- kdePackages.plasmatube.devtools
+- kdePackages.tokodon
+- kdePackages.tokodon.debug
+- kdePackages.tokodon.dev
+- kdePackages.tokodon.devtools
+- ki
+- ki.dist
+- kikoplay
+- klipperscreen
+- libsForQt5.plasmatube
+- libsForQt5.tokodon
+- linux-wallpaperengine
+- manga-cli
+- mangayomi
+- mangayomi.debug
+- mangayomi.pubcache
+- memento
+- minitube
+- mnemosyne
+- mnemosyne.dist
+- mov-cli
+- mov-cli.dist
+- mpc-qt
+- mpv
+- mpv-unwrapped
+- mpv-unwrapped.dev
+- mpv-unwrapped.doc
+- mpv-unwrapped.man
+- mpvScripts.inhibit-gnome
+- mpvScripts.mpris
+- mpvpaper
+- mujs
+- musicpod
+- musicpod.debug
+- musicpod.pubcache
+- oneanime
+- oneanime.debug
+- oneanime.pubcache
+- photoqt
+- pilipalax
+- pilipalax.debug
+- pilipalax.pubcache
+- pipe-viewer
+- pipe-viewer.devdoc
+- plex-media-player
+- plex-mpv-shim
+- plex-mpv-shim.dist
+- previewqt
+- python312Packages.mpv
+- python312Packages.mpv.dist
+- python313Packages.mpv
+- python313Packages.mpv.dist
+- qimgv
+- radio-cli
+- radioboat
+- rssguard
+- simple-live-app
+- simple-live-app.debug
+- simple-live-app.pubcache
+- sioyek
+- somafm-cli
+- spotube
+- stremio
+- sublime-music
+- sublime-music.dist
+- subtitleedit
+- supersonic
+- supersonic-wayland
+- svp
+- termusic
+- tomato-c
+- tsukimi
+- vidcutter
+- vidcutter.dist
+- vimPlugins.openscad-nvim
+- wiliwili
+- wtwitch
+- youtube-tui
+- ytfzf
+- zathura

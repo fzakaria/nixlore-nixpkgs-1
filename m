@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rutabaga_gfx: fix building with llvm
-Date: Sun, 02 Feb 2025 18:11:45 +0000
-Message-ID: <376889.rc1938547469@nixpkgs.nixlore.dev>
+Date: Sun, 02 Feb 2025 18:15:42 +0000
+Message-ID: <376889.rc1938547990@nixpkgs.nixlore.dev>
 In-Reply-To: <376889.rc1938474822@nixpkgs.nixlore.dev>
 References: <376889@nixpkgs.nixlore.dev> <376889.rc1938474822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376889#discussion_r1938547469
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376889#discussion_r1938547990
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    export USE_CLANG=1
 > +  '';
 
-```nix
-env = lib.optionalAttrs stdenv.hostPlatform.useLLVM {
-  USE_CLANG = "1";
-};
-```
+I forgot that was an option

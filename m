@@ -1,27 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immer: 0.8.0 -> 0.8.1; add update script
-Date: Sun, 02 Feb 2025 11:58:03 +0000
-Message-ID: <376457.rc1938474116@nixpkgs.nixlore.dev>
-In-Reply-To: <376457.patch.0805e5aaac13@nixpkgs.nixlore.dev>
-References: <376457@nixpkgs.nixlore.dev> <376457.patch.0805e5aaac13@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] hylafaxplus: 7.0.9 -> 7.0.10, misc improvements (also module)
+Date: Sun, 02 Feb 2025 11:59:27 +0000
+Message-ID: <376418.c2629365609@nixpkgs.nixlore.dev>
+In-Reply-To: <376418@nixpkgs.nixlore.dev>
+References: <376418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376457#discussion_r1938474116
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376418#issuecomment-2629365609
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/immer/package.nix b/pkgs/by-name/im/immer/package.nix
-> @@ -1,25 +1,33 @@
-> [...]
-> +    tag = "v${version}";
-> +    hash = "sha256-Tyj2mNyLhrcFNQEn4xHC8Gz7/jtA4Dnkjtk8AAXJEw8=";
->    };
->  
-> -  nativeBuildInputs = [ cmake ];
-> +  nativeBuildInputs = [
-> +    cmake
-> +    catch2
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-You need to add catch2 to `buildInputs` too, otherwise the build will fail for `strictDeps = true`. (#178468)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5162

@@ -1,15 +1,35 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CI does not request review on some prs
-Date: Sun, 02 Feb 2025 19:21:43 +0000
-Message-ID: <378595.c2629521765@nixpkgs.nixlore.dev>
-In-Reply-To: <378595@nixpkgs.nixlore.dev>
-References: <378595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdftricks: init at 0.4.1
+Date: Sun, 02 Feb 2025 19:22:45 +0000
+Message-ID: <378896.c2629522118@nixpkgs.nixlore.dev>
+In-Reply-To: <378896@nixpkgs.nixlore.dev>
+References: <378896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378595#issuecomment-2629521765
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378896#issuecomment-2629522118
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the only thing we can do here is to throw an error for the Eval / Comparison case, which I did in #378909.
+I tried to compress a PDF with this but I got an error, that `gs` was not found.
+
+This fixed it for me:
+```diff
+diff --git a/pkgs/by-name/pd/pdftricks/package.nix b/pkgs/by-name/pd/pdftricks/package.nix
+index 35435af47a93..2fc9a6e263bf 100644
+--- a/pkgs/by-name/pd/pdftricks/package.nix
++++ b/pkgs/by-name/pd/pdftricks/package.nix
+@@ -44,6 +44,11 @@ stdenv.mkDerivation (finalAttrs: {
+     ghostscript
+   ];
+ 
++  postInstall = ''
++    wrapProgram $out/bin/com.github.muriloventuroso.pdftricks \
++      --prefix PATH : ${lib.makeBinPath [ ghostscript ]}
++  '';
++
+   dontUseCmakeConfigure = true;
+ 
+   meta = {
+```

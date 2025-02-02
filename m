@@ -1,15 +1,17 @@
-From: "ljrk0" <ljrk0@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: binwalk: Unavailable dependency "sleuthkit"
-Date: Sun, 02 Feb 2025 15:13:01 +0000
-Message-ID: <378588.c2629435444@nixpkgs.nixlore.dev>
-In-Reply-To: <378588@nixpkgs.nixlore.dev>
-References: <378588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] nixos/homepage-dashboard: fix links
+Date: Sun, 02 Feb 2025 15:13:13 +0000
+Message-ID: <378835.r2588575863@nixpkgs.nixlore.dev>
+In-Reply-To: <378835@nixpkgs.nixlore.dev>
+References: <378835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378588#issuecomment-2629435444
-X-GitHub-Login: ljrk0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378835#pullrequestreview-2588575863
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Someone already built sleuthkit on macOS and I could confirm it builds locally too, so this probably can be closed when the other bug closes/in favor of it. Cf. https://github.com/NixOS/nixpkgs/pull/374435
+Approved.
+
+Reviewed-by: newAM <newAM@users.noreply.github.com>

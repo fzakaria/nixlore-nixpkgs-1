@@ -1,17 +1,22 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpng: 1.6.43 -> 1.6.46
-Date: Sun, 02 Feb 2025 17:25:13 +0000
-Message-ID: <373737.c2629480554@nixpkgs.nixlore.dev>
-In-Reply-To: <373737@nixpkgs.nixlore.dev>
-References: <373737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flatpak: 1.14.10 -> 1.16.0
+Date: Sun, 02 Feb 2025 20:05:09 +0000
+Message-ID: <373891.rc1938568585@nixpkgs.nixlore.dev>
+In-Reply-To: <373891.patch.ae96b319207d@nixpkgs.nixlore.dev>
+References: <373891@nixpkgs.nixlore.dev> <373891.patch.ae96b319207d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373737#issuecomment-2629480554
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373891#discussion_r1938568585
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NOTE: `1.6.46` released this last week.
+> diff --git a/pkgs/by-name/fl/flatpak/package.nix b/pkgs/by-name/fl/flatpak/package.nix
+> @@ -265,7 +246,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      changelog = "https://github.com/flatpak/flatpak/releases/tag/${finalAttrs.version}";
+>      license = lib.licenses.lgpl21Plus;
+>      maintainers = with lib.maintainers; [ getchoo ];
+> -    mainProgram = "flatpak";
 
-And 1.6.45 includes PNGv3 with stuff like cICP, which will be required for Firefox 136+.
+Why is mainProgram being dropped here?

@@ -1,46 +1,55 @@
-From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] komac: 2.9.0 -> 2.10.0
-Date: Sun, 02 Feb 2025 22:09:49 +0000
-Message-ID: <378953.patch.91dfaa251e50@nixpkgs.nixlore.dev>
-In-Reply-To: <378953@nixpkgs.nixlore.dev>
-References: <378953@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_python312Packages.nvidia-ml-py_12.560.30_?= =?utf-8?q?=E2=86=92_12.570.86?=
+Date: Sun, 02 Feb 2025 22:11:26 +0000
+Message-ID: <378954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378953/commits/91dfaa251e509310748dfc92b140b287cc5e1997
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378954
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/komac/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ko/komac/package.nix b/pkgs/by-name/ko/komac/package.nix
-index 8ad3d7339b5b..710e9eb86577 100644
---- a/pkgs/by-name/ko/komac/package.nix
-+++ b/pkgs/by-name/ko/komac/package.nix
-@@ -17,12 +17,12 @@
- }:
- 
- let
--  version = "2.9.0";
-+  version = "2.10.0";
-   src = fetchFromGitHub {
-     owner = "russellbanks";
-     repo = "Komac";
-     tag = "v${version}";
--    hash = "sha256-5mGjzWuArEIl5+SHUaOFIRBEjdeCKQOAsUVepPBbsFM=";
-+    hash = "sha256-qlaNJ9pgQe1gjPW4gjEJys/SqgKzpO3H8SenowsUi4o=";
-   };
- in
- rustPlatform.buildRustPackage {
-@@ -30,7 +30,7 @@ rustPlatform.buildRustPackage {
- 
-   pname = "komac";
- 
--  cargoHash = "sha256-IM+swMrLoHeY/sk9w6CB66IGCNNioVJzNyKKtXimN5g=";
-+  cargoHash = "sha256-PhqfgrbR3FlHK5kPwUdAlNv/vtbSHXdr06ww0rv956g=";
- 
-   nativeBuildInputs =
-     [
+- Unstable (25.05)
+
+### Package name
+
+python312Packages.nvidia-ml-py
+
+### Upstream version
+
+12.570.86
+
+### Nixpkgs version
+
+12.560.30
+
+### Changelog
+
+_No response_
+
+### Notify maintainers
+
+@GaetanLepage 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/378954

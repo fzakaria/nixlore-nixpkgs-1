@@ -1,27 +1,15 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "JustAnotherCodemonkey" <JustAnotherCodemonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] penpot-desktop: init at 0.10.0
-Date: Sun, 02 Feb 2025 00:22:16 +0000
-Message-ID: <377064.rc1938371283@nixpkgs.nixlore.dev>
-In-Reply-To: <377064.rc1938332411@nixpkgs.nixlore.dev>
-References: <377064@nixpkgs.nixlore.dev> <377064.rc1938332411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veracrypt: 1.26.18 -> 1.26.20, fix bug with system paths/sudo detection
+Date: Sun, 02 Feb 2025 09:34:57 +0000
+Message-ID: <377198.c2629317640@nixpkgs.nixlore.dev>
+In-Reply-To: <377198@nixpkgs.nixlore.dev>
+References: <377198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377064#discussion_r1938371283
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377198#issuecomment-2629317640
+X-GitHub-Login: JustAnotherCodemonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pe/penpot-desktop/package.nix b/pkgs/by-name/pe/penpot-desktop/package.nix
-> @@ -0,0 +1,117 @@
-> [...]
-> +      desktopName = "Penpot";
-> +      categories = [ "Graphics" ];
-> +    })
-> +  ];
-> +
-> +  meta = {
-> +    changelog = "https://github.com/author-more/penpot-desktop/releases/tag/${src.rev}";
-> +    inherit description;
-
-bump
+Do these checks normally take this long in the queue? Over 6 days on the darwin checks.

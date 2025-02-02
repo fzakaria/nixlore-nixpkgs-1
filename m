@@ -1,15 +1,49 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] restinio: fix build
-Date: Sun, 02 Feb 2025 18:09:55 +0000
-Message-ID: <375955.c2629497971@nixpkgs.nixlore.dev>
+Date: Sun, 02 Feb 2025 18:50:26 +0000
+Message-ID: <375955.c2629511230@nixpkgs.nixlore.dev>
 In-Reply-To: <375955@nixpkgs.nixlore.dev>
 References: <375955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375955#issuecomment-2629497971
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375955#issuecomment-2629511230
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup, seems like I forgot my own suggestion https://github.com/NixOS/nixpkgs/pull/368300#pullrequestreview-2530802889. `__darwinAllowLocalNetworking = true;` helps, but some tests still fail with not enough permissions, but the amount seems manageable.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375955`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- jami
+- restinio
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- jami
+- restinio
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- restinio
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- restinio

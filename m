@@ -1,27 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresqlPackages.pgddl: init at 0.29
-Date: Sun, 02 Feb 2025 10:14:33 +0000
-Message-ID: <377938.rc1938453913@nixpkgs.nixlore.dev>
-In-Reply-To: <377938.rc1937056263@nixpkgs.nixlore.dev>
-References: <377938@nixpkgs.nixlore.dev> <377938.rc1937056263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infisical: 0.34.1 -> 0.34.2
+Date: Sun, 02 Feb 2025 11:49:40 +0000
+Message-ID: <377926.merged.1738496980@nixpkgs.nixlore.dev>
+In-Reply-To: <377926@nixpkgs.nixlore.dev>
+References: <377926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377938#discussion_r1938453913
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377926
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pgddl.nix b/pkgs/servers/sql/postgresql/ext/pgddl.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "lacanoid";
-> +    repo = "pgddl";
-> +    tag = finalAttrs.version;
-> +    hash = "sha256-W3G6TGtkj+zXXdGZZR0bmZhsLuFJvuGTlDoo8kL8sf0=";
-> +  };
-> +
-> +  buildInputs = [ perl ];
-
-Did that in #378774.
+Merged into master as 416097d76e14d9387b1078434fc15ecd300afe2a.

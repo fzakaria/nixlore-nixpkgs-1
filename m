@@ -1,15 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aioesphomeapi: 28.0.1 -> 29.0.0
-Date: Sun, 02 Feb 2025 14:43:31 +0000
-Message-ID: <378833.merged.1738507411@nixpkgs.nixlore.dev>
-In-Reply-To: <378833@nixpkgs.nixlore.dev>
-References: <378833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vangers: init at 2.0-unstable-2024-09-30
+Date: Sun, 02 Feb 2025 14:46:17 +0000
+Message-ID: <378824.c2629425700@nixpkgs.nixlore.dev>
+In-Reply-To: <378824@nixpkgs.nixlore.dev>
+References: <378824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378833
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378824#issuecomment-2629425700
+X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 007548518e8aee3e10df187f7df25e3ed8a3c4b3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378824`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vangers

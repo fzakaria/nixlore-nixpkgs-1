@@ -1,19 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: home-assistant: pytradfri overlay accidentally marked as broken
-Date: Sun, 02 Feb 2025 14:38:37 +0000
-Message-ID: <378834.c2629422844@nixpkgs.nixlore.dev>
-In-Reply-To: <378834@nixpkgs.nixlore.dev>
-References: <378834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.datadog: 3.52.1 -> 3.53.0
+Date: Sun, 02 Feb 2025 14:39:03 +0000
+Message-ID: <378740.r2588568974@nixpkgs.nixlore.dev>
+In-Reply-To: <378740@nixpkgs.nixlore.dev>
+References: <378740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378834#issuecomment-2629422844
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378740#pullrequestreview-2588568974
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is not by accident, given that the test suite indicates API breakage with pydantic 2.x on 9.0.1, which home-assistant pins to. Upstream has merged pydantic 2.x compat in the meantime, but it doesn't apply cleanly to 9.0.1 and home-assistant tests break with a newer pytradri version.
+Approved.
 
-That being said, if home-assistant uses it, they don't run the package tests either, so neither must we.
-
-https://github.com/NixOS/nixpkgs/pull/378839
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

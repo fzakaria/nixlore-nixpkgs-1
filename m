@@ -1,47 +1,63 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firebase-tools: 13.29.2 -> 13.29.3
-Date: Sun, 02 Feb 2025 13:23:23 +0000
-Message-ID: <378816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firebase-tools: 13.29.2 -> 13.29.3
+Date: Sun, 02 Feb 2025 13:23:24 +0000
+Message-ID: <378816.patch.4dc6341855d8@nixpkgs.nixlore.dev>
+In-Reply-To: <378816@nixpkgs.nixlore.dev>
+References: <378816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378816/commits/4dc6341855d8a39c31cc663835c120ad711efb3a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/firebase/firebase-tools/compare/refs/tags/v13.29.2...v13.29.3
 
 Changelog: https://github.com/firebase/firebase-tools/blob/refs/tags/v13.29.3/CHANGELOG.md
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fi/firebase-tools/package.nix | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378816
-base-commit: f1fdef54b12c89dedd32ecba3b8390aa00844513
+diff --git a/pkgs/by-name/fi/firebase-tools/package.nix b/pkgs/by-name/fi/firebase-tools/package.nix
+index 7877540a8c4f..2b0f99cce68f 100644
+--- a/pkgs/by-name/fi/firebase-tools/package.nix
++++ b/pkgs/by-name/fi/firebase-tools/package.nix
+@@ -5,22 +5,19 @@
+   fetchFromGitHub,
+   python3,
+   xcbuild,
+-  fetchpatch,
+ }:
+-let
+-  version = "13.29.2";
++buildNpmPackage rec {
++  pname = "firebase-tools";
++  version = "13.29.3";
++
+   src = fetchFromGitHub {
+     owner = "firebase";
+     repo = "firebase-tools";
+     tag = "v${version}";
+-    hash = "sha256-A/UHJC1BY2A/Zezdvq3W7Ra55TEwqTaYDI8VTwy7yrA=";
++    hash = "sha256-ZY4hbo84qdvBGOpGWKKWR3bHHTP2+Poa1od7FCy9uSE=";
+   };
+-in
+-buildNpmPackage {
+-  pname = "firebase-tools";
+-  inherit version src;
+ 
+-  npmDepsHash = "sha256-5ARfYHmWJFaO7pngWVDQ7R3PAopg4+2Q2kspBTpKclM=";
++  npmDepsHash = "sha256-UqrTyK5IOK4N6z1UfApqzGCHj0H1/FujWdgJPrQoNxQ=";
+ 
+   postPatch = ''
+     ln -s npm-shrinkwrap.json package-lock.json
+@@ -39,7 +36,7 @@ buildNpmPackage {
+   };
+ 
+   meta = {
+-    changelog = "https://github.com/firebase/firebase-tools/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/firebase/firebase-tools/blob/v${version}/CHANGELOG.md";
+     description = "Manage, and deploy your Firebase project from the command line";
+     homepage = "https://github.com/firebase/firebase-tools";
+     license = lib.licenses.mit;

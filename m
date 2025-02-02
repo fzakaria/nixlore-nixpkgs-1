@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.stripe: 11.4.1 -> 11.5.0
-Date: Sun, 02 Feb 2025 18:27:15 +0000
-Message-ID: <378900.patch.b40cfcb9dbc0@nixpkgs.nixlore.dev>
-In-Reply-To: <378900@nixpkgs.nixlore.dev>
-References: <378900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdftricks: init at 0.4.1
+Date: Sun, 02 Feb 2025 18:27:19 +0000
+Message-ID: <378896.rc1938550046@nixpkgs.nixlore.dev>
+In-Reply-To: <378896.patch.a7493a6a7c86@nixpkgs.nixlore.dev>
+References: <378896@nixpkgs.nixlore.dev> <378896.patch.a7493a6a7c86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378900/commits/b40cfcb9dbc04d4d415e9c72958cde234cfa85b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378896#discussion_r1938550046
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/stripe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pd/pdftricks/package.nix b/pkgs/by-name/pd/pdftricks/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +}:
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "pdftricks";
+> +  version = "0.4.1";
+> +
+> +  src = fetchFromGitHub {
+> +    repo = "pdftricks";
+> +    owner = "muriloventuroso";
 
-diff --git a/pkgs/development/python-modules/stripe/default.nix b/pkgs/development/python-modules/stripe/default.nix
-index 546a573afaec..373201e835a9 100644
---- a/pkgs/development/python-modules/stripe/default.nix
-+++ b/pkgs/development/python-modules/stripe/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "stripe";
--  version = "11.4.1";
-+  version = "11.5.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-fd0lG2ItSQ/lfXhIeFXcn02VsbsRNgfoH9N3A3oTPVo=";
-+    hash = "sha256-vD4DWP/CPV7PqKr+wfpPBI7oEHwyN7ywAAPmjIyW+gI=";
-   };
- 
-   build-system = [ setuptools ];
+Just personal preference: Consider swapping these lines.

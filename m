@@ -1,15 +1,15 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firebase-tools: 13.29.1 -> 13.29.2
-Date: Sun, 02 Feb 2025 12:30:52 +0000
-Message-ID: <376801.c2629377001@nixpkgs.nixlore.dev>
-In-Reply-To: <376801@nixpkgs.nixlore.dev>
-References: <376801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vmpk: 0.8.8 -> 0.9.1
+Date: Sun, 02 Feb 2025 12:48:28 +0000
+Message-ID: <376633.merged.1738500508@nixpkgs.nixlore.dev>
+In-Reply-To: <376633@nixpkgs.nixlore.dev>
+References: <376633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376801#issuecomment-2629377001
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376633
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Other than that, it looks good to me.
+Merged into master as 53aa7050a0facd46d6b3e925a11220c2399a7248.

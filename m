@@ -1,44 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-cloud-sql-proxy: 2.14.3 -> 2.15.0
-Date: Sun, 02 Feb 2025 07:49:41 +0000
-Message-ID: <378752.patch.0896abdce1d2@nixpkgs.nixlore.dev>
-In-Reply-To: <378752@nixpkgs.nixlore.dev>
-References: <378752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hydra-check: 2.0.1 -> 2.0.3
+Date: Sun, 02 Feb 2025 07:52:52 +0000
+Message-ID: <378570.r2588488241@nixpkgs.nixlore.dev>
+In-Reply-To: <378570@nixpkgs.nixlore.dev>
+References: <378570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378752/commits/0896abdce1d25454672b26341e720fab6fa9a0a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378570#pullrequestreview-2588488241
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/google-cloud-sql-proxy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/go/google-cloud-sql-proxy/package.nix b/pkgs/by-name/go/google-cloud-sql-proxy/package.nix
-index a7587da21256..b58855dff007 100644
---- a/pkgs/by-name/go/google-cloud-sql-proxy/package.nix
-+++ b/pkgs/by-name/go/google-cloud-sql-proxy/package.nix
-@@ -7,18 +7,18 @@
+While we are at it, might as well add a `versionCheckHook`? :laughing: e.g.
+```patch
+From 289d5c708648a63b19d376ebdfb7b2bcf07e2fff Mon Sep 17 00:00:00 2001
+From: Bryan Lai <bryanlais@gmail.com>
+Date: Sun, 2 Feb 2025 15:34:03 +0800
+Subject: [PATCH] hydra-check: add versionCheckHook & doInstallCheck
+
+See: https://nixos.org/manual/nixpkgs/unstable/#versioncheckhook
+---
+ pkgs/by-name/hy/hydra-check/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/hy/hydra-check/package.nix b/pkgs/by-name/hy/hydra-check/package.nix
+index 46823dab7d69..dd1e363c7f1a 100644
+--- a/pkgs/by-name/hy/hydra-check/package.nix
++++ b/pkgs/by-name/hy/hydra-check/package.nix
+@@ -6,6 +6,7 @@
+   openssl,
+   stdenv,
+   installShellFiles,
++  versionCheckHook,
+ }:
  
- buildGoModule rec {
-   pname = "google-cloud-sql-proxy";
--  version = "2.14.3";
-+  version = "2.15.0";
+ rustPlatform.buildRustPackage rec {
+@@ -37,6 +38,12 @@ rustPlatform.buildRustPackage rec {
+       --zsh <($out/bin/hydra-check --shell-completion zsh)
+   '';
  
-   src = fetchFromGitHub {
-     owner = "GoogleCloudPlatform";
-     repo = "cloud-sql-proxy";
-     rev = "v${version}";
--    hash = "sha256-zY4V5QNoesvwJxW9htTkmMk6KPCxKvLg1FVn+xmlw14=";
-+    hash = "sha256-bQfOqshn5hikEaylcqRomsUfvfrMuOH94ZeYDq6ted8=";
-   };
- 
-   subPackages = [ "." ];
- 
--  vendorHash = "sha256-ZwCe8gJ1Sowvt0X+inFoiYpJjhl/sdQUqrkXte2gV2I=";
-+  vendorHash = "sha256-enBeWLybIW8MEpireRZrdXzTusf9D0wTRVZ4cG/L+W4=";
- 
-   checkFlags = [
-     "-short"
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  doInstallCheck = true;
++
+   meta = {
+     description = "Check hydra for the build status of a package";
+     homepage = "https://github.com/nix-community/hydra-check";
+```
+This is implemented [upstream](https://github.com/nix-community/hydra-check/blob/85de859f5c93a6ac9392c4563d7dcec13bedf4df/package.nix#L29-L35) and it makes sure that we do use the correct git source & hash. I often mess that up :laughing:
+
+Reviewed-by: bryango <bryango@users.noreply.github.com>

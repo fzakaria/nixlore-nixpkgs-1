@@ -1,27 +1,24 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goose-cli: init at 1.0.4
-Date: Sun, 02 Feb 2025 20:31:31 +0000
-Message-ID: <378111.rc1938573853@nixpkgs.nixlore.dev>
-In-Reply-To: <378111.rc1938573500@nixpkgs.nixlore.dev>
-References: <378111@nixpkgs.nixlore.dev> <378111.rc1938573500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] treewide: use `writableTmpDirAsHomeHook`
+Date: Sun, 02 Feb 2025 20:36:21 +0000
+Message-ID: <378110.rc1938574652@nixpkgs.nixlore.dev>
+In-Reply-To: <378110.rc1938520746@nixpkgs.nixlore.dev>
+References: <378110@nixpkgs.nixlore.dev> <378110.rc1938520746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378111#discussion_r1938573853
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110#discussion_r1938574652
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/goose-cli/package.nix b/pkgs/by-name/go/goose-cli/package.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +    description = "Open-source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM";
-> +    homepage = "https://github.com/block/goose";
-> +    mainProgram = "goose";
-> +    license = with lib.licenses; [
-> +      asl20
-> +      unfree
-> +    ];
-> +    maintainers = with lib.maintainers; [ ];
+> diff --git a/pkgs/by-name/ap/apx/package.nix b/pkgs/by-name/ap/apx/package.nix
+> @@ -26,6 +27,10 @@ buildGoModule rec {
+>      podman
+>    ];
+>  
+> +  nativeCheckInputs = [
+> +    writableTmpDirAsHomeHook
+> +  ];
 
-If you aren't in the maintainers file, make that change as an additional commit (so two commits total).
+Fixed in: https://github.com/NixOS/nixpkgs/pull/378927

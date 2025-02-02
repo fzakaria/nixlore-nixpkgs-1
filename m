@@ -1,17 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: replace substituteAll with replaceVars (the end)
-Date: Sat, 01 Feb 2025 23:48:48 +0000
-Message-ID: <376800.r2588407862@nixpkgs.nixlore.dev>
-In-Reply-To: <376800@nixpkgs.nixlore.dev>
-References: <376800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firebase-tools: 13.29.1 -> 13.29.2
+Date: Sun, 02 Feb 2025 02:22:35 +0000
+Message-ID: <376801.c2629207902@nixpkgs.nixlore.dev>
+In-Reply-To: <376801@nixpkgs.nixlore.dev>
+References: <376801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376800#pullrequestreview-2588407862
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376801#issuecomment-2629207902
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> > Added `sarahec` as maintainer
+> 
+> Nit: it would be better to do that in a dedicated commit.
 
-I'm slowly going through the NixOS modules and testing them. One defect that would have been a channel blocker found.
+Done.

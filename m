@@ -1,54 +1,45 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/amazon-image: fix eval
-Date: Sun, 02 Feb 2025 12:31:11 +0000
-Message-ID: <378799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/amazon-image: fix eval
+Date: Sun, 02 Feb 2025 12:31:12 +0000
+Message-ID: <378799.patch.c0e2fbbcad69@nixpkgs.nixlore.dev>
+In-Reply-To: <378799@nixpkgs.nixlore.dev>
+References: <378799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378799/commits/c0e2fbbcad694e99e22dd3f099b2b8288b0ae750
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changes introduced in #377406 fail like this for me:
-```
-       error: attempt to call something which is not a function but a set: { _type = "if"; condition = «thunk»; content = «thunk»; }
-       at [...]/nixos/modules/virtualisation/amazon-image.nix:31:23:
-           30|
-           31|     fileSystems."/" = mkIf (!cfg.zfs.enable) lib.mkDefault {
-             |                       ^
-           32|       device = "/dev/disk/by-label/nixos";
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/virtualisation/amazon-image.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/378799
-base-commit: e1bd1b8ad69a4f6886503689d08fe158e9346b48
+diff --git a/nixos/modules/virtualisation/amazon-image.nix b/nixos/modules/virtualisation/amazon-image.nix
+index ed12029fc5c7..d49eb8246d0f 100644
+--- a/nixos/modules/virtualisation/amazon-image.nix
++++ b/nixos/modules/virtualisation/amazon-image.nix
+@@ -28,18 +28,18 @@ in
+ 
+     boot.growPartition = true;
+ 
+-    fileSystems."/" = mkIf (!cfg.zfs.enable) lib.mkDefault {
++    fileSystems."/" = mkIf (!cfg.zfs.enable) (lib.mkDefault {
+       device = "/dev/disk/by-label/nixos";
+       fsType = "ext4";
+       autoResize = true;
+-    };
++    });
+ 
+-    fileSystems."/boot" = mkIf (cfg.efi || cfg.zfs.enable) lib.mkDefault {
++    fileSystems."/boot" = mkIf (cfg.efi || cfg.zfs.enable) (lib.mkDefault {
+       # The ZFS image uses a partition labeled ESP whether or not we're
+       # booting with EFI.
+       device = "/dev/disk/by-label/ESP";
+       fsType = "vfat";
+-    };
++    });
+ 
+     services.zfs.expandOnBoot = mkIf cfg.zfs.enable "all";
+ 

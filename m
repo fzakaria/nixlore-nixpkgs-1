@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildPython*: restructure in preparation for fixed-point argument support and `overridePythonAttrs` deprecation
-Date: Sun, 02 Feb 2025 06:28:06 +0000
-Message-ID: <375921.c2629264636@nixpkgs.nixlore.dev>
-In-Reply-To: <375921@nixpkgs.nixlore.dev>
-References: <375921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] restinio: fix build
+Date: Sun, 02 Feb 2025 06:31:58 +0000
+Message-ID: <375955.c2629265537@nixpkgs.nixlore.dev>
+In-Reply-To: <375955@nixpkgs.nixlore.dev>
+References: <375955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375921#issuecomment-2629264636
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375955#issuecomment-2629265537
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#378566 has been merged, and I have rebased this feature branch.
+On second thought, this isn't a catch2 problem at all, but rather a restinio tests bug. Since `test.metaprogramming` defines a custom `main` there's no way it can output the necessary info for the automatic test discovery. Previously it just happened to work because empty output was treated as an empty list of tests.

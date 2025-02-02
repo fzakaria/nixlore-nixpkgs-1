@@ -1,40 +1,34 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python312Packages.sqids: 0.5.0 -> 0.5.1
-Date: Sun, 02 Feb 2025 10:17:30 +0000
-Message-ID: <378775.patch.c1ced57f975d@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] mmctl: 9.11.7 -> 9.11.8
+Date: Sun, 02 Feb 2025 10:17:31 +0000
+Message-ID: <378775.patch.cdc9e88f7014@nixpkgs.nixlore.dev>
 In-Reply-To: <378775@nixpkgs.nixlore.dev>
 References: <378775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/c1ced57f975d3ce3bedbeb216972b02cbd6dc8b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/cdc9e88f7014d9178021c891eea1ac373c19614b
 X-GitHub-Login: fuu0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2a29d7f3e69c952ccd458d091ed37f87482e7e2d)
+(cherry picked from commit 6d212a99e56ff7e6c044c890984e68d3a90e499a)
 ---
- pkgs/development/python-modules/sqids/default.nix | 4 ++--
+ pkgs/by-name/ma/mattermost/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqids/default.nix b/pkgs/development/python-modules/sqids/default.nix
-index 11ab9463a812..c398c844dc5f 100644
---- a/pkgs/development/python-modules/sqids/default.nix
-+++ b/pkgs/development/python-modules/sqids/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "sqids";
--  version = "0.5.0";
-+  version = "0.5.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ZHeY59W/6yNuesRwnP1M2AhjCmxQ+AIF3xe0yT5WAUA=";
-+    hash = "sha256-1p0GtQTlvm/pUjyLtWEEzdBxw56pYAgxLz2xA4sfCL4=";
-   };
- 
-   build-system = [ setuptools-scm ];
+diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
+index 915cda74b552..6182319f49b6 100644
+--- a/pkgs/by-name/ma/mattermost/package.nix
++++ b/pkgs/by-name/ma/mattermost/package.nix
+@@ -17,8 +17,8 @@
+     #
+     # Ensure you also check ../mattermostLatest/package.nix.
+     regex = "^v(9\\.11\\.[0-9]+)$";
+-    version = "9.11.7";
+-    srcHash = "sha256-KeGpYy3jr7/B2mtBk9em2MXJBJR2+Wajmvtz/yT4SG8=";
++    version = "9.11.8";
++    srcHash = "sha256-mTEAsY3Dw5n6sqLWyNfS4EGgZuUOol27UwqsZ2kEXZY=";
+     vendorHash = "sha256-alLPBfnA1o6bUUgPRqvYW/98UKR9wltmFTzKIGtVEm4=";
+     npmDepsHash = "sha256-ysz38ywGxJ5DXrrcDmcmezKbc5Y7aug9jOWUzHRAs/0=";
+   },

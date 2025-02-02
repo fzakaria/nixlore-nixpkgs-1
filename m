@@ -1,32 +1,27 @@
-From: "BonusPlay" <BonusPlay@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 17.8.0 -> 17.8.1
-Date: Sun, 02 Feb 2025 21:48:09 +0000
-Message-ID: <378832.c2629570891@nixpkgs.nixlore.dev>
-In-Reply-To: <378832@nixpkgs.nixlore.dev>
-References: <378832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.django-registration: init at 5.1.0
+Date: Sun, 02 Feb 2025 21:50:09 +0000
+Message-ID: <378904.rc1938588405@nixpkgs.nixlore.dev>
+In-Reply-To: <378904.patch.93342e3e44cb@nixpkgs.nixlore.dev>
+References: <378904@nixpkgs.nixlore.dev> <378904.patch.93342e3e44cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378832#issuecomment-2629570891
-X-GitHub-Login: BonusPlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378904#discussion_r1938588405
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't tested functionality, as I don't have a gitlab instance.
+> diff --git a/pkgs/development/python-modules/django-registration/default.nix b/pkgs/development/python-modules/django-registration/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "django-registration";
+> +  version = "5.1.0";
+> +  pyproject = true;
+> +
+> +  disabled = pythonOlder "3.9" || pythonAtLeast "3.13";
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 378832`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- gitaly
-- gitlab
-- gitlab-ee
-- gitlab-pages
-- gitlab-workhorse
+Upstream claims to support 3.13 https://github.com/ubernostrum/django-registration/blob/5.1.0/pyproject.toml#L25

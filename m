@@ -1,40 +1,176 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] pkgsCross.aarch64-darwin.discord-canary: 0.0.686 -> 0.0.692
-Date: Sun, 02 Feb 2025 15:55:13 +0000
-Message-ID: <378861.patch.13b1d0827111@nixpkgs.nixlore.dev>
-In-Reply-To: <378861@nixpkgs.nixlore.dev>
-References: <378861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mpi4py: 4.0.1 -> 4.0.2
+Date: Sun, 02 Feb 2025 15:59:19 +0000
+Message-ID: <378846.c2629451725@nixpkgs.nixlore.dev>
+In-Reply-To: <378846@nixpkgs.nixlore.dev>
+References: <378846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378861/commits/13b1d08271114b22353a87f737e1fc4c2e6ecd67
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378846#issuecomment-2629451725
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index cb4a12b2755b..484722aedf2d 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -18,7 +18,7 @@ let
-       {
-         stable = "0.0.334";
-         ptb = "0.0.157";
--        canary = "0.0.686";
-+        canary = "0.0.692";
-         development = "0.0.78";
-       };
-   version = versions.${branch};
-@@ -52,7 +52,7 @@ let
-       };
-       canary = fetchurl {
-         url = "https://canary.dl2.discordapp.net/apps/osx/${version}/DiscordCanary.dmg";
--        hash = "sha256-F3vLcLjNhYRGnOyuNziwtbBNxiUKgw6wZaa1LbVF5PU=";
-+        hash = "sha256-xA9TU6ODC6c8m+dLHxc5ZxD+SmTfXIjXl1wbA5JVay4=";
-       };
-       development = fetchurl {
-         url = "https://development.dl2.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378846`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.hoomd-blue
+- python313Packages.hoomd-blue
+
+  :x: 9 packages failed to build:
+
+- neuron-full (python312Packages.neuronpy)
+- python312Packages.nifty8
+- python312Packages.nifty8.dist
+- python312Packages.pyprecice
+- python312Packages.pyprecice.dist
+- python313Packages.nifty8
+- python313Packages.nifty8.dist
+- python313Packages.pyprecice
+- python313Packages.pyprecice.dist
+
+  :white_check_mark: 26 packages built:
+
+- neuron-mpi
+- paraview
+- python312Packages.baselines
+- python312Packages.baselines.dist
+- python312Packages.dask-mpi
+- python312Packages.dask-mpi.dist
+- python312Packages.fenics
+- python312Packages.fenics.dist
+- python312Packages.h5py-mpi
+- python312Packages.h5py-mpi.dist
+- python312Packages.meep
+- python312Packages.mpi4py
+- python312Packages.mpi4py.dist
+- python312Packages.sirius
+- python312Packages.sirius.dev
+- python313Packages.dask-mpi
+- python313Packages.dask-mpi.dist
+- python313Packages.fenics
+- python313Packages.fenics.dist
+- python313Packages.h5py-mpi
+- python313Packages.h5py-mpi.dist
+- python313Packages.meep
+- python313Packages.mpi4py
+- python313Packages.mpi4py.dist
+- python313Packages.sirius
+- python313Packages.sirius.dev
+
+---
+### `aarch64-linux`
+
+  :x: 9 packages failed to build:
+
+- neuron-full (python312Packages.neuronpy)
+- python312Packages.nifty8
+- python312Packages.nifty8.dist
+- python312Packages.pyprecice
+- python312Packages.pyprecice.dist
+- python313Packages.nifty8
+- python313Packages.nifty8.dist
+- python313Packages.pyprecice
+- python313Packages.pyprecice.dist
+
+  :white_check_mark: 22 packages built:
+
+- neuron-mpi
+- paraview
+- python312Packages.baselines
+- python312Packages.baselines.dist
+- python312Packages.dask-mpi
+- python312Packages.dask-mpi.dist
+- python312Packages.fenics
+- python312Packages.fenics.dist
+- python312Packages.h5py-mpi
+- python312Packages.h5py-mpi.dist
+- python312Packages.meep
+- python312Packages.mpi4py
+- python312Packages.mpi4py.dist
+- python313Packages.dask-mpi
+- python313Packages.dask-mpi.dist
+- python313Packages.fenics
+- python313Packages.fenics.dist
+- python313Packages.h5py-mpi
+- python313Packages.h5py-mpi.dist
+- python313Packages.meep
+- python313Packages.mpi4py
+- python313Packages.mpi4py.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 5 packages failed to build:
+
+- neuron-full (python312Packages.neuronpy)
+- python312Packages.pyprecice
+- python312Packages.pyprecice.dist
+- python313Packages.pyprecice
+- python313Packages.pyprecice.dist
+
+  :white_check_mark: 17 packages built:
+
+- neuron-mpi
+- python312Packages.dask-mpi
+- python312Packages.dask-mpi.dist
+- python312Packages.fenics
+- python312Packages.fenics.dist
+- python312Packages.h5py-mpi
+- python312Packages.h5py-mpi.dist
+- python312Packages.mpi4py
+- python312Packages.mpi4py.dist
+- python313Packages.dask-mpi
+- python313Packages.dask-mpi.dist
+- python313Packages.fenics
+- python313Packages.fenics.dist
+- python313Packages.h5py-mpi
+- python313Packages.h5py-mpi.dist
+- python313Packages.mpi4py
+- python313Packages.mpi4py.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 9 packages failed to build:
+
+- neuron-full (python312Packages.neuronpy)
+- python312Packages.nifty8
+- python312Packages.nifty8.dist
+- python312Packages.pyprecice
+- python312Packages.pyprecice.dist
+- python313Packages.nifty8
+- python313Packages.nifty8.dist
+- python313Packages.pyprecice
+- python313Packages.pyprecice.dist
+
+  :white_check_mark: 19 packages built:
+
+- neuron-mpi
+- python312Packages.baselines
+- python312Packages.baselines.dist
+- python312Packages.dask-mpi
+- python312Packages.dask-mpi.dist
+- python312Packages.fenics
+- python312Packages.fenics.dist
+- python312Packages.h5py-mpi
+- python312Packages.h5py-mpi.dist
+- python312Packages.mpi4py
+- python312Packages.mpi4py.dist
+- python313Packages.dask-mpi
+- python313Packages.dask-mpi.dist
+- python313Packages.fenics
+- python313Packages.fenics.dist
+- python313Packages.h5py-mpi
+- python313Packages.h5py-mpi.dist
+- python313Packages.mpi4py
+- python313Packages.mpi4py.dist

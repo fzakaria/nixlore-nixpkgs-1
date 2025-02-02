@@ -1,21 +1,27 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] acme: Add csr option
-Date: Sun, 02 Feb 2025 21:38:45 +0000
-Message-ID: <376334.r2588624812@nixpkgs.nixlore.dev>
-In-Reply-To: <376334@nixpkgs.nixlore.dev>
-References: <376334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immer: 0.8.0 -> 0.8.1; add update script
+Date: Sun, 02 Feb 2025 21:58:52 +0000
+Message-ID: <376457.rc1938590081@nixpkgs.nixlore.dev>
+In-Reply-To: <376457.rc1938474116@nixpkgs.nixlore.dev>
+References: <376457@nixpkgs.nixlore.dev> <376457.rc1938474116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376334#pullrequestreview-2588624812
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376457#discussion_r1938590081
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/im/immer/package.nix b/pkgs/by-name/im/immer/package.nix
+> @@ -1,25 +1,33 @@
+> [...]
+> +    tag = "v${version}";
+> +    hash = "sha256-Tyj2mNyLhrcFNQEn4xHC8Gz7/jtA4Dnkjtk8AAXJEw8=";
+>    };
+>  
+> -  nativeBuildInputs = [ cmake ];
+> +  nativeBuildInputs = [
+> +    cmake
+> +    catch2
 
-We need to work out a way to [extend the certHash](https://github.com/NixOS/nixpkgs/pull/376334/files#diff-f72bfee4e4288266759893ea9ae9b14380c9169157e61dae1a35132757b387e0R206) safely. The addition of a value to that string cannot cause existing hashes to change. Something like `${lib.optionalString (cfg.csr != null) cfg.csr}` may do, but it needs to be verified. Generating a separate certDir for each csr path is pretty important to ensure the cert always matches its parent CSR.
-
-I'm also curious as to how you have tested this so far, as I would want to implement a NixOS test once this is merged.
-
-My other comments are mostly nits.
+You can try to remove it, and then test by setting `strictDeps = true;`. If it still builds it is safe to remove.

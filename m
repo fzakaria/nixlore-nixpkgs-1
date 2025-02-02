@@ -1,35 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torcheval: init at 0.0.7
-Date: Sun, 02 Feb 2025 21:38:36 +0000
-Message-ID: <376129.c2629565702@nixpkgs.nixlore.dev>
-In-Reply-To: <376129@nixpkgs.nixlore.dev>
-References: <376129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] acme: Add csr option
+Date: Sun, 02 Feb 2025 21:38:45 +0000
+Message-ID: <376334.r2588624812@nixpkgs.nixlore.dev>
+In-Reply-To: <376334@nixpkgs.nixlore.dev>
+References: <376334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376129#issuecomment-2629565702
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376334#pullrequestreview-2588624812
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+We need to work out a way to [extend the certHash](https://github.com/NixOS/nixpkgs/pull/376334/files#diff-f72bfee4e4288266759893ea9ae9b14380c9169157e61dae1a35132757b387e0R206) safely. The addition of a value to that string cannot cause existing hashes to change. Something like `${lib.optionalString (cfg.csr != null) cfg.csr}` may do, but it needs to be verified. Generating a separate certDir for each csr path is pretty important to ensure the cert always matches its parent CSR.
 
-Command: `nixpkgs-review pr 376129`
+I'm also curious as to how you have tested this so far, as I would want to implement a NixOS test once this is merged.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.torcheval
-- python312Packages.torcheval.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.torcheval
-- python312Packages.torcheval.dist
+My other comments are mostly nits.

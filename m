@@ -1,44 +1,38 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_openafs:_1.8.13.1_=E2=86=92_1.8.13.2?=
-Date: Sun, 02 Feb 2025 19:30:16 +0000
-Message-ID: <378911.patch.26a19b2ff8b6@nixpkgs.nixlore.dev>
-In-Reply-To: <378911@nixpkgs.nixlore.dev>
-References: <378911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdftricks: init at 0.4.1
+Date: Sun, 02 Feb 2025 19:30:25 +0000
+Message-ID: <378896.c2629524576@nixpkgs.nixlore.dev>
+In-Reply-To: <378896@nixpkgs.nixlore.dev>
+References: <378896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378911/commits/26a19b2ff8b6f2eee96973702f68c5c2a09bedc3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378896#issuecomment-2629524576
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
-(cherry picked from commit 7fb3fb468cf2bdb7454a46528d06f28812f7c22b)
----
- pkgs/servers/openafs/1.8/srcs.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I tried to compress a PDF with this but I got an error, that `gs` was not found.
+> 
+> This fixed it for me:
+> 
+> ```diff
+> diff --git a/pkgs/by-name/pd/pdftricks/package.nix b/pkgs/by-name/pd/pdftricks/package.nix
+> index 35435af47a93..2fc9a6e263bf 100644
+> --- a/pkgs/by-name/pd/pdftricks/package.nix
+> +++ b/pkgs/by-name/pd/pdftricks/package.nix
+> @@ -44,6 +44,11 @@ stdenv.mkDerivation (finalAttrs: {
+>      ghostscript
+>    ];
+>  
+> +  postInstall = ''
+> +    wrapProgram $out/bin/com.github.muriloventuroso.pdftricks \
+> +      --prefix PATH : ${lib.makeBinPath [ ghostscript ]}
+> +  '';
+> +
+>    dontUseCmakeConfigure = true;
+>  
+>    meta = {
+> ```
 
-diff --git a/pkgs/servers/openafs/1.8/srcs.nix b/pkgs/servers/openafs/1.8/srcs.nix
-index 82aadbb0f6ea..9469b2d2d0d8 100644
---- a/pkgs/servers/openafs/1.8/srcs.nix
-+++ b/pkgs/servers/openafs/1.8/srcs.nix
-@@ -1,16 +1,16 @@
- { fetchurl }:
- rec {
--  version = "1.8.13.1";
-+  version = "1.8.13.2";
-   src = fetchurl {
-     url = "https://www.openafs.org/dl/openafs/${version}/openafs-${version}-src.tar.bz2";
--    hash = "sha256-eVc9fu/RzGUODFSd1oeiObxrGn7iys82KxoqOz9G/To=";
-+    hash = "sha256-WatPYMuSXFd5yT4jNiEYbBIm1HcCOfsrVElC1Jzr2XY=";
-   };
- 
-   srcs = [
-     src
-     (fetchurl {
-       url = "https://www.openafs.org/dl/openafs/${version}/openafs-${version}-doc.tar.bz2";
--      hash = "sha256-JwGqr0g1tanct8VISVOggiH63BOfrAVQ2kIukG5Xtcs=";
-+      hash = "sha256-s8DVtbro3UIYmcoQDRpq4lhluAFiEsdFfg/J95GxU+Q=";
-     })
-   ];
- }
+Actually, I had added this exact code in the postInstall phase, then I checked this https://github.com/muriloventuroso/pdftricks/blob/3bd06c113176b78845ca5bcbe090f4568a95efff/com.github.muriloventuroso.pdftricks.yml#L43-L72, so I naively thought it would only remove every binaries and only use the library... But it seems to use some of them :smile:.

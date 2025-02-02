@@ -1,22 +1,15 @@
 From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glog: patch /usr/bin/true in tests
-Date: Sun, 02 Feb 2025 19:38:55 +0000
-Message-ID: <378903.rc1938562325@nixpkgs.nixlore.dev>
-In-Reply-To: <378903.patch.4f680c2bf76e@nixpkgs.nixlore.dev>
-References: <378903@nixpkgs.nixlore.dev> <378903.patch.4f680c2bf76e@nixpkgs.nixlore.dev>
+Date: Sun, 02 Feb 2025 19:39:34 +0000
+Message-ID: <378903.c2629527461@nixpkgs.nixlore.dev>
+In-Reply-To: <378903@nixpkgs.nixlore.dev>
+References: <378903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378903#discussion_r1938562325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378903#issuecomment-2629527461
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/glog/package.nix b/pkgs/by-name/gl/glog/package.nix
-> @@ -19,6 +20,11 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-+nwWP6VBmhgU7GCPSEGUzvUSCc48wXME181WpJ5ABP4=";
->    };
->  
-> +  postPatch = ''
-
-You could also guard this with `lib.optionalString finalAttrs.doCheck`, but that would obviously require a switch to the `finalAttrs` pattern as well.
+This PR should target `staging` instead.

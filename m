@@ -1,17 +1,22 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.jax: add missing cuda libraries
-Date: Sun, 02 Feb 2025 13:48:29 +0000
-Message-ID: <375186.c2629404360@nixpkgs.nixlore.dev>
-In-Reply-To: <375186@nixpkgs.nixlore.dev>
-References: <375186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fenics: pin boost186, add patches
+Date: Sun, 02 Feb 2025 13:49:57 +0000
+Message-ID: <375132.rc1938496889@nixpkgs.nixlore.dev>
+In-Reply-To: <375132.rc1938495513@nixpkgs.nixlore.dev>
+References: <375132@nixpkgs.nixlore.dev> <375132.rc1938495513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375186#issuecomment-2629404360
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375132#discussion_r1938496889
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would also like to test xla custom calls, but as mentioned in the PR body I don't have a clean minimum working example for this. I'm planning on submitting a PR for [jax-triton](https://jax-ml.github.io/jax-triton/) (which I think is an independently useful piece of software) and can test it there with a cuda test like jax's.
+> diff --git a/pkgs/development/python-modules/fenics/default.nix b/pkgs/development/python-modules/fenics/default.nix
+> @@ -177,6 +184,10 @@ let
+>          url = "https://bitbucket.org/fenics-project/dolfin/issues/attachments/1116/fenics-project/dolfin/1602778118.04/1116/0001-Use-__BYTE_ORDER__-instead-of-removed-Boost-endian.h.patch";
+>          hash = "sha256-wPaDmPU+jaD3ce3nNEbvM5p8e3zBdLozamLTJ/0ai2c=";
+>        })
+> +      (fetchpatch {
 
-[Pallas](https://jax.readthedocs.io/en/latest/pallas/index.html) is also an option and built in to JAX if you would like to test this without depending on jax-triton.
+Done.

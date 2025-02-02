@@ -1,37 +1,60 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] knot-resolver: disable a problematic test
-Date: Sun, 02 Feb 2025 10:02:08 +0000
-Message-ID: <378769.patch.688ae50a81ad@nixpkgs.nixlore.dev>
-In-Reply-To: <378769@nixpkgs.nixlore.dev>
-References: <378769@nixpkgs.nixlore.dev>
+Subject: Package request: pdftricks
+Date: Sun, 02 Feb 2025 10:03:39 +0000
+Message-ID: <378770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378769/commits/688ae50a81ad139947838eca8bd243826f3465fb
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378770
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/287484678/nixlog/1/tail
----
- pkgs/servers/dns/knot-resolver/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
-index c5b58811e7e4..73895b016128 100644
---- a/pkgs/servers/dns/knot-resolver/default.nix
-+++ b/pkgs/servers/dns/knot-resolver/default.nix
-@@ -70,6 +70,13 @@ let # un-indented, over the whole file
-             --replace "ffi.load(" "ffi.load('${lib.getLib knot-dns}/lib/' .. "
-         done
-       ''
-+      # https://gitlab.nic.cz/knot/knot-resolver/-/issues/925
-+      + ''
-+        patch modules/http/meson.build <<EOF
-+        @@ -22 +21,0 @@
-+        -  ['http', files('http.test.lua')],
-+        EOF
-+      ''
-       # some tests have issues with network sandboxing, apparently
-       + optionalString doInstallCheck ''
-         echo 'os.exit(77)' > daemon/lua/trust_anchors.test/bootstrap.test.lua
+- Stable (24.11)
+
+### Describe the package
+
+A simple, efficient application for small manipulations in PDF files.
+
+### Upstream homepage
+
+https://github.com/muriloventuroso/pdftricks
+
+### Source URL
+
+https://github.com/muriloventuroso/pdftricks
+
+### License
+
+gpl3plus
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/378770

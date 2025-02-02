@@ -1,27 +1,62 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] valhalla: 3.4.0 -> 3.5.1
-Date: Sun, 02 Feb 2025 14:14:32 +0000
-Message-ID: <375449.rc1938502145@nixpkgs.nixlore.dev>
-In-Reply-To: <375449.rc1938495771@nixpkgs.nixlore.dev>
-References: <375449@nixpkgs.nixlore.dev> <375449.rc1938495771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fenics: pin boost186, add patches
+Date: Sun, 02 Feb 2025 14:16:41 +0000
+Message-ID: <375132.c2629414701@nixpkgs.nixlore.dev>
+In-Reply-To: <375132@nixpkgs.nixlore.dev>
+References: <375132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375449#discussion_r1938502145
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375132#issuecomment-2629414701
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/valhalla/default.nix b/pkgs/development/libraries/valhalla/default.nix
-> @@ -59,34 +47,27 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    "-DENABLE_BENCHMARKS=OFF"
-> -  ];
-> -
-> -  env.NIX_CFLAGS_COMPILE = toString [
-> -    # Needed for date submodule with GCC 12 https://github.com/HowardHinnant/date/issues/750
-> -    "-Wno-error=stringop-overflow"
-> +    "-DENABLE_SINGLE_FILES_WERROR=OFF"
-> +    "-DPREFER_EXTERNAL_DEPS=ON"
+## `nixpkgs-review` result
 
-It adds extra work for the evaluator tho. Why should we introduce this downside when there is no upside?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375132`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.fenics
+- python312Packages.fenics.dist
+- python313Packages.fenics
+- python313Packages.fenics.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.fenics
+- python312Packages.fenics.dist
+- python313Packages.fenics
+- python313Packages.fenics.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.fenics
+- python312Packages.fenics.dist
+- python313Packages.fenics
+- python313Packages.fenics.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- python312Packages.fenics
+- python312Packages.fenics.dist
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.fenics
+- python313Packages.fenics.dist

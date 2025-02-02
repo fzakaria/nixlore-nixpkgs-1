@@ -1,57 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python312Packages.django-i18nfield: fix 1.10.2 version bump
-Date: Sun, 02 Feb 2025 01:31:10 +0000
-Message-ID: <378701.patch.a8dc5506dcf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python312Packages.django-statici18n: 2.5.0 -> 2.6.0
+Date: Sun, 02 Feb 2025 01:31:11 +0000
+Message-ID: <378701.patch.5f0d280210d0@nixpkgs.nixlore.dev>
 In-Reply-To: <378701@nixpkgs.nixlore.dev>
 References: <378701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378701/commits/a8dc5506dcf44703914c30a69bcd850e4e9082a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378701/commits/5f0d280210d0e4e9ca516f5522786d1247677820
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/zyegfryed/django-statici18n/compare/refs/tags/v2.5.0...v2.6.0
 ---
- .../python-modules/django-i18nfield/default.nix     | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/django-statici18n/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-i18nfield/default.nix b/pkgs/development/python-modules/django-i18nfield/default.nix
-index 9a4918ee168f..06b89d1101cf 100644
---- a/pkgs/development/python-modules/django-i18nfield/default.nix
-+++ b/pkgs/development/python-modules/django-i18nfield/default.nix
-@@ -3,6 +3,9 @@
-   buildPythonPackage,
-   fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/django-statici18n/default.nix b/pkgs/development/python-modules/django-statici18n/default.nix
+index b233ad229b66..e48234004cc6 100644
+--- a/pkgs/development/python-modules/django-statici18n/default.nix
++++ b/pkgs/development/python-modules/django-statici18n/default.nix
+@@ -17,14 +17,14 @@
  
-+  # build-system
-+  setuptools,
-+
-   # tests
-   djangorestframework,
-   html5lib,
-@@ -12,18 +15,20 @@
-   pyyaml,
- }:
- 
--buildPythonPackage {
-+buildPythonPackage rec {
-   pname = "django-i18nfield";
-   version = "1.10.2";
--  format = "setuptools";
-+  pyproject = true;
+ buildPythonPackage rec {
+   pname = "django-statici18n";
+-  version = "2.5.0";
++  version = "2.6.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "raphaelm";
-     repo = "django-i18nfield";
--    rev = "10488eb6c673be50e50387c76085a7c8d84e9157";
--    hash = "sha256-FF980LTw7RFuG9QgxA96yJsSczCNNMq9WsbacQqIReE=";
-+    tag = version;
-+    hash = "sha256-27PR2jLDXxRSgbJvRxDSBK4sTiqGAhP+XYg/fCg9AzM=";
+     owner = "zyegfryed";
+     repo = "django-statici18n";
+     tag = "v${version}";
+-    hash = "sha256-n6HqHcXvz2ihwN+gJr5P+/Yt4RpuOu2yAjo9fiNZB54=";
++    hash = "sha256-G1JF/AQEDgvDamvjCYiQM7b6HfbdMBhfEUvT3yL1io0=";
    };
  
-+  build-system = [ setuptools ];
-+
-   env.DJANGO_SETTINGS_MODULE = "tests.settings";
- 
-   nativeCheckInputs = [
+   build-system = [ setuptools ];

@@ -1,15 +1,26 @@
-From: "tjkeller-xyz" <tjkeller-xyz@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix Xf86videointel driver immediate crash on NixOS (Mesa Patch Backport)
-Date: Sun, 02 Feb 2025 17:20:51 +0000
-Message-ID: <378393.c2629479092@nixpkgs.nixlore.dev>
-In-Reply-To: <378393@nixpkgs.nixlore.dev>
-References: <378393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] treewide: use `writableTmpDirAsHomeHook`
+Date: Sun, 02 Feb 2025 17:29:00 +0000
+Message-ID: <378110.rc1938540041@nixpkgs.nixlore.dev>
+In-Reply-To: <378110.rc1938520746@nixpkgs.nixlore.dev>
+References: <378110@nixpkgs.nixlore.dev> <378110.rc1938520746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378393#issuecomment-2629479092
-X-GitHub-Login: tjkeller-xyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110#discussion_r1938540041
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fetchpatch is now used to grab the upstream patch, and I did a forced update so that the patch wont be included in the git tree
+> diff --git a/pkgs/by-name/ap/apx/package.nix b/pkgs/by-name/ap/apx/package.nix
+> @@ -26,6 +27,10 @@ buildGoModule rec {
+>      podman
+>    ];
+>  
+> +  nativeCheckInputs = [
+> +    writableTmpDirAsHomeHook
+> +  ];
+
+> The tricky thing is that this pattern works for both python and rust packages but does not work for go packages.
+
+The same issue occurs to `pkgs.addBinToPathHook`, which also uses `addEnvHooks "$targetOffset" `.

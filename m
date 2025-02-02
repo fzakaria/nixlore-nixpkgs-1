@@ -1,13 +1,13 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] treewide: use `writableTmpDirAsHomeHook`
-Date: Sun, 02 Feb 2025 16:59:31 +0000
-Message-ID: <378110.rc1938534788@nixpkgs.nixlore.dev>
+Date: Sun, 02 Feb 2025 17:09:02 +0000
+Message-ID: <378110.rc1938536217@nixpkgs.nixlore.dev>
 In-Reply-To: <378110.rc1938520746@nixpkgs.nixlore.dev>
 References: <378110@nixpkgs.nixlore.dev> <378110.rc1938520746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110#discussion_r1938534788
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378110#discussion_r1938536217
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +    writableTmpDirAsHomeHook
 > +  ];
 
-> both Python and Rust get their own package sets (`python3Packages` and `rustPackages`)
+> The tricky thing is that this pattern works for both python and rust packages but does not work for go packages.
 
-I do not think rust has a package set.  Rust packaging is similar to go packaging.
+Note that Python assigns `attrs.nativeCheckInputs` to `nativeInstallCheckInputs`.

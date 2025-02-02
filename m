@@ -1,43 +1,15 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "fuu0" <fuu0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] telegram-desktop: 5.10.3 -> 5.10.4
-Date: Sun, 02 Feb 2025 10:17:52 +0000
-Message-ID: <378775.patch.bec79b798381@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_083/100]_[Backport_release-24.11]_python312Packages.sqid?= =?utf-8?q?s:_0.5.0_->_0.5.1_(#37=E2=80=A6?=
+Date: Sun, 02 Feb 2025 10:17:53 +0000
+Message-ID: <378775.patch.9f71b8fb1416@nixpkgs.nixlore.dev>
 In-Reply-To: <378775@nixpkgs.nixlore.dev>
 References: <378775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/bec79b7983816caab60e9c58720e92239f570fa2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775/commits/9f71b8fb14165552a810967fd69c8983fdac40f4
 X-GitHub-Login: fuu0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/telegramdesktop/tdesktop/compare/v5.10.3...v5.10.4
-
-Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v5.10.4
-(cherry picked from commit 9acb705c228c9b947c1e0a9abf09d167583fd145)
----
- .../telegram/telegram-desktop/unwrapped.nix                   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-index 1ae7ee66ead9..763fdab2db8a 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-@@ -46,14 +46,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "telegram-desktop-unwrapped";
--  version = "5.10.3";
-+  version = "5.10.4";
- 
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-AsxCDh/pneRHVuGtlqFYD6c9pezmKo/wrMU4RPtWlXA=";
-+    hash = "sha256-3v9B4tdD9oNyQ96t21VRmV43Ib7l6ki8DlFXmbk7DJw=";
-   };
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+[nixlore: commit 9f71b8fb14165552a810967fd69c8983fdac40f4 is a merge and has no patch of its own.]

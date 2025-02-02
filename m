@@ -1,12 +1,12 @@
 From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pdftricks: init at 0.4.1
-Date: Sun, 02 Feb 2025 18:27:19 +0000
-Message-ID: <378896.rc1938550046@nixpkgs.nixlore.dev>
+Date: Sun, 02 Feb 2025 18:28:00 +0000
+Message-ID: <378896.rc1938550131@nixpkgs.nixlore.dev>
 In-Reply-To: <378896.patch.a7493a6a7c86@nixpkgs.nixlore.dev>
 References: <378896@nixpkgs.nixlore.dev> <378896.patch.a7493a6a7c86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378896#discussion_r1938550046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378896#discussion_r1938550131
 X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/pd/pdftricks/package.nix b/pkgs/by-name/pd/pdftricks/package.nix
 > @@ -0,0 +1,58 @@
 > [...]
-> +}:
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "pdftricks";
-> +  version = "0.4.1";
+> +    ninja
+> +    cmake
+> +  ];
 > +
-> +  src = fetchFromGitHub {
-> +    repo = "pdftricks";
-> +    owner = "muriloventuroso";
+> +  postPatch = ''
+> +    substituteInPlace data/meson.build \
+> +      --replace-fail "'desktop'," "" \
+> +      --replace-fail "'appdata'," ""
 
-Just personal preference: Consider swapping these lines.
+Please add a comment to explain why this was done

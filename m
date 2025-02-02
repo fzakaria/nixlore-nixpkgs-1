@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "fuu0" <fuu0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tpm2-pkcs11: 1.9.0 -> 1.9.1 + adopt
-Date: Sun, 02 Feb 2025 10:27:38 +0000
-Message-ID: <378737.c2629335041@nixpkgs.nixlore.dev>
-In-Reply-To: <378737@nixpkgs.nixlore.dev>
-References: <378737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] bump brscan5 to 1.3.10-5
+Date: Sun, 02 Feb 2025 10:27:44 +0000
+Message-ID: <378775.closed.1738492064@nixpkgs.nixlore.dev>
+In-Reply-To: <378775@nixpkgs.nixlore.dev>
+References: <378775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378737#issuecomment-2629335041
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378775
+X-GitHub-Login: fuu0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Integration tests require both Java and JUnit... got part of the way through trying them and stopped short 🙃
+Closed without merging.

@@ -1,15 +1,19 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Creator54" <Creator54@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] new packages for vllm dependencies
-Date: Sun, 02 Feb 2025 11:04:47 +0000
-Message-ID: <378782.merged.1738494287@nixpkgs.nixlore.dev>
-In-Reply-To: <378782@nixpkgs.nixlore.dev>
-References: <378782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] instaloader: 4.14 -> 4.14.1
+Date: Sun, 02 Feb 2025 11:08:57 +0000
+Message-ID: <378645.r2588525843@nixpkgs.nixlore.dev>
+In-Reply-To: <378645@nixpkgs.nixlore.dev>
+References: <378645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378782
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378645#pullrequestreview-2588525843
+X-GitHub-Login: Creator54
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5daad7e2081709873dfa4046de32f306b66a0c88.
+Approved.
+
+LGTM
+
+Reviewed-by: Creator54 <Creator54@users.noreply.github.com>

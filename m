@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wakatime-cli: 1.102.3 -> 1.112.1
-Date: Mon, 03 Feb 2025 14:26:27 +0000
-Message-ID: <378664.merged.1738592787@nixpkgs.nixlore.dev>
-In-Reply-To: <378664@nixpkgs.nixlore.dev>
-References: <378664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.torchtnt-nightly: init at 2024.8.1
+Date: Mon, 03 Feb 2025 14:35:22 +0000
+Message-ID: <378943.c2631178594@nixpkgs.nixlore.dev>
+In-Reply-To: <378943@nixpkgs.nixlore.dev>
+References: <378943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378664
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378943#issuecomment-2631178594
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da8cfdea0df10bd69d41d50744b3aea17289038c.
+They didn't do a release since august but back then almost nightly.... hmmm... I am unsure. Since it is propagated in the other PR we should probably not make a local override. Should be alright for the moment I hope.

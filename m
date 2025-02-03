@@ -1,31 +1,31 @@
 From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] vista-fonts-chs: add missing hooks
-Date: Mon, 03 Feb 2025 08:08:16 +0000
-Message-ID: <379048.patch.1a01ddec3a40@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] vista-fonts-cht: add missing hooks
+Date: Mon, 03 Feb 2025 08:08:17 +0000
+Message-ID: <379048.patch.674b249a6798@nixpkgs.nixlore.dev>
 In-Reply-To: <379048@nixpkgs.nixlore.dev>
 References: <379048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379048/commits/1a01ddec3a4006ce58537011e82a328514c3aee0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379048/commits/674b249a6798564dcfae7fe1ad8aecc6f5db45eb
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vi/vista-fonts-chs/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/by-name/vi/vista-fonts-cht/package.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/vi/vista-fonts-chs/package.nix b/pkgs/by-name/vi/vista-fonts-chs/package.nix
-index 70491300ea74..bbac976571e5 100644
---- a/pkgs/by-name/vi/vista-fonts-chs/package.nix
-+++ b/pkgs/by-name/vi/vista-fonts-chs/package.nix
-@@ -13,16 +13,22 @@ stdenvNoCC.mkDerivation {
-     url = "https://web.archive.org/web/20161221192937if_/http://download.microsoft.com/download/d/6/e/d6e2ff26-5821-4f35-a18b-78c963b1535d/VistaFont_CHS.EXE";
-     # Alternative mirror:
-     # http://www.eeo.cn/download/font/VistaFont_CHS.EXE
--    sha256 = "1qwm30b8aq9piyqv07hv8b5bac9ms40rsdf8pwix5dyk8020i8xi";
-+    hash = "sha256-saMIBEDTt9Ijv8g1nQHRNTG1ykIbHrCxjzdhhRYYleM=";
+diff --git a/pkgs/by-name/vi/vista-fonts-cht/package.nix b/pkgs/by-name/vi/vista-fonts-cht/package.nix
+index 593df81676f2..eeffdccd0455 100644
+--- a/pkgs/by-name/vi/vista-fonts-cht/package.nix
++++ b/pkgs/by-name/vi/vista-fonts-cht/package.nix
+@@ -11,16 +11,22 @@ stdenvNoCC.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://download.microsoft.com/download/7/6/b/76bd7a77-be02-47f3-8472-fa1de7eda62f/VistaFont_CHT.EXE";
+-    sha256 = "sha256-fSnbbxlMPzbhFSQyKxQaS5paiWji8njK7tS8Eppsj6g=";
++    hash = "sha256-fSnbbxlMPzbhFSQyKxQaS5paiWji8njK7tS8Eppsj6g=";
    };
  
    nativeBuildInputs = [ cabextract ];
@@ -44,12 +44,27 @@ index 70491300ea74..bbac976571e5 100644
      mkdir -p $out/share/fonts/truetype
      cp *.ttf $out/share/fonts/truetype
  
-@@ -31,6 +37,8 @@ stdenvNoCC.mkDerivation {
+@@ -29,17 +35,19 @@ stdenvNoCC.mkDerivation {
      mkdir -p $out/etc/fonts/conf.d
-     substitute ${./no-op.conf} $out/etc/fonts/conf.d/30-msyahei.conf \
-       --subst-var-by fontname "Microsoft YaHei"
+     substitute ${./no-op.conf} $out/etc/fonts/conf.d/30-msjhenghei.conf \
+       --subst-var-by fontname "Microsoft JhengHei"
 +
 +    runHook postInstall
    '';
  
-   meta = {
+-  meta = with lib; {
++  meta = {
+     description = "TrueType fonts from Microsoft Windows Vista For Traditional Chinese (Microsoft JhengHei)";
+     homepage = "https://www.microsoft.com/typography/fonts/family.aspx";
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [ atkinschang ];
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ atkinschang ];
+ 
+     # Set a non-zero priority to allow easy overriding of the
+     # fontconfig configuration files.
+     priority = 5;
+-    platforms = platforms.all;
++    platforms = lib.platforms.all;
+   };
+ }

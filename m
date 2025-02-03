@@ -1,44 +1,34 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] code-cursor: 0.44.11 -> 0.45.8
-Date: Mon, 03 Feb 2025 04:56:54 +0000
-Message-ID: <379019.patch.465fcbfebbde@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] code-cursor: add aspauldingcode as maintainer
+Date: Mon, 03 Feb 2025 04:56:55 +0000
+Message-ID: <379019.patch.4f8d4d4cd7c9@nixpkgs.nixlore.dev>
 In-Reply-To: <379019@nixpkgs.nixlore.dev>
 References: <379019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379019/commits/465fcbfebbdee7cb693459ccc2358a064acc1c44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379019/commits/4f8d4d4cd7c92380e1e7f43347c6d3f5512718d1
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/code-cursor/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/co/code-cursor/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
-index bf46c9444b72..47b94611e90b 100644
+index 47b94611e90b..99c55ac802b4 100644
 --- a/pkgs/by-name/co/code-cursor/package.nix
 +++ b/pkgs/by-name/co/code-cursor/package.nix
-@@ -8,16 +8,16 @@
- }:
- let
-   pname = "cursor";
--  version = "0.44.11";
-+  version = "0.45.8";
- 
-   sources = {
-     x86_64-linux = fetchurl {
--      url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.44.11-build-250103fqxdt5u9z-x86_64.AppImage";
--      hash = "sha256-eOZuofnpED9F6wic0S9m933Tb7Gq7cb/v0kRDltvFVg=";
-+      url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.45.8-build-250201b44xw1x2k-x86_64.AppImage";
-+      hash = "sha256-H+9cisa1LWJleqzwaB0WIzJpioYZyfLghelcZthCOvg=";
-     };
-     aarch64-linux = fetchurl {
--      url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.44.11-build-250103fqxdt5u9z-arm64.AppImage";
--      hash = "sha256-mxq7tQJfDccE0QsZDZbaFUKO0Xc141N00ntX3oEYRcc=";
-+      url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.45.8-build-250201b44xw1x2k-arm64.AppImage";
-+      hash = "sha256-GgPt9SvuCA9Hxm7nxm7mz0AvPKaLWCkYXO225taXnLA=";
-     };
+@@ -102,7 +102,10 @@ stdenvNoCC.mkDerivation {
+     changelog = "https://cursor.com/changelog";
+     license = lib.licenses.unfree;
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    maintainers = with lib.maintainers; [ sarahec ];
++    maintainers = with lib.maintainers; [
++      sarahec
++      aspauldingcode
++    ];
+     platforms = lib.platforms.linux;
+     mainProgram = "cursor";
    };
- 

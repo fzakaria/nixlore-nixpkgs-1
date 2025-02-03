@@ -1,15 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] network: make network setup service do not depend on udev, and fix typo with greTunnels
-Date: Mon, 03 Feb 2025 12:51:45 +0000
-Message-ID: <373931.c2630864581@nixpkgs.nixlore.dev>
-In-Reply-To: <373931@nixpkgs.nixlore.dev>
-References: <373931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.wandb: 0.18.5 -> 0.19.5
+Date: Mon, 03 Feb 2025 13:31:36 +0000
+Message-ID: <373808.r2589918259@nixpkgs.nixlore.dev>
+In-Reply-To: <373808@nixpkgs.nixlore.dev>
+References: <373808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373931#issuecomment-2630864581
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373808#pullrequestreview-2589918259
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I haven't had time to test this, yet.
+Approved.
+
+diff lgtm, i think this is fine to merge as long as nixpkgs-review looks ok
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>

@@ -1,66 +1,79 @@
-From: "StarGate01" <StarGate01@users.noreply.github.com>
+From: "Christoph Honal" <christoph.honal@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Add Thinkpad NXP1001 NFC support using libnfc-nci and PC/SC
-Date: Mon, 03 Feb 2025 15:36:01 +0000
-Message-ID: <379118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] linuxPackages.nxp-pn5xx: init at 0.4-unstable
+Date: Mon, 03 Feb 2025 15:36:02 +0000
+Message-ID: <379118.patch.a02b183b85d7@nixpkgs.nixlore.dev>
+In-Reply-To: <379118@nixpkgs.nixlore.dev>
+References: <379118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379118/commits/a02b183b85d7147a03361226ffe984d43dba0544
 X-GitHub-Login: StarGate01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds a new NFC stack based on the NXP libnfc-nci userland, an ACPI-configured kernel driver, and a pcscd-lite module for easy use.
-
-This module specifically targets the NFC chipset commonly found in Lenovo Thinkpads, the NXP `NXP1001` module. Unfortunately this chipset has no proper support in either `libnfc` or `neard` (i.e. the upstream Linux kernel).
-
-The implementation and configuration has been engineered in a community effort over a few years. For details, please refer to https://github.com/nfc-tools/libnfc/issues/455 , specifically https://github.com/nfc-tools/libnfc/issues/455#issuecomment-2210704361 , https://github.com/nfc-tools/libnfc/issues/455#issuecomment-2221979571 , and https://github.com/nfc-tools/libnfc/issues/455#issuecomment-2229756225 for my implementation.
-
-The PR adds the following new packages / modules:
-- **linuxPackages.nxp-pn5xx: init at 0.4-unstable**: The kernel driver, sourced from https://github.com/jr64/nxp-pn5xx , which in turn is a fork of the original sources by NXP (https://github.com/NXPNFCLinux/nxp-pn5xx), with the added capability of automatic hardware configuration via the ACPI tables, and updates for compilation with modern recent kernel version.
-- **libnfc-nci: init at 2.4.1-unstable**: The userland library which interfaces the kernel driver, sourced from https://github.com/StarGate01/linux_libnfc-nci/ . This is a fork of the original NXP library (https://github.com/NXPNFCLinux/linux_libnfc-nci) with quite a few patches and configurations from the community and myself, in order to make the library work properly for the Lenovo chipset.
-- **ifdnfc-nci: init at 0.2.1**: The pcsc-lite IFD handler to expose the NFC chip as a PC/SC compliant reader for APDU exchange. Sourced from https://github.com/StarGate01/ifdnfc-nci , uses the modified libnfc-nci library. This enables other applications like Firefox, Yubico Authenticator, and KeePassXC to use the NFC chip as NFC a smartcard reader.
-- **pcscd: allow multiple readerConfig entries**: Does what it says. This is used by the nixos module to automatically add the IFD handler to the pscs-lite configuration file.
-- **nixos/nfc-nci: init**: Adds a new NixOS module to enable and configure this entire stack et once via `config.hardware.nfc-nci`. It sets up:
-  - Blacklisted (conflicting) kernel modules: `nxp_nci_i2c` and `nxp_nci` (default, configurable via `config.hardware.nfc-nci.blacklistedKernelModules`
-  - libnfc-nci required configuration files at `/etc/libnfc-{nci,nxp-init,nxp-pn547,nxp-pn548}.conf`, with the values taken from `config.hardware.nfc-nci.settings.{nci,init,pn54x}`, respectively. The default values provide a sane configuration for the Lenovo module.
-  - Udev rules for the `/dev/pn544` device node, this rule is exposed by the kernel package.
-  - Add the kernel module to the list of loaded modules and enable it
-  - Set up the pcsc-lite IFD handler, this can be controlled by `config.hardware.nfc-nci.enableIFD`.
-  - Set up a systemd rule to recover the NFC module from hibernation-induced powerdown
-
-I do realize this is quite a big PR, and I invite the community and also all the people from https://github.com/nfc-tools/libnfc/issues/455 to critique and improve this PR.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/nxp-pn5xx/default.nix | 40 ++++++++++++++++++++
+ pkgs/top-level/linux-kernels.nix             |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/nxp-pn5xx/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379118
-base-commit: 04757606e597e26183eda1c631fa049e569bb548
+diff --git a/pkgs/os-specific/linux/nxp-pn5xx/default.nix b/pkgs/os-specific/linux/nxp-pn5xx/default.nix
+new file mode 100644
+index 000000000000..4ca9db16e847
+--- /dev/null
++++ b/pkgs/os-specific/linux/nxp-pn5xx/default.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  kernel,
++  kernelModuleMakeFlags,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "nxp-pn5xx";
++  version = "0.4-unstable-2025-02-08-${kernel.version}";
++
++  src = fetchFromGitHub {
++    owner = "jr64";
++    repo = "nxp-pn5xx";
++    rev = "07411e0ce3445e7dcb970df1837f0ad74b7b0a7a";
++    hash = "sha256-jVkcvURFlihKW2vFvAaqzKdtexPXywRa2LkPkIhmdeU=";
++  };
++
++  nativeBuildInputs = kernel.moduleBuildDependencies;
++
++  makeFlags = kernelModuleMakeFlags ++ [
++    "KERNELRELEASE=${kernel.modDirVersion}"
++    "BUILD_KERNEL_PATH=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++    "INSTALL_MOD_PATH=$(out)/lib/modules/${kernel.modDirVersion}"
++  ];
++
++  postInstall = ''
++    mkdir -p $out/etc/udev/rules.d
++    echo 'SUBSYSTEM=="misc", KERNEL=="pn544", MODE="0666", GROUP="dialout"' > $out/etc/udev/rules.d/99-nxp-pn5xx.rules
++  '';
++
++  meta = {
++    description = "NXP's NFC Open Source Kernel mode driver with ACPI configuration support";
++    homepage = "https://github.com/jr64/nxp-pn5xx";
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ stargate01 ];
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 3cabaec2c7b1..1f6dfd4f56d8 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -457,6 +457,8 @@ in {
+     nvidia_x11_stable_open       = nvidiaPackages.stable.open;
+     nvidia_x11_vulkan_beta_open  = nvidiaPackages.vulkan_beta.open;
+ 
++    nxp-pn5xx = callPackage ../os-specific/linux/nxp-pn5xx { };
++
+     openrazer = callPackage ../os-specific/linux/openrazer/driver.nix { };
+ 
+     ply = callPackage ../os-specific/linux/ply { };

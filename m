@@ -1,38 +1,20 @@
-From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] avogadro2: 1.99.0 -> 1.100.0
-Date: Mon, 03 Feb 2025 10:30:23 +0000
-Message-ID: <379066.patch.b78688e14564@nixpkgs.nixlore.dev>
-In-Reply-To: <379066@nixpkgs.nixlore.dev>
-References: <379066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] snac2: 2.68 -> 2.70
+Date: Mon, 03 Feb 2025 10:31:45 +0000
+Message-ID: <379067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379066/commits/b78688e14564835a3239cd9e3aea6f7d15833a01
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379067
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/chemistry/avogadro2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #379043.
 
-diff --git a/pkgs/applications/science/chemistry/avogadro2/default.nix b/pkgs/applications/science/chemistry/avogadro2/default.nix
-index a7b3e656b77c..601e8053b6b6 100644
---- a/pkgs/applications/science/chemistry/avogadro2/default.nix
-+++ b/pkgs/applications/science/chemistry/avogadro2/default.nix
-@@ -24,13 +24,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "avogadro2";
--  version = "1.99.0";
-+  version = "1.100.0";
- 
-   src = fetchFromGitHub {
-     owner = "OpenChemistry";
-     repo = "avogadroapp";
-     rev = version;
--    hash = "sha256-m8kX4WzOmPE/BZQRePOoUAdMPdWb6pmcqtPvDdEIIao=";
-+    hash = "sha256-NSozi6oElNTIFTdRW32ZcNm8Ae311xk6kN1wtrEqjaU=";
-   };
- 
-   postUnpack = ''
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379067
+base-commit: a301867aa1648dc991f2a8b263e936defbdf87a2

@@ -1,45 +1,153 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Zitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/rss-bridge: fix pool, add package, add webserver + test
-Date: Mon, 03 Feb 2025 21:27:14 +0000
-Message-ID: <379189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/rss-bridge: refactor
+Date: Mon, 03 Feb 2025 21:27:15 +0000
+Message-ID: <379189.patch.052d936cfec2@nixpkgs.nixlore.dev>
+In-Reply-To: <379189@nixpkgs.nixlore.dev>
+References: <379189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379189/commits/052d936cfec2fe741b06754a310ffe7087c17f46
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../modules/services/web-apps/rss-bridge.nix  | 81 ++++++++++++-------
+ 1 file changed, 50 insertions(+), 31 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379189
-base-commit: 137bd86c4991a8117a7119ed06f6a3970ee2ec35
+diff --git a/nixos/modules/services/web-apps/rss-bridge.nix b/nixos/modules/services/web-apps/rss-bridge.nix
+index f375635c94b6..0f91c6d6c4b0 100644
+--- a/nixos/modules/services/web-apps/rss-bridge.nix
++++ b/nixos/modules/services/web-apps/rss-bridge.nix
+@@ -4,33 +4,53 @@
+   pkgs,
+   ...
+ }:
+-with lib;
+ let
++  inherit (lib)
++    literalExpression
++    mkDefault
++    mkEnableOption
++    mkIf
++    mkOption
++    mkRenamedOptionModule
++    types
++    ;
++
+   cfg = config.services.rss-bridge;
+ 
+-  poolName = "rss-bridge";
+ 
+-  cfgHalf = lib.mapAttrsRecursive (
+-    path: value:
+-    let
+-      envName = lib.toUpper ("RSSBRIDGE_" + lib.concatStringsSep "_" path);
+-      envValue =
+-        if lib.isList value then
+-          lib.concatStringsSep "," value
+-        else if lib.isBool value then
+-          lib.boolToString value
+-        else
+-          toString value;
+-    in
+-    if (value != null) then "fastcgi_param \"${envName}\" \"${envValue}\";" else null
+-  ) cfg.config;
+-  cfgEnv = lib.concatStringsSep "\n" (lib.collect lib.isString cfgHalf);
++  cfgEnv = lib.pipe cfg.config [
++    (lib.mapAttrsRecursive (
++      path: value:
++      lib.optionalAttrs (value != null) {
++        name = lib.toUpper "RSSBRIDGE_${lib.concatStringsSep "_" path}";
++        value =
++          if lib.isList value then
++            lib.concatStringsSep "," value
++          else if lib.isBool value then
++            lib.boolToString value
++          else
++            toString value;
++      }
++    ))
++    (lib.collect (x: lib.isString x.name or false && lib.isString x.value or false))
++    lib.listToAttrs
++  ];
+ in
+ {
+   imports = [
+     (mkRenamedOptionModule
+-      [ "services" "rss-bridge" "whitelist" ]
+-      [ "services" "rss-bridge" "config" "system" "enabled_bridges" ]
++      [
++        "services"
++        "rss-bridge"
++        "whitelist"
++      ]
++      [
++        "services"
++        "rss-bridge"
++        "config"
++        "system"
++        "enabled_bridges"
++      ]
+     )
+   ];
+ 
+@@ -55,12 +75,11 @@ in
+       };
+ 
+       pool = mkOption {
+-        type = types.str;
+-        default = poolName;
++        type = types.nullOr types.str;
++        default = "rss-bridge";
+         description = ''
+-          Name of existing phpfpm pool that is used to run web-application.
+-          If not specified a pool will be created automatically with
+-          default values.
++          Name of phpfpm pool that is used to run web-application.
++          If `null` specified none will be created, otherwise automatically created with default values.
+         '';
+       };
+ 
+@@ -97,12 +116,12 @@ in
+                 type = types.str;
+                 description = "Directory where to store cache files (if cache.type = \"file\").";
+                 default = "${cfg.dataDir}/cache/";
+-                defaultText = options.literalExpression "\${config.services.rss-bridge.dataDir}/cache/";
++                defaultText = literalExpression "\${config.services.rss-bridge.dataDir}/cache/";
+               };
+             };
+           };
+         };
+-        example = options.literalExpression ''
++        example = literalExpression ''
+           {
+             system.enabled_bridges = [ "*" ];
+             error = {
+@@ -124,12 +143,12 @@ in
+   };
+ 
+   config = mkIf cfg.enable {
+-    services.phpfpm.pools = mkIf (cfg.pool == poolName) {
+-      ${poolName} = {
++    services.phpfpm.pools = mkIf (cfg.pool != null) {
++      ${cfg.pool} = {
+         user = cfg.user;
+-        settings = mapAttrs (name: mkDefault) {
++        settings = lib.mapAttrs (name: mkDefault) {
+           "listen.owner" = cfg.user;
+-          "listen.group" = cfg.user;
++          "listen.group" = cfg.group;
+           "listen.mode" = "0600";
+           "pm" = "dynamic";
+           "pm.max_children" = 75;
+@@ -166,7 +185,7 @@ in
+               fastcgi_split_path_info ^(.+\.php)(/.+)$;
+               fastcgi_pass unix:${config.services.phpfpm.pools.${cfg.pool}.socket};
+               fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+-              ${cfgEnv}
++              ${lib.concatStringsSep "\n" (lib.mapAttrsToList (n: v: "fastcgi_param \"${n}\" \"${v}\";") cfgEnv)}
+             '';
+           };
+         };

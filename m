@@ -1,31 +1,28 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.discover: mark as broken
-Date: Mon, 03 Feb 2025 13:56:38 +0000
-Message-ID: <379103.patch.10cc5452978d@nixpkgs.nixlore.dev>
-In-Reply-To: <379103@nixpkgs.nixlore.dev>
-References: <379103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3: 3.2.0 -> 3.2.2
+Date: Mon, 03 Feb 2025 13:59:27 +0000
+Message-ID: <379094.c2631083809@nixpkgs.nixlore.dev>
+In-Reply-To: <379094@nixpkgs.nixlore.dev>
+References: <379094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379103/commits/10cc5452978d5fa679f88d8b4e97dbbdf57cb37b
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379094#issuecomment-2631083809
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/plasma-5/discover.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/desktops/plasma-5/discover.nix b/pkgs/desktops/plasma-5/discover.nix
-index aa0d51c00f93..d5a48a11d8dc 100644
---- a/pkgs/desktops/plasma-5/discover.nix
-+++ b/pkgs/desktops/plasma-5/discover.nix
-@@ -69,4 +69,8 @@ mkDerivation {
-     kxmlgui
-     plasma-framework
-   ];
-+
-+  # Incompatible with our current version of fwupd:
-+  # error: 'fwupd_release_get_uri' was not declared in this scope
-+  meta.broken = true;
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379094`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- sdl3
+- sdl3.dev
+- sdl3.lib

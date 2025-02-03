@@ -1,15 +1,27 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remotegamepad: init at 0-unstable-2025-03-27
-Date: Mon, 03 Feb 2025 16:54:07 +0000
-Message-ID: <378852.r2590490523@nixpkgs.nixlore.dev>
-In-Reply-To: <378852@nixpkgs.nixlore.dev>
-References: <378852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hydra-check: 2.0.1 -> 2.0.3
+Date: Mon, 03 Feb 2025 17:08:21 +0000
+Message-ID: <378570.rc1939742726@nixpkgs.nixlore.dev>
+In-Reply-To: <378570.rc1939309661@nixpkgs.nixlore.dev>
+References: <378570@nixpkgs.nixlore.dev> <378570.rc1939309661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378852#pullrequestreview-2590490523
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378570#discussion_r1939742726
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/hy/hydra-check/package.nix b/pkgs/by-name/hy/hydra-check/package.nix
+> @@ -6,20 +6,21 @@
+> [...]
+> -    rev = "v${version}";
+> -    hash = "sha256-QdCXToHNymOdlTyQjk9eo7LTznGKB+3pIOgjjaGoTXg=";
+> +    tag = "v${version}";
+> +    hash = "sha256-h8bs6oe8zkzEDCoC9F6IzTaTkNf4eAAjt663V0qn73I=";
+>    };
+>  
+> -  cargoHash = "sha256-iqFUMok36G1qSUbfY7WD6etY0dtfro3F7mLoOELzxbs=";
+> +  cargoHash = "sha256-AUIm8OLN+BgEtlYCFQkozEwkp0Iwfkj+l5ttSAoCz60=";
+
+It is needed for all packages that are not using importCargoLock. See #378288.

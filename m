@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.langchain-tests: 0.3.8 -> 0.3.33
-Date: Mon, 03 Feb 2025 12:43:55 +0000
-Message-ID: <379090.patch.b0c6a6a6df7a@nixpkgs.nixlore.dev>
-In-Reply-To: <379090@nixpkgs.nixlore.dev>
-References: <379090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] foundationdb: make operational on nixos
+Date: Mon, 03 Feb 2025 12:45:02 +0000
+Message-ID: <379091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379090/commits/b0c6a6a6df7ac13c01183d3d1a109fad05b889c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379091
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langchain-tests/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Make foundationdb usable/operational
 
-diff --git a/pkgs/development/python-modules/langchain-tests/default.nix b/pkgs/development/python-modules/langchain-tests/default.nix
-index 82dc53a20cb7..bf7cb90a0265 100644
---- a/pkgs/development/python-modules/langchain-tests/default.nix
-+++ b/pkgs/development/python-modules/langchain-tests/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage rec {
-   pname = "langchain-tests";
--  version = "0.3.8";
-+  version = "0.3.33";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchain";
--    tag = "langchain-tests==${version}";
--    hash = "sha256-IZJo4EZFVKinBQdacM5xQ8ip3qTB64eqwZ9n+Z5mzWY=";
-+    tag = "langchain-core==${version}";
-+    hash = "sha256-1bLb81MOQ3062dhutUV4hDf/79DlM5VRFyy32TU6x04=";
-   };
- 
-   sourceRoot = "${src.name}/libs/standard-tests";
+This is a WIP PR:
+
+- [x] update the foundationdb package to the latest release
+- [I/P] fix foundationdb so it is not segfaulting
+- [x] add NixOS test for foundationdb
+- [x] fix NixOS foundationdb module
+
+See #319537 and #378888
+
+cc @PaulGrandperrin @lostnet @thoughtpolice
+
+## Things done
+
+WIP, will update when finished
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379091
+base-commit: b206e7066a38ec430f1de2fe0f26b3979fddc430

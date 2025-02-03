@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nikolaizombie1" <nikolaizombie1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astroterm: 1.0.4 -> 1.0.6
-Date: Mon, 03 Feb 2025 20:50:29 +0000
-Message-ID: <378908.r2590974164@nixpkgs.nixlore.dev>
-In-Reply-To: <378908@nixpkgs.nixlore.dev>
-References: <378908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waytrogen: 0.6.3 -> 0.6.7
+Date: Mon, 03 Feb 2025 20:59:13 +0000
+Message-ID: <378630.c2632062138@nixpkgs.nixlore.dev>
+In-Reply-To: <378630@nixpkgs.nixlore.dev>
+References: <378630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378908#pullrequestreview-2590974164
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378630#issuecomment-2632062138
+X-GitHub-Login: nikolaizombie1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) when naming your commits.
+I'm closing this PR to update `waytrogen` to version 0.6.5 where it addresses @neio4 concerns about the panic.

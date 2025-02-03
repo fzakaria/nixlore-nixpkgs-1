@@ -1,31 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] code-cursor: add darwin
-Date: Mon, 03 Feb 2025 17:50:03 +0000
-Message-ID: <379019.rc1939795469@nixpkgs.nixlore.dev>
-In-Reply-To: <379019.rc1938870572@nixpkgs.nixlore.dev>
-References: <379019@nixpkgs.nixlore.dev> <379019.rc1938870572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman-desktop: 1.13.2 -> 1.16.2
+Date: Mon, 03 Feb 2025 18:32:22 +0000
+Message-ID: <379002.c2631762312@nixpkgs.nixlore.dev>
+In-Reply-To: <379002@nixpkgs.nixlore.dev>
+References: <379002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379019#discussion_r1939795469
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379002#issuecomment-2631762312
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
-> @@ -5,93 +5,143 @@
-> [...]
-> +    inherit version pname;
-> +    src = source;
-> +  };
->  
-> -  appimageInstall = ''
-> -    runHook preInstall
-> +in
-> +stdenvNoCC.mkDerivation rec {
-
-> > Done.
-> 
-> Not sure about that
-
-Whoops, wrong file!
+@drupol I can adjust the title, but what do you mean of a "proper" commit message?

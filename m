@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] free42: packaging fixes
-Date: Mon, 03 Feb 2025 14:56:52 +0000
-Message-ID: <377520.rc1939521600@nixpkgs.nixlore.dev>
-In-Reply-To: <377520.patch.47c6ab8f4c19@nixpkgs.nixlore.dev>
-References: <377520@nixpkgs.nixlore.dev> <377520.patch.47c6ab8f4c19@nixpkgs.nixlore.dev>
+Date: Mon, 03 Feb 2025 16:32:41 +0000
+Message-ID: <377520.rc1939691315@nixpkgs.nixlore.dev>
+In-Reply-To: <377520.rc1939521600@nixpkgs.nixlore.dev>
+References: <377520@nixpkgs.nixlore.dev> <377520.rc1939521600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377520#discussion_r1939521600
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377520#discussion_r1939691315
+X-GitHub-Login: elfenermarcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    gtk3
 > +    wrapGAppsHook3
 
-wrapGAppsHook3 goes in nativeBuildInputs, I think
+yes, moved it

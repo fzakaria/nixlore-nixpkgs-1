@@ -1,22 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add Thinkpad NXP1001 NFC support using libnfc-nci and PC/SC
-Date: Mon, 03 Feb 2025 20:42:40 +0000
-Message-ID: <379118.rc1939997769@nixpkgs.nixlore.dev>
-In-Reply-To: <379118.patch.a05198804cdf@nixpkgs.nixlore.dev>
-References: <379118@nixpkgs.nixlore.dev> <379118.patch.a05198804cdf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [24.11] Linux kernels 2025-02-03
+Date: Mon, 03 Feb 2025 20:43:39 +0000
+Message-ID: <379180.merged.1738615419@nixpkgs.nixlore.dev>
+In-Reply-To: <379180@nixpkgs.nixlore.dev>
+References: <379180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379118#discussion_r1939997769
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379180
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-> @@ -85,6 +85,7 @@
->    ./hardware/network/eg25-manager.nix
->    ./hardware/network/intel-2200bg.nix
->    ./hardware/new-lg4ff.nix
-> +  ./hardware/nfc-nci.nix
-
-Needs a release notes entry
+Merged into release-24.11 as 93dc5c4bcc3d0ea22ccde6b1924d10a07e7b141c.

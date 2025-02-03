@@ -1,34 +1,50 @@
-From: "[Assassin]" <ShyAssassin@assassin.dev>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vrcx: Simplify update process
-Date: Mon, 03 Feb 2025 10:41:22 +0000
-Message-ID: <379068.patch.92016f20e2b3@nixpkgs.nixlore.dev>
-In-Reply-To: <379068@nixpkgs.nixlore.dev>
-References: <379068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] matomo: ignore prereleases in updateScript and make src overridable
+Date: Mon, 03 Feb 2025 10:43:16 +0000
+Message-ID: <379069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379068/commits/92016f20e2b3a3d1d38e34ab204af1a2b957ee2f
-X-GitHub-Login: ShyAssassin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379069
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vr/vrcx/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+The update script now does its job as seen in #378885, but currently also updates to pre-releases. This is fixed by adding the `--version-regex` parameter to the update script.
 
-diff --git a/pkgs/by-name/vr/vrcx/package.nix b/pkgs/by-name/vr/vrcx/package.nix
-index c850d25e382f..e7c618d6b28b 100644
---- a/pkgs/by-name/vr/vrcx/package.nix
-+++ b/pkgs/by-name/vr/vrcx/package.nix
-@@ -7,9 +7,10 @@
- let
-   pname = "vrcx";
-   version = "2025.01.31";
-+  filename = builtins.replaceStrings [ "." ] [ "" ] version;
-   src = fetchurl {
-     hash = "sha256-hrAsy/yv8GW0mIDA5PJLUs4EYNufPiOplLlmb9pFwX4=";
--    url = "https://github.com/vrcx-team/VRCX/releases/download/v${version}/VRCX_20250131.AppImage";
-+    url = "https://github.com/vrcx-team/VRCX/releases/download/v${version}/VRCX_${filename}.AppImage";
-   };
-   appimageContents = appimageTools.extract {
-     inherit pname src version;
+I also noticed today that `fetchurl` is not overrideable by default (see https://github.com/NixOS/nixpkgs/pull/158018), which makes the matomo-beta example in #374022 not work.
+This is fixed by applying `lib.makeOverridable` to `fetchurl`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379069
+base-commit: 670b96b99c23bef12bb9797c26f7194bb95a39ce

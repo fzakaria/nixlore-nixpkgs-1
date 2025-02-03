@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conjure-tor: init at 0-unstable-2024-11-11
-Date: Sun, 02 Feb 2025 11:16:05 +0000
-Message-ID: <367417.c2629350699@nixpkgs.nixlore.dev>
-In-Reply-To: <367417@nixpkgs.nixlore.dev>
-References: <367417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msbuild-structured-log-viewer: migrate lockfile to JSON
+Date: Mon, 03 Feb 2025 18:49:55 +0000
+Message-ID: <367542.r2590742220@nixpkgs.nixlore.dev>
+In-Reply-To: <367542@nixpkgs.nixlore.dev>
+References: <367542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367417#issuecomment-2629350699
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367542#pullrequestreview-2590742220
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #378785
+Approved.
+
+Reviewed-by: corngood <corngood@users.noreply.github.com>

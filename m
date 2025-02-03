@@ -1,47 +1,57 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] accountsservice: fix build for musl
-Date: Mon, 03 Feb 2025 20:05:20 +0000
-Message-ID: <379174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] accountsservice: fix build for musl
+Date: Mon, 03 Feb 2025 20:05:21 +0000
+Message-ID: <379174.patch.0a73e0fdd2e9@nixpkgs.nixlore.dev>
+In-Reply-To: <379174@nixpkgs.nixlore.dev>
+References: <379174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379174/commits/0a73e0fdd2e93dd00dd9de4b9942c5e30e450360
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is now a transitive dependency of flatpak, which was previously buildable for musl.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is now a transitive dependency of flatpak, which was previously
+buildable for musl.
 ---
+ .../ac/accountsservice/no-check-wtmp-path.patch      | 12 ++++++++++++
+ pkgs/by-name/ac/accountsservice/package.nix          |  6 ++++++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/by-name/ac/accountsservice/no-check-wtmp-path.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379174
-base-commit: 3c8c276dd442f67109bcddb312c38ef202f1a817
+diff --git a/pkgs/by-name/ac/accountsservice/no-check-wtmp-path.patch b/pkgs/by-name/ac/accountsservice/no-check-wtmp-path.patch
+new file mode 100644
+index 000000000000..2c60df87db29
+--- /dev/null
++++ b/pkgs/by-name/ac/accountsservice/no-check-wtmp-path.patch
+@@ -0,0 +1,12 @@
++diff --git a/meson.build b/meson.build
++index 4a509e7..8bcaa97 100644
++--- a/meson.build
+++++ b/meson.build
++@@ -104,7 +104,6 @@ elif cc.has_header_symbol('paths.h', '_PATH_WTMPX')
++   config_h.set('PATH_WTMP', '_PATH_WTMPX')
++ else
++   path_wtmp = '/var/log/utx.log'
++-  assert(run_command('test', '-e', path_wtmp, check: false).returncode() == 0, 'Do not know which filename to watch for wtmp changes')
++   config_h.set_quoted('PATH_WTMP', path_wtmp)
++ endif
++ 
+diff --git a/pkgs/by-name/ac/accountsservice/package.nix b/pkgs/by-name/ac/accountsservice/package.nix
+index 6456657b7afa..aa243383eb67 100644
+--- a/pkgs/by-name/ac/accountsservice/package.nix
++++ b/pkgs/by-name/ac/accountsservice/package.nix
+@@ -54,6 +54,12 @@ stdenv.mkDerivation rec {
+     # Detect DM type from config file.
+     # `readlink display-manager.service` won't return any of the candidates.
+     ./get-dm-type-from-config.patch
++
++    # Don't assert on the existence of a path in /var/log, which will
++    # never exist inside the sandbox.
++    # Upstream is on board, but it's stalled:
++    # https://gitlab.freedesktop.org/accountsservice/accountsservice/-/merge_requests/97#note_1756635
++    ./no-check-wtmp-path.patch
+   ];
+ 
+   nativeBuildInputs =

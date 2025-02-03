@@ -1,417 +1,61 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ladybird: move to pkgs/by-name
-Date: Mon, 03 Feb 2025 20:17:27 +0000
-Message-ID: <379176.patch.421b5dd9f4d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ladybird: don't use `with qt6Packages;`
+Date: Mon, 03 Feb 2025 20:17:28 +0000
+Message-ID: <379176.patch.c3df4c92ef45@nixpkgs.nixlore.dev>
 In-Reply-To: <379176@nixpkgs.nixlore.dev>
 References: <379176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379176/commits/421b5dd9f4d86d4831a1842a68b99e9d16f68d86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379176/commits/c3df4c92ef459dea4e20a0d64acfd8578c351a71
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/ladybird/default.nix  | 185 ------------------
- pkgs/by-name/la/ladybird/package.nix          | 185 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 -
- 3 files changed, 185 insertions(+), 187 deletions(-)
- delete mode 100644 pkgs/applications/networking/browsers/ladybird/default.nix
- create mode 100644 pkgs/by-name/la/ladybird/package.nix
+ pkgs/by-name/la/ladybird/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
-deleted file mode 100644
-index cc0f11400463..000000000000
---- a/pkgs/applications/networking/browsers/ladybird/default.nix
-+++ /dev/null
-@@ -1,185 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  fetchurl,
--  cacert,
--  unicode-emoji,
--  unicode-character-database,
--  cmake,
--  ninja,
--  pkg-config,
--  curl,
--  libavif,
--  libGL,
--  libjxl,
--  libpulseaudio,
--  libwebp,
--  libxcrypt,
--  openssl,
--  python3,
--  qt6Packages,
--  woff2,
--  ffmpeg,
--  fontconfig,
--  simdutf,
--  skia,
--  nixosTests,
--  unstableGitUpdater,
--  apple-sdk_14,
--}:
--
--let
--  unicode-idna = fetchurl {
--    url = "https://www.unicode.org/Public/idna/${unicode-character-database.version}/IdnaMappingTable.txt";
--    hash = "sha256-QCy9KF8flS/NCDS2NUHVT2nT2PG4+Fmb9xoaFJNfgsQ=";
--  };
--  adobe-icc-profiles = fetchurl {
--    url = "https://download.adobe.com/pub/adobe/iccprofiles/win/AdobeICCProfilesCS4Win_end-user.zip";
--    hash = "sha256-kgQ7fDyloloPaXXQzcV9tgpn3Lnr37FbFiZzEb61j5Q=";
--    name = "adobe-icc-profiles.zip";
--  };
--  public_suffix_commit = "9094af5c6cb260e69137c043c01be18fee01a540";
--  public-suffix-list = fetchurl {
--    url = "https://raw.githubusercontent.com/publicsuffix/list/${public_suffix_commit}/public_suffix_list.dat";
--    hash = "sha256-0szHUz1T0MXOQ9tcXoKY2F/bI3s7hsYCjURqywZsf1w=";
--  };
--  # Note: The cacert version is synthetic and must match the version in the package's CMake
--  cacert_version = "2023-12-12";
--in
--stdenv.mkDerivation (finalAttrs: {
--  pname = "ladybird";
--  version = "0-unstable-2025-02-04";
--
--  src = fetchFromGitHub {
--    owner = "LadybirdWebBrowser";
--    repo = "ladybird";
--    rev = "b8537f760d4390120574be1a6a53ea08fbe1b943";
--    hash = "sha256-61Zw1FQFgtaYaRWfwGVwwV5AUrSCSUydXoCYCSe2STE=";
--  };
--
--  postPatch = ''
--    sed -i '/iconutil/d' UI/CMakeLists.txt
--
--    # Don't set absolute paths in RPATH
--    substituteInPlace Meta/CMake/lagom_install_options.cmake \
--      --replace-fail "\''${CMAKE_INSTALL_BINDIR}" "bin" \
--      --replace-fail "\''${CMAKE_INSTALL_LIBDIR}" "lib"
--  '';
--
--  preConfigure = ''
--    # Setup caches for LibUnicode, LibTLS and LibGfx
--    # Note that the versions of the input data packages must match the
--    # expected version in the package's CMake.
--
--    # Check that the versions match
--    grep -F 'set(CACERT_VERSION "${cacert_version}")' Meta/CMake/ca_certificates_data.cmake || (echo cacert_version mismatch && exit 1)
--
--    mkdir -p build/Caches
--
--    cp -r ${unicode-character-database}/share/unicode build/Caches/UCD
--    chmod +w build/Caches/UCD
--    cp ${unicode-emoji}/share/unicode/emoji/emoji-test.txt build/Caches/UCD
--    cp ${unicode-idna} build/Caches/UCD/IdnaMappingTable.txt
--    echo -n ${unicode-character-database.version} > build/Caches/UCD/version.txt
--    chmod -w build/Caches/UCD
--
--    mkdir build/Caches/CACERT
--    cp ${cacert}/etc/ssl/certs/ca-bundle.crt build/Caches/CACERT/cacert-${cacert_version}.pem
--    echo -n ${cacert_version} > build/Caches/CACERT/version.txt
--
--    mkdir build/Caches/PublicSuffix
--    cp ${public-suffix-list} build/Caches/PublicSuffix/public_suffix_list.dat
--
--    mkdir build/Caches/AdobeICCProfiles
--    cp ${adobe-icc-profiles} build/Caches/AdobeICCProfiles/adobe-icc-profiles.zip
--    chmod +w build/Caches/AdobeICCProfiles
--  '';
--
+diff --git a/pkgs/by-name/la/ladybird/package.nix b/pkgs/by-name/la/ladybird/package.nix
+index cc0f11400463..68449c4518b4 100644
+--- a/pkgs/by-name/la/ladybird/package.nix
++++ b/pkgs/by-name/la/ladybird/package.nix
+@@ -96,16 +96,15 @@ stdenv.mkDerivation (finalAttrs: {
+     chmod +w build/Caches/AdobeICCProfiles
+   '';
+ 
 -  nativeBuildInputs = with qt6Packages; [
--    cmake
--    ninja
--    pkg-config
--    python3
++  nativeBuildInputs = [
+     cmake
+     ninja
+     pkg-config
+     python3
 -    wrapQtAppsHook
--  ];
--
--  buildInputs =
++    qt6Packages.wrapQtAppsHook
+   ];
+ 
+   buildInputs =
 -    with qt6Packages;
--    [
--      curl
--      ffmpeg
--      fontconfig
--      libavif
--      libGL
--      libjxl
--      libwebp
--      libxcrypt
--      openssl
+     [
+       curl
+       ffmpeg
+@@ -116,8 +115,8 @@ stdenv.mkDerivation (finalAttrs: {
+       libwebp
+       libxcrypt
+       openssl
 -      qtbase
 -      qtmultimedia
--      simdutf
--      (skia.overrideAttrs (prev: {
--        gnFlags = prev.gnFlags ++ [
--          # https://github.com/LadybirdBrowser/ladybird/commit/af3d46dc06829dad65309306be5ea6fbc6a587ec
--          # https://github.com/LadybirdBrowser/ladybird/commit/4d7b7178f9d50fff97101ea18277ebc9b60e2c7c
--          # Remove when/if this gets upstreamed in skia.
--          "extra_cflags+=[\"-DSKCMS_API=__attribute__((visibility(\\\"default\\\")))\"]"
--        ];
--      }))
--      woff2
--    ]
--    ++ lib.optional stdenv.hostPlatform.isLinux [
--      libpulseaudio.dev
++      qt6Packages.qtbase
++      qt6Packages.qtmultimedia
+       simdutf
+       (skia.overrideAttrs (prev: {
+         gnFlags = prev.gnFlags ++ [
+@@ -131,7 +130,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ]
+     ++ lib.optional stdenv.hostPlatform.isLinux [
+       libpulseaudio.dev
 -      qtwayland
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      apple-sdk_14
--    ];
--
--  cmakeFlags =
--    [
--      # Disable network operations
--      "-DSERENITY_CACHE_DIR=Caches"
--      "-DENABLE_NETWORK_DOWNLOADS=OFF"
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isLinux [
--      "-DCMAKE_INSTALL_LIBEXECDIR=libexec"
--    ];
--
--  # FIXME: Add an option to -DENABLE_QT=ON on macOS to use Qt rather than Cocoa for the GUI
--
--  # ld: [...]/OESVertexArrayObject.cpp.o: undefined reference to symbol 'glIsVertexArrayOES'
--  # ld: [...]/libGL.so.1: error adding symbols: DSO missing from command line
--  # https://github.com/LadybirdBrowser/ladybird/issues/371#issuecomment-2616415434
--  env.NIX_LDFLAGS = "-lGL";
--
--  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
--    mkdir -p $out/Applications $out/bin
--    mv $out/bundle/Ladybird.app $out/Applications
--  '';
--
--  # Only Ladybird and WebContent need wrapped, if Qt is enabled.
--  # On linux we end up wraping some non-Qt apps, like headless-browser.
--  dontWrapQtApps = stdenv.hostPlatform.isDarwin;
--
--  passthru.tests = {
--    nixosTest = nixosTests.ladybird;
--  };
--
--  passthru.updateScript = unstableGitUpdater { };
--
--  meta = with lib; {
--    description = "Browser using the SerenityOS LibWeb engine with a Qt or Cocoa GUI";
--    homepage = "https://ladybird.org";
--    license = licenses.bsd2;
--    maintainers = with maintainers; [ fgaz ];
--    platforms = [
--      "x86_64-linux"
--      "aarch64-linux"
--      "x86_64-darwin"
--      "aarch64-darwin"
--    ];
--    mainProgram = "Ladybird";
--  };
--})
-diff --git a/pkgs/by-name/la/ladybird/package.nix b/pkgs/by-name/la/ladybird/package.nix
-new file mode 100644
-index 000000000000..cc0f11400463
---- /dev/null
-+++ b/pkgs/by-name/la/ladybird/package.nix
-@@ -0,0 +1,185 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchurl,
-+  cacert,
-+  unicode-emoji,
-+  unicode-character-database,
-+  cmake,
-+  ninja,
-+  pkg-config,
-+  curl,
-+  libavif,
-+  libGL,
-+  libjxl,
-+  libpulseaudio,
-+  libwebp,
-+  libxcrypt,
-+  openssl,
-+  python3,
-+  qt6Packages,
-+  woff2,
-+  ffmpeg,
-+  fontconfig,
-+  simdutf,
-+  skia,
-+  nixosTests,
-+  unstableGitUpdater,
-+  apple-sdk_14,
-+}:
-+
-+let
-+  unicode-idna = fetchurl {
-+    url = "https://www.unicode.org/Public/idna/${unicode-character-database.version}/IdnaMappingTable.txt";
-+    hash = "sha256-QCy9KF8flS/NCDS2NUHVT2nT2PG4+Fmb9xoaFJNfgsQ=";
-+  };
-+  adobe-icc-profiles = fetchurl {
-+    url = "https://download.adobe.com/pub/adobe/iccprofiles/win/AdobeICCProfilesCS4Win_end-user.zip";
-+    hash = "sha256-kgQ7fDyloloPaXXQzcV9tgpn3Lnr37FbFiZzEb61j5Q=";
-+    name = "adobe-icc-profiles.zip";
-+  };
-+  public_suffix_commit = "9094af5c6cb260e69137c043c01be18fee01a540";
-+  public-suffix-list = fetchurl {
-+    url = "https://raw.githubusercontent.com/publicsuffix/list/${public_suffix_commit}/public_suffix_list.dat";
-+    hash = "sha256-0szHUz1T0MXOQ9tcXoKY2F/bI3s7hsYCjURqywZsf1w=";
-+  };
-+  # Note: The cacert version is synthetic and must match the version in the package's CMake
-+  cacert_version = "2023-12-12";
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ladybird";
-+  version = "0-unstable-2025-02-04";
-+
-+  src = fetchFromGitHub {
-+    owner = "LadybirdWebBrowser";
-+    repo = "ladybird";
-+    rev = "b8537f760d4390120574be1a6a53ea08fbe1b943";
-+    hash = "sha256-61Zw1FQFgtaYaRWfwGVwwV5AUrSCSUydXoCYCSe2STE=";
-+  };
-+
-+  postPatch = ''
-+    sed -i '/iconutil/d' UI/CMakeLists.txt
-+
-+    # Don't set absolute paths in RPATH
-+    substituteInPlace Meta/CMake/lagom_install_options.cmake \
-+      --replace-fail "\''${CMAKE_INSTALL_BINDIR}" "bin" \
-+      --replace-fail "\''${CMAKE_INSTALL_LIBDIR}" "lib"
-+  '';
-+
-+  preConfigure = ''
-+    # Setup caches for LibUnicode, LibTLS and LibGfx
-+    # Note that the versions of the input data packages must match the
-+    # expected version in the package's CMake.
-+
-+    # Check that the versions match
-+    grep -F 'set(CACERT_VERSION "${cacert_version}")' Meta/CMake/ca_certificates_data.cmake || (echo cacert_version mismatch && exit 1)
-+
-+    mkdir -p build/Caches
-+
-+    cp -r ${unicode-character-database}/share/unicode build/Caches/UCD
-+    chmod +w build/Caches/UCD
-+    cp ${unicode-emoji}/share/unicode/emoji/emoji-test.txt build/Caches/UCD
-+    cp ${unicode-idna} build/Caches/UCD/IdnaMappingTable.txt
-+    echo -n ${unicode-character-database.version} > build/Caches/UCD/version.txt
-+    chmod -w build/Caches/UCD
-+
-+    mkdir build/Caches/CACERT
-+    cp ${cacert}/etc/ssl/certs/ca-bundle.crt build/Caches/CACERT/cacert-${cacert_version}.pem
-+    echo -n ${cacert_version} > build/Caches/CACERT/version.txt
-+
-+    mkdir build/Caches/PublicSuffix
-+    cp ${public-suffix-list} build/Caches/PublicSuffix/public_suffix_list.dat
-+
-+    mkdir build/Caches/AdobeICCProfiles
-+    cp ${adobe-icc-profiles} build/Caches/AdobeICCProfiles/adobe-icc-profiles.zip
-+    chmod +w build/Caches/AdobeICCProfiles
-+  '';
-+
-+  nativeBuildInputs = with qt6Packages; [
-+    cmake
-+    ninja
-+    pkg-config
-+    python3
-+    wrapQtAppsHook
-+  ];
-+
-+  buildInputs =
-+    with qt6Packages;
-+    [
-+      curl
-+      ffmpeg
-+      fontconfig
-+      libavif
-+      libGL
-+      libjxl
-+      libwebp
-+      libxcrypt
-+      openssl
-+      qtbase
-+      qtmultimedia
-+      simdutf
-+      (skia.overrideAttrs (prev: {
-+        gnFlags = prev.gnFlags ++ [
-+          # https://github.com/LadybirdBrowser/ladybird/commit/af3d46dc06829dad65309306be5ea6fbc6a587ec
-+          # https://github.com/LadybirdBrowser/ladybird/commit/4d7b7178f9d50fff97101ea18277ebc9b60e2c7c
-+          # Remove when/if this gets upstreamed in skia.
-+          "extra_cflags+=[\"-DSKCMS_API=__attribute__((visibility(\\\"default\\\")))\"]"
-+        ];
-+      }))
-+      woff2
-+    ]
-+    ++ lib.optional stdenv.hostPlatform.isLinux [
-+      libpulseaudio.dev
-+      qtwayland
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      apple-sdk_14
-+    ];
-+
-+  cmakeFlags =
-+    [
-+      # Disable network operations
-+      "-DSERENITY_CACHE_DIR=Caches"
-+      "-DENABLE_NETWORK_DOWNLOADS=OFF"
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [
-+      "-DCMAKE_INSTALL_LIBEXECDIR=libexec"
-+    ];
-+
-+  # FIXME: Add an option to -DENABLE_QT=ON on macOS to use Qt rather than Cocoa for the GUI
-+
-+  # ld: [...]/OESVertexArrayObject.cpp.o: undefined reference to symbol 'glIsVertexArrayOES'
-+  # ld: [...]/libGL.so.1: error adding symbols: DSO missing from command line
-+  # https://github.com/LadybirdBrowser/ladybird/issues/371#issuecomment-2616415434
-+  env.NIX_LDFLAGS = "-lGL";
-+
-+  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    mkdir -p $out/Applications $out/bin
-+    mv $out/bundle/Ladybird.app $out/Applications
-+  '';
-+
-+  # Only Ladybird and WebContent need wrapped, if Qt is enabled.
-+  # On linux we end up wraping some non-Qt apps, like headless-browser.
-+  dontWrapQtApps = stdenv.hostPlatform.isDarwin;
-+
-+  passthru.tests = {
-+    nixosTest = nixosTests.ladybird;
-+  };
-+
-+  passthru.updateScript = unstableGitUpdater { };
-+
-+  meta = with lib; {
-+    description = "Browser using the SerenityOS LibWeb engine with a Qt or Cocoa GUI";
-+    homepage = "https://ladybird.org";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ fgaz ];
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+      "x86_64-darwin"
-+      "aarch64-darwin"
-+    ];
-+    mainProgram = "Ladybird";
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6ca49b385d42..367e7e3f89e4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14045,8 +14045,6 @@ with pkgs;
- 
-   ladspa-sdk = callPackage ../applications/audio/ladspa-sdk { };
- 
--  ladybird = callPackage ../applications/networking/browsers/ladybird { };
--
-   lemonbar = callPackage ../applications/window-managers/lemonbar { };
- 
-   lemonbar-xft = callPackage ../applications/window-managers/lemonbar/xft.nix { };
++      qt6Packages.qtwayland
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+       apple-sdk_14

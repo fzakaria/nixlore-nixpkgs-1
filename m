@@ -1,17 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.{importCargoLock, fetchCargoVendor}: remove broken symlinks before copying tree
-Date: Mon, 03 Feb 2025 08:34:40 +0000
-Message-ID: <379049.r2589224531@nixpkgs.nixlore.dev>
-In-Reply-To: <379049@nixpkgs.nixlore.dev>
-References: <379049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kor: 0.5.8 -> 0.5.9
+Date: Mon, 03 Feb 2025 08:43:03 +0000
+Message-ID: <378986.c2630300714@nixpkgs.nixlore.dev>
+In-Reply-To: <378986@nixpkgs.nixlore.dev>
+References: <378986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379049#pullrequestreview-2589224531
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378986#issuecomment-2630300714
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you add the patch for fetch cargo vendor too? 
-
-https://github.com/NixOS/nixpkgs/issues/376590#issuecomment-2630277819
+@NixOS/nixpkgs-merge-bot merge

@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] uxn: 1.0-unstable-2025-01-19 -> 1.0-unstable-2025-01-31
-Date: Mon, 03 Feb 2025 00:39:53 +0000
-Message-ID: <378607.c2629660070@nixpkgs.nixlore.dev>
+Date: Mon, 03 Feb 2025 00:40:01 +0000
+Message-ID: <378607.merged.1738543201@nixpkgs.nixlore.dev>
 In-Reply-To: <378607@nixpkgs.nixlore.dev>
 References: <378607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378607#issuecomment-2629660070
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378607
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 8ccb2da82ba11ec2211e970f042a883d9ed68d96.

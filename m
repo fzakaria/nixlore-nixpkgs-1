@@ -1,17 +1,27 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cilium-cli: 0.16.23 -> 0.16.24
-Date: Mon, 03 Feb 2025 08:44:45 +0000
-Message-ID: <379004.r2589245677@nixpkgs.nixlore.dev>
-In-Reply-To: <379004@nixpkgs.nixlore.dev>
-References: <379004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] attic-client: 0-unstable-2024-11-10 -> 0-unstable-2025-02-02
+Date: Mon, 03 Feb 2025 08:59:51 +0000
+Message-ID: <379045.c2630335869@nixpkgs.nixlore.dev>
+In-Reply-To: <379045@nixpkgs.nixlore.dev>
+References: <379045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379004#pullrequestreview-2589245677
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379045#issuecomment-2630335869
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: qjoly <qjoly@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379045`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- attic-client
+- attic-server

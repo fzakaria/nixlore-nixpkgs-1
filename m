@@ -1,22 +1,33 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/picom: update configuration format
-Date: Mon, 03 Feb 2025 18:59:07 +0000
-Message-ID: <379151.c2631815236@nixpkgs.nixlore.dev>
-In-Reply-To: <379151@nixpkgs.nixlore.dev>
-References: <379151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.aiosmtplib: 3.0.2 -> 4.0.0
+Date: Mon, 03 Feb 2025 19:00:36 +0000
+Message-ID: <379116.c2631818184@nixpkgs.nixlore.dev>
+In-Reply-To: <379116@nixpkgs.nixlore.dev>
+References: <379116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379151#issuecomment-2631815236
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379116#issuecomment-2631818184
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please also change the commit. It could be squashed, but in an ideal case you follow the contribution rules. If we are being *really* nitpicky, a good and descriptive commit message would not go amiss.
+## `nixpkgs-review` result
 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Additionally, I am not exactly sure if this is enforced but the title and commit should be all lowercase: 
-```diff
-- NixOS/picom: Update configuration format
-+ nixos/picom: update configuration format
-```
+Command: `nixpkgs-review pr 379116`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.aiosmtplib
+- python312Packages.aiosmtplib.dist
+- python312Packages.fastapi-mail
+- python312Packages.fastapi-mail.dist
+- python313Packages.aiosmtplib
+- python313Packages.aiosmtplib.dist
+- python313Packages.fastapi-mail
+- python313Packages.fastapi-mail.dist

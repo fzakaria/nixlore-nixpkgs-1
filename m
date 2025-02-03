@@ -1,17 +1,37 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs/top-level: make package sets composable (reapply)
-Date: Mon, 03 Feb 2025 08:36:33 +0000
-Message-ID: <376988.c2630287435@nixpkgs.nixlore.dev>
-In-Reply-To: <376988@nixpkgs.nixlore.dev>
-References: <376988@nixpkgs.nixlore.dev>
+Subject: Re: Building a crate that contains dangling symlinks fails
+Date: Mon, 03 Feb 2025 09:29:41 +0000
+Message-ID: <376590.c2630406913@nixpkgs.nixlore.dev>
+In-Reply-To: <376590@nixpkgs.nixlore.dev>
+References: <376590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376988#issuecomment-2630287435
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376590#issuecomment-2630406913
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi, [this line](https://github.com/NixOS/nixpkgs/blob/434e36ab91be1454bcd4854878d683aaf50633f5/pkgs/top-level/default.nix#L51) seems to be problematic, causing a build failure, when run(not sure if that's a right word as a non-native and not knowing much about Nix) by `darwin-rebuild`. If I comment it out or checkout into the previous commit, the issue goes away.
+It is failing with fetchCargoVendor too.
 
-It could very well be that out-of-nixpkgs projects need adjustments, too. I don't specifically know about nix-darwin. @emilazy could you have a look?
+Here's a POC:
+
+```diff
+-  postPatch = ''
+-    cp ${./Cargo.lock} Cargo.lock
+-  '';
+-
+-  cargoLock = {
+-    lockFile = ./Cargo.lock;
+-    outputHashes = {
+-      "libmdbx-0.1.4" = "sha256-ONp4uPkVCN84MObjXorCZuSjnM6uFSMXK1vdJiX074o=";
+-      "lmdb-rkv-0.14.0" = "sha256-sxmguwqqcyOlfXOZogVz1OLxfJPo+Q0+UjkROkbbOCk=";
+-      "quick-protobuf-0.8.1" = "sha256-dgePLYCeoEZz5DGaLifhf3gEIPaL7XB0QT9wRKY8LJg=";
+-      "xdelta3-0.1.5" = "sha256-3ZZ2SDaOT8IOymgJaBCh9GNU5wpYgZnb51kN5sMsFLk=";
+-    };
+-  };
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-Opkz3EVKw0M4LeWMsn1NlSw/Fg7cWVqnDJRRTPYYlLo=";
+```
+
+It would be useful to have the dangling symlink fix in `fetchCargoVendor` too.

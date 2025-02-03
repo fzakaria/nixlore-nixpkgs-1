@@ -1,17 +1,29 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readest: init at 0.9.19
-Date: Mon, 03 Feb 2025 15:08:11 +0000
-Message-ID: <378599.r2590205939@nixpkgs.nixlore.dev>
-In-Reply-To: <378599@nixpkgs.nixlore.dev>
-References: <378599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] python312Packages.imgsize: fix build, misc. cleanup
+Date: Mon, 03 Feb 2025 15:38:01 +0000
+Message-ID: <378665.rc1939599477@nixpkgs.nixlore.dev>
+In-Reply-To: <378665.patch.2ced75bec143@nixpkgs.nixlore.dev>
+References: <378665@nixpkgs.nixlore.dev> <378665.patch.2ced75bec143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378599#pullrequestreview-2590205939
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378665#discussion_r1939599477
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/imgsize/default.nix b/pkgs/development/python-modules/imgsize/default.nix
+> @@ -2,24 +2,57 @@
+> [...]
+>      tag = version;
+>      sha256 = "sha256-i0YCt5jTnDAxnaxKSTloWrQn27yLAvZnghZlCgwZh0Q=";
+>    };
+>  
+> -  meta = with lib; {
+> +  cargoDeps = rustPlatform.fetchCargoVendor {
+> +    inherit src;
+> +    name = "${pname}-${version}";
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+```suggestion
+    inherit pname version src;
+```

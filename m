@@ -1,15 +1,30 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/labeler.yml: add teams topic
-Date: Mon, 03 Feb 2025 05:56:22 +0000
-Message-ID: <378233.merged.1738562182@nixpkgs.nixlore.dev>
-In-Reply-To: <378233@nixpkgs.nixlore.dev>
-References: <378233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.color: 0.2.0 -> 0.3.0
+Date: Mon, 03 Feb 2025 06:07:17 +0000
+Message-ID: <378550.rc1938824774@nixpkgs.nixlore.dev>
+In-Reply-To: <378550.patch.1d6fc3e0b79b@nixpkgs.nixlore.dev>
+References: <378550@nixpkgs.nixlore.dev> <378550.patch.1d6fc3e0b79b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378233
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378550#discussion_r1938824774
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e45cf3532dfdc6446dd5f0b8039700baea74a038.
+> diff --git a/pkgs/development/ocaml-modules/color/default.nix b/pkgs/development/ocaml-modules/color/default.nix
+> @@ -1,30 +1,36 @@
+> [...]
+>  }:
+>  
+>  buildDunePackage rec {
+>    pname = "color";
+> -  version = "0.2.0";
+> +  version = "0.3.0";
+>  
+>    useDune2 = true;
+
+```suggestion
+```
+
+Don’t forget to remove this line.

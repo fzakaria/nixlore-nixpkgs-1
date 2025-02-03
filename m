@@ -1,30 +1,59 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rs-git-fsmonitor: 0.1.3 (deleted) -> 0.2.0
-Date: Mon, 03 Feb 2025 17:37:37 +0000
-Message-ID: <379131.rc1939780036@nixpkgs.nixlore.dev>
-In-Reply-To: <379131.patch.733b91ed5b96@nixpkgs.nixlore.dev>
-References: <379131@nixpkgs.nixlore.dev> <379131.patch.733b91ed5b96@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_ardour_8.10_=E2=86=92_8.11?=
+Date: Mon, 03 Feb 2025 17:39:25 +0000
+Message-ID: <379143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379131#discussion_r1939780036
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379143
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rs/rs-git-fsmonitor/package.nix b/pkgs/by-name/rs/rs-git-fsmonitor/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "rs-git-fsmonitor";
-> +  version = "0.2.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "jgavris";
-> +    repo = pname;
-> +    rev = "v${version}";
+### Nixpkgs version
 
-```suggestion
-    repo = "rs-git-fsmonitor";
-    tag = "v${version}";
-```
+- Unstable (25.05)
+
+### Package name
+
+ardour
+
+### Upstream version
+
+8.11
+
+### Nixpkgs version
+
+8.10
+
+### Changelog
+
+https://discourse.ardour.org/t/ardour-8-11-released/111325
+
+### Notify maintainers
+
+@magnetophon  
+@mitchmindtree
+
+This release is a hotfix for a critical workflow bug
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/379143

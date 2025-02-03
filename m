@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] freetube: 0.22.1 -> 0.23.1; build from source
-Date: Mon, 03 Feb 2025 18:28:43 +0000
-Message-ID: <378887.merged.1738607323@nixpkgs.nixlore.dev>
-In-Reply-To: <378887@nixpkgs.nixlore.dev>
-References: <378887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_zen: 6.12.10-zen1 -> 6.13.1-zen1
+Date: Mon, 03 Feb 2025 18:35:12 +0000
+Message-ID: <378925.merged.1738607712@nixpkgs.nixlore.dev>
+In-Reply-To: <378925@nixpkgs.nixlore.dev>
+References: <378925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378887
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378925
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 8cca64f80604469b6735094a7413e682778ff933.
+Merged into master as 7853e33c5a2dffc1f0dbc009ac7f7b99096a193c.

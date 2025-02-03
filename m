@@ -1,15 +1,27 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
-Date: Sun, 02 Feb 2025 08:54:32 +0000
-Message-ID: <369283.c2629304588@nixpkgs.nixlore.dev>
-In-Reply-To: <369283@nixpkgs.nixlore.dev>
-References: <369283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: build from source
+Date: Mon, 03 Feb 2025 17:31:13 +0000
+Message-ID: <369346.rc1939772131@nixpkgs.nixlore.dev>
+In-Reply-To: <369346.rc1920710955@nixpkgs.nixlore.dev>
+References: <369346@nixpkgs.nixlore.dev> <369346.rc1920710955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#issuecomment-2629304588
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369346#discussion_r1939772131
+X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll be available to review the script this Tuesday or Wednesday. Feel free to proceed with merging if other people approve all the changes.
+> diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
+> @@ -1,40 +1,118 @@
+> [...]
+> +      desktopName = "Anytype";
+> +      comment = description;
+> +      categories = [
+> +        "Utility"
+> +        "Office"
+> +        "Calendar"
+> +        "ProjectManagement"
+> +      ];
+
+These are taken from the [upstream entry](https://github.com/anyproto/anytype-ts/blob/e65998ee87875a70f3ec4e6c17ed984cc6870964/package.json#L706).

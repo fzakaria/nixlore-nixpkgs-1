@@ -1,27 +1,25 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: implement a secret vars store in nixpkgs
-Date: Mon, 03 Feb 2025 10:35:15 +0000
-Message-ID: <370444.rc1939154758@nixpkgs.nixlore.dev>
-In-Reply-To: <370444.rc1929714155@nixpkgs.nixlore.dev>
-References: <370444@nixpkgs.nixlore.dev> <370444.rc1929714155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.manga-ocr: 0.1.13 -> 0.1.14
+Date: Mon, 03 Feb 2025 15:40:06 +0000
+Message-ID: <370137.rc1939603384@nixpkgs.nixlore.dev>
+In-Reply-To: <370137.patch.3792c41da804@nixpkgs.nixlore.dev>
+References: <370137@nixpkgs.nixlore.dev> <370137.patch.3792c41da804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370444#discussion_r1939154758
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370137#discussion_r1939603384
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/vars/options.nix b/nixos/modules/system/vars/options.nix
-> @@ -0,0 +1,184 @@
-> [...]
-> +                      default = generator.config.name;
-> +                      defaultText = "Name of the generator";
-> +                    };
-> +                    deploy = lib.mkOption {
-> +                      description = ''
-> +                        Whether the file should be deployed to the target machine.
-> +
-> +                        Enable this if the generated file is only used as an input to other generators.
+> diff --git a/pkgs/development/python-modules/manga-ocr/default.nix b/pkgs/development/python-modules/manga-ocr/default.nix
+> @@ -8,15 +8,14 @@ with python3Packages;
+>  
+>  buildPythonPackage rec {
+>    pname = "manga-ocr";
+> -  version = "0.1.13";
+> -  disabled = pythonOlder "3.7";
+> +  version = "0.1.14";
+>    format = "pyproject";
 
-https://github.com/NixOS/nixpkgs/pull/370444/files#diff-fd4c91fd302760b673b3e9b6c8d3474f0ae371005b6be1baff552d0aa7ffe223R639-R640
+We should switch that to pyproject = true

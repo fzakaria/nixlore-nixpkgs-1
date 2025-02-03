@@ -1,15 +1,15 @@
-From: "nikolaizombie1" <nikolaizombie1@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waytrogen: 0.6.3 -> 0.6.7
-Date: Mon, 03 Feb 2025 20:59:13 +0000
-Message-ID: <378630.closed.1738616353@nixpkgs.nixlore.dev>
-In-Reply-To: <378630@nixpkgs.nixlore.dev>
-References: <378630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shotcut: 24.11.17 -> 25.01.25
+Date: Mon, 03 Feb 2025 21:12:48 +0000
+Message-ID: <378619.c2632087949@nixpkgs.nixlore.dev>
+In-Reply-To: <378619@nixpkgs.nixlore.dev>
+References: <378619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378630
-X-GitHub-Login: nikolaizombie1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378619#issuecomment-2632087949
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thank you, LGTM.

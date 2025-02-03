@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] himalaya: fix useFetchCargoVendor
-Date: Mon, 03 Feb 2025 15:42:24 +0000
-Message-ID: <379120.patch.294979c38bc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lorri: fix useFetchCargoVendor
+Date: Mon, 03 Feb 2025 15:42:25 +0000
+Message-ID: <379120.patch.202c996dfeb2@nixpkgs.nixlore.dev>
 In-Reply-To: <379120@nixpkgs.nixlore.dev>
 References: <379120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379120/commits/294979c38bc02810dcecfc49030ca16f05fcdaf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379120/commits/202c996dfeb2873eebde58c075c538899b4c31fe
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,31 +17,30 @@ being in a let, so here it just introduced an unused
 useFetchCargoVendor binding rather than passing it to
 buildRustPackage.
 
-Fixes: 63bff8c132d1 ("treewide: migrate to fetchCargoVendor, batch 1")
+Fixes: c597750454b1 ("treewide: migrate to fetchCargoVendor, batch 2")
 ---
- pkgs/by-name/hi/himalaya/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/lorri/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/hi/himalaya/package.nix b/pkgs/by-name/hi/himalaya/package.nix
-index 1368b9da32d6..6badfc8ccfb4 100644
---- a/pkgs/by-name/hi/himalaya/package.nix
-+++ b/pkgs/by-name/hi/himalaya/package.nix
-@@ -19,8 +19,7 @@
- let
-   version = "1.1.0";
-   hash = "sha256-gdrhzyhxRHZkALB3SG/aWOdA5iMYkel3Cjk5VBy3E4M=";
+diff --git a/pkgs/tools/misc/lorri/default.nix b/pkgs/tools/misc/lorri/default.nix
+index 715eea7768d7..a0febe773a63 100644
+--- a/pkgs/tools/misc/lorri/default.nix
++++ b/pkgs/tools/misc/lorri/default.nix
+@@ -17,8 +17,7 @@ let
+   # Also don’t forget to run `nix-build -A lorri.tests`
+   version = "1.7.1";
+   sha256 = "sha256-dEdKMgE4Jd8CCvtGQDZNDCYOomZAV8aR7Cmtyn8RfTo=";
 -  useFetchCargoVendor = true;
--  cargoHash = "sha256-1KtS/lzVUEDiDCo3b8RFDYeTMsbHk2tIdniFZfoTxYk=";
-+  cargoHash = "sha256-ulqMjpW3UI509vs3jVHXAEQUhxU/f/hN8XiIo8UBRq8=";
+-  cargoHash = "sha256-d1kXwb2WsF3J5AyD8wrrnGtCMYQ4P2mtiuJLMyCDPdM=";
++  cargoHash = "sha256-pRtc0cDVIBqbCbC1weFOhZP29rKAE1XdmM6HE5nJKRU=";
  
-   noDefaultFeatures = lib.warnIf
-     (args ? buildNoDefaultFeatures)
-@@ -45,6 +44,8 @@ rustPlatform.buildRustPackage {
-     rev = "v${version}";
-   };
+ in
+ (rustPlatform.buildRustPackage rec {
+@@ -38,6 +37,7 @@ in
+     "doc"
+   ];
  
 +  useFetchCargoVendor = true;
-+
-   buildNoDefaultFeatures = noDefaultFeatures;
-   buildFeatures = features;
+   inherit cargoHash;
+   doCheck = false;
  

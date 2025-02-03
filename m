@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.sqlfmt: 0.24.0 -> 0.26.0
-Date: Mon, 03 Feb 2025 23:59:40 +0000
-Message-ID: <378947.r2591396363@nixpkgs.nixlore.dev>
+Date: Mon, 03 Feb 2025 23:59:44 +0000
+Message-ID: <378947.merged.1738627184@nixpkgs.nixlore.dev>
 In-Reply-To: <378947@nixpkgs.nixlore.dev>
 References: <378947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378947#pullrequestreview-2591396363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378947
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 1413956b0f3225ea4b1e217ef452567e25644da0.

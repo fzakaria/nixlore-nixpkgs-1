@@ -1,28 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcachefs-tools: 1.13.0 -> 1.20.0
-Date: Mon, 03 Feb 2025 20:46:53 +0000
-Message-ID: <379175.rc1940002268@nixpkgs.nixlore.dev>
-In-Reply-To: <379175.patch.7f70c8136e22@nixpkgs.nixlore.dev>
-References: <379175@nixpkgs.nixlore.dev> <379175.patch.7f70c8136e22@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm_10: 10.1.0 -> 10.2.0
+Date: Mon, 03 Feb 2025 20:48:26 +0000
+Message-ID: <379163.merged.1738615706@nixpkgs.nixlore.dev>
+In-Reply-To: <379163@nixpkgs.nixlore.dev>
+References: <379163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379175#discussion_r1940002268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379163
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-> @@ -29,21 +29,16 @@
-> [...]
->      owner = "koverstreet";
->      repo = "bcachefs-tools";
->      tag = "v${finalAttrs.version}";
-> -    hash = "sha256-w55Fs1RZ4c55vTvb3jArPcmBLij1nuLi2MUHMMXPhng=";
-> +    hash = "sha256-WZmT8qYLQBp0lftm4T6BU92xffGmhniQNP7TI5pl4Y8=";
->    };
->  
->    patches = [
-
-```suggestion
-```
+Merged into master as b4ea290d5e1bbd5713715bdae51da8e7dce2116f.

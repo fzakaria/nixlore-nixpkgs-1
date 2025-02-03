@@ -1,39 +1,38 @@
 From: "holagus" <agustin.catellani@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pmccabe: fix build with gcc 14
-Date: Mon, 03 Feb 2025 01:18:30 +0000
-Message-ID: <378989.patch.ad8abb6bf229@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pmccabe: format with nixfmt
+Date: Mon, 03 Feb 2025 01:18:31 +0000
+Message-ID: <378989.patch.36933051a396@nixpkgs.nixlore.dev>
 In-Reply-To: <378989@nixpkgs.nixlore.dev>
 References: <378989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378989/commits/ad8abb6bf2293a7594571f753379df8abe48cfbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378989/commits/36933051a396f9e184bcb897478e1d2f86dc36a9
 X-GitHub-Login: holaguz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A change in GCC 14 turned implicit function declarations an error. See: https://gcc.gnu.org/gcc-14/porting_to.html#implicit-function-declaration
 ---
- pkgs/by-name/pm/pmccabe/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/pm/pmccabe/package.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/pm/pmccabe/package.nix b/pkgs/by-name/pm/pmccabe/package.nix
-index 9f3982397dae..1b861d42901d 100644
+index 1b861d42901d..4c740db6e2aa 100644
 --- a/pkgs/by-name/pm/pmccabe/package.nix
 +++ b/pkgs/by-name/pm/pmccabe/package.nix
-@@ -17,6 +17,10 @@ stdenv.mkDerivation rec {
-     ./getopt_on_darwin.patch
-   ];
+@@ -13,9 +13,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0a3h1b9fb87c82d5fbql5lc4gp338pa5s9i66dhw7zk8jdygx474";
+   };
  
-+  # GCC 14 made implicit function declarations an error. With this switch we turn them
-+  # back into a warning.
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
-+
-   configurePhase = ''
-     sed -i -r Makefile \
-       -e 's,/usr/,/,g' \
-@@ -50,3 +54,4 @@ stdenv.mkDerivation rec {
+-  patches = [
+-    ./getopt_on_darwin.patch
+-  ];
++  patches = [ ./getopt_on_darwin.patch ];
+ 
+   # GCC 14 made implicit function declarations an error. With this switch we turn them
+   # back into a warning.
+@@ -54,4 +52,3 @@ stdenv.mkDerivation rec {
      platforms = platforms.unix;
    };
  }
-+
+-

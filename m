@@ -1,29 +1,29 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] dm-media-converter: init at 2.5.5
-Date: Sun, 02 Feb 2025 22:14:53 +0000
-Message-ID: <373921.rc1938593542@nixpkgs.nixlore.dev>
-In-Reply-To: <373921.rc1938312007@nixpkgs.nixlore.dev>
-References: <373921@nixpkgs.nixlore.dev> <373921.rc1938312007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] a-keys-path: init at 0.7.1
+Date: Mon, 03 Feb 2025 04:01:44 +0000
+Message-ID: <373994.rc1938736608@nixpkgs.nixlore.dev>
+In-Reply-To: <373994.rc1938347489@nixpkgs.nixlore.dev>
+References: <373994@nixpkgs.nixlore.dev> <373994.rc1938347489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373921#discussion_r1938593542
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373994#discussion_r1938736608
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dm/dm-media-converter/package.nix b/pkgs/by-name/dm/dm-media-converter/package.nix
-> @@ -0,0 +1,57 @@
+> diff --git a/pkgs/by-name/a-/a-keys-path/package.nix b/pkgs/by-name/a-/a-keys-path/package.nix
+> @@ -0,0 +1,120 @@
 > [...]
-> +  unpackCmd = "tar -xzf $src --strip-components=1";
+> +    alsa-lib
+> +  ];
 > +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin
-> +
-> +    mv dmMediaConverter bin --target-directory $out/bin
+> +  meta = {
+> +    homepage = "https://geegaz.itch.io/out-of-controls";
+> +    description = "A short puzzle-platformer game made with Godot, running on GLES 2.0.";
+> +    mainProgram = "a-keys-path";
+> +    license = [ lib.licenses.gpl3Plus ];
 
-Oh right. I forgot, ffprobe is also supplied by ffmpeg.
+> Also I am not sure if gpl3Plus or gpl3Only is correct
 
-So you need `${lib.getExe' ffmpeg "ffprobe"}`.
+I am changing it to gpl3Only based on https://opensource.stackexchange.com/a/7761

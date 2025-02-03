@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubo: 0.32.1 -> 0.33.0
-Date: Mon, 03 Feb 2025 00:35:02 +0000
-Message-ID: <377869.merged.1738542902@nixpkgs.nixlore.dev>
-In-Reply-To: <377869@nixpkgs.nixlore.dev>
-References: <377869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] worker: 5.2.0 -> 5.2.1
+Date: Mon, 03 Feb 2025 00:40:52 +0000
+Message-ID: <377646.c2629660703@nixpkgs.nixlore.dev>
+In-Reply-To: <377646@nixpkgs.nixlore.dev>
+References: <377646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377869
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377646#issuecomment-2629660703
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edc1d3346af992386ec516c9d9e6d78e45bbd503.
+@NixOS/nixpkgs-merge-bot merge

@@ -1,44 +1,47 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpit: 1.34.1 -> 1.35.0
-Date: Fri, 11 Dec 2026 20:07:46 +0000
-Message-ID: <600965.c7633108992@nixpkgs.nixlore.dev>
-In-Reply-To: <600965@nixpkgs.nixlore.dev>
-References: <600965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] osrm-backend: fix build with boost187
+Date: Mon, 03 Feb 2025 08:32:15 +0000
+Message-ID: <379056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600965#issuecomment-7633108992
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379056
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Vendoring the relevant part of the patch from https://github.com/Project-OSRM/osrm-backend/pull/7073.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f69e9dd`](https://github.com/Defelo/nixpkgs-review-gha/commit/f69e9dd3a835f490ecfe1c2a41b936d5c637113c))
+## Things done
 
-Command: `nixpkgs-review pr 600965 -a mailpit.passthru.tests`
-Commit: [`7196395a56a7b7c6b9a803bafcaa62db0e95bd8f`](https://github.com/NixOS/nixpkgs/commit/7196395a56a7b7c6b9a803bafcaa62db0e95bd8f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7196395a56a7b7c6b9a803bafcaa62db0e95bd8f..pull/600965/head))
-Merge: [`eb852492b531ef569e3cd679e04198ae1e612c37`](https://github.com/NixOS/nixpkgs/commit/eb852492b531ef569e3cd679e04198ae1e612c37)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/48864399278/attempts/1
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 2 tests built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- mailpit.passthru.tests.version
-- mailpit.passthru.tests.mailpit
-
-  :white_check_mark: 1 package built:
-
-- mailpit
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :x: 3 packages failed to build:
-
-- mailpit
-- mailpit.passthru.tests.version
-- mailpit.passthru.tests.mailpit
+GitHub: https://github.com/NixOS/nixpkgs/pull/379056
+base-commit: 2a512b60bc6a98577213e1221d836faca1efff6e

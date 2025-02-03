@@ -1,15 +1,20 @@
-From: "Pleune" <Pleune@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libuv: disable thread_affinity test
-Date: Mon, 03 Feb 2025 19:15:55 +0000
-Message-ID: <378448.c2631861375@nixpkgs.nixlore.dev>
-In-Reply-To: <378448@nixpkgs.nixlore.dev>
-References: <378448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] rustPlatform.fetchCargoTarball: deprecate
+Date: Mon, 03 Feb 2025 19:24:31 +0000
+Message-ID: <378288.c2631877843@nixpkgs.nixlore.dev>
+In-Reply-To: <378288@nixpkgs.nixlore.dev>
+References: <378288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378448#issuecomment-2631861375
-X-GitHub-Login: Pleune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378288#issuecomment-2631877843
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should I rebase to staging? I'm not sure why label-pr did not mark this as a large rebuild as in #364055. This change does cause most of my system to rebuild.
+What do you think the deprecation process will look like?
+
+Perhaps something like this:
+- after now until 25.05: have this warning
+- after 25.05 until 25.11: make the `useFetchCargoVendor` flag a NOOP with warning and always use `fetchCargoVendor`
+- after 25.11: finally remove `useFetchCargoVendor` flag

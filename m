@@ -1,15 +1,18 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nishirken" <nishirken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-24.11] matomo: refactor
-Date: Mon, 03 Feb 2025 11:44:11 +0000
-Message-ID: <379079.c2630715409@nixpkgs.nixlore.dev>
-In-Reply-To: <379079@nixpkgs.nixlore.dev>
-References: <379079@nixpkgs.nixlore.dev>
+Subject: Re: openvpn3: Could not start new VPN session: New tunnel did not respond
+Date: Mon, 03 Feb 2025 11:48:37 +0000
+Message-ID: <379074.c2630724701@nixpkgs.nixlore.dev>
+In-Reply-To: <379074@nixpkgs.nixlore.dev>
+References: <379074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379079#issuecomment-2630715409
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379074#issuecomment-2630724701
+X-GitHub-Login: nishirken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs-vet isn't happy with the workaround I use to allow both automatic backports and keep the package names of 24.11. Any suggestions? :')
+```
+services.resolved.enable = true;
+```
+Solved the issue. It somehow worked on 24.05 without this option.

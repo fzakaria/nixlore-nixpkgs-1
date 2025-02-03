@@ -1,25 +1,21 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.jax: add missing cuda libraries
-Date: Mon, 03 Feb 2025 05:04:26 +0000
-Message-ID: <375186.c2629973535@nixpkgs.nixlore.dev>
-In-Reply-To: <375186@nixpkgs.nixlore.dev>
-References: <375186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] valhalla: 3.4.0 -> 3.5.1
+Date: Mon, 03 Feb 2025 05:46:23 +0000
+Message-ID: <375449.c2630030083@nixpkgs.nixlore.dev>
+In-Reply-To: <375449@nixpkgs.nixlore.dev>
+References: <375449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375186#issuecomment-2629973535
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375449#issuecomment-2630030083
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried pallas, but couldn't reproduce the error. I suspect it has nothing to do with xla custom calls, since the compilation has already happened (and should not need a compiler) but rather is unique to the triton support in [jaxlib](https://github.com/jax-ml/jax/blob/da97ee2591fa4002c8719639ad759ab3b07f82b7/jaxlib/gpu/triton_kernels.cc#L108-L114) since it jit compiles.
-```cpp
-  // TODO(cjfj): Support `TRITON_PTXAS_PATH` environment variable?
-  int cc_major = compute_capability / 10;
-  int cc_minor = compute_capability % 10;
-  JAX_ASSIGN_OR_RETURN(
-      std::vector<uint8_t> module_image,
-      stream_executor::CompileGpuAsm(cc_major, cc_minor, ptx.data(),
-                                     stream_executor::GpuAsmOpts{}));
-```
-Not sure why pallas doesn't trigger this codepath as pallas lowers to triton on gpu but considering `jax.jit` works, it's possible the pallas backend is compiled "jit but more aot" than the jax-triton approach (if that makes any sense). It's also not clear to me what the difference between jax-cuda12-pjrt and jax-cuda12-plugin is, and why jax successfully finds ptxas in jax-cuda12-pjrt for `jax.jit` but only searches jax-cuda12-plugin for the jax-triton triton kernel.
+> I assume the easiest way to fix valhalla is to update it to 3.5.1?
+
+That was at least the first thing I tried and it worked. It is also the reason I'd prefer to go with your option 2 for osmscout-server. Since you already added support for 3.4.0, may I ask you to do this update? I myself don't know what would be needed for that.
+
+> I don't really mind which route we take, as long as we try not to leave it buildable-but-broken for too long.
+
+Maybe you could add a post installation test to make it not buildable when broken?

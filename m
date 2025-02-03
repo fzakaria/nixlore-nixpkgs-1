@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "norpol" <norpol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.2.360 -> 3.2.361
-Date: Mon, 03 Feb 2025 20:07:54 +0000
-Message-ID: <379112.merged.1738613274@nixpkgs.nixlore.dev>
-In-Reply-To: <379112@nixpkgs.nixlore.dev>
-References: <379112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-container-registry: Add workaround for failing upstream tests
+Date: Mon, 03 Feb 2025 20:15:13 +0000
+Message-ID: <379093.rc1939967478@nixpkgs.nixlore.dev>
+In-Reply-To: <379093.patch.b441f2e55d48@nixpkgs.nixlore.dev>
+References: <379093@nixpkgs.nixlore.dev> <379093.patch.b441f2e55d48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379112
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379093#discussion_r1939967478
+X-GitHub-Login: norpol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a30ca8cd31e4489ac3c88275545597f4d0554696.
+> diff --git a/pkgs/by-name/gi/gitlab-container-registry/package.nix b/pkgs/by-name/gi/gitlab-container-registry/package.nix
+> @@ -19,14 +20,35 @@ buildGoModule rec {
+> [...]
+> +
+>    postPatch = ''
+>      # Disable flaky inmemory storage driver test
+>      rm registry/storage/driver/inmemory/driver_test.go
+>  
+>      substituteInPlace health/checks/checks_test.go \
+> -      --replace \
+> +      --replace-fail \
+
+thanks, that is definitively better :)

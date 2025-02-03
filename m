@@ -1,19 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.ctags-lsp-nvim: init at 2024-12-08
-Date: Mon, 03 Feb 2025 20:03:13 +0000
-Message-ID: <379159.r2590883977@nixpkgs.nixlore.dev>
-In-Reply-To: <379159@nixpkgs.nixlore.dev>
-References: <379159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.aiosmtplib: 3.0.2 -> 4.0.0
+Date: Mon, 03 Feb 2025 20:04:32 +0000
+Message-ID: <379116.merged.1738613072@nixpkgs.nixlore.dev>
+In-Reply-To: <379116@nixpkgs.nixlore.dev>
+References: <379116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379159#pullrequestreview-2590883977
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379116
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+Merged into master as 3c8c276dd442f67109bcddb312c38ef202f1a817.

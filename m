@@ -1,68 +1,55 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.foundationdb: init 7.3.42
-Date: Mon, 03 Feb 2025 12:45:07 +0000
-Message-ID: <379091.patch.0317394512b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] foundationdb: make operational on nixos
+Date: Mon, 03 Feb 2025 12:45:49 +0000
+Message-ID: <379091.c2630849911@nixpkgs.nixlore.dev>
 In-Reply-To: <379091@nixpkgs.nixlore.dev>
 References: <379091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379091/commits/0317394512b53bf91cb21fecad74265ec079f809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379091#issuecomment-2630849911
 X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/foundationdb/default.nix   | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 +--
- 2 files changed, 29 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/python-modules/foundationdb/default.nix
+Running 7.3.58, I'm getting a very uninformative coredump:
 
-diff --git a/pkgs/development/python-modules/foundationdb/default.nix b/pkgs/development/python-modules/foundationdb/default.nix
-new file mode 100644
-index 000000000000..56d0b7eb9e02
---- /dev/null
-+++ b/pkgs/development/python-modules/foundationdb/default.nix
-@@ -0,0 +1,27 @@
-+{
-+  buildPythonPackage,
-+  lib,
-+  foundationdb,
-+}:
-+
-+buildPythonPackage {
-+  pname = "foundationdb";
-+  version = foundationdb.version;
-+
-+  src = foundationdb.pythonsrc;
-+  unpackCmd = "tar xf $curSrc";
-+
-+  patchPhase = ''
-+    substituteInPlace ./fdb/impl.py \
-+      --replace libfdb_c.so "${foundationdb.lib}/lib/libfdb_c.so"
-+  '';
-+
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Python bindings for FoundationDB";
-+    homepage = "https://www.foundationdb.org";
-+    license = with lib.licenses; [ asl20 ];
-+    maintainers = with lib.maintainers; [ thoughtpolice ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 155c29d3b09a..a64fb4864b56 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5187,8 +5187,8 @@ self: super: with self; {
- 
-   fortiosapi = callPackage ../development/python-modules/fortiosapi { };
- 
--  foundationdb73 = callPackage ../servers/foundationdb/python.nix {
--    foundationdb = pkgs.foundationdb73;
-+  foundationdb = callPackage ../development/python-modules/foundationdb {
-+    inherit (pkgs) foundationdb;
-   };
- 
-   fountains = callPackage ../development/python-modules/fountains { };
+```
+$ coredumpctl info 78783
+           PID: 78783 (fdbcli)
+           UID: 1003 (sirio)
+           GID: 100 (users)
+        Signal: 11 (SEGV)
+     Timestamp: Mon 2025-02-03 12:31:06 UTC (1min 16s ago)
+  Command Line: result/bin/fdbcli --version
+    Executable: /nix/store/2bjh06k648875mghamj6zn0zrr3ag758-foundationdb-7.3.58/bin/fdbcli
+ Control Group: /user.slice/user-1003.slice/session-3.scope
+          Unit: session-3.scope
+         Slice: user-1003.slice
+       Session: 3
+     Owner UID: 1003 (sirio)
+       Boot ID: 7a6a0994059647f181509c8e7484b9f2
+    Machine ID: ec261a26cd2b681a38c69687fd7c6203
+      Hostname: staging-foundation-2
+       Storage: /var/lib/systemd/coredump/core.fdbcli.1003.7a6a0994059647f181509c8e7484b9f2.78783.1738585866000000.zst (present)
+  Size on Disk: 281.9K
+       Message: Process 78783 (fdbcli) of user 1003 dumped core.
+
+                Stack trace of thread 78783:
+                #0  0x000000000121ada4 n/a (n/a + 0x0)
+                #1  0x000000000046be00 n/a (n/a + 0x0)
+                #2  0x0000000000479158 n/a (n/a + 0x0)
+                #3  0x000000000047cffc n/a (n/a + 0x0)
+                #4  0x000000000047befc n/a (n/a + 0x0)
+                #5  0x000000000047c4d4 n/a (n/a + 0x0)
+                #6  0x000000000047cea4 n/a (n/a + 0x0)
+                #7  0x000000000047befc n/a (n/a + 0x0)
+                #8  0x000000000047bff0 n/a (n/a + 0x0)
+                #9  0x000000000047c4d4 n/a (n/a + 0x0)
+                #10 0x0000000000fd4f2c n/a (n/a + 0x0)
+                #11 0x0000000000fd54e0 n/a (n/a + 0x0)
+                #12 0x000000000045ebc4 n/a (n/a + 0x0)
+                #13 0x0000ffff99a26414 n/a (n/a + 0x0)
+                #14 0x0000000000461ff0 n/a (n/a + 0x0)
+                ELF object binary architecture: AARCH64
+```

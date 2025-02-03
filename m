@@ -1,26 +1,23 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2025.1.6 -> 2025.2.0
-Date: Mon, 03 Feb 2025 13:39:07 +0000
-Message-ID: <377397.c2631034231@nixpkgs.nixlore.dev>
-In-Reply-To: <377397@nixpkgs.nixlore.dev>
-References: <377397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] free42: packaging fixes
+Date: Mon, 03 Feb 2025 14:56:52 +0000
+Message-ID: <377520.rc1939521600@nixpkgs.nixlore.dev>
+In-Reply-To: <377520.patch.47c6ab8f4c19@nixpkgs.nixlore.dev>
+References: <377520@nixpkgs.nixlore.dev> <377520.patch.47c6ab8f4c19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377397#issuecomment-2631034231
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377520#discussion_r1939521600
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fr/free42/package.nix b/pkgs/by-name/fr/free42/package.nix
+> @@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    buildInputs = [
+>      alsa-lib
+> -    gtk3
+> +    wrapGAppsHook3
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 377397`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- mise
+wrapGAppsHook3 goes in nativeBuildInputs, I think

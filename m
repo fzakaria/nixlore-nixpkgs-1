@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ilyist" <ilyist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.weasyprint: fix broken tests due to last update
-Date: Mon, 03 Feb 2025 15:43:25 +0000
-Message-ID: <378945.merged.1738597405@nixpkgs.nixlore.dev>
-In-Reply-To: <378945@nixpkgs.nixlore.dev>
-References: <378945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] moonlight: init at 1.3.9; discord: added option to inject moonlight client mod; maintainers: add ilys
+Date: Mon, 03 Feb 2025 15:44:01 +0000
+Message-ID: <378711.rc1939609651@nixpkgs.nixlore.dev>
+In-Reply-To: <378711.rc1938987535@nixpkgs.nixlore.dev>
+References: <378711@nixpkgs.nixlore.dev> <378711.rc1938987535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378945
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378711#discussion_r1939609651
+X-GitHub-Login: ilyist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 29849eb112ea04c1d21ce0a7b8f177ce7bcdc8dd.
+> diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
+
+I have no way to maintain and test for Darwin, if someone else is willing to do it. I am more than willing to add them as a maintainer.
+
+Maybe mark it as broken if no one wants to test and maintain it?

@@ -1,17 +1,15 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] khoj: 1.0.1 -> 1.20.2
-Date: Sat, 01 Feb 2025 02:44:38 +0000
-Message-ID: <333664.c2628719253@nixpkgs.nixlore.dev>
-In-Reply-To: <333664@nixpkgs.nixlore.dev>
-References: <333664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catboost: use llvm 14 for cuda
+Date: Mon, 03 Feb 2025 07:14:10 +0000
+Message-ID: <333562.c2630144464@nixpkgs.nixlore.dev>
+In-Reply-To: <333562@nixpkgs.nixlore.dev>
+References: <333562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333664#issuecomment-2628719253
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333562#issuecomment-2630144464
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the delay on my end this time.
-
-I will check in tommorow and do whatever i can!
+I've brought up the CUDA 11 thing with upstream - https://github.com/catboost/catboost/issues/2755. I don't consider it a blocker for this PR. I'm mainly worried about getting things off LLVM 12.

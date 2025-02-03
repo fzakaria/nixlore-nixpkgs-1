@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] godotpcktool: init at 2.1
-Date: Mon, 03 Feb 2025 15:15:26 +0000
-Message-ID: <373836.merged.1738595726@nixpkgs.nixlore.dev>
-In-Reply-To: <373836@nixpkgs.nixlore.dev>
-References: <373836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.wandb: 0.18.5 -> 0.19.5
+Date: Mon, 03 Feb 2025 15:42:06 +0000
+Message-ID: <373808.r2590306438@nixpkgs.nixlore.dev>
+In-Reply-To: <373808@nixpkgs.nixlore.dev>
+References: <373808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373836
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373808#pullrequestreview-2590306438
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 728e6c6d5a88d071f7847e586cfd6de403b506c5.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

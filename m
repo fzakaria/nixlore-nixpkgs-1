@@ -1,15 +1,17 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vesktop: Still laggy on nixos
-Date: Mon, 03 Feb 2025 12:23:47 +0000
-Message-ID: <378829.c2630801160@nixpkgs.nixlore.dev>
-In-Reply-To: <378829@nixpkgs.nixlore.dev>
-References: <378829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stripe-cli: 1.23.5 -> 1.23.10
+Date: Mon, 03 Feb 2025 12:25:04 +0000
+Message-ID: <378892.r2589743499@nixpkgs.nixlore.dev>
+In-Reply-To: <378892@nixpkgs.nixlore.dev>
+References: <378892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378829#issuecomment-2630801160
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378892#pullrequestreview-2589743499
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The thing is that we can't really act on anything without proof that the Vesktop built via Nix is measurably and reproducibly slower than Vesktop built by upstream. It could be that Vesktop/Vencord itself is slow — such is the reality of a Discord mod relying on querying the DOM and reacting to every single update. It could be that there is a hardware/driver issue on your end. We can't really know for certain, and without a detailed report and a clear culprit there is nothing for us to do.
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

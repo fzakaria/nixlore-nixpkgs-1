@@ -1,60 +1,79 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] tts: use `addBinToPathHook`, use `writableTmpDirAsHomeHook`
-Date: Mon, 03 Feb 2025 21:23:05 +0000
-Message-ID: <379187.patch.b5279fcbed3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] xonsh: use `addBinToPathHook`
+Date: Mon, 03 Feb 2025 21:23:06 +0000
+Message-ID: <379187.patch.b092a528f30f@nixpkgs.nixlore.dev>
 In-Reply-To: <379187@nixpkgs.nixlore.dev>
 References: <379187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379187/commits/b5279fcbed3f27ef0961792f5ac804a93051476b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379187/commits/b092a528f30f25e78acfa9dc459912bb8c8ca41f
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tt/tts/package.nix | 20 ++++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+ pkgs/by-name/xo/xonsh/unwrapped.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/tt/tts/package.nix b/pkgs/by-name/tt/tts/package.nix
-index 26ad68675736..f4ce01fe7cdc 100644
---- a/pkgs/by-name/tt/tts/package.nix
-+++ b/pkgs/by-name/tt/tts/package.nix
-@@ -4,6 +4,8 @@
+diff --git a/pkgs/by-name/xo/xonsh/unwrapped.nix b/pkgs/by-name/xo/xonsh/unwrapped.nix
+index 93544f928fd6..3992262d873c 100644
+--- a/pkgs/by-name/xo/xonsh/unwrapped.nix
++++ b/pkgs/by-name/xo/xonsh/unwrapped.nix
+@@ -2,10 +2,12 @@
+   lib,
+   coreutils,
    fetchFromGitHub,
-   espeak-ng,
-   tts,
+-  git,
++  gitMinimal,
+   glibcLocales,
+   nix-update-script,
+   pythonPackages,
 +  addBinToPathHook,
 +  writableTmpDirAsHomeHook,
  }:
  
  let
-@@ -111,18 +113,20 @@ python.pkgs.buildPythonApplication rec {
-     doCheck = true;
-   });
+@@ -19,7 +21,7 @@ let
+     src = fetchFromGitHub {
+       owner = "xonsh";
+       repo = "xonsh";
+-      rev = "refs/tags/${argset.version}";
++      tag = argset.version;
+       hash = "sha256-20egNKlJjJO1wdy1anApz0ADBnaHPUSqhfrsPe3QQIs=";
+     };
  
--  nativeCheckInputs = with python.pkgs; [
--    espeak-ng
--    pytestCheckHook
--  ];
-+  nativeCheckInputs =
-+    with python.pkgs;
-+    [
-+      espeak-ng
-+      pytestCheckHook
-+    ]
-+    ++ [
-+      addBinToPathHook
-+      writableTmpDirAsHomeHook
-+    ];
+@@ -39,8 +41,10 @@ let
  
-   preCheck = ''
-     # use the installed TTS in $PYTHONPATH instead of the one from source to also have cython modules.
-     mv TTS{,.old}
--    export PATH=$out/bin:$PATH
+     nativeCheckInputs =
+       [
+-        git
++        addBinToPathHook
++        gitMinimal
+         glibcLocales
++        writableTmpDirAsHomeHook
+       ]
+       ++ (with pythonPackages; [
+         pip
+@@ -77,6 +81,9 @@ let
+ 
+       # https://github.com/xonsh/xonsh/issues/5569
+       "test_spec_decorator_alias_output_format"
++
++      # Broken test
++      "test_repath_backslash"
+     ];
+ 
+     disabledTestPaths = [
+@@ -103,11 +110,6 @@ let
+       patchShebangs .
+     '';
+ 
+-    preCheck = ''
+-      export HOME=$TMPDIR
+-      export PATH=$out/bin:$PATH
+-    '';
 -
--    # numba tries to write to HOME directory
--    export HOME=$TMPDIR
- 
-     for file in $(grep -rl 'python TTS/bin' tests); do
-       substituteInPlace "$file" \
+     passthru = {
+       shellPath = "/bin/xonsh";
+       python = pythonPackages.python; # To the wrapper

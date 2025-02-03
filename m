@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "cureforpain" <cureforpain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wemeet: init at 3.19.2.400
-Date: Mon, 03 Feb 2025 16:35:54 +0000
-Message-ID: <379095.r2590459314@nixpkgs.nixlore.dev>
-In-Reply-To: <379095@nixpkgs.nixlore.dev>
-References: <379095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twitch-hls-client: useFetchCargoVendor
+Date: Mon, 03 Feb 2025 16:38:35 +0000
+Message-ID: <379122.r2590465732@nixpkgs.nixlore.dev>
+In-Reply-To: <379122@nixpkgs.nixlore.dev>
+References: <379122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379095#pullrequestreview-2590459314
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379122#pullrequestreview-2590465732
+X-GitHub-Login: cureforpain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Reviewed-by: cureforpain <cureforpain@users.noreply.github.com>

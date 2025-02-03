@@ -1,98 +1,72 @@
 From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pyobjc-framework-Cocoa: init at 11.0
-Date: Mon, 03 Feb 2025 01:33:09 +0000
-Message-ID: <378992.patch.a24313946ddb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.rumps: init at unstable-2025-02-02
+Date: Mon, 03 Feb 2025 01:33:10 +0000
+Message-ID: <378992.patch.f4305e605c8a@nixpkgs.nixlore.dev>
 In-Reply-To: <378992@nixpkgs.nixlore.dev>
 References: <378992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378992/commits/a24313946ddb04b76c4070c9221aa1e13ff97d80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378992/commits/f4305e605c8a4cd812907ab96944a9eafd9d4c3b
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pyobjc-framework-Cocoa/default.nix        | 59 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyobjc-framework-Cocoa/default.nix
+ .../python-modules/rumps/default.nix          | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rumps/default.nix
 
-diff --git a/pkgs/development/python-modules/pyobjc-framework-Cocoa/default.nix b/pkgs/development/python-modules/pyobjc-framework-Cocoa/default.nix
+diff --git a/pkgs/development/python-modules/rumps/default.nix b/pkgs/development/python-modules/rumps/default.nix
 new file mode 100644
-index 000000000000..004757337266
+index 000000000000..1fb1729de358
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyobjc-framework-Cocoa/default.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/development/python-modules/rumps/default.nix
+@@ -0,0 +1,33 @@
 +{
 +  buildPythonPackage,
-+  darwin,
 +  fetchFromGitHub,
 +  lib,
-+  pyobjc-core,
++  pyobjc-framework-Cocoa,
 +  setuptools,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyobjc-framework-Cocoa";
-+  version = "11.0";
++  pname = "rumps";
++  version = "unstable-2025-02-02";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "ronaldoussoren";
-+    repo = "pyobjc";
-+    tag = "v${version}";
-+    hash = "sha256-RhB0Ht6vyDxYwDGS+A9HZL9ySIjWlhdB4S+gHxvQQBg=";
++    owner = "jaredks";
++    repo = "rumps";
++    rev = "8730e7cff5768dfabecff478c0d5e3688862c1c6";
++    hash = "sha256-oNJBpRaCGyOKCgBueRx4YhpNW1OnbIEWEEvlGfyoxUA=";
 +  };
 +
-+  sourceRoot = "source/pyobjc-framework-Cocoa";
-+
 +  build-system = [ setuptools ];
++  dependencies = [ pyobjc-framework-Cocoa ];
 +
-+  buildInputs = [
-+    darwin.libffi
-+    darwin.DarwinTools
-+  ];
-+
-+  nativeBuildInputs = [
-+    darwin.DarwinTools # sw_vers
-+  ];
-+
-+  # See https://github.com/ronaldoussoren/pyobjc/pull/641. Unfortunately, we
-+  # cannot just pull that diff with fetchpatch due to https://discourse.nixos.org/t/how-to-apply-patches-with-sourceroot/59727.
-+  postPatch = ''
-+    substituteInPlace pyobjc_setup.py \
-+      --replace-fail "-buildversion" "-buildVersion" \
-+      --replace-fail "-productversion" "-productVersion"
-+  '';
-+
-+  dependencies = [ pyobjc-core ];
-+
-+  env.NIX_CFLAGS_COMPILE = toString [
-+    "-I${darwin.libffi.dev}/include"
-+    "-Wno-error=unused-command-line-argument"
-+  ];
-+
-+  pythonImportsCheck = [ "Cocoa" ];
++  pythonImportsCheck = [ "rumps" ];
 +
 +  meta = with lib; {
-+    description = "PyObjC wrappers for the Cocoa frameworks on macOS";
-+    homepage = "https://github.com/ronaldoussoren/pyobjc";
-+    license = licenses.mit;
++    description = "Ridiculously Uncomplicated macOS Python Statusbar apps";
++    homepage = "https://github.com/jaredks/rumps";
++    license = licenses.bsd2;
 +    platforms = platforms.darwin;
 +    maintainers = with maintainers; [ samuela ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a0e15a43e287..a103822397d9 100644
+index a103822397d9..def1f363f644 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12319,6 +12319,8 @@ self: super: with self; {
+@@ -14441,6 +14441,8 @@ self: super: with self; {
  
-   pyobjc-core = callPackage ../development/python-modules/pyobjc-core { };
+   rules = callPackage ../development/python-modules/rules { };
  
-+  pyobjc-framework-Cocoa = callPackage ../development/python-modules/pyobjc-framework-Cocoa { };
++  rumps = callPackage ../development/python-modules/rumps { };
 +
-   pyocd = callPackage ../development/python-modules/pyocd { };
+   runs = callPackage ../development/python-modules/runs { };
  
-   pyocd-pemicro = callPackage ../development/python-modules/pyocd-pemicro { };
+   runstats = callPackage ../development/python-modules/runstats { };

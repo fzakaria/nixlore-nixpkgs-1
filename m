@@ -1,49 +1,46 @@
-From: "aqxa1" <aqxa1@users.noreply.github.com>
+From: "aqxa1" <github.unleveled546@slmails.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.radicale-infcloud: fix radicale >=3.2 compatibility
-Date: Mon, 03 Feb 2025 03:44:24 +0000
-Message-ID: <379017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radicale-infcloud: fix radicale >=3.2 compatibility
+Date: Mon, 03 Feb 2025 03:44:25 +0000
+Message-ID: <379017.patch.0740efbb32e4@nixpkgs.nixlore.dev>
+In-Reply-To: <379017@nixpkgs.nixlore.dev>
+References: <379017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379017/commits/0740efbb32e4e9439e13ce9c1969be1f675c4e21
 X-GitHub-Login: aqxa1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 See: https://github.com/Unrud/RadicaleInfCloud/pull/27
-
-Fixes compatibility of radicale-infcloud with radicale >=3.2 using third party patch. Just adds back the missing hyperlink to `InfCloud` from the `radicale` interface.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/radicale-infcloud/default.nix         | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379017
-base-commit: 80bc26aa8138365117db82ae5ae0a64a9281f336
+diff --git a/pkgs/development/python-modules/radicale-infcloud/default.nix b/pkgs/development/python-modules/radicale-infcloud/default.nix
+index 073d5125859e..de2e4fd834e3 100644
+--- a/pkgs/development/python-modules/radicale-infcloud/default.nix
++++ b/pkgs/development/python-modules/radicale-infcloud/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   fetchFromGitHub,
++  fetchpatch,
+   buildPythonPackage,
+   radicale,
+   setuptools,
+@@ -18,6 +19,14 @@ buildPythonPackage {
+     hash = "sha256-xzBWIx2OOkCtBjlff1Z0VqgMhxWtgiOKutXUadT3tIo=";
+   };
+ 
++  patches = [
++    # Radicale >=3.2 compatibility fix: https://github.com/Unrud/RadicaleInfCloud/pull/27
++    (fetchpatch {
++      url = "https://github.com/Unrud/RadicaleInfCloud/commit/c7487d34a544a499b751fdc92b01196edef599c6.patch";
++      sha256 = "sha256-H5cSKFYQhC7+zpdbi0ojU8UlRJnldXtxv6d8gJ8D39w=";
++    })
++  ];
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [ radicale ];

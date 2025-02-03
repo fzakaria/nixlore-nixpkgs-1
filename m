@@ -1,17 +1,20 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.langchain-tests: 0.3.8 -> 0.3.33
-Date: Mon, 03 Feb 2025 17:54:24 +0000
-Message-ID: <379090.r2590631224@nixpkgs.nixlore.dev>
-In-Reply-To: <379090@nixpkgs.nixlore.dev>
-References: <379090@nixpkgs.nixlore.dev>
+Subject: mkSettingsOption or mkConfigFileOption
+Date: Mon, 03 Feb 2025 17:56:57 +0000
+Message-ID: <379148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379090#pullrequestreview-2590631224
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379148
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+To my understanding, `*.settings` is the status quo [tm] for any config options that are to be dumped to any file, a successor to `extraConfig`. Since this is a general option and I think most software would have a configuration file it reads from, it would be neat to have this utility.
 
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+It could look something like `settings = mkSettingsOption <type> { example = { foo = "bar"; }; };`
+
+Unsure what else should I explain/bikeshed, I think the use case of such a change sounds fairly simple to me. Opening this issue for hearing what folks have to say about this change.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/379148

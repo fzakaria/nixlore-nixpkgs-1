@@ -1,70 +1,122 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.reanalyze: init at 2.25.1
-Date: Mon, 03 Feb 2025 07:10:20 +0000
-Message-ID: <379037.patch.a038acc73822@nixpkgs.nixlore.dev>
-In-Reply-To: <379037@nixpkgs.nixlore.dev>
-References: <379037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.langsmith: 0.1.47 -> 0.3.4
+Date: Mon, 03 Feb 2025 07:10:31 +0000
+Message-ID: <378987.c2630139086@nixpkgs.nixlore.dev>
+In-Reply-To: <378987@nixpkgs.nixlore.dev>
+References: <378987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379037/commits/a038acc7382284c1039b69dbc677d2c139e14b2b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378987#issuecomment-2630139086
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5b55e19d487809110dbcd75e6096d20363870ac0)
----
- .../tools/ocaml/reanalyze/default.nix         | 30 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/tools/ocaml/reanalyze/default.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/tools/ocaml/reanalyze/default.nix b/pkgs/development/tools/ocaml/reanalyze/default.nix
-new file mode 100644
-index 000000000000..c3fc2a53d0d6
---- /dev/null
-+++ b/pkgs/development/tools/ocaml/reanalyze/default.nix
-@@ -0,0 +1,30 @@
-+{
-+  lib,
-+  buildDunePackage,
-+  fetchFromGitHub,
-+  cppo,
-+}:
-+
-+buildDunePackage rec {
-+  pname = "reanalyze";
-+  version = "2.25.1";
-+
-+  minimalOCamlVersion = "4.08";
-+
-+  src = fetchFromGitHub {
-+    owner = "rescript-lang";
-+    repo = "reanalyze";
-+    tag = "v${version}";
-+    hash = "sha256-cM39Gk4Ko7o/DyhrzgEHilobaB3h91Knltkcv2sglFw=";
-+  };
-+
-+  nativeBuildInputs = [ cppo ];
-+
-+  meta = {
-+    description = "Program analysis for ReScript and OCaml projects";
-+    homepage = "https://github.com/rescript-lang/reanalyze/";
-+    changelog = "https://github.com/rescript-lang/reanalyze/blob/v${version}/Changes.md";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.vbgl ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index f0b3accd5cc7..974dc40483a5 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1651,6 +1651,8 @@ let
-       readline = pkgs.readline;
-     };
- 
-+    reanalyze = callPackage ../development/tools/ocaml/reanalyze { };
-+
-     reason = callPackage ../development/compilers/reason { };
- 
-     reason-native = lib.recurseIntoAttrs (callPackage ../development/ocaml-modules/reason-native { });
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378987`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 8 packages marked as broken and skipped:
+
+- dbx
+- dbx.dist
+- khoj
+- khoj.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+
+  :white_check_mark: 86 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- open-webui
+- open-webui.dist
+- pentestgpt
+- pentestgpt.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.langchain
+- python312Packages.langchain-aws
+- python312Packages.langchain-aws.dist
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-ollama
+- python312Packages.langchain-ollama.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-tests
+- python312Packages.langchain-tests.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-duckdb.dist
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.langchain
+- python313Packages.langchain-aws
+- python313Packages.langchain-aws.dist
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-azure-dynamic-sessions.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langchain-core
+- python313Packages.langchain-core.dist
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-huggingface.dist
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mongodb.dist
+- python313Packages.langchain-ollama
+- python313Packages.langchain-ollama.dist
+- python313Packages.langchain-openai
+- python313Packages.langchain-openai.dist
+- python313Packages.langchain-tests
+- python313Packages.langchain-tests.dist
+- python313Packages.langchain-text-splitters
+- python313Packages.langchain-text-splitters.dist
+- python313Packages.langchain.dist
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-duckdb
+- python313Packages.langgraph-checkpoint-duckdb.dist
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.langgraph-checkpoint-sqlite.dist
+- python313Packages.langgraph-checkpoint.dist
+- python313Packages.langgraph.dist
+- python313Packages.langsmith
+- python313Packages.langsmith.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist

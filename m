@@ -1,30 +1,15 @@
 From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hyprland-workspaces-tui: init at 1.0.2
-Date: Mon, 03 Feb 2025 18:15:52 +0000
-Message-ID: <379141.rc1939825530@nixpkgs.nixlore.dev>
-In-Reply-To: <379141.patch.9de20808ad57@nixpkgs.nixlore.dev>
-References: <379141@nixpkgs.nixlore.dev> <379141.patch.9de20808ad57@nixpkgs.nixlore.dev>
+Date: Mon, 03 Feb 2025 18:16:50 +0000
+Message-ID: <379141.r2590651473@nixpkgs.nixlore.dev>
+In-Reply-To: <379141@nixpkgs.nixlore.dev>
+References: <379141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379141#discussion_r1939825530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379141#pullrequestreview-2590651473
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hyprland-workspaces-tui/package.nix b/pkgs/by-name/hy/hyprland-workspaces-tui/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +}:
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "hyprland-workspaces-tui-${version}";
-> +  version = "1.0.2";
-> +  src = fetchFromGitHub {
-> +    owner = "Levizor";
-> +    repo = "hyprland-workspaces-tui";
-> +    rev = "9eff75a4431193d1ebeb2e23bdefcd2dbcaa7666";
-
-```suggestion
-    tag = version;
-```
-Please tag your upstream releases
+Welcome to nixpkgs! Please rebase your commits so there's one for the maintainer and one for the package.

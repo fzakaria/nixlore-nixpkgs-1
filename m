@@ -2,14 +2,14 @@ From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] code-cursor: add Darwin support, bump to 0.45.8
 Date: Mon, 03 Feb 2025 04:57:21 +0000
-Message-ID: <374944.c2629956364@nixpkgs.nixlore.dev>
+Message-ID: <374944.closed.1738558641@nixpkgs.nixlore.dev>
 In-Reply-To: <374944@nixpkgs.nixlore.dev>
 References: <374944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374944#issuecomment-2629956364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374944
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #379019 instead -- it's much clearer for reviewers
+Closed without merging.

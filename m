@@ -1,57 +1,27 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] delineate: init at 0.1.0
-Date: Mon, 03 Feb 2025 14:02:43 +0000
-Message-ID: <378882.c2631091993@nixpkgs.nixlore.dev>
-In-Reply-To: <378882@nixpkgs.nixlore.dev>
-References: <378882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakatime-cli: 1.102.3 -> 1.112.1
+Date: Mon, 03 Feb 2025 14:07:27 +0000
+Message-ID: <378664.rc1939435317@nixpkgs.nixlore.dev>
+In-Reply-To: <378664.rc1939424447@nixpkgs.nixlore.dev>
+References: <378664@nixpkgs.nixlore.dev> <378664.rc1939424447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378882#issuecomment-2631091993
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378664#discussion_r1939435317
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/wa/wakatime-cli/package.nix b/pkgs/by-name/wa/wakatime-cli/package.nix
+> @@ -8,23 +8,27 @@
+> [...]
+>      "-s"
+>      "-w"
+>      "-X github.com/wakatime/wakatime-cli/pkg/version.Version=${version}"
+>    ];
+>  
+> +  preCheck = ''
+> +    export HOME=$(mktemp -d)
+> +  '';
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 378882`
-
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/13115061655
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-378882-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/j4073awp6jj0y346z75g4jbrp3y7jl99-delineate-0.1.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-378882-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/grspsw777bhmgmik0hjj26s8qjjqyygx-delineate-0.1.0
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- delineate
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- delineate
+Presumably your nixpkgs is not new enough to include an important fix for that hook: https://github.com/NixOS/nixpkgs/pull/378927

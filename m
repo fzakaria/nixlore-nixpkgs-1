@@ -1,20 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] rustPlatform.fetchCargoTarball: deprecate
-Date: Mon, 03 Feb 2025 19:24:31 +0000
-Message-ID: <378288.c2631877843@nixpkgs.nixlore.dev>
-In-Reply-To: <378288@nixpkgs.nixlore.dev>
-References: <378288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: add missing patch for musl
+Date: Mon, 03 Feb 2025 19:38:39 +0000
+Message-ID: <378128.merged.1738611519@nixpkgs.nixlore.dev>
+In-Reply-To: <378128@nixpkgs.nixlore.dev>
+References: <378128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378288#issuecomment-2631877843
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378128
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What do you think the deprecation process will look like?
-
-Perhaps something like this:
-- after now until 25.05: have this warning
-- after 25.05 until 25.11: make the `useFetchCargoVendor` flag a NOOP with warning and always use `fetchCargoVendor`
-- after 25.11: finally remove `useFetchCargoVendor` flag
+Merged into master as eb3431789cef743af9dace58eb2ba7b33a332b56.

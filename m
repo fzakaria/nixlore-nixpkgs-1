@@ -1,77 +1,47 @@
-From: "Nils" <mail@nils.cc>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rs-git-fsmonitor: 0.1.3 (deleted) -> 0.2.0
-Date: Mon, 03 Feb 2025 16:47:32 +0000
-Message-ID: <379131.patch.733b91ed5b96@nixpkgs.nixlore.dev>
-In-Reply-To: <379131@nixpkgs.nixlore.dev>
-References: <379131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] squid: 6.12 -> 6.13
+Date: Mon, 03 Feb 2025 16:51:05 +0000
+Message-ID: <379132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379131/commits/733b91ed5b9696d72efc30078f8f930228fb3be3
-X-GitHub-Login: nilscc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379132
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* enable useFetchCargoVendor by providing correct hashes
-* Add myself as maintainer
-* use lib explicitely
----
- pkgs/by-name/rs/rs-git-fsmonitor/package.nix | 36 ++++++++++++++++++++
- pkgs/top-level/aliases.nix                   |  1 -
- 2 files changed, 36 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/rs/rs-git-fsmonitor/package.nix
+See https://github.com/squid-cache/squid/releases/tag/SQUID_6_13. Just a minor bump, at least from a cursory look this doesn't seem to fix all CVEs.
 
-diff --git a/pkgs/by-name/rs/rs-git-fsmonitor/package.nix b/pkgs/by-name/rs/rs-git-fsmonitor/package.nix
-new file mode 100644
-index 000000000000..095c3c4e80f1
---- /dev/null
-+++ b/pkgs/by-name/rs/rs-git-fsmonitor/package.nix
-@@ -0,0 +1,36 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  makeWrapper,
-+  watchman,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "rs-git-fsmonitor";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "jgavris";
-+    repo = "rs-git-fsmonitor";
-+    tag = "v${version}";
-+    hash = "sha256-+5nR+/09HmFk3mq2B8NTeBT50aBG85yXEdeO6BhStVw=";
-+  };
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-WkqJSbtaJxaagJMsdFiVozi1SkrfxXyM9bdZeimwJag=";
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  postFixup = ''
-+    wrapProgram $out/bin/rs-git-fsmonitor --prefix PATH ":" "${lib.makeBinPath [ watchman ]}"
-+  '';
-+
-+  meta = {
-+    description = "Fast git core.fsmonitor hook written in Rust";
-+    homepage = "https://github.com/jgavris/rs-git-fsmonitor";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ nilscc ];
-+    mainProgram = "rs-git-fsmonitor";
-+  };
-+}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 403a59eaad18..21dfb35be8af 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1227,7 +1227,6 @@ mapAliases {
-   rnix-hashes = throw "'rnix-hashes' has been removed due to lack of upstream maintenance"; # Added 2025-01-25
-   rpiboot-unstable = throw "'rpiboot-unstable' has been renamed to/replaced by 'rpiboot'"; # Converted to throw 2024-10-17
-   rr-unstable = rr; # Added 2022-09-17
--  rs-git-fsmonitor = throw "'rs-git-fsmonitor' has been removed due to lack of upstream maintenance"; # Added 2025-01-25
-   rtx = mise; # Added 2024-01-05
-   runCommandNoCC = runCommand;
-   runCommandNoCCLocal = runCommandLocal;
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379132
+base-commit: d665a67423ce28ba37ccd8ee12f8c6ca608efe98

@@ -1,37 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lfdominguez" <lfdominguez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maa-assistant-arknights: 5.12.0-beta.1 -> 5.12.3
-Date: Mon, 03 Feb 2025 00:02:48 +0000
-Message-ID: <378970.patch.cf7cff5d3e07@nixpkgs.nixlore.dev>
-In-Reply-To: <378970@nixpkgs.nixlore.dev>
-References: <378970@nixpkgs.nixlore.dev>
+Subject: nvidia open driver: build fails, missing pkg-config
+Date: Mon, 03 Feb 2025 00:11:58 +0000
+Message-ID: <378971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378970/commits/cf7cff5d3e07fa005d1cc70f1331fff62345d393
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378971
+X-GitHub-Login: lfdominguez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/maa-assistant-arknights/pin.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+I tried to compile the latest (570.86.16) nvidia open driver and getting the error `./nvpd_rpc.h:9:10: fatal error: 'rpc/rpc.h' file not found`, but on log see
+```
+/nix/store/gwgqdl0242ymlikq9s9s62gkp5cvyal3-bash-5.2p37/bin/bash: line 1: pkg-config: command not found
+```
+I think that the problem is in https://github.com/NixOS/nixpkgs/blob/d09f05e829f92aa480ede50128957c4670521762/pkgs/os-specific/linux/nvidia-x11/persistenced.nix#L22
+Searching over issues and PR I checked that are a PR with this fixed and merged, but on master dont see it?
+https://github.com/NixOS/nixpkgs/pull/100991
+Why `pkg-config` was removed from the dependencies?
 
-diff --git a/pkgs/by-name/ma/maa-assistant-arknights/pin.json b/pkgs/by-name/ma/maa-assistant-arknights/pin.json
-index ea11daff9863..a7a5ae94d47f 100644
---- a/pkgs/by-name/ma/maa-assistant-arknights/pin.json
-+++ b/pkgs/by-name/ma/maa-assistant-arknights/pin.json
-@@ -1,10 +1,10 @@
- {
-   "stable": {
--    "version": "5.12.0-beta.1",
--    "hash": "sha256-ZiC6UCXsB+Czb+RAuvv3zENDxgaOKtNZQUEQuV86ggI="
-+    "version": "5.12.3",
-+    "hash": "sha256-Rl21p+nN5KnabzzH9cRWJnLIKX/3Haex+VSY3PvZs5Q="
-   },
-   "beta": {
--    "version": "5.12.0-beta.1",
--    "hash": "sha256-ZiC6UCXsB+Czb+RAuvv3zENDxgaOKtNZQUEQuV86ggI="
-+    "version": "5.13.0-beta.4",
-+    "hash": "sha256-TPNS4VkbUNesT0TN2jAyTilzr5+3H6JxqOLujc7VQDA="
-   }
- }
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/378971

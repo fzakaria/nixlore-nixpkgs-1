@@ -1,37 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rgbds: 0.9.0 -> 0.9.1
-Date: Mon, 03 Feb 2025 01:54:07 +0000
-Message-ID: <378997.patch.b4f4acf79090@nixpkgs.nixlore.dev>
-In-Reply-To: <378997@nixpkgs.nixlore.dev>
-References: <378997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] nixos/klipper: support extra settings
+Date: Mon, 03 Feb 2025 01:56:08 +0000
+Message-ID: <378998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378997/commits/b4f4acf790907eceb307d2a3acb3e7db7e959c4d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378998
+X-GitHub-Login: jackwilsdon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rg/rgbds/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The order of some Klipper settings is important (e.g. a `thermistor` must appear before it is used in a `temperature_sensor`). There's no way to specify an ordering in `lib.generators.toINI`, so this seemed like the next best option.
 
-diff --git a/pkgs/by-name/rg/rgbds/package.nix b/pkgs/by-name/rg/rgbds/package.nix
-index f1cae1551f33..b46ac38954f1 100644
---- a/pkgs/by-name/rg/rgbds/package.nix
-+++ b/pkgs/by-name/rg/rgbds/package.nix
-@@ -10,12 +10,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rgbds";
--  version = "0.9.0";
-+  version = "0.9.1";
-   src = fetchFromGitHub {
-     owner = "gbdev";
-     repo = "rgbds";
-     rev = "v${version}";
--    hash = "sha256-njJ7g7hgaiahpeeDHrv9nYvWZp51Fl10CsV36ldBpf0=";
-+    hash = "sha256-Rv2ylZavLy+G4XFLBdNGjk78hSb8cDoX9lW1l2TRmtk=";
-   };
-   nativeBuildInputs = [
-     bison
+I'm using this to define a custom thermistor type for a temperature sensor as follows:
+```nix
+services.klipper.extraSettings = ''
+  [thermistor CMFB103F3950FANT]
+  temperature1: 0.0
+  resistance1: 32116.0
+  temperature2: 40.0
+  resistance2: 5309.0
+  temperature3: 80.0
+  resistance3: 1228.0
+
+  [temperature_sensor chamber]
+  sensor_type: CMFB103F3950FANT
+  sensor_pin: picobilical:gpio28
+  pullup_resistor: 2200
+  min_temp: 0
+  max_temp: 100
+  gcode_id: C
+'';
+```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378998
+base-commit: 867738f9e61218e552398d2b9e2a4cddb88a5c4f

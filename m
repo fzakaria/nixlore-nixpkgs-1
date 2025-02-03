@@ -1,60 +1,45 @@
-From: "Pierre Roux" <pierre.roux@onera.fr>
+From: "augustomelo" <augustomelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coqPackages.coqeal: no longer depends on paramcoq
-Date: Mon, 03 Feb 2025 10:48:52 +0000
-Message-ID: <379070.patch.9ec71a0213fe@nixpkgs.nixlore.dev>
-In-Reply-To: <379070@nixpkgs.nixlore.dev>
-References: <379070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdk: 21.0.5+11 -> 21.0.6-ga
+Date: Mon, 03 Feb 2025 10:49:50 +0000
+Message-ID: <379060.c2630595433@nixpkgs.nixlore.dev>
+In-Reply-To: <379060@nixpkgs.nixlore.dev>
+References: <379060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379070/commits/9ec71a0213fe222cb8fcd7f565343c5a9363a147
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379060#issuecomment-2630595433
+X-GitHub-Login: augustomelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/coqeal/default.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/coq-modules/coqeal/default.nix b/pkgs/development/coq-modules/coqeal/default.nix
-index eca10e366238..d748b956c42b 100644
---- a/pkgs/development/coq-modules/coqeal/default.nix
-+++ b/pkgs/development/coq-modules/coqeal/default.nix
-@@ -10,7 +10,8 @@
-   version ? null,
- }:
- 
--(mkCoqDerivation {
-+let
-+derivation = mkCoqDerivation {
- 
-   pname = "CoqEAL";
- 
-@@ -100,7 +101,6 @@
-   propagatedBuildInputs = [
-     mathcomp.algebra
-     bignums
--    paramcoq
-     multinomials
-   ];
- 
-@@ -108,9 +108,17 @@
-     description = "CoqEAL - The Coq Effective Algebra Library";
-     license = lib.licenses.mit;
-   };
--}).overrideAttrs
-+};
-+patched-derivation1 = derivation.overrideAttrs
-   (o: {
-     propagatedBuildInputs =
-       o.propagatedBuildInputs
-       ++ lib.optional (lib.versions.isGe "1.1" o.version || o.version == "dev") mathcomp-real-closed;
--  })
-+  });
-+patched-derivation = patched-derivation1.overrideAttrs
-+  (o: {
-+    propagatedBuildInputs =
-+      o.propagatedBuildInputs
-+      ++ lib.optional (lib.versions.isLe "2.0.3" o.version && o.version != "dev") paramcoq;
-+  });
-+in patched-derivation
+building locally cause this issue, seems that GA is not a valid version build, so that explains why nixpkgs-update used the 21.0.6+7
+```
+builder for '/nix/store/9y41nd6n0q51hjfgn5mn76agym9gw5jz-openjdk-21.0.6-ga.drv' failed with exit code 1;
+       last 25 log lines:
+       > checking for stat... /nix/store/j78cpriz6wkn9p2mkw742iix9hbkpbv2-coreutils-9.5/bin/stat
+       > checking for time... time [builtin]
+       > checking for flock... [not found]
+       > checking for dtrace... [not found]
+       > checking for gpatch... [not found]
+       > checking for patch... /nix/store/wmpdxl43zpadcfb6wdsrp2b20jch3rkz-patch-2.7.6/bin/patch
+       > checking if date is a GNU compatible version... yes
+       > checking for ulimit... ulimit [builtin]
+       > checking bash version... 5.2.37
+       > checking if bash supports pipefail... yes
+       > checking if bash supports errexit (-e)... yes
+       > checking pkg-config is at least version 0.9.0... yes
+       > checking for default LOG value...
+       > checking for JMOD compression type... zip-6, default
+       > checking if packaged modules are kept... enabled, default
+       > checking for --with-build-user... nixbld, default
+       > checking for --with-jdk-rc-name... OpenJDK Platform, default
+       > checking for --with-vendor-name... N/A, default
+       > checking for --with-jdk-rc-company-name... N/A, default
+       > checking for --with-vendor-url... https://openjdk.org/, default
+       > checking for --with-vendor-bug-url... https://bugreport.java.com/bugreport/, default
+       > checking for --with-vendor-vm-bug-url... https://bugreport.java.com/bugreport/crash.jsp, default
+       > checking for --with-version-string... <none>, default
+       > configure: error: "a" is not a valid numerical value for VERSION_BUILD
+       > configure exiting with result code 1
+       For full logs, run 'nix log /nix/store/9y41nd6n0q51hjfgn5mn76agym9gw5jz-openjdk-21.0.6-ga.drv'
+```

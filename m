@@ -1,10 +1,10 @@
 From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: loops-server
-Date: Mon, 03 Feb 2025 18:28:47 +0000
-Message-ID: <379152@nixpkgs.nixlore.dev>
+Subject: Package request: eduvpn-daemon
+Date: Mon, 03 Feb 2025 18:29:10 +0000
+Message-ID: <379153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379153
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 ### Describe the package
 
-Backend server for Loops, a short video sharing platform
+eduVPN OpenVPN & WireGuard Management Daemon
 
 ### Upstream homepage
 
-https://joinloops.org/
+https://www.eduvpn.org/
 
 ### Source URL
 
-https://github.com/joinloops/loops-server
+https://codeberg.org/eduVPN/vpn-daemon
 
 ### License
 
-agpl3Plus
+mit
 
 ### Platforms
 
@@ -36,8 +36,9 @@ x86_64-linux, aarch64-linux
 
 ### Additional context
 
-This is Pixelfed's TikTok look-a-like for the Fediverse.
-Its canonical instance may be found at: https://loops.video/
+clients [have been packaged](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=eduvpn).
+
+related upstream repos seem [development](https://codeberg.org/eduVPN/development) and [deploy](https://codeberg.org/eduVPN/deploy).
 
 I expect to eventually look into packaging this as part of my professional involvement at the [Fediversity](https://fediversity.eu/) project, but figured I'd file this thread already for tracking purposes.
 
@@ -61,4 +62,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/379152
+GitHub: https://github.com/NixOS/nixpkgs/issues/379153

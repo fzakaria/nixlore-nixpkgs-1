@@ -1,26 +1,32 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "norpol" <norpol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] httpyac: init at 6.16.6
-Date: Mon, 03 Feb 2025 12:54:54 +0000
-Message-ID: <379077.rc1939333040@nixpkgs.nixlore.dev>
-In-Reply-To: <379077.rc1939305196@nixpkgs.nixlore.dev>
-References: <379077@nixpkgs.nixlore.dev> <379077.rc1939305196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab-container-registry: Add workaround for failing upstream tests
+Date: Mon, 03 Feb 2025 12:54:55 +0000
+Message-ID: <379093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379077#discussion_r1939333040
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379093
+X-GitHub-Login: norpol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/anweber.vscode-httpyac/default.nix b/pkgs/applications/editors/vscode/extensions/anweber.vscode-httpyac/default.nix
-> @@ -0,0 +1,28 @@
-> +{
-> +  lib,
-> +  vscode-utils,
-> +  httpyac,
-> +}:
-> +
-> +let
-> +  tag = "6.16.6";
+Running 
 
-It's an overlook, I'll fix that after work.
+```
+export AZURE_DRIVER_VERSION=azure_v2
+go test -count 1 -run TestAzureDriver_parseParameters_Bool ./...
+```
+
+fixes https://github.com/NixOS/nixpkgs/issues/379071
+
+reading https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/go/module.nix#L164 hopefully sets that variable also during `go test`
+
+Upstream issues:
+
+* https://gitlab.com/gitlab-org/container-registry/-/issues/1494
+* https://gitlab.com/gitlab-org/container-registry/-/issues/1495
+* https://gitlab.com/gitlab-org/container-registry/-/issues/1496
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379093
+base-commit: 9bf07ed78977679764b3c9d924520f61a08a57e1

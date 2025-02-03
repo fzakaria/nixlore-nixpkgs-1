@@ -1,85 +1,282 @@
 From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] matomo-beta: alias to matomo_5
-Date: Mon, 03 Feb 2025 11:39:13 +0000
-Message-ID: <379079.patch.b7b116a63938@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] matomo: refactor into single package file
+Date: Mon, 03 Feb 2025 11:39:14 +0000
+Message-ID: <379079.patch.7a0d9e30bc3b@nixpkgs.nixlore.dev>
 In-Reply-To: <379079@nixpkgs.nixlore.dev>
 References: <379079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379079/commits/b7b116a6393877a35744c7f81c2bafcfabaaf984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379079/commits/7a0d9e30bc3bbd57b5062e93c4561d051d862f1a
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/matomo.nix                   | 9 ---------
- pkgs/servers/web-apps/matomo/default.nix | 7 -------
- pkgs/top-level/aliases.nix               | 1 +
- pkgs/top-level/all-packages.nix          | 3 +--
- 4 files changed, 2 insertions(+), 18 deletions(-)
+ pkgs/servers/web-apps/matomo/default.nix | 218 +++++++++++------------
+ pkgs/top-level/all-packages.nix          |  14 +-
+ 2 files changed, 112 insertions(+), 120 deletions(-)
 
-diff --git a/nixos/tests/matomo.nix b/nixos/tests/matomo.nix
-index e944229dede8..7592f4e2f43a 100644
---- a/nixos/tests/matomo.nix
-+++ b/nixos/tests/matomo.nix
-@@ -69,15 +69,6 @@ in
-       boozedog
-     ];
-   };
--  matomo-beta = matomoTest pkgs.matomo-beta // {
--    name = "matomo-beta";
--    meta.maintainers = with maintainers; [
--      florianjacob
--      mmilata
--      twey
--      boozedog
--    ];
--  };
-   matomo_5 = matomoTest pkgs.matomo_5 // {
-     name = "matomo-5";
-     meta.maintainers =
 diff --git a/pkgs/servers/web-apps/matomo/default.nix b/pkgs/servers/web-apps/matomo/default.nix
-index d0c644dc8e0b..cac3daba93bb 100644
+index cac3daba93bb..d3753c2b954a 100644
 --- a/pkgs/servers/web-apps/matomo/default.nix
 +++ b/pkgs/servers/web-apps/matomo/default.nix
-@@ -17,13 +17,6 @@ let
-       version = "5.2.2";
-       hash = "sha256-ZEwz/KKZZwTFsKfwR0iKZM1ta4CUXJsWgBXika+pjb0=";
-     };
--    matomo-beta = {
+@@ -7,132 +7,116 @@
+   nixosTests,
+ }:
+ 
+-let
+-  versions = {
+-    matomo = {
+-      version = "4.16.1";
+-      hash = "sha256-cGnsxfpvt7FyhxFcA2/gWWe7CyanVGZVKtCDES3XLdI=";
+-    };
+-    matomo_5 = {
 -      version = "5.2.2";
--      # `beta` examples: "b1", "rc1", null
--      # when updating: use null if stable version is >= latest beta or release candidate
--      beta = null;
 -      hash = "sha256-ZEwz/KKZZwTFsKfwR0iKZM1ta4CUXJsWgBXika+pjb0=";
 -    };
-   };
-   common =
-     pname:
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index ec2297bb4843..4e8eb2d737a1 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -768,6 +768,7 @@ mapAliases {
-   mathematica9 = throw "mathematica9 has been removed as it was obsolete, broken, and depended on OpenCV 2"; # Added 2024-08-20
-   mathematica10 = throw "mathematica10 has been removed as it was obsolete, broken, and depended on OpenCV 2"; # Added 2024-08-20
-   mathematica11 = throw "mathematica11 has been removed as it was obsolete, broken, and depended on OpenCV 2"; # Added 2024-08-20
-+  matomo-beta = lib.warn "matomo-beta will be removed in NixOS 25.05" matomo_5; # Added 2025-02-03
-   matrique = throw "'matrique' has been renamed to/replaced by 'spectral'"; # Converted to throw 2024-10-17
-   matrix-sliding-sync = throw "matrix-sliding-sync has been removed as matrix-synapse 114.0 and later covers its functionality"; # Added 2024-10-20
-   maui-nota = libsForQt5.mauiPackages.nota; # added 2022-05-17
+-  };
+-  common =
+-    pname:
+-    {
+-      version,
+-      hash,
+-      beta ? null,
+-    }:
+-    stdenv.mkDerivation (finalAttrs: {
+-      name = "${pname}-${finalAttrs.version}";
+-      version = version + lib.optionalString (beta != null) "-${toString beta}";
++stdenv.mkDerivation (finalAttrs: {
++  name = "matomo";
++  version = "5.2.2";
+ 
+-      src = fetchurl {
+-        url = "https://builds.matomo.org/matomo-${finalAttrs.version}.tar.gz";
+-        inherit hash;
+-      };
++  src = fetchurl {
++    url = "https://builds.matomo.org/matomo-${finalAttrs.version}.tar.gz";
++    hash = "sha256-ZEwz/KKZZwTFsKfwR0iKZM1ta4CUXJsWgBXika+pjb0=";
++  };
+ 
+-      nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ makeWrapper ];
+ 
+-      patches = [
+-        # This changes the default value of the database server field
+-        # from 127.0.0.1 to localhost.
+-        # unix socket authentication only works with localhost,
+-        # but password-based SQL authentication works with both.
+-        # TODO: is upstream interested in this?
+-        # -> discussion at https://github.com/matomo-org/matomo/issues/12646
+-        ./make-localhost-default-database-host.patch
+-        # This changes the default config for path.geoip2 so that it doesn't point
+-        # to the nix store.
+-        (
+-          if lib.versionOlder finalAttrs.version "5.0" then
+-            ./change-path-geoip2-4.x.patch
+-          else
+-            ./change-path-geoip2-5.x.patch
+-        )
+-      ];
++  patches = [
++    # This changes the default value of the database server field
++    # from 127.0.0.1 to localhost.
++    # unix socket authentication only works with localhost,
++    # but password-based SQL authentication works with both.
++    # TODO: is upstream interested in this?
++    # -> discussion at https://github.com/matomo-org/matomo/issues/12646
++    ./make-localhost-default-database-host.patch
++    # This changes the default config for path.geoip2 so that it doesn't point
++    # to the nix store.
++    (
++      if lib.versionOlder finalAttrs.version "5.0" then
++        ./change-path-geoip2-4.x.patch
++      else
++        ./change-path-geoip2-5.x.patch
++    )
++  ];
+ 
+-      # this bootstrap.php adds support for getting PIWIK_USER_PATH
+-      # from an environment variable. Point it to a mutable location
+-      # to be able to use matomo read-only from the nix store
+-      postPatch = ''
+-        cp ${./bootstrap.php} bootstrap.php
+-      '';
++  # this bootstrap.php adds support for getting PIWIK_USER_PATH
++  # from an environment variable. Point it to a mutable location
++  # to be able to use matomo read-only from the nix store
++  postPatch = ''
++    cp ${./bootstrap.php} bootstrap.php
++  '';
+ 
+-      # TODO: future versions might rename the PIWIK_… variables to MATOMO_…
+-      # TODO: Move more unnecessary files from share/, especially using PIWIK_INCLUDE_PATH.
+-      #       See https://forum.matomo.org/t/bootstrap-php/5926/10 and
+-      #       https://github.com/matomo-org/matomo/issues/11654#issuecomment-297730843
+-      installPhase = ''
+-        runHook preInstall
++  # TODO: future versions might rename the PIWIK_… variables to MATOMO_…
++  # TODO: Move more unnecessary files from share/, especially using PIWIK_INCLUDE_PATH.
++  #       See https://forum.matomo.org/t/bootstrap-php/5926/10 and
++  #       https://github.com/matomo-org/matomo/issues/11654#issuecomment-297730843
++  installPhase = ''
++    runHook preInstall
+ 
+-        # copy everything to share/, used as webroot folder, and then remove what's known to be not needed
+-        mkdir -p $out/share
+-        cp -ra * $out/share/
+-        # tmp/ is created by matomo in PIWIK_USER_PATH
+-        rmdir $out/share/tmp
+-        # config/ needs to be accessed by PIWIK_USER_PATH anyway
+-        ln -s $out/share/config $out/
++    # copy everything to share/, used as webroot folder, and then remove what's known to be not needed
++    mkdir -p $out/share
++    cp -ra * $out/share/
++    # tmp/ is created by matomo in PIWIK_USER_PATH
++    rmdir $out/share/tmp
++    # config/ needs to be accessed by PIWIK_USER_PATH anyway
++    ln -s $out/share/config $out/
+ 
+-        makeWrapper ${php}/bin/php $out/bin/matomo-console \
+-          --add-flags "$out/share/console"
++    makeWrapper ${php}/bin/php $out/bin/matomo-console \
++      --add-flags "$out/share/console"
+ 
+-        runHook postInstall
+-      '';
++    runHook postInstall
++  '';
+ 
+-      filesToFix = [
+-        "misc/composer/build-xhprof.sh"
+-        "misc/composer/clean-xhprof.sh"
+-        "misc/cron/archive.sh"
+-        "plugins/GeoIp2/config/config.php"
+-        "plugins/Installation/FormDatabaseSetup.php"
+-        "vendor/pear/archive_tar/sync-php4"
+-        "vendor/szymach/c-pchart/coverage.sh"
+-        "vendor/matomo/matomo-php-tracker/run_tests.sh"
+-        "vendor/twig/twig/drupal_test.sh"
+-      ];
++  filesToFix = [
++    "misc/composer/build-xhprof.sh"
++    "misc/composer/clean-xhprof.sh"
++    "misc/cron/archive.sh"
++    "plugins/GeoIp2/config/config.php"
++    "plugins/Installation/FormDatabaseSetup.php"
++    "vendor/pear/archive_tar/sync-php4"
++    "vendor/szymach/c-pchart/coverage.sh"
++    "vendor/matomo/matomo-php-tracker/run_tests.sh"
++    "vendor/twig/twig/drupal_test.sh"
++  ];
+ 
+-      # This fixes the consistency check in the admin interface
+-      #
+-      # The filesToFix list may contain files that are exclusive to only one of the versions we build
+-      # make sure to test for existence to avoid erroring on an incompatible version and failing
+-      postFixup = ''
+-        pushd $out/share > /dev/null
+-        for f in $filesToFix; do
+-          if [ -f "$f" ]; then
+-            length="$(wc -c "$f" | cut -d' ' -f1)"
+-            hash="$(md5sum "$f" | cut -d' ' -f1)"
+-            sed -i "s:\\(\"$f\"[^(]*(\\).*:\\1\"$length\", \"$hash\"),:g" config/manifest.inc.php
+-          else
+-            echo "INFO(files-to-fix): $f does not exist in this version"
+-          fi
+-        done
+-        popd > /dev/null
+-      '';
++  # This fixes the consistency check in the admin interface
++  #
++  # The filesToFix list may contain files that are exclusive to only one of the versions we build
++  # make sure to test for existence to avoid erroring on an incompatible version and failing
++  postFixup = ''
++    pushd $out/share > /dev/null
++    for f in $filesToFix; do
++      if [ -f "$f" ]; then
++        length="$(wc -c "$f" | cut -d' ' -f1)"
++        hash="$(md5sum "$f" | cut -d' ' -f1)"
++        sed -i "s:\\(\"$f\"[^(]*(\\).*:\\1\"$length\", \"$hash\"),:g" config/manifest.inc.php
++      else
++        echo "INFO(files-to-fix): $f does not exist in this version"
++      fi
++    done
++    popd > /dev/null
++  '';
+ 
+-      passthru = {
+-        tests = nixosTests.matomo."${pname}";
+-      };
++  passthru = {
++    tests =
++      if (lib.versionOlder finalAttrs.version "5.0") then
++        nixosTests.matomo.matomo
++      else
++        nixosTests.matomo.matomo_5;
++  };
+ 
+-      meta = with lib; {
+-        description = "Real-time web analytics application";
+-        mainProgram = "matomo-console";
+-        license = licenses.gpl3Plus;
+-        homepage = "https://matomo.org/";
+-        platforms = platforms.all;
+-        maintainers =
+-          with maintainers;
+-          [
+-            florianjacob
+-            sebbel
+-            twey
+-            boozedog
+-          ]
+-          ++ teams.flyingcircus.members;
+-        knownVulnerabilities = lib.optional (lib.versionOlder finalAttrs.version "5.0") "Support for Matomo 4 ended on 2024-12-19. It is recommended to upgrade to `matomo_5` instead.";
+-      };
+-    });
+-in
+-lib.mapAttrs common versions
++  meta = with lib; {
++    description = "Real-time web analytics application";
++    mainProgram = "matomo-console";
++    license = licenses.gpl3Plus;
++    homepage = "https://matomo.org/";
++    platforms = platforms.all;
++    maintainers =
++      with maintainers;
++      [
++        florianjacob
++        sebbel
++        twey
++        boozedog
++      ]
++      ++ teams.flyingcircus.members;
++    knownVulnerabilities = lib.optional (lib.versionOlder finalAttrs.version "5.0") "Support for Matomo 4 ended on 2024-12-19. It is recommended to upgrade to `matomo_5` instead.";
++  };
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 195ad84ee6d9..530586c72f05 100644
+index 530586c72f05..085c09cc1ee5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12270,8 +12270,7 @@ with pkgs;
+@@ -12268,9 +12268,17 @@ with pkgs;
+   };
+ 
    tt-rss = callPackage ../servers/tt-rss { };
-   inherit (callPackages ../servers/web-apps/matomo {})
-     matomo
--    matomo_5
--    matomo-beta;
-+    matomo_5;
+-  inherit (callPackages ../servers/web-apps/matomo {})
+-    matomo
+-    matomo_5;
++
++  matomo_5 = callPackage ../servers/web-apps/matomo {};
++  # Matomo 4 reached EOL and will be replaced by matomo_5 in NixOS 25.05
++  matomo = matomo_5.overrideAttrs rec {
++    version = "4.16.1";
++    # fetchurl does not support `.override`
++    src = fetchurl {
++      url = "https://builds.matomo.org/matomo-${version}.tar.gz";
++      hash = "sha256-cGnsxfpvt7FyhxFcA2/gWWe7CyanVGZVKtCDES3XLdI=";
++    };
++  };
  
    inherit (callPackages ../servers/unifi { })
      unifi8;

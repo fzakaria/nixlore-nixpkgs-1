@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.plugins: add several plugins
-Date: Mon, 03 Feb 2025 11:25:09 +0000
-Message-ID: <352979.merged.1738581909@nixpkgs.nixlore.dev>
-In-Reply-To: <352979@nixpkgs.nixlore.dev>
-References: <352979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.systems: add various has* flags useful for embedded systems
+Date: Mon, 03 Feb 2025 12:01:30 +0000
+Message-ID: <352629.c2630751041@nixpkgs.nixlore.dev>
+In-Reply-To: <352629@nixpkgs.nixlore.dev>
+References: <352629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352979
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352629#issuecomment-2630751041
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7689bfe1b9c944ff95dd5060989b1505bffc34f.
+I need to look over the Darwin changes more closely, but some of the changes appear to be adding the `libunwind` package on Darwin, which doesn’t seem right. Darwin ships and links `libunwind` implicitly via `libSystem`.

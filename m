@@ -1,47 +1,97 @@
-From: "osnyx" <osnyx@users.noreply.github.com>
+From: "nishirken" <nishirken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gitlab-container-registry (broken tests)
-Date: Mon, 03 Feb 2025 11:05:14 +0000
-Message-ID: <379071.c2630630060@nixpkgs.nixlore.dev>
-In-Reply-To: <379071@nixpkgs.nixlore.dev>
-References: <379071@nixpkgs.nixlore.dev>
+Subject: openvpn3: Could not start new VPN session: New tunnel did not respond
+Date: Mon, 03 Feb 2025 11:09:29 +0000
+Message-ID: <379074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379071#issuecomment-2630630060
-X-GitHub-Login: osnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379074
+X-GitHub-Login: nishirken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried building the package from its latest commit on master 1718b3e6715a4406aaae141cf73a77a664670872, but that failed the same way.
+### Nixpkgs version
 
-As I am not too familiar with the go ecosystem and community structures: In case we want to report this to upstream, is this something for https://gitlab.com/gitlab-org/container-registry or for the `https://github.com/docker/distribution/registry/storage/driver/azure` package https://github.com/distribution/distribution ?
+- Stable (24.11)
+
+### Describe the bug
+
+After updating to 24.11 openvpn3 doesn't start the session
+
+From 24.05 to 24.11
+```
+nixos-rebuild switch --flake .
+```
+And then
+```
+openvpn3 session-start --config work
+```
+showed a Session path, but nothing happened. I expected a browser to be opened for authorization.
+After reboot, it shows
+```
+openvpn3 session-start --config work
+Using pre-loaded configuration profile 'work'
+openvpn3/session-start: ** ERROR ** Could not start new VPN session: New tunnel did not respond
+```
+It seems a service should be running but it isn't.
+openvpn3 is enabled as
+```
+programs.openvpn3.enable = true;
+```
+https://github.com/nishirken/my-nix/blob/63f1fde0cd4f149977383a80c83d78c7fc13a7fd/environment.nix#L15
+
+### Steps to reproduce
+
+openvpn3 session-start --config ~/config.ovpn
+
+### Expected behaviour
+
+The session started
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
 
 ```
-ok      github.com/docker/distribution/registry/storage/cache/memory    0.007s
-?       github.com/docker/distribution/registry/storage/cache/redis     [no test files]
-ok      github.com/docker/distribution/registry/storage/driver  0.004s
---- FAIL: TestAzureDriver_parseParameters_Bool (0.00s)
-panic: runtime error: invalid memory address or nil pointer dereference [recovered]
-        panic: runtime error: invalid memory address or nil pointer dereference
-[signal SIGSEGV: segmentation violation code=0x1 addr=0x0 pc=0xbf84c2]
 
-goroutine 95 [running]:
-testing.tRunner.func1.2({0xf0bd20, 0x194b020})
-        /nix/store/0b6vsy4fa4i4qpk1011hi6251nwdg5y8-go-1.23.4/share/go/src/testing/testing.go:1632 +0x230
-testing.tRunner.func1()
-        /nix/store/0b6vsy4fa4i4qpk1011hi6251nwdg5y8-go-1.23.4/share/go/src/testing/testing.go:1635 +0x35e
-panic({0xf0bd20?, 0x194b020?})
-        /nix/store/0b6vsy4fa4i4qpk1011hi6251nwdg5y8-go-1.23.4/share/go/src/runtime/panic.go:785 +0x132
-github.com/docker/distribution/registry/storage/driver/internal/testutil.TestBoolValue(0xc000408b60, {{0xeabfa0, 0x18fed48}, 0x0, 0x0, 0x0, 0x0, {0x1085a4e, 0x14}, {0x1085a8a, ...}, ...})
-        /build/source/registry/storage/driver/internal/testutil/testutil.go:37 +0x102
-github.com/docker/distribution/registry/storage/driver/internal/testutil.AssertByDefaultType(0x604?, {{0xeabfa0, 0x18fed48}, 0x0, 0x0, 0x0, 0x0, {0x1085a4e, 0x14}, {0x1085a8a, ...}, ...})
-        /build/source/registry/storage/driver/internal/testutil/testutil.go:25 +0xe5
-github.com/docker/distribution/registry/storage/driver/azure.TestAzureDriver_parseParameters_Bool(0xc000408b60)
-        /build/source/registry/storage/driver/azure/azure_test.go:558 +0x1bb
-testing.tRunner(0xc000408b60, 0x10d8f40)
-        /nix/store/0b6vsy4fa4i4qpk1011hi6251nwdg5y8-go-1.23.4/share/go/src/testing/testing.go:1690 +0xf4
-created by testing.(*T).Run in goroutine 1
-        /nix/store/0b6vsy4fa4i4qpk1011hi6251nwdg5y8-go-1.23.4/share/go/src/testing/testing.go:1743 +0x390
-FAIL    github.com/docker/distribution/registry/storage/driver/azure    0.015s
-FAIL
-```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.13.0, NixOS, 24.11 (Vicuna), 24.11.20250201.f668777`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - channels(work): `"nixpkgs-unstable"`
+ - nixpkgs: `/nix/store/p6ccgjymrlv4wwnxkx9hbhz0rbd5mnlr-source`
+
+### Notify maintainers
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/379074

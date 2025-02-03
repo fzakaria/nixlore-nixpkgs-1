@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cgreen: 1.6.3 -> 1.6.4
-Date: Mon, 03 Feb 2025 00:42:33 +0000
-Message-ID: <378977.patch.9d235f46e04f@nixpkgs.nixlore.dev>
-In-Reply-To: <378977@nixpkgs.nixlore.dev>
-References: <378977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.langgraph*: Ecosystem update 20250207
+Date: Mon, 03 Feb 2025 00:43:06 +0000
+Message-ID: <378968.c2629662168@nixpkgs.nixlore.dev>
+In-Reply-To: <378968@nixpkgs.nixlore.dev>
+References: <378968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378977/commits/9d235f46e04f9e2a133ed9684ebbf553b2693528
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378968#issuecomment-2629662168
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cg/cgreen/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/cg/cgreen/package.nix b/pkgs/by-name/cg/cgreen/package.nix
-index 6aabd82ef00a..3ae0045d4167 100644
---- a/pkgs/by-name/cg/cgreen/package.nix
-+++ b/pkgs/by-name/cg/cgreen/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cgreen";
--  version = "1.6.3";
-+  version = "1.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "cgreen-devs";
-     repo = "cgreen";
-     rev = finalAttrs.version;
--    sha256 = "sha256-qcOj+NlgbHCYuNsM6ngNI2fNhkCwLL6mIVkNSv9hRE8=";
-+    sha256 = "sha256-W4MdB3acZcxavjRupJa4eXAv9g4QgYXFAQWOLoHrQZ8=";
-   };
- 
-   postPatch = ''
+Note that Python 3.13 build failures are due to a failure of python313.instructor @ 1.6.4, fixed in #378975

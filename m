@@ -1,26 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "XBagon" <XBagon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/userborn: fix setting hostPlatform
-Date: Mon, 03 Feb 2025 22:20:07 +0000
-Message-ID: <378940.rc1940165682@nixpkgs.nixlore.dev>
-In-Reply-To: <378940.patch.713e0478a61d@nixpkgs.nixlore.dev>
-References: <378940@nixpkgs.nixlore.dev> <378940.patch.713e0478a61d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxedo-drivers: 4.11.3 -> 4.12.1
+Date: Mon, 03 Feb 2025 22:30:45 +0000
+Message-ID: <378627.c2632314954@nixpkgs.nixlore.dev>
+In-Reply-To: <378627@nixpkgs.nixlore.dev>
+References: <378627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378940#discussion_r1940165682
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378627#issuecomment-2632314954
+X-GitHub-Login: XBagon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/userborn-immutable-etc.nix b/nixos/tests/userborn-immutable-etc.nix
-> @@ -36,8 +36,8 @@ in
->        specialisation.new-generation = {
->          inheritParentConfig = false;
->          configuration = {
-> -          nixpkgs = {
-> -            inherit (config.nixpkgs) hostPlatform;
-> +          nixpkgs.hostPlatform = {
-> +            inherit (pkgs.stdenv.hostPlatform) system;
+> Uh, I didn't check if there were updates. I'll float the idea of adding a `passthru.updateScript = nix-update-script { };` line. See the [wiki article](https://wiki.nixos.org/wiki/Nixpkgs/Update_Scripts) on it, for example.
 
-Why would non-`system` attributes have to be dropped?
-This change should not be required of anyone.
+Sounds good, as the auto-update currently [fails](https://nixpkgs-update-logs.nix-community.org/linuxPackages.tuxedo-drivers/2025-01-12.log).
+It seems like `linuxPackages` are special, as they have a different versioning scheme, but also not always (unsure why)? As for example this [auto-update](https://github.com/NixOS/nixpkgs/commit/255bcd6fea77f6b9c46e9413004189ffeb19da3f) worked out of the box, probably just because of the version missing the kernel version prefix.
+
+So I guess a manual updater would need to be used here, but I also think this seems like a bigger issue and I don't know if it makes sense to fix it in this single instance. Sadly I couldn't find related issues yet (my biggest struggle with nix :D).

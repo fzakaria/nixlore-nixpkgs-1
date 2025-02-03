@@ -1,97 +1,88 @@
 From: "Sirio Balmelli" <sirio@b-ad.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nixosTests/foundationdb: new test
-Date: Mon, 03 Feb 2025 12:45:03 +0000
-Message-ID: <379091.patch.85552aec8108@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nixos/foundationdb: fix systemd service issues
+Date: Mon, 03 Feb 2025 12:45:04 +0000
+Message-ID: <379091.patch.1d59329c591a@nixpkgs.nixlore.dev>
 In-Reply-To: <379091@nixpkgs.nixlore.dev>
 References: <379091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379091/commits/85552aec8108c6dbf030954f69024b58f4ed6d18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379091/commits/1d59329c591ab2019606c703fb109a67f5e6ee3a
 X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Taken from https://github.com/NixOS/nixpkgs/issues/378888
+
+- The way the pidfile/lockfile option is coded creates 2 connected issues:
+    - 'fdb' needs write permission to the parent of the file to be able to recreate it
+      when needed but it is not done in the module
+    - The PIDFile option in systemd, makes systemd delete the file when the service is stopped,
+      which on the next start will make fdb try to create it,
+      but won't be able to because it won't have the write permission on the parent dir.
+      Also PIDFile is for forking services, not simple ones and it's also deprecated anyway.
+- The line 'PermissionsStartOnly = true;' needs to be removed because otherwise
+  the cluster file created on the first run is owned by root which then prevents fdb from changing the file when needed,
+  like when updating the coordinators or the cluster description.
+  Also, I think this option is deprecated too.
+
+Author: Paul Grandperrin <paul.grandperrin@gmail.com>
 Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
 ---
- nixos/tests/all-tests.nix             |  1 +
- nixos/tests/foundationdb.nix          | 35 +++++++++++++++++++++++++++
- pkgs/servers/foundationdb/default.nix |  6 +++++
- 3 files changed, 42 insertions(+)
- create mode 100644 nixos/tests/foundationdb.nix
+ nixos/modules/services/databases/foundationdb.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 8c38bdb081f5..fba86f3edf2a 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -518,6 +518,7 @@ in
-     inherit runTest;
-     forgejoPackage = pkgs.forgejo-lts;
-   };
-+  foundationdb = runTest ./foundationdb.nix { };
-   freenet = runTest ./freenet.nix;
-   freeswitch = handleTest ./freeswitch.nix { };
-   freetube = discoverTests (import ./freetube.nix);
-diff --git a/nixos/tests/foundationdb.nix b/nixos/tests/foundationdb.nix
-new file mode 100644
-index 000000000000..fea26cf86be9
---- /dev/null
-+++ b/nixos/tests/foundationdb.nix
-@@ -0,0 +1,35 @@
-+import ./make-test-python.nix (
-+  {
-+    pkgs,
-+    lib,
-+    package ? pkgs.foundationdb,
-+    ...
-+  }:
-+  {
-+    name = "foundationdb";
-+    meta.maintainers = with lib.maintainers; [ siriobalmelli ];
-+
-+    nodes = {
-+      server =
-+        { _, ... }:
-+        {
-+          services.foundationdb = {
-+            inherit package;
-+            enable = true;
-+            serverProcesses = 1;
-+            traceFormat = "json";
-+          };
-+
-+          # fail test if unable to start the first time
-+          systemd.services.foundationdb.serviceConfig.Restart = lib.mkForce "no";
-+        };
-+    };
-+
-+    testScript =
-+      { nodes, ... }:
-+      ''
-+        server.wait_for_unit("foundationdb.service")
-+        server.succeed("fdbcli --exec status")
-+      '';
-+  }
-+)
-diff --git a/pkgs/servers/foundationdb/default.nix b/pkgs/servers/foundationdb/default.nix
-index 591e45485aea..28565da9bf86 100644
---- a/pkgs/servers/foundationdb/default.nix
-+++ b/pkgs/servers/foundationdb/default.nix
-@@ -17,6 +17,8 @@
-   toml11,
-   jemalloc,
-   doctest,
-+
-+  nixosTests,
- }@args:
+diff --git a/nixos/modules/services/databases/foundationdb.nix b/nixos/modules/services/databases/foundationdb.nix
+index 18f197890b79..183ed1570bd7 100644
+--- a/nixos/modules/services/databases/foundationdb.nix
++++ b/nixos/modules/services/databases/foundationdb.nix
+@@ -333,12 +333,6 @@ in
+       '';
+     };
  
- let
-@@ -46,4 +48,8 @@ in
-       })
+-    pidfile = lib.mkOption {
+-      type = lib.types.path;
+-      default = "/run/foundationdb.pid";
+-      description = "Path to pidfile for fdbmonitor.";
+-    };
+-
+     traceFormat = lib.mkOption {
+       type = lib.types.enum [
+         "xml"
+@@ -389,7 +383,7 @@ in
+       "d /etc/foundationdb 0755 ${cfg.user} ${cfg.group} - -"
+       "d '${cfg.dataDir}' 0770 ${cfg.user} ${cfg.group} - -"
+       "d '${cfg.logDir}' 0770 ${cfg.user} ${cfg.group} - -"
+-      "F '${cfg.pidfile}' - ${cfg.user} ${cfg.group} - -"
++      "d /run/foundationdb 0770 ${cfg.user} ${cfg.group} - -"
      ];
-   };
-+
-+  passthru = {
-+    tests.foundationdb = nixosTests.foundationdb;
-+  };
- }
+ 
+     systemd.services.foundationdb = {
+@@ -406,7 +400,7 @@ in
+           rwpaths = [
+             cfg.dataDir
+             cfg.logDir
+-            cfg.pidfile
++            "/run/foundationdb"
+             "/etc/foundationdb"
+           ] ++ cfg.extraReadWritePaths;
+         in
+@@ -416,9 +410,7 @@ in
+           RestartSec = 5;
+           User = cfg.user;
+           Group = cfg.group;
+-          PIDFile = "${cfg.pidfile}";
+ 
+-          PermissionsStartOnly = true; # setup needs root perms
+           TimeoutSec = 120; # give reasonable time to shut down
+ 
+           # Security options
+@@ -448,7 +440,7 @@ in
+         fi
+       '';
+ 
+-      script = "exec fdbmonitor --lockfile ${cfg.pidfile} --conffile ${configFile}";
++      script = "exec fdbmonitor --lockfile /run/foundationdb/fdbmonitor.pid --conffile ${configFile}";
+ 
+       postStart = ''
+         if [ -e "${cfg.dataDir}/.first_startup" ]; then

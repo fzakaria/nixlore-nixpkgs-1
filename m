@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-unstable: 1.15.3+20250121git0a17b4a64 -> 1.15.3+20250202git50d499e4e
-Date: Mon, 03 Feb 2025 14:39:36 +0000
-Message-ID: <379096.c2631189702@nixpkgs.nixlore.dev>
-In-Reply-To: <379096@nixpkgs.nixlore.dev>
-References: <379096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.discover: mark as broken
+Date: Mon, 03 Feb 2025 14:41:39 +0000
+Message-ID: <379103.r2590117681@nixpkgs.nixlore.dev>
+In-Reply-To: <379103@nixpkgs.nixlore.dev>
+References: <379103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379096#issuecomment-2631189702
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379103#pullrequestreview-2590117681
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

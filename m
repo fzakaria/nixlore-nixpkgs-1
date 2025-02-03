@@ -1,27 +1,49 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spidermonkey_78: drop
-Date: Mon, 03 Feb 2025 01:01:43 +0000
-Message-ID: <378962.rc1938643798@nixpkgs.nixlore.dev>
-In-Reply-To: <378962.patch.456cfd0fdb48@nixpkgs.nixlore.dev>
-References: <378962@nixpkgs.nixlore.dev> <378962.patch.456cfd0fdb48@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python313Packages.mat2: 0.13.4 -> 0.13.5
+Date: Mon, 03 Feb 2025 01:03:06 +0000
+Message-ID: <378982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378962#discussion_r1938643798
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378982
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/spidermonkey/common.nix b/pkgs/development/interpreters/spidermonkey/common.nix
-> @@ -50,24 +50,7 @@ stdenv.mkDerivation (finalAttrs: rec {
-> [...]
-> -      # Remove this when updating to 79 - The patches are already applied upstream
-> -      # https://bugzilla.mozilla.org/show_bug.cgi?id=1318905
-> -
-> -      # Combination of 3 changesets, modified to apply on 78:
-> -      # - https://hg.mozilla.org/mozilla-central/rev/06d7e1b6b7e7
-> -      # - https://hg.mozilla.org/mozilla-central/rev/ec48f15d085c
-> -      # - https://hg.mozilla.org/mozilla-central/rev/6803dda74d33
-> -      ./add-riscv64-support.patch
+Diff: https://0xacab.org/jvoisin/mat2/-/compare/0.13.4...0.13.5
 
-The patch file itself can also be removed.
+Changelog: https://0xacab.org/jvoisin/mat2/-/blob/0.13.5/CHANGELOG.md
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/378982
+base-commit: 8c9ee722fa040fa9a43bc609738d9ee9153819ae

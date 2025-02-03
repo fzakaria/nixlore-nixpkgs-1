@@ -1,19 +1,15 @@
-From: "aria-dos" <aria-dos@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vesktop: Still laggy on nixos
-Date: Mon, 03 Feb 2025 12:16:13 +0000
-Message-ID: <378829.c2630784592@nixpkgs.nixlore.dev>
-In-Reply-To: <378829@nixpkgs.nixlore.dev>
-References: <378829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.consult-hoogle: 0.4.0 -> 0.4.1
+Date: Mon, 03 Feb 2025 12:22:47 +0000
+Message-ID: <378781.merged.1738585367@nixpkgs.nixlore.dev>
+In-Reply-To: <378781@nixpkgs.nixlore.dev>
+References: <378781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378829#issuecomment-2630784592
-X-GitHub-Login: aria-dos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378781
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, thank you for the quick responses!
-
-1. My apologies! I incorrectly linked that issue, it seems to be unrelated yeah. I assumed it was about https://github.com/Vendicated/Vencord/commit/6cccb54ffcd77c51ccae236420f4df0da8fa616f and this number does indeed correspond to the vencord version I tried to update to yesterday. After I did, nothing changed.
-
-To give more information about my issue; I recently started experiencing a lot of lag inside vesktop - every time I click on something it takes a solid couple seconds to switch to the desired screen, or animations play at a frame per couple seconds. Strangely enough things like video playback and watching shared screens seems to work just fine - no lag in the video playback window, just resizing the window that gives me animation issues.
+Merged into staging-next as 623a7309d42be4637ff6c87fb6ddb41f10a02a19.

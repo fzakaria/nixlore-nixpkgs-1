@@ -1,30 +1,18 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.bork: relax urllib3 dependency
-Date: Mon, 03 Feb 2025 12:03:14 +0000
-Message-ID: <379082.patch.c0b726bf27e8@nixpkgs.nixlore.dev>
-In-Reply-To: <379082@nixpkgs.nixlore.dev>
-References: <379082@nixpkgs.nixlore.dev>
+Subject: GitHub Actions does not evaluate pkgsLLVMLibc
+Date: Mon, 03 Feb 2025 12:11:45 +0000
+Message-ID: <379083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379082/commits/c0b726bf27e8cabfbe6c448e98a51b55e1c9a54e
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379083
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bork/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ofborg-eval evaluated with aliases disabled, which was critical for preventing aliases from being used inside Nixpkgs, where they aren't supposed to be.  Example, which would have been caught by OfBorg: https://github.com/NixOS/nixpkgs/pull/363449#discussion_r1939270765.  Without this working, it's going to be very difficult to maintain our longstanding distinction between aliases and other attributes.
 
-diff --git a/pkgs/development/python-modules/bork/default.nix b/pkgs/development/python-modules/bork/default.nix
-index 2ce41db7c671..31e0e4e82b6a 100644
---- a/pkgs/development/python-modules/bork/default.nix
-+++ b/pkgs/development/python-modules/bork/default.nix
-@@ -35,6 +35,7 @@ buildPythonPackage rec {
- 
-   pythonRelaxDeps = [
-     "packaging"
-+    "urllib3"
-   ];
- 
-   dependencies =
+cc @infinisil @Mic92 @JohnRTitor
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/379083

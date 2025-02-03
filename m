@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "usertam" <usertam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxqt-panel-profiles: init at 1.1
-Date: Sun, 02 Feb 2025 19:23:19 +0000
-Message-ID: <368665.merged.1738524199@nixpkgs.nixlore.dev>
-In-Reply-To: <368665@nixpkgs.nixlore.dev>
-References: <368665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-common: remove azure-agent.nix import
+Date: Mon, 03 Feb 2025 02:52:46 +0000
+Message-ID: <368640.c2629781069@nixpkgs.nixlore.dev>
+In-Reply-To: <368640@nixpkgs.nixlore.dev>
+References: <368640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368665
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368640#issuecomment-2629781069
+X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20d41bf380fe584496a46461d35e05108c0e47ad.
+Close, https://github.com/NixOS/nixpkgs/pull/359365 is in.

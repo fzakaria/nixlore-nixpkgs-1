@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] files-cli: 2.13.231 -> 2.13.239
-Date: Mon, 03 Feb 2025 12:24:39 +0000
-Message-ID: <379031.c2630803158@nixpkgs.nixlore.dev>
-In-Reply-To: <379031@nixpkgs.nixlore.dev>
-References: <379031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quisk: 4.2.40 -> 4.2.41
+Date: Mon, 03 Feb 2025 12:24:45 +0000
+Message-ID: <379021.r2589742822@nixpkgs.nixlore.dev>
+In-Reply-To: <379021@nixpkgs.nixlore.dev>
+References: <379021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379031#issuecomment-2630803158
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379021#pullrequestreview-2589742822
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

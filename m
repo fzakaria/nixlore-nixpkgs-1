@@ -1,27 +1,17 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] code-cursor: add darwin
-Date: Mon, 03 Feb 2025 05:09:22 +0000
-Message-ID: <379019.rc1938787615@nixpkgs.nixlore.dev>
-In-Reply-To: <379019.patch.531eaa793a92@nixpkgs.nixlore.dev>
-References: <379019@nixpkgs.nixlore.dev> <379019.patch.531eaa793a92@nixpkgs.nixlore.dev>
+Date: Mon, 03 Feb 2025 05:14:40 +0000
+Message-ID: <379019.c2629984549@nixpkgs.nixlore.dev>
+In-Reply-To: <379019@nixpkgs.nixlore.dev>
+References: <379019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379019#discussion_r1938787615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379019#issuecomment-2629984549
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
-> @@ -5,93 +5,143 @@
-> [...]
->  
-> -  wrappedAppImage = appimageTools.wrapType2 { inherit version pname src; };
-> +  wrappedAppimage = appimageTools.wrapType2 {
-> +    inherit version pname;
-> +    src = source;
-> +  };
->  
-> -  appimageInstall = ''
+@Samasaur1 I appreciate your help with the other PR. The history made it too hard to read for the final review so I'm posting this reworked PR instead.
 
-`appimageInstall` was written as a function in the let block with the idea we would have linux and darwin functions and call them conditionally for the installPhase; it proved better to unify the `installPhase` with conditional content. Ignore the pink removals and read the green additions from here to the end of the install phase.
+@GaetanLepage You're right, the other PR was a mess. This should be easier to follow and -- hopefully -- approve and merge. (It's been nearly two months since @aspauldingcode submitted his original PR that turned into this.)

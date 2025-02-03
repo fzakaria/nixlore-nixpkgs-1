@@ -1,74 +1,50 @@
-From: "augustomelo" <augustomelo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdk: 21.0.5+11 -> 21.0.6+7
-Date: Mon, 03 Feb 2025 13:52:48 +0000
-Message-ID: <379073.c2631067526@nixpkgs.nixlore.dev>
-In-Reply-To: <379073@nixpkgs.nixlore.dev>
-References: <379073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libsForQt5.discover: mark as broken
+Date: Mon, 03 Feb 2025 13:56:37 +0000
+Message-ID: <379103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379073#issuecomment-2631067526
-X-GitHub-Login: augustomelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379103
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried to build this locally, but I am not sure if I am doing it right or if it is a problem with the derivation:
-```
-cd ./nixpkgs/pkgs/development/compilers/openjdk
-nix-build -K -E 'with import <nixpkgs> {}; callPackage ./generic.nix { featureVersion="21"; }'
+## Things done
 
-....
+This has been failing for a while now.
+Let's mark it as broken.
 
-configure: Found potential Boot JDK using configure arguments
-configure: error: The path given by --with-boot-jdk does not contain a valid Boot JDK
-configure: Potential Boot JDK found at /nix/store/9frkwhpmjq9qbx3qm72i0bj8nwy6kxrn-temurin-bin-21.0.4 is not a working JDK; ignoring
-configure: Output from java -version was: #
-# A fatal error has been detected by the Java Runtime Environment:
-#
-#  SIGILL (0x4) at pc=0x0000ffffdfd3fc5c, pid=1045, tid=1046
-#
-# JRE version:  (21.0.4+7) (build )
-# Java VM: OpenJDK 64-Bit Server VM (21.0.4+7-LTS, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, linux-aarch64)
-# Problematic frame:
-# j  java.lang.System.registerNatives()V+0 java.base@21.0.4
-#
-# Core dump will be written. Default location: Core dumps may be processed with "/nix/store/kvqawn2a8n5c5jibjy3ca8bh1fqpq4rb-systemd/lib/systemd/systemd-coredump %P %u %g %s %t %c %h" (or dumping to /build/source/core.1045)
-#
-# An error report file with more information is saved as:
-# /build/source/hs_err_pid1045.log
-[0.025s][warning][os] Loading hsdis library failed
-#
-# The crash happened outside the Java Virtual Machine in native code.
-# See problematic frame for where to report the bug.
-#
-configure exiting with result code 1
-note: keeping build directory '/tmp/nix-build-openjdk-21.0.6+7.drv-2/build'
-error: builder for '/nix/store/drmjrnwylpsfh1qn38nyixapgz2953xb-openjdk-21.0.6+7.drv' failed with exit code 1;
-       last 25 log lines:
-       > checking for --with-macosx-bundle-build-version... 7, default
-       > checking for version string... 21.0.6+7-nixos
-       > configure: Found potential Boot JDK using configure arguments
-       > configure: error: The path given by --with-boot-jdk does not contain a valid Boot JDK
-       > configure: Potential Boot JDK found at /nix/store/9frkwhpmjq9qbx3qm72i0bj8nwy6kxrn-temurin-bin-21.0.4 is not a working JDK; ignoring
-       > configure: Output from java -version was: #
-       > # A fatal error has been detected by the Java Runtime Environment:
-       > #
-       > #  SIGILL (0x4) at pc=0x0000ffffdfd3fc5c, pid=1045, tid=1046
-       > #
-       > # JRE version:  (21.0.4+7) (build )
-       > # Java VM: OpenJDK 64-Bit Server VM (21.0.4+7-LTS, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, linux-aarch64)
-       > # Problematic frame:
-       > # j  java.lang.System.registerNatives()V+0 java.base@21.0.4
-       > #
-       > # Core dump will be written. Default location: Core dumps may be processed with "/nix/store/kvqawn2a8n5c5jibjy3ca8bh1fqpq4rb-systemd/lib/systemd/systemd-coredump %P %u %g %s %t %c %h" (or dumping to /build/source/core.1045)
-       > #
-       > # An error report file with more information is saved as:
-       > # /build/source/hs_err_pid1045.log
-       > [0.025s][warning][os] Loading hsdis library failed
-       > #
-       > # The crash happened outside the Java Virtual Machine in native code.
-       > # See problematic frame for where to report the bug.
-       > #
-       > configure exiting with result code 1
-       For full logs, run 'nix log /nix/store/drmjrnwylpsfh1qn38nyixapgz2953xb-openjdk-21.0.6+7.drv'
-```
+cc @ttuegel @nyanloutre
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379103
+base-commit: cf0e7c1ab2634e89fc2c4ec479609b8250dc0ace

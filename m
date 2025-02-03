@@ -1,30 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.color: 0.2.0 -> 0.3.0
-Date: Mon, 03 Feb 2025 06:07:17 +0000
-Message-ID: <378550.rc1938824774@nixpkgs.nixlore.dev>
-In-Reply-To: <378550.patch.1d6fc3e0b79b@nixpkgs.nixlore.dev>
-References: <378550@nixpkgs.nixlore.dev> <378550.patch.1d6fc3e0b79b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goose-cli: init at 1.0.4
+Date: Mon, 03 Feb 2025 07:13:30 +0000
+Message-ID: <378111.rc1938887763@nixpkgs.nixlore.dev>
+In-Reply-To: <378111.rc1938690516@nixpkgs.nixlore.dev>
+References: <378111@nixpkgs.nixlore.dev> <378111.rc1938690516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378550#discussion_r1938824774
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378111#discussion_r1938887763
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/color/default.nix b/pkgs/development/ocaml-modules/color/default.nix
-> @@ -1,30 +1,36 @@
+> diff --git a/pkgs/by-name/go/goose-cli/package.nix b/pkgs/by-name/go/goose-cli/package.nix
+> @@ -0,0 +1,82 @@
 > [...]
->  }:
->  
->  buildDunePackage rec {
->    pname = "color";
-> -  version = "0.2.0";
-> +  version = "0.3.0";
->  
->    useDune2 = true;
+> +      "--skip=config::base::tests::test_secret_management"
+> +    ]
+> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> +      # Lazy instance has previously been poisoned
+> +      "--skip=jetbrains::tests::test_capabilities"
+> +      "--skip=jetbrains::tests::test_router_creation"
+> +    ];
+> +
 
-```suggestion
-```
-
-Don’t forget to remove this line.
+I'm not sure that `disabledTests` is a thing in `buildRustPackage`.

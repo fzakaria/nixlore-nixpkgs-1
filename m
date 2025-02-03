@@ -1,47 +1,46 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] eliot-tree: use `addBinToPathHook`
-Date: Mon, 03 Feb 2025 21:22:56 +0000
-Message-ID: <379187.patch.df0dc1125db3@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] flye: use `addBinToPathHook`
+Date: Mon, 03 Feb 2025 21:22:57 +0000
+Message-ID: <379187.patch.fbac494ac20f@nixpkgs.nixlore.dev>
 In-Reply-To: <379187@nixpkgs.nixlore.dev>
 References: <379187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379187/commits/df0dc1125db3ffa75eefd99c5ff2618bc53b63f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379187/commits/fbac494ac20f64b97b80d92088eb22eb8588af75
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/el/eliot-tree/package.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/by-name/fl/flye/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/el/eliot-tree/package.nix b/pkgs/by-name/el/eliot-tree/package.nix
-index 3a8c809f933c..637f4af95be0 100644
---- a/pkgs/by-name/el/eliot-tree/package.nix
-+++ b/pkgs/by-name/el/eliot-tree/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   python3Packages,
-   fetchPypi,
+diff --git a/pkgs/by-name/fl/flye/package.nix b/pkgs/by-name/fl/flye/package.nix
+index 443c66488e23..1f7bde7a2aa5 100644
+--- a/pkgs/by-name/fl/flye/package.nix
++++ b/pkgs/by-name/fl/flye/package.nix
+@@ -8,6 +8,7 @@
+   libdeflate,
+   bash,
+   coreutils,
 +  addBinToPathHook,
  }:
  
  python3Packages.buildPythonApplication rec {
-@@ -32,15 +33,11 @@ python3Packages.buildPythonApplication rec {
-   ];
+@@ -54,11 +55,10 @@ python3Packages.buildPythonApplication rec {
  
-   nativeCheckInputs = with python3Packages; [
-+    addBinToPathHook
-     pytestCheckHook
-     testtools
-   ];
+   pythonImportsCheck = [ "flye" ];
  
--  # Tests run eliot-tree in out/bin.
+-  nativeCheckInputs = [ python3Packages.pytestCheckHook ];
+-
 -  preCheck = ''
 -    export PATH=$out/bin:$PATH
 -  '';
--
-   pythonImportsCheck = [ "eliottree" ];
++  nativeCheckInputs = [
++    addBinToPathHook
++    python3Packages.pytestCheckHook
++  ];
  
-   meta = {
+   meta = with lib; {
+     description = "De novo assembler for single molecule sequencing reads using repeat graphs";

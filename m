@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.nptyping
-Date: Mon, 03 Feb 2025 12:02:38 +0000
-Message-ID: <375638.closed.1738584158@nixpkgs.nixlore.dev>
-In-Reply-To: <375638@nixpkgs.nixlore.dev>
-References: <375638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] sdl2-compat: init at 2.30.51
+Date: Mon, 03 Feb 2025 12:07:33 +0000
+Message-ID: <375938.c2630764649@nixpkgs.nixlore.dev>
+In-Reply-To: <375938@nixpkgs.nixlore.dev>
+References: <375938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375638
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938#issuecomment-2630764649
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://github.com/libsdl-org/sdl2-compat/releases/tag/release-2.30.52

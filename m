@@ -1,49 +1,48 @@
 From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] vista-fonts: rename from vistafonts
-Date: Mon, 03 Feb 2025 08:08:12 +0000
-Message-ID: <379048.patch.c98078e81373@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] vista-fonts-chs: rename from vistafonts-chs
+Date: Mon, 03 Feb 2025 08:08:13 +0000
+Message-ID: <379048.patch.7e3f245b3c8a@nixpkgs.nixlore.dev>
 In-Reply-To: <379048@nixpkgs.nixlore.dev>
 References: <379048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379048/commits/c98078e813739fcef438a2299564becc72585fd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379048/commits/7e3f245b3c8a8c67361d293e8ab88489f5c56ed4
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vi/vista-fonts/no-op.conf  |  9 +++++
- pkgs/by-name/vi/vista-fonts/package.nix | 47 +++++++++++++++++++++++++
- pkgs/by-name/vi/vistafonts/no-op.conf   |  9 -----
- pkgs/by-name/vi/vistafonts/package.nix  | 47 -------------------------
- pkgs/top-level/aliases.nix              |  1 +
- 5 files changed, 57 insertions(+), 56 deletions(-)
- create mode 100644 pkgs/by-name/vi/vista-fonts/no-op.conf
- create mode 100644 pkgs/by-name/vi/vista-fonts/package.nix
- delete mode 100644 pkgs/by-name/vi/vistafonts/no-op.conf
- delete mode 100644 pkgs/by-name/vi/vistafonts/package.nix
+ pkgs/by-name/vi/vista-fonts-chs/no-op.conf  |  9 ++++
+ pkgs/by-name/vi/vista-fonts-chs/package.nix | 47 +++++++++++++++++++++
+ pkgs/by-name/vi/vistafonts-chs/no-op.conf   |  9 ----
+ pkgs/by-name/vi/vistafonts-chs/package.nix  | 47 ---------------------
+ 4 files changed, 56 insertions(+), 56 deletions(-)
+ create mode 100644 pkgs/by-name/vi/vista-fonts-chs/no-op.conf
+ create mode 100644 pkgs/by-name/vi/vista-fonts-chs/package.nix
+ delete mode 100644 pkgs/by-name/vi/vistafonts-chs/no-op.conf
+ delete mode 100644 pkgs/by-name/vi/vistafonts-chs/package.nix
 
-diff --git a/pkgs/by-name/vi/vista-fonts/no-op.conf b/pkgs/by-name/vi/vista-fonts/no-op.conf
+diff --git a/pkgs/by-name/vi/vista-fonts-chs/no-op.conf b/pkgs/by-name/vi/vista-fonts-chs/no-op.conf
 new file mode 100644
-index 000000000000..3f8a9b9b5444
+index 000000000000..20d1b49d1580
 --- /dev/null
-+++ b/pkgs/by-name/vi/vista-fonts/no-op.conf
++++ b/pkgs/by-name/vi/vista-fonts-chs/no-op.conf
 @@ -0,0 +1,9 @@
 +<?xml version="1.0" encoding="UTF-8"?>
 +<!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
 +<fontconfig>
 +  <!-- This configuation is intentionally left empty in order to
 +       override any other font package that may wish to set up an
-+       alias for the Microsoft @fontname@ font. If you actually do
++       alias for the @fontname@ font. If you actually do
 +       want to have the alias then please change the priority of that
 +       package; see the Nix manual page for nix-env for details. -->
 +</fontconfig>
-diff --git a/pkgs/by-name/vi/vista-fonts/package.nix b/pkgs/by-name/vi/vista-fonts/package.nix
+diff --git a/pkgs/by-name/vi/vista-fonts-chs/package.nix b/pkgs/by-name/vi/vista-fonts-chs/package.nix
 new file mode 100644
-index 000000000000..d6f88cc17710
+index 000000000000..70491300ea74
 --- /dev/null
-+++ b/pkgs/by-name/vi/vista-fonts/package.nix
++++ b/pkgs/by-name/vi/vista-fonts-chs/package.nix
 @@ -0,0 +1,47 @@
 +{
 +  lib,
@@ -53,49 +52,49 @@ index 000000000000..d6f88cc17710
 +}:
 +
 +stdenvNoCC.mkDerivation {
-+  pname = "vista-fonts";
++  pname = "vista-fonts-chs";
 +  version = "1";
 +
 +  src = fetchurl {
-+    url = "mirror://sourceforge/mscorefonts2/cabs/PowerPointViewer.exe";
-+    sha256 = "07vhjdw8iip7gxk6wvp4myhvbn9619g10j9qvpbzz4ihima57ry4";
++    url = "https://web.archive.org/web/20161221192937if_/http://download.microsoft.com/download/d/6/e/d6e2ff26-5821-4f35-a18b-78c963b1535d/VistaFont_CHS.EXE";
++    # Alternative mirror:
++    # http://www.eeo.cn/download/font/VistaFont_CHS.EXE
++    sha256 = "1qwm30b8aq9piyqv07hv8b5bac9ms40rsdf8pwix5dyk8020i8xi";
 +  };
 +
 +  nativeBuildInputs = [ cabextract ];
 +
 +  unpackPhase = ''
-+    cabextract --lowercase --filter ppviewer.cab $src
-+    cabextract --lowercase --filter '*.TTF' ppviewer.cab
-+    cabextract --lowercase --filter '*.TTC' ppviewer.cab
++    cabextract --lowercase --filter '*.TTF' $src
 +  '';
 +
 +  installPhase = ''
 +    mkdir -p $out/share/fonts/truetype
-+    cp *.ttf *.ttc $out/share/fonts/truetype
++    cp *.ttf $out/share/fonts/truetype
 +
 +    # Set up no-op font configs to override any aliases set up by
 +    # other packages.
 +    mkdir -p $out/etc/fonts/conf.d
-+    for name in Calibri Cambria Candara Consolas Constantia Corbel ; do
-+      substitute ${./no-op.conf} $out/etc/fonts/conf.d/30-''${name,,}.conf \
-+        --subst-var-by fontname $name
-+    done
++    substitute ${./no-op.conf} $out/etc/fonts/conf.d/30-msyahei.conf \
++      --subst-var-by fontname "Microsoft YaHei"
 +  '';
 +
 +  meta = {
-+    description = "Some TrueType fonts from Microsoft Windows Vista (Calibri, Cambria, Candara, Consolas, Constantia, Corbel)";
-+    homepage = "http://www.microsoft.com/typography/ClearTypeFonts.mspx";
-+    license = lib.licenses.unfree; # haven't read the EULA, but we probably can't redistribute these files, so...
++    description = "TrueType fonts from Microsoft Windows Vista For Simplified Chinese (Microsoft YaHei)";
++    homepage = "https://www.microsoft.com/typography/fonts/family.aspx?FID=350";
++    license = lib.licenses.unfree;
++    maintainers = [ lib.maintainers.ChengCat ];
 +
 +    # Set a non-zero priority to allow easy overriding of the
 +    # fontconfig configuration files.
 +    priority = 5;
++    platforms = lib.platforms.all;
 +  };
 +}
-diff --git a/pkgs/by-name/vi/vistafonts/no-op.conf b/pkgs/by-name/vi/vistafonts/no-op.conf
+diff --git a/pkgs/by-name/vi/vistafonts-chs/no-op.conf b/pkgs/by-name/vi/vistafonts-chs/no-op.conf
 deleted file mode 100644
-index 3f8a9b9b5444..000000000000
---- a/pkgs/by-name/vi/vistafonts/no-op.conf
+index 20d1b49d1580..000000000000
+--- a/pkgs/by-name/vi/vistafonts-chs/no-op.conf
 +++ /dev/null
 @@ -1,9 +0,0 @@
 -<?xml version="1.0" encoding="UTF-8"?>
@@ -103,14 +102,14 @@ index 3f8a9b9b5444..000000000000
 -<fontconfig>
 -  <!-- This configuation is intentionally left empty in order to
 -       override any other font package that may wish to set up an
--       alias for the Microsoft @fontname@ font. If you actually do
+-       alias for the @fontname@ font. If you actually do
 -       want to have the alias then please change the priority of that
 -       package; see the Nix manual page for nix-env for details. -->
 -</fontconfig>
-diff --git a/pkgs/by-name/vi/vistafonts/package.nix b/pkgs/by-name/vi/vistafonts/package.nix
+diff --git a/pkgs/by-name/vi/vistafonts-chs/package.nix b/pkgs/by-name/vi/vistafonts-chs/package.nix
 deleted file mode 100644
-index d6f88cc17710..000000000000
---- a/pkgs/by-name/vi/vistafonts/package.nix
+index 70491300ea74..000000000000
+--- a/pkgs/by-name/vi/vistafonts-chs/package.nix
 +++ /dev/null
 @@ -1,47 +0,0 @@
 -{
@@ -121,54 +120,42 @@ index d6f88cc17710..000000000000
 -}:
 -
 -stdenvNoCC.mkDerivation {
--  pname = "vista-fonts";
+-  pname = "vista-fonts-chs";
 -  version = "1";
 -
 -  src = fetchurl {
--    url = "mirror://sourceforge/mscorefonts2/cabs/PowerPointViewer.exe";
--    sha256 = "07vhjdw8iip7gxk6wvp4myhvbn9619g10j9qvpbzz4ihima57ry4";
+-    url = "https://web.archive.org/web/20161221192937if_/http://download.microsoft.com/download/d/6/e/d6e2ff26-5821-4f35-a18b-78c963b1535d/VistaFont_CHS.EXE";
+-    # Alternative mirror:
+-    # http://www.eeo.cn/download/font/VistaFont_CHS.EXE
+-    sha256 = "1qwm30b8aq9piyqv07hv8b5bac9ms40rsdf8pwix5dyk8020i8xi";
 -  };
 -
 -  nativeBuildInputs = [ cabextract ];
 -
 -  unpackPhase = ''
--    cabextract --lowercase --filter ppviewer.cab $src
--    cabextract --lowercase --filter '*.TTF' ppviewer.cab
--    cabextract --lowercase --filter '*.TTC' ppviewer.cab
+-    cabextract --lowercase --filter '*.TTF' $src
 -  '';
 -
 -  installPhase = ''
 -    mkdir -p $out/share/fonts/truetype
--    cp *.ttf *.ttc $out/share/fonts/truetype
+-    cp *.ttf $out/share/fonts/truetype
 -
 -    # Set up no-op font configs to override any aliases set up by
 -    # other packages.
 -    mkdir -p $out/etc/fonts/conf.d
--    for name in Calibri Cambria Candara Consolas Constantia Corbel ; do
--      substitute ${./no-op.conf} $out/etc/fonts/conf.d/30-''${name,,}.conf \
--        --subst-var-by fontname $name
--    done
+-    substitute ${./no-op.conf} $out/etc/fonts/conf.d/30-msyahei.conf \
+-      --subst-var-by fontname "Microsoft YaHei"
 -  '';
 -
 -  meta = {
--    description = "Some TrueType fonts from Microsoft Windows Vista (Calibri, Cambria, Candara, Consolas, Constantia, Corbel)";
--    homepage = "http://www.microsoft.com/typography/ClearTypeFonts.mspx";
--    license = lib.licenses.unfree; # haven't read the EULA, but we probably can't redistribute these files, so...
+-    description = "TrueType fonts from Microsoft Windows Vista For Simplified Chinese (Microsoft YaHei)";
+-    homepage = "https://www.microsoft.com/typography/fonts/family.aspx?FID=350";
+-    license = lib.licenses.unfree;
+-    maintainers = [ lib.maintainers.ChengCat ];
 -
 -    # Set a non-zero priority to allow easy overriding of the
 -    # fontconfig configuration files.
 -    priority = 5;
+-    platforms = lib.platforms.all;
 -  };
 -}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 403a59eaad18..473f8667de85 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1482,6 +1482,7 @@ mapAliases {
-   viper4linux-gui = throw "'viper4linux-gui' was removed as it is broken and not maintained upstream"; # Added 2024-12-16
-   viper4linux = throw "'viper4linux' was removed as it is broken and not maintained upstream"; # Added 2024-12-16
-   virtscreen = throw "'virtscreen' has been removed, as it was broken and unmaintained"; # Added 2024-10-17
-+  vistafonts = vista-fonts; # Added 2025-02-03
-   vkBasalt = vkbasalt; # Added 2022-11-22
-   vkdt-wayland = vkdt; # Added 2024-04-19
-   void = throw "'void' has been removed due to lack of upstream maintenance"; # Added 2025-01-25

@@ -1,49 +1,96 @@
-From: "2hexed" <2hexed@users.noreply.github.com>
+From: "nick" <twohexed@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/picom: update configuration format
-Date: Mon, 03 Feb 2025 18:19:48 +0000
-Message-ID: <379151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Update picom.nix
+Date: Mon, 03 Feb 2025 18:19:49 +0000
+Message-ID: <379151.patch.aef449e421c7@nixpkgs.nixlore.dev>
+In-Reply-To: <379151@nixpkgs.nixlore.dev>
+References: <379151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379151/commits/aef449e421c7ea840b833e241a90be60cc36d07e
 X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, there is no way to configure picom's options via `()`, which is required when working with "rules" or "animations"; This PR resolves that issue along with a few code optimizations
-
-Feel free to propose edits I'll be sure to read them and make changes accordingly; Thanks!
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Adding conditions for `()` and a few code changes
 ---
+ nixos/modules/services/x11/picom.nix | 65 ++++++++++++++--------------
+ 1 file changed, 33 insertions(+), 32 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379151
-base-commit: c1a8aafda762958faef1721cd83ba9e4968f1198
+diff --git a/nixos/modules/services/x11/picom.nix b/nixos/modules/services/x11/picom.nix
+index e75ec5c2019f..6231178014cb 100644
+--- a/nixos/modules/services/x11/picom.nix
++++ b/nixos/modules/services/x11/picom.nix
+@@ -20,39 +20,40 @@ let
+ 
+   mkDefaultAttrs = mapAttrs (n: v: mkDefault v);
+ 
+-  # Basically a tinkered lib.generators.mkKeyValueDefault
+-  # It either serializes a top-level definition "key: { values };"
+-  # or an expression "key = { values };"
+-  mkAttrsString =
+-    top:
+-    mapAttrsToList (
+-      k: v:
+-      let
+-        sep = if (top && isAttrs v) then ":" else "=";
++  mkAttrsString = 
++    top: toList:
++      mapAttrsToList (
++        k: v: 
++        let
++          sep =
++            if (top && isAttrs v)
++            then ": "
++            else " = ";
+       in
+-      "${escape [ sep ] k}${sep}${mkValueString v};"
+-    );
+-
+-  # This serializes a Nix expression to the libconfig format.
+-  mkValueString =
+-    v:
+-    if types.bool.check v then
+-      boolToString v
+-    else if types.int.check v then
+-      toString v
+-    else if types.float.check v then
+-      toString v
+-    else if types.str.check v then
+-      "\"${escape [ "\"" ] v}\""
+-    else if builtins.isList v then
+-      "[ ${concatMapStringsSep " , " mkValueString v} ]"
+-    else if types.attrs.check v then
+-      "{ ${concatStringsSep " " (mkAttrsString false v)} }"
+-    else
+-      throw ''
+-        invalid expression used in option services.picom.settings:
+-        ${v}
+-      '';
++        "${escape [sep] k}${sep}${mkValueString toList v};"
++      );
++
++    # This serializes a Nix expression to the libconfig format.
++    mkValueString = top: v:
++      if types.bool.check v then 
++        boolToString v
++      else if types.int.check v then
++        toString v
++      else if types.float.check v then
++        toString v
++      else if types.str.check v then
++        ''"${escape [''"''] v}"''
++      else if (builtins.isList v && top) then
++        "( ${concatMapStringsSep " ,\n" (mkValueString false) v} )" # it's LIST according to libconfig settings (ARRAY!=LIST)
++      else if (builtins.isList v && (!top)) then
++        "[ ${concatMapStringsSep " , " (mkValueString false) v} ]" # it's ARRAY according to libconfig settings (ARRAY!=LIST)
++      else if types.attrs.check v then
++        "{ ${concatStringsSep "\n" (mkAttrsString false false v)} }"
++      else
++        throw ''
++          invalid expression used in option services.picom.settings:
++          ${v}
++        '';
+ 
+   toConf = attrs: concatStringsSep "\n" (mkAttrsString true cfg.settings);
+ 

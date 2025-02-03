@@ -1,15 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman-desktop: 1.13.2 -> 1.16.2
-Date: Mon, 03 Feb 2025 21:33:04 +0000
-Message-ID: <379002.c2632124100@nixpkgs.nixlore.dev>
-In-Reply-To: <379002@nixpkgs.nixlore.dev>
-References: <379002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-s3: 0.16.2 -> 0.16.3
+Date: Mon, 03 Feb 2025 22:41:31 +0000
+Message-ID: <378996.r2591303500@nixpkgs.nixlore.dev>
+In-Reply-To: <378996@nixpkgs.nixlore.dev>
+References: <378996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379002#issuecomment-2632124100
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378996#pullrequestreview-2591303500
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah now I understand what you meant! (PR as in a thing on GitHub). I guess I'm obtuse. :) Will do.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

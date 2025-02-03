@@ -1,12 +1,12 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/rss-bridge: add package option
-Date: Mon, 03 Feb 2025 21:27:17 +0000
-Message-ID: <379189.patch.b8735ce2549f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/rss-bridge: add webserver option
+Date: Mon, 03 Feb 2025 21:27:18 +0000
+Message-ID: <379189.patch.3cade1b5aca8@nixpkgs.nixlore.dev>
 In-Reply-To: <379189@nixpkgs.nixlore.dev>
 References: <379189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379189/commits/b8735ce2549f8a8c6a7fc09a03f38de83dea7136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379189/commits/3cade1b5aca8637714c8705d05d31b1ed9aebfec
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,50 +14,107 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Zitrone <general@dev.quantenzitrone.eu>
 ---
- nixos/doc/manual/release-notes/rl-2505.section.md | 2 ++
- nixos/modules/services/web-apps/rss-bridge.nix    | 5 ++++-
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ .../manual/release-notes/rl-2505.section.md   |  2 +-
+ .../modules/services/web-apps/rss-bridge.nix  | 41 +++++++++++++++----
+ 2 files changed, 35 insertions(+), 8 deletions(-)
 
 diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index 37dab65d2eba..cbd051dbeb54 100644
+index cbd051dbeb54..6e0951a1ed2b 100644
 --- a/nixos/doc/manual/release-notes/rl-2505.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -463,6 +463,8 @@
+@@ -463,7 +463,7 @@
  
  - `networking.wireguard` now has an optional networkd backend. It is enabled by default when `networking.useNetworkd` is enabled, and it can be enabled alongside scripted networking with `networking.wireguard.useNetworkd`. Some `networking.wireguard` options have slightly different behavior with the networkd and script-based backends, documented in each option.
  
-+- `services.rss-bridge` now has a `package` option.
-+
+-- `services.rss-bridge` now has a `package` option.
++- `services.rss-bridge` now has a `package` option as well as support for `caddy` as reverse proxy.
+ 
  - `services.avahi.ipv6` now defaults to true.
  
- - The Home Assistant module has new options {option}`services.home-assistant.blueprints.automation`, `services.home-assistant.blueprints.script`, and {option}`services.home-assistant.blueprints.template` that allow for the declarative installation of [blueprints](https://www.home-assistant.io/docs/blueprint/) into the appropriate configuration directories.
 diff --git a/nixos/modules/services/web-apps/rss-bridge.nix b/nixos/modules/services/web-apps/rss-bridge.nix
-index 3e0ff0207f63..fff760b0199b 100644
+index fff760b0199b..d847f6005309 100644
 --- a/nixos/modules/services/web-apps/rss-bridge.nix
 +++ b/nixos/modules/services/web-apps/rss-bridge.nix
-@@ -11,6 +11,7 @@ let
-     mkEnableOption
-     mkIf
-     mkOption
-+    mkPackageOption
-     mkRenamedOptionModule
-     types
-     ;
-@@ -74,6 +75,8 @@ in
+@@ -18,7 +18,6 @@ let
+ 
+   cfg = config.services.rss-bridge;
+ 
+-
+   cfgEnv = lib.pipe cfg.config [
+     (lib.mapAttrsRecursive (
+       path: value:
+@@ -61,17 +60,19 @@ in
+ 
+       user = mkOption {
+         type = types.str;
+-        default = "nginx";
++        default = if cfg.webserver == null then "rss-bridge" else cfg.webserver;
++        defaultText = "{option}`config.services.rss-bridge.webserver` or \"rss-bridge\"";
+         description = ''
+-          User account under which both the service and the web-application run.
++          The user account under which both the service and the web application run.
          '';
        };
  
-+      package = mkPackageOption pkgs "rss-bridge" { };
-+
-       pool = mkOption {
+       group = mkOption {
+         type = types.str;
+-        default = "nginx";
++        default = if cfg.webserver == null then "rss-bridge" else cfg.webserver;
++        defaultText = "{option}`config.services.rss-bridge.webserver` or \"rss-bridge\"";
+         description = ''
+-          Group under which the web-application run.
++          The group under which the web application runs.
+         '';
+       };
+ 
+@@ -99,7 +100,20 @@ in
          type = types.nullOr types.str;
          default = "rss-bridge";
-@@ -173,7 +176,7 @@ in
+         description = ''
+-          Name of the nginx virtualhost to use and setup. If null, do not setup any virtualhost.
++          Name of the nginx or caddy virtualhost to use and setup. If null, do not setup any virtualhost.
++        '';
++      };
++
++      webserver = mkOption {
++        type = types.nullOr (
++          types.enum [
++            "nginx"
++            "caddy"
++          ]
++        );
++        default = "nginx";
++        description = ''
++          Type of virtualhost to use and setup. If null, do not setup any virtualhost.
+         '';
+       };
+ 
+@@ -172,7 +186,7 @@ in
+       };
+     };
+ 
+-    services.nginx = mkIf (cfg.virtualHost != null) {
++    services.nginx = mkIf (cfg.virtualHost != null && cfg.webserver == "nginx") {
        enable = true;
        virtualHosts = {
          ${cfg.virtualHost} = {
--          root = "${pkgs.rss-bridge}";
-+          root = "${cfg.package}";
+@@ -194,6 +208,19 @@ in
+         };
+       };
+     };
++
++    services.caddy = mkIf (cfg.virtualHost != null && cfg.webserver == "caddy") {
++      enable = true;
++      virtualHosts.${cfg.virtualHost} = {
++        extraConfig = ''
++          root * ${cfg.package}
++          file_server
++          php_fastcgi unix/${config.services.phpfpm.pools.${cfg.pool}.socket} {
++          ${lib.concatStringsSep "\n" (lib.mapAttrsToList (n: v: "  env ${n} \"${v}\"") cfgEnv)}
++          }
++        '';
++      };
++    };
+   };
  
-           locations."/" = {
-             tryFiles = "$uri /index.php$is_args$args";
+   meta.maintainers = with lib.maintainers; [ quantenzitrone ];

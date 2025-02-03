@@ -1,65 +1,56 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "edgar-vincent" <edgar-vincent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tclPackages.tcl-opencl: init at 0.8
-Date: Mon, 03 Feb 2025 21:54:38 +0000
-Message-ID: <379191.patch.a89ed9e7ebe3@nixpkgs.nixlore.dev>
-In-Reply-To: <379191@nixpkgs.nixlore.dev>
-References: <379191@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_pamix_1.6_=E2=86=92_2.0?=
+Date: Mon, 03 Feb 2025 21:54:39 +0000
+Message-ID: <379192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379191/commits/a89ed9e7ebe33912c863a0dbc42d80eae79f88c1
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379192
+X-GitHub-Login: edgar-vincent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/tc/tcl-opencl/package.nix         | 40 +++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/development/tcl-modules/by-name/tc/tcl-opencl/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/development/tcl-modules/by-name/tc/tcl-opencl/package.nix b/pkgs/development/tcl-modules/by-name/tc/tcl-opencl/package.nix
-new file mode 100644
-index 000000000000..8113529518f7
---- /dev/null
-+++ b/pkgs/development/tcl-modules/by-name/tc/tcl-opencl/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  mkTclDerivation,
-+  fetchFromGitHub,
-+  opencl-headers,
-+  ocl-icd,
-+  vectcl,
-+}:
-+
-+mkTclDerivation rec {
-+  pname = "tcl-opencl";
-+  version = "0.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "ray2501";
-+    repo = "tcl-opencl";
-+    tag = version;
-+    hash = "sha256-nVqHWP6YbWbOAJsz0+4xYkOW3zWVmwhOI421Ak+8E3Q=";
-+  };
-+
-+  buildInputs = [
-+    ocl-icd
-+    opencl-headers
-+  ];
-+
-+  propagatedBuildInputs = [
-+    vectcl
-+  ];
-+
-+  configureFlags = [
-+    "--with-vectcl=${vectcl}/lib/vectcl${vectcl.version}"
-+  ];
-+
-+  meta = {
-+    homepage = "https://github.com/ray2501/tcl-opencl";
-+    description = "Tcl extension for OpenCL";
-+    maintainers = with lib.maintainers; [ fgaz ];
-+    license = lib.licenses.mit;
-+  };
-+}
+- Unstable (25.05)
+
+### Package name
+
+pamix
+
+### Upstream version
+
+2.0
+
+### Nixpkgs version
+
+1.6
+
+### Changelog
+
+_No response_
+
+### Notify maintainers
+
+@ericsagnes 
+Thanks a lot!
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/379192

@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netexec: 1.1.0-unstable-2024-01-15 -> 1.3.0
-Date: Mon, 03 Feb 2025 20:07:27 +0000
-Message-ID: <371296.merged.1738613247@nixpkgs.nixlore.dev>
-In-Reply-To: <371296@nixpkgs.nixlore.dev>
-References: <371296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.peblar: init at 0.3.3
+Date: Mon, 03 Feb 2025 23:30:55 +0000
+Message-ID: <371229.c2632411085@nixpkgs.nixlore.dev>
+In-Reply-To: <371229@nixpkgs.nixlore.dev>
+References: <371229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371296
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371229#issuecomment-2632411085
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a549e8fd0f3a7e64570e3f9bb6eda7376940009.
+Home Assistant 2025.1.4 pins version 0.4.0

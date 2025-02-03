@@ -1,33 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nipsy" <nipsy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.peblar: init at 0.3.3
-Date: Mon, 03 Feb 2025 02:45:08 +0000
-Message-ID: <371229.c2629774034@nixpkgs.nixlore.dev>
-In-Reply-To: <371229@nixpkgs.nixlore.dev>
-References: <371229@nixpkgs.nixlore.dev>
+Subject: Re: Steam: Game "Lost But Found" has no audio
+Date: Mon, 03 Feb 2025 19:25:51 +0000
+Message-ID: <371413.c2631880466@nixpkgs.nixlore.dev>
+In-Reply-To: <371413@nixpkgs.nixlore.dev>
+References: <371413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371229#issuecomment-2629774034
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371413#issuecomment-2631880466
+X-GitHub-Login: nipsy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I'm going to add to this report to say I'm having a similar no audio device problem for No Man's Sky under NixOS and Steam.  I can confirm the game also has working sound under SteamOS on a Steam Deck and it had working sound on the same hardware where it is currently failing when I was running Debian previously.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+No amount of changing the default sound card device (I have several on the system) via either pavucontrol or pwvucontrol seems to make any difference.  No audio output is ever created in Pipewire via any mechanism that is visible, even in qpwgraph.  I tried enabling PROTON_LOG=1 but didn't see anything particularly useful related to the sound device.  I also tried uninstalling and reinstalling the game under Steam to no avail.
 
-Command: `nixpkgs-review pr 371229`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- home-assistant-component-tests.peblar
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.peblar
-- python312Packages.peblar.dist
-- python313Packages.peblar
-- python313Packages.peblar.dist
+Other Proton based games are running fine with sound on this same NixOS/Steam installation.  I've tried a few different Proton versions also, including GE, but it's like the game engine never attempts to even initialize the sound device in any way on my system now for whatever reason.

@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.qbusmqttapi: init at 1.2.4
-Date: Mon, 03 Feb 2025 18:45:36 +0000
-Message-ID: <378917.merged.1738608336@nixpkgs.nixlore.dev>
-In-Reply-To: <378917@nixpkgs.nixlore.dev>
-References: <378917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.igloohome-api: init at 0.1.0
+Date: Mon, 03 Feb 2025 18:46:31 +0000
+Message-ID: <378916.merged.1738608391@nixpkgs.nixlore.dev>
+In-Reply-To: <378916@nixpkgs.nixlore.dev>
+References: <378916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378916
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21e1ef3762d14728b1d5c816ff800caf43b3cbd6.
+Merged into master as 4168a39d3f9a8116573f7ed8cf6e37b4bacea9fc.

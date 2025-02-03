@@ -1,23 +1,15 @@
-From: "Pablo1107" <Pablo1107@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shell-gpt: add litellm in propagatedBuildInputs
-Date: Mon, 03 Feb 2025 21:55:01 +0000
-Message-ID: <377205.c2632173402@nixpkgs.nixlore.dev>
-In-Reply-To: <377205@nixpkgs.nixlore.dev>
-References: <377205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPython*: Enable direct attribute overriding via overrideAttrs (the staging ones)
+Date: Mon, 03 Feb 2025 22:23:23 +0000
+Message-ID: <377057.c2632284911@nixpkgs.nixlore.dev>
+In-Reply-To: <377057@nixpkgs.nixlore.dev>
+References: <377057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377205#issuecomment-2632173402
-X-GitHub-Login: Pablo1107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377057#issuecomment-2632284911
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The only issue I got when adding this dependency is that now any execution leads to this warning:
-> 
-> ```
-> /nix/store/faick5k40f2g3210clyk7sfb8wn71s6s-python3.12-pydantic-2.10.3/lib/python3.12/site-packages/pydantic/_internal/_config.py:345: UserWarning: Valid config keys have changed in V2:
-> * 'fields' has been removed
->   warnings.warn(message, UserWarning)
-> ```
-
-@wd15 wondering if you know why this warning occurs, maybe we have to use another version of the dep to avoid having this?
+Amended the commit with no changes to force re-running of GitHub Action checks.

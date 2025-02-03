@@ -1,17 +1,27 @@
-From: "ncaq" <ncaq@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `haskellPackages.postgresql-libpq-configure`
-Date: Mon, 03 Feb 2025 07:13:55 +0000
-Message-ID: <370138.c2630144138@nixpkgs.nixlore.dev>
-In-Reply-To: <370138@nixpkgs.nixlore.dev>
-References: <370138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: implement a secret vars store in nixpkgs
+Date: Mon, 03 Feb 2025 10:35:15 +0000
+Message-ID: <370444.rc1939154758@nixpkgs.nixlore.dev>
+In-Reply-To: <370444.rc1929714155@nixpkgs.nixlore.dev>
+References: <370444@nixpkgs.nixlore.dev> <370444.rc1929714155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370138#issuecomment-2630144138
-X-GitHub-Login: ncaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370444#discussion_r1939154758
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have found workarounds written by others, but ultimately I think this is a problem that needs to be resolved upstream.
+> diff --git a/nixos/modules/system/vars/options.nix b/nixos/modules/system/vars/options.nix
+> @@ -0,0 +1,184 @@
+> [...]
+> +                      default = generator.config.name;
+> +                      defaultText = "Name of the generator";
+> +                    };
+> +                    deploy = lib.mkOption {
+> +                      description = ''
+> +                        Whether the file should be deployed to the target machine.
+> +
+> +                        Enable this if the generated file is only used as an input to other generators.
 
-[`postgresql-libpq` 0.10.2.0 or higher won't build - where's the fix go? · Issue #2281 · input-output-hk/haskell.nix](https://github.com/input-output-hk/haskell.nix/issues/2281)
+https://github.com/NixOS/nixpkgs/pull/370444/files#diff-fd4c91fd302760b673b3e9b6c8d3474f0ae371005b6be1baff552d0aa7ffe223R639-R640

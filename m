@@ -1,15 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.milc: 1.8.0 -> 1.9.1
-Date: Mon, 03 Feb 2025 22:01:34 +0000
-Message-ID: <375387.merged.1738620094@nixpkgs.nixlore.dev>
-In-Reply-To: <375387@nixpkgs.nixlore.dev>
-References: <375387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.firebase-admin: init at 6.6.0
+Date: Mon, 03 Feb 2025 23:11:32 +0000
+Message-ID: <375130.rc1940250915@nixpkgs.nixlore.dev>
+In-Reply-To: <375130.patch.8cae4b0d6959@nixpkgs.nixlore.dev>
+References: <375130@nixpkgs.nixlore.dev> <375130.patch.8cae4b0d6959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375387
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375130#discussion_r1940250915
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41cd2a221f5d6bd320de81c9b8f767aa577392eb.
+> diff --git a/pkgs/development/python-modules/firebase-admin/default.nix b/pkgs/development/python-modules/firebase-admin/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    pytest-localserver
+> +    pytest-mock
+> +  ];
+> +
+> +  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [ "test_port_getter" ];
+
+```suggestion
+  __darwinAllowLocalNetworking = true;
+```
+Try this maybe...

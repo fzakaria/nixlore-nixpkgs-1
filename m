@@ -1,17 +1,22 @@
-From: "cureforpain" <cureforpain@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twitch-hls-client: useFetchCargoVendor
-Date: Mon, 03 Feb 2025 16:38:35 +0000
-Message-ID: <379122.r2590465732@nixpkgs.nixlore.dev>
-In-Reply-To: <379122@nixpkgs.nixlore.dev>
-References: <379122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.manga-ocr: fix definition
+Date: Mon, 03 Feb 2025 16:40:06 +0000
+Message-ID: <379092.rc1939702220@nixpkgs.nixlore.dev>
+In-Reply-To: <379092.patch.706812ad06f7@nixpkgs.nixlore.dev>
+References: <379092@nixpkgs.nixlore.dev> <379092.patch.706812ad06f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379122#pullrequestreview-2590465732
-X-GitHub-Login: cureforpain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379092#discussion_r1939702220
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/manga-ocr/default.nix b/pkgs/development/python-modules/manga-ocr/default.nix
+> @@ -1,15 +1,25 @@
+>  {
+>    lib,
+>    fetchFromGitHub,
+> -  python3Packages,
 
-Reviewed-by: cureforpain <cureforpain@users.noreply.github.com>
+That should not have been merged in the first place 😅

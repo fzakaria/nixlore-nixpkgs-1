@@ -1,21 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] leo-lang: init at 3.4.0
-Date: Mon, 03 Feb 2025 15:21:19 +0000
-Message-ID: <378105.c2631310898@nixpkgs.nixlore.dev>
-In-Reply-To: <378105@nixpkgs.nixlore.dev>
-References: <378105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparse: move to by-name and modernize
+Date: Mon, 03 Feb 2025 16:24:58 +0000
+Message-ID: <378371.r2590431558@nixpkgs.nixlore.dev>
+In-Reply-To: <378371@nixpkgs.nixlore.dev>
+References: <378371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378105#issuecomment-2631310898
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378371#pullrequestreview-2590431558
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could clone the leo project, and edit this part:
+Approved.
 
-https://github.com/ProvableHQ/leo/blob/v2.4.1/leo/cli/helpers/updater.rs#L61-L76
-
-to just `Err(CliError::cli_runtime_error("package must be updated via Nix"))`
-
-And put that as a patch here.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

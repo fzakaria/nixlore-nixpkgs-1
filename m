@@ -1,15 +1,26 @@
-From: "michaelglass" <michaelglass@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mydumper: ignore pre-release versions when auto updating
-Date: Mon, 03 Feb 2025 11:40:06 +0000
-Message-ID: <377338.c2630706708@nixpkgs.nixlore.dev>
-In-Reply-To: <377338@nixpkgs.nixlore.dev>
-References: <377338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2025.1.6 -> 2025.2.0
+Date: Mon, 03 Feb 2025 13:32:15 +0000
+Message-ID: <377397.c2631017951@nixpkgs.nixlore.dev>
+In-Reply-To: <377397@nixpkgs.nixlore.dev>
+References: <377397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377338#issuecomment-2630706708
-X-GitHub-Login: michaelglass
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377397#issuecomment-2631017951
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Izorkin does this make sense?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377397`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mise

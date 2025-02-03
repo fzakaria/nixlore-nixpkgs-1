@@ -1,17 +1,15 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshx, sshx-server: 0.2.4 -> 0.3.1
-Date: Mon, 03 Feb 2025 04:30:31 +0000
-Message-ID: <378932.r2588882868@nixpkgs.nixlore.dev>
-In-Reply-To: <378932@nixpkgs.nixlore.dev>
-References: <378932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: make version, rev, url and hash overrideable
+Date: Mon, 03 Feb 2025 06:15:57 +0000
+Message-ID: <378810.c2630064934@nixpkgs.nixlore.dev>
+In-Reply-To: <378810@nixpkgs.nixlore.dev>
+References: <378810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378932#pullrequestreview-2588882868
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378810#issuecomment-2630064934
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pinpox <pinpox@users.noreply.github.com>
+So, the good folks keep switching their URL around on us. It's a bit gross, but perhaps if we let you set the URL and hash?

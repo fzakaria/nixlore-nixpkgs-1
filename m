@@ -1,15 +1,32 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.camlp5:_8.03.00_=E2=86=92_8.03.01?=
-Date: Mon, 03 Feb 2025 06:01:33 +0000
-Message-ID: <377220.merged.1738562493@nixpkgs.nixlore.dev>
-In-Reply-To: <377220@nixpkgs.nixlore.dev>
-References: <377220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shader-slang: 2025.3.1 -> 2025.4
+Date: Mon, 03 Feb 2025 06:21:18 +0000
+Message-ID: <377433.c2630071293@nixpkgs.nixlore.dev>
+In-Reply-To: <377433@nixpkgs.nixlore.dev>
+References: <377433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377220
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377433#issuecomment-2630071293
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f92809dc01c301887f84bf380641c3710e049002.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377433`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- shader-slang
+- shader-slang.debug
+- shader-slang.dev
+- shader-slang.doc
+
+#### Comments
+Looks good to me.

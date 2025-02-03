@@ -1,41 +1,30 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] httpyac: init at 6.16.6
-Date: Mon, 03 Feb 2025 12:34:06 +0000
-Message-ID: <379077.rc1939304577@nixpkgs.nixlore.dev>
-In-Reply-To: <379077.patch.0134964957b9@nixpkgs.nixlore.dev>
-References: <379077@nixpkgs.nixlore.dev> <379077.patch.0134964957b9@nixpkgs.nixlore.dev>
+Date: Mon, 03 Feb 2025 12:34:34 +0000
+Message-ID: <379077.rc1939305196@nixpkgs.nixlore.dev>
+In-Reply-To: <379077.patch.e27259d985d2@nixpkgs.nixlore.dev>
+References: <379077@nixpkgs.nixlore.dev> <379077.patch.e27259d985d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379077#discussion_r1939304577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379077#discussion_r1939305196
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ht/httpyac/package.nix b/pkgs/by-name/ht/httpyac/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    repo = "httpyac";
-> +    tag = version;
-> +    hash = "sha256-JsrGoUZKo5/qjH+GKm5FBY19NE6KN7NhLpPvM8Cw97U=";
-> +  };
+> diff --git a/pkgs/applications/editors/vscode/extensions/anweber.vscode-httpyac/default.nix b/pkgs/applications/editors/vscode/extensions/anweber.vscode-httpyac/default.nix
+> @@ -0,0 +1,28 @@
+> +{
+> +  lib,
+> +  vscode-utils,
+> +  httpyac,
+> +}:
 > +
-> +  npmDepsHash = "sha256-08RJ1lLIaTXi3JHGIFR44GbEqOGez7+VFQGlejZqgAI=";
-> +
-> +  meta = {
+> +let
+> +  tag = "6.16.6";
 
 ```suggestion
-  npmDepsHash = "sha256-08RJ1lLIaTXi3JHGIFR44GbEqOGez7+VFQGlejZqgAI=";
-
-  nativeInstallCheckInputs = [
-    versionCheckHook
-  ];
-  versionCheckProgramArg = [ "--version" ];
-  doInstallCheck = true;
-
-  passthru = {
-    updateScript = nix-update-script { };
-  };
-
-  meta = {
+  tag = "6.16.6";
 ```
+Why not `version` ?
+(obviously not a big deal)

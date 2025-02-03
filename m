@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcv-rack: 2.5.1 -> 2.6.0
-Date: Mon, 03 Feb 2025 09:00:06 +0000
-Message-ID: <377605.merged.1738573206@nixpkgs.nixlore.dev>
-In-Reply-To: <377605@nixpkgs.nixlore.dev>
-References: <377605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mlt:Add GDK and pango
+Date: Mon, 03 Feb 2025 09:40:06 +0000
+Message-ID: <377764.c2630431014@nixpkgs.nixlore.dev>
+In-Reply-To: <377764@nixpkgs.nixlore.dev>
+References: <377764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377605
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377764#issuecomment-2630431014
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a429a7a0adf2f73616f00a49e9b722f5b9518111.
+Thank you. (You don't need to merge master until conflicts emerge, and then it's rather recommended to rebase instead.)
+
+Maybe the other applications (flowblade hikounomizu kdenlive krita synfigstudio) depending on mlt need to be checked additionally. The impact on darwin is also out of my scope.

@@ -1,88 +1,49 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] code-cursor: add darwin to update.sh
-Date: Mon, 03 Feb 2025 04:56:57 +0000
-Message-ID: <379019.patch.531eaa793a92@nixpkgs.nixlore.dev>
-In-Reply-To: <379019@nixpkgs.nixlore.dev>
-References: <379019@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aldente: 1.29 -> 1.30
+Date: Mon, 03 Feb 2025 05:03:12 +0000
+Message-ID: <379020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379019/commits/531eaa793a9247ea9e89f7f630b29ac22735f9cb
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379020
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/code-cursor/package.nix | 52 +++++++++++++++++--------
- 1 file changed, 35 insertions(+), 17 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
-index f895e91a9973..690f3b019ba8 100644
---- a/pkgs/by-name/co/code-cursor/package.nix
-+++ b/pkgs/by-name/co/code-cursor/package.nix
-@@ -100,30 +100,48 @@ stdenvNoCC.mkDerivation {
-     inherit sources;
-     updateScript = writeScript "update.sh" ''
-       #!/usr/bin/env nix-shell
--      #!nix-shell -i bash -p curl yq coreutils gnused common-updater-scripts
-+      #!nix-shell -i bash -p curl yq coreutils gnused trurl common-updater-scripts
-       set -eu -o pipefail
-+
-       baseUrl="https://download.todesktop.com/230313mzl4w4u92"
-       latestLinux="$(curl -s $baseUrl/latest-linux.yml)"
--      version="$(echo "$latestLinux" | yq -r .version)"
--      filename="$(echo "$latestLinux" | yq -r '.files[] | .url | select(. | endswith(".AppImage"))')"
--      linuxStem="$(echo "$filename" | sed -E s/^\(cursor-.+-build-.*\)-.+$/\\1/)"
-+      latestDarwin="$(curl -s $baseUrl/latest-mac.yml)"
-+      linuxVersion="$(echo "$latestLinux" | yq -r .version)"
- 
-       currentVersion=$(nix-instantiate --eval -E "with import ./. {}; code-cursor.version or (lib.getVersion code-cursor)" | tr -d '"')
- 
--      if [[ "$version" != "$currentVersion" ]]; then
--        for platform in "x86_64-linux" "aarch64-linux"; do
--          if [ $platform = "x86_64-linux" ]; then
--            url="$baseUrl/$linuxStem-x86_64.AppImage"
--          elif [ $platform = "aarch64-linux" ]; then
--            url="$baseUrl/$linuxStem-arm64.AppImage"
--          else
--            echo "Unsupported platform: $platform"
--            exit 1
-+      if [[ "$linuxVersion" != "$currentVersion" ]]; then
-+          darwinVersion="$(echo "$latestDarwin" | yq -r .version)"
-+          if [ "$linuxVersion" != "$darwinVersion" ]; then
-+              echo "Linux version ($linuxVersion) and Darwin version ($darwinVersion) do not match"
-+              exit 1
-           fi
--
--          hash=$(nix-hash --to-sri --type sha256 "$(nix-prefetch-url "$url")")
--          update-source-version code-cursor $version $hash $url --system=$platform --ignore-same-version --source-key="sources.$platform"
--        done
-+          version="$linuxVersion"
-+
-+          linuxFilename="$(echo "$latestLinux" | yq -r '.files[] | .url | select(. | endswith(".AppImage"))' | head -n 1)"
-+          linuxStem="$(echo "$linuxFilename" | sed -E s/^\(.+build.+\)-[^-]+AppImage$/\\1/)"
-+
-+          darwinFilename="$(echo "$latestDarwin" | yq -r '.files[] | .url | select(. | endswith(".dmg"))' | head -n 1)"
-+          darwinStem="$(echo "$darwinFilename" | sed -E s/^\(.+Build[^-]+\)-.+dmg$/\\1/)"
-+
-+          for platform in  "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin"; do
-+              if [ $platform = "x86_64-linux" ]; then
-+                  url="$baseUrl/$linuxStem-x86_64.AppImage"
-+              elif [ $platform = "aarch64-linux" ]; then
-+                  url="$baseUrl/$linuxStem-arm64.AppImage"
-+              elif [ $platform = "x86_64-darwin" ]; then
-+                  url="$baseUrl/$darwinStem-x64.dmg"
-+              elif [ $platform = "aarch64-darwin" ]; then
-+                  url="$baseUrl/$darwinStem-arm64.dmg"
-+              else
-+                  echo "Unsupported platform: $platform"
-+                  exit 1
-+              fi
-+
-+              url=$(trurl --accept-space "$url")
-+              hash=$(nix-hash --to-sri --type sha256 "$(nix-prefetch-url "$url" --name "cursor-$version")")
-+              update-source-version code-cursor $version $hash $url --system=$platform --ignore-same-version --source-key="sources.$platform"
-+          done
-       fi
-     '';
-   };
+Updated https://github.com/AppHouseKitchen/AlDente-Charge-Limiter/releases/tag/1.30
+
+https://github.com/user-attachments/assets/ad0368f0-1007-46d4-ab68-c13c4fbf0ec1
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379020
+base-commit: 3d89be6655a3ca15643456199b491b524929f61c

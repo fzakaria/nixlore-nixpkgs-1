@@ -1,34 +1,40 @@
 From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] libjaylink: Use tag parameter instead of rev
-Date: Mon, 03 Feb 2025 22:11:42 +0000
-Message-ID: <379195.patch.961e14d4bf45@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] libjaylink: Enable nix-update-script
+Date: Mon, 03 Feb 2025 22:11:43 +0000
+Message-ID: <379195.patch.defe770f05b3@nixpkgs.nixlore.dev>
 In-Reply-To: <379195@nixpkgs.nixlore.dev>
 References: <379195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379195/commits/961e14d4bf45e2ec2aeeb66708233bfa9f12e793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379195/commits/defe770f05b385f564f2a08e6fa1d512c61b5a98
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version tags are used. So switch to the tag parameter.
-
 Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
- pkgs/by-name/li/libjaylink/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/li/libjaylink/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/li/libjaylink/package.nix b/pkgs/by-name/li/libjaylink/package.nix
-index 9c059f067e9c..59f821dff7dd 100644
+index 59f821dff7dd..7445e4e02e64 100644
 --- a/pkgs/by-name/li/libjaylink/package.nix
 +++ b/pkgs/by-name/li/libjaylink/package.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-     domain = "gitlab.zapb.de";
-     owner = "libjaylink";
-     repo = "libjaylink";
--    rev = version;
-+    tag = version;
-     hash = "sha256-odJDE1A0WZ9vBXPxaUdthjTgmbmbdHjbyY1PkaM4+vI=";
-   };
+@@ -3,6 +3,7 @@
+   fetchFromGitLab,
+   lib,
+   libusb1,
++  nix-update-script,
+   pkg-config,
+   stdenv,
+ }:
+@@ -33,6 +34,8 @@ stdenv.mkDerivation rec {
+     install -Dm644 contrib/99-libjaylink.rules $out/lib/udev/rules.d/libjaylink.rules
+   '';
  
++  passthru.updateScript = nix-update-script { };
++
+   meta = with lib; {
+     homepage = "https://gitlab.zapb.de/libjaylink/libjaylink";
+     description = "libjaylink is a shared library written in C to access SEGGER J-Link and compatible devices";

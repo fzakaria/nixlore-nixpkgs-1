@@ -1,25 +1,25 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] gdtoolkit_3: use `addBinToPathHook`, use `writableTmpDirAsHomeHook`
-Date: Mon, 03 Feb 2025 21:22:59 +0000
-Message-ID: <379187.patch.b3bba66ff3c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] gdtoolkit_4: use `addBinToPathHook`, use `writableTmpDirAsHomeHook`
+Date: Mon, 03 Feb 2025 21:23:00 +0000
+Message-ID: <379187.patch.2f69f99ff8db@nixpkgs.nixlore.dev>
 In-Reply-To: <379187@nixpkgs.nixlore.dev>
 References: <379187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379187/commits/b3bba66ff3c64871d6ff98b497aa8b9c04835449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379187/commits/2f69f99ff8db14f549684d68ed0f80f66bfc9b3a
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gd/gdtoolkit_3/package.nix | 26 ++++++++++++-------------
+ pkgs/by-name/gd/gdtoolkit_4/package.nix | 26 ++++++++++++-------------
  1 file changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/gd/gdtoolkit_3/package.nix b/pkgs/by-name/gd/gdtoolkit_3/package.nix
-index a25eddbcac1b..8469a1a647d7 100644
---- a/pkgs/by-name/gd/gdtoolkit_3/package.nix
-+++ b/pkgs/by-name/gd/gdtoolkit_3/package.nix
+diff --git a/pkgs/by-name/gd/gdtoolkit_4/package.nix b/pkgs/by-name/gd/gdtoolkit_4/package.nix
+index 301f9013409e..3c51104343c8 100644
+--- a/pkgs/by-name/gd/gdtoolkit_4/package.nix
++++ b/pkgs/by-name/gd/gdtoolkit_4/package.nix
 @@ -2,6 +2,8 @@
    lib,
    python3,
@@ -29,16 +29,16 @@ index a25eddbcac1b..8469a1a647d7 100644
  }:
  
  let
-@@ -31,7 +33,7 @@ python.pkgs.buildPythonApplication rec {
+@@ -30,7 +32,7 @@ python.pkgs.buildPythonApplication rec {
    src = fetchFromGitHub {
      owner = "Scony";
      repo = "godot-gdscript-toolkit";
 -    rev = version;
 +    tag = version;
-     hash = "sha256-cMGD5Xdf9ElS1NT7Q0NPB//EvUO0MI0VTtps5JRisZ4=";
+     hash = "sha256-XK6s/WnbTzjCAtV8dbRPLe5olpKUglPLQdttRRMvX70=";
    };
  
-@@ -46,18 +48,16 @@ python.pkgs.buildPythonApplication rec {
+@@ -45,18 +47,16 @@ python.pkgs.buildPythonApplication rec {
  
    doCheck = true;
  
@@ -66,4 +66,4 @@ index a25eddbcac1b..8469a1a647d7 100644
 +    ];
  
    # The tests are not working on NixOS
-   disabledTests = [
+   disabledTestPaths = [

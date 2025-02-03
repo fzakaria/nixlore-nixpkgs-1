@@ -1,12 +1,12 @@
 From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mise: 2025.1.6 -> 2025.2.0
-Date: Mon, 03 Feb 2025 13:32:15 +0000
-Message-ID: <377397.c2631017951@nixpkgs.nixlore.dev>
+Date: Mon, 03 Feb 2025 13:39:07 +0000
+Message-ID: <377397.c2631034231@nixpkgs.nixlore.dev>
 In-Reply-To: <377397@nixpkgs.nixlore.dev>
 References: <377397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377397#issuecomment-2631017951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377397#issuecomment-2631034231
 X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,7 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 377397`
 
 ---
-### `x86_64-linux`
+### `x86_64-darwin`
 
   :white_check_mark: 1 package built:
 

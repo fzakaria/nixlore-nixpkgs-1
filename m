@@ -1,27 +1,27 @@
-From: "KSJ2000" <KSJ2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] renpy: 8.3.1.24090601 -> 8.3.4.24120703; modernize derivation
-Date: Mon, 03 Feb 2025 13:51:48 +0000
-Message-ID: <378312.c2631065044@nixpkgs.nixlore.dev>
-In-Reply-To: <378312@nixpkgs.nixlore.dev>
-References: <378312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goose-cli: init at 1.0.4
+Date: Mon, 03 Feb 2025 13:52:05 +0000
+Message-ID: <378111.rc1939412158@nixpkgs.nixlore.dev>
+In-Reply-To: <378111.rc1938888216@nixpkgs.nixlore.dev>
+References: <378111@nixpkgs.nixlore.dev> <378111.rc1938888216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378312#issuecomment-2631065044
-X-GitHub-Login: KSJ2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378111#discussion_r1939412158
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/go/goose-cli/package.nix b/pkgs/by-name/go/goose-cli/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +  };
+> +
+> +  cargoLock.lockFile = ./Cargo.lock;
+> +
+> +  postPatch = ''
+> +    ln -s ${./Cargo.lock} Cargo.lock
+> +  '';
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 378312`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- katawa-shoujo-re-engineered
-- renpy
+Fair, leave it then ;)

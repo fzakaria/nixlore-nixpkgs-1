@@ -1,33 +1,50 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] linux_testing: 6.13-rc7 -> 6.14-rc1
-Date: Mon, 03 Feb 2025 20:42:30 +0000
-Message-ID: <379180.patch.450ff93720f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] linux-rt_5_10: 5.10.231-rt123 -> 5.10.233-rt125
+Date: Mon, 03 Feb 2025 20:42:31 +0000
+Message-ID: <379180.patch.2a5844c600e3@nixpkgs.nixlore.dev>
 In-Reply-To: <379180@nixpkgs.nixlore.dev>
 References: <379180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379180/commits/450ff93720f55cfbc7e1a4fef88cf4753e2d069f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379180/commits/2a5844c600e379f2f4e1b56a2f401b8b4550241e
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 580ccd0ecc820494a77ec52c2e6e402cca180573)
+(cherry picked from commit e9c363c6285a8d767dd51b96fba8bfe7c7985d96)
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-rt-5.10.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 5ab026e291b8..5488bb52e1d7 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -1,7 +1,7 @@
- {
-     "testing": {
--        "version": "6.13-rc7",
--        "hash": "sha256:12c9bd0ikppkdpqmvg7g2062s60ks9p0qxx1jis29wl9swr74120"
-+        "version": "6.14-rc1",
-+        "hash": "sha256:0schcgij7kdzj0zb6g3sjf32mq7s388hysrfzjzi5g1y3py21igk"
-     },
-     "6.1": {
-         "version": "6.1.128",
+diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
+index a56dcefd49a9..db1cef1ae7c7 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
+@@ -10,7 +10,7 @@
+ }@args:
+ 
+ let
+-  version = "5.10.231-rt123"; # updated by ./update-rt.sh
++  version = "5.10.233-rt125"; # updated by ./update-rt.sh
+   branch = lib.versions.majorMinor version;
+   kversion = builtins.elemAt (lib.splitString "-" version) 0;
+ in
+@@ -25,7 +25,7 @@ buildLinux (
+ 
+     src = fetchurl {
+       url = "mirror://kernel/linux/kernel/v5.x/linux-${kversion}.tar.xz";
+-      sha256 = "0xcnlz5ib4b368z5cyp4qwys3jsbm18wlvwn73rzj2j6rj1lhnjn";
++      sha256 = "0lkz2g8r032f027j3gih3f7crx991mrpng9qgqc5k4cc1wl5g7i3";
+     };
+ 
+     kernelPatches =
+@@ -34,7 +34,7 @@ buildLinux (
+           name = "rt";
+           patch = fetchurl {
+             url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
+-            sha256 = "01ibh8krzmwdh7229fc3ajbg1mlmd4sv969px6nh7z8fvpb60lfn";
++            sha256 = "1cx91p88h169v69lxz7vbjjnxdzdz9v28liypz099xghibwhcwfh";
+           };
+         };
+       in

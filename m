@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tryton: 7.4.2 -> 7.4.4
-Date: Mon, 03 Feb 2025 03:20:51 +0000
-Message-ID: <379015.patch.01ed3060cf1f@nixpkgs.nixlore.dev>
-In-Reply-To: <379015@nixpkgs.nixlore.dev>
-References: <379015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: 0.58.0 -> 0.59.0
+Date: Mon, 03 Feb 2025 03:32:17 +0000
+Message-ID: <378999.merged.1738553537@nixpkgs.nixlore.dev>
+In-Reply-To: <378999@nixpkgs.nixlore.dev>
+References: <378999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379015/commits/01ed3060cf1fbdc819e2e1f3cddf4461ed2d8d7f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378999
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/tryton/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/tr/tryton/package.nix b/pkgs/by-name/tr/tryton/package.nix
-index b03dcc1634ef..9ba62632f322 100644
---- a/pkgs/by-name/tr/tryton/package.nix
-+++ b/pkgs/by-name/tr/tryton/package.nix
-@@ -19,12 +19,12 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "tryton";
--  version = "7.4.2";
-+  version = "7.4.4";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-488WOXQLZfbjlEE7aTQun9/qGWVvtJ+qJGUPgrOETOY=";
-+    hash = "sha256-77gc6H1xY8QCp7ld/OuJhZcwYCvVUpgygoDdJS9RGGA=";
-   };
- 
-   build-system = [ python3Packages.setuptools ];
+Merged into master as 2d31b9476b7c6f5b029e595586b0b112a7ad130b.

@@ -1,17 +1,28 @@
-From: "manyinsects" <manyinsects@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easyroam-connect-desktop: 1.3.5 -> 1.4.0
-Date: Mon, 03 Feb 2025 16:34:32 +0000
-Message-ID: <378854.r2590456014@nixpkgs.nixlore.dev>
-In-Reply-To: <378854@nixpkgs.nixlore.dev>
-References: <378854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remotegamepad: init at 0-unstable-2025-03-27
+Date: Mon, 03 Feb 2025 16:48:50 +0000
+Message-ID: <378852.rc1939715230@nixpkgs.nixlore.dev>
+In-Reply-To: <378852.patch.ff4d030ee096@nixpkgs.nixlore.dev>
+References: <378852@nixpkgs.nixlore.dev> <378852.patch.ff4d030ee096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378854#pullrequestreview-2590456014
-X-GitHub-Login: manyinsects
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378852#discussion_r1939715230
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/re/remotegamepad/package.nix b/pkgs/by-name/re/remotegamepad/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  fetchurl,
+> +  autoPatchelfHook,
+> +  makeDesktopItem,
+> +  copyDesktopItems,
+> +  wrapGAppsHook3,
+> +  cairo,
+> +  libxcrypt-legacy,
+> +  ...
 
-Reviewed-by: manyinsects <manyinsects@users.noreply.github.com>
+```suggestion
+```

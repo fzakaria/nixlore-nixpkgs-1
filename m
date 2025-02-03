@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/userborn: fix setting hostPlatform
-Date: Mon, 03 Feb 2025 07:41:13 +0000
-Message-ID: <378940.merged.1738568473@nixpkgs.nixlore.dev>
-In-Reply-To: <378940@nixpkgs.nixlore.dev>
-References: <378940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.xfce4-notes-plugin: 1.11.1 -> 1.11.2
+Date: Mon, 03 Feb 2025 08:13:32 +0000
+Message-ID: <378814.merged.1738570412@nixpkgs.nixlore.dev>
+In-Reply-To: <378814@nixpkgs.nixlore.dev>
+References: <378814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378940
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378814
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e744315526b90dd032d438c496c1cc33e9482ea.
+Merged into master as 2a512b60bc6a98577213e1221d836faca1efff6e.

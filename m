@@ -1,19 +1,23 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koodo-reader: 1.7.2 -> 1.7.4
-Date: Mon, 03 Feb 2025 13:37:11 +0000
-Message-ID: <378440.r2589931482@nixpkgs.nixlore.dev>
-In-Reply-To: <378440@nixpkgs.nixlore.dev>
-References: <378440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql-shell-innovation: fix build on Linux
+Date: Mon, 03 Feb 2025 13:44:02 +0000
+Message-ID: <378425.rc1939400597@nixpkgs.nixlore.dev>
+In-Reply-To: <378425.rc1938342448@nixpkgs.nixlore.dev>
+References: <378425@nixpkgs.nixlore.dev> <378425.rc1938342448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378440#pullrequestreview-2589931482
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378425#discussion_r1939400597
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/mysql-shell/innovation.nix b/pkgs/development/tools/mysql-shell/innovation.nix
+> @@ -114,6 +114,10 @@ stdenv.mkDerivation (finalAttrs: {
+>      ++ lib.optionals stdenv.hostPlatform.isLinux [ libtirpc ]
+>      ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.libutil ];
+>  
+> +  env = {
+> +    ${if stdenv.cc.isGNU then "NIX_CFLAGS_COMPILE" else null} = "-Wno-error";
 
-LGTM.
-
-Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>
+Clang on Darwin is fine. I tried downgrading GCC, but it didn’t work. I’m not familiar with C++, so I didn’t try adjusting the code.

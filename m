@@ -1,15 +1,30 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pwndbg: 2024.08.29 -> 2025.01.20
-Date: Mon, 03 Feb 2025 07:15:33 +0000
-Message-ID: <378073.closed.1738566933@nixpkgs.nixlore.dev>
-In-Reply-To: <378073@nixpkgs.nixlore.dev>
-References: <378073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] oterm: 0.7.3 -> 0.8.3
+Date: Mon, 03 Feb 2025 07:44:57 +0000
+Message-ID: <378400.rc1938919206@nixpkgs.nixlore.dev>
+In-Reply-To: <378400@nixpkgs.nixlore.dev>
+References: <378400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378073
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378400#discussion_r1938919206
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/mcp/default.nix b/pkgs/development/python-modules/mcp/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    pydantic
+> +    sse-starlette
+> +    starlette
+> +    uvicorn
+> +  ];
+> +
+> +  pythonImportsCheck = [ "mcp" ];
+> +
+
+```suggestion
+  nativeCheckInputs = [ pytestCheckHook ];
+```
+To run the tests.

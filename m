@@ -1,19 +1,29 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeBinaryWrapper: use GNU bintools for extractCmd
-Date: Mon, 03 Feb 2025 08:04:19 +0000
-Message-ID: <379014.r2589164386@nixpkgs.nixlore.dev>
-In-Reply-To: <379014@nixpkgs.nixlore.dev>
-References: <379014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman-desktop: 1.13.2 -> 1.16.2
+Date: Mon, 03 Feb 2025 08:04:57 +0000
+Message-ID: <379002.rc1938940792@nixpkgs.nixlore.dev>
+In-Reply-To: <379002.patch.8bf44b3e8815@nixpkgs.nixlore.dev>
+References: <379002@nixpkgs.nixlore.dev> <379002.patch.8bf44b3e8815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379014#pullrequestreview-2589164386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379002#discussion_r1938940792
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/virtualization/podman-desktop/default.nix b/pkgs/applications/virtualization/podman-desktop/default.nix
+> @@ -13,78 +13,68 @@
+> [...]
+> +  version = "1.16.0";
+>  
+>    passthru.updateScript = nix-update-script { };
+>  
+>    src = fetchFromGitHub {
+>      owner = "containers";
+>      repo = "podman-desktop";
+>      rev = "v${finalAttrs.version}";
 
-Nice catch! Diff LGTM.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+```suggestion
+    tag = "v${finalAttrs.version}";
+```

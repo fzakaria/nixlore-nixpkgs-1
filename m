@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPython*: Enable direct attribute overriding via overrideAttrs (the staging ones)
-Date: Mon, 03 Feb 2025 22:23:23 +0000
-Message-ID: <377057.c2632284911@nixpkgs.nixlore.dev>
-In-Reply-To: <377057@nixpkgs.nixlore.dev>
-References: <377057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.yoto-api: 1.24.4 -> 1.24.5
+Date: Mon, 03 Feb 2025 23:45:20 +0000
+Message-ID: <377398.merged.1738626320@nixpkgs.nixlore.dev>
+In-Reply-To: <377398@nixpkgs.nixlore.dev>
+References: <377398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377057#issuecomment-2632284911
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377398
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Amended the commit with no changes to force re-running of GitHub Action checks.
+Merged into master as f2f02fcc5d891066e470ebd15840fd2b6c11a500.

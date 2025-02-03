@@ -1,45 +1,80 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant: support ourgroceries component
-Date: Mon, 03 Feb 2025 02:33:34 +0000
-Message-ID: <379005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.ourgroceries: init at 1.5.4
+Date: Mon, 03 Feb 2025 02:33:35 +0000
+Message-ID: <379005.patch.aafb1fbd857e@nixpkgs.nixlore.dev>
+In-Reply-To: <379005@nixpkgs.nixlore.dev>
+References: <379005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379005/commits/aafb1fbd857e02d9e13cdf5eef50f4be6f1d927f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/ourgroceries/default.nix   | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ourgroceries/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379005
-base-commit: 867738f9e61218e552398d2b9e2a4cddb88a5c4f
+diff --git a/pkgs/development/python-modules/ourgroceries/default.nix b/pkgs/development/python-modules/ourgroceries/default.nix
+new file mode 100644
+index 000000000000..833f6072ae5b
+--- /dev/null
++++ b/pkgs/development/python-modules/ourgroceries/default.nix
+@@ -0,0 +1,41 @@
++{
++  aiohttp,
++  beautifulsoup4,
++  buildPythonPackage,
++  fetchFromGitHub,
++  lib,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "ourgroceries";
++  version = "1.5.4";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "ljmerza";
++    repo = "py-our-groceries";
++    tag = version;
++    hash = "sha256-tlgctQvbR2YzM6Q1A/P1i40LSt4/2hsetlDeO07RBPE=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    aiohttp
++    beautifulsoup4
++  ];
++
++  pythonImportsCheck = [ "ourgroceries" ];
++
++  # tests require credentials
++  doCheck = false;
++
++  meta = {
++    changelog = "https://github.com/ljmerza/py-our-groceries/releases/tag/${src.tag}";
++    description = "Unofficial Python Wrapper for Our Groceries";
++    homepage = "https://github.com/ljmerza/py-our-groceries";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d366c45cd051..f5a79f0b2636 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9958,6 +9958,8 @@ self: super: with self; {
+ 
+   ots-python = callPackage ../development/python-modules/ots-python { };
+ 
++  ourgroceries = callPackage ../development/python-modules/ourgroceries { };
++
+   outcome = callPackage ../development/python-modules/outcome { };
+ 
+   outdated = callPackage ../development/python-modules/outdated { };

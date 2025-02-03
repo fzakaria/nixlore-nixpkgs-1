@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rutabaga_gfx: fix building with llvm
-Date: Mon, 03 Feb 2025 15:18:31 +0000
-Message-ID: <376889.rc1939567879@nixpkgs.nixlore.dev>
+Date: Mon, 03 Feb 2025 17:10:15 +0000
+Message-ID: <376889.rc1939745372@nixpkgs.nixlore.dev>
 In-Reply-To: <376889.rc1939167656@nixpkgs.nixlore.dev>
 References: <376889@nixpkgs.nixlore.dev> <376889.rc1939167656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376889#discussion_r1939567879
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376889#discussion_r1939745372
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    mv rutabaga_gfx/build.rs.tmp rutabaga_gfx/build.rs
 > +  '';
 
-Turns out, we nee aom_logging which it seems we don't have so I just modified the patch.
+As I mentioned on Matrix the other day, 0.1.3 is [buggy](https://lore.kernel.org/qemu-devel/ufctubdq3cyltmtgwc4ng2dn6akazaybqvz5f5a6pyvgwmsxw2@3kapq5mvvy7l/).  It's on purpose that we're not on it.  We can upgrade to the next release, whenever it comes, but not 0.1.3.
+
+Anyway, the postPatch can be deleted now, right?

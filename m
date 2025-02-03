@@ -1,40 +1,40 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: support ourgroceries component
-Date: Mon, 03 Feb 2025 02:33:36 +0000
-Message-ID: <379005.patch.92eeaf07cef0@nixpkgs.nixlore.dev>
-In-Reply-To: <379005@nixpkgs.nixlore.dev>
-References: <379005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mlflow: 2.19.0 -> 2.20.1
+Date: Mon, 03 Feb 2025 02:34:54 +0000
+Message-ID: <379001.c2629764809@nixpkgs.nixlore.dev>
+In-Reply-To: <379001@nixpkgs.nixlore.dev>
+References: <379001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379005/commits/92eeaf07cef0a45e1785aca98aa62492fcee9ced
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379001#issuecomment-2629764809
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 6b10ba816b03..3854bdbef08c 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -4103,7 +4103,8 @@
-       ];
-     "ourgroceries" =
-       ps: with ps; [
--      ]; # missing inputs: ourgroceries
-+        ourgroceries
-+      ];
-     "overkiz" =
-       ps: with ps; [
-         pyoverkiz
-@@ -7065,6 +7066,7 @@
-     "oralb"
-     "otbr"
-     "otp"
-+    "ourgroceries"
-     "overkiz"
-     "ovo_energy"
-     "owntracks"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379001`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- dbx
+- dbx.dist
+
+  :white_check_mark: 10 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist

@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.simsimd: 6.2.3 -> 6.3.0
-Date: Mon, 03 Feb 2025 18:44:29 +0000
-Message-ID: <378994.merged.1738608269@nixpkgs.nixlore.dev>
-In-Reply-To: <378994@nixpkgs.nixlore.dev>
-References: <378994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.rumps: init at unstable-2025-02-02
+Date: Mon, 03 Feb 2025 18:46:09 +0000
+Message-ID: <378992.rc1939864214@nixpkgs.nixlore.dev>
+In-Reply-To: <378992.rc1939695016@nixpkgs.nixlore.dev>
+References: <378992@nixpkgs.nixlore.dev> <378992.rc1939695016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378994
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378992#discussion_r1939864214
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e107f3c6d92a7e56b46dfaa312a616fddba2ff7f.
+> diff --git a/pkgs/development/python-modules/rumps/default.nix b/pkgs/development/python-modules/rumps/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  lib,
+> +  pyobjc-framework-Cocoa,
+> +  setuptools,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "rumps";
+> +  version = "unstable-2025-02-02";
+
+`version = "unstable-YYYY-MM-DD";` is the norm. See https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20version%20%3D%20%22unstable&type=code

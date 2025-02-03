@@ -1,15 +1,15 @@
-From: "imvaskel" <imvaskel@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/soteria: does not work as polkit auth agent
-Date: Mon, 03 Feb 2025 15:31:07 +0000
-Message-ID: <379104.c2631337186@nixpkgs.nixlore.dev>
-In-Reply-To: <379104@nixpkgs.nixlore.dev>
-References: <379104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jjui: 0.2 -> 0.3
+Date: Mon, 03 Feb 2025 15:31:39 +0000
+Message-ID: <379059.c2631338606@nixpkgs.nixlore.dev>
+In-Reply-To: <379059@nixpkgs.nixlore.dev>
+References: <379059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379104#issuecomment-2631337186
-X-GitHub-Login: imvaskel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379059#issuecomment-2631338606
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you check if you're having the same issue as #373290?
+@NixOS/nixpkgs-merge-bot merge

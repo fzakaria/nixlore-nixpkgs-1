@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pta2002" <pta2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amule: fix build to use boost186
-Date: Mon, 03 Feb 2025 13:48:16 +0000
-Message-ID: <379098.c2631056133@nixpkgs.nixlore.dev>
-In-Reply-To: <379098@nixpkgs.nixlore.dev>
-References: <379098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.nvm: init at 2.2.16
+Date: Mon, 03 Feb 2025 13:48:44 +0000
+Message-ID: <379076.c2631057273@nixpkgs.nixlore.dev>
+In-Reply-To: <379076@nixpkgs.nixlore.dev>
+References: <379076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379098#issuecomment-2631056133
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379076#issuecomment-2631057273
+X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5169
+Did the suggested fixes, @ethancedwards8

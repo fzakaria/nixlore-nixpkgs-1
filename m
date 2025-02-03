@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php84Extensions.decimal: init at 1.5.0
-Date: Mon, 03 Feb 2025 15:57:50 +0000
-Message-ID: <378564.r2590340111@nixpkgs.nixlore.dev>
-In-Reply-To: <378564@nixpkgs.nixlore.dev>
-References: <378564@nixpkgs.nixlore.dev>
+Subject: Re: nixos/programs: programs.chromium.enablePlasmaBrowserIntegration should specify that it also works for Chrome,, Brave, etc
+Date: Mon, 03 Feb 2025 16:01:09 +0000
+Message-ID: <378590.c2631416602@nixpkgs.nixlore.dev>
+In-Reply-To: <378590@nixpkgs.nixlore.dev>
+References: <378590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378564#pullrequestreview-2590340111
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378590#issuecomment-2631416602
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, this is almost perfect, just few minor suggestions.
+chromium-browsers

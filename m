@@ -1,15 +1,15 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pony-corral: 0.8.1 -> 0.8.2
-Date: Mon, 03 Feb 2025 18:48:23 +0000
-Message-ID: <377097.merged.1738608503@nixpkgs.nixlore.dev>
-In-Reply-To: <377097@nixpkgs.nixlore.dev>
-References: <377097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.kestra: 0.20.0 -> 0.21.0
+Date: Mon, 03 Feb 2025 18:48:53 +0000
+Message-ID: <377263.merged.1738608533@nixpkgs.nixlore.dev>
+In-Reply-To: <377263@nixpkgs.nixlore.dev>
+References: <377263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377263
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e2c645c27af9604312b27e188cd13a614c9224c.
+Merged into master as 7a71ddff53898cc9e8039a2b3f21f3a01d117541.

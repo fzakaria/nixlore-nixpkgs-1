@@ -1,50 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] juce: 8.0.4 -> 8.0.6
-Date: Mon, 03 Feb 2025 08:34:44 +0000
-Message-ID: <377915.c2630284030@nixpkgs.nixlore.dev>
+Date: Mon, 03 Feb 2025 08:35:23 +0000
+Message-ID: <377915.merged.1738571723@nixpkgs.nixlore.dev>
 In-Reply-To: <377915@nixpkgs.nixlore.dev>
 References: <377915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377915#issuecomment-2630284030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377915
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 377915`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- airwin2rack
-- juce
-- ysfx
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- juce
-- ysfx
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- juce
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- juce
+Merged into master as 473d3b748438a2c18db094fc43b7abb5b1ca6558.

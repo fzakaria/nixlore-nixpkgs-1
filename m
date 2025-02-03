@@ -1,19 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] a-keys-path: init at 0.7.1
-Date: Mon, 03 Feb 2025 13:42:34 +0000
-Message-ID: <373994.c2631042613@nixpkgs.nixlore.dev>
-In-Reply-To: <373994@nixpkgs.nixlore.dev>
-References: <373994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] godotpcktool: init at 2.1
+Date: Mon, 03 Feb 2025 15:15:13 +0000
+Message-ID: <373836.r2590232121@nixpkgs.nixlore.dev>
+In-Reply-To: <373836@nixpkgs.nixlore.dev>
+References: <373836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373994#issuecomment-2631042613
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373836#pullrequestreview-2590232121
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 373994`
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

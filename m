@@ -1,16 +1,50 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mlt:Add GDK and pango
-Date: Mon, 03 Feb 2025 08:33:33 +0000
-Message-ID: <377764.c2630281559@nixpkgs.nixlore.dev>
-In-Reply-To: <377764@nixpkgs.nixlore.dev>
-References: <377764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] juce: 8.0.4 -> 8.0.6
+Date: Mon, 03 Feb 2025 08:34:44 +0000
+Message-ID: <377915.c2630284030@nixpkgs.nixlore.dev>
+In-Reply-To: <377915@nixpkgs.nixlore.dev>
+References: <377915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377764#issuecomment-2630281559
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377915#issuecomment-2630284030
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me. Your patch works and fixes video text filter in shotcut, thanks a lot for your first-time contribution! 🎉
-Please edit the PR title so it starts with "mlt: ".
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377915`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- airwin2rack
+- juce
+- ysfx
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- juce
+- ysfx
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- juce
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- juce

@@ -1,15 +1,15 @@
-From: "Nindouja" <Nindouja@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.plugins: add several plugins
-Date: Sun, 02 Feb 2025 21:37:45 +0000
-Message-ID: <352979.c2629565478@nixpkgs.nixlore.dev>
-In-Reply-To: <352979@nixpkgs.nixlore.dev>
-References: <352979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.systems: add various has* flags useful for embedded systems
+Date: Mon, 03 Feb 2025 10:50:24 +0000
+Message-ID: <352629.c2630596747@nixpkgs.nixlore.dev>
+In-Reply-To: <352629@nixpkgs.nixlore.dev>
+References: <352629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352979#issuecomment-2629565478
-X-GitHub-Login: Nindouja
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352629#issuecomment-2630596747
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@leona-ya thanks for the time. I've squashed and added the list.
+This looks great! I like how it's exposing all these Darwin/FreeBSD inconsistencies.  I've reviewed the lib changes, and ack the package changes but haven't thoroughly reviewed them.

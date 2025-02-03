@@ -1,26 +1,19 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] notonoto: fix font installation issues, notonoto-hs: init at 0.0.3
-Date: Mon, 03 Feb 2025 12:39:18 +0000
-Message-ID: <359496.rc1939311730@nixpkgs.nixlore.dev>
-In-Reply-To: <359496.patch.eab9d148d22e@nixpkgs.nixlore.dev>
-References: <359496@nixpkgs.nixlore.dev> <359496.patch.eab9d148d22e@nixpkgs.nixlore.dev>
+Date: Mon, 03 Feb 2025 12:45:42 +0000
+Message-ID: <359496.r2589774477@nixpkgs.nixlore.dev>
+In-Reply-To: <359496@nixpkgs.nixlore.dev>
+References: <359496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359496#discussion_r1939311730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359496#pullrequestreview-2589774477
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/notonoto/package.nix b/pkgs/by-name/no/notonoto/package.nix
-> @@ -14,10 +26,24 @@ stdenvNoCC.mkDerivation rec {
->      hash = "sha256-1dbx4yC8gL41OEAE/LNDyoDb4xhAwV5h8oRmdlPULUo=";
->    };
->  
-> +  buildInputs = [
+> nativeBuildInputs is for packages that generate source code. (And fontforge belongs in your buildInputs.
 
-Same here
+This is wrong, `nativeBuildInputs` should be used if the package is executed during the build and `buildInputs` if they will end up copied or linked into the final output or otherwise used at runtime.
 
-```suggestion
-  nativeBuildInputs = [
-```
+See [nixpkgs-manual #ssec-stdenv-dependencies](https://nixos.org/manual/nixpkgs/unstable/#ssec-stdenv-dependencies) for more info

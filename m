@@ -1,313 +1,49 @@
-From: "laalsaas" <laalsaas@systemli.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proftpd: init at 1.3.8c
-Date: Mon, 03 Feb 2025 15:07:58 +0000
-Message-ID: <379111.patch.8a7be1eebc03@nixpkgs.nixlore.dev>
-In-Reply-To: <379111@nixpkgs.nixlore.dev>
-References: <379111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] checkov: 3.2.360 -> 3.2.361
+Date: Mon, 03 Feb 2025 15:21:44 +0000
+Message-ID: <379112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379111/commits/8a7be1eebc03840bceab5c8d30872e0dbd2672af
-X-GitHub-Login: laalsaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379112
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Maximilian Bosch <maximilian@mbosch.me>
----
- pkgs/by-name/pr/proftpd/no-install-user.patch | 189 ++++++++++++++++++
- pkgs/by-name/pr/proftpd/package.nix           |  90 +++++++++
- 2 files changed, 279 insertions(+)
- create mode 100644 pkgs/by-name/pr/proftpd/no-install-user.patch
- create mode 100644 pkgs/by-name/pr/proftpd/package.nix
+Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/3.2.360...3.2.361
 
-diff --git a/pkgs/by-name/pr/proftpd/no-install-user.patch b/pkgs/by-name/pr/proftpd/no-install-user.patch
-new file mode 100644
-index 000000000000..9a8e8edd040b
---- /dev/null
-+++ b/pkgs/by-name/pr/proftpd/no-install-user.patch
-@@ -0,0 +1,189 @@
-+diff --git a/Make.rules.in b/Make.rules.in
-+index 2666b2c..bce4b2b 100644
-+--- a/Make.rules.in
-++++ b/Make.rules.in
-+@@ -30,9 +30,9 @@ INSTALL=@INSTALL@
-+ INSTALL_STRIP=@INSTALL_STRIP@
-+ INSTALL_USER=@install_user@
-+ INSTALL_GROUP=@install_group@
-+-INSTALL_BIN=$(INSTALL) $(INSTALL_STRIP) -o $(INSTALL_USER) -g $(INSTALL_GROUP) -m 0755
-+-INSTALL_SBIN=$(INSTALL) $(INSTALL_STRIP) -o $(INSTALL_USER) -g $(INSTALL_GROUP) -m 0755
-+-INSTALL_MAN=$(INSTALL) -o $(INSTALL_USER) -g $(INSTALL_GROUP) -m 0644
-++INSTALL_BIN=$(INSTALL) $(INSTALL_STRIP) -m 0755
-++INSTALL_SBIN=$(INSTALL) $(INSTALL_STRIP) -m 0755
-++INSTALL_MAN=$(INSTALL) -m 0644
-+ 
-+ RM=rm -f
-+ SHELL=@CONFIG_SHELL@
-+diff --git a/Makefile.in b/Makefile.in
-+index 32fd5f3..37c8907 100644
-+--- a/Makefile.in
-++++ b/Makefile.in
-+@@ -129,7 +129,6 @@ check: proftpd$(EXEEXT)
-+ $(DESTDIR)$(localedir) $(DESTDIR)$(includedir) $(DESTDIR)$(includedir)/proftpd $(DESTDIR)$(libdir) $(DESTDIR)$(pkgconfigdir) $(DESTDIR)$(libdir)/proftpd $(DESTDIR)$(libexecdir) $(DESTDIR)$(localstatedir) $(DESTDIR)$(sysconfdir) $(DESTDIR)$(bindir) $(DESTDIR)$(sbindir) $(DESTDIR)$(mandir) $(DESTDIR)$(mandir)/man1 $(DESTDIR)$(mandir)/man5 $(DESTDIR)$(mandir)/man8:
-+ 	@if [ ! -d $@ ]; then \
-+ 		mkdir -p $@; \
-+-		chown $(INSTALL_USER):$(INSTALL_GROUP) $@; \
-+ 		chmod 0755 $@; \
-+ 	fi
-+ 
-+@@ -139,7 +138,6 @@ install-proftpd: $(DESTDIR)$(includedir) $(DESTDIR)$(localstatedir) $(DESTDIR)$(
-+ 		rm -f $(DESTDIR)$(sbindir)/in.proftpd ; \
-+ 	fi
-+ 	ln -s $(top_builddir)/proftpd $(DESTDIR)$(sbindir)/in.proftpd
-+-	-chown -h $(INSTALL_USER):$(INSTALL_GROUP) $(DESTDIR)$(sbindir)/in.proftpd
-+ 
-+ install-libs: $(DESTDIR)$(libdir)/proftpd
-+ 	cd lib/ && $(MAKE) install
-+@@ -177,11 +175,11 @@ install-utils: $(DESTDIR)$(sbindir) $(DESTDIR)$(bindir)
-+ 	$(INSTALL_SBIN) $(top_builddir)/ftpshut  $(DESTDIR)$(sbindir)/ftpshut
-+ 	$(INSTALL_BIN)  $(top_builddir)/ftptop   $(DESTDIR)$(bindir)/ftptop
-+ 	$(INSTALL_BIN)  $(top_builddir)/ftpwho   $(DESTDIR)$(bindir)/ftpwho
-+-	$(INSTALL) -o $(INSTALL_USER) -g $(INSTALL_GROUP) -m 0755 $(top_builddir)/src/prxs $(DESTDIR)$(bindir)/prxs
-++	$(INSTALL) -m 0755 $(top_builddir)/src/prxs $(DESTDIR)$(bindir)/prxs
-+ 
-+ install-conf: $(DESTDIR)$(sysconfdir)
-+ 	if [ ! -f $(DESTDIR)$(sysconfdir)/proftpd.conf ] ; then \
-+-		$(INSTALL) -o $(INSTALL_USER) -g $(INSTALL_GROUP) -m 0644 \
-++		$(INSTALL) -m 0644 \
-+ 		           $(top_srcdir)/sample-configurations/basic.conf \
-+ 	       	           $(DESTDIR)$(sysconfdir)/proftpd.conf ; \
-+ 	fi
-+diff --git a/contrib/Makefile.in b/contrib/Makefile.in
-+index d1a31af..65d2abc 100644
-+--- a/contrib/Makefile.in
-++++ b/contrib/Makefile.in
-+@@ -17,6 +17,6 @@ Makefile: Makefile.in ../config.status
-+ 	cd ../ && ./config.status
-+ 
-+ install-utils:
-+-	$(INSTALL) -o $(INSTALL_USER) -g $(INSTALL_GROUP) -m 0755 $(srcdir)/ftpasswd $(DESTDIR)$(bindir)/ftpasswd
-+-	$(INSTALL) -o $(INSTALL_USER) -g $(INSTALL_GROUP) -m 0755 $(srcdir)/ftpmail $(DESTDIR)$(bindir)/ftpmail
-+-	$(INSTALL) -o $(INSTALL_USER) -g $(INSTALL_GROUP) -m 0755 $(srcdir)/ftpquota $(DESTDIR)$(bindir)/ftpquota
-++	$(INSTALL) -m 0755 $(srcdir)/ftpasswd $(DESTDIR)$(bindir)/ftpasswd
-++	$(INSTALL) -m 0755 $(srcdir)/ftpmail $(DESTDIR)$(bindir)/ftpmail
-++	$(INSTALL) -m 0755 $(srcdir)/ftpquota $(DESTDIR)$(bindir)/ftpquota
-+diff --git a/contrib/mod_auth_otp/Makefile.in b/contrib/mod_auth_otp/Makefile.in
-+index 4026969..f07914c 100644
-+--- a/contrib/mod_auth_otp/Makefile.in
-++++ b/contrib/mod_auth_otp/Makefile.in
-+@@ -52,7 +52,6 @@ install: install-headers install-man install-utils
-+ $(DESTDIR)$(includedir) $(DESTDIR)$(includedir)/proftpd $(DESTDIR)$(mandir) $(DESTDIR)$(mandir)/man1 $(DESTDIR)$(mandir)/man5 $(DESTDIR)$(mandir)/man8:
-+ 	@if [ ! -d $@ ]; then \
-+ 		mkdir -p $@; \
-+-		chown $(INSTALL_USER):$(INSTALL_GROUP) $@; \
-+ 		chmod 0755 $@; \
-+ 	fi
-+ 
-+diff --git a/contrib/mod_dnsbl/Makefile.in b/contrib/mod_dnsbl/Makefile.in
-+index 4bb54c4..7d70972 100644
-+--- a/contrib/mod_dnsbl/Makefile.in
-++++ b/contrib/mod_dnsbl/Makefile.in
-+@@ -46,7 +46,6 @@ install: install-headers
-+ $(DESTDIR)$(includedir) $(DESTDIR)$(includedir)/proftpd:
-+ 	@if [ ! -d $@ ]; then \
-+ 		mkdir -p $@; \
-+-		chown $(INSTALL_USER):$(INSTALL_GROUP) $@; \
-+ 		chmod 0755 $@; \
-+ 	fi
-+ 
-+diff --git a/contrib/mod_load/Makefile.in b/contrib/mod_load/Makefile.in
-+index 5ec575e..e7e41cc 100644
-+--- a/contrib/mod_load/Makefile.in
-++++ b/contrib/mod_load/Makefile.in
-+@@ -47,7 +47,6 @@ install: install-headers
-+ $(DESTDIR)$(includedir) $(DESTDIR)$(includedir)/proftpd:
-+ 	@if [ ! -d $@ ]; then \
-+ 		mkdir -p $@; \
-+-		chown $(INSTALL_USER):$(INSTALL_GROUP) $@; \
-+ 		chmod 0755 $@; \
-+ 	fi
-+ 
-+diff --git a/contrib/mod_sftp/Makefile.in b/contrib/mod_sftp/Makefile.in
-+index 4b8df1f..f7526b9 100644
-+--- a/contrib/mod_sftp/Makefile.in
-++++ b/contrib/mod_sftp/Makefile.in
-+@@ -65,7 +65,6 @@ install: install-headers install-misc
-+ $(DESTDIR)$(includedir) $(DESTDIR)$(includedir)/proftpd:
-+ 	@if [ ! -d $@ ]; then \
-+ 		mkdir -p $@; \
-+-		chown $(INSTALL_USER):$(INSTALL_GROUP) $@; \
-+ 		chmod 0755 $@; \
-+ 	fi
-+ 
-+@@ -73,7 +72,6 @@ $(DESTDIR)$(includedir) $(DESTDIR)$(includedir)/proftpd:
-+ $(DESTDIR)$(includedir)/proftpd/$(MODULE_NAME):
-+ 	@if [ ! -d $@ ]; then \
-+ 		mkdir -p $@; \
-+-		chown $(INSTALL_USER):$(INSTALL_GROUP) $@; \
-+ 		chmod 0755 $@; \
-+ 	fi
-+ 
-+@@ -83,8 +81,8 @@ install-headers: $(DESTDIR)$(includedir)/proftpd $(DESTDIR)$(includedir)/proftpd
-+ 	$(RM) $(DESTDIR)$(includedir)/proftpd/$(MODULE_NAME)/$(MODULE_NAME).h
-+ 
-+ install-misc:
-+-	$(INSTALL) -o $(INSTALL_USER) -g $(INSTALL_GROUP) -m 0644 $(top_srcdir)/dhparams.pem $(DESTDIR)$(sysconfdir)/dhparams.pem
-+-	$(INSTALL) -o $(INSTALL_USER) -g $(INSTALL_GROUP) -m 0644 $(top_srcdir)/blacklist.dat $(DESTDIR)$(sysconfdir)/blacklist.dat
-++	$(INSTALL) -m 0644 $(top_srcdir)/dhparams.pem $(DESTDIR)$(sysconfdir)/dhparams.pem
-++	$(INSTALL) -m 0644 $(top_srcdir)/blacklist.dat $(DESTDIR)$(sysconfdir)/blacklist.dat
-+ 
-+ clean:
-+ 	$(LIBTOOL) --mode=clean $(RM) $(MODULE_NAME).a $(MODULE_NAME).la *.o *.lo .libs/*.o
-+diff --git a/contrib/mod_snmp/Makefile.in b/contrib/mod_snmp/Makefile.in
-+index 7de4c1c..5987896 100644
-+--- a/contrib/mod_snmp/Makefile.in
-++++ b/contrib/mod_snmp/Makefile.in
-+@@ -45,7 +45,6 @@ install: install-headers install-misc
-+ $(DESTDIR)$(includedir) $(DESTDIR)$(includedir)/proftpd:
-+ 	@if [ ! -d $@ ]; then \
-+ 		mkdir -p $@; \
-+-		chown $(INSTALL_USER):$(INSTALL_GROUP) $@; \
-+ 		chmod 0755 $@; \
-+ 	fi
-+ 
-+@@ -53,7 +52,7 @@ install-headers: $(DESTDIR)$(includedir)/proftpd
-+ 	$(INSTALL_MAN) $(MODULE_NAME).h $(DESTDIR)$(includedir)/proftpd/$(MODULE_NAME).h
-+ 
-+ install-misc:
-+-	$(INSTALL) -o $(INSTALL_USER) -g $(INSTALL_GROUP) -m 0644 $(top_srcdir)/PROFTPD-MIB.txt $(DESTDIR)$(sysconfdir)/PROFTPD-MIB.txt
-++	$(INSTALL) -m 0644 $(top_srcdir)/PROFTPD-MIB.txt $(DESTDIR)$(sysconfdir)/PROFTPD-MIB.txt
-+ 
-+ clean:
-+ 	$(LIBTOOL) --mode=clean $(RM) $(MODULE_NAME).a $(MODULE_NAME).la *.o *.lo .libs/*.o
-+diff --git a/contrib/mod_wrap2/Makefile.in b/contrib/mod_wrap2/Makefile.in
-+index 7da015f..d912d23 100644
-+--- a/contrib/mod_wrap2/Makefile.in
-++++ b/contrib/mod_wrap2/Makefile.in
-+@@ -46,7 +46,6 @@ install: install-headers
-+ $(DESTDIR)$(includedir) $(DESTDIR)$(includedir)/proftpd:
-+ 	@if [ ! -d $@ ]; then \
-+ 		mkdir -p $@; \
-+-		chown $(INSTALL_USER):$(INSTALL_GROUP) $@; \
-+ 		chmod 0755 $@; \
-+ 	fi
-+ 
-+diff --git a/include/Makefile.in b/include/Makefile.in
-+index 1b69d93..b7e8f5a 100644
-+--- a/include/Makefile.in
-++++ b/include/Makefile.in
-+@@ -24,7 +24,6 @@ Makefile: Makefile.in ../config.status
-+ $(DESTDIR)$(includedir) $(DESTDIR)$(includedir)/proftpd:
-+ 	@if [ ! -d $@ ]; then \
-+ 		mkdir -p $@; \
-+-		chown $(INSTALL_USER):$(INSTALL_GROUP) $@; \
-+ 		chmod 0755 $@; \
-+ 	fi
-+ 
-+diff --git a/locale/Makefile.in b/locale/Makefile.in
-+index 77fd787..1c41c0e 100644
-+--- a/locale/Makefile.in
-++++ b/locale/Makefile.in
-+@@ -52,7 +52,6 @@ install: $(LANGS)
-+ 		if [ -f $(top_builddir)/locale/$$lang.mo ]; then \
-+  			if [ ! -d $(DESTDIR)$(localedir)/$$lang/LC_MESSAGES ]; then \
-+ 				mkdir -p $(DESTDIR)$(localedir)/$$lang/LC_MESSAGES; \
-+-				chown $(INSTALL_USER):$(INSTALL_GROUP) $(DESTDIR)$(localedir)/$$lang/LC_MESSAGES; \
-+ 				chmod 0755 $(DESTDIR)$(localedir)/$$lang/LC_MESSAGES; \
-+ 			fi; \
-+ 			$(INSTALL_MAN) $$lang.mo $(DESTDIR)$(localedir)/$$lang/LC_MESSAGES/$(PACKAGE).mo; \
-diff --git a/pkgs/by-name/pr/proftpd/package.nix b/pkgs/by-name/pr/proftpd/package.nix
-new file mode 100644
-index 000000000000..8c66f48490ca
---- /dev/null
-+++ b/pkgs/by-name/pr/proftpd/package.nix
-@@ -0,0 +1,90 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  libcap,
-+  libsodium,
-+  openssl,
-+  zlib,
-+  perl,
-+  ncurses,
-+  libxcrypt-legacy,
-+  removeReferencesTo,
-+}:
-+
-+let
-+  perl' = perl.override {
-+    libxcrypt = libxcrypt-legacy;
-+  };
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "proftpd";
-+  version = "1.3.8c";
-+
-+  src = fetchFromGitHub {
-+    owner = "proftpd";
-+    repo = "proftpd";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-wHcJJiGY8ULVIMo6RVEE7ne6YZM7gECt2IygPhX+3cU=";
-+  };
-+
-+  patches = [ ./no-install-user.patch ];
-+
-+  strictDeps = true;
-+  enableParallelBuilding = true;
-+
-+  outputs = [
-+    "out"
-+    "man"
-+    "dev"
-+  ];
-+
-+  buildInputs = [
-+    libcap
-+    libsodium
-+    openssl
-+    zlib
-+    perl'
-+    ncurses
-+  ];
-+
-+  nativeBuildInputs = [ removeReferencesTo ];
-+
-+  configureFlags = [
-+    "--enable-openssl"
-+    "--with-modules=mod_sftp"
-+  ];
-+
-+  postInstall = ''
-+    patchShebangs $out/bin
-+
-+    # This causes a cyclic dependency between $out and $dev, but for
-+    # no good reason: `--enable-dso` is disabled, so this isn't functional
-+    # and even then we'd need special support for building custom proftpd
-+    # modules since installing stuff into the store later on
-+    # doesn't work anyways.
-+    rm $out/bin/prxs
-+
-+    # Remove unneeded directories:
-+    # * var doesn't make sense in the store
-+    # * share/locale is not used
-+    # * libexec seems to be needed for custom modules
-+    #   only which is not supported by this package.
-+    rm -r $out/{var,share,libexec}
-+  '';
-+
-+  postFixup = ''
-+    # Strip away configure flags from proftpd that point to $dev.
-+    remove-references-to -t $dev $out/bin/*
-+  '';
-+
-+  meta = {
-+    homepage = "http://www.proftpd.org/";
-+    maintainers = lib.teams.flyingcircus.members;
-+    license = lib.licenses.gpl2Plus;
-+    mainProgram = "proftpd";
-+    platforms = lib.platforms.unix;
-+    changelog = "http://proftpd.org/docs/RELEASE_NOTES-${finalAttrs.version}";
-+    description = "Highly configurable GPL-licensed FTP server software";
-+  };
-+})
+Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.2.361
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379112
+base-commit: 728e6c6d5a88d071f7847e586cfd6de403b506c5

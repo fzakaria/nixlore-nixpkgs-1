@@ -1,27 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] boost: Split python module into separate derivation
-Date: Sun, 02 Feb 2025 19:57:03 +0000
-Message-ID: <370251.rc1938565974@nixpkgs.nixlore.dev>
-In-Reply-To: <370251.patch.564ca09a2798@nixpkgs.nixlore.dev>
-References: <370251@nixpkgs.nixlore.dev> <370251.patch.564ca09a2798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: implement a secret vars store in nixpkgs
+Date: Mon, 03 Feb 2025 00:47:15 +0000
+Message-ID: <370444.rc1938637526@nixpkgs.nixlore.dev>
+In-Reply-To: <370444.rc1929714155@nixpkgs.nixlore.dev>
+References: <370444@nixpkgs.nixlore.dev> <370444.rc1929714155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370251#discussion_r1938565974
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370444#discussion_r1938637526
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/boost/python.nix b/pkgs/development/libraries/boost/python.nix
-> @@ -0,0 +1,122 @@
+> diff --git a/nixos/modules/system/vars/options.nix b/nixos/modules/system/vars/options.nix
+> @@ -0,0 +1,184 @@
 > [...]
-> +in
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "boost.python";
-> +  inherit (boost) version src;
-> +  meta = {
-> +    inherit (boost.meta)
-> +      homepage
-> +      description
+> +                      default = generator.config.name;
+> +                      defaultText = "Name of the generator";
+> +                    };
+> +                    deploy = lib.mkOption {
+> +                      description = ''
+> +                        Whether the file should be deployed to the target machine.
+> +
+> +                        Enable this if the generated file is only used as an input to other generators.
 
-What about maintainers?
+OK, I think that makes sense.
+
+I think the part I'm missing is how these generated files actually get "wired up" to running services. Is that present in the syncthing example in this PR? (I don't think it is).
+
+If we have some way of expressing "this file created by this generator is needed by this service" (which feels like something we'd have to do anyway), then wouldn't that let us deduce if the file should be deployed to the machine?

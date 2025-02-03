@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noto-fonts: 2025.01.01 -> 2025.02.01; install megamerge version
-Date: Mon, 03 Feb 2025 17:38:42 +0000
-Message-ID: <378863.r2590599514@nixpkgs.nixlore.dev>
-In-Reply-To: <378863@nixpkgs.nixlore.dev>
-References: <378863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] knot-resolver: disable a problematic test
+Date: Mon, 03 Feb 2025 17:39:00 +0000
+Message-ID: <378859.merged.1738604340@nixpkgs.nixlore.dev>
+In-Reply-To: <378859@nixpkgs.nixlore.dev>
+References: <378859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378863#pullrequestreview-2590599514
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378859
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into release-24.11 as b509d37a1a83d21d3c1d17aa86a20ed8c18e2a52.

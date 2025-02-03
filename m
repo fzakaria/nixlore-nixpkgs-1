@@ -1,15 +1,23 @@
-From: "Toby222" <Toby222@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] space-station-14-launcher: 0.29.1 -> 0.31.0
-Date: Mon, 03 Feb 2025 11:33:03 +0000
-Message-ID: <373410.c2630691298@nixpkgs.nixlore.dev>
-In-Reply-To: <373410@nixpkgs.nixlore.dev>
-References: <373410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: make version check functions use full version
+Date: Mon, 03 Feb 2025 12:36:29 +0000
+Message-ID: <373380.rc1939307556@nixpkgs.nixlore.dev>
+In-Reply-To: <373380.rc1917599223@nixpkgs.nixlore.dev>
+References: <373380@nixpkgs.nixlore.dev> <373380.rc1917599223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373410#issuecomment-2630691298
-X-GitHub-Login: Toby222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373380#discussion_r1939307556
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wow why is it taking 3+ weeks to run
+> diff --git a/pkgs/development/interpreters/python/passthrufun.nix b/pkgs/development/interpreters/python/passthrufun.nix
+> @@ -139,8 +139,16 @@ rec {
+>      sitePackages
+>      ;
+>    inherit sourceVersion;
+> -  pythonAtLeast = lib.versionAtLeast pythonVersion;
+> -  pythonOlder = lib.versionOlder pythonVersion;
+
+Actually this won't work for PyPy, which is at `sourceVersion` 7.3.17.

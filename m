@@ -1,122 +1,124 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.mat2: 0.13.4 -> 0.13.5
-Date: Mon, 03 Feb 2025 01:03:08 +0000
-Message-ID: <378982.patch.7209001b35a4@nixpkgs.nixlore.dev>
-In-Reply-To: <378982@nixpkgs.nixlore.dev>
-References: <378982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.instructor: 1.6.4 -> 1.72
+Date: Mon, 03 Feb 2025 01:04:01 +0000
+Message-ID: <378975.c2629679093@nixpkgs.nixlore.dev>
+In-Reply-To: <378975@nixpkgs.nixlore.dev>
+References: <378975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378982/commits/7209001b35a4b021d21f7167094a3115263dd20f
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378975#issuecomment-2629679093
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://0xacab.org/jvoisin/mat2/-/compare/0.13.4...0.13.5
+## `nixpkgs-review` result
 
-Changelog: https://0xacab.org/jvoisin/mat2/-/blob/0.13.5/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378975`
+
 ---
- .../python-modules/mat2/default.nix           | 33 ++++++++-----------
- 1 file changed, 13 insertions(+), 20 deletions(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/development/python-modules/mat2/default.nix b/pkgs/development/python-modules/mat2/default.nix
-index 735c530dc01f..4f781d6109c5 100644
---- a/pkgs/development/python-modules/mat2/default.nix
-+++ b/pkgs/development/python-modules/mat2/default.nix
-@@ -3,12 +3,12 @@
-   stdenv,
-   buildPythonPackage,
-   pytestCheckHook,
--  pythonOlder,
-   fetchFromGitLab,
-   replaceVars,
-   bubblewrap,
-   exiftool,
-   ffmpeg,
-+  setuptools,
-   wrapGAppsHook3,
-   gdk-pixbuf,
-   gobject-introspection,
-@@ -18,32 +18,29 @@
-   pygobject3,
-   pycairo,
-   dolphinIntegration ? false,
--  plasma5Packages,
-+  kdePackages,
- }:
- 
- buildPythonPackage rec {
-   pname = "mat2";
--  version = "0.13.4";
--
--  disabled = pythonOlder "3.5";
--
--  format = "setuptools";
-+  version = "0.13.5";
-+  pyproject = true;
- 
-   src = fetchFromGitLab {
-     domain = "0xacab.org";
-     owner = "jvoisin";
-     repo = "mat2";
--    rev = version;
--    hash = "sha256-SuN62JjSb5O8gInvBH+elqv/Oe7j+xjCo+dmPBU7jEY=";
-+    tag = version;
-+    hash = "sha256-ivFgH/88DBucZRaO/OMsLlwJCjv/VQXb6AiKWhZ8XH0=";
-   };
- 
-   patches =
-     [
-       # hardcode paths to some binaries
-       (replaceVars ./paths.patch {
--        exiftool = "${exiftool}/bin/exiftool";
--        ffmpeg = "${ffmpeg}/bin/ffmpeg";
--        kdialog = if dolphinIntegration then "${plasma5Packages.kdialog}/bin/kdialog" else null;
-+        exiftool = lib.getExe exiftool;
-+        ffmpeg = lib.getExe ffmpeg;
-+        kdialog = if dolphinIntegration then lib.getExe kdePackages.kdialog else null;
-         # replaced in postPatch
-         mat2 = null;
-         mat2svg = null;
-@@ -55,17 +52,18 @@ buildPythonPackage rec {
-     ]
-     ++ lib.optionals (stdenv.hostPlatform.isLinux) [
-       (replaceVars ./bubblewrap-path.patch {
--        bwrap = "${bubblewrap}/bin/bwrap";
-+        bwrap = lib.getExe bubblewrap;
-       })
-     ];
- 
-   postPatch = ''
--    rm pyproject.toml
-     substituteInPlace dolphin/mat2.desktop \
-       --replace "@mat2@" "$out/bin/mat2" \
-       --replace "@mat2svg@" "$out/share/icons/hicolor/scalable/apps/mat2.svg"
-   '';
- 
-+  build-system = [ setuptools ];
-+
-   nativeBuildInputs = [
-     gobject-introspection
-     wrapGAppsHook3
-@@ -77,7 +75,7 @@ buildPythonPackage rec {
-     poppler_gi
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     mutagen
-     pygobject3
-     pycairo
-@@ -94,11 +92,6 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
--  disabledTests = [
--    # libmat2.pdf.cairo.MemoryError: out of memory
--    "test_all"
--  ];
--
-   meta = with lib; {
-     description = "Handy tool to trash your metadata";
-     homepage = "https://0xacab.org/jvoisin/mat2";
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- dbx
+- dbx.dist
+- khoj
+- khoj.dist
+
+  :white_check_mark: 92 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- open-webui
+- open-webui.dist
+- pentestgpt
+- pentestgpt.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-aws
+- python312Packages.langchain-aws.dist
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-ollama
+- python312Packages.langchain-ollama.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-tests
+- python312Packages.langchain-tests.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-duckdb.dist
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.instructor
+- python313Packages.instructor.dist
+- python313Packages.langchain
+- python313Packages.langchain-aws
+- python313Packages.langchain-aws.dist
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-azure-dynamic-sessions.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langchain-core
+- python313Packages.langchain-core.dist
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-huggingface.dist
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mongodb.dist
+- python313Packages.langchain-ollama
+- python313Packages.langchain-ollama.dist
+- python313Packages.langchain-openai
+- python313Packages.langchain-openai.dist
+- python313Packages.langchain-tests
+- python313Packages.langchain-tests.dist
+- python313Packages.langchain-text-splitters
+- python313Packages.langchain-text-splitters.dist
+- python313Packages.langchain.dist
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-duckdb
+- python313Packages.langgraph-checkpoint-duckdb.dist
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.langgraph-checkpoint-sqlite.dist
+- python313Packages.langgraph-checkpoint.dist
+- python313Packages.langgraph.dist
+- python313Packages.langsmith
+- python313Packages.langsmith.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+- shell-gpt
+- shell-gpt.dist

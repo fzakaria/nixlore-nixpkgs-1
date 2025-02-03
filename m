@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 0.44.11 -> 0.45.8
-Date: Mon, 03 Feb 2025 22:53:25 +0000
-Message-ID: <379016.merged.1738623205@nixpkgs.nixlore.dev>
-In-Reply-To: <379016@nixpkgs.nixlore.dev>
-References: <379016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.auth0: 1.10.0 -> 1.11.0
+Date: Mon, 03 Feb 2025 22:53:51 +0000
+Message-ID: <379055.r2591319353@nixpkgs.nixlore.dev>
+In-Reply-To: <379055@nixpkgs.nixlore.dev>
+References: <379055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379016
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379055#pullrequestreview-2591319353
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 465fcbfebbdee7cb693459ccc2358a064acc1c44.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

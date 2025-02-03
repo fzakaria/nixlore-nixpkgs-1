@@ -1,19 +1,19 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.wandb: 0.18.5 -> 0.19.5
-Date: Mon, 03 Feb 2025 13:31:36 +0000
-Message-ID: <373808.r2589918259@nixpkgs.nixlore.dev>
-In-Reply-To: <373808@nixpkgs.nixlore.dev>
-References: <373808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] a-keys-path: init at 0.7.1
+Date: Mon, 03 Feb 2025 13:42:34 +0000
+Message-ID: <373994.c2631042613@nixpkgs.nixlore.dev>
+In-Reply-To: <373994@nixpkgs.nixlore.dev>
+References: <373994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373808#pullrequestreview-2589918259
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373994#issuecomment-2631042613
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-diff lgtm, i think this is fine to merge as long as nixpkgs-review looks ok
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: samuela <samuela@users.noreply.github.com>
+Command: `nixpkgs-review pr 373994`

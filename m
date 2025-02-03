@@ -1,88 +1,64 @@
 From: "Sirio Balmelli" <sirio@b-ad.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/foundationdb: fix systemd service issues
-Date: Mon, 03 Feb 2025 12:45:04 +0000
-Message-ID: <379091.patch.1d59329c591a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] foundationdb: 7.3.42 -> 7.3.62
+Date: Mon, 03 Feb 2025 12:45:05 +0000
+Message-ID: <379091.patch.a88d2a5c5493@nixpkgs.nixlore.dev>
 In-Reply-To: <379091@nixpkgs.nixlore.dev>
 References: <379091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379091/commits/1d59329c591ab2019606c703fb109a67f5e6ee3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379091/commits/a88d2a5c549388743893f99e5bc449cf5f815acc
 X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Taken from https://github.com/NixOS/nixpkgs/issues/378888
-
-- The way the pidfile/lockfile option is coded creates 2 connected issues:
-    - 'fdb' needs write permission to the parent of the file to be able to recreate it
-      when needed but it is not done in the module
-    - The PIDFile option in systemd, makes systemd delete the file when the service is stopped,
-      which on the next start will make fdb try to create it,
-      but won't be able to because it won't have the write permission on the parent dir.
-      Also PIDFile is for forking services, not simple ones and it's also deprecated anyway.
-- The line 'PermissionsStartOnly = true;' needs to be removed because otherwise
-  the cluster file created on the first run is owned by root which then prevents fdb from changing the file when needed,
-  like when updating the coordinators or the cluster description.
-  Also, I think this option is deprecated too.
-
-Author: Paul Grandperrin <paul.grandperrin@gmail.com>
-Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
+WIP: still segfaults
 ---
- nixos/modules/services/databases/foundationdb.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+ pkgs/servers/foundationdb/cmake.nix   | 3 ++-
+ pkgs/servers/foundationdb/default.nix | 5 +++--
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/databases/foundationdb.nix b/nixos/modules/services/databases/foundationdb.nix
-index 18f197890b79..183ed1570bd7 100644
---- a/nixos/modules/services/databases/foundationdb.nix
-+++ b/nixos/modules/services/databases/foundationdb.nix
-@@ -333,12 +333,6 @@ in
-       '';
-     };
- 
--    pidfile = lib.mkOption {
--      type = lib.types.path;
--      default = "/run/foundationdb.pid";
--      description = "Path to pidfile for fdbmonitor.";
--    };
+diff --git a/pkgs/servers/foundationdb/cmake.nix b/pkgs/servers/foundationdb/cmake.nix
+index e8246a7813d2..48e41ce1b5d1 100644
+--- a/pkgs/servers/foundationdb/cmake.nix
++++ b/pkgs/servers/foundationdb/cmake.nix
+@@ -13,7 +13,7 @@
+   toml11,
+   jemalloc,
+   doctest,
 -
-     traceFormat = lib.mkOption {
-       type = lib.types.enum [
-         "xml"
-@@ -389,7 +383,7 @@ in
-       "d /etc/foundationdb 0755 ${cfg.user} ${cfg.group} - -"
-       "d '${cfg.dataDir}' 0770 ${cfg.user} ${cfg.group} - -"
-       "d '${cfg.logDir}' 0770 ${cfg.user} ${cfg.group} - -"
--      "F '${cfg.pidfile}' - ${cfg.user} ${cfg.group} - -"
-+      "d /run/foundationdb 0770 ${cfg.user} ${cfg.group} - -"
-     ];
++  zlib,
+   gccStdenv,
+   llvmPackages,
+   useClang ? false,
+@@ -58,6 +58,7 @@ let
+         msgpack-cxx
+         toml11
+         jemalloc
++        zlib
+       ];
  
-     systemd.services.foundationdb = {
-@@ -406,7 +400,7 @@ in
-           rwpaths = [
-             cfg.dataDir
-             cfg.logDir
--            cfg.pidfile
-+            "/run/foundationdb"
-             "/etc/foundationdb"
-           ] ++ cfg.extraReadWritePaths;
-         in
-@@ -416,9 +410,7 @@ in
-           RestartSec = 5;
-           User = cfg.user;
-           Group = cfg.group;
--          PIDFile = "${cfg.pidfile}";
+       checkInputs = [ doctest ];
+diff --git a/pkgs/servers/foundationdb/default.nix b/pkgs/servers/foundationdb/default.nix
+index 28565da9bf86..8d4cf3408aa0 100644
+--- a/pkgs/servers/foundationdb/default.nix
++++ b/pkgs/servers/foundationdb/default.nix
+@@ -17,6 +17,7 @@
+   toml11,
+   jemalloc,
+   doctest,
++  zlib,
  
--          PermissionsStartOnly = true; # setup needs root perms
-           TimeoutSec = 120; # give reasonable time to shut down
+   nixosTests,
+ }@args:
+@@ -26,8 +27,8 @@ let
+ in
+ {
+   foundationdb73 = cmakeBuild {
+-    version = "7.3.42";
+-    hash = "sha256-jQcm+HLai5da2pZZ7iLdN6fpQZxf5+/kkfv9OSXQ57c=";
++    version = "7.3.62";
++    hash = "sha256-tPB/jJbdC11wQvPOI5KtlpQgw9yVLBhxABGgDSBpwBU=";
+     boost = boost186;
+     ssl = openssl;
  
-           # Security options
-@@ -448,7 +440,7 @@ in
-         fi
-       '';
- 
--      script = "exec fdbmonitor --lockfile ${cfg.pidfile} --conffile ${configFile}";
-+      script = "exec fdbmonitor --lockfile /run/foundationdb/fdbmonitor.pid --conffile ${configFile}";
- 
-       postStart = ''
-         if [ -e "${cfg.dataDir}/.first_startup" ]; then

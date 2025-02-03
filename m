@@ -1,124 +1,120 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs/top-level/haskell-packages.nix: llvm 12 -> llvm 13/15
-Date: Mon, 03 Feb 2025 07:26:14 +0000
-Message-ID: <379039.patch.22985144770e@nixpkgs.nixlore.dev>
-In-Reply-To: <379039@nixpkgs.nixlore.dev>
-References: <379039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.langsmith: 0.1.47 -> 0.3.4
+Date: Mon, 03 Feb 2025 07:34:43 +0000
+Message-ID: <378987.c2630176379@nixpkgs.nixlore.dev>
+In-Reply-To: <378987@nixpkgs.nixlore.dev>
+References: <378987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379039/commits/22985144770e0d150e80641ba1f0615c260d27cb
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378987#issuecomment-2630176379
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/haskell-packages.nix | 36 ++++++++++++++---------------
- 1 file changed, 18 insertions(+), 18 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index bf1cd6aa1885..8adbe76832d1 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -87,11 +87,11 @@ in
-       };
- 
-       ghc8107Binary = callPackage ../development/compilers/ghc/8.10.7-binary.nix {
--        llvmPackages = pkgs.llvmPackages_12;
-+        llvmPackages = pkgs.llvmPackages_13;
-       };
- 
-       ghc924Binary = callPackage ../development/compilers/ghc/9.2.4-binary.nix {
--        llvmPackages = pkgs.llvmPackages_12;
-+        llvmPackages = pkgs.llvmPackages_15;
-       };
- 
-       ghc963Binary = callPackage ../development/compilers/ghc/9.6.3-binary.nix {
-@@ -112,8 +112,8 @@ in
-         # https://github.com/xattr/xattr/issues/44 and
-         # https://github.com/xattr/xattr/issues/55 are solved.
-         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
--        buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_12;
--        llvmPackages = pkgs.llvmPackages_12;
-+        buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_15;
-+        llvmPackages = pkgs.llvmPackages_15;
-       };
-       ghc810 = compiler.ghc8107;
-       ghc902 = callPackage ../development/compilers/ghc/9.0.2.nix {
-@@ -126,8 +126,8 @@ in
-         inherit (buildPackages.python311Packages) sphinx; # a distutils issue with 3.12
-         python3 = buildPackages.python311; # so that we don't have two of them
-         inherit (buildPackages.darwin) autoSignDarwinBinariesHook xattr;
--        buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_12;
--        llvmPackages = pkgs.llvmPackages_12;
-+        buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_15;
-+        llvmPackages = pkgs.llvmPackages_15;
-       };
-       ghc90 = compiler.ghc902;
-       ghc925 = callPackage ../development/compilers/ghc/9.2.5.nix {
-@@ -142,8 +142,8 @@ in
-         # https://github.com/xattr/xattr/issues/44 and
-         # https://github.com/xattr/xattr/issues/55 are solved.
-         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
--        buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_12;
--        llvmPackages = pkgs.llvmPackages_12;
-+        buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_15;
-+        llvmPackages = pkgs.llvmPackages_15;
-       };
-       ghc926 = callPackage ../development/compilers/ghc/9.2.6.nix {
-         bootPkgs =
-@@ -157,8 +157,8 @@ in
-         # https://github.com/xattr/xattr/issues/44 and
-         # https://github.com/xattr/xattr/issues/55 are solved.
-         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
--        buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_12;
--        llvmPackages = pkgs.llvmPackages_12;
-+        buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_15;
-+        llvmPackages = pkgs.llvmPackages_15;
-       };
-       ghc927 = callPackage ../development/compilers/ghc/9.2.7.nix {
-         bootPkgs =
-@@ -172,8 +172,8 @@ in
-         # https://github.com/xattr/xattr/issues/44 and
-         # https://github.com/xattr/xattr/issues/55 are solved.
-         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
--        buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_12;
--        llvmPackages = pkgs.llvmPackages_12;
-+        buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_15;
-+        llvmPackages = pkgs.llvmPackages_15;
-       };
-       ghc928 = callPackage ../development/compilers/ghc/9.2.8.nix {
-         bootPkgs =
-@@ -187,8 +187,8 @@ in
-         # https://github.com/xattr/xattr/issues/44 and
-         # https://github.com/xattr/xattr/issues/55 are solved.
-         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
--        buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_12;
--        llvmPackages = pkgs.llvmPackages_12;
-+        buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_15;
-+        llvmPackages = pkgs.llvmPackages_15;
-       };
-       ghc92 = compiler.ghc928;
-       ghc947 = callPackage ../development/compilers/ghc/9.4.7.nix {
-@@ -212,8 +212,8 @@ in
-         # https://github.com/xattr/xattr/issues/55 are solved.
-         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
-         # Support range >= 10 && < 14
--        buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_12;
--        llvmPackages = pkgs.llvmPackages_12;
-+        buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_15;
-+        llvmPackages = pkgs.llvmPackages_15;
-       };
-       ghc948 = callPackage ../development/compilers/ghc/9.4.8.nix {
-         bootPkgs =
-@@ -236,8 +236,8 @@ in
-         # https://github.com/xattr/xattr/issues/55 are solved.
-         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
-         # Support range >= 10 && < 14
--        buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_12;
--        llvmPackages = pkgs.llvmPackages_12;
-+        buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_15;
-+        llvmPackages = pkgs.llvmPackages_15;
-       };
-       ghc94 = compiler.ghc948;
-       ghc963 = callPackage ../development/compilers/ghc/9.6.3.nix {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378987`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- dbx
+- dbx.dist
+- khoj
+- khoj.dist
+
+  :white_check_mark: 88 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- open-webui
+- open-webui.dist
+- pentestgpt
+- pentestgpt.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.langchain
+- python312Packages.langchain-aws
+- python312Packages.langchain-aws.dist
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-ollama
+- python312Packages.langchain-ollama.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-tests
+- python312Packages.langchain-tests.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-duckdb.dist
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.langchain
+- python313Packages.langchain-aws
+- python313Packages.langchain-aws.dist
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-azure-dynamic-sessions.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langchain-core
+- python313Packages.langchain-core.dist
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-huggingface.dist
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mongodb.dist
+- python313Packages.langchain-ollama
+- python313Packages.langchain-ollama.dist
+- python313Packages.langchain-openai
+- python313Packages.langchain-openai.dist
+- python313Packages.langchain-tests
+- python313Packages.langchain-tests.dist
+- python313Packages.langchain-text-splitters
+- python313Packages.langchain-text-splitters.dist
+- python313Packages.langchain.dist
+- python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-duckdb
+- python313Packages.langgraph-checkpoint-duckdb.dist
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.langgraph-checkpoint-sqlite.dist
+- python313Packages.langgraph-checkpoint.dist
+- python313Packages.langsmith
+- python313Packages.langsmith.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist

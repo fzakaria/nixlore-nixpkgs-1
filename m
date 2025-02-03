@@ -1,19 +1,21 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: systemd hardening in NixOS
-Date: Mon, 03 Feb 2025 11:10:53 +0000
-Message-ID: <377827.c2630642766@nixpkgs.nixlore.dev>
-In-Reply-To: <377827@nixpkgs.nixlore.dev>
-References: <377827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.reflex(-dom): override or jailbreak deps on GHC 9.12
+Date: Mon, 03 Feb 2025 11:15:47 +0000
+Message-ID: <377954.c2630653700@nixpkgs.nixlore.dev>
+In-Reply-To: <377954@nixpkgs.nixlore.dev>
+References: <377954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377827#issuecomment-2630642766
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377954#issuecomment-2630653700
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think just a policy of doing these changes alongside the relevant nixpkgs package/module maintainers should be enough. People get some time to trial the changes before merging & then know to be on the look out for issues or PRs with fixes in the coming weeks.
+Anyway. Normally we have the strict policy of reducing warnings/errors to zero in our hydra evaluations.
 
-And probably pausing this initiative before ZHF.
+I think this kind of warning will break that goal. (If it doesn’t we have a different problem because that means that some of the warning you recently introduced will not appear to us on hydra.)
 
-Also I'd say any additional hardening should probably be shared upstream so some if it could be included across more distros/releases and also gives an opportunity to get upstream maintainer input on potential issues before merging the change.
+I am not sure which way forward we go. I think the warning is a good idea in principle.
+
+Wait do we even have an active ghcjs cross job for reflex-dom? Maybe we keep it disabled until the warning is fixed?

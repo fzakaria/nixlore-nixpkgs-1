@@ -1,10 +1,12 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "Sergei Zimmerman" <xokdvium@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ctestCheckHook: init, {pdal,gifticlib,zynaddsubfx}: migrate to ctestCheckHook
-Date: Tue, 04 Feb 2025 22:17:49 +0000
-Message-ID: <379426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ctestCheckHook: init
+Date: Tue, 04 Feb 2025 22:17:50 +0000
+Message-ID: <379426.patch.00b1aef96b1c@nixpkgs.nixlore.dev>
+In-Reply-To: <379426@nixpkgs.nixlore.dev>
+References: <379426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379426/commits/00b1aef96b1c872799f318ed57bda5facef48528
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -41,41 +43,130 @@ going through staging. The benefit of the hook is immediately clear and it
 would allow to drive the refactor tractor at a comfortable pace.
 
 [1]: pd/pdal/package.nix:117, cc/ccache/package.nix:108, gl/glog/package.nix:79
-[2]: https://github.com/NixOS/nixpkgs/pull/375955
+[2]: https://www.github.com/NixOS/nixpkgs/pull/375955
 [3]: op/open62541/package.nix:114
-[4]: https://github.com/NixOS/nixpkgs/issues/113829
-[5]: https://github.com/NixOS/nixpkgs/pull/213845
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[4]: https://www.github.com/NixOS/nixpkgs/issues/113829
+[5]: https://www.github.com/NixOS/nixpkgs/pull/213845
 ---
+ doc/hooks/cmake.section.md                    | 18 ++++++++
+ doc/redirects.json                            | 12 +++++
+ .../ct/ctestCheckHook/ctest-check-hook.sh     | 44 +++++++++++++++++++
+ pkgs/by-name/ct/ctestCheckHook/package.nix    |  9 ++++
+ 4 files changed, 83 insertions(+)
+ create mode 100644 pkgs/by-name/ct/ctestCheckHook/ctest-check-hook.sh
+ create mode 100644 pkgs/by-name/ct/ctestCheckHook/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379426
-base-commit: dab7ae6c0729d752ed5527af3715f21380d0e9be
+diff --git a/doc/hooks/cmake.section.md b/doc/hooks/cmake.section.md
+index 5bcc3c980fc5..4aecc8440c64 100644
+--- a/doc/hooks/cmake.section.md
++++ b/doc/hooks/cmake.section.md
+@@ -33,3 +33,21 @@ The default value is `build`.
+ #### `dontUseCmakeConfigure` {#dont-use-cmake-configure}
+ 
+ When set to true, don't use the predefined `cmakeConfigurePhase`.
++
++## Controlling CTest invocation {#cmake-ctest}
++
++By default tests are run by make in [`checkPhase`](#ssec-check-phase) or by [ninja](#ninja) if `ninja` is
++available in `nativeBuildInputs`. Makefile and Ninja generators produce the `test` target, which invokes `ctest` under the hood.
++This makes passing additional arguments to `ctest` difficult, so it's possible to invoke it directly in `checkPhase`
++by adding `ctestCheckHook` to `nativeCheckInputs`.
++
++### CTest Variables {#cmake-ctest-variables}
++
++#### `disabledTests` {#cmake-ctest-disabled-tests}
++
++Allows to disable running a list of tests. Note that regular expressions are not supported by `disabledTests`, but
++it can be combined with `--exclude-regex` option.
++
++#### `ctestFlags` {#cmake-ctest-flags}
++
++Additional options passed to `ctest` together with `checkFlags`.
+diff --git a/doc/redirects.json b/doc/redirects.json
+index ad13136e23ef..539dd159ce01 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -5,6 +5,18 @@
+   "chap-release-notes": [
+     "release-notes.html#chap-release-notes"
+   ],
++  "cmake-ctest": [
++    "index.html#cmake-ctest"
++  ],
++  "cmake-ctest-disabled-tests": [
++    "index.html#cmake-ctest-disabled-tests"
++  ],
++  "cmake-ctest-flags": [
++    "index.html#cmake-ctest-flags"
++  ],
++  "cmake-ctest-variables": [
++    "index.html#cmake-ctest-variables"
++  ],
+   "ex-build-helpers-extendMkDerivation": [
+     "index.html#ex-build-helpers-extendMkDerivation"
+   ],
+diff --git a/pkgs/by-name/ct/ctestCheckHook/ctest-check-hook.sh b/pkgs/by-name/ct/ctestCheckHook/ctest-check-hook.sh
+new file mode 100644
+index 000000000000..65d39923f967
+--- /dev/null
++++ b/pkgs/by-name/ct/ctestCheckHook/ctest-check-hook.sh
+@@ -0,0 +1,44 @@
++# shellcheck shell=bash disable=SC2154
++
++ctestCheckHook() {
++    echo "Executing ctestCheckHook"
++
++    runHook preCheck
++
++    local buildCores=1
++
++    if [ "${enableParallelChecking-1}" ]; then
++        buildCores="$NIX_BUILD_CORES"
++    fi
++
++    local flagsArray=(
++        "-j$buildCores"
++        # This is enabled by the cmakeConfigurePhase by exporting
++        # CTEST_OUTPUT_ON_FAILURE, but it makes sense it enable it globally here
++        # as well.
++        "--output-on-failure"
++    )
++
++    local disabledTestsArray=()
++    concatTo disabledTestsArray disabledTests
++
++    if [ ${#disabledTestsArray[@]} -ne 0 ]; then
++        local ctestExcludedTestsFile=$NIX_BUILD_TOP/.ctest-excluded-tests
++        disabledTestsString="$(concatStringsSep "\n" disabledTestsArray)"
++        echo -e "$disabledTestsString" >"$ctestExcludedTestsFile"
++        flagsArray+=("--exclude-from-file" "$ctestExcludedTestsFile")
++    fi
++
++    concatTo flagsArray ctestFlags checkFlags checkFlagsArray
++
++    echoCmd 'ctest flags' "${flagsArray[@]}"
++    ctest "${flagsArray[@]}"
++
++    echo "Finished ctestCheckHook"
++
++    runHook postCheck
++}
++
++if [ -z "${dontUseCTestCheck-}" ] && [ -z "${checkPhase-}" ]; then
++    checkPhase=ctestCheckHook
++fi
+diff --git a/pkgs/by-name/ct/ctestCheckHook/package.nix b/pkgs/by-name/ct/ctestCheckHook/package.nix
+new file mode 100644
+index 000000000000..631b2ba8b86a
+--- /dev/null
++++ b/pkgs/by-name/ct/ctestCheckHook/package.nix
+@@ -0,0 +1,9 @@
++{
++  makeSetupHook,
++  cmake,
++}:
++
++makeSetupHook {
++  name = "ctestCheckHook";
++  propagatedBuildInputs = [ cmake ];
++} ./ctest-check-hook.sh

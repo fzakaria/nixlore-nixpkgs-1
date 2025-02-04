@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "amadaluzia" <amadaluzia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.bufresize-nvim: init at 2022-03-21
-Date: Tue, 04 Feb 2025 23:03:55 +0000
-Message-ID: <379423.merged.1738710235@nixpkgs.nixlore.dev>
-In-Reply-To: <379423@nixpkgs.nixlore.dev>
-References: <379423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tree-sitter: 0.24.6 -> 0.25.1
+Date: Tue, 04 Feb 2025 23:04:45 +0000
+Message-ID: <379367.c2635261200@nixpkgs.nixlore.dev>
+In-Reply-To: <379367@nixpkgs.nixlore.dev>
+References: <379367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379423
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379367#issuecomment-2635261200
+X-GitHub-Login: amadaluzia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1edba081182cc10750ff2a0777d821b413c39b1.
+Oh, just saw that now.
+
+I'll see if I can update the grammars.

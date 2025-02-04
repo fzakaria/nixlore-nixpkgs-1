@@ -1,32 +1,48 @@
-From: "MulliganSecurity" <mulligansecurity@riseup.net>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] Update pkgs/by-name/on/onionbalance/package.nix
-Date: Tue, 04 Feb 2025 23:28:42 +0000
-Message-ID: <379439.patch.b055eda10e92@nixpkgs.nixlore.dev>
-In-Reply-To: <379439@nixpkgs.nixlore.dev>
-References: <379439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqlpage: 0.29.0 -> 0.32.1
+Date: Tue, 04 Feb 2025 23:32:20 +0000
+Message-ID: <379440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379439/commits/b055eda10e92826f0cb7312ea4f160368b8642b6
-X-GitHub-Login: MulliganSecurity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379440
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Arne Keller <arne.keller@posteo.de>
----
- pkgs/by-name/on/onionbalance/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://github.com/sqlpage/SQLPage/releases/tag/v0.32.1
+Resolves #379208
 
-diff --git a/pkgs/by-name/on/onionbalance/package.nix b/pkgs/by-name/on/onionbalance/package.nix
-index bb399f49530d..872761bf7f5f 100644
---- a/pkgs/by-name/on/onionbalance/package.nix
-+++ b/pkgs/by-name/on/onionbalance/package.nix
-@@ -52,7 +52,7 @@ with python312Packages;
-     pname = "onionbalance-config";
-     version = "0.2.3";
-     doCheck = false;
--    format = "pyproject";
-+    pyproject = true;
-     dontCheckRuntimeDeps = true;
-     buildInputs = [ tor ];
-     dependencies = with python312Packages; [
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379440
+base-commit: fd527aacc0ad97ebc5bf3886a3459e9ab3f412f2

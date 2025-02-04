@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liburing: 2.8 -> 2.9
-Date: Tue, 04 Feb 2025 22:07:54 +0000
-Message-ID: <379217.merged.1738706874@nixpkgs.nixlore.dev>
-In-Reply-To: <379217@nixpkgs.nixlore.dev>
-References: <379217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptomator: 1.14.2 -> 1.15.0
+Date: Tue, 04 Feb 2025 22:08:24 +0000
+Message-ID: <379392.merged.1738706904@nixpkgs.nixlore.dev>
+In-Reply-To: <379392@nixpkgs.nixlore.dev>
+References: <379392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379217
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379392
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 20fb1ad5d6c268d7839c6cefd60206c6ff3598cf.
+Merged into master as ff7de5e712445fd1d7fccbe47fcd62a9876e1239.

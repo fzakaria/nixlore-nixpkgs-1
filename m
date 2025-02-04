@@ -1,17 +1,18 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "DPDmancul" <DPDmancul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mautrix-whatsapp: upgrade default config to 0.11.0
-Date: Thu, 30 Jan 2025 02:55:11 +0000
-Message-ID: <350448.c2623406678@nixpkgs.nixlore.dev>
-In-Reply-To: <350448@nixpkgs.nixlore.dev>
-References: <350448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] drawio: update license
+Date: Tue, 04 Feb 2025 11:10:10 +0000
+Message-ID: <350483.c2633587805@nixpkgs.nixlore.dev>
+In-Reply-To: <350483@nixpkgs.nixlore.dev>
+References: <350483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350448#issuecomment-2623406678
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350483#issuecomment-2633587805
+X-GitHub-Login: DPDmancul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was also just wondering, why is `defaultConfig` necessary? It will automatically define the defaults if you just initialize settings with `{}`.
+1. That discussion was from [drawio](https://github.com/jgraph/drawio), but this is [drawio-desktop](https://github.com/jgraph/drawio-desktop), whose license is Apache 2 since 8 years
+2. Last December also the license of drawio returned Apache 2 ([commit](https://github.com/jgraph/drawio/commit/5b2e73471e4fea83d681f0cec5d1aaf7c3884996))
 
-Was that not the case in the past?
+In any case point 1 should be enough to say this package is Apache 2 licensed

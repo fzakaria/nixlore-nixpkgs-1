@@ -1,47 +1,54 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pulumiPackages.pulumi-yandex-unofficial: 0.98.0 -> 0.99.1
-Date: Tue, 04 Feb 2025 15:15:35 +0000
-Message-ID: <379358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pulumiPackages.pulumi-yandex-unofficial: 0.98.0 -> 0.99.1
+Date: Tue, 04 Feb 2025 15:15:36 +0000
+Message-ID: <379358.patch.e8948806e828@nixpkgs.nixlore.dev>
+In-Reply-To: <379358@nixpkgs.nixlore.dev>
+References: <379358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379358/commits/e8948806e828895f539420dba1b88cebdb9ad220
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates pulumiPackages.pulumi-yandex-unofficial provider and adds it to python modules package set. Note that this package’s Python module name differs from repository name, so we also add `pname` argument for `mkPulumiPackage`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../admin/pulumi-packages/pulumi-yandex-unofficial.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379358
-base-commit: 799ba5bffed04ced7067a91798353d360788b30d
+diff --git a/pkgs/tools/admin/pulumi-packages/pulumi-yandex-unofficial.nix b/pkgs/tools/admin/pulumi-packages/pulumi-yandex-unofficial.nix
+index f74d82ec1268..a2539b8ef3d0 100644
+--- a/pkgs/tools/admin/pulumi-packages/pulumi-yandex-unofficial.nix
++++ b/pkgs/tools/admin/pulumi-packages/pulumi-yandex-unofficial.nix
+@@ -7,19 +7,20 @@
+ mkPulumiPackage rec {
+   owner = "Regrau";
+   repo = "pulumi-yandex";
+-  version = "0.98.0";
++  version = "0.99.1";
+   rev = "v${version}";
+-  hash = "sha256-Olwl4JNrJUiJaGha7ZT0Qb0+6hRKxOOy06eKMJfYf0I=";
+-  vendorHash = "sha256-8mu0msSq59f5GZNo7YIGuNTYealGyEL9kwk0jCcSO68=";
++  hash = "sha256-LCWrt5TIvzXssLjV523K27LWzd+za88WLzgbLLnK+sw=";
++  vendorHash = "sha256-z9UAGX3PRInlO8v/1zgPYR8SlTnDuZfgEruBWJfVNiU=";
+   cmdGen = "pulumi-tfgen-yandex";
+   cmdRes = "pulumi-resource-yandex";
+   extraLdflags = [
+-    "-X github.com/regrau/${repo}/provider/pkg/version.Version=v${version}"
++    "-X=github.com/regrau/${repo}/provider/pkg/version.Version=v${version}"
+   ];
+   __darwinAllowLocalNetworking = true;
+   env.GOWORK = "off";
+   meta = with lib; {
+     description = "Unofficial Yandex Cloud Resource Provider";
++    mainProgram = "pulumi-resource-yandex";
+     homepage = "https://github.com/Regrau/pulumi-yandex";
+     license = licenses.asl20;
+     maintainers = with maintainers; [
+@@ -27,6 +28,5 @@ mkPulumiPackage rec {
+       veehaitch
+       trundle
+     ];
+-    mainProgram = cmdRes;
+   };
+ }

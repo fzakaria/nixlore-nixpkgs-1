@@ -1,86 +1,66 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python313Packages.petsc4py: init at 3.22.3
-Date: Tue, 04 Feb 2025 12:36:20 +0000
-Message-ID: <379332.patch.7daf41868311@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] petsc: add standalone metis support
+Date: Tue, 04 Feb 2025 12:36:21 +0000
+Message-ID: <379332.patch.36f2012154fa@nixpkgs.nixlore.dev>
 In-Reply-To: <379332@nixpkgs.nixlore.dev>
 References: <379332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379332/commits/7daf4186831130cc3c1c8648c5c3c0349a68544f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379332/commits/36f2012154fa72278d07a3f1f250f45d68d65fce
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pe/petsc/package.nix  | 22 +++++++++++++++++-----
- pkgs/top-level/python-packages.nix |  2 ++
- 2 files changed, 19 insertions(+), 5 deletions(-)
+ pkgs/by-name/pe/petsc/package.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/pe/petsc/package.nix b/pkgs/by-name/pe/petsc/package.nix
-index cb7a82ea93b2..abba0ca6f6f8 100644
+index abba0ca6f6f8..0b49ea4c25c6 100644
 --- a/pkgs/by-name/pe/petsc/package.nix
 +++ b/pkgs/by-name/pe/petsc/package.nix
-@@ -5,6 +5,7 @@
-   cctools,
-   gfortran,
-   python3,
-+  withPetsc4py ? false,
-   blas,
-   lapack,
-   mpiSupport ? true,
-@@ -37,11 +38,19 @@ stdenv.mkDerivation rec {
-   };
+@@ -15,6 +15,7 @@
+   hdf5-support ? false,
+   hdf5,
+   metis,
++  withMetis ? false,
+   parmetis,
+   withParmetis ? false,
+   pkg-config,
+@@ -28,6 +29,9 @@
+ # This version of PETSc does not support a non-MPI p4est build
+ assert petsc-withp4est -> p4est.mpiSupport;
  
-   strictDeps = true;
--  nativeBuildInputs = [
--    python3
--    gfortran
--    pkg-config
--  ] ++ lib.optional mpiSupport mpi;
++# Package parmetis depend on metis and mpi support
++assert withParmetis -> (withMetis && mpiSupport);
 +
-+  nativeBuildInputs =
-+    [
-+      python3
-+      gfortran
-+      pkg-config
-+    ]
-+    ++ lib.optional mpiSupport mpi
-+    ++ lib.optionals withPetsc4py [
-+      python3.pkgs.setuptools
-+      python3.pkgs.cython
-+    ];
-+
-   buildInputs =
-     [
-       blas
-@@ -54,6 +63,8 @@ stdenv.mkDerivation rec {
-       parmetis
-     ];
- 
-+  propagatedBuildInputs = lib.optional withPetsc4py python3.pkgs.numpy;
-+
-   postPatch =
-     ''
-       patchShebangs ./lib/petsc/bin
-@@ -71,6 +82,7 @@ stdenv.mkDerivation rec {
-       "--with-precision=${petsc-precision}"
-       "--with-mpi=${if mpiSupport then "1" else "0"}"
+ stdenv.mkDerivation rec {
+   pname = "petsc";
+   version = "3.22.3";
+@@ -58,10 +62,8 @@ stdenv.mkDerivation rec {
      ]
-+    ++ lib.optional withPetsc4py "--with-petsc4py=1"
-     ++ lib.optionals mpiSupport [
-       "--CC=mpicc"
+     ++ lib.optional hdf5-support hdf5
+     ++ lib.optional petsc-withp4est p4est
+-    ++ lib.optionals withParmetis [
+-      metis
+-      parmetis
+-    ];
++    ++ lib.optional withMetis metis
++    ++ lib.optional withParmetis parmetis;
+ 
+   propagatedBuildInputs = lib.optional withPetsc4py python3.pkgs.numpy;
+ 
+@@ -88,9 +90,11 @@ stdenv.mkDerivation rec {
        "--with-cxx=mpicxx"
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 81bab3536b73..b68ef31ce5f4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10288,6 +10288,8 @@ self: super: with self; {
- 
-   pesq = callPackage ../development/python-modules/pesq { };
- 
-+  petsc4py = toPythonModule (pkgs.petsc.override { python3 = python; withPetsc4py = true; });
-+
-   pex = callPackage ../development/python-modules/pex { };
- 
-   pexif = callPackage ../development/python-modules/pexif { };
+       "--with-fc=mpif90"
+     ]
+-    ++ lib.optionals (mpiSupport && withParmetis) [
++    ++ lib.optionals withMetis [
+       "--with-metis=1"
+       "--with-metis-dir=${metis}"
++    ]
++    ++ lib.optionals withParmetis [
+       "--with-parmetis=1"
+       "--with-parmetis-dir=${parmetis}"
+     ]

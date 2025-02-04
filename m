@@ -1,12 +1,12 @@
 From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cassandra_3_11: 3.11.12 -> 3.11.18
-Date: Tue, 04 Feb 2025 18:58:16 +0000
-Message-ID: <379398.patch.70af6304883a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] cassandra_3_0: 3.0.28 -> 3.0.31
+Date: Tue, 04 Feb 2025 18:58:17 +0000
+Message-ID: <379398.patch.6b6ddc3c2701@nixpkgs.nixlore.dev>
 In-Reply-To: <379398@nixpkgs.nixlore.dev>
 References: <379398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379398/commits/70af6304883a2baf8b9cae0679e7f6c5bb06ea2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379398/commits/6b6ddc3c270153330ed38577ba258e83546c6f92
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,19 +15,19 @@ Content-Transfer-Encoding: 8bit
 Fixes CVE-2025-23015.
 
 Changes:
-https://github.com/apache/cassandra/blob/cassandra-3.11.18/CHANGES.txt
+https://github.com/apache/cassandra/blob/cassandra-3.0.31/CHANGES.txt
 ---
- pkgs/servers/nosql/cassandra/3.11.json | 4 ++--
+ pkgs/servers/nosql/cassandra/3.0.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/nosql/cassandra/3.11.json b/pkgs/servers/nosql/cassandra/3.11.json
-index e47f78b7baf8..33fc2c310c43 100644
---- a/pkgs/servers/nosql/cassandra/3.11.json
-+++ b/pkgs/servers/nosql/cassandra/3.11.json
+diff --git a/pkgs/servers/nosql/cassandra/3.0.json b/pkgs/servers/nosql/cassandra/3.0.json
+index 968edce704b3..298270273093 100644
+--- a/pkgs/servers/nosql/cassandra/3.0.json
++++ b/pkgs/servers/nosql/cassandra/3.0.json
 @@ -1,4 +1,4 @@
  {
--  "version": "3.11.12",
--  "sha256": "16j58l7r47qrfh8q7fm92y935ykgvnbj3qn984c42qda15x92hkw"
-+  "version": "3.11.18",
-+  "sha256": "sha256-eb9+d1nVQ1mMKY9+O0f1gIIlpxQ8FYQeAU4/Msad5Ro="
+-  "version": "3.0.28",
+-  "sha256": "1x06sxzppipi0jg0qvk26iicqwf28y0aik7c732r0yd1vz4vdwq6"
++  "version": "3.0.31",
++  "sha256": "sha256-NKElcojNVjAXusDXGlPeFYOzSrS01hZnk0U+1va4EuQ="
  }

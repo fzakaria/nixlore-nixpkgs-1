@@ -1,12 +1,12 @@
 From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fluent-bit: link against Nix dependencies, fix Darwin builds, and add NixOS module
-Date: Tue, 04 Feb 2025 18:54:43 +0000
-Message-ID: <365493.rc1941735803@nixpkgs.nixlore.dev>
+Date: Tue, 04 Feb 2025 19:12:51 +0000
+Message-ID: <365493.rc1941757949@nixpkgs.nixlore.dev>
 In-Reply-To: <365493.rc1941605568@nixpkgs.nixlore.dev>
 References: <365493@nixpkgs.nixlore.dev> <365493.rc1941605568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365493#discussion_r1941735803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365493#discussion_r1941757949
 X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +  # We fix this by replacing `${SYSTEMD_UNITDIR}` instances in `src/CMakeLists.txt`.
 > +  postPatch = ''
 
-Hmm maybe I should switch to the `installFlags` attribute.
+Nevermind, didn't work like this package:
+
+https://github.com/NixOS/nixpkgs/blob/5dcfdd4311df2d634feb9656f959fd8b4faefdd6/pkgs/by-name/kn/knxd/package.nix#L58-L61
+
+Might be because this is through CMake.

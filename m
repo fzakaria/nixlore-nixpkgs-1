@@ -1,12 +1,12 @@
 From: "mhpierre" <mhpierre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openmpi: Fix upstream issue with shared memory backing file creation
-Date: Tue, 04 Feb 2025 13:29:58 +0000
-Message-ID: <378844.rc1941173012@nixpkgs.nixlore.dev>
-In-Reply-To: <378844.rc1940731354@nixpkgs.nixlore.dev>
-References: <378844@nixpkgs.nixlore.dev> <378844.rc1940731354@nixpkgs.nixlore.dev>
+Date: Tue, 04 Feb 2025 13:30:46 +0000
+Message-ID: <378844.rc1941174616@nixpkgs.nixlore.dev>
+In-Reply-To: <378844.rc1940733397@nixpkgs.nixlore.dev>
+References: <378844@nixpkgs.nixlore.dev> <378844.rc1940733397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378844#discussion_r1941173012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378844#discussion_r1941174616
 X-GitHub-Login: mhpierre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,8 +18,5 @@ Content-Transfer-Encoding: 8bit
 >    };
 >  
 > +  # This patch can be removed with the next openmpi update (>5.0.6)
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://github.com/open-mpi/ompi/pull/13003.patch";
 
-I changed the link to the merge commit.
+I linked the issue and added a line quickly describing the issue fixed by that patch.

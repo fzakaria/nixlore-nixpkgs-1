@@ -1,17 +1,27 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "jpetrucciani" <jpetrucciani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plakar: init at 0.4.23-alpha
-Date: Tue, 04 Feb 2025 19:09:20 +0000
-Message-ID: <379376.r2593785808@nixpkgs.nixlore.dev>
-In-Reply-To: <379376@nixpkgs.nixlore.dev>
-References: <379376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httptap: init at 0.0.8
+Date: Tue, 04 Feb 2025 19:10:51 +0000
+Message-ID: <379366.rc1941755369@nixpkgs.nixlore.dev>
+In-Reply-To: <379366.rc1941751457@nixpkgs.nixlore.dev>
+References: <379366@nixpkgs.nixlore.dev> <379366.rc1941751457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379376#pullrequestreview-2593785808
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379366#discussion_r1941755369
+X-GitHub-Login: jpetrucciani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ht/httptap/package.nix b/pkgs/by-name/ht/httptap/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +      hash = "sha256-0dPq0Ldu1m8YZKctFtoUcbQdmx6sqjA8EVhTeMwNWx8=";
+> +    })
+> +  ];
+> +
+> +  vendorHash = "sha256-+TtHw2KdeNHCgnMnkxJJ9shqsrlbeTzYwbPH0dJmCjM=";
+> +
+> +  buildInputs = [
+> +    libpcap
 
-Please change the commit message and title of this PR to `plakar: init at 0.4.24-alpha`
+fair - will remove!

@@ -1,45 +1,113 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskell.compiler: unify logic determining whether NCG is available
-Date: Tue, 04 Feb 2025 15:52:01 +0000
-Message-ID: <379365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskell.compiler: unify logic determining whether NCG is available
+Date: Tue, 04 Feb 2025 15:52:02 +0000
+Message-ID: <379365.patch.bc6ffb69f03c@nixpkgs.nixlore.dev>
+In-Reply-To: <379365@nixpkgs.nixlore.dev>
+References: <379365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379365/commits/bc6ffb69f03c16a739711086daa23c01e80232fb
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This change only consolidates the logic for the source built GHCs which
+have used the same logic (at least as long as you'd only use the
+respective supported version ranges of the expressions as inputs).
 ---
+ pkgs/development/compilers/ghc/8.10.7.nix          |  9 ++++++---
+ pkgs/development/compilers/ghc/common-hadrian.nix  |  6 +-----
+ pkgs/development/compilers/ghc/common-have-ncg.nix | 14 ++++++++++++++
+ .../compilers/ghc/common-make-native-bignum.nix    |  9 ++-------
+ 4 files changed, 23 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/compilers/ghc/common-have-ncg.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379365
-base-commit: 59183db1af6b44cc7e713c79d10850d32ca86905
+diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
+index c0d9e2b371f7..ed14b48743b0 100644
+--- a/pkgs/development/compilers/ghc/8.10.7.nix
++++ b/pkgs/development/compilers/ghc/8.10.7.nix
+@@ -1,3 +1,7 @@
++let
++  version = "8.10.7";
++in
++
+ {
+   lib,
+   stdenv,
+@@ -32,8 +36,7 @@
+   libffi ? null,
+   libffi_3_3 ? null,
+ 
+-  useLLVM ?
+-    !(stdenv.targetPlatform.isx86 || stdenv.targetPlatform.isPower || stdenv.targetPlatform.isSparc),
++  useLLVM ? !(import ./common-have-ncg.nix { inherit lib stdenv version; }),
+   # LLVM is conceptually a run-time-only dependency, but for
+   # non-x86, we need LLVM to bootstrap later stages, so it becomes a
+   # build-time dependency too.
+@@ -271,7 +274,7 @@ in
+ 
+ stdenv.mkDerivation (
+   rec {
+-    version = "8.10.7";
++    inherit version;
+     pname = "${targetPrefix}ghc${variantSuffix}";
+ 
+     src = fetchurl {
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index 3a6ea450f37e..7974cba0824c 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -39,11 +39,7 @@
+ , # GHC can be built with system libffi or a bundled one.
+   libffi ? null
+ 
+-, useLLVM ? !(stdenv.targetPlatform.isx86
+-              || stdenv.targetPlatform.isPower
+-              || stdenv.targetPlatform.isAarch64
+-              || stdenv.targetPlatform.isGhcjs
+-              || (lib.versionAtLeast version "9.12" && stdenv.targetPlatform.isRiscV64))
++, useLLVM ? !(import ./common-have-ncg.nix { inherit lib stdenv version; })
+ , # LLVM is conceptually a run-time-only dependency, but for
+   # non-x86, we need LLVM to bootstrap later stages, so it becomes a
+   # build-time dependency too.
+diff --git a/pkgs/development/compilers/ghc/common-have-ncg.nix b/pkgs/development/compilers/ghc/common-have-ncg.nix
+new file mode 100644
+index 000000000000..1b92a0700ac2
+--- /dev/null
++++ b/pkgs/development/compilers/ghc/common-have-ncg.nix
+@@ -0,0 +1,14 @@
++# Determines whether the Native Code Generation (NCG) backend of the given
++# GHC `version` is supported for compiling to `stdenv.targetPlatform`.
++{
++  version,
++  stdenv,
++  lib,
++}:
++
++stdenv.targetPlatform.isx86
++|| stdenv.targetPlatform.isPower
++|| (lib.versionOlder version "9.4" && stdenv.targetPlatform.isSparc)
++|| (lib.versionAtLeast version "9.2" && stdenv.targetPlatform.isAarch64)
++|| (lib.versionAtLeast version "9.6" && stdenv.targetPlatform.isGhcjs)
++|| (lib.versionAtLeast version "9.12" && stdenv.targetPlatform.isRiscV64)
+diff --git a/pkgs/development/compilers/ghc/common-make-native-bignum.nix b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
+index 412e8d7d4671..b204a1c70363 100644
+--- a/pkgs/development/compilers/ghc/common-make-native-bignum.nix
++++ b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
+@@ -34,13 +34,8 @@
+   # GHC can be built with system libffi or a bundled one.
+   libffi ? null,
+ 
+-  useLLVM ?
+-    !(
+-      stdenv.targetPlatform.isx86
+-      || stdenv.targetPlatform.isPower
+-      || (lib.versionOlder version "9.4" && stdenv.targetPlatform.isSparc)
+-      || (lib.versionAtLeast version "9.2" && stdenv.targetPlatform.isAarch64)
+-    ),
++  useLLVM ? !(import ./common-have-ncg.nix { inherit lib stdenv version; }),
++
+   # LLVM is conceptually a run-time-only dependency, but for
+   # non-x86, we need LLVM to bootstrap later stages, so it becomes a
+   # build-time dependency too.

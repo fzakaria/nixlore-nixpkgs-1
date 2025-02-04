@@ -1,27 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/build-support/php/builders/v2: copy installer-paths to the output
-Date: Tue, 04 Feb 2025 19:43:24 +0000
-Message-ID: <375311.rc1941793711@nixpkgs.nixlore.dev>
-In-Reply-To: <375311.patch.b370e7f14a0b@nixpkgs.nixlore.dev>
-References: <375311@nixpkgs.nixlore.dev> <375311.patch.b370e7f14a0b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boxflat: init at 1.27.1
+Date: Tue, 04 Feb 2025 20:05:43 +0000
+Message-ID: <375229.rc1941819837@nixpkgs.nixlore.dev>
+In-Reply-To: <375229.patch.214f6bd2bb6b@nixpkgs.nixlore.dev>
+References: <375229@nixpkgs.nixlore.dev> <375229.patch.214f6bd2bb6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375311#discussion_r1941793711
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375229#discussion_r1941819837
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/php/builders/v2/hooks/composer-vendor-hook.sh b/pkgs/build-support/php/builders/v2/hooks/composer-vendor-hook.sh
-> @@ -96,9 +96,23 @@ composerVendorInstallHook() {
+> diff --git a/pkgs/by-name/bo/boxflat/package.nix b/pkgs/by-name/bo/boxflat/package.nix
+> @@ -0,0 +1,118 @@
 > [...]
-> +        installer_path="${installer_path/\{\$name\}*/}";
-> +        out_installer_path="$out/${installer_path/\{\$name\}*/}";
-> +        # Copy the installer path if it exists
-> +        if [[ -d "$installer_path" ]]; then
-> +            mkdir -p $(dirname "$out_installer_path")
-> +            cp -ar "$installer_path" "$out_installer_path"
-> +            # Strip out the git repositories
-> +            find $out_installer_path -name .git -type d -prune -print -exec rm -rf {} ";"
+> +    })
+> +  ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    homepage = "https://github.com/Lawstorant/boxflat";
+> +    description = "Boxflat for Moza Racing. Control your Moza gear settings!";
 
-Why would need to do that here? Aren't `.git` directory stripped out already?
+Please change the description to fit https://nixos.org/manual/nixpkgs/stable/#var-meta-description

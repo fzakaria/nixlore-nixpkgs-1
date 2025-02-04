@@ -1,44 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rafal11ck" <rafal11ck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reaper: 7.30 -> 7.33
-Date: Tue, 04 Feb 2025 07:14:08 +0000
-Message-ID: <379281.patch.f14089e77fb7@nixpkgs.nixlore.dev>
-In-Reply-To: <379281@nixpkgs.nixlore.dev>
-References: <379281@nixpkgs.nixlore.dev>
+Subject: Package request: cups-brother-mfcl2922dw
+Date: Tue, 04 Feb 2025 07:21:21 +0000
+Message-ID: <379282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379281/commits/f14089e77fb72cd63f7df16f0b848db77dd0d186
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379282
+X-GitHub-Login: rafal11ck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/reaper/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/audio/reaper/default.nix b/pkgs/applications/audio/reaper/default.nix
-index 22019815da3a..d5c6f705874f 100644
---- a/pkgs/applications/audio/reaper/default.nix
-+++ b/pkgs/applications/audio/reaper/default.nix
-@@ -38,17 +38,17 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "reaper";
--  version = "7.30";
-+  version = "7.33";
- 
-   src = fetchurl {
-     url = url_for_platform version stdenv.hostPlatform.qemuArch;
-     hash =
-       if stdenv.hostPlatform.isDarwin then
--        "sha256-nPt2dWbbctRrC3+UufMMLiAikOaMB33tDfFCscJx5cA="
-+        "sha256-EBPMuW2cuuw9B6nbUDQiRyugQOItWHldGPvlijW7s9Y="
-       else
-         {
--          x86_64-linux = "sha256-rN4SMGkoO03JCmPOKabOdOlk2nfmGDYk1tSfniPyRnQ=";
--          aarch64-linux = "sha256-kASD5099XAoy6w3K5z0y8xrSNpomTWAFOWjtHgULwAA=";
-+          x86_64-linux = "sha256-C+iJO6hQib2Z5FKB2dBRD963x9ezSt8G3E3ocaY56TI=";
-+          aarch64-linux = "sha256-Lbf8yY6UqtfqHWYkLRzUkasdjxyPxFoxdehJG0+0u44=";
-         }
-         .${stdenv.hostPlatform.system};
-   };
+- Unstable (25.05)
+
+### Describe the package
+
+Brother MFC_L2922DW printer driver
+
+### Upstream homepage
+
+https://www.brother.pl/printers/laser-printers/mfc-l2922dw
+
+### Source URL
+
+https://www.brother.pl/support/mfc-l2922dw/downloads
+
+### License
+
+unfree
+
+### Platforms
+
+x86_64-linux, aarch64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/379282

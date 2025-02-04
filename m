@@ -1,31 +1,29 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ffmpeg-full: renable lcevcdec support
-Date: Tue, 04 Feb 2025 20:41:38 +0000
-Message-ID: <379413.patch.2959d7514d03@nixpkgs.nixlore.dev>
-In-Reply-To: <379413@nixpkgs.nixlore.dev>
-References: <379413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-ext-calculator: init at 0.1.1
+Date: Tue, 04 Feb 2025 20:43:16 +0000
+Message-ID: <379412.rc1941869786@nixpkgs.nixlore.dev>
+In-Reply-To: <379412.patch.3451497d0e56@nixpkgs.nixlore.dev>
+References: <379412@nixpkgs.nixlore.dev> <379412.patch.3451497d0e56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379413/commits/2959d7514d037433996c2bceab52c7cda67dd8d3
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379412#discussion_r1941869786
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/co/cosmic-ext-calculator/package.nix b/pkgs/by-name/co/cosmic-ext-calculator/package.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +      --suffix XDG_DATA_DIRS : "${cosmic-icons}/share" \
+> +      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath buildInputs}"
+> +  '';
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    changelog = "https://github.com/cosmic-utils/calculator/releases/tag/${src.tag}";
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 650db88130ad..c0bc22ffeec0 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -90,7 +90,7 @@
-   withKvazaar ? withFullDeps, # HEVC encoding
-   withLadspa ? withFullDeps, # LADSPA audio filtering
-   withLc3 ? withFullDeps && lib.versionAtLeast version "7.1", # LC3 de/encoding
--  withLcevcdec ? false && lib.versionAtLeast version "7.1", # LCEVC decoding # FIXME currently makes ffmpeg crash in any operation on non-AVX CPUs
-+  withLcevcdec ? withFullDeps && lib.versionAtLeast version "7.1", # LCEVC decoding
-   withLcms2 ? withFullDeps, # ICC profile support via lcms2
-   withLzma ? withHeadlessDeps, # xz-utils
-   withMetal ? false, # Unfree and requires manual downloading of files
+```suggestion
+    changelog = "https://github.com/cosmic-utils/calculator/releases/tag/${version}";
+```

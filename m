@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fleaz" <fleaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libuv: disable thread_affinity test
-Date: Tue, 04 Feb 2025 19:59:41 +0000
-Message-ID: <378448.c2634938298@nixpkgs.nixlore.dev>
-In-Reply-To: <378448@nixpkgs.nixlore.dev>
-References: <378448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] intel-compute-runtime-legacy1: Fix typos and documentation
+Date: Tue, 04 Feb 2025 20:02:51 +0000
+Message-ID: <378076.c2634944166@nixpkgs.nixlore.dev>
+In-Reply-To: <378076@nixpkgs.nixlore.dev>
+References: <378076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378448#issuecomment-2634938298
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378076#issuecomment-2634944166
+X-GitHub-Login: fleaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes please
+Oops 🙈 
+
+Both fixed.

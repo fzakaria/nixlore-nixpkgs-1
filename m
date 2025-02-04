@@ -1,15 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "pta2002" <pta2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] mangojuice: 0.8.0 -> 0.8.1
-Date: Tue, 04 Feb 2025 16:10:31 +0000
-Message-ID: <379353.c2634433116@nixpkgs.nixlore.dev>
-In-Reply-To: <379353@nixpkgs.nixlore.dev>
-References: <379353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.yuck-vim: init at 2022-10-29
+Date: Tue, 04 Feb 2025 16:11:29 +0000
+Message-ID: <379072.c2634435984@nixpkgs.nixlore.dev>
+In-Reply-To: <379072@nixpkgs.nixlore.dev>
+References: <379072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379353#issuecomment-2634433116
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379072#issuecomment-2634435984
+X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah okay nevermind then
+Huh, you're right, seems like something went wrong when I added that. I'll fix it, thanks for noticing

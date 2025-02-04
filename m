@@ -1,39 +1,48 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixops_unstable_{minimal,full}: fix missing nix after poetry update
-Date: Tue, 04 Feb 2025 21:06:28 +0000
-Message-ID: <379417.c2635076692@nixpkgs.nixlore.dev>
-In-Reply-To: <379417@nixpkgs.nixlore.dev>
-References: <379417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nixpkgs: use type-checking to enforce buildPlatform & hostPlatform restrictions & restore `hostPlatform == buildPlatform` support
+Date: Tue, 04 Feb 2025 21:06:44 +0000
+Message-ID: <379411.rc1941896104@nixpkgs.nixlore.dev>
+In-Reply-To: <379411.rc1941879390@nixpkgs.nixlore.dev>
+References: <379411@nixpkgs.nixlore.dev> <379411.rc1941879390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379417#issuecomment-2635076692
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379411#discussion_r1941896104
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
+> @@ -213,13 +243,25 @@ in
+> [...]
+> +          };
+> +        in
+> +        # If equivalent to `hostPlatform`, make it actually identical so that `==` can be used
+> +        # See https://github.com/NixOS/nixpkgs/issues/278001
+> +        if lib.systems.equals elaborated.hostPlatform elaborated.buildPlatform then
+> +          cfg.hostPlatform
+> +        else
+> +          buildPlatform;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+IMO, so long as these options remain readable, this `apply` should remain.
 
-Command: `nixpkgs-review pr 379417`
+If we prefer to make the options write-only, then we would have something like:
+```nix
+apply = _: throw "`nixpkgs.buildPlatform` should not be read. Use `pkgs.stdenv.buildPlatform` instead.";
+```
 
----
-### `x86_64-linux`
+Or we could silently apply `pkgs.stdenv.*Platform` here:
+```nix
+apply = _: pkgs.stdenv.buildPlatform;
+```
 
-  :white_check_mark: 14 packages built:
+Or we could do that, but `lib.warn` about it:
+```nix
+apply =
+  _:
+  lib.warn
+    "`nixpkgs.buildPlatform` should not be read. Use `pkgs.stdenv.buildPlatform` instead."
+    pkgs.stdenv.buildPlatform;
+```
 
-- nixops_unstablePlugins.nixops-digitalocean
-- nixops_unstablePlugins.nixops-digitalocean.dist
-- nixops_unstablePlugins.nixops-encrypted-links
-- nixops_unstablePlugins.nixops-encrypted-links.dist
-- nixops_unstablePlugins.nixops-hercules-ci
-- nixops_unstablePlugins.nixops-hercules-ci.dist
-- nixops_unstablePlugins.nixops-vbox
-- nixops_unstablePlugins.nixops-vbox.dist
-- nixops_unstablePlugins.nixos-modules-contrib
-- nixops_unstablePlugins.nixos-modules-contrib.dist
-- nixops_unstable_full
-- nixops_unstable_full.dist
-- nixops_unstable_minimal
-- nixops_unstable_minimal.dist
+With any of these approaches, we would need to manually merge `opt.buildPlatform`'s definitions for our internal usage, as per https://github.com/NixOS/nixpkgs/pull/376988#discussion_r1941629120.

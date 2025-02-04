@@ -1,23 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss: use stdenv shared library extension when creating p11-kit symlink
-Date: Tue, 04 Feb 2025 09:44:09 +0000
-Message-ID: <379263.rc1940835273@nixpkgs.nixlore.dev>
-In-Reply-To: <379263.rc1940627529@nixpkgs.nixlore.dev>
-References: <379263@nixpkgs.nixlore.dev> <379263.rc1940627529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] why3: use zarith from 1.8.0
+Date: Tue, 04 Feb 2025 09:44:29 +0000
+Message-ID: <379301.merged.1738662269@nixpkgs.nixlore.dev>
+In-Reply-To: <379301@nixpkgs.nixlore.dev>
+References: <379301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379263#discussion_r1940835273
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379301
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/nss/generic.nix b/pkgs/development/libraries/nss/generic.nix
-> @@ -175,7 +175,7 @@ stdenv.mkDerivation rec {
->  
->    postInstall = lib.optionalString useP11kit ''
->      # Replace built-in trust with p11-kit connection
-> -    ln -sf ${p11-kit}/lib/pkcs11/p11-kit-trust.so $out/lib/libnssckbi.so
-> +    ln -sf ${p11-kit}/lib/pkcs11/p11-kit-trust${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libnssckbi.so
-
-Amended.
+Merged into release-24.11 as 768e0defd5cf2c93df46fecf53a53811b111af72.

@@ -1,49 +1,117 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git-cola: 4.10.1 -> 4.11.0 and refactor
-Date: Tue, 04 Feb 2025 23:49:58 +0000
-Message-ID: <379443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] git-cola: refactor
+Date: Tue, 04 Feb 2025 23:49:59 +0000
+Message-ID: <379443.patch.fa18d4747a8b@nixpkgs.nixlore.dev>
+In-Reply-To: <379443@nixpkgs.nixlore.dev>
+References: <379443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379443/commits/fa18d4747a8bd1837e2f528cd929462fb8b7a57f
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/git-cola/git-cola/blob/main/CHANGES.rst
-
-Closes #379410
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gi/git-cola/package.nix | 62 ++++++++++++++--------------
+ 1 file changed, 30 insertions(+), 32 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379443
-base-commit: 730c3a8ddf044683369f6184e47a23431f19823d
+diff --git a/pkgs/by-name/gi/git-cola/package.nix b/pkgs/by-name/gi/git-cola/package.nix
+index 963556194c1d..3d1a775161d3 100644
+--- a/pkgs/by-name/gi/git-cola/package.nix
++++ b/pkgs/by-name/gi/git-cola/package.nix
+@@ -6,7 +6,8 @@
+   gettext,
+   git,
+   qt5,
+-  gitUpdater,
++  versionCheckHook,
++  nix-update-script,
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+@@ -17,56 +18,53 @@ python3Packages.buildPythonApplication rec {
+   src = fetchFromGitHub {
+     owner = "git-cola";
+     repo = "git-cola";
+-    rev = "v${version}";
++    tag = "v${version}";
+     hash = "sha256-tOd+LSS6inGLRb6Wm92tta0JbjSZw+88hqFDJmSSJlY=";
+   };
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+-    qt5.qtwayland
+-  ];
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ qt5.qtwayland ];
+ 
+-  propagatedBuildInputs = with python3Packages; [
+-    setuptools
+-    git
+-    pyqt5
+-    qtpy
+-    send2trash
+-    polib
+-  ];
++  propagatedBuildInputs =
++    [ git ]
++    ++ (with python3Packages; [
++      setuptools
++      pyqt5
++      qtpy
++      send2trash
++      polib
++    ]);
+ 
+-  nativeBuildInputs = with python3Packages; [
+-    setuptools-scm
++  nativeBuildInputs = [
+     gettext
+     qt5.wrapQtAppsHook
++    python3Packages.setuptools-scm
+   ];
+ 
+-  nativeCheckInputs = with python3Packages; [
++  nativeCheckInputs = [
+     git
+-    pytestCheckHook
++    python3Packages.pytestCheckHook
++    versionCheckHook
+   ];
+ 
+-  disabledTestPaths =
+-    [
+-      "qtpy/"
+-      "contrib/win32"
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      "cola/inotify.py"
+-    ];
++  versionCheckProgramArg = "--version";
++
++  disabledTestPaths = [
++    "qtpy/"
++    "contrib/win32"
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ "cola/inotify.py" ];
+ 
+   preFixup = ''
+     makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+   '';
+ 
+-  passthru.updateScript = gitUpdater {
+-    rev-prefix = "v";
+-  };
++  passthru.updateScript = nix-update-script { };
+ 
+-  meta = with lib; {
+-    homepage = "https://github.com/git-cola/git-cola";
++  meta = {
+     description = "Sleek and powerful Git GUI";
+-    license = licenses.gpl2;
+-    maintainers = [ maintainers.bobvanderlinden ];
++    homepage = "https://git-cola.github.io/";
++    changelog = "https://github.com/git-cola/git-cola/blob/v${version}/CHANGES.rst";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ bobvanderlinden ];
+     mainProgram = "git-cola";
+   };
+ }

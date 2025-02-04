@@ -1,59 +1,59 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python312: 3.12.8 -> 3.12.9
-Date: Tue, 04 Feb 2025 23:33:17 +0000
-Message-ID: <379441.patch.5628a3fb23c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python313Packages.hypothesis: 6.124.1 -> 6.125.2
+Date: Tue, 04 Feb 2025 23:33:18 +0000
+Message-ID: <379441.patch.71b850c3ec2d@nixpkgs.nixlore.dev>
 In-Reply-To: <379441@nixpkgs.nixlore.dev>
 References: <379441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379441/commits/5628a3fb23c0485ee6cc553e4e9916ff7b6354b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379441/commits/71b850c3ec2dc5ccc7f17dff077f73797d8a501e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.python.org/release/3.12.9/whatsnew/changelog.html
+https://hypothesis.readthedocs.io/en/latest/changes.html#v6-125-2
 ---
- pkgs/development/interpreters/python/cpython/default.nix | 4 ++--
- pkgs/development/interpreters/python/default.nix         | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/hypothesis/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index e285959f2378..d160030a52cb 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -252,7 +252,7 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
-     # (since it will do a futile invocation of gcc (!) to find
-     # libuuid, slowing down program startup a lot).
-     noldconfigPatch
--  ] ++ optionals (!isPy313) [
-+  ] ++ optionals (!isPy312 && !isPy313) [
-     # https://www.cve.org/CVERecord?id=CVE-2025-0938
-     ./CVE-2025-0938.patch
-   ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform && stdenv.hostPlatform.isFreeBSD) [
-@@ -297,7 +297,7 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
-   ] ++ optionals (pythonOlder "3.12") [
-     # https://github.com/python/cpython/issues/90656
-     ./loongarch-support.patch
--  ] ++ optionals (isPy312 || isPy314) [
-+  ] ++ optionals isPy314 [
-     ./3.12/CVE-2024-12254.patch
-   ] ++ optionals (pythonAtLeast "3.11" && pythonOlder "3.13") [
-     # backport fix for https://github.com/python/cpython/issues/95855
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 55c662742242..7c0036ea1b1e 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -20,10 +20,10 @@
-       sourceVersion = {
-         major = "3";
-         minor = "12";
--        patch = "8";
-+        patch = "9";
-         suffix = "";
-       };
--      hash = "sha256-yQkVe7JewRTlhpEkzCqcSk1MHpV8pP9VPx7caSEBFU4=";
-+      hash = "sha256-ciCDXZ+Qs3wAbphCqN/0WAqspDGGdPlHMCuNKPP4ERI=";
-     };
+diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
+index 7865b913a813..ceb79e3d04a0 100644
+--- a/pkgs/development/python-modules/hypothesis/default.nix
++++ b/pkgs/development/python-modules/hypothesis/default.nix
+@@ -13,6 +13,7 @@
+   python,
+   sortedcontainers,
+   stdenv,
++  pythonAtLeast,
+   pythonOlder,
+   sphinxHook,
+   sphinx-rtd-theme,
+@@ -23,7 +24,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "hypothesis";
+-  version = "6.124.1";
++  version = "6.125.2";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -32,7 +33,7 @@ buildPythonPackage rec {
+     owner = "HypothesisWorks";
+     repo = "hypothesis";
+     rev = "hypothesis-python-${version}";
+-    hash = "sha256-d8uvkCiEASP5sF6kvuxqAss/KC0RNgG9n9ZdCcBTPCs=";
++    hash = "sha256-W+rTh9ymJTvq7KA4w8YrG6Z10tcfrtKGJ1MW716nVHs=";
    };
  
+   # I tried to package sphinx-selective-exclude, but it throws
+@@ -86,6 +87,9 @@ buildPythonPackage rec {
+       "test_observability"
+       "test_assume_has_status_reason"
+       "test_observability_captures_stateful_reprs"
++    ]
++    ++ lib.optionals (pythonAtLeast "3.13") [
++      "test_clean_source"
+     ];
+ 
+   pythonImportsCheck = [ "hypothesis" ];

@@ -1,16 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] moonlight: init at 1.3.9; discord: added option to inject moonlight client mod; maintainers: add ilys
-Date: Tue, 04 Feb 2025 15:50:34 +0000
-Message-ID: <378711.c2634377583@nixpkgs.nixlore.dev>
-In-Reply-To: <378711@nixpkgs.nixlore.dev>
-References: <378711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-edit: Remove wrapped LD_LIBRARY_PATH and prefer --substitute-fail
+Date: Tue, 04 Feb 2025 16:38:09 +0000
+Message-ID: <378731.merged.1738687089@nixpkgs.nixlore.dev>
+In-Reply-To: <378731@nixpkgs.nixlore.dev>
+References: <378731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378711#issuecomment-2634377583
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378731
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure thing, the package looks interesting, and I'm going to be trying it out
-anyway
+Merged into master as 5571dc8fcf9b77abbb059591c86efcf504b895d0.

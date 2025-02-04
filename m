@@ -1,29 +1,27 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-ext-calculator: init at 0.1.1
-Date: Tue, 04 Feb 2025 20:43:16 +0000
-Message-ID: <379412.rc1941869786@nixpkgs.nixlore.dev>
-In-Reply-To: <379412.patch.3451497d0e56@nixpkgs.nixlore.dev>
-References: <379412@nixpkgs.nixlore.dev> <379412.patch.3451497d0e56@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nixpkgs: use type-checking to enforce buildPlatform & hostPlatform restrictions & restore `hostPlatform == buildPlatform` support
+Date: Tue, 04 Feb 2025 20:45:18 +0000
+Message-ID: <379411.rc1941872341@nixpkgs.nixlore.dev>
+In-Reply-To: <379411.patch.56fed621cf38@nixpkgs.nixlore.dev>
+References: <379411@nixpkgs.nixlore.dev> <379411.patch.56fed621cf38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379412#discussion_r1941869786
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379411#discussion_r1941872341
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-ext-calculator/package.nix b/pkgs/by-name/co/cosmic-ext-calculator/package.nix
-> @@ -0,0 +1,78 @@
+> diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
+> @@ -57,6 +57,39 @@ let
 > [...]
-> +      --suffix XDG_DATA_DIRS : "${cosmic-icons}/share" \
-> +      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath buildInputs}"
-> +  '';
+>    };
+>  
+> +  platformAttrsBlacklist = [
+> +    "parsed"
+> +    # FIXME: should this blacklist contain any other attr names?
+> +  ];
 > +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    changelog = "https://github.com/cosmic-utils/calculator/releases/tag/${src.tag}";
+> +  toPlatformAttrs = system: { inherit system; };
 
-```suggestion
-    changelog = "https://github.com/cosmic-utils/calculator/releases/tag/${version}";
-```
+This is about the only transformation of the input that is not problematic, so :heavy_check_mark:

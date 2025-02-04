@@ -1,27 +1,89 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rocq: init at 9.0+rc1
-Date: Tue, 04 Feb 2025 14:52:24 +0000
-Message-ID: <377439.rc1941332396@nixpkgs.nixlore.dev>
-In-Reply-To: <377439.patch.1ca176427921@nixpkgs.nixlore.dev>
-References: <377439@nixpkgs.nixlore.dev> <377439.patch.1ca176427921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astal: move source to a separate package
+Date: Tue, 04 Feb 2025 14:59:35 +0000
+Message-ID: <377238.c2634237090@nixpkgs.nixlore.dev>
+In-Reply-To: <377238@nixpkgs.nixlore.dev>
+References: <377238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377439#discussion_r1941332396
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377238#issuecomment-2634237090
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/rocq-core/default.nix b/pkgs/applications/science/logic/rocq-core/default.nix
-> @@ -0,0 +1,152 @@
-> [...]
-> +
-> +  setupHook = writeText "setupHook.sh" ''
-> +    addCoqPath () {
-> +      if test -d "''$1/lib/coq/${rocq-version}/user-contrib"; then
-> +        export COQPATH="''${COQPATH-}''${COQPATH:+:}''$1/lib/coq/${rocq-version}/user-contrib/"
-> +      fi
-> +    }
-> +
+## `nixpkgs-review` result
 
-Is it wise to use the `COQPATH` environment variable? What about using `ROCQPATH` instead?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377238`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- astal.tray
+
+  :white_check_mark: 18 packages built:
+
+- astal.apps
+- astal.astal3
+- astal.astal4
+- astal.auth
+- astal.battery
+- astal.bluetooth
+- astal.cava
+- astal.gjs
+- astal.greet
+- astal.hyprland
+- astal.io
+- astal.mpris
+- astal.network
+- astal.notifd
+- astal.powerprofiles
+- astal.river
+- astal.source
+- astal.wireplumber
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- astal.tray
+
+  :white_check_mark: 18 packages built:
+
+- astal.apps
+- astal.astal3
+- astal.astal4
+- astal.auth
+- astal.battery
+- astal.bluetooth
+- astal.cava
+- astal.gjs
+- astal.greet
+- astal.hyprland
+- astal.io
+- astal.mpris
+- astal.network
+- astal.notifd
+- astal.powerprofiles
+- astal.river
+- astal.source
+- astal.wireplumber
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- astal.source
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- astal.source

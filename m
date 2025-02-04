@@ -1,59 +1,49 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/nixpkgs: restore `hostPlatform == buildPlatform` support
-Date: Tue, 04 Feb 2025 20:37:52 +0000
-Message-ID: <379411.patch.56fed621cf38@nixpkgs.nixlore.dev>
-In-Reply-To: <379411@nixpkgs.nixlore.dev>
-References: <379411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cosmic-ext-calculator: init at 0.1.1
+Date: Tue, 04 Feb 2025 20:38:12 +0000
+Message-ID: <379412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379411/commits/56fed621cf385cf0c2a2d133c6277313f97041dc
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379412
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0a19371146130c0e2a402fd0c35f8283b0e81910 removed the ability to compare
-`hostPlatform` and `buildPlatform`.
----
- nixos/modules/misc/nixpkgs.nix | 21 +++++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+- Closes #337554
+- Up-to-date version and improved version of #340725
+- Adds [COSMIC Calculator](https://github.com/cosmic-utils/calculator), a calculator for COSMIC Desktop environment.
 
-diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
-index 166055321193..a087f9249452 100644
---- a/nixos/modules/misc/nixpkgs.nix
-+++ b/nixos/modules/misc/nixpkgs.nix
-@@ -99,10 +99,7 @@ let
-   defaultPkgs =
-     if opt.hostPlatform.isDefined then
-       let
--        isCross =
--          !(lib.systems.equals (lib.systems.elaborate cfg.buildPlatform) (
--            lib.systems.elaborate cfg.hostPlatform
--          ));
-+        isCross = cfg.buildPlatform != cfg.hostPlatform;
-         systemArgs =
-           if isCross then
-             {
-@@ -244,8 +241,20 @@ in
-       example = {
-         system = "x86_64-linux";
-       };
--      # Make sure that the final value has all fields for sake of other modules
--      # referring to this.
-+      apply =
-+        buildPlatform:
-+        let
-+          elaborated = builtins.mapAttrs (_: lib.systems.elaborate) {
-+            inherit (cfg) hostPlatform;
-+            inherit buildPlatform;
-+          };
-+        in
-+        # If equivalent to `hostPlatform`, make it actually identical so that `==` can be used
-+        # See https://github.com/NixOS/nixpkgs/issues/278001
-+        if lib.systems.equals elaborated.hostPlatform elaborated.buildPlatform then
-+          cfg.hostPlatform
-+        else
-+          buildPlatform;
-       defaultText = lib.literalExpression ''config.nixpkgs.hostPlatform'';
-       description = ''
-         Specifies the platform on which NixOS should be built.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379412
+base-commit: 47c408d9d6b44b6a1cc20752132df33b1583bd13

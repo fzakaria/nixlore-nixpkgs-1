@@ -1,22 +1,17 @@
-From: "artslob" <artslob@users.noreply.github.com>
+From: "surma" <surma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to run container jobs using `services.github-runners`
-Date: Sat, 28 Dec 2024 14:12:07 +0000
-Message-ID: <306373.c2564334597@nixpkgs.nixlore.dev>
-In-Reply-To: <306373@nixpkgs.nixlore.dev>
-References: <306373@nixpkgs.nixlore.dev>
+Subject: Re: ld: framework not found CoreFoundation when compiling with installed clang or gcc on apple silicon
+Date: Tue, 04 Feb 2025 14:06:54 +0000
+Message-ID: <306279.c2634075103@nixpkgs.nixlore.dev>
+In-Reply-To: <306279@nixpkgs.nixlore.dev>
+References: <306279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306373#issuecomment-2564334597
-X-GitHub-Login: artslob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306279#issuecomment-2634075103
+X-GitHub-Login: surma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like its bug of `github-runner` rather then nix: 
-* https://github.com/actions/checkout/issues/334
-* https://github.com/actions/runner/issues/2906
+For folks stumbling over this by googling: In rust-lang/rust-analyzer#18023, OP suggests to uninstall nix which is obviously a bit drastic (albeit correct!) solution.
 
-Since `github-runner` provides dynamically built NodeJs as volume from host machine into docker container, it causes a lot of possible errors when host machine and docker container are not compatible. 
-
-I tried to patch nodejs-20 to be built statically with overlay but failed.
-Seems like simplest solution for me would to use action without nodejs dependency, for example `actions/checkout@v1` or https://github.com/taiki-e/checkout-action
+At least in my case, the problem was that I had installed llvm/clang via nix, because I needed clang 19 (MacOS ships with clang 16). However, that shadows MacOS’s clang which Apple customizes to deal with their special paths, frameworks and libraries, which is why the above error occurs and CoreFramework cannot be found. Removing the clang installed via nix fixed this build issue for me.

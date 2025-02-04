@@ -1,26 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lean4: 4.15.0 -> 4.16.0
-Date: Tue, 04 Feb 2025 13:59:22 +0000
-Message-ID: <379168.c2634052466@nixpkgs.nixlore.dev>
-In-Reply-To: <379168@nixpkgs.nixlore.dev>
-References: <379168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.vllm: 0.6.2 -> 0.7.1
+Date: Tue, 04 Feb 2025 14:01:25 +0000
+Message-ID: <379165.c2634060612@nixpkgs.nixlore.dev>
+In-Reply-To: <379165@nixpkgs.nixlore.dev>
+References: <379165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379168#issuecomment-2634052466
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379165#issuecomment-2634060612
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 379168`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- lean4
+The `vllm` now builds on my machine, but I cannot test it because I have an old GPU card (CC 5.2) :-/

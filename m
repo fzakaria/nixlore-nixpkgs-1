@@ -1,47 +1,59 @@
-From: "SeineEloquenz" <SeineEloquenz@users.noreply.github.com>
+From: "Alexander Linder" <seine@eloque.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] traderepublic-portfolio-downloader: init at 0.18.0
-Date: Tue, 04 Feb 2025 17:38:57 +0000
-Message-ID: <379381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] traderepublic-portfolio-downloader: init at 0.18.0
+Date: Tue, 04 Feb 2025 17:38:58 +0000
+Message-ID: <379381.patch.ca739b571632@nixpkgs.nixlore.dev>
+In-Reply-To: <379381@nixpkgs.nixlore.dev>
+References: <379381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379381/commits/ca739b571632c37d8f806d8f7dffbbf5933cc318
 X-GitHub-Login: SeineEloquenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[traderepublic-portfolio-downloader](https://github.com/dhojayev/traderepublic-portfolio-downloader) allows downloading account statements and statistics from the broker Trade Republic.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../package.nix                               | 34 +++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/tr/traderepublic-portfolio-downloader/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379381
-base-commit: 0964586d1f7626422df7bac081aac2b61b558578
+diff --git a/pkgs/by-name/tr/traderepublic-portfolio-downloader/package.nix b/pkgs/by-name/tr/traderepublic-portfolio-downloader/package.nix
+new file mode 100644
+index 000000000000..414b1d0e8c05
+--- /dev/null
++++ b/pkgs/by-name/tr/traderepublic-portfolio-downloader/package.nix
+@@ -0,0 +1,34 @@
++{
++  buildGoModule,
++  fetchFromGitHub,
++  lib,
++}:
++buildGoModule rec {
++  pname = "traderepublic-portfolio-downloader";
++  version = "0.18.0";
++
++  src = fetchFromGitHub {
++    owner = "dhojayev";
++    repo = "traderepublic-portfolio-downloader";
++    tag = "v${version}";
++    hash = "sha256-U3cyQ449e7whFE5DnOlYL6qdOQgkpLPnd5ZxAG+WkRc=";
++  };
++
++  vendorHash = "sha256-VzBBY1mNbT6qHnsy1GE+jWXHZcUo3TNefQixVFF+HYA=";
++
++  postInstall = ''
++    mv $out/bin/public $out/bin/traderepublic-portfolio-downloader
++    rm $out/bin/dev
++    rm $out/bin/example-generator
++  '';
++
++  meta = {
++    description = "Downloads trade republic portfolio data";
++    homepage = "https://github.com/dhojayev/traderepublic-portfolio-downloader";
++    changelog = "https://github.com/dhojayev/traderepublic-portfolio-downloader/releases/tag/v${version}";
++    license = lib.licenses.gpl3;
++    mainProgram = "traderepublic-portfolio-downloader";
++    maintainers = with lib.maintainers; [ seineeloquenz ];
++    platforms = lib.platforms.linux;
++  };
++}

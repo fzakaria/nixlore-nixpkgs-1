@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httptap: init at 0.0.8
-Date: Tue, 04 Feb 2025 19:12:35 +0000
-Message-ID: <379366.rc1941757363@nixpkgs.nixlore.dev>
-In-Reply-To: <379366.rc1941751457@nixpkgs.nixlore.dev>
-References: <379366@nixpkgs.nixlore.dev> <379366.rc1941751457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] README: Updated dead link for nix channel manual
+Date: Tue, 04 Feb 2025 19:14:48 +0000
+Message-ID: <379247.r2593818020@nixpkgs.nixlore.dev>
+In-Reply-To: <379247@nixpkgs.nixlore.dev>
+References: <379247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379366#discussion_r1941757363
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379247#pullrequestreview-2593818020
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ht/httptap/package.nix b/pkgs/by-name/ht/httptap/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +      hash = "sha256-0dPq0Ldu1m8YZKctFtoUcbQdmx6sqjA8EVhTeMwNWx8=";
-> +    })
-> +  ];
-> +
-> +  vendorHash = "sha256-+TtHw2KdeNHCgnMnkxJJ9shqsrlbeTzYwbPH0dJmCjM=";
-> +
-> +  buildInputs = [
-> +    libpcap
+Approved.
 
-Even when turning cgo back on, it does not get linked.
+Reviewed-by: drupol <drupol@users.noreply.github.com>

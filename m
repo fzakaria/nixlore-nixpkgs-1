@@ -1,15 +1,27 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: only use zerocallusedregs on gcc11+ x86, aarch64
-Date: Tue, 04 Feb 2025 06:42:20 +0000
-Message-ID: <377690.r2591869520@nixpkgs.nixlore.dev>
-In-Reply-To: <377690@nixpkgs.nixlore.dev>
-References: <377690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.reflex(-dom): override or jailbreak deps on GHC 9.12
+Date: Tue, 04 Feb 2025 08:21:39 +0000
+Message-ID: <377954.rc1940706811@nixpkgs.nixlore.dev>
+In-Reply-To: <377954@nixpkgs.nixlore.dev>
+References: <377954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377690#pullrequestreview-2591869520
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377954#discussion_r1940706811
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not restricting it when it was originally introduced in https://github.com/NixOS/nixpkgs/pull/274089 was probably an oversight.
+> diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
+> @@ -195,11 +195,19 @@ in
+> [...]
+> +        miso = nativePlatforms;
+> +        reflex-dom = nativePlatforms;
+> +      };
+> +    in
+> +    mapTestOnCross systems.examples.ghcjs {
+> +      haskell.packages.ghcjs.hello = nativePlatforms;
+> +      haskell.packages.native-bignum.ghcHEAD = testPkgs;
+> +      haskellPackages = testPkgs;
+
+whats the difference between the first and the second occurrence of hello?

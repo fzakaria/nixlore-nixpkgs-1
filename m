@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nocodb: init
-Date: Tue, 04 Feb 2025 12:36:19 +0000
-Message-ID: <378544.rc1941086610@nixpkgs.nixlore.dev>
-In-Reply-To: <378544.patch.a1703b181969@nixpkgs.nixlore.dev>
-References: <378544@nixpkgs.nixlore.dev> <378544.patch.a1703b181969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: fix/remove broken symlinks
+Date: Tue, 04 Feb 2025 12:42:13 +0000
+Message-ID: <378286.c2633795856@nixpkgs.nixlore.dev>
+In-Reply-To: <378286@nixpkgs.nixlore.dev>
+References: <378286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378544#discussion_r1941086610
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378286#issuecomment-2633795856
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/nocodb/package.nix b/pkgs/by-name/no/nocodb/package.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +    pkg-config
-> +    (nodePackages.nodejs.python.withPackages (p: [
-> +      p.distutils
-> +    ]))
-> +  ];
-> +
-> +  buildInputs = [
-> +    nodePackages.nodejs
-
-```suggestion
-    nodejs
-```
+Looks reasonable; no idea about those Japanese versions (ptex/eptex/uptex)

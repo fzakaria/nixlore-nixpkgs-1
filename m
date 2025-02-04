@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] onnxruntime: 1.18.1 -> 1.20.1; eigen: 3.4.0 -> 3.4.0-unstable-2022-05-19
-Date: Sun, 02 Feb 2025 18:39:33 +0000
-Message-ID: <364362.c2629507732@nixpkgs.nixlore.dev>
-In-Reply-To: <364362@nixpkgs.nixlore.dev>
-References: <364362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-gadget: 0.34.0 -> 0.36.1
+Date: Tue, 04 Feb 2025 04:06:16 +0000
+Message-ID: <364292.closed.1738641976@nixpkgs.nixlore.dev>
+In-Reply-To: <364292@nixpkgs.nixlore.dev>
+References: <364292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364362#issuecomment-2629507732
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364292
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebuilt on all platforms and with CUDA on x86_64-linux.
-
-Pinging @SomeoneSerge for review because of the comments made against cudnn-frontend.
+Closed without merging.

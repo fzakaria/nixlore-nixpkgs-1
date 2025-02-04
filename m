@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ut: 2.1.1 -> 2.3.0
-Date: Tue, 04 Feb 2025 15:32:32 +0000
-Message-ID: <379362.patch.a1a63c88cf2f@nixpkgs.nixlore.dev>
-In-Reply-To: <379362@nixpkgs.nixlore.dev>
-References: <379362@nixpkgs.nixlore.dev>
+Subject: Re: Modify Documentation: generating and installnig shell completion files when cross-compiling
+Date: Tue, 04 Feb 2025 15:38:22 +0000
+Message-ID: <379330.c2634345302@nixpkgs.nixlore.dev>
+In-Reply-To: <379330@nixpkgs.nixlore.dev>
+References: <379330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379362/commits/a1a63c88cf2f61d39b07c8da063d23063337ea01
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379330#issuecomment-2634345302
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ut/ut/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Unfortunately, this could mean that a package which fails to build on the builder will fail to cross-compile to any other target (due to having the failing build package in its closure), even if it otherwise would have compiled successfully.
 
-diff --git a/pkgs/by-name/ut/ut/package.nix b/pkgs/by-name/ut/ut/package.nix
-index 9ec4f95c7121..7e60398430d5 100644
---- a/pkgs/by-name/ut/ut/package.nix
-+++ b/pkgs/by-name/ut/ut/package.nix
-@@ -7,7 +7,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ut";
--  version = "2.1.1";
-+  version = "2.3.0";
- 
-   cmakeFlags = [
-     "-DBOOST_UT_ALLOW_CPM_USE=OFF"
-@@ -17,7 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "boost-ext";
-     repo = "ut";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-4AMUOkfbzw7+3fFZ2AT6gCN7kmhpZAdA1XD1aN8ki74=";
-+    hash = "sha256-3H3kyf58gy+VdNfj4gmIe+D1+douMwZQU7+iphO+utU=";
-   };
- 
-   nativeBuildInputs = [
+In practice, people are almost always cross compiling from better supported systems to worse ones.  It would be possible to fall back to either not generating the completions, or emulating, in the rare case that the build machine can't build the package, especially if we could encapsulate this into some sort of helper, which would be preferable to documentation if possible.
+
+> I also think it could potentially be broken if the files reference the buildPackage executable as part of their completion script, instead of $out/bin/<cross-compiled-program>.
+
+This could also be checked for by such a helper.

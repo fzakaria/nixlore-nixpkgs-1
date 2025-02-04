@@ -1,27 +1,19 @@
-From: "nichtsundniemand" <nichtsundniemand@users.noreply.github.com>
+From: "Pleune" <Pleune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cue: 0.11.2 -> 0.12.0
-Date: Tue, 04 Feb 2025 16:26:00 +0000
-Message-ID: <378363.rc1941504657@nixpkgs.nixlore.dev>
-In-Reply-To: <378363.rc1938078248@nixpkgs.nixlore.dev>
-References: <378363@nixpkgs.nixlore.dev> <378363.rc1938078248@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libuv
+Date: Tue, 04 Feb 2025 18:43:57 +0000
+Message-ID: <378438.c2634782665@nixpkgs.nixlore.dev>
+In-Reply-To: <378438@nixpkgs.nixlore.dev>
+References: <378438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378363#discussion_r1941504657
-X-GitHub-Login: nichtsundniemand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378438#issuecomment-2634782665
+X-GitHub-Login: Pleune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/cue/package.nix b/pkgs/by-name/cu/cue/package.nix
-> @@ -11,16 +11,16 @@
-> [...]
->    pname = "cue";
-> -  version = "0.11.2";
-> +  version = "0.12.0";
->  
->    src = fetchFromGitHub {
->      owner = "cue-lang";
->      repo = "cue";
->      rev = "v${version}";
+My environment is a little complicated (nix sandbox -> podman -> lxc), but for anyone doing something similar, This specific issue can be also worked around by starting the podman container with `--cap-add=sys_nice` and also either running the lxc container in privileged mode or disabling the sandbox. Then `limits.cpu` in the lxd/incus container settings must be set to all of your cores. This is because when the cpuset is updated with (e.g. `pthread_setaffinity_np`), if the cpuset is larger than the lxc setting then it transparently only allows the proper number of allowed cores. But then when a test re-checks (e.g. `pthread_getaffinity_np`) that the cpuset matches what was set before, tests will fail.
 
-But it's done, waiting for CI
+I don't think setting thread affinity should be something considered allowed in the nix sandbox, as it can lead to such confusing situations as above.  I also expect this is not the only time this problem will come up. 
+
+Edit: for instance, I  just ran into pulseaudio having a similar test.

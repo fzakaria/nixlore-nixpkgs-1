@@ -1,19 +1,63 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc: rework, clean up, and document the cursed symlink hack
-Date: Tue, 04 Feb 2025 09:15:17 +0000
-Message-ID: <378569.r2592191992@nixpkgs.nixlore.dev>
-In-Reply-To: <378569@nixpkgs.nixlore.dev>
-References: <378569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] precice: fix build
+Date: Tue, 04 Feb 2025 09:24:21 +0000
+Message-ID: <378870.c2633326912@nixpkgs.nixlore.dev>
+In-Reply-To: <378870@nixpkgs.nixlore.dev>
+References: <378870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378569#pullrequestreview-2592191992
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378870#issuecomment-2633326912
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Built successfully up to `grpc` and `pkgsStatic.grpc`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: tobim <tobim@users.noreply.github.com>
+Command: `nixpkgs-review pr 378870`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- precice
+- python312Packages.pyprecice
+- python312Packages.pyprecice.dist
+- python313Packages.pyprecice
+- python313Packages.pyprecice.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- precice
+- python312Packages.pyprecice
+- python312Packages.pyprecice.dist
+- python313Packages.pyprecice
+- python313Packages.pyprecice.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- precice
+- python312Packages.pyprecice
+- python312Packages.pyprecice.dist
+- python313Packages.pyprecice
+- python313Packages.pyprecice.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- precice
+- python312Packages.pyprecice
+- python312Packages.pyprecice.dist
+- python313Packages.pyprecice
+- python313Packages.pyprecice.dist

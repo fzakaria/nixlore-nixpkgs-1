@@ -1,42 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zwave-js-server: 1.40.2 -> 1.40.3
-Date: Tue, 04 Feb 2025 15:39:14 +0000
-Message-ID: <379363.patch.d65834a3f4ba@nixpkgs.nixlore.dev>
-In-Reply-To: <379363@nixpkgs.nixlore.dev>
-References: <379363@nixpkgs.nixlore.dev>
+Subject: Re: open-webui: python3.12-torch is marked as broken, refusing to evaluate.
+Date: Tue, 04 Feb 2025 15:40:32 +0000
+Message-ID: <379354.c2634351013@nixpkgs.nixlore.dev>
+In-Reply-To: <379354@nixpkgs.nixlore.dev>
+References: <379354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379363/commits/d65834a3f4ba2528c378ad247bbc963474352270
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379354#issuecomment-2634351013
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zw/zwave-js-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/zw/zwave-js-server/package.nix b/pkgs/by-name/zw/zwave-js-server/package.nix
-index 4786d1486e36..ed20138eed4b 100644
---- a/pkgs/by-name/zw/zwave-js-server/package.nix
-+++ b/pkgs/by-name/zw/zwave-js-server/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "zwave-js-server";
--  version = "1.40.2";
-+  version = "1.40.3";
- 
-   src = fetchFromGitHub {
-     owner = "zwave-js";
-     repo = pname;
-     rev = version;
--    hash = "sha256-+S6sMJKmvi5P7eDEWtimArY1W/5IABl/cZkTqhDORgc=";
-+    hash = "sha256-fk9UBtdbU9ZVoqCXXeeGpaiGhU9/pcR87NP1S86axSM=";
-   };
- 
--  npmDepsHash = "sha256-HfxYR62r0D0LTmj4Lb+dCvD4tdpE8b7nmk5wki7vEM8=";
-+  npmDepsHash = "sha256-iSrgrgepUZzlBvwMe6lmFUW4i6DVx1Bq4I4UBph/oNA=";
- 
-   # For some reason the zwave-js dependency is in devDependencies
-   npmFlags = [ "--include=dev" ];
+```nix
+  brokenConditions = attrsets.filterAttrs (_: cond: cond) {
+    "CUDA and ROCm are mutually exclusive" = cudaSupport && rocmSupport;
+    "CUDA is not targeting Linux" = cudaSupport && !stdenv.hostPlatform.isLinux;
+    "Unsupported CUDA version" =
+      cudaSupport
+      && !(builtins.elem cudaPackages.cudaMajorVersion [
+        "11"
+        "12"
+      ]);
+    "MPI cudatoolkit does not match cudaPackages.cudatoolkit" =
+      MPISupport && cudaSupport && (mpi.cudatoolkit != cudaPackages.cudatoolkit);
+    # This used to be a deep package set comparison between cudaPackages and
+    # effectiveMagma.cudaPackages, making torch too strict in cudaPackages.
+    # In particular, this triggered warnings from cuda's `aliases.nix`
+    "Magma cudaPackages does not match cudaPackages" =
+      cudaSupport && (effectiveMagma.cudaPackages.cudaVersion != cudaPackages.cudaVersion);
+    "Rocm support is currently broken because `rocmPackages.hipblaslt` is unpackaged. (2024-06-09)" =
+      rocmSupport;
+  };
+```

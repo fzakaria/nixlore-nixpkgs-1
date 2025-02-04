@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pretalx: relax django-i18nfield constraint
-Date: Tue, 04 Feb 2025 09:20:30 +0000
-Message-ID: <379210.r2592205454@nixpkgs.nixlore.dev>
-In-Reply-To: <379210@nixpkgs.nixlore.dev>
-References: <379210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.vllm: 0.6.2 -> 0.7.1
+Date: Tue, 04 Feb 2025 09:21:30 +0000
+Message-ID: <379165.c2633320076@nixpkgs.nixlore.dev>
+In-Reply-To: <379165@nixpkgs.nixlore.dev>
+References: <379165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379210#pullrequestreview-2592205454
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379165#issuecomment-2633320076
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At this point why not relax everything?
+It seems that recent releases of vllm require xgrammar which is pain to build from source.
+
+The PyPI provided wheels do not include aarch64-linux yet. Issue for inclusion of aarch64-linux wheels is here: https://github.com/mlc-ai/xgrammar/issues/172

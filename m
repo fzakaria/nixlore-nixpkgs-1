@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rainfrog: 0.2.11 -> 0.2.13
-Date: Tue, 04 Feb 2025 10:45:46 +0000
-Message-ID: <379117.c2633530210@nixpkgs.nixlore.dev>
-In-Reply-To: <379117@nixpkgs.nixlore.dev>
-References: <379117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vrcx: 2025-01-27T00.10-0ee8137 -> 2025.01.31
+Date: Tue, 04 Feb 2025 10:46:26 +0000
+Message-ID: <379068.r2592435264@nixpkgs.nixlore.dev>
+In-Reply-To: <379068@nixpkgs.nixlore.dev>
+References: <379068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379117#issuecomment-2633530210
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379068#pullrequestreview-2592435264
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-379117-to-release-24.11 origin/release-24.11
-cd .worktree/backport-379117-to-release-24.11
-git switch --create backport-379117-to-release-24.11
-git cherry-pick -x 92dd18f8fa5cc160163ab16d03ccfaae62aae3ca
-```
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

@@ -1,47 +1,65 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lcevcdec: only enable avx2 when supported in hostPlatform: ffmpeg-full: renable lcevcdec
-Date: Tue, 04 Feb 2025 20:41:36 +0000
-Message-ID: <379413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lcevcdec: fix to make it work when avx is not supported
+Date: Tue, 04 Feb 2025 20:41:37 +0000
+Message-ID: <379413.patch.29ca1c1a789a@nixpkgs.nixlore.dev>
+In-Reply-To: <379413@nixpkgs.nixlore.dev>
+References: <379413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379413/commits/29ca1c1a789ad26fe5b768a3d3daa258ba1112bc
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Atemu @ju1m finally came around to building lcevcdec without avx2 would be nice if you could test this.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lc/lcevcdec/package.nix | 25 +++++++++++++++++++------
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379413
-base-commit: 153ac89fba9f5f9e87690e46b214506da10ae4fd
+diff --git a/pkgs/by-name/lc/lcevcdec/package.nix b/pkgs/by-name/lc/lcevcdec/package.nix
+index 201d76afd5bc..e27c62ca9358 100644
+--- a/pkgs/by-name/lc/lcevcdec/package.nix
++++ b/pkgs/by-name/lc/lcevcdec/package.nix
+@@ -42,16 +42,26 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace cmake/tools/version_files.py \
+-      --replace-fail "args.git_version" '"${finalAttrs.version}"' \
+-      --replace-fail "args.git_hash" '"${finalAttrs.src.rev}"' \
+-      --replace-fail "args.git_date" '"1970-01-01"'
+-  '';
++  postPatch =
++    ''
++      substituteInPlace cmake/tools/version_files.py \
++        --replace-fail "args.git_version" '"${finalAttrs.version}"' \
++        --replace-fail "args.git_hash" '"${finalAttrs.src.rev}"' \
++        --replace-fail "args.git_date" '"1970-01-01"'
++
++    ''
++    + lib.optionalString (!stdenv.hostPlatform.avxSupport) ''
++      substituteInPlace cmake/modules/Compiler/GNU.cmake \
++        --replace-fail "-mavx" ""
++
++       substituteInPlace src/core/decoder/src/common/simd.c \
++        --replace-fail "((_xgetbv(kControlRegister) & kOSXSaveMask) == kOSXSaveMask)" "false"
++    '';
+ 
+   env = {
+     includedir = "${placeholder "dev"}/include";
+     libdir = "${placeholder "out"}/lib";
++    NIX_CFLAGS_COMPILE = "-Wno-error=unused-variable";
+   };
+ 
+   pkgconfigItems = [
+@@ -95,6 +105,9 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeFeature "VN_SDK_FFMPEG_LIBS_PACKAGE" "")
+     (lib.cmakeBool "VN_SDK_UNIT_TESTS" false)
+     (lib.cmakeBool "VN_SDK_SAMPLE_SOURCE" false)
++    (lib.cmakeBool "VN_CORE_AVX2" stdenv.hostPlatform.avx2Support)
++    # Requires avx for checking on runtime
++    (lib.cmakeBool "VN_CORE_SSE" stdenv.hostPlatform.avxSupport)
+   ];
+ 
+   passthru = {

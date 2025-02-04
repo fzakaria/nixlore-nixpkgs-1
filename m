@@ -1,17 +1,29 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-beam: 2.61.0 -> 2.62.0
-Date: Tue, 04 Feb 2025 21:15:03 +0000
-Message-ID: <379201.c2635092651@nixpkgs.nixlore.dev>
-In-Reply-To: <379201@nixpkgs.nixlore.dev>
-References: <379201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-ext-calculator: init at 0.1.1
+Date: Tue, 04 Feb 2025 21:15:07 +0000
+Message-ID: <379412.rc1941905949@nixpkgs.nixlore.dev>
+In-Reply-To: <379412.rc1941869786@nixpkgs.nixlore.dev>
+References: <379412@nixpkgs.nixlore.dev> <379412.rc1941869786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379201#issuecomment-2635092651
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379412#discussion_r1941905949
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage issues have been opened upstream ! If the changes are OK with you, could you run `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"` for me please (it eats all my RAM...) ? 
+> diff --git a/pkgs/by-name/co/cosmic-ext-calculator/package.nix b/pkgs/by-name/co/cosmic-ext-calculator/package.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +      --suffix XDG_DATA_DIRS : "${cosmic-icons}/share" \
+> +      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath buildInputs}"
+> +  '';
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    changelog = "https://github.com/cosmic-utils/calculator/releases/tag/${src.tag}";
 
-If that pass, could you tag someone for reviewing/merging (as you see fit) ? Thanks :)
+I asked about such cases a few days ago in the matrix room and got the answer that `version` is prefered over `src.tag`
+
+> src could be overridden with something that has no tag. that probably doesn't matter a whole lot for the changelog, but still worth preferring version

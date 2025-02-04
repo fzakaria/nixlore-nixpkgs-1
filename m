@@ -1,17 +1,23 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "lateef-k" <lateef-k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windmill: 1.333.2 -> 1.410.3
-Date: Sun, 02 Feb 2025 21:55:37 +0000
-Message-ID: <350049.c2629573780@nixpkgs.nixlore.dev>
-In-Reply-To: <350049@nixpkgs.nixlore.dev>
-References: <350049@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python312Packages.mlx
+Date: Tue, 04 Feb 2025 06:57:05 +0000
+Message-ID: <349991.c2633037542@nixpkgs.nixlore.dev>
+In-Reply-To: <349991@nixpkgs.nixlore.dev>
+References: <349991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350049#issuecomment-2629573780
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349991#issuecomment-2633037542
+X-GitHub-Login: lateef-k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A manual update on nixpkgs would be the easy start. You have to update the version in the derivation then fix the hashes from the error message.
-An update script uses bash or python and is a bit more involved, although there are tons of examples in nixpkgs.
-Dont hesitate to reach out if anything !
+@viraptor 
+
+I've explored the issue a bit. There is a few problems:
+- The patch file is for an older version of the `mlx` library. The cmake file has been changed so the patch is no longer valid. For some reason the `mlx` was updated but the patch was never removed
+- The `mlx` version specified requires the `nanobind` library to generate bindings which must be included in the native build input, it isn't right now. And there is a hard version constraint of `nanobind = 2.2.0` but the version in unstable nixpkgs is 2.2.4, so the
+build should use its own version.
+- `mlx` can be built to use the metal api which is preferable for performance reasons, but you need to manually download xcode and move it to the nix store so that `metallib` and the `metal` cli are available for the build. This step is optional, but good for performance.
+
+Note for people googling the issue: This package is a dependency of [exo](https://github.com/exo-explore/exo) for apple silicon devices, so right now it's broken as well.

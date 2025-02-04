@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cowsql: 1.15.6 -> 1.15.8
-Date: Tue, 04 Feb 2025 20:50:18 +0000
-Message-ID: <379416.patch.6bd584df1eea@nixpkgs.nixlore.dev>
-In-Reply-To: <379416@nixpkgs.nixlore.dev>
-References: <379416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nixpkgs: use type-checking to enforce buildPlatform & hostPlatform restrictions & restore `hostPlatform == buildPlatform` support
+Date: Tue, 04 Feb 2025 20:51:37 +0000
+Message-ID: <379411.rc1941879390@nixpkgs.nixlore.dev>
+In-Reply-To: <379411.patch.56fed621cf38@nixpkgs.nixlore.dev>
+References: <379411@nixpkgs.nixlore.dev> <379411.patch.56fed621cf38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379416/commits/6bd584df1eea99301ed028912b821cc3158cf66f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379411#discussion_r1941879390
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cowsql/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
+> @@ -213,13 +243,25 @@ in
+> [...]
+> +          };
+> +        in
+> +        # If equivalent to `hostPlatform`, make it actually identical so that `==` can be used
+> +        # See https://github.com/NixOS/nixpkgs/issues/278001
+> +        if lib.systems.equals elaborated.hostPlatform elaborated.buildPlatform then
+> +          cfg.hostPlatform
+> +        else
+> +          buildPlatform;
 
-diff --git a/pkgs/by-name/co/cowsql/package.nix b/pkgs/by-name/co/cowsql/package.nix
-index ed182bacb7b8..ca9dfb496065 100644
---- a/pkgs/by-name/co/cowsql/package.nix
-+++ b/pkgs/by-name/co/cowsql/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cowsql";
--  version = "1.15.6";
-+  version = "1.15.8";
- 
-   src = fetchFromGitHub {
-     owner = "cowsql";
-     repo = "cowsql";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cr6AT/n2/6DuGK53JvGLwCkMi4+fS128qxj3X9SJYuw=";
-+    hash = "sha256-rwTa9owtnkyI9OpUKLk6V7WbAkqlYucpGzPnHHvKW/A=";
-   };
- 
-   nativeBuildInputs = [
+While technically this does not hurt, it does invite reading from `config.nixpkgs.xxxPlatform`, which I think should be discouraged... or maybe not? I don't really know
+
+It just needs to be clear that only user input can be read here, nothing else.

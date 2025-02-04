@@ -1,29 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adwaita-fonts: init at v48.2
-Date: Tue, 04 Feb 2025 19:51:32 +0000
-Message-ID: <378641.rc1941803428@nixpkgs.nixlore.dev>
-In-Reply-To: <378641.patch.42d5c4966534@nixpkgs.nixlore.dev>
-References: <378641@nixpkgs.nixlore.dev> <378641.patch.42d5c4966534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxedo-drivers: 4.11.3 -> 4.12.1
+Date: Tue, 04 Feb 2025 20:01:36 +0000
+Message-ID: <378627.c2634941817@nixpkgs.nixlore.dev>
+In-Reply-To: <378627@nixpkgs.nixlore.dev>
+References: <378627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378641#discussion_r1941803428
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378627#issuecomment-2634941817
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ad/adwaita-fonts/package.nix b/pkgs/by-name/ad/adwaita-fonts/package.nix
-> @@ -9,15 +9,15 @@
-> [...]
->    version = "48.2";
->  
->    src = fetchFromGitLab {
->      domain = "gitlab.gnome.org";
->      owner = "GNOME";
->      repo = "adwaita-fonts";
-> -    tag = version;
-> +    tag = "${finalAttrs.version}";
-
-```suggestion
-    tag = finalAttrs.version;
-```
+@adamcstephens could you merge https://github.com/NixOS/nixpkgs/pull/377806 as well?

@@ -1,17 +1,20 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] galaxy-buds-client: format
-Date: Tue, 04 Feb 2025 09:23:37 +0000
-Message-ID: <379078.c2633325148@nixpkgs.nixlore.dev>
-In-Reply-To: <379078@nixpkgs.nixlore.dev>
-References: <379078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] why3: use zarith from 1.8.0
+Date: Tue, 04 Feb 2025 09:27:19 +0000
+Message-ID: <379301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379078#issuecomment-2633325148
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379301
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not to put your efforts in vain, but IIRC there will be a reformat of nixpkgs to the new nixfmt formatting standard in the future. Also, why this specific formatting?
+Bot-based backport to `release-24.11`, triggered by a label in #379024.
 
-Is formated by rfc-style all .nix file would be now formated with this now.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379301
+base-commit: e5c4b487b705621a5690e611eac138c6a80967a3

@@ -1,51 +1,44 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pulumiPackages: add pname argument for mkPulumiPackage
-Date: Tue, 04 Feb 2025 15:15:37 +0000
-Message-ID: <379358.patch.20b05cad8dc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.pulumi-yandex-unofficial: init
+Date: Tue, 04 Feb 2025 15:15:38 +0000
+Message-ID: <379358.patch.f09a5a97739e@nixpkgs.nixlore.dev>
 In-Reply-To: <379358@nixpkgs.nixlore.dev>
 References: <379358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379358/commits/20b05cad8dc91f071bbab9bafb3db74d3dfa8396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379358/commits/f09a5a97739eda0d4ac0bf545eb5c53483b5089c
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/pulumi-packages/base.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/tools/admin/pulumi-packages/pulumi-yandex-unofficial.nix | 1 +
+ pkgs/top-level/python-packages.nix                            | 2 ++
+ 2 files changed, 3 insertions(+)
 
-diff --git a/pkgs/tools/admin/pulumi-packages/base.nix b/pkgs/tools/admin/pulumi-packages/base.nix
-index 5f5857f1a1fd..400edb3dc656 100644
---- a/pkgs/tools/admin/pulumi-packages/base.nix
-+++ b/pkgs/tools/admin/pulumi-packages/base.nix
-@@ -83,6 +83,7 @@ in
- { owner
- , repo
- , rev
-+, pname ? repo
- , version
- , hash
- , vendorHash
-@@ -108,9 +109,7 @@ let
-   };
- in
- mkBasePackage ({
--  inherit meta src version vendorHash extraLdflags env;
--
--  pname = repo;
-+  inherit meta src version pname vendorHash extraLdflags env;
+diff --git a/pkgs/tools/admin/pulumi-packages/pulumi-yandex-unofficial.nix b/pkgs/tools/admin/pulumi-packages/pulumi-yandex-unofficial.nix
+index a2539b8ef3d0..587f21315ee8 100644
+--- a/pkgs/tools/admin/pulumi-packages/pulumi-yandex-unofficial.nix
++++ b/pkgs/tools/admin/pulumi-packages/pulumi-yandex-unofficial.nix
+@@ -5,6 +5,7 @@
+ # Note that we are not using https://github.com/pulumi/pulumi-yandex because
+ # it has been archived in 2022.
+ mkPulumiPackage rec {
++  pname = "pulumi-yandex-unofficial";
+   owner = "Regrau";
+   repo = "pulumi-yandex";
+   version = "0.99.1";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 81bab3536b73..705263a0cef6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1470,6 +1470,8 @@ self: super: with self; {
  
-   nativeBuildInputs = [
-     pulumi-gen
-@@ -130,8 +129,6 @@ mkBasePackage ({
-   '';
+   pulumi-random = pkgs.pulumiPackages.pulumi-random.sdks.python;
  
-   passthru.sdks.python = mkPythonPackage {
--    inherit meta src version;
--
--    pname = repo;
-+    inherit meta src version pname;
-   };
- } // args)
++  pulumi-yandex-unofficial = pkgs.pulumiPackages.pulumi-yandex-unofficial.sdks.python;
++
+   backcall = callPackage ../development/python-modules/backcall { };
+ 
+   backoff = callPackage ../development/python-modules/backoff { };

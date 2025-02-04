@@ -1,12 +1,12 @@
 From: "jpetrucciani" <jpetrucciani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] httptap: init at 0.0.8
-Date: Tue, 04 Feb 2025 19:10:51 +0000
-Message-ID: <379366.rc1941755369@nixpkgs.nixlore.dev>
+Date: Tue, 04 Feb 2025 19:12:23 +0000
+Message-ID: <379366.rc1941757137@nixpkgs.nixlore.dev>
 In-Reply-To: <379366.rc1941751457@nixpkgs.nixlore.dev>
 References: <379366@nixpkgs.nixlore.dev> <379366.rc1941751457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379366#discussion_r1941755369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379366#discussion_r1941757137
 X-GitHub-Login: jpetrucciani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  buildInputs = [
 > +    libpcap
 
-fair - will remove!
+updated!

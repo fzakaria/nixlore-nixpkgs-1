@@ -1,15 +1,30 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.compiler: unify logic determining whether NCG is available
-Date: Tue, 04 Feb 2025 16:48:21 +0000
-Message-ID: <379365.c2634527377@nixpkgs.nixlore.dev>
-In-Reply-To: <379365@nixpkgs.nixlore.dev>
-References: <379365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plakar: init at 0.4.23-alpha
+Date: Tue, 04 Feb 2025 16:50:15 +0000
+Message-ID: <379376.rc1941544514@nixpkgs.nixlore.dev>
+In-Reply-To: <379376.patch.b8e70bc94338@nixpkgs.nixlore.dev>
+References: <379376@nixpkgs.nixlore.dev> <379376.patch.b8e70bc94338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379365#issuecomment-2634527377
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379376#discussion_r1941544514
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we no longer want the darwin bit in `(stdenv.targetPlatform.isAarch64 && stdenv.targetPlatform.isDarwin)` ?
+> diff --git a/pkgs/by-name/pl/plakar/package.nix b/pkgs/by-name/pl/plakar/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +  vendorHash = "sha256-AqhkX//8c7cc5LBBc4sjMFWPPKMjS7voM/X0lxlnHLU=";
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/PlakarKorp/plakar";
+> +    description = "plakar is a backup solution";
+> +    license = licenses.isc;
+> +    maintainers = with maintainers; [ heph2 ];
+
+```suggestion
+    maintainers = with maintainers; [ heph2 ];
+    mainProgram = "plakar";
+```

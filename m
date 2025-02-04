@@ -1,30 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goshs: init at 1.0.2
-Date: Thu, 30 Jan 2025 20:49:36 +0000
-Message-ID: <366872.rc1936260041@nixpkgs.nixlore.dev>
-In-Reply-To: <366872.patch.8cfac770ffd3@nixpkgs.nixlore.dev>
-References: <366872@nixpkgs.nixlore.dev> <366872.patch.8cfac770ffd3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fertilizer: init at 0.3.0
+Date: Tue, 04 Feb 2025 16:43:50 +0000
+Message-ID: <366988.merged.1738687430@nixpkgs.nixlore.dev>
+In-Reply-To: <366988@nixpkgs.nixlore.dev>
+References: <366988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366872#discussion_r1936260041
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366988
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/goshs/package.nix b/pkgs/by-name/go/goshs/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +  ];
-> +
-> +  meta = {
-> +    description = "Simple, yet feature-rich web server written in Go";
-> +    homepage = "https://goshs.de";
-
-```suggestion
-    homepage = "https://goshs.de";
-    changelog = "https://github.com/patrickhener/goshs/releases/tag/v${version}";
-```
+Merged into master as bffdf87685432734365c6e7818df0de9c019be32.

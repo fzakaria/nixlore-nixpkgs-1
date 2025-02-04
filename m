@@ -1,19 +1,28 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Petsc
-Date: Tue, 04 Feb 2025 12:49:49 +0000
-Message-ID: <379332.c2633813787@nixpkgs.nixlore.dev>
-In-Reply-To: <379332@nixpkgs.nixlore.dev>
-References: <379332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clock-tui: init at 0.5.0
+Date: Tue, 04 Feb 2025 12:50:07 +0000
+Message-ID: <379216.rc1941106447@nixpkgs.nixlore.dev>
+In-Reply-To: <379216.patch.1529ce7c5c4d@nixpkgs.nixlore.dev>
+References: <379216@nixpkgs.nixlore.dev> <379216.patch.1529ce7c5c4d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379332#issuecomment-2633813787
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379216#discussion_r1941106447
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > 3.21.4->3.22.3
-> 
-> Unfortunately this update breaks PFLOTRAN, which I've just packaged 😅 But anyway, that is a PFLOTRAN issue hopefully fixed in the next release. Thus, if you require this update, don't feel hold back by the PFLOTRAN breakage.
+> diff --git a/pkgs/by-name/cl/clock-tui/package.nix b/pkgs/by-name/cl/clock-tui/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    installShellCompletion --cmd tclock \
+> +      --bash <(cat assets/gen/tclock.bash) \
+> +      --fish <(cat assets/gen/tclock.fish) \
+> +      --zsh <(cat assets/gen/_tclock)
+> +  '';
+> +
+> +  meta = {
+> +    description = "A clock app in terminal written in Rust, supports local clock, timer and stopwatch.";
 
-Thank you for your comment, i was also wondering why not updating petsc to latest version.
+The description should not start with ˋAˋ and should not end with ˋ.ˋ
+See https://nixos.org/manual/nixpkgs/stable/#var-meta-description

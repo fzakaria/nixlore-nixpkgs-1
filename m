@@ -1,17 +1,39 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.compiler: unify logic determining whether NCG is available
-Date: Tue, 04 Feb 2025 21:04:40 +0000
-Message-ID: <379365.c2635073365@nixpkgs.nixlore.dev>
-In-Reply-To: <379365@nixpkgs.nixlore.dev>
-References: <379365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixops_unstable_{minimal,full}: fix missing nix after poetry update
+Date: Tue, 04 Feb 2025 21:06:28 +0000
+Message-ID: <379417.c2635076692@nixpkgs.nixlore.dev>
+In-Reply-To: <379417@nixpkgs.nixlore.dev>
+References: <379417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379365#issuecomment-2635073365
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379417#issuecomment-2635076692
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do we no longer want the darwin bit in `(stdenv.targetPlatform.isAarch64 && stdenv.targetPlatform.isDarwin)` ?
+## `nixpkgs-review` result
 
-Exactly, this was an incorrect assumption originally: https://github.com/nixOS/nixpkgs/commit/59ee0816630b71989d4f4f5ba88ce199456b5349.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379417`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- nixops_unstablePlugins.nixops-digitalocean
+- nixops_unstablePlugins.nixops-digitalocean.dist
+- nixops_unstablePlugins.nixops-encrypted-links
+- nixops_unstablePlugins.nixops-encrypted-links.dist
+- nixops_unstablePlugins.nixops-hercules-ci
+- nixops_unstablePlugins.nixops-hercules-ci.dist
+- nixops_unstablePlugins.nixops-vbox
+- nixops_unstablePlugins.nixops-vbox.dist
+- nixops_unstablePlugins.nixos-modules-contrib
+- nixops_unstablePlugins.nixos-modules-contrib.dist
+- nixops_unstable_full
+- nixops_unstable_full.dist
+- nixops_unstable_minimal
+- nixops_unstable_minimal.dist

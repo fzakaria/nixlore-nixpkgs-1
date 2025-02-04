@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: youtube-music: No audio while playing
-Date: Tue, 04 Feb 2025 23:40:40 +0000
-Message-ID: <379442.closed.1738712440@nixpkgs.nixlore.dev>
-In-Reply-To: <379442@nixpkgs.nixlore.dev>
-References: <379442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentabletdriver: 0.6.5.0 -> 0.6.5.1
+Date: Tue, 04 Feb 2025 23:41:32 +0000
+Message-ID: <379384.merged.1738712492@nixpkgs.nixlore.dev>
+In-Reply-To: <379384@nixpkgs.nixlore.dev>
+References: <379384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379442
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379384
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Merged into master as 730c3a8ddf044683369f6184e47a23431f19823d.

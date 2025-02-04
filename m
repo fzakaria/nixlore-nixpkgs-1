@@ -1,43 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ivyterm: 1.0.4 -> 1.0.5
-Date: Tue, 04 Feb 2025 16:21:21 +0000
-Message-ID: <379371.patch.285f56d096c7@nixpkgs.nixlore.dev>
-In-Reply-To: <379371@nixpkgs.nixlore.dev>
-References: <379371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emacs: enable strictDeps for elisp packages
+Date: Tue, 04 Feb 2025 16:23:52 +0000
+Message-ID: <379256.rc1941500705@nixpkgs.nixlore.dev>
+In-Reply-To: <379256.rc1940453651@nixpkgs.nixlore.dev>
+References: <379256@nixpkgs.nixlore.dev> <379256.rc1940453651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379371/commits/285f56d096c7d68e98ce0d73fa34e04469aa2fc6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379256#discussion_r1941500705
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/iv/ivyterm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lua/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lua/default.nix
+> @@ -24,7 +25,10 @@ melpaBuild {
+>  
+>    nativeBuildInputs = [ pkg-config ];
+>  
+> -  buildInputs = [ lua ];
+> +  buildInputs = [
+> +    emacs
+> +    lua
+> +  ];
 
-diff --git a/pkgs/by-name/iv/ivyterm/package.nix b/pkgs/by-name/iv/ivyterm/package.nix
-index fc81b227be60..c420e3aa3d5d 100644
---- a/pkgs/by-name/iv/ivyterm/package.nix
-+++ b/pkgs/by-name/iv/ivyterm/package.nix
-@@ -12,17 +12,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ivyterm";
--  version = "1.0.4";
-+  version = "1.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "Tomiyou";
-     repo = "ivyterm";
-     tag = "v${version}";
--    hash = "sha256-zp0crxn8dF/6Bxru08qmfjs12VOqKaxDxU3xlD6Gosk=";
-+    hash = "sha256-Xr4oXg+kZPDImY7BlKUHwgi5AtCArH1vf3+s117luTQ=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-Vm6EP/t6y6Ijb6RnHebdf1qMIAwoMjh0RJ77xyYV1ZM=";
-+  cargoHash = "sha256-aBo+IAM+tAzUazw9XE80EACWyQtDIQjm33Q20p49L5s=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Hmm good question - I'd lean towards no. I think it's better to be explicit if not every emacs package uses it as a build input.
+
+Although... stdenv _does_ ship libc as a default build input. I still think that case is different though because if you're going to be building a C application, you're always going to link to libc (otherwise you'd use `stdenvNoCC`).

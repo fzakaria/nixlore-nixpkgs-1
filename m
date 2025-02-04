@@ -1,129 +1,45 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlpage: 0.29.0 -> 0.32.1
-Date: Tue, 04 Feb 2025 23:32:21 +0000
-Message-ID: <379440.patch.a4016310457d@nixpkgs.nixlore.dev>
-In-Reply-To: <379440@nixpkgs.nixlore.dev>
-References: <379440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python312: 3.12.8 -> 3.12.9; python313; 3.13.1 -> 3.13.2
+Date: Tue, 04 Feb 2025 23:33:14 +0000
+Message-ID: <379441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379440/commits/a4016310457d819bb9523557ec67a663d32a6cbe
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379441
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sqlpage/package.nix | 50 ++++++++++++-----------------
- 1 file changed, 20 insertions(+), 30 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/sq/sqlpage/package.nix b/pkgs/by-name/sq/sqlpage/package.nix
-index 2b925fdb2333..4da6b416f5da 100644
---- a/pkgs/by-name/sq/sqlpage/package.nix
-+++ b/pkgs/by-name/sq/sqlpage/package.nix
-@@ -10,8 +10,8 @@
- 
- let
-   apexcharts = fetchurl {
--    url = "https://cdn.jsdelivr.net/npm/apexcharts@3.52.0/dist/apexcharts.min.js";
--    hash = "sha256-2sxp9+shRA5LMxzhgx+fpeQPIY2ZWgBdt4mp5V2Yn+E=";
-+    url = "https://cdn.jsdelivr.net/npm/apexcharts@4.3.0/dist/apexcharts.min.js";
-+    hash = "sha256-zceUTsCKa8Y2SqjqZjLjifXQDnqsvKRTmT8fTIUix/4=";
-   };
-   tablerCss = fetchurl {
-     url = "https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/css/tabler.min.css";
-@@ -22,37 +22,33 @@ let
-     hash = "sha256-Aa7AUOaz6hJLiUzQStZTy2VPOZyg0ViSo2MCzpDU1tY=";
-   };
-   tablerJs = fetchurl {
--    url = "https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/js/tabler.min.js";
--    hash = "sha256-ygO5OTRUtYxDDkERRwBCfq+fmakhM6ybwfl6gCCPlAQ=";
--  };
--  listJsFixed = fetchurl {
--    url = "https://cdn.jsdelivr.net/npm/list.js-fixed@2.3.4/dist/list.min.js";
--    hash = "sha256-sYy7qNJW7RTuaNA0jq6Yrtfs57ypYrItZ3f8T7kqfPM=";
-+    url = "https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta21/dist/js/tabler.min.js";
-+    hash = "sha256-c01wM5Q9GIKYbvvjIaxt67o1CpIBkFMMmz1Dgsi0K7A=";
-   };
-   tablerIcons = fetchurl {
--    url = "https://cdn.jsdelivr.net/npm/@tabler/icons-sprite@3.10.0/dist/tabler-sprite.svg";
--    hash = "sha256-lEUAtxI+NffqLDllirLgcCRjEgbeCaz9Gkn3Tu9e9F4=";
-+    url = "https://cdn.jsdelivr.net/npm/@tabler/icons-sprite@3.21.0/dist/tabler-sprite.svg";
-+    hash = "sha256-TUlx6LLnZ7sDN7Xzt+/zAuxLYgUkQSqRgdQm8H4cohY=";
-   };
-   tomselect = fetchurl {
--    url = "https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.popular.min.js";
--    hash = "sha256-51NcdIM8GseVFFmg8mUWDxfhjLCA+n8kw/Ojyo+6Hjk=";
-+    url = "https://cdn.jsdelivr.net/npm/tom-select@2.4.1/dist/js/tom-select.popular.min.js";
-+    hash = "sha256-Cb1Xmb9qQO8I1mMVkz4t2bT8l7HX+1JeKncGBSytSHQ=";
-   };
- in
- 
- rustPlatform.buildRustPackage rec {
-   pname = "sqlpage";
--  version = "0.29.0";
-+  version = "0.32.1";
- 
-   src = fetchFromGitHub {
-     owner = "lovasoa";
-     repo = "SQLpage";
--    rev = "v${version}";
--    hash = "sha256-wI+nXrjX98vqyCE6Ofa5KxKUvpLfHqd7KFCsILuOnGk=";
-+    tag = "v${version}";
-+    hash = "sha256-PfBZCfwXL5/ItBFrEod27BIuWbWR9gVGTfbdxQ/IIuQ=";
-   };
- 
-   postPatch = ''
-     substituteInPlace sqlpage/apexcharts.js \
--      --replace-fail '/* !include https://cdn.jsdelivr.net/npm/apexcharts@3.52.0/dist/apexcharts.min.js */' \
-+      --replace-fail '/* !include https://cdn.jsdelivr.net/npm/apexcharts@4.3.0/dist/apexcharts.min.js */' \
-       "$(cat ${apexcharts})"
-     substituteInPlace sqlpage/sqlpage.css \
-       --replace-fail '/* !include https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/css/tabler.min.css */' \
-@@ -61,39 +57,33 @@ rustPlatform.buildRustPackage rec {
-       --replace-fail '/* !include https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/css/tabler-vendors.min.css */' \
-       "$(cat ${tablerVendorsCss})"
-     substituteInPlace sqlpage/sqlpage.js \
--      --replace-fail '/* !include https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/js/tabler.min.js */' \
-+      --replace-fail '/* !include https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta21/dist/js/tabler.min.js */' \
-       "$(cat ${tablerJs})"
--    substituteInPlace sqlpage/sqlpage.js \
--      --replace-fail '/* !include https://cdn.jsdelivr.net/npm/list.js-fixed@2.3.4/dist/list.min.js */' \
--      "$(cat ${listJsFixed})"
-     substituteInPlace sqlpage/tabler-icons.svg \
--      --replace-fail '/* !include https://cdn.jsdelivr.net/npm/@tabler/icons-sprite@3.10.0/dist/tabler-sprite.svg */' \
-+      --replace-fail '/* !include https://cdn.jsdelivr.net/npm/@tabler/icons-sprite@3.21.0/dist/tabler-sprite.svg */' \
-       "$(cat ${tablerIcons})"
-     substituteInPlace sqlpage/tomselect.js \
--      --replace-fail '/* !include https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.popular.min.js */' \
-+      --replace-fail '/* !include https://cdn.jsdelivr.net/npm/tom-select@2.4.1/dist/js/tom-select.popular.min.js */' \
-       "$(cat ${tomselect})"
-   '';
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-pXmWXHoGbo1YRUjHGVEMZDk4YYqP8XwcDSPWX474Z2c=";
- 
--  nativeBuildInputs = [
--    pkg-config
--  ];
-+  cargoHash = "sha256-HbNVBMysowIV62l7eSHu4YaBMIku+IT11jlEgWrjaWE=";
-+
-+  nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [
-     sqlite
-     zstd
-   ];
- 
--  env = {
--    ZSTD_SYS_USE_PKG_CONFIG = true;
--  };
-+  env.ZSTD_SYS_USE_PKG_CONFIG = true;
- 
-   meta = {
-     description = "SQL-only webapp builder, empowering data analysts to build websites and applications quickly";
-     homepage = "https://github.com/lovasoa/SQLpage";
--    changelog = "https://github.com/lovasoa/SQLpage/blob/${src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/lovasoa/SQLpage/blob/${src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dit7ya ];
-     mainProgram = "sqlpage";
+- Built on platform(s)
+  - [x] x86_64-linux (`python312.tests`; `python313.tests`)
+  - [x] aarch64-linux (`python312.tests`; `pyython313.tests` w/o `cpython-gdb` tests)
+  - [x] x86_64-darwin (`python312.tests`, `python313.tests`)
+  - [x] aarch64-darwin (`python312.tests`, `python313.tests`)
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379441
+base-commit: 0eb1378c307770496022af8c1b21b74dd4cca46f

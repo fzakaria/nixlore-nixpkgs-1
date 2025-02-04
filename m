@@ -1,73 +1,56 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hashrat: refactor
-Date: Tue, 04 Feb 2025 12:43:01 +0000
-Message-ID: <379338.patch.97fe54215d9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hashrat: 1.22 -> 1.23
+Date: Tue, 04 Feb 2025 12:43:02 +0000
+Message-ID: <379338.patch.06514608e1ba@nixpkgs.nixlore.dev>
 In-Reply-To: <379338@nixpkgs.nixlore.dev>
 References: <379338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379338/commits/97fe54215d9d1c3631540889124fcff57608aed5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379338/commits/06514608e1baf39ae29c0ac6bee1bbba862b9a8d
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ha/hashrat/package.nix | 25 +++++++++++++++++--------
- 1 file changed, 17 insertions(+), 8 deletions(-)
+ pkgs/by-name/ha/hashrat/package.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/by-name/ha/hashrat/package.nix b/pkgs/by-name/ha/hashrat/package.nix
-index e63122a05ef7..728d4d64aae0 100644
+index 728d4d64aae0..3c215d1e2474 100644
 --- a/pkgs/by-name/ha/hashrat/package.nix
 +++ b/pkgs/by-name/ha/hashrat/package.nix
-@@ -3,16 +3,18 @@
+@@ -2,31 +2,21 @@
+   lib,
    stdenv,
    fetchFromGitHub,
-   fetchpatch,
-+  versionCheckHook,
-+  nix-update-script,
+-  fetchpatch,
+   versionCheckHook,
+   nix-update-script,
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation (finalAttrs: {
    pname = "hashrat";
-   version = "1.22";
+-  version = "1.22";
++  version = "1.23";
  
    src = fetchFromGitHub {
      owner = "ColumPaget";
      repo = "Hashrat";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-mjjK315OUUFVdUY+zcCvm7yeo7XxourR1sghWbeFT7c=";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-mjjK315OUUFVdUY+zcCvm7yeo7XxourR1sghWbeFT7c=";
++    hash = "sha256-dDtn01eoODgRtsbEdtuXhib3fZLosP8ajJBGaG8Skss=";
    };
  
-@@ -29,16 +31,23 @@ stdenv.mkDerivation rec {
+-  patches = [
+-    # fix cross compilation by replacing hardcoded ar with AC_PROG_AR
+-    # https://github.com/ColumPaget/Hashrat/pull/27
+-    (fetchpatch {
+-      url = "https://github.com/ColumPaget/Hashrat/commit/a82615e02021245850a1703e613055da2520c8fd.patch";
+-      hash = "sha256-tjyhM2ahZBRoRP8WjyQhrI3l20oaqMtfYmOeAZVEZqU=";
+-    })
+-  ];
+-
+   configureFlags = [ "--enable-xattr" ];
  
    makeFlags = [ "PREFIX=$(out)" ];
- 
--  meta = with lib; {
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-     description = "Command-line hash-generation utility";
-     mainProgram = "hashrat";
-     longDescription = ''
-       Hashing tool supporting md5,sha1,sha256,sha512,whirlpool,jh and hmac versions of these.
-       Includes recursive file hashing and other features.
-     '';
--    homepage = "http://www.cjpaget.co.uk/Code/Hashrat";
--    license = licenses.gpl3Plus;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ zendo ];
-+    homepage = "https://github.com/ColumPaget/Hashrat";
-+    changelog = "https://github.com/ColumPaget/Hashrat/blob/v${finalAttrs.version}/CHANGELOG";
-+    license = lib.licenses.gpl3Plus;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ zendo ];
-   };
--}
-+})

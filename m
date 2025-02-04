@@ -1,49 +1,160 @@
-From: "MulliganSecurity" <MulliganSecurity@users.noreply.github.com>
+From: "Midas" <mulligansecurity@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] onionbalance: init at 0.2.3
-Date: Tue, 04 Feb 2025 23:28:35 +0000
-Message-ID: <379439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] onionbalance: init at 0.2.3
+Date: Tue, 04 Feb 2025 23:28:36 +0000
+Message-ID: <379439.patch.3cee08052a9e@nixpkgs.nixlore.dev>
+In-Reply-To: <379439@nixpkgs.nixlore.dev>
+References: <379439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379439/commits/3cee08052a9e5805a2696a030e4806708655b6f9
 X-GitHub-Login: MulliganSecurity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Onionbalance allows users to setup load balancing for onion services on tor.
-
-Add onionbalance and onionbalance-config
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Onionbalance allows users to setup load balancing for onion services
+on tor.
 ---
+ maintainers/maintainer-list.nix          | 17 +++++
+ pkgs/by-name/on/onionbalance/package.nix | 90 ++++++++++++++++++++++++
+ 2 files changed, 107 insertions(+)
+ create mode 100644 pkgs/by-name/on/onionbalance/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379439
-base-commit: 2ffcfb2e2751fdf4e65fdad33e39c6d453a984b4
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6df277407af4..1708b3faa880 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4625,6 +4625,11 @@
+     githubId = 87764;
+     name = "Ben Ford";
+   };
++  commiterate = {
++    github = "commiterate";
++    githubId = 111539270;
++    name = "commiterate";
++  };
+   CompEng0001 = {
+     email = "sb1501@canterbury.ac.uk";
+     github = "CompEng0001";
+@@ -6876,6 +6881,12 @@
+     github = "emilytrau";
+     githubId = 13267947;
+   };
++  Emin017 = {
++    email = "cchuqiming@gmail.com";
++    github = "Emin017";
++    githubId = 99674037;
++    name = "Qiming Chu";
++  };
+   emmabastas = {
+     email = "emma.bastas@protonmail.com";
+     matrix = "@emmabastas:matrix.org";
+@@ -15851,6 +15862,12 @@
+     githubId = 220262;
+     name = "Ion Mudreac";
+   };
++  MulliganSecurity = {
++    email = "mulligansecurity@riseup.net";
++    github = "MulliganSecurity";
++    githubId = 196982523;
++    name = "MulliganSecurity";
++  };
+   multisn8 = {
+     email = "all-things-nix@multisamplednight.com";
+     github = "MultisampledNight";
+diff --git a/pkgs/by-name/on/onionbalance/package.nix b/pkgs/by-name/on/onionbalance/package.nix
+new file mode 100644
+index 000000000000..88e3803ad526
+--- /dev/null
++++ b/pkgs/by-name/on/onionbalance/package.nix
+@@ -0,0 +1,90 @@
++{
++  fetchFromGitLab,
++  python312Packages,
++  python312,
++  python3,
++  tor,
++  lib,
++  symlinkJoin,
++}:
++
++let
++  src = fetchFromGitLab {
++    domain = "gitlab.torproject.org";
++    owner = "tpo";
++    repo = "onion-services/onionbalance";
++    rev = "2de68025d2ba786936cc9dad67b62360e0a1294b";
++    sha256 = "sha256-Fn62GtA62kkjqHsMmDLIenM5+mxVcVUSS32ADUYGND4=";
++  };
++
++  onionbalance = python312Packages.buildPythonPackage rec {
++    inherit src;
++    pname = "onionbalance";
++    version = "0.2.3";
++    doCheck = false;
++    format = "pyproject";
++    dontCheckRuntimeDeps = true;
++    buildInputs = [ tor ];
++    propagatedBuildInputs = [
++      (python312.withPackages (
++        ps: with ps; [
++          cryptography
++          pycryptodomex
++          pyyaml
++          setproctitle
++          setuptools
++          stem
++        ]
++      ))
++    ];
++
++    meta = {
++      description = "Load balancing for onion services";
++      homepage = "https://gitlab.torproject.org/tpo/onion-services/onionbalance";
++      license = lib.licenses.mit;
++      maintainers = with lib.maintainers; [ MulliganSecurity ];
++      mainProgram = "onionbalance";
++      changelog = "https://gitlab.torproject.org/tpo/onion-services/onionbalance/-/tags/0.2.3";
++    };
++
++  };
++  onionbalance-config = python312Packages.buildPythonPackage rec {
++    inherit src;
++    pname = "onionbalance-config";
++    version = "0.2.3";
++    doCheck = false;
++    format = "pyproject";
++    dontCheckRuntimeDeps = true;
++    buildInputs = [ tor ];
++    propagatedBuildInputs = [
++      (python312.withPackages (
++        ps: with ps; [
++          cryptography
++          pycryptodomex
++          pyyaml
++          setproctitle
++          setuptools
++          stem
++        ]
++      ))
++    ];
++
++    meta = {
++      description = "onionbalance config generator";
++      homepage = "https://gitlab.torproject.org/tpo/onion-services/onionbalance";
++      license = lib.licenses.mit;
++      maintainers = with lib.maintainers; [ MulliganSecurity ];
++      platforms = platforms.linux;
++      mainProgram = "onionbalance-config";
++    };
++
++  };
++
++in
++symlinkJoin {
++  name = "onionbalance";
++  paths = [
++    onionbalance
++    onionbalance-config
++  ];
++}

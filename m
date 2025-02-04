@@ -1,15 +1,15 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/eval: fail hard without target run
-Date: Tue, 04 Feb 2025 09:36:54 +0000
-Message-ID: <378909.merged.1738661814@nixpkgs.nixlore.dev>
-In-Reply-To: <378909@nixpkgs.nixlore.dev>
-References: <378909@nixpkgs.nixlore.dev>
+Subject: Re: CI does not request review on some prs
+Date: Tue, 04 Feb 2025 09:36:55 +0000
+Message-ID: <378595.closed.1738661815@nixpkgs.nixlore.dev>
+In-Reply-To: <378595@nixpkgs.nixlore.dev>
+References: <378595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378595
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 353c0a7b6f127fb6c222159080b0209f728d4032.
+Closed.

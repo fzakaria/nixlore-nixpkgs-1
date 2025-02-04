@@ -1,26 +1,19 @@
 From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] clock-tui: init at 0.5.0
-Date: Tue, 04 Feb 2025 14:40:33 +0000
-Message-ID: <379216.c2634181487@nixpkgs.nixlore.dev>
+Date: Tue, 04 Feb 2025 14:41:41 +0000
+Message-ID: <379216.r2593090479@nixpkgs.nixlore.dev>
 In-Reply-To: <379216@nixpkgs.nixlore.dev>
 References: <379216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379216#issuecomment-2634181487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379216#pullrequestreview-2593090479
 X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Works on x86_64-linux
 
-Command: `nixpkgs-review pr 379216`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- clock-tui
+Reviewed-by: Tert0 <Tert0@users.noreply.github.com>

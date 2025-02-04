@@ -1,58 +1,56 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_git-cola_4.10.1_=E2=86=92_4.11.0?=
-Date: Tue, 04 Feb 2025 20:37:45 +0000
-Message-ID: <379410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/nixpkgs: use type-checking to enforce buildPlatform & hostPlatform restrictions & restore `hostPlatform == buildPlatform` support
+Date: Tue, 04 Feb 2025 20:37:50 +0000
+Message-ID: <379411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379410
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379411
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+The assertion added in https://github.com/NixOS/nixpkgs/pull/376988 was ineffective, because `pkgs/top-level` has its own assertions that are checked earlier.
 
-- Unstable (25.05)
+Validating the option definition feels like a good place to use the module system's type-checking, so that is done by this PR.
 
-### Package name
+Added a custom `platformType` that accepts string or attr definitions, but performs some additional checks on the attr definitions to ensure they do not contain unexpected attrs.
 
-git-cola
+~~Currently, it checks a blacklist consisting of `[ "parsed" ]`, but this could be expanded if there are other attrs that should not be defined as platform input args.~~ Currently, only `platform ? parsed` is checked.
 
-### Upstream version
+`coercedTo` is used to ensure `*Platform` options are always attrs, even when defined as strings. This partially restores previous behaviour that was implemented via an `apply` function calling `lib.systems.elaborate`.
 
-4.11.0
+Additionally, this PR restores the ability to do `cfg.hostPlatform == cfg.buildPlatform`.
 
-### Nixpkgs version
+As an alternative, if we really want these options to be write-only, we could warn/throw whenever the `*Platform` options are read (i.e. throw on `apply`). Internal reading could be done via `lib.modules.mergeDefinitions`, see https://github.com/NixOS/nixpkgs/pull/376988#discussion_r1941629120.
 
-4.10.1
+See discussion in https://github.com/NixOS/nixpkgs/pull/376988, in particular https://github.com/NixOS/nixpkgs/pull/376988#discussion_r1941693375
 
-### Changelog
+cc @wolfgangwalther @roberth
 
-https://gitlab.com/git-cola/git-cola/-/blob/main/CHANGES.rst
+## Things done
 
-### Notify maintainers
-
-@bobvanderlinden
-
-https://gitlab.com/git-cola/git-cola/-/tags/v4.11.0
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested, as applicable:
+  - [x] `nix-build ./nixos/tests/misc.nix`
+  - [x] `nix-build ./lib/tests/release.nix`
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/379410
+GitHub: https://github.com/NixOS/nixpkgs/pull/379411
+base-commit: 6d1737d590717521cd1c8eb1985e25ed26cd0cc0

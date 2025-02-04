@@ -1,45 +1,100 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs: replace ad hoc implementation with writableTmpDirAsHomeHook
-Date: Tue, 04 Feb 2025 04:35:10 +0000
-Message-ID: <379262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: replace ad hoc implementation with writableTmpDirAsHomeHook
+Date: Tue, 04 Feb 2025 04:35:11 +0000
+Message-ID: <379262.patch.09e429b984bf@nixpkgs.nixlore.dev>
+In-Reply-To: <379262@nixpkgs.nixlore.dev>
+References: <379262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379262/commits/09e429b984bffe1ade9f9b919cd151a2509f3360
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/emacs/elisp-packages/lib-override-helper.nix | 9 +++------
+ .../manual-packages/lsp-bridge/default.nix               | 7 ++++++-
+ .../editors/emacs/elisp-packages/melpa-packages.nix      | 8 ++------
+ 3 files changed, 11 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379262
-base-commit: 6b0c71abc38ec2fbdd9f5fd83a2518b3326ab908
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/lib-override-helper.nix b/pkgs/applications/editors/emacs/elisp-packages/lib-override-helper.nix
+index 6eddcc2f9f75..0d44878b480c 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/lib-override-helper.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/lib-override-helper.nix
+@@ -85,14 +85,11 @@ rec {
+     pkg: predicate:
+     pkg.overrideAttrs (
+       finalAttrs: previousAttrs: {
+-        preInstall =
++        nativeBuildInputs =
+           if predicate finalAttrs previousAttrs then
+-            ''
+-              HOME=$(mktemp -d)
+-            ''
+-            + previousAttrs.preInstall or ""
++            previousAttrs.nativeBuildInputs or [ ] ++ [ pkgs.writableTmpDirAsHomeHook ]
+           else
+-            previousAttrs.preInstall or null;
++            previousAttrs.nativeBuildInputs or null;
+       }
+     );
+ }
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
+index cf1c84b3fd8b..82c84e713205 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
+@@ -12,6 +12,7 @@
+   gopls,
+   tempel,
+   unstableGitUpdater,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ let
+@@ -65,6 +66,10 @@ melpaBuild {
+     python
+   ];
+ 
++  nativeCheckInputs = [
++    writableTmpDirAsHomeHook
++  ];
++
+   files = ''
+     ("*.el"
+      "lsp_bridge.py"
+@@ -80,7 +85,7 @@ melpaBuild {
+ 
+     mkfifo test.log
+     cat < test.log &
+-    HOME=$(mktemp -d) python -m test.test
++    python -m test.test
+ 
+     runHook postCheck
+   '';
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+index 6375059ddef7..3e603b1d4b92 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+@@ -316,9 +316,7 @@ let
+         });
+ 
+         # tries to write a log file to $HOME
+-        insert-shebang = super.insert-shebang.overrideAttrs (attrs: {
+-          HOME = "/tmp";
+-        });
++        insert-shebang = mkHome super.insert-shebang;
+ 
+         ivy-rtags = ignoreCompilationError (fix-rtags super.ivy-rtags); # elisp error
+ 
+@@ -665,9 +663,7 @@ let
+         helm-rtags = ignoreCompilationError (fix-rtags super.helm-rtags); # elisp error
+ 
+         # tries to write to $HOME
+-        php-auto-yasnippets = super.php-auto-yasnippets.overrideAttrs (attrs: {
+-          HOME = "/tmp";
+-        });
++        php-auto-yasnippets = mkHome super.php-auto-yasnippets;
+ 
+         racer = super.racer.overrideAttrs (attrs: {
+           postPatch = attrs.postPatch or "" + ''

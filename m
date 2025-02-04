@@ -1,11 +1,11 @@
-From: "bentenjamin" <bentenjamin@users.noreply.github.com>
+From: "fail600time" <fail600time@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: phoenix
-Date: Tue, 04 Feb 2025 08:02:46 +0000
-Message-ID: <379289@nixpkgs.nixlore.dev>
+Subject: Package request: mylar3
+Date: Tue, 04 Feb 2025 08:04:15 +0000
+Message-ID: <379290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379289
-X-GitHub-Login: bentenjamin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379290
+X-GitHub-Login: fail600time
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,48 +16,27 @@ Content-Transfer-Encoding: 8bit
 
 ### Describe the package
 
-Phoenix is a tool to install and update firefox configs and policies. These dramatically increase privacy, security and performance.
-
-While the vision is in line with [Arkenfox](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/ar/arkenfox-userjs/package.nix#L32), the implementation is radically different, as well as tweaking for performance.
+[Mylar3⁠](https://github.com/mylar3/mylar3) is an automated Comic Book downloader (cbr/cbz) for use with NZB and torrents written in python. It supports SABnzbd, NZBGET, and many torrent clients in addition to DDL.
 
 ### Upstream homepage
 
-https://codeberg.org/celenity/Phoenix/wiki/Home
+https://mylarcomics.com/
 
 ### Source URL
 
-https://codeberg.org/celenity/Phoenix
+https://github.com/mylar3/mylar3
 
 ### License
 
-GNU GENERAL PUBLIC LICENSE
+GPL-3.0 license 
 
 ### Platforms
 
-x86_64-linux, x86_64-darwin
+x86_64-linux, aarch64-linux
 
 ### Additional context
 
-I recently got into configuring my firefox in nix and fell into the config rabbithole. After spending many hours trying to figure out what to do I came across Phoenix by Celenity.
-There are many options to configure your firefox settings:
-
-- Firefox gui
-- nixos options
-- custom user.js file
-- https://github.com/arkenfox/user.js
-- https://github.com/pyllyukko/user.js
-- https://github.com/yokoffing/BetterFox
-
-but besides the already packaged arkenfox, all of them require manual updating and maintaining if you follow their recommendations and customise their base config. While phoenix is a new project it has what I am looking for - security, privacy, performance, considerate research, and convenience.
-
-As per their readme they currently package for:
-    Android
-    Arch Linux
-    Debian (& derivatives...)
-    Fedora Linux (39-41)
-    macOS
-    Ubuntu (& derivatives...)
-I took a look at manual installation but it requires manually copying files into root directories. I know that the nix filesystem is structured differently and I don't understand it enough to do the conversion. I would love if this is able to be packaged!
+_No response_
 
 ### I assert that this issue is relevant for Nixpkgs
 
@@ -78,4 +57,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/379289
+GitHub: https://github.com/NixOS/nixpkgs/issues/379290

@@ -1,15 +1,19 @@
-From: "asappia" <asappia@users.noreply.github.com>
+From: "remyvv" <remyvv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vwifi: init at 6.3-unstable-2025-02-04
-Date: Tue, 04 Feb 2025 04:41:58 +0000
-Message-ID: <375260.c2632850135@nixpkgs.nixlore.dev>
-In-Reply-To: <375260@nixpkgs.nixlore.dev>
-References: <375260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddev: 1.24.1 -> 1.24.2
+Date: Tue, 04 Feb 2025 08:18:43 +0000
+Message-ID: <375463.r2592057535@nixpkgs.nixlore.dev>
+In-Reply-To: <375463@nixpkgs.nixlore.dev>
+References: <375463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375260#issuecomment-2632850135
-X-GitHub-Login: asappia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375463#pullrequestreview-2592057535
+X-GitHub-Login: remyvv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebases to latest master. waiting for review and approval. Thanks
+Approved.
+
+Built locally, tested on `aarch64-darwin`. LGTM
+
+Reviewed-by: remyvv <remyvv@users.noreply.github.com>

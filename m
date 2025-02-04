@@ -1,15 +1,17 @@
-From: "fleaz" <fleaz@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] intel-compute-runtime-legacy1: Fix typos and documentation
-Date: Mon, 03 Feb 2025 23:47:15 +0000
-Message-ID: <378076.c2632431661@nixpkgs.nixlore.dev>
-In-Reply-To: <378076@nixpkgs.nixlore.dev>
-References: <378076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.el-easydraw: 1.2.0-unstable-2025-01-16 -> 1.2.0-unstable-2025-02-01
+Date: Tue, 04 Feb 2025 00:42:35 +0000
+Message-ID: <378554.r2591448395@nixpkgs.nixlore.dev>
+In-Reply-To: <378554@nixpkgs.nixlore.dev>
+References: <378554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378076#issuecomment-2632431661
-X-GitHub-Login: fleaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378554#pullrequestreview-2591448395
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review. Added all the requested changes :)
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

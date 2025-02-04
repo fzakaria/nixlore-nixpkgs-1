@@ -1,15 +1,18 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "camilosampedro" <camilosampedro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: standardize JDKs on darwin
-Date: Tue, 04 Feb 2025 01:58:20 +0000
-Message-ID: <375212.c2632585047@nixpkgs.nixlore.dev>
-In-Reply-To: <375212@nixpkgs.nixlore.dev>
-References: <375212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lmstudio: 0.3.6 -> 0.3.7
+Date: Tue, 04 Feb 2025 04:10:49 +0000
+Message-ID: <375373.c2632774130@nixpkgs.nixlore.dev>
+In-Reply-To: <375373@nixpkgs.nixlore.dev>
+References: <375373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375212#issuecomment-2632585047
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375373#issuecomment-2632774130
+X-GitHub-Login: camilosampedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still don't think these failures are caused by this PR. For example, I started investigating `gama`, which my nixpkgs-review run indicates was broken by this PR. It failed to build locally both before and after this PR , despite working on Hydra (which I know is the case because it was originally fetched from cache.nixos.org before I passed the `--check` flag to `nix-build`)
+I also tried installing it on `aarch64-darwin`, but when trying to open it, it gives this warning:
+https://github.com/user-attachments/assets/90ba5964-38a0-4120-9146-f0f9de3d2362
+
+It may be related to https://github.com/NixOS/nixpkgs/pull/373630

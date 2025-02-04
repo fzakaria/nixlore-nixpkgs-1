@@ -1,46 +1,50 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.scipy: disable another aarch64-darwin failing test
-Date: Tue, 04 Feb 2025 14:52:31 +0000
-Message-ID: <379352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.pythran: 0.16.1 -> 0.17.0
+Date: Tue, 04 Feb 2025 14:52:32 +0000
+Message-ID: <379352.patch.e958740516db@nixpkgs.nixlore.dev>
+In-Reply-To: <379352@nixpkgs.nixlore.dev>
+References: <379352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379352/commits/e958740516dbe011823a861a62b16ff6afcf5e22
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/serge-sans-paille/pythran/compare/refs/tags/0.16.1...0.17.0
 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/serge-sans-paille/pythran/blob/refs/tags/0.17.0/Changelog
 ---
+ pkgs/development/python-modules/pythran/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379352
-base-commit: 3029205c9cede893f9107ea438f1c339e0fcc261
+diff --git a/pkgs/development/python-modules/pythran/default.nix b/pkgs/development/python-modules/pythran/default.nix
+index 711c160d1195..c8873f5d3eed 100644
+--- a/pkgs/development/python-modules/pythran/default.nix
++++ b/pkgs/development/python-modules/pythran/default.nix
+@@ -25,22 +25,17 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "pythran";
+-  version = "0.16.1";
++  version = "0.17.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "serge-sans-paille";
+     repo = "pythran";
+     tag = version;
+-    hash = "sha256-wiQmShniYZmB8hk/MC5FWFf1s5vqEHiYBkXTo4OeZ+E=";
++    hash = "sha256-JG1FH2UAekFF9Vv7wCn/L7gJlVKv5AxqgGrj8pejqeY=";
+   };
+ 
+   patches = [
+-    (fetchpatch2 {
+-      name = "bump-gast-to-0.6.0.patch";
+-      url = "https://github.com/serge-sans-paille/pythran/commit/840a0e706ec39963aec6bcd1f118bf33177c20b4.patch";
+-      hash = "sha256-FHGXWuAX/Nmn6uEfQgAXfUxIdApDwSfHHtOStxyme/0=";
+-    })
+     # Hardcode path to mp library
+     (substituteAll {
+       src = ./0001-hardcode-path-to-libgomp.patch;

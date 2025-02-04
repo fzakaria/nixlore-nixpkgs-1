@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] drumkv1: 0.9.23 -> 1.0.0 (+fix LV2 Qt UI issues)
-Date: Tue, 21 Jan 2025 17:22:41 +0000
-Message-ID: <326887.merged.1737480161@nixpkgs.nixlore.dev>
-In-Reply-To: <326887@nixpkgs.nixlore.dev>
-References: <326887@nixpkgs.nixlore.dev>
+Subject: Re: gnome-shell trying to execute /bin/bash in loop
+Date: Tue, 04 Feb 2025 08:42:01 +0000
+Message-ID: <326886.c2633231597@nixpkgs.nixlore.dev>
+In-Reply-To: <326886@nixpkgs.nixlore.dev>
+References: <326886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326887
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326886#issuecomment-2633231597
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9f4347b141187f45edf31031d902932ce3143d2.
+It looks like this is fixed now. Probably some update got the required upstream patch. Closing.

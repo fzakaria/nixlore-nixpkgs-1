@@ -1,15 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tree-sitter: 0.24.6 -> 0.25.1
-Date: Tue, 04 Feb 2025 22:35:36 +0000
-Message-ID: <379367.c2635222136@nixpkgs.nixlore.dev>
-In-Reply-To: <379367@nixpkgs.nixlore.dev>
-References: <379367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.vllm: Respect NIX_BUILD_CORES
+Date: Tue, 04 Feb 2025 22:35:38 +0000
+Message-ID: <379430.merged.1738708538@nixpkgs.nixlore.dev>
+In-Reply-To: <379430@nixpkgs.nixlore.dev>
+References: <379430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379367#issuecomment-2635222136
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379430
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amadaluzia as mentioned in the description, I couldn't run the update script for the grammars due to rate limiting on my computer, despite the token.
+Merged into master as d74e0456afbdaeefe811d35094fe0e1944afc62a.

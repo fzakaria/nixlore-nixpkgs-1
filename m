@@ -1,27 +1,15 @@
-From: "selfuryon" <selfuryon@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cue: 0.11.2 -> 0.12.0
-Date: Tue, 04 Feb 2025 14:43:52 +0000
-Message-ID: <378363.rc1941316804@nixpkgs.nixlore.dev>
-In-Reply-To: <378363.rc1938078248@nixpkgs.nixlore.dev>
-References: <378363@nixpkgs.nixlore.dev> <378363.rc1938078248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bmake: 20241124 -> 20250125
+Date: Tue, 04 Feb 2025 15:41:25 +0000
+Message-ID: <378361.c2634353297@nixpkgs.nixlore.dev>
+In-Reply-To: <378361@nixpkgs.nixlore.dev>
+References: <378361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378363#discussion_r1941316804
-X-GitHub-Login: selfuryon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378361#issuecomment-2634353297
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/cue/package.nix b/pkgs/by-name/cu/cue/package.nix
-> @@ -11,16 +11,16 @@
-> [...]
->    pname = "cue";
-> -  version = "0.11.2";
-> +  version = "0.12.0";
->  
->    src = fetchFromGitHub {
->      owner = "cue-lang";
->      repo = "cue";
->      rev = "v${version}";
-
-@nichtsundniemand can you make this change pls? Waiting for this version :)
+@NixOS/nixpkgs-merge-bot merge

@@ -1,17 +1,17 @@
-From: "rolfschr" <rolfschr@users.noreply.github.com>
+From: "Emin017" <Emin017@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building a crate that contains dangling symlinks fails
-Date: Tue, 04 Feb 2025 08:23:52 +0000
-Message-ID: <376590.c2633194429@nixpkgs.nixlore.dev>
-In-Reply-To: <376590@nixpkgs.nixlore.dev>
-References: <376590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add-determinism: init at 0.5.0
+Date: Tue, 04 Feb 2025 09:51:34 +0000
+Message-ID: <376957.rc1940847371@nixpkgs.nixlore.dev>
+In-Reply-To: <376957.rc1936528371@nixpkgs.nixlore.dev>
+References: <376957@nixpkgs.nixlore.dev> <376957.rc1936528371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376590#issuecomment-2633194429
-X-GitHub-Login: rolfschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376957#discussion_r1940847371
+X-GitHub-Login: Emin017
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you all for looking into this. I feel like rather closing https://github.com/NixOS/nixpkgs/pull/379049 because someone else is better suited. Please let me know what to do with this PR.
+> diff --git a/pkgs/by-name/ad/add-determinism/fix-darwin.patch b/pkgs/by-name/ad/add-determinism/fix-darwin.patch
 
-(BTW:  I linked in the PR description the commit that caused `cp -L`).
+Comments have been added to the new push commit

@@ -1,15 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] treewide: use `addBinToPathHook`, minor cleanups
-Date: Tue, 04 Feb 2025 08:17:40 +0000
-Message-ID: <379187.c2633182674@nixpkgs.nixlore.dev>
-In-Reply-To: <379187@nixpkgs.nixlore.dev>
-References: <379187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] gitlab: 17.8.0 -> 17.8.1
+Date: Tue, 04 Feb 2025 08:31:27 +0000
+Message-ID: <379295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379187#issuecomment-2633182674
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379295
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build audible-cli eliot-tree flye gallia gdtoolkit_3 gdtoolkit_4 gemmi multiqc parquet-tools pifpaf tts xonsh zxpy
+Bot-based backport to `release-24.11`, triggered by a label in #378832.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379295
+base-commit: 433ba706dda3f2b27bdf63484287603fef1b59c8

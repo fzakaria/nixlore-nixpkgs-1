@@ -1,27 +1,15 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vwifi: init at 6.3-unstable-2025-02-04
-Date: Tue, 04 Feb 2025 09:44:52 +0000
-Message-ID: <375260.rc1940836425@nixpkgs.nixlore.dev>
-In-Reply-To: <375260.patch.3c86adfe01cc@nixpkgs.nixlore.dev>
-References: <375260@nixpkgs.nixlore.dev> <375260.patch.3c86adfe01cc@nixpkgs.nixlore.dev>
+Date: Tue, 04 Feb 2025 09:45:14 +0000
+Message-ID: <375260.r2592273617@nixpkgs.nixlore.dev>
+In-Reply-To: <375260@nixpkgs.nixlore.dev>
+References: <375260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375260#discussion_r1940836425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375260#pullrequestreview-2592273617
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vw/vwifi/package.nix b/pkgs/by-name/vw/vwifi/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  fetchFromGitHub,
-> +  libnl,
-> +  pkg-config,
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "vwifi";
-> +  version = "6.3-unstable-2025-01-20";
-
-I'm a bit curious: why package an unstable version instead of a stable one?
+Changes requested.

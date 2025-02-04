@@ -1,17 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-repart: Enable custom --empty flags in initrd
-Date: Mon, 03 Feb 2025 21:28:55 +0000
-Message-ID: <373414.r2591040876@nixpkgs.nixlore.dev>
-In-Reply-To: <373414@nixpkgs.nixlore.dev>
-References: <373414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reposilite: add proper plugin support
+Date: Tue, 04 Feb 2025 04:49:37 +0000
+Message-ID: <373148.r2591729539@nixpkgs.nixlore.dev>
+In-Reply-To: <373148@nixpkgs.nixlore.dev>
+References: <373148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373414#pullrequestreview-2591040876
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373148#pullrequestreview-2591729539
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: arianvp <arianvp@users.noreply.github.com>
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

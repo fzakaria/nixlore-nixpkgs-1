@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cilium-cli: 0.16.23 -> 0.16.24
-Date: Mon, 03 Feb 2025 23:57:18 +0000
-Message-ID: <379004.merged.1738627038@nixpkgs.nixlore.dev>
-In-Reply-To: <379004@nixpkgs.nixlore.dev>
-References: <379004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.201.0 -> 0.203.0
+Date: Tue, 04 Feb 2025 02:28:48 +0000
+Message-ID: <379008.c2632617560@nixpkgs.nixlore.dev>
+In-Reply-To: <379008@nixpkgs.nixlore.dev>
+References: <379008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379004
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379008#issuecomment-2632617560
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0b663dad8684a51f10e4d749786a44abf7648f7.
+@NixOS/nixpkgs-merge-bot merge

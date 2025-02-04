@@ -1,45 +1,69 @@
-From: "heph2" <heph2@users.noreply.github.com>
+From: "heph" <srht@mrkeebs.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plakar: init at 0.4.23-alpha
-Date: Tue, 04 Feb 2025 16:44:27 +0000
-Message-ID: <379376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plakar: init at 0.4.23-alpha
+Date: Tue, 04 Feb 2025 16:44:28 +0000
+Message-ID: <379376.patch.b8e70bc94338@nixpkgs.nixlore.dev>
+In-Reply-To: <379376@nixpkgs.nixlore.dev>
+References: <379376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379376/commits/b8e70bc94338b0eb39be3269db65081047186a43
 X-GitHub-Login: heph2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pl/plakar/package.nix | 28 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  4 ++++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/pl/plakar/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379376
-base-commit: 02e9e38c0352c4d9604c358840ae4cc0adfc5ef3
+diff --git a/pkgs/by-name/pl/plakar/package.nix b/pkgs/by-name/pl/plakar/package.nix
+new file mode 100644
+index 000000000000..cd4c13701084
+--- /dev/null
++++ b/pkgs/by-name/pl/plakar/package.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildGoModule,
++}:
++
++buildGoModule rec {
++  pname = "plakar";
++  version = "0.4.23-alpha";
++
++  src = fetchFromGitHub {
++    owner = "PlakarKorp";
++    repo = "plakar";
++    tag = "v${version}";
++    hash = "sha256-sDtIITf2jn8ujlUCQPnHHiNCJyRY4+dF+CHvRbGX8mU=";
++  };
++
++  vendorHash = "sha256-VnookVszPUwAX9w05QY1frS3h1QccgkBEu99efQqpk8=";
++
++  meta = {
++    homepage = "https://plakar.io";
++    changelog = "https://github.com/PlakarKorp/plakar/releases/tag/v${version}";
++    description = "Effortless, distributed backup solution";
++    license = lib.licenses.isc;
++    maintainers = with lib.maintainers; [ heph2 ];
++    mainProgram = "plakar";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aa6cdc64dc4f..1009b8220d24 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4689,6 +4689,10 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
++  plakar = callPackage ../by-name/pl/plakar/package.nix {
++    buildGoModule = buildGo123Module;
++  };
++
+   plan9port = darwin.apple_sdk_11_0.callPackage ../tools/system/plan9port {
+     inherit (darwin.apple_sdk_11_0.frameworks) Carbon Cocoa IOKit Metal QuartzCore;
+     inherit (darwin) DarwinTools;

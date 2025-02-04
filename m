@@ -1,52 +1,179 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] doomrunner: 1.8.3 -> 1.9.0, cleanup
-Date: Tue, 04 Feb 2025 00:37:47 +0000
-Message-ID: <379213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] doomrunner: move to by-name
+Date: Tue, 04 Feb 2025 00:37:48 +0000
+Message-ID: <379213.patch.83f30e8ab718@nixpkgs.nixlore.dev>
+In-Reply-To: <379213@nixpkgs.nixlore.dev>
+References: <379213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379213/commits/83f30e8ab718a8ba6fa3728838e31baac845a79d
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-* Bumps to 1.9.0.
-* Moves to `by-name` structure
-* Changed to `lib.platforms.all` (**untested, if you can test aarch64/Darwin, please test!** Willing to revert back to linux x86-64.)
-* Clean up metadata, removes now unnecessary inputs
-
-Release: https://github.com/Youda008/DoomRunner/releases/tag/v1.9.0
-Compare: https://github.com/Youda008/DoomRunner/compare/v1.8.3...v1.9.0
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/do/doomrunner/package.nix       | 66 ++++++++++++++++++++
+ pkgs/games/doom-ports/doomrunner/default.nix | 66 --------------------
+ pkgs/top-level/all-packages.nix              |  2 -
+ 3 files changed, 66 insertions(+), 68 deletions(-)
+ create mode 100644 pkgs/by-name/do/doomrunner/package.nix
+ delete mode 100644 pkgs/games/doom-ports/doomrunner/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379213
-base-commit: 57308deded42a8420bbafb763f322d76e2de5f43
+diff --git a/pkgs/by-name/do/doomrunner/package.nix b/pkgs/by-name/do/doomrunner/package.nix
+new file mode 100644
+index 000000000000..c61055e190ab
+--- /dev/null
++++ b/pkgs/by-name/do/doomrunner/package.nix
+@@ -0,0 +1,66 @@
++{
++  lib,
++  stdenv,
++  qtbase,
++  qmake,
++  makeDesktopItem,
++  wrapQtAppsHook,
++  imagemagick,
++  fetchFromGitHub,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "doomrunner";
++  version = "1.8.3";
++
++  src = fetchFromGitHub {
++    owner = "Youda008";
++    repo = "DoomRunner";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-NpNhl3cGXpxI8Qu4l8PjojCCXCZdGBEkBzz5XxLm/mY=";
++  };
++
++  buildInputs = [ qtbase ];
++  nativeBuildInputs = [
++    qmake
++    wrapQtAppsHook
++    imagemagick
++  ];
++
++  makeFlags = [
++    "INSTALL_ROOT=${placeholder "out"}"
++  ];
++
++  postInstall = ''
++    mkdir -p $out/{bin,share/applications}
++    install -Dm755 $out/usr/bin/DoomRunner $out/bin/DoomRunner
++
++    for size in 16 24 32 48 64 128; do
++      mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
++      convert -background none -resize "$size"x"$size" $PWD/Resources/DoomRunner.ico -flatten $out/share/icons/hicolor/"$size"x"$size"/apps/DoomRunner.png
++    done;
++
++    install -m 444 -D "$desktopItem/share/applications/"* -t $out/share/applications/
++    rm -rf $out/usr
++  '';
++
++  desktopItem = makeDesktopItem {
++    name = "DoomRunner";
++    desktopName = "DoomRunner";
++    comment = "Preset-oriented graphical launcher of ZDoom and derivatives";
++    categories = [ "Game" ];
++    icon = "DoomRunner";
++    type = "Application";
++    exec = "DoomRunner";
++  };
++
++  meta = with lib; {
++    description = "Graphical launcher of ZDoom and derivatives";
++    mainProgram = "DoomRunner";
++    homepage = "https://github.com/Youda008/DoomRunner/";
++    changelog = "https://github.com/Youda008/DoomRunner/blob/${finalAttrs.src.rev}/changelog.txt";
++    license = licenses.gpl3Only;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ keenanweaver ];
++  };
++})
+diff --git a/pkgs/games/doom-ports/doomrunner/default.nix b/pkgs/games/doom-ports/doomrunner/default.nix
+deleted file mode 100644
+index c61055e190ab..000000000000
+--- a/pkgs/games/doom-ports/doomrunner/default.nix
++++ /dev/null
+@@ -1,66 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  qtbase,
+-  qmake,
+-  makeDesktopItem,
+-  wrapQtAppsHook,
+-  imagemagick,
+-  fetchFromGitHub,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "doomrunner";
+-  version = "1.8.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "Youda008";
+-    repo = "DoomRunner";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-NpNhl3cGXpxI8Qu4l8PjojCCXCZdGBEkBzz5XxLm/mY=";
+-  };
+-
+-  buildInputs = [ qtbase ];
+-  nativeBuildInputs = [
+-    qmake
+-    wrapQtAppsHook
+-    imagemagick
+-  ];
+-
+-  makeFlags = [
+-    "INSTALL_ROOT=${placeholder "out"}"
+-  ];
+-
+-  postInstall = ''
+-    mkdir -p $out/{bin,share/applications}
+-    install -Dm755 $out/usr/bin/DoomRunner $out/bin/DoomRunner
+-
+-    for size in 16 24 32 48 64 128; do
+-      mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
+-      convert -background none -resize "$size"x"$size" $PWD/Resources/DoomRunner.ico -flatten $out/share/icons/hicolor/"$size"x"$size"/apps/DoomRunner.png
+-    done;
+-
+-    install -m 444 -D "$desktopItem/share/applications/"* -t $out/share/applications/
+-    rm -rf $out/usr
+-  '';
+-
+-  desktopItem = makeDesktopItem {
+-    name = "DoomRunner";
+-    desktopName = "DoomRunner";
+-    comment = "Preset-oriented graphical launcher of ZDoom and derivatives";
+-    categories = [ "Game" ];
+-    icon = "DoomRunner";
+-    type = "Application";
+-    exec = "DoomRunner";
+-  };
+-
+-  meta = with lib; {
+-    description = "Graphical launcher of ZDoom and derivatives";
+-    mainProgram = "DoomRunner";
+-    homepage = "https://github.com/Youda008/DoomRunner/";
+-    changelog = "https://github.com/Youda008/DoomRunner/blob/${finalAttrs.src.rev}/changelog.txt";
+-    license = licenses.gpl3Only;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ keenanweaver ];
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6b27d548a1a4..4afc00c1e261 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16091,8 +16091,6 @@ with pkgs;
+ 
+   doomseeker = qt5.callPackage ../games/doom-ports/doomseeker { };
+ 
+-  doomrunner = qt5.callPackage ../games/doom-ports/doomrunner { };
+-
+   enyo-launcher = libsForQt5.callPackage ../games/doom-ports/enyo-launcher { };
+ 
+   slade = callPackage ../games/doom-ports/slade {

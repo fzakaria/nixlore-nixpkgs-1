@@ -1,15 +1,15 @@
-From: "Lyndeno" <Lyndeno@users.noreply.github.com>
+From: "johnkferguson" <johnkferguson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `services.spotifyd` generates incorrect/incomplete systemd service
-Date: Mon, 03 Feb 2025 17:27:26 +0000
-Message-ID: <354825.c2631626848@nixpkgs.nixlore.dev>
-In-Reply-To: <354825@nixpkgs.nixlore.dev>
-References: <354825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aider-chat: add playwright version
+Date: Tue, 04 Feb 2025 04:08:28 +0000
+Message-ID: <354796.c2632772028@nixpkgs.nixlore.dev>
+In-Reply-To: <354796@nixpkgs.nixlore.dev>
+References: <354796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354825#issuecomment-2631626848
-X-GitHub-Login: Lyndeno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354796#issuecomment-2632772028
+X-GitHub-Login: johnkferguson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyone having a working system config in the meantime?
+@softinio No, I was never able to solve it. I can get aider to work, but not with playwright.

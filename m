@@ -1,27 +1,27 @@
 From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] redisTestHook,memcachedTestHook: init; prevent hanging Darwin build after test failures
-Date: Tue, 04 Feb 2025 07:26:18 +0000
-Message-ID: <357879.rc1940630362@nixpkgs.nixlore.dev>
-In-Reply-To: <357879.rc1929043590@nixpkgs.nixlore.dev>
-References: <357879@nixpkgs.nixlore.dev> <357879.rc1929043590@nixpkgs.nixlore.dev>
+Date: Tue, 04 Feb 2025 07:26:35 +0000
+Message-ID: <357879.rc1940630654@nixpkgs.nixlore.dev>
+In-Reply-To: <357879.rc1929041501@nixpkgs.nixlore.dev>
+References: <357879@nixpkgs.nixlore.dev> <357879.rc1929041501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357879#discussion_r1940630362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357879#discussion_r1940630654
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/memcachedTestHook/package.nix b/pkgs/by-name/me/memcachedTestHook/package.nix
-> @@ -0,0 +1,17 @@
+> diff --git a/pkgs/by-name/me/memcachedTestHook/memcached-test-hook.sh b/pkgs/by-name/me/memcachedTestHook/memcached-test-hook.sh
+> @@ -0,0 +1,27 @@
 > [...]
-> +}:
+> +  # Note about Darwin: unless the output is redirected, the parent process becomes launchd instead of bash.
+> +  # This would leave the memcached process running in case of a test failure (the postCheckHook would not be executed),
+> +  # hanging the Nix build forever.
+> +  memcached -p "$memcachedTestPort" >/dev/null 2>&1 &
+> +  MEMCACHED_PID=$!
 > +
-> +makeSetupHook {
-> +  name = "memcached-test-hook";
-> +  propagatedBuildInputs = [
-> +    memcached
-> +    netcat
-> +  ];
+> +  while ! (echo 'quit' | nc localhost "$memcachedTestPort") ; do
+> +    echo 'waiting for memcached to be ready'
 
-True, I pushed a fix using `substitutions` (`makeSetupHook` has no `buildInputs`)
+Fixed, as well as in redisHook

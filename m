@@ -1,21 +1,25 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/eval: fail hard without target run
-Date: Tue, 04 Feb 2025 10:54:56 +0000
-Message-ID: <378909.c2633552058@nixpkgs.nixlore.dev>
-In-Reply-To: <378909@nixpkgs.nixlore.dev>
-References: <378909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clementine: 1.4.rc2-unstable-2024-05-12 -> 1.4.1
+Date: Tue, 04 Feb 2025 11:44:27 +0000
+Message-ID: <378848.rc1941016277@nixpkgs.nixlore.dev>
+In-Reply-To: <378848.patch.f524f3b3ecd4@nixpkgs.nixlore.dev>
+References: <378848@nixpkgs.nixlore.dev> <378848.patch.f524f3b3ecd4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378909#issuecomment-2633552058
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378848#discussion_r1941016277
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> especially also because there's a bunch of [these failures](https://github.com/NixOS/nixpkgs/actions/runs/13130985500) recently, which are very opaque to the PRs not getting processed due to it
+> diff --git a/pkgs/applications/audio/clementine/default.nix b/pkgs/applications/audio/clementine/default.nix
+> @@ -48,15 +49,15 @@ let
+>    withCD = config.clementine.cd or true;
+>    withCloud = config.clementine.cloud or true;
+>  in
+> -mkDerivation {
+> +mkDerivation rec {
 
-They seem to indicate a problem with GHA being overloaded, imho. They roughly appeared at the same time \* when we enabled running eval on all commits on master / staging. This is probably pure coincidence and not related, but I still wonder whether anyone knows more about the source of those failures and whether we can do anything about them?
-
-There were times when those happened on almost every push...
-
-\* to be fair, that was also the time when GitHub Actions announced the new public beta of their arm linux runners. So maybe stuff for GHA actions changed on a bigger scale and this is entirely unrelated to us.
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```

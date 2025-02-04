@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] legends-of-equestria: add darwin support
-Date: Tue, 04 Feb 2025 17:38:20 +0000
-Message-ID: <371227.merged.1738690700@nixpkgs.nixlore.dev>
-In-Reply-To: <371227@nixpkgs.nixlore.dev>
-References: <371227@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cryptomator-cli
+Date: Tue, 04 Feb 2025 18:31:26 +0000
+Message-ID: <371131.c2634757727@nixpkgs.nixlore.dev>
+In-Reply-To: <371131@nixpkgs.nixlore.dev>
+References: <371131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371227
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371131#issuecomment-2634757727
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89ec6b3b778fc35a9e590639acf780df18ca41c5.
+@bachp as a maintainer of the GUI cryptomator package, would you be interested? If not I may pick this up in a few weeks

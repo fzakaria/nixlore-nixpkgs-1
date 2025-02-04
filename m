@@ -1,40 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python313Packages.boto3-stubs: 1.36.12 -> 1.36.13
-Date: Tue, 04 Feb 2025 10:11:27 +0000
-Message-ID: <379308.patch.49086d9d2a6a@nixpkgs.nixlore.dev>
-In-Reply-To: <379308@nixpkgs.nixlore.dev>
-References: <379308@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_hashrat_1.22_=E2=86=92_1.23?=
+Date: Tue, 04 Feb 2025 10:11:31 +0000
+Message-ID: <379309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379308/commits/49086d9d2a6ad62273d7845aab2ad7d14c252fbf
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379309
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index 18268986a06f..4ab89fdd134c 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -359,7 +359,7 @@
- 
- buildPythonPackage rec {
-   pname = "boto3-stubs";
--  version = "1.36.12";
-+  version = "1.36.13";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -367,7 +367,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit version;
--    hash = "sha256-NjevOynbE+wjSe92X05/rn8Ju3CMO4vJPdmoET4+Tpw=";
-+    hash = "sha256-kVtyFA//Xx2pzrEJbgJTcnnYCUDnwvm81EmMaD1pvzE=";
-   };
- 
-   build-system = [ setuptools ];
+- Unstable (25.05)
+
+### Package name
+
+hashrat
+
+### Upstream version
+
+1.23
+
+### Nixpkgs version
+
+1.22
+
+### Changelog
+
+https://github.com/ColumPaget/Hashrat/blob/master/CHANGELOG
+
+### Notify maintainers
+
+@zendo
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/379309

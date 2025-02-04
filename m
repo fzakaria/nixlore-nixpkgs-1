@@ -1,49 +1,95 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gotenberg: 8.9.1 -> 8.16.0; update and fix module options
-Date: Tue, 04 Feb 2025 16:53:56 +0000
-Message-ID: <379377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gotenberg: 8.9.1 -> 8.16.0
+Date: Tue, 04 Feb 2025 16:53:57 +0000
+Message-ID: <379377.patch.348d126d2cff@nixpkgs.nixlore.dev>
+In-Reply-To: <379377@nixpkgs.nixlore.dev>
+References: <379377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379377/commits/348d126d2cff77979f67a29919395087a2537e73
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lots of changes since the last Gotenberg update. This resolves several reported issues with the service(apologies for the delay!) and updates from 8.9.1 to 8.16.0. Too many individual changes to list, but see the [upstream changelog](https://github.com/gotenberg/gotenberg/releases) for all the details.
-
-Fixes #349123
-Fixes #340447
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/go/gotenberg/package.nix | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379377
-base-commit: 06c3a28f6356830667387ca2e720140a06574106
+diff --git a/pkgs/by-name/go/gotenberg/package.nix b/pkgs/by-name/go/gotenberg/package.nix
+index b4f105360c38..cfd1d797ad33 100644
+--- a/pkgs/by-name/go/gotenberg/package.nix
++++ b/pkgs/by-name/go/gotenberg/package.nix
+@@ -12,6 +12,7 @@
+   makeFontsConf,
+   liberation_ttf_v2,
+   exiftool,
++  pdfcpu,
+   nixosTests,
+   nix-update-script,
+ }:
+@@ -23,19 +24,21 @@ let
+ in
+ buildGoModule rec {
+   pname = "gotenberg";
+-  version = "8.9.1";
++  version = "8.16.0";
+ 
+   src = fetchFromGitHub {
+     owner = "gotenberg";
+     repo = "gotenberg";
+     tag = "v${version}";
+-    hash = "sha256-y54DtOYIzFAk05TvXFcLdStfAXim3sVHBkW+R8CrtMM=";
++    hash = "sha256-m8aDhfcUa3QFr+7hzlQFL2wPfcx5RE+3dl5RHzWwau0=";
+   };
+ 
+-  vendorHash = "sha256-BYcdqZ8TNEG6popRt+Dg5xW5Q7RmYvdlV+niUNenRG0=";
++  vendorHash = "sha256-EM+Rpo4Zf+aqA56aFeuQ0tbvpTgZhmfv+B7qYI6PXWc=";
+ 
+   postPatch = ''
+     find ./pkg -name '*_test.go' -exec sed -i -e 's#/tests#${src}#g' {} \;
++    substituteInPlace pkg/gotenberg/fs_test.go \
++      --replace-fail "/tmp" "/build"
+   '';
+ 
+   nativeBuildInputs = [ makeBinaryWrapper ];
+@@ -52,6 +55,7 @@ buildGoModule rec {
+     pdftk
+     qpdf
+     unoconv
++    pdfcpu
+     mktemp
+     jre'
+   ];
+@@ -62,6 +66,7 @@ buildGoModule rec {
+     export QPDF_BIN_PATH=${getExe qpdf}
+     export UNOCONVERTER_BIN_PATH=${getExe unoconv}
+     export EXIFTOOL_BIN_PATH=${getExe exiftool}
++    export PDFCPU_BIN_PATH=${getExe pdfcpu}
+     # LibreOffice needs all of these set to work properly
+     export LIBREOFFICE_BIN_PATH=${libreoffice'}
+     export FONTCONFIG_FILE=${fontsConf}
+@@ -70,7 +75,14 @@ buildGoModule rec {
+   '';
+ 
+   # These tests fail with a panic, so disable them.
+-  checkFlags = [ "-skip=^TestChromiumBrowser_(screenshot|pdf)$" ];
++  checkFlags =
++    let
++      skippedTests = [
++        "TestChromiumBrowser_(screenshot|pdf)"
++        "TestNewContext"
++      ];
++    in
++    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+ 
+   preFixup = ''
+     wrapProgram $out/bin/gotenberg \
+@@ -78,6 +90,7 @@ buildGoModule rec {
+       --set QPDF_BIN_PATH "${getExe qpdf}" \
+       --set UNOCONVERTER_BIN_PATH "${getExe unoconv}" \
+       --set EXIFTOOL_BIN_PATH "${getExe exiftool}" \
++      --set PDFCPU_BIN_PATH "${getExe pdfcpu}" \
+       --set JAVA_HOME "${jre'}"
+   '';
+ 

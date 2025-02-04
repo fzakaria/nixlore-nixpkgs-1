@@ -1,33 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-ext-calculator: init at 0.1.1
-Date: Tue, 04 Feb 2025 23:36:05 +0000
-Message-ID: <379412.c2635299738@nixpkgs.nixlore.dev>
-In-Reply-To: <379412@nixpkgs.nixlore.dev>
-References: <379412@nixpkgs.nixlore.dev>
+Subject: Re: youtube-music: No audio while playing
+Date: Tue, 04 Feb 2025 23:39:25 +0000
+Message-ID: <379442.c2635305523@nixpkgs.nixlore.dev>
+In-Reply-To: <379442@nixpkgs.nixlore.dev>
+References: <379442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379412#issuecomment-2635299738
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379442#issuecomment-2635305523
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 379412`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cosmic-ext-calculator
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cosmic-ext-calculator
+No idea. Works as expected under NixOS with pipewire.
+I don't think that is necessarily an issue with the program itself as that is just plain electron playing audio but some combination of your host os libraries with it. NixGL is just for graphics.

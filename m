@@ -1,33 +1,19 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] cassandra_3_0: 3.0.28 -> 3.0.31
-Date: Tue, 04 Feb 2025 18:58:17 +0000
-Message-ID: <379398.patch.6b6ddc3c2701@nixpkgs.nixlore.dev>
-In-Reply-To: <379398@nixpkgs.nixlore.dev>
-References: <379398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathematica: bump llvm
+Date: Tue, 04 Feb 2025 18:58:29 +0000
+Message-ID: <379273.r2593783963@nixpkgs.nixlore.dev>
+In-Reply-To: <379273@nixpkgs.nixlore.dev>
+References: <379273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379398/commits/6b6ddc3c270153330ed38577ba258e83546c6f92
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379273#pullrequestreview-2593783963
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-23015.
+Approved.
 
-Changes:
-https://github.com/apache/cassandra/blob/cassandra-3.0.31/CHANGES.txt
----
- pkgs/servers/nosql/cassandra/3.0.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+LGTM
 
-diff --git a/pkgs/servers/nosql/cassandra/3.0.json b/pkgs/servers/nosql/cassandra/3.0.json
-index 968edce704b3..298270273093 100644
---- a/pkgs/servers/nosql/cassandra/3.0.json
-+++ b/pkgs/servers/nosql/cassandra/3.0.json
-@@ -1,4 +1,4 @@
- {
--  "version": "3.0.28",
--  "sha256": "1x06sxzppipi0jg0qvk26iicqwf28y0aik7c732r0yd1vz4vdwq6"
-+  "version": "3.0.31",
-+  "sha256": "sha256-NKElcojNVjAXusDXGlPeFYOzSrS01hZnk0U+1va4EuQ="
- }
+Reviewed-by: chewblacka <chewblacka@users.noreply.github.com>

@@ -1,19 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "djds" <djds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwupd: 2.0.4 -> 2.0.5
-Date: Tue, 04 Feb 2025 08:13:29 +0000
-Message-ID: <379099.c2633174295@nixpkgs.nixlore.dev>
-In-Reply-To: <379099@nixpkgs.nixlore.dev>
-References: <379099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] traefik: 3.3.2 -> 3.3.3
+Date: Tue, 04 Feb 2025 08:14:46 +0000
+Message-ID: <379294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379099#issuecomment-2633174295
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379294
+X-GitHub-Login: djds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Actually `fwupd.tests` builds fine on both linux platforms.
+https://github.com/traefik/traefik/releases/tag/v3.3.3
 
-Ah, maybe just a hiccup in ofborg then. I'll build it locally in a bit to verify and then we should be good to merge.
-
-Thanks for the PR!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379294
+base-commit: cdaf38428ccec97b40168a6d7da8c8ea5e76de2a

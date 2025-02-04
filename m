@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mhpierre" <mhpierre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openmpi: Fix upstream issue with shared memory backing file creation
-Date: Tue, 04 Feb 2025 13:33:17 +0000
-Message-ID: <378844.rc1941179765@nixpkgs.nixlore.dev>
+Date: Tue, 04 Feb 2025 13:36:55 +0000
+Message-ID: <378844.rc1941185818@nixpkgs.nixlore.dev>
 In-Reply-To: <378844.rc1940734181@nixpkgs.nixlore.dev>
 References: <378844@nixpkgs.nixlore.dev> <378844.rc1940734181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378844#discussion_r1941179765
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378844#discussion_r1941185818
+X-GitHub-Login: mhpierre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +      url = "https://github.com/open-mpi/ompi/pull/13003.patch";
 > +      sha256 = "sha256-Mb8qXtAUhAQ90v0SdL24BoTASsKRq2Gu8nYqoeSc9DI=";
 
-Oh and 1 more last thing I didn't notice before. Use `hash` and not `sha256` - the former is a modern equivalent.
+Fixed!

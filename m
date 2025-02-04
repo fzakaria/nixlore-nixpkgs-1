@@ -1,43 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] racket: separate recipes, fix bugs
-Date: Tue, 04 Feb 2025 10:06:30 +0000
-Message-ID: <375992.c2633430455@nixpkgs.nixlore.dev>
+Date: Tue, 04 Feb 2025 10:17:42 +0000
+Message-ID: <375992.r2592357209@nixpkgs.nixlore.dev>
 In-Reply-To: <375992@nixpkgs.nixlore.dev>
 References: <375992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375992#issuecomment-2633430455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375992#pullrequestreview-2592357209
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 375992`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- racket
-- racket-minimal
-- vscode-extensions.eugleo.magic-racket
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- racket
-- racket-minimal
-- vscode-extensions.eugleo.magic-racket
-
----
-### `x86_64-darwin`
-
----
-### `aarch64-darwin`
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

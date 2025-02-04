@@ -1,19 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vwifi: init at 6.3-unstable-2025-02-04
-Date: Tue, 04 Feb 2025 16:12:41 +0000
-Message-ID: <375260.r2593371015@nixpkgs.nixlore.dev>
-In-Reply-To: <375260@nixpkgs.nixlore.dev>
-References: <375260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/webdav: add package option
+Date: Tue, 04 Feb 2025 17:48:02 +0000
+Message-ID: <375129.c2634663932@nixpkgs.nixlore.dev>
+In-Reply-To: <375129@nixpkgs.nixlore.dev>
+References: <375129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375260#pullrequestreview-2593371015
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375129#issuecomment-2634663932
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Needs to be split into two commits, in order:
-- `maintainers: add asappia`
-- `vwifi: init at 6.3-unstable-2025-02-04` (this should also be the PR title)
+Code LGTM any example use cases?

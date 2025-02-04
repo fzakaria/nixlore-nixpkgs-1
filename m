@@ -1,17 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reindeer: 2025.01.20.00 -> 2025.02.03.00
-Date: Tue, 04 Feb 2025 22:44:31 +0000
-Message-ID: <379389.r2594231426@nixpkgs.nixlore.dev>
-In-Reply-To: <379389@nixpkgs.nixlore.dev>
-References: <379389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.11] cpython: patch CVE-2025-0938
+Date: Tue, 04 Feb 2025 22:44:36 +0000
+Message-ID: <379432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379389#pullrequestreview-2594231426
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379432
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `staging-24.11`, triggered by a label in #378410.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379432
+base-commit: 3481d1ec1803f65b22bc23de3a1c59206c2dc408

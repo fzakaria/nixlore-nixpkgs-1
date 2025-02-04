@@ -1,15 +1,16 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CI does not request review on some prs
-Date: Tue, 04 Feb 2025 09:36:55 +0000
-Message-ID: <378595.closed.1738661815@nixpkgs.nixlore.dev>
-In-Reply-To: <378595@nixpkgs.nixlore.dev>
-References: <378595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/eval: fail hard without target run
+Date: Tue, 04 Feb 2025 09:37:28 +0000
+Message-ID: <378909.c2633358946@nixpkgs.nixlore.dev>
+In-Reply-To: <378909@nixpkgs.nixlore.dev>
+References: <378909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378595
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378909#issuecomment-2633358946
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-24.11`:
+- #379302

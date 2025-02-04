@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/systemd: add lockdownByDefault option
-Date: Tue, 04 Feb 2025 11:57:37 +0000
-Message-ID: <377958.c2633690657@nixpkgs.nixlore.dev>
-In-Reply-To: <377958@nixpkgs.nixlore.dev>
-References: <377958@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_vector_0.43.1_=E2=86=92_0.44?=
+Date: Tue, 04 Feb 2025 12:09:01 +0000
+Message-ID: <377890.closed.1738670941@nixpkgs.nixlore.dev>
+In-Reply-To: <377890@nixpkgs.nixlore.dev>
+References: <377890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377958#issuecomment-2633690657
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377890
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-related: https://discourse.nixos.org/t/pre-rfc-systemd-hardening/39772 and https://github.com/NixOS/nixpkgs/pull/288418 attempt to introduce a similar helper, it might be worth unifying ideas of these different PRs
+Closed.

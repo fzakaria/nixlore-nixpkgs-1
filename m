@@ -1,29 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-hypervisor-firmware: 0.4.2 -> 0.5.0
-Date: Tue, 04 Feb 2025 19:47:20 +0000
-Message-ID: <378694.rc1941798325@nixpkgs.nixlore.dev>
-In-Reply-To: <378694.patch.bd37a0f0bedb@nixpkgs.nixlore.dev>
-References: <378694@nixpkgs.nixlore.dev> <378694.patch.bd37a0f0bedb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adwaita-fonts: init at v48.2
+Date: Tue, 04 Feb 2025 19:51:32 +0000
+Message-ID: <378641.rc1941803428@nixpkgs.nixlore.dev>
+In-Reply-To: <378641.patch.42d5c4966534@nixpkgs.nixlore.dev>
+References: <378641@nixpkgs.nixlore.dev> <378641.patch.42d5c4966534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378694#discussion_r1941798325
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378641#discussion_r1941803428
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix b/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix
-> @@ -29,16 +29,16 @@ in
+> diff --git a/pkgs/by-name/ad/adwaita-fonts/package.nix b/pkgs/by-name/ad/adwaita-fonts/package.nix
+> @@ -9,15 +9,15 @@
 > [...]
->  rustPlatform.buildRustPackage rec {
->    pname = "rust-hypervisor-firmware";
-> -  version = "0.4.2";
-> +  version = "0.5.0";
+>    version = "48.2";
 >  
->    src = fetchFromGitHub {
->      owner = "cloud-hypervisor";
->      repo = pname;
+>    src = fetchFromGitLab {
+>      domain = "gitlab.gnome.org";
+>      owner = "GNOME";
+>      repo = "adwaita-fonts";
+> -    tag = version;
+> +    tag = "${finalAttrs.version}";
 
 ```suggestion
-    repo = "rust-hypervisor-firmware";
+    tag = finalAttrs.version;
 ```

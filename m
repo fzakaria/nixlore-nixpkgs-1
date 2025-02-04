@@ -1,19 +1,15 @@
-From: "71rd" <71rd@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/snapserver: add extraConfig option
-Date: Tue, 04 Feb 2025 12:35:32 +0000
-Message-ID: <378693.c2633781829@nixpkgs.nixlore.dev>
-In-Reply-To: <378693@nixpkgs.nixlore.dev>
-References: <378693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] easyrsa: 3.2.1 -> 3.2.2
+Date: Tue, 04 Feb 2025 13:20:18 +0000
+Message-ID: <378680.merged.1738675218@nixpkgs.nixlore.dev>
+In-Reply-To: <378680@nixpkgs.nixlore.dev>
+References: <378680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378693#issuecomment-2633781829
-X-GitHub-Login: 71rd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378680
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The release notes are now outdated.
-
-Was already on that, but you were fast than i was squashing the commits and changing that :)
-
-But it is now extraArgs everywhere
+Merged into release-24.11 as 15aeaa29d4aab28a7d14e6036a64fcfa5bd059dd.

@@ -1,15 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rutabaga_gfx: fix building with llvm
-Date: Tue, 04 Feb 2025 02:14:35 +0000
-Message-ID: <376889.merged.1738635275@nixpkgs.nixlore.dev>
-In-Reply-To: <376889@nixpkgs.nixlore.dev>
-References: <376889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: replace substituteAll with replaceVars (the end)
+Date: Tue, 04 Feb 2025 06:50:36 +0000
+Message-ID: <376800.c2633025540@nixpkgs.nixlore.dev>
+In-Reply-To: <376800@nixpkgs.nixlore.dev>
+References: <376800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376889
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376800#issuecomment-2633025540
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5cfabd155d0d3f6896f4d399ab83a1f581a1f712.
+> There are still a lot of broken patches. I didn't de-dupe this list, but all of these failed to build.
+
+I can't look into it right now, but if for all of those the replaceVars is broken, then clearly my testing approach doesn't work.

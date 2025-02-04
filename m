@@ -1,70 +1,58 @@
 From: "Sergei Zimmerman" <xokdvium@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] zynaddsubfx: migrate to ctestCheckHook
-Date: Tue, 04 Feb 2025 22:17:52 +0000
-Message-ID: <379426.patch.6534a099a01b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pdal: migrate to ctestCheckHook
+Date: Tue, 04 Feb 2025 22:17:53 +0000
+Message-ID: <379426.patch.091041ceddd1@nixpkgs.nixlore.dev>
 In-Reply-To: <379426@nixpkgs.nixlore.dev>
 References: <379426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379426/commits/6534a099a01bbd74b84c357889bc6cba2de3fd8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379426/commits/091041ceddd15284f1912dfb1d46500ade2d88f5
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../audio/zynaddsubfx/default.nix             | 32 +++++++------------
- 1 file changed, 12 insertions(+), 20 deletions(-)
+ pkgs/by-name/pd/pdal/package.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/audio/zynaddsubfx/default.nix b/pkgs/applications/audio/zynaddsubfx/default.nix
-index fdcfc0a8005e..f6ac1294fc2a 100644
---- a/pkgs/applications/audio/zynaddsubfx/default.nix
-+++ b/pkgs/applications/audio/zynaddsubfx/default.nix
-@@ -45,6 +45,7 @@
-   # Test dependencies
-   cxxtest,
-   ruby,
+diff --git a/pkgs/by-name/pd/pdal/package.nix b/pkgs/by-name/pd/pdal/package.nix
+index f09062a3c5bc..8fae42c069e9 100644
+--- a/pkgs/by-name/pd/pdal/package.nix
++++ b/pkgs/by-name/pd/pdal/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   callPackage,
 +  ctestCheckHook,
- }:
+   fetchFromGitHub,
+   testers,
  
- assert builtins.any (g: guiModule == g) [
-@@ -151,28 +152,19 @@ stdenv.mkDerivation rec {
+@@ -92,6 +93,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   doCheck = true;
++  # tests are flaky and they seem to fail less often when they don't run in
++  # parallel
++  enableParallelChecking = false;
+ 
+   disabledTests = [
+     # Tests failing due to TileDB library implementation, disabled also
+@@ -116,16 +120,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
    nativeCheckInputs = [
-     cxxtest
-     ruby
+     gdal # gdalinfo
 +    ctestCheckHook
    ];
  
--  # TODO: Update cmake hook to make it simpler to selectively disable cmake tests: #113829
--  checkPhase =
--    let
--      disabledTests =
--        # PortChecker is non-deterministic. It's fixed in the master
--        # branch, but backporting would require an update to rtosc, so
--        # we'll just disable it until the next release.
--        [ "PortChecker" ]
+-  checkPhase = ''
+-    runHook preCheck
+-    # tests are flaky and they seem to fail less often when they don't run in
+-    # parallel
+-    ctest -j 1 --output-on-failure -E '^${lib.concatStringsSep "|" finalAttrs.disabledTests}$'
+-    runHook postCheck
+-  '';
 -
--        # Tests fail on aarch64
--        ++ lib.optionals stdenv.hostPlatform.isAarch64 [
--          "MessageTest"
--          "UnisonTest"
--        ];
--    in
--    ''
--      runHook preCheck
--      ctest --output-on-failure -E '^${lib.concatStringsSep "|" disabledTests}$'
--      runHook postCheck
--    '';
-+  disabledTests =
-+    # PortChecker is non-deterministic. It's fixed in the master
-+    # branch, but backporting would require an update to rtosc, so
-+    # we'll just disable it until the next release.
-+    [ "PortChecker" ]
-+    # Tests fail on aarch64
-+    ++ lib.optionals stdenv.hostPlatform.isAarch64 [
-+      "MessageTest"
-+      "UnisonTest"
-+    ];
- 
-   # Use Zyn-Fusion logo for zest build
-   # An SVG version of the logo isn't hosted anywhere we can fetch, I
+   postInstall = ''
+     patchShebangs --update --build $out/bin/pdal-config
+   '';

@@ -1,15 +1,15 @@
-From: "DarkReaperBoy" <DarkReaperBoy@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Citron emu
-Date: Tue, 04 Feb 2025 10:26:57 +0000
-Message-ID: <369905.c2633482975@nixpkgs.nixlore.dev>
-In-Reply-To: <369905@nixpkgs.nixlore.dev>
-References: <369905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luarocks: enable for freebsd and if native net/openbsd
+Date: Tue, 04 Feb 2025 15:56:54 +0000
+Message-ID: <369706.c2634394419@nixpkgs.nixlore.dev>
+In-Reply-To: <369706@nixpkgs.nixlore.dev>
+References: <369706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369905#issuecomment-2633482975
-X-GitHub-Login: DarkReaperBoy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369706#issuecomment-2634394419
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@liberodark it's still alive. :D
+@ArchercatNEO have you managed to cross-compile so we can merge ?

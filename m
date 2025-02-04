@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "DarkReaperBoy" <DarkReaperBoy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perf: Fix eBPF skeletons for perf trace 6.11+
-Date: Sun, 02 Feb 2025 10:09:50 +0000
-Message-ID: <369739.c2629328907@nixpkgs.nixlore.dev>
-In-Reply-To: <369739@nixpkgs.nixlore.dev>
-References: <369739@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Citron emu
+Date: Tue, 04 Feb 2025 10:26:57 +0000
+Message-ID: <369905.c2633482975@nixpkgs.nixlore.dev>
+In-Reply-To: <369905@nixpkgs.nixlore.dev>
+References: <369905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369739#issuecomment-2629328907
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369905#issuecomment-2633482975
+X-GitHub-Login: DarkReaperBoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2229
+@liberodark it's still alive. :D

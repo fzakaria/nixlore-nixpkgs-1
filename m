@@ -1,15 +1,27 @@
-From: "rickynils" <rickynils@users.noreply.github.com>
+From: "selfuryon" <selfuryon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libuv
-Date: Tue, 04 Feb 2025 12:43:10 +0000
-Message-ID: <378438.c2633797902@nixpkgs.nixlore.dev>
-In-Reply-To: <378438@nixpkgs.nixlore.dev>
-References: <378438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cue: 0.11.2 -> 0.12.0
+Date: Tue, 04 Feb 2025 14:43:52 +0000
+Message-ID: <378363.rc1941316804@nixpkgs.nixlore.dev>
+In-Reply-To: <378363.rc1938078248@nixpkgs.nixlore.dev>
+References: <378363@nixpkgs.nixlore.dev> <378363.rc1938078248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378438#issuecomment-2633797902
-X-GitHub-Login: rickynils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378363#discussion_r1941316804
+X-GitHub-Login: selfuryon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue also occurs in the `systemd-nspawn`-backed build isolation that is used for enterprise deployments of https://nixbuild.net. The reason is the same as for the OP, the CPU affinity is already set for the build. I think it is fair to disable the test, as https://github.com/NixOS/nixpkgs/pull/378448 does, since imposing non-affinity on all Nix builds feels too strong.
+> diff --git a/pkgs/by-name/cu/cue/package.nix b/pkgs/by-name/cu/cue/package.nix
+> @@ -11,16 +11,16 @@
+> [...]
+>    pname = "cue";
+> -  version = "0.11.2";
+> +  version = "0.12.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "cue-lang";
+>      repo = "cue";
+>      rev = "v${version}";
+
+@nichtsundniemand can you make this change pls? Waiting for this version :)

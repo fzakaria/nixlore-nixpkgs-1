@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadowenv: 3.0.1 -> 3.0.3
-Date: Tue, 04 Feb 2025 00:23:34 +0000
-Message-ID: <378729.merged.1738628614@nixpkgs.nixlore.dev>
-In-Reply-To: <378729@nixpkgs.nixlore.dev>
-References: <378729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: 2.23.5 -> 2.23.11
+Date: Tue, 04 Feb 2025 01:04:18 +0000
+Message-ID: <378796.c2632526379@nixpkgs.nixlore.dev>
+In-Reply-To: <378796@nixpkgs.nixlore.dev>
+References: <378796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378729
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378796#issuecomment-2632526379
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57308deded42a8420bbafb763f322d76e2de5f43.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378796`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- awscli2
+- awscli2.dist

@@ -1,29 +1,53 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plakar: init at 0.4.23-alpha
-Date: Tue, 04 Feb 2025 19:50:13 +0000
-Message-ID: <379376.rc1941801788@nixpkgs.nixlore.dev>
-In-Reply-To: <379376.rc1941752286@nixpkgs.nixlore.dev>
-References: <379376@nixpkgs.nixlore.dev> <379376.rc1941752286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.unigd: fix build on darwin
+Date: Tue, 04 Feb 2025 19:50:28 +0000
+Message-ID: <379402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379376#discussion_r1941801788
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379402
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -4689,6 +4689,10 @@ with pkgs;
->      inherit (darwin.apple_sdk.frameworks) Security;
->    };
->  
-> +  plakar = callPackage ../by-name/pl/plakar/package.nix {
-> +    buildGoModule = buildGo123Module;
-> +  };
-> +
+fixes https://github.com/NixOS/nixpkgs/issues/320940
 
-> Packages found in the name-based structure are automatically included, without needing to be added to all-packages.nix. However if the implicit attribute defaults need to be changed for a package, this [must still be declared in all-packages.nix](https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name#changing-implicit-attribute-defaults).
+needed to add darwin-specific deps, like for rPackages.gdtools
 
-(Source: https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md)
+tested:
 
-You can use `buildGo123Module` directly in `package.nix` without manually passing it from `all-packages.nix`
+![Screenshot 2025-02-04 at 8 48 55 PM](https://github.com/user-attachments/assets/ad34a375-c899-46e1-822f-6d4cb407446a)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379402
+base-commit: 48c80b5ffc0545fa45cb2d94f0f0ae71f7f35939

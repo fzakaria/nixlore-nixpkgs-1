@@ -1,15 +1,15 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freecad-qt6: Qt6 version (with wayland per default)
-Date: Thu, 30 Jan 2025 15:33:38 +0000
-Message-ID: <360531.c2624826772@nixpkgs.nixlore.dev>
-In-Reply-To: <360531@nixpkgs.nixlore.dev>
-References: <360531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv: upgrade to repository2-3
+Date: Tue, 04 Feb 2025 02:42:52 +0000
+Message-ID: <360151.c2632692255@nixpkgs.nixlore.dev>
+In-Reply-To: <360151@nixpkgs.nixlore.dev>
+References: <360151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360531#issuecomment-2624826772
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360151#issuecomment-2632692255
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should rebase to remove the reformats of all-packages.nix, while doing that I would say to refactor the PR to remove the whole qt6 version in separate file from history all together. I would have a separate commit for just the reformatting and have it be the first commit. Lastly only the first commit message matches the commit message guidelines by having the package name as the prefix.
+Ack, somehow missed this one. I think we can ping the Android team in the future. I'll give this a test.

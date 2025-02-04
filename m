@@ -1,74 +1,51 @@
-From: "jacobi petrucciani" <j@cobi.dev>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] httptap: init at 0.0.8
-Date: Tue, 04 Feb 2025 15:54:08 +0000
-Message-ID: <379366.patch.c035055fd595@nixpkgs.nixlore.dev>
-In-Reply-To: <379366@nixpkgs.nixlore.dev>
-References: <379366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tree-sitter: 0.24.6 -> 0.25.1
+Date: Tue, 04 Feb 2025 15:54:50 +0000
+Message-ID: <379367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379366/commits/c035055fd595ec08e6e0f3a5700d8a802f320eda
-X-GitHub-Login: jpetrucciani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379367
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ht/httptap/package.nix | 49 +++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/ht/httptap/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/ht/httptap/package.nix b/pkgs/by-name/ht/httptap/package.nix
-new file mode 100644
-index 000000000000..547ac3ce14d9
---- /dev/null
-+++ b/pkgs/by-name/ht/httptap/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  fetchpatch,
-+}:
-+
-+buildGoModule rec {
-+  pname = "httptap";
-+  version = "0.0.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "monasticacademy";
-+    repo = "httptap";
-+    tag = "v${version}";
-+    hash = "sha256-1BtV5ao5dAKSINdUdJD/wxTMFXXiP8Vy1A7gQfVIsUQ=";
-+  };
-+
-+  patches = [
-+    # this patch updates go.mod to include missing dependencies
-+    # https://github.com/monasticacademy/httptap/pull/13
-+    (fetchpatch {
-+      name = "update-go-mod";
-+      url = "https://github.com/monasticacademy/httptap/commit/3b520725c784d6435be6a51c58ae847bae729962.patch";
-+      hash = "sha256-0dPq0Ldu1m8YZKctFtoUcbQdmx6sqjA8EVhTeMwNWx8=";
-+    })
-+  ];
-+
-+  vendorHash = "sha256-+TtHw2KdeNHCgnMnkxJJ9shqsrlbeTzYwbPH0dJmCjM=";
-+
-+  env.CGO_ENABLED = 0;
-+
-+  subPackages = [
-+    "."
-+  ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  meta = {
-+    description = "View HTTP/HTTPS requests made by any Linux program";
-+    homepage = "https://github.com/monasticacademy/httptap";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ jpetrucciani ];
-+    mainProgram = "httptap";
-+  };
-+}
+Release notes: https://github.com/tree-sitter/tree-sitter/releases/tag/v0.25.1
+
+I couldn't update the grammars, first because of the wrong token environment variable, and then because I _still_ got rate limited on the computer I used to run the update.
+
+I'll say that I expect a lot of churn on the patch file to disable the playground, compared to when it used to just `substituteInPlace` a few lines.
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379367
+base-commit: 59183db1af6b44cc7e713c79d10850d32ca86905

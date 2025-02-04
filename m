@@ -1,17 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprland-workspaces-tui: init at 1.0.2
-Date: Tue, 04 Feb 2025 10:09:49 +0000
-Message-ID: <379141.c2633438455@nixpkgs.nixlore.dev>
-In-Reply-To: <379141@nixpkgs.nixlore.dev>
-References: <379141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 3.3.2 -> 3.3.3
+Date: Tue, 04 Feb 2025 10:10:14 +0000
+Message-ID: <379294.r2592339167@nixpkgs.nixlore.dev>
+In-Reply-To: <379294@nixpkgs.nixlore.dev>
+References: <379294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379141#issuecomment-2633438455
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379294#pullrequestreview-2592339167
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> should I always squash commits to one after applying all the suggestions from PR reviewers?
+Approved.
 
-More often than not yes. See [Commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

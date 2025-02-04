@@ -1,15 +1,32 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "Nobody-alias-N" <Nobody-alias-N@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: 2024.20241027 -> 2024.20241210
-Date: Mon, 03 Feb 2025 17:51:02 +0000
-Message-ID: <363301.closed.1738605062@nixpkgs.nixlore.dev>
-In-Reply-To: <363301@nixpkgs.nixlore.dev>
-References: <363301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qqsp: init at 1.9, qsp: init at 0-unstable-2024-11-27
+Date: Tue, 04 Feb 2025 00:26:38 +0000
+Message-ID: <363124.rc1940309446@nixpkgs.nixlore.dev>
+In-Reply-To: <363124.patch.408495b6ab9a@nixpkgs.nixlore.dev>
+References: <363124@nixpkgs.nixlore.dev> <363124.patch.408495b6ab9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363301
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363124#discussion_r1940309446
+X-GitHub-Login: Nobody-alias-N
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/qq/qqsp/package.nix b/pkgs/by-name/qq/qqsp/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    qt5.qmake
+> +    qt5.qtbase
+> +    qt5.qtmultimedia
+> +    qt5.qtwebengine
+> +    qt5.wrapQtAppsHook
+> +    librsvg
+> +  ];
+
+Suppress the new GCC 14 error
+(the reason why you can not see the error is because your branch is old)
+```suggestion
+  ];
+  env.NIX_CFLAGS_COMPILE = "-Wno-incompatible-pointer-types";
+```

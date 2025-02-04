@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.*: NCG is no longer available on sparc for >= 9.4
-Date: Mon, 03 Feb 2025 10:58:14 +0000
-Message-ID: <367975.merged.1738580294@nixpkgs.nixlore.dev>
-In-Reply-To: <367975@nixpkgs.nixlore.dev>
-References: <367975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] ncp: init 0.1.5
+Date: Tue, 04 Feb 2025 11:37:23 +0000
+Message-ID: <367993.c2633649788@nixpkgs.nixlore.dev>
+In-Reply-To: <367993@nixpkgs.nixlore.dev>
+References: <367993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367975
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367993#issuecomment-2633649788
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8685d0b0b298be0223e35f07330999f33ed7273.
+Welcome to nixpkgs! Please follow the commit guidelines in [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+There should also be a new ncp release [soon](https://github.com/kha7iq/ncp/pull/15#issuecomment-2612142590).

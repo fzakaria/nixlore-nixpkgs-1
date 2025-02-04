@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nanoflann: 1.6.3 -> 1.7.0
-Date: Tue, 04 Feb 2025 03:17:49 +0000
-Message-ID: <379248.patch.8f7f48d4a30f@nixpkgs.nixlore.dev>
-In-Reply-To: <379248@nixpkgs.nixlore.dev>
-References: <379248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-gadget: 0.34.0 -> 0.37.0
+Date: Tue, 04 Feb 2025 03:23:12 +0000
+Message-ID: <379246.c2632732187@nixpkgs.nixlore.dev>
+In-Reply-To: <379246@nixpkgs.nixlore.dev>
+References: <379246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379248/commits/8f7f48d4a30f94d8c556c329267fe75731263807
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379246#issuecomment-2632732187
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nanoflann/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/na/nanoflann/package.nix b/pkgs/by-name/na/nanoflann/package.nix
-index 7c01eda3846b..4ce3d156dd21 100644
---- a/pkgs/by-name/na/nanoflann/package.nix
-+++ b/pkgs/by-name/na/nanoflann/package.nix
-@@ -7,14 +7,14 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "1.6.3";
-+  version = "1.7.0";
-   pname = "nanoflann";
- 
-   src = fetchFromGitHub {
-     owner = "jlblancoc";
-     repo = "nanoflann";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-vtf/dkgvpeLvwtM5KMd23pOn1rye5tAJapYTAiDu9Ow=";
-+    hash = "sha256-tYLKpoqI9uqM9JZo2j6n1NqRJzn9gh/6G1BaelQOJYs=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379246`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- kubectl-gadget

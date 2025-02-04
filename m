@@ -1,28 +1,18 @@
-From: "soopyc" <soopyc@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosage-tracker: init at 1.8.0
-Date: Tue, 04 Feb 2025 08:13:47 +0000
-Message-ID: <370739.c2633175238@nixpkgs.nixlore.dev>
-In-Reply-To: <370739@nixpkgs.nixlore.dev>
-References: <370739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.scipy: 1.14.1 -> 1.15.1
+Date: Tue, 04 Feb 2025 13:05:04 +0000
+Message-ID: <370923.c2633848382@nixpkgs.nixlore.dev>
+In-Reply-To: <370923@nixpkgs.nixlore.dev>
+References: <370923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370739#issuecomment-2633175238
-X-GitHub-Login: soopyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370923#issuecomment-2633848382
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-would love to see this added :) did basic testing of the program, everything including notifications work fine.
+FYI, it now fails on aarch64-darwin, blocking roughly 1.5k jobs:
+https://hydra.nixos.org/build/286997235/nixlog/5/tail
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370739`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dosage-tracker
+Contained in PR https://github.com/NixOS/nixpkgs/pull/377253

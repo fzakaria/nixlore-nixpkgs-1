@@ -1,48 +1,52 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atproto-goat: 0-unstable-2024-10-29 -> 0-unstable-2025-02-01
-Date: Tue, 04 Feb 2025 16:25:14 +0000
-Message-ID: <379372.patch.7cad2aa70b73@nixpkgs.nixlore.dev>
-In-Reply-To: <379372@nixpkgs.nixlore.dev>
-References: <379372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] webpack-cli: 5.1.4 -> 6.0.1
+Date: Tue, 04 Feb 2025 16:26:28 +0000
+Message-ID: <379373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379372/commits/7cad2aa70b73f67dc71b50d52b8dc977f391f8c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379373
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/at/atproto-goat/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Has breaking changes in 6.0.0, and minor changes in 6.0.1, which are not breaking.
 
-diff --git a/pkgs/by-name/at/atproto-goat/package.nix b/pkgs/by-name/at/atproto-goat/package.nix
-index b2ba3474d212..daf579357988 100644
---- a/pkgs/by-name/at/atproto-goat/package.nix
-+++ b/pkgs/by-name/at/atproto-goat/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "atproto-goat";
--  version = "0-unstable-2024-10-29";
-+  version = "0-unstable-2025-02-01";
- 
-   src = fetchFromGitHub {
-     owner = "bluesky-social";
-     repo = "indigo";
--    rev = "983ce4a481a32a3eb2944c4c76e885d0f6006f83";
--    hash = "sha256-Jo3pI4uRyKh3yV03ijOcg+Uyu75Spmy/VS116MVgleU=";
-+    rev = "fd270fbccf0ca858ed2eccdeff246a303c0be045";
-+    hash = "sha256-1WK3tMz8WbuIGTHYwD0or+9D0KVezhnv3EDdK11KKp8=";
-   };
- 
-   postPatch = ''
-@@ -22,7 +22,7 @@ buildGoModule rec {
-       --replace-fail '"github.com/carlmjohnson/versioninfo"' ""
-   '';
- 
--  vendorHash = "sha256-T+jtxubVKskrLGTUa4RI24o/WTSFCBk60HhyCFujPOI=";
-+  vendorHash = "sha256-pGc29fgJFq8LP7n/pY1cv6ExZl88PAeFqIbFEhB3xXs=";
- 
-   subPackages = [ "cmd/goat" ];
- 
+https://github.com/webpack/webpack-cli/releases/tag/webpack-cli%406.0.0
+https://github.com/webpack/webpack-cli/releases/tag/webpack-cli%406.0.1
+
+Resolves #385848
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379373
+base-commit: a51c0975ef007a080c6ae217d511845649a6fd0b

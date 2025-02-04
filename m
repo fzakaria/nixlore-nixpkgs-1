@@ -1,27 +1,25 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "heph2" <heph2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hashrat: 1.22 -> 1.23 and refactor
-Date: Tue, 04 Feb 2025 19:40:27 +0000
-Message-ID: <379338.rc1941790190@nixpkgs.nixlore.dev>
-In-Reply-To: <379338.patch.06514608e1ba@nixpkgs.nixlore.dev>
-References: <379338@nixpkgs.nixlore.dev> <379338.patch.06514608e1ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plakar: init at 0.4.23-alpha
+Date: Tue, 04 Feb 2025 19:40:51 +0000
+Message-ID: <379376.rc1941790659@nixpkgs.nixlore.dev>
+In-Reply-To: <379376.rc1941752286@nixpkgs.nixlore.dev>
+References: <379376@nixpkgs.nixlore.dev> <379376.rc1941752286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379338#discussion_r1941790190
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379376#discussion_r1941790659
+X-GitHub-Login: heph2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hashrat/package.nix b/pkgs/by-name/ha/hashrat/package.nix
-> @@ -2,43 +2,42 @@
-> [...]
-> +  meta = {
->      description = "Command-line hash-generation utility";
->      mainProgram = "hashrat";
->      longDescription = ''
->        Hashing tool supporting md5,sha1,sha256,sha512,whirlpool,jh and hmac versions of these.
->        Includes recursive file hashing and other features.
->      '';
->      homepage = "http://www.cjpaget.co.uk/Code/Hashrat";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4689,6 +4689,10 @@ with pkgs;
+>      inherit (darwin.apple_sdk.frameworks) Security;
+>    };
+>  
+> +  plakar = callPackage ../by-name/pl/plakar/package.nix {
+> +    buildGoModule = buildGo123Module;
+> +  };
+> +
 
-At least for me this URL does not work. Maybe use the Github Repo as `homepage`
+where should i add it then? i found other `pkgs/by-name/**/**/package.nix` in that file

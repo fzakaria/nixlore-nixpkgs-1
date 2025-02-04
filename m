@@ -1,17 +1,27 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-homeassistant-analytics: 0.8.1 -> 0.9.0
-Date: Tue, 04 Feb 2025 23:43:59 +0000
-Message-ID: <379431.r2594308066@nixpkgs.nixlore.dev>
-In-Reply-To: <379431@nixpkgs.nixlore.dev>
-References: <379431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.langchain-tests: 0.3.8 -> 0.3.33
+Date: Tue, 04 Feb 2025 23:46:31 +0000
+Message-ID: <379090.rc1942049755@nixpkgs.nixlore.dev>
+In-Reply-To: <379090.rc1941285639@nixpkgs.nixlore.dev>
+References: <379090@nixpkgs.nixlore.dev> <379090.rc1941285639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379431#pullrequestreview-2594308066
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379090#discussion_r1942049755
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/langchain-tests/default.nix b/pkgs/development/python-modules/langchain-tests/default.nix
+> @@ -23,14 +23,14 @@
+> [...]
+>    pyproject = true;
+>  
+>    src = fetchFromGitHub {
+>      owner = "langchain-ai";
+>      repo = "langchain";
+> -    tag = "langchain-tests==${version}";
+> -    hash = "sha256-IZJo4EZFVKinBQdacM5xQ8ip3qTB64eqwZ9n+Z5mzWY=";
+> +    tag = "langchain-core==${version}";
 
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+I can't believe I missed this.

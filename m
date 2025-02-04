@@ -1,27 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httptap: init at 0.0.8
-Date: Tue, 04 Feb 2025 19:07:26 +0000
-Message-ID: <379366.rc1941751457@nixpkgs.nixlore.dev>
-In-Reply-To: <379366.patch.c035055fd595@nixpkgs.nixlore.dev>
-References: <379366@nixpkgs.nixlore.dev> <379366.patch.c035055fd595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plakar: init at 0.4.23-alpha
+Date: Tue, 04 Feb 2025 19:08:14 +0000
+Message-ID: <379376.rc1941752286@nixpkgs.nixlore.dev>
+In-Reply-To: <379376.patch.b8e70bc94338@nixpkgs.nixlore.dev>
+References: <379376@nixpkgs.nixlore.dev> <379376.patch.b8e70bc94338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379366#discussion_r1941751457
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379376#discussion_r1941752286
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ht/httptap/package.nix b/pkgs/by-name/ht/httptap/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +      hash = "sha256-0dPq0Ldu1m8YZKctFtoUcbQdmx6sqjA8EVhTeMwNWx8=";
-> +    })
-> +  ];
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4689,6 +4689,10 @@ with pkgs;
+>      inherit (darwin.apple_sdk.frameworks) Security;
+>    };
+>  
+> +  plakar = callPackage ../by-name/pl/plakar/package.nix {
+> +    buildGoModule = buildGo123Module;
+> +  };
 > +
-> +  vendorHash = "sha256-+TtHw2KdeNHCgnMnkxJJ9shqsrlbeTzYwbPH0dJmCjM=";
-> +
-> +  buildInputs = [
-> +    libpcap
 
-I am not sure we actually need this. The program compiles fine without it and doesn't spit any warnings.
+I think packages in `pkgs/by-name/**/**/package.nix` do not need to be added to this file.

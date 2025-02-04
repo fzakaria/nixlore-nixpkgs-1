@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20250127-1 -> 20250202
-Date: Tue, 04 Feb 2025 00:15:41 +0000
-Message-ID: <378864.merged.1738628141@nixpkgs.nixlore.dev>
-In-Reply-To: <378864@nixpkgs.nixlore.dev>
-References: <378864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbhydra2: 7.12.1 -> 7.12.3
+Date: Tue, 04 Feb 2025 00:16:00 +0000
+Message-ID: <378858.r2591418724@nixpkgs.nixlore.dev>
+In-Reply-To: <378858@nixpkgs.nixlore.dev>
+References: <378858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378858#pullrequestreview-2591418724
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9274146cc8224f62153fa24bc796f556caf9d0ab.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

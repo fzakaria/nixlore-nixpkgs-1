@@ -1,17 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exfatprogs: 1.2.6 -> 1.2.7
-Date: Tue, 04 Feb 2025 22:02:43 +0000
-Message-ID: <379225.r2594172436@nixpkgs.nixlore.dev>
-In-Reply-To: <379225@nixpkgs.nixlore.dev>
-References: <379225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pygmt: 0.14.0 -> 0.14.1
+Date: Tue, 04 Feb 2025 22:02:45 +0000
+Message-ID: <379422.c2635172735@nixpkgs.nixlore.dev>
+In-Reply-To: <379422@nixpkgs.nixlore.dev>
+References: <379422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379225#pullrequestreview-2594172436
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379422#issuecomment-2635172735
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379422`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pygmt
+- python312Packages.pygmt.dist
+- python313Packages.pygmt
+- python313Packages.pygmt.dist

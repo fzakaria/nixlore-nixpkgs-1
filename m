@@ -1,35 +1,24 @@
-From: "Paul Meyer" <katexochen0@gmail.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] azure-cli-extensions.ssh: fix changelog
-Date: Tue, 04 Feb 2025 11:12:31 +0000
-Message-ID: <379323.patch.84038338bd40@nixpkgs.nixlore.dev>
-In-Reply-To: <379323@nixpkgs.nixlore.dev>
-References: <379323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sing-box: harden systemd service
+Date: Tue, 04 Feb 2025 11:12:59 +0000
+Message-ID: <379316.rc1940973893@nixpkgs.nixlore.dev>
+In-Reply-To: <379316.patch.55c8a234a667@nixpkgs.nixlore.dev>
+References: <379316@nixpkgs.nixlore.dev> <379316.patch.55c8a234a667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379323/commits/84038338bd4016b49214047a3f54630a86407901
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379316#discussion_r1940973893
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Paul Meyer <katexochen0@gmail.com>
----
- pkgs/by-name/az/azure-cli/extensions-manual.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/networking/sing-box.nix b/nixos/modules/services/networking/sing-box.nix
+> @@ -72,6 +72,31 @@ in
+>            ""
+>            "${lib.getExe cfg.package} -D \${STATE_DIRECTORY} -C \${RUNTIME_DIRECTORY} run"
+>          ];
+> +
+> +        # Hardening
+> +        DeviceAllow = "";
 
-diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-index 823ab0fb0989..579d1b97910d 100644
---- a/pkgs/by-name/az/azure-cli/extensions-manual.nix
-+++ b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-@@ -121,7 +121,10 @@
-       oras
-       oschmod
-     ];
--    meta.maintainers = with lib.maintainers; [ gordon-bp ];
-+    meta = {
-+      maintainers = with lib.maintainers; [ gordon-bp ];
-+      changelog = "https://github.com/Azure/azure-cli-extensions/blob/ssh-${version}/src/ssh/HISTORY.md";
-+    };
-   };
- 
-   storage-preview = mkAzExtension rec {
+This is likely not what you want. You might want to set `DevicePolicy="closed";` instead to block all device access while allowing pseudo devices like `/dev/null`

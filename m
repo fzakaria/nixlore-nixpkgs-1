@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddev: 1.24.1 -> 1.24.2
-Date: Wed, 05 Feb 2025 19:11:08 +0000
-Message-ID: <375463.merged.1738782668@nixpkgs.nixlore.dev>
-In-Reply-To: <375463@nixpkgs.nixlore.dev>
-References: <375463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] valhalla: 3.4.0 -> 3.5.1
+Date: Wed, 05 Feb 2025 23:13:40 +0000
+Message-ID: <375449.merged.1738797220@nixpkgs.nixlore.dev>
+In-Reply-To: <375449@nixpkgs.nixlore.dev>
+References: <375449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375463
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375449
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3c14019c682b3b6ed9f4b40cfaa16b47e31e9ef.
+Merged into master as 1da52dd49a127ad74486b135898da2cef8c62665.

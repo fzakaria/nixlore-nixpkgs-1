@@ -1,17 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust/hooks: move tests to hooks and add to passthru
-Date: Wed, 05 Feb 2025 06:49:43 +0000
-Message-ID: <379269.r2594770082@nixpkgs.nixlore.dev>
-In-Reply-To: <379269@nixpkgs.nixlore.dev>
-References: <379269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clock-tui: init at 0.5.0
+Date: Wed, 05 Feb 2025 06:57:18 +0000
+Message-ID: <379216.r2594781928@nixpkgs.nixlore.dev>
+In-Reply-To: <379216@nixpkgs.nixlore.dev>
+References: <379216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379269#pullrequestreview-2594770082
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379216#pullrequestreview-2594781928
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
+We already have [clock-rs](https://github.com/NixOS/nixpkgs/pull/372643) which is actively maintained and has more features.

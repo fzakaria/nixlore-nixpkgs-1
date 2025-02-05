@@ -1,26 +1,28 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nextcloud: update apps, move notify_push app into `nextcloud-notify_push` package
-Date: Wed, 05 Feb 2025 13:49:51 +0000
-Message-ID: <379558.rc1942980527@nixpkgs.nixlore.dev>
+Date: Wed, 05 Feb 2025 13:50:35 +0000
+Message-ID: <379558.rc1942981758@nixpkgs.nixlore.dev>
 In-Reply-To: <379558.patch.b8eb9480dc30@nixpkgs.nixlore.dev>
 References: <379558@nixpkgs.nixlore.dev> <379558.patch.b8eb9480dc30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379558#discussion_r1942980527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379558#discussion_r1942981758
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nextcloud/packages/29.json b/pkgs/servers/nextcloud/packages/29.json
-> @@ -90,9 +90,9 @@
->      ]
->    },
->    "forms": {
-> -    "hash": "sha256-J2xGGZ4fEUwpWeEi3swdr9bwl4iBgltHGxo9Bi+Tdus=",
-> -    "url": "https://github.com/nextcloud-releases/forms/releases/download/v4.3.5/forms-v4.3.5.tar.gz",
-> -    "version": "4.3.5",
-> +    "hash": "sha256-Fso4vxcn+4lCuWpgPMmp4dUMMeDaZrXne3CCnt4p7Rg=",
-> +    "url": "https://github.com/nextcloud-releases/forms/releases/download/v4.3.6/forms-v4.3.6.tar.gz",
+> diff --git a/pkgs/servers/nextcloud/notify_push.nix b/pkgs/servers/nextcloud/notify_push.nix
+> @@ -20,6 +26,20 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +      hash = "sha256-4yCs4Q25PhYVICAIFlNiRTOFvL0JdmUwR5bNxp54GiA=";
+> +      license = "agpl3Plus";
+> +      homepage = "https://github.com/nextcloud/notify_push";
+> +      url = "https://github.com/nextcloud-releases/notify_push/releases/download/v${version}/notify_push-v${version}.tar.gz";
+> +      description = ''
+> +        Push update support for desktop app.
+> +
+> +        Once the app is installed, the push binary needs to be setup. You can either use the setup wizard with `occ notify_push:setup` or see the [README](http://github.com/nextcloud/notify_push) for detailed setup instructions
 
-This change is in the wrong commit.
+```suggestion
+```

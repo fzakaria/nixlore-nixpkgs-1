@@ -1,19 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lean4: from rev to tag
-Date: Wed, 05 Feb 2025 12:51:57 +0000
-Message-ID: <379518.r2595693012@nixpkgs.nixlore.dev>
-In-Reply-To: <379518@nixpkgs.nixlore.dev>
-References: <379518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iwe: init at 0.0.17
+Date: Wed, 05 Feb 2025 12:52:17 +0000
+Message-ID: <379477.rc1942891908@nixpkgs.nixlore.dev>
+In-Reply-To: <379477.patch.dde19949debe@nixpkgs.nixlore.dev>
+References: <379477@nixpkgs.nixlore.dev> <379477.patch.dde19949debe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379518#pullrequestreview-2595693012
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379477#discussion_r1942891908
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/iw/iwe/package.nix b/pkgs/by-name/iw/iwe/package.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +  cargoHash = "sha256-uVNXlZ8bI4GiG73Xdkvq3Ay2iFpdgUtBLtBXpgYFOHg=";
+> +
+> +  meta = with lib; {
+> +    description = "Personal knowledge management system (editor plugin & command line utility)";
+> +    homepage = "https://iwe.md/";
+> +    license = licenses.apache;
+> +    mainProgram = "iwe";
 
-This could have been included in the other PR but LGTM.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+No `meta.maintainers`?

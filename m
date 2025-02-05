@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cacert: 3.107 -> 3.108
-Date: Wed, 05 Feb 2025 15:55:54 +0000
-Message-ID: <379647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cacert: 3.107 -> 3.108
+Date: Wed, 05 Feb 2025 15:55:55 +0000
+Message-ID: <379647.patch.2a2d89fa856e@nixpkgs.nixlore.dev>
+In-Reply-To: <379647@nixpkgs.nixlore.dev>
+References: <379647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379647/commits/2a2d89fa856efd08930b4d47dc9895f0cb779ab2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,29 @@ Content-Transfer-Encoding: 8bit
 https://github.com/nss-dev/nss/compare/NSS_3_107_BRANCH...NSS_3_108_RTM
 
 Adds the D-Trust 2023 TLS Roots. (mozbz#1938245)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/data/misc/cacert/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379647
-base-commit: 6334286fcb3d7803ac6c021eed5729eea783e146
+diff --git a/pkgs/data/misc/cacert/default.nix b/pkgs/data/misc/cacert/default.nix
+index 15b1528316f8..3a78ed813f92 100644
+--- a/pkgs/data/misc/cacert/default.nix
++++ b/pkgs/data/misc/cacert/default.nix
+@@ -23,7 +23,7 @@ let
+     lib.concatStringsSep "\n\n" extraCertificateStrings
+   );
+ 
+-  srcVersion = "3.107";
++  srcVersion = "3.108";
+   version = if nssOverride != null then nssOverride.version else srcVersion;
+   meta = with lib; {
+     homepage = "https://curl.haxx.se/docs/caextract.html";
+@@ -47,7 +47,7 @@ let
+           owner = "nss-dev";
+           repo = "nss";
+           rev = "NSS_${lib.replaceStrings [ "." ] [ "_" ] version}_RTM";
+-          hash = "sha256-c6ks/pBvZHipNkmBy784s96zMYP+D9q3VlVrPVSohLw=";
++          hash = "sha256-L2XRj3D8SsS2QYQFDLwGtaPoZ7tN4kz8hGdVKefFSu8=";
+         };
+ 
+     dontBuild = true;

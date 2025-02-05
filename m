@@ -1,17 +1,26 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/*: tag manpage references
-Date: Wed, 05 Feb 2025 12:23:56 +0000
-Message-ID: <377184.c2636587088@nixpkgs.nixlore.dev>
-In-Reply-To: <377184@nixpkgs.nixlore.dev>
-References: <377184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify-player: 0.20.3 -> 0.20.4
+Date: Wed, 05 Feb 2025 13:33:40 +0000
+Message-ID: <377530.c2636868764@nixpkgs.nixlore.dev>
+In-Reply-To: <377530@nixpkgs.nixlore.dev>
+References: <377530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377184#issuecomment-2636587088
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377530#issuecomment-2636868764
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please review
+## `nixpkgs-review` result
 
-* https://github.com/NixOS/nixpkgs/pull/379589
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377530`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- spotify-player

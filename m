@@ -1,143 +1,37 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nextcloud-notify_push.app: move out of automatically generated set
-Date: Wed, 05 Feb 2025 10:21:16 +0000
-Message-ID: <379558.patch.b8eb9480dc30@nixpkgs.nixlore.dev>
-In-Reply-To: <379558@nixpkgs.nixlore.dev>
-References: <379558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pipdeptree: 2.24.0 -> 2.25.0
+Date: Wed, 05 Feb 2025 10:23:18 +0000
+Message-ID: <379556.c2636324473@nixpkgs.nixlore.dev>
+In-Reply-To: <379556@nixpkgs.nixlore.dev>
+References: <379556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379558/commits/b8eb9480dc30bb26b4b84e7312c1b253b84adeb9
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379556#issuecomment-2636324473
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pkgs.nextcloud-notify_push` and the app
-(`nextcloudPackages.apps.notify_push`) must always have the same
-version. However, the latter is updated automatically. Most recently
-this happened in #374902.
+## `nixpkgs-review` result
 
-With this change, the app isn't updated automatically anymore, but is
-part of the server-side package (and uses the same version).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379556`
+
 ---
- pkgs/servers/nextcloud/notify_push.nix           | 16 ++++++++++++++++
- pkgs/servers/nextcloud/packages/29.json          | 10 ----------
- pkgs/servers/nextcloud/packages/30.json          | 10 ----------
- pkgs/servers/nextcloud/packages/default.nix      |  4 ++++
- .../nextcloud/packages/nextcloud-apps.json       |  1 -
- 5 files changed, 20 insertions(+), 21 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/servers/nextcloud/notify_push.nix b/pkgs/servers/nextcloud/notify_push.nix
-index 821e7be598c8..9e953aad5646 100644
---- a/pkgs/servers/nextcloud/notify_push.nix
-+++ b/pkgs/servers/nextcloud/notify_push.nix
-@@ -3,10 +3,16 @@
-   fetchFromGitHub,
-   nixosTests,
-   rustPlatform,
-+  fetchNextcloudApp,
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "notify_push";
-+
-+  # NOTE: make sure this is compatible with all Nextcloud versions
-+  # in nixpkgs!
-+  # For that, check the `<dependencies>` section of `appinfo/info.xml`
-+  # in the app (https://github.com/nextcloud/notify_push/blob/main/appinfo/info.xml)
-   version = "1.0.0";
- 
-   src = fetchFromGitHub {
-@@ -20,6 +26,16 @@ rustPlatform.buildRustPackage rec {
-   cargoHash = "sha256-bO3KN+ynxNdbnFv1ZHJSSPWd4SxWQGIis3O3Gfba8jw=";
- 
-   passthru = rec {
-+    app = fetchNextcloudApp {
-+      appName = "notify_push";
-+      appVersion = version;
-+      hash = "sha256-4yCs4Q25PhYVICAIFlNiRTOFvL0JdmUwR5bNxp54GiA=";
-+      license = "agpl3Plus";
-+      homepage = "https://github.com/nextcloud/notify_push";
-+      url = "https://github.com/nextcloud-releases/notify_push/releases/download/v${version}/notify_push-v${version}.tar.gz";
-+      description = "Push update support for desktop app";
-+    };
-+
-     test_client = rustPlatform.buildRustPackage {
-       pname = "${pname}-test_client";
-       inherit src version;
-diff --git a/pkgs/servers/nextcloud/packages/29.json b/pkgs/servers/nextcloud/packages/29.json
-index 291da4db2929..c77f3e1c8567 100644
---- a/pkgs/servers/nextcloud/packages/29.json
-+++ b/pkgs/servers/nextcloud/packages/29.json
-@@ -209,16 +209,6 @@
-       "agpl"
-     ]
-   },
--  "notify_push": {
--    "hash": "sha256-4yCs4Q25PhYVICAIFlNiRTOFvL0JdmUwR5bNxp54GiA=",
--    "url": "https://github.com/nextcloud-releases/notify_push/releases/download/v1.0.0/notify_push-v1.0.0.tar.gz",
--    "version": "1.0.0",
--    "description": "Push update support for desktop app.\n\nOnce the app is installed, the push binary needs to be setup. You can either use the setup wizard with `occ notify_push:setup` or see the [README](http://github.com/nextcloud/notify_push) for detailed setup instructions",
--    "homepage": "",
--    "licenses": [
--      "agpl"
--    ]
--  },
-   "onlyoffice": {
-     "hash": "sha256-YXj0tHU++S7YDMYj/Eg5KsSX3qBSYtyuPZfiOBQ8cjk=",
-     "url": "https://github.com/ONLYOFFICE/onlyoffice-nextcloud/releases/download/v9.5.0/onlyoffice.tar.gz",
-diff --git a/pkgs/servers/nextcloud/packages/30.json b/pkgs/servers/nextcloud/packages/30.json
-index 055db48628b7..72c55509960b 100644
---- a/pkgs/servers/nextcloud/packages/30.json
-+++ b/pkgs/servers/nextcloud/packages/30.json
-@@ -209,16 +209,6 @@
-       "agpl"
-     ]
-   },
--  "notify_push": {
--    "hash": "sha256-4yCs4Q25PhYVICAIFlNiRTOFvL0JdmUwR5bNxp54GiA=",
--    "url": "https://github.com/nextcloud-releases/notify_push/releases/download/v1.0.0/notify_push-v1.0.0.tar.gz",
--    "version": "1.0.0",
--    "description": "Push update support for desktop app.\n\nOnce the app is installed, the push binary needs to be setup. You can either use the setup wizard with `occ notify_push:setup` or see the [README](http://github.com/nextcloud/notify_push) for detailed setup instructions",
--    "homepage": "",
--    "licenses": [
--      "agpl"
--    ]
--  },
-   "onlyoffice": {
-     "hash": "sha256-YXj0tHU++S7YDMYj/Eg5KsSX3qBSYtyuPZfiOBQ8cjk=",
-     "url": "https://github.com/ONLYOFFICE/onlyoffice-nextcloud/releases/download/v9.5.0/onlyoffice.tar.gz",
-diff --git a/pkgs/servers/nextcloud/packages/default.nix b/pkgs/servers/nextcloud/packages/default.nix
-index 24eeec3c5557..7e0c19c5a60a 100644
---- a/pkgs/servers/nextcloud/packages/default.nix
-+++ b/pkgs/servers/nextcloud/packages/default.nix
-@@ -8,6 +8,7 @@
-   newScope,
-   callPackage,
-   ncVersion,
-+  nextcloud-notify_push,
- }:
- 
- let
-@@ -51,6 +52,9 @@ let
-             inherit pname data;
-           }
-         ) pkgs
-+        // {
-+          notify_push = nextcloud-notify_push.app;
-+        }
-       )
-     ) generatedJson;
- 
-diff --git a/pkgs/servers/nextcloud/packages/nextcloud-apps.json b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
-index 31b44e1143ff..c21d4ff22139 100644
---- a/pkgs/servers/nextcloud/packages/nextcloud-apps.json
-+++ b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
-@@ -22,7 +22,6 @@
- , "music": "agpl3Plus"
- , "news": "agpl3Plus"
- , "notes": "agpl3Plus"
--, "notify_push": "agpl3Plus"
- , "onlyoffice": "asl20"
- , "phonetrack": "agpl3Plus"
- , "polls": "agpl3Plus"
+  :white_check_mark: 12 packages built:
+
+- python312Packages.pipdeptree
+- python312Packages.pipdeptree.dist
+- python312Packages.reflex
+- python312Packages.reflex-hosting-cli
+- python312Packages.reflex-hosting-cli.dist
+- python312Packages.reflex.dist
+- python313Packages.pipdeptree
+- python313Packages.pipdeptree.dist
+- python313Packages.reflex
+- python313Packages.reflex-hosting-cli
+- python313Packages.reflex-hosting-cli.dist
+- python313Packages.reflex.dist

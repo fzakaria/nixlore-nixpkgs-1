@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtfm: 0.5.0 -> 0.6.0
-Date: Wed, 05 Feb 2025 12:49:22 +0000
-Message-ID: <378466.merged.1738759762@nixpkgs.nixlore.dev>
-In-Reply-To: <378466@nixpkgs.nixlore.dev>
-References: <378466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.color: 0.2.0 -> 0.3.0
+Date: Wed, 05 Feb 2025 13:49:59 +0000
+Message-ID: <378550.rc1942980849@nixpkgs.nixlore.dev>
+In-Reply-To: <378550.rc1938824774@nixpkgs.nixlore.dev>
+References: <378550@nixpkgs.nixlore.dev> <378550.rc1938824774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378466
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378550#discussion_r1942980849
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 725bc5338587583da77f31afb55c41043bbf84df.
+> diff --git a/pkgs/development/ocaml-modules/color/default.nix b/pkgs/development/ocaml-modules/color/default.nix
+> @@ -1,30 +1,36 @@
+> [...]
+>  }:
+>  
+>  buildDunePackage rec {
+>    pname = "color";
+> -  version = "0.2.0";
+> +  version = "0.3.0";
+>  
+>    useDune2 = true;
+
+Thank you for pointing out, I have fixed it.

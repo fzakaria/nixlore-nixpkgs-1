@@ -1,138 +1,93 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lomiri.lomiri-camera-app: 4.0.6 -> 4.0.7
-Date: Wed, 05 Feb 2025 18:29:35 +0000
-Message-ID: <379670.patch.6e3ffd2640ed@nixpkgs.nixlore.dev>
-In-Reply-To: <379670@nixpkgs.nixlore.dev>
-References: <379670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rustc: use more complete meta.platforms list when doing cross compilation
+Date: Wed, 05 Feb 2025 18:34:43 +0000
+Message-ID: <379671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379670/commits/6e3ffd2640edfc74ba826d6aab5312b65e1f73e7
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379671
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../lomiri-camera-app/default.nix             | 89 +------------------
- 1 file changed, 3 insertions(+), 86 deletions(-)
+Before building rust-hypervisor-firmware failed like:
+```
+ ➜ nix eval -f. rust-hypervisor-firmware
+...
+...
+       error: Package ‘rust-hypervisor-firmware-0.4.2’ in nixpkgs/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix:60 is not available on the requested hostPlatform:
+         hostPlatform.config = "x86_64-elf"
+         package.meta.platforms = [ ]
+         package.meta.badPlatforms = [
+           {
+             abi = {
+               abi = "n32";
+             };
+             cpu = {
+               bits = 64;
+               family = "mips";
+             };
+           }
+         ]
+       , refusing to evaluate.
 
-diff --git a/pkgs/desktops/lomiri/applications/lomiri-camera-app/default.nix b/pkgs/desktops/lomiri/applications/lomiri-camera-app/default.nix
-index 88770eeaf9b4..42f4b1a2aefd 100644
---- a/pkgs/desktops/lomiri/applications/lomiri-camera-app/default.nix
-+++ b/pkgs/desktops/lomiri/applications/lomiri-camera-app/default.nix
-@@ -2,7 +2,6 @@
-   stdenv,
-   lib,
-   fetchFromGitLab,
--  fetchpatch,
-   gitUpdater,
-   nixosTests,
-   cmake,
-@@ -29,95 +28,15 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lomiri-camera-app";
--  version = "4.0.6";
-+  version = "4.0.7";
- 
-   src = fetchFromGitLab {
-     owner = "ubports";
-     repo = "development/apps/lomiri-camera-app";
--    rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-93skB614T9RcMhYfeCDjV+JLYoJocylk32uzdcQ4I8Q=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-x0hxOGPIxzQdwzb8f4wvllAW1hJ5lyR4qYvyX96RMoA=";
-   };
- 
--  patches = [
--    # Remove when version > 4.0.6
--    (fetchpatch {
--      name = "0001-lomiri-camera-app-Stop using qt5_use_modules.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/commit/567f983e59cc412c9e1951f78f0809c6faebd3a6.patch";
--      hash = "sha256-peP3c7XqpjGcdVG5zLKTcZPUPVz9Tu8tVBPaLVc5vWE=";
--    })
--
--    # Fix GNUInstallDirs usage
--    # Remove when https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/merge_requests/205 merged & in release
--    (fetchpatch {
--      name = "0002-lomiri-camera-app-GNUInstallDirs.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/commit/76fbccd627bdbf30e4f3a736d1821e25f1cf45a7.patch";
--      hash = "sha256-qz/2Df84e5+T8zQANb2Bl4dwoI10Z3blAlNI9ODavSw=";
--    })
--
--    # Call i18n.bindtextdomain with correct locale path
--    # Remove when https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/merge_requests/206 merged & in release
--    (fetchpatch {
--      name = "0003-lomiri-camera-app-bindtextdomain.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/commit/9250b79f85218b561dce07030a2920d5443ac4ba.patch";
--      hash = "sha256-vCE64sxpin68Ks/hu1LWuOT5eZWozPPKqYR2GcsriPg=";
--    })
--
--    # Fix doubled DESTINATION
--    # Remove when https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/merge_requests/207 merged & in release
--    (fetchpatch {
--      name = "0004-lomiri-camera-app-bindtextdomain.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/commit/4af85daccac0904cbb0cfb08e592d9ab1d745d6d.patch";
--      hash = "sha256-PCGwQ6rAyrBeAefTe1ciod+R4tbJk+D76g9fH4PoTlg=";
--    })
--
--    # Use pkg-config to find QZXing
--    # Remove when https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/merge_requests/208 merged & in release
--    (fetchpatch {
--      name = "0005-lomiri-camera-app-QZXing-pkg-config.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/commit/e79a10ca236ef5ed0af328786dbaef281e2c120b.patch";
--      hash = "sha256-dC6a6IjpPez+asKdTB885rAEN+mqtP7uYpicz/4hRSM=";
--    })
--
--    # Make testing optional
--    # Remove when https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/merge_requests/209 merged & in release
--    (fetchpatch {
--      name = "0006-lomiri-camera-app-BUILD_TESTING.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/commit/e3ec58327ffc25c565cf8c28d09adc09c4067b23.patch";
--      hash = "sha256-U5r3+218Cx4T0iF7nm2Mfhlr+4dn7ptPfgsxZrIUJHQ=";
--    })
--
--    # Fix translation of window title
--    # Remove when https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/merge_requests/211 merged & in release
--    (fetchpatch {
--      name = "0007-lomiri-camera-app-title-translation.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/commit/43f0018158f65fe81f50e7860d8af2e469785434.patch";
--      hash = "sha256-7qFqps488B2d1wp79kFyUDR1FzE1Q9QMIOFFa/astHU=";
--    })
--
--    # Make barcode reader's icons SVGs and fix icon installations
--    # Remove when https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/merge_requests/210 merged & in release
--    (fetchpatch {
--      name = "0011-lomiri-camera-app-camera-icon-installation-fix.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/commit/48ebaffc1f589569387127e953b0995451580cc1.patch";
--      hash = "sha256-nq5iCTHCUzEj/38hCIaqhzUX7ABVkSAeB5hEzZfIX7A=";
--    })
--    (fetchpatch {
--      name = "0012-lomiri-camera-app-splash-icon-location-fix.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/commit/6c96eade82d6d812aa605bc45a5ff06ed3a2aeff.patch";
--      hash = "sha256-8QusJPyNO8ADx3Ce1y/thQAaXQa8XnnMvPrxyzx8oRk=";
--    })
--    (fetchpatch {
--      name = "0013-lomiri-camera-app-Vectorise-barcode-icons.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/commit/d5232590a02b535d24d9765d24ce5a066cc57724.patch";
--      hash = "sha256-sfSdzFFLof1dN/7KnerZOBoarubGcTxp7h9Ab6rGoV0=";
--    })
--    (fetchpatch {
--      name = "0014-lomiri-camera-app-barcode-icon-installation-fix.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/commit/a8718d6621a34aaf19aaaaea5dd31f401a652953.patch";
--      hash = "sha256-eiBliqk71aDmIMY6cn1J5cxmzlHMTtiYKeQ0cJuCNYA=";
--    })
--  ];
--
-   # We don't want absolute paths in dekstop files
-   postPatch = ''
-     substituteInPlace CMakeLists.txt \
-@@ -202,8 +121,6 @@ stdenv.mkDerivation (finalAttrs: {
-     mkdir -p $out/share/lomiri-app-launch/splash
-     ln -s $out/share/lomiri-camera-app/assets/lomiri-camera-app-splash.svg $out/share/lomiri-app-launch/splash/lomiri-camera-app.svg
-     ln -s $out/share/lomiri-camera-app/assets/lomiri-barcode-reader-app-splash.svg $out/share/lomiri-app-launch/splash/lomiri-barcode-reader-app.svg
--
--    install -Dm644 ../camera-contenthub.json $out/share/lomiri-content-hub/peers/lomiri-camera-app
-   '';
- 
-   dontWrapGApps = true;
+       a) To temporarily allow packages that are unsupported for this system, you can use an environment variable
+          for a single invocation of the nix tools.
+
+            $ export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
+
+          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
+                then pass `--impure` in order to allow use of environment variables.
+
+       b) For `nixos-rebuild` you can set
+         { nixpkgs.config.allowUnsupportedSystem = true; }
+       in configuration.nix to override this.
+
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+         { allowUnsupportedSystem = true; }
+       to ~/.config/nixpkgs/config.nix.
+```
+with this change it can be compiled properly:
+```
+ ➜ nix eval -f. rust-hypervisor-firmware
+/nix/store/b0hlzbvj8wyrpxavb1jxww6c4v674wsa-rust-hypervisor-firmware-x86_64-elf-0.4.2.drv
+```
+Motivated by #377247
+
+cc @astro
+
+Reviewer note: to successful test this you must cherry-pick #378694
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379671
+base-commit: 6b2017ed577f40e7cc6857d95f48044a6bc5f4be

@@ -1,53 +1,42 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/96] python313Packages.pyheos: 1.0.0 -> 1.0.1 (#379000)
-Date: Wed, 05 Feb 2025 19:51:09 +0000
-Message-ID: <379685.patch.8bec60c885e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/96] python312Packages.pypck: 0.8.3 -> 0.8.5 (#379567)
+Date: Wed, 05 Feb 2025 19:51:10 +0000
+Message-ID: <379685.patch.481407fba4e8@nixpkgs.nixlore.dev>
 In-Reply-To: <379685@nixpkgs.nixlore.dev>
 References: <379685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/8bec60c885e6be834b18ab632270623586e6c5fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/481407fba4e80b3072fbc0d3c1c8c655cdba9e3d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/andrewsayre/pyheos/releases/tag/1.0.1
+https://github.com/alengwenus/pypck/releases/tag/0.8.4
+https://github.com/alengwenus/pypck/releases/tag/0.8.5
 ---
- pkgs/development/python-modules/pyheos/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pypck/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyheos/default.nix b/pkgs/development/python-modules/pyheos/default.nix
-index 922a7ff325dd..3f71351530e4 100644
---- a/pkgs/development/python-modules/pyheos/default.nix
-+++ b/pkgs/development/python-modules/pyheos/default.nix
-@@ -5,18 +5,19 @@
-   setuptools,
-   pytest-asyncio,
-   pytestCheckHook,
-+  syrupy,
- }:
+diff --git a/pkgs/development/python-modules/pypck/default.nix b/pkgs/development/python-modules/pypck/default.nix
+index ca6db58defda..78c86a951be2 100644
+--- a/pkgs/development/python-modules/pypck/default.nix
++++ b/pkgs/development/python-modules/pypck/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "pyheos";
--  version = "1.0.0";
-+  version = "1.0.1";
+   pname = "pypck";
+-  version = "0.8.3";
++  version = "0.8.5";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "andrewsayre";
-     repo = "pyheos";
+   disabled = pythonOlder "3.11";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "alengwenus";
+     repo = "pypck";
      tag = version;
--    hash = "sha256-0td3Xv2BwOwcuU0ZlPA86eQd326vRjB7UMysN/RGjMU=";
-+    hash = "sha256-2hrWK3nRFnRtv4dfXXELOxKwttG9Oo2I2+eSXcfgUi8=";
+-    hash = "sha256-5MfWFtCIGRHO68dGKDmf++2yWA/wcK3JlM+4o5HKuE8=";
++    hash = "sha256-0CoADS76Ed2ICc8Y/LvtRhbG7mFQDWBsNQAnIUGK8m0=";
    };
  
-   build-system = [ setuptools ];
-@@ -24,6 +25,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     pytest-asyncio
-     pytestCheckHook
-+    syrupy
-   ];
- 
-   disabledTests = [
+   postPatch = ''

@@ -1,63 +1,49 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.cyclopts: 3.4.1 -> 3.5.0
-Date: Wed, 05 Feb 2025 11:01:56 +0000
-Message-ID: <379562.c2636413592@nixpkgs.nixlore.dev>
-In-Reply-To: <379562@nixpkgs.nixlore.dev>
-References: <379562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] traefik: fix eval for 24.11 Go tooling
+Date: Wed, 05 Feb 2025 11:09:50 +0000
+Message-ID: <379573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379562#issuecomment-2636413592
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379573
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+See https://github.com/NixOS/nixpkgs/pull/376994#issuecomment-2636418795
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+CC @Ma27
 
-Command: `nixpkgs-review pr 379562`
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :x: 6 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python313Packages.enaml
-- python313Packages.enaml.dist
-- python313Packages.enamlx
-- python313Packages.enamlx.dist
-- python313Packages.pegen
-- python313Packages.pegen.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 29 packages built:
-
-- flexget
-- flexget.dist
-- home-assistant-component-tests.led_ble
-- python312Packages.cyclopts
-- python312Packages.cyclopts.dist
-- python312Packages.habiticalib
-- python312Packages.habiticalib.dist
-- python312Packages.led-ble
-- python312Packages.led-ble.dist
-- python312Packages.mitogen
-- python312Packages.mitogen.dist
-- python312Packages.snakeviz
-- python312Packages.snakeviz.dist
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
-- python313Packages.cyclopts
-- python313Packages.cyclopts.dist
-- python313Packages.habiticalib
-- python313Packages.habiticalib.dist
-- python313Packages.led-ble
-- python313Packages.led-ble.dist
-- python313Packages.mitogen
-- python313Packages.mitogen.dist
-- python313Packages.snakeviz
-- python313Packages.snakeviz.dist
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
-- xeol
-- zdns
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379573
+base-commit: 0a9533e00b72a74d4c69cf1dbb36d5cac7477ea7

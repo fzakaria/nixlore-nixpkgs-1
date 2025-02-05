@@ -1,15 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-review: 3.0.1 -> 3.1.0
-Date: Wed, 05 Feb 2025 10:33:33 +0000
-Message-ID: <379436.merged.1738751613@nixpkgs.nixlore.dev>
-In-Reply-To: <379436@nixpkgs.nixlore.dev>
-References: <379436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiotankerkoenig: 0.4.2 -> 0.5.0
+Date: Wed, 05 Feb 2025 10:33:53 +0000
+Message-ID: <379555.c2636349207@nixpkgs.nixlore.dev>
+In-Reply-To: <379555@nixpkgs.nixlore.dev>
+References: <379555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379436
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379555#issuecomment-2636349207
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff7993f63d07ad57f1ab4bc40fa281c4ad7c14e4.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379555`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.tankerkoenig
+- python312Packages.aiotankerkoenig
+- python312Packages.aiotankerkoenig.dist
+- python313Packages.aiotankerkoenig
+- python313Packages.aiotankerkoenig.dist

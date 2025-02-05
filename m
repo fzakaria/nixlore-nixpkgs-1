@@ -1,126 +1,51 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nushell: 0.101.0 -> 0.102.0
-Date: Wed, 05 Feb 2025 14:27:00 +0000
-Message-ID: <379627.patch.9472de43946f@nixpkgs.nixlore.dev>
-In-Reply-To: <379627@nixpkgs.nixlore.dev>
-References: <379627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python312Packages.docling-core: add semchunk dependency
+Date: Wed, 05 Feb 2025 14:32:06 +0000
+Message-ID: <379628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379627/commits/9472de43946f312ab6c82ea25c416217c025c3db
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379628
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
----
- pkgs/shells/nushell/default.nix           | 6 +++---
- pkgs/shells/nushell/plugins/gstat.nix     | 2 +-
- pkgs/shells/nushell/plugins/highlight.nix | 6 +++---
- pkgs/shells/nushell/plugins/polars.nix    | 6 ++++--
- pkgs/shells/nushell/plugins/query.nix     | 2 +-
- 5 files changed, 12 insertions(+), 10 deletions(-)
+- **python312Packages.sphinxcontrib-images: init at 0.9.4**
+- **python312Packages.sphinx-versions: init at 1.1.3**
+- **python312Packages.mpire: init at 2.10.2**
+- **python312Packages.semchunk: init at 3.0.1**
+- **python312Packages.docling-core: add semchunk dependency**
 
-diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
-index 1645caebff22..f0f6a57d640b 100644
---- a/pkgs/shells/nushell/default.nix
-+++ b/pkgs/shells/nushell/default.nix
-@@ -22,7 +22,7 @@
- }:
- 
- let
--  version = "0.101.0";
-+  version = "0.102.0";
- in
- 
- rustPlatform.buildRustPackage {
-@@ -33,11 +33,11 @@ rustPlatform.buildRustPackage {
-     owner = "nushell";
-     repo = "nushell";
-     tag = version;
--    hash = "sha256-Ptctp2ECypmSd0BHa6l09/U7wEjtLsvRSQV/ISz9+3w=";
-+    hash = "sha256-ISiixFQ2m++WKX66SnvF1VZpgYJjgchRWSlo/Cp/Ybs=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-88qcDlIukhpaUJ1vl1v8KMzj4XaYvATxlU+BOMZu6tk=";
-+  cargoHash = "sha256-3cmNlCTawMUpr6kSyT/YZzC717FoXkF0uTeE/D8BSFM=";
- 
-   nativeBuildInputs =
-     [ pkg-config ]
-diff --git a/pkgs/shells/nushell/plugins/gstat.nix b/pkgs/shells/nushell/plugins/gstat.nix
-index 495956961d14..b7b08e512c9a 100644
---- a/pkgs/shells/nushell/plugins/gstat.nix
-+++ b/pkgs/shells/nushell/plugins/gstat.nix
-@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage rec {
-   pname = "nushell_plugin_gstat";
-   inherit (nushell) version src;
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-88qcDlIukhpaUJ1vl1v8KMzj4XaYvATxlU+BOMZu6tk=";
-+  cargoHash = "sha256-3cmNlCTawMUpr6kSyT/YZzC717FoXkF0uTeE/D8BSFM=";
- 
-   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
-   buildInputs = [ openssl ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ Security ];
-diff --git a/pkgs/shells/nushell/plugins/highlight.nix b/pkgs/shells/nushell/plugins/highlight.nix
-index 59f8fa3a6622..90d5dac530a5 100644
---- a/pkgs/shells/nushell/plugins/highlight.nix
-+++ b/pkgs/shells/nushell/plugins/highlight.nix
-@@ -11,18 +11,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "nushell_plugin_highlight";
--  version = "1.4.2+0.101.0";
-+  version = "1.4.3+0.102.0";
- 
-   src = fetchFromGitHub {
-     repo = "nu-plugin-highlight";
-     owner = "cptpiepmatz";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-YE8O3KL0SSu6FYFyMCNpyd4WLefVQP7FSNr82D+Jwqs=";
-+    hash = "sha256-0gKwk5YGysKWAFZdUAWzw3wiCvzF43N9f5Bj5NnDTJ4=";
-     fetchSubmodules = true;
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-yZPiDz5BMZqXD3MM8OHKwv1WgoFEmtoQZqzSogVoMnQ=";
-+  cargoHash = "sha256-Z7fTKMZacNTRrcwJNb8kiH5G8irITQMNpt+pcskDbKQ=";
- 
-   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-diff --git a/pkgs/shells/nushell/plugins/polars.nix b/pkgs/shells/nushell/plugins/polars.nix
-index f724765c2436..cbe03c0e66ba 100644
---- a/pkgs/shells/nushell/plugins/polars.nix
-+++ b/pkgs/shells/nushell/plugins/polars.nix
-@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage rec {
-   inherit (nushell) version src;
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-88qcDlIukhpaUJ1vl1v8KMzj4XaYvATxlU+BOMZu6tk=";
-+  cargoHash = "sha256-3cmNlCTawMUpr6kSyT/YZzC717FoXkF0uTeE/D8BSFM=";
- 
-   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
-   buildInputs =
-@@ -27,7 +27,9 @@ rustPlatform.buildRustPackage rec {
-   cargoBuildFlags = [ "--package nu_plugin_polars" ];
- 
-   checkPhase = ''
--    cargo test --manifest-path crates/nu_plugin_polars/Cargo.toml
-+    # test failed without enough columns
-+    cargo test --manifest-path crates/nu_plugin_polars/Cargo.toml -- \
-+      --skip=dataframe::command::core::to_repr::test::test_examples
-   '';
- 
-   passthru.updateScript = nix-update-script {
-diff --git a/pkgs/shells/nushell/plugins/query.nix b/pkgs/shells/nushell/plugins/query.nix
-index a9b0a7d7742b..68e3ca819412 100644
---- a/pkgs/shells/nushell/plugins/query.nix
-+++ b/pkgs/shells/nushell/plugins/query.nix
-@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage rec {
-   pname = "nushell_plugin_query";
-   inherit (nushell) version src;
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-88qcDlIukhpaUJ1vl1v8KMzj4XaYvATxlU+BOMZu6tk=";
-+  cargoHash = "sha256-3cmNlCTawMUpr6kSyT/YZzC717FoXkF0uTeE/D8BSFM=";
- 
-   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
-   buildInputs =
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379628
+base-commit: 32fbeb51744b78d8827f26c1a4c5bdf385e73686

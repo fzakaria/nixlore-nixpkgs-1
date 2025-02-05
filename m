@@ -1,27 +1,15 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "Pleune" <Pleune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.color: 0.2.0 -> 0.3.0
-Date: Wed, 05 Feb 2025 13:49:59 +0000
-Message-ID: <378550.rc1942980849@nixpkgs.nixlore.dev>
-In-Reply-To: <378550.rc1938824774@nixpkgs.nixlore.dev>
-References: <378550@nixpkgs.nixlore.dev> <378550.rc1938824774@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libuv
+Date: Wed, 05 Feb 2025 15:56:37 +0000
+Message-ID: <378438.closed.1738770997@nixpkgs.nixlore.dev>
+In-Reply-To: <378438@nixpkgs.nixlore.dev>
+References: <378438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378550#discussion_r1942980849
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378438
+X-GitHub-Login: Pleune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/color/default.nix b/pkgs/development/ocaml-modules/color/default.nix
-> @@ -1,30 +1,36 @@
-> [...]
->  }:
->  
->  buildDunePackage rec {
->    pname = "color";
-> -  version = "0.2.0";
-> +  version = "0.3.0";
->  
->    useDune2 = true;
-
-Thank you for pointing out, I have fixed it.
+Closed.

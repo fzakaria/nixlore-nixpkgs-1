@@ -1,24 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqitchSqlite: init at 1.5.0
-Date: Wed, 05 Feb 2025 19:08:22 +0000
-Message-ID: <378734.rc1943525818@nixpkgs.nixlore.dev>
-In-Reply-To: <378734.patch.62313ff35fb3@nixpkgs.nixlore.dev>
-References: <378734@nixpkgs.nixlore.dev> <378734.patch.62313ff35fb3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages: git -> 21.0.0, init 20.1.0-rc1
+Date: Wed, 05 Feb 2025 19:13:31 +0000
+Message-ID: <378713.rc1943536665@nixpkgs.nixlore.dev>
+In-Reply-To: <378713.patch.06f4e972efa3@nixpkgs.nixlore.dev>
+References: <378713@nixpkgs.nixlore.dev> <378713.patch.06f4e972efa3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378734#discussion_r1943525818
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378713#discussion_r1943536665
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11104,6 +11104,10 @@ with pkgs;
->      postgresqlSupport = true;
->    }).overrideAttrs { pname = "sqitch-pg"; };
->  
-> +  sqitchSqlite = (callPackage ../development/tools/misc/sqitch {
-> +    sqliteSupport = true;
-> +  }).overrideAttrs { pname = "sqitch-sqlite"; };
+> diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
+> @@ -507,9 +517,11 @@ let
+> [...]
+> -        patches = builtins.filter
+> -          # Crude method to drop polly patches if present, they're not needed for tblgen.
+> -          (p: (!lib.hasInfix "-polly" p)) tools.libllvm.patches;
+> +        patches =
+> +          builtins.filter
+> +            # Crude method to drop polly patches if present, they're not needed for tblgen.
+> +            (p: (!lib.hasInfix "-polly" p))
+> +            tools.libllvm.patches;
 
-I don't see a point in having 3 of those. Why not just do sqitchFull and sqitch?
+What changed here? Did it just get reformatted? If so, can that please be a separate commit so this is easier to review?

@@ -1,15 +1,15 @@
-From: "charlieegan3" <charlieegan3@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] open-policy-agent: 0.70.0 -> 1.1.0, matrix-authentication-service: 0.12.0 -> 0.13.0
-Date: Wed, 05 Feb 2025 16:42:34 +0000
-Message-ID: <374272.c2637457918@nixpkgs.nixlore.dev>
-In-Reply-To: <374272@nixpkgs.nixlore.dev>
-References: <374272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv: fix extras;google;auto
+Date: Wed, 05 Feb 2025 20:59:42 +0000
+Message-ID: <374102.merged.1738789182@nixpkgs.nixlore.dev>
+In-Reply-To: <374102@nixpkgs.nixlore.dev>
+References: <374102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374272#issuecomment-2637457918
-X-GitHub-Login: charlieegan3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374102
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Happy to 🙂 - hope that looks better now?
+Merged into master as 7d50f101e51991cdb2d5ca9f8eab28383c565ae6.

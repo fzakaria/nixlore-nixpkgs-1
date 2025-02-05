@@ -1,12 +1,12 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nixpkgs: use type-checking to enforce buildPlatform & hostPlatform restrictions & restore `hostPlatform == buildPlatform` support
-Date: Wed, 05 Feb 2025 17:47:28 +0000
-Message-ID: <379411.rc1943403351@nixpkgs.nixlore.dev>
+Date: Wed, 05 Feb 2025 17:51:22 +0000
+Message-ID: <379411.rc1943411795@nixpkgs.nixlore.dev>
 In-Reply-To: <379411.rc1941879390@nixpkgs.nixlore.dev>
 References: <379411@nixpkgs.nixlore.dev> <379411.rc1941879390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379411#discussion_r1943403351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379411#discussion_r1943411795
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,10 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +        else
 > +          buildPlatform;
 
-> To be able to follow through on my first try, you'd need to make sure that nobody passes elaborated systems into those options
+If it's helpful, I could implement this as a standalone PR without your wider changes? 
 
-Ah, yeah. I think that's roughly what I had in mind:
+That could either be merged before you re-apply your changes or it could be cherry-picked into your changes, as appropriate.
 
-1. Use option-type's `check` to reject elaborated platform definitions
-2. Use option's `apply` to enforce write-only and/or return the _actual_ `pkgs.stdenv.hostPlatform`
-3. Use `rawValue` and/or manual definition merging to bypass the `apply` internally
+Otherwise, I can just review whatever you come up with.

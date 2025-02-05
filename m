@@ -1,61 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "aqxa1" <aqxa1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.ua-parser: 1.0.0 -> 1.0.1
-Date: Wed, 05 Feb 2025 05:55:47 +0000
-Message-ID: <379497.c2635767283@nixpkgs.nixlore.dev>
-In-Reply-To: <379497@nixpkgs.nixlore.dev>
-References: <379497@nixpkgs.nixlore.dev>
+Subject: kvmfr: No longer compiles with kernel 6.13 due to MODULE_IMPORT_NS change
+Date: Wed, 05 Feb 2025 06:00:05 +0000
+Message-ID: <379503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379497#issuecomment-2635767283
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379503
+X-GitHub-Login: aqxa1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fix: https://github.com/gnif/LookingGlass/pull/1149
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Apparently, there are no compatibility issues for any older kernels supported by the module either.
 
-Command: `nixpkgs-review pr 379497`
+I tried applying the patch myself but couldn't get it to apply cleanly.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 36 packages built:
-
-- authentik
-- fittrackee
-- fittrackee.dist
-- lacus
-- lacus.dist
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
-- pretix
-- pretix.dist
-- python312Packages.discum
-- python312Packages.discum.dist
-- python312Packages.django-sesame
-- python312Packages.django-sesame.dist
-- python312Packages.lacuscore
-- python312Packages.lacuscore.dist
-- python312Packages.ua-parser
-- python312Packages.ua-parser-builtins
-- python312Packages.ua-parser-builtins.dist
-- python312Packages.ua-parser.dist
-- python312Packages.user-agents
-- python312Packages.user-agents.dist
-- python313Packages.discum
-- python313Packages.discum.dist
-- python313Packages.django-sesame
-- python313Packages.django-sesame.dist
-- python313Packages.ua-parser
-- python313Packages.ua-parser-builtins
-- python313Packages.ua-parser-builtins.dist
-- python313Packages.ua-parser.dist
-- python313Packages.user-agents
-- python313Packages.user-agents.dist
-- weblate
-- weblate.dist
-- weblate.static
+GitHub: https://github.com/NixOS/nixpkgs/issues/379503

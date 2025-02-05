@@ -1,15 +1,15 @@
-From: "Nobody-alias-N" <Nobody-alias-N@users.noreply.github.com>
+From: "Andy3153" <Andy3153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: bluez
-Date: Wed, 05 Feb 2025 17:16:24 +0000
-Message-ID: <377945.c2637547721@nixpkgs.nixlore.dev>
+Date: Wed, 05 Feb 2025 18:27:45 +0000
+Message-ID: <377945.c2637706474@nixpkgs.nixlore.dev>
 In-Reply-To: <377945@nixpkgs.nixlore.dev>
 References: <377945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377945#issuecomment-2637547721
-X-GitHub-Login: Nobody-alias-N
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377945#issuecomment-2637706474
+X-GitHub-Login: Andy3153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix merged #377833
+Problem resolved itself to me a day or two ago, but, that's good

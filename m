@@ -1,46 +1,33 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/27] rr: fix build w/ glibc-2.42
-Date: Wed, 05 Feb 2025 08:58:17 +0000
-Message-ID: <379542.patch.f9cc409c450e@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/27] gccNGPackages_15: 15.1.0 -> 15.2.0, fix build w/ glibc-2.42
+Date: Wed, 05 Feb 2025 08:58:18 +0000
+Message-ID: <379542.patch.823f64e01fbd@nixpkgs.nixlore.dev>
 In-Reply-To: <379542@nixpkgs.nixlore.dev>
 References: <379542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379542/commits/f9cc409c450ed934f0301a2534d6b1a01aa90c69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379542/commits/823f64e01fbd6b005b177e31331d8262bdff3d4a
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing Hydra build: https://hydra.nixos.org/build/308527220
+To fix build with glibc-2.42.
+Failing Hydra build: https://hydra.nixos.org/build/308474067
 ---
- pkgs/development/tools/analysis/rr/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/compilers/gcc/ng/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/analysis/rr/default.nix b/pkgs/development/tools/analysis/rr/default.nix
-index eade75043d16..d704b9b9b8fb 100644
---- a/pkgs/development/tools/analysis/rr/default.nix
-+++ b/pkgs/development/tools/analysis/rr/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   bash,
-   capnproto,
-   cmake,
-@@ -28,6 +29,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-o+HXrgGXdsvjlNh70qsXRtp2yXOiZIT30ejfs1KEaqE=";
-   };
+diff --git a/pkgs/development/compilers/gcc/ng/default.nix b/pkgs/development/compilers/gcc/ng/default.nix
+index a205ab6a055a..c849367aa1fc 100644
+--- a/pkgs/development/compilers/gcc/ng/default.nix
++++ b/pkgs/development/compilers/gcc/ng/default.nix
+@@ -14,7 +14,7 @@
+ }@packageSetArgs:
+ let
+   versions = {
+-    "15.1.0".officialRelease.sha256 = "sha256-4rCewhZg8B/s/7cV4BICZSFpQ/A40OSKmGhxPlTwbOo=";
++    "15.2.0".officialRelease.sha256 = "sha256-Q4/ZloJrDIJIWinaA6ctcdbjVBqD7HAt9Ccfb+Al0k4=";
+   }
+   // gccVersions;
  
-+  patches = [
-+    # fix build w/ glibc-2.42
-+    (fetchpatch {
-+      url = "https://github.com/rr-debugger/rr/commit/6251648873b9e1ed23536beebbaa5d6fead3d5be.patch";
-+      hash = "sha256-k+jeGUJyybYq3GF2zIhpDF8NT66Buq6nztUbh28qVD8=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace src/Command.cc --replace '_BSD_SOURCE' '_DEFAULT_SOURCE'
-     patchShebangs src

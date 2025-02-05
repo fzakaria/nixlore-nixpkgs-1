@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] laurel: 0.6.4 -> 0.6.5
-Date: Wed, 05 Feb 2025 15:51:24 +0000
-Message-ID: <378596.merged.1738770684@nixpkgs.nixlore.dev>
-In-Reply-To: <378596@nixpkgs.nixlore.dev>
-References: <378596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aioautomower: 2025.1.0 -> 2025.1.1
+Date: Wed, 05 Feb 2025 16:10:04 +0000
+Message-ID: <378577.merged.1738771804@nixpkgs.nixlore.dev>
+In-Reply-To: <378577@nixpkgs.nixlore.dev>
+References: <378577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378596
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378577
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b32db9beea91e2f2aaf88f79e837dcd0f2df4da6.
+Merged into home-assistant as 0916cebb94ce87d465db29f458cb25dac9462f5c.

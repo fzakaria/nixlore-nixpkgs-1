@@ -1,17 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "RadxaYuntian" <RadxaYuntian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/k3s: add `autoDeployCharts` option and use systemd-tmpfiles for content activation
-Date: Tue, 04 Feb 2025 16:50:59 +0000
-Message-ID: <374017.r2593478704@nixpkgs.nixlore.dev>
-In-Reply-To: <374017@nixpkgs.nixlore.dev>
-References: <374017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armTrustedFirmwareTools: 2.10.0 -> 2.12.0
+Date: Wed, 05 Feb 2025 02:07:27 +0000
+Message-ID: <373685.c2635541313@nixpkgs.nixlore.dev>
+In-Reply-To: <373685@nixpkgs.nixlore.dev>
+References: <373685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374017#pullrequestreview-2593478704
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373685#issuecomment-2635541313
+X-GitHub-Login: RadxaYuntian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+We might be able to cherry-pick from here: https://github.com/Tow-Boot/Tow-Boot/commit/fea8c457e9f5fdb19ee2f7ee0bf7e7b280baae72

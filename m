@@ -1,37 +1,26 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Anhsirkz" <Anhsirkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: add an extraPackages option
-Date: Wed, 05 Feb 2025 11:11:41 +0000
-Message-ID: <371084.rc1942679256@nixpkgs.nixlore.dev>
-In-Reply-To: <371084.patch.7cd6171d76ed@nixpkgs.nixlore.dev>
-References: <371084@nixpkgs.nixlore.dev> <371084.patch.7cd6171d76ed@nixpkgs.nixlore.dev>
+Subject: Re: Nix-env not working as expected; might be broken?
+Date: Wed, 05 Feb 2025 22:16:36 +0000
+Message-ID: <371239.c2638163981@nixpkgs.nixlore.dev>
+In-Reply-To: <371239@nixpkgs.nixlore.dev>
+References: <371239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371084#discussion_r1942679256
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371239#issuecomment-2638163981
+X-GitHub-Login: Anhsirkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -1072,7 +1081,16 @@ in {
-> [...]
-> +            PATH = lib.makeBinPath (
-> +              [
-> +                "/run/wrappers"
-> +                "/nix/var/nix/profiles/default"
-> +                "/run/current-system/sw"
-> +                "/usr"
-> +                "" # adds "/bin" to PATH
-> +              ]
+The script `curl --proto '=https' --tlsv1.2 -sSf -L https://github.com/NixOS/nix/raw/master/scripts/sequoia-nixbld-user-migration.sh | bash -` from
+https://github.com/NixOS/nix/issues/10892 Did *not* work.
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.3.0, macOS 15.3`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.23.0`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `~/.nix-defexpr/channels/nixpkgs`
 
-What I meant with
-
-> but I'd very much prefer to have one of extraPackages or systemPackages for that.
-
-was to either use these paths xor extraPackages for everything.
-
-Given we have an agreement to go for extraPackages, I'd suggest:
-
-* we add a warning to the release notes about the removal of these paths in 25.11 (to the 25.05 release notes)
-* remove this section again
-* and use `extraPackages` everywhere, as mentioned above.
+I updated my computer to a newer version of MacOS.
+Notice the change in `sandbox` and `multi-user?` after running the  script ?!

@@ -1,20 +1,18 @@
-From: "aqxa1" <aqxa1@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kvmfr: No longer compiles with kernel 6.13 due to MODULE_IMPORT_NS change
-Date: Wed, 05 Feb 2025 06:00:05 +0000
-Message-ID: <379503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.js_of_ocaml-ppx: 5.9.1 -> 6.0.0
+Date: Wed, 05 Feb 2025 06:00:19 +0000
+Message-ID: <379236.r2594701640@nixpkgs.nixlore.dev>
+In-Reply-To: <379236@nixpkgs.nixlore.dev>
+References: <379236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379503
-X-GitHub-Login: aqxa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379236#pullrequestreview-2594701640
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix: https://github.com/gnif/LookingGlass/pull/1149
+Changes requested.
 
-Apparently, there are no compatibility issues for any older kernels supported by the module either.
-
-I tried applying the patch myself but couldn't get it to apply cleanly.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/379503
+This PR is SPAM
+(duplicate of #379238).

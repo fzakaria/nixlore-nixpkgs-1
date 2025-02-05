@@ -1,17 +1,23 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.22.1177 -> 0.22.1310
-Date: Tue, 04 Feb 2025 14:14:41 +0000
-Message-ID: <373319.r2592997017@nixpkgs.nixlore.dev>
-In-Reply-To: <373319@nixpkgs.nixlore.dev>
-References: <373319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet: implement autoPatchcilHook
+Date: Wed, 05 Feb 2025 13:15:32 +0000
+Message-ID: <373107.rc1942927463@nixpkgs.nixlore.dev>
+In-Reply-To: <373107@nixpkgs.nixlore.dev>
+References: <373107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373319#pullrequestreview-2592997017
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373107#discussion_r1942927463
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+> @@ -193,6 +192,9 @@ let
+>          toString dotnet-runtime.__propagatedSandboxProfile
+>        );
+>  
+> +      # Implicit autoPatchcilHook compatibility
+> +      autoPatchcilRuntimeId = args.autoPatchcilRuntimeId or hostRuntimeId;
 
-Reviewed-by: purcell <purcell@users.noreply.github.com>
+Can we make the hook default to `dotnetRuntimeIds`?  That should avoid the mass rebuild.

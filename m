@@ -1,23 +1,29 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "sokai" <sokai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] getdns: add option to compile for stub mode only
-Date: Wed, 05 Feb 2025 19:34:40 +0000
-Message-ID: <366065.rc1943561126@nixpkgs.nixlore.dev>
-In-Reply-To: <366065@nixpkgs.nixlore.dev>
-References: <366065@nixpkgs.nixlore.dev>
+Subject: Re: rustdesk-server: Can not set ENV variables
+Date: Wed, 05 Feb 2025 19:51:05 +0000
+Message-ID: <366549.c2637887826@nixpkgs.nixlore.dev>
+In-Reply-To: <366549@nixpkgs.nixlore.dev>
+References: <366549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366065#discussion_r1943561126
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366549#issuecomment-2637887826
+X-GitHub-Login: sokai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/stubby.nix b/nixos/modules/services/networking/stubby.nix
-> @@ -30,7 +30,7 @@ in {
->        settings = mkOption {
->          type = types.attrsOf settingsFormat.type;
->          example = lib.literalExpression ''
-> -          pkgs.stubby.passthru.settingsExample // {
-> +          (builtins.fromJSON (builtins.readFile pkgs.stubby.stubbyExampleJson)) // {
+Thank you @gaelreyrol !
 
-Isn't this an IFD?
+I switched my config from:
+
+`systemd.services.rustdesk-signal.serviceConfig.Environment = "ALWAYS_USE_RELAY=Y";`
+
+to [`systemd.services.<name>.environment`](https://search.nixos.org/options?channel=24.11&show=systemd.services.<name>.environment):
+
+`systemd.services.rustdesk-signal.environment.ALWAYS_USE_RELAY = "Y";`
+
+and it worked (too). I got the positive log output
+
+`Feb 05 19:45:36 host hbbs[1943400]: [2025-02-05 19:45:36.430267 +00:00] INFO [src/rendezvous_server.rs:153] ALWAYS_USE_RELAY=Y`
+
+_#welldone_ + BR

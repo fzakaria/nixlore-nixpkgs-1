@@ -1,27 +1,17 @@
-From: "DaRacci" <DaRacci@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boxflat: init at 1.27.1
-Date: Wed, 05 Feb 2025 03:32:25 +0000
-Message-ID: <375229.rc1942198727@nixpkgs.nixlore.dev>
-In-Reply-To: <375229.rc1941819837@nixpkgs.nixlore.dev>
-References: <375229@nixpkgs.nixlore.dev> <375229.rc1941819837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] valhalla: 3.4.0 -> 3.5.1
+Date: Wed, 05 Feb 2025 08:15:21 +0000
+Message-ID: <375449.c2636031120@nixpkgs.nixlore.dev>
+In-Reply-To: <375449@nixpkgs.nixlore.dev>
+References: <375449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375229#discussion_r1942198727
-X-GitHub-Login: DaRacci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375449#issuecomment-2636031120
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bo/boxflat/package.nix b/pkgs/by-name/bo/boxflat/package.nix
-> @@ -0,0 +1,118 @@
-> [...]
-> +    })
-> +  ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    homepage = "https://github.com/Lawstorant/boxflat";
-> +    description = "Boxflat for Moza Racing. Control your Moza gear settings!";
+> Running nixpkgs-review right now and I already see `python-branca` build failing (because of broken selenium update which will be fixed in next [python-updates](https://github.com/NixOS/nixpkgs/pull/375144) round).
 
-I've updated the description, I believe it should fit now.
+This issue is solved now. All linux builds are green in nixpkgs-unstable https://github.com/imincik/nix-utils/actions/runs/13151221904 .

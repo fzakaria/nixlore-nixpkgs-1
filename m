@@ -1,22 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: expose finalPackage
-Date: Wed, 05 Feb 2025 11:14:08 +0000
-Message-ID: <376818.rc1942682296@nixpkgs.nixlore.dev>
-In-Reply-To: <376818.patch.8688bb5ab042@nixpkgs.nixlore.dev>
-References: <376818@nixpkgs.nixlore.dev> <376818.patch.8688bb5ab042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgs/top-level: make package sets composable (reapply)
+Date: Wed, 05 Feb 2025 12:11:37 +0000
+Message-ID: <376988.c2636560255@nixpkgs.nixlore.dev>
+In-Reply-To: <376988@nixpkgs.nixlore.dev>
+References: <376988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376818#discussion_r1942682296
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376988#issuecomment-2636560255
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -305,6 +305,14 @@ in {
->        example = "php82";
->      };
->  
-> +    packageWithApps = mkOption {
+Yep, this PR should never have been merged without a release note. No matter how trivial, if it requires manual interference, then it should have notes.
 
-What about `finalPackage`? I think that clearly communicates the intent, that this is the package with all modifications, that gets used in the end.
+My flake broke in 3 different lines, and I would have to use GitHub :shit:-search to know why if I wasn't pinged. The assertion isn't enough, I saw people in random groups asking where did that error come from (since the backtrace points to a random place). Searching the assertion message in GH points to this PR right now, but in the future it will get lost between the high number of issues+PRs within this repo.

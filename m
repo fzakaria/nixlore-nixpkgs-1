@@ -1,34 +1,44 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 80/96] python313Packages.aiortsp: disable blocking tests
-Date: Wed, 05 Feb 2025 19:51:59 +0000
-Message-ID: <379685.patch.d625bf6357c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 81/96] python313Packages.homematicip: fix tests
+Date: Wed, 05 Feb 2025 19:52:00 +0000
+Message-ID: <379685.patch.5038de449c22@nixpkgs.nixlore.dev>
 In-Reply-To: <379685@nixpkgs.nixlore.dev>
 References: <379685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/d625bf6357c40bd3ed8bdb753f087c2ece12d48c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/5038de449c22d61a06e5ac4294ef815e259ce852
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiortsp/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/homematicip/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiortsp/default.nix b/pkgs/development/python-modules/aiortsp/default.nix
-index b55813c468b4..1b055e92b8e2 100644
---- a/pkgs/development/python-modules/aiortsp/default.nix
-+++ b/pkgs/development/python-modules/aiortsp/default.nix
-@@ -37,6 +37,11 @@ buildPythonPackage rec {
-     pytest-asyncio
+diff --git a/pkgs/development/python-modules/homematicip/default.nix b/pkgs/development/python-modules/homematicip/default.nix
+index b639e2f8e4da..70d4c492c761 100644
+--- a/pkgs/development/python-modules/homematicip/default.nix
++++ b/pkgs/development/python-modules/homematicip/default.nix
+@@ -10,7 +10,7 @@
+   pythonAtLeast,
+   pythonOlder,
+   pytest-aiohttp,
+-  pytest-asyncio,
++  pytest-asyncio_0_21,
+   requests,
+   setuptools,
+   setuptools-scm,
+@@ -48,8 +48,10 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     aiohttp-wsgi
+-    pytest-aiohttp
+-    pytest-asyncio
++    (pytest-aiohttp.override {
++      pytest-asyncio = pytest-asyncio_0_21;
++    })
++    pytest-asyncio_0_21
+     pytest7CheckHook
    ];
  
-+  disabledTestPaths = [
-+    # these tests get stuck, could be pytest-asyncio compat issue
-+    "tests/test_connection.py"
-+  ];
-+
-   pythonImportsCheck = [ "aiortsp" ];
- 
-   meta = with lib; {

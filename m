@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.cyclopts: 3.4.1 -> 3.5.0
-Date: Wed, 05 Feb 2025 21:31:54 +0000
-Message-ID: <379562.closed.1738791114@nixpkgs.nixlore.dev>
-In-Reply-To: <379562@nixpkgs.nixlore.dev>
-References: <379562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numix-icon-theme: 24.12.12 -> 25.01.31
+Date: Wed, 05 Feb 2025 21:41:36 +0000
+Message-ID: <379594.r2597031334@nixpkgs.nixlore.dev>
+In-Reply-To: <379594@nixpkgs.nixlore.dev>
+References: <379594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379594#pullrequestreview-2597031334
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

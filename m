@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-24.11] go_1_23: 1.23.5 -> 1.23.6
-Date: Wed, 05 Feb 2025 09:20:28 +0000
-Message-ID: <379546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_23: 1.23.5 -> 1.23.6
+Date: Wed, 05 Feb 2025 09:20:29 +0000
+Message-ID: <379420.c2636171547@nixpkgs.nixlore.dev>
+In-Reply-To: <379420@nixpkgs.nixlore.dev>
+References: <379420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379420#issuecomment-2636171547
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-24.11`, triggered by a label in #379420.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379546
-base-commit: a6a77a32c93a1c5321368f616327f5fc6527517b
+Successfully created backport PR for `staging-24.11`:
+- #379546

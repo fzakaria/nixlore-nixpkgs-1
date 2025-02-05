@@ -1,19 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-128-unwrapped: 128.6.0esr -> 128.6.1esr
-Date: Wed, 05 Feb 2025 12:31:24 +0000
-Message-ID: <379444.r2595570878@nixpkgs.nixlore.dev>
-In-Reply-To: <379444@nixpkgs.nixlore.dev>
-References: <379444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limesurvey: 6.6.5 -> 6.10.2
+Date: Wed, 05 Feb 2025 12:34:05 +0000
+Message-ID: <379337.c2636626776@nixpkgs.nixlore.dev>
+In-Reply-To: <379337@nixpkgs.nixlore.dev>
+References: <379337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379444#pullrequestreview-2595570878
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379337#issuecomment-2636626776
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Runs OK for me so far, NEWS look OK.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5178

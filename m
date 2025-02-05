@@ -1,76 +1,70 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/96] python313Packages.python-tado: 0.18.5 -> 0.18.6
-Date: Wed, 05 Feb 2025 19:51:15 +0000
-Message-ID: <379685.patch.9135874d8925@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/96] python313Packages.pyvesync: 2.1.15 -> 2.1.17
+Date: Wed, 05 Feb 2025 19:51:16 +0000
+Message-ID: <379685.patch.bce2e72b7acc@nixpkgs.nixlore.dev>
 In-Reply-To: <379685@nixpkgs.nixlore.dev>
 References: <379685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/9135874d89252a58faaf54e0e4c186d1e7add0bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/bce2e72b7acc410d00ccbfc64e7b8103946df36e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wmalgadey/PyTado/releases/tag/0.18.6
+https://github.com/webdjoe/pyvesync/releases/tag/2.1.16
+https://github.com/webdjoe/pyvesync/releases/tag/2.1.17
 ---
- .../python-modules/python-tado/default.nix    | 25 ++++++++++++++++---
- 1 file changed, 22 insertions(+), 3 deletions(-)
+ .../python-modules/pyvesync/default.nix       | 27 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-tado/default.nix b/pkgs/development/python-modules/python-tado/default.nix
-index 21c2a0046978..4f5e6b14ad6d 100644
---- a/pkgs/development/python-modules/python-tado/default.nix
-+++ b/pkgs/development/python-modules/python-tado/default.nix
-@@ -2,15 +2,18 @@
+diff --git a/pkgs/development/python-modules/pyvesync/default.nix b/pkgs/development/python-modules/pyvesync/default.nix
+index ec065d0d95d6..ff65cf8bfdb8 100644
+--- a/pkgs/development/python-modules/pyvesync/default.nix
++++ b/pkgs/development/python-modules/pyvesync/default.nix
+@@ -1,27 +1,36 @@
+ {
    lib,
    buildPythonPackage,
-   fetchFromGitHub,
-+  pytest-cov-stub,
-+  pytest-mock,
-   pytestCheckHook,
-   pythonOlder,
+-  fetchPypi,
++  fetchFromGitHub,
    requests,
-+  responses,
-   setuptools,
++  pytestCheckHook,
+   pythonOlder,
++  pyyaml,
++  setuptools,
  }:
  
  buildPythonPackage rec {
-   pname = "python-tado";
--  version = "0.18.5";
-+  version = "0.18.6";
-   pyproject = true;
+   pname = "pyvesync";
+-  version = "2.1.15";
+-  format = "setuptools";
++  version = "2.1.17";
++  pyproject = true;
  
-   disabled = pythonOlder "3.5";
-@@ -19,14 +22,30 @@ buildPythonPackage rec {
-     owner = "wmalgadey";
-     repo = "PyTado";
-     tag = version;
--    hash = "sha256-NW3Au4meVf9QFVqmsx6f2TQus6QxanILx5U5GlVc3TE=";
-+    hash = "sha256-pDT159TY1PEG3TLoIaNy5VVpIklclgOvFy4W5HKy7uM=";
+   disabled = pythonOlder "3.6";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-iXahtcD5jKP5hRtXxtgA3x0+zxaWu1zo/QrWfFEmB0w=";
++  src = fetchFromGitHub {
++    owner = "webdjoe";
++    repo = "pyvesync";
++    tag = version;
++    hash = "sha256-h5pxoPtIZVfhSHyvCkde2uVMzNjqXEYaMM8+gsNMd/k=";
    };
  
-   build-system = [ setuptools ];
+-  propagatedBuildInputs = [ requests ];
++  build-system = [ setuptools ];
  
-   dependencies = [ requests ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
+-  # Test are not available (not in PyPI tarball and there are no GitHub releases)
+-  doCheck = false;
++  dependencies = [ requests ];
++
 +  nativeCheckInputs = [
-+    pytest-cov-stub
-+    pytest-mock
 +    pytestCheckHook
-+    responses
-+  ];
-+
-+  disabledTests = [
-+    # network access
-+    "test_interface_with_tado_api"
-+  ];
-+
-+  disabledTestPaths = [
-+    # network access
-+    "tests/test_my_tado.py"
-+    "tests/test_my_zone.py"
++    pyyaml
 +  ];
  
-   pythonImportsCheck = [ "PyTado" ];
+   pythonImportsCheck = [ "pyvesync" ];
  

@@ -1,46 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/96] python313Packages.restrictedpython: 7.4 -> 8.0
-Date: Wed, 05 Feb 2025 19:51:19 +0000
-Message-ID: <379685.patch.d57beef5b716@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/96] python313Packages.securetar: 2025.1.3 -> 2025.1.4
+Date: Wed, 05 Feb 2025 19:51:20 +0000
+Message-ID: <379685.patch.1bb0471b459a@nixpkgs.nixlore.dev>
 In-Reply-To: <379685@nixpkgs.nixlore.dev>
 References: <379685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/d57beef5b71642be62ec747dece83ac00d483abc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/1bb0471b459a2b68ba24d398f56e79ea565572dd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zopefoundation/RestrictedPython/blob/8.0/CHANGES.rst
+https://github.com/pvizeli/securetar/releases/tag/2025.1.4
 ---
- .../development/python-modules/restrictedpython/default.nix | 6 +++---
+ pkgs/development/python-modules/securetar/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/restrictedpython/default.nix b/pkgs/development/python-modules/restrictedpython/default.nix
-index 7455eb58eeb3..5cf21f66d6f2 100644
---- a/pkgs/development/python-modules/restrictedpython/default.nix
-+++ b/pkgs/development/python-modules/restrictedpython/default.nix
-@@ -11,19 +11,19 @@
+diff --git a/pkgs/development/python-modules/securetar/default.nix b/pkgs/development/python-modules/securetar/default.nix
+index cc877682630f..215e89a15ca5 100644
+--- a/pkgs/development/python-modules/securetar/default.nix
++++ b/pkgs/development/python-modules/securetar/default.nix
+@@ -10,16 +10,16 @@
  
  buildPythonPackage rec {
-   pname = "restrictedpython";
--  version = "7.4";
-+  version = "8.0";
+   pname = "securetar";
+-  version = "2025.1.3";
++  version = "2025.1.4";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
+-  disabled = pythonOlder "3.9";
++  disabled = pythonOlder "3.10";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-gbYpJHE9vSgJF/zq7K8hD+96Sd3fGgjIwhSjYT++tCU=";
-+    hash = "sha256-OvIxK8Z+X87Yh/uFsAbImGHackiBKLFVvuqB62oKmyQ=";
+   src = fetchFromGitHub {
+     owner = "pvizeli";
+     repo = "securetar";
+     tag = version;
+-    hash = "sha256-flsDFXNzpwfNraR4MvjkxOjH6BUNvGqu6g7RXlvl8sU=";
++    hash = "sha256-vI9u8CUf9rdJwx+Q3ypO9XS/jfRxZV5EOjvKSmQSNa0=";
    };
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "setuptools<74" setuptools
-+      --replace-fail "setuptools <= 75.6.0" setuptools
-   '';
  
    build-system = [ setuptools ];

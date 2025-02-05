@@ -1,22 +1,34 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] androidenv: simplify updating, track latest, and recurseIntoAttrs all packages
-Date: Wed, 05 Feb 2025 08:22:14 +0000
-Message-ID: <379534.rc1942426014@nixpkgs.nixlore.dev>
-In-Reply-To: <379534.patch.4ae1ffa3ed1e@nixpkgs.nixlore.dev>
-References: <379534@nixpkgs.nixlore.dev> <379534.patch.4ae1ffa3ed1e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python313Packages.tesla-fleet-api: 0.9.5 -> 0.9.8
+Date: Wed, 05 Feb 2025 08:24:36 +0000
+Message-ID: <379525.c2636048476@nixpkgs.nixlore.dev>
+In-Reply-To: <379525@nixpkgs.nixlore.dev>
+References: <379525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379534#discussion_r1942426014
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379525#issuecomment-2636048476
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/androidenv/cmdline-tools.nix b/pkgs/development/mobile/androidenv/cmdline-tools.nix
-> @@ -46,5 +46,7 @@ deployAndroidPackage {
->      ${postInstall}
->    '';
->  
-> +  passthru.updateScript = ./update.sh;
+## `nixpkgs-review` result
 
-I still have to test with this a little more, hence this being a draft.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379525`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- home-assistant-component-tests.teslemetry
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.tesla_fleet
+- python312Packages.tesla-fleet-api
+- python312Packages.tesla-fleet-api.dist
+- python313Packages.tesla-fleet-api
+- python313Packages.tesla-fleet-api.dist

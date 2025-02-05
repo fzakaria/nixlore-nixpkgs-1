@@ -1,18 +1,16 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python313Packages.tesla-fleet-api: 0.9.5 -> 0.9.8
-Date: Wed, 05 Feb 2025 08:06:58 +0000
-Message-ID: <379525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] python313Packages.thinqconnect: 1.0.3 -> 1.0.4
+Date: Wed, 05 Feb 2025 08:07:06 +0000
+Message-ID: <379526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379526
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Teslemetry/python-tesla-fleet-api/compare/refs/tags/v0.9.5...v0.9.8
-
-Changelog: https://github.com/Teslemetry/python-tesla-fleet-api/releases/tag/v0.9.8
+Diff: https://github.com/thinq-connect/pythinqconnect/compare/refs/tags/1.0.3...1.0.4
 
 ## Things done
 
@@ -45,5 +43,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/379525
-base-commit: ab13c449c621858e9fc9b46fcb58b756c9e33772
+GitHub: https://github.com/NixOS/nixpkgs/pull/379526
+base-commit: ba93df868f3fdf04bda07f89d79814f6eb5a10aa

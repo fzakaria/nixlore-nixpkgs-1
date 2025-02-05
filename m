@@ -1,38 +1,70 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] privatebin: 1.7.4 -> 1.7.5
-Date: Wed, 05 Feb 2025 02:25:13 +0000
-Message-ID: <379472.patch.300839a17753@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] privatebin: refactor
+Date: Wed, 05 Feb 2025 02:25:14 +0000
+Message-ID: <379472.patch.68289b3eb46c@nixpkgs.nixlore.dev>
 In-Reply-To: <379472@nixpkgs.nixlore.dev>
 References: <379472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379472/commits/300839a17753d0bc27c5efdfcd0a48ea5121688f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379472/commits/68289b3eb46ce5e923826a69e5eba467991ae21d
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a678ebc8f46b5f25ae003e54312808274f5cc343)
+(cherry picked from commit 277e7814853e3ad5020d0f5f8323c83c4216fffa)
 ---
- pkgs/by-name/pr/privatebin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pr/privatebin/package.nix | 25 +++++++++++++++++++++----
+ 1 file changed, 21 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/pr/privatebin/package.nix b/pkgs/by-name/pr/privatebin/package.nix
-index bdd1efba5be8..4f71ef5cf813 100644
+index 4f71ef5cf813..c8efe2675dd8 100644
 --- a/pkgs/by-name/pr/privatebin/package.nix
 +++ b/pkgs/by-name/pr/privatebin/package.nix
-@@ -7,12 +7,12 @@
+@@ -3,11 +3,13 @@
+   stdenvNoCC,
+   fetchFromGitHub,
+   nixosTests,
++  nix-update-script,
+ }:
  
  stdenvNoCC.mkDerivation (finalAttrs: {
    pname = "privatebin";
--  version = "1.7.4";
-+  version = "1.7.5";
+   version = "1.7.5";
++
    src = fetchFromGitHub {
      owner = "PrivateBin";
      repo = "PrivateBin";
-     tag = finalAttrs.version;
--    hash = "sha256-RFP6rhzfBzTmqs4eJXv7LqdniWoeBJpQQ6fLdoGd5Fk=";
-+    hash = "sha256-LdTteUED/pq4Z4IOBttLPm3K9gx1xVqP24QQ48uvuyI=";
-   };
+@@ -22,13 +24,28 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
  
-   installPhase = ''
+-  passthru.tests = nixosTests.privatebin;
++  passthru = {
++    tests = nixosTests.privatebin;
++    updateScript = nix-update-script { };
++  };
+ 
+   meta = {
+     changelog = "https://github.com/PrivateBin/PrivateBin/releases/tag/${finalAttrs.version}";
+-    description = "Minimalist, open source online pastebin where the server has zero knowledge of pasted data.";
++    description = "Minimalist, open source online pastebin where the server has zero knowledge of pasted data";
+     homepage = "https://privatebin.info";
+-    license = lib.licenses.gpl2;
+-    maintainers = [ lib.maintainers.savyajha ];
++    license = with lib.licenses; [
++      # privatebin
++      zlib
++      # dependencies, see https://github.com/PrivateBin/PrivateBin/blob/master/LICENSE.md
++      gpl2Only
++      bsd3
++      mit
++      asl20
++      cc-by-40
++    ];
++    maintainers = with lib.maintainers; [
++      savyajha
++      defelo
++    ];
+   };
+ })

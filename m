@@ -1,8 +1,8 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jhentai: 8.0.5 -> 8.0.6+274 and add update script
-Date: Wed, 05 Feb 2025 17:38:01 +0000
-Message-ID: <378383.closed.1738777081@nixpkgs.nixlore.dev>
+Date: Wed, 05 Feb 2025 17:38:20 +0000
+Message-ID: <378383.reopened.1738777100@nixpkgs.nixlore.dev>
 In-Reply-To: <378383@nixpkgs.nixlore.dev>
 References: <378383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

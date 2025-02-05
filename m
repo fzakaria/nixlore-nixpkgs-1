@@ -1,82 +1,66 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/96] python313Packages.aioharmony: 0.4.1 -> 0.4.1
-Date: Wed, 05 Feb 2025 19:50:42 +0000
-Message-ID: <379685.patch.3c1f0cd36303@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/96] python313Packages.aiohasupervisor: 0.2.2b5 -> 0.3.0
+Date: Wed, 05 Feb 2025 19:50:43 +0000
+Message-ID: <379685.patch.93f8a5ce0cbc@nixpkgs.nixlore.dev>
 In-Reply-To: <379685@nixpkgs.nixlore.dev>
 References: <379685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/3c1f0cd3630301d1e0f8be9c47685cb7b855e0b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/93f8a5ce0cbc77e1dbadb11184d137e890f66b31
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Harmony-Libs/aioharmony/compare/refs/tags/v0.4.1...v0.4.1
+https://github.com/home-assistant-libs/python-supervisor-client/releases/tag/0.3.0
 ---
- .../python-modules/aioharmony/default.nix     | 32 +++++++++++--------
- 1 file changed, 19 insertions(+), 13 deletions(-)
+ .../python-modules/aiohasupervisor/default.nix     | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioharmony/default.nix b/pkgs/development/python-modules/aioharmony/default.nix
-index bbb42f62c715..a156ac6fd94c 100644
---- a/pkgs/development/python-modules/aioharmony/default.nix
-+++ b/pkgs/development/python-modules/aioharmony/default.nix
-@@ -3,31 +3,37 @@
+diff --git a/pkgs/development/python-modules/aiohasupervisor/default.nix b/pkgs/development/python-modules/aiohasupervisor/default.nix
+index 500f3a848418..91f9a5229160 100644
+--- a/pkgs/development/python-modules/aiohasupervisor/default.nix
++++ b/pkgs/development/python-modules/aiohasupervisor/default.nix
+@@ -3,7 +3,7 @@
    aiohttp,
-   async-timeout,
+   aioresponses,
    buildPythonPackage,
 -  fetchPypi,
--  pythonOlder,
 +  fetchFromGitHub,
-+  pytest-cov-stub,
-+  pytestCheckHook,
-+  setuptools,
-   slixmpp,
- }:
+   mashumaro,
+   orjson,
+   pytest-aiohttp,
+@@ -17,18 +17,21 @@
  
  buildPythonPackage rec {
-   pname = "aioharmony";
--  version = "0.2.10";
--  format = "setuptools";
-+  version = "0.4.1";
-+  pyproject = true;
+   pname = "aiohasupervisor";
+-  version = "0.2.2b5";
++  version = "0.3.0";
+   pyproject = true;
  
--  disabled = pythonOlder "3.6";
--
+   disabled = pythonOlder "3.12";
+ 
 -  src = fetchPypi {
 -    inherit pname version;
--    hash = "sha256-18+38QunEdEGdirQOT+528vYqiqDuUr/CWRQtXKf4rs=";
+-    hash = "sha256-EFVhR7L+1SVzXO4UpDrXA1EuPdeew55CV4ykO3K5BFI=";
 +  src = fetchFromGitHub {
-+    owner = "Harmony-Libs";
-+    repo = "aioharmony";
-+    tag = "v${version}";
-+    hash = "sha256-X7oL4jokomNLhBEp4z8t11Yv/4pNDnqFurPmChXUU3o=";
++    owner = "home-assistant-libs";
++    repo = "python-supervisor-client";
++    tag = version;
++    hash = "sha256-72YRaTlgRJ8liQ1q+Hx1iCG8Av7wWk61t306fYT9gss=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     aiohttp
-     async-timeout
-     slixmpp
-   ];
+   postPatch = ''
+     substituteInPlace pyproject.toml \
++      --replace-fail 'version = "0.0.0"' 'version = "${version}"' \
+       --replace-fail "setuptools~=68.0.0" "setuptools>=68.0.0" \
+       --replace-fail "wheel~=0.40.0" "wheel>=0.40.0"
+   '';
+@@ -56,6 +59,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "aiohasupervisor" ];
  
--  # aioharmony does not seem to include tests
--  doCheck = false;
-+  nativeCheckInputs = [
-+    pytest-cov-stub
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [
-     "aioharmony.harmonyapi"
-@@ -35,7 +41,7 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
--    homepage = "https://github.com/ehendrix23/aioharmony";
-+    homepage = "https://github.com/Harmony-Libs/aioharmony";
-     description = "Python library for interacting the Logitech Harmony devices";
-     mainProgram = "aioharmony";
-     license = licenses.asl20;
+   meta = {
++    changelog = "https://github.com/home-assistant-libs/python-supervisor-client/releases/tag/${src.tag}";
+     description = "Client for Home Assistant Supervisor";
+     homepage = "https://github.com/home-assistant-libs/python-supervisor-client";
+     license = lib.licenses.asl20;

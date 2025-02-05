@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ca-certs-nss: 3.107 -> 3.108
-Date: Wed, 05 Feb 2025 12:43:25 +0000
-Message-ID: <379450.c2636701811@nixpkgs.nixlore.dev>
-In-Reply-To: <379450@nixpkgs.nixlore.dev>
-References: <379450@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/chromium:_mention_other_chromium_based_br?= =?utf-8?q?owsers_that_work_with_=E2=80=A6?=
+Date: Wed, 05 Feb 2025 12:46:40 +0000
+Message-ID: <379123.merged.1738759600@nixpkgs.nixlore.dev>
+In-Reply-To: <379123@nixpkgs.nixlore.dev>
+References: <379123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379450#issuecomment-2636701811
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379123
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-379450-to-release-24.11 origin/release-24.11
-cd .worktree/backport-379450-to-release-24.11
-git switch --create backport-379450-to-release-24.11
-git cherry-pick -x a180cd3bc40a18ba8125778e968b570a6b211a46
-```
+Merged into master as 65b8ed6b29a408f997ccf2db98a2246841e5f7c3.

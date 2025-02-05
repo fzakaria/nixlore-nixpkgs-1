@@ -1,25 +1,27 @@
-From: "heph2" <heph2@users.noreply.github.com>
+From: "naelstrof" <naelstrof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plakar: init at 0.4.23-alpha
-Date: Wed, 05 Feb 2025 09:46:20 +0000
-Message-ID: <379376.rc1942549913@nixpkgs.nixlore.dev>
-In-Reply-To: <379376.rc1941752286@nixpkgs.nixlore.dev>
-References: <379376@nixpkgs.nixlore.dev> <379376.rc1941752286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] butler: init at 15.24.0
+Date: Wed, 05 Feb 2025 09:50:38 +0000
+Message-ID: <379452.rc1942556959@nixpkgs.nixlore.dev>
+In-Reply-To: <379452.rc1942404926@nixpkgs.nixlore.dev>
+References: <379452@nixpkgs.nixlore.dev> <379452.rc1942404926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379376#discussion_r1942549913
-X-GitHub-Login: heph2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379452#discussion_r1942556959
+X-GitHub-Login: naelstrof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -4689,6 +4689,10 @@ with pkgs;
->      inherit (darwin.apple_sdk.frameworks) Security;
->    };
->  
-> +  plakar = callPackage ../by-name/pl/plakar/package.nix {
-> +    buildGoModule = buildGo123Module;
-> +  };
+> diff --git a/pkgs/by-name/bu/butler/package.nix b/pkgs/by-name/bu/butler/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  doCheck = false; # disabled because the tests don't work in a non-FHS compliant environment.
 > +
+> +  src = fetchFromGitHub {
+> +    owner = "itchio";
+> +    repo = "butler";
+> +    tag = "v${version}";
+> +    hash = "sha256-Gzf+8icPIXrNc8Vk8z0COPv/QA6GL6nSvQg13bAlfZM=";
+> +  };
 
-fine! Thanks for your help :)
+Sure! Consistency is good for easy reviews and people reading to learn. Updated.

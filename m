@@ -1,21 +1,27 @@
 From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/mautrix-discord: init
-Date: Wed, 05 Feb 2025 03:08:48 +0000
-Message-ID: <355025.c2635603365@nixpkgs.nixlore.dev>
-In-Reply-To: <355025@nixpkgs.nixlore.dev>
-References: <355025@nixpkgs.nixlore.dev>
+Date: Wed, 05 Feb 2025 03:11:34 +0000
+Message-ID: <355025.rc1942188247@nixpkgs.nixlore.dev>
+In-Reply-To: <355025.patch.2a4291f2a1a3@nixpkgs.nixlore.dev>
+References: <355025@nixpkgs.nixlore.dev> <355025.patch.2a4291f2a1a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355025#issuecomment-2635603365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355025#discussion_r1942188247
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was already a PR setup for this, but it looks like it's gone stale: #284421.
+> diff --git a/nixos/modules/services/matrix/mautrix-discord.nix b/nixos/modules/services/matrix/mautrix-discord.nix
+> @@ -0,0 +1,467 @@
+> [...]
+> +            Restart = "on-failure";
+> +            RestartSec = "30s";
+> +            RestrictRealtime = true;
+> +            RestrictSUIDSGID = true;
+> +            SystemCallArchitectures = "native";
+> +            SystemCallErrorNumber = "EPERM";
+> +            SystemCallFilter = [ "@system-service" ];
+> +            UMask = 27;
 
-I'd normally prioritize the PR that was opened first, but if I don't hear anything back from the original author within a week, I'll go with this instead.
-
-Before merging this though, I think it'd be useful to include a test like #284421 does. It looks like you could just copy that test into this PR.
-
-If you do copy the test, please make sure to include `Co-authored-by: Robin <robin@robin.town>` in your commit message. See https://docs.github.com/en/pull-requests/committing-changes-to-your-project/creating-and-editing-commits/creating-a-commit-with-multiple-authors#creating-co-authored-commits-on-github.
+I assume if the zero prefix is left off, systemd will interpret this as decimal instead of octal, but I'm not 100% sure on that. I think it'd be safer to use `"0027"` instead (it'd be more consistent with other NixOS modules).

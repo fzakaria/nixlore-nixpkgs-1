@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/stdenv: fix typo in dependency propagation
-Date: Wed, 05 Feb 2025 05:41:33 +0000
-Message-ID: <379300.merged.1738734093@nixpkgs.nixlore.dev>
-In-Reply-To: <379300@nixpkgs.nixlore.dev>
-References: <379300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amule: fix build to use boost186
+Date: Wed, 05 Feb 2025 05:42:17 +0000
+Message-ID: <379098.c2635752359@nixpkgs.nixlore.dev>
+In-Reply-To: <379098@nixpkgs.nixlore.dev>
+References: <379098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379300
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379098#issuecomment-2635752359
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b2753b0356d1c951d7a3ef1d086ba5a71fff43c.
+Upstream is already merged a commit that adds compatibility: https://github.com/amule-project/amule/commit/212b1891da96750ca602df05b575b4d679ca6f1e. Using that would have been preferable imho.

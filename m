@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] supermariowar: 2023-unstable-2024-10-17 -> 2024-unstable-2025-01-30
-Date: Wed, 05 Feb 2025 21:55:57 +0000
-Message-ID: <379705.patch.8c5a523445ec@nixpkgs.nixlore.dev>
-In-Reply-To: <379705@nixpkgs.nixlore.dev>
-References: <379705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vencord: 1.11.3 -> 1.11.4
+Date: Wed, 05 Feb 2025 21:58:18 +0000
+Message-ID: <379706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379705/commits/8c5a523445ecd92a1a80a130bf98c9d8cf44d858
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379706
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/supermariowar/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/Vendicated/Vencord/compare/v1.11.3...v1.11.4
 
-diff --git a/pkgs/by-name/su/supermariowar/package.nix b/pkgs/by-name/su/supermariowar/package.nix
-index f661e69d9b43..2a8b4dd92878 100644
---- a/pkgs/by-name/su/supermariowar/package.nix
-+++ b/pkgs/by-name/su/supermariowar/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "supermariowar";
--  version = "2023-unstable-2024-10-17";
-+  version = "2024-unstable-2025-01-30";
- 
-   src = fetchFromGitHub {
-     owner = "mmatyas";
-     repo = "supermariowar";
--    rev = "a04d6f4069d2ef90a76bf562d1fd937c9cf56140";
--    hash = "sha256-4WsjSjT3uN5hBqUtH6UaTxHUYkwvjiYrWzRqY3vBpAE=";
-+    rev = "8192bbda2eca807cfe1e2793018bd55ecdaac50a";
-+    hash = "sha256-i/UdKXIOUViv+FJFyss3Xa4Z8+OwW2CQjJ3hROZVaRA=";
-     fetchSubmodules = true;
-   };
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379706
+base-commit: 9b643fab8ec1d4b96686f95387b3a2d8ab5c8e22

@@ -1,27 +1,19 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plakar: init at 0.4.23-alpha
-Date: Wed, 05 Feb 2025 12:28:58 +0000
-Message-ID: <379376.rc1942796346@nixpkgs.nixlore.dev>
-In-Reply-To: <379376.patch.b8e70bc94338@nixpkgs.nixlore.dev>
-References: <379376@nixpkgs.nixlore.dev> <379376.patch.b8e70bc94338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-128-unwrapped: 128.6.0esr -> 128.6.1esr
+Date: Wed, 05 Feb 2025 12:31:24 +0000
+Message-ID: <379444.r2595570878@nixpkgs.nixlore.dev>
+In-Reply-To: <379444@nixpkgs.nixlore.dev>
+References: <379444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379376#discussion_r1942796346
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379444#pullrequestreview-2595570878
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pl/plakar/package.nix b/pkgs/by-name/pl/plakar/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  buildGoModule,
-> +}:
-> +
-> +buildGoModule rec {
-> +  pname = "plakar";
-> +  version = "0.4.23-alpha";
+Approved.
 
-Is there a regression in upstream or why did you downgrade the package from `0.4.24-alpha`?
+Runs OK for me so far, NEWS look OK.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>

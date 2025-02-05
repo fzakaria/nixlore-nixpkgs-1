@@ -1,39 +1,48 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 76/96] home-assistant: pin letpot to version 0.3.0
-Date: Wed, 05 Feb 2025 19:51:55 +0000
-Message-ID: <379685.patch.65f92384f9a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 77/96] python313Packages.aiomqtt: mark broken for paho-mqtt < v2
+Date: Wed, 05 Feb 2025 19:51:56 +0000
+Message-ID: <379685.patch.48aee4149c25@nixpkgs.nixlore.dev>
 In-Reply-To: <379685@nixpkgs.nixlore.dev>
 References: <379685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/65f92384f9a26477f90fffd904c8e9ec00af5c5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/48aee4149c250d5e073ff04c6b1c2018f47cdd42
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/python-modules/aiomqtt/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 26a8473b6da5..2b4f587dc2e4 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -131,6 +131,16 @@ let
-         ];
-       });
+diff --git a/pkgs/development/python-modules/aiomqtt/default.nix b/pkgs/development/python-modules/aiomqtt/default.nix
+index ec8b410dbc8a..79fd82561745 100644
+--- a/pkgs/development/python-modules/aiomqtt/default.nix
++++ b/pkgs/development/python-modules/aiomqtt/default.nix
+@@ -3,7 +3,7 @@
+   anyio,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  paho-mqtt_2,
++  paho-mqtt,
+   poetry-core,
+   poetry-dynamic-versioning,
+   pytestCheckHook,
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+   ];
  
-+      letpot = super.letpot.overridePythonAttrs (rec {
-+        version = "0.3.0";
-+        src = fetchFromGitHub {
-+          owner = "jpelgrom";
-+          repo = "python-letpot";
-+          tag = "v${version}";
-+          hash = "sha256-OFLQ0DV7roqUlm6zJWAzMRpcmAi/oco8lEHbmfqNaVs=";
-+        };
-+      });
-+
-       openhomedevice = super.openhomedevice.overridePythonAttrs (oldAttrs: rec {
-         version = "2.2";
-         src = fetchFromGitHub {
+   dependencies = [
+-    paho-mqtt_2
++    paho-mqtt
+     typing-extensions
+   ];
+ 
+@@ -48,6 +48,7 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
++    broken = lib.versionOlder "paho-mqtt" "2";
+     description = "Idiomatic asyncio MQTT client, wrapped around paho-mqtt";
+     homepage = "https://github.com/sbtinstruments/aiomqtt";
+     changelog = "https://github.com/sbtinstruments/aiomqtt/blob/${src.tag}/CHANGELOG.md";

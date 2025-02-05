@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.0.15 -> 0.0.16
-Date: Wed, 05 Feb 2025 23:03:06 +0000
-Message-ID: <379709.r2597180492@nixpkgs.nixlore.dev>
-In-Reply-To: <379709@nixpkgs.nixlore.dev>
-References: <379709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nginxMainline: 1.27.3 -> 1.27.4, nginxStable: 1.26.2 -> 1.26.3
+Date: Wed, 05 Feb 2025 23:03:12 +0000
+Message-ID: <379694.c2638228771@nixpkgs.nixlore.dev>
+In-Reply-To: <379694@nixpkgs.nixlore.dev>
+References: <379694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379709#pullrequestreview-2597180492
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379694#issuecomment-2638228771
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+The zlib-ng patch no longer applies

@@ -1,71 +1,47 @@
-From: "Rebecca Turner" <rbt@sent.as>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strip-ansi: init at 0.1.0-unstable-2024-09-01
-Date: Wed, 05 Feb 2025 19:48:22 +0000
-Message-ID: <379684.patch.d11070b3f69f@nixpkgs.nixlore.dev>
-In-Reply-To: <379684@nixpkgs.nixlore.dev>
-References: <379684@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/96] home-assistant: 2025.1.4 -> 2025.2.0
+Date: Wed, 05 Feb 2025 19:50:39 +0000
+Message-ID: <379685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379684/commits/d11070b3f69ff353c80dc123db4e5516f551cabf
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/strip-ansi/package.nix | 46 ++++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/st/strip-ansi/package.nix
+https://www.home-assistant.io/blog/2025/02/05/release-20252/
 
-diff --git a/pkgs/by-name/st/strip-ansi/package.nix b/pkgs/by-name/st/strip-ansi/package.nix
-new file mode 100644
-index 000000000000..466046295c80
---- /dev/null
-+++ b/pkgs/by-name/st/strip-ansi/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  stdenv,
-+  buildPackages,
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  nix-update-script,
-+  installShellFiles,
-+}:
-+let
-+  canRunStripAnsi = stdenv.hostPlatform.emulatorAvailable buildPackages;
-+  stripAnsiCompletions = "${stdenv.hostPlatform.emulator buildPackages} $out/bin/strip-ansi-completions";
-+in
-+rustPlatform.buildRustPackage {
-+  pname = "strip-ansi";
-+  version = "0.1.0-unstable-2024-09-01";
-+
-+  src = fetchFromGitHub {
-+    owner = "KSXGitHub";
-+    repo = "strip-ansi-cli";
-+    rev = "60dbdbc22b41f743c237cb75b11e72cf7884b792";
-+    hash = "sha256-FvozEjNWXE1XEIq/06JehES7LVKoWmzIoaB4fD1kUsY=";
-+  };
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-kebx9OrAeh4c01VDUmlfTVn0EgFfzewiXjaQ3qtJrPY=";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = lib.optionalString canRunStripAnsi ''
-+    installShellCompletion --cmd strip-ansi \
-+      --bash <(${stripAnsiCompletions} bash) \
-+      --fish <(${stripAnsiCompletions} fish) \
-+      --zsh <(${stripAnsiCompletions} zsh)
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    homepage = "https://github.com/KSXGitHub/strip-ansi-cli";
-+    description = "Strip ANSI escape sequences from text";
-+    license = [ lib.licenses.mit ];
-+    maintainers = [ lib.maintainers._9999years ];
-+    mainProgram = "strip-ansi";
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379685
+base-commit: 00d32b57787faf35a8fe49922f270cdac243383a

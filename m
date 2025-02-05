@@ -1,16 +1,15 @@
-From: "taha-yassine" <taha-yassine@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] posting: init at 2.3.0
-Date: Sat, 01 Feb 2025 00:21:41 +0000
-Message-ID: <353386.c2628610122@nixpkgs.nixlore.dev>
-In-Reply-To: <353386@nixpkgs.nixlore.dev>
-References: <353386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Add sublist3r package for subdomain enumeration
+Date: Wed, 05 Feb 2025 23:10:16 +0000
+Message-ID: <353380.c2638237953@nixpkgs.nixlore.dev>
+In-Reply-To: <353380@nixpkgs.nixlore.dev>
+References: <353380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353386#issuecomment-2628610122
-X-GitHub-Login: taha-yassine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353380#issuecomment-2638237953
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this PR is ready can it be merged?
-@Aleksanaa
+Closing due to inactivity. [xsubfind3r](https://search.nixos.org/packages?channel=unstable&query=xsubfind3r) is a modern alternative that's faster and actively maintained.

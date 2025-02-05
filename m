@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.yalexs-ble: 2.5.6 -> 2.5.7
-Date: Wed, 05 Feb 2025 09:18:41 +0000
-Message-ID: <379521.c2636167672@nixpkgs.nixlore.dev>
-In-Reply-To: <379521@nixpkgs.nixlore.dev>
-References: <379521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.roombapy: 1.8.2 -> 1.9.0
+Date: Wed, 05 Feb 2025 09:18:43 +0000
+Message-ID: <379520.c2636167755@nixpkgs.nixlore.dev>
+In-Reply-To: <379520@nixpkgs.nixlore.dev>
+References: <379520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379521#issuecomment-2636167672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379520#issuecomment-2636167755
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 379521`
+Command: `nixpkgs-review pr 379520`
 
 ---
 ### `x86_64-linux`
@@ -28,19 +28,10 @@ Command: `nixpkgs-review pr 379521`
 - khoj
 - khoj.dist
 
-  :white_check_mark: 103 packages built:
+  :white_check_mark: 93 packages built:
 
 - chezmoi
-- composer-require-checker
-- cosign
-- home-assistant-component-tests.august
-- home-assistant-component-tests.yale
-- home-assistant-component-tests.yalexs_ble
-- lua51Packages.lze
-- lua52Packages.lze
-- lua53Packages.lze
-- lua54Packages.lze
-- luajitPackages.lze
+- home-assistant-component-tests.roomba
 - mlflow-server
 - mlflow-server.dist
 - open-webui
@@ -93,10 +84,10 @@ Command: `nixpkgs-review pr 379521`
 - python312Packages.mmcv.dist
 - python312Packages.mmengine
 - python312Packages.mmengine.dist
+- python312Packages.roombapy
+- python312Packages.roombapy.dist
 - python312Packages.sagemaker-mlflow
 - python312Packages.sagemaker-mlflow.dist
-- python312Packages.yalexs-ble
-- python312Packages.yalexs-ble.dist
 - python313Packages.databricks-sdk
 - python313Packages.databricks-sdk.dist
 - python313Packages.langchain
@@ -129,7 +120,6 @@ Command: `nixpkgs-review pr 379521`
 - python313Packages.langgraph-checkpoint.dist
 - python313Packages.langsmith
 - python313Packages.langsmith.dist
-- python313Packages.yalexs-ble
-- python313Packages.yalexs-ble.dist
-- vimPlugins.lze
+- python313Packages.roombapy
+- python313Packages.roombapy.dist
 - wit-bindgen

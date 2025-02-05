@@ -1,15 +1,17 @@
-From: "nukdokplex" <nukdokplex@users.noreply.github.com>
+From: "berquist" <berquist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: transcode
-Date: Tue, 14 Jan 2025 05:05:06 +0000
-Message-ID: <369573.c2589011606@nixpkgs.nixlore.dev>
-In-Reply-To: <369573@nixpkgs.nixlore.dev>
-References: <369573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.array-api-compat: 1.9.1 -> 1.10
+Date: Wed, 05 Feb 2025 03:27:04 +0000
+Message-ID: <369587.r2594533943@nixpkgs.nixlore.dev>
+In-Reply-To: <369587@nixpkgs.nixlore.dev>
+References: <369587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369573#issuecomment-2589011606
-X-GitHub-Login: nukdokplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369587#pullrequestreview-2594533943
+X-GitHub-Login: berquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-transcode was removed from [kdePackages.k3b](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/kde/gear/k3b/default.nix#L25) dependencies in 17fa7779b07a7341adc07c1f00a7ad6d443925c1 (thx to @K900), now you don't need to override transcode to null. But I will not close with issue till this pr is resolved: #358364
+Approved.
+
+Reviewed-by: berquist <berquist@users.noreply.github.com>

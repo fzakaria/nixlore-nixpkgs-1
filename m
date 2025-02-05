@@ -1,51 +1,52 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Revert 376988
-Date: Wed, 05 Feb 2025 13:36:09 +0000
-Message-ID: <379615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Revert "pkgs/top-level: add assert to prevent passing elaborated systems"
+Date: Wed, 05 Feb 2025 13:36:10 +0000
+Message-ID: <379615.patch.623541a18b35@nixpkgs.nixlore.dev>
+In-Reply-To: <379615@nixpkgs.nixlore.dev>
+References: <379615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379615/commits/623541a18b3540f9bf90029966fce44943ca9004
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#376988 caused unnecessary disruption for users, causing them to apply unnecessary workarounds that have a lot of potential to linger in the ecosystem. (e.g. unnecessary `{ system = ... }` attrset)
-
-The purpose of this revert is only to end the disruption. A revert is not a value judgement, but I'd like to acknowledge that it is annoying, but that annoyance measures favorably against the annoyance experienced by ecosystem.
-
-We'd welcome a carefully managed transition with deprecation warnings, and taking into account the feedback that was provided.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit 434e36ab91be1454bcd4854878d683aaf50633f5.
 ---
+ pkgs/top-level/all-packages.nix | 4 ++--
+ pkgs/top-level/default.nix      | 5 -----
+ 2 files changed, 2 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379615
-base-commit: 893ddcd098e744c30994b45556beae8e8d11ead0
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 30f86fc3ec11..9b1537d6bdd0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1669,9 +1669,9 @@ with pkgs;
+   #     pkgsCross.aarch64-multiplatform.freshBootstrapTools.build
+   freshBootstrapTools = if stdenv.hostPlatform.isDarwin then
+     callPackage ../stdenv/darwin/make-bootstrap-tools.nix {
+-      localSystem = { config = lib.systems.parse.tripleFromSystem stdenv.buildPlatform; };
++      localSystem = stdenv.buildPlatform;
+       crossSystem =
+-        if stdenv.buildPlatform == stdenv.hostPlatform then null else { config = lib.systems.parse.tripleFromSystem stdenv.hostPlatform; };
++        if stdenv.buildPlatform == stdenv.hostPlatform then null else stdenv.hostPlatform;
+     }
+   else if stdenv.hostPlatform.isLinux then
+     callPackage ../stdenv/linux/make-bootstrap-tools.nix {}
+diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
+index 8aa678b43c4d..6787793dbdfc 100644
+--- a/pkgs/top-level/default.nix
++++ b/pkgs/top-level/default.nix
+@@ -46,11 +46,6 @@
+   ...
+ } @ args:
+ 
+-# Passing fully elaborated systems to localSystem or crossSystem will break composability
+-# of package sets.
+-assert builtins.isAttrs localSystem -> !(localSystem ? parsed);
+-assert builtins.isAttrs crossSystem -> !(crossSystem ? parsed);
+-
+ let # Rename the function arguments
+   config0 = config;
+   crossSystem0 = crossSystem;

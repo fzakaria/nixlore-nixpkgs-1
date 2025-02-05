@@ -1,50 +1,49 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos: make initrd-network-ssh test a channel blocker
-Date: Wed, 05 Feb 2025 12:22:00 +0000
-Message-ID: <379588.patch.fbca2e713775@nixpkgs.nixlore.dev>
-In-Reply-To: <379588@nixpkgs.nixlore.dev>
-References: <379588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/*: cleanup code-escaped manpage urls
+Date: Wed, 05 Feb 2025 12:23:27 +0000
+Message-ID: <379589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379588/commits/fbca2e713775125204e1f516d6a605aafba757c5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379589
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Last year the initrd sshd broke due to an openssh update which looked
-innocent enough (the change that broke the initrd was mentioned in the
-changelog, but you'd be forgiven for not making the connection):
-- https://github.com/NixOS/nixpkgs/pull/323753
-- https://github.com/NixOS/nixpkgs/pull/323796
+Cleanup from https://github.com/NixOS/nixpkgs/pull/377184, made with
 
-Hopefully this won't happen again, the initrd test has been added to
-passthru.tests for openssh since:
-https://github.com/NixOS/nixpkgs/pull/356190
+    rg '[a-zA-Z.-]+\([0-9]+\)' -tnix nixos/ -l | xe sd '`\{manpage\}`([a-zA-Z.-]+\([0-9]+\))``' '{manpage}`$1`'
 
-However, it is probably best to also have such an issue block the
-channel. The ssh initrd is probably almost exclusively used on
-remote machines where it is really bad when the initrd sshd
-doesn't come up since it is used to unlock an encrypted volume
-or similar, so it'd be stuck in initrd indefinitely. Also,
-for such systems it is usually very difficult to impossible
-to easily choose a different generation to boot into via
-the boot loader.
+## Things done
 
-(cherry picked from commit bba6b37c9d0898867a7d9c38a1b5b77efcfb07b9)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/release-combined.nix | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
-index 3b1c85a44142..10811f63e5eb 100644
---- a/nixos/release-combined.nix
-+++ b/nixos/release-combined.nix
-@@ -167,6 +167,7 @@ rec {
-         (onFullSupported "nixos.tests.nfs4.simple")
-         (onSystems [ "x86_64-linux" ] "nixos.tests.oci-containers.podman")
-         (onFullSupported "nixos.tests.openssh")
-+        (onFullSupported "nixos.tests.initrd-network-ssh")
-         (onFullSupported "nixos.tests.pantheon")
-         (onFullSupported "nixos.tests.php.fpm")
-         (onFullSupported "nixos.tests.php.httpd")
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379589
+base-commit: bba6b37c9d0898867a7d9c38a1b5b77efcfb07b9

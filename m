@@ -1,58 +1,20 @@
-From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/mysql-autobackup: fix eval
-Date: Wed, 05 Feb 2025 12:52:11 +0000
-Message-ID: <379600.patch.e5f5eff45c5a@nixpkgs.nixlore.dev>
-In-Reply-To: <379600@nixpkgs.nixlore.dev>
-References: <379600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: check if ownership of datadir and config is correct
+Date: Wed, 05 Feb 2025 12:52:29 +0000
+Message-ID: <379581.r2595695318@nixpkgs.nixlore.dev>
+In-Reply-To: <379581@nixpkgs.nixlore.dev>
+References: <379581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379600/commits/e5f5eff45c5a1cdaca359894455ed2b4f04bd9ab
-X-GitHub-Login: Conni2461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379581#pullrequestreview-2595695318
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/mysql/mysql-autobackup.nix | 28 +++++++++++++++-----------
- 1 file changed, 16 insertions(+), 12 deletions(-)
+Changes requested.
 
-diff --git a/nixos/tests/mysql/mysql-autobackup.nix b/nixos/tests/mysql/mysql-autobackup.nix
-index 80dbb47adcd2..09de1d46f93c 100644
---- a/nixos/tests/mysql/mysql-autobackup.nix
-+++ b/nixos/tests/mysql/mysql-autobackup.nix
-@@ -20,19 +20,23 @@ let
-       meta.maintainers = [ lib.maintainers.aanderse ];
- 
-       nodes.machine = {
--        services.mysql = {
--          inherit package;
--          enable = true;
--          initialDatabases = [
--            {
--              name = "testdb";
--              schema = ./testdb.sql;
--            }
--          ];
--        };
-+        services = {
-+          mysql = {
-+            inherit package;
-+            enable = true;
-+            initialDatabases = [
-+              {
-+                name = "testdb";
-+                schema = ./testdb.sql;
-+              }
-+            ];
-+          };
- 
--        services.automysqlbackup.enable = true;
--        automysqlbackup.settings.mysql_dump_port = "";
-+          automysqlbackup = {
-+            enable = true;
-+            settings.mysql_dump_port = "";
-+          };
-+        };
-       };
- 
-       testScript = ''
+hi, i am currently bind-mounting /var/lib/nextcloud/data to a folder on a samba share. the nextcloud service has write access to the folder but the folder itself is owned by another user. this PR would make my use case unusable. for `config` this would be ok for me, for `data` it would fail unfortunately.
+
+What would work for me is a flag to disable this check, e.g.:
+services.nextcloud.sanityCheck = default true; # "only disable this if you know what you are doing"

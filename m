@@ -1,44 +1,27 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uv: 0.5.27 -> 0.5.29
-Date: Wed, 05 Feb 2025 23:55:23 +0000
-Message-ID: <379717.patch.edb2ca76a51d@nixpkgs.nixlore.dev>
-In-Reply-To: <379717@nixpkgs.nixlore.dev>
-References: <379717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strip-ansi: init at unstable-2024-09-01
+Date: Wed, 05 Feb 2025 23:58:38 +0000
+Message-ID: <379684.rc1943844039@nixpkgs.nixlore.dev>
+In-Reply-To: <379684.patch.d11070b3f69f@nixpkgs.nixlore.dev>
+References: <379684@nixpkgs.nixlore.dev> <379684.patch.d11070b3f69f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379717/commits/edb2ca76a51da48dff4092b661ed86f2a5d23911
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379684#discussion_r1943844039
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
----
- pkgs/by-name/uv/uv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/st/strip-ansi/package.nix b/pkgs/by-name/st/strip-ansi/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    homepage = "https://github.com/KSXGitHub/strip-ansi-cli";
+> +    description = "Strip ANSI escape sequences from text";
+> +    license = [ lib.licenses.mit ];
+> +    maintainers = [ lib.maintainers._9999years ];
+> +    mainProgram = "strip-ansi";
+> +  };
+> +
+> +  passthru.updateScript = nix-update-script { };
 
-diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-index d097bc8629ea..3a3743da5ddf 100644
---- a/pkgs/by-name/uv/uv/package.nix
-+++ b/pkgs/by-name/uv/uv/package.nix
-@@ -17,17 +17,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "uv";
--  version = "0.5.27";
-+  version = "0.5.29";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
-     tag = version;
--    hash = "sha256-UqwXLAo99ZtvNNIfd5eO+IfdL2fksf0LTrRU2G1/j/8=";
-+    hash = "sha256-EWm1sjmDAmMQoGoRqgtFMlXwi8n/iCdahsoRERhhulc=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-TS823jBGtHNUZzeRJpir6G8F8Cgq7fuxw6pPk8RrE3o=";
-+  cargoHash = "sha256-gBygAspjCzZqDnjHH4J1WUsrIjpiB55Vr33qj1nv+FM=";
- 
-   nativeBuildInputs = [
-     cmake
+Sorry, I'm not sure what you want me to do. Do you want me to move the `passthru` attribute before the `meta` attribute in the source code?

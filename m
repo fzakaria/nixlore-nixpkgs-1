@@ -1,30 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.millheater: 0.12.2 -> 0.12.3
-Date: Wed, 05 Feb 2025 09:11:08 +0000
-Message-ID: <379522.c2636150030@nixpkgs.nixlore.dev>
-In-Reply-To: <379522@nixpkgs.nixlore.dev>
-References: <379522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 11.5.0 -> 11.5.1
+Date: Wed, 05 Feb 2025 09:14:20 +0000
+Message-ID: <379126.r2595063511@nixpkgs.nixlore.dev>
+In-Reply-To: <379126@nixpkgs.nixlore.dev>
+References: <379126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379522#issuecomment-2636150030
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379126#pullrequestreview-2595063511
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks! :)
 
-Command: `nixpkgs-review pr 379522`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.mill
-- python312Packages.millheater
-- python312Packages.millheater.dist
-- python313Packages.millheater
-- python313Packages.millheater.dist
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

@@ -1,41 +1,41 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/96] python313Packages.openai: 1.59.8 -> 1.59.9
-Date: Wed, 05 Feb 2025 19:51:06 +0000
-Message-ID: <379685.patch.dbf8a08e677a@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/96] python313Packages.pyenphase: 1.23.0 -> 1.23.1 (#376612)
+Date: Wed, 05 Feb 2025 19:51:07 +0000
+Message-ID: <379685.patch.a02898c5db78@nixpkgs.nixlore.dev>
 In-Reply-To: <379685@nixpkgs.nixlore.dev>
 References: <379685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/dbf8a08e677a95542f46be84a2f919acade9c5cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/a02898c5db783b81f1251aed0f1561996715193d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openai/openai-python/blob/v1.59.9/CHANGELOG.md
+https://github.com/pyenphase/pyenphase/blob/v1.23.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/openai/default.nix | 4 ++--
+ pkgs/development/python-modules/pyenphase/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
-index 53312c5fc25c..1514a6c7eefe 100644
---- a/pkgs/development/python-modules/openai/default.nix
-+++ b/pkgs/development/python-modules/openai/default.nix
-@@ -37,7 +37,7 @@
+diff --git a/pkgs/development/python-modules/pyenphase/default.nix b/pkgs/development/python-modules/pyenphase/default.nix
+index 5226c10f6754..985da8e22a30 100644
+--- a/pkgs/development/python-modules/pyenphase/default.nix
++++ b/pkgs/development/python-modules/pyenphase/default.nix
+@@ -20,7 +20,7 @@
  
  buildPythonPackage rec {
-   pname = "openai";
--  version = "1.59.8";
-+  version = "1.59.9";
+   pname = "pyenphase";
+-  version = "1.23.0";
++  version = "1.23.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -46,7 +46,7 @@ buildPythonPackage rec {
-     owner = "openai";
-     repo = "openai-python";
+   disabled = pythonOlder "3.11";
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
+     owner = "pyenphase";
+     repo = "pyenphase";
      tag = "v${version}";
--    hash = "sha256-0NiueCUB5w4H1B5cXSyoO641DGB2J2rF2vGwPQSJJPM=";
-+    hash = "sha256-khdrpiurp/PigM5+0LJpXfSbG22e2I+2Jwsxo6MJKhQ=";
+-    hash = "sha256-nGOxGZxPTlU5/nI2m+MXzzcVA+twxfNL1Jf51xT0XLc=";
++    hash = "sha256-xiwoFfKMZVgpMfh2CjzhkuZPxCD/NC2nK67r6Miu0eg=";
    };
  
-   build-system = [
+   pythonRelaxDeps = [ "tenacity" ];

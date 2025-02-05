@@ -1,15 +1,23 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: fix extras;google;auto
-Date: Wed, 05 Feb 2025 20:59:42 +0000
-Message-ID: <374102.merged.1738789182@nixpkgs.nixlore.dev>
-In-Reply-To: <374102@nixpkgs.nixlore.dev>
-References: <374102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tzupdate: report timezone being set in journal
+Date: Wed, 05 Feb 2025 21:05:32 +0000
+Message-ID: <374485.rc1943661413@nixpkgs.nixlore.dev>
+In-Reply-To: <374485.patch.f74883a69121@nixpkgs.nixlore.dev>
+References: <374485@nixpkgs.nixlore.dev> <374485.patch.f74883a69121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374102
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374485#discussion_r1943661413
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d50f101e51991cdb2d5ca9f8eab28383c565ae6.
+> diff --git a/nixos/modules/services/misc/tzupdate.nix b/nixos/modules/services/misc/tzupdate.nix
+> @@ -28,7 +28,12 @@ in {
+>        wants = [ "network-online.target" ];
+>        after = [ "network-online.target" ];
+>        script = ''
+> -        timedatectl set-timezone "$(${lib.getExe pkgs.tzupdate} --print-only)"
+> +        set -uo pipefail
+
+It looks like there are no pipes in this script, so `pipefail` should be unnecessary.

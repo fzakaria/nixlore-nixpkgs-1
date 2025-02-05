@@ -1,15 +1,19 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zig: fix darwin SDK lookup
-Date: Wed, 05 Feb 2025 22:46:47 +0000
-Message-ID: <376427.c2638207647@nixpkgs.nixlore.dev>
-In-Reply-To: <376427@nixpkgs.nixlore.dev>
-References: <376427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zig_0_9, zig_0_10: remove
+Date: Wed, 05 Feb 2025 22:55:44 +0000
+Message-ID: <376540.r2597171670@nixpkgs.nixlore.dev>
+In-Reply-To: <376540@nixpkgs.nixlore.dev>
+References: <376540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376427#issuecomment-2638207647
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376540#pullrequestreview-2597171670
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on master and updated xcode-select substitution not to use the absolute store path but just "xcode-select" so we do the same as the upstream fix at https://github.com/ziglang/zig/pull/22611, combined with xcbuild (which provides xcode-select) added to both zig's own native build inputs and to zig-hook's propagated inputs.
+Approved.
+
+LGTM, I'll run a `nixpkgs-review` after work.
+
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

@@ -1,43 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-shuttle: 0.51.0 -> 0.52.0
-Date: Wed, 05 Feb 2025 01:48:40 +0000
-Message-ID: <379466.patch.d4f5d01becc2@nixpkgs.nixlore.dev>
-In-Reply-To: <379466@nixpkgs.nixlore.dev>
-References: <379466@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] proton-ge-bin: remove uneeded changes
+Date: Wed, 05 Feb 2025 01:50:34 +0000
+Message-ID: <379467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379466/commits/d4f5d01becc2af7f4e96e84ed3e20f302510f9b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379467
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-shuttle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This package modifies some of the files so that steam automatically switches when the package is updated. However, from my testing, it seems the proton script doesn't need to be patched. The name that was being changed in that file is only used by the script when updating the prefix.
 
-diff --git a/pkgs/by-name/ca/cargo-shuttle/package.nix b/pkgs/by-name/ca/cargo-shuttle/package.nix
-index 5549e4789623..15444122fb5d 100644
---- a/pkgs/by-name/ca/cargo-shuttle/package.nix
-+++ b/pkgs/by-name/ca/cargo-shuttle/package.nix
-@@ -11,17 +11,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-shuttle";
--  version = "0.51.0";
-+  version = "0.52.0";
- 
-   src = fetchFromGitHub {
-     owner = "shuttle-hq";
-     repo = "shuttle";
-     rev = "v${version}";
--    hash = "sha256-oKFL/tnMsXz/qic65DgLmnmeyBsrklacs+XeVM6RGSs=";
-+    hash = "sha256-uAxNLoB8ExfHpGRl96OZWhzV8hSiDzt1E7T4OD21w74=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-ocTkpIqXTf8k+onUroaCt/jMnslctzCt7g9wNtkI82g=";
-+  cargoHash = "sha256-cHwF4+5HQmT2hICJjCF1zaivq6AtFhhLatxUWv+esCo=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+maintainers: @NotAShelf @Shawn8901
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379467
+base-commit: 41b9d91a495f4714a7b54c7bc838b951f09203a8

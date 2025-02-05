@@ -1,17 +1,23 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "conroy-cheers" <conroy-cheers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] teamspeak5_client: 5.0.0-beta77 -> 6.0.0-beta2; teamspeak refactors
-Date: Wed, 05 Feb 2025 10:18:06 +0000
-Message-ID: <377748.c2636310461@nixpkgs.nixlore.dev>
-In-Reply-To: <377748@nixpkgs.nixlore.dev>
-References: <377748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: only use zerocallusedregs on gcc11+ x86, aarch64
+Date: Wed, 05 Feb 2025 10:19:27 +0000
+Message-ID: <377690.rc1942603793@nixpkgs.nixlore.dev>
+In-Reply-To: <377690.rc1941093440@nixpkgs.nixlore.dev>
+References: <377690@nixpkgs.nixlore.dev> <377690.rc1941093440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377748#issuecomment-2636310461
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377690#discussion_r1942603793
+X-GitHub-Login: conroy-cheers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I usually don't review draft PR.
+> diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
+> @@ -321,7 +321,7 @@ pipe ((callFile ./common/builder.nix {}) ({
+>      inherit langC langCC langObjC langObjCpp langAda langFortran langGo langD version;
+>      isGNU = true;
+>      hardeningUnsupportedFlags =
+> -      optional (!atLeast11) "zerocallusedregs"
+> +      optional (!(atLeast11 && (targetPlatform.isx86_64 || targetPlatform.isAarch64 || targetPlatform.isSparc))) "zerocallusedregs"
 
-What I meant by reviewing is you requested some changes on that PR and left some comments, then you drafted it but it's not the point. Since that and this PR has the same topic, I thought you'd be interested to review this.
+Sure, let's do that.

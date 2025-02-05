@@ -1,82 +1,411 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] polaris: migrate to finalAttrs
-Date: Wed, 05 Feb 2025 15:50:40 +0000
-Message-ID: <379645.patch.375c8aa69ed5@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] nixo/test/polaris: migrate to runTest
+Date: Wed, 05 Feb 2025 15:50:41 +0000
+Message-ID: <379645.patch.755b9296ee96@nixpkgs.nixlore.dev>
 In-Reply-To: <379645@nixpkgs.nixlore.dev>
 References: <379645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379645/commits/375c8aa69ed5471f4a27653b08eb0510055e47bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379645/commits/755b9296ee9617202a85caacb463dbf07eee7a0a
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/polaris/default.nix | 8 ++++----
- pkgs/servers/polaris/web.nix     | 6 +++---
- 2 files changed, 7 insertions(+), 7 deletions(-)
+ nixos/tests/all-tests.nix |   2 +-
+ nixos/tests/polaris.nix   | 372 +++++++++++++++++++-------------------
+ 2 files changed, 186 insertions(+), 188 deletions(-)
 
-diff --git a/pkgs/servers/polaris/default.nix b/pkgs/servers/polaris/default.nix
-index 289fd8f6a900..bddbce66b96b 100644
---- a/pkgs/servers/polaris/default.nix
-+++ b/pkgs/servers/polaris/default.nix
-@@ -9,14 +9,14 @@
-   nixosTests,
- }:
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 0526d9d361a3..99f7c0a469c8 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -957,7 +957,7 @@ in {
+   podgrab = handleTest ./podgrab.nix {};
+   podman = handleTestOn ["aarch64-linux" "x86_64-linux"] ./podman/default.nix {};
+   podman-tls-ghostunnel = handleTestOn ["aarch64-linux" "x86_64-linux"] ./podman/tls-ghostunnel.nix {};
+-  polaris = handleTest ./polaris.nix {};
++  polaris = runTest ./polaris.nix;
+   pomerium = handleTestOn ["x86_64-linux"] ./pomerium.nix {};
+   portunus = handleTest ./portunus.nix { };
+   postfix = handleTest ./postfix.nix {};
+diff --git a/nixos/tests/polaris.nix b/nixos/tests/polaris.nix
+index 910b2d95bd09..921815df1f95 100644
+--- a/nixos/tests/polaris.nix
++++ b/nixos/tests/polaris.nix
+@@ -1,189 +1,187 @@
+-import ./make-test-python.nix (
+-  { pkgs, lib, ... }:
+-
+-  let
+-    settings = {
+-      album_art_pattern = "(cover|front|folder)\.(jpeg|jpg|png|bmp|gif)";
+-      users = [
+-        {
+-          name = "test_user1";
+-          initial_password = "very_secret_password1";
+-          admin = false;
+-        }
+-        {
+-          name = "test_user2";
+-          initial_password = "very_secret_password2";
+-          admin = true;
+-        }
+-      ];
+-      mount_dirs = [
+-        {
+-          name = "Media";
+-          source = "${pkgs.gridtracker}/share/gridtracker/media/";
+-        }
+-      ];
+-    };
+-  in
+-
+-  {
+-    name = "polaris";
+-    meta.maintainers = with lib.maintainers; [ pbsds ];
+-
+-    extraPythonPackages = ps: [ ps.addict ];
+-
+-    nodes.machine = {
+-      services.polaris = {
+-        enable = true;
+-        port = 5050;
+-        inherit settings;
+-      };
+-
+-      systemd.services.prepopulate-polaris-config = {
+-        wantedBy = [ "polaris.service" ];
+-        before = [ "polaris.service" ];
+-        serviceConfig.Type = "oneshot";
+-        script = ''
+-          mkdir -p /var/lib/private/polaris/
+-          cat <<-"EOF" > /var/lib/private/polaris/config.toml
+-            album_art_pattern = "nope"
+-            foobar = "hello world"
+-
+-            [[mount_dirs]]
+-            name = "i don't exist"
+-            source = "/foo"
+-          EOF
+-        '';
+-      };
++{ pkgs, lib, ... }:
++
++let
++  settings = {
++    album_art_pattern = "(cover|front|folder)\.(jpeg|jpg|png|bmp|gif)";
++    users = [
++      {
++        name = "test_user1";
++        initial_password = "very_secret_password1";
++        admin = false;
++      }
++      {
++        name = "test_user2";
++        initial_password = "very_secret_password2";
++        admin = true;
++      }
++    ];
++    mount_dirs = [
++      {
++        name = "Media";
++        source = "${pkgs.gridtracker}/share/gridtracker/media/";
++      }
++    ];
++  };
++in
++
++{
++  name = "polaris";
++  meta.maintainers = with lib.maintainers; [ pbsds ];
++
++  extraPythonPackages = ps: [ ps.addict ];
++
++  nodes.machine = {
++    services.polaris = {
++      enable = true;
++      port = 5050;
++      inherit settings;
+     };
  
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "polaris";
-   version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "agersant";
-     repo = "polaris";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-7VgDySL3LWEuf9ee+w3Wpv3WCNA7DBYFaMMmP7BE/rc=";
-   };
- 
-@@ -30,7 +30,7 @@ rustPlatform.buildRustPackage rec {
-   ];
- 
-   # Compile-time environment variables for where to find assets needed at runtime
--  env.POLARIS_WEB_DIR = "${web-assets}/share/polaris-web";
-+  env.POLARIS_WEB_DIR = "${finalAttrs.web-assets}/share/polaris-web";
- 
-   preCheck = ''
-     # 'Err' value: Os { code: 24, kind: Uncategorized, message: "Too many open files" }
-@@ -69,4 +69,4 @@ rustPlatform.buildRustPackage rec {
-     platforms = lib.platforms.unix;
-     mainProgram = "polaris";
-   };
--}
-+})
-diff --git a/pkgs/servers/polaris/web.nix b/pkgs/servers/polaris/web.nix
-index 64d9f39507db..86ad73918240 100644
---- a/pkgs/servers/polaris/web.nix
-+++ b/pkgs/servers/polaris/web.nix
-@@ -4,14 +4,14 @@
-   fetchFromGitHub,
- }:
- 
--buildNpmPackage rec {
-+buildNpmPackage (finalAtts: {
-   pname = "polaris-web";
-   version = "76";
- 
-   src = fetchFromGitHub {
-     owner = "agersant";
-     repo = "polaris-web";
--    tag = "build-${version}";
-+    tag = "build-${finalAtts.version}";
-     hash = "sha256-mGsgW6lRqCt+K2RrF2s4zhvYzH94K+GEXGUCn5ngBTY=";
-   };
- 
-@@ -34,4 +34,4 @@ buildNpmPackage rec {
-     license = licenses.mit;
-     maintainers = with maintainers; [ pbsds ];
-   };
--}
-+})
+-    testScript = ''
+-      import json, tomllib, shlex, time
+-      import addict # type: ignore
+-      from pathlib import Path
+-
+-      machine.wait_for_unit("polaris.service")
+-      machine.wait_for_open_port(5050)
+-
+-      def curl(method, *cmd_args, **data) -> str:
+-          cmd = [ "curl", "-X", method, *cmd_args ]
+-          if data:
+-              cmd += [ "-d", json.dumps(data) ]
+-          return machine.succeed(" ".join(map(shlex.quote, cmd))).rstrip()
+-
+-      headers = [
+-        "-H", "accept: application/json",
+-        "-H", "Content-Type: application/json",
+-      ]
+-
+-      # polaris nixos config
+-      settings = addict.Dict(json.loads("""${builtins.toJSON settings}"""))
+-
+-      # test unauthenticated endpoints
+-      resp = curl("GET", "http://localhost:5050/api/version", *headers)
+-      assert resp, f"{resp=}"
+-
+-      resp = curl("GET", "http://localhost:5050/api/initial_setup", *headers)
+-      assert json.loads(resp) == {"has_any_users": True}, resp
+-
+-      resp = curl("GET", "http://localhost:5050/api-docs", *headers)
+-      assert resp, f"{resp=}"
+-
+-      # test authenticated endpoints for failed access
+-      resp = curl("GET", "http://localhost:5050/api/browse", *headers)
+-      assert resp == "Authentication is required", f"{resp=}"
+-
+-      resp = curl("GET", "http://localhost:5050/api/flatten", *headers)
+-      assert resp == "Authentication is required", f"{resp=}"
+-
+-      resp = curl("GET", "http://localhost:5050/api/settings", *headers)
+-      assert resp == "Authentication is required", f"{resp=}"
+-
+-      resp = curl("GET", "http://localhost:5050/api/mount_dirs", *headers)
+-      assert resp == "Authentication is required", f"{resp=}"
+-
+-      resp = curl("POST", "http://localhost:5050/api/trigger_index", *headers)
+-      assert resp == "Authentication is required", f"{resp=}"
+-
+-      # try all logins
+-      for user in settings.users:
+-          with machine.nested(f"User {user.name}"):
+-              resp = curl("POST", "http://localhost:5050/api/auth", *headers, username=user.name, password=user.initial_password)
+-              assert resp, f"{resp=}"
+-              data = json.loads(resp)
+-              assert data["username"] == user.name, f"{data["username"]=}, {user.name=}"
+-              assert data["is_admin"] == user.admin, f"{data["is_admin"]=}, {user.admin=}"
+-
+-      # use last login
+-      assert user.admin
+-      assert data["token"], f"{data["token"]=}"
+-      headers += [ "-H", f"Authorization: Bearer {data["token"]}" ]
+-
+-      # start scan for songs
+-      resp = curl("POST", "http://localhost:5050/api/trigger_index", *headers)
+-      print(f"{resp=}")
+-
+-      # The test passes with no wait (takes 0.18 seconds),
+-      # but let's just be on the safe side
+-      time.sleep(10)
+-
+-      # check config
+-      resp = curl("GET", "http://localhost:5050/api/settings", *headers)
+-      assert resp, "{resp=}"
+-      data = json.loads(resp)
+-      print(data)
+-      assert data["album_art_pattern"] == settings.album_art_pattern, \
+-          f"{data["album_art_pattern"]=}, {settings.album_art_pattern=}"
+-
+-      resp = curl("GET", "http://localhost:5050/api/mount_dirs", *headers)
+-      assert set(
+-        item["name"]
+-        for item in json.loads(resp)
+-      ) == set(
+-        mount_dir.name
+-        for mount_dir in settings.mount_dirs
+-      ), "{resp=}"
+-
+-      # browse
+-      songs = set(
+-        f"{mount_dir.name}/{fname.relative_to(mount_dir.source)}"
+-        for mount_dir in settings.mount_dirs
+-        for fname in Path(mount_dir.source).rglob("*.mp3")
+-      )
+-      assert any(songs), "no songs found"
+-
+-      # list front page
+-      resp = curl("GET", "http://localhost:5050/api/browse", *headers)
+-      assert resp, "{resp=}"
+-      items = json.loads(resp)
+-      assert any(items), "{items=}"
+-      for item in items:
+-          if "Song" in item:
+-              assert item["Song"]["path"] in songs
+-          elif "Directory" in item and "/" not in ["path"]:
+-              assert item["Directory"]["path"] in [
+-                dir.name
+-                for dir in settings.mount_dirs
+-              ]
+-
+-      # list all
+-      resp = curl("GET", "http://localhost:5050/api/flatten", *headers)
+-      assert resp, "{resp=}"
+-      items = json.loads(resp)
+-      assert any(items), "{items=}"
+-      for item in items:
+-          assert item["path"] in songs, f"{item["path"]=}"
+-
+-      # debugging
+-      out = machine.succeed("find /var/lib/private/polaris/")
+-      print(out)
+-      out = machine.succeed("find /var/cache/private/polaris/")
+-      print(out)
+-      out = machine.succeed("cat /var/lib/private/polaris/config.toml")
+-      print(out)
+-
+-      # check that foobar survived the config merge
+-      data = tomllib.loads(out)
+-      assert data["foobar"] == "hello world", f"{data["foobar"]=}"
+-    '';
+-  }
+-)
++    systemd.services.prepopulate-polaris-config = {
++      wantedBy = [ "polaris.service" ];
++      before = [ "polaris.service" ];
++      serviceConfig.Type = "oneshot";
++      script = ''
++        mkdir -p /var/lib/private/polaris/
++        cat <<-"EOF" > /var/lib/private/polaris/config.toml
++          album_art_pattern = "nope"
++          foobar = "hello world"
++
++          [[mount_dirs]]
++          name = "i don't exist"
++          source = "/foo"
++        EOF
++      '';
++    };
++  };
++
++  testScript = ''
++    import json, tomllib, shlex, time
++    import addict # type: ignore
++    from pathlib import Path
++
++    machine.wait_for_unit("polaris.service")
++    machine.wait_for_open_port(5050)
++
++    def curl(method, *cmd_args, **data) -> str:
++        cmd = [ "curl", "-X", method, *cmd_args ]
++        if data:
++            cmd += [ "-d", json.dumps(data) ]
++        return machine.succeed(" ".join(map(shlex.quote, cmd))).rstrip()
++
++    headers = [
++      "-H", "accept: application/json",
++      "-H", "Content-Type: application/json",
++    ]
++
++    # polaris nixos config
++    settings = addict.Dict(json.loads("""${builtins.toJSON settings}"""))
++
++    # test unauthenticated endpoints
++    resp = curl("GET", "http://localhost:5050/api/version", *headers)
++    assert resp, f"{resp=}"
++
++    resp = curl("GET", "http://localhost:5050/api/initial_setup", *headers)
++    assert json.loads(resp) == {"has_any_users": True}, resp
++
++    resp = curl("GET", "http://localhost:5050/api-docs", *headers)
++    assert resp, f"{resp=}"
++
++    # test authenticated endpoints for failed access
++    resp = curl("GET", "http://localhost:5050/api/browse", *headers)
++    assert resp == "Authentication is required", f"{resp=}"
++
++    resp = curl("GET", "http://localhost:5050/api/flatten", *headers)
++    assert resp == "Authentication is required", f"{resp=}"
++
++    resp = curl("GET", "http://localhost:5050/api/settings", *headers)
++    assert resp == "Authentication is required", f"{resp=}"
++
++    resp = curl("GET", "http://localhost:5050/api/mount_dirs", *headers)
++    assert resp == "Authentication is required", f"{resp=}"
++
++    resp = curl("POST", "http://localhost:5050/api/trigger_index", *headers)
++    assert resp == "Authentication is required", f"{resp=}"
++
++    # try all logins
++    for user in settings.users:
++        with machine.nested(f"User {user.name}"):
++            resp = curl("POST", "http://localhost:5050/api/auth", *headers, username=user.name, password=user.initial_password)
++            assert resp, f"{resp=}"
++            data = json.loads(resp)
++            assert data["username"] == user.name, f"{data["username"]=}, {user.name=}"
++            assert data["is_admin"] == user.admin, f"{data["is_admin"]=}, {user.admin=}"
++
++    # use last login
++    assert user.admin
++    assert data["token"], f"{data["token"]=}"
++    headers += [ "-H", f"Authorization: Bearer {data["token"]}" ]
++
++    # start scan for songs
++    resp = curl("POST", "http://localhost:5050/api/trigger_index", *headers)
++    print(f"{resp=}")
++
++    # The test passes with no wait (takes 0.18 seconds),
++    # but let's just be on the safe side
++    time.sleep(10)
++
++    # check config
++    resp = curl("GET", "http://localhost:5050/api/settings", *headers)
++    assert resp, "{resp=}"
++    data = json.loads(resp)
++    print(data)
++    assert data["album_art_pattern"] == settings.album_art_pattern, \
++        f"{data["album_art_pattern"]=}, {settings.album_art_pattern=}"
++
++    resp = curl("GET", "http://localhost:5050/api/mount_dirs", *headers)
++    assert set(
++      item["name"]
++      for item in json.loads(resp)
++    ) == set(
++      mount_dir.name
++      for mount_dir in settings.mount_dirs
++    ), "{resp=}"
++
++    # browse
++    songs = set(
++      f"{mount_dir.name}/{fname.relative_to(mount_dir.source)}"
++      for mount_dir in settings.mount_dirs
++      for fname in Path(mount_dir.source).rglob("*.mp3")
++    )
++    assert any(songs), "no songs found"
++
++    # list front page
++    resp = curl("GET", "http://localhost:5050/api/browse", *headers)
++    assert resp, "{resp=}"
++    items = json.loads(resp)
++    assert any(items), "{items=}"
++    for item in items:
++        if "Song" in item:
++            assert item["Song"]["path"] in songs
++        elif "Directory" in item and "/" not in ["path"]:
++            assert item["Directory"]["path"] in [
++              dir.name
++              for dir in settings.mount_dirs
++            ]
++
++    # list all
++    resp = curl("GET", "http://localhost:5050/api/flatten", *headers)
++    assert resp, "{resp=}"
++    items = json.loads(resp)
++    assert any(items), "{items=}"
++    for item in items:
++        assert item["path"] in songs, f"{item["path"]=}"
++
++    # debugging
++    out = machine.succeed("find /var/lib/private/polaris/")
++    print(out)
++    out = machine.succeed("find /var/cache/private/polaris/")
++    print(out)
++    out = machine.succeed("cat /var/lib/private/polaris/config.toml")
++    print(out)
++
++    # check that foobar survived the config merge
++    data = tomllib.loads(out)
++    assert data["foobar"] == "hello world", f"{data["foobar"]=}"
++  '';
++}

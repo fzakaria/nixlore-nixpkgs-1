@@ -1,25 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "evanrichter" <evanrichter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] petsc: refactor and add petsc4py support
-Date: Wed, 05 Feb 2025 14:42:35 +0000
-Message-ID: <379406.rc1943070721@nixpkgs.nixlore.dev>
-In-Reply-To: <379406.rc1942970911@nixpkgs.nixlore.dev>
-References: <379406@nixpkgs.nixlore.dev> <379406.rc1942970911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitu: 0.27.0 -> 0.28.0
+Date: Wed, 05 Feb 2025 14:43:43 +0000
+Message-ID: <379451.c2637051191@nixpkgs.nixlore.dev>
+In-Reply-To: <379451@nixpkgs.nixlore.dev>
+References: <379451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379406#discussion_r1943070721
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379451#issuecomment-2637051191
+X-GitHub-Login: evanrichter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pe/petsc/package.nix b/pkgs/by-name/pe/petsc/package.nix
-> @@ -67,29 +69,22 @@ stdenv.mkDerivation rec {
->      "--with-metis-dir=${metis}"
->      "--with-parmetis=1"
->      "--with-parmetis-dir=${parmetis}"
-> +  ] ++ lib.optionals petsc-withp4est [
-> +    "--with-p4est=1"
-> +    "--with-zlib-include=${zlib.dev}/include"
-> +    "--with-zlib-lib=[-L${zlib}/lib,-lz]"
-
-We can set `__structuredAttrs` for that purpose.
+@NixOS/nixpkgs-merge-bot merge

@@ -1,51 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.171.6 -> 0.172.8
-Date: Wed, 05 Feb 2025 23:12:25 +0000
-Message-ID: <379683.c2638240664@nixpkgs.nixlore.dev>
-In-Reply-To: <379683@nixpkgs.nixlore.dev>
-References: <379683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freeipa: 4.12.1 -> 4.12.3
+Date: Wed, 05 Feb 2025 23:12:30 +0000
+Message-ID: <379713.c2638240765@nixpkgs.nixlore.dev>
+In-Reply-To: <379713@nixpkgs.nixlore.dev>
+References: <379713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379683#issuecomment-2638240664
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379713#issuecomment-2638240765
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 379683`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- zed-editor
-- zed-editor.remote_server
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- zed-editor
-- zed-editor.remote_server
-
----
-### `x86_64-darwin`
-
-  :x: 2 packages failed to build:
-
-- zed-editor
-- zed-editor.remote_server
-
----
-### `aarch64-darwin`
-
-  :x: 2 packages failed to build:
-
-- zed-editor
-- zed-editor.remote_server
+cc @s1341

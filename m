@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyvesync: 2.1.12 -> 2.1.15
-Date: Wed, 05 Feb 2025 17:49:40 +0000
-Message-ID: <367929.closed.1738777780@nixpkgs.nixlore.dev>
-In-Reply-To: <367929@nixpkgs.nixlore.dev>
-References: <367929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cpptrace: 0.6.2 -> 0.7.5, enable tests, use nix-update-script
+Date: Wed, 05 Feb 2025 19:32:19 +0000
+Message-ID: <367612.r2596800560@nixpkgs.nixlore.dev>
+In-Reply-To: <367612@nixpkgs.nixlore.dev>
+References: <367612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367929
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367612#pullrequestreview-2596800560
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

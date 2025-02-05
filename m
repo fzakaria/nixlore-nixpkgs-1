@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xeol: 0.10.2 -> 0.10.3
-Date: Wed, 05 Feb 2025 10:40:43 +0000
-Message-ID: <379487.r2595285394@nixpkgs.nixlore.dev>
-In-Reply-To: <379487@nixpkgs.nixlore.dev>
-References: <379487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.habiticalib: 0.3.3 -> 0.3.4
+Date: Wed, 05 Feb 2025 10:41:15 +0000
+Message-ID: <379506.r2595286645@nixpkgs.nixlore.dev>
+In-Reply-To: <379506@nixpkgs.nixlore.dev>
+References: <379506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379487#pullrequestreview-2595285394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379506#pullrequestreview-2595286645
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

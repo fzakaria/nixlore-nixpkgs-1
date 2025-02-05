@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] garnet: 1.0.53 -> 1.0.54
-Date: Wed, 05 Feb 2025 08:13:20 +0000
-Message-ID: <379529.patch.eec71c8c0bce@nixpkgs.nixlore.dev>
-In-Reply-To: <379529@nixpkgs.nixlore.dev>
-References: <379529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aranet4: 2.5.0 -> 2.5.1
+Date: Wed, 05 Feb 2025 08:17:43 +0000
+Message-ID: <379528.c2636035465@nixpkgs.nixlore.dev>
+In-Reply-To: <379528@nixpkgs.nixlore.dev>
+References: <379528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379529/commits/eec71c8c0bce002deb0aac9f5ac6849d04c0f6b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379528#issuecomment-2636035465
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/garnet/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ga/garnet/package.nix b/pkgs/by-name/ga/garnet/package.nix
-index ac5750b524c5..740b45574e61 100644
---- a/pkgs/by-name/ga/garnet/package.nix
-+++ b/pkgs/by-name/ga/garnet/package.nix
-@@ -8,13 +8,13 @@
- 
- buildDotnetModule rec {
-   pname = "garnet";
--  version = "1.0.53";
-+  version = "1.0.54";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "garnet";
-     tag = "v${version}";
--    hash = "sha256-04USuwfoACJdEQ98DCzUKBVAyoGhTn1dHgVHw38xaWY=";
-+    hash = "sha256-tTJz4LilzrSDDmsTwRRK3Svif3ewUWuU3nbUN8GyyPY=";
-   };
- 
-   projectFile = "main/GarnetServer/GarnetServer.csproj";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379528`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.aranet
+- python312Packages.aranet4
+- python312Packages.aranet4.dist
+- python313Packages.aranet4
+- python313Packages.aranet4.dist

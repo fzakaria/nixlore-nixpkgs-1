@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] volatility2-bin: init at 2.6.1
-Date: Wed, 05 Feb 2025 10:38:34 +0000
-Message-ID: <379461.c2636359779@nixpkgs.nixlore.dev>
-In-Reply-To: <379461@nixpkgs.nixlore.dev>
-References: <379461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xeol: 0.10.2 -> 0.10.3
+Date: Wed, 05 Feb 2025 10:40:43 +0000
+Message-ID: <379487.r2595285394@nixpkgs.nixlore.dev>
+In-Reply-To: <379487@nixpkgs.nixlore.dev>
+References: <379487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379461#issuecomment-2636359779
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379487#pullrequestreview-2595285394
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #379568
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

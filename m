@@ -1,75 +1,63 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 82/96] python313Packages.nextcord: fix build
-Date: Wed, 05 Feb 2025 19:52:01 +0000
-Message-ID: <379685.patch.80b535e26c7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 83/96] python313Packages.pydiscovergy: 3.0.2 -> 3.1.0
+Date: Wed, 05 Feb 2025 19:52:02 +0000
+Message-ID: <379685.patch.403f320dabb8@nixpkgs.nixlore.dev>
 In-Reply-To: <379685@nixpkgs.nixlore.dev>
 References: <379685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/80b535e26c7b38a9966bacb0fee4973ca7991499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/403f320dabb86ca27a8e561cd456e5e8c5408b6f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/nextcord/default.nix       | 20 +++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+Diff: https://github.com/jpbede/pydiscovergy/compare/refs/tags/v3.0.2...v3.1.0
 
-diff --git a/pkgs/development/python-modules/nextcord/default.nix b/pkgs/development/python-modules/nextcord/default.nix
-index 9cddf216b6be..10aff1066fbc 100644
---- a/pkgs/development/python-modules/nextcord/default.nix
-+++ b/pkgs/development/python-modules/nextcord/default.nix
-@@ -12,10 +12,11 @@
-   aiodns,
-   audioop-lts,
-   brotli,
--  faust-cchardet,
+Changelog: https://github.com/jpbede/pydiscovergy/releases/tag/v3.1.0
+---
+ pkgs/development/python-modules/pydiscovergy/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pydiscovergy/default.nix b/pkgs/development/python-modules/pydiscovergy/default.nix
+index 168199c2e4cc..744bb5cd006b 100644
+--- a/pkgs/development/python-modules/pydiscovergy/default.nix
++++ b/pkgs/development/python-modules/pydiscovergy/default.nix
+@@ -7,6 +7,7 @@
+   mashumaro,
    orjson,
-+  poetry-core,
-+  poetry-dynamic-versioning,
-   pynacl,
--  setuptools,
-+  typing-extensions,
- }:
+   pytest-asyncio,
++  pytest-cov-stub,
+   pytest-httpx,
+   poetry-core,
+   pytestCheckHook,
+@@ -16,7 +17,7 @@
  
  buildPythonPackage rec {
-@@ -23,7 +24,7 @@ buildPythonPackage rec {
-   version = "3.0.1";
+   pname = "pydiscovergy";
+-  version = "3.0.2";
++  version = "3.1.0";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.12";
+   disabled = pythonOlder "3.11";
+@@ -25,11 +26,10 @@ buildPythonPackage rec {
+     owner = "jpbede";
+     repo = "pydiscovergy";
+     tag = "v${version}";
+-    hash = "sha256-g6KWX7APdqB0dNe7p6WGualxSj5fiw+jRq+0qfqTs4w=";
++    hash = "sha256-OrMuMGN1zB4q6t4fWyZeQ9WRmNZHFyq+wIRq1kG2N30=";
+   };
  
-   src = fetchFromGitHub {
-     owner = "nextcord";
-@@ -40,8 +41,16 @@ buildPythonPackage rec {
-     })
-   ];
+   postPatch = ''
+-    sed -i '/addopts =/d' pyproject.toml
+     substituteInPlace pyproject.toml \
+       --replace-fail 'version = "0.0.0"' 'version = "${version}"'
+   '';
+@@ -45,6 +45,7 @@ buildPythonPackage rec {
  
-+  postPatch = ''
-+    # disable dynamic versioning
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'version = "0.0.0"' 'version = "${version}"' \
-+      --replace-fail 'enable = true' 'enable = false'
-+  '';
-+
-   build-system = [
--    setuptools
-+    poetry-core
-+    poetry-dynamic-versioning
-   ];
- 
-   dependencies =
-@@ -49,10 +58,9 @@ buildPythonPackage rec {
-       aiodns
-       aiohttp
-       brotli
--      faust-cchardet
-       orjson
-       pynacl
--      setuptools # for pkg_resources, remove with next release
-+      typing-extensions
-     ]
-     ++ lib.optionals (pythonAtLeast "3.13") [
-       audioop-lts
+   nativeCheckInputs = [
+     pytest-asyncio
++    pytest-cov-stub
+     pytest-httpx
+     pytestCheckHook
+     respx

@@ -1,15 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.langsmith: 0.1.47 -> 0.3.4
-Date: Wed, 05 Feb 2025 08:37:27 +0000
-Message-ID: <378987.merged.1738744647@nixpkgs.nixlore.dev>
-In-Reply-To: <378987@nixpkgs.nixlore.dev>
-References: <378987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripgrep: fix Windows build and set meta.platforms
+Date: Wed, 05 Feb 2025 09:42:11 +0000
+Message-ID: <378959.r2595135157@nixpkgs.nixlore.dev>
+In-Reply-To: <378959@nixpkgs.nixlore.dev>
+References: <378959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378987
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378959#pullrequestreview-2595135157
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63ca166834e59b8c1b604393640bda252f03f203.
+Changes requested.
+
+Doesn't evaluate:
+
+```
+error: evaluation aborted with the following error message: 'lib.customisation.callPackageWith: Function called without required argument "writableTmpDirAsHomeHook" at /home/ma27/Projects/nixpkgs/pkgs/by-name/ri/ripgrep/package.nix:11'
+```
+
+Neither when setting `crossSystem.config` to a Windows system.
+
+EDIT: ohhh just not on the revision this is on. Let me re-check, one sec.

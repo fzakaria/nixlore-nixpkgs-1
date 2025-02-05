@@ -1,15 +1,21 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "heph2" <heph2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syn2mas: 0.12.0 -> 0.13.0
-Date: Wed, 05 Feb 2025 13:11:16 +0000
-Message-ID: <379482.c2636819060@nixpkgs.nixlore.dev>
-In-Reply-To: <379482@nixpkgs.nixlore.dev>
-References: <379482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plakar: init at 0.4.23-alpha
+Date: Wed, 05 Feb 2025 13:12:39 +0000
+Message-ID: <379376.rc1942923395@nixpkgs.nixlore.dev>
+In-Reply-To: <379376.rc1942795364@nixpkgs.nixlore.dev>
+References: <379376@nixpkgs.nixlore.dev> <379376.rc1942795364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379482#issuecomment-2636819060
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379376#discussion_r1942923395
+X-GitHub-Login: heph2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/by-name/pl/plakar/package.nix b/pkgs/by-name/pl/plakar/package.nix
+> @@ -0,0 +1,29 @@
+> +{
+> +  lib,
+> +  stdenv,
+
+yay, you're right ^^;

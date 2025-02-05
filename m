@@ -1,27 +1,50 @@
-From: "js6pak" <js6pak@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] dnspy: init at 6.5.1
-Date: Mon, 03 Feb 2025 01:10:05 +0000
-Message-ID: <348390.rc1938646540@nixpkgs.nixlore.dev>
-In-Reply-To: <348390.rc1896189136@nixpkgs.nixlore.dev>
-References: <348390@nixpkgs.nixlore.dev> <348390.rc1896189136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libqglviewer: fix on darwin + add to qt6Packages
+Date: Wed, 05 Feb 2025 11:23:56 +0000
+Message-ID: <348549.c2636461012@nixpkgs.nixlore.dev>
+In-Reply-To: <348549@nixpkgs.nixlore.dev>
+References: <348549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348390#discussion_r1938646540
-X-GitHub-Login: js6pak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348549#issuecomment-2636461012
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dn/dnspy/wrapper.nix b/pkgs/by-name/dn/dnspy/wrapper.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +
-> +    passthru = {
-> +      unwrapped = dnspy;
-> +
-> +      updateScript = writeShellScript "update-dnspy" ''
-> +        ${lib.getExe nix-update} "dnspy.unwrapped"
-> +        "$(nix-build -A "$UPDATE_NIX_ATTR_PATH.unwrapped.fetch-deps" --no-out-link)"
-> +      '';
+## `nixpkgs-review` result
 
-I did notice that, but it's not in a nix-update release yet.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 348549`
+
+---
+### `x86_64-linux`
+
+  :x: 5 packages failed to build:
+
+- g2o
+- g2o.debug
+- g2o.dev
+- libsForQt5.libqglviewer (plasma5Packages.libqglviewer)
+- rtabmap
+
+  :white_check_mark: 1 package built:
+
+- kdePackages.libqglviewer (qt6Packages.libqglviewer)
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- g2o
+- g2o.dev
+
+  :x: 1 package failed to build:
+
+- libsForQt5.libqglviewer (plasma5Packages.libqglviewer)
+
+  :white_check_mark: 1 package built:
+
+- kdePackages.libqglviewer (qt6Packages.libqglviewer)

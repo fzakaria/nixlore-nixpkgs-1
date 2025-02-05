@@ -1,57 +1,112 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "sund3RRR" <evenquantity@gamil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plots: drop
-Date: Wed, 05 Feb 2025 07:53:36 +0000
-Message-ID: <379516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plots: drop
+Date: Wed, 05 Feb 2025 07:53:37 +0000
+Message-ID: <379516.patch.9a4dedf2995a@nixpkgs.nixlore.dev>
+In-Reply-To: <379516@nixpkgs.nixlore.dev>
+References: <379516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379516/commits/9a4dedf2995afd5bfba6c9271608f2e6e2a57b36
 X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-[Plots](https://github.com/alexhuntley/Plots) has lack of upstream activity (latest tag was 2 years ago), so it does not work with GLSL > 3.20:
-```
-OpenGL ES version: 3.1
-Traceback (most recent call last):
-  File "/nix/store/r7v17p5gny60gliyq71y7ldfivpgsy6i-plots-0.8.5/lib/python3.12/site-packages/plots/graph.py", line 129, in gl_realize
-    self.vertex_shader = shaders.compileShader(
-                         ^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/9rhm04ph4n39aj0vrnbqbbxbxd2c7rhh-python3.12-pyopengl-3.1.7/lib/python3.12/site-packages/OpenGL/GL/shaders.py", line 235, in compileShader
-    raise ShaderCompilationError(
-OpenGL.GL.shaders.ShaderCompilationError: ("Shader compile failure (0): b'0:20(10): error: GLSL 3.30 is not supported. Supported versions are: 1.00 ES, 3.00 ES, 3.10 ES, and 3.20 ES\\n'", [b'/*\n   Copyright 2021 Alexander Huntley\n\n   This file is part of Plots.\n\n   Plots is free software: you can redistribute it and/or modify\n   it under the terms of the GNU General Public License as published by\n   the Free Software Foundation, either version 3 of the License, or\n   (at your option) any later version.\n\n   Plots is distributed in the hope that it will be useful,\n   but WITHOUT ANY WARRANTY; without even the implied warranty of\n   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n   GNU General Public License for more details.\n\n   You should have received a copy of the GNU General Public License\n   along with Plots.  If not, see <https://www.gnu.org/licenses/>.\n*/\n\n#version 330 core\nlayout (location = 0) in vec3 position;\nout vec2 graph_pos;\nuniform vec2 viewport;\nuniform vec2 translation;\nuniform float scale;\n\nvoid main() {\n    gl_Position = vec4(position, 1.0);\n    vec2 normalised = position.xy * viewport / viewport.x;\n    graph_pos = normalised*scale - translation;\n}'], GL_VERTEX_SHADER)
-```
-It has also been completely replaced by [gnome-graphs](https://search.nixos.org/packages?channel=24.11&show=gnome-graphs&from=0&size=50&sort=relevance&type=packages&query=gnome-graph), which is presented in nixpkgs.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pl/plots/package.nix | 74 -------------------------------
+ pkgs/top-level/aliases.nix        |  1 +
+ 2 files changed, 1 insertion(+), 74 deletions(-)
+ delete mode 100644 pkgs/by-name/pl/plots/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379516
-base-commit: 737972349b8f5522d965d6d849311cc671f2fd53
+diff --git a/pkgs/by-name/pl/plots/package.nix b/pkgs/by-name/pl/plots/package.nix
+deleted file mode 100644
+index 781309d7aa54..000000000000
+--- a/pkgs/by-name/pl/plots/package.nix
++++ /dev/null
+@@ -1,74 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  python3Packages,
+-  gobject-introspection,
+-  libadwaita,
+-  wrapGAppsHook4,
+-  lmmath,
+-}:
+-
+-python3Packages.buildPythonApplication rec {
+-  pname = "plots";
+-  version = "0.8.5";
+-
+-  src = fetchFromGitHub {
+-    owner = "alexhuntley";
+-    repo = "Plots";
+-    rev = "v${version}";
+-    hash = "sha256-GjNpaorxkkhZsqrKq4kO5nqF5+4I4tmSc023AZpY8Sw=";
+-  };
+-
+-  nativeBuildInputs = [
+-    gobject-introspection
+-    wrapGAppsHook4
+-  ];
+-  buildInputs = [ libadwaita ];
+-
+-  propagatedBuildInputs = with python3Packages; [
+-    pygobject3
+-    numpy
+-    lark
+-    jinja2
+-    freetype-py
+-    pyopengl
+-    pycairo
+-    pyglm
+-  ];
+-
+-  nativeCheckInputs = with python3Packages; [ pytest ];
+-
+-  postInstall = ''
+-    install -D ${lmmath}/share/fonts/opentype/latinmodern-math.otf -t $out/share/fonts/
+-
+-    install -D res/com.github.alexhuntley.Plots.metainfo.xml -t $out/share/metainfo/
+-    install -D res/com.github.alexhuntley.Plots.desktop -t $out/share/applications/
+-    install -D res/com.github.alexhuntley.Plots.svg -t $out/share/icons/hicolor/scalable/apps/
+-    install -D res/com.github.alexhuntley.Plots-symbolic.svg -t $out/share/icons/hicolor/symbolic/apps/
+-
+-    for lang_dir in help/*; do
+-      lang=$(basename "$lang_dir")
+-      install -D -t $out/share/help/$lang/plots/ $lang_dir/*
+-    done
+-  '';
+-
+-  dontWrapGApps = true;
+-
+-  preFixup = ''
+-    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+-  '';
+-
+-  meta = with lib; {
+-    description = "Graph plotting app for GNOME";
+-    mainProgram = "plots";
+-    longDescription = ''
+-      Plots is a graph plotting app for GNOME.
+-      Plots makes it easy to visualise mathematical formulae.
+-      In addition to basic arithmetic operations, it supports trigonometric, hyperbolic, exponential and logarithmic functions, as well as arbitrary sums and products.
+-      It can display polar equations, and both implicit and explicit Cartesian equations.
+-    '';
+-    homepage = "https://github.com/alexhuntley/Plots";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ sund3RRR ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 6157b05df0af..c22f87901aa5 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1097,6 +1097,7 @@ mapAliases {
+   pipewire_0_2 = throw "pipewire_0_2 has been removed as it is outdated and no longer used"; # Added 2024-07-28
+   pipewire-media-session = throw "pipewire-media-session is no longer maintained and has been removed. Please use Wireplumber instead.";
+   pleroma-otp = throw "'pleroma-otp' has been renamed to/replaced by 'pleroma'"; # Converted to throw 2024-10-17
++  plots = throw "'plots' has been replaced by 'gnome-graphs'"; # Added 2025-02-05
+   pltScheme = racket; # just to be sure
+   poac = cabinpkg; # Added 2025-01-22
+   poretools = throw "poretools has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2024-06-03

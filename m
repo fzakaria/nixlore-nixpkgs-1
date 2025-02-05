@@ -1,27 +1,27 @@
-From: "nshalman" <nshalman@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cwtch,cwtch-ui: Update to latest versions 0.1.5 and 1.15.4
-Date: Wed, 05 Feb 2025 03:27:08 +0000
-Message-ID: <365434.rc1942196170@nixpkgs.nixlore.dev>
-In-Reply-To: <365434.patch.2cf1cfd34d9b@nixpkgs.nixlore.dev>
-References: <365434@nixpkgs.nixlore.dev> <365434.patch.2cf1cfd34d9b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-bit: link against Nix dependencies, fix Darwin builds, and add NixOS module
+Date: Wed, 05 Feb 2025 13:23:51 +0000
+Message-ID: <365493.rc1942939516@nixpkgs.nixlore.dev>
+In-Reply-To: <365493.rc1900357389@nixpkgs.nixlore.dev>
+References: <365493@nixpkgs.nixlore.dev> <365493.rc1900357389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365434#discussion_r1942196170
-X-GitHub-Login: nshalman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365493#discussion_r1942939516
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cw/cwtch/package.nix b/pkgs/by-name/cw/cwtch/package.nix
-> @@ -30,14 +30,15 @@ buildGoModule rec {
->  
->    buildPhase = ''
->      runHook preBuild
-> -    make linux
-> +    make libCwtch.so
+> diff --git a/nixos/modules/services/monitoring/fluent-bit.nix b/nixos/modules/services/monitoring/fluent-bit.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +        Note: Restricted evaluation blocks access to paths outside the Nix store.
+> +        This means detecting content changes for mutable paths (i.e. not input or content-addressed) can't be done.
+> +        As a result, `nixos-rebuild` won't reload/restart the systemd unit when mutable path contents change.
+> +        `systemctl restart fluent-bit.service` must be used instead.
+> +      '';
+> +      example = "/etc/fluent-bit/fluent-bit.yaml";
+> +    };
+> +    configuration = lib.mkOption {
 
-I tested and confirmed that you could change this to:
-```EXPERIMENTS="serverExperiment" make libCwtch.so```
-
-And that would enable it to host a Server.
-Reference: https://git.openprivacy.ca/cwtch.im/autobindings#experiments
+option 2. seems to be the common pattern in the rest of NixOS

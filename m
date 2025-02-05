@@ -1,15 +1,15 @@
 From: "charlieegan3" <charlieegan3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] open-policy-agent: 0.70.0 -> 1.1.0, matrix-authentication-service: 0.12.0 -> 0.13.0
-Date: Wed, 05 Feb 2025 10:49:49 +0000
-Message-ID: <374272.c2636385994@nixpkgs.nixlore.dev>
+Date: Wed, 05 Feb 2025 11:47:41 +0000
+Message-ID: <374272.c2636508727@nixpkgs.nixlore.dev>
 In-Reply-To: <374272@nixpkgs.nixlore.dev>
 References: <374272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374272#issuecomment-2636385994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374272#issuecomment-2636508727
 X-GitHub-Login: charlieegan3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the prompt, have squashed and update now. Hope that looks ok.
+I think we can remove the wait-for-upstream label now too?

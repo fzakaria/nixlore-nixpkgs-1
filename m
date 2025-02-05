@@ -1,40 +1,42 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/96] python313Packages.tesla-fleet-api: 0.9.5 -> 0.9.8 (#379525)
-Date: Wed, 05 Feb 2025 19:51:21 +0000
-Message-ID: <379685.patch.7b013ec2bdf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/96] python313Packages.teslemetry-stream: 0.6.6 -> 0.6.10
+Date: Wed, 05 Feb 2025 19:51:22 +0000
+Message-ID: <379685.patch.f115908d135a@nixpkgs.nixlore.dev>
 In-Reply-To: <379685@nixpkgs.nixlore.dev>
 References: <379685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/7b013ec2bdf07aabc2233d9795a2778071aba50a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/f115908d135aa797de1f39e273614de8bedb4fa0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/Teslemetry/python-teslemetry-stream/releases/tag/v0.6.7
+https://github.com/Teslemetry/python-teslemetry-stream/releases/tag/v0.6.9
+https://github.com/Teslemetry/python-teslemetry-stream/releases/tag/v0.6.10
 ---
- pkgs/development/python-modules/tesla-fleet-api/default.nix | 4 ++--
+ pkgs/development/python-modules/teslemetry-stream/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tesla-fleet-api/default.nix b/pkgs/development/python-modules/tesla-fleet-api/default.nix
-index 564bab70ca3a..0c41d7a933ce 100644
---- a/pkgs/development/python-modules/tesla-fleet-api/default.nix
-+++ b/pkgs/development/python-modules/tesla-fleet-api/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/teslemetry-stream/default.nix b/pkgs/development/python-modules/teslemetry-stream/default.nix
+index 6bf8c2e5c9d7..140da66dfb63 100644
+--- a/pkgs/development/python-modules/teslemetry-stream/default.nix
++++ b/pkgs/development/python-modules/teslemetry-stream/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage rec {
-   pname = "tesla-fleet-api";
--  version = "0.9.5";
-+  version = "0.9.8";
+   pname = "teslemetry-stream";
+-  version = "0.6.6";
++  version = "0.6.10";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "Teslemetry";
-     repo = "python-tesla-fleet-api";
+     repo = "python-teslemetry-stream";
      tag = "v${version}";
--    hash = "sha256-45EfV6lqhOn8sorhyzUBKOj6xtd9OzYxB7SLK07IQ08=";
-+    hash = "sha256-Bm+euNX0n2proyc0DCyYcc7lUlx/YhRWpPInWPr40CY=";
+-    hash = "sha256-6LecUx+5CUJybIHwA4OY57gu2odoE2xq02vp13vDYLk=";
++    hash = "sha256-HYOjmFVyPPQ+NizmEhrse868IELHn0fGfr55MwTpP3w=";
    };
  
    build-system = [ setuptools ];

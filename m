@@ -1,17 +1,15 @@
 From: "ArchercatNEO" <ArchercatNEO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luarocks: enable for freebsd and if native net/openbsd
-Date: Wed, 05 Feb 2025 18:54:08 +0000
-Message-ID: <369706.c2637762380@nixpkgs.nixlore.dev>
+Date: Wed, 05 Feb 2025 19:21:11 +0000
+Message-ID: <369706.c2637830864@nixpkgs.nixlore.dev>
 In-Reply-To: <369706@nixpkgs.nixlore.dev>
 References: <369706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369706#issuecomment-2637762380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369706#issuecomment-2637830864
 X-GitHub-Login: ArchercatNEO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure where in transitive dependencies python gets pulled in but running with the allow unsupported flag will try to compile python but fail in configure.
-
-Very interestingly python has a [patch](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/python/cpython/freebsd-cross.patch) specifically so that the configure accepts x86_64-freebsd but not any other bsd. I'll see if just adding net/openbsd to the patch leads to further errors or can be done safely
+Nope seems like python only cross-compiles for freebsd and not open/net (and I'd say making a patch large enough to fix the configure.ac unwise) so unless luarocks has a redundant dependency on python we can't enable it for all the bsds. I could always just amend it again to enable specifically freebsd and not the other bsds.

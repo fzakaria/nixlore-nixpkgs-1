@@ -1,33 +1,26 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alpaca: 3.5.0 -> 4.0.1
-Date: Wed, 05 Feb 2025 17:57:58 +0000
-Message-ID: <379650.c2637642557@nixpkgs.nixlore.dev>
-In-Reply-To: <379650@nixpkgs.nixlore.dev>
-References: <379650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloud: update apps, move notify_push app into `nextcloud-notify_push` package
+Date: Wed, 05 Feb 2025 18:04:23 +0000
+Message-ID: <379558.rc1943429308@nixpkgs.nixlore.dev>
+In-Reply-To: <379558.rc1942980527@nixpkgs.nixlore.dev>
+References: <379558@nixpkgs.nixlore.dev> <379558.rc1942980527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379650#issuecomment-2637642557
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379558#discussion_r1943429308
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/servers/nextcloud/packages/29.json b/pkgs/servers/nextcloud/packages/29.json
+> @@ -90,9 +90,9 @@
+>      ]
+>    },
+>    "forms": {
+> -    "hash": "sha256-J2xGGZ4fEUwpWeEi3swdr9bwl4iBgltHGxo9Bi+Tdus=",
+> -    "url": "https://github.com/nextcloud-releases/forms/releases/download/v4.3.5/forms-v4.3.5.tar.gz",
+> -    "version": "4.3.5",
+> +    "hash": "sha256-Fso4vxcn+4lCuWpgPMmp4dUMMeDaZrXne3CCnt4p7Rg=",
+> +    "url": "https://github.com/nextcloud-releases/forms/releases/download/v4.3.6/forms-v4.3.6.tar.gz",
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 379650`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- alpaca
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- alpaca
+What do you mean with wrong here specifically?

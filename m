@@ -1,15 +1,26 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlmmj: 1.4.7 -> 1.5.0
-Date: Wed, 05 Feb 2025 19:17:15 +0000
-Message-ID: <377855.merged.1738783035@nixpkgs.nixlore.dev>
-In-Reply-To: <377855@nixpkgs.nixlore.dev>
-References: <377855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] teamspeak5_client: 5.0.0-beta77 -> 6.0.0-beta2; teamspeak refactors
+Date: Wed, 05 Feb 2025 19:17:48 +0000
+Message-ID: <377748.rc1943541875@nixpkgs.nixlore.dev>
+In-Reply-To: <377748.patch.a8c8d69ddf70@nixpkgs.nixlore.dev>
+References: <377748@nixpkgs.nixlore.dev> <377748.patch.a8c8d69ddf70@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377855
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377748#discussion_r1943541875
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af00287a0c96cdfcd9a3319638ef965c7554cccd.
+> diff --git a/pkgs/by-name/te/teamspeak6-client/package.nix b/pkgs/by-name/te/teamspeak6-client/package.nix
+> @@ -72,8 +74,8 @@ stdenv.mkDerivation rec {
+>      (makeDesktopItem {
+>        name = "TeamSpeak";
+>        exec = "TeamSpeak";
+> -      icon = pname;
+> -      desktopName = pname;
+> +      icon = finalAttrs.pname;
+
+```suggestion
+      icon = "teamspeak6-client";
+```

@@ -1,47 +1,86 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] saunafs: 4.6.0 -> 4.7.0
-Date: Wed, 05 Feb 2025 16:11:37 +0000
-Message-ID: <379649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] saunafs: 4.6.0 -> 4.7.0
+Date: Wed, 05 Feb 2025 16:11:38 +0000
+Message-ID: <379649.patch.049cdee2fbdf@nixpkgs.nixlore.dev>
+In-Reply-To: <379649@nixpkgs.nixlore.dev>
+References: <379649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379649/commits/049cdee2fbdf030fb0a0d10c8d421484a96f6e6d
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/leil-io/saunafs/releases/tag/v4.7.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sa/saunafs/package.nix   |  9 ++++-----
+ pkgs/by-name/sa/saunafs/sfstool.patch | 13 ++++++-------
+ 2 files changed, 10 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379649
-base-commit: b32db9beea91e2f2aaf88f79e837dcd0f2df4da6
+diff --git a/pkgs/by-name/sa/saunafs/package.nix b/pkgs/by-name/sa/saunafs/package.nix
+index 374e52b7ebcc..d9fe7402f42b 100644
+--- a/pkgs/by-name/sa/saunafs/package.nix
++++ b/pkgs/by-name/sa/saunafs/package.nix
+@@ -6,7 +6,7 @@
+   cmake,
+   asciidoc,
+   jemalloc,
+-  boost,
++  boost186,
+   fmt,
+   fuse3,
+   spdlog,
+@@ -17,18 +17,17 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "saunafs";
+-  version = "4.6.0";
++  version = "4.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "leil-io";
+     repo = "saunafs";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-uPHgyCL4/HYjoIm1Ev5p7lXAf1KlpV/OAqLVhu5Ang4=";
++    hash = "sha256-6WXSnItbydH3Lk04l0Iph14EKzL/Pl5vriWdhHxTF6I=";
+   };
+ 
+   patches = [
+     ./sfstool.patch
+-
+   ];
+ 
+   outputs = [
+@@ -46,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+     spdlog
+     yaml-cpp
+     fuse3
+-    boost
++    boost186
+     jemalloc
+     isa-l
+     judy
+diff --git a/pkgs/by-name/sa/saunafs/sfstool.patch b/pkgs/by-name/sa/saunafs/sfstool.patch
+index 90c5f840489d..b3ca9e6510d2 100644
+--- a/pkgs/by-name/sa/saunafs/sfstool.patch
++++ b/pkgs/by-name/sa/saunafs/sfstool.patch
+@@ -1,13 +1,12 @@
+ diff --git a/src/tools/sfstools.sh b/src/tools/sfstools.sh
+-index c6c41197..9a59814f 100755
++index ffd9ec22..a1cb83b6 100755
+ --- a/src/tools/sfstools.sh
+ +++ b/src/tools/sfstools.sh
+-@@ -1,5 +1,6 @@
++@@ -1,4 +1,6 @@
+  #!/usr/bin/env bash
+  
+--tool=$(basename $0)
+-+tool="$(basename $0)"
++ tool="$(basename $0)"
++-exec saunafs "${tool#sfs}" "$@"
+ +dir="$(dirname $0)"
+- 
+--${tool/saunafs/saunafs } "$@"
+-+$dir/saunafs ${tool/sfs/} "$@"
+++
+++exec "$dir/saunafs" "${tool#sfs}" "$@"

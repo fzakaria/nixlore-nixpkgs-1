@@ -1,12 +1,12 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] butler: init at 15.24.0
-Date: Wed, 05 Feb 2025 02:47:56 +0000
-Message-ID: <379452.rc1942174232@nixpkgs.nixlore.dev>
+Date: Wed, 05 Feb 2025 02:48:21 +0000
+Message-ID: <379452.rc1942174501@nixpkgs.nixlore.dev>
 In-Reply-To: <379452.patch.b490d92cc706@nixpkgs.nixlore.dev>
 References: <379452@nixpkgs.nixlore.dev> <379452.patch.b490d92cc706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379452#discussion_r1942174232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379452#discussion_r1942174501
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/bu/butler/package.nix b/pkgs/by-name/bu/butler/package.nix
 > @@ -0,0 +1,49 @@
 > [...]
-> +  patches = [ ./go.mod.patch ];
+> +  vendorHash = "sha256-A6u7bKI7eoptkjBuXoQlLYHkEVtrl8aNnBb65k1bFno=";
 > +
-> +  doCheck = false; # disabled because the tests don't work in a non-FHS compliant environment.
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "itchio";
-> +    repo = "butler";
-> +    rev = "v${version}";
+> +  meta = {
+> +    description = "Command-line itch.io helper.";
+> +    homepage = "http://itch.io";
+> +    license = lib.licenses.mit;
+> +    platforms = lib.platforms.all;
+> +    #maintainers = with lib.maintainers; [ ];
 
-use tag please
+all new packages must have maintainers.  add yourself or find someone to adopt it

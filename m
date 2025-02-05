@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rke2: 1.31.4+rke2r1 -> 1.31.5+rke2r1
-Date: Wed, 05 Feb 2025 17:22:00 +0000
-Message-ID: <379550.merged.1738776120@nixpkgs.nixlore.dev>
-In-Reply-To: <379550@nixpkgs.nixlore.dev>
-References: <379550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus: 3.0.1 -> 3.1.0; document prometheus upgrade
+Date: Wed, 05 Feb 2025 17:36:03 +0000
+Message-ID: <379084.c2637591694@nixpkgs.nixlore.dev>
+In-Reply-To: <379084@nixpkgs.nixlore.dev>
+References: <379084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379550
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379084#issuecomment-2637591694
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 355d787bc9a4ae1012f712d838dd9ebba5250285.
+The failing aarch64 test on ofborg succeeds for me locally.

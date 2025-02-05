@@ -1,12 +1,12 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python312Packages.sphinx-versions: init at 1.1.3
-Date: Wed, 05 Feb 2025 14:32:08 +0000
-Message-ID: <379628.patch.a4b4baba7f6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python312Packages.mpire: init at 2.10.2
+Date: Wed, 05 Feb 2025 14:32:09 +0000
+Message-ID: <379628.patch.6d2b6cc7124e@nixpkgs.nixlore.dev>
 In-Reply-To: <379628@nixpkgs.nixlore.dev>
 References: <379628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379628/commits/a4b4baba7f6fafd779c1f0cd6f965a8918ac9bcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379628/commits/6d2b6cc7124e5cc72539362a5886e434067797ab
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,36 +14,50 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
 ---
- .../sphinx-versions/default.nix               | 43 +++++++++++++++++++
+ .../python-modules/mpire/default.nix          | 84 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/sphinx-versions/default.nix
+ 2 files changed, 86 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mpire/default.nix
 
-diff --git a/pkgs/development/python-modules/sphinx-versions/default.nix b/pkgs/development/python-modules/sphinx-versions/default.nix
+diff --git a/pkgs/development/python-modules/mpire/default.nix b/pkgs/development/python-modules/mpire/default.nix
 new file mode 100644
-index 000000000000..0a92136a0b80
+index 000000000000..d54eda65ea78
 --- /dev/null
-+++ b/pkgs/development/python-modules/sphinx-versions/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/mpire/default.nix
+@@ -0,0 +1,84 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
++  fetchFromGitHub,
 +  setuptools,
 +  wheel,
-+  click,
-+  colorclass,
++  importlib-resources,
++  pygments,
++  tqdm,
++  flask,
++  multiprocess,
++  docutils,
 +  sphinx,
++  sphinx-autodoc-typehints,
++  sphinx-rtd-theme,
++  sphinx-versions,
++  sphinxcontrib-images,
++  ipywidgets,
++  numpy,
++  rich,
++  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sphinx-versions";
-+  version = "1.1.3";
++  pname = "mpire";
++  version = "2.10.2";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-9ROFEjET+d2Dfg4DHx0IqUN34oGwY4AGbi7teK4YmR8=";
++  src = fetchFromGitHub {
++    owner = "sybrenjansen";
++    repo = "mpire";
++    tag = "v${version}";
++    hash = "sha256-6O+k8gSMCu4zhj7KzbsC5UUCU/TG/g3dYsGVuvcy25E=";
 +  };
 +
 +  build-system = [
@@ -52,32 +66,59 @@ index 000000000000..0a92136a0b80
 +  ];
 +
 +  dependencies = [
-+    click
-+    colorclass
-+    sphinx
++    importlib-resources
++    pygments
++    tqdm
 +  ];
++
++  optional-dependencies = {
++    dashboard = [
++      flask
++    ];
++    dill = [
++      multiprocess
++    ];
++    docs = [
++      docutils
++      sphinx
++      sphinx-autodoc-typehints
++      sphinx-rtd-theme
++      sphinx-versions
++      sphinxcontrib-images
++    ];
++    testing = [
++      ipywidgets
++      multiprocess
++      numpy
++      rich
++    ];
++  };
 +
 +  pythonImportsCheck = [
-+    "sphinxcontrib.versioning"
++    "mpire"
 +  ];
 +
++  nativeCheckInputs = [ pytestCheckHook ] ++ optional-dependencies.testing;
++
++  pytestFlagsArray = [ "tests" ];
++
 +  meta = {
-+    description = "Sphinx extension that allows building versioned docs for self-hosting";
-+    homepage = "https://pypi.org/project/sphinx-versions/";
++    description = "A Python package for easy multiprocessing, but faster than multiprocessing";
++    homepage = "https://pypi.org/project/mpire/";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ booxter ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e352fb056d41..bd8d8db6fbad 100644
+index bd8d8db6fbad..b7905858c8e9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15409,6 +15409,8 @@ self: super: with self; {
+@@ -8556,6 +8556,8 @@ self: super: with self; {
  
-   sphinx-togglebutton = callPackage ../development/python-modules/sphinx-togglebutton { };
+   mpi4py = callPackage ../development/python-modules/mpi4py { };
  
-+  sphinx-versions = callPackage ../development/python-modules/sphinx-versions { };
++  mpire = callPackage ../development/python-modules/mpire { };
 +
-   sphinxawesome-theme = callPackage ../development/python-modules/sphinxawesome-theme { };
+   mpldatacursor = callPackage ../development/python-modules/mpldatacursor { };
  
-   sphinxcontrib-actdiag = callPackage ../development/python-modules/sphinxcontrib-actdiag { };
+   mplcursors = callPackage ../development/python-modules/mplcursors { };

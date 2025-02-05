@@ -1,81 +1,52 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking: Python packages' `overrideAttrs` overriding and `finalAttrs` referencing
-Date: Wed, 05 Feb 2025 12:58:17 +0000
-Message-ID: <379602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] polylux2pdfpc: 0.3.1 -> 0.4.0
+Date: Wed, 05 Feb 2025 13:05:06 +0000
+Message-ID: <379603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379602
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379603
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue tracks the transition from `overridePythonAttrs` to `overrideAttrs` for Python package overriding and the adoption of `finalAttrs`.
+[Nothing new](https://github.com/NixOS/nixpkgs/pull/379583#issuecomment-2636568974) in this specific crate, but upstream has bumped version.
+https://github.com/polylux-typ/polylux/releases/tag/v0.4.0
 
-## Preliminary works
+Also, upstream has moved the repository to a GitHub org, so I've updated `owner` and links accordingly.
 
-- #378566
-  - Fixup: #471681
-- #375921
-- #383766
+Closes #379583
 
-## `finalAttrs` referencing
+## Things done
 
-### Generic `finalAttrs` referencing
-
-- #376372
-- #376714
-- #377057
-
-### Test arguments handling
-
-- #376060
-- #383766
-- #379637
-- #324124
-  - Alternative: #469804
-
-## `overrideAttrs` fixing and adoption
-
-### Incorporating `overridePythonAttrs` with `overrideAttrs`
-
-- #267296
-- #376419
-
-### Deprecating `overridePythonAttrs` and its test argument mapping in favour of `overrideAttrs`
-
-- TBD
-
-## Fixed-point arguments support
-
-### `stdenv` specification via `<pkg>.override`
-
-- #366593
-  - Fixup: #455362
-- #271762
-- #455462
-- #455764
-- #477208
-- #477760
-
-### Transitioning `stdenv` specification to `<pkg>.override`
-
-- #476401
-- #570872
-
-### Taking fixed-point arguments
-
-- #271387
-- #477149
-
-### Transitioning to fixed-point arguments
-
-- #476981
-
-### Python 2 package evaluation after transitioning to fixed-point arguments
-- #477098
-- #481423
-- #479971
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/379602
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379603
+base-commit: 18440f37482abb37fde3b946815e94cba1f81b83

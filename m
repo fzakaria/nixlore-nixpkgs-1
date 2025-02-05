@@ -1,27 +1,15 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluent-bit: link against Nix dependencies, fix Darwin builds, and add NixOS module
-Date: Wed, 05 Feb 2025 18:42:46 +0000
-Message-ID: <365493.rc1943483990@nixpkgs.nixlore.dev>
-In-Reply-To: <365493.rc1900357389@nixpkgs.nixlore.dev>
-References: <365493@nixpkgs.nixlore.dev> <365493.rc1900357389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/powerdns-admin: adapt for newer flask-session
+Date: Wed, 05 Feb 2025 19:06:11 +0000
+Message-ID: <365257.merged.1738782371@nixpkgs.nixlore.dev>
+In-Reply-To: <365257@nixpkgs.nixlore.dev>
+References: <365257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365493#discussion_r1943483990
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365257
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/fluent-bit.nix b/nixos/modules/services/monitoring/fluent-bit.nix
-> @@ -0,0 +1,109 @@
-> [...]
-> +        Note: Restricted evaluation blocks access to paths outside the Nix store.
-> +        This means detecting content changes for mutable paths (i.e. not input or content-addressed) can't be done.
-> +        As a result, `nixos-rebuild` won't reload/restart the systemd unit when mutable path contents change.
-> +        `systemctl restart fluent-bit.service` must be used instead.
-> +      '';
-> +      example = "/etc/fluent-bit/fluent-bit.yaml";
-> +    };
-> +    configuration = lib.mkOption {
-
-Sounds good. Swapped over.
+Merged into master as c062500e087938bc08282916392f27165faa259e.

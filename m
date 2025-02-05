@@ -1,133 +1,64 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/27] mrpeach: remove
-Date: Wed, 05 Feb 2025 08:58:23 +0000
-Message-ID: <379542.patch.2dd6b7f739ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/27] nixos/doc/release-notes: document glibc execstack change
+Date: Wed, 05 Feb 2025 08:58:24 +0000
+Message-ID: <379542.patch.3604e3ae9d33@nixpkgs.nixlore.dev>
 In-Reply-To: <379542@nixpkgs.nixlore.dev>
 References: <379542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379542/commits/2dd6b7f739ca9064e8ecf2688400c21f3eb0fd87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379542/commits/3604e3ae9d333cd7d468a8be4b277adfd9427f1b
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't build with glibc-2.42 anymore, didn't see a release in 10 years.
-
-Failing Hydra build: https://hydra.nixos.org/build/308670849
 ---
- .../magnetophonDSP/VoiceOfFaust/default.nix   |  2 -
- pkgs/by-name/mr/mrpeach/package.nix           | 71 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- 3 files changed, 1 insertion(+), 73 deletions(-)
- delete mode 100644 pkgs/by-name/mr/mrpeach/package.nix
+ .../manual/release-notes/rl-2605.section.md   | 38 +++++++++++++++++++
+ 1 file changed, 38 insertions(+)
 
-diff --git a/pkgs/applications/audio/magnetophonDSP/VoiceOfFaust/default.nix b/pkgs/applications/audio/magnetophonDSP/VoiceOfFaust/default.nix
-index 220d3fe68d53..f1845e2a3279 100644
---- a/pkgs/applications/audio/magnetophonDSP/VoiceOfFaust/default.nix
-+++ b/pkgs/applications/audio/magnetophonDSP/VoiceOfFaust/default.nix
-@@ -5,7 +5,6 @@
-   faust2jack,
-   faust2lv2,
-   helmholtz,
--  mrpeach,
-   puredata-with-plugins,
-   jack-example-tools,
- }:
-@@ -22,7 +21,6 @@ stdenv.mkDerivation rec {
+diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+index 9d4f926dc718..d382e528525e 100644
+--- a/nixos/doc/manual/release-notes/rl-2605.section.md
++++ b/nixos/doc/manual/release-notes/rl-2605.section.md
+@@ -90,3 +90,41 @@ of pulling the upstream container image from Docker Hub. If you want the old beh
+ - `services.openssh` now supports generating host SSH keys by setting `services.openssh.generateHostKeys = true` while leaving `services.openssh.enable` disabled.  This is particularly useful for systems that have no need of an SSH daemon but want SSH host keys for other purposes such as using agenix or sops-nix.
  
-   plugins = [
-     helmholtz
--    mrpeach
-   ];
- 
-   pitchTracker = puredata-with-plugins plugins;
-diff --git a/pkgs/by-name/mr/mrpeach/package.nix b/pkgs/by-name/mr/mrpeach/package.nix
-deleted file mode 100644
-index ef9194be5adc..000000000000
---- a/pkgs/by-name/mr/mrpeach/package.nix
-+++ /dev/null
-@@ -1,71 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  puredata,
--}:
--
--stdenv.mkDerivation {
--  pname = "mrpeach";
--  version = "1.1";
--
--  # this was to only usable url I could find:
--  # - The main url changes hash: http://pure-data.cvs.sourceforge.net/viewvc/pure-data/externals/mrpeach/?view=tar
--  # - There are lot's of places where this SW is available as part of a big pkg: pd-extended, pd-l2ork
--  # - It's just 211K
--
--  src = fetchurl {
--    url = "http://slackonly.com/pub/korgie/sources/pd_mrpeach-2011.10.21.tar.gz";
--    sha256 = "12jqba3jsdrk20ib9wc2wiivki88ypcd4mkzgsri9siywbbz9w8x";
--  };
--
--  buildInputs = [ puredata ];
--
--  hardeningDisable = [ "format" ];
--
--  postPatch = ''
--    for D in net osc
--    do
--      sed -i "s@prefix = /usr/local@prefix = $out@g" $D/Makefile
--      for i in ${puredata}/include/pd/*; do
--        ln -s $i $D/
--      done
--    done
--  '';
--
--  buildPhase = ''
--    runHook preBuild
--    for D in net osc
--    do
--      cd $D
--      make
--      cd ..
--    done
--    runHook postBuild
--  '';
--
--  installPhase = ''
--    runHook preInstall
--    for D in net osc
--    do
--      cd $D
--      make install
--      cd ..
--    done
--    runHook postInstall
--  '';
--
--  preFixup = ''
--    mv $out/lib/pd-externals/net $out
--    mv $out/lib/pd-externals/osc $out
--    rm -rf $out/lib
--  '';
--
--  meta = {
--    description = "Collection of Pd objectclasses for OSC-messages";
--    homepage = "http://puredata.info/downloads/osc";
--    license = lib.licenses.gpl2;
--    maintainers = [ lib.maintainers.magnetophon ];
--    platforms = lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 45d5c0db3c7b..ebd0745bc3e4 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1121,6 +1121,7 @@ mapAliases {
-   mpdWithFeatures = warnAlias "mpdWithFeatures has been replaced by mpd.override" mpd.override; # Added 2025-08-08
-   mpris-discord-rpc = throw "'mpris-discord-rpc' has been renamed to 'music-discord-rpc'."; # Added 2025-09-14
-   mpw = throw "'mpw' has been removed, as upstream development has moved to Spectre, which is packaged as 'spectre-cli'"; # Added 2025-10-26
-+  mrpeach = throw "'mrpeach' has been removed as it is unmaintained"; # Added 2025-10-06
-   mrxvt = throw "'mrxvt' has been removed due to lack of maintainence upstream"; # Added 2025-09-25
-   msgpack = throw "msgpack has been split into msgpack-c and msgpack-cxx"; # Added 2025-09-14
-   msp430NewlibCross = throw "'msp430NewlibCross' has been renamed to/replaced by 'msp430Newlib'"; # Converted to throw 2025-10-27
+ - `services.slurm` now supports slurmrestd usage through the `services.slurm.rest` NixOS options.
++
++- `glibc` has been updated to version 2.42.
++
++  This version no longer makes the stack executable when a shared library requires this. A symptom
++  is an error like
++
++  > cannot enable executable stack as shared object requires: Invalid argument
++
++  This is usually a bug. Please consider reporting it to the software maintainers.
++
++  In a lot of cases, the library requires the execstack by mistake only. The following workarounds exist:
++
++  * When building the shared library in question from source, use the following linker flags to force turning off the
++    executable flag:
++
++    ```nix
++    mkDerivation {
++      # …
++
++      env.NIX_LDFLAGS = "-z,noexecstack";
++    }
++    ```
++
++  * If the sources are not available, the execstack-flag can be cleared with `patchelf`:
++
++    ```
++    patchelf --clear-execstack binary-only.so
++    ```
++
++  * If the shared library to be loaded actually requires an executable stack and it isn't turned
++    on by the application loading it, you may force allowing that behavior by setting the
++    following environment variable:
++
++    ```
++    GLIBC_TUNABLES=glibc.rtld.execstack=2
++    ```
++
++    **Do not set this globally!** This makes your setup inherently less secure.

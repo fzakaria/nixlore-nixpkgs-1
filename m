@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surrealdb-migrations: 2.1.0 -> 2.1.2
-Date: Wed, 05 Feb 2025 21:53:34 +0000
-Message-ID: <379691.merged.1738792414@nixpkgs.nixlore.dev>
-In-Reply-To: <379691@nixpkgs.nixlore.dev>
-References: <379691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnstwist: 20240812 -> 20250130
+Date: Wed, 05 Feb 2025 21:53:52 +0000
+Message-ID: <379638.r2597051633@nixpkgs.nixlore.dev>
+In-Reply-To: <379638@nixpkgs.nixlore.dev>
+References: <379638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379638#pullrequestreview-2597051633
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 608991b981e5df602be04421e6fd68c2b9e80add.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

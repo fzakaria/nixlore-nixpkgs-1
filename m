@@ -1,8 +1,8 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] python313Packages.pyheos: 0.7.4 -> 1.0.1
-Date: Wed, 05 Feb 2025 17:21:34 +0000
-Message-ID: <379000.reopened.1738776094@nixpkgs.nixlore.dev>
+Date: Wed, 05 Feb 2025 17:22:43 +0000
+Message-ID: <379000.merged.1738776163@nixpkgs.nixlore.dev>
 In-Reply-To: <379000@nixpkgs.nixlore.dev>
 References: <379000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into home-assistant as .

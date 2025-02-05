@@ -1,22 +1,27 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rust-platform: allow overriding whether `cc` or `ld` is used as linker by `buildRustPackage`
-Date: Wed, 05 Feb 2025 18:08:10 +0000
-Message-ID: <379666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloud: update apps, move notify_push app into `nextcloud-notify_push` package
+Date: Wed, 05 Feb 2025 18:11:19 +0000
+Message-ID: <379558.rc1943439968@nixpkgs.nixlore.dev>
+In-Reply-To: <379558.rc1942981758@nixpkgs.nixlore.dev>
+References: <379558@nixpkgs.nixlore.dev> <379558.rc1942981758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379666
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379558#discussion_r1943439968
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into a specific problem where a Rust build in its `build.rs` injects specific flags (https://github.com/seL4/rust-sel4/blob/5b9ebfd0a3a9805f28cc9222cd558e8d56a3919d/crates/sel4-kernel-loader/build.rs#L106-L119) only suitable directly to `ld`. `cc`/`gcc` do not understand these linker flags.
+> diff --git a/pkgs/servers/nextcloud/notify_push.nix b/pkgs/servers/nextcloud/notify_push.nix
+> @@ -20,6 +26,20 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +      hash = "sha256-4yCs4Q25PhYVICAIFlNiRTOFvL0JdmUwR5bNxp54GiA=";
+> +      license = "agpl3Plus";
+> +      homepage = "https://github.com/nextcloud/notify_push";
+> +      url = "https://github.com/nextcloud-releases/notify_push/releases/download/v${version}/notify_push-v${version}.tar.gz";
+> +      description = ''
+> +        Push update support for desktop app.
+> +
+> +        Once the app is installed, the push binary needs to be setup. You can either use the setup wizard with `occ notify_push:setup` or see the [README](http://github.com/nextcloud/notify_push) for detailed setup instructions
 
-What would really help would be overriding `CARGO_TARGET_..._LINKER` to use `{stdenv.cc.targetPrefix}ld`, however, that is not easily possible via environment variables (as the direct respective setting [is set directly in the `cargo build` call](https://github.com/NixOS/nixpkgs/blob/2ee381841c1b4d72a826fb703579456f35b094f0/pkgs/build-support/rust/hooks/cargo-build-hook.sh#L41) ).
-
-The substitution for `setEnv` in https://github.com/NixOS/nixpkgs/blob/2ee381841c1b4d72a826fb703579456f35b094f0/pkgs/build-support/rust/hooks/cargo-build-hook.sh#L41 comes from `rust.envVars`, [which does not provide an obvious mechanism to actually override the value that drives the linker `ccForBuild`](https://github.com/NixOS/nixpkgs/blob/2ee381841c1b4d72a826fb703579456f35b094f0/pkgs/build-support/rust/lib/default.nix#L15-L82).
-
-In short, I could not find any way to have a different linker used except for overriding `buildPhase` (and reverse engineering all the other trickery that the Rust buildPhase has), which seems a bit excessive for something that would normally just require setting one environment variable.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/379666
+Added a different sentence about the server-side requirements.

@@ -1,44 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] markuplinkchecker: 0.19.0 -> 0.19.2
-Date: Wed, 05 Feb 2025 01:41:01 +0000
-Message-ID: <379464.patch.02b99e23593c@nixpkgs.nixlore.dev>
-In-Reply-To: <379464@nixpkgs.nixlore.dev>
-References: <379464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] volatility2-bin: init at 2.6.1
+Date: Wed, 05 Feb 2025 01:41:12 +0000
+Message-ID: <379461.rc1942134100@nixpkgs.nixlore.dev>
+In-Reply-To: <379461.patch.4bb0cf44b826@nixpkgs.nixlore.dev>
+References: <379461@nixpkgs.nixlore.dev> <379461.patch.4bb0cf44b826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379464/commits/02b99e23593cda3295baa2c3951e18dcd114f844
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379461#discussion_r1942134100
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/markuplinkchecker/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/vo/volatility2-bin/package.nix b/pkgs/by-name/vo/volatility2-bin/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +    autoPatchelfHook
+> +  ];
+> +
+> +  installPhase = ''
+> +    install $src/volatility_2.6_${suffix} -m 555 -p -D -T $out/bin/volatility2
+> +    ln -s $out/bin/volatility2 $out/bin/vol2
+> +    chmod 555 $out/bin/vol2
+> +  '';
 
-diff --git a/pkgs/by-name/ma/markuplinkchecker/package.nix b/pkgs/by-name/ma/markuplinkchecker/package.nix
-index 85aa7aa76d0d..ff924ba663c2 100644
---- a/pkgs/by-name/ma/markuplinkchecker/package.nix
-+++ b/pkgs/by-name/ma/markuplinkchecker/package.nix
-@@ -8,7 +8,7 @@
-   darwin,
- }:
- let
--  version = "0.19.0";
-+  version = "0.19.2";
- in
- rustPlatform.buildRustPackage {
-   pname = "markuplinkchecker";
-@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage {
-     owner = "becheran";
-     repo = "mlc";
-     rev = "v${version}";
--    hash = "sha256-Nh+P5+dvl2gBQuvo0iKjsJgz/2OYQqAWSIJBzE7yO6I=";
-+    hash = "sha256-NsGgUAe8CYAZhQMR/Jg+MGGKmL2ziFqK+MalrDSLcJQ=";
-   };
- 
--  cargoHash = "sha256-1WB8J3AMK4DVHrrrdwV7nFmNJfiIndC2k2VQXzKxEy8=";
-+  cargoHash = "sha256-q+Z+ldU8iRKaUQKyERYzoAQxex7HsXw7/RJHVLab2z8=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+```suggestion
+  installPhase = ''
+    runHook preInstall
+    install $src/volatility_2.6_${suffix} -m 555 -p -D -T $out/bin/volatility2
+    ln -s $out/bin/volatility2 $out/bin/vol2
+    chmod 555 $out/bin/vol2
+    runHook postInstall
+  '';
+```

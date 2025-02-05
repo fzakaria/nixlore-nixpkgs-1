@@ -1,21 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why go version is 1.23.4 in nixos-unstable when nixos-22-11 has 1.23.5
-Date: Wed, 05 Feb 2025 13:19:47 +0000
-Message-ID: <378803.c2636837754@nixpkgs.nixlore.dev>
-In-Reply-To: <378803@nixpkgs.nixlore.dev>
-References: <378803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] runInLinuxVM: fix simple build
+Date: Wed, 05 Feb 2025 13:56:42 +0000
+Message-ID: <378580.c2636923509@nixpkgs.nixlore.dev>
+In-Reply-To: <378580@nixpkgs.nixlore.dev>
+References: <378580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378803#issuecomment-2636837754
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378580#issuecomment-2636923509
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`staging-*` branches are for packages that cause mass rebuilds because a lot of packages indirectly depend on them. Go is one such package.
+We fetch the image from the hydra jobs at the moment so it needs to be in `release.nix`.  The `Amis` repo is only concerned with uploading. Not building.  Me and @Mic92 are working on an initiative to move *all* images out of hydra but this is not being worked on actively yet.
 
-`staging-next` merges happen every couple of weeks. Manual testing is generally done on the `staging-next` branch to verify that important packages are working as designed prior to the merge.
-
-The `staging-next-24.11` -> `release-24.11` merges (for stable) (which in this case happened last week in https://github.com/NixOS/nixpkgs/pull/375351) are independent of the `staging-next` -> `master` merges (for unstable), so it's entirely possible for stable to get the newer version before unstable.
-
-Either way, the only thing to do generally is wait (or if you see a package that's broken in the `staging-next` that you can help contribute a fix for, do so).
+The ZFS variant of the amazon image is unmaintained and unused. We do not upload ZFS images. I don't care about ZFS and have no interest in fixing bugs in that image builder as it's kinda cursed. But people got loud when I suggested removing it.

@@ -1,59 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 90/96] python313Packages.music-assistant-models: 1.1.17 -> 1.1.3
-Date: Wed, 05 Feb 2025 19:52:09 +0000
-Message-ID: <379685.patch.ee972c552025@nixpkgs.nixlore.dev>
+Subject: [PATCH 91/96] python313Packages.panasonic-viera: relax xmltodict constraint
+Date: Wed, 05 Feb 2025 19:52:10 +0000
+Message-ID: <379685.patch.7d1163096642@nixpkgs.nixlore.dev>
 In-Reply-To: <379685@nixpkgs.nixlore.dev>
 References: <379685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/ee972c5520256c22c402ec4bf3bb75f645365704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/7d11630966429c8c7040df50a19d9740fe840612
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Revert back to a version compatible with music-assistant-client.
 ---
- .../music-assistant-models/default.nix              | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/panasonic-viera/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/music-assistant-models/default.nix b/pkgs/development/python-modules/music-assistant-models/default.nix
-index 53b569f33c6e..c1634a547b21 100644
---- a/pkgs/development/python-modules/music-assistant-models/default.nix
-+++ b/pkgs/development/python-modules/music-assistant-models/default.nix
-@@ -13,18 +13,21 @@
-   # tests
-   pytestCheckHook,
-   pytest-cov-stub,
+diff --git a/pkgs/development/python-modules/panasonic-viera/default.nix b/pkgs/development/python-modules/panasonic-viera/default.nix
+index 6cbdd76236d5..e89427103b12 100644
+--- a/pkgs/development/python-modules/panasonic-viera/default.nix
++++ b/pkgs/development/python-modules/panasonic-viera/default.nix
+@@ -21,6 +21,8 @@ buildPythonPackage rec {
+ 
+   build-system = [ poetry-core ];
+ 
++  pythonRelaxDeps = [ "xmltodict" ];
 +
-+  # reverse dependencies
-+  music-assistant-client,
- }:
- 
- buildPythonPackage rec {
-   pname = "music-assistant-models";
--  version = "1.1.17";
-+  version = "1.1.3"; # Must be compatible with music-assistant-client package
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "music-assistant";
-     repo = "models";
--    tag = version;
--    hash = "sha256-ggP5swX0MWjWqc2H/cbx/sbHhVHLTImJsocX5ZkHB0s=";
-+    tag = "v${version}";
-+    hash = "sha256-FbnwUfAwCwwBKqEUtb2ZBxHehFwJdr9YkuWKox018BY=";
-   };
- 
-   postPatch = ''
-@@ -48,6 +51,10 @@ buildPythonPackage rec {
-     "music_assistant_models"
-   ];
- 
-+  passthru.tests = {
-+    inherit music-assistant-client;
-+  };
-+
-   meta = {
-     description = "Models used by Music Assistant (shared by client and server";
-     homepage = "https://github.com/music-assistant/models";
+   dependencies = [
+     aiohttp
+     pycryptodome

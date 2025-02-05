@@ -1,12 +1,12 @@
 From: "naelstrof" <naelstrof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] butler: init at 15.24.0
-Date: Wed, 05 Feb 2025 06:59:15 +0000
-Message-ID: <379452.rc1942338086@nixpkgs.nixlore.dev>
-In-Reply-To: <379452.rc1942320997@nixpkgs.nixlore.dev>
-References: <379452@nixpkgs.nixlore.dev> <379452.rc1942320997@nixpkgs.nixlore.dev>
+Date: Wed, 05 Feb 2025 06:59:54 +0000
+Message-ID: <379452.rc1942338680@nixpkgs.nixlore.dev>
+In-Reply-To: <379452.rc1942320426@nixpkgs.nixlore.dev>
+References: <379452@nixpkgs.nixlore.dev> <379452.rc1942320426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379452#discussion_r1942338086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379452#discussion_r1942338680
 X-GitHub-Login: naelstrof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,7 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/bu/butler/package.nix b/pkgs/by-name/bu/butler/package.nix
 > @@ -0,0 +1,49 @@
-> [...]
-> +
-> +  buildInputs =
-> +    [
-> +      pkgs.brotli
-> +    ]
-> +    ++ lib.optionals pkgs.stdenv.isDarwin [
-> +      Cocoa
-> +    ];
+> +{
+> +  pkgs,
 
-Good to know this isn't required, I wasn't able to test it regardless.
+I believe I've done so properly, I'm still very new to nix so it might need another look, sorry!

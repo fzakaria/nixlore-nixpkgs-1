@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solanum: 0-unstable-2024-07-24 -> 0-unstable-2025-01-29
-Date: Wed, 05 Feb 2025 12:54:03 +0000
-Message-ID: <379500.merged.1738760043@nixpkgs.nixlore.dev>
-In-Reply-To: <379500@nixpkgs.nixlore.dev>
-References: <379500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plakar: init at 0.4.23-alpha
+Date: Wed, 05 Feb 2025 12:54:32 +0000
+Message-ID: <379376.r2595558205@nixpkgs.nixlore.dev>
+In-Reply-To: <379376@nixpkgs.nixlore.dev>
+References: <379376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379500
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379376#pullrequestreview-2595558205
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 510a0ab85a1a2230e355f9ced1ef02d73991fb88.
+Not sure if this is worth patching:
+The command `plakar version` prints out the wrong version (`v0.4.22-alpha`).
+The string has not been updated by upstream: https://github.com/PlakarKorp/plakar/blob/2cdb8ff985c59593e4cb7e50517e8ab5d3b18975/cmd/plakar/subcommands/version/version.go#L29C29-L29C30
+
+If this was fixed by upstream or patched in nixpkgs, `versionCheckHook` could be used.

@@ -1,41 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyexploitdb: 0.2.65 -> 0.2.66
-Date: Wed, 05 Feb 2025 10:38:40 +0000
-Message-ID: <379569.patch.149eb07ea3cf@nixpkgs.nixlore.dev>
-In-Reply-To: <379569@nixpkgs.nixlore.dev>
-References: <379569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloud: update apps, move notify_push app into `nextcloud-notify_push` package
+Date: Wed, 05 Feb 2025 10:38:56 +0000
+Message-ID: <379558.rc1942633669@nixpkgs.nixlore.dev>
+In-Reply-To: <379558.patch.b8eb9480dc30@nixpkgs.nixlore.dev>
+References: <379558@nixpkgs.nixlore.dev> <379558.patch.b8eb9480dc30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379569/commits/149eb07ea3cfa71f7dc1bea05ea81bd6725e9301
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379558#discussion_r1942633669
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Hackman238/pyExploitDb/blob/master/ChangeLog.md
----
- pkgs/development/python-modules/pyexploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/nextcloud/notify_push.nix b/pkgs/servers/nextcloud/notify_push.nix
+> @@ -3,10 +3,14 @@
+> [...]
+> +  fetchNextcloudApp,
+>  }:
+>  
+>  rustPlatform.buildRustPackage rec {
+>    pname = "notify_push";
+> +
+> +  # NOTE: make sure this is compatible with all Nextcloud versions
+> +  # in nixpkgs!
 
-diff --git a/pkgs/development/python-modules/pyexploitdb/default.nix b/pkgs/development/python-modules/pyexploitdb/default.nix
-index 4288e33b4263..4ccd7881a920 100644
---- a/pkgs/development/python-modules/pyexploitdb/default.nix
-+++ b/pkgs/development/python-modules/pyexploitdb/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyexploitdb";
--  version = "0.2.65";
-+  version = "0.2.66";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "pyExploitDb";
-     inherit version;
--    hash = "sha256-XltJfqmYqY8wXNOBBav+atCjnx0+53Mrsld4yvadgr4=";
-+    hash = "sha256-KZt9lxeUT0d9MLd96c5WYJWfUbo4Q2Gyqjdw1gQJTGQ=";
-   };
- 
-   build-system = [ setuptools ];
+Maybe we can link https://github.com/nextcloud/notify_push/blob/main/appinfo/info.xml#L30 ?
+
+They seem to support a very wide range so hopefully this doesn't become a problem.

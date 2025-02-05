@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skypeforlinux: 8.134.0.202 -> 8.136.0.202
-Date: Wed, 05 Feb 2025 02:59:22 +0000
-Message-ID: <379478.patch.d4d077ddb338@nixpkgs.nixlore.dev>
-In-Reply-To: <379478@nixpkgs.nixlore.dev>
-References: <379478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.unigd: fix build on darwin
+Date: Wed, 05 Feb 2025 03:01:33 +0000
+Message-ID: <379402.c2635596571@nixpkgs.nixlore.dev>
+In-Reply-To: <379402@nixpkgs.nixlore.dev>
+References: <379402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379478/commits/d4d077ddb338008ee4315e2592bbe2d080207695
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379402#issuecomment-2635596571
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sk/skypeforlinux/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sk/skypeforlinux/package.nix b/pkgs/by-name/sk/skypeforlinux/package.nix
-index 40d68b0bbe95..730fc685cfed 100644
---- a/pkgs/by-name/sk/skypeforlinux/package.nix
-+++ b/pkgs/by-name/sk/skypeforlinux/package.nix
-@@ -42,8 +42,8 @@ let
- 
-   # Please keep the version x.y.0.z and do not update to x.y.76.z because the
-   # source of the latter disappears much faster.
--  version = "8.134.0.202";
--  revision = "378";
-+  version = "8.136.0.202";
-+  revision = "380";
- 
-   rpath =
-     lib.makeLibraryPath [
-@@ -103,7 +103,7 @@ let
-       fetchurl {
-         name = "skypeforlinux-${version}-${revision}.snap";
-         url = "https://api.snapcraft.io/api/v1/snaps/download/QRDEfjn4WJYnm0FzDKwqqRZZI77awQEV_${revision}.snap";
--        hash = "sha512-AJ2kPitiDcnpJwJtRO0Yc8ypFdrVEFACwCt2hJM163oKKsQEqdyhUdEBigT43HrFPW74T8kRcoTbRuPLOGw0FQ==";
-+        hash = "sha512-dpPpA9/EeBKf2J48aKoDhYJlDdULirp17WI199MN38ceb/KhCUuen8KslH70cJpAlMgAPMYC7sRlgMKdS8wTdQ==";
-       }
-     else
-       throw "Skype for linux is not supported on ${stdenv.hostPlatform.system}";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379402`

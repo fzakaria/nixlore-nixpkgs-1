@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/glpi-agent: init
-Date: Tue, 04 Feb 2025 09:33:13 +0000
-Message-ID: <361759.c2633348159@nixpkgs.nixlore.dev>
-In-Reply-To: <361759@nixpkgs.nixlore.dev>
-References: <361759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgpu-utils: 22.1.0 -> 24.0.1
+Date: Wed, 05 Feb 2025 19:39:37 +0000
+Message-ID: <361734.rc1943566565@nixpkgs.nixlore.dev>
+In-Reply-To: <361734.patch.c96f616f8ed9@nixpkgs.nixlore.dev>
+References: <361734@nixpkgs.nixlore.dev> <361734.patch.c96f616f8ed9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361759#issuecomment-2633348159
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361734#discussion_r1943566565
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/wg/wgpu-utils/package.nix b/pkgs/by-name/wg/wgpu-utils/package.nix
+> @@ -14,13 +14,13 @@
+> [...]
+>      repo = "wgpu";
+> -    rev = "v${version}";
+> -    hash = "sha256-Gtq0xYZoWNwW+BKVLqVVKGqc+4HjaD7NN1hlzyFP5g0=";
+> +    tag = "wgpu-v${version}";
+> +    hash = "sha256-aBBAV3oRPm8eFKdDaHr/YMCKPgoSmeKhFC9Ukz+Gd1I=";
+>    };
+>  
+>    cargoLock = {
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-361759-to-release-24.11 origin/release-24.11
-cd .worktree/backport-361759-to-release-24.11
-git switch --create backport-361759-to-release-24.11
-git cherry-pick -x 6a5dff7af0e7dc22b357eaadd13929e19823710d
-```
+Could you please try with `useFetchCargoVendor = true;` instead of vendoring the `Cargo.lock` file?

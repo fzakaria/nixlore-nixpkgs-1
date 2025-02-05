@@ -1,19 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal_1_15: init at 1.15.1
-Date: Wed, 05 Feb 2025 16:33:53 +0000
-Message-ID: <372897.r2596357027@nixpkgs.nixlore.dev>
-In-Reply-To: <372897@nixpkgs.nixlore.dev>
-References: <372897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.fnv-hash-fast: 1.0.2 -> 1.1.0
+Date: Wed, 05 Feb 2025 17:19:22 +0000
+Message-ID: <373021.c2637554365@nixpkgs.nixlore.dev>
+In-Reply-To: <373021@nixpkgs.nixlore.dev>
+References: <373021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372897#pullrequestreview-2596357027
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373021#issuecomment-2637554365
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Awesome work. Thanks everyone.
-
-Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
+Stale.

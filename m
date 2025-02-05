@@ -1,15 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mox: 0.0.10 -> 0.0.14
-Date: Wed, 05 Feb 2025 04:58:08 +0000
-Message-ID: <377351.r2594626622@nixpkgs.nixlore.dev>
-In-Reply-To: <377351@nixpkgs.nixlore.dev>
-References: <377351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vscode-extensions.dendron.dendron: init at 0.124.0
+Date: Wed, 05 Feb 2025 05:24:37 +0000
+Message-ID: <377422.r2594657401@nixpkgs.nixlore.dev>
+In-Reply-To: <377422@nixpkgs.nixlore.dev>
+References: <377422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377351#pullrequestreview-2594626622
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377422#pullrequestreview-2594657401
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

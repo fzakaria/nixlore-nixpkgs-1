@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Firefox: 134.0.2 -> 135.0; 128.6.0esr -> 128.7.0esr
-Date: Wed, 05 Feb 2025 15:16:35 +0000
-Message-ID: <379636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] firefox-unwrapped: 134.0.2 -> 135.0
+Date: Wed, 05 Feb 2025 15:16:36 +0000
+Message-ID: <379636.patch.079025c3f968@nixpkgs.nixlore.dev>
+In-Reply-To: <379636@nixpkgs.nixlore.dev>
+References: <379636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379636/commits/079025c3f968363e16fd640a1e02943b0ae3e32b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,27 @@ Content-Transfer-Encoding: 8bit
 https://www.mozilla.org/en-US/firefox/135.0/releasenotes/
 https://www.mozilla.org/en-US/security/advisories/mfsa2025-07/
 
-https://www.mozilla.org/en-US/firefox/128.7.0/releasenotes/
-https://www.mozilla.org/en-US/security/advisories/mfsa2025-09/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes: CVE-2025-1009, CVE-2025-1010, CVE-2025-1018, CVE-2025-1011,
+       CVE-2025-1012, CVE-2025-1019, CVE-2025-1013, CVE-2025-1014,
+       CVE-2025-1016, CVE-2025-1017, CVE-2025-1020
 ---
+ .../networking/browsers/firefox/packages/firefox.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379636
-base-commit: d952800193bd809cec475a07b50526ffaae32434
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+index 0382ad6b737c..4a3963e1b913 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+@@ -9,10 +9,10 @@
+ 
+ buildMozillaMach rec {
+   pname = "firefox";
+-  version = "134.0.2";
++  version = "135.0";
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-    sha512 = "74d631ecbdb5607cfcc4de408947b3b129e36b3d1daa501827aebc81f48c878f9bade875875c466c07c651f26b5388ff2d2d2087e66e0613d8914abaa7ddf5ae";
++    sha512 = "7d283bcefe1e328901f15a88f5ff3da566bb0495ce5b9e3895e7a156020126a5743b6bffd69d94d9eb812e1868195ae92db162d29a5d98ee118fdb238469c089";
+   };
+ 
+   meta = {

@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polarity: latest-unstable-2025-01-23 -> latest-unstable-2025-02-03
-Date: Wed, 05 Feb 2025 10:21:49 +0000
-Message-ID: <379287.c2636321075@nixpkgs.nixlore.dev>
-In-Reply-To: <379287@nixpkgs.nixlore.dev>
-References: <379287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plakar: init at 0.4.23-alpha
+Date: Wed, 05 Feb 2025 10:25:29 +0000
+Message-ID: <379376.r2595249429@nixpkgs.nixlore.dev>
+In-Reply-To: <379376@nixpkgs.nixlore.dev>
+References: <379376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379287#issuecomment-2636321075
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379376#pullrequestreview-2595249429
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>

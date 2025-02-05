@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Saladin1812" <Saladin1812@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] open-policy-agent: 0.70.0 -> 1.1.0, matrix-authentication-service: 0.12.0 -> 0.13.0
-Date: Wed, 05 Feb 2025 10:34:44 +0000
-Message-ID: <374272.c2636351158@nixpkgs.nixlore.dev>
-In-Reply-To: <374272@nixpkgs.nixlore.dev>
-References: <374272@nixpkgs.nixlore.dev>
+Subject: Re: ols: Illegal hardware instruction (core dumped)
+Date: Wed, 05 Feb 2025 10:42:35 +0000
+Message-ID: <374371.c2636368722@nixpkgs.nixlore.dev>
+In-Reply-To: <374371@nixpkgs.nixlore.dev>
+References: <374371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374272#issuecomment-2636351158
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374371#issuecomment-2636368722
+X-GitHub-Login: Saladin1812
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) when naming your commits.
+> PR has now been merged, has it indeed been fixed?
+
+Ols is now not working at all.. basically `ols --version` runs endlessly

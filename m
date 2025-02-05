@@ -1,35 +1,35 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 69/96] python313Packages.aiomodernforms: fix async-timeout compat
-Date: Wed, 05 Feb 2025 19:51:48 +0000
-Message-ID: <379685.patch.7975a0077a6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 70/96] python313Packages.govee-local-api: drop poetry dependency
+Date: Wed, 05 Feb 2025 19:51:49 +0000
+Message-ID: <379685.patch.99423f069abc@nixpkgs.nixlore.dev>
 In-Reply-To: <379685@nixpkgs.nixlore.dev>
 References: <379685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/7975a0077a6a25e504072950a4d6e08b8b5085fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/99423f069abca029e04caad3d4f71b6f9733c727
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiomodernforms/default.nix | 6 ++++++
+ pkgs/development/python-modules/govee-local-api/default.nix | 6 ++++++
  1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/aiomodernforms/default.nix b/pkgs/development/python-modules/aiomodernforms/default.nix
-index 97e7f60eadf5..103c2e9fad03 100644
---- a/pkgs/development/python-modules/aiomodernforms/default.nix
-+++ b/pkgs/development/python-modules/aiomodernforms/default.nix
-@@ -22,6 +22,12 @@ buildPythonPackage rec {
-     hash = "sha256-Vx51WBjjNPIfLlwMnAuwHnGNljhnjKkU0tWB9M9rjsw=";
+diff --git a/pkgs/development/python-modules/govee-local-api/default.nix b/pkgs/development/python-modules/govee-local-api/default.nix
+index 591d5cef3fb5..29b0f9d4e7a6 100644
+--- a/pkgs/development/python-modules/govee-local-api/default.nix
++++ b/pkgs/development/python-modules/govee-local-api/default.nix
+@@ -21,6 +21,12 @@ buildPythonPackage rec {
+     hash = "sha256-1n5HPFI/E/I4eepnpQg8hhIksr48igVy56gQ0UiMYHU=";
    };
  
 +  postPatch = ''
-+    substituteInPlace aiomodernforms/modernforms.py --replace-fail \
-+      "with async_timeout.timeout(self._request_timeout):" \
-+      "async with async_timeout.timeout(self._request_timeout):"
++    # dont depend on poetry at runtime
++    # https://github.com/Galorhallen/govee-local-api/pull/75/files#r1943826599
++    sed -i '/poetry = "^1.8.5"/d' pyproject.toml
 +  '';
 +
-   propagatedBuildInputs = [
-     aiohttp
-     backoff
+   build-system = [ poetry-core ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];

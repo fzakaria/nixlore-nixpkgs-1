@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hardinfo2: 2.2.4 -> 2.2.7
-Date: Wed, 05 Feb 2025 19:18:39 +0000
-Message-ID: <378991.merged.1738783119@nixpkgs.nixlore.dev>
-In-Reply-To: <378991@nixpkgs.nixlore.dev>
-References: <378991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maa-assistant-arknights: 5.12.0-beta.1 -> 5.12.3
+Date: Wed, 05 Feb 2025 19:19:20 +0000
+Message-ID: <378970.c2637826389@nixpkgs.nixlore.dev>
+In-Reply-To: <378970@nixpkgs.nixlore.dev>
+References: <378970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378991
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378970#issuecomment-2637826389
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d0bc20ed341428554c70767d7ab48b36ad90d5d.
+@NixOS/nixpkgs-merge-bot merge

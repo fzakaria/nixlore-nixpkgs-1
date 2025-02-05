@@ -1,27 +1,15 @@
 From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/siyuan: init module
-Date: Wed, 05 Feb 2025 19:43:39 +0000
-Message-ID: <323617.rc1943570991@nixpkgs.nixlore.dev>
-In-Reply-To: <323617.rc1769548813@nixpkgs.nixlore.dev>
-References: <323617@nixpkgs.nixlore.dev> <323617.rc1769548813@nixpkgs.nixlore.dev>
+Date: Wed, 05 Feb 2025 19:46:17 +0000
+Message-ID: <323617.c2637878690@nixpkgs.nixlore.dev>
+In-Reply-To: <323617@nixpkgs.nixlore.dev>
+References: <323617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323617#discussion_r1943570991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323617#issuecomment-2637878690
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/siyuan.nix b/nixos/modules/services/web-apps/siyuan.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +
-> +    language = mkOption {
-> +      type = types.enum [ "zh_CN" "zh_CHT" "en_US" "fr_FR" "es_ES" ];
-> +      default = "en_US";
-> +      description = "The language Siyan should use.";
-> +    };
-> +
-> +    listenHost = mkOption {
-
-Yeah, strangely, I could only find ways to change it at runtime... Maybe in a future version.
+@so-lar-is thanks for the feedback. I updated the service configuration to include the environment variable based on the value of `boot.isContainer`.

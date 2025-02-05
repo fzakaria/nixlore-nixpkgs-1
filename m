@@ -1,31 +1,17 @@
-From: "Matt Wittmann" <mwittmann@relaytx.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudaPackages.cuda_sanitizer_api: add override
-Date: Wed, 05 Feb 2025 20:19:21 +0000
-Message-ID: <379695.patch.da7074e3496c@nixpkgs.nixlore.dev>
-In-Reply-To: <379695@nixpkgs.nixlore.dev>
-References: <379695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.171.6 -> 0.172.8
+Date: Wed, 05 Feb 2025 20:26:57 +0000
+Message-ID: <379683.r2596904366@nixpkgs.nixlore.dev>
+In-Reply-To: <379683@nixpkgs.nixlore.dev>
+References: <379683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379695/commits/da7074e3496c8770da38fa4deb95f940f2325bb5
-X-GitHub-Login: mcwitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379683#pullrequestreview-2596904366
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/cuda-modules/cuda/overrides.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/cuda-modules/cuda/overrides.nix b/pkgs/development/cuda-modules/cuda/overrides.nix
-index 1302fb4f305b..afe37accd7a1 100644
---- a/pkgs/development/cuda-modules/cuda/overrides.nix
-+++ b/pkgs/development/cuda-modules/cuda/overrides.nix
-@@ -260,6 +260,8 @@ filterAndCreateOverrides {
-       ];
-     };
- 
-+  cuda_sanitizer_api = _: _: { outputs = [ "out" ]; };
-+
-   nsight_compute =
-     {
-       lib,
+Reviewed-by: drupol <drupol@users.noreply.github.com>

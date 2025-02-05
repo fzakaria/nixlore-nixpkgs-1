@@ -1,47 +1,82 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-wait: init at 0.4.0-unstable-2024-12-01
-Date: Wed, 05 Feb 2025 11:19:11 +0000
-Message-ID: <379574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-wait: init at 0.4.0-unstable-2024-12-01
+Date: Wed, 05 Feb 2025 11:19:12 +0000
+Message-ID: <379574.patch.d3f501d1e139@nixpkgs.nixlore.dev>
+In-Reply-To: <379574@nixpkgs.nixlore.dev>
+References: <379574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379574/commits/d3f501d1e139003797426a7434311490aa5c96f6
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/darshanparajuli/git-wait
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gi/git-wait/package.nix | 57 ++++++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/gi/git-wait/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379574
-base-commit: 71516a7a6f06a28bca91c3172ac8fa03c1e3ccc4
+diff --git a/pkgs/by-name/gi/git-wait/package.nix b/pkgs/by-name/gi/git-wait/package.nix
+new file mode 100644
+index 000000000000..7af9e021c9ac
+--- /dev/null
++++ b/pkgs/by-name/gi/git-wait/package.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  stdenv,
++  darwin,
++  git,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "git-wait";
++  version = "0.4.0-unstable-2024-12-01";
++
++  src = fetchFromGitHub {
++    owner = "darshanparajuli";
++    repo = "git-wait";
++    # no tags upstream
++    rev = "1d610f694dd1cd4a0970e97b886053ffc7c76244";
++    hash = "sha256-Va917eD9M3oUVmLrDab6cx/LvmBlk95U4mRHqPpBB5I=";
++  };
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-tA0WjghBB2K71IlZ1u9K67tZWGe9VNFOfI2YdrqCUw0=";
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
++    darwin.apple_sdk.frameworks.CoreFoundation
++    darwin.apple_sdk.frameworks.CoreServices
++  ];
++
++  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
++    "--skip=tests::wait_if_index_lock_is_present"
++  ];
++
++  # versionCheckHook is too complex to use here
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ git ];
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    stdout=$(set -x; $out/bin/git-wait -v 2>&1)
++    if ! grep <<<"$stdout" -q ${lib.escapeShellArg git.version}; then
++      >&2 echo "ERROR: version check failed!" ${lib.escapeShellArg git.version} "was not found."
++      >&2 echo "Output was"
++      >&2 echo "$stdout"
++    fi
++
++    runHook postInstallCheck
++  '';
++
++  meta = {
++    description = "A simple git wrapper that waits until index.lock file is removed when present before running the command";
++    homepage = "https://github.com/darshanparajuli/git-wait";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ pbsds ];
++    mainProgram = "git-wait";
++  };
++}

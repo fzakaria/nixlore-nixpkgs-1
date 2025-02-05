@@ -1,43 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ncspot: 1.2.1 -> 1.2.2
-Date: Wed, 05 Feb 2025 14:02:43 +0000
-Message-ID: <379622.patch.c9a682fa1423@nixpkgs.nixlore.dev>
-In-Reply-To: <379622@nixpkgs.nixlore.dev>
-References: <379622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stats: 2.11.26 -> 2.11.30
+Date: Wed, 05 Feb 2025 14:03:18 +0000
+Message-ID: <379601.c2636940089@nixpkgs.nixlore.dev>
+In-Reply-To: <379601@nixpkgs.nixlore.dev>
+References: <379601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379622/commits/c9a682fa1423cbdbf64489c93150a2744ee60bba
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379601#issuecomment-2636940089
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dc3d1eddc1cc098529af0b2fac0bc430232efc2c)
----
- pkgs/by-name/nc/ncspot/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Basically, what @Defelo said is that you can just set `lib.fakeHash` temporarily to make Nix give you the correct one, and you just swap it out.
 
-diff --git a/pkgs/by-name/nc/ncspot/package.nix b/pkgs/by-name/nc/ncspot/package.nix
-index df43123a5425..d11f1b16970a 100644
---- a/pkgs/by-name/nc/ncspot/package.nix
-+++ b/pkgs/by-name/nc/ncspot/package.nix
-@@ -35,16 +35,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ncspot";
--  version = "1.2.1";
-+  version = "1.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "hrkfdn";
-     repo = "ncspot";
-     tag = "v${version}";
--    hash = "sha256-h3Mp67AKuzzeO6l7jN6yrQAHpYSsaOp1Y+qJoamK82U=";
-+    hash = "sha256-4zeBTi1WBy9tXowsehUo4qou6bhznWPeCXFg+R3akho=";
-   };
- 
--  cargoHash = "sha256-uWnW4Ov5MoDh3xkmTsNSin9WI0SJAoDGa+n8IMNvo4Y=";
-+  cargoHash = "sha256-afyO4JMhqGW4GQW8n+M6cgKkOr7//A1bNv28xGHyYTE=";
- 
-   nativeBuildInputs = [ pkg-config ] ++ lib.optional withClipboard python3;
- 
+But what I usually do is just run `APP=stats; nix-shell --pure ./maintainers/scripts/update.nix --argstr package "$APP"`. This will update the version and hash for you, and you can just rebase the commit to include the diff and changelog links

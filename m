@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aionut: 4.3.3 -> 4.3.4
-Date: Wed, 05 Feb 2025 10:55:35 +0000
-Message-ID: <379532.merged.1738752935@nixpkgs.nixlore.dev>
-In-Reply-To: <379532@nixpkgs.nixlore.dev>
-References: <379532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-cola: 4.10.1 -> 4.11.0 and refactor
+Date: Wed, 05 Feb 2025 10:56:11 +0000
+Message-ID: <379443.r2595321092@nixpkgs.nixlore.dev>
+In-Reply-To: <379443@nixpkgs.nixlore.dev>
+References: <379443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379532
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379443#pullrequestreview-2595321092
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66f4f1ccb7454d19892c6bec3ae40daff55654f0.
+Approved.
+
+Nice, looks good to me :+1:
+
+Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>

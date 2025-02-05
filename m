@@ -1,41 +1,64 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/96] python313Packages.bleak-esphome: 2.0.0 -> 2.7.1
-Date: Wed, 05 Feb 2025 19:50:48 +0000
-Message-ID: <379685.patch.69506f5f4ac1@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/96] python313Packages.bluetooth-adapters: 0.21.0 -> 0.21.1 (#376093)
+Date: Wed, 05 Feb 2025 19:50:49 +0000
+Message-ID: <379685.patch.e6c349c4fa7b@nixpkgs.nixlore.dev>
 In-Reply-To: <379685@nixpkgs.nixlore.dev>
 References: <379685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/69506f5f4ac15a8ef8e5c41ccb7a53990bb7a9bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/e6c349c4fa7bb22721dbc5cafd8094a7768ee50d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bluetooth-devices/bleak-esphome/blob/v2.7.1/CHANGELOG.md
+https://github.com/bluetooth-devices/bluetooth-adapters/blob/v0.21.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/bleak-esphome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/bluetooth-adapters/default.nix     | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bleak-esphome/default.nix b/pkgs/development/python-modules/bleak-esphome/default.nix
-index 68e159310ac7..9971fa3d41b7 100644
---- a/pkgs/development/python-modules/bleak-esphome/default.nix
-+++ b/pkgs/development/python-modules/bleak-esphome/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/bluetooth-adapters/default.nix b/pkgs/development/python-modules/bluetooth-adapters/default.nix
+index 97d9893995a0..99a036aa16a9 100644
+--- a/pkgs/development/python-modules/bluetooth-adapters/default.nix
++++ b/pkgs/development/python-modules/bluetooth-adapters/default.nix
+@@ -11,6 +11,7 @@
+   myst-parser,
+   poetry-core,
+   pytest-asyncio,
++  pytest-cov-stub,
+   pytestCheckHook,
+   pythonOlder,
+   sphinx-rtd-theme,
+@@ -21,7 +22,7 @@
  
  buildPythonPackage rec {
-   pname = "bleak-esphome";
--  version = "2.0.0";
-+  version = "2.7.1";
+   pname = "bluetooth-adapters";
+-  version = "0.21.0";
++  version = "0.21.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "bluetooth-devices";
-     repo = "bleak-esphome";
+   disabled = pythonOlder "3.9";
+@@ -30,14 +31,9 @@ buildPythonPackage rec {
+     owner = "Bluetooth-Devices";
+     repo = "bluetooth-adapters";
      tag = "v${version}";
--    hash = "sha256-rN2vpXiOaUjjN6yNZxeEgTpcz0K5soUqKKiDDOhcBtc=";
-+    hash = "sha256-AZkSWBMyTl2NgqmhVG4sE/N1AQGd6x4CZVYMgRKxlOQ=";
+-    hash = "sha256-DQaxjSajO3SfmogWtstT6xcsUgUW80jJ5prfIajJW/s=";
++    hash = "sha256-002MVDFNU2/rVepj3BCCuDQqRMAvgP0ZJ7tknQN+Qhk=";
    };
  
-   build-system = [ poetry-core ];
+-  postPatch = ''
+-    # Drop pytest arguments (coverage, ...)
+-    sed -i '/addopts/d' pyproject.toml
+-  '';
+-
+   outputs = [
+     "out"
+     "doc"
+@@ -63,6 +59,7 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     pytest-asyncio
++    pytest-cov-stub
+     pytestCheckHook
+   ];
+ 

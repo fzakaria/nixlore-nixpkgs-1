@@ -1,94 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/96] python312Packages.aiohttp-asyncmdnsresolver: init at 0.0.3
-Date: Wed, 05 Feb 2025 19:51:30 +0000
-Message-ID: <379685.patch.df1b63548aea@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/96] python313Packages.zigpy: 0.74.0 -> 0.76.1
+Date: Wed, 05 Feb 2025 19:51:31 +0000
+Message-ID: <379685.patch.bc2cb232abec@nixpkgs.nixlore.dev>
 In-Reply-To: <379685@nixpkgs.nixlore.dev>
 References: <379685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/df1b63548aea994ca8ea5751ad8835c75db48a16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/bc2cb232abec083e339281a1905bbf74956eca1c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module to resolve mDNS with aiohttp
-
-https://github.com/aio-libs/aiohttp-asyncmdnsresolver
+https://github.com/zigpy/zigpy/releases/tag/0.76.1
 ---
- .../aiohttp-asyncmdnsresolver/default.nix     | 52 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiohttp-asyncmdnsresolver/default.nix
+ pkgs/development/python-modules/zigpy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohttp-asyncmdnsresolver/default.nix b/pkgs/development/python-modules/aiohttp-asyncmdnsresolver/default.nix
-new file mode 100644
-index 000000000000..0b62e0e4f723
---- /dev/null
-+++ b/pkgs/development/python-modules/aiohttp-asyncmdnsresolver/default.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  aiodns,
-+  aiohttp,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pytest-asyncio,
-+  pytest-cov-stub,
-+  pytestCheckHook,
-+  pythonOlder,
-+  setuptools,
-+  zeroconf,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "aiohttp-asyncmdnsresolver";
-+  version = "0.0.3";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "aio-libs";
-+    repo = "aiohttp-asyncmdnsresolver";
-+    rev = "v${version}";
-+    hash = "sha256-YtBPMhRbilLY0VV1qVIPBYT0w91MbsUo2nbr4ODgCZA=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    aiodns
-+    aiohttp
-+    zeroconf
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytest-cov-stub
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "aiohttp_asyncmdnsresolver" ];
-+
-+  meta = {
-+    description = "Module to resolve mDNS with aiohttp";
-+    homepage = "https://github.com/aio-libs/aiohttp-asyncmdnsresolver";
-+    changelog = "https://github.com/aio-libs/aiohttp-asyncmdnsresolver/blob/${src.rev}/CHANGES.rst";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7e557091f1da..d77f6072b88f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -259,6 +259,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
+index 3d7611c95bb0..abb8f03f3dd9 100644
+--- a/pkgs/development/python-modules/zigpy/default.nix
++++ b/pkgs/development/python-modules/zigpy/default.nix
+@@ -27,7 +27,7 @@
  
-   aiohttp-apispec = callPackage ../development/python-modules/aiohttp-apispec { };
+ buildPythonPackage rec {
+   pname = "zigpy";
+-  version = "0.74.0";
++  version = "0.76.1";
+   pyproject = true;
  
-+  aiohttp-asyncmdnsresolver = callPackage ../development/python-modules/aiohttp-asyncmdnsresolver { };
-+
-   aiohttp-basicauth = callPackage ../development/python-modules/aiohttp-basicauth { };
+   disabled = pythonOlder "3.9";
+@@ -36,7 +36,7 @@ buildPythonPackage rec {
+     owner = "zigpy";
+     repo = "zigpy";
+     tag = version;
+-    hash = "sha256-B0BjDldIzHGRKR79mqgJHbvYeDGY5EDxFKaD2Q+HMyo=";
++    hash = "sha256-ZPNMlaktdSElOfKf3SmI08RGRSpI5hK2khWoJybtJh4=";
+   };
  
-   aiohttp-client-cache = callPackage ../development/python-modules/aiohttp-client-cache { };
+   postPatch = ''

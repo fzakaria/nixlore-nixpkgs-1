@@ -1,15 +1,17 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-beam: 2.61.0 -> 2.62.0
-Date: Wed, 05 Feb 2025 22:52:28 +0000
-Message-ID: <379201.c2638214899@nixpkgs.nixlore.dev>
-In-Reply-To: <379201@nixpkgs.nixlore.dev>
-References: <379201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lean4: from rev to tag
+Date: Wed, 05 Feb 2025 22:59:30 +0000
+Message-ID: <379518.r2597176419@nixpkgs.nixlore.dev>
+In-Reply-To: <379518@nixpkgs.nixlore.dev>
+References: <379518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379201#issuecomment-2638214899
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379518#pullrequestreview-2597176419
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the testing ! Are you okay with marking all 3.13 and all arch + darwin as broken ?
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

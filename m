@@ -1,34 +1,51 @@
-From: "Benjamin Staffin" <benley@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] freeipa: add benley to maintainers
-Date: Wed, 05 Feb 2025 23:11:56 +0000
-Message-ID: <379713.patch.4d7a31df8aa0@nixpkgs.nixlore.dev>
-In-Reply-To: <379713@nixpkgs.nixlore.dev>
-References: <379713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.171.6 -> 0.172.8
+Date: Wed, 05 Feb 2025 23:12:25 +0000
+Message-ID: <379683.c2638240664@nixpkgs.nixlore.dev>
+In-Reply-To: <379683@nixpkgs.nixlore.dev>
+References: <379683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379713/commits/4d7a31df8aa007dc0af76c02cc4873753ab144b5
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379683#issuecomment-2638240664
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/freeipa/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/freeipa/default.nix b/pkgs/os-specific/linux/freeipa/default.nix
-index 67d1cb5a9622..212080d23365 100644
---- a/pkgs/os-specific/linux/freeipa/default.nix
-+++ b/pkgs/os-specific/linux/freeipa/default.nix
-@@ -189,7 +189,10 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = "https://www.freeipa.org/";
-     license = licenses.gpl3Plus;
--    maintainers = [ maintainers.s1341 ];
-+    maintainers = with maintainers; [
-+      s1341
-+      benley
-+    ];
-     platforms = platforms.linux;
-     mainProgram = "ipa";
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379683`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server
+
+---
+### `x86_64-darwin`
+
+  :x: 2 packages failed to build:
+
+- zed-editor
+- zed-editor.remote_server
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- zed-editor
+- zed-editor.remote_server

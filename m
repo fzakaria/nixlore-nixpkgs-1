@@ -1,19 +1,35 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plakar: init at 0.4.23-alpha
-Date: Wed, 05 Feb 2025 12:54:32 +0000
-Message-ID: <379376.r2595558205@nixpkgs.nixlore.dev>
-In-Reply-To: <379376@nixpkgs.nixlore.dev>
-References: <379376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iwe: init at 0.0.17
+Date: Wed, 05 Feb 2025 12:55:51 +0000
+Message-ID: <379477.rc1942898838@nixpkgs.nixlore.dev>
+In-Reply-To: <379477.patch.dde19949debe@nixpkgs.nixlore.dev>
+References: <379477@nixpkgs.nixlore.dev> <379477.patch.dde19949debe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379376#pullrequestreview-2595558205
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379477#discussion_r1942898838
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if this is worth patching:
-The command `plakar version` prints out the wrong version (`v0.4.22-alpha`).
-The string has not been updated by upstream: https://github.com/PlakarKorp/plakar/blob/2cdb8ff985c59593e4cb7e50517e8ab5d3b18975/cmd/plakar/subcommands/version/version.go#L29C29-L29C30
+> diff --git a/pkgs/by-name/iw/iwe/package.nix b/pkgs/by-name/iw/iwe/package.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +  src = fetchCrate {
+> +    inherit version pname;
+> +    hash = "sha256-BHpDWN75DcFnke749aGmcCYrGrInif1kNkirR5pbAUs=";
+> +  };
+> +
+> +  cargoHash = "sha256-uVNXlZ8bI4GiG73Xdkvq3Ay2iFpdgUtBLtBXpgYFOHg=";
+> +
 
-If this was fixed by upstream or patched in nixpkgs, `versionCheckHook` could be used.
+```suggestion
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  versionCheckProgramArg = "--version";
+  doInstallCheck = true;
+
+  passthru.updateScript = nix-update-script { };
+
+```

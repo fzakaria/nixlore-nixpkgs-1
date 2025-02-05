@@ -1,15 +1,15 @@
-From: "RadxaYuntian" <RadxaYuntian@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armTrustedFirmwareTools: 2.10.0 -> 2.12.0
-Date: Wed, 05 Feb 2025 02:07:27 +0000
-Message-ID: <373685.c2635541313@nixpkgs.nixlore.dev>
-In-Reply-To: <373685@nixpkgs.nixlore.dev>
-References: <373685@nixpkgs.nixlore.dev>
+Subject: Re: Package request: tailwindcss v4.0
+Date: Wed, 05 Feb 2025 02:07:29 +0000
+Message-ID: <374004.c2635541348@nixpkgs.nixlore.dev>
+In-Reply-To: <374004@nixpkgs.nixlore.dev>
+References: <374004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373685#issuecomment-2635541313
-X-GitHub-Login: RadxaYuntian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374004#issuecomment-2635541348
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We might be able to cherry-pick from here: https://github.com/Tow-Boot/Tow-Boot/commit/fea8c457e9f5fdb19ee2f7ee0bf7e7b280baae72
+I will be willing to work on getting a pr out there as I use tailwind that adds two packages `tailwind`(v4) `tailwind_3` with a throw saying this will be deprecated in future releases and I will add a todo deprecate `tailwind_3` at `26.05`

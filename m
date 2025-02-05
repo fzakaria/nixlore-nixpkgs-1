@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ArchercatNEO" <ArchercatNEO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gam: 6.58 -> 7.21.01
-Date: Wed, 05 Feb 2025 18:33:58 +0000
-Message-ID: <369799.c2637719108@nixpkgs.nixlore.dev>
-In-Reply-To: <369799@nixpkgs.nixlore.dev>
-References: <369799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luarocks: enable for freebsd and if native net/openbsd
+Date: Wed, 05 Feb 2025 18:38:56 +0000
+Message-ID: <369706.c2637728819@nixpkgs.nixlore.dev>
+In-Reply-To: <369706@nixpkgs.nixlore.dev>
+References: <369706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369799#issuecomment-2637719108
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369706#issuecomment-2637728819
+X-GitHub-Login: ArchercatNEO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5179
+Luarocks cross-compiles for freebsd but for both netbsd and openbsd fail as python is not supported on them

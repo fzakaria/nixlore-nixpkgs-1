@@ -1,81 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.aiooncue: 0.3.7 -> 0.3.9
-Date: Wed, 05 Feb 2025 08:28:38 +0000
-Message-ID: <379536.patch.a8617981232b@nixpkgs.nixlore.dev>
-In-Reply-To: <379536@nixpkgs.nixlore.dev>
-References: <379536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.devpi-ldap: init at 2.1.1-unstable 2023-11-28
+Date: Wed, 05 Feb 2025 08:28:54 +0000
+Message-ID: <379434.rc1942435122@nixpkgs.nixlore.dev>
+In-Reply-To: <379434.rc1942180560@nixpkgs.nixlore.dev>
+References: <379434@nixpkgs.nixlore.dev> <379434.rc1942180560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379536/commits/a8617981232bc54c5e6dd4c1c7dd2579ab2b116f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379434#discussion_r1942435122
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bdraco/aiooncue/compare/refs/tags/0.3.7...0.3.9
+> diff --git a/pkgs/development/python-modules/devpi-ldap/default.nix b/pkgs/development/python-modules/devpi-ldap/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  version = "2.1.1";
+> +
+> +  disabled = pythonOlder "3.7";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-UhMWCwtXQTLg/rGYm9pvWy8BXo6fR24ZgyTmoJG6nrg=";
+> +  };
 
-Changelog: https://github.com/bdraco/aiooncue/releases/tag/0.3.9
----
- .../python-modules/aiooncue/default.nix       | 30 +++++++++++--------
- 1 file changed, 17 insertions(+), 13 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aiooncue/default.nix b/pkgs/development/python-modules/aiooncue/default.nix
-index b0500a529925..790d5a952f3f 100644
---- a/pkgs/development/python-modules/aiooncue/default.nix
-+++ b/pkgs/development/python-modules/aiooncue/default.nix
-@@ -4,38 +4,42 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   pythonOlder,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "aiooncue";
--  version = "0.3.7";
--  format = "setuptools";
-+  version = "0.3.9";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.11";
- 
-   src = fetchFromGitHub {
-     owner = "bdraco";
--    repo = pname;
-+    repo = "aiooncue";
-     tag = version;
--    hash = "sha256-TKOpx+twnG9zj7RcwOn53ebT7eyLOFKyxChp9lCdoU8=";
-+    hash = "sha256-0Cdt/rUsl4OMLUTSC8WJXEiwzrhyn7JJIcVE/55LlgU=";
-   };
- 
--  propagatedBuildInputs = [ aiohttp ];
--
--  # Module doesn't have tests
--  doCheck = false;
--
-   postPatch = ''
--    substituteInPlace setup.py \
--      --replace '"pytest-runner",' ""
-+    substituteInPlace pyproject.toml \
-+      --replace '"setuptools>=75.8.0"' ""
-   '';
- 
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ aiohttp ];
-+
-+  # Tests are out-dated
-+  doCheck = false;
-+
-   pythonImportsCheck = [ "aiooncue" ];
- 
-   meta = with lib; {
-     description = "Module to interact with the Kohler Oncue API";
-     homepage = "https://github.com/bdraco/aiooncue";
--    license = with licenses; [ asl20 ];
-+    changelog = "https://github.com/bdraco/aiooncue/releases/tag/${version}";
-+    license = licenses.asl20;
-     maintainers = with maintainers; [ fab ];
-   };
- }
+sure, was just following what the other devpi-* packages do

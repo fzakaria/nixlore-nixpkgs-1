@@ -1,17 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] ncp: init 0.1.5
-Date: Tue, 04 Feb 2025 11:37:23 +0000
-Message-ID: <367993.c2633649788@nixpkgs.nixlore.dev>
-In-Reply-To: <367993@nixpkgs.nixlore.dev>
-References: <367993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] rocmPackages: 6.0.2 -> 6.3.3, and various ROCm build fixes and new packages
+Date: Wed, 05 Feb 2025 17:17:17 +0000
+Message-ID: <367695.c2637549787@nixpkgs.nixlore.dev>
+In-Reply-To: <367695@nixpkgs.nixlore.dev>
+References: <367695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367993#issuecomment-2633649788
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#issuecomment-2637549787
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome to nixpkgs! Please follow the commit guidelines in [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-There should also be a new ncp release [soon](https://github.com/kha7iq/ncp/pull/15#issuecomment-2612142590).
+Not going to bother including hipblaslt msgpack compression in this PR. Adding code object compression got hipblaslt down to 1.2G which is good enough.

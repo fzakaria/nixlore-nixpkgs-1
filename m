@@ -1,134 +1,19 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.docling-core: add semchunk dependency
-Date: Wed, 05 Feb 2025 14:57:53 +0000
-Message-ID: <379628.c2637099886@nixpkgs.nixlore.dev>
-In-Reply-To: <379628@nixpkgs.nixlore.dev>
-References: <379628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ameba: 1.6.1 -> 1.6.4
+Date: Wed, 05 Feb 2025 15:05:33 +0000
+Message-ID: <379614.r2596073109@nixpkgs.nixlore.dev>
+In-Reply-To: <379614@nixpkgs.nixlore.dev>
+References: <379614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379628#issuecomment-2637099886
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379614#pullrequestreview-2596073109
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Built on `x86_64-linux`
 
-Command: `nixpkgs-review pr 379628`
-
----
-### `aarch64-linux`
-
-  :x: 8 packages failed to build:
-
-- python312Packages.sphinx-versions
-- python312Packages.sphinx-versions.dist
-- python312Packages.sphinxcontrib-images
-- python312Packages.sphinxcontrib-images.dist
-- python313Packages.sphinx-versions
-- python313Packages.sphinx-versions.dist
-- python313Packages.sphinxcontrib-images
-- python313Packages.sphinxcontrib-images.dist
-
-  :white_check_mark: 20 packages built:
-
-- python312Packages.deepsearch-toolkit
-- python312Packages.deepsearch-toolkit.dist
-- python312Packages.docling-core
-- python312Packages.docling-core.dist
-- python312Packages.docling-parse
-- python312Packages.docling-parse.dist
-- python312Packages.mpire
-- python312Packages.mpire.dist
-- python312Packages.semchunk
-- python312Packages.semchunk.dist
-- python313Packages.deepsearch-toolkit
-- python313Packages.deepsearch-toolkit.dist
-- python313Packages.docling-core
-- python313Packages.docling-core.dist
-- python313Packages.docling-parse
-- python313Packages.docling-parse.dist
-- python313Packages.mpire
-- python313Packages.mpire.dist
-- python313Packages.semchunk
-- python313Packages.semchunk.dist
-
----
-### `x86_64-darwin`
-
-  :x: 8 packages failed to build:
-
-- python312Packages.sphinx-versions
-- python312Packages.sphinx-versions.dist
-- python312Packages.sphinxcontrib-images
-- python312Packages.sphinxcontrib-images.dist
-- python313Packages.sphinx-versions
-- python313Packages.sphinx-versions.dist
-- python313Packages.sphinxcontrib-images
-- python313Packages.sphinxcontrib-images.dist
-
-  :white_check_mark: 22 packages built:
-
-- docling (python312Packages.docling)
-- docling.dist (python312Packages.docling.dist)
-- python312Packages.deepsearch-toolkit
-- python312Packages.deepsearch-toolkit.dist
-- python312Packages.docling-core
-- python312Packages.docling-core.dist
-- python312Packages.docling-parse
-- python312Packages.docling-parse.dist
-- python312Packages.mpire
-- python312Packages.mpire.dist
-- python312Packages.semchunk
-- python312Packages.semchunk.dist
-- python313Packages.deepsearch-toolkit
-- python313Packages.deepsearch-toolkit.dist
-- python313Packages.docling-core
-- python313Packages.docling-core.dist
-- python313Packages.docling-parse
-- python313Packages.docling-parse.dist
-- python313Packages.mpire
-- python313Packages.mpire.dist
-- python313Packages.semchunk
-- python313Packages.semchunk.dist
-
----
-### `aarch64-darwin`
-
-  :x: 8 packages failed to build:
-
-- python312Packages.sphinx-versions
-- python312Packages.sphinx-versions.dist
-- python312Packages.sphinxcontrib-images
-- python312Packages.sphinxcontrib-images.dist
-- python313Packages.sphinx-versions
-- python313Packages.sphinx-versions.dist
-- python313Packages.sphinxcontrib-images
-- python313Packages.sphinxcontrib-images.dist
-
-  :white_check_mark: 22 packages built:
-
-- docling (python312Packages.docling)
-- docling.dist (python312Packages.docling.dist)
-- python312Packages.deepsearch-toolkit
-- python312Packages.deepsearch-toolkit.dist
-- python312Packages.docling-core
-- python312Packages.docling-core.dist
-- python312Packages.docling-parse
-- python312Packages.docling-parse.dist
-- python312Packages.mpire
-- python312Packages.mpire.dist
-- python312Packages.semchunk
-- python312Packages.semchunk.dist
-- python313Packages.deepsearch-toolkit
-- python313Packages.deepsearch-toolkit.dist
-- python313Packages.docling-core
-- python313Packages.docling-core.dist
-- python313Packages.docling-parse
-- python313Packages.docling-parse.dist
-- python313Packages.mpire
-- python313Packages.mpire.dist
-- python313Packages.semchunk
-- python313Packages.semchunk.dist
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

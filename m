@@ -1,42 +1,41 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/96] python313Packages.google-nest-sdm: 7.0.0 -> 7.1.1 (#378507)
-Date: Wed, 05 Feb 2025 19:50:57 +0000
-Message-ID: <379685.patch.5418bdb0a489@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/96] python313Packages.hass-nabucasa: 0.88.1 -> 0.89.0
+Date: Wed, 05 Feb 2025 19:50:58 +0000
+Message-ID: <379685.patch.f558e4c5e9ce@nixpkgs.nixlore.dev>
 In-Reply-To: <379685@nixpkgs.nixlore.dev>
 References: <379685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/5418bdb0a48925388a2205197f0c68c9d006efa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/f558e4c5e9ce962c66ed62e0cccbac622f06c402
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/allenporter/python-google-nest-sdm/releases/tag/7.1.0
-https://github.com/allenporter/python-google-nest-sdm/releases/tag/7.1.1
+https://github.com/NabuCasa/hass-nabucasa/releases/tag/0.89.0
 ---
- pkgs/development/python-modules/google-nest-sdm/default.nix | 4 ++--
+ pkgs/development/python-modules/hass-nabucasa/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-nest-sdm/default.nix b/pkgs/development/python-modules/google-nest-sdm/default.nix
-index c514aad349b4..b659eb9566e4 100644
---- a/pkgs/development/python-modules/google-nest-sdm/default.nix
-+++ b/pkgs/development/python-modules/google-nest-sdm/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
+index 49172fa145ec..2468d243f598 100644
+--- a/pkgs/development/python-modules/hass-nabucasa/default.nix
++++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
+@@ -23,7 +23,7 @@
  
  buildPythonPackage rec {
-   pname = "google-nest-sdm";
--  version = "7.0.0";
-+  version = "7.1.1";
+   pname = "hass-nabucasa";
+-  version = "0.88.1";
++  version = "0.89.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "allenporter";
-     repo = "python-google-nest-sdm";
+   disabled = pythonOlder "3.12";
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+     owner = "nabucasa";
+     repo = "hass-nabucasa";
      tag = version;
--    hash = "sha256-j3L0U4dcmU35eHyrB8ZASGso8lWFwSD3PGq5fRSGOg0=";
-+    hash = "sha256-hBpAwDRmqRRWW0DiG3aXy+OXZPCXdhPzAP79mXOn1kg=";
+-    hash = "sha256-OTUrzpsv4sYLRHw3gvNlVz9h1XdR3YOQTZQZtFvqdiQ=";
++    hash = "sha256-o6VUfg0mtaXw5isF4Q1afCZrOMSW9FSjbOOUcBne+dY=";
    };
  
-   build-system = [ setuptools ];
+   pythonRelaxDeps = [ "acme" ];

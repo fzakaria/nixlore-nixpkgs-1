@@ -1,41 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyexploitdb: 0.2.65 -> 0.2.66
-Date: Wed, 05 Feb 2025 10:52:41 +0000
-Message-ID: <379569.c2636392688@nixpkgs.nixlore.dev>
-In-Reply-To: <379569@nixpkgs.nixlore.dev>
-References: <379569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_30: 1.30.8+k3s1 -> 1.30.9+k3s1
+Date: Wed, 05 Feb 2025 10:56:43 +0000
+Message-ID: <379565.c2636401697@nixpkgs.nixlore.dev>
+In-Reply-To: <379565@nixpkgs.nixlore.dev>
+References: <379565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379569#issuecomment-2636392688
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379565#issuecomment-2636401697
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 379569`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- flexget
-- flexget.dist
-- python312Packages.habiticalib
-- python312Packages.habiticalib.dist
-- python312Packages.pyexploitdb
-- python312Packages.pyexploitdb.dist
-- python312Packages.snakeviz
-- python312Packages.snakeviz.dist
-- python313Packages.habiticalib
-- python313Packages.habiticalib.dist
-- python313Packages.pyexploitdb
-- python313Packages.pyexploitdb.dist
-- python313Packages.snakeviz
-- python313Packages.snakeviz.dist
-- xeol
-- zdns
+Same update as in https://github.com/NixOS/nixpkgs/pull/379387

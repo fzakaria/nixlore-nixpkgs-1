@@ -1,15 +1,29 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rocq: init at 9.0+rc1
-Date: Wed, 05 Feb 2025 16:04:07 +0000
-Message-ID: <377439.r2596265816@nixpkgs.nixlore.dev>
-In-Reply-To: <377439@nixpkgs.nixlore.dev>
-References: <377439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rstudio: fix build with most recent boost
+Date: Wed, 05 Feb 2025 16:36:06 +0000
+Message-ID: <377161.c2637441512@nixpkgs.nixlore.dev>
+In-Reply-To: <377161@nixpkgs.nixlore.dev>
+References: <377161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377439#pullrequestreview-2596265816
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377161#issuecomment-2637441512
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that the commit messages and PR titles do not reflect anymore the actual PR contents (package name is rocq-core now).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377161`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper

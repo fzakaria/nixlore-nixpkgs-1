@@ -1,13 +1,13 @@
-From: "coffeeispower" <coffeeispower@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs/build-support/php/builders/v2: copy installer-paths to the output
-Date: Wed, 05 Feb 2025 11:33:06 +0000
-Message-ID: <375311.rc1942706600@nixpkgs.nixlore.dev>
+Date: Wed, 05 Feb 2025 11:40:53 +0000
+Message-ID: <375311.rc1942716425@nixpkgs.nixlore.dev>
 In-Reply-To: <375311.rc1941793711@nixpkgs.nixlore.dev>
 References: <375311@nixpkgs.nixlore.dev> <375311.rc1941793711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375311#discussion_r1942706600
-X-GitHub-Login: coffeeispower
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375311#discussion_r1942716425
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            # Strip out the git repositories
 > +            find $out_installer_path -name .git -type d -prune -print -exec rm -rf {} ";"
 
-No composer does not strip out the .git directories.
-The reason I added that is because git init creates hooks inside .git/hooks, and the shebang is set to the absolute path of bash from the PATH, which made nix cry because it has undeclared dependencies to other packages in the store. The easiest way to solve that is just to remove all git repositories.
+What is the command that `composer` runs that uses `git` ? Can you show us an example? Maybe it has a flag to strip those?

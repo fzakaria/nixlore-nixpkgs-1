@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svdtools: 0.4.0 -> 0.4.3
-Date: Wed, 05 Feb 2025 06:48:06 +0000
-Message-ID: <379508.patch.2cb4ee057eb8@nixpkgs.nixlore.dev>
-In-Reply-To: <379508@nixpkgs.nixlore.dev>
-References: <379508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asusctl: 6.0.12 -> 6.1.0
+Date: Wed, 05 Feb 2025 06:48:41 +0000
+Message-ID: <379418.rc1942328709@nixpkgs.nixlore.dev>
+In-Reply-To: <379418.patch.26227e015239@nixpkgs.nixlore.dev>
+References: <379418@nixpkgs.nixlore.dev> <379418.patch.26227e015239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379508/commits/2cb4ee057eb8575b8e71215479e92e7d746b919b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379418#discussion_r1942328709
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sv/svdtools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/as/asusctl/package.nix b/pkgs/by-name/as/asusctl/package.nix
+> @@ -13,54 +13,55 @@
+> [...]
+> +      --replace-fail /usr/bin/asusd-user $out/bin/asusd-user \
+> +      --replace-fail /usr/bin/sleep ${lib.getExe' coreutils "sleep"}
+>  
+>      substituteInPlace Makefile \
+> -      --replace /usr/bin/grep ${lib.getExe gnugrep}
+> +      --replace-fail /usr/bin/grep ${lib.getExe gnugrep}
+> +
+> +    substituteInPlace /build/asusctl-${version}-vendor/sg-0.4.0/build.rs \
 
-diff --git a/pkgs/by-name/sv/svdtools/package.nix b/pkgs/by-name/sv/svdtools/package.nix
-index 6666c5b12448..31f5a2f0c0ff 100644
---- a/pkgs/by-name/sv/svdtools/package.nix
-+++ b/pkgs/by-name/sv/svdtools/package.nix
-@@ -6,14 +6,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "svdtools";
--  version = "0.4.0";
-+  version = "0.4.3";
- 
-   src = fetchCrate {
-     inherit version pname;
--    hash = "sha256-cZLLpFYjKIF4bhZJWXFUpTSKSUOWkLZ0DTQ0PpZnPIg=";
-+    hash = "sha256-ftT9EgICfy8vnb6XWEUUtX351+f5aex8xaY11nnWcAY=";
-   };
- 
--  cargoHash = "sha256-Pt810QwfO+b6L5GYtzDAxIIuD/qv9inGMJAGjVIVUtM=";
-+  cargoHash = "sha256-CLb9A7RgENj2HdvqWCdcS0/aqUTezBCBC2c3OGL1aNM=";
- 
-   meta = with lib; {
-     description = "Tools to handle vendor-supplied, often buggy SVD files";
+Oof. Very very oof. Not sure what we can do though.

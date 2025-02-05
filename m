@@ -1,35 +1,31 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/27] hyper-cmd-utils: fix runtime w/ glibc-2.42
-Date: Wed, 05 Feb 2025 08:58:08 +0000
-Message-ID: <379542.patch.f921dc552226@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/27] hyperssh: fix runtime w/ glibc-2.42
+Date: Wed, 05 Feb 2025 08:58:09 +0000
+Message-ID: <379542.patch.91071733802a@nixpkgs.nixlore.dev>
 In-Reply-To: <379542@nixpkgs.nixlore.dev>
 References: <379542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379542/commits/f921dc552226470290aa5bfb368c9d0f4ea9776f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379542/commits/91071733802a5cc4a41935b3d0ee39087c083a55
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue as with hypershell, `sodium-native.node` wrongly requests an
-executable stack and is dlopened into a process with a non-executable
-stack.
-
-No smoke-test as install-check here since this beautiful piece of
-software returns a non-zero exit code on `--help` 🤡
+Same issue as with hypershell and hyper-cmd-utils. Also no smoke-test
+here because `--help` returns a non-zero exit code.
 ---
- pkgs/by-name/hy/hyper-cmd-utils/package.nix | 18 ++++++++++++++++++
+ pkgs/by-name/hy/hyperssh/package.nix | 18 ++++++++++++++++++
  1 file changed, 18 insertions(+)
 
-diff --git a/pkgs/by-name/hy/hyper-cmd-utils/package.nix b/pkgs/by-name/hy/hyper-cmd-utils/package.nix
-index 41d922e864c3..d6df4ccfb14f 100644
---- a/pkgs/by-name/hy/hyper-cmd-utils/package.nix
-+++ b/pkgs/by-name/hy/hyper-cmd-utils/package.nix
+diff --git a/pkgs/by-name/hy/hyperssh/package.nix b/pkgs/by-name/hy/hyperssh/package.nix
+index 55217d2e19aa..7a37467517e2 100644
+--- a/pkgs/by-name/hy/hyperssh/package.nix
++++ b/pkgs/by-name/hy/hyperssh/package.nix
 @@ -3,6 +3,7 @@
-   lib,
-   fetchurl,
    fetchFromGitHub,
+   fetchurl,
+   lib,
 +  patchelfUnstable,
  }:
  
@@ -56,5 +52,5 @@ index 41d922e864c3..d6df4ccfb14f 100644
 +  '';
 +
    meta = {
-     description = "HyperCmd Utils";
-     homepage = "https://github.com/holepunchto/hyper-cmd-utils";
+     description = "Run SSH over hyperswarm";
+     homepage = "https://github.com/mafintosh/hyperssh";

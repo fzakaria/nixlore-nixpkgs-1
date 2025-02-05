@@ -1,246 +1,329 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] androidenv: accept license during tests
-Date: Wed, 05 Feb 2025 08:21:56 +0000
-Message-ID: <379534.patch.88f2aaa21c24@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] androidenv: support minPlatformVersion and maxPlatformVersion
+Date: Wed, 05 Feb 2025 08:21:57 +0000
+Message-ID: <379534.patch.00c141b31454@nixpkgs.nixlore.dev>
 In-Reply-To: <379534@nixpkgs.nixlore.dev>
 References: <379534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379534/commits/88f2aaa21c24508377c8f4a63a21e5147a83e235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379534/commits/00c141b31454caeb2e2c37140e03e5a17c02997f
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+With the release of Android API 36, it was getting rather annoying to
+need to keep these updated. Allow just specifying the min and max
+instead.
 ---
- .../development/mobile/androidenv/default.nix |  4 +--
- .../examples/shell-with-emulator.nix          |  8 +++---
- .../examples/shell-without-emulator.nix       | 26 +++++++++----------
- .../mobile/androidenv/examples/shell.nix      |  8 +++---
- .../development/mobile/androidenv/license.nix |  9 +++++++
- pkgs/development/mobile/androidenv/mkrepo.rb  | 15 ++++++-----
- pkgs/development/mobile/androidenv/mkrepo.sh  |  5 +---
- 7 files changed, 37 insertions(+), 38 deletions(-)
- create mode 100644 pkgs/development/mobile/androidenv/license.nix
+ doc/languages-frameworks/android.section.md   |  4 ++
+ .../androidenv/compose-android-packages.nix   | 47 +++++++++++++-----
+ .../development/mobile/androidenv/default.nix | 11 +----
+ .../examples/shell-with-emulator.nix          | 32 +++++-------
+ .../examples/shell-without-emulator.nix       |  3 +-
+ .../mobile/androidenv/examples/shell.nix      | 49 +++++++------------
+ 6 files changed, 73 insertions(+), 73 deletions(-)
 
+diff --git a/doc/languages-frameworks/android.section.md b/doc/languages-frameworks/android.section.md
+index f0bcabfb7141..156e6c39b455 100644
+--- a/doc/languages-frameworks/android.section.md
++++ b/doc/languages-frameworks/android.section.md
+@@ -88,6 +88,10 @@ The following parameters are supported:
+   have an aarch64-linux compile).
+ * `platformVersions` specifies which platform SDK versions should be included.
+   It defaults to including only the latest API level, though you can add more.
++* `minPlatformVersion` and `maxPlatformVersion` take priority over `platformVersions`
++  if both are provided. Note that `maxPlatformVersion` always defaults to the latest
++  Android SDK platform version, allowing you to specify `minPlatformVersion` to describe
++  the minimum SDK version your Android composition supports.
+ 
+ For each platform version that has been specified, we can apply the following
+ options:
+diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
+index 5cb361afca2d..9a36b1e99137 100644
+--- a/pkgs/development/mobile/androidenv/compose-android-packages.nix
++++ b/pkgs/development/mobile/androidenv/compose-android-packages.nix
+@@ -10,6 +10,10 @@
+   meta,
+ }:
+ 
++let
++  # Coerces a string to an int.
++  coerceInt = val: if lib.isInt val then val else lib.toIntBase10 val;
++in
+ {
+   repoJson ? ./repo.json,
+   repoXmls ? null,
+@@ -76,7 +80,19 @@
+   buildToolsVersions ? [ repo.latest.build-tools ],
+   includeEmulator ? false,
+   emulatorVersion ? repo.latest.emulator,
+-  platformVersions ? [ repo.latest.platforms ],
++  minPlatformVersion ? null,
++  maxPlatformVersion ? coerceInt repo.latest.platforms,
++  platformVersions ?
++    if minPlatformVersion != null && maxPlatformVersion != null then
++      let
++        minPlatformVersionInt = coerceInt minPlatformVersion;
++        maxPlatformVersionInt = coerceInt maxPlatformVersion;
++      in
++      lib.range (lib.min minPlatformVersionInt maxPlatformVersionInt) (
++        lib.max minPlatformVersionInt maxPlatformVersionInt
++      )
++    else
++      map coerceInt [ repo.latest.platforms ],
+   includeSources ? false,
+   includeSystemImages ? false,
+   systemImageTypes ? [
+@@ -444,17 +460,19 @@ lib.recurseIntoAttrs rec {
+     '';
+   };
+ 
++  inherit platformVersions;
++
+   platforms = map (
+     version:
+     deployAndroidPackage {
+-      package = check-version allArchives.packages "platforms" version;
++      package = check-version allArchives.packages "platforms" (toString version);
+     }
+   ) platformVersions;
+ 
+   sources = map (
+     version:
+     deployAndroidPackage {
+-      package = check-version allArchives.packages "sources" version;
++      package = check-version allArchives.packages "sources" (toString version);
+     }
+   ) platformVersions;
+ 
+@@ -473,10 +491,10 @@ lib.recurseIntoAttrs rec {
+         # ```
+         let
+           availablePackages =
+-            map (abiVersion: allArchives.system-images.${apiVersion}.${type}.${abiVersion})
++            map (abiVersion: allArchives.system-images.${toString apiVersion}.${type}.${abiVersion})
+               (
+                 builtins.filter (
+-                  abiVersion: lib.hasAttrByPath [ apiVersion type abiVersion ] allArchives.system-images
++                  abiVersion: lib.hasAttrByPath [ (toString apiVersion) type abiVersion ] allArchives.system-images
+                 ) abiVersions
+               );
+ 
+@@ -546,17 +564,22 @@ lib.recurseIntoAttrs rec {
+   ndk-bundle = if ndk-bundles == [ ] then null else lib.head ndk-bundles;
+ 
+   # Makes a Google API bundle.
+-  google-apis = map (
+-    version:
+-    deployAndroidPackage {
+-      package = (check-version allArchives "addons" version).google_apis;
+-    }
+-  ) (builtins.filter (platformVersion: lib.versionOlder platformVersion "26") platformVersions); # API level 26 and higher include Google APIs by default
++  google-apis =
++    map
++      (
++        version:
++        deployAndroidPackage {
++          package = (check-version allArchives "addons" (toString version)).google_apis;
++        }
++      )
++      (
++        builtins.filter (platformVersion: lib.versionOlder (toString platformVersion) "26") platformVersions
++      ); # API level 26 and higher include Google APIs by default
+ 
+   google-tv-addons = map (
+     version:
+     deployAndroidPackage {
+-      package = (check-version allArchives "addons" version).google_tv_addon;
++      package = (check-version allArchives "addons" (toString version)).google_tv_addon;
+     }
+   ) platformVersions;
+ 
 diff --git a/pkgs/development/mobile/androidenv/default.nix b/pkgs/development/mobile/androidenv/default.nix
-index ddcc3219d037..ac89c584242b 100644
+index ac89c584242b..09028da34b6b 100644
 --- a/pkgs/development/mobile/androidenv/default.nix
 +++ b/pkgs/development/mobile/androidenv/default.nix
-@@ -1,9 +1,7 @@
- {
-   lib,
--  config,
-   pkgs ? import <nixpkgs> { },
--  licenseAccepted ?
--    config.android_sdk.accept_license or (builtins.getEnv "NIXPKGS_ACCEPT_ANDROID_SDK_LICENSE" == "1"),
-+  licenseAccepted ? pkgs.callPackage ./license.nix { },
- }:
+@@ -18,16 +18,7 @@ lib.recurseIntoAttrs rec {
+   };
  
- lib.recurseIntoAttrs rec {
+   androidPkgs = composeAndroidPackages {
+-    platformVersions = [
+-      "28"
+-      "29"
+-      "30"
+-      "31"
+-      "32"
+-      "33"
+-      "34"
+-      "35"
+-    ];
++    minPlatformVersion = 28;
+     includeEmulator = "if-supported";
+     includeSystemImages = "if-supported";
+     includeNDK = "if-supported";
 diff --git a/pkgs/development/mobile/androidenv/examples/shell-with-emulator.nix b/pkgs/development/mobile/androidenv/examples/shell-with-emulator.nix
-index d99f62572b29..4847647c05c5 100644
+index 4847647c05c5..eb5a48681931 100644
 --- a/pkgs/development/mobile/androidenv/examples/shell-with-emulator.nix
 +++ b/pkgs/development/mobile/androidenv/examples/shell-with-emulator.nix
-@@ -19,10 +19,8 @@
-     config.allowUnfree = true;
-   },
- 
--  config ? pkgs.config,
-   # You probably need to set it to true to express consent.
--  licenseAccepted ?
--    config.android_sdk.accept_license or (builtins.getEnv "NIXPKGS_ACCEPT_ANDROID_SDK_LICENSE" == "1"),
-+  licenseAccepted ? pkgs.callPackage ../license.nix { },
- }:
- 
- # Copy this file to your Android project.
-@@ -36,14 +34,14 @@ let
-     };
- 
-     androidEnv = pkgs.callPackage "${androidEnvNixpkgs}/pkgs/development/mobile/androidenv" {
--      inherit config pkgs;
-+      inherit pkgs;
-       licenseAccepted = true;
-     };
-   */
- 
-   # Otherwise, just use the in-tree androidenv:
-   androidEnv = pkgs.callPackage ./.. {
--    inherit config pkgs licenseAccepted;
-+    inherit pkgs licenseAccepted;
+@@ -77,6 +77,7 @@ let
    };
+   androidSdk = androidComposition.androidsdk;
+   platformTools = androidComposition.platform-tools;
++  latestSdk = pkgs.lib.foldl' pkgs.lib.max 0 androidComposition.platformVersions;
+   jdk = pkgs.jdk;
+ in
+ pkgs.mkShell rec {
+@@ -122,8 +123,8 @@ pkgs.mkShell rec {
  
-   emulatorSupported = pkgs.stdenv.hostPlatform.isx86_64 || pkgs.stdenv.hostPlatform.isDarwin;
+           packages=(
+             "build-tools" "cmdline-tools" \
+-            "platform-tools" "platforms;android-35" \
+-            "system-images;android-35;google_apis;x86_64"
++            "platform-tools" "platforms;android-${toString latestSdk}" \
++            "system-images;android-${toString latestSdk};google_apis;x86_64"
+           )
+           ${pkgs.lib.optionalString emulatorSupported ''packages+=("emulator")''}
+ 
+@@ -149,24 +150,17 @@ pkgs.mkShell rec {
+           output="$(sdkmanager --list)"
+           installed_packages_section=$(echo "''${output%%Available Packages*}" | awk 'NR>4 {print $1}')
+ 
+-          excluded_packages=(
+-            "platforms;android-23" "platforms;android-24" "platforms;android-25" "platforms;android-26" \
+-            "platforms;android-27" "platforms;android-28" "platforms;android-29" "platforms;android-30" \
+-            "platforms;android-31" "platforms;android-32" "platforms;android-33" "platforms;android-34" \
+-            "sources;android-23" "sources;android-24" "sources;android-25" "sources;android-26" \
+-            "sources;android-27" "sources;android-28" "sources;android-29" "sources;android-30" \
+-            "sources;android-31" "sources;android-32" "sources;android-33" "sources;android-34" \
+-            "system-images;android-28" \
+-            "system-images;android-29" \
+-            "system-images;android-30" \
+-            "system-images;android-31" \
+-            "system-images;android-32" \
+-            "system-images;android-33" \
+-            "ndk"
+-          )
++          excluded_packages=(ndk)
++          for x in $(seq 1 ${toString latestSdk}); do
++            excluded_packages+=(
++              "platforms;android-$x"
++              "sources;android-$x"
++              "system-images;android-$x"
++            )
++          done
+ 
+           for package in "''${excluded_packages[@]}"; do
+-            if [[ $installed_packages_section =~ "$package" ]]; then
++            if [[ $installed_packages_section =~ ^"$package"$ ]]; then
+               echo "$package package was installed, while it was excluded!"
+               exit 1
+             fi
+@@ -190,7 +184,7 @@ pkgs.mkShell rec {
+             mkdir -p $ANDROID_USER_HOME
+ 
+             avdmanager delete avd -n testAVD || true
+-            echo "" | avdmanager create avd --force --name testAVD --package 'system-images;android-35;google_apis;x86_64'
++            echo "" | avdmanager create avd --force --name testAVD --package 'system-images;android-${toString latestSdk};google_apis;x86_64'
+             result=$(avdmanager list avd)
+ 
+             if [[ ! $result =~ "Name: testAVD" ]]; then
 diff --git a/pkgs/development/mobile/androidenv/examples/shell-without-emulator.nix b/pkgs/development/mobile/androidenv/examples/shell-without-emulator.nix
-index 3a858ff7e9ae..48eecf770bb3 100644
+index 48eecf770bb3..3af80459b347 100644
 --- a/pkgs/development/mobile/androidenv/examples/shell-without-emulator.nix
 +++ b/pkgs/development/mobile/androidenv/examples/shell-without-emulator.nix
-@@ -5,12 +5,12 @@
-   # This example pins nixpkgs: https://nix.dev/tutorials/first-steps/towards-reproducibility-pinning-nixpkgs.html
-   /*
-     nixpkgsSource ? (builtins.fetchTarball {
--    name = "nixpkgs-20.09";
--    url = "https://github.com/NixOS/nixpkgs/archive/20.09.tar.gz";
--    sha256 = "1wg61h4gndm3vcprdcg7rc4s1v3jkm5xd7lw8r2f67w502y94gcy";
-+      name = "nixpkgs-20.09";
-+      url = "https://github.com/NixOS/nixpkgs/archive/20.09.tar.gz";
-+      sha256 = "1wg61h4gndm3vcprdcg7rc4s1v3jkm5xd7lw8r2f67w502y94gcy";
-     }),
-     pkgs ? import nixpkgsSource {
--    config.allowUnfree = true;
-+      config.allowUnfree = true;
-     },
-   */
+@@ -68,6 +68,7 @@ let
+   androidComposition = androidEnv.composeAndroidPackages sdkArgs;
+   androidSdk = androidComposition.androidsdk;
+   platformTools = androidComposition.platform-tools;
++  latestSdk = pkgs.lib.foldl' pkgs.lib.max 0 androidComposition.platformVersions;
+   jdk = pkgs.jdk;
+ in
+ pkgs.mkShell {
+@@ -110,7 +111,7 @@ pkgs.mkShell {
  
-@@ -18,10 +18,8 @@
-   pkgs ? import ../../../../.. {
-     config.allowUnfree = true;
-   },
--  config ? pkgs.config,
--  # You probably need to set it to true to express consent.
--  licenseAccepted ?
--    config.android_sdk.accept_license or (builtins.getEnv "NIXPKGS_ACCEPT_ANDROID_SDK_LICENSE" == "1"),
-+
-+  licenseAccepted ? pkgs.callPackage ../license.nix { },
- }:
+           packages=(
+             "build-tools" "cmdline-tools" \
+-            "platform-tools" "platforms;android-35"
++            "platform-tools" "platforms;android-${toString latestSdk}"
+           )
  
- # Copy this file to your Android project.
-@@ -29,20 +27,20 @@ let
-   # If you copy this example out of nixpkgs, something like this will work:
-   /*
-     androidEnvNixpkgs = fetchTarball {
--    name = "androidenv";
--    url = "https://github.com/NixOS/nixpkgs/archive/<fill me in from Git>.tar.gz";
--    sha256 = "<fill me in with nix-prefetch-url --unpack>";
-+      name = "androidenv";
-+      url = "https://github.com/NixOS/nixpkgs/archive/<fill me in from Git>.tar.gz";
-+      sha256 = "<fill me in with nix-prefetch-url --unpack>";
-     };
- 
-     androidEnv = pkgs.callPackage "${androidEnvNixpkgs}/pkgs/development/mobile/androidenv" {
--    inherit config pkgs;
--    licenseAccepted = true;
-+      inherit pkgs;
-+      licenseAccepted = true;
-     };
-   */
- 
-   # Otherwise, just use the in-tree androidenv:
-   androidEnv = pkgs.callPackage ./.. {
--    inherit config pkgs licenseAccepted;
-+    inherit pkgs licenseAccepted;
-   };
- 
-   sdkArgs = {
+           for package in "''${packages[@]}"; do
 diff --git a/pkgs/development/mobile/androidenv/examples/shell.nix b/pkgs/development/mobile/androidenv/examples/shell.nix
-index 254e421848ea..b7c187bb68a0 100644
+index b7c187bb68a0..730fbd0683c8 100644
 --- a/pkgs/development/mobile/androidenv/examples/shell.nix
 +++ b/pkgs/development/mobile/androidenv/examples/shell.nix
-@@ -17,10 +17,8 @@
-     config.allowUnfree = true;
-   },
+@@ -52,21 +52,7 @@ let
+     includeNDK = "if-supported";
+     useGoogleAPIs = true;
  
--  config ? pkgs.config,
-   # You probably need to set it to true to express consent.
--  licenseAccepted ?
--    config.android_sdk.accept_license or (builtins.getEnv "NIXPKGS_ACCEPT_ANDROID_SDK_LICENSE" == "1"),
-+  licenseAccepted ? pkgs.callPackage ../license.nix { },
- }:
+-    platformVersions = [
+-      "23"
+-      "24"
+-      "25"
+-      "26"
+-      "27"
+-      "28"
+-      "29"
+-      "30"
+-      "31"
+-      "32"
+-      "33"
+-      "34"
+-      "35"
+-    ];
++    minPlatformVersion = 23;
  
- # Copy this file to your Android project.
-@@ -34,14 +32,14 @@ let
-     };
+     # If you want to use a custom repo JSON:
+     # repoJson = ../repo.json;
+@@ -114,6 +100,7 @@ let
  
-     androidEnv = pkgs.callPackage "${androidEnvNixpkgs}/pkgs/development/mobile/androidenv" {
--      inherit config pkgs;
-+      inherit pkgs;
-       licenseAccepted = true;
-     };
-   */
+   androidSdk = androidComposition.androidsdk;
+   platformTools = androidComposition.platform-tools;
++  latestSdk = pkgs.lib.foldl' pkgs.lib.max 0 androidComposition.platformVersions;
+   jdk = pkgs.jdk;
+ in
+ pkgs.mkShell rec {
+@@ -179,26 +166,26 @@ pkgs.mkShell rec {
+           output="$(sdkmanager --list)"
+           installed_packages_section=$(echo "''${output%%Available Packages*}" | awk 'NR>4 {print $1}')
  
-   # Otherwise, just use the in-tree androidenv:
-   androidEnv = pkgs.callPackage ./.. {
--    inherit config pkgs licenseAccepted;
-+    inherit pkgs licenseAccepted;
-   };
- 
-   # The head unit only works on these platforms
-diff --git a/pkgs/development/mobile/androidenv/license.nix b/pkgs/development/mobile/androidenv/license.nix
-new file mode 100644
-index 000000000000..7b89babdaf52
---- /dev/null
-+++ b/pkgs/development/mobile/androidenv/license.nix
-@@ -0,0 +1,9 @@
-+{
-+  config,
-+}:
+-          # FIXME couldn't find platforms;android-34, even though it's in the correct directory!! sdkmanager's bug?!
+           packages=(
+             "build-tools" "platform-tools" \
+-            "platforms;android-23" "platforms;android-24" "platforms;android-25" "platforms;android-26" \
+-            "platforms;android-27" "platforms;android-28" "platforms;android-29" "platforms;android-30" \
+-            "platforms;android-31" "platforms;android-32" "platforms;android-33" "platforms;android-35" \
+-            "sources;android-23" "sources;android-24" "sources;android-25" "sources;android-26" \
+-            "sources;android-27" "sources;android-28" "sources;android-29" "sources;android-30" \
+-            "sources;android-31" "sources;android-32" "sources;android-33" "sources;android-34" \
+-            "sources;android-35" \
+-            "system-images;android-28;google_apis_playstore;x86_64" \
+-            "system-images;android-29;google_apis_playstore;x86_64" \
+-            "system-images;android-30;google_apis_playstore;x86_64" \
+-            "system-images;android-31;google_apis_playstore;x86_64" \
+-            "system-images;android-32;google_apis_playstore;x86_64" \
+-            "system-images;android-33;google_apis_playstore;x86_64" \
+-            "system-images;android-34;google_apis;x86_64" \
+-            "system-images;android-35;google_apis;x86_64" \
+             "extras;google;gcm"
+           )
 +
-+# Accept the license in the test suite.
-+config.android_sdk.accept_license or (
-+  builtins.getEnv "NIXPKGS_ACCEPT_ANDROID_SDK_LICENSE" == "1"
-+  || builtins.getEnv "UPDATE_NIX_ATTR_PATH" == "androidenv.test-suite"
-+)
-diff --git a/pkgs/development/mobile/androidenv/mkrepo.rb b/pkgs/development/mobile/androidenv/mkrepo.rb
-index a4e3b336e4df..66fee5c47322 100644
---- a/pkgs/development/mobile/androidenv/mkrepo.rb
-+++ b/pkgs/development/mobile/androidenv/mkrepo.rb
-@@ -529,12 +529,15 @@ cur_latest.each do |k, v|
-   end
- end
- 
-+# Write the repository. Append a \n to keep nixpkgs Github Actions happy.
-+File.write 'repo.json', (JSON.pretty_generate(sort_recursively(output)) + "\n")
++          for x in $(seq 23 ${toString latestSdk}); do
++            if [ $x -ne 34 ]; then
++              # FIXME couldn't find platforms;android-34, even though it's in the correct directory!! sdkmanager's bug?!
++              packages+=("platforms;android-$x")
++            fi
++            packages+=("sources;android-$x")
++            if [ $x -ge 28 ]; then
++              if [ $x -lt 34 ]; then
++                packages+=("system-images;android-$x;google_apis_playstore;x86_64")
++              else
++                packages+=("system-images;android-$x;google_apis;x86_64")
++              fi
++            fi
++          done
 +
- # Output metadata for the nixpkgs update script.
- changed_paths = []
- if changed
-   if ENV['UPDATE_NIX_ATTR_PATH']
-     # Instantiate it.
--    test_result = `nix-shell ../../../../default.nix -A #{Shellwords.join [ENV['UPDATE_NIX_ATTR_PATH']]} 2>&1`
-+    test_result = `NIXPKGS_ALLOW_UNFREE=1 NIXPKGS_ACCEPT_ANDROID_SDK_LICENSE=1 nix-build ../../../../default.nix -A #{Shellwords.join [ENV['UPDATE_NIX_ATTR_PATH']]} 2>&1`
-     test_status = $?.exitstatus
-     tests_ran = true
-   else
-@@ -553,9 +556,10 @@ Performed the following automatic androidenv updates:
- <% if tests_ran %>
- Tests exited with status: <%= test_status -%>
+           ${pkgs.lib.optionalString includeAuto ''packages+=("extras;google;auto")''}
  
--<% if test_status != 0 %>
-+<% if !test_result.empty? %>
-+Last 100 lines of output:
- ```
--<%= test_result -%>
-+<%= test_result.lines.last(100).join -%>
- ```
- <% end %>
- <% end %>
-@@ -573,7 +577,4 @@ EOF
- end
- 
- # nix-update info is on stderr
--STDERR.puts JSON.pretty_generate(changed_paths)
--
--# repo is on stdout
--STDOUT.puts JSON.pretty_generate(sort_recursively(output))
-+STDOUT.puts JSON.pretty_generate(changed_paths)
-diff --git a/pkgs/development/mobile/androidenv/mkrepo.sh b/pkgs/development/mobile/androidenv/mkrepo.sh
-index 48314f1e9e88..174b765e9c34 100755
---- a/pkgs/development/mobile/androidenv/mkrepo.sh
-+++ b/pkgs/development/mobile/androidenv/mkrepo.sh
-@@ -6,7 +6,6 @@ set -e
- pushd "$(dirname "$0")" &>/dev/null || exit 1
- 
- echo "Writing repo.json" >&2
--pid=$BASHPID
- ruby mkrepo.rb \
-     --packages ./xml/repository2-3.xml \
-     --images ./xml/android-sys-img2-3.xml \
-@@ -16,7 +15,5 @@ ruby mkrepo.rb \
-     --images ./xml/android-automotive-sys-img2-3.xml \
-     --images ./xml/google_apis-sys-img2-3.xml \
-     --images ./xml/google_apis_playstore-sys-img2-3.xml \
--    --addons ./xml/addon2-3.xml <./repo.json 2>/proc/$pid/fd/1 \
--         | sponge repo.json
--
-+    --addons ./xml/addon2-3.xml <./repo.json
- popd &>/dev/null
+           for package in "''${packages[@]}"; do

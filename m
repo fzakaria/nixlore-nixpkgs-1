@@ -1,17 +1,29 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lean4: from rev to tag
-Date: Wed, 05 Feb 2025 22:59:30 +0000
-Message-ID: <379518.r2597176419@nixpkgs.nixlore.dev>
-In-Reply-To: <379518@nixpkgs.nixlore.dev>
-References: <379518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-beam: 2.61.0 -> 2.62.0
+Date: Wed, 05 Feb 2025 22:59:33 +0000
+Message-ID: <379201.rc1943790369@nixpkgs.nixlore.dev>
+In-Reply-To: <379201.patch.6e5f23d1e057@nixpkgs.nixlore.dev>
+References: <379201@nixpkgs.nixlore.dev> <379201.patch.6e5f23d1e057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379518#pullrequestreview-2597176419
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379201#discussion_r1943790369
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/apache-beam/default.nix b/pkgs/development/python-modules/apache-beam/default.nix
+> @@ -125,6 +126,18 @@ buildPythonPackage rec {
+> [...]
+> +
+> +    substituteInPlace setup.py \
+> +      --replace-fail "  copy_tests_from_docs()" ""
+> +  '';
+> +
+>    pythonImportsCheck = [ "apache_beam" ];
+> 
+>    checkInputs = [
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+```suggestion
+  nativeCheckInputs = [
+```

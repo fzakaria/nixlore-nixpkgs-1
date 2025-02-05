@@ -1,38 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 94/96] python313Packages.aioswitcher: fix tests
-Date: Wed, 05 Feb 2025 19:52:13 +0000
-Message-ID: <379685.patch.a2598c826836@nixpkgs.nixlore.dev>
+Subject: [PATCH 95/96] python313Packages.homeassistant-stubs: 2025.1.4 -> 2025.2.0
+Date: Wed, 05 Feb 2025 19:52:14 +0000
+Message-ID: <379685.patch.46ea6022c8d5@nixpkgs.nixlore.dev>
 In-Reply-To: <379685@nixpkgs.nixlore.dev>
 References: <379685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/a2598c8268365fb2294876ad15d2e8565d6f9862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/46ea6022c8d524d4890182280f643b1772705b22
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/KapJI/homeassistant-stubs/releases/tag/2025.2.0
 ---
- pkgs/development/python-modules/aioswitcher/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/servers/home-assistant/stubs.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioswitcher/default.nix b/pkgs/development/python-modules/aioswitcher/default.nix
-index 3c28761217df..72d1c8dd8ac7 100644
---- a/pkgs/development/python-modules/aioswitcher/default.nix
-+++ b/pkgs/development/python-modules/aioswitcher/default.nix
-@@ -13,6 +13,7 @@
-   pytestCheckHook,
-   pythonAtLeast,
-   pythonOlder,
-+  pytz,
-   time-machine,
- }:
+diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
+index f375854db3bc..66f7fb3eca5b 100644
+--- a/pkgs/servers/home-assistant/stubs.nix
++++ b/pkgs/servers/home-assistant/stubs.nix
+@@ -10,7 +10,7 @@
  
-@@ -52,6 +53,7 @@ buildPythonPackage rec {
-     pytest-mockservers
-     pytest-resource-path
-     pytestCheckHook
-+    pytz
-     time-machine
-   ];
+ buildPythonPackage rec {
+   pname = "homeassistant-stubs";
+-  version = "2025.1.4";
++  version = "2025.2.0";
+   pyproject = true;
  
+   disabled = python.version != home-assistant.python.version;
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "KapJI";
+     repo = "homeassistant-stubs";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-ysebkp0wrCGHRuHZMY6P4ftcth3gsHwtRcSGUN/7noI=";
++    hash = "sha256-u9RclA8vtsr34TKdocFgc3e/LjaRjP3fqQC0QjqsOs4=";
+   };
+ 
+   build-system = [

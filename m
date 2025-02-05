@@ -1,25 +1,30 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libjaylink: 0.3.1 -> 0.4
-Date: Wed, 05 Feb 2025 21:22:50 +0000
-Message-ID: <379195.rc1943679075@nixpkgs.nixlore.dev>
-In-Reply-To: <379195.rc1942291771@nixpkgs.nixlore.dev>
-References: <379195@nixpkgs.nixlore.dev> <379195.rc1942291771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pyfireservicerota: 0.0.44 -> 0.0.45
+Date: Wed, 05 Feb 2025 21:23:17 +0000
+Message-ID: <379495.c2638055030@nixpkgs.nixlore.dev>
+In-Reply-To: <379495@nixpkgs.nixlore.dev>
+References: <379495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379195#discussion_r1943679075
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379495#issuecomment-2638055030
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libjaylink/package.nix b/pkgs/by-name/li/libjaylink/package.nix
-> @@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
->    '';
->  
->    postInstall = ''
-> -    install -Dm644 contrib/99-libjaylink.rules $out/lib/udev/rules.d/libjaylink.rules
-> +    install -Dm644 contrib/60-libjaylink.rules $out/lib/udev/rules.d/libjaylink.rules
+## `nixpkgs-review` result
 
-At some point I was told to do it that way, because NixOS wouldn't care about the ordering anyway. I can't remember the place anymore where we discussed this, but we did test that everything works.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-However, this PR is just supposed to be a version bump and to enable automatic version updates. It doesn't apply any changes to the ordering. If it's an actual problem, then we should open a dedicated PR for that and discuss it there.
+Command: `nixpkgs-review pr 379495`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.fireservicerota
+- python312Packages.pyfireservicerota
+- python312Packages.pyfireservicerota.dist
+- python313Packages.pyfireservicerota
+- python313Packages.pyfireservicerota.dist

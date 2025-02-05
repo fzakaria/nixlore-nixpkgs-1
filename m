@@ -1,68 +1,70 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/96] python313Packages.todoist-api-python: 2.1.3 -> 2.1.7
-Date: Wed, 05 Feb 2025 19:51:23 +0000
-Message-ID: <379685.patch.5e122b634fbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/96] python313Packages.total-connect-client: 2024.12.1 -> 2025.1.4
+Date: Wed, 05 Feb 2025 19:51:24 +0000
+Message-ID: <379685.patch.9f6583252bc4@nixpkgs.nixlore.dev>
 In-Reply-To: <379685@nixpkgs.nixlore.dev>
 References: <379685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/5e122b634fbe12a8f955e3608cfdc410f5cd5d88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/9f6583252bc4d228d6080c8c12f7e9ffe3bb1a36
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Doist/todoist-api-python/blob/v2.1.7/CHANGELOG.md
+https://github.com/craigjmidwinter/total-connect-client/releases/tag/2025.1.4
 ---
- .../todoist-api-python/default.nix            | 22 +++++--------------
- 1 file changed, 6 insertions(+), 16 deletions(-)
+ .../total-connect-client/default.nix          | 20 +++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/todoist-api-python/default.nix b/pkgs/development/python-modules/todoist-api-python/default.nix
-index c5d55d14daeb..dcb621032cad 100644
---- a/pkgs/development/python-modules/todoist-api-python/default.nix
-+++ b/pkgs/development/python-modules/todoist-api-python/default.nix
-@@ -2,7 +2,6 @@
+diff --git a/pkgs/development/python-modules/total-connect-client/default.nix b/pkgs/development/python-modules/total-connect-client/default.nix
+index f8b86f028e10..79c1d1860437 100644
+--- a/pkgs/development/python-modules/total-connect-client/default.nix
++++ b/pkgs/development/python-modules/total-connect-client/default.nix
+@@ -2,15 +2,18 @@
    lib,
    buildPythonPackage,
    fetchFromGitHub,
--  fetchpatch,
-   poetry-core,
-   pytest-asyncio,
++  pycryptodome,
++  pyjwt,
    pytestCheckHook,
-@@ -13,30 +12,21 @@
+   pythonOlder,
++  requests-mock,
+   setuptools,
+   zeep,
+ }:
  
  buildPythonPackage rec {
-   pname = "todoist-api-python";
--  version = "2.1.3";
--  format = "pyproject";
-+  version = "2.1.7";
-+  pyproject = true;
+   pname = "total-connect-client";
+-  version = "2024.12.1";
++  version = "2025.1.4";
+   pyproject = true;
  
-   disabled = pythonOlder "3.11";
- 
-   src = fetchFromGitHub {
-     owner = "Doist";
--    repo = pname;
-+    repo = "todoist-api-python";
-     tag = "v${version}";
--    hash = "sha256-Xi3B/Nl5bMbW0lYwrkEbBgFTEl07YkFyN18kN0WyGyw=";
-+    hash = "sha256-qOb9qAwjQ0MqR+mdNEkt7W8SiBhZ8gRf01TsHDkLPS4=";
+   disabled = pythonOlder "3.10";
+@@ -19,14 +22,23 @@ buildPythonPackage rec {
+     owner = "craigjmidwinter";
+     repo = "total-connect-client";
+     tag = version;
+-    hash = "sha256-FcPm2Nc6pUGC86K3GLAiQRot0JXYqoZh19dXMCl99eI=";
++    hash = "sha256-zzSYi/qhHmugH30bnYHK9lCBVN5wuv6n9rvaZC/sIag=";
    };
  
--  patches = [
--    # Switch to poetry-core, https://github.com/Doist/todoist-api-python/pull/81
--    (fetchpatch {
--      name = "switch-to-poetry-core.patch";
--      url = "https://github.com/Doist/todoist-api-python/commit/42288e066d2f0c69611ab50cb57ca98b8c6bd1ca.patch";
--      hash = "sha256-yq+VVvjPYywvUn+ydyWVQPkiYPYWe9U6w38G54L2lkE=";
--    })
--  ];
--
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
+   build-system = [ setuptools ];
  
--  propagatedBuildInputs = [ requests ];
-+  dependencies = [ requests ];
+-  dependencies = [ zeep ];
++  pythonRelaxDeps = [ "pycryptodome" ];
  
-   nativeCheckInputs = [
-     pytest-asyncio
+-  nativeCheckInputs = [ pytestCheckHook ];
++  dependencies = [
++    pycryptodome
++    pyjwt
++    zeep
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    requests-mock
++  ];
+ 
+   pythonImportsCheck = [ "total_connect_client" ];
+ 

@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.ua-parser: 1.0.0 -> 1.0.1
-Date: Wed, 05 Feb 2025 05:17:27 +0000
-Message-ID: <379497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.ua-parser: 1.0.0 -> 1.0.1
+Date: Wed, 05 Feb 2025 05:17:28 +0000
+Message-ID: <379497.patch.dd4fb081ef00@nixpkgs.nixlore.dev>
+In-Reply-To: <379497@nixpkgs.nixlore.dev>
+References: <379497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379497/commits/dd4fb081ef00cb5977623d5009a3c18f1db887dc
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,45 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/ua-parser/uap-python/compare/refs/tags/1.0.0...1.0.1
 
 Changelog: https://github.com/ua-parser/uap-python/releases/tag/1.0.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/python-modules/ua-parser-builtins/default.nix | 3 +--
+ pkgs/development/python-modules/ua-parser/default.nix         | 4 ++--
+ 2 files changed, 3 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379497
-base-commit: 1277e738cb71bb725369105047c6949895f8c383
+diff --git a/pkgs/development/python-modules/ua-parser-builtins/default.nix b/pkgs/development/python-modules/ua-parser-builtins/default.nix
+index c64326ea2148..8d75882f6868 100644
+--- a/pkgs/development/python-modules/ua-parser-builtins/default.nix
++++ b/pkgs/development/python-modules/ua-parser-builtins/default.nix
+@@ -14,9 +14,8 @@ buildPythonPackage rec {
+   sourceRoot = "${src.name}/ua-parser-builtins";
+ 
+   postPatch = ''
+-    # break dependency cycle and don't use git to determine version
++    # don't use git to determine version
+     substituteInPlace pyproject.toml \
+-      --replace-fail 'dependencies = ["ua-parser"]' "" \
+       --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
+   '';
+ 
+diff --git a/pkgs/development/python-modules/ua-parser/default.nix b/pkgs/development/python-modules/ua-parser/default.nix
+index 9544dbe3f688..2fe36aa84e7a 100644
+--- a/pkgs/development/python-modules/ua-parser/default.nix
++++ b/pkgs/development/python-modules/ua-parser/default.nix
+@@ -13,7 +13,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "ua-parser";
+-  version = "1.0.0";
++  version = "1.0.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     repo = "uap-python";
+     tag = version;
+     fetchSubmodules = true;
+-    hash = "sha256-byKtxmuYIsEYyuUmfnbLhfe7EKj0k7QGkK5HewiTiy4=";
++    hash = "sha256-l8EBQq5Hqw/Vx4zvWy2QQ1m7mrAiqYNK2x3yUmJj8Xw=";
+   };
+ 
+   build-system = [

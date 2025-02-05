@@ -1,41 +1,54 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firefox-esr-128-unwrapped: 128.6.0esr -> 128.7.0esr
-Date: Wed, 05 Feb 2025 15:16:38 +0000
-Message-ID: <379636.patch.aeeac9c7efba@nixpkgs.nixlore.dev>
-In-Reply-To: <379636@nixpkgs.nixlore.dev>
-References: <379636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] buildPythonPackage: redirect pre/postCheck to pre/postInstallCheck
+Date: Wed, 05 Feb 2025 15:17:21 +0000
+Message-ID: <379637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379636/commits/aeeac9c7efbafb06c5cdecb697150ca786b9757f
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379637
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/en-US/firefox/128.7.0/releasenotes/
-https://www.mozilla.org/en-US/security/advisories/mfsa2025-09/
+This PR unifies the <pkg>.overrideAttrs interface for Python packages regarding `preInstallCheck` and `postInstallCheck` in a compatible way.
 
-Fixes: CVE-2025-1009, CVE-2025-1010, CVE-2025-1011, CVE-2025-1012,
-       CVE-2024-11074, CVE-2025-1013, CVE-2025-1014, CVE-2025-1016,
-       CVE-2025-1017
+- Specify preInstallCheck/postInstallCheck as preCheck/postCheck if the latter is not specified.
+- Use preInstallCheck/postInstallCheck in buildPython* setup hooks.
+- When the checkPhase argument is specified, replace `runHook pre/postCheck` with `runHook pre/postInstallCheck` before assigning it to `installCheckPhase`.
+
+After this change, `pytestCheckPhase` now precedes `sphinxBuildPhase` if both invoked, and locale changes left by `pytestCheckPhase` could trigger Sphinx's failure (sphinx-doc/sphinx#11739) (despite the topic of the linked issue, the error also occurs on Linux). As a result, this PR depends on a treewide locale cleanup:
+-  #383766
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../networking/browsers/firefox/packages/firefox-esr-128.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-128.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-128.nix
-index 3299b09884c8..bd3e7991ae86 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-128.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-128.nix
-@@ -9,10 +9,10 @@
- 
- buildMozillaMach rec {
-   pname = "firefox";
--  version = "128.6.0esr";
-+  version = "128.7.0esr";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "49bce966e062766861712bd65cca46a438b339fe31598f69e4fe64da78ef6f8b4581c1d502341ef1c032aafaab2f4f88e69cb93a0b845ba7173fec277ae695b5";
-+    sha512 = "26f9661b395b85a44b42bd72ef1ad976c614216c68f6c2dd834d0ac8b84b9c9f398b8ac550a47396995d96e6bb5fa9a50064d7f2f526bddd45aed5039ef131b8";
-   };
- 
-   meta = {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379637
+base-commit: ad13e2838ee1ab626fa1dced040df22f03ad5c91

@@ -1,30 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiotankerkoenig: 0.4.2 -> 0.5.0
-Date: Wed, 05 Feb 2025 10:33:53 +0000
-Message-ID: <379555.c2636349207@nixpkgs.nixlore.dev>
-In-Reply-To: <379555@nixpkgs.nixlore.dev>
-References: <379555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bird: 2.16.1 -> 3.0.1
+Date: Wed, 05 Feb 2025 10:35:12 +0000
+Message-ID: <379501.c2636352242@nixpkgs.nixlore.dev>
+In-Reply-To: <379501@nixpkgs.nixlore.dev>
+References: <379501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379555#issuecomment-2636349207
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379501#issuecomment-2636352242
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Duplicate of #366190
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 379555`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.tankerkoenig
-- python312Packages.aiotankerkoenig
-- python312Packages.aiotankerkoenig.dist
-- python313Packages.aiotankerkoenig
-- python313Packages.aiotankerkoenig.dist
+Can't mark it as a draft, therefore closing it: https://github.com/NixOS/nixpkgs/pull/376493#issuecomment-2618975258

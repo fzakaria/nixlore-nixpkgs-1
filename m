@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.libretro-gw: init at 1.6.3.34
-Date: Wed, 05 Feb 2025 01:43:22 +0000
-Message-ID: <378322.merged.1738719802@nixpkgs.nixlore.dev>
-In-Reply-To: <378322@nixpkgs.nixlore.dev>
-References: <378322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtfm: 0.5.0 -> 0.6.0
+Date: Wed, 05 Feb 2025 04:54:03 +0000
+Message-ID: <378466.c2635700304@nixpkgs.nixlore.dev>
+In-Reply-To: <378466@nixpkgs.nixlore.dev>
+References: <378466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378322
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378466#issuecomment-2635700304
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74b831f27c95cba5251be01b1cdfdf24ea2b1cc2.
+Does this version compile with 1.15.1? If not `crystal_1_14` should be used for https://github.com/NixOS/nixpkgs/pull/372897

@@ -1,15 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "naelstrof" <naelstrof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.unigd: fix build on darwin
-Date: Wed, 05 Feb 2025 03:02:52 +0000
-Message-ID: <379402.c2635597738@nixpkgs.nixlore.dev>
-In-Reply-To: <379402@nixpkgs.nixlore.dev>
-References: <379402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] butler: init at 15.24.0
+Date: Wed, 05 Feb 2025 03:03:10 +0000
+Message-ID: <379452.rc1942183676@nixpkgs.nixlore.dev>
+In-Reply-To: <379452.rc1942174232@nixpkgs.nixlore.dev>
+References: <379452@nixpkgs.nixlore.dev> <379452.rc1942174232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379402#issuecomment-2635597738
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379452#discussion_r1942183676
+X-GitHub-Login: naelstrof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You'll probably have to add darwin to the meta.platforms
+> diff --git a/pkgs/by-name/bu/butler/package.nix b/pkgs/by-name/bu/butler/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  patches = [ ./go.mod.patch ];
+> +
+> +  doCheck = false; # disabled because the tests don't work in a non-FHS compliant environment.
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "itchio";
+> +    repo = "butler";
+> +    rev = "v${version}";
+
+replaced rev with tag.

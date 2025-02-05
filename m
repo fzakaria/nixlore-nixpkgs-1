@@ -1,27 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud: update apps, move notify_push app into `nextcloud-notify_push` package
-Date: Wed, 05 Feb 2025 18:51:52 +0000
-Message-ID: <379558.rc1943496513@nixpkgs.nixlore.dev>
-In-Reply-To: <379558.patch.b8eb9480dc30@nixpkgs.nixlore.dev>
-References: <379558@nixpkgs.nixlore.dev> <379558.patch.b8eb9480dc30@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] wavebox: 10.131.18-2 -> 10.132.2-2
+Date: Wed, 05 Feb 2025 18:53:14 +0000
+Message-ID: <379673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379558#discussion_r1943496513
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379673
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nextcloud/notify_push.nix b/pkgs/servers/nextcloud/notify_push.nix
-> @@ -20,6 +26,20 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> +      hash = "sha256-4yCs4Q25PhYVICAIFlNiRTOFvL0JdmUwR5bNxp54GiA=";
-> +      license = "agpl3Plus";
-> +      homepage = "https://github.com/nextcloud/notify_push";
-> +      url = "https://github.com/nextcloud-releases/notify_push/releases/download/v${version}/notify_push-v${version}.tar.gz";
-> +      description = ''
-> +        Push update support for desktop app.
-> +        Requires a server-side notify_push installation. On NixOS, this can be done
-> +        with the `services.nextcloud.notify_push` module.
+Bot-based backport to `release-24.11`, triggered by a label in #378779.
 
-This can go in `longDescription` if you want.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379673
+base-commit: 5539463c173fe4555f02d4e946e708b51508ae92

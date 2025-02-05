@@ -1,12 +1,12 @@
 From: "phrmendes" <phrmendes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] iwe: init at 0.0.17
-Date: Wed, 05 Feb 2025 16:33:19 +0000
-Message-ID: <379477.rc1943291639@nixpkgs.nixlore.dev>
-In-Reply-To: <379477.rc1943243539@nixpkgs.nixlore.dev>
-References: <379477@nixpkgs.nixlore.dev> <379477.rc1943243539@nixpkgs.nixlore.dev>
+Date: Wed, 05 Feb 2025 16:33:53 +0000
+Message-ID: <379477.rc1943292549@nixpkgs.nixlore.dev>
+In-Reply-To: <379477.rc1943242071@nixpkgs.nixlore.dev>
+References: <379477@nixpkgs.nixlore.dev> <379477.rc1943242071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379477#discussion_r1943291639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379477#discussion_r1943292549
 X-GitHub-Login: phrmendes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/iw/iwe/package.nix b/pkgs/by-name/iw/iwe/package.nix
 > @@ -0,0 +1,32 @@
 > [...]
-> +  version = "0.0.15";
 > +
-> +  src = fetchCrate {
-> +    inherit version pname;
-> +    hash = "sha256-BHpDWN75DcFnke749aGmcCYrGrInif1kNkirR5pbAUs=";
-> +  };
+> +  passthru.updateScript = nix-update-script {};
 > +
-> +  cuseFetchCargoVendor = true;
+> +  meta = {
+> +    description = "Personal knowledge management system (editor plugin & command line utility)";
+> +    homepage = "https://iwe.md/";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with maintainers; [phrmendes];
 
 Fixed.

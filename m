@@ -1,44 +1,32 @@
-From: "Thomas Dy" <thatsmydoing@gmail.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/kubernetes: disable unused cfssl endpoints
-Date: Wed, 05 Feb 2025 20:01:52 +0000
-Message-ID: <379688.patch.c484a9251b87@nixpkgs.nixlore.dev>
-In-Reply-To: <379688@nixpkgs.nixlore.dev>
-References: <379688@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] timeshift: explain the timeshift-launcher string substitution
+Date: Wed, 05 Feb 2025 20:01:53 +0000
+Message-ID: <379687.patch.d2886be25983@nixpkgs.nixlore.dev>
+In-Reply-To: <379687@nixpkgs.nixlore.dev>
+References: <379687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379688/commits/c484a9251b87dddcdb1655b5db5732ec41d38dee
-X-GitHub-Login: thatsmydoing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379687/commits/d2886be25983136ccfb694686333e8bcc042d0bb
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`newcert` in particular is unauthenticated and in the default
-configuration. Anyone who can access the cfssl http endpoint can create
-any certificate including kubernetes super admin access.
+(cherry picked from commit 8c5116e6a52a2e6ea878d0ecdee4d5f3be58088f)
 ---
- nixos/modules/services/cluster/kubernetes/pki.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/applications/backup/timeshift/unwrapped.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/services/cluster/kubernetes/pki.nix b/nixos/modules/services/cluster/kubernetes/pki.nix
-index e4f8cf44e703..6e8f86a017fb 100644
---- a/nixos/modules/services/cluster/kubernetes/pki.nix
-+++ b/nixos/modules/services/cluster/kubernetes/pki.nix
-@@ -148,6 +148,18 @@ in
-         address = "0.0.0.0";
-         tlsCert = cfsslCert;
-         tlsKey = cfsslKey;
-+        disable = lib.concatStringsSep "," [
-+          "bundle"
-+          "certinfo"
-+          "crl"
-+          "health"
-+          "init_ca"
-+          "newcert"
-+          "newkey"
-+          "revoke"
-+          "scan"
-+          "scaninfo"
-+        ];
-         configFile = toString (
-           pkgs.writeText "cfssl-config.json" (
-             builtins.toJSON {
+diff --git a/pkgs/applications/backup/timeshift/unwrapped.nix b/pkgs/applications/backup/timeshift/unwrapped.nix
+index 896d81397d40..04b75fb0b969 100644
+--- a/pkgs/applications/backup/timeshift/unwrapped.nix
++++ b/pkgs/applications/backup/timeshift/unwrapped.nix
+@@ -36,6 +36,8 @@ stdenv.mkDerivation rec {
+     substituteInPlace ./src/Utility/IconManager.vala \
+       --replace-fail "/usr/share" "$out/share"
+ 
++    # Substitute app_command to look for the `timeshift-gtk` in the same directory as the executed `timeshift-launcher`.
++    # Substitute the `pkexec ...` as a hack to run a GUI application like Timeshift as root without setting up the corresponding pkexec policy.
+     substituteInPlace ./src/timeshift-launcher \
+       --replace-fail "app_command='timeshift-gtk'" ${lib.escapeShellArg ''app_command="$(realpath "$(dirname "$0")")/timeshift-gtk"''} \
+       --replace-fail ${lib.escapeShellArg ''pkexec ''${app_command}''} ${lib.escapeShellArg ''pkexec env DISPLAY="$DISPLAY" XAUTHORITY="$XAUTHORITY" "''${app_command}"''}

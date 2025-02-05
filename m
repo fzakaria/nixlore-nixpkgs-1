@@ -1,12 +1,12 @@
 From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/tzupdate: report timezone being set in journal
-Date: Wed, 05 Feb 2025 21:06:10 +0000
-Message-ID: <374485.rc1943662072@nixpkgs.nixlore.dev>
+Date: Wed, 05 Feb 2025 21:08:17 +0000
+Message-ID: <374485.rc1943664227@nixpkgs.nixlore.dev>
 In-Reply-To: <374485.patch.f74883a69121@nixpkgs.nixlore.dev>
 References: <374485@nixpkgs.nixlore.dev> <374485.patch.f74883a69121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374485#discussion_r1943662072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374485#discussion_r1943664227
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,8 +21,9 @@ Content-Transfer-Encoding: 8bit
 > +        set -uo pipefail
 > +        timezone="$(${lib.getExe pkgs.tzupdate} --print-only)"
 > +        if [[ ! -z "$timezone" ]]; then
+> +          echo setting timezone to "$timezone"
 
-This can be simplified to
+It would be nice if the log message used real sentence capitalization and punctuation, so that it's clear where the message starts and ends. It's also useful if variable values are in some way distinguished from the surrounding text. How about something like this?
 ```suggestion
-        if [[ -n "$timezone" ]]; then
+          echo "Setting timezone to '$timezone'."
 ```

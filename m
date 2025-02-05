@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "naelstrof" <naelstrof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitu: 0.27.0 -> 0.28.0
-Date: Wed, 05 Feb 2025 00:57:28 +0000
-Message-ID: <379451.patch.c4f72f8f653e@nixpkgs.nixlore.dev>
-In-Reply-To: <379451@nixpkgs.nixlore.dev>
-References: <379451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] butler: init at 15.24.0
+Date: Wed, 05 Feb 2025 01:02:02 +0000
+Message-ID: <379452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379451/commits/c4f72f8f653ec730a3c88d446a205b4d9d670234
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379452
+X-GitHub-Login: naelstrof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitu/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Re-added butler after it was [removed](https://github.com/NixOS/nixpkgs/commit/65319e291ba6a8aa0b24dd95cc75efe5449e6b63).
 
-diff --git a/pkgs/by-name/gi/gitu/package.nix b/pkgs/by-name/gi/gitu/package.nix
-index ab3210699161..a2e2193787ad 100644
---- a/pkgs/by-name/gi/gitu/package.nix
-+++ b/pkgs/by-name/gi/gitu/package.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gitu";
--  version = "0.27.0";
-+  version = "0.28.0";
- 
-   src = fetchFromGitHub {
-     owner = "altsem";
-     repo = "gitu";
-     rev = "v${version}";
--    hash = "sha256-/g+hjQQhu771yqLhx4THaNCJKShXB7RoxiS9bQDUijU=";
-+    hash = "sha256-eG3ORk4nD8htdZpboEgcR4P94aKUX7eDHo6uTfSw2Zo=";
-   };
- 
--  cargoHash = "sha256-cK7TjrP2KW3w7UFr+6pUIjeesPaJKs4lXorw98zwuD4=";
-+  cargoHash = "sha256-g1VAHroINiwdo+uAA287FHEPqkPFvEIWHqVnjycM/Mc=";
- 
-   nativeBuildInputs = [
-     pkg-config
+butler upstream is currently in a broken state due to [itchio/butler#266](https://github.com/itchio/butler/issues/266), it requires a trivial fix and have opted to fix it with a patch. I also included instructions on how to generate such a patch in the nix file.
+
+I built the package.nix from scratch for personal use, then figured it'd be nice for me to contribute. I discovered old commits that showed missing darwin requirements. I am unable to verify that the darwin requirements are actually necessary, but added them just in case.
+
+Resulted in working binary for Window's wsl, and native NixOS running Teamcity Agents. I did my best to adhere to guidelines, but I'm completely new. Chances are I broke something or made an unusual change. I wasn't sure if the commit should be named init or 15.21.0 -> 15.24.0, as the package has been removed.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379452
+base-commit: 9b69e322d926a1091d94836d269d27b83a25a9f3

@@ -1,16 +1,15 @@
-From: "lpchaim" <lpchaim@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tailscale: add authKeyParameters
-Date: Tue, 04 Feb 2025 21:10:12 +0000
-Message-ID: <338505.c2635083687@nixpkgs.nixlore.dev>
-In-Reply-To: <338505@nixpkgs.nixlore.dev>
-References: <338505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fleeting-plugin-aws: init at 1.0.0
+Date: Wed, 05 Feb 2025 05:38:32 +0000
+Message-ID: <338276.merged.1738733912@nixpkgs.nixlore.dev>
+In-Reply-To: <338276@nixpkgs.nixlore.dev>
+References: <338276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338505#issuecomment-2635083687
-X-GitHub-Login: lpchaim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338276
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't realize that, you're right. Will think it over and look into this when I have some free time.
-Anyone please feel free to push a fix in the meantime, of course!
+Merged into master as d8891d45bf03bbaae70fdac9c4b138caf8644124.

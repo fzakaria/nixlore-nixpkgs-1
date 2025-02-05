@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] hylafaxplus: 7.0.9 -> 7.0.10, misc improvements (also module)
-Date: Wed, 05 Feb 2025 19:26:37 +0000
-Message-ID: <376418.rc1943552035@nixpkgs.nixlore.dev>
-In-Reply-To: <376418.rc1938563205@nixpkgs.nixlore.dev>
-References: <376418@nixpkgs.nixlore.dev> <376418.rc1938563205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Init grist core at 1.5.1
+Date: Wed, 05 Feb 2025 22:05:36 +0000
+Message-ID: <376176.c2638140806@nixpkgs.nixlore.dev>
+In-Reply-To: <376176@nixpkgs.nixlore.dev>
+References: <376176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376418#discussion_r1943552035
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376176#issuecomment-2638140806
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/hylafax/systemd.nix b/nixos/modules/services/networking/hylafax/systemd.nix
-> @@ -7,12 +7,30 @@
-> [...]
->  
->    cfg = config.services.hylafax;
->    mapModems = lib.forEach (lib.attrValues cfg.modems);
->  
-> +  mkSpoolCmd =
-> +    prefix: program: posArg: options:
-> +    let
-> +      start = "${prefix}${pkgs.hylafaxplus}/spool/bin/${program}";
+Thank you all for the work done already!
 
-I think the opinion about that has changed a lot since 2018. I think generally almost every module now has a package option which is often useful for various things like pinning older versions, applying patches or applying pre compression to static assets.
+I'm testing this locally and as noted the nixos module works with sandboxing disabled. I also updated to the latest grist version (1.3.3) which includes your PR Scandiravian and tested without the patch and things seem to work. The diff is [here](https://gist.github.com/Erethon/fa022666177e28801e34058337696a0b).
+
+I'll try looking at the sandboxing issue next.

@@ -1,53 +1,50 @@
-From: "th7nder" <th7nder@users.noreply.github.com>
+From: "Konrad Stepniak" <me@th7nder.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cc-wrapper: warn about cross-compile only with non-default
-Date: Wed, 05 Feb 2025 12:35:15 +0000
-Message-ID: <379593@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fix: warn about cross-compile only with non-default target
+Date: Wed, 05 Feb 2025 12:35:16 +0000
+Message-ID: <379593.patch.6de8a094854b@nixpkgs.nixlore.dev>
+In-Reply-To: <379593@nixpkgs.nixlore.dev>
+References: <379593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379593/commits/6de8a094854be9c626276e5473457d8d85bb44e8
 X-GitHub-Login: th7nder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is a follow-up to #323869.
-Basically, show the warning if we're really setting the target for the cross-compilation different than the default platform.
-
-It started to break some stuff in downstream Rust crates which depended on the stderr to check whether something is supported or not. Example issue: https://github.com/andresilva/polkadot.nix/issues/36.
-
-Investigation details are in the comments: #323869.
-
-@emilazy @risicle
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../cc-wrapper/add-clang-cc-cflags-before.sh      | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379593
-base-commit: 136fe626a323f1da61d5d58b4bce74baeb8a65a8
+diff --git a/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh b/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh
+index 9abd07e99525..ae0437b847cb 100644
+--- a/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh
++++ b/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh
+@@ -1,15 +1,24 @@
+ needsTarget=true
++targetValue=""
+ 
+ for p in "${params[@]}"; do
+     case "$p" in
+-    -target | --target=*)
++    -target)
+         needsTarget=false
+-
+-        echo "Warning: supplying the --target argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead." >&2
++        targetValue=$2
++        shift 2
++        ;;
++    --target=*)
++        needsTarget=false
++        targetValue="${p#*=}"
+         ;;
+     esac
+ done
+ 
++if ! $needsTarget && [[ "$targetValue" != "@defaultTarget@" ]]; then
++    echo "Warning: supplying the --target argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead." >&2
++fi
++
+ if $needsTarget && [[ $0 != *cpp ]]; then
+     extraBefore+=(-target @defaultTarget@ @machineFlags@)
+ fi

@@ -1,50 +1,59 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 89/96] python313Packages.py-vapid: fix build
-Date: Wed, 05 Feb 2025 19:52:08 +0000
-Message-ID: <379685.patch.e2871408b2a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 90/96] python313Packages.music-assistant-models: 1.1.17 -> 1.1.3
+Date: Wed, 05 Feb 2025 19:52:09 +0000
+Message-ID: <379685.patch.ee972c552025@nixpkgs.nixlore.dev>
 In-Reply-To: <379685@nixpkgs.nixlore.dev>
 References: <379685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/e2871408b2a4262bd2a3ee5680377fb7cc5bab79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/ee972c5520256c22c402ec4bf3bb75f645365704
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Revert back to a version compatible with music-assistant-client.
 ---
- pkgs/development/python-modules/py-vapid/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../music-assistant-models/default.nix              | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py-vapid/default.nix b/pkgs/development/python-modules/py-vapid/default.nix
-index 913131019fc2..494afb7008d3 100644
---- a/pkgs/development/python-modules/py-vapid/default.nix
-+++ b/pkgs/development/python-modules/py-vapid/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
-   mock,
+diff --git a/pkgs/development/python-modules/music-assistant-models/default.nix b/pkgs/development/python-modules/music-assistant-models/default.nix
+index 53b569f33c6e..c1634a547b21 100644
+--- a/pkgs/development/python-modules/music-assistant-models/default.nix
++++ b/pkgs/development/python-modules/music-assistant-models/default.nix
+@@ -13,18 +13,21 @@
+   # tests
    pytestCheckHook,
-   cryptography,
-@@ -11,7 +12,7 @@
+   pytest-cov-stub,
++
++  # reverse dependencies
++  music-assistant-client,
+ }:
+ 
  buildPythonPackage rec {
-   pname = "py-vapid";
-   version = "1.9.2";
--  format = "setuptools";
-+  pyproject = true;
+   pname = "music-assistant-models";
+-  version = "1.1.17";
++  version = "1.1.3"; # Must be compatible with music-assistant-client package
+   pyproject = true;
  
-   disabled = pythonOlder "3.7";
- 
-@@ -21,7 +22,9 @@ buildPythonPackage rec {
-     hash = "sha256-PIlzts+DhK0MmuZNYnDMxIDguSxwLY9eoswD5rUSR/k=";
+   src = fetchFromGitHub {
+     owner = "music-assistant";
+     repo = "models";
+-    tag = version;
+-    hash = "sha256-ggP5swX0MWjWqc2H/cbx/sbHhVHLTImJsocX5ZkHB0s=";
++    tag = "v${version}";
++    hash = "sha256-FbnwUfAwCwwBKqEUtb2ZBxHehFwJdr9YkuWKox018BY=";
    };
  
--  propagatedBuildInputs = [ cryptography ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ cryptography ];
+   postPatch = ''
+@@ -48,6 +51,10 @@ buildPythonPackage rec {
+     "music_assistant_models"
+   ];
  
-   nativeCheckInputs = [
-     mock
++  passthru.tests = {
++    inherit music-assistant-client;
++  };
++
+   meta = {
+     description = "Models used by Music Assistant (shared by client and server";
+     homepage = "https://github.com/music-assistant/models";

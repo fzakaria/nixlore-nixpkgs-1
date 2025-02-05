@@ -1,19 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] llvmPackages: git -> 21.0.0, init 20.1.0-rc1
-Date: Wed, 05 Feb 2025 19:14:55 +0000
-Message-ID: <378713.r2596761862@nixpkgs.nixlore.dev>
-In-Reply-To: <378713@nixpkgs.nixlore.dev>
-References: <378713@nixpkgs.nixlore.dev>
+Date: Wed, 05 Feb 2025 19:17:17 +0000
+Message-ID: <378713.rc1943541341@nixpkgs.nixlore.dev>
+In-Reply-To: <378713.rc1943536665@nixpkgs.nixlore.dev>
+References: <378713@nixpkgs.nixlore.dev> <378713.rc1943536665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378713#pullrequestreview-2596761862
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378713#discussion_r1943541341
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
+> @@ -507,9 +517,11 @@ let
+> [...]
+> -        patches = builtins.filter
+> -          # Crude method to drop polly patches if present, they're not needed for tblgen.
+> -          (p: (!lib.hasInfix "-polly" p)) tools.libllvm.patches;
+> +        patches =
+> +          builtins.filter
+> +            # Crude method to drop polly patches if present, they're not needed for tblgen.
+> +            (p: (!lib.hasInfix "-polly" p))
+> +            tools.libllvm.patches;
 
-Wonderful, thank you! ^_^
-
-Maybe it would make sense to include the fix for https://github.com/NixOS/nixpkgs/pull/363449#discussion_r1939270765 in here as well?
+Yes, it was caused by formatting.

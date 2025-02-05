@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] julia_110{,-bin}: 1.10.4 -> 1.10.8
-Date: Mon, 27 Jan 2025 21:37:13 +0000
-Message-ID: <361201.merged.1738013833@nixpkgs.nixlore.dev>
-In-Reply-To: <361201@nixpkgs.nixlore.dev>
-References: <361201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nagiosPlugins.check_interfaces: use versionCheckHook
+Date: Wed, 05 Feb 2025 19:41:25 +0000
+Message-ID: <361084.r2596817688@nixpkgs.nixlore.dev>
+In-Reply-To: <361084@nixpkgs.nixlore.dev>
+References: <361084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361201
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361084#pullrequestreview-2596817688
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 794cca232d2f6b95a0435e66bb24a5c4554d5076.
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

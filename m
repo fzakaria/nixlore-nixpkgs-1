@@ -1,17 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] hyprlandPlugins: update remaining plugins to 0.47
-Date: Wed, 05 Feb 2025 11:11:09 +0000
-Message-ID: <378756.c2636434437@nixpkgs.nixlore.dev>
-In-Reply-To: <378756@nixpkgs.nixlore.dev>
-References: <378756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.whenever: 0.6.16 -> 0.6.17
+Date: Wed, 05 Feb 2025 11:49:22 +0000
+Message-ID: <378813.merged.1738756162@nixpkgs.nixlore.dev>
+In-Reply-To: <378813@nixpkgs.nixlore.dev>
+References: <378813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378756#issuecomment-2636434437
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378813
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> hi this upstream is merged???
-
-Unsure what you mean. If you're asking about this being in nixpkgs-unstable, [it is](https://nixpk.gs/pr-tracker.html?pr=378756).
+Merged into master as 51b0d996444018396fe5f8bd84e9c1a5bcc41a51.

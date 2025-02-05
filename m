@@ -1,17 +1,25 @@
-From: "stv0g" <stv0g@users.noreply.github.com>
+From: "heph2" <heph2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpiboot: 20240926-102326 -> 20250129-123632
-Date: Wed, 05 Feb 2025 09:45:32 +0000
-Message-ID: <379433.r2595143719@nixpkgs.nixlore.dev>
-In-Reply-To: <379433@nixpkgs.nixlore.dev>
-References: <379433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plakar: init at 0.4.23-alpha
+Date: Wed, 05 Feb 2025 09:46:20 +0000
+Message-ID: <379376.rc1942549913@nixpkgs.nixlore.dev>
+In-Reply-To: <379376.rc1941752286@nixpkgs.nixlore.dev>
+References: <379376@nixpkgs.nixlore.dev> <379376.rc1941752286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379433#pullrequestreview-2595143719
-X-GitHub-Login: stv0g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379376#discussion_r1942549913
+X-GitHub-Login: heph2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4689,6 +4689,10 @@ with pkgs;
+>      inherit (darwin.apple_sdk.frameworks) Security;
+>    };
+>  
+> +  plakar = callPackage ../by-name/pl/plakar/package.nix {
+> +    buildGoModule = buildGo123Module;
+> +  };
+> +
 
-Reviewed-by: stv0g <stv0g@users.noreply.github.com>
+fine! Thanks for your help :)

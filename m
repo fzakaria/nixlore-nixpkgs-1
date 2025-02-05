@@ -1,44 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nushell: 0.101.0 -> 0.102.0
-Date: Wed, 05 Feb 2025 14:14:27 +0000
-Message-ID: <379624.patch.d055f8d2b5f7@nixpkgs.nixlore.dev>
-In-Reply-To: <379624@nixpkgs.nixlore.dev>
-References: <379624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Revert 376988
+Date: Wed, 05 Feb 2025 14:14:29 +0000
+Message-ID: <379615.merged.1738764869@nixpkgs.nixlore.dev>
+In-Reply-To: <379615@nixpkgs.nixlore.dev>
+References: <379615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379624/commits/d055f8d2b5f7d91fd604278e952a875a8bf4d720
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379615
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/nushell/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
-index dd453cd8bdd1..c0fcb5ecfcb0 100644
---- a/pkgs/shells/nushell/default.nix
-+++ b/pkgs/shells/nushell/default.nix
-@@ -22,7 +22,7 @@
- }:
- 
- let
--  version = "0.101.0";
-+  version = "0.102.0";
- in
- 
- rustPlatform.buildRustPackage {
-@@ -33,10 +33,10 @@ rustPlatform.buildRustPackage {
-     owner = "nushell";
-     repo = "nushell";
-     tag = version;
--    hash = "sha256-Ptctp2ECypmSd0BHa6l09/U7wEjtLsvRSQV/ISz9+3w=";
-+    hash = "sha256-ISiixFQ2m++WKX66SnvF1VZpgYJjgchRWSlo/Cp/Ybs=";
-   };
- 
--  cargoHash = "sha256-KOIVlF8V5bdtGIFbboTQpVSieETegA6iF7Hi6/F+2bE=";
-+  cargoHash = "sha256-pgOR4yPOTOeeYTcSwdnAJi3pu4mX9LW25bwO5Pb695Y=";
- 
-   nativeBuildInputs =
-     [ pkg-config ]
+Merged into master as c7798585e449c5aa4c9ed34c24ca1dae3fb33ab6.

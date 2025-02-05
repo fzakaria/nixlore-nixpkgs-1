@@ -1,18 +1,15 @@
-From: "Nycz-lab" <Nycz-lab@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gamescope cannot be used to launch Steam games
-Date: Sat, 01 Feb 2025 23:43:14 +0000
-Message-ID: <351516.c2629163985@nixpkgs.nixlore.dev>
-In-Reply-To: <351516@nixpkgs.nixlore.dev>
-References: <351516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pyvesync: 2.1.12 -> 2.1.13
+Date: Wed, 05 Feb 2025 17:49:40 +0000
+Message-ID: <351277.closed.1738777780@nixpkgs.nixlore.dev>
+In-Reply-To: <351277@nixpkgs.nixlore.dev>
+References: <351277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351516#issuecomment-2629163985
-X-GitHub-Login: Nycz-lab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351277
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok so the slowdowns might be related to this issue: https://github.com/ValveSoftware/steam-for-linux/issues/11446
-with LD_PRELOAD="" it seems im not getting any slowdowns anymore or at least not after 30min
-
-Still the sysCapNice Problem persists
+Closed without merging.

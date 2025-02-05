@@ -1,85 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.ray: 2.41.0 -> 2.42.0
-Date: Wed, 05 Feb 2025 09:39:26 +0000
-Message-ID: <379530.c2636215736@nixpkgs.nixlore.dev>
-In-Reply-To: <379530@nixpkgs.nixlore.dev>
-References: <379530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plakar: init at 0.4.23-alpha
+Date: Wed, 05 Feb 2025 09:40:24 +0000
+Message-ID: <379376.rc1942540441@nixpkgs.nixlore.dev>
+In-Reply-To: <379376.rc1941752286@nixpkgs.nixlore.dev>
+References: <379376@nixpkgs.nixlore.dev> <379376.rc1941752286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379530#issuecomment-2636215736
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379376#discussion_r1942540441
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4689,6 +4689,10 @@ with pkgs;
+>      inherit (darwin.apple_sdk.frameworks) Security;
+>    };
+>  
+> +  plakar = callPackage ../by-name/pl/plakar/package.nix {
+> +    buildGoModule = buildGo123Module;
+> +  };
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 379530`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python312Packages.vllm
-- python312Packages.vllm.dist
-- vllm
-- vllm.dist
-
-  :white_check_mark: 10 packages built:
-
-- python312Packages.kserve
-- python312Packages.kserve.dist
-- python312Packages.pyiceberg
-- python312Packages.pyiceberg.dist
-- python312Packages.ray
-- python312Packages.ray.dist
-- python312Packages.timing-asgi
-- python312Packages.timing-asgi.dist
-- python313Packages.timing-asgi
-- python313Packages.timing-asgi.dist
-
----
-### `aarch64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python312Packages.vllm
-- python312Packages.vllm.dist
-- vllm
-- vllm.dist
-
-  :white_check_mark: 10 packages built:
-
-- python312Packages.kserve
-- python312Packages.kserve.dist
-- python312Packages.pyiceberg
-- python312Packages.pyiceberg.dist
-- python312Packages.ray
-- python312Packages.ray.dist
-- python312Packages.timing-asgi
-- python312Packages.timing-asgi.dist
-- python313Packages.timing-asgi
-- python313Packages.timing-asgi.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.timing-asgi
-- python312Packages.timing-asgi.dist
-- python313Packages.timing-asgi
-- python313Packages.timing-asgi.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.timing-asgi
-- python312Packages.timing-asgi.dist
-- python313Packages.timing-asgi
-- python313Packages.timing-asgi.dist
+As [explained in the docs](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md#changing-implicit-attribute-defaults), keeping `buildGoModule` as the interface and overriding it to `buildGo123Module` in `all-packages.nix` is the way to go.

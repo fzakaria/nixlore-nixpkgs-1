@@ -1,49 +1,82 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/96] python313Packages.aiodhcpwatcher: 1.0.2 -> 1.1.0
-Date: Wed, 05 Feb 2025 19:50:41 +0000
-Message-ID: <379685.patch.72b21e94c715@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/96] python313Packages.aioharmony: 0.4.1 -> 0.4.1
+Date: Wed, 05 Feb 2025 19:50:42 +0000
+Message-ID: <379685.patch.3c1f0cd36303@nixpkgs.nixlore.dev>
 In-Reply-To: <379685@nixpkgs.nixlore.dev>
 References: <379685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/72b21e94c71559758d7889b76d8d424b73e8efae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/3c1f0cd3630301d1e0f8be9c47685cb7b855e0b5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bdraco/aiodhcpwatcher/blob/v1.1.0/CHANGELOG.md
+https://github.com/Harmony-Libs/aioharmony/compare/refs/tags/v0.4.1...v0.4.1
 ---
- pkgs/development/python-modules/aiodhcpwatcher/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/aioharmony/default.nix     | 32 +++++++++++--------
+ 1 file changed, 19 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiodhcpwatcher/default.nix b/pkgs/development/python-modules/aiodhcpwatcher/default.nix
-index f7fde19dc644..88165579ca4d 100644
---- a/pkgs/development/python-modules/aiodhcpwatcher/default.nix
-+++ b/pkgs/development/python-modules/aiodhcpwatcher/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/aioharmony/default.nix b/pkgs/development/python-modules/aioharmony/default.nix
+index bbb42f62c715..a156ac6fd94c 100644
+--- a/pkgs/development/python-modules/aioharmony/default.nix
++++ b/pkgs/development/python-modules/aioharmony/default.nix
+@@ -3,31 +3,37 @@
+   aiohttp,
+   async-timeout,
+   buildPythonPackage,
+-  fetchPypi,
+-  pythonOlder,
++  fetchFromGitHub,
++  pytest-cov-stub,
++  pytestCheckHook,
++  setuptools,
+   slixmpp,
+ }:
  
  buildPythonPackage rec {
-   pname = "aiodhcpwatcher";
--  version = "1.0.2";
-+  version = "1.1.0";
-   pyproject = true;
+   pname = "aioharmony";
+-  version = "0.2.10";
+-  format = "setuptools";
++  version = "0.4.1";
++  pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "bdraco";
-     repo = "aiodhcpwatcher";
-     rev = "v${version}";
--    hash = "sha256-KZL5DejzDmizvvMUNfkFltl1xXz+2jX/3DVj60x6xOk=";
-+    hash = "sha256-/4x+FhKCEIpmFSTC5PIEe4QsYojrvx4Wlf7+WUvSHu8=";
+-  disabled = pythonOlder "3.6";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-18+38QunEdEGdirQOT+528vYqiqDuUr/CWRQtXKf4rs=";
++  src = fetchFromGitHub {
++    owner = "Harmony-Libs";
++    repo = "aioharmony";
++    tag = "v${version}";
++    hash = "sha256-X7oL4jokomNLhBEp4z8t11Yv/4pNDnqFurPmChXUU3o=";
    };
  
-   postPatch = ''
-@@ -49,7 +49,7 @@ buildPythonPackage rec {
-     description = "Watch for DHCP packets with asyncio";
-     homepage = "https://github.com/bdraco/aiodhcpwatcher";
-     changelog = "https://github.com/bdraco/aiodhcpwatcher/blob/${src.rev}/CHANGELOG.md";
--    license = licenses.gpl3Only;
-+    license = licenses.asl20;
-     maintainers = with maintainers; [ hexa ];
-     platforms = platforms.linux;
-   };
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     aiohttp
+     async-timeout
+     slixmpp
+   ];
+ 
+-  # aioharmony does not seem to include tests
+-  doCheck = false;
++  nativeCheckInputs = [
++    pytest-cov-stub
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [
+     "aioharmony.harmonyapi"
+@@ -35,7 +41,7 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/ehendrix23/aioharmony";
++    homepage = "https://github.com/Harmony-Libs/aioharmony";
+     description = "Python library for interacting the Logitech Harmony devices";
+     mainProgram = "aioharmony";
+     license = licenses.asl20;

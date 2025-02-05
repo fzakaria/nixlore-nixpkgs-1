@@ -1,31 +1,31 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/27] hypershell: fix build w/ glibc-2.42
-Date: Wed, 05 Feb 2025 08:58:07 +0000
-Message-ID: <379542.patch.26bd98ad1d26@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/27] hyper-cmd-utils: fix runtime w/ glibc-2.42
+Date: Wed, 05 Feb 2025 08:58:08 +0000
+Message-ID: <379542.patch.f921dc552226@nixpkgs.nixlore.dev>
 In-Reply-To: <379542@nixpkgs.nixlore.dev>
 References: <379542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379542/commits/26bd98ad1d26d2d5d199e84e4b1479a18903959e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379542/commits/f921dc552226470290aa5bfb368c9d0f4ea9776f
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing Hydra build: https://hydra.nixos.org/build/302187760
+Same issue as with hypershell, `sodium-native.node` wrongly requests an
+executable stack and is dlopened into a process with a non-executable
+stack.
 
-Sodium claims that the executable stack of this DSO is unnecessary[1],
-hence we just remove it instead of working with tunables.
-
-[1] https://github.com/holepunchto/sodium-native/issues/214
+No smoke-test as install-check here since this beautiful piece of
+software returns a non-zero exit code on `--help` 🤡
 ---
- pkgs/by-name/hy/hypershell/package.nix | 18 ++++++++++++++++++
+ pkgs/by-name/hy/hyper-cmd-utils/package.nix | 18 ++++++++++++++++++
  1 file changed, 18 insertions(+)
 
-diff --git a/pkgs/by-name/hy/hypershell/package.nix b/pkgs/by-name/hy/hypershell/package.nix
-index 32a394eb7780..fad289f15744 100644
---- a/pkgs/by-name/hy/hypershell/package.nix
-+++ b/pkgs/by-name/hy/hypershell/package.nix
+diff --git a/pkgs/by-name/hy/hyper-cmd-utils/package.nix b/pkgs/by-name/hy/hyper-cmd-utils/package.nix
+index 41d922e864c3..d6df4ccfb14f 100644
+--- a/pkgs/by-name/hy/hyper-cmd-utils/package.nix
++++ b/pkgs/by-name/hy/hyper-cmd-utils/package.nix
 @@ -3,6 +3,7 @@
    lib,
    fetchurl,
@@ -33,8 +33,8 @@ index 32a394eb7780..fad289f15744 100644
 +  patchelfUnstable,
  }:
  
- buildNpmPackage rec {
-@@ -28,8 +29,25 @@ buildNpmPackage rec {
+ buildNpmPackage {
+@@ -30,6 +31,23 @@ buildNpmPackage {
      })
    ];
  
@@ -42,8 +42,6 @@ index 32a394eb7780..fad289f15744 100644
 +    patchelfUnstable # --clear-execstack is only available on 0.18
 +  ];
 +
-   doInstallCheck = true;
- 
 +  postInstall = ''
 +    # glibc 2.41+ refuses to make the stack executable if it isn't executable,
 +    # but a library loaded via `dlopen()` mandates it.
@@ -57,6 +55,6 @@ index 32a394eb7780..fad289f15744 100644
 +    done < <(find $out/lib/node_modules -name 'sodium-native.node' -print0)
 +  '';
 +
-   installCheckPhase = ''
-     $out/bin/hypershell --help
-   '';
+   meta = {
+     description = "HyperCmd Utils";
+     homepage = "https://github.com/holepunchto/hyper-cmd-utils";

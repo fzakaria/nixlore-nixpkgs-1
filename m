@@ -1,27 +1,17 @@
-From: "phrmendes" <phrmendes@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iwe: init at 0.0.17
-Date: Wed, 05 Feb 2025 16:33:53 +0000
-Message-ID: <379477.rc1943292549@nixpkgs.nixlore.dev>
-In-Reply-To: <379477.rc1943242071@nixpkgs.nixlore.dev>
-References: <379477@nixpkgs.nixlore.dev> <379477.rc1943242071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nixpkgs: use type-checking to enforce buildPlatform & hostPlatform restrictions & restore `hostPlatform == buildPlatform` support
+Date: Wed, 05 Feb 2025 16:35:34 +0000
+Message-ID: <379411.c2637440134@nixpkgs.nixlore.dev>
+In-Reply-To: <379411@nixpkgs.nixlore.dev>
+References: <379411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379477#discussion_r1943292549
-X-GitHub-Login: phrmendes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379411#issuecomment-2637440134
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/iw/iwe/package.nix b/pkgs/by-name/iw/iwe/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  passthru.updateScript = nix-update-script {};
-> +
-> +  meta = {
-> +    description = "Personal knowledge management system (editor plugin & command line utility)";
-> +    homepage = "https://iwe.md/";
-> +    license = lib.licenses.asl20;
-> +    maintainers = with maintainers; [phrmendes];
+I'm closing this because https://github.com/NixOS/nixpkgs/pull/376988 was reverted in https://github.com/NixOS/nixpkgs/pull/379615.
 
-Fixed.
+Of course this PR can still be used/referenced in any future implementation if needed.

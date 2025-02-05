@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blast: fix and enable strictDeps
-Date: Wed, 05 Feb 2025 11:03:00 +0000
-Message-ID: <366620.merged.1738753380@nixpkgs.nixlore.dev>
-In-Reply-To: <366620@nixpkgs.nixlore.dev>
-References: <366620@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_upbound:_0.36.1_->_0.36.2,_upbound-main:_0.37.0?= =?utf-8?q?-0.rc.0.38.g797e121_->=E2=80=A6?=
+Date: Wed, 05 Feb 2025 20:01:52 +0000
+Message-ID: <366766.r2596857829@nixpkgs.nixlore.dev>
+In-Reply-To: <366766@nixpkgs.nixlore.dev>
+References: <366766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366620
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366766#pullrequestreview-2596857829
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 153f0ae524e7f310b244ae43b767866009ac0db7.
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

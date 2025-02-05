@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages.libunwind: add fake libgcc
-Date: Mon, 03 Feb 2025 20:07:34 +0000
-Message-ID: <330037.rc1939958955@nixpkgs.nixlore.dev>
+Date: Wed, 05 Feb 2025 14:46:26 +0000
+Message-ID: <330037.rc1943077796@nixpkgs.nixlore.dev>
 In-Reply-To: <330037.rc1928279262@nixpkgs.nixlore.dev>
 References: <330037@nixpkgs.nixlore.dev> <330037.rc1928279262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330037#discussion_r1939958955
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330037#discussion_r1943077796
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +              ln -s ${rustc-unwrapped.llvmPackages.libunwind}/lib/libunwind.so $out/lib/libgcc_s.so
 > +              ln -s ${rustc-unwrapped.llvmPackages.libunwind}/lib/libunwind.so $out/lib/libgcc_s.so.1
 
-Gentoo dropped it in gentoo/gentoo@349e9c05f6e7b9ee98f700c72f8023d1d3f61223…
+> it seems a solution may be to actually target the musl abi instead of GNU -- as said https://github.com/rust-lang/rust/issues/119504#issuecomment-1873544519
+
+This sort of "just works" now with `pkgsLLVM.pkgsMusl`. Opened https://github.com/NixOS/nixpkgs/pull/379632

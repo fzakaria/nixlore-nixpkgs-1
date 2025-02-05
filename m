@@ -1,64 +1,47 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/27] nixos/doc/release-notes: document glibc execstack change
-Date: Wed, 05 Feb 2025 08:58:24 +0000
-Message-ID: <379542.patch.3604e3ae9d33@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/27] openvi: fix build w/ glibc-2.42
+Date: Wed, 05 Feb 2025 08:58:25 +0000
+Message-ID: <379542.patch.8f0cddcc9d6e@nixpkgs.nixlore.dev>
 In-Reply-To: <379542@nixpkgs.nixlore.dev>
 References: <379542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379542/commits/3604e3ae9d333cd7d468a8be4b277adfd9427f1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379542/commits/8f0cddcc9d6e8b579bb31f32fc6512f1ab7eb278
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Failing Hydra build: https://hydra.nixos.org/build/317772107
 ---
- .../manual/release-notes/rl-2605.section.md   | 38 +++++++++++++++++++
- 1 file changed, 38 insertions(+)
+ pkgs/by-name/op/openvi/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
-index 9d4f926dc718..d382e528525e 100644
---- a/nixos/doc/manual/release-notes/rl-2605.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2605.section.md
-@@ -90,3 +90,41 @@ of pulling the upstream container image from Docker Hub. If you want the old beh
- - `services.openssh` now supports generating host SSH keys by setting `services.openssh.generateHostKeys = true` while leaving `services.openssh.enable` disabled.  This is particularly useful for systems that have no need of an SSH daemon but want SSH host keys for other purposes such as using agenix or sops-nix.
+diff --git a/pkgs/by-name/op/openvi/package.nix b/pkgs/by-name/op/openvi/package.nix
+index cad4277a4777..f2689ab60824 100644
+--- a/pkgs/by-name/op/openvi/package.nix
++++ b/pkgs/by-name/op/openvi/package.nix
+@@ -5,6 +5,7 @@
+   pkg-config,
+   ncurses,
+   perl,
++  fetchpatch,
+ }:
  
- - `services.slurm` now supports slurmrestd usage through the `services.slurm.rest` NixOS options.
+ stdenv.mkDerivation (finalAttrs: {
+@@ -18,6 +19,15 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-kLULaKEefMpNLANnVdWAZeH+2KY5gEWGce6vJ/R7HAI=";
+   };
+ 
++  patches = [
++    # fix build w/ glibc 2.42 (https://github.com/johnsonjh/OpenVi/pull/46)
++    (fetchpatch {
++      url = "https://github.com/johnsonjh/OpenVi/commit/67c76961f512bfe95616fe25b32928db0aab9326.patch";
++      hash = "sha256-GOair/unxROEPvtTekGuKacKwOctPyoRdvilqdVLjrY=";
++      excludes = [ "ChangeLog" ];
++    })
++  ];
 +
-+- `glibc` has been updated to version 2.42.
-+
-+  This version no longer makes the stack executable when a shared library requires this. A symptom
-+  is an error like
-+
-+  > cannot enable executable stack as shared object requires: Invalid argument
-+
-+  This is usually a bug. Please consider reporting it to the software maintainers.
-+
-+  In a lot of cases, the library requires the execstack by mistake only. The following workarounds exist:
-+
-+  * When building the shared library in question from source, use the following linker flags to force turning off the
-+    executable flag:
-+
-+    ```nix
-+    mkDerivation {
-+      # …
-+
-+      env.NIX_LDFLAGS = "-z,noexecstack";
-+    }
-+    ```
-+
-+  * If the sources are not available, the execstack-flag can be cleared with `patchelf`:
-+
-+    ```
-+    patchelf --clear-execstack binary-only.so
-+    ```
-+
-+  * If the shared library to be loaded actually requires an executable stack and it isn't turned
-+    on by the application loading it, you may force allowing that behavior by setting the
-+    following environment variable:
-+
-+    ```
-+    GLIBC_TUNABLES=glibc.rtld.execstack=2
-+    ```
-+
-+    **Do not set this globally!** This makes your setup inherently less secure.
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [

@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ansible-compat: 25.0.0 -> 25.1.1
-Date: Wed, 05 Feb 2025 07:20:04 +0000
-Message-ID: <378795.merged.1738740004@nixpkgs.nixlore.dev>
-In-Reply-To: <378795@nixpkgs.nixlore.dev>
-References: <378795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cramjam: 2.8.3 -> 2.9.1
+Date: Wed, 05 Feb 2025 07:35:25 +0000
+Message-ID: <378691.rc1942372540@nixpkgs.nixlore.dev>
+In-Reply-To: <378691.patch.de2166b58599@nixpkgs.nixlore.dev>
+References: <378691@nixpkgs.nixlore.dev> <378691.patch.de2166b58599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378795
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378691#discussion_r1942372540
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as b497963b024a4f64e1e160640014f188c1b92f37.
+> diff --git a/pkgs/development/python-modules/cramjam/default.nix b/pkgs/development/python-modules/cramjam/default.nix
+> @@ -9,33 +9,46 @@
+> [...]
+> +    c-blosc2
+> +  ] ++ lib.optional stdenv.hostPlatform.isDarwin libiconv;
+> +
+> +  maturinBuildFlags = [
+> +    "--no-default-features"
+> +    "--features"
+> +    # default features from Cargo.toml, modified to specify -shared
+> +    "extension-module,snappy,lz4,bzip2,brotli,xz,zstd,gzip,zlib,deflate,blosc2-shared,use-system-isal-shared,igzip-shared,ideflate-shared,izlib-shared,use-system-blosc2-shared"
+
+Those marked with -shared here become experimental/optional on the master. Maybe, we don't need to ship those. Why xz and others don't need to be -shared?

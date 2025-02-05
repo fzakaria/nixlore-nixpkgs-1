@@ -1,34 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "heph2" <heph2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.led-ble: 1.1.4 -> 1.1.6
-Date: Wed, 05 Feb 2025 09:02:24 +0000
-Message-ID: <379519.c2636125810@nixpkgs.nixlore.dev>
-In-Reply-To: <379519@nixpkgs.nixlore.dev>
-References: <379519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plakar: init at 0.4.23-alpha
+Date: Wed, 05 Feb 2025 09:02:50 +0000
+Message-ID: <379376.rc1942482916@nixpkgs.nixlore.dev>
+In-Reply-To: <379376.rc1941752286@nixpkgs.nixlore.dev>
+References: <379376@nixpkgs.nixlore.dev> <379376.rc1941752286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379519#issuecomment-2636125810
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379376#discussion_r1942482916
+X-GitHub-Login: heph2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4689,6 +4689,10 @@ with pkgs;
+>      inherit (darwin.apple_sdk.frameworks) Security;
+>    };
+>  
+> +  plakar = callPackage ../by-name/pl/plakar/package.nix {
+> +    buildGoModule = buildGo123Module;
+> +  };
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 379519`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- chezmoi
-- home-assistant-component-tests.led_ble
-- picard
-- picard.dist
-- python312Packages.led-ble
-- python312Packages.led-ble.dist
-- python313Packages.led-ble
-- python313Packages.led-ble.dist
-- wit-bindgen
+is it okay? should i remove it from all-packages.nix?

@@ -1,49 +1,57 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/*: cleanup code-escaped manpage urls
-Date: Wed, 05 Feb 2025 12:23:27 +0000
-Message-ID: <379589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/*: cleanup code-escaped manpage urls
+Date: Wed, 05 Feb 2025 12:23:28 +0000
+Message-ID: <379589.patch.18e12e5a8595@nixpkgs.nixlore.dev>
+In-Reply-To: <379589@nixpkgs.nixlore.dev>
+References: <379589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379589/commits/18e12e5a8595d51795f91c8c75299de8dfd4becf
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cleanup from https://github.com/NixOS/nixpkgs/pull/377184, made with
+Done with
 
     rg '[a-zA-Z.-]+\([0-9]+\)' -tnix nixos/ -l | xe sd '`\{manpage\}`([a-zA-Z.-]+\([0-9]+\))``' '{manpage}`$1`'
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/config/swap.nix                | 4 ++--
+ nixos/modules/services/hardware/thinkfan.nix | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379589
-base-commit: bba6b37c9d0898867a7d9c38a1b5b77efcfb07b9
+diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
+index e262d0fb1c7e..0e08a986e925 100644
+--- a/nixos/modules/config/swap.nix
++++ b/nixos/modules/config/swap.nix
+@@ -46,7 +46,7 @@ let
+           If not specified, the amount of data to read from `source` will be
+           determined by cryptsetup.
+ 
+-          See `{manpage}`cryptsetup-open(8)`` for details.
++          See {manpage}`cryptsetup-open(8)` for details.
+         '';
+       };
+ 
+@@ -60,7 +60,7 @@ let
+           If not specified, the default sector size is determined from the
+           underlying block device.
+ 
+-          See `{manpage}`cryptsetup-open(8)`` for details.
++          See {manpage}`cryptsetup-open(8)` for details.
+         '';
+       };
+ 
+diff --git a/nixos/modules/services/hardware/thinkfan.nix b/nixos/modules/services/hardware/thinkfan.nix
+index 023c0be0e2c7..33f1ae422b2d 100644
+--- a/nixos/modules/services/hardware/thinkfan.nix
++++ b/nixos/modules/services/hardware/thinkfan.nix
+@@ -259,7 +259,7 @@ in
+         description = ''
+           Thinkfan settings. Use this option to configure thinkfan
+           settings not exposed in a NixOS option or to bypass one.
+-          Before changing this, read the `{manpage}`thinkfan.conf(5)``
++          Before changing this, read the {manpage}`thinkfan.conf(5)`
+           manpage and take a look at the example config file at
+           <https://github.com/vmatare/thinkfan/blob/master/examples/thinkfan.yaml>
+         '';

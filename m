@@ -1,75 +1,208 @@
-From: "Arian van Putten" <arian.vanputten@gmail.com>
+From: "senorsmile" <senorsmile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/systemd-journal: test audit behaviour
-Date: Wed, 05 Feb 2025 14:35:41 +0000
-Message-ID: <379629.patch.bf3a70020c62@nixpkgs.nixlore.dev>
-In-Reply-To: <379629@nixpkgs.nixlore.dev>
-References: <379629@nixpkgs.nixlore.dev>
+Subject: xonsh: test failures prevent installation
+Date: Wed, 05 Feb 2025 14:40:20 +0000
+Message-ID: <379630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379629/commits/bf3a70020c624e8f4aec631c4a22f58666b735e1
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379630
+X-GitHub-Login: senorsmile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also tests the presence of an upstream bug
----
- nixos/tests/systemd-journal.nix | 41 +++++++++++++++++++++++++++++++--
- 1 file changed, 39 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/nixos/tests/systemd-journal.nix b/nixos/tests/systemd-journal.nix
-index a0c2f7ee19bb..63ae58970e84 100644
---- a/nixos/tests/systemd-journal.nix
-+++ b/nixos/tests/systemd-journal.nix
-@@ -7,12 +7,49 @@ import ./make-test-python.nix (
-       maintainers = [ lewo ];
-     };
- 
--    nodes.machine = { };
-+    nodes.machine = {
-+      environment.systemPackages = [ pkgs.audit ];
-+    };
-+    nodes.auditd = {
-+      security.auditd.enable = true;
-+      environment.systemPackages = [ pkgs.audit ];
-+    };
-+    nodes.journaldAudit = {
-+      services.journald.audit = true;
-+      environment.systemPackages = [ pkgs.audit ];
-+    };
- 
-     testScript = ''
-       machine.wait_for_unit("multi-user.target")
--
-       machine.succeed("journalctl --grep=systemd")
-+
-+      with subtest("no audit messages"):
-+        machine.fail("journalctl _TRANSPORT=audit --grep 'unit=systemd-journald'")
-+        machine.fail("journalctl _TRANSPORT=kernel --grep 'unit=systemd-journald'")
-+
-+      with subtest("auditd enabled"):
-+        auditd.wait_for_unit("multi-user.target")
-+
-+        # logs should end up in the journald
-+        auditd.succeed("journalctl _TRANSPORT=audit --grep 'unit=systemd-journald'")
-+        # logs should end up in the auditd audit log
-+        auditd.succeed("grep 'unit=systemd-journald' /var/log/audit/audit.log")
-+        # logs should not end up in kmesg
-+        machine.fail("journalctl _TRANSPORT=kernel --grep 'unit=systemd-journald'")
-+
-+
-+      with subtest("journald audit"):
-+        journaldAudit.wait_for_unit("multi-user.target")
-+
-+        # logs should end up in the journald
-+        journaldAudit.succeed("journalctl _TRANSPORT=audit --grep 'unit=systemd-journald'")
-+        # logs should NOT end up in audit log
-+        journaldAudit.fail("grep 'unit=systemd-journald' /var/log/audit/audit.log")
-+        # FIXME: If systemd fixes #15324 this test will start failing.
-+        # You can fix this text by removing the below line.
-+        # logs ideally should NOT end up in kmesg, but they do due to
-+        # https://github.com/systemd/systemd/issues/15324
-+        journaldAudit.succeed("journalctl _TRANSPORT=kernel --grep 'unit=systemd-journald'")
-     '';
-   }
- )
+- Stable (24.11)
+
+### Describe the bug
+
+Updated to commit f6687779bf4c396250831aa5a32cbfeb85bb07a3 and receive test failures with xonsh in package list.  
+
+It previously worked on 24.11.  I haven't traced out exactly when it stopped working.  
+I have tested it on 2 machines and confirmed the same errors preventing installation. 
+
+### Steps to reproduce
+
+environment.systemPackages = with pkgs; [
+  xonsh
+];
+
+### Expected behaviour
+
+installs successfully
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+=========================== short test summary info ============================                                                                             
+FAILED tests/api/test_os.xsh::test_indir                                                                                                                     
+FAILED tests/api/test_os.xsh::test_rmtree   
+FAILED tests/api/test_subprocess.xsh::test_check_call                                                                                      06:34:09 [67/5990]
+FAILED tests/api/test_subprocess.xsh::test_check_output                                                                                                      
+FAILED tests/api/test_subprocess.xsh::test_run                                                                                                               
+FAILED tests/aliases/test_source.py::test_source_current_dir - FileNotFoundError: [Errno 2] No such file or directory                                        
+FAILED tests/aliases/test_xexec.py::test_missing_command - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...                    
+FAILED tests/aliases/test_xexec.py::test_command_not_found - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...                  
+FAILED tests/aliases/test_xexec.py::test_help[-h] - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...                           
+FAILED tests/aliases/test_xexec.py::test_help[--help] - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...                       
+FAILED tests/aliases/test_xexec.py::test_a_switch - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...                           
+FAILED tests/aliases/test_xexec.py::test_l_switch - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...                           
+FAILED tests/aliases/test_xexec.py::test_c_switch - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...                           
+FAILED tests/built_ins/test_tracer.py::test_tracer_help - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...                     
+FAILED tests/built_ins/test_xonfig.py::test_xonfig_help - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...                     
+FAILED tests/built_ins/test_xonfig.py::test_xonfig_info[args0] - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...              
+FAILED tests/built_ins/test_xonfig.py::test_xonfig_info[args1] - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...              
+FAILED tests/built_ins/test_xontribs.py::test_xontrib_list - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...                  
+FAILED tests/completers/test_dir_completers.py::test_non_dir[cd] - FileNotFoundError: [Errno 2] No such file or directory                                    
+FAILED tests/completers/test_dir_completers.py::test_non_dir[rmdir] - FileNotFoundError: [Errno 2] No such file or directory                                 
+FAILED tests/completers/test_dir_completers.py::test_complete_dots - AssertionError: assert ('./' not in {'./'})                                             
+FAILED tests/completers/test_pip_completer.py::test_completions[pip-c-exp0] - AssertionError: assert set()                                                   
+FAILED tests/completers/test_pip_completer.py::test_completions[pip show--pip_installed] - subprocess.CalledProcessError: Command '['pip', 'list', '--format=
+json', '-...                                                                                                                                                 
+FAILED tests/history/test_history_json.py::test_show_cmd_numerate[-commands0-offset0] - TypeError: ArgParser._parse_known_args() takes 3 positional arguments
+ but 4...                                                                                                                                                    
+FAILED tests/history/test_history_json.py::test_show_cmd_numerate[-r-commands1-offset1] - TypeError: ArgParser._parse_known_args() takes 3 positional argumen
+ts but 4...                                                                                                                                                  
+FAILED tests/history/test_history_json.py::test_show_cmd_numerate[0-commands2-offset2] - TypeError: ArgParser._parse_known_args() takes 3 positional argument
+s but 4...                                                                                                                                                   
+FAILED tests/history/test_history_json.py::test_show_cmd_numerate[1-commands3-offset3] - TypeError: ArgParser._parse_known_args() takes 3 positional argument
+s but 4...                                                                                                                                                   
+FAILED tests/history/test_history_json.py::test_show_cmd_numerate[-2-commands4-offset4] - TypeError: ArgParser._parse_known_args() takes 3 positional argumen
+ts but 4...                                                                                                                                                  
+FAILED tests/history/test_history_json.py::test_show_cmd_numerate[1:3-commands5-offset5] - TypeError: ArgParser._parse_known_args() takes 3 positional argume
+nts but 4...                                                                                                                                                 
+FAILED tests/history/test_history_json.py::test_show_cmd_numerate[1::2-commands6-offset6] - TypeError: ArgParser._parse_known_args() takes 3 positional argum
+ents but 4...                                                                                                                                                
+FAILED tests/history/test_history_json.py::test_show_cmd_numerate[-4:-2-commands7-offset7] - TypeError: ArgParser._parse_known_args() takes 3 positional argu
+ments but 4...                                                                                                                                               
+FAILED tests/history/test_history_json.py::test_history_diff - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...                
+FAILED tests/history/test_history_json.py::test_parse_args_help[-h] - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...         
+FAILED tests/history/test_history_json.py::test_parse_args_help[--help] - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...     
+FAILED tests/history/test_history_json.py::test_parse_args_help[show -h] - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...    
+FAILED tests/history/test_history_json.py::test_parse_args_help[show --help] - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...
+FAILED tests/history/test_history_json.py::test_parser_show[-session-slice0-False-False] - TypeError: ArgParser._parse_known_args() takes 3 positional argume
+nts but 4...                                                                                                                                                 
+FAILED tests/history/test_history_json.py::test_parser_show[1:5-session-slice1-False-False] - TypeError: ArgParser._parse_known_args() takes 3 positional arg
+uments but 4...                                                                                                                                              
+FAILED tests/history/test_history_json.py::test_parser_show[show-session-slice2-False-False] - TypeError: ArgParser._parse_known_args() takes 3 positional ar
+guments but 4...                                                                                                                                             
+FAILED tests/history/test_history_json.py::test_parser_show[show 15-session-slice3-False-False] - TypeError: ArgParser._parse_known_args() takes 3 positional
+ arguments but 4...                                                                                                                                          
+FAILED tests/history/test_history_json.py::test_parser_show[show bash 3:5 15:66-bash-slice4-False-False] - TypeError: ArgParser._parse_known_args() takes 3 p
+ositional arguments but 4...                                                                                                                                 
+FAILED tests/history/test_history_json.py::test_parser_show[show -r-session-slice5-False-True] - TypeError: ArgParser._parse_known_args() takes 3 positional 
+arguments but 4...                                                                                                                                           
+FAILED tests/history/test_history_json.py::test_parser_show[show -rn bash-bash-slice6-True-True] - TypeError: ArgParser._parse_known_args() takes 3 positiona
+l arguments but 4...                                                                                                                                         
+FAILED tests/history/test_history_json.py::test_parser_show[show -n -r -30:20-session-slice7-True-True] - TypeError: ArgParser._parse_known_args() takes 3 po
+sitional arguments but 4...                                                                                                                                  
+FAILED tests/history/test_history_json.py::test_parser_show[show -n zsh 1:2:3-zsh-slice8-True-False] - TypeError: ArgParser._parse_known_args() takes 3 posit
+ional arguments but 4...                                                                                                                                     
+FAILED tests/history/test_history_json.py::test_hist_clear_cmd - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...              
+FAILED tests/history/test_history_json.py::test_hist_off_cmd - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...                
+FAILED tests/history/test_history_json.py::test_hist_on_cmd - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...                 
+FAILED tests/history/test_history_sqlite.py::test_show_cmd_numerate[-commands0-offset0] - TypeError: ArgParser._parse_known_args() takes 3 positional argumen
+ts but 4...                                                                                                                                                  
+FAILED tests/history/test_history_sqlite.py::test_show_cmd_numerate[-r-commands1-offset1] - TypeError: ArgParser._parse_known_args() takes 3 positional argum
+ents but 4...
+FAILED tests/history/test_history_sqlite.py::test_show_cmd_numerate[0-commands2-offset2] - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...
+FAILED tests/history/test_history_sqlite.py::test_show_cmd_numerate[1-commands3-offset3] - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...  
+FAILED tests/history/test_history_sqlite.py::test_show_cmd_numerate[-2-commands4-offset4] - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...
+FAILED tests/history/test_history_sqlite.py::test_show_cmd_numerate[1:3-commands5-offset5] - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...
+FAILED tests/history/test_history_sqlite.py::test_show_cmd_numerate[1::2-commands6-offset6] - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...
+FAILED tests/history/test_history_sqlite.py::test_show_cmd_numerate[-4:-2-commands7-offset7] - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...
+FAILED tests/history/test_history_sqlite.py::test_hist_clear_cmd - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...
+FAILED tests/history/test_history_sqlite.py::test_hist_off_cmd - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...
+FAILED tests/history/test_history_sqlite.py::test_hist_on_cmd - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...
+FAILED tests/procs/test_executables.py::test_get_paths - FileNotFoundError: [Errno 2] No such file or directory
+FAILED tests/procs/test_executables.py::test_locate_executable - FileNotFoundError: [Errno 2] No such file or directory
+FAILED tests/procs/test_specs.py::test_redirect_to_substitution - xonsh.tools.XonshError: xonsh: file: no such file or directory
+FAILED tests/test_cli_utils.py::test_parser_default_func - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...
+FAILED tests/test_dirstack.py::test_cd_autopush - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...
+FAILED tests/test_dirstack.py::test_cd_home - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...
+FAILED tests/test_dirstack_unc.py::test_pushdpopd - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...
+FAILED tests/test_main.py::test_xonsh_no_file_returncode - FileNotFoundError: [Errno 2] No such file or directory
+FAILED tests/test_tools.py::test_is_logfile_opt[throwback.log-True] - FileNotFoundError: [Errno 2] No such file or directory
+FAILED tests/test_tools.py::test_is_logfile_opt[-True] - FileNotFoundError: [Errno 2] No such file or directory
+FAILED tests/test_tools.py::test_to_logfile_opt[throwback.log-throwback.log] - FileNotFoundError: [Errno 2] No such file or directory
+FAILED tests/xoreutils/test_uname.py::test_uname_without_args - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...
+ERROR tests/completers/test_dir_completers.py::test_dirs_only[cd] - FileNotFoundError: [Errno 2] No such file or directory: './tmptbdw34kk_dumm...
+ERROR tests/completers/test_dir_completers.py::test_dirs_only[rmdir] - FileNotFoundError: [Errno 2] No such file or directory: './tmptbdw34kk_dumm...
+ERROR tests/completers/test_dir_completers.py::test_opening_quotes[cd] - FileNotFoundError: [Errno 2] No such file or directory: './tmptbdw34kk_dumm...
+ERROR tests/completers/test_dir_completers.py::test_opening_quotes[rmdir] - FileNotFoundError: [Errno 2] No such file or directory: './tmptbdw34kk_dumm...
+ERROR tests/completers/test_dir_completers.py::test_closing_quotes[cd] - FileNotFoundError: [Errno 2] No such file or directory: './tmptbdw34kk_dumm...
+ERROR tests/completers/test_dir_completers.py::test_closing_quotes[rmdir] - FileNotFoundError: [Errno 2] No such file or directory: './tmptbdw34kk_dumm...
+= 71 failed, 4821 passed, 21 skipped, 170 deselected, 17 xfailed, 17 warnings, 6 errors in 43.14s =
+error: builder for '/nix/store/asph7qrxfs96c86vp33v04hmr9lvz4fv-python3.12-xonsh-0.18.4.drv' failed with exit code 1;
+       last 25 log lines:
+       > FAILED tests/history/test_history_sqlite.py::test_show_cmd_numerate[1:3-commands5-offset5] - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...
+       > FAILED tests/history/test_history_sqlite.py::test_show_cmd_numerate[1::2-commands6-offset6] - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...
+       > FAILED tests/history/test_history_sqlite.py::test_show_cmd_numerate[-4:-2-commands7-offset7] - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...
+       > FAILED tests/history/test_history_sqlite.py::test_hist_clear_cmd - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...
+       > FAILED tests/history/test_history_sqlite.py::test_hist_off_cmd - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...
+       > FAILED tests/history/test_history_sqlite.py::test_hist_on_cmd - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...
+       > FAILED tests/procs/test_executables.py::test_get_paths - FileNotFoundError: [Errno 2] No such file or directory
+       > FAILED tests/procs/test_executables.py::test_locate_executable - FileNotFoundError: [Errno 2] No such file or directory
+       > FAILED tests/procs/test_specs.py::test_redirect_to_substitution - xonsh.tools.XonshError: xonsh: file: no such file or directory
+       > FAILED tests/test_cli_utils.py::test_parser_default_func - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...
+       > FAILED tests/test_dirstack.py::test_cd_autopush - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...
+       > FAILED tests/test_dirstack.py::test_cd_home - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...
+       > FAILED tests/test_dirstack_unc.py::test_pushdpopd - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...
+       > FAILED tests/test_main.py::test_xonsh_no_file_returncode - FileNotFoundError: [Errno 2] No such file or directory
+       > FAILED tests/test_tools.py::test_is_logfile_opt[throwback.log-True] - FileNotFoundError: [Errno 2] No such file or directory
+       > FAILED tests/test_tools.py::test_is_logfile_opt[-True] - FileNotFoundError: [Errno 2] No such file or directory
+       > FAILED tests/test_tools.py::test_to_logfile_opt[throwback.log-throwback.log] - FileNotFoundError: [Errno 2] No such file or directory
+       > FAILED tests/xoreutils/test_uname.py::test_uname_without_args - TypeError: ArgParser._parse_known_args() takes 3 positional arguments but 4...
+       > ERROR tests/completers/test_dir_completers.py::test_dirs_only[cd] - FileNotFoundError: [Errno 2] No such file or directory: './tmptbdw34kk_dumm...
+       > ERROR tests/completers/test_dir_completers.py::test_dirs_only[rmdir] - FileNotFoundError: [Errno 2] No such file or directory: './tmptbdw34kk_dumm...
+       > ERROR tests/completers/test_dir_completers.py::test_opening_quotes[cd] - FileNotFoundError: [Errno 2] No such file or directory: './tmptbdw34kk_dumm...
+       > ERROR tests/completers/test_dir_completers.py::test_opening_quotes[rmdir] - FileNotFoundError: [Errno 2] No such file or directory: './tmptbdw34kk_dumm...
+       > ERROR tests/completers/test_dir_completers.py::test_closing_quotes[cd] - FileNotFoundError: [Errno 2] No such file or directory: './tmptbdw34kk_dumm...
+       > ERROR tests/completers/test_dir_completers.py::test_closing_quotes[rmdir] - FileNotFoundError: [Errno 2] No such file or directory: './tmptbdw34kk_dumm...
+       > = 71 failed, 4821 passed, 21 skipped, 170 deselected, 17 xfailed, 17 warnings, 6 errors in 43.14s =
+       For full logs, run 'nix log /nix/store/asph7qrxfs96c86vp33v04hmr9lvz4fv-python3.12-xonsh-0.18.4.drv'.
+error: 1 dependencies of derivation '/nix/store/b6bcvw6j4vk4yprf2pcfrlq677y5jv42-xonsh-0.18.4.drv' failed to build
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.74, NixOS, 24.11 (Vicuna), 24.11.20250201.f668777`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - nixpkgs: `/etc/nixPath`
+```
+
+### Notify maintainers
+
+@SamLukeYes 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/379630

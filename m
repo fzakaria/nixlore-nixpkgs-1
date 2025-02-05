@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.led-ble: 1.1.4 -> 1.1.6
-Date: Wed, 05 Feb 2025 09:01:35 +0000
-Message-ID: <379519.c2636123918@nixpkgs.nixlore.dev>
-In-Reply-To: <379519@nixpkgs.nixlore.dev>
-References: <379519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiosteamist: 1.0.0 -> 1.0.1
+Date: Wed, 05 Feb 2025 09:01:47 +0000
+Message-ID: <379535.c2636124400@nixpkgs.nixlore.dev>
+In-Reply-To: <379535@nixpkgs.nixlore.dev>
+References: <379535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379519#issuecomment-2636123918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379535#issuecomment-2636124400
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 379519`
+Command: `nixpkgs-review pr 379535`
 
 ---
 ### `x86_64-linux`
@@ -28,22 +28,20 @@ Command: `nixpkgs-review pr 379519`
 - khoj
 - khoj.dist
 
-  :white_check_mark: 97 packages built:
+  :white_check_mark: 92 packages built:
 
-- composer-require-checker
-- cosign
-- home-assistant-component-tests.led_ble
-- lua51Packages.lze
-- lua52Packages.lze
-- lua53Packages.lze
-- lua54Packages.lze
-- luajitPackages.lze
+- chezmoi
+- home-assistant-component-tests.steamist
 - mlflow-server
 - mlflow-server.dist
 - open-webui
 - open-webui.dist
 - pentestgpt
 - pentestgpt.dist
+- picard
+- picard.dist
+- python312Packages.aiosteamist
+- python312Packages.aiosteamist.dist
 - python312Packages.databricks-sdk
 - python312Packages.databricks-sdk.dist
 - python312Packages.langchain
@@ -82,8 +80,6 @@ Command: `nixpkgs-review pr 379519`
 - python312Packages.langgraph.dist
 - python312Packages.langsmith
 - python312Packages.langsmith.dist
-- python312Packages.led-ble
-- python312Packages.led-ble.dist
 - python312Packages.mlflow
 - python312Packages.mlflow.dist
 - python312Packages.mmcv
@@ -92,6 +88,8 @@ Command: `nixpkgs-review pr 379519`
 - python312Packages.mmengine.dist
 - python312Packages.sagemaker-mlflow
 - python312Packages.sagemaker-mlflow.dist
+- python313Packages.aiosteamist
+- python313Packages.aiosteamist.dist
 - python313Packages.databricks-sdk
 - python313Packages.databricks-sdk.dist
 - python313Packages.langchain
@@ -124,6 +122,3 @@ Command: `nixpkgs-review pr 379519`
 - python313Packages.langgraph-checkpoint.dist
 - python313Packages.langsmith
 - python313Packages.langsmith.dist
-- python313Packages.led-ble
-- python313Packages.led-ble.dist
-- vimPlugins.lze

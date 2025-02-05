@@ -1,70 +1,45 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/96] python313Packages.pyvesync: 2.1.15 -> 2.1.17
-Date: Wed, 05 Feb 2025 19:51:16 +0000
-Message-ID: <379685.patch.bce2e72b7acc@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/96] python313Packages.pyvicare: 2.40.0 -> 2.41.0
+Date: Wed, 05 Feb 2025 19:51:17 +0000
+Message-ID: <379685.patch.1e0ab5424797@nixpkgs.nixlore.dev>
 In-Reply-To: <379685@nixpkgs.nixlore.dev>
 References: <379685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/bce2e72b7acc410d00ccbfc64e7b8103946df36e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/1e0ab542479756684484e779de284e58bbefd0f9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/webdjoe/pyvesync/releases/tag/2.1.16
-https://github.com/webdjoe/pyvesync/releases/tag/2.1.17
+https://github.com/openviess/PyViCare/releases/tag/2.41.0
 ---
- .../python-modules/pyvesync/default.nix       | 27 ++++++++++++-------
- 1 file changed, 18 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/pyvicare/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyvesync/default.nix b/pkgs/development/python-modules/pyvesync/default.nix
-index ec065d0d95d6..ff65cf8bfdb8 100644
---- a/pkgs/development/python-modules/pyvesync/default.nix
-+++ b/pkgs/development/python-modules/pyvesync/default.nix
-@@ -1,27 +1,36 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/pyvicare/default.nix b/pkgs/development/python-modules/pyvicare/default.nix
+index e85e77b5418d..180c4566207f 100644
+--- a/pkgs/development/python-modules/pyvicare/default.nix
++++ b/pkgs/development/python-modules/pyvicare/default.nix
+@@ -8,19 +8,18 @@
    requests,
-+  pytestCheckHook,
-   pythonOlder,
-+  pyyaml,
-+  setuptools,
+   pytest-cov-stub,
+   pytestCheckHook,
+-  simplejson,
  }:
  
  buildPythonPackage rec {
-   pname = "pyvesync";
--  version = "2.1.15";
--  format = "setuptools";
-+  version = "2.1.17";
-+  pyproject = true;
+   pname = "pyvicare";
+-  version = "2.40.0";
++  version = "2.41.0";
+   pyproject = true;
  
-   disabled = pythonOlder "3.6";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-iXahtcD5jKP5hRtXxtgA3x0+zxaWu1zo/QrWfFEmB0w=";
-+  src = fetchFromGitHub {
-+    owner = "webdjoe";
-+    repo = "pyvesync";
-+    tag = version;
-+    hash = "sha256-h5pxoPtIZVfhSHyvCkde2uVMzNjqXEYaMM8+gsNMd/k=";
+   src = fetchFromGitHub {
+     owner = "openviess";
+     repo = "PyViCare";
+     tag = version;
+-    hash = "sha256-jEnTzCQpJOiWtdaZbBgm4G1OsMXctjSRmU2AY2VZgqA=";
++    hash = "sha256-iNv70l8xHxiF+ifKf0gkJ5W/aOuek/9QYCF8pm6xBiw=";
    };
  
--  propagatedBuildInputs = [ requests ];
-+  build-system = [ setuptools ];
- 
--  # Test are not available (not in PyPI tarball and there are no GitHub releases)
--  doCheck = false;
-+  dependencies = [ requests ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pyyaml
-+  ];
- 
-   pythonImportsCheck = [ "pyvesync" ];
- 
+   postPatch = ''

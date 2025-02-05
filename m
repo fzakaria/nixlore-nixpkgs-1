@@ -1,47 +1,79 @@
-From: "thatsmydoing" <thatsmydoing@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Certmgr fixes
-Date: Wed, 05 Feb 2025 20:01:51 +0000
-Message-ID: <379688@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] timeshift: patch timeshift-launcher with escapeShellArg instead of a patch file
+Date: Wed, 05 Feb 2025 20:01:52 +0000
+Message-ID: <379687.patch.11b9d7bcb510@nixpkgs.nixlore.dev>
+In-Reply-To: <379687@nixpkgs.nixlore.dev>
+References: <379687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379688
-X-GitHub-Login: thatsmydoing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379687/commits/11b9d7bcb510269542e1cb96c49b604209cfd94e
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR generally fixes some issues we've run into with cfssl / certmgr with kubernetes.
-
-1. ~Add a `disable` option to `cfssl`~ https://github.com/NixOS/nixpkgs/pull/393943
-2. Disable insecure `cfssl` endpoints when used with kubernetes `easyCerts`
-3. Add a patch to fix `certmgr` restarting various kubernetes components every 30m
-4. ~Fix the `cfssl` and `certmgr` nixos tests~ https://github.com/NixOS/nixpkgs/pull/435141
-
-cfssl / certmgr haven't had a new release in recent years. The github repos are somewhat updated but I wouldn't really say they're active projects. Given the amount of gotchas with them it would be nice to replace them with something nicer. That said, migrating an `easyCerts` deployment to whatever new thing sounds like it would be painful and I don't really have time to go work on it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) - I tested `certmgr` and `kubernetes`
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit b201cc703f531a54d6e04552c6ed402753a8465c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/379688
-base-commit: 6812bcfd614abedbdb3f68d7b6554eda6ca3e014
+ .../backup/timeshift/timeshift-launcher.patch | 26 -------------------
+ .../backup/timeshift/unwrapped.nix            |  8 +++---
+ 2 files changed, 4 insertions(+), 30 deletions(-)
+ delete mode 100644 pkgs/applications/backup/timeshift/timeshift-launcher.patch
+
+diff --git a/pkgs/applications/backup/timeshift/timeshift-launcher.patch b/pkgs/applications/backup/timeshift/timeshift-launcher.patch
+deleted file mode 100644
+index 765c101e1629..000000000000
+--- a/pkgs/applications/backup/timeshift/timeshift-launcher.patch
++++ /dev/null
+@@ -1,26 +0,0 @@
+-diff --git a/src/timeshift-launcher b/src/timeshift-launcher
+-index 29b8fc4..5f6cb17 100755
+---- a/src/timeshift-launcher
+-+++ b/src/timeshift-launcher
+-@@ -1,6 +1,6 @@
+- #!/bin/bash
+- 
+--app_command='timeshift-gtk'
+-+app_command=''"$(realpath "$(dirname "$0")")"'/timeshift-gtk'
+- 
+- if [ "$(id -u)" -eq 0 ]; then
+- 	# user is admin
+-@@ -14,11 +14,11 @@ else
+- 		# script is running in non-interactive mode
+- 		if [ "$XDG_SESSION_TYPE" = "wayland" ] ; then
+- 			xhost +SI:localuser:root
+--			pkexec ${app_command}
+-+			pkexec env DISPLAY="$DISPLAY" XAUTHORITY="$XAUTHORITY" "${app_command}"
+- 			xhost -SI:localuser:root
+- 			xhost
+- 		elif command -v pkexec >/dev/null 2>&1; then
+--			pkexec ${app_command}
+-+			pkexec env DISPLAY="$DISPLAY" XAUTHORITY="$XAUTHORITY" "${app_command}"
+- 		elif command -v sudo >/dev/null 2>&1; then
+- 			x-terminal-emulator -e "sudo ${app_command}"
+- 		elif command -v su >/dev/null 2>&1; then
+diff --git a/pkgs/applications/backup/timeshift/unwrapped.nix b/pkgs/applications/backup/timeshift/unwrapped.nix
+index 4fc49dc4e2a4..896d81397d40 100644
+--- a/pkgs/applications/backup/timeshift/unwrapped.nix
++++ b/pkgs/applications/backup/timeshift/unwrapped.nix
+@@ -27,10 +27,6 @@ stdenv.mkDerivation rec {
+     hash = "sha256-2qNLgUZLMcfoemdLvvjdkR7Ln5loSKGqbd402y5Id8k=";
+   };
+ 
+-  patches = [
+-    ./timeshift-launcher.patch
+-  ];
+-
+   postPatch = ''
+     for FILE in src/Core/Main.vala src/Utility/Device.vala; do
+       substituteInPlace "$FILE" \
+@@ -39,6 +35,10 @@ stdenv.mkDerivation rec {
+ 
+     substituteInPlace ./src/Utility/IconManager.vala \
+       --replace-fail "/usr/share" "$out/share"
++
++    substituteInPlace ./src/timeshift-launcher \
++      --replace-fail "app_command='timeshift-gtk'" ${lib.escapeShellArg ''app_command="$(realpath "$(dirname "$0")")/timeshift-gtk"''} \
++      --replace-fail ${lib.escapeShellArg ''pkexec ''${app_command}''} ${lib.escapeShellArg ''pkexec env DISPLAY="$DISPLAY" XAUTHORITY="$XAUTHORITY" "''${app_command}"''}
+   '';
+ 
+   nativeBuildInputs = [

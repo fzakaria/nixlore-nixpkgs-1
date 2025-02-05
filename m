@@ -1,78 +1,63 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 92/96] python313Packages.pytest-golden: fix tests
-Date: Wed, 05 Feb 2025 19:52:11 +0000
-Message-ID: <379685.patch.e4269138c324@nixpkgs.nixlore.dev>
+Subject: [PATCH 93/96] python313Packages.pysiaalarm: fix tests
+Date: Wed, 05 Feb 2025 19:52:12 +0000
+Message-ID: <379685.patch.ef3ead5d9095@nixpkgs.nixlore.dev>
 In-Reply-To: <379685@nixpkgs.nixlore.dev>
 References: <379685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/e4269138c324cad29e5d68bad3b17309cbb6f567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/ef3ead5d9095be43e869a5632e20ef807e38dd3f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-golden/default.nix    | 17 ++++++-----------
- 1 file changed, 6 insertions(+), 11 deletions(-)
+ .../python-modules/pysiaalarm/default.nix            | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-golden/default.nix b/pkgs/development/python-modules/pytest-golden/default.nix
-index bf2de36a148e..87855a7a1df7 100644
---- a/pkgs/development/python-modules/pytest-golden/default.nix
-+++ b/pkgs/development/python-modules/pytest-golden/default.nix
-@@ -3,11 +3,9 @@
-   atomicwrites,
-   buildPythonPackage,
-   fetchFromGitHub,
--  #, hatchling
-   ruamel-yaml,
-   poetry-core,
-   pytest,
--  pytest-asyncio,
-   pytestCheckHook,
-   pythonOlder,
-   testfixtures,
-@@ -16,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/pysiaalarm/default.nix b/pkgs/development/python-modules/pysiaalarm/default.nix
+index efeaf873820f..2bb3e6611a82 100644
+--- a/pkgs/development/python-modules/pysiaalarm/default.nix
++++ b/pkgs/development/python-modules/pysiaalarm/default.nix
+@@ -8,14 +8,15 @@
+   setuptools-scm,
+   pytest-asyncio,
+   pytest-cases,
+-  pytest7CheckHook,
++  pytest-cov-stub,
++  pytestCheckHook,
+   pytz,
+ }:
+ 
  buildPythonPackage rec {
-   pname = "pytest-golden";
-   version = "0.2.2";
--  format = "pyproject";
+   pname = "pysiaalarm";
+   version = "3.1.1";
+-  format = "setuptools";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.7";
+   disabled = pythonOlder "3.8";
  
-@@ -29,29 +27,26 @@ buildPythonPackage rec {
- 
+@@ -27,11 +28,9 @@ buildPythonPackage rec {
    postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace "poetry>=0.12" poetry-core \
--      --replace poetry.masonry.api poetry.core.masonry.api
-+      --replace-fail "poetry>=0.12" poetry-core \
-+      --replace-fail poetry.masonry.api poetry.core.masonry.api
+     substituteInPlace setup.cfg \
+       --replace "==" ">="
+-    substituteInPlace pytest.ini \
+-      --replace "--cov pysiaalarm --cov-report term-missing" ""
    '';
  
-   pythonRelaxDeps = [ "testfixtures" ];
+-  nativeBuildInputs = [ setuptools-scm ];
++  build-system = [ setuptools-scm ];
  
--  nativeBuildInputs = [
-+  build-system = [
-     # hatchling used for > 0.2.2
-     poetry-core
+   propagatedBuildInputs = [
+     dataclasses-json
+@@ -42,7 +41,8 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     pytest-asyncio
+     pytest-cases
+-    pytest7CheckHook
++    pytest-cov-stub
++    pytestCheckHook
    ];
  
-   buildInputs = [ pytest ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     atomicwrites
-     ruamel-yaml
-     testfixtures
-   ];
- 
--  nativeCheckInputs = [
--    pytest-asyncio
--    pytestCheckHook
--  ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "pytest_golden" ];
- 
+   pythonImportsCheck = [

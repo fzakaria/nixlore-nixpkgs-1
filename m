@@ -1,14 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python312Packages.w3lib: 2.2.1 -> 2.3.1, python312Packages.playwrightcapture: 1.27.6 -> 1.27.7, python312Packages.lacuscore: 1.12.8 -> 1.12.9
-Date: Wed, 05 Feb 2025 10:31:44 +0000
-Message-ID: <379560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.holidays: 0.65 -> 0.66
+Date: Wed, 05 Feb 2025 10:31:56 +0000
+Message-ID: <379561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379561
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Diff: https://github.com/vacanza/python-holidays/compare/refs/tags/v0.65...v0.66
+
+Changelog: https://github.com/vacanza/python-holidays/releases/tag/v0.66
 
 ## Things done
 
@@ -41,5 +45,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/379560
-base-commit: 24f7710cb6f93eb084568c3061a26a5a230022e8
+GitHub: https://github.com/NixOS/nixpkgs/pull/379561
+base-commit: 2d2dd6143439637a222f0965b9bb9d208b81808b

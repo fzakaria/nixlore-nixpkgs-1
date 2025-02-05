@@ -1,15 +1,27 @@
-From: "nezia1" <nezia1@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bolt Launcher .desktop File References Non-Existent Binary
-Date: Wed, 05 Feb 2025 18:49:20 +0000
-Message-ID: <369503.c2637750421@nixpkgs.nixlore.dev>
-In-Reply-To: <369503@nixpkgs.nixlore.dev>
-References: <369503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.openwisp-controller: init at 1.1.0
+Date: Wed, 05 Feb 2025 20:17:05 +0000
+Message-ID: <369437.rc1943609712@nixpkgs.nixlore.dev>
+In-Reply-To: <369437.patch.a25b24556d55@nixpkgs.nixlore.dev>
+References: <369437@nixpkgs.nixlore.dev> <369437.patch.a25b24556d55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369503#issuecomment-2637750421
-X-GitHub-Login: nezia1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369437#discussion_r1943609712
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies, I did not see the linked issue at all. I did it a while ago, just pinged maintainers so that it may get fixed :)
+> diff --git a/pkgs/development/python-modules/openwisp-controller/default.nix b/pkgs/development/python-modules/openwisp-controller/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  setuptools,
+> +  setuptools-scm,
+> +  django,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "openwisp_controller";
+> +  version = "1.1";
+
+Please set pyproject = true

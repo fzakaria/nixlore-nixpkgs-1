@@ -1,45 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/96] python313Packages.pyvicare: 2.40.0 -> 2.41.0
-Date: Wed, 05 Feb 2025 19:51:17 +0000
-Message-ID: <379685.patch.1e0ab5424797@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/96] python313Packages.reolink-aio: 0.11.8 -> 0.11.9
+Date: Wed, 05 Feb 2025 19:51:18 +0000
+Message-ID: <379685.patch.793b4d190600@nixpkgs.nixlore.dev>
 In-Reply-To: <379685@nixpkgs.nixlore.dev>
 References: <379685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/1e0ab542479756684484e779de284e58bbefd0f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685/commits/793b4d1906007aed9118315fe867a97bb0998374
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openviess/PyViCare/releases/tag/2.41.0
+https://github.com/starkillerOG/reolink_aio/releases/tag/0.11.9
 ---
- pkgs/development/python-modules/pyvicare/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/reolink-aio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyvicare/default.nix b/pkgs/development/python-modules/pyvicare/default.nix
-index e85e77b5418d..180c4566207f 100644
---- a/pkgs/development/python-modules/pyvicare/default.nix
-+++ b/pkgs/development/python-modules/pyvicare/default.nix
-@@ -8,19 +8,18 @@
-   requests,
-   pytest-cov-stub,
-   pytestCheckHook,
--  simplejson,
- }:
+diff --git a/pkgs/development/python-modules/reolink-aio/default.nix b/pkgs/development/python-modules/reolink-aio/default.nix
+index 52526cec582e..4652d875f1c9 100644
+--- a/pkgs/development/python-modules/reolink-aio/default.nix
++++ b/pkgs/development/python-modules/reolink-aio/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "pyvicare";
--  version = "2.40.0";
-+  version = "2.41.0";
+   pname = "reolink-aio";
+-  version = "0.11.8";
++  version = "0.11.9";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "openviess";
-     repo = "PyViCare";
+   disabled = pythonOlder "3.11";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "starkillerOG";
+     repo = "reolink_aio";
      tag = version;
--    hash = "sha256-jEnTzCQpJOiWtdaZbBgm4G1OsMXctjSRmU2AY2VZgqA=";
-+    hash = "sha256-iNv70l8xHxiF+ifKf0gkJ5W/aOuek/9QYCF8pm6xBiw=";
+-    hash = "sha256-G2Q/mstxjmou161ww3bXEmFuyoblfp8Dw3Kq+L7WVaE=";
++    hash = "sha256-hqecKAk3kpm3b9wtQTJtWA3H6WxCNiKl4auaolzrvtI=";
    };
  
-   postPatch = ''
+   build-system = [ setuptools ];

@@ -1,31 +1,18 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "sedlund" <sedlund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nocodb: init
-Date: Thu, 06 Feb 2025 00:11:43 +0000
-Message-ID: <378544.c2638316689@nixpkgs.nixlore.dev>
-In-Reply-To: <378544@nixpkgs.nixlore.dev>
-References: <378544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lzbench: 1.8.1 -> 2.0.1
+Date: Thu, 06 Feb 2025 06:24:00 +0000
+Message-ID: <378109.c2638944085@nixpkgs.nixlore.dev>
+In-Reply-To: <378109@nixpkgs.nixlore.dev>
+References: <378109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378544#issuecomment-2638316689
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378109#issuecomment-2638944085
+X-GitHub-Login: sedlund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+the version of lzbench in nixpkgs has been failing in hydra:
+https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.lzbench.x86_64-linux
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 378544`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- nocodb
+this version bump PR seems to resolve it

@@ -1,38 +1,201 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] the-powder-toy: 99.0.377 -> 99.2.382
-Date: Thu, 06 Feb 2025 22:55:30 +0000
-Message-ID: <379944.patch.03f9ac56868d@nixpkgs.nixlore.dev>
-In-Reply-To: <379944@nixpkgs.nixlore.dev>
-References: <379944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-lsp-server: 1.12.0 -> 1.12.1
+Date: Thu, 06 Feb 2025 22:55:38 +0000
+Message-ID: <379878.c2641305681@nixpkgs.nixlore.dev>
+In-Reply-To: <379878@nixpkgs.nixlore.dev>
+References: <379878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379944/commits/03f9ac56868d3420a5ce251793e050e25f618e7a
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379878#issuecomment-2641305681
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/th/the-powder-toy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/th/the-powder-toy/package.nix b/pkgs/by-name/th/the-powder-toy/package.nix
-index c152efb70a1d..c7dda4e3caab 100644
---- a/pkgs/by-name/th/the-powder-toy/package.nix
-+++ b/pkgs/by-name/th/the-powder-toy/package.nix
-@@ -20,13 +20,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "the-powder-toy";
--  version = "99.0.377";
-+  version = "99.2.382";
- 
-   src = fetchFromGitHub {
-     owner = "The-Powder-Toy";
-     repo = "The-Powder-Toy";
-     tag = "v${version}";
--    hash = "sha256-U8qgA/YZ10Vy1uuPtOZ7sEIV3sC2mtmC8y7O9FUE62Y=";
-+    hash = "sha256-qf5Bh7f4nNNhzh+3id7+lW/eKnZ4ZKgrJxR1EWurKy8=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379878`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- spyder (python312Packages.spyder)
+- spyder.dist (python312Packages.spyder.dist)
+- python313Packages.spyder
+- python313Packages.spyder.dist
+
+  :white_check_mark: 36 packages built:
+
+- python312Packages.pyls-flake8
+- python312Packages.pyls-flake8.dist
+- python312Packages.pyls-isort
+- python312Packages.pyls-isort.dist
+- python312Packages.pyls-memestra
+- python312Packages.pyls-memestra.dist
+- python312Packages.pyls-spyder
+- python312Packages.pyls-spyder.dist
+- python312Packages.pylsp-mypy
+- python312Packages.pylsp-mypy.dist
+- python312Packages.pylsp-rope
+- python312Packages.pylsp-rope.dist
+- python312Packages.python-lsp-black
+- python312Packages.python-lsp-black.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.python-lsp-server
+- python312Packages.python-lsp-server.dist
+- python313Packages.pyls-flake8
+- python313Packages.pyls-flake8.dist
+- python313Packages.pyls-isort
+- python313Packages.pyls-isort.dist
+- python313Packages.pyls-memestra
+- python313Packages.pyls-memestra.dist
+- python313Packages.pyls-spyder
+- python313Packages.pyls-spyder.dist
+- python313Packages.pylsp-mypy
+- python313Packages.pylsp-mypy.dist
+- python313Packages.pylsp-rope
+- python313Packages.pylsp-rope.dist
+- python313Packages.python-lsp-black
+- python313Packages.python-lsp-black.dist
+- python313Packages.python-lsp-ruff
+- python313Packages.python-lsp-ruff.dist
+- python313Packages.python-lsp-server
+- python313Packages.python-lsp-server.dist
+
+---
+### `aarch64-linux`
+
+  :x: 4 packages failed to build:
+
+- spyder (python312Packages.spyder)
+- spyder.dist (python312Packages.spyder.dist)
+- python313Packages.spyder
+- python313Packages.spyder.dist
+
+  :white_check_mark: 36 packages built:
+
+- python312Packages.pyls-flake8
+- python312Packages.pyls-flake8.dist
+- python312Packages.pyls-isort
+- python312Packages.pyls-isort.dist
+- python312Packages.pyls-memestra
+- python312Packages.pyls-memestra.dist
+- python312Packages.pyls-spyder
+- python312Packages.pyls-spyder.dist
+- python312Packages.pylsp-mypy
+- python312Packages.pylsp-mypy.dist
+- python312Packages.pylsp-rope
+- python312Packages.pylsp-rope.dist
+- python312Packages.python-lsp-black
+- python312Packages.python-lsp-black.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.python-lsp-server
+- python312Packages.python-lsp-server.dist
+- python313Packages.pyls-flake8
+- python313Packages.pyls-flake8.dist
+- python313Packages.pyls-isort
+- python313Packages.pyls-isort.dist
+- python313Packages.pyls-memestra
+- python313Packages.pyls-memestra.dist
+- python313Packages.pyls-spyder
+- python313Packages.pyls-spyder.dist
+- python313Packages.pylsp-mypy
+- python313Packages.pylsp-mypy.dist
+- python313Packages.pylsp-rope
+- python313Packages.pylsp-rope.dist
+- python313Packages.python-lsp-black
+- python313Packages.python-lsp-black.dist
+- python313Packages.python-lsp-ruff
+- python313Packages.python-lsp-ruff.dist
+- python313Packages.python-lsp-server
+- python313Packages.python-lsp-server.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 36 packages built:
+
+- python312Packages.pyls-flake8
+- python312Packages.pyls-flake8.dist
+- python312Packages.pyls-isort
+- python312Packages.pyls-isort.dist
+- python312Packages.pyls-memestra
+- python312Packages.pyls-memestra.dist
+- python312Packages.pyls-spyder
+- python312Packages.pyls-spyder.dist
+- python312Packages.pylsp-mypy
+- python312Packages.pylsp-mypy.dist
+- python312Packages.pylsp-rope
+- python312Packages.pylsp-rope.dist
+- python312Packages.python-lsp-black
+- python312Packages.python-lsp-black.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.python-lsp-server
+- python312Packages.python-lsp-server.dist
+- python313Packages.pyls-flake8
+- python313Packages.pyls-flake8.dist
+- python313Packages.pyls-isort
+- python313Packages.pyls-isort.dist
+- python313Packages.pyls-memestra
+- python313Packages.pyls-memestra.dist
+- python313Packages.pyls-spyder
+- python313Packages.pyls-spyder.dist
+- python313Packages.pylsp-mypy
+- python313Packages.pylsp-mypy.dist
+- python313Packages.pylsp-rope
+- python313Packages.pylsp-rope.dist
+- python313Packages.python-lsp-black
+- python313Packages.python-lsp-black.dist
+- python313Packages.python-lsp-ruff
+- python313Packages.python-lsp-ruff.dist
+- python313Packages.python-lsp-server
+- python313Packages.python-lsp-server.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 36 packages built:
+
+- python312Packages.pyls-flake8
+- python312Packages.pyls-flake8.dist
+- python312Packages.pyls-isort
+- python312Packages.pyls-isort.dist
+- python312Packages.pyls-memestra
+- python312Packages.pyls-memestra.dist
+- python312Packages.pyls-spyder
+- python312Packages.pyls-spyder.dist
+- python312Packages.pylsp-mypy
+- python312Packages.pylsp-mypy.dist
+- python312Packages.pylsp-rope
+- python312Packages.pylsp-rope.dist
+- python312Packages.python-lsp-black
+- python312Packages.python-lsp-black.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.python-lsp-server
+- python312Packages.python-lsp-server.dist
+- python313Packages.pyls-flake8
+- python313Packages.pyls-flake8.dist
+- python313Packages.pyls-isort
+- python313Packages.pyls-isort.dist
+- python313Packages.pyls-memestra
+- python313Packages.pyls-memestra.dist
+- python313Packages.pyls-spyder
+- python313Packages.pyls-spyder.dist
+- python313Packages.pylsp-mypy
+- python313Packages.pylsp-mypy.dist
+- python313Packages.pylsp-rope
+- python313Packages.pylsp-rope.dist
+- python313Packages.python-lsp-black
+- python313Packages.python-lsp-black.dist
+- python313Packages.python-lsp-ruff
+- python313Packages.python-lsp-ruff.dist
+- python313Packages.python-lsp-server
+- python313Packages.python-lsp-server.dist

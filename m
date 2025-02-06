@@ -1,16 +1,17 @@
-From: "pillowtrucker" <pillowtrucker@users.noreply.github.com>
+From: "Grraahaam" <Grraahaam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] racket: refactor and add features, 8.14 -> 8.15, mark Darwin as `badPlatforms`
-Date: Thu, 06 Feb 2025 15:56:07 +0000
-Message-ID: <365194.c2640224432@nixpkgs.nixlore.dev>
-In-Reply-To: <365194@nixpkgs.nixlore.dev>
-References: <365194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add declarative gnome extensions management using dconf
+Date: Thu, 06 Feb 2025 18:33:51 +0000
+Message-ID: <365427.c2640696118@nixpkgs.nixlore.dev>
+In-Reply-To: <365427@nixpkgs.nixlore.dev>
+References: <365427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365194#issuecomment-2640224432
-X-GitHub-Login: pillowtrucker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365427#issuecomment-2640696118
+X-GitHub-Login: Grraahaam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rc-zb @SuperSandro2000 did this PR change the distribution of `.boot` files from standalone to embedded in executable? I can no longer build the rust `racket-sys` bindings due to those missing and I can't actually find them manually any more.
-edit: Yes, .rackboot is embedded into the executable now. Was this intended? I'm guessing that they either made this the default in 8.15 or it's auto-enabled if it finds some optional dependency that it didn't have before..
+> Thanks for contributing! Ideally get a review from someone that worked on this.
+
+Indeed, but since I saw that the tests didn't pass (because obviously I haven't read the contributing guide enough), I though I'd come back to it later when I'll setup my nix/nixos contributing environment. And hopefully contribute further.

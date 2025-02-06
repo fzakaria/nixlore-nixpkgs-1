@@ -1,230 +1,87 @@
 From: "Robert Rose" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] rke2: fix used package in version test
-Date: Thu, 06 Feb 2025 14:01:06 +0000
-Message-ID: <379844.patch.ccf004626d26@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] rke2_testing: remove
+Date: Thu, 06 Feb 2025 14:01:07 +0000
+Message-ID: <379844.patch.bfee0610496e@nixpkgs.nixlore.dev>
 In-Reply-To: <379844@nixpkgs.nixlore.dev>
 References: <379844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379844/commits/ccf004626d261b7f6f16fd8a37655ab9556c695e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379844/commits/bfee0610496ed4abc8c8eb09e08f9a2f3f6590a7
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use the right rke2 package in testVersion, instead of using the rke2
-package, which points to rke2_stable, for all tests.
+The RKE2 testing channel no longer serves releases.
 ---
- .../networking/cluster/rke2/builder.nix       | 195 +++++++++---------
- 1 file changed, 98 insertions(+), 97 deletions(-)
+ .../networking/cluster/rke2/default.nix            | 10 ----------
+ .../networking/cluster/rke2/testing/versions.nix   | 14 --------------
+ pkgs/top-level/aliases.nix                         |  1 +
+ pkgs/top-level/all-packages.nix                    |  2 +-
+ 4 files changed, 2 insertions(+), 25 deletions(-)
+ delete mode 100644 pkgs/applications/networking/cluster/rke2/testing/versions.nix
 
-diff --git a/pkgs/applications/networking/cluster/rke2/builder.nix b/pkgs/applications/networking/cluster/rke2/builder.nix
-index 9e5e02f5b023..21c173021bd4 100644
---- a/pkgs/applications/networking/cluster/rke2/builder.nix
-+++ b/pkgs/applications/networking/cluster/rke2/builder.nix
-@@ -41,107 +41,108 @@ lib:
-   # Testing dependencies
-   nixosTests,
-   testers,
--  rke2,
- }:
-+let
-+  rke2 = buildGoModule rec {
-+    pname = "rke2";
-+    version = rke2Version;
-+
-+    src = fetchzip {
-+      url = "https://github.com/rancher/rke2/archive/refs/tags/v${rke2Version}.tar.gz";
-+      hash = "${rke2TarballHash}";
-+    };
- 
--buildGoModule rec {
--  pname = "rke2";
--  version = rke2Version;
-+    vendorHash = rke2VendorHash;
-+
-+    nativeBuildInputs = [ makeWrapper ];
-+
-+    # Important utilities used by the kubelet.
-+    # See: https://github.com/kubernetes/kubernetes/issues/26093#issuecomment-237202494
-+    # Notice the list in that issue is stale, but as a redundancy reservation.
-+    buildInputs = [
-+      procps # pidof pkill
-+      coreutils # uname touch env nice du
-+      util-linux # lsblk fsck mkfs nsenter mount umount
-+      ethtool # ethtool
-+      socat # socat
-+      iptables # iptables iptables-restore iptables-save
-+      bridge-utils # brctl
-+      iproute2 # ip tc
-+      kmod # modprobe
-+      lvm2 # dmsetup
-+    ];
- 
--  src = fetchzip {
--    url = "https://github.com/rancher/rke2/archive/refs/tags/v${rke2Version}.tar.gz";
--    hash = "${rke2TarballHash}";
--  };
-+    # See: https://github.com/rancher/rke2/blob/e7f87c6dd56fdd76a7dab58900aeea8946b2c008/scripts/build-binary#L27-L38
-+    ldflags = [
-+      "-w"
-+      "-X github.com/k3s-io/k3s/pkg/version.GitCommit=${lib.substring 0 6 rke2Commit}"
-+      "-X github.com/k3s-io/k3s/pkg/version.Program=${pname}"
-+      "-X github.com/k3s-io/k3s/pkg/version.Version=v${version}"
-+      "-X github.com/k3s-io/k3s/pkg/version.UpstreamGolang=go${go.version}"
-+      "-X github.com/rancher/rke2/pkg/images.DefaultRegistry=docker.io"
-+      "-X github.com/rancher/rke2/pkg/images.DefaultEtcdImage=rancher/hardened-etcd:${etcdVersion}"
-+      "-X github.com/rancher/rke2/pkg/images.DefaultKubernetesImage=rancher/hardened-kubernetes:${k8sImageTag}"
-+      "-X github.com/rancher/rke2/pkg/images.DefaultPauseImage=rancher/mirrored-pause:${pauseVersion}"
-+      "-X github.com/rancher/rke2/pkg/images.DefaultRuntimeImage=rancher/rke2-runtime:${dockerizedVersion}"
-+      "-X github.com/rancher/rke2/pkg/images.DefaultCloudControllerManagerImage=rancher/rke2-cloud-provider:${ccmVersion}"
-+    ];
- 
--  vendorHash = rke2VendorHash;
+diff --git a/pkgs/applications/networking/cluster/rke2/default.nix b/pkgs/applications/networking/cluster/rke2/default.nix
+index c31ce510a2d0..52b64b5a7aa2 100644
+--- a/pkgs/applications/networking/cluster/rke2/default.nix
++++ b/pkgs/applications/networking/cluster/rke2/default.nix
+@@ -24,14 +24,4 @@ in
+       ];
+     }
+   ) extraArgs;
 -
--  nativeBuildInputs = [ makeWrapper ];
--
--  # Important utilities used by the kubelet.
--  # See: https://github.com/kubernetes/kubernetes/issues/26093#issuecomment-237202494
--  # Notice the list in that issue is stale, but as a redundancy reservation.
--  buildInputs = [
--    procps # pidof pkill
--    coreutils # uname touch env nice du
--    util-linux # lsblk fsck mkfs nsenter mount umount
--    ethtool # ethtool
--    socat # socat
--    iptables # iptables iptables-restore iptables-save
--    bridge-utils # brctl
--    iproute2 # ip tc
--    kmod # modprobe
--    lvm2 # dmsetup
--  ];
--
--  # See: https://github.com/rancher/rke2/blob/e7f87c6dd56fdd76a7dab58900aeea8946b2c008/scripts/build-binary#L27-L38
--  ldflags = [
--    "-w"
--    "-X github.com/k3s-io/k3s/pkg/version.GitCommit=${lib.substring 0 6 rke2Commit}"
--    "-X github.com/k3s-io/k3s/pkg/version.Program=${pname}"
--    "-X github.com/k3s-io/k3s/pkg/version.Version=v${version}"
--    "-X github.com/k3s-io/k3s/pkg/version.UpstreamGolang=go${go.version}"
--    "-X github.com/rancher/rke2/pkg/images.DefaultRegistry=docker.io"
--    "-X github.com/rancher/rke2/pkg/images.DefaultEtcdImage=rancher/hardened-etcd:${etcdVersion}"
--    "-X github.com/rancher/rke2/pkg/images.DefaultKubernetesImage=rancher/hardened-kubernetes:${k8sImageTag}"
--    "-X github.com/rancher/rke2/pkg/images.DefaultPauseImage=rancher/mirrored-pause:${pauseVersion}"
--    "-X github.com/rancher/rke2/pkg/images.DefaultRuntimeImage=rancher/rke2-runtime:${dockerizedVersion}"
--    "-X github.com/rancher/rke2/pkg/images.DefaultCloudControllerManagerImage=rancher/rke2-cloud-provider:${ccmVersion}"
--  ];
--
--  tags = [
--    "no_cri_dockerd"
--    "no_embedded_executor"
--    "no_stage"
--    "sqlite_omit_load_extension"
--    "selinux"
--    "netgo"
--    "osusergo"
--  ];
--
--  subPackages = [ "." ];
--
--  installPhase = ''
--    install -D $GOPATH/bin/rke2 $out/bin/rke2
--    wrapProgram $out/bin/rke2 \
--      --prefix PATH : ${lib.makeBinPath buildInputs}
--
--    install -D ./bundle/bin/rke2-killall.sh $out/bin/rke2-killall.sh
--    wrapProgram $out/bin/rke2-killall.sh \
--      --prefix PATH : ${
--        lib.makeBinPath [
--          systemd
--          gnugrep
--          gnused
--        ]
--      } \
--      --prefix PATH : ${lib.makeBinPath buildInputs}
--  '';
--
--  doCheck = false;
--
--  passthru.updateScript = updateScript;
--
--  passthru.tests =
--    {
--      version = testers.testVersion {
--        package = rke2;
--        version = "v${version}";
-+    tags = [
-+      "no_cri_dockerd"
-+      "no_embedded_executor"
-+      "no_stage"
-+      "sqlite_omit_load_extension"
-+      "selinux"
-+      "netgo"
-+      "osusergo"
-+    ];
-+
-+    subPackages = [ "." ];
-+
-+    installPhase = ''
-+      install -D $GOPATH/bin/rke2 $out/bin/rke2
-+      wrapProgram $out/bin/rke2 \
-+        --prefix PATH : ${lib.makeBinPath buildInputs}
-+
-+      install -D ./bundle/bin/rke2-killall.sh $out/bin/rke2-killall.sh
-+      wrapProgram $out/bin/rke2-killall.sh \
-+        --prefix PATH : ${
-+          lib.makeBinPath [
-+            systemd
-+            gnugrep
-+            gnused
-+          ]
-+        } \
-+        --prefix PATH : ${lib.makeBinPath buildInputs}
-+    '';
-+
-+    doCheck = false;
-+
-+    passthru.updateScript = updateScript;
-+
-+    passthru.tests =
-+      {
-+        version = testers.testVersion {
-+          package = rke2;
-+          version = "v${version}";
-+        };
-+      }
-+      // lib.optionalAttrs stdenv.hostPlatform.isLinux {
-+        inherit (nixosTests) rke2;
-       };
+-  rke2_testing = common (
+-    (import ./testing/versions.nix)
+-    // {
+-      updateScript = [
+-        ./update-script.sh
+-        "testing"
+-      ];
 -    }
--    // lib.optionalAttrs stdenv.hostPlatform.isLinux {
--      inherit (nixosTests) rke2;
--    };
- 
--  meta = with lib; {
--    homepage = "https://github.com/rancher/rke2";
--    description = "RKE2, also known as RKE Government, is Rancher's next-generation Kubernetes distribution";
--    changelog = "https://github.com/rancher/rke2/releases/tag/v${version}";
--    license = licenses.asl20;
--    maintainers = with maintainers; [
--      zimbatm
--      zygot
--    ];
--    mainProgram = "rke2";
--    platforms = platforms.linux;
-+    meta = with lib; {
-+      homepage = "https://github.com/rancher/rke2";
-+      description = "RKE2, also known as RKE Government, is Rancher's next-generation Kubernetes distribution";
-+      changelog = "https://github.com/rancher/rke2/releases/tag/v${version}";
-+      license = licenses.asl20;
-+      maintainers = with maintainers; [
-+        zimbatm
-+        zygot
-+      ];
-+      mainProgram = "rke2";
-+      platforms = platforms.linux;
-+    };
-   };
+-  ) extraArgs;
+ }
+diff --git a/pkgs/applications/networking/cluster/rke2/testing/versions.nix b/pkgs/applications/networking/cluster/rke2/testing/versions.nix
+deleted file mode 100644
+index 52f513099516..000000000000
+--- a/pkgs/applications/networking/cluster/rke2/testing/versions.nix
++++ /dev/null
+@@ -1,14 +0,0 @@
+-{
+-  rke2Version = "1.31.4-rc3+rke2r1";
+-  rke2Commit = "b2d8003d79075e7331ab8f2d1e1a3c494ed944b9";
+-  rke2TarballHash = "sha256-eTA+/fF6HuXDT4EUnvPIaJtLfbNGk9BXG+z3zCRPh9s=";
+-  rke2VendorHash = "sha256-akP6XLkeBtVVGgaLBcn+e1bwFtMPRs1/NGR9VN5UuCo=";
+-  k8sVersion = "v1.31.4";
+-  k8sImageTag = "v1.31.4-rke2r1-build20241212";
+-  etcdVersion = "v3.5.16-k3s1-build20241106";
+-  pauseVersion = "3.6";
+-  ccmVersion = "v1.31.2-0.20241016053446-0955fa330f90-build20241016";
+-  dockerizedVersion = "v1.31.4-rc3-rke2r1";
+-  golangVersion = "go1.22.9";
+-  eol = "2025-10-28";
 -}
-+in
-+rke2
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index cda951863212..cad86773e7eb 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1224,6 +1224,7 @@ mapAliases {
+   ring-daemon = throw "'ring-daemon' has been renamed to/replaced by 'jami-daemon'"; # Converted to throw 2024-10-17
+   rippled = throw "rippled has been removed as it was broken and had not been updated since 2022"; # Added 2024-11-25
+   rippled-validator-keys-tool = throw "rippled-validator-keys-tool has been removed as it was broken and had not been updated since 2022"; # Added 2024-11-25
++  rke2_testing = throw "'rke2_testing' has been removed from nixpkgs as the RKE2 testing channel no longer serves releases"; # Added 2025-06-02
+   rockbox_utility = rockbox-utility; # Added 2022-03-17
+   rnix-hashes = throw "'rnix-hashes' has been removed due to lack of upstream maintenance"; # Added 2025-01-25
+   rpiboot-unstable = throw "'rpiboot-unstable' has been renamed to/replaced by 'rpiboot'"; # Converted to throw 2024-10-17
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a5745a474153..3b4ced5e0dec 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14996,7 +14996,7 @@ with pkgs;
+   else
+     callPackage ../applications/networking/instant-messengers/ripcord/darwin.nix { };
+ 
+-  inherit (callPackage ../applications/networking/cluster/rke2 { }) rke2_stable rke2_latest rke2_testing;
++  inherit (callPackage ../applications/networking/cluster/rke2 { }) rke2_stable rke2_latest;
+   rke2 = rke2_stable;
+ 
+   rofi-unwrapped = callPackage ../applications/misc/rofi { };

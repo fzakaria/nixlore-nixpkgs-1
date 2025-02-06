@@ -1,30 +1,27 @@
-From: "Remy van Velthuijsen" <remy@remysplace.de>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ddev: add remyvv as maintainer
-Date: Thu, 06 Feb 2025 09:57:22 +0000
-Message-ID: <379796.patch.c9e03a8eda11@nixpkgs.nixlore.dev>
-In-Reply-To: <379796@nixpkgs.nixlore.dev>
-References: <379796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.171.6 -> 0.172.8
+Date: Thu, 06 Feb 2025 10:03:38 +0000
+Message-ID: <379683.c2639359499@nixpkgs.nixlore.dev>
+In-Reply-To: <379683@nixpkgs.nixlore.dev>
+References: <379683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379796/commits/c9e03a8eda110dcae3a70af88533f3ff949f72ee
-X-GitHub-Login: remyvv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379683#issuecomment-2639359499
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dd/ddev/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dd/ddev/package.nix b/pkgs/by-name/dd/ddev/package.nix
-index 02a1eb65616c..1508c5c40c22 100644
---- a/pkgs/by-name/dd/ddev/package.nix
-+++ b/pkgs/by-name/dd/ddev/package.nix
-@@ -38,6 +38,6 @@ buildGoModule rec {
-     license = licenses.asl20;
-     platforms = platforms.unix;
-     mainProgram = "ddev";
--    maintainers = [ ];
-+    maintainers = with maintainers; [ remyvv ];
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379683`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server

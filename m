@@ -1,15 +1,26 @@
-From: "alapshin" <alapshin@users.noreply.github.com>
+From: "mannp" <mannp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.beancount: 2.3.6 -> 3.1.0
-Date: Thu, 06 Feb 2025 13:33:49 +0000
-Message-ID: <371541.c2639845989@nixpkgs.nixlore.dev>
-In-Reply-To: <371541@nixpkgs.nixlore.dev>
-References: <371541@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Nginx with Modsecurity
+Date: Thu, 06 Feb 2025 14:42:38 +0000
+Message-ID: <371186.c2640021787@nixpkgs.nixlore.dev>
+In-Reply-To: <371186@nixpkgs.nixlore.dev>
+References: <371186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371541#issuecomment-2639845989
-X-GitHub-Login: alapshin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371186#issuecomment-2640021787
+X-GitHub-Login: mannp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had to update `beanquery` package to a snapshot version which uses TatSu-LTS dependency to fix build, see: https://github.com/beancount/beanquery/issues/226
+Did you manage to make any progress on why this might be failing @chrisportela ? 
+
+It's an issue for me trying to build today.
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.13.1-zen1, NixOS, 25.05 (Warbler), 25.05.20250205.ceaea20`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - nixpkgs: `/nix/store/ba8r6xg4l484q5dwklkaz7490fvcdq1c-source`
+```

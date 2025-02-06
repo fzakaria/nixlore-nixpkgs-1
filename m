@@ -1,77 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wizardlink" <wizardlink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.orbax-checkpoint: 0.11.0 -> 0.11.2
-Date: Thu, 06 Feb 2025 16:50:53 +0000
-Message-ID: <377641.c2640450374@nixpkgs.nixlore.dev>
-In-Reply-To: <377641@nixpkgs.nixlore.dev>
-References: <377641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_oc: add driver runpath hook
+Date: Thu, 06 Feb 2025 17:16:30 +0000
+Message-ID: <377684.c2640513005@nixpkgs.nixlore.dev>
+In-Reply-To: <377684@nixpkgs.nixlore.dev>
+References: <377684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377641#issuecomment-2640450374
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377684#issuecomment-2640513005
+X-GitHub-Login: wizardlink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Sorry for the delay on my part.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+What @Kiskae said is correct, adding the `autoAddDriverRunpath` hook properly patches the ELF and adds `/run/opengl-driver/lib` to the `RUNPATH`.
 
-Command: `nixpkgs-review pr 377641`
+So I've dropped the patch as the hook is a more favorable method.
 
----
-### `x86_64-linux`
+And unfortunately @genga898, I also don't have an NVIDIA graphics card. I've submitted the PR just because I made the patch for a friend who encountered the issue.
 
-  :fast_forward: 12 packages marked as broken and skipped:
-
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.elegy
-- python312Packages.elegy.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.pymc
-- python312Packages.pymc.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.treex
-- python312Packages.treex.dist
-
-  :x: 8 packages failed to build:
-
-- python312Packages.corner
-- python312Packages.corner.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.flowmc
-- python312Packages.flowmc.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-
-  :white_check_mark: 26 packages built:
-
-- minari (python312Packages.minari)
-- minari.dist (python312Packages.minari.dist)
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.arviz
-- python312Packages.arviz.dist
-- python312Packages.evosax
-- python312Packages.evosax.dist
-- python312Packages.flax
-- python312Packages.flax.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-- python312Packages.orbax-checkpoint
-- python312Packages.orbax-checkpoint.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
-- python313Packages.orbax-checkpoint
-- python313Packages.orbax-checkpoint.dist
+@Pablo1107, would it possible for you to test it again? Using a stub library I can see the `nvidia_oc` properly found the library, but I would like someone with an actual NVIDIA graphics card to test it before merge.

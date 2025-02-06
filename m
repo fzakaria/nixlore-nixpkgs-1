@@ -1,29 +1,19 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zig: fix darwin SDK lookup
-Date: Thu, 06 Feb 2025 07:45:47 +0000
-Message-ID: <376427.rc1944248443@nixpkgs.nixlore.dev>
-In-Reply-To: <376427.patch.90cf03cc56b0@nixpkgs.nixlore.dev>
-References: <376427@nixpkgs.nixlore.dev> <376427.patch.90cf03cc56b0@nixpkgs.nixlore.dev>
+Date: Thu, 06 Feb 2025 07:46:04 +0000
+Message-ID: <376427.r2597891002@nixpkgs.nixlore.dev>
+In-Reply-To: <376427@nixpkgs.nixlore.dev>
+References: <376427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376427#discussion_r1944248443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376427#pullrequestreview-2597891002
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/generic.nix b/pkgs/development/compilers/zig/generic.nix
-> @@ -92,16 +98,29 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +        ''
-> +          substituteInPlace lib/std/zig/system.zig \
-> +            --replace-fail "/usr/bin/env" "${coreutils}/bin/env"
-> +        ''
-> +      else
-> +        ''
-> +          substituteInPlace lib/std/zig/system/NativeTargetInfo.zig \
-> +            --replace-fail "/usr/bin/env" "${coreutils}/bin/env"
+Approved.
 
-```suggestion
-            --replace-fail "/usr/bin/env" "${lib.getExe' coreutils "env"}"
-```
+Diff LGTM, added a minor nit if you want to do it.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

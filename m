@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nezia1" <nezia1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.171.6 -> 0.172.8
-Date: Thu, 06 Feb 2025 15:00:35 +0000
-Message-ID: <379683.merged.1738854035@nixpkgs.nixlore.dev>
-In-Reply-To: <379683@nixpkgs.nixlore.dev>
-References: <379683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/gnome/gcr-ssh-agent: init
+Date: Thu, 06 Feb 2025 15:00:46 +0000
+Message-ID: <379731.rc1944882927@nixpkgs.nixlore.dev>
+In-Reply-To: <379731.rc1944583438@nixpkgs.nixlore.dev>
+References: <379731@nixpkgs.nixlore.dev> <379731.rc1944583438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379683
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#discussion_r1944882927
+X-GitHub-Login: nezia1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62eb60588fe550b8b8f6ebe4b02d7388a5c16681.
+> diff --git a/nixos/modules/services/desktops/gnome/gcr-ssh-agent.nix b/nixos/modules/services/desktops/gnome/gcr-ssh-agent.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    };
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    systemd.packages = [ pkgs.gcr_4 ];
+> +
+> +    environment.extraInit = ''
+> +      if [ -z "$SSH_AUTH_SOCK" -a -n "$XDG_RUNTIME_DIR" ]; then
+
+I can test this on my machine and see what happens if I remove the `extraInit` part. I'll let you know how it goes. I'm also on Hyprland so this can additionally be tested with a non-GNOME environment

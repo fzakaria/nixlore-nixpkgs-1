@@ -1,43 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-deb: 2.11.0 -> 2.11.1
-Date: Thu, 06 Feb 2025 02:53:19 +0000
-Message-ID: <379745.patch.3e4541373856@nixpkgs.nixlore.dev>
-In-Reply-To: <379745@nixpkgs.nixlore.dev>
-References: <379745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rustc: use `targetPlatform` to detect `pkgsLLVM`, unbreak with LLVM and musl
+Date: Thu, 06 Feb 2025 02:55:08 +0000
+Message-ID: <379632.c2638710012@nixpkgs.nixlore.dev>
+In-Reply-To: <379632@nixpkgs.nixlore.dev>
+References: <379632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379745/commits/3e4541373856833b3e0432aa5950b0abc72c6105
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379632#issuecomment-2638710012
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-deb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+That is sad to hear. The composition introduced in that PR was honestly a game changer in solving this problem
 
-diff --git a/pkgs/by-name/ca/cargo-deb/package.nix b/pkgs/by-name/ca/cargo-deb/package.nix
-index 82193d926023..2d72900d3cdd 100644
---- a/pkgs/by-name/ca/cargo-deb/package.nix
-+++ b/pkgs/by-name/ca/cargo-deb/package.nix
-@@ -8,17 +8,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-deb";
--  version = "2.11.0";
-+  version = "2.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "kornelski";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-Nr6Hl8kjLHVrxqj5Xm147gb13xF2dQ5C+KuPD+PQglU=";
-+    hash = "sha256-5XAlgXWYZiq5Y2dXw0CtzObORII1baMo7yuLwlh8s4A=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-4YEomAErh8+0NyLYtpGe5NVol308z3JkClpKz2GB/C4=";
-+  cargoHash = "sha256-t+7EcvlJ9f/6Uja3c3HTnrR9hoyLjUxtCqfkHWqSv08=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+I'll see if we can get the same logic working OOTB with `pkgsLLVM` in the meantime ;)

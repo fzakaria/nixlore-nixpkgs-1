@@ -1,29 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] open-policy-agent: 0.70.0 -> 1.1.0, matrix-authentication-service: 0.12.0 -> 0.13.0
-Date: Thu, 06 Feb 2025 12:32:40 +0000
-Message-ID: <374272.rc1944644872@nixpkgs.nixlore.dev>
-In-Reply-To: <374272.patch.71dd32f75b66@nixpkgs.nixlore.dev>
-References: <374272@nixpkgs.nixlore.dev> <374272.patch.71dd32f75b66@nixpkgs.nixlore.dev>
+Date: Thu, 06 Feb 2025 13:09:17 +0000
+Message-ID: <374272.c2639785936@nixpkgs.nixlore.dev>
+In-Reply-To: <374272@nixpkgs.nixlore.dev>
+References: <374272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374272#discussion_r1944644872
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374272#issuecomment-2639785936
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/matrix-authentication-service/package.nix b/pkgs/by-name/ma/matrix-authentication-service/package.nix
-> @@ -17,29 +17,25 @@
-> [...]
->  
-> -  cargoLock = {
-> -    lockFile = ./Cargo.lock;
-> -    outputHashes = {
-> -      "sea-query-0.32.0-rc.1" = "sha256-Q/NFiIBu8L5rQj4jwcIo8ACmAhLBy4HSTcJv06UdK8E=";
-> -    };
-> -  };
-> +  cargoHash = "sha256-iUAdVnIeBxURqEmqom8MTMLuNnggDxoeVHVlNN8dyJ0=";
+## `nixpkgs-review` result
 
-```suggestion
-  cargoHash = "sha256-0RqCgIiH7O4bAuzy1To0+8wfvZWnZ8irZNSCthaKqAk=";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374272`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- matrix-authentication-service
+- open-policy-agent

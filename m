@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] okteto: 3.3.1 -> 3.4.0
-Date: Thu, 06 Feb 2025 21:29:58 +0000
-Message-ID: <379729.merged.1738877398@nixpkgs.nixlore.dev>
-In-Reply-To: <379729@nixpkgs.nixlore.dev>
-References: <379729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-nuke: 0.38.1 -> 0.38.2
+Date: Thu, 06 Feb 2025 21:29:59 +0000
+Message-ID: <379728.r2600025322@nixpkgs.nixlore.dev>
+In-Reply-To: <379728@nixpkgs.nixlore.dev>
+References: <379728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379728#pullrequestreview-2600025322
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ff8da87ea265c3dc13ede75033b388dafa9b24a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

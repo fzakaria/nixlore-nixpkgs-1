@@ -1,17 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cfn-lint: 1.22.5 -> 1.24.0
-Date: Thu, 06 Feb 2025 15:30:31 +0000
-Message-ID: <379835.r2599032503@nixpkgs.nixlore.dev>
-In-Reply-To: <379835@nixpkgs.nixlore.dev>
-References: <379835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] rke2: switch to minor release versions
+Date: Thu, 06 Feb 2025 15:39:28 +0000
+Message-ID: <379844.rc1944950504@nixpkgs.nixlore.dev>
+In-Reply-To: <379844.patch.ccf004626d26@nixpkgs.nixlore.dev>
+References: <379844@nixpkgs.nixlore.dev> <379844.patch.ccf004626d26@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379835#pullrequestreview-2599032503
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379844#discussion_r1944950504
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/cluster/rke2/builder.nix b/pkgs/applications/networking/cluster/rke2/builder.nix
+> @@ -42,107 +41,108 @@ lib:
+>    # Testing dependencies
+>    nixosTests,
+>    testers,
+> -  rke2,
+>  }:
+> +let
+> +  rke2 = buildGoModule rec {
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+I guess buildGoModule doesn't support the `(final: { ... })` style argument? This could avoid the `let` and `rec` bindings.
+
+This is more of a styling issue, so not a blocker.

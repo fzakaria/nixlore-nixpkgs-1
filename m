@@ -1,47 +1,28 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spatialite_tools: fix build
-Date: Thu, 06 Feb 2025 10:05:39 +0000
-Message-ID: <379785.c2639365371@nixpkgs.nixlore.dev>
-In-Reply-To: <379785@nixpkgs.nixlore.dev>
-References: <379785@nixpkgs.nixlore.dev>
+Date: Thu, 06 Feb 2025 10:07:02 +0000
+Message-ID: <379785.rc1944448167@nixpkgs.nixlore.dev>
+In-Reply-To: <379785.patch.dc9a868cc144@nixpkgs.nixlore.dev>
+References: <379785@nixpkgs.nixlore.dev> <379785.patch.dc9a868cc144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379785#issuecomment-2639365371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379785#discussion_r1944448167
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sp/spatialite_tools/package.nix b/pkgs/by-name/sp/spatialite_tools/package.nix
+> @@ -43,6 +43,10 @@ stdenv.mkDerivation rec {
+>      sqlite
+>    ];
+>  
+> +  env = {
+> +    NIX_LDFLAGS = "-lxml2" + lib.optionalString stdenv.hostPlatform.isDarwin "-liconv";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 379785`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- spatialite_tools
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- spatialite_tools
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- spatialite_tools
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- spatialite_tools
+```suggestion
+    NIX_LDFLAGS = toString [
+      "-lxml2"
+      (lib.optionalString stdenv.hostPlatform.isDarwin "-liconv")
+    ];
+```

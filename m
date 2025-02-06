@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poppler: 24.02.0 -> 25.01.0
-Date: Thu, 06 Feb 2025 13:15:30 +0000
-Message-ID: <377536.rc1944706440@nixpkgs.nixlore.dev>
-In-Reply-To: <377536.patch.cdc2070e3975@nixpkgs.nixlore.dev>
-References: <377536@nixpkgs.nixlore.dev> <377536.patch.cdc2070e3975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] bundler: 2.5.22 -> 2.6.2
+Date: Thu, 06 Feb 2025 13:16:24 +0000
+Message-ID: <377415.rc1944707871@nixpkgs.nixlore.dev>
+In-Reply-To: <377415.patch.77e4ac8216d9@nixpkgs.nixlore.dev>
+References: <377415@nixpkgs.nixlore.dev> <377415.patch.77e4ac8216d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377536#discussion_r1944706440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377415#discussion_r1944707871
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
-> @@ -71,26 +71,9 @@ stdenv.mkDerivation (finalAttrs: rec {
+> diff --git a/pkgs/by-name/bu/bundler/package.nix b/pkgs/by-name/bu/bundler/package.nix
+> @@ -2,46 +2,38 @@
 > [...]
->    src = fetchurl {
->      url = "https://poppler.freedesktop.org/poppler-${version}.tar.xz";
-> -    hash = "sha256-GRh6P90F8z59YExHmcGD3lygEYZAyIs3DdzzE2NDIi4=";
-> +    hash = "sha256-fu/BIiB7u9cqMDxeB0P0lB6K6GHiTc8FAeGM4dFBQRI=";
->    };
+> -  version = "2.5.22";
+> -  source.sha256 = "sha256-dj8w1ZjuWHQu6ikoWHVDXqciIY1N8UneNbzjfALOlo4=";
+> +  version = "2.6.2";
+> +  source.sha256 = "sha256-S4l1bhsFOQ/2eEkRGaEPCXOiBFzJ/LInsCqTlrKPfXQ=";
+>    dontPatchShebangs = true;
 >  
-> -  patches = [
-> -    (fetchpatch {
+>    postFixup = ''
+>      sed -i -e "s/activate_bin_path/bin_path/g" $out/bin/bundle
 
-Please remove the unused fetchpatch from inputs.
+This should use substituteInPlace --replace-fail

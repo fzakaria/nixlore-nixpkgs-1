@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tmillr" <tmillr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.datadog: 0.50.2 -> 0.51.0
-Date: Thu, 06 Feb 2025 04:14:15 +0000
-Message-ID: <379755.patch.57a120ad3901@nixpkgs.nixlore.dev>
-In-Reply-To: <379755@nixpkgs.nixlore.dev>
-References: <379755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.101.0 -> 0.102.0
+Date: Thu, 06 Feb 2025 04:16:13 +0000
+Message-ID: <379627.c2638785289@nixpkgs.nixlore.dev>
+In-Reply-To: <379627@nixpkgs.nixlore.dev>
+References: <379627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379755/commits/57a120ad3901bf4d67dc80dc86c2d76c4b12dcc8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379627#issuecomment-2638785289
+X-GitHub-Login: tmillr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datadog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > Happy to skip those tests to move on with the update. Just make sure to add a comment as to why we are skipping.
+> 
+> Do you know how can I ignore single test without change source? (If you know, you can commit to this pr)
 
-diff --git a/pkgs/development/python-modules/datadog/default.nix b/pkgs/development/python-modules/datadog/default.nix
-index 1440d815c338..4232b5307b14 100644
---- a/pkgs/development/python-modules/datadog/default.nix
-+++ b/pkgs/development/python-modules/datadog/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "datadog";
--  version = "0.50.2";
-+  version = "0.51.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-F3JXdL8rsKSPHQltknB0ksGH8krgiWCvCwwvqXlY/VE=";
-+    hash = "sha256-MnlTT4Ma4LSuLYzkLvA4tKs45mfX7W/3Q3mC16DPUlA=";
-   };
- 
-   nativeBuildInputs = [ hatchling ];
+@MisileLab
+There's no way to skip just one test here (without modifying the src), so you'll have to skip this whole group of `dataframe::to_repr` code examples that are being tested:
+
+```diff
+   checkPhase = ''
+     runHook preCheck
+     (
+       # The skipped tests all fail in the sandbox because in the nushell test playground,
+       # the tmp $HOME is not set, so nu falls back to looking up the passwd dir of the build
+       # user (/var/empty). The assertions however do respect the set $HOME.
+       set -x
+       HOME=$(mktemp -d) cargo test -j $NIX_BUILD_CORES --offline -- \
+         --test-threads=$NIX_BUILD_CORES \
+         --skip=repl::test_config_path::test_default_config_path \
+         --skip=repl::test_config_path::test_xdg_config_bad \
+-        --skip=repl::test_config_path::test_xdg_config_empty
++        --skip=repl::test_config_path::test_xdg_config_empty \
++        --skip=dataframe::command::core::to_repr::test::test_examples
+     )
+     runHook postCheck
+   '';
+```
+
+That should do it I think. Make sure it is indented/formatted correctly and put a comment near there as to why that test is getting skipped.
+
+It might also be a good idea to report this test failure in [nushell's issues](https://github.com/nushell/nushell/issues)? Particularly if the test failure is not caused by nix or nix's build environment.

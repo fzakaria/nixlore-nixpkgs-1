@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "squarepear" <squarepear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ast-grep: 0.34.3 -> 0.34.4
-Date: Thu, 06 Feb 2025 04:41:43 +0000
-Message-ID: <379758.patch.66817b65bf02@nixpkgs.nixlore.dev>
-In-Reply-To: <379758@nixpkgs.nixlore.dev>
-References: <379758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdtoolkit_4: 4.3.1 -> 4.3.3
+Date: Thu, 06 Feb 2025 04:42:26 +0000
+Message-ID: <379759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379758/commits/66817b65bf027aca2a8d4cae1aa9a3ffa5839da5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379759
+X-GitHub-Login: squarepear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/ast-grep/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/Scony/godot-gdscript-toolkit/compare/4.3.1...4.3.3
+https://github.com/Scony/godot-gdscript-toolkit/blob/4.3.3/CHANGELOG.md
 
-diff --git a/pkgs/by-name/as/ast-grep/package.nix b/pkgs/by-name/as/ast-grep/package.nix
-index fdad0f34c04d..c3686c366cdd 100644
---- a/pkgs/by-name/as/ast-grep/package.nix
-+++ b/pkgs/by-name/as/ast-grep/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ast-grep";
--  version = "0.34.3";
-+  version = "0.34.4";
- 
-   src = fetchFromGitHub {
-     owner = "ast-grep";
-     repo = "ast-grep";
-     tag = version;
--    hash = "sha256-r82BDCncRUSmIBQFwsrKDwKEKmvGm/lKtz1rYC47Ems=";
-+    hash = "sha256-fS2zuL0j/4Z24wvRIu2M47CafC/f0Ta3rMmQomB3P1Q=";
-   };
- 
--  cargoHash = "sha256-ro2RbXDf9TsU6WdI1tGzCix+xTJVxzN38vyVZonAuUg=";
-+  cargoHash = "sha256-JI/O/eRLr2clFXC+EyU+hn3WX6JvjRh21IKdV6+vPkU=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379759
+base-commit: 982049a90421fb18ba3d785725d03435e775d5a4

@@ -1,27 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] bundler: 2.5.22 -> 2.6.2
-Date: Thu, 06 Feb 2025 13:16:24 +0000
-Message-ID: <377415.rc1944707871@nixpkgs.nixlore.dev>
-In-Reply-To: <377415.patch.77e4ac8216d9@nixpkgs.nixlore.dev>
-References: <377415@nixpkgs.nixlore.dev> <377415.patch.77e4ac8216d9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lomiri.qtmir: Increase Mir startup timeout to fix VM tests on weaker hardware
+Date: Thu, 06 Feb 2025 13:17:52 +0000
+Message-ID: <377247.c2639806111@nixpkgs.nixlore.dev>
+In-Reply-To: <377247@nixpkgs.nixlore.dev>
+References: <377247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377415#discussion_r1944707871
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377247#issuecomment-2639806111
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bu/bundler/package.nix b/pkgs/by-name/bu/bundler/package.nix
-> @@ -2,46 +2,38 @@
-> [...]
-> -  version = "2.5.22";
-> -  source.sha256 = "sha256-dj8w1ZjuWHQu6ikoWHVDXqciIY1N8UneNbzjfALOlo4=";
-> +  version = "2.6.2";
-> +  source.sha256 = "sha256-S4l1bhsFOQ/2eEkRGaEPCXOiBFzJ/LInsCqTlrKPfXQ=";
->    dontPatchShebangs = true;
->  
->    postFixup = ''
->      sed -i -e "s/activate_bin_path/bin_path/g" $out/bin/bundle
+Seems like something broke in a libreoffice dependency now, but when I built everything earlier today, everything was fine:
+```
+## `nixpkgs-review` result
 
-This should use substituteInPlace --replace-fail
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377247`
+
+---
+### `x86_64-linux`
+<details>
+  <summary>:white_check_mark: 4 packages built:</summary>
+  <ul>
+    <li>lomiri.lomiri</li>
+    <li>lomiri.lomiri-session</li>
+    <li>lomiri.qtmir</li>
+    <li>lomiri.qtmir.dev</li>
+  </ul>
+</details>
+```
+`.passthru.tests` worked. Same on aarch64-linux.

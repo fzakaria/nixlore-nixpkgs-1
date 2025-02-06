@@ -1,66 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Spatenheinz" <Spatenheinz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Various fixes extracted from #379779
-Date: Thu, 06 Feb 2025 16:04:05 +0000
-Message-ID: <379820.c2640254283@nixpkgs.nixlore.dev>
-In-Reply-To: <379820@nixpkgs.nixlore.dev>
-References: <379820@nixpkgs.nixlore.dev>
+Subject: Re: nix-build fails with `infinite recursion` on _module.args used as conditional in submodule.
+Date: Thu, 06 Feb 2025 16:04:52 +0000
+Message-ID: <379855.c2640257285@nixpkgs.nixlore.dev>
+In-Reply-To: <379855@nixpkgs.nixlore.dev>
+References: <379855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379820#issuecomment-2640254283
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379855#issuecomment-2640257285
+X-GitHub-Login: Spatenheinz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+should I be using specialArgs:
+https://github.com/NixOS/nixpkgs/blob/fbba7b1d9daaaf72a9e572f24b1987c6730386cb/nixos/lib/eval-config-minimal.nix#L18-L22 ??
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 379820`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- chatgpt-retrieval-plugin
-- chatgpt-retrieval-plugin.dist
-
-  :x: 14 packages failed to build:
-
-- docling (python312Packages.docling)
-- docling.dist (python312Packages.docling.dist)
-- open-webui
-- open-webui.dist
-- private-gpt
-- private-gpt.dist
-- python312Packages.markitdown
-- python312Packages.markitdown.dist
-- python312Packages.private-gpt
-- python312Packages.private-gpt.dist
-- python313Packages.docling
-- python313Packages.docling.dist
-- python313Packages.markitdown
-- python313Packages.markitdown.dist
-
-  :white_check_mark: 19 packages built:
-
-- alpaca
-- python312Packages.langfuse
-- python312Packages.langfuse.dist
-- python312Packages.llama-index-vector-stores-qdrant
-- python312Packages.llama-index-vector-stores-qdrant.dist
-- python312Packages.qdrant-client
-- python312Packages.qdrant-client.dist
-- python312Packages.rapidocr-onnxruntime
-- python312Packages.rapidocr-onnxruntime.dist
-- python312Packages.youtube-transcript-api
-- python312Packages.youtube-transcript-api.dist
-- python313Packages.langfuse
-- python313Packages.langfuse.dist
-- python313Packages.qdrant-client
-- python313Packages.qdrant-client.dist
-- python313Packages.rapidocr-onnxruntime
-- python313Packages.rapidocr-onnxruntime.dist
-- python313Packages.youtube-transcript-api
-- python313Packages.youtube-transcript-api.dist
+In any case the infinite recursion is very misleading.

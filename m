@@ -1,15 +1,23 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amule: fix build to use boost186
-Date: Thu, 06 Feb 2025 05:17:38 +0000
-Message-ID: <379098.c2638860433@nixpkgs.nixlore.dev>
-In-Reply-To: <379098@nixpkgs.nixlore.dev>
-References: <379098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libjaylink: 0.3.1 -> 0.4
+Date: Thu, 06 Feb 2025 05:40:28 +0000
+Message-ID: <379195.rc1944129450@nixpkgs.nixlore.dev>
+In-Reply-To: <379195.rc1942291771@nixpkgs.nixlore.dev>
+References: <379195@nixpkgs.nixlore.dev> <379195.rc1942291771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379098#issuecomment-2638860433
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379195#discussion_r1944129450
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinning dependencies to specific versions is only really problematic when it is done in libraries, so here it isn't a big deal. We can fix it when the time comes to remove `boost186`.
+> diff --git a/pkgs/by-name/li/libjaylink/package.nix b/pkgs/by-name/li/libjaylink/package.nix
+> @@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+>    '';
+>  
+>    postInstall = ''
+> -    install -Dm644 contrib/99-libjaylink.rules $out/lib/udev/rules.d/libjaylink.rules
+> +    install -Dm644 contrib/60-libjaylink.rules $out/lib/udev/rules.d/libjaylink.rules
+
+Did you test that the udev rules work after this PR too? (Remove old rules and reboot.)

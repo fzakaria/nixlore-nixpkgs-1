@@ -1,19 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zig_0_9, zig_0_10: remove
-Date: Wed, 05 Feb 2025 23:08:21 +0000
-Message-ID: <376540.c2638235442@nixpkgs.nixlore.dev>
-In-Reply-To: <376540@nixpkgs.nixlore.dev>
-References: <376540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: disallow packaging plugins that are already in luaPackages
+Date: Thu, 06 Feb 2025 00:38:40 +0000
+Message-ID: <376370.r2597291420@nixpkgs.nixlore.dev>
+In-Reply-To: <376370@nixpkgs.nixlore.dev>
+References: <376370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376540#issuecomment-2638235442
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376370#pullrequestreview-2597291420
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 376540`
+Reviewed-by: teto <teto@users.noreply.github.com>

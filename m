@@ -1,38 +1,230 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nezia1" <nezia1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.mirage-flow: 4.0.2 -> 5.0.0
-Date: Thu, 06 Feb 2025 01:50:37 +0000
-Message-ID: <379738.patch.127267131b21@nixpkgs.nixlore.dev>
-In-Reply-To: <379738@nixpkgs.nixlore.dev>
-References: <379738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/gnome/gcr-ssh-agent: init
+Date: Thu, 06 Feb 2025 01:52:21 +0000
+Message-ID: <379731.c2638518813@nixpkgs.nixlore.dev>
+In-Reply-To: <379731@nixpkgs.nixlore.dev>
+References: <379731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379738/commits/127267131b21ed26388e80167ad6fbc60b35ef95
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#issuecomment-2638518813
+X-GitHub-Login: nezia1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/mirage-flow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/ocaml-modules/mirage-flow/default.nix b/pkgs/development/ocaml-modules/mirage-flow/default.nix
-index c1239ce00f25..95677bf667ad 100644
---- a/pkgs/development/ocaml-modules/mirage-flow/default.nix
-+++ b/pkgs/development/ocaml-modules/mirage-flow/default.nix
-@@ -9,13 +9,13 @@
- 
- buildDunePackage rec {
-   pname = "mirage-flow";
--  version = "4.0.2";
-+  version = "5.0.0";
- 
-   minimalOCamlVersion = "4.05";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/mirage-flow/releases/download/v${version}/mirage-flow-${version}.tbz";
--    hash = "sha256-SGXj3S4b53O9JENUFuMl3I+QoiZ0QSrYu7zTet7q+1o=";
-+    hash = "sha256-N8p5yuDtmycLh3Eu3LOXpd7Eqzk1eygQfgDapshVMyM=";
-   };
- 
-   propagatedBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379731`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- chatty
+- mailnagWithPlugins
+- mailnagWithPlugins.dist
+- xmonad_log_applet
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 193 packages built:
+
+- adapta-gtk-theme
+- almanah
+- ayatana-indicator-datetime
+- ayatana-indicator-session
+- beyond-identity
+- bitwarden-desktop
+- bubblemail
+- bubblemail.dist
+- budgie-analogue-clock-applet
+- budgie-control-center
+- budgie-control-center.debug
+- budgie-desktop
+- budgie-desktop-with-plugins
+- budgie-desktop.dev
+- budgie-desktop.man
+- budgie-gsettings-overrides
+- budgie-session
+- budgie-session.debug
+- budgie-session.man
+- budgie-user-indicator-redux
+- calls
+- calls.devdoc
+- cheese
+- cheese.devdoc
+- cheese.man
+- cinnamon-common
+- cinnamon-control-center
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- devtoolbox
+- endeavour
+- eolie
+- epiphany
+- evolution
+- evolution-data-server
+- evolution-data-server-gtk4
+- evolution-data-server-gtk4.dev
+- evolution-data-server.dev
+- evolution-ews
+- evolutionWithPlugins
+- firewalld-gui
+- folks
+- folks.dev
+- folks.devdoc
+- gcr_4
+- gcr_4.bin
+- gcr_4.dev
+- gcr_4.devdoc
+- geary
+- gfbgraph
+- gfbgraph.dev
+- gfbgraph.devdoc
+- github-desktop
+- gnome-applets
+- gnome-browser-connector
+- gnome-calendar
+- gnome-contacts
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-disk-utility
+- gnome-flashback
+- gnome-initial-setup
+- gnome-keyring
+- gnome-keyring.dev
+- gnome-music
+- gnome-notes
+- gnome-online-accounts
+- gnome-online-accounts-gtk
+- gnome-online-accounts.debug
+- gnome-online-accounts.dev
+- gnome-online-accounts.devdoc
+- gnome-online-accounts.man
+- gnome-panel
+- gnome-panel-with-modules
+- gnome-panel.dev
+- gnome-panel.man
+- gnome-photos
+- gnome-photos.installedTests
+- gnome-recipes
+- gnome-session
+- gnome-session.debug
+- gnome-session.sessions
+- gnome-settings-daemon
+- gnome-settings-daemon46 (pantheon.gnome-settings-daemon)
+- gnome-shell
+- gnome-shell.debug
+- gnome-shell.devdoc
+- gnome-tweaks
+- gnome.gvfs
+- gnome.gvfs.debug
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- gpaste
+- grilo-plugins
+- htb-toolkit
+- keeweb
+- libgdata
+- libgdata.dev
+- libgdata.installedTests
+- libmsgraph
+- libmsgraph.dev
+- libmsgraph.devdoc
+- libnma
+- libnma-gtk4
+- libnma-gtk4.dev
+- libnma-gtk4.devdoc
+- libnma.dev
+- libnma.devdoc
+- libzapojit
+- libzapojit.dev
+- lomiri.lomiri
+- lomiri.lomiri-history-service
+- lomiri.lomiri-history-service.dev
+- lomiri.lomiri-session
+- lomiri.lomiri-system-settings
+- lomiri.lomiri-system-settings-unwrapped
+- lomiri.lomiri-system-settings-unwrapped.dev
+- lomiri.lomiri-telephony-service
+- magpie
+- magpie.debug
+- magpie.dev
+- magpie.devdoc
+- matrix-gtk-theme
+- mojave-gtk-theme
+- monitor
+- mutter
+- mutter.debug
+- mutter.dev
+- mutter.devdoc
+- mutter.man
+- mutter46 (pantheon.mutter)
+- mutter46.debug (pantheon.mutter.debug)
+- mutter46.dev (pantheon.mutter.dev)
+- mutter46.devdoc (pantheon.mutter.devdoc)
+- mutter46.man (pantheon.mutter.man)
+- networkmanager-fortisslvpn
+- networkmanager-iodine
+- networkmanager-l2tp
+- networkmanager-openconnect
+- networkmanager-openvpn
+- networkmanager-sstp
+- networkmanager-vpnc
+- networkmanager_strongswan
+- networkmanagerapplet
+- networkmanagerapplet.man
+- pantheon.elementary-calendar
+- pantheon.elementary-capnet-assist
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-mail
+- pantheon.elementary-onboarding
+- pantheon.elementary-session-settings
+- pantheon.elementary-shortcut-overlay
+- pantheon.elementary-tasks
+- pantheon.epiphany
+- pantheon.gala
+- pantheon.switchboard-plug-bluetooth
+- pantheon.switchboard-plug-keyboard
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-plug-network
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-a11y
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-sound
+- pantheon.wingpanel-quick-settings
+- pantheon.wingpanel-with-indicators
+- phoc
+- phosh
+- phosh-mobile-settings
+- planify
+- skypeforlinux
+- streamcontroller
+- tokyonight-gtk-theme
+- totem
+- valent
+- vimix-gtk-themes
+- wingpanel-indicator-ayatana
+- wingpanel-indicator-namarupa
+- xdg-desktop-portal-gtk

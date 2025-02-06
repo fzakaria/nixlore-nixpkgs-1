@@ -1,27 +1,15 @@
-From: "wenjinnn" <wenjinnn@users.noreply.github.com>
+From: "ZhiZe-ZG" <ZhiZe-ZG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rofi-network-manager: init at 2024-09-03
-Date: Thu, 06 Feb 2025 02:22:03 +0000
-Message-ID: <379331.rc1943982817@nixpkgs.nixlore.dev>
-In-Reply-To: <379331.rc1943520089@nixpkgs.nixlore.dev>
-References: <379331@nixpkgs.nixlore.dev> <379331.rc1943520089@nixpkgs.nixlore.dev>
+Subject: Re: joplin-desktop: not support input method
+Date: Thu, 06 Feb 2025 02:23:35 +0000
+Message-ID: <379470.c2638620829@nixpkgs.nixlore.dev>
+In-Reply-To: <379470@nixpkgs.nixlore.dev>
+References: <379470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379331#discussion_r1943982817
-X-GitHub-Login: wenjinnn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379470#issuecomment-2638620829
+X-GitHub-Login: ZhiZe-ZG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/rofi-network-manager/package.nix b/pkgs/by-name/ro/rofi-network-manager/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    install -Dm 0755 network-manager.sh $out/bin/rofi-network-manager
-> +  '';
-> +
-> +  wrapperPath = lib.makeBinPath (
-> +    [
-> +      coreutils
-> +      libnotify
-> +      sudo
-
-Thanks for point that out. Resolve it by replacing `sudo` in the source code with `/run/wrappers/bin/sudo`
+I'm using powershell. joplin-desktop launched by the bash works well but launched by the pwsh or icon button in gnome desktop menu (.desktop file) can not use ibus rime. But the environment variables are same.

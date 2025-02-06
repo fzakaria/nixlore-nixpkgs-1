@@ -1,15 +1,15 @@
-From: "Richienb" <Richienb@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: playit
-Date: Fri, 17 Jan 2025 05:34:32 +0000
-Message-ID: <298933.c2597469762@nixpkgs.nixlore.dev>
-In-Reply-To: <298933@nixpkgs.nixlore.dev>
-References: <298933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.apache-beam: 2.59.0 -> 2.60.0
+Date: Thu, 06 Feb 2025 08:27:03 +0000
+Message-ID: <299034.c2639140738@nixpkgs.nixlore.dev>
+In-Reply-To: <299034@nixpkgs.nixlore.dev>
+References: <299034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298933#issuecomment-2597469762
-X-GitHub-Login: Richienb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299034#issuecomment-2639140738
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current pr: https://github.com/NixOS/nixpkgs/pull/294103
+Superseded by #379201

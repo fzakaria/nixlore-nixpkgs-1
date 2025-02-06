@@ -1,15 +1,27 @@
-From: "ScharadaValcta" <ScharadaValcta@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AdGuardHome: rewrites doesnt get written in the AdGuardHome.yaml
+Subject: Re: [PATCH 0/1] glances: 4.3.0.6 -> 4.2.1
 Date: Thu, 06 Feb 2025 08:36:05 +0000
-Message-ID: <379646.closed.1738830965@nixpkgs.nixlore.dev>
-In-Reply-To: <379646@nixpkgs.nixlore.dev>
-References: <379646@nixpkgs.nixlore.dev>
+Message-ID: <379784.c2639158639@nixpkgs.nixlore.dev>
+In-Reply-To: <379784@nixpkgs.nixlore.dev>
+References: <379784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379646
-X-GitHub-Login: ScharadaValcta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379784#issuecomment-2639158639
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379784`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- glances
+- glances.dist

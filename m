@@ -1,24 +1,33 @@
-From: "MROvaiz" <MROvaiz@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: open-webui: python3.12-torch is marked as broken, refusing to evaluate.
-Date: Thu, 06 Feb 2025 13:26:04 +0000
-Message-ID: <379354.c2639826897@nixpkgs.nixlore.dev>
-In-Reply-To: <379354@nixpkgs.nixlore.dev>
-References: <379354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsukimi: 0.19.0 -> 0.19.3
+Date: Thu, 06 Feb 2025 13:32:47 +0000
+Message-ID: <379296.c2639843539@nixpkgs.nixlore.dev>
+In-Reply-To: <379296@nixpkgs.nixlore.dev>
+References: <379296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379354#issuecomment-2639826897
-X-GitHub-Login: MROvaiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379296#issuecomment-2639843539
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes,
-if i comment `nixpkgs.config.rocmSupport = true;` then it was able to rebuild.
-and it's working completely fine.
+## `nixpkgs-review` result
 
-@raj-magesh , Please do let me know the exact use of `nixpkgs.config.rocmSupport = true;`.
-I do have i5 13600k, RX 7800XT with 32GB RAM.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-is that required config?
+Command: `nixpkgs-review pr 379296`
 
-if its related to that PR, its been going on for long time.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tsukimi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tsukimi

@@ -1,118 +1,45 @@
-From: "zvolin" <zvolin@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: swiftpm: swift-test errors with libIndexStore.so cannot open shared object file
-Date: Thu, 06 Feb 2025 16:13:50 +0000
-Message-ID: <379859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs: fix string indentation for preUnpack of melpaBuild
+Date: Thu, 06 Feb 2025 16:14:19 +0000
+Message-ID: <379860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379859
-X-GitHub-Login: zvolin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379860
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Things done
 
-- Unstable (25.05)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Describe the bug
-
-Hey, I'm trying to use nix to develop swift programs, however running tests doesn't seem work. I saw that there is a [patch to disable index store](https://github.com/NixOS/nixpkgs/blob/nixos-24.11/pkgs/development/compilers/swift/swiftpm/default.nix#L46) applied to swiftpm and a mention that [checks are disabled](https://github.com/NixOS/nixpkgs/blob/nixos-24.11/pkgs/development/compilers/swift/swiftpm/default.nix#L452) due to the `libIndexStore.so` requirement. What would be needed to add support for `swift-test`?
-
-### Steps to reproduce
-
-```nix
-{
-  inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
-  };
-
-  outputs =
-    { nixpkgs, ... }@inputs:
-    let
-      systems = [
-        "x86_64-linux"
-        "aarch64-linux"
-      ];
-      eachSystem = fn: nixpkgs.lib.genAttrs systems (system: fn (inputs // { inherit system; }));
-    in
-    {
-      devShells = eachSystem (
-        { nixpkgs, system, ... }:
-        let
-          pkgs = import nixpkgs { inherit system; };
-        in
-        {
-          default = pkgs.mkShell.override { stdenv = pkgs.swift.stdenv; } {
-            packages = with pkgs; [
-              swift
-              swiftpm
-              swiftPackages.XCTest
-            ];
-
-            LD_LIBRARY_PATH = "${pkgs.swiftPackages.Dispatch}/lib";
-          };
-        }
-      );
-    };
-}
-```
-```sh
-nix develop . --command bash -c "swift package init && swift test"
-```
-
-### Expected behaviour
-
-swift tests running
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-warning: 'swift-example': Warning: supplying the --target argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target 
-compilers in mind. You may want to use an un-wrapped compiler instead.
-Building for debugging...
-error: open("/nix/store/0jxc9ngpcybbfcl3vd8vfhfdvjql7pzv-swift-5.8-lib/lib/libIndexStore.so: cannot open shared object file: No such file or directory")
-[0/6] Wrapping AST for swift-exampleTests for debugging
-error: fatalError
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"aarch64-linux"`
- - host os: `Linux 6.12.4-asahi, NixOS, 25.05 (Warbler), 25.05.20250121.9e4d519`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - nixpkgs: `/nix/store/irknf7niks2djxz4csh7sr44wwrs082y-source`
-
-
-### Notify maintainers
-
-@dduan @stephank @trepetti @trundle
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/379859
+GitHub: https://github.com/NixOS/nixpkgs/pull/379860
+base-commit: c202e21f6445759ce7b46387c4590f07fb0cab8a

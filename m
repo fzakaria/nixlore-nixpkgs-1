@@ -1,38 +1,33 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.langfuse: unbreak, add missing dependency
-Date: Thu, 06 Feb 2025 12:24:40 +0000
-Message-ID: <379820.patch.59f60f3dff7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.qdrant-client: relax `portalocker` dependency
+Date: Thu, 06 Feb 2025 12:24:41 +0000
+Message-ID: <379820.patch.41ef2e876d37@nixpkgs.nixlore.dev>
 In-Reply-To: <379820@nixpkgs.nixlore.dev>
 References: <379820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379820/commits/59f60f3dff7bceef3ec8c2e6dd1e1c4b01f90dc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379820/commits/41ef2e876d37c66f68b8665503663945845115ee
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/langfuse/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/qdrant-client/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/langfuse/default.nix b/pkgs/development/python-modules/langfuse/default.nix
-index d1ca1a65af39..f499cb0aca8e 100644
---- a/pkgs/development/python-modules/langfuse/default.nix
-+++ b/pkgs/development/python-modules/langfuse/default.nix
-@@ -12,6 +12,7 @@
-   packaging,
-   poetry-core,
-   pydantic,
-+  requests,
-   wrapt,
- }:
+diff --git a/pkgs/development/python-modules/qdrant-client/default.nix b/pkgs/development/python-modules/qdrant-client/default.nix
+index 20de8ca53130..f4ec594f2153 100644
+--- a/pkgs/development/python-modules/qdrant-client/default.nix
++++ b/pkgs/development/python-modules/qdrant-client/default.nix
+@@ -32,6 +32,10 @@ buildPythonPackage rec {
  
-@@ -38,6 +39,7 @@ buildPythonPackage rec {
-     idna
-     packaging
-     pydantic
-+    requests
-     wrapt
-   ];
+   build-system = [ poetry-core ];
  
++  pythonRelaxDeps = [
++    "portalocker"
++  ];
++
+   dependencies = [
+     grpcio
+     grpcio-tools

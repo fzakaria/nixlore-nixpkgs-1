@@ -1,32 +1,47 @@
-From: "Lin Jian" <me@linj.tech>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsPackages.lsp-bridge: fix error introduced by git merge
-Date: Thu, 06 Feb 2025 15:54:58 +0000
-Message-ID: <379854.patch.c04ff867f31b@nixpkgs.nixlore.dev>
-In-Reply-To: <379854@nixpkgs.nixlore.dev>
-References: <379854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spatialite_tools: fix build
+Date: Thu, 06 Feb 2025 15:55:16 +0000
+Message-ID: <379785.c2640221882@nixpkgs.nixlore.dev>
+In-Reply-To: <379785@nixpkgs.nixlore.dev>
+References: <379785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379854/commits/c04ff867f31bfa03478497f20302a640246a0563
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379785#issuecomment-2640221882
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../elisp-packages/manual-packages/lsp-bridge/default.nix      | 3 ---
- 1 file changed, 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-index bbd643c531c1..13d04b7b5a23 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-@@ -66,9 +66,6 @@ melpaBuild {
-     go
-     gopls
-     python
--  ];
--
--  nativeCheckInputs = [
-     writableTmpDirAsHomeHook
-   ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379785`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- spatialite_tools
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- spatialite_tools
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- spatialite_tools
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- spatialite_tools

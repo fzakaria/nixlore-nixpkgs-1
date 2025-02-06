@@ -1,13 +1,13 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] petsc: refactor and add petsc4py support
-Date: Thu, 06 Feb 2025 09:38:15 +0000
-Message-ID: <379406.rc1944404369@nixpkgs.nixlore.dev>
-In-Reply-To: <379406.patch.120cb83d3bd8@nixpkgs.nixlore.dev>
-References: <379406@nixpkgs.nixlore.dev> <379406.patch.120cb83d3bd8@nixpkgs.nixlore.dev>
+Date: Thu, 06 Feb 2025 09:45:30 +0000
+Message-ID: <379406.rc1944415399@nixpkgs.nixlore.dev>
+In-Reply-To: <379406.rc1944404369@nixpkgs.nixlore.dev>
+References: <379406@nixpkgs.nixlore.dev> <379406.rc1944404369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379406#discussion_r1944404369
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379406#discussion_r1944415399
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  hdf5-support ? false,
 > +  withP4est ? withFullDeps,
 
-This is a breaking change. 
-CC @cburstedde
+petsc-withp4est is only found/used in petsc,  hdf5-support is only found/used in petsc and pflotran , i have split this rename change to a indiviual commit, if @cburstedde @sheepforce are happy with this change, we can adopt this commit.

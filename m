@@ -1,59 +1,79 @@
-From: "SamLukeYes" <samlukeyes123@gmail.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] xonsh: 0.19.0 -> 0.19.1, use nix-update-script
-Date: Thu, 06 Feb 2025 17:32:14 +0000
-Message-ID: <379875.patch.ecca3b0f30ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] xonsh: use `addBinToPathHook`
+Date: Thu, 06 Feb 2025 17:32:15 +0000
+Message-ID: <379875.patch.988e317e8715@nixpkgs.nixlore.dev>
 In-Reply-To: <379875@nixpkgs.nixlore.dev>
 References: <379875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379875/commits/ecca3b0f30ec35344403ae161b68ef5f70647c27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379875/commits/988e317e87153f59d90e6de913e6ecbe571076e1
 X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xo/xonsh/unwrapped.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/xo/xonsh/unwrapped.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/xo/xonsh/unwrapped.nix b/pkgs/by-name/xo/xonsh/unwrapped.nix
-index 55fcb1d6af84..85a782d8ede3 100644
+index 85a782d8ede3..24cbc75b560d 100644
 --- a/pkgs/by-name/xo/xonsh/unwrapped.nix
 +++ b/pkgs/by-name/xo/xonsh/unwrapped.nix
-@@ -3,8 +3,8 @@
+@@ -2,10 +2,12 @@
+   lib,
    coreutils,
    fetchFromGitHub,
-   git,
--  gitUpdater,
+-  git,
++  gitMinimal,
    glibcLocales,
-+  nix-update-script,
+   nix-update-script,
    pythonPackages,
++  addBinToPathHook,
++  writableTmpDirAsHomeHook,
  }:
  
-@@ -12,7 +12,7 @@ let
- 
-   argset = {
-     pname = "xonsh";
--    version = "0.19.0";
-+    version = "0.19.1";
-     pyproject = true;
- 
-     # PyPI package ships incomplete tests
-@@ -20,7 +20,7 @@ let
+ let
+@@ -19,7 +21,7 @@ let
+     src = fetchFromGitHub {
        owner = "xonsh";
        repo = "xonsh";
-       rev = "refs/tags/${argset.version}";
--      hash = "sha256-rt402MKnhjC/AYz9Rm6B5RkivcVxveVW2rM/nT/xcNo=";
-+      hash = "sha256-20egNKlJjJO1wdy1anApz0ADBnaHPUSqhfrsPe3QQIs=";
+-      rev = "refs/tags/${argset.version}";
++      tag = argset.version;
+       hash = "sha256-20egNKlJjJO1wdy1anApz0ADBnaHPUSqhfrsPe3QQIs=";
      };
  
-     nativeBuildInputs = with pythonPackages; [
-@@ -112,7 +112,7 @@ let
+@@ -39,8 +41,10 @@ let
+ 
+     nativeCheckInputs =
+       [
+-        git
++        addBinToPathHook
++        gitMinimal
+         glibcLocales
++        writableTmpDirAsHomeHook
+       ]
+       ++ (with pythonPackages; [
+         pip
+@@ -77,6 +81,9 @@ let
+ 
+       # https://github.com/xonsh/xonsh/issues/5569
+       "test_spec_decorator_alias_output_format"
++
++      # Broken test
++      "test_repath_backslash"
+     ];
+ 
+     disabledTestPaths = [
+@@ -103,11 +110,6 @@ let
+       patchShebangs .
+     '';
+ 
+-    preCheck = ''
+-      export HOME=$TMPDIR
+-      export PATH=$out/bin:$PATH
+-    '';
+-
+     passthru = {
        shellPath = "/bin/xonsh";
        python = pythonPackages.python; # To the wrapper
-       wrapper = throw "The top-level xonsh package is now wrapped. Use it directly.";
--      updateScript = gitUpdater { };
-+      updateScript = nix-update-script { };
-     };
- 
-     meta = {

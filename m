@@ -1,95 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qscintilla: 2.13.2 -> 2.14.1
-Date: Thu, 06 Feb 2025 10:47:48 +0000
-Message-ID: <377360.c2639468137@nixpkgs.nixlore.dev>
-In-Reply-To: <377360@nixpkgs.nixlore.dev>
-References: <377360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poppler: 24.02.0 -> 25.01.0
+Date: Thu, 06 Feb 2025 13:15:30 +0000
+Message-ID: <377536.rc1944706440@nixpkgs.nixlore.dev>
+In-Reply-To: <377536.patch.cdc2070e3975@nixpkgs.nixlore.dev>
+References: <377536@nixpkgs.nixlore.dev> <377536.patch.cdc2070e3975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377360#issuecomment-2639468137
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377536#discussion_r1944706440
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
+> @@ -71,26 +71,9 @@ stdenv.mkDerivation (finalAttrs: rec {
+> [...]
+>    src = fetchurl {
+>      url = "https://poppler.freedesktop.org/poppler-${version}.tar.xz";
+> -    hash = "sha256-GRh6P90F8z59YExHmcGD3lygEYZAyIs3DdzzE2NDIi4=";
+> +    hash = "sha256-fu/BIiB7u9cqMDxeB0P0lB6K6GHiTc8FAeGM4dFBQRI=";
+>    };
+>  
+> -  patches = [
+> -    (fetchpatch {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 377360`
-
----
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- kdePackages.qscintilla (qt6Packages.qscintilla)
-- miniaudicle
-- ovito
-- tora
-
-  :white_check_mark: 25 packages built:
-
-- glaxnimate
-- kdePackages.kdenlive
-- kdePackages.kdenlive.debug
-- kdePackages.kdenlive.dev
-- kdePackages.kdenlive.devtools
-- kicadAddons.kikit
-- kicadAddons.kikit-library
-- kikit
-- kikit.dist
-- libsForQt5.kdenlive (plasma5Packages.kdenlive)
-- libsForQt5.qscintilla (plasma5Packages.qscintilla)
-- octaveFull
-- openscad
-- openscad-unstable
-- python312Packages.qscintilla (python312Packages.qscintilla-qt5)
-- python312Packages.qscintilla.dist (python312Packages.qscintilla-qt5.dist)
-- python313Packages.qscintilla (python313Packages.qscintilla-qt5)
-- python313Packages.qscintilla.dist (python313Packages.qscintilla-qt5.dist)
-- qgis
-- qgis-ltr
-- snis-unwrapped
-- sonic-pi
-- tortoisehg
-- tortoisehg.dist
-- vimPlugins.openscad-nvim
-
----
-### `aarch64-linux`
-
-  :x: 4 packages failed to build:
-
-- kdePackages.qscintilla (qt6Packages.qscintilla)
-- miniaudicle
-- ovito
-- tora
-
-  :white_check_mark: 25 packages built:
-
-- glaxnimate
-- kdePackages.kdenlive
-- kdePackages.kdenlive.debug
-- kdePackages.kdenlive.dev
-- kdePackages.kdenlive.devtools
-- kicadAddons.kikit
-- kicadAddons.kikit-library
-- kikit
-- kikit.dist
-- libsForQt5.kdenlive (plasma5Packages.kdenlive)
-- libsForQt5.qscintilla (plasma5Packages.qscintilla)
-- octaveFull
-- openscad
-- openscad-unstable
-- python312Packages.qscintilla (python312Packages.qscintilla-qt5)
-- python312Packages.qscintilla.dist (python312Packages.qscintilla-qt5.dist)
-- python313Packages.qscintilla (python313Packages.qscintilla-qt5)
-- python313Packages.qscintilla.dist (python313Packages.qscintilla-qt5.dist)
-- qgis
-- qgis-ltr
-- snis-unwrapped
-- sonic-pi
-- tortoisehg
-- tortoisehg.dist
-- vimPlugins.openscad-nvim
+Please remove the unused fetchpatch from inputs.

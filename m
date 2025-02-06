@@ -1,67 +1,17 @@
-From: "Lin Jian" <me@linj.tech>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs: fix string indentation for preUnpack of melpaBuild
-Date: Thu, 06 Feb 2025 16:14:20 +0000
-Message-ID: <379860.patch.5a3fb9747803@nixpkgs.nixlore.dev>
-In-Reply-To: <379860@nixpkgs.nixlore.dev>
-References: <379860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rescript-language-server: init at 1.62.0
+Date: Thu, 06 Feb 2025 16:16:35 +0000
+Message-ID: <379703.c2640292263@nixpkgs.nixlore.dev>
+In-Reply-To: <379703@nixpkgs.nixlore.dev>
+References: <379703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379860/commits/5a3fb974780323d4c3fcce7a60841fc4994611d0
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379703#issuecomment-2640292263
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/emacs/build-support/melpa.nix     | 32 +++++++++----------
- 1 file changed, 16 insertions(+), 16 deletions(-)
-
-diff --git a/pkgs/applications/editors/emacs/build-support/melpa.nix b/pkgs/applications/editors/emacs/build-support/melpa.nix
-index 1258f8b7c26d..bdca913e865d 100644
---- a/pkgs/applications/editors/emacs/build-support/melpa.nix
-+++ b/pkgs/applications/editors/emacs/build-support/melpa.nix
-@@ -119,28 +119,28 @@ lib.extendMkDerivation {
- 
-       preUnpack =
-         ''
--              mkdir -p "$NIX_BUILD_TOP/recipes"
--              recipeFile="$NIX_BUILD_TOP/recipes/$ename"
--              if [ -r "$recipe" ]; then
--                ln -s "$recipe" "$recipeFile"
--                nixInfoLog "link recipe"
--              elif [ -n "$recipe" ]; then
--                printf "%s" "$recipe" > "$recipeFile"
--                nixInfoLog "write recipe"
--              else
--                cat > "$recipeFile" <<'EOF'
-+          mkdir -p "$NIX_BUILD_TOP/recipes"
-+          recipeFile="$NIX_BUILD_TOP/recipes/$ename"
-+          if [ -r "$recipe" ]; then
-+            ln -s "$recipe" "$recipeFile"
-+            nixInfoLog "link recipe"
-+          elif [ -n "$recipe" ]; then
-+            printf "%s" "$recipe" > "$recipeFile"
-+            nixInfoLog "write recipe"
-+          else
-+            cat > "$recipeFile" <<'EOF'
-           (${finalAttrs.ename} :fetcher git :url "" ${
-             lib.optionalString (finalAttrs.files != null) ":files ${finalAttrs.files}"
-           })
-           EOF
--                nixInfoLog "use default recipe"
--              fi
--              nixInfoLog "recipe content:" "$(< $recipeFile)"
--              unset -v recipeFile
-+            nixInfoLog "use default recipe"
-+          fi
-+          nixInfoLog "recipe content:" "$(< $recipeFile)"
-+          unset -v recipeFile
- 
--              ln -s "$packageBuild" "$NIX_BUILD_TOP/package-build"
-+          ln -s "$packageBuild" "$NIX_BUILD_TOP/package-build"
- 
--              mkdir -p "$NIX_BUILD_TOP/packages"
-+          mkdir -p "$NIX_BUILD_TOP/packages"
-         ''
-         + preUnpack;
- 
+Things I do not know:
+1. Should I use the `passthru.updateScript`?
+2. The `rescript-editor-analsysis` derivation is for an internal binary that should not be exposed to the users. How should I go about doing that?

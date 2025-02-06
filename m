@@ -1,37 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nim-unwrapped: 2.2.0 -> 2.2.2
-Date: Thu, 06 Feb 2025 12:04:16 +0000
-Message-ID: <379814.patch.13d80f9a1d1c@nixpkgs.nixlore.dev>
-In-Reply-To: <379814@nixpkgs.nixlore.dev>
-References: <379814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] chromium,chromedriver: 132.0.6834.159 -> 133.0.6943.53
+Date: Thu, 06 Feb 2025 12:04:46 +0000
+Message-ID: <379707.c2639638881@nixpkgs.nixlore.dev>
+In-Reply-To: <379707@nixpkgs.nixlore.dev>
+References: <379707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379814/commits/13d80f9a1d1cb20146a2718bc21f61f9a5de627d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379707#issuecomment-2639638881
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nim-unwrapped-2_2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ni/nim-unwrapped-2_2/package.nix b/pkgs/by-name/ni/nim-unwrapped-2_2/package.nix
-index 41307f320271..0ecdbe92b511 100644
---- a/pkgs/by-name/ni/nim-unwrapped-2_2/package.nix
-+++ b/pkgs/by-name/ni/nim-unwrapped-2_2/package.nix
-@@ -85,12 +85,12 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nim-unwrapped";
--  version = "2.2.0";
-+  version = "2.2.2";
-   strictDeps = true;
- 
-   src = fetchurl {
-     url = "https://nim-lang.org/download/nim-${finalAttrs.version}.tar.xz";
--    hash = "sha256-zphChJyXYOSH7N0c2t98DyhEyvrmBUAcfHKuJXZEiTw=";
-+    hash = "sha256-f8ybh6ycC6Wkif3Cbi2EgM6Wo8piIQDWJn75ITX9ih8=";
-   };
- 
-   buildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379707`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- archivebox
+- archivebox.dist
+
+  :white_check_mark: 36 packages built:
+
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- fast-cli
+- flaresolverr
+- gotenberg
+- grafana-kiosk
+- mermaid-cli
+- mermaid-filter
+- percollate
+- pinnwand
+- pinnwand.dist
+- playwright-test
+- puppeteer-cli
+- python311Packages.great-tables
+- python311Packages.great-tables.dist
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- python311Packages.shiny
+- python311Packages.shiny.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist
+- python312Packages.pytest-playwright
+- python312Packages.pytest-playwright.dist
+- python312Packages.shiny
+- python312Packages.shiny.dist
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- sitespeed-io
+- undetected-chromedriver
+- vhs
+- wayback

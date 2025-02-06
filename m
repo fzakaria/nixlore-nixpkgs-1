@@ -1,46 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flood: 4.9.0 -> 4.9.3
-Date: Thu, 06 Feb 2025 23:40:50 +0000
-Message-ID: <379952.patch.7e0f24bca8c3@nixpkgs.nixlore.dev>
-In-Reply-To: <379952@nixpkgs.nixlore.dev>
-References: <379952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/version: validate system.stateVersion
+Date: Thu, 06 Feb 2025 23:40:58 +0000
+Message-ID: <379754.r2600263541@nixpkgs.nixlore.dev>
+In-Reply-To: <379754@nixpkgs.nixlore.dev>
+References: <379754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379952/commits/7e0f24bca8c3dbfc2dc876066b34306e589a65fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379754#pullrequestreview-2600263541
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flood/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/fl/flood/package.nix b/pkgs/by-name/fl/flood/package.nix
-index 5a7977b97a60..a58f74871792 100644
---- a/pkgs/by-name/fl/flood/package.nix
-+++ b/pkgs/by-name/fl/flood/package.nix
-@@ -8,20 +8,20 @@
- 
- buildNpmPackage rec {
-   pname = "flood";
--  version = "4.9.0";
-+  version = "4.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "jesec";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-R8OWr9jsD6KZ3P827plCTSLcVrrFEdutmlZNwqXJNfU=";
-+    hash = "sha256-sIwXx9DA+vRW4pf6jyqcsla0khh8fdpvVTZ5pLrUhhc=";
-   };
- 
-   npmConfigHook = pnpm_9.configHook;
-   npmDeps = pnpmDeps;
-   pnpmDeps = pnpm_9.fetchDeps {
-     inherit pname version src;
--    hash = "sha256-6YW2m7siLzHiAFEpidQS5okhjsY9qNm+Ro8mHex1/No=";
-+    hash = "sha256-E2VxRcOMLvvCQb9gCAGcBTsly571zh/HWM6Q1Zd2eVw=";
-   };
- 
-   passthru = {
+I was originally a bit more in favor of changing the option type instead of, or in addition to, using an assertion. But on reflection this is a special case where we want to grab the attention of anyone who makes a likely-to-be-uninformed change to this option. An option-specific error message makes more sense as an assertion, and we don't want an option type that is more specific than `str` but less specific than the assertion because we want to always catch the user with the more helpful assertion message as soon as they do anything wonky, and not nudge them into something that looks right but isn't what they want via a more generic type error. So this looks good to me (and if we want to do more complicated version checking later, we should do it within this assertion and not elsewhere).
+
+Reviewed-by: rhendric <rhendric@users.noreply.github.com>

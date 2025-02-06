@@ -1,48 +1,40 @@
-From: "koibtw" <koibtw@users.noreply.github.com>
+From: "Adam Perkowski" <adas1per@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] julec: init at 0.1.3
-Date: Thu, 06 Feb 2025 19:05:59 +0000
-Message-ID: <379891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add adamperkowski
+Date: Thu, 06 Feb 2025 19:06:00 +0000
+Message-ID: <379891.patch.ff45f46ae124@nixpkgs.nixlore.dev>
+In-Reply-To: <379891@nixpkgs.nixlore.dev>
+References: <379891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379891/commits/ff45f46ae124b2cdff38d2b4c0981c071eec6109
 X-GitHub-Login: koibtw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jule is a general-purpose programming language focusing on systems programming. It aims to be fast, efficient and safe. Jule has its own set of [goals](https://manual.jule.dev/the-mission.html) and [ideas](https://manual.jule.dev/some-questions.html) that make it original.
-Website: [jule.dev](https://jule.dev)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379891
-base-commit: b56a9f7758da083e6b318d941e6b6c6cd1b29ddd
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4549dd47d887..8955795d92a1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -579,6 +579,17 @@
+     githubId = 50264672;
+     name = "Adam Freeth";
+   };
++  adamperkowski = {
++    name = "Adam Perkowski";
++    email = "adas1per@protonmail.com";
++    matrix = "@xx0a_q:matrix.org";
++    github = "adamperkowski";
++    githubId = 75480869;
++    keys = [
++      { fingerprint = "00F6 1623 FB56 BC5B B709  4E63 4CE6 C117 2DF6 BE79"; }
++      { fingerprint = "5A53 0832 DA91 20B0 CA57  DDB6 7CBD B58E CF1D 3478"; }
++    ];
++  };
+   adamt = {
+     email = "mail@adamtulinius.dk";
+     github = "adamtulinius";

@@ -1,15 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "DaRacci" <DaRacci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adwaita-fonts: init at v48.2
-Date: Thu, 06 Feb 2025 10:22:00 +0000
-Message-ID: <378641.c2639408000@nixpkgs.nixlore.dev>
-In-Reply-To: <378641@nixpkgs.nixlore.dev>
-References: <378641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] universal-pidff: 0.0.12 -> 0.1.0
+Date: Thu, 06 Feb 2025 10:23:23 +0000
+Message-ID: <378723.c2639411558@nixpkgs.nixlore.dev>
+In-Reply-To: <378723@nixpkgs.nixlore.dev>
+References: <378723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378641#issuecomment-2639408000
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378723#issuecomment-2639411558
+X-GitHub-Login: DaRacci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the gentle and kind reminder. It's merged, hope you're satisfied now.
+Actually correction it seems that 5.4 is failing due to missing `kernel/minmax.h`.
+
+
+It looks like Libre 6.13 is just broken itself, its failing the actual just kernel build due to
+`/nix/store/acjcsq0iim1lg14f8jvka05dhhz70c2c-stdenv-linux/setup: line 1726: /nix/store/idw4r8rx434h2zbz2d5qqsv130l7k2yw-branches-r19683/6.13/deblob-6.13: No such file or directory`
+
+I'll make a change that marks 5.4 as broken due to the missing headers, however I'm going to mark it as requiring kernel 5.10 or newer since that's the lowest successful build on a kernel.

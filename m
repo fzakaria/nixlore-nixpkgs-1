@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.holidays: 0.65 -> 0.66
-Date: Thu, 06 Feb 2025 07:37:58 +0000
-Message-ID: <379561.c2639049308@nixpkgs.nixlore.dev>
-In-Reply-To: <379561@nixpkgs.nixlore.dev>
-References: <379561@nixpkgs.nixlore.dev>
+Subject: Re: buildGoModule: support building shared libraries
+Date: Thu, 06 Feb 2025 07:38:01 +0000
+Message-ID: <379710.c2639049395@nixpkgs.nixlore.dev>
+In-Reply-To: <379710@nixpkgs.nixlore.dev>
+References: <379710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379561#issuecomment-2639049308
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379710#issuecomment-2639049395
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`arelle` is already broken.
+Could you use [`dontInstall`](https://nixos.org/manual/nixpkgs/unstable/#var-stdenv-dontInstall) or override the `installPhase` for this?

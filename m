@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] etesync-dav: 0.33.6 -> 0.34.0
-Date: Thu, 06 Feb 2025 21:24:11 +0000
-Message-ID: <379918.patch.009b4054a60c@nixpkgs.nixlore.dev>
-In-Reply-To: <379918@nixpkgs.nixlore.dev>
-References: <379918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] dosage-tracker: init at 1.8.0
+Date: Thu, 06 Feb 2025 21:24:25 +0000
+Message-ID: <379746.merged.1738877065@nixpkgs.nixlore.dev>
+In-Reply-To: <379746@nixpkgs.nixlore.dev>
+References: <379746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379918/commits/009b4054a60c65faa600762cf0d0a76bf231cf15
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379746
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/et/etesync-dav/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/et/etesync-dav/package.nix b/pkgs/by-name/et/etesync-dav/package.nix
-index 6f024cdca10c..ea44a675021a 100644
---- a/pkgs/by-name/et/etesync-dav/package.nix
-+++ b/pkgs/by-name/et/etesync-dav/package.nix
-@@ -8,13 +8,13 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "etesync-dav";
--  version = "0.33.6";
-+  version = "0.34.0";
- 
-   src = fetchFromGitHub {
-     owner = "etesync";
-     repo = "etesync-dav";
-     tag = "v${version}";
--    hash = "sha256-CkdO/63IgUOf8AC2fUDKPyax0CHWVs8AkoTaperWxFk=";
-+    hash = "sha256-+rNqyksOmDUh0OuvgEDWv6tuZQkn1gizz35Ptr6izos=";
-   };
- 
-   dependencies = with python3Packages; [
+Merged into release-24.11 as 26cc14d81751d5bfc2125c4ab6eb3d7de0e29ac3.

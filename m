@@ -1,74 +1,70 @@
-From: "Pedro Alves" <pta2002@pta2002.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autobrr: 1.57.0 -> 1.58.0
-Date: Thu, 06 Feb 2025 11:56:12 +0000
-Message-ID: <379812.patch.45f3a21fe2a3@nixpkgs.nixlore.dev>
-In-Reply-To: <379812@nixpkgs.nixlore.dev>
-References: <379812@nixpkgs.nixlore.dev>
+Subject: [nixos/unl0kr]: Regression with current kernels if DRM backend is not enabled
+Date: Thu, 06 Feb 2025 11:59:35 +0000
+Message-ID: <379813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379812/commits/45f3a21fe2a34cb4b9a65ab1d1a29e1c4da2b9e9
-X-GitHub-Login: pta2002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379813
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/autobrr/package.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/au/autobrr/package.nix b/pkgs/by-name/au/autobrr/package.nix
-index da1b503e874f..1ec76b96fd95 100644
---- a/pkgs/by-name/au/autobrr/package.nix
-+++ b/pkgs/by-name/au/autobrr/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildGoModule,
-   fetchFromGitHub,
-   stdenvNoCC,
-@@ -12,12 +13,12 @@
- 
- let
-   pname = "autobrr";
--  version = "1.57.0";
-+  version = "1.58.0";
-   src = fetchFromGitHub {
-     owner = "autobrr";
-     repo = "autobrr";
-     tag = "v${version}";
--    hash = "sha256-RVkeSrL3ZfEz+oCICi8JFJ6AaOBBumi5mnnQYE5Gjt8=";
-+    hash = "sha256-NH3BVD/wZH5L6x6GcXZrynKFiirLRC6u434EBYQs4qQ=";
-   };
- 
-   autobrr-web = stdenvNoCC.mkDerivation {
-@@ -39,7 +40,7 @@ let
-         src
-         sourceRoot
-         ;
--      hash = "sha256-mABHRuZfjq9qNanfGGv+xDhs3bSufaWRecJypic8SWo=";
-+      hash = "sha256-ESMrd+2oqytC1dQDQvncoqHGAvIFlH/1sTLrUTuSyDg=";
-     };
- 
-     postBuild = ''
-@@ -59,7 +60,7 @@ buildGoModule rec {
-     src
-     ;
- 
--  vendorHash = "sha256-rCtUE2/IwR6AnXQNgeH0TQ0BL7g6vi9L128xP0PwOXc=";
-+  vendorHash = "sha256-ifi4KFectr4UC1e+VJKnAWsx0f19XN2T3Paf2ud2/To=";
- 
-   preBuild = ''
-     cp -r ${autobrr-web}/* web/dist
-@@ -70,7 +71,10 @@ buildGoModule rec {
-     "-X main.commit=${src.tag}"
-   ];
- 
--  doInstallCheck = true;
-+  # In darwin, tests try to access /etc/protocols, which is not permitted.
-+  doCheck = !stdenv.hostPlatform.isDarwin;
-+  doInstallCheck = !stdenv.hostPlatform.isDarwin;
-+
-   nativeInstallCheckInputs = [
-     versionCheckHook
-   ];
+- Unstable (25.05)
+
+### Describe the bug
+
+This bug happens on kernel releases past 6.11
+
+You will NOT be able to use gpu's
+
+### Steps to reproduce
+
+Encrypted setup, (LVM + LUKS preferably) enable unl0kr
+
+### Expected behaviour
+
+Being able to launch GNOME. With or without root.
+
+### Screenshots
+
+![Image](https://github.com/user-attachments/assets/41ce2d0d-8581-44ad-9e55-d5e3db49b7ad)
+
+Independently of model or driver (be it QEMU QXL, amdgpu, nouveau) no GPU's will be usable
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+This also happens on NixOS 24.11
+
+### System metadata
+
+### Notify maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/379813

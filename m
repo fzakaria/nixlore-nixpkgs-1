@@ -1,75 +1,61 @@
-From: "LuoChen" <luochen1990@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-histdb: init at 0-unstable-2024-04-18
-Date: Thu, 06 Feb 2025 16:27:19 +0000
-Message-ID: <379862.patch.4dbad1c78157@nixpkgs.nixlore.dev>
-In-Reply-To: <379862@nixpkgs.nixlore.dev>
-References: <379862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.corner: fix build
+Date: Thu, 06 Feb 2025 16:29:44 +0000
+Message-ID: <379861.c2640339754@nixpkgs.nixlore.dev>
+In-Reply-To: <379861@nixpkgs.nixlore.dev>
+References: <379861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379862/commits/4dbad1c78157a01e03a9ea8efcffcec692b216c9
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379861#issuecomment-2640339754
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: FliegendeWurst <arne.keller@posteo.de>
----
- pkgs/by-name/zs/zsh-histdb/package.nix | 49 ++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/zs/zsh-histdb/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/zs/zsh-histdb/package.nix b/pkgs/by-name/zs/zsh-histdb/package.nix
-new file mode 100644
-index 000000000000..5ad1773e2323
---- /dev/null
-+++ b/pkgs/by-name/zs/zsh-histdb/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  zsh,
-+  sqlite,
-+}:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "zsh-histdb";
-+  version = "0-unstable-2024-04-18";
-+
-+  src = fetchFromGitHub {
-+    owner = "larkery";
-+    repo = "zsh-histdb";
-+    rev = "90a6c104d0fcc0410d665e148fa7da28c49684eb";
-+    hash = "sha256-vtG1poaRVbfb/wKPChk1WpPgDq+7udLqLfYfLqap4Vg=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace sqlite-history.zsh \
-+      --replace-fail 'sqlite3' '"${lib.getExe sqlite}"'
-+  '';
-+
-+  buildInputs = [
-+    zsh
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dt $out/share/zsh-histdb/ \
-+      sqlite-history.zsh histdb-interactive.zsh histdb-{merge,migrate}
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "History database for Zsh, based on SQLite";
-+    homepage = "https://github.com/larkery/zsh-histdb";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      fliegendewurst
-+      luochen1990
-+    ];
-+    platforms = lib.platforms.unix;
-+  };
-+}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379861`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.corner
+- python312Packages.corner.dist
+- python313Packages.corner
+- python313Packages.corner.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+- python313Packages.corner
+- python313Packages.corner.dist

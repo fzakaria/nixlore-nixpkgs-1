@@ -1,42 +1,23 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chirpstack-fuota-server: fix update script
-Date: Thu, 06 Feb 2025 21:47:43 +0000
-Message-ID: <379922.patch.2096110ca661@nixpkgs.nixlore.dev>
-In-Reply-To: <379922@nixpkgs.nixlore.dev>
-References: <379922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.corner: fix build
+Date: Thu, 06 Feb 2025 21:48:00 +0000
+Message-ID: <379861.rc1945521567@nixpkgs.nixlore.dev>
+In-Reply-To: <379861.patch.6b31cde73764@nixpkgs.nixlore.dev>
+References: <379861@nixpkgs.nixlore.dev> <379861.patch.6b31cde73764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379922/commits/2096110ca661be8ffd237d5c4f98293ba63c348e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379861#discussion_r1945521567
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chirpstack-fuota-server/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/corner/default.nix b/pkgs/development/python-modules/corner/default.nix
+> @@ -104,7 +102,7 @@ buildPythonPackage rec {
+>    meta = {
+>      description = "Make some beautiful corner plots";
+>      homepage = "https://github.com/dfm/corner.py";
+> -    changelog = "https://github.com/dfm/corner.py/releases/tag/${src.tag}";
+> +    changelog = "https://github.com/dfm/corner.py/releases/tag/v${version}";
 
-diff --git a/pkgs/by-name/ch/chirpstack-fuota-server/package.nix b/pkgs/by-name/ch/chirpstack-fuota-server/package.nix
-index d81d9ccb284e..8b7f88257f9b 100644
---- a/pkgs/by-name/ch/chirpstack-fuota-server/package.nix
-+++ b/pkgs/by-name/ch/chirpstack-fuota-server/package.nix
-@@ -3,7 +3,7 @@
-   buildGoModule,
-   fetchFromGitHub,
-   versionCheckHook,
--  nix-update-script,
-+  unstableGitUpdater,
- }:
- buildGoModule rec {
-   pname = "chirpstack-fuota-server";
-@@ -32,7 +32,9 @@ buildGoModule rec {
-     "-skip=TestStorage" # Depends on external database server
-   ];
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru.updateScript = unstableGitUpdater {
-+    tagPrefix = "v";
-+  };
- 
-   meta = {
-     description = "FUOTA server which can be used together with ChirpStack Application Server";
+Why this?

@@ -1,17 +1,27 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openssl_3_4: init at 3.4.1; openssl_3_3: remove; openssl_3: 3.0.15 -> 3.0.16
-Date: Thu, 06 Feb 2025 12:30:04 +0000
-Message-ID: <372733.c2639696851@nixpkgs.nixlore.dev>
-In-Reply-To: <372733@nixpkgs.nixlore.dev>
-References: <372733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gpt4all: 3.4.2 -> 3.9.0
+Date: Thu, 06 Feb 2025 14:29:26 +0000
+Message-ID: <372723.rc1944826747@nixpkgs.nixlore.dev>
+In-Reply-To: <372723.rc1944281218@nixpkgs.nixlore.dev>
+References: <372723@nixpkgs.nixlore.dev> <372723.rc1944281218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372733#issuecomment-2639696851
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372723#discussion_r1944826747
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be possible to integrate this upstream fix in this PR? https://github.com/openssl/openssl/pull/26469
+> diff --git a/pkgs/by-name/gp/gpt4all/duckx-fix.patch b/pkgs/by-name/gp/gpt4all/duckx-fix.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +--- a/CMakeLists.txt
+> ++++ b/CMakeLists.txt
+> +@@ -451,7 +451,7 @@ else()
+> +     target_link_libraries(chat PRIVATE pdfium)
+> + endif()
+> + target_link_libraries(chat
+> +-    PRIVATE llmodel SingleApplication fmt::fmt duckx::duckx QXlsx)
+> ++    PRIVATE llmodel SingleApplication fmt::fmt duckx QXlsx)
 
-Currently, openssl is subtly broken on some `aarch64-linux` like Graviton
+Ok! I don't think I've ever used that tool, so I'll look into that.

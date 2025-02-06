@@ -1,15 +1,15 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdds: 2.1.1 -> 3.0.0
-Date: Thu, 06 Feb 2025 12:47:59 +0000
-Message-ID: <379088.c2639736738@nixpkgs.nixlore.dev>
-In-Reply-To: <379088@nixpkgs.nixlore.dev>
-References: <379088@nixpkgs.nixlore.dev>
+Subject: Re: kvmfr: No longer compiles with kernel 6.13 due to MODULE_IMPORT_NS change
+Date: Thu, 06 Feb 2025 12:59:19 +0000
+Message-ID: <379503.c2639762162@nixpkgs.nixlore.dev>
+In-Reply-To: <379503@nixpkgs.nixlore.dev>
+References: <379503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379088#issuecomment-2639736738
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379503#issuecomment-2639762162
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 could it be reverted?
+Working on an overlay

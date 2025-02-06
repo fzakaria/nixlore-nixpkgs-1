@@ -1,143 +1,47 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "pta2002" <pta2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/glpi-agent: init
-Date: Thu, 06 Feb 2025 11:54:03 +0000
-Message-ID: <379811.patch.64552dee1d2a@nixpkgs.nixlore.dev>
-In-Reply-To: <379811@nixpkgs.nixlore.dev>
-References: <379811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] autobrr: 1.57.0 -> 1.58.0
+Date: Thu, 06 Feb 2025 11:56:11 +0000
+Message-ID: <379812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379811/commits/64552dee1d2aa66de85de8dea8d160e96be2e24c
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379812
+X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/release-notes/rl-2411.section.md   |  2 +
- nixos/modules/module-list.nix                 |  1 +
- .../services/monitoring/glpi-agent.nix        | 91 +++++++++++++++++++
- 3 files changed, 94 insertions(+)
- create mode 100644 nixos/modules/services/monitoring/glpi-agent.nix
+Updated autobrr to 1.58.0. [changelog](https://github.com/autobrr/autobrr/releases/tag/v1.58.0).
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index b6e30e975b25..ee6dae616292 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -221,6 +221,8 @@
- 
- - [Glances](https://github.com/nicolargo/glances), an open-source system cross-platform monitoring tool. Available as [services.glances](option.html#opt-services.glances).
- 
-+- [GLPI-Agent](https://github.com/glpi-project/glpi-agent), GLPI Agent. Available as [services.glpiAgent](options.html#opt-services.glpiAgent.enable).
-+
- ## Backward Incompatibilities {#sec-release-24.11-incompatibilities}
- 
- - Nixpkgs now requires Nix 2.3.17 or newer to allow for zstd compressed binary artifacts.
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index d5ccd54df0b0..a21ae35b889a 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -897,6 +897,7 @@
-   ./services/monitoring/gatus.nix
-   ./services/monitoring/gitwatch.nix
-   ./services/monitoring/glances.nix
-+  ./services/monitoring/glpi-agent.nix
-   ./services/monitoring/goss.nix
-   ./services/monitoring/grafana-agent.nix
-   ./services/monitoring/grafana-image-renderer.nix
-diff --git a/nixos/modules/services/monitoring/glpi-agent.nix b/nixos/modules/services/monitoring/glpi-agent.nix
-new file mode 100644
-index 000000000000..8ee18b5599bf
---- /dev/null
-+++ b/nixos/modules/services/monitoring/glpi-agent.nix
-@@ -0,0 +1,91 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  cfg = config.services.glpiAgent;
-+
-+  settingsType =
-+    with lib.types;
-+    attrsOf (oneOf [
-+      bool
-+      int
-+      str
-+      (listOf str)
-+    ]);
-+
-+  formatValue =
-+    v:
-+    if lib.isBool v then
-+      if v then "1" else "0"
-+    else if lib.isList v then
-+      lib.concatStringsSep "," v
-+    else
-+      toString v;
-+
-+  configContent = lib.concatStringsSep "\n" (
-+    lib.mapAttrsToList (k: v: "${k} = ${formatValue v}") cfg.settings
-+  );
-+
-+  configFile = pkgs.writeText "agent.cfg" configContent;
-+
-+in
-+{
-+  options = {
-+    services.glpiAgent = {
-+      enable = lib.mkEnableOption "GLPI Agent";
-+
-+      package = lib.mkPackageOption pkgs "glpi-agent" { };
-+
-+      settings = lib.mkOption {
-+        type = settingsType;
-+        default = { };
-+        description = ''
-+          GLPI Agent configuration options.
-+          See https://glpi-agent.readthedocs.io/en/latest/configuration.html for all available options.
-+
-+          The 'server' option is mandatory and must point to your GLPI server.
-+        '';
-+        example = lib.literalExpression ''
-+          {
-+            server = [ "https://glpi.example.com/inventory" ];
-+            delaytime = 3600;
-+            tag = "production";
-+            logger = [ "stderr" "file" ];
-+            debug = 1;
-+            "no-category" = [ "printer" "software" ];
-+          }
-+        '';
-+      };
-+
-+      stateDir = lib.mkOption {
-+        type = lib.types.str;
-+        default = "/var/lib/glpi-agent";
-+        description = "Directory where GLPI Agent stores its state.";
-+      };
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    assertions = [
-+      {
-+        assertion = cfg.settings ? server;
-+        message = "GLPI Agent requires a server to be configured in services.glpiAgent.settings.server";
-+      }
-+    ];
-+
-+    systemd.services.glpi-agent = {
-+      description = "GLPI Agent";
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "network.target" ];
-+
-+      serviceConfig = {
-+        ExecStart = "${lib.getExe cfg.package} --conf-file ${configFile} --vardir ${cfg.stateDir} --daemon --no-fork";
-+        Restart = "on-failure";
-+      };
-+    };
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379812
+base-commit: 9d3e649939b686697959d697963f224f2f64cc77

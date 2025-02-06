@@ -1,69 +1,92 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "tminich" <tminich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprpaper: fix hardcoded bash link
-Date: Thu, 06 Feb 2025 15:03:21 +0000
-Message-ID: <379851.patch.539e2021edb3@nixpkgs.nixlore.dev>
-In-Reply-To: <379851@nixpkgs.nixlore.dev>
-References: <379851@nixpkgs.nixlore.dev>
+Subject: php84: Fails to connect to mysql
+Date: Thu, 06 Feb 2025 15:03:38 +0000
+Message-ID: <379852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379851/commits/539e2021edb37f7e42d43ee63de7533b91dec8b7
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379852
+X-GitHub-Login: tminich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/379770
+### Nixpkgs version
 
-Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
+- Stable (24.11)
+
+### Describe the bug
+
+It seems like there is something wrong with the mysql php modules. Both mysqli and PDO fail with `The server requested authentication method unknown to the client [caching_sha2_password].`, which is the current default method for mysql 8.
+
+```
+> $p = new PDO("mysql:dbname=app;host=127.0.0.1;port=9003", "app", "app")
+
+   PDOException  SQLSTATE[HY000] [2054] The server requested authentication method unknown to the client [caching_sha2_password].
+
+> $t = mysqli_connect("127.0.0.1", "app", "app", "app", 9003)
+
+   mysqli_sql_exception  The server requested authentication method unknown to the client [caching_sha2_password].
+```
+
+### Steps to reproduce
+
+- Install php84
+- Try to connect to a mysql 8 server using php
+
+### Expected behaviour
+
+Connection works like it does for php83
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.167.4-microsoft-standard-WSL2, NixOS, 25.05 (Warbler), 25.05.20250204.799ba5b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - channels(root): `"nixos-24.05, nixos-wsl"`
+ - nixpkgs: `/nix/store/k8nkf470zpidpa5nh76lh2x6rxfzpwa4-source`
+```
+
+### Notify maintainers
+
+@aanderse 
+@drupol 
+@Ma27 
+@piotrkwiecinski 
+@talyz 
 ---
- pkgs/by-name/hy/hyprpaper/package.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/hy/hyprpaper/package.nix b/pkgs/by-name/hy/hyprpaper/package.nix
-index 3d04aa0caa41..e1357e1c69fc 100644
---- a/pkgs/by-name/hy/hyprpaper/package.nix
-+++ b/pkgs/by-name/hy/hyprpaper/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   cmake,
-   cairo,
-+  bash,
-   expat,
-   file,
-   fribidi,
-@@ -41,6 +42,15 @@ gcc14Stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-pmkJCzjflvsOytiu2mgn2wfSeyL6mTfoi214T4A2OZQ=";
-   };
- 
-+  prePatch = ''
-+    substituteInPlace src/main.cpp \
-+      --replace-fail GIT_COMMIT_HASH '"${finalAttrs.src.rev}"'
-+  '';
-+  postPatch = ''
-+    substituteInPlace src/helpers/MiscFunctions.cpp \
-+      --replace-fail '/bin/bash' '${bash}/bin/bash'
-+  '';
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-@@ -50,6 +60,7 @@ gcc14Stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     cairo
-+    bash
-     expat
-     file
-     fribidi
-@@ -73,11 +84,6 @@ gcc14Stdenv.mkDerivation (finalAttrs: {
-     hyprgraphics
-   ];
- 
--  prePatch = ''
--    substituteInPlace src/main.cpp \
--      --replace-fail GIT_COMMIT_HASH '"${finalAttrs.src.rev}"'
--  '';
--
-   meta = with lib; {
-     inherit (finalAttrs.src.meta) homepage;
-     description = "Blazing fast wayland wallpaper utility";
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/379852

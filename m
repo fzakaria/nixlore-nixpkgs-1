@@ -1,13 +1,13 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] xonsh.xontribs.xontrib-*: init at various
-Date: Thu, 06 Feb 2025 15:32:17 +0000
-Message-ID: <354733.rc1944938660@nixpkgs.nixlore.dev>
-In-Reply-To: <354733.patch.f05513f3af28@nixpkgs.nixlore.dev>
-References: <354733@nixpkgs.nixlore.dev> <354733.patch.f05513f3af28@nixpkgs.nixlore.dev>
+Date: Thu, 06 Feb 2025 15:54:13 +0000
+Message-ID: <354733.rc1944975321@nixpkgs.nixlore.dev>
+In-Reply-To: <354733.rc1944938660@nixpkgs.nixlore.dev>
+References: <354733@nixpkgs.nixlore.dev> <354733.rc1944938660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354733#discussion_r1944938660
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354733#discussion_r1944975321
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        '';
 > +      };
 
-I was too excited and forgot it previously -- this option changes the way we override the package, so maybe there should be a release note about it.
+Good point!

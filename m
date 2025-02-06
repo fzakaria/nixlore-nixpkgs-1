@@ -1,34 +1,45 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shark: fix build with boost187
-Date: Thu, 06 Feb 2025 08:57:36 +0000
-Message-ID: <379790.patch.1c699b8921e7@nixpkgs.nixlore.dev>
-In-Reply-To: <379790@nixpkgs.nixlore.dev>
-References: <379790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spatialite_tools: fix build
+Date: Thu, 06 Feb 2025 08:59:28 +0000
+Message-ID: <379785.c2639204652@nixpkgs.nixlore.dev>
+In-Reply-To: <379785@nixpkgs.nixlore.dev>
+References: <379785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379790/commits/1c699b8921e759f147668ad10be3e436ab9e4032
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379785#issuecomment-2639204652
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shark/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Thanks !
 
-diff --git a/pkgs/by-name/sh/shark/package.nix b/pkgs/by-name/sh/shark/package.nix
-index 1bd6a9ab94c3..4219153a78ab 100644
---- a/pkgs/by-name/sh/shark/package.nix
-+++ b/pkgs/by-name/sh/shark/package.nix
-@@ -23,6 +23,11 @@ stdenv.mkDerivation (finalAttrs: {
-   # c.f https://github.com/Shark-ML/Shark/commit/221c1f2e8abfffadbf3c5ef7cf324bc6dc9b4315
-   patches = [ ./shark-2-ext-num-literals-all.diff ];
- 
-+  # Remove explicitly setting C++11, because boost::math headers need C++14 since Boost187.
-+  postPatch = ''
-+    sed -i '/CXX_STANDARD/d' src/CMakeLists.txt
-+  '';
-+
-   # https://gitlab.orfeo-toolbox.org/orfeotoolbox/otb/-/blob/develop/SuperBuild/CMake/External_shark.cmake?ref_type=heads
-   cmakeFlags = [
-     "-DBUILD_SHARED_LIBS=ON"
+Here is the logs for the darwin failure:
+```
+/nix/store/x7m765hh1m4yikg9spw18lxldddvdnd0-bash-5.2p37/bin/bash ./libtool  --tag=CC   --mode=link clang  -g -O2   -o spatialite shell.o -L/nix/store/0k78gq64ps03x7m9kg4h7829mrb322p2-libspatialite-5.1.0/lib -lspatialite  -lreadosm -lexpat -lsqlite3
+/nix/store/x7m765hh1m4yikg9spw18lxldddvdnd0-bash-5.2p37/bin/bash ./libtool  --tag=CC   --mode=link clang  -g -O2   -o spatialite_tool spatialite_tool.o -L/nix/store/0k78gq64ps03x7m9kg4h7829mrb322p2-libspatialite-5.1.0/lib -lspatialite -lreadosm -lexpat -lsqlite3
+/nix/store/x7m765hh1m4yikg9spw18lxldddvdnd0-bash-5.2p37/bin/bash ./libtool  --tag=CC   --mode=link clang  -g -O2   -o spatialite_network spatialite_network.o -L/nix/store/0k78gq64ps03x7m9kg4h7829mrb322p2-libspatialite-5.1.0/lib -lspatialite -lreadosm -lexpat -lsqlite3
+/nix/store/x7m765hh1m4yikg9spw18lxldddvdnd0-bash-5.2p37/bin/bash ./libtool  --tag=CC   --mode=link clang  -g -O2   -o shp_doctor shp_doctor.o -L/nix/store/0k78gq64ps03x7m9kg4h7829mrb322p2-libspatialite-5.1.0/lib -lspatialite -lreadosm -lexpat -lsqlite3
+libtool: link: clang -g -O2 -o spatialite shell.o  -L/nix/store/0k78gq64ps03x7m9kg4h7829mrb322p2-libspatialite-5.1.0/lib /nix/store/0k78gq64ps03x7m9kg4h7829mrb322p2-libspatialite-5.1.0/lib/libspatialite.dylib /nix/store/rsfb0pcn3a4hn4jxrar5im85j144ky7l-readosm-1.1.0a/lib/libreadosm.dylib /nix/store/g841kalxzrcgyy8lcii5yjwgzpzc0f7y-expat-2.6.4/lib/libexpat.dylib /nix/store/b69y2x9qchlnc74cn0f6q2yl5cbdgilq-sqlite-3.47.2/lib/libsqlite3.dylib
+libtool: link: clang -g -O2 -o spatialite_tool spatialite_tool.o  -L/nix/store/0k78gq64ps03x7m9kg4h7829mrb322p2-libspatialite-5.1.0/lib /nix/store/0k78gq64ps03x7m9kg4h7829mrb322p2-libspatialite-5.1.0/lib/libspatialite.dylib /nix/store/rsfb0pcn3a4hn4jxrar5im85j144ky7l-readosm-1.1.0a/lib/libreadosm.dylib /nix/store/g841kalxzrcgyy8lcii5yjwgzpzc0f7y-expat-2.6.4/lib/libexpat.dylib /nix/store/b69y2x9qchlnc74cn0f6q2yl5cbdgilq-sqlite-3.47.2/lib/libsqlite3.dylib
+libtool: link: clang -g -O2 -o spatialite_network spatialite_network.o  -L/nix/store/0k78gq64ps03x7m9kg4h7829mrb322p2-libspatialite-5.1.0/lib /nix/store/0k78gq64ps03x7m9kg4h7829mrb322p2-libspatialite-5.1.0/lib/libspatialite.dylib /nix/store/rsfb0pcn3a4hn4jxrar5im85j144ky7l-readosm-1.1.0a/lib/libreadosm.dylib /nix/store/g841kalxzrcgyy8lcii5yjwgzpzc0f7y-expat-2.6.4/lib/libexpat.dylib /nix/store/b69y2x9qchlnc74cn0f6q2yl5cbdgilq-sqlite-3.47.2/lib/libsqlite3.dylib
+/nix/store/x7m765hh1m4yikg9spw18lxldddvdnd0-bash-5.2p37/bin/bash ./libtool  --tag=CC   --mode=link clang  -g -O2   -o shp_sanitize shp_sanitize.o -L/nix/store/0k78gq64ps03x7m9kg4h7829mrb322p2-libspatialite-5.1.0/lib -lspatialite -lreadosm -lexpat -lsqlite3
+Undefined symbols for architecture arm64:
+  "_iconv", referenced from:
+      _process_input in shell.o
+      _convert_from_utf8 in shell.o
+  "_iconv_close", referenced from:
+      _do_meta_command in shell.o
+      _process_input in shell.o
+  "_iconv_open", referenced from:
+      _do_meta_command in shell.o
+      _process_input in shell.o
+ld: symbol(s) not found for architecture arm64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+make[1]: *** [Makefile:641: spatialite] Error 1
+make[1]: *** Waiting for unfinished jobs....
+libtool: link: clang -g -O2 -o shp_doctor shp_doctor.o  -L/nix/store/0k78gq64ps03x7m9kg4h7829mrb322p2-libspatialite-5.1.0/lib /nix/store/0k78gq64ps03x7m9kg4h7829mrb322p2-libspatialite-5.1.0/lib/libspatialite.dylib /nix/store/rsfb0pcn3a4hn4jxrar5im85j144ky7l-readosm-1.1.0a/lib/libreadosm.dylib /nix/store/g841kalxzrcgyy8lcii5yjwgzpzc0f7y-expat-2.6.4/lib/libexpat.dylib /nix/store/b69y2x9qchlnc74cn0f6q2yl5cbdgilq-sqlite-3.47.2/lib/libsqlite3.dylib
+libtool: link: clang -g -O2 -o shp_sanitize shp_sanitize.o  -L/nix/store/0k78gq64ps03x7m9kg4h7829mrb322p2-libspatialite-5.1.0/lib /nix/store/0k78gq64ps03x7m9kg4h7829mrb322p2-libspatialite-5.1.0/lib/libspatialite.dylib /nix/store/rsfb0pcn3a4hn4jxrar5im85j144ky7l-readosm-1.1.0a/lib/libreadosm.dylib /nix/store/g841kalxzrcgyy8lcii5yjwgzpzc0f7y-expat-2.6.4/lib/libexpat.dylib /nix/store/b69y2x9qchlnc74cn0f6q2yl5cbdgilq-sqlite-3.47.2/lib/libsqlite3.dylib
+make[1]: Leaving directory '/private/tmp/nix-build-spatialite-tools-5.1.0a.drv-0/spatialite-tools-5.1.0a'
+make: *** [Makefile:525: all] Error 2
+```

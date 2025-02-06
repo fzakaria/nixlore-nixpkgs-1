@@ -1,15 +1,25 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supermariowar: 2023-unstable-2024-10-17 -> 2024-unstable-2025-01-30
-Date: Thu, 06 Feb 2025 21:13:03 +0000
-Message-ID: <379705.merged.1738876383@nixpkgs.nixlore.dev>
-In-Reply-To: <379705@nixpkgs.nixlore.dev>
-References: <379705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinball: 0.3.20201218 -> 0.3.20201218-unstable-2024-11-14
+Date: Thu, 06 Feb 2025 21:14:29 +0000
+Message-ID: <379704.rc1945456705@nixpkgs.nixlore.dev>
+In-Reply-To: <379704.patch.02d6fd212f2e@nixpkgs.nixlore.dev>
+References: <379704@nixpkgs.nixlore.dev> <379704.patch.02d6fd212f2e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379704#discussion_r1945456705
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed764db8ed7849019c61d114abfc01185e631c33.
+> diff --git a/pkgs/by-name/pi/pinball/package.nix b/pkgs/by-name/pi/pinball/package.nix
+> @@ -30,26 +33,23 @@ stdenv.mkDerivation rec {
+>    ];
+>    buildInputs = [
+>      libglvnd
+> -    SDL
+> -    SDL_image
+> -    SDL_mixer
+> +    libtool
+
+Isn't libtool part of autoreconfHook?

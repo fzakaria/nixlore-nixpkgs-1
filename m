@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "aqxa1" <aqxa1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] python312Packages.zconfig: relax setuptools dependency
-Date: Wed, 05 Feb 2025 19:54:17 +0000
-Message-ID: <379034.merged.1738785257@nixpkgs.nixlore.dev>
-In-Reply-To: <379034@nixpkgs.nixlore.dev>
-References: <379034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.radicale-infcloud: fix radicale >=3.2 compatibility
+Date: Thu, 06 Feb 2025 03:24:41 +0000
+Message-ID: <379017.c2638737703@nixpkgs.nixlore.dev>
+In-Reply-To: <379017@nixpkgs.nixlore.dev>
+References: <379017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379034
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379017#issuecomment-2638737703
+X-GitHub-Login: aqxa1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as f582d7ef1b0ed002a500c111221e670f61e38cb1.
+Done. It's been a while, so hopefully I pushed correctly.

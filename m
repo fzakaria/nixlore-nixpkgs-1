@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.scmrepo: adjust inputs
-Date: Thu, 06 Feb 2025 22:32:25 +0000
-Message-ID: <379936.c2641274024@nixpkgs.nixlore.dev>
-In-Reply-To: <379936@nixpkgs.nixlore.dev>
-References: <379936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aioopenexchangerates: 0.6.19 -> 0.6.20
+Date: Thu, 06 Feb 2025 22:32:41 +0000
+Message-ID: <379929.c2641274463@nixpkgs.nixlore.dev>
+In-Reply-To: <379929@nixpkgs.nixlore.dev>
+References: <379929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379936#issuecomment-2641274024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379929#issuecomment-2641274463
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,38 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 379936`
+Command: `nixpkgs-review pr 379929`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+  :white_check_mark: 5 packages built:
 
-- python312Packages.dvc-gdrive
-- python312Packages.dvc-gdrive.dist
-
-  :x: 16 packages failed to build:
-
-- dvc (python312Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python312Packages.dvc.dist)
-- python312Packages.dvc-hdfs
-- python312Packages.dvc-hdfs.dist
-- python312Packages.dvclive
-- python312Packages.dvclive.dist
-- python312Packages.gto
-- python312Packages.gto.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
-- python313Packages.gto
-- python313Packages.gto.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.scmrepo
-- python312Packages.scmrepo.dist
-- python313Packages.scmrepo
-- python313Packages.scmrepo.dist
+- home-assistant-component-tests.openexchangerates
+- python312Packages.aioopenexchangerates
+- python312Packages.aioopenexchangerates.dist
+- python313Packages.aioopenexchangerates
+- python313Packages.aioopenexchangerates.dist

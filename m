@@ -1,29 +1,15 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foot: 1.20.1 -> 1.20.2
-Date: Thu, 06 Feb 2025 21:21:38 +0000
-Message-ID: <379912.c2641075563@nixpkgs.nixlore.dev>
-In-Reply-To: <379912@nixpkgs.nixlore.dev>
-References: <379912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astroterm: 1.0.6 -> 1.0.7
+Date: Thu, 06 Feb 2025 21:22:45 +0000
+Message-ID: <379879.c2641081395@nixpkgs.nixlore.dev>
+In-Reply-To: <379879@nixpkgs.nixlore.dev>
+References: <379879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379912#issuecomment-2641075563
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379879#issuecomment-2641081395
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 379912`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- foot
-- foot.debug
-- foot.terminfo
-- foot.themes
+Nit: Commit message breaks [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions).

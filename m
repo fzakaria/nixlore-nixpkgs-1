@@ -1,15 +1,27 @@
-From: "daniel-naegele" <daniel-naegele@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: androidenv: extras;google;auto not found
-Date: Wed, 05 Feb 2025 21:50:14 +0000
-Message-ID: <373785.closed.1738792214@nixpkgs.nixlore.dev>
-In-Reply-To: <373785@nixpkgs.nixlore.dev>
-References: <373785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] a-keys-path: init at 0.7.1
+Date: Thu, 06 Feb 2025 06:00:09 +0000
+Message-ID: <373994.rc1944145738@nixpkgs.nixlore.dev>
+In-Reply-To: <373994.rc1928671001@nixpkgs.nixlore.dev>
+References: <373994@nixpkgs.nixlore.dev> <373994.rc1928671001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373785
-X-GitHub-Login: daniel-naegele
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373994#discussion_r1944145738
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/a-/a-keys-path/package.nix b/pkgs/by-name/a-/a-keys-path/package.nix
+> @@ -0,0 +1,116 @@
+> [...]
+> +    libXrender
+> +    libglvnd
+> +  ];
+> +
+> +  desktopItems = [
+> +    (makeDesktopItem {
+> +      name = "a-keys-path";
+> +      exec = "a-keys-path";
+
+@nbraud could you re-review?

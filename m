@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rustc: use `targetPlatform` to detect `pkgsLLVM`, unbreak with LLVM and musl
-Date: Thu, 06 Feb 2025 11:13:44 +0000
-Message-ID: <379632.c2639529641@nixpkgs.nixlore.dev>
-In-Reply-To: <379632@nixpkgs.nixlore.dev>
-References: <379632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spatialite_tools: fix build
+Date: Thu, 06 Feb 2025 11:18:35 +0000
+Message-ID: <379785.c2639540545@nixpkgs.nixlore.dev>
+In-Reply-To: <379785@nixpkgs.nixlore.dev>
+References: <379785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379632#issuecomment-2639529641
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379785#issuecomment-2639540545
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The composition introduced in that PR was honestly a game changer in solving this problem
-
-Is it not just sugar for setting `{ useLLVM = true; config = "x86_64-unknown-linux-musl"; }` or whatever?
+Is it still the same failure?

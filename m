@@ -1,15 +1,23 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "tris203" <tris203@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] maintainers: add name for tris203
-Date: Thu, 06 Feb 2025 19:24:48 +0000
-Message-ID: <379895.merged.1738869888@nixpkgs.nixlore.dev>
-In-Reply-To: <379895@nixpkgs.nixlore.dev>
-References: <379895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] rzls: init at 9.0.0-preview.25052.3
+Date: Thu, 06 Feb 2025 19:30:25 +0000
+Message-ID: <379827.rc1945305446@nixpkgs.nixlore.dev>
+In-Reply-To: <379827.rc1945299210@nixpkgs.nixlore.dev>
+References: <379827@nixpkgs.nixlore.dev> <379827.rc1945299210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379895
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379827#discussion_r1945305446
+X-GitHub-Login: tris203
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 26d730100cb44f6377fc418ee125a265f9e6aa07.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -22576,6 +22583,11 @@
+>      githubId = 9870613;
+>      name = "Hubert Mühlhans";
+>    };
+> +  tris203 = {
+> +    email = "admin@snappeh.com";
+
+Added in #379894

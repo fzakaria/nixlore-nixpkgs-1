@@ -1,17 +1,23 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gparted: 1.6.0 -> 1.7.0
-Date: Thu, 06 Feb 2025 13:23:23 +0000
-Message-ID: <379828.r2598663352@nixpkgs.nixlore.dev>
-In-Reply-To: <379828@nixpkgs.nixlore.dev>
-References: <379828@nixpkgs.nixlore.dev>
+Subject: Re: `fetch-cargo-vendor-util.py` doesn't use proxies
+Date: Thu, 06 Feb 2025 13:28:01 +0000
+Message-ID: <379829.c2639831723@nixpkgs.nixlore.dev>
+In-Reply-To: <379829@nixpkgs.nixlore.dev>
+References: <379829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379828#pullrequestreview-2598663352
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379829#issuecomment-2639831723
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Can you try adding this the the attrset passed to buildRustPackage to see if it works? 
+```nix
+depsExtraArgs = {
+  impureEnvVars = lib.fetchers.proxyImpureEnvVars;
+};
+```
 
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+Hopefully `requests` respects those variables.
+If yes, let's make this the new default.

@@ -1,58 +1,22 @@
 From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/networkd: Cannot define a netdev (or network, etc) across multiple NixOS modules
-Date: Thu, 06 Feb 2025 08:40:26 +0000
-Message-ID: <375960.c2639166912@nixpkgs.nixlore.dev>
+Date: Thu, 06 Feb 2025 08:47:13 +0000
+Message-ID: <375960.c2639179877@nixpkgs.nixlore.dev>
 In-Reply-To: <375960@nixpkgs.nixlore.dev>
 References: <375960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375960#issuecomment-2639166912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375960#issuecomment-2639179877
 X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am also running into this, but in an even simpler way: simply by defining the data in a separate nix file and trying to reference it:
-```nix
-# in local.nix
-{
-vlan2 = {
-  iface = "vlan2";
-  id = 2;
-  routes = [
-    {
-      Gateway = "10.4.0.2";
-      Table = "my-table";
-    }
-  ];
-}
-}
-  
-## in my config
-let 
-  vlan = import ./local.nix
+Since there are [no maintainers on the systemd team](https://github.com/NixOS/nixpkgs/blob/5cba040d6a321ff4a6092ce542ee3f4fb33cad12/maintainers/team-list.nix#L1107), I'm pinging some folks who recently touched the systemd networkd source and look like general nixos maintainers:
 
-in
-{
-  systemd.network.networks = {
-    "30-vlan2" = {
-      matchConfig.Name = "vlan2";
-      vlan = vlan.vlan2.id;
-      routes = lib.optional (vlan.vlan2 ? routes)  vlan.vlan2.routes;
-    };
-  };
-}
-```
+Sorry if you don't want to be pinged, simply ignore this issue I guess.
 
-Results in:
-
-```
-error: A definition for option `systemd.network.networks."30-vlan2".routes."[definition 1-entry 1]"' is not of type `attribute set of (systemd option)'. Definition values:
- - In `..some config file..nix':
-           [
-             {
-               Gateway = "10.4.0.2";
-               Table = "my-table";
-             }
-           ...
-```
+- @antifuchs
+- @ElvishJerricco 
+- @fpletz 
+- @Ma27

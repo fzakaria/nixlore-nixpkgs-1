@@ -1,15 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.lsp-bridge: fix eval
+Subject: Re: [PATCH 0/1] foot: 1.20.1 -> 1.20.2
 Date: Thu, 06 Feb 2025 21:21:38 +0000
-Message-ID: <379910.closed.1738876898@nixpkgs.nixlore.dev>
-In-Reply-To: <379910@nixpkgs.nixlore.dev>
-References: <379910@nixpkgs.nixlore.dev>
+Message-ID: <379912.c2641075563@nixpkgs.nixlore.dev>
+In-Reply-To: <379912@nixpkgs.nixlore.dev>
+References: <379912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379910
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379912#issuecomment-2641075563
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379912`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- foot
+- foot.debug
+- foot.terminfo
+- foot.themes

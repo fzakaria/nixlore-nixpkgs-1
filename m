@@ -1,55 +1,265 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "RoGreat" <roguegreat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] goverlay: move to `pkgs/by-name`, link libGL, and distro info fix
-Date: Thu, 06 Feb 2025 08:29:09 +0000
-Message-ID: <379786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] goverlay: move to `pkgs/by-name`
+Date: Thu, 06 Feb 2025 08:29:10 +0000
+Message-ID: <379786.patch.4a43c439aed1@nixpkgs.nixlore.dev>
+In-Reply-To: <379786@nixpkgs.nixlore.dev>
+References: <379786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379786/commits/4a43c439aed1b1dd75c5727865bbb38778924017
 X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had the following error that prevented me from running `goverlay` without FHS:
-```
-[2025-02-06 02:22:43.385] [error] [loader_glx.cpp:28] Failed to open 64bit libGL.so.1: libGL.so.1: cannot open shared object file: No such file or directory
-[2025-02-06 02:22:43.385] [error] [inject_glx.cpp:49] Failed to get function 'glXCreateContextAttribsARB'
-[2025-02-06 02:22:43.387] [error] [loader_glx.cpp:28] Failed to open 64bit libGL.so.1: libGL.so.1: cannot open shared object file: No such file or directory
-```
-The fix is to ~~add libGL to the library path~~ link libGL (like libGLU) so it doesn't error out.
-
-Also included a fix that shows distro info by using the `lsb-release` package and the `/etc/os-release` file.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/go/goverlay/package.nix     | 108 +++++++++++++++++++++++
+ pkgs/tools/graphics/goverlay/default.nix | 108 -----------------------
+ pkgs/top-level/all-packages.nix          |   4 -
+ 3 files changed, 108 insertions(+), 112 deletions(-)
+ create mode 100644 pkgs/by-name/go/goverlay/package.nix
+ delete mode 100644 pkgs/tools/graphics/goverlay/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379786
-base-commit: 2c440d7856598f9dd171a177ab8db1b70e2db29b
+diff --git a/pkgs/by-name/go/goverlay/package.nix b/pkgs/by-name/go/goverlay/package.nix
+new file mode 100644
+index 000000000000..b59d5de8ac3c
+--- /dev/null
++++ b/pkgs/by-name/go/goverlay/package.nix
+@@ -0,0 +1,108 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  bash,
++  coreutils,
++  fpc,
++  git,
++  gnugrep,
++  iproute2,
++  lazarus-qt6,
++  libGL,
++  libGLU,
++  libnotify,
++  libqtpas,
++  libX11,
++  nix-update-script,
++  polkit,
++  procps,
++  qt6,
++  systemd,
++  util-linux,
++  vulkan-tools,
++  which,
++  wrapQtAppsHook,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "goverlay";
++  version = "1.2";
++
++  src = fetchFromGitHub {
++    owner = "benjamimgois";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-tSpM+XLlFQLfL750LTNWbWFg1O+0fSfsPRXuRCm/KlY=";
++  };
++
++  outputs = [
++    "out"
++    "man"
++  ];
++
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace-fail 'prefix = /usr/local' "prefix = $out"
++
++    substituteInPlace overlayunit.pas \
++      --replace-fail '/usr/share/icons/hicolor/128x128/apps/goverlay.png' "$out/share/icons/hicolor/128x128/apps/goverlay.png" \
++      --replace-fail '/sbin/ip' "${lib.getExe' iproute2 "ip"}" \
++      --replace-fail '/bin/bash' "${lib.getExe' bash "bash"}"
++  '';
++
++  nativeBuildInputs = [
++    fpc
++    lazarus-qt6
++    wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    libGL
++    libGLU
++    libqtpas
++    libX11
++    qt6.qtbase
++  ];
++
++  NIX_LDFLAGS = "-lGLU -rpath ${lib.makeLibraryPath buildInputs}";
++
++  buildPhase = ''
++    runHook preBuild
++    HOME=$(mktemp -d) lazbuild --lazarusdir=${lazarus-qt6}/share/lazarus -B goverlay.lpi
++    runHook postBuild
++  '';
++
++  qtWrapperArgs = [
++    "--prefix PATH : ${
++      lib.makeBinPath [
++        bash
++        coreutils
++        git
++        gnugrep
++        libnotify
++        polkit
++        procps
++        systemd
++        util-linux.bin
++        vulkan-tools
++        which
++      ]
++    }"
++
++    # Force xcb since libqt5pas doesn't support Wayland
++    # See https://github.com/benjamimgois/goverlay/issues/107
++    "--set QT_QPA_PLATFORM xcb"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = with lib; {
++    description = "Opensource project that aims to create a Graphical UI to help manage Linux overlays";
++    homepage = "https://github.com/benjamimgois/goverlay";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ ];
++    platforms = platforms.linux;
++    mainProgram = "goverlay";
++  };
++}
+diff --git a/pkgs/tools/graphics/goverlay/default.nix b/pkgs/tools/graphics/goverlay/default.nix
+deleted file mode 100644
+index b59d5de8ac3c..000000000000
+--- a/pkgs/tools/graphics/goverlay/default.nix
++++ /dev/null
+@@ -1,108 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  bash,
+-  coreutils,
+-  fpc,
+-  git,
+-  gnugrep,
+-  iproute2,
+-  lazarus-qt6,
+-  libGL,
+-  libGLU,
+-  libnotify,
+-  libqtpas,
+-  libX11,
+-  nix-update-script,
+-  polkit,
+-  procps,
+-  qt6,
+-  systemd,
+-  util-linux,
+-  vulkan-tools,
+-  which,
+-  wrapQtAppsHook,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "goverlay";
+-  version = "1.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "benjamimgois";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "sha256-tSpM+XLlFQLfL750LTNWbWFg1O+0fSfsPRXuRCm/KlY=";
+-  };
+-
+-  outputs = [
+-    "out"
+-    "man"
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace Makefile \
+-      --replace-fail 'prefix = /usr/local' "prefix = $out"
+-
+-    substituteInPlace overlayunit.pas \
+-      --replace-fail '/usr/share/icons/hicolor/128x128/apps/goverlay.png' "$out/share/icons/hicolor/128x128/apps/goverlay.png" \
+-      --replace-fail '/sbin/ip' "${lib.getExe' iproute2 "ip"}" \
+-      --replace-fail '/bin/bash' "${lib.getExe' bash "bash"}"
+-  '';
+-
+-  nativeBuildInputs = [
+-    fpc
+-    lazarus-qt6
+-    wrapQtAppsHook
+-  ];
+-
+-  buildInputs = [
+-    libGL
+-    libGLU
+-    libqtpas
+-    libX11
+-    qt6.qtbase
+-  ];
+-
+-  NIX_LDFLAGS = "-lGLU -rpath ${lib.makeLibraryPath buildInputs}";
+-
+-  buildPhase = ''
+-    runHook preBuild
+-    HOME=$(mktemp -d) lazbuild --lazarusdir=${lazarus-qt6}/share/lazarus -B goverlay.lpi
+-    runHook postBuild
+-  '';
+-
+-  qtWrapperArgs = [
+-    "--prefix PATH : ${
+-      lib.makeBinPath [
+-        bash
+-        coreutils
+-        git
+-        gnugrep
+-        libnotify
+-        polkit
+-        procps
+-        systemd
+-        util-linux.bin
+-        vulkan-tools
+-        which
+-      ]
+-    }"
+-
+-    # Force xcb since libqt5pas doesn't support Wayland
+-    # See https://github.com/benjamimgois/goverlay/issues/107
+-    "--set QT_QPA_PLATFORM xcb"
+-  ];
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = with lib; {
+-    description = "Opensource project that aims to create a Graphical UI to help manage Linux overlays";
+-    homepage = "https://github.com/benjamimgois/goverlay";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ ];
+-    platforms = platforms.linux;
+-    mainProgram = "goverlay";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a5745a474153..77a80db8782c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3487,10 +3487,6 @@ with pkgs;
+ 
+   gdown = with python3Packages; toPythonApplication gdown;
+ 
+-  goverlay = qt6Packages.callPackage ../tools/graphics/goverlay {
+-    inherit (qt6Packages) libqtpas wrapQtAppsHook;
+-  };
+-
+   gpt4all-cuda = gpt4all.override {
+     cudaSupport = true;
+   };

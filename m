@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lomiri.qtmir: Increase Mir startup timeout to fix VM tests on weaker hardware
-Date: Thu, 06 Feb 2025 13:19:14 +0000
-Message-ID: <377247.merged.1738847954@nixpkgs.nixlore.dev>
-In-Reply-To: <377247@nixpkgs.nixlore.dev>
-References: <377247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mike: unstable-2023-05-06 -> 2.1.3
+Date: Thu, 06 Feb 2025 13:19:55 +0000
+Message-ID: <377110.r2598654516@nixpkgs.nixlore.dev>
+In-Reply-To: <377110@nixpkgs.nixlore.dev>
+References: <377110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377247
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377110#pullrequestreview-2598654516
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fc611ea7f131341057f922c14d5d198fc9f3771.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

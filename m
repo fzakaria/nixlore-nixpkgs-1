@@ -1,19 +1,17 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "Parth" <Parth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiozoneinfo: 0.2.1 -> 0.2.3
-Date: Thu, 06 Feb 2025 13:42:06 +0000
-Message-ID: <379564.c2639865484@nixpkgs.nixlore.dev>
-In-Reply-To: <379564@nixpkgs.nixlore.dev>
-References: <379564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lockbook-desktop: 0.9.17 -> 0.9.18
+Date: Thu, 06 Feb 2025 13:42:33 +0000
+Message-ID: <379825.r2598715451@nixpkgs.nixlore.dev>
+In-Reply-To: <379825@nixpkgs.nixlore.dev>
+References: <379825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379564#issuecomment-2639865484
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379825#pullrequestreview-2598715451
+X-GitHub-Login: Parth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 379564`
+Reviewed-by: Parth <Parth@users.noreply.github.com>

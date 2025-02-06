@@ -1,16 +1,30 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glances: 4.2.1 -> 4.3.0.6
-Date: Thu, 06 Feb 2025 08:09:59 +0000
-Message-ID: <369699.c2639109588@nixpkgs.nixlore.dev>
-In-Reply-To: <369699@nixpkgs.nixlore.dev>
-References: <369699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gam: 6.58 -> 7.21.01
+Date: Thu, 06 Feb 2025 09:27:35 +0000
+Message-ID: <369799.rc1944388713@nixpkgs.nixlore.dev>
+In-Reply-To: <369799.patch.155220903f5b@nixpkgs.nixlore.dev>
+References: <369799@nixpkgs.nixlore.dev> <369799.patch.155220903f5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369699#issuecomment-2639109588
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369799#discussion_r1944388713
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, due to an update of `selenium` this now fails on `x86_64-linux` due to an upstream bug in `selenium` (https://github.com/SeleniumHQ/selenium/pull/14823)  which I submitted a fix in https://github.com/NixOS/nixpkgs/pull/379545 yesterday
-Sadly, this is targeted against `staging` and I forgot to mark this PR as `draft` in the meantime. Until `selenium` is fixed, this should probably be reverted
+> diff --git a/pkgs/by-name/ga/gam/package.nix b/pkgs/by-name/ga/gam/package.nix
+> @@ -1,21 +1,26 @@
+> [...]
+> -  format = "other";
+> +  version = "7.03.04";
+> +  format = "setuptools";
+>  
+>    src = fetchFromGitHub {
+>      owner = "GAM-team";
+>      repo = "GAM";
+>      rev = "refs/tags/v${version}";
+
+```suggestion
+    tag = "v${version}";
+```
+This is a new optional argument for `fetchFromGitHub`, see cb9f9a1e5a51a87d59b373db7016cee1608debd5.

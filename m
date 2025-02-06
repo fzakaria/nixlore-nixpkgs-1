@@ -1,17 +1,21 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/version: validate system.stateVersion
-Date: Thu, 06 Feb 2025 12:09:10 +0000
-Message-ID: <351158.c2639648631@nixpkgs.nixlore.dev>
+Date: Thu, 06 Feb 2025 16:30:27 +0000
+Message-ID: <351158.c2640341520@nixpkgs.nixlore.dev>
 In-Reply-To: <351158@nixpkgs.nixlore.dev>
 References: <351158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351158#issuecomment-2639648631
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351158#issuecomment-2640341520
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It would be ironic if it was now too large to accept for that reason (but of course reviewers are not monolithic).
+@eclairevoyant The most important thing is that there is an error, to stop silently accepting wrong state versions. The actual error message should of course be helpful, but with the heavily redundant documentation existing already, the option type error might work fine for most people.
 
-I'm not personally worried about complexity if it's worth it - however, beginners are the most likely to mess up the version, and they really need a good error message. Setting the `check` function in `mkOptionType` doesn't provide a clear enough error message IMO. (I mean they probably still won't read the message even though there's now _three_ places warning them to not change stateVersion, but, I still say it's worth having the error.)
+In theory, I would prefer if the module system could handle this, but I don't see a way to generate a better per-option error message, other than abusing the description, and that leads to awkward formatting. And changing the module system is incredibly out-of-scope and would delay this by another few years.
+
+If you don't think this PR is too complex, I'd rather keep the stricter version check. **What do you think of combining our PRs to have an assertion with a good error message, but with the strict version checking of this PR?**
+
+There would no longer be an option type, and we would have to decide where the version checking function should live (inline in the assertion would be very ugly, so probably a let-in at the beginning?).

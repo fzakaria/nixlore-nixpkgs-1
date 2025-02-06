@@ -1,15 +1,17 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spatialite_tools: fix build
-Date: Thu, 06 Feb 2025 11:18:35 +0000
-Message-ID: <379785.c2639540545@nixpkgs.nixlore.dev>
-In-Reply-To: <379785@nixpkgs.nixlore.dev>
-References: <379785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jujutsu: 0.25.0 -> 0.26.0
+Date: Thu, 06 Feb 2025 11:24:58 +0000
+Message-ID: <379801.r2598393166@nixpkgs.nixlore.dev>
+In-Reply-To: <379801@nixpkgs.nixlore.dev>
+References: <379801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379785#issuecomment-2639540545
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379801#pullrequestreview-2598393166
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it still the same failure?
+Approved.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>

@@ -1,13 +1,13 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kew: 1.5.2->3.0.3, darwin support, add maintainer
-Date: Thu, 06 Feb 2025 10:34:29 +0000
-Message-ID: <379799.c2639436723@nixpkgs.nixlore.dev>
-In-Reply-To: <379799@nixpkgs.nixlore.dev>
-References: <379799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vesktop: 1.5.4 -> 1.5.5
+Date: Thu, 06 Feb 2025 10:35:58 +0000
+Message-ID: <379771.c2639439206@nixpkgs.nixlore.dev>
+In-Reply-To: <379771@nixpkgs.nixlore.dev>
+References: <379771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379799#issuecomment-2639436723
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379771#issuecomment-2639439206
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,26 +16,25 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 379799`
+Command: `nixpkgs-review pr 379771`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vesktop
 
 ---
 ### `x86_64-darwin`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 1 package built:
 
-- kew
-- qoi
-- qoi.dev
-- stb
-- timg
+- vesktop
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 1 package built:
 
-- kew
-- qoi
-- qoi.dev
-- stb
-- timg
+- vesktop

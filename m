@@ -1,44 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lockbook-desktop: 0.9.17 -> 0.9.18
-Date: Thu, 06 Feb 2025 13:46:12 +0000
-Message-ID: <379840.patch.a5823c822ca8@nixpkgs.nixlore.dev>
-In-Reply-To: <379840@nixpkgs.nixlore.dev>
-References: <379840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] python312Packages.mkdocs-glightbox: init at 0.4.0
+Date: Thu, 06 Feb 2025 13:46:21 +0000
+Message-ID: <379834.c2639875811@nixpkgs.nixlore.dev>
+In-Reply-To: <379834@nixpkgs.nixlore.dev>
+References: <379834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379840/commits/a5823c822ca8040a3f52e0fe3f96d93d101fdef1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379834#issuecomment-2639875811
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 73ec80cd36e94d598db9648b4dca776b570cf9a9)
----
- pkgs/by-name/lo/lockbook-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lo/lockbook-desktop/package.nix b/pkgs/by-name/lo/lockbook-desktop/package.nix
-index febc2b7c2f80..ad97d041b6ed 100644
---- a/pkgs/by-name/lo/lockbook-desktop/package.nix
-+++ b/pkgs/by-name/lo/lockbook-desktop/package.nix
-@@ -18,17 +18,17 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "lockbook-desktop";
--  version = "0.9.17";
-+  version = "0.9.18";
- 
-   src = fetchFromGitHub {
-     owner = "lockbook";
-     repo = "lockbook";
-     tag = version;
--    hash = "sha256-AwzescNVsHt1bJFX+TjHtIAxZGzbpGxxb2xSx0mAVQ8=";
-+    hash = "sha256-NHupo4YhkTI1RBts8p/0vaUeTxgvSJGF/igvlGbccw4=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-oWcGN3WtMCC9LPmVmljXQPQap9JskSTuUTV7XFYiOGI=";
-+  cargoHash = "sha256-AY4ZeCf31BOjjCMxwcHeyv8OwAAGbjKgAfYwIckYNXU=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379834`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.mkdocs-glightbox
+- python311Packages.mkdocs-glightbox.dist
+- python312Packages.mkdocs-glightbox
+- python312Packages.mkdocs-glightbox.dist

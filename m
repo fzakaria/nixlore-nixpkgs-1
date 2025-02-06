@@ -1,31 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2025-01-20 -> 2025-02-10
-Date: Thu, 06 Feb 2025 07:38:27 +0000
-Message-ID: <379548.c2639050008@nixpkgs.nixlore.dev>
-In-Reply-To: <379548@nixpkgs.nixlore.dev>
-References: <379548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.boto3-stubs: 1.36.11 -> 1.36.12, python313Packages.botocore-stubs: 1.36.11 -> 1.36.12
+Date: Thu, 06 Feb 2025 07:42:40 +0000
+Message-ID: <379308.merged.1738827760@nixpkgs.nixlore.dev>
+In-Reply-To: <379308@nixpkgs.nixlore.dev>
+References: <379308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379548#issuecomment-2639050008
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379308
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 379548`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- ra-multiplex
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vimPlugins.YouCompleteMe
-- vscode-extensions.rust-lang.rust-analyzer
-- ycmd
+Merged into master as 34c5ee1a54bbf1ccfd2f5443564ccb6e71c05879.

@@ -1,17 +1,15 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudio: fix build with most recent boost
-Date: Thu, 06 Feb 2025 08:36:27 +0000
-Message-ID: <377161.r2597993273@nixpkgs.nixlore.dev>
-In-Reply-To: <377161@nixpkgs.nixlore.dev>
-References: <377161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stalwart-mail: 0.10.7 -> 0.11.5; stalwart-mail.webadmin: 0.1.20 -> 0.1.24
+Date: Thu, 06 Feb 2025 09:21:41 +0000
+Message-ID: <377252.c2639251600@nixpkgs.nixlore.dev>
+In-Reply-To: <377252@nixpkgs.nixlore.dev>
+References: <377252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377161#pullrequestreview-2597993273
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377252#issuecomment-2639251600
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NobbZ <NobbZ@users.noreply.github.com>
+@onny I've updated and rebased the PR to the lastest version.

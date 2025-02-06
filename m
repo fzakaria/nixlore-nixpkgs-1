@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kyverno: 1.13.2 -> 1.13.3
-Date: Thu, 06 Feb 2025 21:44:59 +0000
-Message-ID: <379821.merged.1738878299@nixpkgs.nixlore.dev>
-In-Reply-To: <379821@nixpkgs.nixlore.dev>
-References: <379821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] popeye: 0.21.7 -> 0.22.1
+Date: Thu, 06 Feb 2025 21:46:09 +0000
+Message-ID: <379804.r2600066835@nixpkgs.nixlore.dev>
+In-Reply-To: <379804@nixpkgs.nixlore.dev>
+References: <379804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379804#pullrequestreview-2600066835
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0a46cba611b2c4a7720baf067d646f053fd9d75.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

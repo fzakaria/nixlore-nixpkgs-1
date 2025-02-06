@@ -1,15 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astroterm: 1.0.6 -> 1.0.7
-Date: Thu, 06 Feb 2025 21:22:45 +0000
-Message-ID: <379879.c2641081395@nixpkgs.nixlore.dev>
-In-Reply-To: <379879@nixpkgs.nixlore.dev>
-References: <379879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyenphase: 1.23.0 -> 1.23.1
+Date: Thu, 06 Feb 2025 21:23:29 +0000
+Message-ID: <379753.r2600012909@nixpkgs.nixlore.dev>
+In-Reply-To: <379753@nixpkgs.nixlore.dev>
+References: <379753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379879#issuecomment-2641081395
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379753#pullrequestreview-2600012909
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nit: Commit message breaks [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions).
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

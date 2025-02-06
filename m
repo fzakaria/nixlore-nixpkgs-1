@@ -1,49 +1,135 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.python-lsp-server: 1.12.0 -> 1.12.1
-Date: Thu, 06 Feb 2025 17:52:07 +0000
-Message-ID: <379878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.python-lsp-server: 1.12.0 -> 1.12.1
+Date: Thu, 06 Feb 2025 17:52:08 +0000
+Message-ID: <379878.patch.e1ab8dba122e@nixpkgs.nixlore.dev>
+In-Reply-To: <379878@nixpkgs.nixlore.dev>
+References: <379878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379878/commits/e1ab8dba122e72a7d61447ddad6345b27015f7ec
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/python-lsp/python-lsp-server/compare/refs/tags/v1.12.0...v1.12.1
 
 Changelog: https://github.com/python-lsp/python-lsp-server/blob/v1.12.1/CHANGELOG.md
-
-cc @fabaff
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-lsp-server/default.nix             | 46 ++++---------------
+ 1 file changed, 10 insertions(+), 36 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379878
-base-commit: c2ae4d6741572efacd87f1b0ad152c32d56d7ac6
+diff --git a/pkgs/development/python-modules/python-lsp-server/default.nix b/pkgs/development/python-modules/python-lsp-server/default.nix
+index e62f2e2ffa97..e3b81e6f8103 100644
+--- a/pkgs/development/python-modules/python-lsp-server/default.nix
++++ b/pkgs/development/python-modules/python-lsp-server/default.nix
+@@ -2,8 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pythonAtLeast,
+-  pythonOlder,
+ 
+   # build-system
+   setuptools-scm,
+@@ -15,7 +13,6 @@
+   python-lsp-jsonrpc,
+   setuptools,
+   ujson,
+-  importlib-metadata,
+ 
+   # optional-dependencies
+   autopep8,
+@@ -30,7 +27,7 @@
+   whatthepatch,
+   yapf,
+ 
+-  # checks
++  # tests
+   flaky,
+   matplotlib,
+   numpy,
+@@ -38,23 +35,20 @@
+   pytest-cov-stub,
+   pytestCheckHook,
+   websockets,
+-
+-  testers,
+-  python-lsp-server,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "python-lsp-server";
+-  version = "1.12.0";
++  version = "1.12.1";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
+     owner = "python-lsp";
+     repo = "python-lsp-server";
+     tag = "v${version}";
+-    hash = "sha256-oFqa7DtFpJmDZrw+GJqrFH3QqnMAu9159q3IWT9vRko=";
++    hash = "sha256-1jWui48QmnTw18Dvl24lgxsUkm0/mxyjIZP6+ScjGY4=";
+   };
+ 
+   pythonRelaxDeps = [
+@@ -75,7 +69,7 @@ buildPythonPackage rec {
+     python-lsp-jsonrpc
+     setuptools # `pkg_resources`imported in pylsp/config/config.py
+     ujson
+-  ] ++ lib.optionals (pythonOlder "3.10") [ importlib-metadata ];
++  ];
+ 
+   optional-dependencies = {
+     all = [
+@@ -113,42 +107,22 @@ buildPythonPackage rec {
+     pandas
+     pytest-cov-stub
+     pytestCheckHook
++    versionCheckHook
++    writableTmpDirAsHomeHook
+   ] ++ optional-dependencies.all;
++  versionCheckProgram = "${placeholder "out"}/bin/pylsp";
++  versionCheckProgramArg = [ "--version" ];
+ 
+   disabledTests = [
+-    # Don't run lint tests
+-    "test_pydocstyle"
+-    # https://github.com/python-lsp/python-lsp-server/issues/243
+-    # "test_numpy_completions"
+-    "test_workspace_loads_pycodestyle_config"
+-    "test_autoimport_code_actions_and_completions_for_notebook_document"
+     # avoid dependencies on many Qt things just to run one singular test
+     "test_pyqt_completion"
+-    # https://github.com/python-lsp/python-lsp-server/issues/602
+-    "test_jedi_completion_with_fuzzy_enabled"
+   ];
+ 
+-  preCheck =
+-    ''
+-      export HOME=$(mktemp -d);
+-    ''
+-    # https://github.com/python-lsp/python-lsp-server/issues/605
+-    + lib.optionalString (pythonAtLeast "3.13") ''
+-      substituteInPlace test/conftest.py --replace-fail logging.DEBUG logging.INFO
+-    '';
+-
+   pythonImportsCheck = [
+     "pylsp"
+     "pylsp.python_lsp"
+   ];
+ 
+-  passthru = {
+-    tests.version = testers.testVersion {
+-      package = python-lsp-server;
+-      version = "v${version}";
+-    };
+-  };
+-
+   meta = {
+     description = "Python implementation of the Language Server Protocol";
+     homepage = "https://github.com/python-lsp/python-lsp-server";

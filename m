@@ -1,37 +1,29 @@
-From: "Sergei Zimmerman" <145775305+xokdvium@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mbuffer: fix and enable strictDeps
-Date: Thu, 06 Feb 2025 07:59:04 +0000
-Message-ID: <379783.patch.6adcba9704a2@nixpkgs.nixlore.dev>
-In-Reply-To: <379783@nixpkgs.nixlore.dev>
-References: <379783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.habiticalib: 0.3.4 -> 0.3.5
+Date: Thu, 06 Feb 2025 08:00:48 +0000
+Message-ID: <379782.c2639093531@nixpkgs.nixlore.dev>
+In-Reply-To: <379782@nixpkgs.nixlore.dev>
+References: <379782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379783/commits/6adcba9704a299587128fa05a6e11e8db6b445fa
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379782#issuecomment-2639093531
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`openssl` is also a native check dependency. This doesn't affect cross,
-but only native strictDeps builds.
----
- pkgs/by-name/mb/mbuffer/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mb/mbuffer/package.nix b/pkgs/by-name/mb/mbuffer/package.nix
-index 25b5f00be30f..d20292c5269c 100644
---- a/pkgs/by-name/mb/mbuffer/package.nix
-+++ b/pkgs/by-name/mb/mbuffer/package.nix
-@@ -25,8 +25,12 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     which
-   ];
-+  nativeCheckInputs = [
-+    openssl
-+  ];
- 
-   doCheck = true;
-+  strictDeps = true;
- 
-   meta = {
-     description = "Tool for buffering data streams with a large set of unique features";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379782`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.habiticalib
+- python312Packages.habiticalib.dist
+- python313Packages.habiticalib
+- python313Packages.habiticalib.dist

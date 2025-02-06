@@ -1,25 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinball: 0.3.20201218 -> 0.3.20201218-unstable-2024-11-14
-Date: Thu, 06 Feb 2025 21:14:29 +0000
-Message-ID: <379704.rc1945456705@nixpkgs.nixlore.dev>
-In-Reply-To: <379704.patch.02d6fd212f2e@nixpkgs.nixlore.dev>
-References: <379704@nixpkgs.nixlore.dev> <379704.patch.02d6fd212f2e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] castxml: fix cross
+Date: Thu, 06 Feb 2025 21:16:37 +0000
+Message-ID: <379697.r2599976472@nixpkgs.nixlore.dev>
+In-Reply-To: <379697@nixpkgs.nixlore.dev>
+References: <379697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379704#discussion_r1945456705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379697#pullrequestreview-2599976472
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pinball/package.nix b/pkgs/by-name/pi/pinball/package.nix
-> @@ -30,26 +33,23 @@ stdenv.mkDerivation rec {
->    ];
->    buildInputs = [
->      libglvnd
-> -    SDL
-> -    SDL_image
-> -    SDL_mixer
-> +    libtool
+Approved.
 
-Isn't libtool part of autoreconfHook?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

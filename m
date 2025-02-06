@@ -1,65 +1,74 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nextcloudPackages.apps.quota_warning: init at 1.20.0, nextcloudPackages.apps.integration_deepl: 1.3.1
-Date: Thu, 06 Feb 2025 00:00:25 +0000
-Message-ID: <379718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nextcloudPackages.quota_warning: init
+Date: Thu, 06 Feb 2025 00:00:26 +0000
+Message-ID: <379718.patch.87e26b56267f@nixpkgs.nixlore.dev>
+In-Reply-To: <379718@nixpkgs.nixlore.dev>
+References: <379718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379718/commits/87e26b56267fac3620bbf595cbc1a6b807b91c4e
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the [Quota Warning](https://apps.nextcloud.com/apps/quota_warning) and [DeepL Integration](https://apps.nextcloud.com/apps/integration_deepl) apps:
-
-    Quota Warning sends notifications to users when they reached 85, 90 and 95% of their quota
-
-It is licensed as AGPL-3.0-or-later (some code seems to have a MIT license):
-
-- https://github.com/nextcloud/quota_warning/blob/main/appinfo/info.xml#L15
-- https://api.reuse.software/info/github.com/nextcloud/quota_warning
-
-DeepL Integration
-
-    Deepl integration providing translations through deepl.com with Nextcloud
-
-It is licensed as AGPL-3.0-or-later (some code seems to have a MIT or CC0-1.0 license):
-
-- https://github.com/nextcloud/integration_deepl/blob/main/appinfo/info.xml#L4
-- https://api.reuse.software/info/github.com/nextcloud/integration_deepl
-
-CC @schneefux @bachp @globin @Ma27 @britter
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/nextcloud/packages/29.json             | 10 ++++++++++
+ pkgs/servers/nextcloud/packages/30.json             | 10 ++++++++++
+ pkgs/servers/nextcloud/packages/nextcloud-apps.json |  1 +
+ 3 files changed, 21 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379718
-base-commit: 1da52dd49a127ad74486b135898da2cef8c62665
+diff --git a/pkgs/servers/nextcloud/packages/29.json b/pkgs/servers/nextcloud/packages/29.json
+index de46a00594ed..9a354d91f685 100644
+--- a/pkgs/servers/nextcloud/packages/29.json
++++ b/pkgs/servers/nextcloud/packages/29.json
+@@ -269,6 +269,16 @@
+       "agpl"
+     ]
+   },
++  "quota_warning": {
++    "hash": "sha256-hQpbARBAKYakjwp/LGYMIFhjVRxqfQj36x6QF8HIfEA=",
++    "url": "https://github.com/nextcloud-releases/quota_warning/releases/download/v1.20.0/quota_warning-v1.20.0.tar.gz",
++    "version": "1.20.0",
++    "description": "This app sends notifications to users when they reached 85, 90 and 95% of their quota (checked once a day).\nIn addition an email can be sent to the users. The three percentages can be changed in the admin settings.\nIt is also possible to have a link in the email and the notification for upsell options.",
++    "homepage": "https://github.com/nextcloud/quota_warning",
++    "licenses": [
++      "agpl"
++    ]
++  },
+   "registration": {
+     "hash": "sha256-LHrs6kCawIj7Te/OftUOEw8khgGnAP0nm9y/JaP8KkE=",
+     "url": "https://github.com/nextcloud-releases/registration/releases/download/v2.5.0/registration-v2.5.0.tar.gz",
+diff --git a/pkgs/servers/nextcloud/packages/30.json b/pkgs/servers/nextcloud/packages/30.json
+index d98bbf4de300..e31713a78c7b 100644
+--- a/pkgs/servers/nextcloud/packages/30.json
++++ b/pkgs/servers/nextcloud/packages/30.json
+@@ -269,6 +269,16 @@
+       "agpl"
+     ]
+   },
++  "quota_warning": {
++    "hash": "sha256-hQpbARBAKYakjwp/LGYMIFhjVRxqfQj36x6QF8HIfEA=",
++    "url": "https://github.com/nextcloud-releases/quota_warning/releases/download/v1.20.0/quota_warning-v1.20.0.tar.gz",
++    "version": "1.20.0",
++    "description": "This app sends notifications to users when they reached 85, 90 and 95% of their quota (checked once a day).\nIn addition an email can be sent to the users. The three percentages can be changed in the admin settings.\nIt is also possible to have a link in the email and the notification for upsell options.",
++    "homepage": "https://github.com/nextcloud/quota_warning",
++    "licenses": [
++      "agpl"
++    ]
++  },
+   "registration": {
+     "hash": "sha256-LHrs6kCawIj7Te/OftUOEw8khgGnAP0nm9y/JaP8KkE=",
+     "url": "https://github.com/nextcloud-releases/registration/releases/download/v2.5.0/registration-v2.5.0.tar.gz",
+diff --git a/pkgs/servers/nextcloud/packages/nextcloud-apps.json b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
+index 31b44e1143ff..ef84ba4d5037 100644
+--- a/pkgs/servers/nextcloud/packages/nextcloud-apps.json
++++ b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
+@@ -27,6 +27,7 @@
+ , "phonetrack": "agpl3Plus"
+ , "polls": "agpl3Plus"
+ , "previewgenerator": "agpl3Plus"
++, "quota_warning": "agpl3Plus"
+ , "qownnotesapi": "agpl3Plus"
+ , "registration": "agpl3Plus"
+ , "richdocuments": "agpl3Only"

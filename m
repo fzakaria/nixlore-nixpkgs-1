@@ -1,22 +1,33 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify-player: 0.20.3 -> 0.20.4
-Date: Thu, 06 Feb 2025 17:31:48 +0000
-Message-ID: <377530.rc1945153534@nixpkgs.nixlore.dev>
-In-Reply-To: <377530.patch.ab315b1b0cb3@nixpkgs.nixlore.dev>
-References: <377530@nixpkgs.nixlore.dev> <377530.patch.ab315b1b0cb3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatgpt: init at 1.2025.014
+Date: Thu, 06 Feb 2025 17:34:55 +0000
+Message-ID: <377423.c2640553214@nixpkgs.nixlore.dev>
+In-Reply-To: <377423@nixpkgs.nixlore.dev>
+References: <377423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377530#discussion_r1945153534
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377423#issuecomment-2640553214
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spotify-player/package.nix b/pkgs/by-name/sp/spotify-player/package.nix
-> @@ -75,6 +75,7 @@ rustPlatform.buildRustPackage rec {
->        dbus
->        fontconfig
->      ]
-> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.apple_sdk.frameworks.Cocoa ]
+## `nixpkgs-review` result
 
-This is already included in the darwin stdenv.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377423`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- chatgpt
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- chatgpt

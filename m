@@ -1,70 +1,108 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.types-greenlet: init at 3.1.0.20241221
-Date: Thu, 06 Feb 2025 21:02:31 +0000
-Message-ID: <379908.patch.12147fbbc666@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.sqlalchemy: 2.0.37 -> 2.0.38
+Date: Thu, 06 Feb 2025 21:02:32 +0000
+Message-ID: <379908.patch.706eb97de9da@nixpkgs.nixlore.dev>
 In-Reply-To: <379908@nixpkgs.nixlore.dev>
 References: <379908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379908/commits/12147fbbc666d918a3e1df36be396fca37946424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379908/commits/706eb97de9da1b73f68a9d47fb6469aa7db2dc99
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_2_0_38
 ---
- .../python-modules/types-greenlet/default.nix | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/types-greenlet/default.nix
+ .../python-modules/sqlalchemy/default.nix     | 33 +++++++++----------
+ 1 file changed, 16 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/types-greenlet/default.nix b/pkgs/development/python-modules/types-greenlet/default.nix
-new file mode 100644
-index 000000000000..b5cf7e5d0a4a
---- /dev/null
-+++ b/pkgs/development/python-modules/types-greenlet/default.nix
-@@ -0,0 +1,31 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "types-greenlet";
-+  version = "3.1.0.20241221";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    pname = "types_greenlet";
-+    inherit version;
-+    hash = "sha256-e89X9T4QNsmsuULqh793bDmZXmM1ekUCVB7r5dsLWJc=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "greenlet-stubs" ];
-+
-+  meta = {
-+    description = "Typing stubs for greenlet";
-+    homepage = "https://github.com/python/typeshed";
-+    license = lib.licenses.asl20;
-+    maintainers = [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7e557091f1da..02ffcd8ffbd2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17531,6 +17531,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
+index 44a129176dfe..fff3fe067247 100644
+--- a/pkgs/development/python-modules/sqlalchemy/default.nix
++++ b/pkgs/development/python-modules/sqlalchemy/default.nix
+@@ -15,6 +15,7 @@
  
-   types-futures = callPackage ../development/python-modules/types-futures { };
+   # optionals
+   aiomysql,
++  # TODO: aioodbc
+   aiosqlite,
+   asyncmy,
+   asyncpg,
+@@ -28,10 +29,11 @@
+   psycopg,
+   psycopg2,
+   psycopg2cffi,
+-  # TODO: pymssql
++  pymssql,
+   pymysql,
+   pyodbc,
+-  # TODO: sqlcipher3
++  sqlcipher3,
++  types-greenlet,
  
-+  types-greenlet = callPackage ../development/python-modules/types-greenlet { };
-+
-   types-html5lib = callPackage ../development/python-modules/types-html5lib { };
+   # tests
+   mock,
+@@ -41,7 +43,7 @@
  
-   types-ipaddress = callPackage ../development/python-modules/types-ipaddress { };
+ buildPythonPackage rec {
+   pname = "sqlalchemy";
+-  version = "2.0.37";
++  version = "2.0.38";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -50,27 +52,28 @@ buildPythonPackage rec {
+     owner = "sqlalchemy";
+     repo = "sqlalchemy";
+     tag = "rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
+-    hash = "sha256-KyYENF0c+Ki3k0Ba8v0quY86Jqi6EN3d0onHmzFnSOw=";
++    hash = "sha256-If4PEBD67pm0fs1TZkJTKNuFPRfc6SxIEm94ymyDvow=";
+   };
+ 
+   postPatch = ''
+     sed -i '/tag_build = dev/d' setup.cfg
+   '';
+ 
+-  nativeBuildInputs = [ setuptools ] ++ lib.optionals (!isPyPy) [ cython ];
++  build-system = [ setuptools ] ++ lib.optionals (!isPyPy) [ cython ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     greenlet
+     typing-extensions
+   ];
+ 
+   optional-dependencies = lib.fix (self: {
+     asyncio = [ greenlet ];
+-    mypy = [ mypy ];
+-    mssql = [ pyodbc ];
+-    mssql_pymysql = [
+-      # TODO: pymssql
++    mypy = [
++      mypy
++      types-greenlet
+     ];
++    mssql = [ pyodbc ];
++    mssql_pymysql = [ pymssql ];
+     mssql_pyodbc = [ pyodbc ];
+     mysql = [ mysqlclient ];
+     mysql_connector = [ mysql-connector ];
+@@ -86,14 +89,10 @@ buildPythonPackage rec {
+     postgresql_psycopgbinary = [ psycopg ];
+     pymysql = [ pymysql ];
+     aiomysql = [ aiomysql ] ++ self.asyncio;
++    # TODO: aioodbc
+     asyncmy = [ asyncmy ] ++ self.asyncio;
+-    aiosqlite = [
+-      aiosqlite
+-      typing-extensions
+-    ] ++ self.asyncio;
+-    sqlcipher = [
+-      # TODO: sqlcipher3
+-    ];
++    aiosqlite = [ aiosqlite ] ++ self.asyncio;
++    sqlcipher = [ sqlcipher3 ];
+   });
+ 
+   nativeCheckInputs = [

@@ -1,17 +1,27 @@
-From: "raj-magesh" <raj-magesh@users.noreply.github.com>
+From: "wenjinnn" <wenjinnn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: open-webui: python3.12-torch is marked as broken, refusing to evaluate.
-Date: Thu, 06 Feb 2025 01:51:33 +0000
-Message-ID: <379354.c2638514366@nixpkgs.nixlore.dev>
-In-Reply-To: <379354@nixpkgs.nixlore.dev>
-References: <379354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rofi-network-manager: init at 2024-09-03
+Date: Thu, 06 Feb 2025 02:22:03 +0000
+Message-ID: <379331.rc1943982817@nixpkgs.nixlore.dev>
+In-Reply-To: <379331.rc1943520089@nixpkgs.nixlore.dev>
+References: <379331@nixpkgs.nixlore.dev> <379331.rc1943520089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379354#issuecomment-2638514366
-X-GitHub-Login: raj-magesh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379331#discussion_r1943982817
+X-GitHub-Login: wenjinnn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to run this with `nixpkgs.config.rocmSupport = true;` and I'm getting the same error: `Package ‘python3.12-torch-2.5.1’ in /nix/store/k8nkf470zpidpa5nh76lh2x6rxfzpwa4-source/pkgs/development/python-modules/torch/default.nix:667 is marked as broken, refusing to evaluate.` 
+> diff --git a/pkgs/by-name/ro/rofi-network-manager/package.nix b/pkgs/by-name/ro/rofi-network-manager/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    install -Dm 0755 network-manager.sh $out/bin/rofi-network-manager
+> +  '';
+> +
+> +  wrapperPath = lib.makeBinPath (
+> +    [
+> +      coreutils
+> +      libnotify
+> +      sudo
 
-@khaneliman Do you expect that [this draft PR](https://github.com/NixOS/nixpkgs/pull/367695) which packages `rocmPackages.hipblaslt` will unbreak it?
+Thanks for point that out. Resolve it by replacing `sudo` in the source code with `/run/wrappers/bin/sudo`

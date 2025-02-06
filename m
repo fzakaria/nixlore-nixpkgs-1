@@ -1,49 +1,26 @@
-From: "Spatenheinz" <Spatenheinz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-build fails with `infinite recursion` on _module.args used as conditional in submodule.
-Date: Thu, 06 Feb 2025 15:57:18 +0000
-Message-ID: <379855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spatialite_tools: fix build
+Date: Thu, 06 Feb 2025 15:58:45 +0000
+Message-ID: <379785.rc1944985303@nixpkgs.nixlore.dev>
+In-Reply-To: <379785.patch.dc9a868cc144@nixpkgs.nixlore.dev>
+References: <379785@nixpkgs.nixlore.dev> <379785.patch.dc9a868cc144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379855
-X-GitHub-Login: Spatenheinz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379785#discussion_r1944985303
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/by-name/sp/spatialite_tools/package.nix b/pkgs/by-name/sp/spatialite_tools/package.nix
+> @@ -41,7 +42,14 @@ stdenv.mkDerivation rec {
+>      proj
+>      readosm
+>      sqlite
+> -  ];
+> +  ] ++ lib.optional stdenv.hostPlatform.isDarwin libiconv;
 
-If i define a nixos configuration like:
-
-```
-# configuration.nix
-{ config, lib, pkgs, ... }:
-
-{
-  _module.args = {
-    test = "1";
-  };
-
-  imports = [
-    ./mod.nix
+```suggestion
   ];
-}
-# mod.nix
-{ config, lib, pkgs, test, ... }:
-
-if test == "1" then
-{
-
-  environment.variables = {
-    "ENV_NOT_WORKING" = test;
-  };
-
-} else {}
 ```
-
-What this example showcases is the usage of an argument defined in `_module.args` in a conditional. This gives an error of infinite recursion encounted. Can be run  via `nixos-rebuild build-vm -I nixos-config=./configuration.nix`. 
-
-I am unsure if it is not allowed to use if-then-else like this, but AFAICT it should be an expression like any other that evaluates to an attribute set. so it should be a valid module definition.
-
-To me it is especially weird that it fails with an infinite recursion error. But It must be related to how _modules.args are handled.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/379855
+This is not needed. It is provided automatically on darwin now.

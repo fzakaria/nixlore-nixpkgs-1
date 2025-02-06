@@ -1,25 +1,53 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312.python-on-whales: Fix Pydantic dependency check
-Date: Thu, 06 Feb 2025 22:28:42 +0000
-Message-ID: <379907.rc1945563953@nixpkgs.nixlore.dev>
-In-Reply-To: <379907.patch.61a076dafcdc@nixpkgs.nixlore.dev>
-References: <379907@nixpkgs.nixlore.dev> <379907.patch.61a076dafcdc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.scmrepo: adjust inputs
+Date: Thu, 06 Feb 2025 22:32:25 +0000
+Message-ID: <379936.c2641274024@nixpkgs.nixlore.dev>
+In-Reply-To: <379936@nixpkgs.nixlore.dev>
+References: <379936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379907#discussion_r1945563953
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379936#issuecomment-2641274024
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-on-whales/default.nix b/pkgs/development/python-modules/python-on-whales/default.nix
-> @@ -24,6 +24,12 @@ buildPythonPackage rec {
->      hash = "sha256-JjzBFVgPNnU0q5hL+RZJMs3WxbeZbBKyvsV6clUFjpE=";
->    };
-> 
-> +  # pythonRuntimeDepsCheck evaluates the more complex expression to 1.10.16 (!) and fails
-> +  configurePhase = ''
-> +    substituteInPlace requirements.txt \
-> +      --replace "pydantic>=2,<3,!=2.0.*" "pydantic>=2.10.0,<3"
+## `nixpkgs-review` result
 
-Note `--replace-fail` is preferred to `--replace`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379936`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.dvc-gdrive
+- python312Packages.dvc-gdrive.dist
+
+  :x: 16 packages failed to build:
+
+- dvc (python312Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python312Packages.dvc.dist)
+- python312Packages.dvc-hdfs
+- python312Packages.dvc-hdfs.dist
+- python312Packages.dvclive
+- python312Packages.dvclive.dist
+- python312Packages.gto
+- python312Packages.gto.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python313Packages.gto
+- python313Packages.gto.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.scmrepo
+- python312Packages.scmrepo.dist
+- python313Packages.scmrepo
+- python313Packages.scmrepo.dist

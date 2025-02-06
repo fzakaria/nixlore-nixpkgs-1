@@ -1,15 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/96] home-assistant: 2025.1.4 -> 2025.2.0
-Date: Thu, 06 Feb 2025 18:08:55 +0000
-Message-ID: <379685.merged.1738865335@nixpkgs.nixlore.dev>
-In-Reply-To: <379685@nixpkgs.nixlore.dev>
-References: <379685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/gnome/gcr-ssh-agent: init
+Date: Thu, 06 Feb 2025 18:16:24 +0000
+Message-ID: <379731.rc1945210803@nixpkgs.nixlore.dev>
+In-Reply-To: <379731.rc1944583438@nixpkgs.nixlore.dev>
+References: <379731@nixpkgs.nixlore.dev> <379731.rc1944583438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379685
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#discussion_r1945210803
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bc83dc4b6944c6296104d1eabbca13241c017f6.
+> diff --git a/nixos/modules/services/desktops/gnome/gcr-ssh-agent.nix b/nixos/modules/services/desktops/gnome/gcr-ssh-agent.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    };
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    systemd.packages = [ pkgs.gcr_4 ];
+> +
+> +    environment.extraInit = ''
+> +      if [ -z "$SSH_AUTH_SOCK" -a -n "$XDG_RUNTIME_DIR" ]; then
+
+> However, after tests with another other DE/session manager (Cosmic), it did not seem to work because Cosmic's session manager does not pull environment variables from systemd. So we do need that extraInit line.
+
+That sounds to me like a bug in Cosmic packaging then.

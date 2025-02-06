@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lean4: from rev to tag
-Date: Thu, 06 Feb 2025 00:21:11 +0000
-Message-ID: <379518.merged.1738801271@nixpkgs.nixlore.dev>
-In-Reply-To: <379518@nixpkgs.nixlore.dev>
-References: <379518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iwe: init at 0.0.17
+Date: Thu, 06 Feb 2025 00:24:35 +0000
+Message-ID: <379477.rc1943861176@nixpkgs.nixlore.dev>
+In-Reply-To: <379477.patch.dde19949debe@nixpkgs.nixlore.dev>
+References: <379477@nixpkgs.nixlore.dev> <379477.patch.dde19949debe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379518
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379477#discussion_r1943861176
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6c5b2b731ab9fae53cc985efd63eb18e7c170a3.
+> diff --git a/pkgs/by-name/iw/iwe/package.nix b/pkgs/by-name/iw/iwe/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +}:
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "iwe";
+> +  version = "0.0.15";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "iwe-org";
+> +    repo = pname;
+
+```suggestion
+    repo = "iwe";
+```

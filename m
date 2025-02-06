@@ -1,23 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libjaylink: 0.3.1 -> 0.4
-Date: Thu, 06 Feb 2025 05:40:28 +0000
-Message-ID: <379195.rc1944129450@nixpkgs.nixlore.dev>
-In-Reply-To: <379195.rc1942291771@nixpkgs.nixlore.dev>
-References: <379195@nixpkgs.nixlore.dev> <379195.rc1942291771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgsl-analyzer: 0.8.1 -> 0.9.4
+Date: Thu, 06 Feb 2025 05:46:24 +0000
+Message-ID: <379484.c2638891270@nixpkgs.nixlore.dev>
+In-Reply-To: <379484@nixpkgs.nixlore.dev>
+References: <379484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379195#discussion_r1944129450
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379484#issuecomment-2638891270
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libjaylink/package.nix b/pkgs/by-name/li/libjaylink/package.nix
-> @@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
->    '';
->  
->    postInstall = ''
-> -    install -Dm644 contrib/99-libjaylink.rules $out/lib/udev/rules.d/libjaylink.rules
-> +    install -Dm644 contrib/60-libjaylink.rules $out/lib/udev/rules.d/libjaylink.rules
-
-Did you test that the udev rules work after this PR too? (Remove old rules and reboot.)
+@NixOS/nixpkgs-merge-bot merge

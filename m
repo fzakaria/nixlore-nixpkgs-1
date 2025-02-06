@@ -1,38 +1,126 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rdma-core: 55.0 -> 56.0
-Date: Thu, 06 Feb 2025 16:59:38 +0000
-Message-ID: <379867.patch.08a53c3dbb49@nixpkgs.nixlore.dev>
-In-Reply-To: <379867@nixpkgs.nixlore.dev>
-References: <379867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] duckdb: 1.1.3 -> 1.2.0
+Date: Thu, 06 Feb 2025 17:09:38 +0000
+Message-ID: <379866.c2640497230@nixpkgs.nixlore.dev>
+In-Reply-To: <379866@nixpkgs.nixlore.dev>
+References: <379866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379867/commits/08a53c3dbb49cea5f9d9ee4ad627031c79d29c46
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379866#issuecomment-2640497230
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rd/rdma-core/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/rd/rdma-core/package.nix b/pkgs/by-name/rd/rdma-core/package.nix
-index 815586b35ef8..13f277e64ffa 100644
---- a/pkgs/by-name/rd/rdma-core/package.nix
-+++ b/pkgs/by-name/rd/rdma-core/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rdma-core";
--  version = "55.0";
-+  version = "56.0";
- 
-   src = fetchFromGitHub {
-     owner = "linux-rdma";
-     repo = "rdma-core";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ZXs0yxwL00Kyp8b516sKslm4yvyQEm/UMtag2a2X+5c=";
-+    hash = "sha256-nzd7BDP72o0TsSTrCGT6HOF7td+3ex4/c68GdjIA6Bc=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379866`
+
+---
+### `x86_64-linux`
+
+  :x: 94 packages failed to build:
+
+- azure-cli-extensions.rdbms-connect
+- azure-cli-extensions.rdbms-connect.dist
+- harlequin
+- harlequin.dist
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- mycli
+- mycli.dist
+- private-gpt
+- private-gpt.dist
+- python312Packages.altair
+- python312Packages.altair.dist
+- python312Packages.dissect-cobaltstrike
+- python312Packages.dissect-cobaltstrike.dist
+- python312Packages.duckdb
+- python312Packages.duckdb-engine
+- python312Packages.duckdb-engine.dist
+- python312Packages.duckdb.dist
+- python312Packages.flow-record
+- python312Packages.flow-record.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
+- python312Packages.great-expectations
+- python312Packages.great-expectations.dist
+- python312Packages.ibis-framework
+- python312Packages.ibis-framework.dist
+- python312Packages.jupysql
+- python312Packages.jupysql.dist
+- python312Packages.lancedb
+- python312Packages.lancedb.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-duckdb.dist
+- python312Packages.langgraph.dist
+- python312Packages.narwhals
+- python312Packages.narwhals.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.pylance
+- python312Packages.pylance.dist
+- python312Packages.skops
+- python312Packages.skops.dist
+- python312Packages.sqlglot
+- python312Packages.sqlglot.dist
+- streamlit (python312Packages.streamlit)
+- streamlit.dist (python312Packages.streamlit.dist)
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- python312Packages.vega
+- python312Packages.vega.dist
+- python313Packages.acquire
+- python313Packages.acquire.dist
+- python313Packages.altair
+- python313Packages.altair.dist
+- python313Packages.dissect
+- python313Packages.dissect-cobaltstrike
+- python313Packages.dissect-cobaltstrike.dist
+- python313Packages.dissect-target
+- python313Packages.dissect-target.dist
+- python313Packages.dissect.dist
+- python313Packages.duckdb
+- python313Packages.duckdb-engine
+- python313Packages.duckdb-engine.dist
+- python313Packages.duckdb.dist
+- python313Packages.flow-record
+- python313Packages.flow-record.dist
+- python313Packages.gradio
+- python313Packages.gradio.dist
+- python313Packages.great-expectations
+- python313Packages.great-expectations.dist
+- python313Packages.ibis-framework
+- python313Packages.ibis-framework.dist
+- python313Packages.jupysql
+- python313Packages.jupysql.dist
+- python313Packages.lancedb
+- python313Packages.lancedb.dist
+- python313Packages.langgraph-checkpoint-duckdb
+- python313Packages.langgraph-checkpoint-duckdb.dist
+- python313Packages.marimo
+- python313Packages.marimo.dist
+- python313Packages.narwhals
+- python313Packages.narwhals.dist
+- python313Packages.pylance
+- python313Packages.pylance.dist
+- python313Packages.skops
+- python313Packages.skops.dist
+- python313Packages.sqlglot
+- python313Packages.sqlglot.dist
+- python313Packages.streamlit
+- python313Packages.streamlit.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- python313Packages.vega
+- python313Packages.vega.dist
+
+  :white_check_mark: 4 packages built:
+
+- duckdb
+- duckdb.dev
+- duckdb.lib
+- vimPlugins.nvim-dbee

@@ -1,12 +1,12 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glances: 4.3.0.6 -> 4.2.1
-Date: Thu, 06 Feb 2025 08:36:05 +0000
-Message-ID: <379784.c2639158639@nixpkgs.nixlore.dev>
+Date: Thu, 06 Feb 2025 08:36:24 +0000
+Message-ID: <379784.c2639159285@nixpkgs.nixlore.dev>
 In-Reply-To: <379784@nixpkgs.nixlore.dev>
 References: <379784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379784#issuecomment-2639158639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379784#issuecomment-2639159285
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,7 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 379784`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
   :white_check_mark: 2 packages built:
 

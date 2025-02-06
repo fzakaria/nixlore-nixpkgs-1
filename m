@@ -1,27 +1,15 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strip-ansi: init at unstable-2024-09-01
-Date: Thu, 06 Feb 2025 00:33:25 +0000
-Message-ID: <379684.rc1943866831@nixpkgs.nixlore.dev>
-In-Reply-To: <379684.rc1943844039@nixpkgs.nixlore.dev>
-References: <379684@nixpkgs.nixlore.dev> <379684.rc1943844039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playwright: 1.48.0 -> 1.50.0
+Date: Thu, 06 Feb 2025 00:37:39 +0000
+Message-ID: <379720.c2638346409@nixpkgs.nixlore.dev>
+In-Reply-To: <379720@nixpkgs.nixlore.dev>
+References: <379720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379684#discussion_r1943866831
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379720#issuecomment-2638346409
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/strip-ansi/package.nix b/pkgs/by-name/st/strip-ansi/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    homepage = "https://github.com/KSXGitHub/strip-ansi-cli";
-> +    description = "Strip ANSI escape sequences from text";
-> +    license = [ lib.licenses.mit ];
-> +    maintainers = [ lib.maintainers._9999years ];
-> +    mainProgram = "strip-ansi";
-> +  };
-> +
-> +  passthru.updateScript = nix-update-script { };
-
-...why, though? Is this a new style recommendation?
+see https://github.com/NixOS/nixpkgs/pull/358638, update doesn't seem straightforward

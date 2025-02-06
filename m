@@ -1,25 +1,25 @@
 From: "Patrick" <patrick@failmail.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] firefly-iii: 6.1.25 -> 6.2.4
-Date: Thu, 06 Feb 2025 16:38:28 +0000
-Message-ID: <379863.patch.c72a94cbed75@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] firefly-iii-data-importer: 1.5.7 -> 1.6.0
+Date: Thu, 06 Feb 2025 16:38:29 +0000
+Message-ID: <379863.patch.21fd8180b52e@nixpkgs.nixlore.dev>
 In-Reply-To: <379863@nixpkgs.nixlore.dev>
 References: <379863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379863/commits/c72a94cbed753a4b7893a33f8bf755f93d91b214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379863/commits/21fd8180b52e407c2e6eee4a2429ada1f7998c68
 X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fi/firefly-iii/package.nix | 22 +++++++++++-----------
+ .../fi/firefly-iii-data-importer/package.nix  | 22 +++++++++----------
  1 file changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
-index 22b3b9447dde..274e250b1540 100644
---- a/pkgs/by-name/fi/firefly-iii/package.nix
-+++ b/pkgs/by-name/fi/firefly-iii/package.nix
+diff --git a/pkgs/by-name/fi/firefly-iii-data-importer/package.nix b/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
+index 8917db34db95..8242ec2008ef 100644
+--- a/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
++++ b/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
 @@ -5,7 +5,7 @@
    nodejs,
    fetchNpmDeps,
@@ -28,21 +28,21 @@ index 22b3b9447dde..274e250b1540 100644
 +  php84,
    nixosTests,
    nix-update-script,
-   dataDir ? "/var/lib/firefly-iii",
+   dataDir ? "/var/lib/firefly-iii-data-importer",
 @@ -13,23 +13,23 @@
  
  stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "firefly-iii";
--  version = "6.1.25";
-+  version = "6.2.4";
+   pname = "firefly-iii-data-importer";
+-  version = "1.5.7";
++  version = "1.6.0";
  
    src = fetchFromGitHub {
      owner = "firefly-iii";
-     repo = "firefly-iii";
+     repo = "data-importer";
 -    rev = "v${finalAttrs.version}";
--    hash = "sha256-6DZwTk67bKvgB+Zf7aPakrWWYCAjkYggrRiaFKgsMkk=";
+-    hash = "sha256-CKDAPpDTTrBXPhfSQiBl/M42hOQi2KwpWDtEnlDwpuU=";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-IBf34RPpQUH3U0tl8ljJpL9of6QNDOTyBg7Hc1ae+W8=";
++    hash = "sha256-f/kvSQMA4w+wwD+hM6kGduV3AQmmYe2w5u3dhnJBS9s=";
    };
  
 -  buildInputs = [ php83 ];
@@ -63,14 +63,14 @@ index 22b3b9447dde..274e250b1540 100644
    composerStrictValidation = true;
    strictDeps = true;
  
--  vendorHash = "sha256-5uUjb5EPcoEBuFbWGb1EIC/U/VaSUsRp09S9COIx25E=";
-+  vendorHash = "sha256-LRcgWQPDLNCMbaJhaySDrcw95fXF4yVUc03SFnrteeM=";
+-  vendorHash = "sha256-larFTf64oPJi+XLMK6ZuLEN4P/CkGLojUJDE/gvu8UU=";
++  vendorHash = "sha256-Jn0H63VxIGjgVOT6yyXEhRdMWeIInMdv6mi5JQXp68Q=";
  
    npmDeps = fetchNpmDeps {
      inherit (finalAttrs) src;
      name = "${finalAttrs.pname}-npm-deps";
--    hash = "sha256-j49iltvW7xGOCV+FIB4f+ECfQo50U+wTugyaK9JGN3A=";
-+    hash = "sha256-K8zoX4UsD/hOpMZ5JCH3G9WBTUpJcXAertEaXaUGcys=";
+-    hash = "sha256-0xY9F/Bok2RQ1YWRr5fnENk3zB1WubnpT0Ldy+i618g=";
++    hash = "sha256-hUq5pp62K2XAnjU9QhQE+PogUSla9R1xG7beW4bgrV8=";
    };
  
 -  composerRepository = php83.mkComposerRepository {
@@ -78,12 +78,12 @@ index 22b3b9447dde..274e250b1540 100644
      inherit (finalAttrs)
        pname
        src
-@@ -65,7 +65,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -64,7 +64,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
    '';
  
    passthru = {
 -    phpPackage = php83;
 +    phpPackage = php84;
-     tests = nixosTests.firefly-iii;
+     tests = nixosTests.firefly-iii-data-importer;
      updateScript = nix-update-script { };
    };

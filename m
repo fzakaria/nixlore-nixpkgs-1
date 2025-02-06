@@ -1,48 +1,53 @@
-From: "squarepear" <squarepear@users.noreply.github.com>
+From: "Jeffrey Harmon" <contact@jeffreyharmon.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdtoolkit_4: 4.3.1 -> 4.3.3
-Date: Thu, 06 Feb 2025 04:42:26 +0000
-Message-ID: <379759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdtoolkit_4: 4.3.1 -> 4.3.3
+Date: Thu, 06 Feb 2025 04:42:27 +0000
+Message-ID: <379759.patch.594abb417db1@nixpkgs.nixlore.dev>
+In-Reply-To: <379759@nixpkgs.nixlore.dev>
+References: <379759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379759/commits/594abb417db1a338ef7618f8543c6727b75d49a3
 X-GitHub-Login: squarepear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Scony/godot-gdscript-toolkit/compare/4.3.1...4.3.3
-https://github.com/Scony/godot-gdscript-toolkit/blob/4.3.3/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gd/gdtoolkit_4/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379759
-base-commit: 982049a90421fb18ba3d785725d03435e775d5a4
+diff --git a/pkgs/by-name/gd/gdtoolkit_4/package.nix b/pkgs/by-name/gd/gdtoolkit_4/package.nix
+index 3c51104343c8..2c44701b0a67 100644
+--- a/pkgs/by-name/gd/gdtoolkit_4/package.nix
++++ b/pkgs/by-name/gd/gdtoolkit_4/package.nix
+@@ -12,12 +12,12 @@ let
+     packageOverrides = self: super: {
+       lark = super.lark.overridePythonAttrs (old: rec {
+         # gdtoolkit needs exactly this lark version
+-        version = "1.1.9";
++        version = "1.2.2";
+         src = fetchFromGitHub {
+           owner = "lark-parser";
+           repo = "lark";
+           rev = version;
+-          hash = "sha256-vDu+VPAXONY8J+A6oS7EiMeOMgzGms0nWpE+DKI1MVU=";
++          hash = "sha256-Dc7wbMBY8CSeP4JE3hBk5m1lwzmCnNTkVoLdIukRw1Q=";
+           fetchSubmodules = true;
+         };
+         patches = [ ];
+@@ -27,13 +27,13 @@ let
+ in
+ python.pkgs.buildPythonApplication rec {
+   pname = "gdtoolkit";
+-  version = "4.3.1";
++  version = "4.3.3";
+ 
+   src = fetchFromGitHub {
+     owner = "Scony";
+     repo = "godot-gdscript-toolkit";
+     tag = version;
+-    hash = "sha256-XK6s/WnbTzjCAtV8dbRPLe5olpKUglPLQdttRRMvX70=";
++    hash = "sha256-GS1bCDOKtdJkzgP3+CSWEUeHQ9lUcAHDT09QmPOOeVc=";
+   };
+ 
+   disabled = python.pythonOlder "3.7";

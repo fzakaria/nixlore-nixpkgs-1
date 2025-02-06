@@ -1,27 +1,15 @@
-From: "jflanglois" <jflanglois@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql/citus: fix syscall filter and add test
-Date: Thu, 06 Feb 2025 20:50:10 +0000
-Message-ID: <379769.rc1945416626@nixpkgs.nixlore.dev>
-In-Reply-To: <379769.rc1945386286@nixpkgs.nixlore.dev>
-References: <379769@nixpkgs.nixlore.dev> <379769.rc1945386286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coturn: don't install examples due to broken symlinks
+Date: Thu, 06 Feb 2025 20:53:05 +0000
+Message-ID: <379889.r2599901665@nixpkgs.nixlore.dev>
+In-Reply-To: <379889@nixpkgs.nixlore.dev>
+References: <379889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379769#discussion_r1945416626
-X-GitHub-Login: jflanglois
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379889#pullrequestreview-2599901665
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/postgresql/citus.nix b/nixos/tests/postgresql/citus.nix
-> @@ -0,0 +1,165 @@
-> [...]
-> +lib.dontRecurseIntoAttrs (
-> +  lib.concatMapAttrs (n: p: { ${n} = makeTestFor p; }) (
-> +    lib.filterAttrs (_: p: !p.pkgs.citus.meta.broken) pkgs.postgresqlVersions
-> +  )
-> +  // {
-> +    passthru.override = p: makeTestFor p;
-> +  }
-> +)
-
-@wolfgangwalther looks like that wasn't merged into `master` yet. Are you suggesting I rebase this onto `staging`?
+I don't think this is the correct solution. The broken symlinks are in `share/examples`. I think we should either remove the broken symlinks (e.g. replace with empty files?) or maybe even the full examples directory?

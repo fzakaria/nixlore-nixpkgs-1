@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wattmto" <wattmto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mike: unstable-2023-05-06 -> 2.1.3
-Date: Thu, 06 Feb 2025 13:19:55 +0000
-Message-ID: <377110.r2598654516@nixpkgs.nixlore.dev>
-In-Reply-To: <377110@nixpkgs.nixlore.dev>
-References: <377110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatgpt: init at 1.2025.014
+Date: Thu, 06 Feb 2025 13:53:45 +0000
+Message-ID: <377423.c2639893874@nixpkgs.nixlore.dev>
+In-Reply-To: <377423@nixpkgs.nixlore.dev>
+References: <377423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377110#pullrequestreview-2598654516
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377423#issuecomment-2639893874
+X-GitHub-Login: wattmto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@ofborg eval

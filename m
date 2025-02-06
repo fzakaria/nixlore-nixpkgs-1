@@ -1,17 +1,16 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnf5: 5.2.9.0 -> 5.2.10.0
-Date: Thu, 06 Feb 2025 17:31:27 +0000
-Message-ID: <379817.r2599424559@nixpkgs.nixlore.dev>
-In-Reply-To: <379817@nixpkgs.nixlore.dev>
-References: <379817@nixpkgs.nixlore.dev>
+Subject: Re: nixos/hyprland: xdg-open not working
+Date: Thu, 06 Feb 2025 17:32:03 +0000
+Message-ID: <379873.c2640547151@nixpkgs.nixlore.dev>
+In-Reply-To: <379873@nixpkgs.nixlore.dev>
+References: <379873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379817#pullrequestreview-2599424559
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379873#issuecomment-2640547151
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: msanft <msanft@users.noreply.github.com>
+Are the portal services started?
+Also, are you using the finnicky [xdgOpenUsePortal](https://search.nixos.org/options?channel=24.11&show=xdg.portal.xdgOpenUsePortal&from=0&size=50&sort=relevance&type=packages&query=xdg.portal.)?

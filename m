@@ -1,49 +1,71 @@
 From: "RoGreat" <roguegreat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] maintainers: add RoGreat
-Date: Thu, 06 Feb 2025 08:29:11 +0000
-Message-ID: <379786.patch.dd8b25abd71a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] goverlay: qt6Packages
+Date: Thu, 06 Feb 2025 08:29:12 +0000
+Message-ID: <379786.patch.eb845bbbd29f@nixpkgs.nixlore.dev>
 In-Reply-To: <379786@nixpkgs.nixlore.dev>
 References: <379786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379786/commits/dd8b25abd71a7d0813d8da446ca00fe3c0fd3480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379786/commits/eb845bbbd29ff2f05f8a47f51304dfaa834f959e
 X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix      | 6 ++++++
- pkgs/by-name/go/goverlay/package.nix | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ pkgs/by-name/go/goverlay/package.nix | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 5570d588f74a..b8f67fd8ffd4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19948,6 +19948,12 @@
-     githubId = 69053978;
-     name = "rogarb";
-   };
-+  RoGreat = {
-+    email = "roguegreat@gmail.com";
-+    github = "RoGreat";
-+    githubId = 64620440;
-+    name = "RoGreat";
-+  };
-   rohanssrao = {
-     email = "rohanssrao@gmail.com";
-     github = "rohanssrao";
 diff --git a/pkgs/by-name/go/goverlay/package.nix b/pkgs/by-name/go/goverlay/package.nix
-index b59d5de8ac3c..ad6550692c68 100644
+index ad6550692c68..db9051fe10b4 100644
 --- a/pkgs/by-name/go/goverlay/package.nix
 +++ b/pkgs/by-name/go/goverlay/package.nix
-@@ -101,7 +101,7 @@ stdenv.mkDerivation rec {
-     description = "Opensource project that aims to create a Graphical UI to help manage Linux overlays";
-     homepage = "https://github.com/benjamimgois/goverlay";
-     license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ RoGreat ];
-     platforms = platforms.linux;
-     mainProgram = "goverlay";
-   };
+@@ -12,17 +12,15 @@
+   libGL,
+   libGLU,
+   libnotify,
+-  libqtpas,
+   libX11,
+   nix-update-script,
+   polkit,
+   procps,
+-  qt6,
++  qt6Packages,
+   systemd,
+   util-linux,
+   vulkan-tools,
+   which,
+-  wrapQtAppsHook,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -54,15 +52,15 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     fpc
+     lazarus-qt6
+-    wrapQtAppsHook
++    qt6Packages.wrapQtAppsHook
+   ];
+ 
+   buildInputs = [
+     libGL
+     libGLU
+-    libqtpas
++    qt6Packages.libqtpas
+     libX11
+-    qt6.qtbase
++    qt6Packages.qtbase
+   ];
+ 
+   NIX_LDFLAGS = "-lGLU -rpath ${lib.makeLibraryPath buildInputs}";
+@@ -89,10 +87,6 @@ stdenv.mkDerivation rec {
+         which
+       ]
+     }"
+-
+-    # Force xcb since libqt5pas doesn't support Wayland
+-    # See https://github.com/benjamimgois/goverlay/issues/107
+-    "--set QT_QPA_PLATFORM xcb"
+   ];
+ 
+   passthru.updateScript = nix-update-script { };

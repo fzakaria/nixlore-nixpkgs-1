@@ -1,11 +1,11 @@
-From: "Arya-Elfren" <Arya-Elfren@users.noreply.github.com>
+From: "farnoy" <farnoy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: multi2sim
-Date: Thu, 06 Feb 2025 14:53:42 +0000
-Message-ID: <379849@nixpkgs.nixlore.dev>
+Subject: nixos/zwave-js-ui: SystemCallFilter too restrictive
+Date: Thu, 06 Feb 2025 14:53:56 +0000
+Message-ID: <379850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379849
-X-GitHub-Login: Arya-Elfren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379850
+X-GitHub-Login: farnoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -14,46 +14,78 @@ Content-Transfer-Encoding: 8bit
 
 - Unstable (25.05)
 
-### Describe the package
+### Describe the bug
 
-Computer architects constantly seek to design faster, more powerful, and more power-efficient Central Processing Units (CPUs) and Graphics Processing Units (GPUs). But manufacturing a new design is a long and expensive process that relies on a previous verification for correctness and feasibility.
+My zwave-js-ui crashes with SIGSYS, I think in fchown?
 
-Multi2Sim is a simulator of CPUs and GPUs, used to test and validate new hardware designs before they are physically manufactured. By running a set of standard benchmarks on Multi2Sim, a computer architect can verify whether a proposed alternative design is correct, and what its relative performance is over existing designs.
+workaround is `systemd.services.zwave-js-ui.serviceConfig.SystemCallFilter = lib.mkForce [];`
 
-### Upstream homepage
+### Steps to reproduce
 
-http://www.multi2sim.org/
+1. start up zwave-js-ui
+2. Configure a device
+3. Crashes immediately and after every startup (now that it's configured to use a device)
 
-### Source URL
+### Expected behaviour
 
-https://github.com/Multi2Sim/multi2sim or download a tagged release from their home page
+Not to crash and for the server to keep running
 
-### License
+### Screenshots
 
-GPL-3.0
+_No response_
 
-### Platforms
+### Relevant log output
 
-x86_64-linux
+```console
+Message: Process 82653 (node) of user 64428 dumped core.
+                
+                Module libgcc_s.so.1 without build-id.
+                Module libstdc++.so.6 without build-id.
+                Module libicudata.so.74 without build-id.
+                Module libicuuc.so.74 without build-id.
+                Module libicui18n.so.74 without build-id.
+                Module libz.so.1 without build-id.
+                Module node without build-id.
+                Stack trace of thread 82672:
+                #0  0x00007f61a8d07dcb fchown (libc.so.6 + 0x107dcb)
+                #1  0x00007f61ac3050c0 uv__fs_copyfile (libuv.so.1 + 0x150c0)
+                #2  0x00007f61ac30589a uv__fs_work (libuv.so.1 + 0x1589a)
+                #3  0x00007f61ac2fc8c5 worker (libuv.so.1 + 0xc8c5)
+                #4  0x00007f61a8c96a72 start_thread (libc.so.6 + 0x96a72)
+                #5  0x00007f61a8d1a014 __clone (libc.so.6 + 0x11a014)
+```
 
 ### Additional context
 
-For some reason when building this myself it wouldn't build unless I made the following change to `src/arch/southern-islands/emulator/WorkItemIsa.cc`.
-```diff
-<       else if (isnan(fvalue) || fvalue == 0.0f || fvalue == -0.0f)
->       else if (std::isnan(fvalue) || fvalue == 0.0f || fvalue == -0.0f)
-```
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.13.1, NixOS, 24.11 (Vicuna), 24.11.20250206.f5a32fa`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - channels(root): `"home-manager, nixos"`
+ - channels(kuba): `"home-manager, nixpkgs"`
+ - nixpkgs: `/nix/store/lap5laq2kl6ncr4jqa28inp6xqqq8kcw-source`
+
+
+### Notify maintainers
+
+@cdombroski 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
 ### I assert that this issue is relevant for Nixpkgs
 
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
 - [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-### For this package's maintainers:
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
----
+### Is this issue important to you?
 
 Add a :+1: [reaction] to [issues you find important].
 
@@ -61,4 +93,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/379849
+GitHub: https://github.com/NixOS/nixpkgs/issues/379850

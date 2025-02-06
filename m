@@ -1,16 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] byedpi: 0.16 -> 0.16.4
-Date: Thu, 06 Feb 2025 19:21:20 +0000
-Message-ID: <379473.c2640785962@nixpkgs.nixlore.dev>
-In-Reply-To: <379473@nixpkgs.nixlore.dev>
-References: <379473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.langchain-tests: 0.3.8 -> 0.3.33
+Date: Thu, 06 Feb 2025 19:45:53 +0000
+Message-ID: <379090.rc1945328128@nixpkgs.nixlore.dev>
+In-Reply-To: <379090.rc1941285639@nixpkgs.nixlore.dev>
+References: <379090@nixpkgs.nixlore.dev> <379090.rc1941285639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379473#issuecomment-2640785962
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379090#discussion_r1945328128
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@averyanalex merge not possible, check suite failed: 
-Check suite GitHub Actions has the state: failure
+> diff --git a/pkgs/development/python-modules/langchain-tests/default.nix b/pkgs/development/python-modules/langchain-tests/default.nix
+> @@ -23,14 +23,14 @@
+> [...]
+>    pyproject = true;
+>  
+>    src = fetchFromGitHub {
+>      owner = "langchain-ai";
+>      repo = "langchain";
+> -    tag = "langchain-tests==${version}";
+> -    hash = "sha256-IZJo4EZFVKinBQdacM5xQ8ip3qTB64eqwZ9n+Z5mzWY=";
+> +    tag = "langchain-core==${version}";
+
+Bug:  #379898

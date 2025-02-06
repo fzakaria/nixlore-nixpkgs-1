@@ -1,27 +1,29 @@
-From: "jflanglois" <jflanglois@users.noreply.github.com>
+From: "nezia1" <nezia1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql/citus: fix syscall filter and add test
-Date: Thu, 06 Feb 2025 23:13:14 +0000
-Message-ID: <379769.rc1945601078@nixpkgs.nixlore.dev>
-In-Reply-To: <379769.rc1945386286@nixpkgs.nixlore.dev>
-References: <379769@nixpkgs.nixlore.dev> <379769.rc1945386286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/gnome/gcr-ssh-agent: init
+Date: Thu, 06 Feb 2025 23:19:59 +0000
+Message-ID: <379731.rc1945605974@nixpkgs.nixlore.dev>
+In-Reply-To: <379731.rc1944583438@nixpkgs.nixlore.dev>
+References: <379731@nixpkgs.nixlore.dev> <379731.rc1944583438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379769#discussion_r1945601078
-X-GitHub-Login: jflanglois
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#discussion_r1945605974
+X-GitHub-Login: nezia1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/postgresql/citus.nix b/nixos/tests/postgresql/citus.nix
-> @@ -0,0 +1,165 @@
+> diff --git a/nixos/modules/services/desktops/gnome/gcr-ssh-agent.nix b/nixos/modules/services/desktops/gnome/gcr-ssh-agent.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +lib.dontRecurseIntoAttrs (
-> +  lib.concatMapAttrs (n: p: { ${n} = makeTestFor p; }) (
-> +    lib.filterAttrs (_: p: !p.pkgs.citus.meta.broken) pkgs.postgresqlVersions
-> +  )
-> +  // {
-> +    passthru.override = p: makeTestFor p;
-> +  }
-> +)
+> +    };
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    systemd.packages = [ pkgs.gcr_4 ];
+> +
+> +    environment.extraInit = ''
+> +      if [ -z "$SSH_AUTH_SOCK" -a -n "$XDG_RUNTIME_DIR" ]; then
 
-Nevermind, it makes sense to be on `staging`. I rebased and switched to `genTests`.
+I would also like to point out that, having tested running Hyprland without the use of a systemd wrapper (and having my session variables set in `environment.d`), all of the variables set there were empty in my terminal emulator (spawned with the compositor itself).
+
+I don't think we can ensure that this will be set on **every** DE, and even less more barebones compositors, considering most of them don't spawn applications using systemd. This is where the `/etc/profile` variable sourcing would come in handy, and allow for full coverage of environments that do not import user environment.

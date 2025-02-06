@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bicep: 0.32.4 -> 0.33.93
-Date: Thu, 06 Feb 2025 13:16:17 +0000
-Message-ID: <376909.c2639802528@nixpkgs.nixlore.dev>
-In-Reply-To: <376909@nixpkgs.nixlore.dev>
-References: <376909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mkdocs-glightbox: init at 0.4.0
+Date: Thu, 06 Feb 2025 13:20:03 +0000
+Message-ID: <376757.c2639811383@nixpkgs.nixlore.dev>
+In-Reply-To: <376757@nixpkgs.nixlore.dev>
+References: <376757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376909#issuecomment-2639802528
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376757#issuecomment-2639811383
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I actually have a arm64-linux and `nix run nixpkgs/nixos-unstable#bicep -- --version` is not broken so we need to figure out why this is breaking then
+Server Error

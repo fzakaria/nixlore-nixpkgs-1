@@ -1,15 +1,25 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: 0.101.0 -> 0.102.0
-Date: Thu, 06 Feb 2025 22:36:44 +0000
-Message-ID: <379625.closed.1738881404@nixpkgs.nixlore.dev>
-In-Reply-To: <379625@nixpkgs.nixlore.dev>
-References: <379625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312.python-on-whales: Fix Pydantic dependency check
+Date: Thu, 06 Feb 2025 22:38:30 +0000
+Message-ID: <379907.rc1945572242@nixpkgs.nixlore.dev>
+In-Reply-To: <379907.rc1945563953@nixpkgs.nixlore.dev>
+References: <379907@nixpkgs.nixlore.dev> <379907.rc1945563953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379625
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379907#discussion_r1945572242
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/python-on-whales/default.nix b/pkgs/development/python-modules/python-on-whales/default.nix
+> @@ -24,6 +24,12 @@ buildPythonPackage rec {
+>      hash = "sha256-JjzBFVgPNnU0q5hL+RZJMs3WxbeZbBKyvsV6clUFjpE=";
+>    };
+> 
+> +  # pythonRuntimeDepsCheck evaluates the more complex expression to 1.10.16 (!) and fails
+> +  configurePhase = ''
+> +    substituteInPlace requirements.txt \
+> +      --replace "pydantic>=2,<3,!=2.0.*" "pydantic>=2.10.0,<3"
+
+Done. Good to know.

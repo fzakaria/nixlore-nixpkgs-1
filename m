@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyenphase: 1.23.0 -> 1.23.1
-Date: Thu, 06 Feb 2025 21:23:34 +0000
-Message-ID: <379753.merged.1738877014@nixpkgs.nixlore.dev>
-In-Reply-To: <379753@nixpkgs.nixlore.dev>
-References: <379753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] garnet: 1.0.53 -> 1.0.54
+Date: Thu, 06 Feb 2025 21:24:07 +0000
+Message-ID: <379747.merged.1738877047@nixpkgs.nixlore.dev>
+In-Reply-To: <379747@nixpkgs.nixlore.dev>
+References: <379747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379747
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec76b7d2215798176437dd8a87e89781df0cc6a8.
+Merged into release-24.11 as 55fab88cacd0a1d951a21e51bee5992179482e6d.

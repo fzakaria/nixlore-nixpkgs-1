@@ -1,66 +1,62 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.rapidocr-onnxruntime: unbreak, recreate the patch
-Date: Thu, 06 Feb 2025 12:24:42 +0000
-Message-ID: <379820.patch.9ea2a1de240a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.youtube-transcript-api: unbreak, switch to poetry, add missing dependencies
+Date: Thu, 06 Feb 2025 12:24:43 +0000
+Message-ID: <379820.patch.d227d8481567@nixpkgs.nixlore.dev>
 In-Reply-To: <379820@nixpkgs.nixlore.dev>
 References: <379820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379820/commits/9ea2a1de240a92529d6b481c22513676cadf1db2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379820/commits/d227d84815671fa1cec347d33e956df1300a8bfb
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../setup-py-override-version-checking.patch  | 27 ++++++++++---------
- 1 file changed, 14 insertions(+), 13 deletions(-)
+ .../youtube-transcript-api/default.nix          | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rapidocr-onnxruntime/setup-py-override-version-checking.patch b/pkgs/development/python-modules/rapidocr-onnxruntime/setup-py-override-version-checking.patch
-index 227618c2a60c..3800ded38c6a 100644
---- a/pkgs/development/python-modules/rapidocr-onnxruntime/setup-py-override-version-checking.patch
-+++ b/pkgs/development/python-modules/rapidocr-onnxruntime/setup-py-override-version-checking.patch
-@@ -1,22 +1,23 @@
--diff --git a/setup_onnxruntime.py b/setup_onnxruntime.py
--index cd698d1..c6e8a33 100644
----- a/setup_onnxruntime.py
--+++ b/setup_onnxruntime.py
-+diff --git i/setup_onnxruntime.py w/setup_onnxruntime.py
-+index e9572e9..f5f3b32 100644
-+--- i/setup_onnxruntime.py
-++++ w/setup_onnxruntime.py
- @@ -6,7 +6,6 @@ from pathlib import Path
-  from typing import List, Union
-- 
+diff --git a/pkgs/development/python-modules/youtube-transcript-api/default.nix b/pkgs/development/python-modules/youtube-transcript-api/default.nix
+index a26d5f9ca60b..80c913d9f130 100644
+--- a/pkgs/development/python-modules/youtube-transcript-api/default.nix
++++ b/pkgs/development/python-modules/youtube-transcript-api/default.nix
+@@ -2,6 +2,8 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  poetry-core,
++  defusedxml,
+   requests,
+   mock,
+   httpretty,
+@@ -12,18 +14,27 @@
+ buildPythonPackage rec {
+   pname = "youtube-transcript-api";
+   version = "0.6.3";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "jdepoix";
+-    repo = pname;
++    repo = "youtube-transcript-api";
+     tag = "v${version}";
+     hash = "sha256-ZoF9BOQLrq2GVCZ98I8C9qouUhwZKEPp0zlTAqyEoYk=";
+   };
+ 
+-  propagatedBuildInputs = [ requests ];
++  build-system = [ poetry-core ];
 +
-  import setuptools
- -from get_pypi_latest_version import GetPyPiLatestVersion
-- 
-- 
++  pythonRelaxDeps = [
++    "defusedxml"
++  ];
 +
-+
-  def read_txt(txt_path: Union[Path, str]) -> List[str]:
--@@ -26,16 +25,7 @@ def get_readme():
-- 
-+@@ -25,17 +24,7 @@ def get_readme():
-+
-+
-  MODULE_NAME = "rapidocr_onnxruntime"
-- 
-+-
- -obtainer = GetPyPiLatestVersion()
- -latest_version = obtainer(MODULE_NAME)
---VERSION_NUM = obtainer.version_add_one(latest_version)
-+-VERSION_NUM = obtainer.version_add_one(latest_version, add_patch=True)
- -
- -if len(sys.argv) > 2:
- -    match_str = " ".join(sys.argv[2:])
-@@ -25,6 +26,6 @@ index cd698d1..c6e8a33 100644
- -        VERSION_NUM = matched_versions
- -sys.argv = sys.argv[:2]
- +VERSION_NUM = "@version@"
-- 
-+
-  project_urls = {
--     "Documentation": "https://rapidai.github.io/RapidOCRDocs/docs/install_usage/rapidocr/usage/",
-+     "Documentation": "https://rapidai.github.io/RapidOCRDocs",
++  dependencies = [
++    defusedxml
++    requests
++  ];
+ 
+   nativeCheckInputs = [
+     mock

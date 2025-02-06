@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Pablo1107" <Pablo1107@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mlt:Add GDK and pango
-Date: Thu, 06 Feb 2025 11:29:54 +0000
-Message-ID: <377764.c2639564869@nixpkgs.nixlore.dev>
-In-Reply-To: <377764@nixpkgs.nixlore.dev>
-References: <377764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_oc: add driver runpath hook
+Date: Thu, 06 Feb 2025 15:21:40 +0000
+Message-ID: <377684.c2640126571@nixpkgs.nixlore.dev>
+In-Reply-To: <377684@nixpkgs.nixlore.dev>
+References: <377684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377764#issuecomment-2639564869
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377684#issuecomment-2640126571
+X-GitHub-Login: Pablo1107
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I have tested this and it works.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5180
+```
+nvidia_oc set --index 0 --power-limit 440000 --freq-offset 400 --min-clock 0 --max-clock 1800
+Successfully set GPU parameters.
+```

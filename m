@@ -1,79 +1,17 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] xonsh: use `addBinToPathHook`
-Date: Thu, 06 Feb 2025 17:32:15 +0000
-Message-ID: <379875.patch.988e317e8715@nixpkgs.nixlore.dev>
-In-Reply-To: <379875@nixpkgs.nixlore.dev>
-References: <379875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprpaper: fix hardcoded bash link
+Date: Thu, 06 Feb 2025 17:33:36 +0000
+Message-ID: <379851.r2599429194@nixpkgs.nixlore.dev>
+In-Reply-To: <379851@nixpkgs.nixlore.dev>
+References: <379851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379875/commits/988e317e87153f59d90e6de913e6ecbe571076e1
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379851#pullrequestreview-2599429194
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xo/xonsh/unwrapped.nix | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/xo/xonsh/unwrapped.nix b/pkgs/by-name/xo/xonsh/unwrapped.nix
-index 85a782d8ede3..24cbc75b560d 100644
---- a/pkgs/by-name/xo/xonsh/unwrapped.nix
-+++ b/pkgs/by-name/xo/xonsh/unwrapped.nix
-@@ -2,10 +2,12 @@
-   lib,
-   coreutils,
-   fetchFromGitHub,
--  git,
-+  gitMinimal,
-   glibcLocales,
-   nix-update-script,
-   pythonPackages,
-+  addBinToPathHook,
-+  writableTmpDirAsHomeHook,
- }:
- 
- let
-@@ -19,7 +21,7 @@ let
-     src = fetchFromGitHub {
-       owner = "xonsh";
-       repo = "xonsh";
--      rev = "refs/tags/${argset.version}";
-+      tag = argset.version;
-       hash = "sha256-20egNKlJjJO1wdy1anApz0ADBnaHPUSqhfrsPe3QQIs=";
-     };
- 
-@@ -39,8 +41,10 @@ let
- 
-     nativeCheckInputs =
-       [
--        git
-+        addBinToPathHook
-+        gitMinimal
-         glibcLocales
-+        writableTmpDirAsHomeHook
-       ]
-       ++ (with pythonPackages; [
-         pip
-@@ -77,6 +81,9 @@ let
- 
-       # https://github.com/xonsh/xonsh/issues/5569
-       "test_spec_decorator_alias_output_format"
-+
-+      # Broken test
-+      "test_repath_backslash"
-     ];
- 
-     disabledTestPaths = [
-@@ -103,11 +110,6 @@ let
-       patchShebangs .
-     '';
- 
--    preCheck = ''
--      export HOME=$TMPDIR
--      export PATH=$out/bin:$PATH
--    '';
--
-     passthru = {
-       shellPath = "/bin/xonsh";
-       python = pythonPackages.python; # To the wrapper
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>

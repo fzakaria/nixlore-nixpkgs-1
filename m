@@ -1,23 +1,27 @@
-From: "mcwitt" <mcwitt@users.noreply.github.com>
+From: "jflanglois" <jflanglois@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cuda_sanitizer_api: add override
-Date: Thu, 06 Feb 2025 20:42:26 +0000
-Message-ID: <379695.c2640959316@nixpkgs.nixlore.dev>
-In-Reply-To: <379695@nixpkgs.nixlore.dev>
-References: <379695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql/citus: fix syscall filter and add test
+Date: Thu, 06 Feb 2025 20:43:12 +0000
+Message-ID: <379769.rc1945407464@nixpkgs.nixlore.dev>
+In-Reply-To: <379769.rc1945386286@nixpkgs.nixlore.dev>
+References: <379769@nixpkgs.nixlore.dev> <379769.rc1945386286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379695#issuecomment-2640959316
-X-GitHub-Login: mcwitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379769#discussion_r1945407464
+X-GitHub-Login: jflanglois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One caveat is that this seems to break e.g. with `nixgl`. I'm not sure I understand why, but overriding the driver in `LD_LIBRARY_PATH` (as nixgl does) results in failure to attach. E.g.:
-```
-$ compute-sanitizer ./memcheck_demo
-<expected output>
+> diff --git a/nixos/tests/postgresql/citus.nix b/nixos/tests/postgresql/citus.nix
+> @@ -0,0 +1,165 @@
+> [...]
+> +lib.dontRecurseIntoAttrs (
+> +  lib.concatMapAttrs (n: p: { ${n} = makeTestFor p; }) (
+> +    lib.filterAttrs (_: p: !p.pkgs.citus.meta.broken) pkgs.postgresqlVersions
+> +  )
+> +  // {
+> +    passthru.override = p: makeTestFor p;
+> +  }
+> +)
 
-$  nixGL compute-sanitizer ./memcheck_demo
-...
-========= Error: Target application terminated before first instrumented API call
-```
+Will do. I copied the timescaledb test mostly verbatim for expediency.

@@ -1,35 +1,38 @@
 From: "ruro" <ruro.ruro@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] release-cuda: disable deprecated aliases
-Date: Thu, 06 Feb 2025 06:37:34 +0000
-Message-ID: <379768.patch.8027d0b28bbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] cudaPackages.cudnn: brokenConditions -> badPlatformsConditions
+Date: Thu, 06 Feb 2025 06:37:35 +0000
+Message-ID: <379768.patch.85f364864d39@nixpkgs.nixlore.dev>
 In-Reply-To: <379768@nixpkgs.nixlore.dev>
 References: <379768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379768/commits/8027d0b28bbee429af069029cf11c1b7428f21b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379768/commits/85f364864d390803e8da32a89026b08fe7238be5
 X-GitHub-Login: ruro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using primary/canonical names for packages makes it easier to keep track
-of stuff. Additionally, this stops the recursion into cudaPackages* from
-including fake "aliases" for old (unsupported) cuda versions.
 ---
- pkgs/top-level/release-cuda.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/cuda-modules/cudnn/fixup.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/release-cuda.nix b/pkgs/top-level/release-cuda.nix
-index 0bb260e07418..ee6ca16c6dd3 100644
---- a/pkgs/top-level/release-cuda.nix
-+++ b/pkgs/top-level/release-cuda.nix
-@@ -42,6 +42,9 @@ in
-       inherit allowUnfreePredicate;
-       "${variant}Support" = true;
-       inHydra = true;
-+
-+      # Don't evaluate duplicate and/or deprecated attributes
-+      allowAliases = false;
-     };
+diff --git a/pkgs/development/cuda-modules/cudnn/fixup.nix b/pkgs/development/cuda-modules/cudnn/fixup.nix
+index 183f38cfd4cf..7262f5baf622 100644
+--- a/pkgs/development/cuda-modules/cudnn/fixup.nix
++++ b/pkgs/development/cuda-modules/cudnn/fixup.nix
+@@ -20,13 +20,13 @@ finalAttrs: prevAttrs: {
+   src = fetchurl { inherit (package) url hash; };
  
-     __allowFileset = false;
+   # Useful for inspecting why something went wrong.
+-  brokenConditions =
++  badPlatformsConditions =
+     let
+       cudaTooOld = strings.versionOlder cudaVersion package.minCudaVersion;
+       cudaTooNew =
+         (package.maxCudaVersion != null) && strings.versionOlder package.maxCudaVersion cudaVersion;
+     in
+-    prevAttrs.brokenConditions
++    prevAttrs.badPlatformsConditions
+     // {
+       "CUDA version is too old" = cudaTooOld;
+       "CUDA version is too new" = cudaTooNew;

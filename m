@@ -1,15 +1,15 @@
 From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdf5-fortran: 1.14.5 -> 1.14.6
-Date: Thu, 06 Feb 2025 10:28:07 +0000
-Message-ID: <379735.closed.1738837687@nixpkgs.nixlore.dev>
-In-Reply-To: <379735@nixpkgs.nixlore.dev>
-References: <379735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf5-fortran-mpi: 1.14.5 -> 1.14.6
+Date: Thu, 06 Feb 2025 10:28:17 +0000
+Message-ID: <379732.c2639424438@nixpkgs.nixlore.dev>
+In-Reply-To: <379732@nixpkgs.nixlore.dev>
+References: <379732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379732#issuecomment-2639424438
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+See https://github.com/NixOS/nixpkgs/pull/379736

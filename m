@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser: 14.0.4 -> 14.0.5
-Date: Thu, 06 Feb 2025 21:20:36 +0000
-Message-ID: <379653.merged.1738876836@nixpkgs.nixlore.dev>
-In-Reply-To: <379653@nixpkgs.nixlore.dev>
-References: <379653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mariadb: 10.5.28, 10.6.21, 10.11.11, 11.4.5
+Date: Thu, 06 Feb 2025 21:20:37 +0000
+Message-ID: <379600.c2641070313@nixpkgs.nixlore.dev>
+In-Reply-To: <379600@nixpkgs.nixlore.dev>
+References: <379600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379653
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379600#issuecomment-2641070313
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1192d6ede835d4d9a2963f8d7e453a5797d0660.
+Successfully created backport PR for `release-24.11`:
+- #379916

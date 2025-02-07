@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.millheater: 0.12.2 -> 012.2
-Date: Fri, 07 Feb 2025 08:09:17 +0000
-Message-ID: <369169.closed.1738915757@nixpkgs.nixlore.dev>
-In-Reply-To: <369169@nixpkgs.nixlore.dev>
-References: <369169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: build from source
+Date: Fri, 07 Feb 2025 16:50:57 +0000
+Message-ID: <369346.r2602276308@nixpkgs.nixlore.dev>
+In-Reply-To: <369346@nixpkgs.nixlore.dev>
+References: <369346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369169
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369346#pullrequestreview-2602276308
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Adda0 <Adda0@users.noreply.github.com>

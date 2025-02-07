@@ -1,15 +1,15 @@
-From: "oldshensheep" <oldshensheep@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veracrypt: 1.26.18 -> 1.26.20, fix bug with system paths/sudo detection
-Date: Fri, 07 Feb 2025 09:15:45 +0000
-Message-ID: <377198.r2601206764@nixpkgs.nixlore.dev>
-In-Reply-To: <377198@nixpkgs.nixlore.dev>
-References: <377198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksndiamonds: 4.4.0.2 -> 4.4.0.3
+Date: Fri, 07 Feb 2025 09:47:17 +0000
+Message-ID: <377494.merged.1738921637@nixpkgs.nixlore.dev>
+In-Reply-To: <377494@nixpkgs.nixlore.dev>
+References: <377494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377198#pullrequestreview-2601206764
-X-GitHub-Login: oldshensheep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377494
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 92e81d7fa4d793d4eb6a35cbfdd9501b6376161d.

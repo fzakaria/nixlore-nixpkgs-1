@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "zspher" <zspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cura
-Date: Wed, 05 Feb 2025 13:52:20 +0000
-Message-ID: <325896.c2636912845@nixpkgs.nixlore.dev>
-In-Reply-To: <325896@nixpkgs.nixlore.dev>
-References: <325896@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mssql
+Date: Fri, 07 Feb 2025 02:09:06 +0000
+Message-ID: <325922.c2641759198@nixpkgs.nixlore.dev>
+In-Reply-To: <325922@nixpkgs.nixlore.dev>
+References: <325922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325896#issuecomment-2636912845
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325922#issuecomment-2641759198
+X-GitHub-Login: zspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW we now have a working cura-appimage package that can be used instead.
+this might be useful
+
+https://aur.archlinux.org/packages/mssql-server

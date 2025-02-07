@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tinygrad: 0.10.0 -> 0.10.2
-Date: Fri, 07 Feb 2025 19:30:13 +0000
-Message-ID: <379553.r2602654373@nixpkgs.nixlore.dev>
-In-Reply-To: <379553@nixpkgs.nixlore.dev>
-References: <379553@nixpkgs.nixlore.dev>
+Subject: Re: nixos/soteria: does not work as polkit auth agent
+Date: Fri, 07 Feb 2025 19:42:09 +0000
+Message-ID: <379104.c2643917921@nixpkgs.nixlore.dev>
+In-Reply-To: <379104@nixpkgs.nixlore.dev>
+References: <379104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379553#pullrequestreview-2602654373
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379104#issuecomment-2643917921
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Can't this be made as an OR condition?

@@ -1,25 +1,29 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghidra, ghidra-bin: 11.2.1 -> 11.3
-Date: Fri, 07 Feb 2025 14:24:39 +0000
-Message-ID: <379937.rc1946608043@nixpkgs.nixlore.dev>
-In-Reply-To: <379937.rc1946047424@nixpkgs.nixlore.dev>
-References: <379937@nixpkgs.nixlore.dev> <379937.rc1946047424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Unbork journals audit logs and introduce audit option
+Date: Fri, 07 Feb 2025 14:33:23 +0000
+Message-ID: <379629.rc1946624856@nixpkgs.nixlore.dev>
+In-Reply-To: <379629.patch.ff78e34e0b63@nixpkgs.nixlore.dev>
+References: <379629@nixpkgs.nixlore.dev> <379629.patch.ff78e34e0b63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379937#discussion_r1946608043
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379629#discussion_r1946624856
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/ghidra/build.nix b/pkgs/tools/security/ghidra/build.nix
-> @@ -52,10 +52,6 @@ let
->  
->      # Remove build dates from output filenames for easier reference
->      ./0003-Remove-build-datestamp.patch
-> -
-> -    # Fix build on Gradle 8.12
-> -    # Upstream: https://github.com/NationalSecurityAgency/ghidra/commit/20285e267d110cfa585676dfd40804a59031598b
-> -    ./0004-Fix-build-on-Gradle-8.12.patch
+> diff --git a/nixos/modules/system/boot/systemd/journald.nix b/nixos/modules/system/boot/systemd/journald.nix
+> @@ -78,6 +79,23 @@ in
+> [...]
+> +      default = null;
+> +      type = lib.types.nullOr lib.types.bool;
+> +      description = ''
+> +        If enabled systemd-journald will turn on auditing on start-up.
+> +        If disabled it will turn it off. If unset it will neither enable nor disable it, leaving the previous state unchanged.
+> +
+> +        NixOS defaults to leaving this unset as enabling audit without auditd running leads to spamming /dev/kmesg with random messages
+> +        and if you enable auditd then  auditd is responsible for turning auditing on.
 
-Oops, sorry. Wasn't paying enough attention.
+```suggestion
+        and if you enable auditd then auditd is responsible for turning auditing on.
+```

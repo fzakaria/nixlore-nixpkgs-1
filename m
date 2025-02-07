@@ -1,15 +1,17 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkadot: 2412 -> 2412-1
-Date: Fri, 07 Feb 2025 14:24:05 +0000
-Message-ID: <377960.merged.1738938245@nixpkgs.nixlore.dev>
-In-Reply-To: <377960@nixpkgs.nixlore.dev>
-References: <377960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gaphor: 2.27.0 -> 3.0.0
+Date: Fri, 07 Feb 2025 14:27:22 +0000
+Message-ID: <378026.r2601881390@nixpkgs.nixlore.dev>
+In-Reply-To: <378026@nixpkgs.nixlore.dev>
+References: <378026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377960
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378026#pullrequestreview-2601881390
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65723e5c4e5529ea8f462b72344ad8ee1fa0d43d.
+Approved.
+
+Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>

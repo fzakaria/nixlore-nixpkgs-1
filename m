@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [24.11] xonsh: 0.18.4 -> 0.19.1
-Date: Fri, 07 Feb 2025 12:42:06 +0000
-Message-ID: <379875.c2642814289@nixpkgs.nixlore.dev>
-In-Reply-To: <379875@nixpkgs.nixlore.dev>
-References: <379875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.recline: fix build
+Date: Fri, 07 Feb 2025 12:46:09 +0000
+Message-ID: <379877.merged.1738932369@nixpkgs.nixlore.dev>
+In-Reply-To: <379877@nixpkgs.nixlore.dev>
+References: <379877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379875#issuecomment-2642814289
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379877
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Go for it ;)
+Merged into master as 45d072bdb7f3d8150838efa33bca30dc073f0766.

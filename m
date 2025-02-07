@@ -1,47 +1,84 @@
-From: "404Wolf" <404Wolf@users.noreply.github.com>
+From: "Wolf Mermelstein" <wolf@404wolf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gpt-cli: init at 0.3.2
-Date: Fri, 07 Feb 2025 05:01:42 +0000
-Message-ID: <379989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gpt-cli: init at 0.3.2
+Date: Fri, 07 Feb 2025 05:01:43 +0000
+Message-ID: <379989.patch.49e018f37847@nixpkgs.nixlore.dev>
+In-Reply-To: <379989@nixpkgs.nixlore.dev>
+References: <379989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379989/commits/49e018f37847afdc379b9c86e589fe4a0521cd97
 X-GitHub-Login: 404Wolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [X ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Packaged [gpt-cli](https://github.com/kharvd/gpt-cli), a cli interface for chatgpt, claude, gemini, and other AI APIs.
-
 ---
+ pkgs/by-name/gp/gpt-cli/package.nix | 59 +++++++++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/gp/gpt-cli/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379989
-base-commit: ccc6765329ab5b7c68ccc69aafd04c2f3cfc5d9a
+diff --git a/pkgs/by-name/gp/gpt-cli/package.nix b/pkgs/by-name/gp/gpt-cli/package.nix
+new file mode 100644
+index 000000000000..427587502ff0
+--- /dev/null
++++ b/pkgs/by-name/gp/gpt-cli/package.nix
+@@ -0,0 +1,59 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  stdenv,
++  python3,
++}:
++python3Packages.buildPythonApplication rec {
++  pname = "gpt-cli";
++  version = "0.3.2";
++  format = "pyproject";
++
++  SHELL = "${stdenv.shell}";
++
++  src = fetchFromGitHub {
++    owner = "kharvd";
++    repo = "gpt-cli";
++    tag = "v${version}";
++    hash = "sha256-Zmqhdh+XMvJ3bhW+qkQOJT3nf+8luv7aJGW6xJSPuns=";
++  };
++
++  pythonRelaxDeps = [
++    "anthropic"
++    "black"
++    "google-generativeai"
++    "openai"
++    "pydantic"
++    "attrs"
++  ];
++
++  build-system = with python3.pkgs; [
++    pip
++    setuptools
++    wheel
++  ];
++
++  dependencies = with python3.pkgs; [
++    anthropic
++    attrs
++    black
++    cohere
++    google-generativeai
++    openai
++    prompt-toolkit
++    pytest
++    pyyaml
++    rich
++    typing-extensions
++    pydantic
++  ];
++
++  meta = {
++    description = "Command-line interface for ChatGPT, Claude and Bard";
++    homepage = "https://github.com/kharvd/gpt-cli";
++    changelog = "https://github.com/kharvd/gpt-cli/releases/tag/v${src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ _404wolf ];
++  };
++}

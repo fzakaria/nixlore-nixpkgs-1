@@ -1,65 +1,49 @@
-From: =?utf-8?q?Erin=E2=80=84Yuki=E2=80=89Schlarb?= <erin-dev@ninetailed.ninja>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.django-ckeditor: Add known vulnerability description following its formal deprecation in Feburary 2024
-Date: Fri, 07 Feb 2025 10:57:42 +0000
-Message-ID: <380051.patch.58551a953b98@nixpkgs.nixlore.dev>
-In-Reply-To: <380051@nixpkgs.nixlore.dev>
-References: <380051@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/19] python312Packages.dask: 2024.12.1 -> 2025.1.0
+Date: Fri, 07 Feb 2025 10:58:53 +0000
+Message-ID: <380052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380051/commits/58551a953b98371da7e5dddbb7e250a276b30ea5
-X-GitHub-Login: ntninja
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380052
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../django-ckeditor/default.nix               | 33 ++++++++++++++++++-
- 1 file changed, 32 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/django-ckeditor/default.nix b/pkgs/development/python-modules/django-ckeditor/default.nix
-index 5ee6e68988e3..ca3d81bc7abb 100644
---- a/pkgs/development/python-modules/django-ckeditor/default.nix
-+++ b/pkgs/development/python-modules/django-ckeditor/default.nix
-@@ -50,10 +50,41 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "ckeditor" ];
- 
-   meta = with lib; {
--    description = " Django admin CKEditor integration";
-+    description = "Django admin CKEditor integration";
-     homepage = "https://github.com/django-ckeditor/django-ckeditor";
-     changelog = "https://github.com/django-ckeditor/django-ckeditor/blob/${version}/CHANGELOG.rst";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ onny ];
-+    knownVulnerabilities = [
-+      ''
-+        django-ckeditor bundles CKEditor 4.22.1 which isn’t supported anmyore and
-+        which does have unfixed security issues
-+
-+        Existing users of django-ckeditor should consider switching to a
-+        different editor such as CKEditor 5 (django-ckeditor-5), after verifying
-+        that its GPL licensing terms are acceptable, or ProseMirror
-+        (django-prose-mirror by the author of django-ckeditor). Support of the
-+        CKEditor 4 package is provided by its upstream developers as a
-+        non-free/commercial LTS package until December 2028.
-+
-+        Note that while there are publically known vulnerabilities for the
-+        CKEditor 4 series, the exploitability of these issues depends on how
-+        CKEditor is used by the given Django application.
-+
-+        Further information:
-+
-+        * List of vulnerabilites fixed in CKEditor 4.24.0-lts:
-+
-+          * GHSA-fq6h-4g8v-qqvm
-+          * GHSA-fq6h-4g8v-qqvm
-+          * GHSA-mw2c-vx6j-mg76
-+
-+        * The django-ckeditor deprecation notice:
-+          <https://406.ch/writing/django-ckeditor/>
-+
-+        * The non-free/commerical CKEditor 4 LTS package:
-+          <https://ckeditor.com/ckeditor-4-support/>
-+      ''
-+    ];
-   };
- }
+Fixing/updating `dask` and more...
+
+---
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380052
+base-commit: 3f70c8ba2d79fbbb259e4bdd2e285fcaadd79483

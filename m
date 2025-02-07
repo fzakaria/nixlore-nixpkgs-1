@@ -1,13 +1,13 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bold: init at 0.1.0
-Date: Fri, 07 Feb 2025 10:12:45 +0000
-Message-ID: <373289.rc1946290374@nixpkgs.nixlore.dev>
+Date: Fri, 07 Feb 2025 10:14:34 +0000
+Message-ID: <373289.rc1946293093@nixpkgs.nixlore.dev>
 In-Reply-To: <373289.rc1946283990@nixpkgs.nixlore.dev>
 References: <373289@nixpkgs.nixlore.dev> <373289.rc1946283990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373289#discussion_r1946290374
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373289#discussion_r1946293093
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +  versionCheckProgramArg = [ "-v" ];
 > +
 
-`nix-update-script { };` works fine, is `gitUpdater` preferred?
+`gitUpdater` is a simpler one (cannot handle packages with `cargoHash` & co).
+As its code lives in `nixpkgs`, it is somehow preferred (not a big deal though).
+
+Anyway, it could be nice having an update script in this derivation.

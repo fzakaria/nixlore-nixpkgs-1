@@ -1,46 +1,44 @@
-From: "jcaesar" <jcaesar@users.noreply.github.com>
+From: "Julius Michaelis" <gitter@liftm.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openusd: fix build
-Date: Fri, 07 Feb 2025 05:59:32 +0000
-Message-ID: <380003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openusd: fix build
+Date: Fri, 07 Feb 2025 05:59:33 +0000
+Message-ID: <380003.patch.fb5865b24f35@nixpkgs.nixlore.dev>
+In-Reply-To: <380003@nixpkgs.nixlore.dev>
+References: <380003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380003/commits/fb5865b24f35011a4571e4ecd1fda753b72ef105
 X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-I'm not sure this is the correct approach to fix this, I simply observed that they're including their own custom module to find openimageio, which is outdated, and they only search openimageio when building IMAGING (whatever that is), even though it's also required for MaterialX.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin FAILS. :(
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/openusd/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380003
-base-commit: 91b02440a51ceea54ee5ca61b2d018f41c22695f
+diff --git a/pkgs/development/python-modules/openusd/default.nix b/pkgs/development/python-modules/openusd/default.nix
+index 0d1c36df8028..c8b6395444da 100644
+--- a/pkgs/development/python-modules/openusd/default.nix
++++ b/pkgs/development/python-modules/openusd/default.nix
+@@ -105,7 +105,9 @@ buildPythonPackage rec {
+     (lib.cmakeBool "PXR_BUILD_PYTHON_DOCUMENTATION" withDocs)
+     (lib.cmakeBool "PXR_BUILD_USDVIEW" withUsdView)
+     (lib.cmakeBool "PXR_BUILD_USD_TOOLS" withTools)
+-    (lib.cmakeBool "PXR_ENABLE_MATERIALX_SUPPORT" true)
++    (lib.cmakeBool "PXR_BUILD_IMAGING" true)
++    (lib.cmakeBool "PXR_BUILD_OPENIMAGEIO_PLUGIN" true)
++    (lib.cmakeBool "PXR_ENABLE_MATERIALX_SUPPORT" (!stdenv.hostPlatform.isDarwin))
+     (lib.cmakeBool "PXR_ENABLE_OSL_SUPPORT" (!stdenv.hostPlatform.isDarwin && withOsl))
+   ];
+ 
+@@ -169,6 +171,10 @@ buildPythonPackage rec {
+     "pxr.Usd"
+   ];
+ 
++  postPatch = ''
++    rm cmake/modules/FindOpenImageIO.cmake
++  '';
++
+   postInstall =
+     ''
+       # Make python lib properly accessible

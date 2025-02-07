@@ -1,40 +1,31 @@
 From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] agorakit: switch to buildComposerProject2
-Date: Fri, 07 Feb 2025 13:36:00 +0000
-Message-ID: <380093.patch.e34a63e2b4ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] agorakit: switch to tag
+Date: Fri, 07 Feb 2025 13:36:01 +0000
+Message-ID: <380093.patch.0acd0550648a@nixpkgs.nixlore.dev>
 In-Reply-To: <380093@nixpkgs.nixlore.dev>
 References: <380093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380093/commits/e34a63e2b4ff0efc0e2d48974cd379ec1ecbb1ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380093/commits/0acd0550648a8f97dfbe880445d1736ee6affad9
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ag/agorakit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ag/agorakit/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ag/agorakit/package.nix b/pkgs/by-name/ag/agorakit/package.nix
-index f4d478876443..b8cfe9617e3d 100644
+index b8cfe9617e3d..2ab64d81b584 100644
 --- a/pkgs/by-name/ag/agorakit/package.nix
 +++ b/pkgs/by-name/ag/agorakit/package.nix
-@@ -5,7 +5,7 @@
-   dataDir ? "/var/lib/agorakit",
- }:
+@@ -12,7 +12,7 @@ php.buildComposerProject2 (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = finalAttrs.pname;
+     repo = finalAttrs.pname;
+-    rev = finalAttrs.version;
++    tag = finalAttrs.version;
+     sha256 = "sha256-6T7AksvBxUpv8TkPicnlCE5KZS/ydPB5Bq1MJcWoZds=";
+   };
  
--php.buildComposerProject (finalAttrs: {
-+php.buildComposerProject2 (finalAttrs: {
-   pname = "agorakit";
-   version = "1.9.2";
- 
-@@ -26,7 +26,7 @@ php.buildComposerProject (finalAttrs: {
-     runHook postInstall
-   '';
- 
--  vendorHash = "sha256-5ypBA9Qb8jHzAtvNBHkJfsLIf3Pfw1LvYmHP/hED2ig=";
-+  vendorHash = "sha256-EepkEMqzRJUqw4PrPclY9BM4AGlQZJpYLWjIyaX15PA=";
-   composerStrictValidation = false;
- 
-   meta = {

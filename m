@@ -1,35 +1,31 @@
-From: "therainisme" <therainisme@users.noreply.github.com>
+From: "therainisme" <therainisme@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_systemd:_fix_typo_in_boot.kernelParams_(hierachy_?= =?utf-8?q?=E2=86=92_hierarchy)?=
-Date: Fri, 07 Feb 2025 04:19:04 +0000
-Message-ID: <379987@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_systemd:_fix_typo_in_boot.kernelParams_(hierachy_?= =?utf-8?q?=E2=86=92_hierarchy)?=
+Date: Fri, 07 Feb 2025 04:19:05 +0000
+Message-ID: <379987.patch.0a12b8d03daf@nixpkgs.nixlore.dev>
+In-Reply-To: <379987@nixpkgs.nixlore.dev>
+References: <379987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379987/commits/0a12b8d03dafe1c07f86ea0f83fc4ed0dacee283
 X-GitHub-Login: therainisme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-I have a project that, due to legacy requirements, needs to use cgroup v1. Following the instructions in nixpkgs, I updated my configuration.nix, but it didn’t work.
-```
-To forcibly reenable cgroup v1 support, you can set boot.kernelParams = [ "systemd.unified_cgroup_hierachy=0" "SYSTEMD_CGROUP_ENABLE_LEGACY_FORCE=1" ].
-```
-This issue troubled me for a long time and wasted a lot of my time debugging. Eventually, I realized the problem was caused by a typo in the instructions, which was very misleading: "hierachy" should be corrected to "hierarchy".
-
-While cgroup v1 might be removed entirely in the future, I believe it is necessary to fix this typo to prevent others from facing the same confusion.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/systemd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379987
-base-commit: 001a9c92e1a926dca7cadb304ec109eb1c061515
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 66241b6382bc..7ae06b509a50 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -716,7 +716,7 @@ in
+       (mkRemovedOptionModule [ "systemd" "generator-packages" ] "Use systemd.packages instead.")
+       (mkRemovedOptionModule ["systemd" "enableUnifiedCgroupHierarchy"] ''
+           In 256 support for cgroup v1 ('legacy' and 'hybrid' hierarchies) is now considered obsolete and systemd by default will refuse to boot under it.
+-          To forcibly reenable cgroup v1 support, you can set boot.kernelParams = [ "systemd.unified_cgroup_hierachy=0" "SYSTEMD_CGROUP_ENABLE_LEGACY_FORCE=1" ].
++          To forcibly reenable cgroup v1 support, you can set boot.kernelParams = [ "systemd.unified_cgroup_hierarchy=0" "SYSTEMD_CGROUP_ENABLE_LEGACY_FORCE=1" ].
+           NixOS does not officially support this configuration and might cause your system to be unbootable in future versions. You are on your own.
+       '')
+     ];

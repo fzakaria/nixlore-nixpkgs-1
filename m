@@ -1,33 +1,15 @@
-From: "thohlt" <thohlt@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/archtika: init at 1.0.1
-Date: Fri, 07 Feb 2025 03:45:24 +0000
-Message-ID: <365218.rc1945914686@nixpkgs.nixlore.dev>
-In-Reply-To: <365218.rc1934325284@nixpkgs.nixlore.dev>
-References: <365218@nixpkgs.nixlore.dev> <365218.rc1934325284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/weechat: Rework module
+Date: Fri, 07 Feb 2025 07:44:26 +0000
+Message-ID: <365208.merged.1738914266@nixpkgs.nixlore.dev>
+In-Reply-To: <365208@nixpkgs.nixlore.dev>
+References: <365208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365218#discussion_r1945914686
-X-GitHub-Login: thohlt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365208
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/archtika.nix b/nixos/modules/services/web-apps/archtika.nix
-> @@ -0,0 +1,317 @@
-> [...]
-> +
-> +    group = mkOption {
-> +      type = types.str;
-> +      default = "archtika";
-> +      description = "Group under which archtika runs.";
-> +    };
-> +
-> +    databaseName = mkOption {
-
-I have now made the suggested change, which only affects what it should.
-```nix
-authentication = lib.mkOverride 11 ''
-  local postgres postgres trust
-  local ${cfg.databaseName} all trust
-'';
-```
+Merged into master as 8b6ca92fb43be57400ef307446b98c89f310a0f3.

@@ -1,54 +1,192 @@
 From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] cargo-lambda: remove obsolete darwin frameworks
-Date: Fri, 07 Feb 2025 17:58:24 +0000
-Message-ID: <380155.patch.8c9d8d8fbbd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] cargo-lambda: move to pkgs/by-name
+Date: Fri, 07 Feb 2025 17:58:25 +0000
+Message-ID: <380155.patch.a28531ff5719@nixpkgs.nixlore.dev>
 In-Reply-To: <380155@nixpkgs.nixlore.dev>
 References: <380155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380155/commits/8c9d8d8fbbd2fdc0bb0722d7b71c09b653934065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380155/commits/a28531ff5719e478e1ec92b797a5b1d7ba146aeb
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cf5ff2a9b1d8ac08f961226a9fbd711044192bcd)
+(cherry picked from commit 7565e40f8e1022722d8d38686bfc8db5a9e57c96)
 ---
- pkgs/development/tools/rust/cargo-lambda/default.nix | 4 ----
- pkgs/top-level/all-packages.nix                      | 1 -
- 2 files changed, 5 deletions(-)
+ pkgs/by-name/ca/cargo-lambda/package.nix      | 72 +++++++++++++++++++
+ .../tools/rust/cargo-lambda/default.nix       | 72 -------------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 73 insertions(+), 73 deletions(-)
+ create mode 100644 pkgs/by-name/ca/cargo-lambda/package.nix
+ delete mode 100644 pkgs/development/tools/rust/cargo-lambda/default.nix
 
+diff --git a/pkgs/by-name/ca/cargo-lambda/package.nix b/pkgs/by-name/ca/cargo-lambda/package.nix
+new file mode 100644
+index 000000000000..1edf9989294b
+--- /dev/null
++++ b/pkgs/by-name/ca/cargo-lambda/package.nix
+@@ -0,0 +1,72 @@
++{
++  lib,
++  cacert,
++  curl,
++  rustPlatform,
++  fetchFromGitHub,
++  makeWrapper,
++  pkg-config,
++  openssl,
++  stdenv,
++  zig,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "cargo-lambda";
++  version = "1.5.0";
++
++  src = fetchFromGitHub {
++    owner = pname;
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-58kVtwBZEAlv9eVesqmWMZ+KxAwEiGMm8mCf9X5tPMI=";
++  };
++
++  cargoHash = "sha256-DoMIVpYtEHvYSW2THpZFdhoFI0zjC70hYnwnzGwkJ4Q=";
++
++  nativeCheckInputs = [ cacert ];
++
++  nativeBuildInputs = [
++    makeWrapper
++    pkg-config
++  ];
++
++  buildInputs =
++    [ openssl ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      curl
++    ];
++
++  checkFlags = [
++    # Tests disabled because they access the network.
++    "--skip=test_download_example"
++  ];
++
++  # Remove files that don't make builds reproducible:
++  # - Remove build.rs file that adds the build date to the version.
++  # - Remove cargo_lambda.rs that contains tests that reach the network.
++  postPatch = ''
++    rm crates/cargo-lambda-cli/build.rs
++    rm crates/cargo-lambda-cli/tests/cargo_lambda.rs
++  '';
++
++  postInstall = ''
++    wrapProgram $out/bin/cargo-lambda --prefix PATH : ${lib.makeBinPath [ zig ]}
++  '';
++
++  CARGO_LAMBDA_BUILD_INFO = "(nixpkgs)";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = with lib; {
++    description = "Cargo subcommand to help you work with AWS Lambda";
++    mainProgram = "cargo-lambda";
++    homepage = "https://cargo-lambda.info";
++    license = licenses.mit;
++    maintainers = with maintainers; [
++      taylor1791
++      calavera
++    ];
++  };
++}
 diff --git a/pkgs/development/tools/rust/cargo-lambda/default.nix b/pkgs/development/tools/rust/cargo-lambda/default.nix
-index c66e39c01baa..1edf9989294b 100644
+deleted file mode 100644
+index 1edf9989294b..000000000000
 --- a/pkgs/development/tools/rust/cargo-lambda/default.nix
-+++ b/pkgs/development/tools/rust/cargo-lambda/default.nix
-@@ -8,8 +8,6 @@
-   pkg-config,
-   openssl,
-   stdenv,
--  CoreServices,
--  Security,
-   zig,
-   nix-update-script,
- }:
-@@ -38,8 +36,6 @@ rustPlatform.buildRustPackage rec {
-     [ openssl ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       curl
--      CoreServices
--      Security
-     ];
- 
-   checkFlags = [
++++ /dev/null
+@@ -1,72 +0,0 @@
+-{
+-  lib,
+-  cacert,
+-  curl,
+-  rustPlatform,
+-  fetchFromGitHub,
+-  makeWrapper,
+-  pkg-config,
+-  openssl,
+-  stdenv,
+-  zig,
+-  nix-update-script,
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "cargo-lambda";
+-  version = "1.5.0";
+-
+-  src = fetchFromGitHub {
+-    owner = pname;
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-58kVtwBZEAlv9eVesqmWMZ+KxAwEiGMm8mCf9X5tPMI=";
+-  };
+-
+-  cargoHash = "sha256-DoMIVpYtEHvYSW2THpZFdhoFI0zjC70hYnwnzGwkJ4Q=";
+-
+-  nativeCheckInputs = [ cacert ];
+-
+-  nativeBuildInputs = [
+-    makeWrapper
+-    pkg-config
+-  ];
+-
+-  buildInputs =
+-    [ openssl ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      curl
+-    ];
+-
+-  checkFlags = [
+-    # Tests disabled because they access the network.
+-    "--skip=test_download_example"
+-  ];
+-
+-  # Remove files that don't make builds reproducible:
+-  # - Remove build.rs file that adds the build date to the version.
+-  # - Remove cargo_lambda.rs that contains tests that reach the network.
+-  postPatch = ''
+-    rm crates/cargo-lambda-cli/build.rs
+-    rm crates/cargo-lambda-cli/tests/cargo_lambda.rs
+-  '';
+-
+-  postInstall = ''
+-    wrapProgram $out/bin/cargo-lambda --prefix PATH : ${lib.makeBinPath [ zig ]}
+-  '';
+-
+-  CARGO_LAMBDA_BUILD_INFO = "(nixpkgs)";
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = with lib; {
+-    description = "Cargo subcommand to help you work with AWS Lambda";
+-    mainProgram = "cargo-lambda";
+-    homepage = "https://cargo-lambda.info";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [
+-      taylor1791
+-      calavera
+-    ];
+-  };
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0fa4527fd004..d595d989b85d 100644
+index d595d989b85d..052ab6380f0d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7012,7 +7012,6 @@ with pkgs;
+@@ -7010,7 +7010,7 @@ with pkgs;
+   cargo-inspect = callPackage ../development/tools/rust/cargo-inspect {
+     inherit (darwin.apple_sdk.frameworks) Security;
    };
-   cargo-lambda = callPackage ../development/tools/rust/cargo-lambda {
+-  cargo-lambda = callPackage ../development/tools/rust/cargo-lambda {
++  cargo-lambda = callPackage ../by-name/ca/cargo-lambda/package.nix {
      zig = buildPackages.zig_0_12;
--    inherit (darwin.apple_sdk.frameworks) CoreServices Security;
    };
    cargo-msrv = callPackage ../development/tools/rust/cargo-msrv {
-     inherit (darwin.apple_sdk.frameworks) Security;

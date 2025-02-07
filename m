@@ -1,43 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skypeforlinux: 8.134.0.202 -> 8.136.0.202
-Date: Fri, 07 Feb 2025 08:58:15 +0000
-Message-ID: <380037.patch.1c1ccd8b05ff@nixpkgs.nixlore.dev>
-In-Reply-To: <380037@nixpkgs.nixlore.dev>
-References: <380037@nixpkgs.nixlore.dev>
+Subject: Package request: wallrizz
+Date: Fri, 07 Feb 2025 09:02:10 +0000
+Message-ID: <380038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380037/commits/1c1ccd8b05fff58f28b3e89642cccacba2559074
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380038
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d4d077ddb338008ee4315e2592bbe2d080207695)
----
- pkgs/by-name/sk/skypeforlinux/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/sk/skypeforlinux/package.nix b/pkgs/by-name/sk/skypeforlinux/package.nix
-index f9553fdc6f98..4546c677eaa3 100644
---- a/pkgs/by-name/sk/skypeforlinux/package.nix
-+++ b/pkgs/by-name/sk/skypeforlinux/package.nix
-@@ -42,8 +42,8 @@ let
- 
-   # Please keep the version x.y.0.z and do not update to x.y.76.z because the
-   # source of the latter disappears much faster.
--  version = "8.134.0.202";
--  revision = "378";
-+  version = "8.136.0.202";
-+  revision = "380";
- 
-   rpath =
-     lib.makeLibraryPath [
-@@ -103,7 +103,7 @@ let
-       fetchurl {
-         name = "skypeforlinux-${version}-${revision}.snap";
-         url = "https://api.snapcraft.io/api/v1/snaps/download/QRDEfjn4WJYnm0FzDKwqqRZZI77awQEV_${revision}.snap";
--        hash = "sha512-AJ2kPitiDcnpJwJtRO0Yc8ypFdrVEFACwCt2hJM163oKKsQEqdyhUdEBigT43HrFPW74T8kRcoTbRuPLOGw0FQ==";
-+        hash = "sha512-dpPpA9/EeBKf2J48aKoDhYJlDdULirp17WI199MN38ceb/KhCUuen8KslH70cJpAlMgAPMYC7sRlgMKdS8wTdQ==";
-       }
-     else
-       throw "Skype for linux is not supported on ${stdenv.hostPlatform.system}";
+- Unstable (25.05)
+
+### Describe the package
+
+A terminal-based wallpaper manager that displays wallpapers in a grid, allowing users to select and set wallpapers while automatically customizing application color themes based on the chosen wallpaper. It also enables browsing and downloading wallpapers from a GitHub repository.
+
+### Upstream homepage
+
+_No response_
+
+### Source URL
+
+https://github.com/5hubham5ingh/WallRizz
+
+### License
+
+mit
+
+### Platforms
+
+x86_64-linux, aarch64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/380038

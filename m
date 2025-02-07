@@ -1,108 +1,92 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/19] python312Packages.sparse: cleanup & mark as broken on aarch64-linux
-Date: Fri, 07 Feb 2025 10:59:02 +0000
-Message-ID: <380052.patch.f4fd33f95e10@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/19] python312Packages.devito: fix build
+Date: Fri, 07 Feb 2025 10:59:03 +0000
+Message-ID: <380052.patch.e6ea34564229@nixpkgs.nixlore.dev>
 In-Reply-To: <380052@nixpkgs.nixlore.dev>
 References: <380052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380052/commits/f4fd33f95e10a48d18374114444e9b5467e1da47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380052/commits/e6ea345642291962533b3fbccb27dd63ace175c9
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sparse/default.nix         | 53 ++++++++++---------
- 1 file changed, 27 insertions(+), 26 deletions(-)
+ .../python-modules/devito/default.nix         | 28 +++++++++++++------
+ 1 file changed, 19 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sparse/default.nix b/pkgs/development/python-modules/sparse/default.nix
-index 215b826b477d..81e567f46ec4 100644
---- a/pkgs/development/python-modules/sparse/default.nix
-+++ b/pkgs/development/python-modules/sparse/default.nix
-@@ -1,15 +1,21 @@
+diff --git a/pkgs/development/python-modules/devito/default.nix b/pkgs/development/python-modules/devito/default.nix
+index 4c9ee562011f..a69ae736a22a 100644
+--- a/pkgs/development/python-modules/devito/default.nix
++++ b/pkgs/development/python-modules/devito/default.nix
+@@ -1,27 +1,32 @@
  {
    lib,
+   stdenv,
+-  anytree,
    buildPythonPackage,
--  dask,
--  fetchPypi,
--  numba,
--  numpy,
--  pytest7CheckHook,
--  pythonOlder,
 +  fetchFromGitHub,
 +
 +  # build-system
    setuptools,
-   setuptools-scm,
 +
 +  # dependencies
-+  numba,
-+  numpy,
++  anytree,
+   cached-property,
+   cgen,
+   click,
+   codepy,
+   distributed,
+-  fetchFromGitHub,
+-  gcc,
+   llvmPackages,
+-  matplotlib,
+   multidict,
+   nbval,
+   psutil,
+   py-cpuinfo,
+-  pytest-xdist,
+-  pytestCheckHook,
+-  pythonOlder,
    scipy,
+   sympy,
 +
 +  # tests
-+  dask,
-+  pytest-cov-stub,
++  gcc,
++  matplotlib,
++  pytest-xdist,
 +  pytestCheckHook,
  }:
  
  buildPythonPackage rec {
-@@ -17,18 +23,13 @@ buildPythonPackage rec {
-   version = "0.15.5";
+@@ -29,8 +34,6 @@ buildPythonPackage rec {
+   version = "4.8.11";
    pyproject = true;
  
 -  disabled = pythonOlder "3.8";
 -
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-THbODJb1zVwxt+eeZQ8AIkJMKxbwXxAEnpxjge5L4mY=";
-+  src = fetchFromGitHub {
-+    owner = "pydata";
-+    repo = "sparse";
-+    tag = version;
-+    hash = "sha256-W4rcq7G/bQsT9oTLieOzWNst5LnIAelRMbm+uUPeQgs=";
-   };
+   src = fetchFromGitHub {
+     owner = "devitocodes";
+     repo = "devito";
+@@ -42,6 +45,9 @@ buildPythonPackage rec {
+   postPatch = ''
+     substituteInPlace requirements-testing.txt \
+       --replace-fail 'pooch; python_version >= "3.8"' "pooch"
++
++    substituteInPlace tests/test_builtins.py \
++      --replace-fail "from scipy.misc import ascent" "from scipy.datasets import ascent"
+   '';
  
--  postPatch = ''
--    substituteInPlace pytest.ini \
--      --replace-fail "--cov-report term-missing --cov-report html --cov-report=xml --cov-report=term --cov sparse --cov-config .coveragerc --junitxml=junit/test-results.xml" ""
--  '';
--
-   build-system = [
-     setuptools
-     setuptools-scm
-@@ -42,23 +43,23 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     dask
--    pytest7CheckHook
-+    pytest-cov-stub
-+    pytestCheckHook
-   ];
- 
-   pythonImportsCheck = [ "sparse" ];
- 
--  pytestFlagsArray = [
--    "-W"
--    "ignore::pytest.PytestRemovedIn8Warning"
--  ];
--
--  meta = with lib; {
-+  meta = {
-     description = "Sparse n-dimensional arrays computations";
-     homepage = "https://sparse.pydata.org/";
-     changelog = "https://sparse.pydata.org/en/stable/changelog.html";
-     downloadPage = "https://github.com/pydata/sparse/releases/tag/${version}";
--    license = licenses.bsd3;
--    maintainers = [ ];
--    maintainers = with maintainers; [ GaetanLepage ];
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+    badPlatforms = [
-+      # Most tests fail with: Fatal Python error: Segmentation fault
-+      # numba/typed/typedlist.py", line 344 in append
-+      "aarch64-linux"
-+    ];
-   };
- }
+   pythonRemoveDeps = [ "pip" ];
+@@ -99,6 +105,10 @@ buildPythonPackage rec {
+       "test_stability_mpi"
+       "test_subdomainset_mpi"
+       "test_subdomains_mpi"
++
++      # Download dataset from the internet
++      "test_gs_2d_float"
++      "test_gs_2d_int"
+     ]
+     ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+       # FAILED tests/test_unexpansion.py::Test2Pass::test_v0 - assert False

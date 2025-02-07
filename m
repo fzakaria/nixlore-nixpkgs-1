@@ -1,15 +1,27 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NOTONOTO pkgs does not add fonts
-Date: Thu, 06 Feb 2025 07:40:42 +0000
-Message-ID: <359013.closed.1738827642@nixpkgs.nixlore.dev>
-In-Reply-To: <359013@nixpkgs.nixlore.dev>
-References: <359013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odiff: init at 3.2.0
+Date: Fri, 07 Feb 2025 23:49:53 +0000
+Message-ID: <358915.rc1947332878@nixpkgs.nixlore.dev>
+In-Reply-To: <358915.patch.12cb65f7576f@nixpkgs.nixlore.dev>
+References: <358915@nixpkgs.nixlore.dev> <358915.patch.12cb65f7576f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359013
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358915#discussion_r1947332878
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/ocaml-modules/odiff/core.nix b/pkgs/development/ocaml-modules/odiff/core.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +buildDunePackage rec {
+> +  pname = "odiff-core";
+> +  version = "3.2.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "dmtrKovalenko";
+> +    repo = "odiff";
+> +    rev = "v${version}";
+
+use tag

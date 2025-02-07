@@ -1,82 +1,46 @@
-From: "0n-s" <0n-s@users.noreply.github.com>
+From: "MarkRijckenberg" <MarkRijckenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/bash: completion uses obsolete paths(?)
-Date: Fri, 07 Feb 2025 20:34:48 +0000
-Message-ID: <380190@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pcloud
+Date: Fri, 07 Feb 2025 20:35:23 +0000
+Message-ID: <380176.c2644074270@nixpkgs.nixlore.dev>
+In-Reply-To: <380176@nixpkgs.nixlore.dev>
+References: <380176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380190
-X-GitHub-Login: 0n-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380176#issuecomment-2644074270
+X-GitHub-Login: MarkRijckenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (25.05)
-
-### Describe the bug
-
-The bash-completion module quite simply fails to load on nixos-unstable, with the error:
-```
-bash: no match: /nix/var/nix/profiles/default/etc/bash_completion.d/*
-```
-It is worth noting that this path indeed does not exist.
-
-### Steps to reproduce
-
-Enable `programs.bash.completion.enable` (default true).
-
-Run bash.
-
-### Expected behaviour
-
-bash-completion should be sourced properly.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
+I have the same error:
 
 ```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.13.1, NixOS, 25.05 (Warbler), 25.05beta747653.799ba5bffed0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.12`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-### Notify maintainers
-
-@philiptaron
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/380190
+error: builder for '/nix/store/bw6068sz7pgb1dbgagnh7zavifl4kgnp-pcloud-1.14.9.drv' failed with exit code 1;
+       last 25 log lines:
+       > searching for dependencies of /nix/store/j51jhkmiy7g3lzl25df7m1qjqyyk7wff-pcloud-1.14.9/app/resources/app/node_modules/ref/build/Release/binding.node
+       >     libstdc++.so.6 -> found: /nix/store/ggqfrwgzpr3v3dkvh4cnmhymnvf6cqja-gcc-14-20241116-lib/lib/../lib64
+       >     libgcc_s.so.1 -> found: /nix/store/qjg34af79vcz9k2x386wjg6pk905cs42-gcc-14-20241116-libgcc/lib
+       > setting RPATH to: /nix/store/ggqfrwgzpr3v3dkvh4cnmhymnvf6cqja-gcc-14-20241116-lib/lib/../lib64:/nix/store/qjg34af79vcz9k2x386wjg6pk905cs42-gcc-14-20241116-libgcc/lib
+       > searching for dependencies of /nix/store/j51jhkmiy7g3lzl25df7m1qjqyyk7wff-pcloud-1.14.9/app/resources/app/node_modules/ffi/build/Release/ffi_bindings.node
+       >     libstdc++.so.6 -> found: /nix/store/ggqfrwgzpr3v3dkvh4cnmhymnvf6cqja-gcc-14-20241116-lib/lib/../lib64
+       >     libgcc_s.so.1 -> found: /nix/store/qjg34af79vcz9k2x386wjg6pk905cs42-gcc-14-20241116-libgcc/lib
+       > setting RPATH to: /nix/store/ggqfrwgzpr3v3dkvh4cnmhymnvf6cqja-gcc-14-20241116-lib/lib/../lib64:/nix/store/qjg34af79vcz9k2x386wjg6pk905cs42-gcc-14-20241116-libgcc/lib
+       > searching for dependencies of /nix/store/j51jhkmiy7g3lzl25df7m1qjqyyk7wff-pcloud-1.14.9/app/resources/app/app/libs/libpcloudcc_lib.so
+       >     libfuse.so.2 -> found: /nix/store/arvxw5gj7nvls1r06pxk3z7ihfa0zyf0-fuse-2.9.9/lib
+       >     libudev.so.1 -> found: /nix/store/9xan7wh7ggxhgnlw8fhv89vab3bbcxa9-systemd-minimal-libs-257.2/lib
+       >     libz.so.1 -> found: /nix/store/jb442jir0a2x7zsk0d63xb6rh8p280ai-zlib-1.3.1/lib
+       >     libstdc++.so.6 -> found: /nix/store/ggqfrwgzpr3v3dkvh4cnmhymnvf6cqja-gcc-14-20241116-lib/lib/../lib64
+       >     libgcc_s.so.1 -> found: /nix/store/qjg34af79vcz9k2x386wjg6pk905cs42-gcc-14-20241116-libgcc/lib
+       > setting RPATH to: /nix/store/arvxw5gj7nvls1r06pxk3z7ihfa0zyf0-fuse-2.9.9/lib:/nix/store/9xan7wh7ggxhgnlw8fhv89vab3bbcxa9-systemd-minimal-libs-257.2/lib:/nix/store/jb442jir0a2x7zsk0d63xb6rh8p280ai-zlib-1.3.1/lib:/nix/store/ggqfrwgzpr3v3dkvh4cnmhymnvf6cqja-gcc-14-20241116-lib/lib/../lib64:/nix/store/qjg34af79vcz9k2x386wjg6pk905cs42-gcc-14-20241116-libgcc/lib
+       > searching for dependencies of /nix/store/j51jhkmiy7g3lzl25df7m1qjqyyk7wff-pcloud-1.14.9/app/resources/app/app/libs/libpcloudcc_lib_dbg.so
+       >     libfuse.so.2 -> found: /nix/store/arvxw5gj7nvls1r06pxk3z7ihfa0zyf0-fuse-2.9.9/lib
+       >     libudev.so.1 -> found: /nix/store/9xan7wh7ggxhgnlw8fhv89vab3bbcxa9-systemd-minimal-libs-257.2/lib
+       >     libz.so.1 -> found: /nix/store/jb442jir0a2x7zsk0d63xb6rh8p280ai-zlib-1.3.1/lib
+       >     libstdc++.so.6 -> found: /nix/store/ggqfrwgzpr3v3dkvh4cnmhymnvf6cqja-gcc-14-20241116-lib/lib/../lib64
+       >     libgcc_s.so.1 -> found: /nix/store/qjg34af79vcz9k2x386wjg6pk905cs42-gcc-14-20241116-libgcc/lib
+       > setting RPATH to: /nix/store/arvxw5gj7nvls1r06pxk3z7ihfa0zyf0-fuse-2.9.9/lib:/nix/store/9xan7wh7ggxhgnlw8fhv89vab3bbcxa9-systemd-minimal-libs-257.2/lib:/nix/store/jb442jir0a2x7zsk0d63xb6rh8p280ai-zlib-1.3.1/lib:/nix/store/ggqfrwgzpr3v3dkvh4cnmhymnvf6cqja-gcc-14-20241116-lib/lib/../lib64:/nix/store/qjg34af79vcz9k2x386wjg6pk905cs42-gcc-14-20241116-libgcc/lib
+       > auto-patchelf: 0 dependencies could not be satisfied
+       > ERROR: noBrokenSymlinks: the symlink /nix/store/j51jhkmiy7g3lzl25df7m1qjqyyk7wff-pcloud-1.14.9/app/pcloud.png points to a missing target /nix/store/j51jhkmiy7g3lzl25df7m1qjqyyk7wff-pcloud-1.14.9/app/usr/share/icons/hicolor/512x512/apps/pcloud.png
+       > ERROR: noBrokenSymlinks: found 1 dangling symlinks and 0 reflexive symlinks
+       For full logs, run 'nix log /nix/store/bw6068sz7pgb1dbgagnh7zavifl4kgnp-pcloud-1.14.9.drv'.
+```

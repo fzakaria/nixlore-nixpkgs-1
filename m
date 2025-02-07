@@ -1,81 +1,46 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-24.11] python313Packages.django_5: 5.1.5 -> 5.1.6
-Date: Fri, 07 Feb 2025 17:14:39 +0000
-Message-ID: <380128.c2643524832@nixpkgs.nixlore.dev>
-In-Reply-To: <380128@nixpkgs.nixlore.dev>
-References: <380128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komac: 2.10.0 -> 2.10.1
+Date: Fri, 07 Feb 2025 17:23:24 +0000
+Message-ID: <380120.r2602366446@nixpkgs.nixlore.dev>
+In-Reply-To: <380120@nixpkgs.nixlore.dev>
+References: <380120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380128#issuecomment-2643524832
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380120#pullrequestreview-2602366446
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
+
+Thanks for updating :+1:
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 380128`
+Command: `nixpkgs-review pr 380120`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 1 package marked as broken and skipped:
+  :white_check_mark: 1 package built:
 
-- netbox_4_0
+- komac
 
-  :x: 10 packages failed to build:
+---
+### `x86_64-darwin`
 
-- python311Packages.netbox-floorplan-plugin
-- python311Packages.netbox-floorplan-plugin.dist
-- python311Packages.netbox-napalm-plugin
-- python311Packages.netbox-napalm-plugin.dist
-- python311Packages.netbox-plugin-prometheus-sd
-- python311Packages.netbox-plugin-prometheus-sd.dist
-- python311Packages.netbox-qrcode
-- python311Packages.netbox-qrcode.dist
-- python311Packages.netbox-topology-views
-- python311Packages.netbox-topology-views.dist
+  :white_check_mark: 1 package built:
 
-  :white_check_mark: 39 packages built:
+- komac
 
-- healthchecks
-- netbox (netbox_4_1)
-- paperless-ngx
-- pretalx
-- pretalx.dist
-- pretalx.static
-- python311Packages.django_5
-- python311Packages.django_5.dist
-- python311Packages.netbox-bgp
-- python311Packages.netbox-bgp.dist
-- python311Packages.netbox-documents
-- python311Packages.netbox-documents.dist
-- python311Packages.netbox-interface-synchronization
-- python311Packages.netbox-interface-synchronization.dist
-- python311Packages.netbox-reorder-rack
-- python311Packages.netbox-reorder-rack.dist
-- python312Packages.django_5
-- python312Packages.django_5.dist
-- python312Packages.netbox-bgp
-- python312Packages.netbox-bgp.dist
-- python312Packages.netbox-documents
-- python312Packages.netbox-documents.dist
-- python312Packages.netbox-floorplan-plugin
-- python312Packages.netbox-floorplan-plugin.dist
-- python312Packages.netbox-interface-synchronization
-- python312Packages.netbox-interface-synchronization.dist
-- python312Packages.netbox-napalm-plugin
-- python312Packages.netbox-napalm-plugin.dist
-- python312Packages.netbox-plugin-prometheus-sd
-- python312Packages.netbox-plugin-prometheus-sd.dist
-- python312Packages.netbox-qrcode
-- python312Packages.netbox-qrcode.dist
-- python312Packages.netbox-reorder-rack
-- python312Packages.netbox-reorder-rack.dist
-- python312Packages.netbox-topology-views
-- python312Packages.netbox-topology-views.dist
-- weblate
-- weblate.dist
-- weblate.static
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- komac
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>

@@ -1,49 +1,63 @@
-From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
+From: "micartey" <micartey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] 1password-cli: define nativeBuildInputs properly
-Date: Fri, 07 Feb 2025 18:09:43 +0000
-Message-ID: <380156.patch.f2ac05ced6e9@nixpkgs.nixlore.dev>
-In-Reply-To: <380156@nixpkgs.nixlore.dev>
-References: <380156@nixpkgs.nixlore.dev>
+Subject: Package request: XP-Pen Deco 03
+Date: Fri, 07 Feb 2025 18:11:46 +0000
+Message-ID: <380157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380156/commits/f2ac05ced6e912ca74d72f69f10897ce89ea4c05
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380157
+X-GitHub-Login: micartey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is required when strictDeps = true
----
- pkgs/by-name/_1/_1password-cli/package.nix | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/_1/_1password-cli/package.nix b/pkgs/by-name/_1/_1password-cli/package.nix
-index 6bc67fb04d6a..718f414bec9f 100644
---- a/pkgs/by-name/_1/_1password-cli/package.nix
-+++ b/pkgs/by-name/_1/_1password-cli/package.nix
-@@ -45,15 +45,16 @@ stdenv.mkDerivation {
-     else
-       throw "Source for ${pname} is not available for ${system}";
- 
--  nativeBuildInputs = [
--    installShellFiles
--    versionCheckHook
--  ] ++ lib.optional stdenv.hostPlatform.isLinux autoPatchelfHook;
--
--  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
--    xar
--    cpio
--  ];
-+  nativeBuildInputs =
-+    [
-+      installShellFiles
-+      versionCheckHook
-+    ]
-+    ++ lib.optional stdenv.hostPlatform.isLinux autoPatchelfHook
-+    ++ lib.optional stdenv.hostPlatform.isDarwin [
-+      xar
-+      cpio
-+    ];
- 
-   unpackPhase = lib.optionalString stdenv.hostPlatform.isDarwin ''
-     xar -xf $src
+- Stable (24.11)
+
+### Describe the package
+
+There is already a xp pen driver but for deco 01: 
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/xp-pen-drivers/deco-01-v2/default.nix
+
+However, this is incompatible with deco 03
+
+### Upstream homepage
+
+https://www.xp-pen.com/download/deco-03.html
+
+### Source URL
+
+https://www.xp-pen.com/download/deco-03.html
+
+### License
+
+unfree
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/380157

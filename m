@@ -1,23 +1,51 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spatialite_tools: fix build
-Date: Fri, 07 Feb 2025 10:18:12 +0000
-Message-ID: <379785.rc1946298584@nixpkgs.nixlore.dev>
-In-Reply-To: <379785.rc1944985303@nixpkgs.nixlore.dev>
-References: <379785@nixpkgs.nixlore.dev> <379785.rc1944985303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.roslyn-nvim: switch to maintained fork
+Date: Fri, 07 Feb 2025 10:20:14 +0000
+Message-ID: <380043.r2601357564@nixpkgs.nixlore.dev>
+In-Reply-To: <380043@nixpkgs.nixlore.dev>
+References: <380043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379785#discussion_r1946298584
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380043#pullrequestreview-2601357564
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spatialite_tools/package.nix b/pkgs/by-name/sp/spatialite_tools/package.nix
-> @@ -41,7 +42,14 @@ stdenv.mkDerivation rec {
->      proj
->      readosm
->      sqlite
-> -  ];
-> +  ] ++ lib.optional stdenv.hostPlatform.isDarwin libiconv;
+Approved.
 
-TIL!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380043 --package vimPlugins.roslyn-nvim`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.roslyn-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.roslyn-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.roslyn-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.roslyn-nvim
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>

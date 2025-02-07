@@ -1,17 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] SDL_ttf: mark vulnerable; appimageTools: drop SDL1
-Date: Fri, 07 Feb 2025 15:57:41 +0000
-Message-ID: <376376.c2643326668@nixpkgs.nixlore.dev>
-In-Reply-To: <376376@nixpkgs.nixlore.dev>
-References: <376376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonar-scanner-cli: 6.2.1.4610 -> 7.0.1.4817
+Date: Fri, 07 Feb 2025 18:04:34 +0000
+Message-ID: <376355.r2602463116@nixpkgs.nixlore.dev>
+In-Reply-To: <376355@nixpkgs.nixlore.dev>
+References: <376355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376376#issuecomment-2643326668
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376355#pullrequestreview-2602463116
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> what's the longer-term plan for SDL_ttf, then? upgrade, patch, or drop?
+Approved.
 
-SDL has compatibility layers to do SDL1 things via SDL2 and SDL2 things via SDL3 (including chaining SDL3 -> SDL2 -> SDL1). In an ideal world, we could eventually drop all of SDL1 in favor of SDL2+compat (and maybe even SDL3+compat). That would ideally include SDL_ttf. However, I am currently not knowledgeable enough to make that transition. Feel free to help out with that though!
+Reviewed-by: commiterate <commiterate@users.noreply.github.com>

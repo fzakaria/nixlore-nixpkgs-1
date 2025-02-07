@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] firefox, thunderbird: enable wrapped derivations for darwin
-Date: Fri, 07 Feb 2025 19:07:18 +0000
-Message-ID: <377863.c2643776579@nixpkgs.nixlore.dev>
-In-Reply-To: <377863@nixpkgs.nixlore.dev>
-References: <377863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] teamspeak5_client: 5.0.0-beta77 -> 6.0.0-beta2; teamspeak refactors
+Date: Fri, 07 Feb 2025 19:33:10 +0000
+Message-ID: <377748.merged.1738956790@nixpkgs.nixlore.dev>
+In-Reply-To: <377748@nixpkgs.nixlore.dev>
+References: <377748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377863#issuecomment-2643776579
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377748
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed I am getting the same Thunderbird build failure without this patch. Something broke in master, but only for Thunderbird? (Not sure if just Darwin. Will need to check.)
+Merged into master as 547acecdf336bfda4e3d355657e066269b57455d.

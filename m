@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ymstnt" <ymstnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hauk: init at 1.7.0
-Date: Fri, 07 Feb 2025 17:40:12 +0000
-Message-ID: <377050.c2643580334@nixpkgs.nixlore.dev>
-In-Reply-To: <377050@nixpkgs.nixlore.dev>
-References: <377050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamspeak-client: 5.0.0-beta77 -> 6.0.0-beta2
+Date: Fri, 07 Feb 2025 20:18:28 +0000
+Message-ID: <376896.c2644045518@nixpkgs.nixlore.dev>
+In-Reply-To: <376896@nixpkgs.nixlore.dev>
+References: <376896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377050#issuecomment-2643580334
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376896#issuecomment-2644045518
+X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2235
+Superseded by https://github.com/NixOS/nixpkgs/pull/377748

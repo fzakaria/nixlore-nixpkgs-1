@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.ytmusicapi: 1.9.1 -> 1.10.1
-Date: Fri, 07 Feb 2025 05:29:27 +0000
-Message-ID: <379499.merged.1738906167@nixpkgs.nixlore.dev>
-In-Reply-To: <379499@nixpkgs.nixlore.dev>
-References: <379499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aporetic: init at 1.0.0
+Date: Fri, 07 Feb 2025 08:32:45 +0000
+Message-ID: <379517.c2642250157@nixpkgs.nixlore.dev>
+In-Reply-To: <379517@nixpkgs.nixlore.dev>
+References: <379517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379499
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379517#issuecomment-2642250157
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a01189f647c3a6947d76c22e375420665dce1190.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-to-return-a-set-from-package-nix/59935/1

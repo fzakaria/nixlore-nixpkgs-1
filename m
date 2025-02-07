@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "amesgen" <amesgen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.aws: 5.84.0 -> 5.86.0
-Date: Fri, 07 Feb 2025 18:34:59 +0000
-Message-ID: <380050.merged.1738953299@nixpkgs.nixlore.dev>
-In-Reply-To: <380050@nixpkgs.nixlore.dev>
-References: <380050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bao: 0.12.1 -> 0.13.0
+Date: Fri, 07 Feb 2025 18:35:01 +0000
+Message-ID: <380055.rc1946993874@nixpkgs.nixlore.dev>
+In-Reply-To: <380055.rc1946991974@nixpkgs.nixlore.dev>
+References: <380055@nixpkgs.nixlore.dev> <380055.rc1946991974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380050
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380055#discussion_r1946993874
+X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d99ca23411dc5b66b57274b4cd56b9ed5d5a9ff9.
+> diff --git a/pkgs/by-name/ba/bao/package.nix b/pkgs/by-name/ba/bao/package.nix
+> @@ -6,21 +6,16 @@
+> [...]
+>      pname = "${pname}_bin";
+> -    hash = "sha256-+MjfqIg/aKPWhzxbPJ0dnS4egCj50Ib7ob3zXUSBXRg=";
+> +    hash = "sha256-MpMNhL1n8dNJJcJJiDXv/qWUgCNqQIvvcR8veH+abuI=";
+>    };
+>  
+> -  cargoPatches = [
+> -    # https://github.com/oconnor663/bao/pull/55
+> -    ./test-exe.patch
+
+Thanks, good catch

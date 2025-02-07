@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfram-engine: add 14.0.0
-Date: Wed, 22 Jan 2025 17:51:59 +0000
-Message-ID: <313851.closed.1737568319@nixpkgs.nixlore.dev>
-In-Reply-To: <313851@nixpkgs.nixlore.dev>
-References: <313851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.telescope-glyph-nvim: init at 2022-08-22
+Date: Fri, 07 Feb 2025 16:59:10 +0000
+Message-ID: <313738.reopened.1738947550@nixpkgs.nixlore.dev>
+In-Reply-To: <313738@nixpkgs.nixlore.dev>
+References: <313738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313851
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313738
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

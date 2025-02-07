@@ -1,20 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] skypeforlinux: 8.134.0.202 -> 8.136.0.202
-Date: Fri, 07 Feb 2025 08:58:14 +0000
-Message-ID: <380037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] skypeforlinux: 8.134.0.202 -> 8.136.0.202
+Date: Fri, 07 Feb 2025 08:58:15 +0000
+Message-ID: <380037.patch.1c1ccd8b05ff@nixpkgs.nixlore.dev>
+In-Reply-To: <380037@nixpkgs.nixlore.dev>
+References: <380037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380037/commits/1c1ccd8b05fff58f28b3e89642cccacba2559074
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #379478.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit d4d077ddb338008ee4315e2592bbe2d080207695)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/380037
-base-commit: 6e16b4dad5ae683f35f62a316b2531ca02a8a4db
+ pkgs/by-name/sk/skypeforlinux/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sk/skypeforlinux/package.nix b/pkgs/by-name/sk/skypeforlinux/package.nix
+index f9553fdc6f98..4546c677eaa3 100644
+--- a/pkgs/by-name/sk/skypeforlinux/package.nix
++++ b/pkgs/by-name/sk/skypeforlinux/package.nix
+@@ -42,8 +42,8 @@ let
+ 
+   # Please keep the version x.y.0.z and do not update to x.y.76.z because the
+   # source of the latter disappears much faster.
+-  version = "8.134.0.202";
+-  revision = "378";
++  version = "8.136.0.202";
++  revision = "380";
+ 
+   rpath =
+     lib.makeLibraryPath [
+@@ -103,7 +103,7 @@ let
+       fetchurl {
+         name = "skypeforlinux-${version}-${revision}.snap";
+         url = "https://api.snapcraft.io/api/v1/snaps/download/QRDEfjn4WJYnm0FzDKwqqRZZI77awQEV_${revision}.snap";
+-        hash = "sha512-AJ2kPitiDcnpJwJtRO0Yc8ypFdrVEFACwCt2hJM163oKKsQEqdyhUdEBigT43HrFPW74T8kRcoTbRuPLOGw0FQ==";
++        hash = "sha512-dpPpA9/EeBKf2J48aKoDhYJlDdULirp17WI199MN38ceb/KhCUuen8KslH70cJpAlMgAPMYC7sRlgMKdS8wTdQ==";
+       }
+     else
+       throw "Skype for linux is not supported on ${stdenv.hostPlatform.system}";

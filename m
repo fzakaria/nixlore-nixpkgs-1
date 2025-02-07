@@ -1,15 +1,16 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "litchipi" <litchipi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _389-ds-base: 3.0.5 -> 3.1.2
-Date: Thu, 06 Feb 2025 22:16:22 +0000
-Message-ID: <376468.c2641186870@nixpkgs.nixlore.dev>
-In-Reply-To: <376468@nixpkgs.nixlore.dev>
-References: <376468@nixpkgs.nixlore.dev>
+Subject: Re: debootstrap: unable to bootstrap, missing libmount and libselinux
+Date: Fri, 07 Feb 2025 08:23:46 +0000
+Message-ID: <376458.c2642233423@nixpkgs.nixlore.dev>
+In-Reply-To: <376458@nixpkgs.nixlore.dev>
+References: <376458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376468#issuecomment-2641186870
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376458#issuecomment-2642233423
+X-GitHub-Login: litchipi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r-ryantm I hope you don't mind that I amended this branch to fix it following the fetchCargoVendor change from c368e3cb07b0d6949085faca436b37e4f002e3ad; I'll wait for you to look again before actually merging
+Worked like a charm, didn't found that the `util-linux` was the package for this, thanks.
+I'm gonna create a PR to fix this as soon as I get the time

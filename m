@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] cargo-lambda: darwin sandbox fix, move to pkgs/by-name, small refactorings
-Date: Fri, 07 Feb 2025 17:45:41 +0000
-Message-ID: <379874.c2643593121@nixpkgs.nixlore.dev>
+Date: Fri, 07 Feb 2025 17:45:55 +0000
+Message-ID: <379874.c2643593556@nixpkgs.nixlore.dev>
 In-Reply-To: <379874@nixpkgs.nixlore.dev>
 References: <379874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379874#issuecomment-2643593121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379874#issuecomment-2643593556
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,15 +1,33 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.telescope-glyph-nvim: init at 2022-08-22
-Date: Fri, 07 Feb 2025 16:59:10 +0000
-Message-ID: <313738.reopened.1738947550@nixpkgs.nixlore.dev>
+Date: Fri, 07 Feb 2025 17:11:11 +0000
+Message-ID: <313738.c2643515774@nixpkgs.nixlore.dev>
 In-Reply-To: <313738@nixpkgs.nixlore.dev>
 References: <313738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313738
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313738#issuecomment-2643515774
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 313738`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPluginsUpdater

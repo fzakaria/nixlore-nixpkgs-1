@@ -1,17 +1,15 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ghidra: init
-Date: Fri, 07 Feb 2025 11:33:26 +0000
-Message-ID: <375831.r2601506926@nixpkgs.nixlore.dev>
-In-Reply-To: <375831@nixpkgs.nixlore.dev>
-References: <375831@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ctags-lsp
+Date: Fri, 07 Feb 2025 14:57:50 +0000
+Message-ID: <375694.closed.1738940270@nixpkgs.nixlore.dev>
+In-Reply-To: <375694@nixpkgs.nixlore.dev>
+References: <375694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375831#pullrequestreview-2601506926
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375694
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: AkechiShiro <AkechiShiro@users.noreply.github.com>
+Closed.

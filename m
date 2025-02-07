@@ -1,31 +1,17 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-container: add support for --private-users
-Date: Fri, 07 Feb 2025 15:45:06 +0000
-Message-ID: <362210.c2643286340@nixpkgs.nixlore.dev>
+Date: Fri, 07 Feb 2025 16:18:08 +0000
+Message-ID: <362210.c2643381258@nixpkgs.nixlore.dev>
 In-Reply-To: <362210@nixpkgs.nixlore.dev>
 References: <362210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362210#issuecomment-2643286340
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362210#issuecomment-2643381258
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't seam to be working properly when using network namespaces (see https://github.com/NixOS/nixpkgs/pull/359352), `privateUsers = "pick";` results in:
-```
-systemd-nspawn[170907]: Container webserver has been shut down.
-systemd-nspawn[170907]: Cannot remove '/run/nixos-containers/.#machine.webserver80263bc4858d1fe4', ignoring: Operation not permitted
-systemd[1]: container@webserver.service: Deactivated successfully.
-systemd[1]: Stopped Container 'webserver'.
-systemd[1]: container@webserver.service: Consumed 2.636s CPU time, 43.9M memory peak.
-systemd[1]: Starting Container 'webserver'...
-systemd-nspawn[172144]: ░ Spawning container webserver on /run/nixos-containers/.#machine.webserver4ea14c03a4f25bfb.
-systemd-nspawn[172163]: Selected user namespace base 1273430016 and range 65536.
-systemd-nspawn[172173]: Failed to join network namespace: Operation not permitted
-systemd-nspawn[172144]: Child died too early.
-systemd[1]: container@webserver.service: Main process exited, code=exited, status=1/FAILURE
-systemd[1]: container@webserver.service: Failed with result 'exit-code'.
-systemd[1]: Failed to start Container 'webserver'.
-systemd[1]: container@webserver.service: Scheduled restart job, restart counter is at 1.
-```
+> However I've noticed an issue if `privateUsers` is used in combination with `privateNetwork`. It seems the container then tries to `mknod /dev/net/tun`, which only works if `enableTun` is also set. [systemd/systemd#34243](https://github.com/systemd/systemd/issues/34243) seems related and their issue also was that they didnt allow the device. systemd's template unit file just always allows access to `/dev/net/tun`.
+
+@0x5a4, I've been using `privateUsers` and  `privateNetwork` (on `24.11`) without `enableTun` and did not see any error message related to `/dev/net/tun`. Could you share the error and where you saw it, and if possible a minimal container config to reproduce the issue?

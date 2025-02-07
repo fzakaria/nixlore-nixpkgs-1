@@ -1,17 +1,27 @@
-From: "alikindsys" <alikindsys@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] etterna: init at 8deab33
-Date: Thu, 06 Feb 2025 05:06:57 +0000
-Message-ID: <353956.c2638838258@nixpkgs.nixlore.dev>
-In-Reply-To: <353956@nixpkgs.nixlore.dev>
-References: <353956@nixpkgs.nixlore.dev>
+Subject: Re: CPEs in package metadata for better vulnerability tracking
+Date: Fri, 07 Feb 2025 11:21:58 +0000
+Message-ID: <354012.c2642636473@nixpkgs.nixlore.dev>
+In-Reply-To: <354012@nixpkgs.nixlore.dev>
+References: <354012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353956#issuecomment-2638838258
-X-GitHub-Login: alikindsys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354012#issuecomment-2642636473
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @mibmo, I've made some changes to your PR under [this branch](https://github.com/alikindsys/nixpkgs/tree/init-etterna). It should be enough to get this out of the draft phase since it targets a stable release. I've added the desktop files and made a fix for the bundle downloader feature being broken on nix.
+side remark: for glibc it is even the following with version and update property:
 
-In order for this PR to not be duplicated I thought I'd give you a heads up before I made my own PR about this same package.
+wrong:
+```
+cpe:2.3:a:gnu:glibc:2.40.1::::::
+```
+correct:
+```
+cpe:2.3:a:gnu:glibc:2.40:1::::::
+```
+
+https://en.wikipedia.org/wiki/Common_Platform_Enumeration
+> This is used for update or service pack information. Sometimes referred to as "point releases" or minor versions. The technical difference between version and update will be different for certain vendors and products. Common examples include beta, update4, SP1, and ga (for General Availability), but it is most often left blank.

@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] home-assistant: 2025.2.0 -> 2025.2.1
-Date: Fri, 07 Feb 2025 22:12:45 +0000
-Message-ID: <380183.merged.1738966365@nixpkgs.nixlore.dev>
-In-Reply-To: <380183@nixpkgs.nixlore.dev>
-References: <380183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] textlsp: init at 0.3.2
+Date: Fri, 07 Feb 2025 22:12:54 +0000
+Message-ID: <380099.rc1947263097@nixpkgs.nixlore.dev>
+In-Reply-To: <380099.patch.d186b22eed7f@nixpkgs.nixlore.dev>
+References: <380099@nixpkgs.nixlore.dev> <380099.patch.d186b22eed7f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380183
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380099#discussion_r1947263097
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd81bdc4a4df6e40c1ffef98bf4dc82a890b3bb2.
+> diff --git a/pkgs/by-name/te/textlsp/package.nix b/pkgs/by-name/te/textlsp/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +}:
+> +python3.pkgs.buildPythonApplication rec {
+> +  pname = "textlsp";
+> +  version = "0.3.2";
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-Dn3Jw7B3IjwJLivPtGeWJT1+6VV1UysB8T4PSPaqI1U=";
+> +  };
+
+fetchFromGitHub or GitLab or Gitea or whever is preferred to Pypi.

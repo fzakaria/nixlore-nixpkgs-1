@@ -1,15 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/netbird: harden and extend options
-Date: Tue, 28 Jan 2025 11:35:21 +0000
-Message-ID: <287236.c2618748716@nixpkgs.nixlore.dev>
-In-Reply-To: <287236@nixpkgs.nixlore.dev>
-References: <287236@nixpkgs.nixlore.dev>
+Subject: Re: gnomeExtensions.lunar-calendar: ImportError: lunarcal: could not load Lunar Calendar back-end: No JS module 'ChineseCalendar' found in search path
+Date: Fri, 07 Feb 2025 19:15:23 +0000
+Message-ID: <287274.closed.1738955723@nixpkgs.nixlore.dev>
+In-Reply-To: <287274@nixpkgs.nixlore.dev>
+References: <287274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287236#issuecomment-2618748716
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287274
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a great deal for sticking through it, and sorry for the long delay.
+Closed.

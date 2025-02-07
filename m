@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rocq: init at 9.0+rc1
-Date: Fri, 07 Feb 2025 20:06:47 +0000
-Message-ID: <377439.merged.1738958807@nixpkgs.nixlore.dev>
-In-Reply-To: <377439@nixpkgs.nixlore.dev>
-References: <377439@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_librsvg:_2.58.3_=E2=86=92_2.59.2?=
+Date: Fri, 07 Feb 2025 21:10:09 +0000
+Message-ID: <377446.merged.1738962609@nixpkgs.nixlore.dev>
+In-Reply-To: <377446@nixpkgs.nixlore.dev>
+References: <377446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377439
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377446
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8d0b02af0958823c955aaab3c82b03f54411d91.
+Merged into staging as c202e21f6445759ce7b46387c4590f07fb0cab8a.

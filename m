@@ -1,15 +1,23 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] accountsservice: fix build for musl
-Date: Fri, 07 Feb 2025 09:49:35 +0000
-Message-ID: <379174.c2642449792@nixpkgs.nixlore.dev>
-In-Reply-To: <379174@nixpkgs.nixlore.dev>
-References: <379174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libjaylink: 0.3.1 -> 0.4
+Date: Fri, 07 Feb 2025 10:12:45 +0000
+Message-ID: <379195.rc1946290383@nixpkgs.nixlore.dev>
+In-Reply-To: <379195.rc1942291771@nixpkgs.nixlore.dev>
+References: <379195@nixpkgs.nixlore.dev> <379195.rc1942291771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379174#issuecomment-2642449792
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379195#discussion_r1946290383
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working on it [upstream](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/merge_requests/162).
+> diff --git a/pkgs/by-name/li/libjaylink/package.nix b/pkgs/by-name/li/libjaylink/package.nix
+> @@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+>    '';
+>  
+>    postInstall = ''
+> -    install -Dm644 contrib/99-libjaylink.rules $out/lib/udev/rules.d/libjaylink.rules
+> +    install -Dm644 contrib/60-libjaylink.rules $out/lib/udev/rules.d/libjaylink.rules
+
+I checked and this PR will cause a regression if the udev rule order is not fixed: https://repo.or.cz/libjaylink.git/commit/da0e8cd40dfdadd6226c9c9a146c8be25479cae1

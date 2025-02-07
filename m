@@ -1,37 +1,48 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plex-desktop: Unable to utilize hardware acceleration for decoding
-Date: Fri, 07 Feb 2025 05:40:41 +0000
-Message-ID: <379807.c2641992362@nixpkgs.nixlore.dev>
-In-Reply-To: <379807@nixpkgs.nixlore.dev>
-References: <379807@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] Revert "python3Packages.langgraph: 0.2.56 -> 2.0.13"
+Date: Fri, 07 Feb 2025 05:45:31 +0000
+Message-ID: <379998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379807#issuecomment-2641992362
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379998
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, thanks for submitting an issue.
+This reverts commit bd16b605106cd34c82285777cf536e2ea4649a17.
+See https://github.com/NixOS/nixpkgs/commit/bd16b605106cd34c82285777cf536e2ea4649a17#commitcomment-152260249.
 
-I've checked this out on two of my intel systems and both seem to be able to utilize the iGPU just based on a what `nvtop` is reporting. A couple of interesting things I'll note that I don't think are related to the issue that you're having:
+## Things done
 
-* The flatpak _does_ seem to play video a bit smoother on my slower/older coffee lake system because it's using more of my CPU. `btop` shows much higher utilization with the flatpak v.s. the nixpkgs. Not sure why the nixpkgs version is limiting itself but that's something I'll take a look at as well. Integrated GPU usage doesn't seem to be too different though.
-* The Plex web app doesn't seem to be using either the iGPU or CPU very much. I think this is because of the "Direct Play" setting which  I can't seem to turn off for the web client. In this case, I think the server is doing the transcoding instead of the client, but I could be wrong about that.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Anyway, a few things you could try:
+---
 
-```bash
-# Does this have trouble finding any drivers or report any problems.
-nix-shell -p libva-utils --run vainfo
+Add a :+1: [reaction] to [pull requests you find important].
 
-# You might need a couple of additional packages added to 
-# hardware.graphics.extraPackages. My system includes the following:
-[
-  pkgs.intel-media-driver
-  pkgs.intel-compute-runtime
-  pkgs.vpl-gpu-rt
-]
-```
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-If any of these is helpful, let me know. I'll try to look into this a little more when I can and get back to you.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379998
+base-commit: a01189f647c3a6947d76c22e375420665dce1190

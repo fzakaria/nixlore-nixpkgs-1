@@ -1,15 +1,27 @@
-From: "fr4iser90" <fr4iser90@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: windsurf
-Date: Thu, 30 Jan 2025 20:30:09 +0000
-Message-ID: <356478.c2625513707@nixpkgs.nixlore.dev>
-In-Reply-To: <356478@nixpkgs.nixlore.dev>
-References: <356478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] breezex-cursor: init at 2.0.1
+Date: Fri, 07 Feb 2025 23:51:42 +0000
+Message-ID: <356086.rc1947333507@nixpkgs.nixlore.dev>
+In-Reply-To: <356086.patch.f2733ff74788@nixpkgs.nixlore.dev>
+References: <356086@nixpkgs.nixlore.dev> <356086.patch.f2733ff74788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356478#issuecomment-2625513707
-X-GitHub-Login: fr4iser90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356086#discussion_r1947333507
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it worked for me with nix-shell -p steam-run    && steam-run ./windsurf     downloaded binary first
+> diff --git a/pkgs/by-name/br/breezex-cursor/package.nix b/pkgs/by-name/br/breezex-cursor/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "breezex-cursor";
+> +  version = "2.0.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ful1e5";
+> +    repo = "BreezeX_Cursor";
+> +    rev = "refs/tags/v${version}";
+
+use tag

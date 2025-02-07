@@ -1,51 +1,86 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-24.11] `addBinToPathHook` and `writableTmpDirAsHomeHook` hooks
-Date: Fri, 07 Feb 2025 12:27:55 +0000
-Message-ID: <380071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] build-support: add `addBinToPathHook` hook
+Date: Fri, 07 Feb 2025 12:27:56 +0000
+Message-ID: <380071.patch.4c3fbca1adcf@nixpkgs.nixlore.dev>
+In-Reply-To: <380071@nixpkgs.nixlore.dev>
+References: <380071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380071/commits/4c3fbca1adcf927f4804737050fb63387f94871e
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of:
-
-- https://github.com/NixOS/nixpkgs/pull/370869
-- https://github.com/NixOS/nixpkgs/pull/378110 (only commit 62d4ca6101ac9644331c4d7edfb408569c6ed86a)
-- https://github.com/NixOS/nixpkgs/pull/378927
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 87521c59b636ae9073c58bd549b4cdc334a3dc28)
 ---
+ doc/stdenv/stdenv.chapter.md                      | 14 ++++++++++++++
+ pkgs/build-support/setup-hooks/add-bin-to-path.sh | 15 +++++++++++++++
+ pkgs/top-level/all-packages.nix                   |  7 +++++++
+ 3 files changed, 36 insertions(+)
+ create mode 100644 pkgs/build-support/setup-hooks/add-bin-to-path.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380071
-base-commit: 6e16b4dad5ae683f35f62a316b2531ca02a8a4db
+diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+index 1c6391472735..d4eb2d4db705 100644
+--- a/doc/stdenv/stdenv.chapter.md
++++ b/doc/stdenv/stdenv.chapter.md
+@@ -1383,6 +1383,20 @@ This hook only runs when compiling for Linux.
+ 
+ This sets `SOURCE_DATE_EPOCH` to the modification time of the most recent file.
+ 
++### `add-bin-to-path.sh` {#add-bin-to-path.sh}
++
++This setup hook checks if the `bin/` directory exists in the `$out` output path
++and, if so, adds it to the `PATH` environment variable. This ensures that
++executables located in `$out/bin` are accessible.
++
++This hook is particularly useful during testing, as it allows packages to locate their executables without requiring manual modifications to the `PATH`.
++
++**Note**: This hook is specifically designed for the `$out/bin` directory only
++and does not handle and support other paths like `$sourceRoot/bin`. It may not
++work as intended in cases with multiple outputs or when binaries are located in
++directories like `sbin/`. These caveats should be considered when using this
++hook, as they might introduce unexpected behavior in some specific cases.
++
+ ### Bintools Wrapper and hook {#bintools-wrapper}
+ 
+ The Bintools Wrapper wraps the binary utilities for a bunch of miscellaneous purposes. These are GNU Binutils when targeting Linux, and a mix of cctools and GNU binutils for Darwin. \[The “Bintools” name is supposed to be a compromise between “Binutils” and “cctools” not denoting any specific implementation.\] Specifically, the underlying bintools package, and a C standard library (glibc or Darwin’s libSystem, just for the dynamic loader) are all fed in, and dependency finding, hardening (see below), and purity checks for each are handled by the Bintools Wrapper. Packages typically depend on CC Wrapper, which in turn (at run time) depends on the Bintools Wrapper.
+diff --git a/pkgs/build-support/setup-hooks/add-bin-to-path.sh b/pkgs/build-support/setup-hooks/add-bin-to-path.sh
+new file mode 100644
+index 000000000000..308c2706fd05
+--- /dev/null
++++ b/pkgs/build-support/setup-hooks/add-bin-to-path.sh
+@@ -0,0 +1,15 @@
++# shellcheck shell=bash
++# This setup hook add $out/bin to the PATH environment variable.
++
++export PATH
++
++addBinToPath () {
++    # shellcheck disable=SC2154
++    if [ -d "$out/bin" ]; then
++        PATH="$out/bin:$PATH"
++        export PATH
++    fi
++}
++
++# shellcheck disable=SC2154
++addEnvHooks "$targetOffset" addBinToPath
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 195ad84ee6d9..9af67ea5307c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -163,6 +163,13 @@ with pkgs;
+ 
+   __flattenIncludeHackHook = callPackage ../build-support/setup-hooks/flatten-include-hack { };
+ 
++  addBinToPathHook = callPackage (
++    { makeSetupHook }:
++    makeSetupHook {
++      name = "add-bin-to-path-hook";
++    } ../build-support/setup-hooks/add-bin-to-path.sh
++  ) { };
++
+   autoreconfHook = callPackage (
+     { makeSetupHook, autoconf, automake, gettext, libtool }:
+     makeSetupHook {

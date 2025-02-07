@@ -1,26 +1,23 @@
 From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] sonarr: upgrade to dotnet 8 and 4.0.11.2680 -> 4.0.12.2823
-Date: Fri, 07 Feb 2025 19:57:20 +0000
-Message-ID: <380045.rc1947114135@nixpkgs.nixlore.dev>
-In-Reply-To: <380045.rc1947093532@nixpkgs.nixlore.dev>
-References: <380045@nixpkgs.nixlore.dev> <380045.rc1947093532@nixpkgs.nixlore.dev>
+Date: Fri, 07 Feb 2025 19:58:48 +0000
+Message-ID: <380045.rc1947115867@nixpkgs.nixlore.dev>
+In-Reply-To: <380045.rc1947087940@nixpkgs.nixlore.dev>
+References: <380045@nixpkgs.nixlore.dev> <380045.rc1947087940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380045#discussion_r1947114135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380045#discussion_r1947115867
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/so/sonarr/package.nix b/pkgs/by-name/so/sonarr/package.nix
-> @@ -96,7 +117,7 @@ buildDotnetModule {
->    ];
->  
->    dotnetFlags = [
-> -    "--property:TargetFramework=net6.0"
-> +    "--property:TargetFramework=net8.0"
->      "--property:EnableAnalyzers=false"
->      # Override defaults in src/Directory.Build.props that use current time.
->      "--property:Copyright=Copyright 2014-2024 sonarr.tv (GNU General Public v3)"
+> @@ -129,10 +150,11 @@ buildDotnetModule {
+>        # makes real HTTP requests
+>        "FullyQualifiedName!~NzbDrone.Core.Test.TvTests.RefreshEpisodeServiceFixture"
+>        "FullyQualifiedName!~NzbDrone.Core.Test.UpdateTests.UpdatePackageProviderFixture"
+> -
+> +    ] ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [
 
-Done
+Good catch, fixed :)

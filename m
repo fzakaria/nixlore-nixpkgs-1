@@ -1,30 +1,26 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] sonarr: add niklaskorz to maintainers
-Date: Fri, 07 Feb 2025 09:56:46 +0000
-Message-ID: <380045.patch.e16a609fa71d@nixpkgs.nixlore.dev>
-In-Reply-To: <380045@nixpkgs.nixlore.dev>
-References: <380045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksndiamonds: fix the build (dangling symlink)
+Date: Fri, 07 Feb 2025 10:00:24 +0000
+Message-ID: <380044.c2642472624@nixpkgs.nixlore.dev>
+In-Reply-To: <380044@nixpkgs.nixlore.dev>
+References: <380044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380045/commits/e16a609fa71d4c8a5263e9d34f952b48b347fa69
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380044#issuecomment-2642472624
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sonarr/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/so/sonarr/package.nix b/pkgs/by-name/so/sonarr/package.nix
-index da731ccd7626..d0b3293a494f 100644
---- a/pkgs/by-name/so/sonarr/package.nix
-+++ b/pkgs/by-name/so/sonarr/package.nix
-@@ -199,6 +199,7 @@ buildDotnetModule {
-       fadenb
-       purcell
-       tie
-+      niklaskorz
-     ];
-     mainProgram = "Sonarr";
-     # platforms inherited from dotnet-sdk.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380044`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rocksndiamonds

@@ -1,17 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "sskver" <sskver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] textlsp: init at 0.3.2
-Date: Fri, 07 Feb 2025 23:45:13 +0000
-Message-ID: <380099.r2603087799@nixpkgs.nixlore.dev>
-In-Reply-To: <380099@nixpkgs.nixlore.dev>
-References: <380099@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_vesktop_1.5.4_=E2=86=92_1.5.5?=
+Date: Fri, 07 Feb 2025 23:45:22 +0000
+Message-ID: <380215.c2644335222@nixpkgs.nixlore.dev>
+In-Reply-To: <380215@nixpkgs.nixlore.dev>
+References: <380215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380099#pullrequestreview-2603087799
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380215#issuecomment-2644335222
+X-GitHub-Login: sskver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://nixpk.gs/pr-tracker.html?pr=379771
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+👍

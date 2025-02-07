@@ -1,26 +1,28 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "347Online" <347Online@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] telegram-desktop: 5.10.5 -> 5.10.7
-Date: Fri, 07 Feb 2025 09:50:08 +0000
-Message-ID: <376983.c2642451022@nixpkgs.nixlore.dev>
-In-Reply-To: <376983@nixpkgs.nixlore.dev>
-References: <376983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] WIP Add teamtalk5
+Date: Fri, 07 Feb 2025 09:51:30 +0000
+Message-ID: <376817.c2642454050@nixpkgs.nixlore.dev>
+In-Reply-To: <376817@nixpkgs.nixlore.dev>
+References: <376817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376983#issuecomment-2642451022
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376817#issuecomment-2642454050
+X-GitHub-Login: 347Online
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Okay, so I've been able to get it to run on NixOS, but only with `nix develop`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+If I try to run the binary normally I still get
 
-Command: `nixpkgs-review pr 376983`
+```
+qt.qpa.plugin: Could not find the Qt platform plugin "wayland" in ""
+qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
 
----
-### `x86_64-linux`
+zsh: IOT instruction (core dumped)  nix run .\#teamtalk5 --impure
+```
+(Impure because this is an unfree package)
 
-  :white_check_mark: 1 package built:
-
-- telegram-desktop
+I've tried every possible permutation I could come up with from digging around to pass args to wrapQtAppsHook, any advice would be greatly appreciated

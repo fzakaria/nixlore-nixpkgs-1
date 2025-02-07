@@ -1,15 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages: git -> 21.0.0, init 20.1.0-rc1
-Date: Fri, 07 Feb 2025 20:24:46 +0000
-Message-ID: <378713.merged.1738959886@nixpkgs.nixlore.dev>
-In-Reply-To: <378713@nixpkgs.nixlore.dev>
-References: <378713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vangers: init at 2.0-unstable-2024-09-30
+Date: Fri, 07 Feb 2025 20:40:12 +0000
+Message-ID: <378824.r2602782356@nixpkgs.nixlore.dev>
+In-Reply-To: <378824@nixpkgs.nixlore.dev>
+References: <378824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378713
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378824#pullrequestreview-2602782356
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed9924b40db5e78b91bd8b6f8b48132de85b36c5.
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

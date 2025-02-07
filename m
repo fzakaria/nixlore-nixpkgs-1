@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bariscodefxy" <bariscodefxy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] tor: 0.4.8.13 -> 0.4.8.14
-Date: Fri, 07 Feb 2025 23:52:33 +0000
-Message-ID: <380187.merged.1738972353@nixpkgs.nixlore.dev>
-In-Reply-To: <380187@nixpkgs.nixlore.dev>
-References: <380187@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_vesktop_1.5.4_=E2=86=92_1.5.5?=
+Date: Fri, 07 Feb 2025 23:55:38 +0000
+Message-ID: <380215.c2644342579@nixpkgs.nixlore.dev>
+In-Reply-To: <380215@nixpkgs.nixlore.dev>
+References: <380215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380187
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380215#issuecomment-2644342579
+X-GitHub-Login: bariscodefxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 4b93b06950047705572f14e44aea8c739434ab42.
+> Incorrect, please check the master branch
+
+Yes, I've checked already. I knew it, but can you look at that https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=vesktop .

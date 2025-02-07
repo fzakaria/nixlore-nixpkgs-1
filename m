@@ -1,15 +1,17 @@
-From: "edgar-vincent" <edgar-vincent@users.noreply.github.com>
+From: "LovingMelody" <LovingMelody@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pamix: 1.6 -> 2.0 and refactor
-Date: Fri, 07 Feb 2025 10:37:54 +0000
-Message-ID: <379220.c2642551150@nixpkgs.nixlore.dev>
-In-Reply-To: <379220@nixpkgs.nixlore.dev>
-References: <379220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intiface-central: 2.6.4 -> 2.6.5
+Date: Fri, 07 Feb 2025 11:25:42 +0000
+Message-ID: <379435.r2601492843@nixpkgs.nixlore.dev>
+In-Reply-To: <379435@nixpkgs.nixlore.dev>
+References: <379435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379220#issuecomment-2642551150
-X-GitHub-Login: edgar-vincent
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379435#pullrequestreview-2601492843
+X-GitHub-Login: LovingMelody
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot!
+Approved.
+
+Reviewed-by: LovingMelody <LovingMelody@users.noreply.github.com>

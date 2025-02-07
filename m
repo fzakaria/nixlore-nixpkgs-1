@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] python313Packages.google-nest-sdm: 7.1.1 -> 7.1.3
-Date: Fri, 07 Feb 2025 20:09:27 +0000
-Message-ID: <380183.patch.59aadb772f9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] python313Packages.govee-ble: 0.42.0 -> 0.43.0
+Date: Fri, 07 Feb 2025 20:09:28 +0000
+Message-ID: <380183.patch.fe9998772269@nixpkgs.nixlore.dev>
 In-Reply-To: <380183@nixpkgs.nixlore.dev>
 References: <380183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380183/commits/59aadb772f9cb989f6e5204e7514ad2e32ca52ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380183/commits/fe9998772269de9b60d23bced5137c67406dd3e6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/allenporter/python-google-nest-sdm/releases/tag/7.1.3
+https://github.com/bluetooth-devices/govee-ble/blob/v0.43.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/google-nest-sdm/default.nix | 4 ++--
+ pkgs/development/python-modules/govee-ble/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-nest-sdm/default.nix b/pkgs/development/python-modules/google-nest-sdm/default.nix
-index b659eb9566e4..e30c7b93bf22 100644
---- a/pkgs/development/python-modules/google-nest-sdm/default.nix
-+++ b/pkgs/development/python-modules/google-nest-sdm/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/govee-ble/default.nix b/pkgs/development/python-modules/govee-ble/default.nix
+index 7b30475a1b94..5a3fb5ecfea0 100644
+--- a/pkgs/development/python-modules/govee-ble/default.nix
++++ b/pkgs/development/python-modules/govee-ble/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "google-nest-sdm";
--  version = "7.1.1";
-+  version = "7.1.3";
+   pname = "govee-ble";
+-  version = "0.42.0";
++  version = "0.43.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "allenporter";
-     repo = "python-google-nest-sdm";
-     tag = version;
--    hash = "sha256-hBpAwDRmqRRWW0DiG3aXy+OXZPCXdhPzAP79mXOn1kg=";
-+    hash = "sha256-iVdFl90nP2U5KGqFPvS7qHgSUQjlKnbfZTLq42y/Mrc=";
+   disabled = pythonOlder "3.9";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "Bluetooth-Devices";
+     repo = "govee-ble";
+     tag = "v${version}";
+-    hash = "sha256-R2FHkXurWif9BZTGry9PGZgM30CYIgbKAD8iLxmmJfw=";
++    hash = "sha256-MC5ql5Cd9atpgQCoTIfasioplJ2f1M+RrGR/oI/fdMI=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [ poetry-core ];

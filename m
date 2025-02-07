@@ -1,19 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Extra nextcloud apps
-Date: Fri, 07 Feb 2025 16:36:07 +0000
-Message-ID: <379949.r2602240393@nixpkgs.nixlore.dev>
-In-Reply-To: <379949@nixpkgs.nixlore.dev>
-References: <379949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twm: 0.11.0 -> 0.12.3
+Date: Fri, 07 Feb 2025 16:36:43 +0000
+Message-ID: <379648.merged.1738946203@nixpkgs.nixlore.dev>
+In-Reply-To: <379648@nixpkgs.nixlore.dev>
+References: <379648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379949#pullrequestreview-2602240393
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379648
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-There's no `nextcloudApps` attribute, please change it in the commit message to `nextcloudPackages.apps`.
-
-Otherwise LGTM.
+Merged into master as 9beae3ae00e914190fbabafb9ccfc0138a0e5850.

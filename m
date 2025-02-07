@@ -1,40 +1,20 @@
-From: "Pamplemousse" <git@xaviermaso.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dep-scan: fix build
-Date: Fri, 07 Feb 2025 16:24:05 +0000
-Message-ID: <380129.patch.d45d5d9c6d8c@nixpkgs.nixlore.dev>
-In-Reply-To: <380129@nixpkgs.nixlore.dev>
-References: <380129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] nextcloudPackages.apps.quota_warning: init at 1.20.0, nextcloudPackages.apps.integration_deepl: 1.3.1
+Date: Fri, 07 Feb 2025 16:26:16 +0000
+Message-ID: <380130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380129/commits/d45d5d9c6d8ca770c96a197b470b5983c9b09bbc
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380130
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/dep-scan/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #379718.
 
-diff --git a/pkgs/by-name/de/dep-scan/package.nix b/pkgs/by-name/de/dep-scan/package.nix
-index 561d97debfa1..bb69f4cb0f87 100644
---- a/pkgs/by-name/de/dep-scan/package.nix
-+++ b/pkgs/by-name/de/dep-scan/package.nix
-@@ -9,7 +9,7 @@ let
-     python3.pkgs.appthreat-vulnerability-db.overrideAttrs (oldAttrs: rec {
-       version = "5.7.8";
-       src = oldAttrs.src.override {
--        rev = "refs/tags/v${version}";
-+        tag = "v${version}";
-         hash = "sha256-R00/a9+1NctVPi+EL7K65w/e88c9oSW5xXGgno+MCXo=";
-       };
-     })
-@@ -24,7 +24,7 @@ python3.pkgs.buildPythonApplication rec {
-   src = fetchFromGitHub {
-     owner = "owasp-dep-scan";
-     repo = "dep-scan";
--    rev = "refs/tags/v${version}";
-+    tag = "v${version}";
-     hash = "sha256-QTvxKoqBxTb/xFaIHsYe3N+7ABJ6sDd2vVcjkMbm3xI=";
-   };
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380130
+base-commit: 6758559c84b6387bd7ecdc72ec54cc17b69931a5

@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctags-lsp: init at 0.6.1
-Date: Fri, 07 Feb 2025 12:35:17 +0000
-Message-ID: <377695.r2601623684@nixpkgs.nixlore.dev>
-In-Reply-To: <377695@nixpkgs.nixlore.dev>
-References: <377695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] teamspeak5_client: 5.0.0-beta77 -> 6.0.0-beta2; teamspeak refactors
+Date: Fri, 07 Feb 2025 13:18:34 +0000
+Message-ID: <377748.c2642888639@nixpkgs.nixlore.dev>
+In-Reply-To: <377748@nixpkgs.nixlore.dev>
+References: <377748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377695#pullrequestreview-2601623684
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377748#issuecomment-2642888639
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Fixed merge conflicts and added an update script

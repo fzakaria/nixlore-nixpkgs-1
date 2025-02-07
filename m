@@ -1,33 +1,138 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pnpm_10: 10.2.0 -> 10.2.1
-Date: Fri, 07 Feb 2025 00:54:55 +0000
-Message-ID: <379966.patch.b07117adeefc@nixpkgs.nixlore.dev>
-In-Reply-To: <379966@nixpkgs.nixlore.dev>
-References: <379966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.docling-core: add semchunk dependency
+Date: Fri, 07 Feb 2025 01:01:30 +0000
+Message-ID: <379628.c2641564794@nixpkgs.nixlore.dev>
+In-Reply-To: <379628@nixpkgs.nixlore.dev>
+References: <379628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379966/commits/b07117adeefc89859f2449e64fe6d0846467ab6e
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379628#issuecomment-2641564794
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/pnpm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
-index d5cd625fb298..86d73f8db0b4 100644
---- a/pkgs/development/tools/pnpm/default.nix
-+++ b/pkgs/development/tools/pnpm/default.nix
-@@ -16,8 +16,8 @@ let
-       hash = "sha256-hHIWjD4f0L/yh+aUsFP8y78gV5o/+VJrYzO+q432Wo0=";
-     };
-     "10" = {
--      version = "10.2.0";
--      hash = "sha256-cvFjCBIQfIcj61vkUXcl8+E/Cc/Y9xVxzynyPOMYvbc=";
-+      version = "10.2.1";
-+      hash = "sha256-+Yjw2TuH4dotjN9qx/RaAcb4Q642BrTKDy/9cTuF+XU=";
-     };
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379628`
+
+---
+### `aarch64-linux`
+
+  :x: 10 packages failed to build:
+
+- python312Packages.deepsearch-toolkit
+- python312Packages.deepsearch-toolkit.dist
+- python312Packages.docling-core
+- python312Packages.docling-core.dist
+- python312Packages.docling-parse
+- python312Packages.docling-parse.dist
+- python312Packages.mpire
+- python312Packages.mpire.dist
+- python312Packages.semchunk
+- python312Packages.semchunk.dist
+
+  :white_check_mark: 18 packages built:
+
+- python312Packages.sphinx-versions
+- python312Packages.sphinx-versions.dist
+- python312Packages.sphinxcontrib-images
+- python312Packages.sphinxcontrib-images.dist
+- python313Packages.deepsearch-toolkit
+- python313Packages.deepsearch-toolkit.dist
+- python313Packages.docling-core
+- python313Packages.docling-core.dist
+- python313Packages.docling-parse
+- python313Packages.docling-parse.dist
+- python313Packages.mpire
+- python313Packages.mpire.dist
+- python313Packages.semchunk
+- python313Packages.semchunk.dist
+- python313Packages.sphinx-versions
+- python313Packages.sphinx-versions.dist
+- python313Packages.sphinxcontrib-images
+- python313Packages.sphinxcontrib-images.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 4 packages failed to build:
+
+- docling (python312Packages.docling)
+- docling.dist (python312Packages.docling.dist)
+- python313Packages.docling
+- python313Packages.docling.dist
+
+  :white_check_mark: 28 packages built:
+
+- python312Packages.deepsearch-toolkit
+- python312Packages.deepsearch-toolkit.dist
+- python312Packages.docling-core
+- python312Packages.docling-core.dist
+- python312Packages.docling-parse
+- python312Packages.docling-parse.dist
+- python312Packages.mpire
+- python312Packages.mpire.dist
+- python312Packages.semchunk
+- python312Packages.semchunk.dist
+- python312Packages.sphinx-versions
+- python312Packages.sphinx-versions.dist
+- python312Packages.sphinxcontrib-images
+- python312Packages.sphinxcontrib-images.dist
+- python313Packages.deepsearch-toolkit
+- python313Packages.deepsearch-toolkit.dist
+- python313Packages.docling-core
+- python313Packages.docling-core.dist
+- python313Packages.docling-parse
+- python313Packages.docling-parse.dist
+- python313Packages.mpire
+- python313Packages.mpire.dist
+- python313Packages.semchunk
+- python313Packages.semchunk.dist
+- python313Packages.sphinx-versions
+- python313Packages.sphinx-versions.dist
+- python313Packages.sphinxcontrib-images
+- python313Packages.sphinxcontrib-images.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 4 packages failed to build:
+
+- docling (python312Packages.docling)
+- docling.dist (python312Packages.docling.dist)
+- python313Packages.docling
+- python313Packages.docling.dist
+
+  :white_check_mark: 28 packages built:
+
+- python312Packages.deepsearch-toolkit
+- python312Packages.deepsearch-toolkit.dist
+- python312Packages.docling-core
+- python312Packages.docling-core.dist
+- python312Packages.docling-parse
+- python312Packages.docling-parse.dist
+- python312Packages.mpire
+- python312Packages.mpire.dist
+- python312Packages.semchunk
+- python312Packages.semchunk.dist
+- python312Packages.sphinx-versions
+- python312Packages.sphinx-versions.dist
+- python312Packages.sphinxcontrib-images
+- python312Packages.sphinxcontrib-images.dist
+- python313Packages.deepsearch-toolkit
+- python313Packages.deepsearch-toolkit.dist
+- python313Packages.docling-core
+- python313Packages.docling-core.dist
+- python313Packages.docling-parse
+- python313Packages.docling-parse.dist
+- python313Packages.mpire
+- python313Packages.mpire.dist
+- python313Packages.semchunk
+- python313Packages.semchunk.dist
+- python313Packages.sphinx-versions
+- python313Packages.sphinx-versions.dist
+- python313Packages.sphinxcontrib-images
+- python313Packages.sphinxcontrib-images.dist

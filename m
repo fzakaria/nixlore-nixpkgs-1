@@ -1,23 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/bird: rename bird2 to bird, switch to bird3 by default
-Date: Fri, 07 Feb 2025 14:32:31 +0000
-Message-ID: <366190.rc1946623617@nixpkgs.nixlore.dev>
-In-Reply-To: <366190.rc1946512947@nixpkgs.nixlore.dev>
-References: <366190@nixpkgs.nixlore.dev> <366190.rc1946512947@nixpkgs.nixlore.dev>
+Date: Fri, 07 Feb 2025 16:17:17 +0000
+Message-ID: <366190.c2643377704@nixpkgs.nixlore.dev>
+In-Reply-To: <366190@nixpkgs.nixlore.dev>
+References: <366190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366190#discussion_r1946623617
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366190#issuecomment-2643377704
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -152,7 +152,7 @@ mapAliases {
->    bibata-extra-cursors = throw "bibata-cursors has been removed as it was broken"; # Added 2024-07-15
->    bitcoin-unlimited = throw "bitcoin-unlimited has been removed as it was broken and unmaintained"; # Added 2024-07-15
->    bitcoind-unlimited = throw "bitcoind-unlimited has been removed as it was broken and unmaintained"; # Added 2024-07-15
-> -  bird = bird2; # Added 2025-01-11
-> +  bird = bird3; # Added 2025-01-11
+After deploying this, the bird process keeps crashing on several of my routers
 
-https://github.com/NixOS/nixpkgs/pull/380102
+Within ~5min, I've seen the bird process crash with SIGABRT 27 times:
+
+16x `Withdrawn route never seen before`
+8x `Assertion '!rt_export_feed_active(&c->reimporter)' failed at nest/proto.c:756`
+2x `Assertion 'rt_export_get_state(&c->out_req) == TES_DOWN' failed at nest/proto.c:755`
+1x `Assertion '!old' failed at nest/rt-table.c:1510`

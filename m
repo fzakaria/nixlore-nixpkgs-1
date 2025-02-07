@@ -1,43 +1,43 @@
 From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] rectangle: `rec` -> `finalAttrs`
-Date: Fri, 07 Feb 2025 14:07:03 +0000
-Message-ID: <380096.patch.c9c945c64d05@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] rectangle: refactor `meta`
+Date: Fri, 07 Feb 2025 14:07:04 +0000
+Message-ID: <380096.patch.b92c4b3df62f@nixpkgs.nixlore.dev>
 In-Reply-To: <380096@nixpkgs.nixlore.dev>
 References: <380096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380096/commits/c9c945c64d0506621291ddee9c263008fb361618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380096/commits/b92c4b3df62f9db3045d6e15da1e63c5930e8fd3
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/rectangle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/re/rectangle/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/re/rectangle/package.nix b/pkgs/by-name/re/rectangle/package.nix
-index 937f06e8e6a3..5a10d387bcad 100644
+index 5a10d387bcad..eefe589ebf54 100644
 --- a/pkgs/by-name/re/rectangle/package.nix
 +++ b/pkgs/by-name/re/rectangle/package.nix
-@@ -6,12 +6,12 @@
-   gitUpdater,
- }:
- 
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "rectangle";
-   version = "0.85";
- 
-   src = fetchurl {
--    url = "https://github.com/rxhanson/Rectangle/releases/download/v${version}/Rectangle${version}.dmg";
-+    url = "https://github.com/rxhanson/Rectangle/releases/download/v${finalAttrs.version}/Rectangle${finalAttrs.version}.dmg";
-     hash = "sha256-TBUC5z2BZMt0eb9NAD3/y9y23iRzs7YRJSfyb3QN1Mc=";
+@@ -33,15 +33,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     rev-prefix = "v";
    };
  
-@@ -44,4 +44,4 @@ stdenvNoCC.mkDerivation rec {
+-  meta = with lib; {
++  meta = {
+     description = "Move and resize windows in macOS using keyboard shortcuts or snap areas";
+     homepage = "https://rectangleapp.com/";
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    platforms = platforms.darwin;
+-    maintainers = with maintainers; [
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
+       Intuinewin
+       wegank
      ];
-     license = licenses.mit;
+-    license = licenses.mit;
++    platforms = lib.platforms.darwin;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
    };
--}
-+})
+ })

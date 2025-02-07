@@ -1,15 +1,15 @@
 From: "nickpnevmati" <nickpnevmati@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_088/100]_[Backport_release-24.11]_mysql80:_8.0.40_->_8.0?= =?utf-8?q?.41,_mysql84:_8.4.3_->=E2=80=A6?=
-Date: Fri, 07 Feb 2025 18:17:01 +0000
-Message-ID: <380161.patch.86419b00a0c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] [Backport release-24.11] kanidm: 1.4.5 -> 1.4.6 (#376286)
+Date: Fri, 07 Feb 2025 18:17:02 +0000
+Message-ID: <380161.patch.d43804d56fa1@nixpkgs.nixlore.dev>
 In-Reply-To: <380161@nixpkgs.nixlore.dev>
 References: <380161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380161/commits/86419b00a0c9bcc424aaf3a0ff884e1a49f4292a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380161/commits/d43804d56fa1c60c987ec2ef378df32866d59f9b
 X-GitHub-Login: nickpnevmati
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 86419b00a0c9bcc424aaf3a0ff884e1a49f4292a is a merge and has no patch of its own.]
+[nixlore: commit d43804d56fa1c60c987ec2ef378df32866d59f9b is a merge and has no patch of its own.]

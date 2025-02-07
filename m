@@ -1,26 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_oc: add driver runpath hook
-Date: Fri, 07 Feb 2025 07:43:40 +0000
-Message-ID: <377684.rc1946085380@nixpkgs.nixlore.dev>
-In-Reply-To: <377684.patch.d1e4dfa05782@nixpkgs.nixlore.dev>
-References: <377684@nixpkgs.nixlore.dev> <377684.patch.d1e4dfa05782@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: skypeforlinux
+Date: Fri, 07 Feb 2025 08:56:51 +0000
+Message-ID: <378010.c2642299676@nixpkgs.nixlore.dev>
+In-Reply-To: <378010@nixpkgs.nixlore.dev>
+References: <378010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377684#discussion_r1946085380
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378010#issuecomment-2642299676
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nv/nvidia_oc/package.nix b/pkgs/by-name/nv/nvidia_oc/package.nix
-> @@ -1,8 +1,9 @@
->  {
-> -  lib,
-> -  fetchFromGitHub,
->    rustPlatform,
-> +  fetchFromGitHub,
-> +  autoAddDriverRunpath,
->    versionCheckHook,
-> +  lib,
+I cannot reproduce this, `skypeforlinux` builds without any issue for me.
 
-`lib` is an exception and should always be the first element. Please bring it back to the top.
+This doesn't seem like an issue of this package, `chmod: changing permissions of '/nix/store/...': Invalid argument` suggests some issue of the OS or nix installation (see #311638).  Can you locally build other packages without issues?

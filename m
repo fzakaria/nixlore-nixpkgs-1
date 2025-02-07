@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "justDeeevin" <justDeeevin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.python-gvm: 25.1.1 -> 26.0.0
-Date: Fri, 07 Feb 2025 23:10:22 +0000
-Message-ID: <380224.patch.332c7fe132f9@nixpkgs.nixlore.dev>
-In-Reply-To: <380224@nixpkgs.nixlore.dev>
-References: <380224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] textlsp: init at 0.3.2
+Date: Fri, 07 Feb 2025 23:11:17 +0000
+Message-ID: <380099.rc1947304958@nixpkgs.nixlore.dev>
+In-Reply-To: <380099.rc1947263749@nixpkgs.nixlore.dev>
+References: <380099@nixpkgs.nixlore.dev> <380099.rc1947263749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380224/commits/332c7fe132f90964639167721464d93aa25abf09
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380099#discussion_r1947304958
+X-GitHub-Login: justDeeevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-gvm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/te/textlsp/package.nix b/pkgs/by-name/te/textlsp/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    sortedcontainers
+> +    langdetect
+> +    ollama
+> +  ];
+> +
+> +  meta = {
+> +    description = "Language server for text spell and grammar check with various tools";
+> +    homepage = "https://github.com/hangyav/textLSP/tree/main";
 
-diff --git a/pkgs/development/python-modules/python-gvm/default.nix b/pkgs/development/python-modules/python-gvm/default.nix
-index bf20f271b584..31dfd6863ab9 100644
---- a/pkgs/development/python-modules/python-gvm/default.nix
-+++ b/pkgs/development/python-modules/python-gvm/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-gvm";
--  version = "25.1.1";
-+  version = "26.0.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "greenbone";
-     repo = "python-gvm";
-     tag = "v${version}";
--    hash = "sha256-z78JnyAyWqNqFGuauIXitPO0D0WtHicBlD6Jno4G74Y=";
-+    hash = "sha256-KJiyOaoRjiMlYi50iPtJXGlQ3KYS2gYA+Q5NRSn/ATI=";
-   };
- 
-   build-system = [ poetry-core ];
+seemingly no changelog in the repo

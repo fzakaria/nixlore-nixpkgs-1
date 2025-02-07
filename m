@@ -1,42 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-js-debug: 1.96.0 -> 1.97.1
-Date: Fri, 07 Feb 2025 00:01:01 +0000
-Message-ID: <379956.patch.df589c1b1f64@nixpkgs.nixlore.dev>
-In-Reply-To: <379956@nixpkgs.nixlore.dev>
-References: <379956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-lsp-server: 1.12.0 -> 1.12.1
+Date: Fri, 07 Feb 2025 00:03:30 +0000
+Message-ID: <379878.c2641416065@nixpkgs.nixlore.dev>
+In-Reply-To: <379878@nixpkgs.nixlore.dev>
+References: <379878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379956/commits/df589c1b1f6493a017327240f77fdb289662e4b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379878#issuecomment-2641416065
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vs/vscode-js-debug/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vs/vscode-js-debug/package.nix b/pkgs/by-name/vs/vscode-js-debug/package.nix
-index fcef63315ce1..63e42bb73b67 100644
---- a/pkgs/by-name/vs/vscode-js-debug/package.nix
-+++ b/pkgs/by-name/vs/vscode-js-debug/package.nix
-@@ -17,16 +17,16 @@
- 
- buildNpmPackage rec {
-   pname = "vscode-js-debug";
--  version = "1.96.0";
-+  version = "1.97.1";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "vscode-js-debug";
-     rev = "v${version}";
--    hash = "sha256-8NHmTuardy/XTgXBmX3cd/gbOoW+T4If14XcUmoiFHM=";
-+    hash = "sha256-MZY6gthj3q2ptAvV28hVvIYgBsW4dpsznasZmK1wVOU=";
-   };
- 
--  npmDepsHash = "sha256-hWTUe6Bs+BlGWwzKDo97WdV1WiIcenlKPvzNTq1x7Vw=";
-+  npmDepsHash = "sha256-Xvpb5KauM5BvybKPqUOF7vwDlbVBbpxGTuakx4TVyas=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379878`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 40 packages built:
+
+- python312Packages.pyls-flake8
+- python312Packages.pyls-flake8.dist
+- python312Packages.pyls-isort
+- python312Packages.pyls-isort.dist
+- python312Packages.pyls-memestra
+- python312Packages.pyls-memestra.dist
+- python312Packages.pyls-spyder
+- python312Packages.pyls-spyder.dist
+- python312Packages.pylsp-mypy
+- python312Packages.pylsp-mypy.dist
+- python312Packages.pylsp-rope
+- python312Packages.pylsp-rope.dist
+- python312Packages.python-lsp-black
+- python312Packages.python-lsp-black.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.python-lsp-server
+- python312Packages.python-lsp-server.dist
+- spyder (python312Packages.spyder)
+- spyder.dist (python312Packages.spyder.dist)
+- python313Packages.pyls-flake8
+- python313Packages.pyls-flake8.dist
+- python313Packages.pyls-isort
+- python313Packages.pyls-isort.dist
+- python313Packages.pyls-memestra
+- python313Packages.pyls-memestra.dist
+- python313Packages.pyls-spyder
+- python313Packages.pyls-spyder.dist
+- python313Packages.pylsp-mypy
+- python313Packages.pylsp-mypy.dist
+- python313Packages.pylsp-rope
+- python313Packages.pylsp-rope.dist
+- python313Packages.python-lsp-black
+- python313Packages.python-lsp-black.dist
+- python313Packages.python-lsp-ruff
+- python313Packages.python-lsp-ruff.dist
+- python313Packages.python-lsp-server
+- python313Packages.python-lsp-server.dist
+- python313Packages.spyder
+- python313Packages.spyder.dist

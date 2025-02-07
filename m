@@ -1,13 +1,13 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksndiamonds: fix the build (dangling symlink)
-Date: Fri, 07 Feb 2025 10:00:24 +0000
-Message-ID: <380044.c2642472624@nixpkgs.nixlore.dev>
-In-Reply-To: <380044@nixpkgs.nixlore.dev>
-References: <380044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.roslyn-nvim: switch to maintained fork
+Date: Fri, 07 Feb 2025 10:04:33 +0000
+Message-ID: <380043.c2642481599@nixpkgs.nixlore.dev>
+In-Reply-To: <380043@nixpkgs.nixlore.dev>
+References: <380043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380044#issuecomment-2642472624
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380043#issuecomment-2642481599
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,32 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 380044`
+Command: `nixpkgs-review pr 380043`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- rocksndiamonds
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPluginsUpdater

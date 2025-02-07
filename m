@@ -1,37 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Multiple `python2Packages` fail the evaluation due to `dependencies` in the environment.
-Date: Sun, 02 Feb 2025 21:42:21 +0000
-Message-ID: <340183.c2629568033@nixpkgs.nixlore.dev>
-In-Reply-To: <340183@nixpkgs.nixlore.dev>
-References: <340183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.haralyzer: init at 2.4.1
+Date: Fri, 07 Feb 2025 23:57:43 +0000
+Message-ID: <340315.rc1947335846@nixpkgs.nixlore.dev>
+In-Reply-To: <340315.patch.99e301e0d41d@nixpkgs.nixlore.dev>
+References: <340315@nixpkgs.nixlore.dev> <340315.patch.99e301e0d41d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340183#issuecomment-2629568033
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340315#discussion_r1947335846
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-UPDATE: no, the breakage is different and not pypy-specific.
+> diff --git a/pkgs/development/python-modules/haralyzer/default.nix b/pkgs/development/python-modules/haralyzer/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  pname = "haralyzer";
+> +  version = "2.4.1";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "haralyzer";
+> +    repo = "haralyzer";
+> +    rev = "refs/tags/v${version}";
 
-Another example is `pypy27Packages.autobahn.optional-dependencies.all`:
-
-```
-nix-repl> pypy27Packages.autobahn.optional-dependencies.all
-error:
-       … while evaluating the attribute 'autobahn.optional-dependencies.all'
-         at pkgs/development/python-modules/autobahn/default.nix:86:5:
-           85|   optional-dependencies = lib.fix (self: {
-           86|     all =
-             |     ^
-           87|       with self;
-
-       … while evaluating one of the elements to concatenate
-         at pkgs/development/python-modules/autobahn/default.nix:88:88:
-           87|       with self;
-           88|       accelerate ++ compress ++ encryption ++ nvx ++ serialization ++ scram ++ twisted ++ ui;
-             |                                                                                        ^
-           89|     accelerate = [
-
-       error: expected a list but found a set: { type = "derivation"; LANG = «thunk»; __ignoreNulls = true; __structuredAttrs = false; all = «thunk»; args = «thunk»; buildInputs = «thunk»; builder = «thunk»; cmakeFlags = «thunk»; configureFlags = «thunk»; «48 attributes elided» }
-```
+use tag

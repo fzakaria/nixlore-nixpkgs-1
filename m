@@ -1,12 +1,12 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Add Thinkpad NXP1001 NFC support using libnfc-nci and PC/SC
-Date: Fri, 07 Feb 2025 13:07:19 +0000
-Message-ID: <379118.rc1946499727@nixpkgs.nixlore.dev>
+Date: Fri, 07 Feb 2025 13:07:44 +0000
+Message-ID: <379118.rc1946500205@nixpkgs.nixlore.dev>
 In-Reply-To: <379118.patch.f6e9c847439a@nixpkgs.nixlore.dev>
 References: <379118@nixpkgs.nixlore.dev> <379118.patch.f6e9c847439a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379118#discussion_r1946499727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379118#discussion_r1946500205
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,13 +17,13 @@ Content-Transfer-Encoding: 8bit
 > [...]
 > +  ];
 > +
-> +  buildInputs = [
-> +    pcsclite
-> +    libnfc-nci
-> +  ];
-> +
 > +  meta = with lib; {
+> +    description = "PC/SC IFD Handler based on linux_libnfc-nci";
+> +    homepage = "https://github.com/StarGate01/ifdnfc-nci";
+> +    license = licenses.gpl3Only;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ stargate01 ];
 
 ```suggestion
-  meta = {
+    maintainers = with lib.maintainers; [ stargate01 ];
 ```

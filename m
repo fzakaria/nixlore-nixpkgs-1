@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.odoorpc: init at 0.10.1
-Date: Fri, 07 Feb 2025 13:01:23 +0000
-Message-ID: <375506.r2601674289@nixpkgs.nixlore.dev>
-In-Reply-To: <375506@nixpkgs.nixlore.dev>
-References: <375506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontconfig: 2.15.0 -> 2.16.0
+Date: Fri, 07 Feb 2025 18:21:03 +0000
+Message-ID: <375309.merged.1738952463@nixpkgs.nixlore.dev>
+In-Reply-To: <375309@nixpkgs.nixlore.dev>
+References: <375309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375506#pullrequestreview-2601674289
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375309
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into staging as d77224a39c11dd7f3f169550fa9bd64205ba38ac.

@@ -1,31 +1,19 @@
-From: "therainisme" <therainisme@qq.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_systemd:_fix_typo_in_boot.kernelParams_(hierachy_?= =?utf-8?q?=E2=86=92_hierarchy)?=
-Date: Fri, 07 Feb 2025 04:19:05 +0000
-Message-ID: <379987.patch.0a12b8d03daf@nixpkgs.nixlore.dev>
-In-Reply-To: <379987@nixpkgs.nixlore.dev>
-References: <379987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nim-unwrapped: 2.2.0 -> 2.2.2
+Date: Fri, 07 Feb 2025 04:27:06 +0000
+Message-ID: <379814.r2600778977@nixpkgs.nixlore.dev>
+In-Reply-To: <379814@nixpkgs.nixlore.dev>
+References: <379814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379987/commits/0a12b8d03dafe1c07f86ea0f83fc4ed0dacee283
-X-GitHub-Login: therainisme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379814#pullrequestreview-2600778977
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/systemd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 66241b6382bc..7ae06b509a50 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -716,7 +716,7 @@ in
-       (mkRemovedOptionModule [ "systemd" "generator-packages" ] "Use systemd.packages instead.")
-       (mkRemovedOptionModule ["systemd" "enableUnifiedCgroupHierarchy"] ''
-           In 256 support for cgroup v1 ('legacy' and 'hybrid' hierarchies) is now considered obsolete and systemd by default will refuse to boot under it.
--          To forcibly reenable cgroup v1 support, you can set boot.kernelParams = [ "systemd.unified_cgroup_hierachy=0" "SYSTEMD_CGROUP_ENABLE_LEGACY_FORCE=1" ].
-+          To forcibly reenable cgroup v1 support, you can set boot.kernelParams = [ "systemd.unified_cgroup_hierarchy=0" "SYSTEMD_CGROUP_ENABLE_LEGACY_FORCE=1" ].
-           NixOS does not officially support this configuration and might cause your system to be unbootable in future versions. You are on your own.
-       '')
-     ];
+Builds and works with some packages, I haven't tested it intensively yet.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

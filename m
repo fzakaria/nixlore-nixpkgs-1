@@ -1,19 +1,26 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rectangle: 0.85 -> 0.86, refactor
-Date: Fri, 07 Feb 2025 14:21:11 +0000
-Message-ID: <380096.r2601864290@nixpkgs.nixlore.dev>
-In-Reply-To: <380096@nixpkgs.nixlore.dev>
-References: <380096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davis: switch to buildComposerProject2
+Date: Fri, 07 Feb 2025 14:21:14 +0000
+Message-ID: <380098.c2643068582@nixpkgs.nixlore.dev>
+In-Reply-To: <380098@nixpkgs.nixlore.dev>
+References: <380098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380096#pullrequestreview-2601864290
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380098#issuecomment-2643068582
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM, thanks a lot!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Command: `nixpkgs-review pr 380098`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- davis

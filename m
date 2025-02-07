@@ -1,32 +1,21 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cargo-lambda: darwin sandbox fix, move to pkgs/by-name, small refactorings
-Date: Fri, 07 Feb 2025 10:42:15 +0000
-Message-ID: <379874.r2601404645@nixpkgs.nixlore.dev>
-In-Reply-To: <379874@nixpkgs.nixlore.dev>
-References: <379874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sonarr: upgrade to dotnet 8 and 4.0.11.2680 -> 4.0.12.2823
+Date: Fri, 07 Feb 2025 10:45:15 +0000
+Message-ID: <380045.c2642566246@nixpkgs.nixlore.dev>
+In-Reply-To: <380045@nixpkgs.nixlore.dev>
+References: <380045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379874#pullrequestreview-2601404645
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380045#issuecomment-2642566246
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Build seems to be failing on darwin, will investigate what's up with that.
 
-LGTM, built successfully with sandbox enabled
+Edit: Disabled the failing test `NzbDrone.Common.Test.ServiceFactoryFixture.event_handlers_should_be_unique` on darwin. It fails with
 
-## `nixpkgs-review` result
+> Access to the path /var/empty/Library/Application Support/Sonarr is denied
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- cargo-lambda
-
-Reviewed-by: DimitarNestorov <DimitarNestorov@users.noreply.github.com>
+which unfortunately doesn't seem to be fixed by `writableTmpDirAsHomeHook`.

@@ -1,19 +1,31 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "snrubthinks" <snrubthinks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nocodb: init
-Date: Fri, 07 Feb 2025 01:11:37 +0000
-Message-ID: <378544.r2600527017@nixpkgs.nixlore.dev>
-In-Reply-To: <378544@nixpkgs.nixlore.dev>
-References: <378544@nixpkgs.nixlore.dev>
+Subject: Re: envision: Cannot build any profile outside of WiVRn
+Date: Fri, 07 Feb 2025 04:23:07 +0000
+Message-ID: <378252.c2641916362@nixpkgs.nixlore.dev>
+In-Reply-To: <378252@nixpkgs.nixlore.dev>
+References: <378252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378544#pullrequestreview-2600527017
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378252#issuecomment-2641916362
+X-GitHub-Login: snrubthinks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested it by just running the binary, it created a noco.db file and worked right out of the box.
+I found this comment and option on the envision [gitlab](https://gitlab.com/gabmus/envision#dependency-checker-erroneously-reports-missing-dependencies):
 
-I can't say for sure about if the module works because I didn't test but diff looks good to me.
+    Dependency checker erroneously reports missing dependencies
 
-This thing is :fire:. Only lacks vector database fields for embeddings IMO.
+    You can use the --skip-dependency-check option to disable dependency checking.
+
+which seems to be the case with this package, as there have been never ending new issues with this.
+
+Indeed, got past the `mesa-common-dev` error with that option although there's an issue with lz4 once it gets to the compilation phase.
+
+EDIT: For wmr, that is. From a quick test it seems the package also needs `lz4` as a build input, and not just `lz4.dev`. 
+EDIT 2: Error with libtiff when building wmr target:
+
+``` 
+/nix/store/a1cr17kwgakznfw4pp8paw8yv189ikk5-binutils-2.43.1/bin/ld: thirdparty/Pangolin/libpango_image.a(image_io_tiff.cpp.o): undefined reference to symbol 'TIFFOpen@@LIBTIFF_4.0'
+/nix/store/a1cr17kwgakznfw4pp8paw8yv189ikk5-binutils-2.43.1/bin/ld: /usr/lib/libtiff.so.6: error adding symbols: DSO missing from command line
+```

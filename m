@@ -1,27 +1,17 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CPEs in package metadata for better vulnerability tracking
-Date: Fri, 07 Feb 2025 11:21:58 +0000
-Message-ID: <354012.c2642636473@nixpkgs.nixlore.dev>
-In-Reply-To: <354012@nixpkgs.nixlore.dev>
-References: <354012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xcbuild: look in native toolchain when `/usr/bin` is in path
+Date: Fri, 07 Feb 2025 12:30:25 +0000
+Message-ID: <353893.c2642793242@nixpkgs.nixlore.dev>
+In-Reply-To: <353893@nixpkgs.nixlore.dev>
+References: <353893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354012#issuecomment-2642636473
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353893#issuecomment-2642793242
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-side remark: for glibc it is even the following with version and update property:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-wrong:
-```
-cpe:2.3:a:gnu:glibc:2.40.1::::::
-```
-correct:
-```
-cpe:2.3:a:gnu:glibc:2.40:1::::::
-```
-
-https://en.wikipedia.org/wiki/Common_Platform_Enumeration
-> This is used for update or service pack information. Sometimes referred to as "point releases" or minor versions. The technical difference between version and update will be different for certain vendors and products. Common examples include beta, update4, SP1, and ga (for General Availability), but it is most often left blank.
+https://discourse.nixos.org/t/unable-to-build-moltenvk-in-a-nix-shell-using-rust-overlay-on-macos/59658/13

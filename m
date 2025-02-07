@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flood: 4.9.0 -> 4.9.3
-Date: Fri, 07 Feb 2025 13:28:57 +0000
-Message-ID: <379952.merged.1738934937@nixpkgs.nixlore.dev>
-In-Reply-To: <379952@nixpkgs.nixlore.dev>
-References: <379952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [BACKPORT 24.11] nixos/glpi-agent: init
+Date: Fri, 07 Feb 2025 13:30:06 +0000
+Message-ID: <379811.merged.1738935006@nixpkgs.nixlore.dev>
+In-Reply-To: <379811@nixpkgs.nixlore.dev>
+References: <379811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379952
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379811
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c6aff433c554c54b92d20e59ad7b7cd5b96c28c.
+Merged into release-24.11 as 8eabb717ec5248b9efead5f2543b41fd4c8f0dfe.

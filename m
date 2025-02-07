@@ -1,23 +1,60 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yazi: quote paths, use `lib.getExe'`
-Date: Fri, 07 Feb 2025 22:51:14 +0000
-Message-ID: <380092.rc1947291731@nixpkgs.nixlore.dev>
-In-Reply-To: <380092.rc1946543815@nixpkgs.nixlore.dev>
-References: <380092@nixpkgs.nixlore.dev> <380092.rc1946543815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 287 -> 288
+Date: Fri, 07 Feb 2025 22:55:34 +0000
+Message-ID: <380217.c2644277386@nixpkgs.nixlore.dev>
+In-Reply-To: <380217@nixpkgs.nixlore.dev>
+References: <380217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380092#discussion_r1947291731
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380217#issuecomment-2644277386
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yazi/package.nix b/pkgs/by-name/ya/yazi/package.nix
-> @@ -37,7 +37,7 @@
->    settings ? { },
->    plugins ? { },
->    flavors ? { },
-> -  initLua ? null,
-> +  mainLua ? null,
+## `nixpkgs-review` result
 
-An assertion would prevent them from building, I think we want a warning in that case. The assertion would be for providing both a initLua and mainLua
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380217`
+
+---
+### `x86_64-linux`
+
+  :x: 5 packages failed to build:
+
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- garble
+- tests.testers.testEqualContents.unequalExe
+
+  :white_check_mark: 27 packages built:
+
+- diffoscopeMinimal
+- diffoscopeMinimal.dist
+- diffoscopeMinimal.man
+- tests.dotnet.final-attrs.check-output
+- tests.dotnet.final-attrs.output-matches-const
+- tests.dotnet.final-attrs.override-has-no-effect
+- tests.dotnet.final-attrs.override-modifies-output
+- tests.dotnet.structured-attrs.check-output
+- tests.dotnet.use-dotnet-from-env.fallback
+- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
+- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
+- tests.replaceVars.replaceVars.succeeds
+- tests.replaceVars.replaceVars.succeeds-with-exemption
+- tests.replaceVars.replaceVarsWith.succeeds
+- tests.replaceVars.replaceVarsWith.succeeds-with-exemption
+- tests.substitute.legacySingleArg
+- tests.substitute.legacySingleReplace
+- tests.substitute.legacyString
+- tests.substitute.legacyVar
+- tests.substitute.substitutions
+- tests.testers.testEqualContents.emptyFileAndDir
+- tests.testers.testEqualContents.equalDir
+- tests.testers.testEqualContents.equalExe
+- tests.testers.testEqualContents.fileDiff
+- tests.testers.testEqualContents.fileMissing
+- tests.testers.testEqualContents.nonExistentPath
+- tests.testers.testEqualContents.unequalExeInDir

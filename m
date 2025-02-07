@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "edgar-vincent" <edgar-vincent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wstunnel: 10.1.8 -> 10.1.9
-Date: Fri, 07 Feb 2025 10:28:28 +0000
-Message-ID: <379538.merged.1738924108@nixpkgs.nixlore.dev>
-In-Reply-To: <379538@nixpkgs.nixlore.dev>
-References: <379538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pamix: 1.6 -> 2.0 and refactor
+Date: Fri, 07 Feb 2025 10:37:54 +0000
+Message-ID: <379220.c2642551150@nixpkgs.nixlore.dev>
+In-Reply-To: <379220@nixpkgs.nixlore.dev>
+References: <379220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379538
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379220#issuecomment-2642551150
+X-GitHub-Login: edgar-vincent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51fe76e732866fb150cbc66c307a58d001141cac.
+Thanks a lot!

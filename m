@@ -1,48 +1,32 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.fastexcel: remove useless dependency typing-extensions
-Date: Fri, 07 Feb 2025 10:41:56 +0000
-Message-ID: <380049.patch.c366c45b3d61@nixpkgs.nixlore.dev>
-In-Reply-To: <380049@nixpkgs.nixlore.dev>
-References: <380049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cargo-lambda: darwin sandbox fix, move to pkgs/by-name, small refactorings
+Date: Fri, 07 Feb 2025 10:42:15 +0000
+Message-ID: <379874.r2601404645@nixpkgs.nixlore.dev>
+In-Reply-To: <379874@nixpkgs.nixlore.dev>
+References: <379874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380049/commits/c366c45b3d611a9397f978e27208a0a05ce48041
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379874#pullrequestreview-2601404645
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/fastexcel/default.nix | 12 +++---------
- 1 file changed, 3 insertions(+), 9 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/fastexcel/default.nix b/pkgs/development/python-modules/fastexcel/default.nix
-index 7eb217114bd6..5d7714430c39 100644
---- a/pkgs/development/python-modules/fastexcel/default.nix
-+++ b/pkgs/development/python-modules/fastexcel/default.nix
-@@ -10,8 +10,6 @@
- 
-   # dependencies
-   pyarrow,
--  pythonOlder,
--  typing-extensions,
- 
-   # optional-dependencies
-   pandas,
-@@ -46,13 +44,9 @@ buildPythonPackage rec {
-     rustc
-   ];
- 
--  dependencies =
--    [
--      pyarrow
--    ]
--    ++ lib.optionals (pythonOlder "3.9") [
--      typing-extensions
--    ];
-+  dependencies = [
-+    pyarrow
-+  ];
- 
-   optional-dependencies = {
-     pandas = [
+LGTM, built successfully with sandbox enabled
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cargo-lambda
+
+Reviewed-by: DimitarNestorov <DimitarNestorov@users.noreply.github.com>

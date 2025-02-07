@@ -1,42 +1,26 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.django_5: 5.1.5 -> 5.1.6
-Date: Fri, 07 Feb 2025 16:17:02 +0000
-Message-ID: <380128.patch.ca17a55a5763@nixpkgs.nixlore.dev>
-In-Reply-To: <380128@nixpkgs.nixlore.dev>
-References: <380128@nixpkgs.nixlore.dev>
+Subject: Re: cinnamon-desktop: printer applet in taskbar not functioning
+Date: Fri, 07 Feb 2025 16:18:17 +0000
+Message-ID: <380117.c2643381542@nixpkgs.nixlore.dev>
+In-Reply-To: <380117@nixpkgs.nixlore.dev>
+References: <380117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380128/commits/ca17a55a576362dbc22a76e4ef30b333e392885e
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380117#issuecomment-2643381542
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.djangoproject.com/en/5.1/releases/5.1.6/
-(cherry picked from commit f4b8bda0bf21e9125ad853bf975a5c73f948fd74)
----
- pkgs/development/python-modules/django/5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
-index 35b05dc520cf..2193dbdf3bec 100644
---- a/pkgs/development/python-modules/django/5.nix
-+++ b/pkgs/development/python-modules/django/5.nix
-@@ -43,7 +43,7 @@
- 
- buildPythonPackage rec {
-   pname = "django";
--  version = "5.1.5";
-+  version = "5.1.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -52,7 +52,7 @@ buildPythonPackage rec {
-     owner = "django";
-     repo = "django";
-     rev = "refs/tags/${version}";
--    hash = "sha256-sompUtVGoormybLxtpT6m1dsyCb29AE8tDptNyHYCgU=";
-+    hash = "sha256-eqyRiMNMmhg08Pga+AGnhGXfUoTMOuIHEPOEEGboIPE=";
-   };
- 
-   patches =
+I don't have a printer next to me :joy:
+
+Here are some pointers I can think of:
+
+1. There is this setting: https://github.com/user-attachments/assets/7148c839-b60c-4516-bba1-fbeabce0505b (when setting it to Always I can see the "Printers" menu even when I don't have a printer).
+
+2. `cat /run/current-system/sw/share/cinnamon/applets/printers@cinnamon.org/applet.js | grep "if(this.show_icon == 'always'" -C 10` this line controls whether there is an icon.
+
+3. And to check `printersCount` and `jobsCount` I think it relies on the output of `lpstat`, so you can probably check all the commands referenced in `cat /run/current-system/sw/share/cinnamon/applets/printers@cinnamon.org/applet.js | grep "lpstat"`
+
+4. I think we replaced all `/usr/bin` to `/run/current-system/sw/bin` in packaging.

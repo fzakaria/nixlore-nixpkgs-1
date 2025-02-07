@@ -1,68 +1,52 @@
-From: "DoctorDalek1963" <dyson.dyson@icloud.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] feishin: 1.12.1 -> 1.12.2
-Date: Fri, 07 Feb 2025 18:15:41 +0000
-Message-ID: <380161.patch.e77edf30ad8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] brlaser: Formatting improvements
+Date: Fri, 07 Feb 2025 18:15:42 +0000
+Message-ID: <380161.patch.155c0b60fef2@nixpkgs.nixlore.dev>
 In-Reply-To: <380161@nixpkgs.nixlore.dev>
 References: <380161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380161/commits/e77edf30ad8e7875de43691cd5d72acfbc29e6e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380161/commits/155c0b60fef275b1993e3fbca1bfb4bd15bd9ad2
 X-GitHub-Login: nickpnevmati
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ca840a01ced92c13606cb28a68bdc2f367452f9f)
+(cherry picked from commit 37d4584a54348a40be574048f38cd35a8c895cc2)
 ---
- pkgs/by-name/fe/feishin/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/br/brlaser/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/fe/feishin/package.nix b/pkgs/by-name/fe/feishin/package.nix
-index 5aa6f3d19719..257f96c17ef3 100644
---- a/pkgs/by-name/fe/feishin/package.nix
-+++ b/pkgs/by-name/fe/feishin/package.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   buildNpmPackage,
-   fetchFromGitHub,
--  electron_31,
-+  electron_33,
-   darwin,
-   copyDesktopItems,
-   makeDesktopItem,
-@@ -11,22 +11,22 @@
- }:
- let
-   pname = "feishin";
--  version = "0.12.1";
-+  version = "0.12.2";
- 
-   src = fetchFromGitHub {
-     owner = "jeffvli";
-     repo = "feishin";
-     rev = "v${version}";
--    hash = "sha256-UpNtRZhAqRq/sRVkgg/RbLUWNXvHkAyGhu29zWE6Lk0=";
-+    hash = "sha256-2kWeUlOTAd1Usw/cLOARyLqxEzZRk27RuHjLwupnq80=";
+diff --git a/pkgs/by-name/br/brlaser/package.nix b/pkgs/by-name/br/brlaser/package.nix
+index fff6673a9cf8..52fa1d766db4 100644
+--- a/pkgs/by-name/br/brlaser/package.nix
++++ b/pkgs/by-name/br/brlaser/package.nix
+@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
    };
  
--  electron = electron_31;
-+  electron = electron_33;
- in
- buildNpmPackage {
-   inherit pname version;
+   nativeBuildInputs = [ cmake ];
++
+   buildInputs = [
+     zlib
+     cups
+@@ -29,7 +30,7 @@ stdenv.mkDerivation rec {
+     "-DCUPS_DATA_DIR=share/cups"
+   ];
  
-   inherit src;
--  npmDepsHash = "sha256-0YfydhQZgxjMvZYosuS+rGA+9qzSYTLilQqMqlnR1oQ=";
-+  npmDepsHash = "sha256-KZsxKDAQ7UTnEemr6S9rqKtqPeTvqrhfxURSGTKkMMM=";
- 
-   npmFlags = [ "--legacy-peer-deps" ];
-   makeCacheWritable = true;
-@@ -60,7 +60,7 @@ buildNpmPackage {
-         inherit version;
- 
-         src = "${src}/release/app";
--        npmDepsHash = "sha256-KZ4TDf9Nz1/dPWAN/gI3tq0gvzI4BvSR3fawte2n9u0=";
-+        npmDepsHash = "sha256-98P2dNmWcp8Hc8Xe43LM3dtxye7myhp1bHucKoKEcjI=";
- 
-         npmFlags = [ "--ignore-scripts" ];
-         dontNpmBuild = true;
+-  meta = with lib; {
++  meta = {
+     description = "CUPS driver for Brother laser printers";
+     longDescription = ''
+       Although most Brother printers support a standard printer language such as PCL or PostScript, not all do. If you have a monochrome Brother laser printer (or multi-function device) and the other open source drivers don't work, this one might help.
+@@ -68,8 +69,8 @@ stdenv.mkDerivation rec {
+           Lenovo M7605D
+     '';
+     homepage = "https://github.com/pdewacht/brlaser";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ StijnDW ];
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ StijnDW ];
+   };
+ }

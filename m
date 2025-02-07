@@ -1,26 +1,15 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "justDeeevin" <justDeeevin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davis: switch to buildComposerProject2
-Date: Fri, 07 Feb 2025 14:33:04 +0000
-Message-ID: <380098.rc1946624435@nixpkgs.nixlore.dev>
-In-Reply-To: <380098.rc1946593554@nixpkgs.nixlore.dev>
-References: <380098@nixpkgs.nixlore.dev> <380098.rc1946593554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] textlsp: init at 0.3.2
+Date: Fri, 07 Feb 2025 14:33:29 +0000
+Message-ID: <380099.c2643110390@nixpkgs.nixlore.dev>
+In-Reply-To: <380099@nixpkgs.nixlore.dev>
+References: <380099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380098#discussion_r1946624435
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380099#issuecomment-2643110390
+X-GitHub-Login: justDeeevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/davis/package.nix b/pkgs/by-name/da/davis/package.nix
-> @@ -16,9 +16,10 @@ php.buildComposerProject (finalAttrs: {
->      hash = "sha256-Zl+6nrgspyg6P9gqYwah81Z6Mtni6nUlCp4gTjJWn9M=";
->    };
->  
-> -  vendorHash = "sha256-ZV5GNNtex+yKaMP5KaQkx5EaJRAJSwJjIZOCcXlnVW4=";
-> +  vendorHash = "sha256-pCWM1kgk30Au9i8TflrmZXw/PJmo3tdW565BXwncsZU=";
->  
->    postInstall = ''
-> +    chmod -R u+w $out/share
-
-It's only needed if files have to be moved between directories. So far we have only 4 examples in nixpkgs, so I'm not sure.
+Could be worth adding a NixOS option for this, since enabling Ollama integration requires that app to be installed. Not sure if that'd actually be warranted or not. Give me your thoughts :)

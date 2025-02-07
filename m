@@ -1,22 +1,17 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ispc: 1.26.0
-Date: Fri, 07 Feb 2025 11:45:59 +0000
-Message-ID: <379990.c2642708072@nixpkgs.nixlore.dev>
-In-Reply-To: <379990@nixpkgs.nixlore.dev>
-References: <379990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: 0.10.2 -> 0.10.4
+Date: Fri, 07 Feb 2025 11:51:16 +0000
+Message-ID: <379761.r2601540693@nixpkgs.nixlore.dev>
+In-Reply-To: <379761@nixpkgs.nixlore.dev>
+References: <379761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379990#issuecomment-2642708072
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379761#pullrequestreview-2601540693
+X-GitHub-Login: louis-thevenet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yikes. Thanks for detecting the issue and presenting fixes @jcaesar 
+Approved.
 
-> not merge this but revert the version bump.
-
-Agreed. I'd rather wait for upstream to settle down rather than play chase: https://github.com/NixOS/nixpkgs/pull/380060
-
-I'd say this PR can be repurposed to bump to 1.26 when that's safe? 
-Maybe also include a comment next to the source hash about unstable upstream tags to warn future reviewers?
+Reviewed-by: louis-thevenet <louis-thevenet@users.noreply.github.com>

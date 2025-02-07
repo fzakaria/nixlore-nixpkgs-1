@@ -1,65 +1,20 @@
-From: "Devin Droddy" <devin.droddy@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] textlsp: init at 0.3.2
+Subject: [PATCH 0/1] [Backport release-24.11] fishPlugins.hydro: 2024-03-24 -> 2024-11-02
 Date: Fri, 07 Feb 2025 14:21:05 +0000
-Message-ID: <380099.patch.d186b22eed7f@nixpkgs.nixlore.dev>
-In-Reply-To: <380099@nixpkgs.nixlore.dev>
-References: <380099@nixpkgs.nixlore.dev>
+Message-ID: <380100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380099/commits/d186b22eed7fe754bb396dc0f9d5c7ff9c5957e1
-X-GitHub-Login: justDeeevin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380100
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/textlsp/package.nix | 40 +++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/te/textlsp/package.nix
+Bot-based backport to `release-24.11`, triggered by a label in #379102.
 
-diff --git a/pkgs/by-name/te/textlsp/package.nix b/pkgs/by-name/te/textlsp/package.nix
-new file mode 100644
-index 000000000000..24abaca86ef8
---- /dev/null
-+++ b/pkgs/by-name/te/textlsp/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  python3,
-+  fetchFromGitHub,
-+  lib,
-+}:
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "textlsp";
-+  version = "0.3.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "hangyav";
-+    repo = "textLSP";
-+    tag = "v${version}";
-+    hash = "sha256-Z1ozkS6zo/h0j0AU5K+Ri/ml8KqCjdEcQKpFtNER4Hk=";
-+  };
-+
-+  build-system = [ python3.pkgs.setuptools ];
-+  dependencies = with python3.pkgs; [
-+    pygls
-+    lsprotocol
-+    language-tool-python
-+    tree-sitter_0_21
-+    gitpython
-+    appdirs
-+    openai
-+    sortedcontainers
-+    langdetect
-+    ollama
-+  ];
-+
-+  meta = {
-+    description = "Language server for text spell and grammar check with various tools";
-+    homepage = "https://github.com/hangyav/textLSP/tree/main";
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [ justdeeevin ];
-+    mainProgram = "textlsp";
-+    changelog = "https://github.com/hangyav/textLSP/releases/tag/v${version}";
-+    platforms = lib.platforms.all;
-+  };
-+}
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380100
+base-commit: 8eabb717ec5248b9efead5f2543b41fd4c8f0dfe

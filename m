@@ -1,17 +1,27 @@
-From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualboxKvm: 20241220 -> 20250207
-Date: Fri, 07 Feb 2025 12:45:41 +0000
-Message-ID: <380070.r2601643749@nixpkgs.nixlore.dev>
-In-Reply-To: <380070@nixpkgs.nixlore.dev>
-References: <380070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yazi-unwrapped: 0.4.2 -> 25.2.7
+Date: Fri, 07 Feb 2025 12:47:27 +0000
+Message-ID: <380069.c2642823976@nixpkgs.nixlore.dev>
+In-Reply-To: <380069@nixpkgs.nixlore.dev>
+References: <380069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380070#pullrequestreview-2601643749
-X-GitHub-Login: FriedrichAltheide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380069#issuecomment-2642823976
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: FriedrichAltheide <FriedrichAltheide@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380069`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- yazi
+- yazi-unwrapped

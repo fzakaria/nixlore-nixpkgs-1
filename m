@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.polars: 1.12.0 -> 1.21.0
-Date: Fri, 07 Feb 2025 23:12:37 +0000
-Message-ID: <380049.c2644297519@nixpkgs.nixlore.dev>
-In-Reply-To: <380049@nixpkgs.nixlore.dev>
-References: <380049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memogram: init at 0.2.2
+Date: Fri, 07 Feb 2025 23:13:09 +0000
+Message-ID: <379792.r2603040153@nixpkgs.nixlore.dev>
+In-Reply-To: <379792@nixpkgs.nixlore.dev>
+References: <379792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380049#issuecomment-2644297519
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379792#pullrequestreview-2603040153
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Im guessing the failures are due to strict version changes or something entirely other than polars, there are no breaking changes between 1.12 and 1.21
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

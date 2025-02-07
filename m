@@ -1,17 +1,15 @@
-From: "Parth" <Parth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] lockbook: 0.9.17 -> 0.9.18
-Date: Fri, 07 Feb 2025 13:04:35 +0000
-Message-ID: <379838.r2601680741@nixpkgs.nixlore.dev>
-In-Reply-To: <379838@nixpkgs.nixlore.dev>
-References: <379838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codespell: 2.4.0 -> 2.4.1
+Date: Fri, 07 Feb 2025 13:04:38 +0000
+Message-ID: <379959.merged.1738933478@nixpkgs.nixlore.dev>
+In-Reply-To: <379959@nixpkgs.nixlore.dev>
+References: <379959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379838#pullrequestreview-2601680741
-X-GitHub-Login: Parth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379959
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Parth <Parth@users.noreply.github.com>
+Merged into master as e1f29aee1ffcdb5a2b1370f557a86831666f6718.

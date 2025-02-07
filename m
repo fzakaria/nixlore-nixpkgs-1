@@ -1,49 +1,112 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.numpyro: 0.16.1 -> 0.17.0
-Date: Fri, 07 Feb 2025 00:07:01 +0000
-Message-ID: <379958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.numpyro: 0.16.1 -> 0.17.0
+Date: Fri, 07 Feb 2025 00:07:02 +0000
+Message-ID: <379958.patch.fcbfaf3528ea@nixpkgs.nixlore.dev>
+In-Reply-To: <379958@nixpkgs.nixlore.dev>
+References: <379958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379958/commits/fcbfaf3528eae27b9eefb52ce457fdab5cf7e1c2
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/pyro-ppl/numpyro/compare/refs/tags/0.16.1...0.17.0
 
 Changelog: https://github.com/pyro-ppl/numpyro/releases/tag/0.17.0
-
-cc @fabaff
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/numpyro/default.nix        | 53 +++----------------
+ 1 file changed, 7 insertions(+), 46 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379958
-base-commit: dbc71cc4f1c063cf7d0746c2163b39f77423c440
+diff --git a/pkgs/development/python-modules/numpyro/default.nix b/pkgs/development/python-modules/numpyro/default.nix
+index 8decec762030..1f6a867a81e4 100644
+--- a/pkgs/development/python-modules/numpyro/default.nix
++++ b/pkgs/development/python-modules/numpyro/default.nix
+@@ -28,14 +28,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "numpyro";
+-  version = "0.16.1";
++  version = "0.17.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pyro-ppl";
+     repo = "numpyro";
+     tag = version;
+-    hash = "sha256-6i7LPdmMakGeLujhA9d7Ep9oiVcND3ni/jzUkqgEqxw=";
++    hash = "sha256-S5A5wBb2ZMxpLvP/EYahdg2BqgzKGvnzvZOII76O/+w=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -76,64 +76,25 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTests = [
+-    # jax.errors.UnexpectedTracerError: Encountered an unexpected tracer
+-    "test_haiku_state_dropout_smoke"
+-    "test_flax_state_dropout_smoke"
+-
+     # AssertionError due to tolerance issues
+-    "test_beta_binomial_log_prob"
+-    "test_collapse_beta"
+-    "test_cpu"
+-    "test_gamma_poisson"
+-    "test_gof"
+-    "test_hpdi"
+-    "test_kl_dirichlet_dirichlet"
+-    "test_kl_univariate"
+-    "test_mean_var"
+-    # since jax update to 0.5.0
+-    "test_analytic_kl_2"
+-    "test_analytic_kl_3"
+-    "test_apply_kernel"
+-    "test_beta_bernoulli"
+-    "test_biject_to"
+     "test_bijective_transforms"
+-    "test_change_point_x64"
+-    "test_cholesky_update"
+-    "test_dais_vae"
+-    "test_discrete_gibbs_multiple_sites_chain"
++    "test_cpu"
+     "test_entropy_categorical"
+     "test_gaussian_model"
+-    "test_get_proposal_loc_and_scale"
+-    "test_guide_plate_contraction"
+-    "test_kernel_forward"
++
++    # >       with pytest.warns(UserWarning, match="Hessian of log posterior"):
++    # E       Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted.
++    # E        Emitted warnings: [].
+     "test_laplace_approximation_warning"
+-    "test_log_prob_gradient"
+-    "test_logistic_regression"
+-    "test_logistic_regression_x64"
+-    "test_scale"
+-    "test_scan_svi"
+-    "test_stein_particle_loss"
+-    "test_weight_convergence"
+ 
+     # Tests want to download data
+     "data_load"
+     "test_jsb_chorales"
+ 
+-    # RuntimeWarning: overflow encountered in cast
+-    "test_zero_inflated_logits_probs_agree"
+-
+-    # NameError: unbound axis name: _provenance
+-    "test_model_transformation"
+-
+     # ValueError: compiling computation that requires 2 logical devices, but only 1 XLA devices are available (num_replicas=2)
+     "test_chain"
+   ];
+ 
+-  disabledTestPaths = [
+-    # require jaxns (unpackaged)
+-    "test/contrib/test_nested_sampling.py"
+-  ];
+-
+   meta = {
+     description = "Library for probabilistic programming with NumPy";
+     homepage = "https://num.pyro.ai/";

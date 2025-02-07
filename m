@@ -1,39 +1,45 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/nixpkgs: deprecate `==` support for `hostPlatform` & `buildPlatform`
-Date: Fri, 07 Feb 2025 06:04:28 +0000
-Message-ID: <380005.patch.c0509c5baef0@nixpkgs.nixlore.dev>
-In-Reply-To: <380005@nixpkgs.nixlore.dev>
-References: <380005@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.vg:_0.9.4_=E2=86=92_0.9.5?=
+Date: Fri, 07 Feb 2025 06:09:16 +0000
+Message-ID: <380006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380005/commits/c0509c5baef0e29e4676c510b6f9ccd0abedc413
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380006
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/misc/nixpkgs.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
-index 0fa3f936f006..5edc9f164606 100644
---- a/nixos/modules/misc/nixpkgs.nix
-+++ b/nixos/modules/misc/nixpkgs.nix
-@@ -226,7 +226,15 @@ in
-           elaborated = lib.systems.elaborate inputBuildPlatform;
-         in
-         if lib.systems.equals elaborated cfg.hostPlatform then
--          cfg.hostPlatform # make identical, so that `==` equality works; see https://github.com/NixOS/nixpkgs/issues/278001
-+          # Make equivalent platforms actually identical, so that `==` equality works.
-+          # See https://github.com/NixOS/nixpkgs/issues/278001
-+          # NOTE: `==` between platforms was deprecated 2025-02-08.
-+          # Users should instead use the `canExecute`, `equals`, or `notEquals`
-+          # functions included with platform attrsets or use `lib.systems.equals`.
-+          # See https://github.com/NixOS/nixpkgs/pull/380005
-+          # TODO: Once users have had chance to migrate, this `apply` function
-+          # can be simplified to `lib.systems.elaborate`.
-+          cfg.hostPlatform
-         else
-           elaborated;
-       defaultText = lib.literalExpression ''config.nixpkgs.hostPlatform'';
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380006
+base-commit: a01189f647c3a6947d76c22e375420665dce1190

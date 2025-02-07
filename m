@@ -1,15 +1,19 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] butler: init at 15.24.0
-Date: Fri, 07 Feb 2025 22:48:14 +0000
-Message-ID: <379452.r2603008260@nixpkgs.nixlore.dev>
-In-Reply-To: <379452@nixpkgs.nixlore.dev>
-References: <379452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-ext-tweaks: init at 0.1.3
+Date: Fri, 07 Feb 2025 22:48:39 +0000
+Message-ID: <379419.c2644269731@nixpkgs.nixlore.dev>
+In-Reply-To: <379419@nixpkgs.nixlore.dev>
+References: <379419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379452#pullrequestreview-2603008260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379419#issuecomment-2644269731
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379419`

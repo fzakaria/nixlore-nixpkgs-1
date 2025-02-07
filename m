@@ -1,52 +1,180 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [24.11] bird3: init at 3.0.1, nixos/bird: add package option
-Date: Fri, 07 Feb 2025 15:29:28 +0000
-Message-ID: <380115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] bird: rename bird to bird2
+Date: Fri, 07 Feb 2025 15:29:29 +0000
+Message-ID: <380115.patch.784dcefb3e7a@nixpkgs.nixlore.dev>
+In-Reply-To: <380115@nixpkgs.nixlore.dev>
+References: <380115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380115/commits/784dcefb3e7a12da1851044b7c7be5601a47f562
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR contains all non breaking commits from #366190.
+This is done to enable us to introduce bird3 without causing confusion.
 
-The idea is to allow stable users to already switch to bird3 if they would like to do so with a simple `services.bird2.package = pkgs.bird3;`.
-But this also should allow us to backport potential future bird2 updates without manual intervention (well, hopefully :D).
-
-This isn't the most elegant solution as this doesn't remove all the `bird2` refrences in the config file name, the user it's beeing run at, the service file ... but those cleanups are somewhat breaking and will therefore only happen with the next stable release.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 2338d14f6256b4a082d89d448481bcea922eff43)
 ---
+ .../bi/bird/dont-create-sysconfdir-2.patch    |  6 ---
+ pkgs/by-name/bi/bird/package.nix              | 51 -------------------
+ .../bi/bird2/dont-create-sysconfdir-2.patch   |  6 +++
+ pkgs/by-name/bi/bird2/package.nix             | 51 +++++++++++++++++++
+ pkgs/top-level/aliases.nix                    |  2 +-
+ 5 files changed, 58 insertions(+), 58 deletions(-)
+ delete mode 100644 pkgs/by-name/bi/bird/dont-create-sysconfdir-2.patch
+ delete mode 100644 pkgs/by-name/bi/bird/package.nix
+ create mode 100644 pkgs/by-name/bi/bird2/dont-create-sysconfdir-2.patch
+ create mode 100644 pkgs/by-name/bi/bird2/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380115
-base-commit: b30cff4b9ac9dcf891534791fc92f2f425a80454
+diff --git a/pkgs/by-name/bi/bird/dont-create-sysconfdir-2.patch b/pkgs/by-name/bi/bird/dont-create-sysconfdir-2.patch
+deleted file mode 100644
+index 247164461183..000000000000
+--- a/pkgs/by-name/bi/bird/dont-create-sysconfdir-2.patch
++++ /dev/null
+@@ -1,6 +0,0 @@
+---- a/Makefile.in
+-+++ b/Makefile.in
+-@@ -165,2 +165,2 @@
+- install: all
+--	$(INSTALL) -d $(DESTDIR)/$(sbindir) $(DESTDIR)/$(sysconfdir) $(DESTDIR)/$(runstatedir)
+-+	$(INSTALL) -d $(DESTDIR)/$(sbindir) $(DESTDIR)/$(sysconfdir)
+diff --git a/pkgs/by-name/bi/bird/package.nix b/pkgs/by-name/bi/bird/package.nix
+deleted file mode 100644
+index 238af5251a96..000000000000
+--- a/pkgs/by-name/bi/bird/package.nix
++++ /dev/null
+@@ -1,51 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  flex,
+-  bison,
+-  readline,
+-  libssh,
+-  nixosTests,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "bird";
+-  version = "2.16.1";
+-
+-  src = fetchurl {
+-    url = "ftp://bird.network.cz/pub/bird/${pname}-${version}.tar.gz";
+-    hash = "sha256-9uWcvMrKYmaK6gIGhyS9QnuexEnH4PD8VoFQOYjHNbQ=";
+-  };
+-
+-  nativeBuildInputs = [
+-    flex
+-    bison
+-  ];
+-  buildInputs = [
+-    readline
+-    libssh
+-  ];
+-
+-  patches = [
+-    ./dont-create-sysconfdir-2.patch
+-  ];
+-
+-  CPP = "${stdenv.cc.targetPrefix}cpp -E";
+-
+-  configureFlags = [
+-    "--localstatedir=/var"
+-    "--runstatedir=/run/bird"
+-  ];
+-
+-  passthru.tests = nixosTests.bird;
+-
+-  meta = with lib; {
+-    changelog = "https://gitlab.nic.cz/labs/bird/-/blob/v${version}/NEWS";
+-    description = "BIRD Internet Routing Daemon";
+-    homepage = "http://bird.network.cz";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ herbetom ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/by-name/bi/bird2/dont-create-sysconfdir-2.patch b/pkgs/by-name/bi/bird2/dont-create-sysconfdir-2.patch
+new file mode 100644
+index 000000000000..247164461183
+--- /dev/null
++++ b/pkgs/by-name/bi/bird2/dont-create-sysconfdir-2.patch
+@@ -0,0 +1,6 @@
++--- a/Makefile.in
+++++ b/Makefile.in
++@@ -165,2 +165,2 @@
++ install: all
++-	$(INSTALL) -d $(DESTDIR)/$(sbindir) $(DESTDIR)/$(sysconfdir) $(DESTDIR)/$(runstatedir)
+++	$(INSTALL) -d $(DESTDIR)/$(sbindir) $(DESTDIR)/$(sysconfdir)
+diff --git a/pkgs/by-name/bi/bird2/package.nix b/pkgs/by-name/bi/bird2/package.nix
+new file mode 100644
+index 000000000000..238af5251a96
+--- /dev/null
++++ b/pkgs/by-name/bi/bird2/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  flex,
++  bison,
++  readline,
++  libssh,
++  nixosTests,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "bird";
++  version = "2.16.1";
++
++  src = fetchurl {
++    url = "ftp://bird.network.cz/pub/bird/${pname}-${version}.tar.gz";
++    hash = "sha256-9uWcvMrKYmaK6gIGhyS9QnuexEnH4PD8VoFQOYjHNbQ=";
++  };
++
++  nativeBuildInputs = [
++    flex
++    bison
++  ];
++  buildInputs = [
++    readline
++    libssh
++  ];
++
++  patches = [
++    ./dont-create-sysconfdir-2.patch
++  ];
++
++  CPP = "${stdenv.cc.targetPrefix}cpp -E";
++
++  configureFlags = [
++    "--localstatedir=/var"
++    "--runstatedir=/run/bird"
++  ];
++
++  passthru.tests = nixosTests.bird;
++
++  meta = with lib; {
++    changelog = "https://gitlab.nic.cz/labs/bird/-/blob/v${version}/NEWS";
++    description = "BIRD Internet Routing Daemon";
++    homepage = "http://bird.network.cz";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ herbetom ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index ec2297bb4843..15c5b6a4be52 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -142,7 +142,7 @@ mapAliases {
+   bibata-extra-cursors = throw "bibata-cursors has been removed as it was broken"; # Added 2024-07-15
+   bitcoin-unlimited = throw "bitcoin-unlimited has been removed as it was broken and unmaintained"; # Added 2024-07-15
+   bitcoind-unlimited = throw "bitcoind-unlimited has been removed as it was broken and unmaintained"; # Added 2024-07-15
+-  bird2 = bird; # Added 2022-02-21
++  bird = bird2; # Added 2025-01-11
+   bitwarden = bitwarden-desktop; # Added 2024-02-25
+   blender-with-packages = args:
+     lib.warn "blender-with-packages is deprecated in favor of blender.withPackages, e.g. `blender.withPackages(ps: [ ps.foobar ])`"

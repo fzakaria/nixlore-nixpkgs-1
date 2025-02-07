@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.apache-beam: 2.59.0 -> 2.60.0
-Date: Thu, 06 Feb 2025 08:27:03 +0000
-Message-ID: <299034.closed.1738830423@nixpkgs.nixlore.dev>
-In-Reply-To: <299034@nixpkgs.nixlore.dev>
-References: <299034@nixpkgs.nixlore.dev>
+Subject: Re: gpt4all: GPU not detected
+Date: Fri, 07 Feb 2025 18:08:55 +0000
+Message-ID: <298997.c2643658777@nixpkgs.nixlore.dev>
+In-Reply-To: <298997@nixpkgs.nixlore.dev>
+References: <298997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299034
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298997#issuecomment-2643658777
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+shouldn't of been closed, still an issue. I hastily said it was fixed.

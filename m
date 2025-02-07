@@ -1,47 +1,60 @@
-From: "cch000" <cch000@users.noreply.github.com>
+From: "Carlos" <carloscamposherrera446@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gphoto2: remove patch already applied upstream
-Date: Fri, 07 Feb 2025 23:48:28 +0000
-Message-ID: <380232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gphoto2: remove patch already applied upstream
+Date: Fri, 07 Feb 2025 23:48:29 +0000
+Message-ID: <380232.patch.6d25c42a4330@nixpkgs.nixlore.dev>
+In-Reply-To: <380232@nixpkgs.nixlore.dev>
+References: <380232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380232/commits/6d25c42a433063aaf688ef0bccac7556ce56043c
 X-GitHub-Login: cch000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix gphoto2 build by removing a patch that has already been upstreamed
-
-## Things done
-
-- Built on platform(s)
-  - [x ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../misc/gphoto2/add-type-casts.diff          | 21 -------------------
+ pkgs/applications/misc/gphoto2/default.nix    |  2 --
+ 2 files changed, 23 deletions(-)
+ delete mode 100644 pkgs/applications/misc/gphoto2/add-type-casts.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380232
-base-commit: 063c28cb635b276ed8e1739fb455375be4eb3f49
+diff --git a/pkgs/applications/misc/gphoto2/add-type-casts.diff b/pkgs/applications/misc/gphoto2/add-type-casts.diff
+deleted file mode 100644
+index fd0f6f88c331..000000000000
+--- a/pkgs/applications/misc/gphoto2/add-type-casts.diff
++++ /dev/null
+@@ -1,21 +0,0 @@
+-diff --git a/gphoto2/main.c b/gphoto2/main.c
+-index 2bf5964..cd84467 100644
+---- a/gphoto2/main.c
+-+++ b/gphoto2/main.c
+-@@ -1215,14 +1215,14 @@ start_timeout_func (Camera *camera, unsigned int timeout,
+- 
+- 	pthread_create (&tid, NULL, thread_func, td);
+- 
+--	return (tid);
+-+	return (unsigned int)tid;
+- }
+- 
+- static void
+- stop_timeout_func (Camera __unused__ *camera, unsigned int id,
+- 		   void __unused__ *data)
+- {
+--	pthread_t tid = id;
+-+	pthread_t tid = (pthread_t)id;
+- 
+- 	pthread_cancel (tid);
+- 	pthread_join (tid, NULL);
+diff --git a/pkgs/applications/misc/gphoto2/default.nix b/pkgs/applications/misc/gphoto2/default.nix
+index 42037008d0ef..3822b1655b1b 100644
+--- a/pkgs/applications/misc/gphoto2/default.nix
++++ b/pkgs/applications/misc/gphoto2/default.nix
+@@ -24,8 +24,6 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-t5EnM4WaDbOTPM+rJW+hQxBgNErnnZEN9lZvxTKoDhA=";
+   };
+ 
+-  patches = [ ./add-type-casts.diff ];
+-
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config

@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bold: init at 0.1.0
-Date: Fri, 07 Feb 2025 10:07:54 +0000
-Message-ID: <373289.rc1946283990@nixpkgs.nixlore.dev>
-In-Reply-To: <373289.patch.58caa683ded9@nixpkgs.nixlore.dev>
-References: <373289@nixpkgs.nixlore.dev> <373289.patch.58caa683ded9@nixpkgs.nixlore.dev>
+Date: Fri, 07 Feb 2025 10:12:45 +0000
+Message-ID: <373289.rc1946290374@nixpkgs.nixlore.dev>
+In-Reply-To: <373289.rc1946283990@nixpkgs.nixlore.dev>
+References: <373289@nixpkgs.nixlore.dev> <373289.rc1946283990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373289#discussion_r1946283990
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373289#discussion_r1946290374
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  versionCheckProgramArg = [ "-v" ];
 > +
 
-```suggestion
-
-  passthru = {
-    updateScript = gitUpdater { rev-prefix = "v"; };
-  };
-
-```
+`nix-update-script { };` works fine, is `gitUpdater` preferred?

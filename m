@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nak: 0.10.1 -> 0.11.2
-Date: Fri, 07 Feb 2025 06:57:26 +0000
-Message-ID: <380014.patch.214915bc69ff@nixpkgs.nixlore.dev>
-In-Reply-To: <380014@nixpkgs.nixlore.dev>
-References: <380014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault-tasks: 0.8.1 -> 0.9.0
+Date: Fri, 07 Feb 2025 07:04:40 +0000
+Message-ID: <379896.r2600950642@nixpkgs.nixlore.dev>
+In-Reply-To: <379896@nixpkgs.nixlore.dev>
+References: <379896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380014/commits/214915bc69ffc27906461fab3900dc9265c08180
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379896#pullrequestreview-2600950642
+X-GitHub-Login: louis-thevenet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nak/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/na/nak/package.nix b/pkgs/by-name/na/nak/package.nix
-index 9954474da0d2..fc4dcb4146b8 100644
---- a/pkgs/by-name/na/nak/package.nix
-+++ b/pkgs/by-name/na/nak/package.nix
-@@ -7,16 +7,16 @@
- }:
- buildGo123Module rec {
-   pname = "nak";
--  version = "0.10.1";
-+  version = "0.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "fiatjaf";
-     repo = "nak";
-     tag = "v${version}";
--    hash = "sha256-nIqmQVLGe6iqgnz0QuCgLTPT0TsL5QUMqxBQGXq13QE=";
-+    hash = "sha256-DFkF5wPRAxbM3MoaNMXp0JdjeegaVQ7XQUjkMjbhgA8=";
-   };
- 
--  vendorHash = "sha256-Gt/HG3iRoz9nDBX8C8XUZ0FTic1cl2c5cVkxUG9ngwY=";
-+  vendorHash = "sha256-80jO8u/BdR4JIAmTIoaT2C0ztOkJp/62TGHQtT2Jl3w=";
- 
-   ldflags = [
-     "-s"
+Reviewed-by: louis-thevenet <louis-thevenet@users.noreply.github.com>

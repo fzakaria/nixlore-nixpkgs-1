@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Extra nextcloud apps
-Date: Fri, 07 Feb 2025 16:49:16 +0000
-Message-ID: <379949.c2643458946@nixpkgs.nixlore.dev>
-In-Reply-To: <379949@nixpkgs.nixlore.dev>
-References: <379949@nixpkgs.nixlore.dev>
+Subject: Re: php84: Fails to connect to mysql
+Date: Fri, 07 Feb 2025 17:11:12 +0000
+Message-ID: <379852.closed.1738948272@nixpkgs.nixlore.dev>
+In-Reply-To: <379852@nixpkgs.nixlore.dev>
+References: <379852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379949#issuecomment-2643458946
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379852
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+Closed.

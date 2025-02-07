@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phrmendes" <phrmendes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.hydro: 2024-03-24 -> 2024-11-02
-Date: Fri, 07 Feb 2025 14:21:06 +0000
-Message-ID: <379102.c2643068288@nixpkgs.nixlore.dev>
-In-Reply-To: <379102@nixpkgs.nixlore.dev>
-References: <379102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iwe: init at 0.0.17
+Date: Fri, 07 Feb 2025 14:30:15 +0000
+Message-ID: <379477.c2643100371@nixpkgs.nixlore.dev>
+In-Reply-To: <379477@nixpkgs.nixlore.dev>
+References: <379477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379102#issuecomment-2643068288
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379477#issuecomment-2643100371
+X-GitHub-Login: phrmendes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #380100
+The package has released a new version. @Defelo can I update this PR?

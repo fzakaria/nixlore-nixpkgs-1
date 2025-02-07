@@ -1,35 +1,75 @@
-From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yaml-language-server: fix strictDeps
-Date: Fri, 07 Feb 2025 18:20:19 +0000
-Message-ID: <380164.patch.7654daca5128@nixpkgs.nixlore.dev>
-In-Reply-To: <380164@nixpkgs.nixlore.dev>
-References: <380164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astal.io: 0-unstable-2025-01-23 -> 0-unstable-2025-02-06
+Date: Fri, 07 Feb 2025 18:21:21 +0000
+Message-ID: <380158.c2643680751@nixpkgs.nixlore.dev>
+In-Reply-To: <380158@nixpkgs.nixlore.dev>
+References: <380158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380164/commits/7654daca5128adb49c067758d27fa131036f87e4
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380158#issuecomment-2643680751
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yaml-language-server/package.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ya/yaml-language-server/package.nix b/pkgs/by-name/ya/yaml-language-server/package.nix
-index 740c525f06b0..34f05c5deeef 100644
---- a/pkgs/by-name/ya/yaml-language-server/package.nix
-+++ b/pkgs/by-name/ya/yaml-language-server/package.nix
-@@ -29,11 +29,9 @@ stdenv.mkDerivation rec {
-     makeWrapper
-     fixup-yarn-lock
-     yarn
--  ];
--
--  buildInputs = [
-     nodejs
-   ];
-+  strictDeps = true;
- 
-   configurePhase = ''
-     runHook preConfigure
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380158`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- astal.tray
+
+  :white_check_mark: 18 packages built:
+
+- ags
+- astal.apps
+- astal.astal3
+- astal.astal4
+- astal.auth
+- astal.battery
+- astal.bluetooth
+- astal.cava
+- astal.gjs
+- astal.greet
+- astal.hyprland
+- astal.io
+- astal.mpris
+- astal.network
+- astal.notifd
+- astal.powerprofiles
+- astal.river
+- astal.wireplumber
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- astal.tray
+
+  :white_check_mark: 18 packages built:
+
+- ags
+- astal.apps
+- astal.astal3
+- astal.astal4
+- astal.auth
+- astal.battery
+- astal.bluetooth
+- astal.cava
+- astal.gjs
+- astal.greet
+- astal.hyprland
+- astal.io
+- astal.mpris
+- astal.network
+- astal.notifd
+- astal.powerprofiles
+- astal.river
+- astal.wireplumber

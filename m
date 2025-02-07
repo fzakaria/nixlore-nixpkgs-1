@@ -1,17 +1,24 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "Jappie3" <Jappie3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonar-scanner-cli: 6.2.1.4610 -> 7.0.1.4817
-Date: Fri, 07 Feb 2025 18:04:34 +0000
-Message-ID: <376355.r2602463116@nixpkgs.nixlore.dev>
-In-Reply-To: <376355@nixpkgs.nixlore.dev>
-References: <376355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kanidm: add extraJsonFile option
+Date: Fri, 07 Feb 2025 18:21:15 +0000
+Message-ID: <376490.rc1946978779@nixpkgs.nixlore.dev>
+In-Reply-To: <376490.rc1941747580@nixpkgs.nixlore.dev>
+References: <376490@nixpkgs.nixlore.dev> <376490.rc1941747580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376355#pullrequestreview-2602463116
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376490#discussion_r1946978779
+X-GitHub-Login: Jappie3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
+> @@ -182,6 +182,12 @@ let
+>          fi
+>        '';
+> 
+> +  finalJson =
+> +    if cfg.provision.extraJsonFile != null then
+> +      "<(${lib.getExe pkgs.jq} -s '.[0] * .[1]' ${provisionStateJson} ${cfg.provision.extraJsonFile})"
 
-Reviewed-by: commiterate <commiterate@users.noreply.github.com>
+@SuperSandro2000

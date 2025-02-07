@@ -1,15 +1,17 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] console-setup: init at 1.234
-Date: Fri, 07 Feb 2025 08:05:17 +0000
-Message-ID: <375929.c2642198859@nixpkgs.nixlore.dev>
-In-Reply-To: <375929@nixpkgs.nixlore.dev>
-References: <375929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ghidra: init
+Date: Fri, 07 Feb 2025 11:33:26 +0000
+Message-ID: <375831.r2601506926@nixpkgs.nixlore.dev>
+In-Reply-To: <375831@nixpkgs.nixlore.dev>
+References: <375831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375929#issuecomment-2642198859
-X-GitHub-Login: ners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375831#pullrequestreview-2601506926
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 can you please have another look?
+Approved.
+
+Reviewed-by: AkechiShiro <AkechiShiro@users.noreply.github.com>

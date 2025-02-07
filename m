@@ -1,23 +1,65 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yazi: quote paths, use `lib.getExe'`
-Date: Fri, 07 Feb 2025 13:42:12 +0000
-Message-ID: <380092.rc1946543815@nixpkgs.nixlore.dev>
-In-Reply-To: <380092.patch.f698e18f9b90@nixpkgs.nixlore.dev>
-References: <380092@nixpkgs.nixlore.dev> <380092.patch.f698e18f9b90@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.llama-index-readers-file: fix build
+Date: Fri, 07 Feb 2025 13:44:25 +0000
+Message-ID: <380075.c2642986564@nixpkgs.nixlore.dev>
+In-Reply-To: <380075@nixpkgs.nixlore.dev>
+References: <380075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380092#discussion_r1946543815
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380075#issuecomment-2642986564
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yazi/package.nix b/pkgs/by-name/ya/yazi/package.nix
-> @@ -37,7 +37,7 @@
->    settings ? { },
->    plugins ? { },
->    flavors ? { },
-> -  initLua ? null,
-> +  mainLua ? null,
+on aarch64 this packages fails because of blis dependency failing
 
-This will break backwards-compatibility.  I believe it would be preferable to accept either, assert they aren't both set, and emit a warning if `initLua` is set.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380075`
+
+---
+### `x86_64-linux`
+
+  :x: 6 packages failed to build:
+
+- private-gpt
+- private-gpt.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.llama-index
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index.dist
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380075`
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- private-gpt
+- private-gpt.dist
+- python312Packages.llama-index
+- python312Packages.llama-index.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+
+  :x: 4 packages failed to build:
+
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist

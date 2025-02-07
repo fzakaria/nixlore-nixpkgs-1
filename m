@@ -1,15 +1,17 @@
-From: "BeatLink" <BeatLink@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: gmusicbrowser
-Date: Fri, 07 Feb 2025 21:58:55 +0000
-Message-ID: <380204.closed.1738965535@nixpkgs.nixlore.dev>
-In-Reply-To: <380204@nixpkgs.nixlore.dev>
-References: <380204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2025.2.0 -> 2025.2.1
+Date: Fri, 07 Feb 2025 22:01:17 +0000
+Message-ID: <380182.r2602940528@nixpkgs.nixlore.dev>
+In-Reply-To: <380182@nixpkgs.nixlore.dev>
+References: <380182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380204
-X-GitHub-Login: BeatLink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380182#pullrequestreview-2602940528
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>

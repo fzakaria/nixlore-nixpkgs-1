@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] teamspeak5_client: 5.0.0-beta77 -> 6.0.0-beta2; teamspeak refactors
-Date: Fri, 07 Feb 2025 19:33:10 +0000
-Message-ID: <377748.merged.1738956790@nixpkgs.nixlore.dev>
-In-Reply-To: <377748@nixpkgs.nixlore.dev>
-References: <377748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.28.4 -> 1.28.5
+Date: Fri, 07 Feb 2025 19:47:57 +0000
+Message-ID: <377845.r2602694212@nixpkgs.nixlore.dev>
+In-Reply-To: <377845@nixpkgs.nixlore.dev>
+References: <377845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377748
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377845#pullrequestreview-2602694212
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 547acecdf336bfda4e3d355657e066269b57455d.
+Approved.
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

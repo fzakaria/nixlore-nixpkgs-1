@@ -1,42 +1,81 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] auth0-cli: 1.8.0 -> 1.9.0
-Date: Fri, 07 Feb 2025 00:44:21 +0000
-Message-ID: <379965.patch.a378c431407d@nixpkgs.nixlore.dev>
-In-Reply-To: <379965@nixpkgs.nixlore.dev>
-References: <379965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update docling
+Date: Fri, 07 Feb 2025 00:46:25 +0000
+Message-ID: <379596.c2641532381@nixpkgs.nixlore.dev>
+In-Reply-To: <379596@nixpkgs.nixlore.dev>
+References: <379596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379965/commits/a378c431407dd5c8bb5016a8fb4253fc882ebc5f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379596#issuecomment-2641532381
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/auth0-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/au/auth0-cli/package.nix b/pkgs/by-name/au/auth0-cli/package.nix
-index d6de78598232..cbfdfb12db51 100644
---- a/pkgs/by-name/au/auth0-cli/package.nix
-+++ b/pkgs/by-name/au/auth0-cli/package.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "auth0-cli";
--  version = "1.8.0";
-+  version = "1.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "auth0";
-     repo = "auth0-cli";
-     tag = "v${version}";
--    hash = "sha256-D982lmu44JFrxGcn0G1BssGkE3juUoB6qbCHWCTg9kw=";
-+    hash = "sha256-hX4KzDIR0CLcEoY5XOcSmSVn/ORW8JsGZrUQYTh5L/k=";
-   };
- 
--  vendorHash = "sha256-OEHJTMcoaB4BZ06GjXIFPbCyoMGeumjTzWWFmgqLML8=";
-+  vendorHash = "sha256-GVaazikFySK+qDGRSA2n7q5amqgUVvPY5VRFh5JXEiI=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379596`
+
+---
+### `aarch64-linux`
+
+  :x: 12 packages failed to build:
+
+- python312Packages.deepsearch-toolkit
+- python312Packages.deepsearch-toolkit.dist
+- python312Packages.docling-core
+- python312Packages.docling-core.dist
+- python312Packages.docling-parse
+- python312Packages.docling-parse.dist
+- python313Packages.deepsearch-toolkit
+- python313Packages.deepsearch-toolkit.dist
+- python313Packages.docling-core
+- python313Packages.docling-core.dist
+- python313Packages.docling-parse
+- python313Packages.docling-parse.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 16 packages failed to build:
+
+- docling (python312Packages.docling)
+- docling.dist (python312Packages.docling.dist)
+- python312Packages.deepsearch-toolkit
+- python312Packages.deepsearch-toolkit.dist
+- python312Packages.docling-core
+- python312Packages.docling-core.dist
+- python312Packages.docling-parse
+- python312Packages.docling-parse.dist
+- python313Packages.deepsearch-toolkit
+- python313Packages.deepsearch-toolkit.dist
+- python313Packages.docling
+- python313Packages.docling-core
+- python313Packages.docling-core.dist
+- python313Packages.docling-parse
+- python313Packages.docling-parse.dist
+- python313Packages.docling.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 16 packages failed to build:
+
+- docling (python312Packages.docling)
+- docling.dist (python312Packages.docling.dist)
+- python312Packages.deepsearch-toolkit
+- python312Packages.deepsearch-toolkit.dist
+- python312Packages.docling-core
+- python312Packages.docling-core.dist
+- python312Packages.docling-parse
+- python312Packages.docling-parse.dist
+- python313Packages.deepsearch-toolkit
+- python313Packages.deepsearch-toolkit.dist
+- python313Packages.docling
+- python313Packages.docling-core
+- python313Packages.docling-core.dist
+- python313Packages.docling-parse
+- python313Packages.docling-parse.dist
+- python313Packages.docling.dist

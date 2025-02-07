@@ -1,47 +1,50 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "python3Packages.mitmproxy: 11.0.2 -> 11.1.0"
-Date: Fri, 07 Feb 2025 00:22:43 +0000
-Message-ID: <379960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "python3Packages.mitmproxy: 11.0.2 -> 11.1.0"
+Date: Fri, 07 Feb 2025 00:22:44 +0000
+Message-ID: <379960.patch.bd9b05fdf3c0@nixpkgs.nixlore.dev>
+In-Reply-To: <379960@nixpkgs.nixlore.dev>
+References: <379960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379960/commits/bd9b05fdf3c0b88d3e1f334ac7315acf26eb8e7e
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-downgrade mitmproxy, because 11.1.0 requires mitmproxy-linux (related pr: https://github.com/NixOS/nixpkgs/pull/373425)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit 6f5c0fd9345d81279e985b908c459d75a650987a.
 ---
+ pkgs/development/python-modules/mitmproxy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/379960
-base-commit: 3cf0bc67521d484143d39626a37016557a83537a
+diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
+index fc315d9c4d7d..6248d2e0d47e 100644
+--- a/pkgs/development/python-modules/mitmproxy/default.nix
++++ b/pkgs/development/python-modules/mitmproxy/default.nix
+@@ -45,7 +45,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "mitmproxy";
+-  version = "11.1.0";
++  version = "11.0.2";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -54,7 +54,7 @@ buildPythonPackage rec {
+     owner = "mitmproxy";
+     repo = "mitmproxy";
+     tag = "v${version}";
+-    hash = "sha256-8PqyxTwDk8pJjBh+NUB5BkuTeeA51gxmzqT450Y1d4Q=";
++    hash = "sha256-qcsPOISQjHVHh4TrQ/UihZaxB/jWBfq7AVI4U1gQPVs=";
+   };
+ 
+   pythonRelaxDeps = [
+@@ -151,7 +151,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Man-in-the-middle proxy";
+     homepage = "https://mitmproxy.org/";
+-    changelog = "https://github.com/mitmproxy/mitmproxy/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/mitmproxy/mitmproxy/blob/${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ SuperSandro2000 ];
+   };

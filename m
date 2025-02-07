@@ -1,19 +1,20 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercurial: don't allowGitDependencies
-Date: Fri, 07 Feb 2025 20:15:14 +0000
-Message-ID: <380171.r2602743997@nixpkgs.nixlore.dev>
-In-Reply-To: <380171@nixpkgs.nixlore.dev>
-References: <380171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] tor: 0.4.8.13 -> 0.4.8.14
+Date: Fri, 07 Feb 2025 20:19:16 +0000
+Message-ID: <380187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380171#pullrequestreview-2602743997
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380187
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #379902.
 
-evil, bad, but thanks for fixing it
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: lf- <lf-@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380187
+base-commit: 8dc88b3fd7c060bbf4a402dfb18fa9c32cf3c260

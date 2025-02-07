@@ -1,40 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "detroyejr" <detroyejr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.commitizen: 4.1.1 -> 4.2.2
-Date: Fri, 07 Feb 2025 05:36:13 +0000
-Message-ID: <379997.patch.dc10eb78cfe7@nixpkgs.nixlore.dev>
-In-Reply-To: <379997@nixpkgs.nixlore.dev>
-References: <379997@nixpkgs.nixlore.dev>
+Subject: Re: plex-desktop: Unable to utilize hardware acceleration for decoding
+Date: Fri, 07 Feb 2025 05:40:41 +0000
+Message-ID: <379807.c2641992362@nixpkgs.nixlore.dev>
+In-Reply-To: <379807@nixpkgs.nixlore.dev>
+References: <379807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379997/commits/dc10eb78cfe78bb06fd344915c1d92a0155e1e6d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379807#issuecomment-2641992362
+X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/commitizen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hi, thanks for submitting an issue.
 
-diff --git a/pkgs/development/python-modules/commitizen/default.nix b/pkgs/development/python-modules/commitizen/default.nix
-index 28b861b513e4..919d8ff0b29d 100644
---- a/pkgs/development/python-modules/commitizen/default.nix
-+++ b/pkgs/development/python-modules/commitizen/default.nix
-@@ -31,7 +31,7 @@
- 
- buildPythonPackage rec {
-   pname = "commitizen";
--  version = "4.1.1";
-+  version = "4.2.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-     owner = "commitizen-tools";
-     repo = "commitizen";
-     tag = "v${version}";
--    hash = "sha256-ms1G7wKJMBjmfcD3VNZizswLilBdy4wv5fgnzzirgMs=";
-+    hash = "sha256-mdN9HTL3g59jdap1VU9pLFCHQowbHxZFaRLtiBiIIQI=";
-   };
- 
-   pythonRelaxDeps = [
+I've checked this out on two of my intel systems and both seem to be able to utilize the iGPU just based on a what `nvtop` is reporting. A couple of interesting things I'll note that I don't think are related to the issue that you're having:
+
+* The flatpak _does_ seem to play video a bit smoother on my slower/older coffee lake system because it's using more of my CPU. `btop` shows much higher utilization with the flatpak v.s. the nixpkgs. Not sure why the nixpkgs version is limiting itself but that's something I'll take a look at as well. Integrated GPU usage doesn't seem to be too different though.
+* The Plex web app doesn't seem to be using either the iGPU or CPU very much. I think this is because of the "Direct Play" setting which  I can't seem to turn off for the web client. In this case, I think the server is doing the transcoding instead of the client, but I could be wrong about that.
+
+Anyway, a few things you could try:
+
+```bash
+# Does this have trouble finding any drivers or report any problems.
+nix-shell -p libva-utils --run vainfo
+
+# You might need a couple of additional packages added to 
+# hardware.graphics.extraPackages. My system includes the following:
+[
+  pkgs.intel-media-driver
+  pkgs.intel-compute-runtime
+  pkgs.vpl-gpu-rt
+]
+```
+
+If any of these is helpful, let me know. I'll try to look into this a little more when I can and get back to you.

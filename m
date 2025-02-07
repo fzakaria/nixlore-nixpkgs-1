@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] skypeforlinux: 8.134.0.202 -> 8.136.0.202
-Date: Fri, 07 Feb 2025 17:48:36 +0000
-Message-ID: <380037.merged.1738950516@nixpkgs.nixlore.dev>
-In-Reply-To: <380037@nixpkgs.nixlore.dev>
-References: <380037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.systems: deprecate `==` comparison between elaborated platforms
+Date: Fri, 07 Feb 2025 17:48:53 +0000
+Message-ID: <380005.rc1946933793@nixpkgs.nixlore.dev>
+In-Reply-To: <380005.patch.4eca30db7da1@nixpkgs.nixlore.dev>
+References: <380005@nixpkgs.nixlore.dev> <380005.patch.4eca30db7da1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380037
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380005#discussion_r1946933793
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 7a09aa47e01e6a4c36f209ec658d3c4fbfcf8e4c.
+> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+> @@ -20,6 +21,15 @@ let
+>  
+>    inherit (lib.strings) toJSON;
+>  
+> +  # define this binding in the top-level let-block so that it only prints once
+> +  warnSystemEquals = lib.warn (lib.concatStringsSep " " [
+
+I guess for consistency:
+
+```suggestion
+  warnPlatformEquals = lib.warn (lib.concatStringsSep " " [
+```

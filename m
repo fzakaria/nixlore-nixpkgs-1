@@ -1,23 +1,206 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.tree-sitter: enable tests
-Date: Fri, 07 Feb 2025 11:09:16 +0000
-Message-ID: <377525.c2642612901@nixpkgs.nixlore.dev>
+Date: Fri, 07 Feb 2025 11:45:33 +0000
+Message-ID: <377525.c2642707229@nixpkgs.nixlore.dev>
 In-Reply-To: <377525@nixpkgs.nixlore.dev>
 References: <377525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377525#issuecomment-2642612901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377525#issuecomment-2642707229
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage Fixed merge conflicts. We tried to debug this issue with upstream who provided a patch. In the meantime tests were disabled for python tree-sitter to fix the same issue, I think the patch can be a little safer, just in case dependant packages get a random segfault, but so far this didn't happen.
+python tree-sitter builds, but some dependencies of private-gpt are failing
 
-@K900 I see you were confused with how python tree-sitter only fails on aarch64 in https://github.com/nixos/nixpkgs/commit/3f33d0eedccca, in short this is what we know so far about this bug: 
-- it only happens on aarch64-linux with `gcc14Stdenv` (gcc13 on all platforms or gcc14 on darwin and x86_64-linux has no issues)
-- it could be a gcc bug: disabling/lowering some `-O3` features related to inlining fixes the issue
-- I couldn't repro it without nix (very possible that it's my lack of experience with c and cpython), so maybe its an issue with the nix stdenv, gcc or python?
-- it can be a bug in the core [tree-sitter](https://github.com/tree-sitter/tree-sitter) repo that is also used for many other packages in nix
+## `nixpkgs-review` result
 
-Upstream issue: https://github.com/tree-sitter/py-tree-sitter/issues/330#issuecomment-2629427558
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377525`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- private-gpt
+- private-gpt.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377525`
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 20 packages marked as broken and skipped:
+
+- private-gpt
+- private-gpt.dist
+- python312Packages.grep-ast
+- python312Packages.grep-ast.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.tree-sitter-languages
+- python312Packages.tree-sitter-languages.dist
+- python313Packages.grep-ast
+- python313Packages.grep-ast.dist
+- python313Packages.tree-sitter-languages
+- python313Packages.tree-sitter-languages.dist
+- zeekscript
+- zeekscript.dist
+
+  :x: 119 packages failed to build:
+
+- browsr
+- browsr.dist
+- frogmouth
+- frogmouth.dist
+- harlequin
+- harlequin.dist
+- isd
+- isd.dist
+- isponsorblocktv
+- isponsorblocktv.dist
+- memray
+- memray.dist
+- mutmut
+- mutmut.dist
+- oterm
+- oterm.dist
+- python312Packages.llama-index-agent-openai
+- python312Packages.llama-index-agent-openai.dist
+- python312Packages.llama-index-core
+- python312Packages.llama-index-core.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-embeddings-ollama
+- python312Packages.llama-index-embeddings-ollama.dist
+- python312Packages.llama-index-embeddings-openai
+- python312Packages.llama-index-embeddings-openai.dist
+- python312Packages.llama-index-graph-stores-nebula
+- python312Packages.llama-index-graph-stores-nebula.dist
+- python312Packages.llama-index-graph-stores-neo4j
+- python312Packages.llama-index-graph-stores-neo4j.dist
+- python312Packages.llama-index-graph-stores-neptune
+- python312Packages.llama-index-graph-stores-neptune.dist
+- python312Packages.llama-index-indices-managed-llama-cloud
+- python312Packages.llama-index-indices-managed-llama-cloud.dist
+- python312Packages.llama-index-legacy
+- python312Packages.llama-index-legacy.dist
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-ollama.dist
+- python312Packages.llama-index-llms-openai
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-llms-openai.dist
+- python312Packages.llama-index-multi-modal-llms-openai
+- python312Packages.llama-index-multi-modal-llms-openai.dist
+- python312Packages.llama-index-program-openai
+- python312Packages.llama-index-program-openai.dist
+- python312Packages.llama-index-question-gen-openai
+- python312Packages.llama-index-question-gen-openai.dist
+- python312Packages.llama-index-readers-database
+- python312Packages.llama-index-readers-database.dist
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-json
+- python312Packages.llama-index-readers-json.dist
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-llama-parse.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index-readers-twitter
+- python312Packages.llama-index-readers-twitter.dist
+- python312Packages.llama-index-readers-txtai
+- python312Packages.llama-index-readers-txtai.dist
+- python312Packages.llama-index-readers-weather
+- python312Packages.llama-index-readers-weather.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-index-vector-stores-qdrant.dist
+- python312Packages.llama-parse
+- python312Packages.llama-parse.dist
+- python312Packages.manifestoo
+- python312Packages.manifestoo.dist
+- python312Packages.pytest-textual-snapshot
+- python312Packages.pytest-textual-snapshot.dist
+- python312Packages.textual
+- python312Packages.textual-dev
+- python312Packages.textual-dev.dist
+- python312Packages.textual-fastdatatable
+- python312Packages.textual-fastdatatable.dist
+- python312Packages.textual-slider
+- python312Packages.textual-slider.dist
+- python312Packages.textual-textarea
+- python312Packages.textual-textarea.dist
+- python312Packages.textual-universal-directorytree
+- python312Packages.textual-universal-directorytree.dist
+- python312Packages.textual.dist
+- python313Packages.lsp-tree-sitter
+- python313Packages.lsp-tree-sitter.dist
+- python313Packages.manifestoo
+- python313Packages.manifestoo.dist
+- python313Packages.pytest-textual-snapshot
+- python313Packages.pytest-textual-snapshot.dist
+- python313Packages.textual
+- python313Packages.textual-dev
+- python313Packages.textual-dev.dist
+- python313Packages.textual-fastdatatable
+- python313Packages.textual-fastdatatable.dist
+- python313Packages.textual-slider
+- python313Packages.textual-slider.dist
+- python313Packages.textual-textarea
+- python313Packages.textual-textarea.dist
+- python313Packages.textual-universal-directorytree
+- python313Packages.textual-universal-directorytree.dist
+- python313Packages.textual.dist
+- rich-cli
+- rich-cli.dist
+- streamcontroller
+- tftui
+- tftui.dist
+- upiano
+- upiano.dist
+- wsrepl
+- wsrepl.dist
+
+  :white_check_mark: 18 packages built:
+
+- autotools-language-server
+- autotools-language-server.dist
+- codecov-cli
+- codecov-cli.dist
+- dooit
+- dooit-extras
+- dooit-extras.dist
+- dooit.dist
+- python312Packages.lsp-tree-sitter
+- python312Packages.lsp-tree-sitter.dist
+- python312Packages.tree-sitter
+- python312Packages.tree-sitter.dist
+- python313Packages.tree-sitter
+- python313Packages.tree-sitter.dist
+- smassh
+- smassh.dist
+- toolong
+- toolong.dist

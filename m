@@ -1,15 +1,26 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fixup: debootstrap: Add util-linux to bin path
-Date: Fri, 07 Feb 2025 14:25:35 +0000
-Message-ID: <380066.merged.1738938335@nixpkgs.nixlore.dev>
-In-Reply-To: <380066@nixpkgs.nixlore.dev>
-References: <380066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davis: switch to buildComposerProject2
+Date: Fri, 07 Feb 2025 14:27:33 +0000
+Message-ID: <380098.rc1946613224@nixpkgs.nixlore.dev>
+In-Reply-To: <380098.rc1946593554@nixpkgs.nixlore.dev>
+References: <380098@nixpkgs.nixlore.dev> <380098.rc1946593554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380066
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380098#discussion_r1946613224
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9674800b20025c5dded8cc37fea9630717bc360c.
+> diff --git a/pkgs/by-name/da/davis/package.nix b/pkgs/by-name/da/davis/package.nix
+> @@ -16,9 +16,10 @@ php.buildComposerProject (finalAttrs: {
+>      hash = "sha256-Zl+6nrgspyg6P9gqYwah81Z6Mtni6nUlCp4gTjJWn9M=";
+>    };
+>  
+> -  vendorHash = "sha256-ZV5GNNtex+yKaMP5KaQkx5EaJRAJSwJjIZOCcXlnVW4=";
+> +  vendorHash = "sha256-pCWM1kgk30Au9i8TflrmZXw/PJmo3tdW565BXwncsZU=";
+>  
+>    postInstall = ''
+> +    chmod -R u+w $out/share
+
+Maybe this should be done in the builder by default ?

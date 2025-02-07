@@ -1,38 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudflare-utils: 1.3.4 -> 1.3.5
-Date: Fri, 07 Feb 2025 21:39:04 +0000
-Message-ID: <380200.patch.dc29c94aac6e@nixpkgs.nixlore.dev>
-In-Reply-To: <380200@nixpkgs.nixlore.dev>
-References: <380200@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: lldb_19
+Date: Fri, 07 Feb 2025 21:40:51 +0000
+Message-ID: <380196.c2644180361@nixpkgs.nixlore.dev>
+In-Reply-To: <380196@nixpkgs.nixlore.dev>
+References: <380196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380200/commits/dc29c94aac6ebcd5c4b6da2eeff268614a353db4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380196#issuecomment-2644180361
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cloudflare-utils/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/cl/cloudflare-utils/package.nix b/pkgs/by-name/cl/cloudflare-utils/package.nix
-index 48f34dd0e08d..d1f35537098c 100644
---- a/pkgs/by-name/cl/cloudflare-utils/package.nix
-+++ b/pkgs/by-name/cl/cloudflare-utils/package.nix
-@@ -5,13 +5,13 @@
- }:
- buildGoModule rec {
-   pname = "cloudflare-utils";
--  version = "1.3.4";
-+  version = "1.3.5";
- 
-   src = fetchFromGitHub {
-     owner = "Cyb3r-Jak3";
-     repo = "cloudflare-utils";
-     rev = "v${version}";
--    hash = "sha256-XYOYun7PmZEQQRVCi46tBYoNZdXedmhpdUygtVlU0bE=";
-+    hash = "sha256-LbqH48ysOp2s+e+52doHIyaxUbzzCdJqhdvLuIJ3CCc=";
-   };
- 
-   vendorHash = "sha256-fg2BJkXdCWAO83kMoxkHlEyZuVezu9rs0hEda17KObE=";
+It seems `llvm_20` is also affected, this part looks relevant:
+https://github.com/llvm/llvm-project/blob/622df0ee9226b90e924538909337d55333d5d2fa/lldb/bindings/python/CMakeLists.txt#L151-L155

@@ -1,46 +1,47 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] nixos-rebuild-ng: fix typos
-Date: Fri, 07 Feb 2025 02:03:23 +0000
-Message-ID: <379975.patch.24f5c3a5ca5b@nixpkgs.nixlore.dev>
-In-Reply-To: <379975@nixpkgs.nixlore.dev>
-References: <379975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.django_4: 4.2.18 -> 4.2.19
+Date: Fri, 07 Feb 2025 02:05:04 +0000
+Message-ID: <379976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379975/commits/24f5c3a5ca5ba48c74b9e39f20e835589b3ed514
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379976
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Jörg Thalheim <joerg@thalheim.io>
----
- pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/constants.py | 2 +-
- pkgs/by-name/ni/nixos-rebuild-ng/tests/repl.nix                 | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+https://docs.djangoproject.com/en/4.2/releases/4.2.19/
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/constants.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/constants.py
-index b02d918ab3b4..f879130f0336 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/constants.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/constants.py
-@@ -2,7 +2,7 @@
- # Use strings to avoid breaking standalone (e.g.: `python -m nixos_rebuild`)
- # usage
- EXECUTABLE = "@executable@"
--# Use either `== "true"` if the default (e.g.: `python -m nixos_rebuld`) is
-+# Use either `== "true"` if the default (e.g.: `python -m nixos_rebuild`) is
- # `False` or `!= "false"` if the default is `True`
- WITH_NIX_2_18 = "@withNix218@" != "false"  # type: ignore
- WITH_REEXEC = "@withReexec@" == "true"  # type: ignore
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/tests/repl.nix b/pkgs/by-name/ni/nixos-rebuild-ng/tests/repl.nix
-index c92b7c6fff7f..1853a65bab86 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/tests/repl.nix
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/tests/repl.nix
-@@ -28,7 +28,7 @@ let
- 
-   # In case we want/need to evaluate packages or the assertions or whatever,
-   # we want to have a linux system.
--  # TODO: make the non-flake test use thise.
-+  # TODO: make the non-flake test use this.
-   linuxSystem = lib.replaceStrings [ "darwin" ] [ "linux" ] stdenv.hostPlatform.system;
- 
- in
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/379976
+base-commit: 6cbc9451cf548a1aa9ad37501fa8d71ee74e736e

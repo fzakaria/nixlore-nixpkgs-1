@@ -1,70 +1,49 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python313Packages.typepy: refactor, use setuptools-scm
-Date: Fri, 07 Feb 2025 16:50:05 +0000
-Message-ID: <380138.patch.1b092ec7710b@nixpkgs.nixlore.dev>
-In-Reply-To: <380138@nixpkgs.nixlore.dev>
-References: <380138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.telescope-emoji-nvim: init at 2022-12-08
+Date: Fri, 07 Feb 2025 16:53:32 +0000
+Message-ID: <380139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380138/commits/1b092ec7710b17cd2609a30fb80e2654d4a33b42
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380139
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-setuptools-scm is required to report the correct package version
----
- .../development/python-modules/typepy/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+Reboot of #313731 .
 
-diff --git a/pkgs/development/python-modules/typepy/default.nix b/pkgs/development/python-modules/typepy/default.nix
-index 313e04cd4a5f..1e5e8b2f7059 100644
---- a/pkgs/development/python-modules/typepy/default.nix
-+++ b/pkgs/development/python-modules/typepy/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  setuptools-scm,
-   mbstrdecoder,
-   python-dateutil,
-   pytz,
-@@ -14,18 +15,20 @@
- buildPythonPackage rec {
-   pname = "typepy";
-   version = "1.3.4";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "thombashi";
--    repo = pname;
-+    repo = "typepy";
-     tag = "v${version}";
-     hash = "sha256-lgwXoEtv2nBRKiWQH5bDrAIfikKN3cOqcHLEdnSAMpc=";
-   };
- 
--  propagatedBuildInputs = [ mbstrdecoder ];
-+  build-system = [ setuptools-scm ];
-+
-+  dependencies = [ mbstrdecoder ];
- 
-   optional-dependencies = {
-     datetime = [
-@@ -42,11 +45,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "typepy" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Library for variable type checker/validator/converter at a run time";
-     homepage = "https://github.com/thombashi/typepy";
-     changelog = "https://github.com/thombashi/typepy/releases/tag/${src.tag}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ genericnerdyusername ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ genericnerdyusername ];
-   };
- }
+Adding a VIM plugins that let users interactively search for emojis using `telescope`.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380139
+base-commit: b517231a300860a6bd8fa4aacb3ebf9d30d4e383

@@ -1,17 +1,80 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php84Extensions.mysqlnd: enable `--with-mysqlnd-ssl` flag
-Date: Fri, 07 Feb 2025 17:08:47 +0000
-Message-ID: <380132.r2602327633@nixpkgs.nixlore.dev>
-In-Reply-To: <380132@nixpkgs.nixlore.dev>
-References: <380132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.blackjax: 1.2.4 -> 1.2.5
+Date: Fri, 07 Feb 2025 17:09:05 +0000
+Message-ID: <380118.c2643509283@nixpkgs.nixlore.dev>
+In-Reply-To: <380118@nixpkgs.nixlore.dev>
+References: <380118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380132#pullrequestreview-2602327633
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380118#issuecomment-2643509283
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380118`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+
+  :white_check_mark: 18 packages built:
+
+- python312Packages.blackjax
+- python312Packages.blackjax.dist
+- python312Packages.cvxpy
+- python312Packages.cvxpy.dist
+- python312Packages.jaxopt
+- python312Packages.jaxopt.dist
+- python312Packages.pepit
+- python312Packages.pepit.dist
+- python312Packages.qutip
+- python312Packages.qutip.dist
+- python313Packages.blackjax
+- python313Packages.blackjax.dist
+- python313Packages.cvxpy
+- python313Packages.cvxpy.dist
+- python313Packages.jaxopt
+- python313Packages.jaxopt.dist
+- python313Packages.pepit
+- python313Packages.pepit.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+
+  :x: 2 packages failed to build:
+
+- python312Packages.qutip
+- python312Packages.qutip.dist
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.blackjax
+- python312Packages.blackjax.dist
+- python312Packages.cvxpy
+- python312Packages.cvxpy.dist
+- python312Packages.jaxopt
+- python312Packages.jaxopt.dist
+- python312Packages.pepit
+- python312Packages.pepit.dist
+- python313Packages.blackjax
+- python313Packages.blackjax.dist
+- python313Packages.cvxpy
+- python313Packages.cvxpy.dist
+- python313Packages.jaxopt
+- python313Packages.jaxopt.dist
+- python313Packages.pepit
+- python313Packages.pepit.dist

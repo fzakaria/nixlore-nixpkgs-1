@@ -1,76 +1,65 @@
 From: "Devin Droddy" <devin.droddy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.language-tool-python: init at 2.8.0
-Date: Fri, 07 Feb 2025 14:21:04 +0000
-Message-ID: <380099.patch.1bebfb87fa26@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] textlsp: init at 0.3.2
+Date: Fri, 07 Feb 2025 14:21:05 +0000
+Message-ID: <380099.patch.d186b22eed7f@nixpkgs.nixlore.dev>
 In-Reply-To: <380099@nixpkgs.nixlore.dev>
 References: <380099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380099/commits/1bebfb87fa2617d0feb954489d9c6b4a93f5e2d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380099/commits/d186b22eed7fe754bb396dc0f9d5c7ff9c5957e1
 X-GitHub-Login: justDeeevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../language-tool-python/default.nix          | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/language-tool-python/default.nix
+ pkgs/by-name/te/textlsp/package.nix | 40 +++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/te/textlsp/package.nix
 
-diff --git a/pkgs/development/python-modules/language-tool-python/default.nix b/pkgs/development/python-modules/language-tool-python/default.nix
+diff --git a/pkgs/by-name/te/textlsp/package.nix b/pkgs/by-name/te/textlsp/package.nix
 new file mode 100644
-index 000000000000..63d606a0dea1
+index 000000000000..24abaca86ef8
 --- /dev/null
-+++ b/pkgs/development/python-modules/language-tool-python/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/by-name/te/textlsp/package.nix
+@@ -0,0 +1,40 @@
 +{
 +  python3,
 +  fetchFromGitHub,
-+  buildPythonPackage,
 +  lib,
 +}:
-+buildPythonPackage rec {
-+  pname = "language-tool-python";
-+  version = "2.8.0";
-+
-+  pyproject = true;
++python3.pkgs.buildPythonApplication rec {
++  pname = "textlsp";
++  version = "0.3.2";
 +
 +  src = fetchFromGitHub {
-+    owner = "jxmorris12";
-+    repo = "language_tool_python";
-+    tag = "${version}";
-+    hash = "sha256-v82RCg2lE0/ETJTiMogrI09fZ28tq1jhzFhbC89kbTU=";
++    owner = "hangyav";
++    repo = "textLSP";
++    tag = "v${version}";
++    hash = "sha256-Z1ozkS6zo/h0j0AU5K+Ri/ml8KqCjdEcQKpFtNER4Hk=";
 +  };
 +
 +  build-system = [ python3.pkgs.setuptools ];
 +  dependencies = with python3.pkgs; [
-+    requests
-+    tqdm
-+    psutil
-+    toml
-+    pip
++    pygls
++    lsprotocol
++    language-tool-python
++    tree-sitter_0_21
++    gitpython
++    appdirs
++    openai
++    sortedcontainers
++    langdetect
++    ollama
 +  ];
 +
 +  meta = {
-+    description = "Free python grammar checker";
-+    homepage = "https://github.com/jxmorris12/language_tool_python";
++    description = "Language server for text spell and grammar check with various tools";
++    homepage = "https://github.com/hangyav/textLSP/tree/main";
 +    license = lib.licenses.gpl3;
 +    maintainers = with lib.maintainers; [ justdeeevin ];
++    mainProgram = "textlsp";
++    changelog = "https://github.com/hangyav/textLSP/releases/tag/v${version}";
 +    platforms = lib.platforms.all;
-+    changelog = "https://github.com/jxmorris12/language_tool_python/releases/tag/${version}";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7e557091f1da..73dc59352744 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7185,6 +7185,8 @@ self: super: with self; {
- 
-   language-tags = callPackage ../development/python-modules/language-tags { };
- 
-+  language-tool-python = callPackage ../development/python-modules/language-tool-python { };
-+
-   lanms-neo = callPackage ../development/python-modules/lanms-neo { };
- 
-   lark = callPackage ../development/python-modules/lark { };

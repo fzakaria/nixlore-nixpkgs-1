@@ -1,30 +1,50 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] build-support: update `writableTmpDirAsHome`, use `postHooks`
-Date: Fri, 07 Feb 2025 12:28:00 +0000
-Message-ID: <380071.patch.01e2505fe90a@nixpkgs.nixlore.dev>
-In-Reply-To: <380071@nixpkgs.nixlore.dev>
-References: <380071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yazi, yazi-unwrapped: 0.4.2 -> 25.2.7
+Date: Fri, 07 Feb 2025 12:28:46 +0000
+Message-ID: <380072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380071/commits/01e2505fe90a30126626627d04ca8e228ba99e54
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380072
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b5066be9ef10114805a42594b4aa01ae91d9254e)
----
- pkgs/build-support/setup-hooks/writable-tmpdir-as-home.sh | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Changelog: https://github.com/sxyazi/yazi/releases/tag/v25.2.7
+Diff: https://github.com/sxyazi/yazi/compare/v0.4.2...v25.2.7
 
-diff --git a/pkgs/build-support/setup-hooks/writable-tmpdir-as-home.sh b/pkgs/build-support/setup-hooks/writable-tmpdir-as-home.sh
-index f63f3499e736..033ed7560a2a 100644
---- a/pkgs/build-support/setup-hooks/writable-tmpdir-as-home.sh
-+++ b/pkgs/build-support/setup-hooks/writable-tmpdir-as-home.sh
-@@ -11,5 +11,4 @@ writableTmpDirAsHome () {
-     fi
- }
- 
--# shellcheck disable=SC2154
--addEnvHooks "$targetOffset" writableTmpDirAsHome
-+postHooks+=(writableTmpDirAsHome)
+As stated in the Changelog, `init.lua` was changed to `main.lua`, thus the changes in `yazi`. I'd love someone who used that before, to verify it works.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380072
+base-commit: ddd8141b21659dfc20fb36b0e0d29f27e4d17cb4

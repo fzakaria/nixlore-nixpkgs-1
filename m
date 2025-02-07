@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sing-box: unset deprecated geoip and geosite options by default
-Date: Sat, 01 Feb 2025 14:35:10 +0000
-Message-ID: <343976.merged.1738420510@nixpkgs.nixlore.dev>
-In-Reply-To: <343976@nixpkgs.nixlore.dev>
-References: <343976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmuxPlugins.tmux-sessionx: init at 0-unstable-2024-09-22
+Date: Fri, 07 Feb 2025 23:55:22 +0000
+Message-ID: <343755.r2603093692@nixpkgs.nixlore.dev>
+In-Reply-To: <343755@nixpkgs.nixlore.dev>
+References: <343755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343976
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343755#pullrequestreview-2603093692
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d48e9e77c3419f11998977212a33ae04394b86c.
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

@@ -1,47 +1,130 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.pydantic_1: 1.10.16 -> 1.10.21
-Date: Fri, 07 Feb 2025 08:54:00 +0000
-Message-ID: <380036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.pydantic_1: 1.10.16 -> 1.10.21
+Date: Fri, 07 Feb 2025 08:54:01 +0000
+Message-ID: <380036.patch.85df60475bae@nixpkgs.nixlore.dev>
+In-Reply-To: <380036@nixpkgs.nixlore.dev>
+References: <380036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380036/commits/85df60475bae271c21dfebdc0bbf54e81683e833
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Diff: https://github.com/pydantic/pydantic/compare/v1.10.16...v1.10.21
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/python-modules/pydantic/1.nix | 66 ++++++++-----------
+ 1 file changed, 26 insertions(+), 40 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380036
-base-commit: f6d9af16e4ea93810c9584b42e8746b28d110813
+diff --git a/pkgs/development/python-modules/pydantic/1.nix b/pkgs/development/python-modules/pydantic/1.nix
+index cfd0df8c7603..0fa36cec41a1 100644
+--- a/pkgs/development/python-modules/pydantic/1.nix
++++ b/pkgs/development/python-modules/pydantic/1.nix
+@@ -1,41 +1,44 @@
+ {
+   lib,
+   buildPythonPackage,
+-  cython_0,
+-  email-validator,
+   fetchFromGitHub,
+-  pytest-mock,
+-  pytest7CheckHook,
+-  python-dotenv,
+-  pythonAtLeast,
+-  pythonOlder,
++
++  # build-system
++  cython,
+   setuptools,
++
++  # dependencies
+   typing-extensions,
+-  libxcrypt,
++
++  # optional-dependencies
++  python-dotenv,
++  email-validator,
++
++  # tests
++  distutils,
++  pytest-mock,
++  pytest7CheckHook,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pydantic";
+-  version = "1.10.16";
++  version = "1.10.21";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchFromGitHub {
+     owner = "pydantic";
+     repo = "pydantic";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-dn/ZsxbkyK2sJxpo6IsoMBRjq1STdu+xuqHXoNG+Kzk=";
++    tag = "v${version}";
++    hash = "sha256-0kwqJsay+4xh+jgDStNciRPJmuqm8GzA+6ble4K4HuI=";
+   };
+ 
+-  nativeBuildInputs = [
++  build-system = [
++    cython
+     setuptools
+-    cython_0
+   ];
+ 
+-  buildInputs = lib.optionals (pythonOlder "3.9") [ libxcrypt ];
+-
+-  propagatedBuildInputs = [ typing-extensions ];
++  dependencies = [ typing-extensions ];
+ 
+   optional-dependencies = {
+     dotenv = [ python-dotenv ];
+@@ -43,38 +46,21 @@ buildPythonPackage rec {
+   };
+ 
+   nativeCheckInputs = [
++    distutils
+     pytest-mock
+     pytest7CheckHook
++    writableTmpDirAsHomeHook
+   ] ++ lib.flatten (lib.attrValues optional-dependencies);
+ 
+-  pytestFlagsArray = [
+-    # https://github.com/pydantic/pydantic/issues/4817
+-    "-W"
+-    "ignore::pytest.PytestReturnNotNoneWarning"
+-  ];
+-
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-  '';
+-
+-  disabledTests = lib.optionals (pythonAtLeast "3.12") [
+-    # depends on distuils
+-    "test_cython_function_untouched"
+-    # AssertionError on exact types and wording
+-    "test_model_subclassing_abstract_base_classes_without_implementation_raises_exception"
+-    "test_partial_specification_name"
+-    "test_secretfield"
+-  ];
+-
+   enableParallelBuilding = true;
+ 
+   pythonImportsCheck = [ "pydantic" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Data validation and settings management using Python type hinting";
+     homepage = "https://github.com/pydantic/pydantic";
+     changelog = "https://github.com/pydantic/pydantic/blob/v${version}/HISTORY.md";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ wd15 ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ wd15 ];
+   };
+ }

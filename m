@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "einetuer" <einetuer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ast-grep: 0.34.3 -> 0.34.4
-Date: Fri, 07 Feb 2025 16:38:11 +0000
-Message-ID: <379758.closed.1738946291@nixpkgs.nixlore.dev>
-In-Reply-To: <379758@nixpkgs.nixlore.dev>
-References: <379758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Extra nextcloud apps
+Date: Fri, 07 Feb 2025 16:43:34 +0000
+Message-ID: <379949.c2643447568@nixpkgs.nixlore.dev>
+In-Reply-To: <379949@nixpkgs.nixlore.dev>
+References: <379949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379758
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379949#issuecomment-2643447568
+X-GitHub-Login: einetuer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+done!

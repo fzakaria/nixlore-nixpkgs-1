@@ -1,19 +1,21 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "jcaesar" <jcaesar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shark: fix build with boost187
-Date: Fri, 07 Feb 2025 06:13:05 +0000
-Message-ID: <379790.c2642032795@nixpkgs.nixlore.dev>
-In-Reply-To: <379790@nixpkgs.nixlore.dev>
-References: <379790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ispc: 1.26.0
+Date: Fri, 07 Feb 2025 06:13:07 +0000
+Message-ID: <379990.c2642032828@nixpkgs.nixlore.dev>
+In-Reply-To: <379990@nixpkgs.nixlore.dev>
+References: <379990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379790#issuecomment-2642032795
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379990#issuecomment-2642032828
+X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> will it make sense to fix the boost version to 1.86.0 ?
+Upstream says
 
-I believe pinning to a specific version of a library that does not explicitly support multi-versioning at runtime it not something that should be done in libraries, no matter how obscure they are.
+> We typically don’t consider the creation of a release tag as a "public" release.
 
-We can fix `otb` in another PR, I believe support for current boost has already been merged upstream, but swig is giving me trouble.
+So the nitpickers correct action would be to not merge this but revert the version bump. Meanwhile, the tag got moved again. T_T
+
+(One can get around the build failure with `nix build --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.${builtins.currentSystem}.fetchFromGitHub { sha256 = "sha256-PjETaRBrg3d86y6fguePTovq+3GaYw6eLqcY59+vIr8="; owner = "ispc"; repo = "ispc"; rev = "edb4ac7363aa12761057227af4ea2a912bc54866"; }'`)

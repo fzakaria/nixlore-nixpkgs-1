@@ -1,41 +1,91 @@
 From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] bird2: fetch src url via https
-Date: Fri, 07 Feb 2025 15:29:30 +0000
-Message-ID: <380115.patch.bfa445d55b45@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] bird3: init at 3.0.1
+Date: Fri, 07 Feb 2025 15:29:31 +0000
+Message-ID: <380115.patch.0bad4cade51f@nixpkgs.nixlore.dev>
 In-Reply-To: <380115@nixpkgs.nixlore.dev>
 References: <380115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380115/commits/bfa445d55b45d7b865b459139c519c3bfd5c6fed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380115/commits/0bad4cade51f1f2aefed77aaae8fca38c2fd8309
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit daeb10e515ec7d0945c18d33ef67fbe95d88bd7a)
+(cherry picked from commit eb58cf834704077f71430ec668e550c255373b50)
 ---
- pkgs/by-name/bi/bird2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../bi/bird3/dont-create-sysconfdir-2.patch   |  6 +++
+ pkgs/by-name/bi/bird3/package.nix             | 51 +++++++++++++++++++
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/bi/bird3/dont-create-sysconfdir-2.patch
+ create mode 100644 pkgs/by-name/bi/bird3/package.nix
 
-diff --git a/pkgs/by-name/bi/bird2/package.nix b/pkgs/by-name/bi/bird2/package.nix
-index 238af5251a96..5d28f0add04c 100644
---- a/pkgs/by-name/bi/bird2/package.nix
-+++ b/pkgs/by-name/bi/bird2/package.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-   version = "2.16.1";
- 
-   src = fetchurl {
--    url = "ftp://bird.network.cz/pub/bird/${pname}-${version}.tar.gz";
+diff --git a/pkgs/by-name/bi/bird3/dont-create-sysconfdir-2.patch b/pkgs/by-name/bi/bird3/dont-create-sysconfdir-2.patch
+new file mode 100644
+index 000000000000..247164461183
+--- /dev/null
++++ b/pkgs/by-name/bi/bird3/dont-create-sysconfdir-2.patch
+@@ -0,0 +1,6 @@
++--- a/Makefile.in
+++++ b/Makefile.in
++@@ -165,2 +165,2 @@
++ install: all
++-	$(INSTALL) -d $(DESTDIR)/$(sbindir) $(DESTDIR)/$(sysconfdir) $(DESTDIR)/$(runstatedir)
+++	$(INSTALL) -d $(DESTDIR)/$(sbindir) $(DESTDIR)/$(sysconfdir)
+diff --git a/pkgs/by-name/bi/bird3/package.nix b/pkgs/by-name/bi/bird3/package.nix
+new file mode 100644
+index 000000000000..279199cafb4f
+--- /dev/null
++++ b/pkgs/by-name/bi/bird3/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  flex,
++  bison,
++  readline,
++  libssh,
++  nixosTests,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "bird";
++  version = "3.0.1";
++
++  src = fetchurl {
 +    url = "https://bird.network.cz/download/bird-${version}.tar.gz";
-     hash = "sha256-9uWcvMrKYmaK6gIGhyS9QnuexEnH4PD8VoFQOYjHNbQ=";
-   };
- 
-@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     changelog = "https://gitlab.nic.cz/labs/bird/-/blob/v${version}/NEWS";
-     description = "BIRD Internet Routing Daemon";
--    homepage = "http://bird.network.cz";
++    hash = "sha256-iGhAPKqE4lVLtuYK2+fGV+e7fErEGRDjmPNeI2upD6E=";
++  };
++
++  nativeBuildInputs = [
++    flex
++    bison
++  ];
++  buildInputs = [
++    readline
++    libssh
++  ];
++
++  patches = [
++    ./dont-create-sysconfdir-2.patch
++  ];
++
++  CPP = "${stdenv.cc.targetPrefix}cpp -E";
++
++  configureFlags = [
++    "--localstatedir=/var"
++    "--runstatedir=/run/bird"
++  ];
++
++  passthru.tests = nixosTests.bird;
++
++  meta = with lib; {
++    changelog = "https://gitlab.nic.cz/labs/bird/-/blob/v${version}/NEWS";
++    description = "BIRD Internet Routing Daemon";
 +    homepage = "https://bird.network.cz";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ herbetom ];
-     platforms = platforms.linux;
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ herbetom ];
++    platforms = platforms.linux;
++  };
++}

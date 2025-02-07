@@ -1,19 +1,44 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yazi-unwrapped: 0.4.2 -> 25.2.7
-Date: Fri, 07 Feb 2025 13:48:35 +0000
-Message-ID: <380069.c2642997498@nixpkgs.nixlore.dev>
-In-Reply-To: <380069@nixpkgs.nixlore.dev>
-References: <380069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yazi: quote paths, use `lib.getExe'`
+Date: Fri, 07 Feb 2025 13:50:09 +0000
+Message-ID: <380092.rc1946555032@nixpkgs.nixlore.dev>
+In-Reply-To: <380092.rc1946543815@nixpkgs.nixlore.dev>
+References: <380092@nixpkgs.nixlore.dev> <380092.rc1946543815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380069#issuecomment-2642997498
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380092#discussion_r1946555032
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `init.lua` will work, but with a warning. We should update the implementation to not use a deprecated feature.
+> diff --git a/pkgs/by-name/ya/yazi/package.nix b/pkgs/by-name/ya/yazi/package.nix
+> @@ -37,7 +37,7 @@
+>    settings ? { },
+>    plugins ? { },
+>    flavors ? { },
+> -  initLua ? null,
+> +  mainLua ? null,
 
-My bad, I missed the `initLua` optional parameter in `yazi` (absent from `yazi-unwrapped` of course) during the review, and of course testing `yazi` didn't expose the issue (as I'd have to override `initLua` to expose the issue)
+```diff
+diff --git a/pkgs/by-name/ya/yazi/package.nix b/pkgs/by-name/ya/yazi/package.nix
+index 7e63139196c4..392a003fd915 100644
+--- a/pkgs/by-name/ya/yazi/package.nix
++++ b/pkgs/by-name/ya/yazi/package.nix
+@@ -37,9 +37,12 @@
+   settings ? { },
+   plugins ? { },
+   flavors ? { },
++  initLua ? null,
+   mainLua ? null,
+ }:
+ 
++assert initLua != null -> "initLua is deprecated, please use mainLua instead";
++
+ let
+   runtimePaths = [ file ] ++ optionalDeps ++ extraPackages;
+ 
 
-Ideally, there would be automated package tests exercising `initLua`/`mainLua`, at which point the warning would have been noticed.
+```
+
+Is this good? It's been a while since I've done an assertion, so I kind of forgot how they work exactly

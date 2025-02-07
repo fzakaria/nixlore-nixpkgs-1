@@ -1,17 +1,21 @@
-From: "name-snrl" <name-snrl@users.noreply.github.com>
+From: "pta2002" <pta2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turn-rs: 3.2.0 -> 3.3.3
-Date: Fri, 07 Feb 2025 13:29:06 +0000
-Message-ID: <373731.c2642937199@nixpkgs.nixlore.dev>
-In-Reply-To: <373731@nixpkgs.nixlore.dev>
-References: <373731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sonarr: add settings option
+Date: Fri, 07 Feb 2025 16:14:36 +0000
+Message-ID: <373576.r2602178080@nixpkgs.nixlore.dev>
+In-Reply-To: <373576@nixpkgs.nixlore.dev>
+References: <373576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373731#issuecomment-2642937199
-X-GitHub-Login: name-snrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373576#pullrequestreview-2602178080
+X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Bot-wxt1221 could you please add `cargoBuildFlags` with `--all-features` flag? the tests fail because api is disabled by default.
+Approved.
 
-https://github.com/mycrl/turn-rs/blob/5d3cdab206b0a3aaf20718dc1b018f2e692520b9/README.md?plain=1#L140
+Looks good to me! I agree that it might not be worth it to use the environment variables vs. the XML, considering that the API key isn't really secret that way.
+
+I also assume this could fairly trivially be ported over to radarr & co. once it gets merged.
+
+Reviewed-by: pta2002 <pta2002@users.noreply.github.com>

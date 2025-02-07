@@ -1,13 +1,13 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.odoorpc: init at 0.10.1
-Date: Fri, 07 Feb 2025 12:55:40 +0000
-Message-ID: <375506.rc1946485688@nixpkgs.nixlore.dev>
+Date: Fri, 07 Feb 2025 13:01:17 +0000
+Message-ID: <375506.rc1946492781@nixpkgs.nixlore.dev>
 In-Reply-To: <375506.rc1942968993@nixpkgs.nixlore.dev>
 References: <375506@nixpkgs.nixlore.dev> <375506.rc1942968993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375506#discussion_r1946485688
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375506#discussion_r1946492781
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "odoorpc";
 > +    rev = "v0.10.1";
 
-Sorry, this is a tag... I don't understand what change do you expect here from my side. Could you be more specific please?
+`tag = "v${version}"`

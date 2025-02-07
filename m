@@ -1,31 +1,20 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] agorakit: switch to tag
-Date: Fri, 07 Feb 2025 13:36:01 +0000
-Message-ID: <380093.patch.0acd0550648a@nixpkgs.nixlore.dev>
-In-Reply-To: <380093@nixpkgs.nixlore.dev>
-References: <380093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] telegram-desktop: 5.10.5 -> 5.10.7
+Date: Fri, 07 Feb 2025 13:40:52 +0000
+Message-ID: <380094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380093/commits/0acd0550648a8f97dfbe880445d1736ee6affad9
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380094
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ag/agorakit/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.11`, triggered by a label in #376983.
 
-diff --git a/pkgs/by-name/ag/agorakit/package.nix b/pkgs/by-name/ag/agorakit/package.nix
-index b8cfe9617e3d..2ab64d81b584 100644
---- a/pkgs/by-name/ag/agorakit/package.nix
-+++ b/pkgs/by-name/ag/agorakit/package.nix
-@@ -12,7 +12,7 @@ php.buildComposerProject2 (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = finalAttrs.pname;
-     repo = finalAttrs.pname;
--    rev = finalAttrs.version;
-+    tag = finalAttrs.version;
-     sha256 = "sha256-6T7AksvBxUpv8TkPicnlCE5KZS/ydPB5Bq1MJcWoZds=";
-   };
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380094
+base-commit: 8eabb717ec5248b9efead5f2543b41fd4c8f0dfe

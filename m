@@ -1,42 +1,54 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.spyder-kernels: 3.0.2 -> 3.0.3
-Date: Fri, 07 Feb 2025 08:03:56 +0000
-Message-ID: <380026.patch.1d4666169738@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] spyder: 6.0.3 -> 6.0.4
+Date: Fri, 07 Feb 2025 08:03:57 +0000
+Message-ID: <380026.patch.236928dc802c@nixpkgs.nixlore.dev>
 In-Reply-To: <380026@nixpkgs.nixlore.dev>
 References: <380026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380026/commits/1d46661697380f575f9e75e01c4ad350d67b33b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380026/commits/236928dc802cb5ec2c7e89d5eff24a435c32f537
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/spyder-ide/spyder-kernels/compare/refs/tags/v3.0.2...v3.0.3
-
-Changelog: https://github.com/spyder-ide/spyder-kernels/blob/v3.0.3/CHANGELOG.md
+Changelog: https://github.com/spyder-ide/spyder/blob/master/CHANGELOG.md
 ---
- pkgs/development/python-modules/spyder-kernels/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/spyder/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/spyder-kernels/default.nix b/pkgs/development/python-modules/spyder-kernels/default.nix
-index 704554c8fb72..50df7b2cac0e 100644
---- a/pkgs/development/python-modules/spyder-kernels/default.nix
-+++ b/pkgs/development/python-modules/spyder-kernels/default.nix
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
+index e9a7a59d230b..3ee0694e69d4 100644
+--- a/pkgs/development/python-modules/spyder/default.nix
++++ b/pkgs/development/python-modules/spyder/default.nix
+@@ -4,6 +4,7 @@
+   fetchPypi,
+ 
+   # nativeBuildInputs
++  pyqtwebengine,
+ 
+   # build-system
+   setuptools,
+@@ -32,7 +33,6 @@
+   pylint-venv,
+   pyls-spyder,
+   pyopengl,
+-  pyqtwebengine,
+   python-lsp-black,
+   python-lsp-server,
+   pyuca,
+@@ -55,12 +55,12 @@
  
  buildPythonPackage rec {
-   pname = "spyder-kernels";
--  version = "3.0.2";
-+  version = "3.0.3";
+   pname = "spyder";
+-  version = "6.0.3";
++  version = "6.0.4";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "spyder-ide";
-     repo = "spyder-kernels";
-     tag = "v${version}";
--    hash = "sha256-lze398ZQqI6cEu/rldPqzNQ8jrqI/ixUps/aJat7920=";
-+    hash = "sha256-gsQVzDgEW+TQSitLiYAIEk4Ow1IyIKfp8BcHqNJ2Y+I=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-g4cyG5OQ180K9NzPRO/yH3CY5kQDS/g+fp5qCa/YDA8=";
++    hash = "sha256-4AsaO75mAH0rRDnrHGiwwfuQS7A/0/nQ7YPot6y0y+Y=";
    };
  
-   build-system = [ setuptools ];
+   patches = [ ./dont-clear-pythonpath.patch ];

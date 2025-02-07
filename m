@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] python313Packages.zha: 0.0.47 -> 0.0.48
-Date: Fri, 07 Feb 2025 20:09:32 +0000
-Message-ID: <380183.patch.e46e36e4062b@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] python313Packages.aiohttp-asyncmdnsresolver: 0.0.3 -> 0.1.0
+Date: Fri, 07 Feb 2025 20:09:33 +0000
+Message-ID: <380183.patch.e7f92d936844@nixpkgs.nixlore.dev>
 In-Reply-To: <380183@nixpkgs.nixlore.dev>
 References: <380183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380183/commits/e46e36e4062bfe201cf95fda8499a451b9752f91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380183/commits/e7f92d9368444277402b11ffbb0ba0d73bc9bd44
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zigpy/zha/releases/tag/0.0.48
+https://github.com/aio-libs/aiohttp-asyncmdnsresolver/blob/v0.1.0/CHANGES.rst
 ---
- pkgs/development/python-modules/zha/default.nix | 4 ++--
+ .../python-modules/aiohttp-asyncmdnsresolver/default.nix      | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zha/default.nix b/pkgs/development/python-modules/zha/default.nix
-index 5c0ee8391ec9..70e0c5d08d60 100644
---- a/pkgs/development/python-modules/zha/default.nix
-+++ b/pkgs/development/python-modules/zha/default.nix
-@@ -27,7 +27,7 @@
+diff --git a/pkgs/development/python-modules/aiohttp-asyncmdnsresolver/default.nix b/pkgs/development/python-modules/aiohttp-asyncmdnsresolver/default.nix
+index 0b62e0e4f723..19ae19352c2b 100644
+--- a/pkgs/development/python-modules/aiohttp-asyncmdnsresolver/default.nix
++++ b/pkgs/development/python-modules/aiohttp-asyncmdnsresolver/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "zha";
--  version = "0.0.47";
-+  version = "0.0.48";
+   pname = "aiohttp-asyncmdnsresolver";
+-  version = "0.0.3";
++  version = "0.1.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = "zha";
-     tag = version;
--    hash = "sha256-BDZqReJWmxodP1w3fdxUHbjY9dL+6hUQZ0YazeiERrM=";
-+    hash = "sha256-qPqFmFfvCR6gk4qmZNrkC/DcdOUzyLv7KALv35R6oNw=";
+   disabled = pythonOlder "3.9";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "aio-libs";
+     repo = "aiohttp-asyncmdnsresolver";
+     rev = "v${version}";
+-    hash = "sha256-YtBPMhRbilLY0VV1qVIPBYT0w91MbsUo2nbr4ODgCZA=";
++    hash = "sha256-z0m8dlzl6mglTOW9BwLbFcRjxcF14yz8+SE8SqjNu+c=";
    };
  
-   postPatch = ''
+   build-system = [ setuptools ];

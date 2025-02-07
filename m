@@ -1,17 +1,15 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lxgw-wenkai-tc: 1.501 -> 1.510
-Date: Fri, 07 Feb 2025 19:57:00 +0000
-Message-ID: <374813.r2602712951@nixpkgs.nixlore.dev>
+Date: Fri, 07 Feb 2025 19:57:12 +0000
+Message-ID: <374813.merged.1738958232@nixpkgs.nixlore.dev>
 In-Reply-To: <374813@nixpkgs.nixlore.dev>
 References: <374813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374813#pullrequestreview-2602712951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374813
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: misuzu <misuzu@users.noreply.github.com>
+Merged into master as 97edb8912ef2339465bdea929afc94fdb38076d8.

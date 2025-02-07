@@ -1,15 +1,15 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xonsh: test failures prevent installation
-Date: Fri, 07 Feb 2025 12:03:16 +0000
-Message-ID: <379630.c2642739502@nixpkgs.nixlore.dev>
-In-Reply-To: <379630@nixpkgs.nixlore.dev>
-References: <379630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mergiraf: 0.4.0 -> 0.5.0
+Date: Fri, 07 Feb 2025 12:14:41 +0000
+Message-ID: <379972.merged.1738930481@nixpkgs.nixlore.dev>
+In-Reply-To: <379972@nixpkgs.nixlore.dev>
+References: <379972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379630#issuecomment-2642739502
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379972
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems backporting recent xonsh update fixes the test failures. See https://github.com/NixOS/nixpkgs/pull/379875
+Merged into master as e944a26c8b28144ba7a07c15b888f136d818dda8.

@@ -1,27 +1,15 @@
-From: "justDeeevin" <justDeeevin@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] textlsp: init at 0.3.2
-Date: Fri, 07 Feb 2025 23:11:17 +0000
-Message-ID: <380099.rc1947304958@nixpkgs.nixlore.dev>
-In-Reply-To: <380099.rc1947263749@nixpkgs.nixlore.dev>
-References: <380099@nixpkgs.nixlore.dev> <380099.rc1947263749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gleam: 1.7.0 -> 1.8.0
+Date: Fri, 07 Feb 2025 23:15:59 +0000
+Message-ID: <380173.merged.1738970159@nixpkgs.nixlore.dev>
+In-Reply-To: <380173@nixpkgs.nixlore.dev>
+References: <380173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380099#discussion_r1947304958
-X-GitHub-Login: justDeeevin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380173
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/textlsp/package.nix b/pkgs/by-name/te/textlsp/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    sortedcontainers
-> +    langdetect
-> +    ollama
-> +  ];
-> +
-> +  meta = {
-> +    description = "Language server for text spell and grammar check with various tools";
-> +    homepage = "https://github.com/hangyav/textLSP/tree/main";
-
-seemingly no changelog in the repo
+Merged into master as 9b69e322d926a1091d94836d269d27b83a25a9f3.

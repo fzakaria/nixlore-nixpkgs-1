@@ -1,283 +1,55 @@
-From: "Ivy Fan-Chiang" <dev@ivyfanchiang.ca>
+From: "VsQ90" <VsQ90@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ghidra-extensions.kaiju: init at 241204
-Date: Fri, 07 Feb 2025 07:35:26 +0000
-Message-ID: <380020.patch.e3e51b26ccad@nixpkgs.nixlore.dev>
-In-Reply-To: <380020@nixpkgs.nixlore.dev>
-References: <380020@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_onedrive_2.5.3_=E2=86=92_2.5.4?=
+Date: Fri, 07 Feb 2025 07:39:00 +0000
+Message-ID: <380021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380020/commits/e3e51b26ccad3aa405826a7c8bd1b0c5e2d74dbf
-X-GitHub-Login: hexadecimalDinosaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380021
+X-GitHub-Login: VsQ90
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/ghidra/extensions.nix     |   2 +
- .../ghidra/extensions/kaiju/default.nix       |  73 ++++++++
- .../ghidra/extensions/kaiju/deps.json         | 163 ++++++++++++++++++
- 3 files changed, 238 insertions(+)
- create mode 100644 pkgs/tools/security/ghidra/extensions/kaiju/default.nix
- create mode 100644 pkgs/tools/security/ghidra/extensions/kaiju/deps.json
+### Nixpkgs version
 
-diff --git a/pkgs/tools/security/ghidra/extensions.nix b/pkgs/tools/security/ghidra/extensions.nix
-index d8b76862e743..c17eb7f7d1ef 100644
---- a/pkgs/tools/security/ghidra/extensions.nix
-+++ b/pkgs/tools/security/ghidra/extensions.nix
-@@ -23,6 +23,8 @@ lib.makeScope newScope (self: {
- 
-   gnudisassembler = self.callPackage ./extensions/gnudisassembler { inherit ghidra; };
- 
-+  kaiju = self.callPackage ./extensions/kaiju { };
-+
-   lightkeeper = self.callPackage ./extensions/lightkeeper { };
- 
-   machinelearning = self.callPackage ./extensions/machinelearning { inherit ghidra; };
-diff --git a/pkgs/tools/security/ghidra/extensions/kaiju/default.nix b/pkgs/tools/security/ghidra/extensions/kaiju/default.nix
-new file mode 100644
-index 000000000000..958de44a29e5
---- /dev/null
-+++ b/pkgs/tools/security/ghidra/extensions/kaiju/default.nix
-@@ -0,0 +1,73 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  buildGhidraExtension,
-+  z3,
-+  gradle,
-+}:
-+let
-+  ghidraPlatformName =
-+    {
-+      x86_64-linux = "linux_x86_64";
-+      aarch64-linux = "linux_x86_64";
-+      x86_64-darwin = "mac_x86_64";
-+      aarch64-darwin = "mac_arm_64";
-+    }
-+    .${stdenv.hostPlatform.system}
-+      or (throw "${stdenv.hostPlatform.system} is an unsupported platform");
-+
-+  z3_lib = (
-+    z3.override {
-+      javaBindings = true;
-+      jdk = gradle.jdk;
-+    }
-+  );
-+
-+  self = buildGhidraExtension rec {
-+    pname = "kaiju";
-+    version = "241204";
-+
-+    src = fetchFromGitHub {
-+      owner = "CERTCC";
-+      repo = "kaiju";
-+      rev = version;
-+      hash = "sha256-xJLdazqPQISB58Pfj4eQzdnTNhiuzO2Qwo61Q4L1m6M=";
-+    };
-+
-+    buildInputs = [
-+      z3_lib
-+    ];
-+
-+    # used to copy java bindings from nixpkgs z3 package instead of having kaiju's build.gradle build gradle from source
-+    # https://github.com/CERTCC/kaiju/blob/c9dbb55484b3d2a6abd9dfca2197cd00fb7ee3c1/build.gradle#L189
-+    preBuild = ''
-+      mkdir -p build/cmake/z3/java-bindings
-+      ln -s ${lib.getOutput "lib" z3_lib}/lib/com.microsoft.z3.jar build/cmake/z3/java-bindings
-+      mkdir -p os/${ghidraPlatformName}
-+      cp ${lib.getOutput "lib" z3_lib}/lib/* os/${ghidraPlatformName}
-+    '';
-+
-+    gradleFlags = [ "-PKAIJU_SKIP_Z3_BUILD=true" ];
-+
-+    mitmCache = gradle.fetchDeps {
-+      pkg = self;
-+      data = ./deps.json;
-+    };
-+
-+    meta = {
-+      description = "A Java implementation of some features of the CERT Pharos Binary Analysis Framework for Ghidra";
-+      homepage = "https://github.com/CERTCC/kaiju";
-+      downloadPage = "https://github.com/CERTCC/kaiju/releases/tag/${version}";
-+      license = lib.licenses.bsd3;
-+      maintainers = [ lib.maintainers.ivyfanchiang ];
-+      platforms = [
-+        "x86_64-linux"
-+        "aarch64-linux"
-+        "x86_64-darwin"
-+        "aarch64-darwin"
-+      ];
-+    };
-+  };
-+in
-+self
-diff --git a/pkgs/tools/security/ghidra/extensions/kaiju/deps.json b/pkgs/tools/security/ghidra/extensions/kaiju/deps.json
-new file mode 100644
-index 000000000000..883f4b469fcc
---- /dev/null
-+++ b/pkgs/tools/security/ghidra/extensions/kaiju/deps.json
-@@ -0,0 +1,163 @@
-+{
-+ "!comment": "This is a nixpkgs Gradle dependency lockfile. For more details, refer to the Gradle section in the nixpkgs manual.",
-+ "!version": 1,
-+ "https://plugins.gradle.org/m2": {
-+  "com/adarshr#gradle-test-logger-plugin/4.0.0": {
-+   "jar": "sha256-5nhoOjPSvINWcb3U5YcQAErR2TFqqfmlTP4iQZpPbvk=",
-+   "module": "sha256-jERLLH/UQgDNSrMYJyJwHCCXWkOyPH6e35sCJgSavcI=",
-+   "pom": "sha256-ienBpTqmJS2mx9fZscN/t/j8qQuysaNq+Ti8cNni3GE="
-+  },
-+  "com/adarshr/test-logger#com.adarshr.test-logger.gradle.plugin/4.0.0": {
-+   "pom": "sha256-sobTcqzS2uG4vHsg/ouoT49kiXMdiBpB83NqYCCFotc="
-+  },
-+  "com/github/tomtzook#castle/2.0.0": {
-+   "jar": "sha256-00zgaBUmlsBRQcXYStVP4PhRNglOxFNf7P+kBr0A7hg=",
-+   "pom": "sha256-3uocEIH4TsePK074yLEPseyHxbdkreKq1Uelx+60//0="
-+  },
-+  "com/google/code/gson#gson-parent/2.8.5": {
-+   "pom": "sha256-jx/scrkaceo57Dn193jE0RJLawl8bVWzpQtVSlIjeyc="
-+  },
-+  "com/google/code/gson#gson/2.8.5": {
-+   "jar": "sha256-IzoBSfw2XJ9u29aDz+JmsZvcdzvpjqva9rPJJLSOfYE=",
-+   "pom": "sha256-uDCFV6f8zJLZ/nyM0FmSWLNhKF0uzedontqYhDJVoJI="
-+  },
-+  "de/undercouch#gradle-download-task/5.5.0": {
-+   "jar": "sha256-q/7DKUbJfz8N62qP5HDon99K7FYneLm/bPp8RAehPiI=",
-+   "module": "sha256-5q+RV5vPUg0udBmtEPB4j13RBsCLzLCc40sNB3UvlEc=",
-+   "pom": "sha256-HXoKzY/wjdfQnruzxz1j1mYYyFGNudC9J0J7/BjL9Hs="
-+  },
-+  "de/undercouch/download#de.undercouch.download.gradle.plugin/5.5.0": {
-+   "pom": "sha256-WNFNTmP4TrzAgj/2tk1804/2bFRtUp9gLj3ML1xPEZk="
-+  },
-+  "io/github/tomtzook#plugin/1.2.2": {
-+   "jar": "sha256-tTNTLIWad6fNX4McGhtFiTkQqujQ14MXhv4llB2TjYs=",
-+   "module": "sha256-91tklOgQk0ObuwzAs8+kumszoLjzK36bNUIChrb91Cc=",
-+   "pom": "sha256-HliRlUYwjo3HQu/JqktYsiJy/TJTdvYTSuyHPH/3xys="
-+  },
-+  "io/github/tomtzook/gradle-cmake#io.github.tomtzook.gradle-cmake.gradle.plugin/1.2.2": {
-+   "pom": "sha256-xqnleYCaGEjSEkRXp5CwK67T9sAJaxIIliGoxZTnDJo="
-+  },
-+  "org/fusesource#fusesource-pom/1.12": {
-+   "pom": "sha256-xA2WDarc73sBwbHGZXr7rE//teUxaPj8sLKLhOb9zKE="
-+  },
-+  "org/fusesource/jansi#jansi/2.4.0": {
-+   "jar": "sha256-bNkZkTI917L7KMqT16wSr1qGovUyeeKzWCezAxP9C58=",
-+   "pom": "sha256-rECp8tDB7mMfw7CO+OLwvRS6IgEcp2/xvPZftWnq3zU="
-+  },
-+  "org/slf4j#slf4j-api/1.7.25": {
-+   "jar": "sha256-GMSgCV1cHaa4F1kudnuyPSndL1YK1033X/OWHb3iW3k=",
-+   "pom": "sha256-fNnXoLXZPf1GGhSIkbQ1Cc9AOpx/n7SQYNNVTfHIHh4="
-+  },
-+  "org/slf4j#slf4j-parent/1.7.25": {
-+   "pom": "sha256-GPXFISDbA26I1hNviDnIMtB0vdqVx1bG9CkknS21SsY="
-+  },
-+  "org/sonatype/oss#oss-parent/7": {
-+   "pom": "sha256-tR+IZ8kranIkmVV/w6H96ne9+e9XRyL+kM5DailVlFQ="
-+  }
-+ },
-+ "https://repo.maven.apache.org/maven2": {
-+  "com/google/code/gson#gson-parent/2.8.6": {
-+   "pom": "sha256-NzZGOFnsGSZyleiUlAroKo9oRBMDESL+Nc58/34wp3Q="
-+  },
-+  "com/google/code/gson#gson/2.8.6": {
-+   "jar": "sha256-yPtIOQVNKAswM/gA0fWpfeLwKOuLoutFitKH5Tbz8l8=",
-+   "pom": "sha256-IXRBWmRzMtMP2gS9HPxwij7MhOr3UX9ZYYjYJE4QORE="
-+  },
-+  "junit#junit/4.12": {
-+   "pom": "sha256-kPFj944/+28cetl96efrpO6iWAcUG4XW0SvmfKJUScQ="
-+  },
-+  "junit#junit/4.13.2": {
-+   "jar": "sha256-jklbY0Rp1k+4rPo0laBly6zIoP/1XOHjEAe+TBbcV9M=",
-+   "pom": "sha256-Vptpd+5GA8llwcRsMFj6bpaSkbAWDraWTdCSzYnq3ZQ="
-+  },
-+  "net/sf/jopt-simple#jopt-simple/5.0.4": {
-+   "jar": "sha256-3ybMWPI19HfbB/dTulo6skPr5Xidn4ns9o3WLqmmbCg=",
-+   "pom": "sha256-amd2O3avzZyAuV5cXiR4LRjMGw49m0VK0/h1THa3aBU="
-+  },
-+  "org/apiguardian#apiguardian-api/1.1.2": {
-+   "jar": "sha256-tQlEisUG1gcxnxglN/CzXXEAdYLsdBgyofER5bW3Czg=",
-+   "module": "sha256-4IAoExN1s1fR0oc06aT7QhbahLJAZByz7358fWKCI/w=",
-+   "pom": "sha256-MjVQgdEJCVw9XTdNWkO09MG3XVSemD71ByPidy5TAqA="
-+  },
-+  "org/commonmark#commonmark-parent/0.17.1": {
-+   "pom": "sha256-VQ6X1IOuWsZblW66NsnxqdlIV/bHs+qVmta7R2N4DiI="
-+  },
-+  "org/commonmark#commonmark/0.17.1": {
-+   "jar": "sha256-5jrQgyZPWHdSJ0c8NduGbs3DhDxHvSvy8kdan65e938=",
-+   "pom": "sha256-UFfBCkUrXNVyngvDZU+0vAx+VGAgCv/BqN1PfGOWPXI="
-+  },
-+  "org/hamcrest#hamcrest-core/1.3": {
-+   "jar": "sha256-Zv3vkelzk0jfeglqo4SlaF9Oh1WEzOiThqekclHE2Ok=",
-+   "pom": "sha256-/eOGp5BRc6GxA95quCBydYS1DQ4yKC4nl3h8IKZP+pM="
-+  },
-+  "org/hamcrest#hamcrest-parent/1.3": {
-+   "pom": "sha256-bVNflO+2Y722gsnyelAzU5RogAlkK6epZ3UEvBvkEps="
-+  },
-+  "org/junit#junit-bom/5.9.2": {
-+   "module": "sha256-qxN7pajjLJsGa/kSahx23VYUtyS6XAsCVJdyten0zx8=",
-+   "pom": "sha256-LtB9ZYRRMfUzaoZHbJpAVrWdC1i5gVqzZ5uw82819wU="
-+  },
-+  "org/junit/jupiter#junit-jupiter-api/5.9.2": {
-+   "jar": "sha256-92ehcPlxJ7CtNYK/M1jqu7vpgdn5ZBGFPmKdknaSb9U=",
-+   "module": "sha256-y9Ae2F1HTMhbIT/iBrzpgmbWdZzSjWxeQb/kUJCepHs=",
-+   "pom": "sha256-EK9g+mkKzNzr85TsWECdzs/x3sNwJopnA2ChFfcxxVw="
-+  },
-+  "org/junit/jupiter#junit-jupiter-engine/5.9.2": {
-+   "jar": "sha256-dM/Ek4j3YEE/80jKLJqzlSdIS1fe7NFX8idaX4pf6XE=",
-+   "module": "sha256-WmigqdMTI0BieAXap0YY+zTEXMUZp8LsgzQedDixOTM=",
-+   "pom": "sha256-nfOOgj4a3Zplas+5Wc5zsHAE32yffANnwmt0PmVrWa8="
-+  },
-+  "org/junit/jupiter#junit-jupiter-migrationsupport/5.9.2": {
-+   "jar": "sha256-1DTOe1gzyuX+9ovSfSfyABPrJ9U7bcl9eL8yS7YaDgQ=",
-+   "module": "sha256-0tnRvL9p+RLgxT3fNO/HonM/0gCAhCA0d3Sig2ZFVZM=",
-+   "pom": "sha256-KkAZMJh5lh9z788rZrJsF3TSjqF1U/72qAbA9sNbgqY="
-+  },
-+  "org/junit/platform#junit-platform-commons/1.9.2": {
-+   "jar": "sha256-Yko9dF7x0o6VWmpnr47boP38XJutaApz9npwu5UKaD0=",
-+   "module": "sha256-a6TIRhPluJ5mjuaomXHw2Q0OG4FyG4tf4MgAWPDOue4=",
-+   "pom": "sha256-JAI/IMI1ppYJ+y+Vpgc4VX/PlBPzrpKpLhMpVH1hRck="
-+  },
-+  "org/junit/platform#junit-platform-engine/1.9.2": {
-+   "jar": "sha256-JfI9xTWgkencgMAI+vKdy5K+kC5pEfd6c2+68BmQg2c=",
-+   "module": "sha256-HehRQa+fWBU+JFdQaaE3X7vt169dhEy+MoeWU0nLofc=",
-+   "pom": "sha256-LflCCmsk5fTzFCNeAc2cO49kYoXbL26C2G7gbvevTiQ="
-+  },
-+  "org/junit/vintage#junit-vintage-engine/5.9.2": {
-+   "jar": "sha256-QeFt0yyPRiu8AysrefI5RBkbMuw5jQWFi6212r/9BhI=",
-+   "module": "sha256-jMz93WRdDOdyFmeJhOtqEruXJQk0SVgOepIxTIxj0qQ=",
-+   "pom": "sha256-n0TiazxEQSZXNjh58YscZBQX6nrCm66O5yfi8g2w9Ck="
-+  },
-+  "org/opentest4j#opentest4j/1.2.0": {
-+   "jar": "sha256-WIEt5giY2Xb7ge87YtoFxmBMGP1KJJ9QRCgkefwoavI=",
-+   "pom": "sha256-qW5nGBbB/4gDvex0ySQfAlvfsnfaXStO4CJmQFk2+ZQ="
-+  },
-+  "org/sonatype/oss#oss-parent/7": {
-+   "pom": "sha256-tR+IZ8kranIkmVV/w6H96ne9+e9XRyL+kM5DailVlFQ="
-+  },
-+  "systems/manifold#manifold-core-parent/2023.1.28": {
-+   "pom": "sha256-ahN15Fn/32/sBPQOta1Tp+cScHjqREz7iUUTtPCfdJA="
-+  },
-+  "systems/manifold#manifold-deps-parent/2023.1.28": {
-+   "pom": "sha256-DE+CPr0aN18k0zh2D7G5WreDvyrnO5Wd0wDt88AJbkY="
-+  },
-+  "systems/manifold#manifold-parent/2023.1.28": {
-+   "pom": "sha256-J0ChX+GyGJ9xJMda85n+tR1IfdE6Ij0hhtaHYSOtU6w="
-+  },
-+  "systems/manifold#manifold-preprocessor/2023.1.28": {
-+   "jar": "sha256-vRIrrVT6SX3zuMVcfSwhL9nHE0oqfrtMNXuKzli2UB8=",
-+   "pom": "sha256-Ov7/Z6wWQo+0mSc5K9t4Yw0aehDcnQEBDSpy9fnGMiU="
-+  },
-+  "systems/manifold#manifold-rt/2023.1.28": {
-+   "jar": "sha256-4cn28jDYci2C2tUEizvJkdv6LRe/BrLwypEC6N0sGl0=",
-+   "pom": "sha256-SAJid1Td0/ltrFi7w2YDNDlWhggDxFB+jynCG/rYaok="
-+  },
-+  "systems/manifold#manifold-util/2023.1.28": {
-+   "jar": "sha256-WjY+1jmh4gvUHjvEbreQqoIB54HBfoNoOIILZs3IT80=",
-+   "pom": "sha256-CF4FlMbIuKBRMfa1OjcnIQ7EVgulP739XXFkui2/JR0="
-+  },
-+  "systems/manifold#manifold/2023.1.28": {
-+   "jar": "sha256-kPQeNEgFGZkZPz3zejWHU9+npn6RYRpMgOftt+bksRw=",
-+   "pom": "sha256-R2kHxQVkoYLTSSIm/jJhjeRx4uObTuHlTSWVp+jBkpw="
-+  }
-+ }
-+}
+- Unstable (25.05)
+
+### Package name
+
+onedrive
+
+### Upstream version
+
+2.5.4
+
+### Nixpkgs version
+
+2.5.3
+
+### Changelog
+
+https://github.com/abraunegg/onedrive/releases/tag/v2.5.4
+
+### Notify maintainers
+
+@AndersonTorres, @peterhoeg, @bertof 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/380021

@@ -1,47 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.roslyn-nvim: switch to maintained fork
-Date: Fri, 07 Feb 2025 10:04:33 +0000
-Message-ID: <380043.c2642481599@nixpkgs.nixlore.dev>
-In-Reply-To: <380043@nixpkgs.nixlore.dev>
-References: <380043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.libunwind: fix mingw build problem
+Date: Fri, 07 Feb 2025 10:06:41 +0000
+Message-ID: <379996.rc1946282329@nixpkgs.nixlore.dev>
+In-Reply-To: <379996.patch.7118a85d9348@nixpkgs.nixlore.dev>
+References: <379996@nixpkgs.nixlore.dev> <379996.patch.7118a85d9348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380043#issuecomment-2642481599
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379996#discussion_r1946282329
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/compilers/llvm/common/libunwind/default.nix b/pkgs/development/compilers/llvm/common/libunwind/default.nix
+> @@ -44,9 +44,11 @@ let
+>      cd ../runtimes
+>    '';
+>  
+> -  postInstall = lib.optionalString (enableShared && !stdenv.hostPlatform.isDarwin) ''
+> +  postInstall = lib.optionalString (enableShared && !stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.isWindows) ''
+>      # libcxxabi wants to link to libunwind_shared.so (?).
+>      ln -s $out/lib/libunwind.so $out/lib/libunwind_shared.so
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 380043`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPluginsUpdater
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPluginsUpdater
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPluginsUpdater
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPluginsUpdater
+Can we not use `stdenv.hostPlatform.extensions.sharedLibrary`?

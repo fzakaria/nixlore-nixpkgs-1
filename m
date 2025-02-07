@@ -1,15 +1,31 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xml-tooling-c: 3.2.4 -> 3.3.0
-Date: Wed, 05 Feb 2025 20:47:06 +0000
-Message-ID: <367459.closed.1738788426@nixpkgs.nixlore.dev>
-In-Reply-To: <367459@nixpkgs.nixlore.dev>
-References: <367459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gpu-screen-recorder{,-gtk}: add passthru.updateScript, update
+Date: Fri, 07 Feb 2025 03:36:58 +0000
+Message-ID: <367552.r2600725685@nixpkgs.nixlore.dev>
+In-Reply-To: <367552@nixpkgs.nixlore.dev>
+References: <367552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367459
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367552#pullrequestreview-2600725685
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367552`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gpu-screen-recorder
+- gpu-screen-recorder-gtk
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

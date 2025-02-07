@@ -1,22 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] docling: init at 2.17.0
-Date: Wed, 05 Feb 2025 14:32:20 +0000
-Message-ID: <359783.rc1943052260@nixpkgs.nixlore.dev>
-In-Reply-To: <359783.rc1942999093@nixpkgs.nixlore.dev>
-References: <359783@nixpkgs.nixlore.dev> <359783.rc1942999093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davis: 4.4.4 -> 5.0.2
+Date: Fri, 07 Feb 2025 07:58:24 +0000
+Message-ID: <359932.c2642186553@nixpkgs.nixlore.dev>
+In-Reply-To: <359932@nixpkgs.nixlore.dev>
+References: <359932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359783#discussion_r1943052260
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359932#issuecomment-2642186553
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/docling-core/default.nix b/pkgs/development/python-modules/docling-core/default.nix
-> @@ -47,6 +59,8 @@ buildPythonPackage rec {
->      "docling_core"
->    ];
->  
-> +  doCheck = false;
-
-https://github.com/NixOS/nixpkgs/pull/379628
+superseded by https://github.com/NixOS/nixpkgs/pull/374168

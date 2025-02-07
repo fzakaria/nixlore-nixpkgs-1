@@ -1,22 +1,27 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.primp: 0.6.5 -> 0.12.0
-Date: Fri, 07 Feb 2025 11:00:51 +0000
-Message-ID: <379881.c2642596873@nixpkgs.nixlore.dev>
-In-Reply-To: <379881@nixpkgs.nixlore.dev>
-References: <379881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.systems: deprecate `==` comparison between elaborated platforms
+Date: Fri, 07 Feb 2025 11:11:06 +0000
+Message-ID: <380005.rc1946366527@nixpkgs.nixlore.dev>
+In-Reply-To: <380005.rc1946245110@nixpkgs.nixlore.dev>
+References: <380005@nixpkgs.nixlore.dev> <380005.rc1946245110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379881#issuecomment-2642596873
-X-GitHub-Login: shivaraj-bh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380005#discussion_r1946366527
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The failure seems to be because `rquest` (a dependency of primp) depending on `boring2` with `pq-experimental` feature enabled (see https://github.com/0x676e67/rquest/blob/50614a74a02991124cf0a20ba09de993b79e1223/Cargo.toml#L112).
+> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+> @@ -36,14 +36,18 @@ let
+>      compare the value with a reconstruction of itself, e.g. with `f == a: f a`,
+>      or perhaps calling `elaborate` twice, and one will see reflexivity fail as described.
+>  
+> +    Additionally, elaborated systems contain their original "input" args. These
+> +    should be ignored when checking equality because multiple inputs could produce
+> +    the same elaborated systems.
+> +
 
-This feature [requires a patch on boringssl](https://github.com/0x676e67/boring2/blob/4edbff8cade24d5d83cc372c4502b59c5192b5a1/boring-sys/build/config.rs#L94-L96). In theory, if we can successfully apply [the patch](https://github.com/0x676e67/boring2/blob/4edbff8cade24d5d83cc372c4502b59c5192b5a1/boring-sys/patches/boring-pq.patch) on `boringssl` drv and set `env.BORING_BSSL_ASSUME_PATCHED = true;` in primp’s derivation, should fix the build?
+I was unsure whether it'd be preferred to keep such de-duplication and preserve referential equality (`==`), but of course this would be at the cost of loosing `input` for the de-duplicated platform.
 
-I tried overriding `boringssl`, adding the patch from above, but the patch fails. 
-
-
-Edit: I was only partially right here, see the implementation in https://github.com/NixOS/nixpkgs/pull/379881#issuecomment-2646157373 to see the hack that actually worked.
+It sounds like it'd be preferred to fully preserve all `input`s, at the cost of deprecating `==` comparison? So I'll add the warning you proposed, thanks for the suggestion.

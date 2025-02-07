@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] butler: init at 15.24.0
-Date: Fri, 07 Feb 2025 23:21:53 +0000
-Message-ID: <379452.r2603056890@nixpkgs.nixlore.dev>
-In-Reply-To: <379452@nixpkgs.nixlore.dev>
-References: <379452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] komikku: 1.68.0 -> 1.69.0
+Date: Fri, 07 Feb 2025 23:26:16 +0000
+Message-ID: <379228.merged.1738970776@nixpkgs.nixlore.dev>
+In-Reply-To: <379228@nixpkgs.nixlore.dev>
+References: <379228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379452#pullrequestreview-2603056890
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379228
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Merged into release-24.11 as c235e742d02688eecdce773397a922ed5e41f01b.

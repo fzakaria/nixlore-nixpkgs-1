@@ -1,15 +1,25 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib.systems: deprecate `==` comparison between elaborated platforms
-Date: Fri, 07 Feb 2025 09:47:53 +0000
-Message-ID: <380005.r2601260884@nixpkgs.nixlore.dev>
-In-Reply-To: <380005@nixpkgs.nixlore.dev>
-References: <380005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinball: 0.3.20201218 -> 0.3.20201218-unstable-2024-11-14
+Date: Fri, 07 Feb 2025 09:48:42 +0000
+Message-ID: <379704.rc1946258096@nixpkgs.nixlore.dev>
+In-Reply-To: <379704.rc1945456705@nixpkgs.nixlore.dev>
+References: <379704@nixpkgs.nixlore.dev> <379704.rc1945456705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380005#pullrequestreview-2601260884
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379704#discussion_r1946258096
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My thoughts. I'm not the most knowledgeable person on the subject of these platform values, but I'd like to support you and @wolfgangwalther if possible.
+> diff --git a/pkgs/by-name/pi/pinball/package.nix b/pkgs/by-name/pi/pinball/package.nix
+> @@ -30,26 +33,23 @@ stdenv.mkDerivation rec {
+>    ];
+>    buildInputs = [
+>      libglvnd
+> -    SDL
+> -    SDL_image
+> -    SDL_mixer
+> +    libtool
+
+It needs it at runtime (for libltdl), i.e. as a build input, not a native build input.

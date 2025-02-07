@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] python312Packages.dask: 2024.12.1 -> 2025.1.0
-Date: Fri, 07 Feb 2025 17:48:00 +0000
-Message-ID: <380052.c2643598203@nixpkgs.nixlore.dev>
-In-Reply-To: <380052@nixpkgs.nixlore.dev>
-References: <380052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] skypeforlinux: 8.134.0.202 -> 8.136.0.202
+Date: Fri, 07 Feb 2025 17:48:36 +0000
+Message-ID: <380037.merged.1738950516@nixpkgs.nixlore.dev>
+In-Reply-To: <380037@nixpkgs.nixlore.dev>
+References: <380037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380052#issuecomment-2643598203
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380037
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are blocked by [dask-histogram which are not yet compatible with `dask==2025.1.0`](https://github.com/dask-contrib/dask-histogram/pull/164).
+Merged into release-24.11 as 7a09aa47e01e6a4c36f209ec658d3c4fbfcf8e4c.

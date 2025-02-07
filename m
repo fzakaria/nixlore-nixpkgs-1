@@ -1,22 +1,15 @@
-From: "arminius-smh" <arminius-smh@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify-player: 0.20.3 -> 0.20.4
-Date: Thu, 06 Feb 2025 17:39:05 +0000
-Message-ID: <377530.rc1945163003@nixpkgs.nixlore.dev>
-In-Reply-To: <377530.rc1945153534@nixpkgs.nixlore.dev>
-References: <377530@nixpkgs.nixlore.dev> <377530.rc1945153534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stalwart-mail: 0.10.7 -> 0.11.5; stalwart-mail.webadmin: 0.1.20 -> 0.1.24
+Date: Fri, 07 Feb 2025 01:34:50 +0000
+Message-ID: <377252.merged.1738892090@nixpkgs.nixlore.dev>
+In-Reply-To: <377252@nixpkgs.nixlore.dev>
+References: <377252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377530#discussion_r1945163003
-X-GitHub-Login: arminius-smh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377252
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spotify-player/package.nix b/pkgs/by-name/sp/spotify-player/package.nix
-> @@ -75,6 +75,7 @@ rustPlatform.buildRustPackage rec {
->        dbus
->        fontconfig
->      ]
-> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.apple_sdk.frameworks.Cocoa ]
-
-ah ty good to know
+Merged into master as 32fbeb51744b78d8827f26c1a4c5bdf385e73686.

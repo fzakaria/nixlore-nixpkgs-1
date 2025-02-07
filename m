@@ -1,17 +1,33 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "thohlt" <thohlt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/weechat: Rework module
-Date: Thu, 06 Feb 2025 23:52:16 +0000
-Message-ID: <365208.c2641372251@nixpkgs.nixlore.dev>
-In-Reply-To: <365208@nixpkgs.nixlore.dev>
-References: <365208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/archtika: init at 1.0.1
+Date: Fri, 07 Feb 2025 03:45:24 +0000
+Message-ID: <365218.rc1945914686@nixpkgs.nixlore.dev>
+In-Reply-To: <365218.rc1934325284@nixpkgs.nixlore.dev>
+References: <365218@nixpkgs.nixlore.dev> <365218.rc1934325284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365208#issuecomment-2641372251
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365218#discussion_r1945914686
+X-GitHub-Login: thohlt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Changes LGTM. Though I don't use the module currently, as I prefer to run weechat in tmux. Any plans on adding support for that? ;-)
+> diff --git a/nixos/modules/services/web-apps/archtika.nix b/nixos/modules/services/web-apps/archtika.nix
+> @@ -0,0 +1,317 @@
+> [...]
+> +
+> +    group = mkOption {
+> +      type = types.str;
+> +      default = "archtika";
+> +      description = "Group under which archtika runs.";
+> +    };
+> +
+> +    databaseName = mkOption {
 
-Yeah, me too. And yes, I have more plans :)
+I have now made the suggested change, which only affects what it should.
+```nix
+authentication = lib.mkOverride 11 ''
+  local postgres postgres trust
+  local ${cfg.databaseName} all trust
+'';
+```

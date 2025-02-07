@@ -1,15 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] teamspeak5_client: 5.0.0-beta77 -> 6.0.0-beta2; teamspeak refactors
-Date: Fri, 07 Feb 2025 13:18:34 +0000
-Message-ID: <377748.c2642888639@nixpkgs.nixlore.dev>
+Date: Fri, 07 Feb 2025 13:48:03 +0000
+Message-ID: <377748.r2601774047@nixpkgs.nixlore.dev>
 In-Reply-To: <377748@nixpkgs.nixlore.dev>
 References: <377748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377748#issuecomment-2642888639
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377748#pullrequestreview-2601774047
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed merge conflicts and added an update script
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

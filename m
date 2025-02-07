@@ -1,31 +1,15 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pixelfed: switch to tag
-Date: Fri, 07 Feb 2025 14:54:25 +0000
-Message-ID: <380105.patch.f2d6feddeb17@nixpkgs.nixlore.dev>
-In-Reply-To: <380105@nixpkgs.nixlore.dev>
-References: <380105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] fishPlugins.hydro: 2024-03-24 -> 2024-11-02
+Date: Fri, 07 Feb 2025 15:01:45 +0000
+Message-ID: <380100.c2643185918@nixpkgs.nixlore.dev>
+In-Reply-To: <380100@nixpkgs.nixlore.dev>
+References: <380100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380105/commits/f2d6feddeb1726f9b362038ac70dda28cec2328f
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380100#issuecomment-2643185918
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pixelfed/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/pi/pixelfed/package.nix b/pkgs/by-name/pi/pixelfed/package.nix
-index 7e057978954f..899ddc3945b0 100644
---- a/pkgs/by-name/pi/pixelfed/package.nix
-+++ b/pkgs/by-name/pi/pixelfed/package.nix
-@@ -14,7 +14,7 @@ php.buildComposerProject2 (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "pixelfed";
-     repo = "pixelfed";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-HEo0BOC/AEWhCApibxo2TBQF4kbLrbPEXqDygVQlVic=";
-   };
- 
+No breaking changes and builds properly, LGTM

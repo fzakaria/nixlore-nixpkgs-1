@@ -1,39 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treesheets: 0-unstable-2025-01-16 -> 0-unstable-2025-02-05
-Date: Fri, 07 Feb 2025 21:00:35 +0000
-Message-ID: <380194.patch.23ef66d70cbf@nixpkgs.nixlore.dev>
-In-Reply-To: <380194@nixpkgs.nixlore.dev>
-References: <380194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.httpx-sse: Disable broken test
+Date: Fri, 07 Feb 2025 21:04:55 +0000
+Message-ID: <380193.c2644126140@nixpkgs.nixlore.dev>
+In-Reply-To: <380193@nixpkgs.nixlore.dev>
+References: <380193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380194/commits/23ef66d70cbf6d9dd914a8d6f1b03c08b82285a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380193#issuecomment-2644126140
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/treesheets/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/office/treesheets/default.nix b/pkgs/applications/office/treesheets/default.nix
-index 99c0ccfccabf..580cf2fe8745 100644
---- a/pkgs/applications/office/treesheets/default.nix
-+++ b/pkgs/applications/office/treesheets/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "treesheets";
--  version = "0-unstable-2025-01-16";
-+  version = "0-unstable-2025-02-05";
- 
-   src = fetchFromGitHub {
-     owner = "aardappel";
-     repo = "treesheets";
--    rev = "f8edf8abe4d7f18528cec6460831d34ee30881e3";
--    hash = "sha256-6EwlpdbLEBu5oUQx6IawaFMkBbmfoRb+lZMZiVLAk8k=";
-+    rev = "474b0cd2e779e22fc8e6de225a27ad88bc5eec65";
-+    hash = "sha256-qJ30qjwV4ayTvf2XAZnAdn907YdYCb/XAhxaExDeHZI=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380193`
+
+---
+### `x86_64-linux`
+
+  :x: 8 packages failed to build:
+
+- open-webui
+- open-webui.dist
+- python312Packages.langgraph
+- python312Packages.langgraph.dist
+- python313Packages.cohere
+- python313Packages.cohere.dist
+- python313Packages.llmx
+- python313Packages.llmx.dist
+
+  :white_check_mark: 26 packages built:
+
+- home-assistant-component-tests.mcp
+- home-assistant-component-tests.mcp_server
+- python312Packages.aiohomeconnect
+- python312Packages.aiohomeconnect.dist
+- python312Packages.cohere
+- python312Packages.cohere.dist
+- python312Packages.httpx-sse
+- python312Packages.httpx-sse.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langgraph-sdk
+- python312Packages.langgraph-sdk.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist
+- python312Packages.mcp
+- python312Packages.mcp.dist
+- python313Packages.aiohomeconnect
+- python313Packages.aiohomeconnect.dist
+- python313Packages.httpx-sse
+- python313Packages.httpx-sse.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langgraph-sdk
+- python313Packages.langgraph-sdk.dist
+- python313Packages.mcp
+- python313Packages.mcp.dist

@@ -1,45 +1,25 @@
-From: "MartinLoeper" <MartinLoeper@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] xdg-desktop-portal-termfilechooser: init at 0.4.0
-Date: Fri, 07 Feb 2025 16:20:02 +0000
-Message-ID: <372528.c2643387697@nixpkgs.nixlore.dev>
-In-Reply-To: <372528@nixpkgs.nixlore.dev>
-References: <372528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umami: init at 2.15.1
+Date: Fri, 07 Feb 2025 18:23:02 +0000
+Message-ID: <372220.c2643683570@nixpkgs.nixlore.dev>
+In-Reply-To: <372220@nixpkgs.nixlore.dev>
+References: <372220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372528#issuecomment-2643387697
-X-GitHub-Login: MartinLoeper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372220#issuecomment-2643683570
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has anyone had success to run this with wayland and XDHP?
-I added it as follows but it just keeps calling the gtk file chooser:
+@jlesquembre 
+I'm looking into this now. I really prefer your approach than the one in the other PR.
+Looking into other examples of Prisma applications in nixpkgs, this is what they seem to do as well, and then they execute the migrations in the module:
+- pingvin-share: [package](https://github.com/NixOS/nixpkgs/blob/91f1e05e59ec746cfd390eb5c6296b49ce05f73c/pkgs/servers/pingvin-share/backend.nix) | [module](https://github.com/NixOS/nixpkgs/blob/91f1e05e59ec746cfd390eb5c6296b49ce05f73c/nixos/modules/services/web-apps/pingvin-share.nix#L165-L166)
+- documenso: [package](https://github.com/NixOS/nixpkgs/blob/91f1e05e59ec746cfd390eb5c6296b49ce05f73c/pkgs/by-name/do/documenso/package.nix) | (no module)
 
-```nix
-{ pkgs, ... }:
-let
-  termfilechooser = (pkgs.callPackage ./pkgs/xdg-desktop-portal-termfilechooser.nix { });
-in
-{
-  xdg = {
-    portal = {
-      enable = true;
-      xdgOpenUsePortal = true;
-      config = {
-        common.default = [ "gtk" ];
-        hyprland.default = [ "gtk" "hyprland" ];
-        hyprland."org.freedesktop.impl.portal.FileChooser" = [ "xdg-desktop-portal-termfilechooser" ];
-      };
-      extraPortals = [
-        pkgs.xdg-desktop-portal-gtk
-        pkgs.xdg-desktop-portal-hyprland
-        termfilechooser
-      ];
-    };
-  };
+Unfortunately I couldn't find any other Prisma apps, so I'm guessing it's just those two.
 
-  environment.systemPackages = [
-    termfilechooser
-  ];
-}
-```
+As for the `build-geo` command, that indeed seems a pretty easy fix, simply pin the commit at the time we update and it should be good to go.
+
+If you don't mind, I'm going to do some work on this and submit a PR to your fork :)

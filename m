@@ -1,17 +1,52 @@
-From: "JacobHayes" <JacobHayes@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monaspace: 1.101 -> 1.200
-Date: Fri, 07 Feb 2025 15:27:10 +0000
-Message-ID: <380110.c2643245756@nixpkgs.nixlore.dev>
-In-Reply-To: <380110@nixpkgs.nixlore.dev>
-References: <380110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [24.11] bird3: init at 3.0.1, nixos/bird: add package option
+Date: Fri, 07 Feb 2025 15:29:28 +0000
+Message-ID: <380115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380110#issuecomment-2643245756
-X-GitHub-Login: JacobHayes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380115
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's also a new [`frozen` font set](https://github.com/githubnext/monaspace/releases/tag/v1.200) that I think we need to add to the `installPhase`.
+This PR contains all non breaking commits from #366190.
 
-See also the [homebrew-cask update](https://github.com/Homebrew/homebrew-cask/pull/200848/files).
+The idea is to allow stable users to already switch to bird3 if they would like to do so with a simple `services.bird2.package = pkgs.bird3;`.
+But this also should allow us to backport potential future bird2 updates without manual intervention (well, hopefully :D).
+
+This isn't the most elegant solution as this doesn't remove all the `bird2` refrences in the config file name, the user it's beeing run at, the service file ... but those cleanups are somewhat breaking and will therefore only happen with the next stable release.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380115
+base-commit: b30cff4b9ac9dcf891534791fc92f2f425a80454

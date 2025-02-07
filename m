@@ -1,32 +1,47 @@
-From: "Sandeep Patel" <96694484+sandptel@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] ilia: init at 3.1
-Date: Fri, 07 Feb 2025 08:02:28 +0000
-Message-ID: <380024.patch.e86827c89f44@nixpkgs.nixlore.dev>
-In-Reply-To: <380024@nixpkgs.nixlore.dev>
-References: <380024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] microsocks: 1.0.4 -> 1.0.5
+Date: Fri, 07 Feb 2025 08:03:39 +0000
+Message-ID: <380025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380024/commits/e86827c89f448232f5dbaee8558423ac536b0ae4
-X-GitHub-Login: sandptel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380025
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
----
- pkgs/by-name/il/ilia/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changelog: https://github.com/rofl0r/microsocks/compare/v1.0.4...v1.0.5
 
-diff --git a/pkgs/by-name/il/ilia/package.nix b/pkgs/by-name/il/ilia/package.nix
-index 99b1b7b19f22..787356b9abc4 100644
---- a/pkgs/by-name/il/ilia/package.nix
-+++ b/pkgs/by-name/il/ilia/package.nix
-@@ -58,7 +58,7 @@ stdenv.mkDerivation {
-   '';
- 
-   meta = {
--    description = "A GTK-based Desktop Executor";
-+    description = "GTK-based Desktop Executor";
-     homepage = "https://github.com/regolith-linux/ilia";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ sandptel ];
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380025
+base-commit: dbc71cc4f1c063cf7d0746c2163b39f77423c440

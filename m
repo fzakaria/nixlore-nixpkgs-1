@@ -1,45 +1,59 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bird: change alias to throw to avoid confusion
-Date: Fri, 07 Feb 2025 14:32:19 +0000
-Message-ID: <380102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bird: change alias to throw to avoid confusion
+Date: Fri, 07 Feb 2025 14:32:20 +0000
+Message-ID: <380102.patch.2581a4054480@nixpkgs.nixlore.dev>
+In-Reply-To: <380102@nixpkgs.nixlore.dev>
+References: <380102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380102/commits/2581a4054480e33a8199032b1a119915c386adf7
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/birdwatcher.nix | 2 +-
+ nixos/tests/birdwatcher.nix                       | 2 +-
+ pkgs/top-level/aliases.nix                        | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380102
-base-commit: cae9141f199162e3b864d82b2bd89d9dd16881f3
+diff --git a/nixos/modules/services/networking/birdwatcher.nix b/nixos/modules/services/networking/birdwatcher.nix
+index 3325d454633a..a136b4d08abb 100644
+--- a/nixos/modules/services/networking/birdwatcher.nix
++++ b/nixos/modules/services/networking/birdwatcher.nix
+@@ -59,7 +59,7 @@ in
+           [bird]
+           listen = "0.0.0.0:29184"
+           config = "/etc/bird/bird.conf"
+-          birdc  = "''${pkgs.bird}/bin/birdc"
++          birdc  = "''${pkgs.bird2}/bin/birdc"
+           ttl = 5 # time to live (in minutes) for caching of cli output
+ 
+           [parser]
+diff --git a/nixos/tests/birdwatcher.nix b/nixos/tests/birdwatcher.nix
+index 00b3b6d77af2..f82d0823b9df 100644
+--- a/nixos/tests/birdwatcher.nix
++++ b/nixos/tests/birdwatcher.nix
+@@ -72,7 +72,7 @@ makeTest {
+           [bird]
+           listen = "0.0.0.0:29184"
+           config = "/etc/bird/bird.conf"
+-          birdc  = "${pkgs.bird}/bin/birdc"
++          birdc  = "${pkgs.bird2}/bin/birdc"
+           ttl = 5 # time to live (in minutes) for caching of cli output
+           [parser]
+           filter_fields = []
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index c04c8484cb7f..06c976b74e57 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -213,7 +213,7 @@ mapAliases {
+   bibata-extra-cursors = throw "bibata-cursors has been removed as it was broken"; # Added 2024-07-15
+   bitcoin-unlimited = throw "bitcoin-unlimited has been removed as it was broken and unmaintained"; # Added 2024-07-15
+   bitcoind-unlimited = throw "bitcoind-unlimited has been removed as it was broken and unmaintained"; # Added 2024-07-15
+-  bird = bird2; # Added 2025-01-11
++  bird = throw "The bird alias was ambiguous and has been removed for the time being. Please explicitly choose bird2 or bird3."; # Added 2025-01-11
+   bisq-desktop = throw "bisq-desktop has been removed because OpenJFX 11 was removed"; # Added 2024-11-17
+   bitwarden = bitwarden-desktop; # Added 2024-02-25
+   blender-with-packages = args:

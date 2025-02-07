@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-update: Mistakenly alters `tag` when called via bulk update script
-Date: Fri, 07 Feb 2025 17:18:21 +0000
-Message-ID: <379898.c2643533502@nixpkgs.nixlore.dev>
-In-Reply-To: <379898@nixpkgs.nixlore.dev>
-References: <379898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ispc: 1.26.0
+Date: Fri, 07 Feb 2025 17:30:18 +0000
+Message-ID: <379990.c2643558110@nixpkgs.nixlore.dev>
+In-Reply-To: <379990@nixpkgs.nixlore.dev>
+References: <379990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379898#issuecomment-2643533502
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379990#issuecomment-2643558110
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update: This also happened when calling the maintainers' update script with `/pkgs/development/python-modules/langgraph-sdk`, see #379998
+https://github.com/ispc/ispc/releases/tag/v1.26.0 is out and has same source hash as this PR

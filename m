@@ -1,37 +1,17 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arc-browser: 1.79.0-57949 -> 1.79.1-58230
-Date: Fri, 07 Feb 2025 19:00:57 +0000
-Message-ID: <380175.patch.f78ea06b5b68@nixpkgs.nixlore.dev>
-In-Reply-To: <380175@nixpkgs.nixlore.dev>
-References: <380175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] nextcloudPackages.apps.quota_warning: init at 1.20.0, nextcloudPackages.apps.integration_deepl: 1.3.1
+Date: Fri, 07 Feb 2025 19:05:03 +0000
+Message-ID: <380130.r2602586785@nixpkgs.nixlore.dev>
+In-Reply-To: <380130@nixpkgs.nixlore.dev>
+References: <380130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380175/commits/f78ea06b5b680f53ef56e712620c781f1478e4e3
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380130#pullrequestreview-2602586785
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://arc.net/e/2A19CFFC-742D-45CB-92F1-0B8D9CCE1497
----
- pkgs/by-name/ar/arc-browser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ar/arc-browser/package.nix b/pkgs/by-name/ar/arc-browser/package.nix
-index e8fbc5afe95b..35ddef88b01f 100644
---- a/pkgs/by-name/ar/arc-browser/package.nix
-+++ b/pkgs/by-name/ar/arc-browser/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "arc-browser";
--  version = "1.79.0-57949";
-+  version = "1.79.1-58230";
- 
-   src = fetchurl {
-     url = "https://releases.arc.net/release/Arc-${finalAttrs.version}.dmg";
--    hash = "sha256-qGcqtBLy83/5PtDxaB3aD5fCeSGQ1/63EpLCA26TDgM=";
-+    hash = "sha256-BYlKiDcgVviKeKI++qjTALRblI+kFNq7gm5EFmaa3sM=";
-   };
- 
-   nativeBuildInputs = [ undmg ];
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

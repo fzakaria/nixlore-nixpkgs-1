@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ymstnt" <ymstnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_teamspeak5=5Fclient_5.0.0-beta77_=E2=86=92_?= =?utf-8?q?6.0.0-beta2?=
-Date: Fri, 07 Feb 2025 19:33:12 +0000
-Message-ID: <376152.closed.1738956792@nixpkgs.nixlore.dev>
-In-Reply-To: <376152@nixpkgs.nixlore.dev>
-References: <376152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add package for teamspeak 6 client
+Date: Fri, 07 Feb 2025 20:19:20 +0000
+Message-ID: <376274.c2644047007@nixpkgs.nixlore.dev>
+In-Reply-To: <376274@nixpkgs.nixlore.dev>
+References: <376274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376152
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376274#issuecomment-2644047007
+X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Superseded by https://github.com/NixOS/nixpkgs/pull/377748

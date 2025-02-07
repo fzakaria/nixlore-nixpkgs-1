@@ -1,26 +1,62 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cinnamon-desktop: printer applet in taskbar not functioning
-Date: Fri, 07 Feb 2025 16:18:17 +0000
-Message-ID: <380117.c2643381542@nixpkgs.nixlore.dev>
-In-Reply-To: <380117@nixpkgs.nixlore.dev>
-References: <380117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dep-scan: fix build
+Date: Fri, 07 Feb 2025 16:24:04 +0000
+Message-ID: <380129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380117#issuecomment-2643381542
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380129
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+In its currentstate, `dep-scan` fails to build:
+```shell
+$ nix build github:nixos/nixpkgs#dep-scan
+error:
+       … while evaluating the attribute 'drvPath'
+         at /nix/store/4v0pqmqg981m9f8sj9ixvn3zfghllx1i-source/lib/customisation.nix:418:7:
+          417|     // {
+          418|       drvPath =
+             |       ^
+          419|         assert condition;
 
-I don't have a printer next to me :joy:
+       … while evaluating 'strict' to select 'drvPath' on it
+         at /builtin/derivation.nix:1:552:
+       (stack trace truncated; use '--show-trace' to show the full trace)
 
-Here are some pointers I can think of:
+       error: fetchFromGitHub requires one of either `rev` or `tag` to be provided (not both).
+```
+## Things done
 
-1. There is this setting: https://github.com/user-attachments/assets/7148c839-b60c-4516-bba1-fbeabce0505b (when setting it to Always I can see the "Printers" menu even when I don't have a printer).
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-2. `cat /run/current-system/sw/share/cinnamon/applets/printers@cinnamon.org/applet.js | grep "if(this.show_icon == 'always'" -C 10` this line controls whether there is an icon.
+---
 
-3. And to check `printersCount` and `jobsCount` I think it relies on the output of `lpstat`, so you can probably check all the commands referenced in `cat /run/current-system/sw/share/cinnamon/applets/printers@cinnamon.org/applet.js | grep "lpstat"`
+Add a :+1: [reaction] to [pull requests you find important].
 
-4. I think we replaced all `/usr/bin` to `/run/current-system/sw/bin` in packaging.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380129
+base-commit: 0ba02ebbf0577b5f7da895aaf2226febb0bdc592

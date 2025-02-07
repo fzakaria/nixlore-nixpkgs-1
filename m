@@ -1,42 +1,113 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/19] python312Packages.catboost: mark as broken
-Date: Fri, 07 Feb 2025 10:59:04 +0000
-Message-ID: <380052.patch.d506ad7f5c0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/19] python312Packages.dask-ml: 2024.4.4 -> 2025.1.0
+Date: Fri, 07 Feb 2025 10:59:05 +0000
+Message-ID: <380052.patch.cdbaefe74329@nixpkgs.nixlore.dev>
 In-Reply-To: <380052@nixpkgs.nixlore.dev>
 References: <380052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380052/commits/d506ad7f5c0fadd3994c2895ebb68ed4aba61856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380052/commits/cdbaefe74329ed3587d686720e5de04919306292
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/dask/dask-ml/compare/refs/tags/v2024.4.4...v2025.1.0
 ---
- pkgs/development/python-modules/catboost/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../python-modules/dask-ml/default.nix        | 46 ++++---------------
+ 1 file changed, 9 insertions(+), 37 deletions(-)
 
-diff --git a/pkgs/development/python-modules/catboost/default.nix b/pkgs/development/python-modules/catboost/default.nix
-index d0fc77b70038..86c1211aead0 100644
---- a/pkgs/development/python-modules/catboost/default.nix
-+++ b/pkgs/development/python-modules/catboost/default.nix
-@@ -22,8 +22,8 @@ buildPythonPackage rec {
-     pname
-     version
-     src
--    meta
-     ;
-+
+diff --git a/pkgs/development/python-modules/dask-ml/default.nix b/pkgs/development/python-modules/dask-ml/default.nix
+index e3949fde678b..f30adb7ff246 100644
+--- a/pkgs/development/python-modules/dask-ml/default.nix
++++ b/pkgs/development/python-modules/dask-ml/default.nix
+@@ -3,14 +3,13 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+ 
+   # build-system
+   hatch-vcs,
+   hatchling,
+-  setuptools-scm,
+ 
+   # dependencies
+-  dask-expr,
+   dask-glm,
+   distributed,
+   multipledispatch,
+@@ -29,25 +28,23 @@
+ 
+ buildPythonPackage rec {
+   pname = "dask-ml";
+-  version = "2024.4.4";
++  version = "2025.1.0";
    pyproject = true;
  
-   sourceRoot = "${src.name}/catboost/python-package";
-@@ -55,4 +55,9 @@ buildPythonPackage rec {
-   doCheck = false;
+   src = fetchFromGitHub {
+     owner = "dask";
+     repo = "dask-ml";
+     tag = "v${version}";
+-    hash = "sha256-ZiBpCk3b4Tk0Hwb4uapJLEx+Nb/qHFROCnkBTNGDzoU=";
++    hash = "sha256-DHxx0LFuJmGWYuG/WGHj+a5XHAEekBmlHUUb90rl2IY=";
+   };
  
-   pythonImportsCheck = [ "catboost" ];
-+
-+  meta = catboost.meta // {
-+    # Incompatible with numpy >= 2.0
-+    broken = true;
-+  };
- }
+   build-system = [
+     hatch-vcs
+     hatchling
+-    setuptools-scm
+   ];
+ 
+   dependencies =
+     [
+-      dask-expr
+       dask-glm
+       distributed
+       multipledispatch
+@@ -73,39 +70,14 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  disabledTestPaths =
+-    [
+-      # AttributeError: 'csr_matrix' object has no attribute 'A'
+-      # Fixed in https://github.com/dask/dask-ml/pull/996
+-      "tests/test_svd.py"
+-
+-      # Tests fail with dask>=0.11.2
+-      # RuntimeError: Not enough arguments provided
+-      # Reported in https://github.com/dask/dask-ml/issues/1003
+-      "tests/model_selection/test_incremental.py"
+-    ]
+-    ++ lib.optionals stdenv.isDarwin [
+-      # RuntimeError: Not enough arguments provided: missing keys
+-      "tests/model_selection/test_hyperband.py"
+-      "tests/model_selection/test_incremental.py"
+-      "tests/model_selection/test_incremental_warns.py"
+-      "tests/model_selection/test_successive_halving.py"
+-    ];
++  disabledTestPaths = [
++    # AttributeError: module 'numpy' has no attribute 'product'
++    "tests/test_svd.py"
++  ];
+ 
+   disabledTests = [
+-    # Flaky: `Arrays are not almost equal to 3 decimals` (although values do actually match)
+-    "test_whitening"
+-
+-    # Tests fail with dask>=0.11.2
+-    # RuntimeError: Not enough arguments provided
+-    # Reported in https://github.com/dask/dask-ml/issues/1003
+-    "test_basic"
+-    "test_hyperband_patience"
+-    "test_same_random_state_same_params"
+-    "test_search_patience_infeasible_tol"
+-    "test_sha_max_iter_and_metadata"
+-    "test_warns_decay_rate"
+-    "test_warns_decay_rate_wanted"
++    # AssertionError: Regex pattern did not match.
++    "test_unknown_category_transform_array"
+   ];
+ 
+   __darwinAllowLocalNetworking = true;

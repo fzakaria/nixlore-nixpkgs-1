@@ -1,117 +1,312 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.dask-expr: remove (now included in dask)
-Date: Fri, 07 Feb 2025 11:41:55 +0000
-Message-ID: <380061.patch.a40958a85a0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.dask: 2024.12.1 -> 2025.1.0
+Date: Fri, 07 Feb 2025 11:41:56 +0000
+Message-ID: <380061.patch.d981ff512969@nixpkgs.nixlore.dev>
 In-Reply-To: <380061@nixpkgs.nixlore.dev>
 References: <380061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380061/commits/a40958a85a0eedf84f861125e244261ca4d5e378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380061/commits/d981ff512969b89f2e10e47c320024be33ba52a1
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dask-expr/default.nix      | 65 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 67 deletions(-)
- delete mode 100644 pkgs/development/python-modules/dask-expr/default.nix
+Diff: https://github.com/dask/dask/compare/refs/tags/2024.12.1...2025.1.0
 
-diff --git a/pkgs/development/python-modules/dask-expr/default.nix b/pkgs/development/python-modules/dask-expr/default.nix
-deleted file mode 100644
-index 2e06ececffb3..000000000000
---- a/pkgs/development/python-modules/dask-expr/default.nix
-+++ /dev/null
-@@ -1,65 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--
--  # build-system
--  setuptools,
--  versioneer,
--
--  # dependencies
--  dask,
--  pandas,
--  pyarrow,
--
--  # checks
--  distributed,
--  pytestCheckHook,
--  xarray,
--}:
--
--buildPythonPackage rec {
--  pname = "dask-expr";
--  version = "1.1.21";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "dask";
--    repo = "dask-expr";
--    tag = "v${version}";
--    hash = "sha256-t1vPlTxV5JYArg/a7CzPP13NHbstEoCgHRmd8Y9mDfA=";
--  };
--
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "versioneer[toml]==0.28" "versioneer[toml]"
--  '';
--
--  build-system = [
--    setuptools
--    versioneer
--  ];
--
--  dependencies = [
--    dask
--    pandas
--    pyarrow
--  ];
--
--  pythonImportsCheck = [ "dask_expr" ];
--
--  nativeCheckInputs = [
--    distributed
--    pytestCheckHook
--    xarray
--  ];
--
--  __darwinAllowLocalNetworking = true;
--
--  meta = {
--    description = "Rewrite of Dask DataFrame that includes query optimization and generally improved organization";
--    homepage = "https://github.com/dask/dask-expr";
--    license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ GaetanLepage ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index bc57e73bc424..5628dea2291e 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -142,6 +142,7 @@ mapAliases ({
-   cx_Freeze = cx-freeze; # added 2023-08-02
-   cx_oracle = cx-oracle; # added 2024-01-03
-   d2to1 = throw "d2to1 is archived and no longer works with setuptools v68"; # added 2023-07-30
-+  dask-expr = throw "dask-expr was removed because its features are available in dask"; # added 2025-02-07
-   dask-xgboost = throw "dask-xgboost was removed because its features are available in xgboost"; # added 2022-05-24
-   dash-renderer = throw "dash-renderer has been removed since it is abandoned"; # added 2025-01-01
-   dateutil = python-dateutil; # added 2021-07-03
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 77f785dbc475..d5e68cb412c9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2961,8 +2961,6 @@ self: super: with self; {
+Changelog: https://docs.dask.org/en/latest/changelog.html
+---
+ .../python-modules/dask/default.nix           | 264 ++++++++----------
+ 1 file changed, 111 insertions(+), 153 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
+index 93b38b11b1f7..b37ddce56526 100644
+--- a/pkgs/development/python-modules/dask/default.nix
++++ b/pkgs/development/python-modules/dask/default.nix
+@@ -1,6 +1,5 @@
+ {
+   lib,
+-  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
  
-   dask-awkward = callPackage ../development/python-modules/dask-awkward { };
+@@ -27,168 +26,127 @@
+   jinja2,
  
--  dask-expr = callPackage ../development/python-modules/dask-expr { };
+   # tests
+-  arrow-cpp,
+-  dask-expr,
+   hypothesis,
+   pytest-asyncio,
++  pytest-mock,
+   pytest-rerunfailures,
+   pytest-xdist,
+   pytestCheckHook,
++  versionCheckHook,
+ }:
+ 
+-let
+-  self = buildPythonPackage rec {
+-    pname = "dask";
+-    version = "2024.12.1";
+-    pyproject = true;
 -
-   dask-gateway = callPackage ../development/python-modules/dask-gateway { };
+-    src = fetchFromGitHub {
+-      owner = "dask";
+-      repo = "dask";
+-      tag = version;
+-      hash = "sha256-QqvdldAHW2UYt1NXfk3Aa+oe97e+OpRbF8d6eKV3OJ4=";
+-    };
+-
+-    build-system = [ setuptools ];
+-
+-    dependencies = [
+-      click
+-      cloudpickle
+-      fsspec
+-      packaging
+-      partd
+-      pyyaml
+-      importlib-metadata
+-      toolz
+-    ];
++buildPythonPackage rec {
++  pname = "dask";
++  version = "2025.1.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "dask";
++    repo = "dask";
++    tag = version;
++    hash = "sha256-KBqOyf471mNg3L9dYmR7IRSltEtC+VgC+6ptsoKgVmM=";
++  };
  
-   dask-gateway-server = callPackage ../development/python-modules/dask-gateway-server { };
+-    optional-dependencies = lib.fix (self: {
+-      array = [ numpy ];
+-      complete =
+-        [
+-          pyarrow
+-          lz4
+-        ]
+-        ++ self.array
+-        ++ self.dataframe
+-        ++ self.distributed
+-        ++ self.diagnostics;
+-      dataframe = [
+-        # dask-expr -> circular dependency with dask-expr
+-        numpy
+-        pandas
+-      ];
+-      distributed = [ distributed ];
+-      diagnostics = [
+-        bokeh
+-        jinja2
+-      ];
+-    });
+-
+-    nativeCheckInputs =
++  postPatch = ''
++    # versioneer hack to set version of GitHub package
++    echo "def get_versions(): return {'dirty': False, 'error': None, 'full-revisionid': None, 'version': '${version}'}" > dask/_version.py
++
++    substituteInPlace setup.py \
++      --replace-fail "import versioneer" "" \
++      --replace-fail "version=versioneer.get_version()," "version='${version}'," \
++      --replace-fail "cmdclass=versioneer.get_cmdclass()," ""
++
++    substituteInPlace pyproject.toml \
++      --replace-fail ', "versioneer[toml]==0.29"' "" \
++      --replace-fail " --durations=10" "" \
++      --replace-fail " --cov-config=pyproject.toml" "" \
++      --replace-fail "\"-v" "\" "
++  '';
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    click
++    cloudpickle
++    fsspec
++    packaging
++    partd
++    pyyaml
++    importlib-metadata
++    toolz
++  ];
++
++  optional-dependencies = lib.fix (self: {
++    array = [ numpy ];
++    complete =
+       [
+-        dask-expr
+-        pytestCheckHook
+-        pytest-rerunfailures
+-        pytest-xdist
+-        # from panda[test]
+-        hypothesis
+-        pytest-asyncio
+-      ]
+-      ++ self.optional-dependencies.array
+-      ++ self.optional-dependencies.dataframe
+-      ++ lib.optionals (!arrow-cpp.meta.broken) [
+-        # support is sparse on aarch64
+         pyarrow
+-      ];
+-
+-    dontUseSetuptoolsCheck = true;
+-
+-    postPatch = ''
+-      # versioneer hack to set version of GitHub package
+-      echo "def get_versions(): return {'dirty': False, 'error': None, 'full-revisionid': None, 'version': '${version}'}" > dask/_version.py
+-
+-      substituteInPlace setup.py \
+-        --replace-fail "import versioneer" "" \
+-        --replace-fail "version=versioneer.get_version()," "version='${version}'," \
+-        --replace-fail "cmdclass=versioneer.get_cmdclass()," ""
+-
+-      substituteInPlace pyproject.toml \
+-        --replace-fail ', "versioneer[toml]==0.29"' "" \
+-        --replace-fail " --durations=10" "" \
+-        --replace-fail " --cov-config=pyproject.toml" "" \
+-        --replace-fail "\"-v" "\" "
+-    '';
+-
+-    pytestFlagsArray = [
+-      # Rerun failed tests up to three times
+-      "--reruns 3"
+-      # Don't run tests that require network access
+-      "-m 'not network'"
+-    ];
+-
+-    disabledTests =
+-      lib.optionals stdenv.hostPlatform.isDarwin [
+-        # Test requires features of python3Packages.psutil that are
+-        # blocked in sandboxed-builds
+-        "test_auto_blocksize_csv"
+-        # AttributeError: 'str' object has no attribute 'decode'
+-        "test_read_dir_nometa"
++        lz4
+       ]
+-      ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
+-        # concurrent.futures.process.BrokenProcessPool: A process in the process pool terminated abpruptly...
+-        "test_foldby_tree_reduction"
+-        "test_to_bag"
+-      ]
+-      ++ [
+-        # https://github.com/dask/dask/issues/10347#issuecomment-1589683941
+-        "test_concat_categorical"
+-        # AttributeError: 'ArrowStringArray' object has no attribute 'tobytes'. Did you mean: 'nbytes'?
+-        "test_dot"
+-        "test_dot_nan"
+-        "test_merge_column_with_nulls"
+-        # FileNotFoundError: [Errno 2] No such file or directory: '/build/tmp301jryv_/createme/0.part'
+-        "test_to_csv_nodir"
+-        "test_to_json_results"
+-        # FutureWarning: Those tests should be working fine when pandas will have been upgraded to 2.1.1
+-        "test_apply"
+-        "test_apply_infer_columns"
+-      ];
+-
+-    __darwinAllowLocalNetworking = true;
+-
+-    pythonImportsCheck = [
+-      "dask"
+-      "dask.bag"
+-      "dask.bytes"
+-      "dask.diagnostics"
++      ++ self.array
++      ++ self.dataframe
++      ++ self.distributed
++      ++ self.diagnostics;
++    dataframe = [
++      pandas
++      pyarrow
++    ] ++ self.array;
++    distributed = [ distributed ];
++    diagnostics = [
++      bokeh
++      jinja2
+     ];
+-
+-    doCheck = false;
+-
+-    # Enable tests via passthru to avoid cyclic dependency with dask-expr.
+-    passthru.tests = {
+-      check = self.overridePythonAttrs (old: {
+-        doCheck = true;
+-        pythonImportsCheck = [
+-          # Requires the `dask.optional-dependencies.array` that are only in `nativeCheckInputs`
+-          "dask.array"
+-          # Requires the `dask.optional-dependencies.dataframe` that are only in `nativeCheckInputs`
+-          "dask.dataframe"
+-          "dask.dataframe.io"
+-          "dask.dataframe.tseries"
+-        ] ++ old.pythonImportsCheck;
+-      });
+-    };
+-
+-    meta = {
+-      description = "Minimal task scheduling abstraction";
+-      mainProgram = "dask";
+-      homepage = "https://dask.org/";
+-      changelog = "https://docs.dask.org/en/latest/changelog.html";
+-      license = lib.licenses.bsd3;
+-      maintainers = with lib.maintainers; [ GaetanLepage ];
+-    };
++  });
++
++  nativeCheckInputs =
++    [
++      hypothesis
++      pytest-asyncio
++      pytest-mock
++      pytest-rerunfailures
++      pytest-xdist
++      pytestCheckHook
++      versionCheckHook
++      pyarrow
++    ]
++    ++ optional-dependencies.array
++    ++ optional-dependencies.dataframe;
++  versionCheckProgramArg = [ "--version" ];
++
++  pytestFlagsArray = [
++    # Rerun failed tests up to three times
++    "--reruns 3"
++    # Don't run tests that require network access
++    "-m 'not network'"
++  ];
++
++  disabledTests = [
++    # UserWarning: Insufficient elements for `head`. 10 elements requested, only 5 elements available. Try passing larger `npartitions` to `head`.
++    "test_set_index_head_nlargest_string"
++  ];
++
++  __darwinAllowLocalNetworking = true;
++
++  pythonImportsCheck = [
++    "dask"
++    "dask.bag"
++    "dask.bytes"
++    "dask.diagnostics"
++
++    # Requires the `dask.optional-dependencies.array` that are only in `nativeCheckInputs`
++    "dask.array"
++    # Requires the `dask.optional-dependencies.dataframe` that are only in `nativeCheckInputs`
++    "dask.dataframe"
++    "dask.dataframe.io"
++    "dask.dataframe.tseries"
++  ];
++
++  meta = {
++    description = "Minimal task scheduling abstraction";
++    mainProgram = "dask";
++    homepage = "https://dask.org/";
++    changelog = "https://docs.dask.org/en/latest/changelog.html";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
+   };
+-in
+-self
++}

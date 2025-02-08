@@ -1,48 +1,115 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] webcamoid: 9.1.1 -> 9.2.3
-Date: Sat, 08 Feb 2025 14:44:38 +0000
-Message-ID: <380379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] webcamoid: 9.1.1 -> 9.2.3
+Date: Sat, 08 Feb 2025 14:44:39 +0000
+Message-ID: <380379.patch.9e77b9f22709@nixpkgs.nixlore.dev>
+In-Reply-To: <380379@nixpkgs.nixlore.dev>
+References: <380379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380379/commits/9e77b9f227097a584e6b63edd1eb445c595c6c04
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/webcamoid/webcamoid/releases/tag/9.2.3
-Resolves #380292
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/webcamoid/default.nix | 38 ++++++++-----------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 16 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380379
-base-commit: 312785077ade4775f6c68f8a45b4f14f05cea938
+diff --git a/pkgs/applications/video/webcamoid/default.nix b/pkgs/applications/video/webcamoid/default.nix
+index 3ee2f0db92e9..615881abbe88 100644
+--- a/pkgs/applications/video/webcamoid/default.nix
++++ b/pkgs/applications/video/webcamoid/default.nix
+@@ -1,15 +1,14 @@
+ {
+   lib,
++  stdenv,
+   fetchFromGitHub,
+-  fetchpatch2,
+   pkg-config,
+   libxcb,
+-  mkDerivation,
+   cmake,
+   qtbase,
+   qtdeclarative,
+-  qtquickcontrols,
+-  qtquickcontrols2,
++  wrapQtAppsHook,
++  qtsvg,
+   ffmpeg,
+   gst_all_1,
+   libpulseaudio,
+@@ -17,31 +16,23 @@
+   jack2,
+   v4l-utils,
+ }:
+-mkDerivation rec {
++
++stdenv.mkDerivation rec {
+   pname = "webcamoid";
+-  version = "9.1.1";
++  version = "9.2.3";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "sha256-E2hHFrksJtdDLWiX7wL1z9LBbBKT04a853V8u+WiwbA=";
+-    rev = version;
+-    repo = "webcamoid";
+     owner = "webcamoid";
++    repo = "webcamoid";
++    tag = version;
++    hash = "sha256-j4FiRQeFsrZD48P1CUESFytz9l/64Lz1EuOZp0ZSEmI=";
+   };
+ 
+-  patches = [
+-    # Update mediawriterffmpeg.cpp for ffmpeg-7.0
+-    (fetchpatch2 {
+-      url = "https://github.com/webcamoid/webcamoid/commit/b4864f13ec8c2ec93ebb5c13d9293cf9c02c93fd.patch?full_index=1";
+-      hash = "sha256-QasfVocxAzRMME03JFRfz7QQYXQGq4TSFiBsKL1g/wU=";
+-    })
+-  ];
+-
+   buildInputs = [
+     libxcb
+     qtbase
+     qtdeclarative
+-    qtquickcontrols
+-    qtquickcontrols2
++    qtsvg
+     ffmpeg
+     gst_all_1.gstreamer
+     gst_all_1.gst-plugins-base
+@@ -54,15 +45,16 @@ mkDerivation rec {
+   nativeBuildInputs = [
+     pkg-config
+     cmake
++    wrapQtAppsHook
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Webcam Capture Software";
+     longDescription = "Webcamoid is a full featured and multiplatform webcam suite.";
+     homepage = "https://github.com/webcamoid/webcamoid/";
+-    license = [ licenses.gpl3Plus ];
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ robaca ];
++    license = with lib.licenses; [ gpl3Plus ];
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ robaca ];
+     mainProgram = "webcamoid";
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f625b4590645..63e76d7b041c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15639,7 +15639,7 @@ with pkgs;
+     plugins = with wayfirePlugins; [ wcm wf-shell ];
+   };
+ 
+-  webcamoid = libsForQt5.callPackage ../applications/video/webcamoid { };
++  webcamoid = qt6Packages.callPackage ../applications/video/webcamoid { };
+ 
+   webcord = callPackage ../by-name/we/webcord/package.nix { electron = electron_33; };
+ 

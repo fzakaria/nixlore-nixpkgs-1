@@ -1,15 +1,30 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode-extensions.ms-python.mypy-type-checker: init at 2025.1.10381011
-Date: Sat, 08 Feb 2025 11:44:00 +0000
-Message-ID: <380316.merged.1739015040@nixpkgs.nixlore.dev>
-In-Reply-To: <380316@nixpkgs.nixlore.dev>
-References: <380316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pyrisco: 0.6.5 -> 0.6.6
+Date: Sat, 08 Feb 2025 11:44:24 +0000
+Message-ID: <380321.c2645158091@nixpkgs.nixlore.dev>
+In-Reply-To: <380321@nixpkgs.nixlore.dev>
+References: <380321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380316
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380321#issuecomment-2645158091
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 866a1f698a73a53de856a8a331a6f48d9e33b0b1.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380321`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.risco
+- python312Packages.pyrisco
+- python312Packages.pyrisco.dist
+- python313Packages.pyrisco
+- python313Packages.pyrisco.dist

@@ -1,25 +1,17 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "Pleune" <Pleune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] firefly-iii: 6.1.25 -> 6.2.4, firefly-iii-data-importer: 1.5.7 -> 1.6.0
-Date: Sat, 08 Feb 2025 17:22:46 +0000
-Message-ID: <380402.c2645860871@nixpkgs.nixlore.dev>
-In-Reply-To: <380402@nixpkgs.nixlore.dev>
-References: <380402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpuinfo: disable tests
+Date: Sat, 08 Feb 2025 17:23:10 +0000
+Message-ID: <380285.c2645861004@nixpkgs.nixlore.dev>
+In-Reply-To: <380285@nixpkgs.nixlore.dev>
+References: <380285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380402#issuecomment-2645860871
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380285#issuecomment-2645861004
+X-GitHub-Login: Pleune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I think we should, but maybe a discussion should be had.   Looking through the cpuinfo tests, it looks like every test is querying for cpu info.
 
-Command: `nixpkgs-review pr 380402`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- firefly-iii
-- firefly-iii-data-importer
+One other option would be to only disable only the known_uarch checking, since this is the only one to really fail (at least on my system). But is it right to still rely on the rest of the tests inspecting the host cpu? Even if for now, with the current sandbox, that is possible?

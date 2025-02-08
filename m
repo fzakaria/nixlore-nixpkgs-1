@@ -1,26 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcosmicAppHook: init
-Date: Sat, 08 Feb 2025 15:16:09 +0000
-Message-ID: <380312.c2645777446@nixpkgs.nixlore.dev>
-In-Reply-To: <380312@nixpkgs.nixlore.dev>
-References: <380312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emscripten: 3.1.73 -> 4.0.8
+Date: Sat, 08 Feb 2025 15:17:54 +0000
+Message-ID: <380263.c2645778405@nixpkgs.nixlore.dev>
+In-Reply-To: <380263@nixpkgs.nixlore.dev>
+References: <380263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380312#issuecomment-2645777446
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380263#issuecomment-2645778405
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 380312`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- libcosmicAppHook
+Thanks — I’ll probably need till after the weekend to dig in more on this. Moving to draft for now.

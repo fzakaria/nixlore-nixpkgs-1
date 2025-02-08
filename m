@@ -1,21 +1,27 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] julec: init at 0.1.3
-Date: Sat, 08 Feb 2025 16:07:03 +0000
-Message-ID: <379891.c2645810608@nixpkgs.nixlore.dev>
-In-Reply-To: <379891@nixpkgs.nixlore.dev>
-References: <379891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eza: 0.20.19 -> 0.20.20
+Date: Sat, 08 Feb 2025 16:07:04 +0000
+Message-ID: <380012.c2645810616@nixpkgs.nixlore.dev>
+In-Reply-To: <380012@nixpkgs.nixlore.dev>
+References: <380012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379891#issuecomment-2645810608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380012#issuecomment-2645810616
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ethancedwards8 Suggestions applied. There is one package. The IR codes are necessary for building JuleC.
-> 
-> > Also, everything probably needs to be in by-name instead.
-> 
-> What about `development/compilers`?
+## `nixpkgs-review` result
 
-Not sure. good question. Probably best to leave it for someone more experienced than me to comment
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380012`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- eza
+- eza.man

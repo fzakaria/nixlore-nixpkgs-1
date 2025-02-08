@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memogram: init at 0.2.2
-Date: Sat, 08 Feb 2025 00:07:03 +0000
-Message-ID: <379792.merged.1738973223@nixpkgs.nixlore.dev>
-In-Reply-To: <379792@nixpkgs.nixlore.dev>
-References: <379792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sonarr: upgrade to dotnet 8 and 4.0.11.2680 -> 4.0.12.2823
+Date: Sat, 08 Feb 2025 00:26:42 +0000
+Message-ID: <380045.r2603117600@nixpkgs.nixlore.dev>
+In-Reply-To: <380045@nixpkgs.nixlore.dev>
+References: <380045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379792
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380045#pullrequestreview-2603117600
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8d3fd79ecaaba7633ea3d70a6c2f80dfee1b6b4.
+Approved.
+
+Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>

@@ -1,52 +1,60 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_02/20]_gcr=5F4:_4.3.0_=E2=86=92_4.3.1?=
-Date: Sat, 08 Feb 2025 22:00:14 +0000
-Message-ID: <380474.patch.00704a3957f2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_03/20]_ghex:_46.1_=E2=86=92_46.2?=
+Date: Sat, 08 Feb 2025 22:00:15 +0000
+Message-ID: <380474.patch.12da928bf305@nixpkgs.nixlore.dev>
 In-Reply-To: <380474@nixpkgs.nixlore.dev>
 References: <380474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380474/commits/00704a3957f2a8f430592be0d1b58ddc3217aee8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380474/commits/12da928bf305686acdc08bfbeab6db134ba0dc8f
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gcr/-/compare/4.3.0...4.3.1
+https://gitlab.gnome.org/GNOME/ghex/-/compare/46.1...46.2
 ---
- pkgs/development/libraries/gcr/4.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/gh/ghex/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/gcr/4.nix b/pkgs/development/libraries/gcr/4.nix
-index 7b3cd9a0f96b..ab8768e576f3 100644
---- a/pkgs/development/libraries/gcr/4.nix
-+++ b/pkgs/development/libraries/gcr/4.nix
-@@ -26,9 +26,9 @@
-   systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
+diff --git a/pkgs/by-name/gh/ghex/package.nix b/pkgs/by-name/gh/ghex/package.nix
+index 8db8840c4ea1..e7c3e5f8ed88 100644
+--- a/pkgs/by-name/gh/ghex/package.nix
++++ b/pkgs/by-name/gh/ghex/package.nix
+@@ -20,9 +20,9 @@
+   wrapGAppsHook4,
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "gcr";
--  version = "4.3.0";
-+  version = "4.3.1";
+   pname = "ghex";
+-  version = "46.1";
++  version = "46.2";
  
    outputs = [
      "out"
-@@ -38,8 +38,8 @@ stdenv.mkDerivation rec {
+@@ -31,8 +31,8 @@ stdenv.mkDerivation rec {
    ];
  
    src = fetchurl {
--    url = "mirror://gnome/sources/gcr/${lib.versions.majorMinor version}/gcr-${version}.tar.xz";
--    hash = "sha256-w+6HKOQ2SwOX9DX6IPkvkBqxOdKyZPTgWdZ7PA9DzTY=";
-+    url = "mirror://gnome/sources/gcr/${lib.versions.majorMinor finalAttrs.version}/gcr-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-svBw//GEDu9wVGoovoAjVCfBFqrcWTtbaMzIab46oJ0=";
+-    url = "mirror://gnome/sources/ghex/${lib.versions.major version}/ghex-${version}.tar.xz";
+-    hash = "sha256-ihOXVHTu4ncZsprXY/GyR2Chrt5tfaS2I3AwcLwm6f0=";
++    url = "mirror://gnome/sources/ghex/${lib.versions.major finalAttrs.version}/ghex-${finalAttrs.version}.tar.xz";
++    hash = "sha256-qPJ2o2OXpw0guGL/fGZCQ9nPKJHeub4G10Wk8axmHzE=";
    };
  
-   strictDeps = true;
-@@ -125,4 +125,4 @@ stdenv.mkDerivation rec {
-       (G)object oriented way.
-     '';
+   nativeBuildInputs = [
+@@ -83,11 +83,11 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     homepage = "https://gitlab.gnome.org/GNOME/ghex";
+-    changelog = "https://gitlab.gnome.org/GNOME/ghex/-/blob/${version}/NEWS?ref_type=tags";
++    changelog = "https://gitlab.gnome.org/GNOME/ghex/-/blob/${finalAttrs.version}/NEWS?ref_type=tags";
+     description = "Hex editor for GNOME desktop environment";
+     mainProgram = "ghex";
+     platforms = platforms.linux;
+     license = licenses.gpl2Plus;
+     maintainers = teams.gnome.members;
    };
 -}
 +})

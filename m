@@ -1,29 +1,47 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Improve gradle section
-Date: Sat, 08 Feb 2025 16:00:21 +0000
-Message-ID: <380165.rc1947856057@nixpkgs.nixlore.dev>
-In-Reply-To: <380165.patch.7cf1e81bf127@nixpkgs.nixlore.dev>
-References: <380165@nixpkgs.nixlore.dev> <380165.patch.7cf1e81bf127@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_python312Packages.h3:_4.1.2_=E2=86=92_4.2.1,_fi?= =?utf-8?q?x_build?=
+Date: Sat, 08 Feb 2025 16:00:34 +0000
+Message-ID: <380382.c2645806405@nixpkgs.nixlore.dev>
+In-Reply-To: <380382@nixpkgs.nixlore.dev>
+References: <380382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380165#discussion_r1947856057
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380382#issuecomment-2645806405
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/gradle.section.md b/doc/languages-frameworks/gradle.section.md
-> @@ -87,30 +88,28 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  ```nix
-> -let self = stdenv.mkDerivation {
-> +{ lib
-> +, stdenv
-> +, gradle
-> +# ...
-> +}:
-> +
+## `nixpkgs-review` result
 
-this additions seems beside the point?
-```suggestion
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380382`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 22 packages built:
+
+- h3
+- h3.dev
+- h3_4
+- h3_4.dev
+- postgresql13JitPackages.h3-pg
+- postgresql13Packages.h3-pg
+- postgresql14JitPackages.h3-pg
+- postgresql14Packages.h3-pg
+- postgresql15JitPackages.h3-pg
+- postgresql15Packages.h3-pg
+- postgresql16JitPackages.h3-pg
+- postgresql16Packages.h3-pg
+- postgresql17JitPackages.h3-pg
+- postgresql17Packages.h3-pg
+- python312Packages.h3
+- python312Packages.h3.dist
+- python312Packages.timezonefinder
+- python312Packages.timezonefinder.dist
+- python313Packages.h3
+- python313Packages.h3.dist
+- python313Packages.timezonefinder
+- python313Packages.timezonefinder.dist

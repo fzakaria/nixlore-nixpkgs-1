@@ -1,17 +1,15 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ghidra: init
-Date: Fri, 07 Feb 2025 15:18:56 +0000
-Message-ID: <375831.r2602026229@nixpkgs.nixlore.dev>
-In-Reply-To: <375831@nixpkgs.nixlore.dev>
-References: <375831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] sdl2-compat: init at 2.30.51
+Date: Sat, 08 Feb 2025 13:29:12 +0000
+Message-ID: <375938.c2645599598@nixpkgs.nixlore.dev>
+In-Reply-To: <375938@nixpkgs.nixlore.dev>
+References: <375938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375831#pullrequestreview-2602026229
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938#issuecomment-2645599598
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: AkechiShiro <AkechiShiro@users.noreply.github.com>
+https://github.com/libsdl-org/sdl2-compat/releases/tag/release-2.30.54

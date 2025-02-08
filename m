@@ -1,45 +1,90 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.kaleido: don't create broken libgl symlink on darwin
-Date: Sat, 08 Feb 2025 21:18:30 +0000
-Message-ID: <380463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.kaleido: don't create broken libgl symlink on darwin
+Date: Sat, 08 Feb 2025 21:18:31 +0000
+Message-ID: <380463.patch.498e5b3c14e2@nixpkgs.nixlore.dev>
+In-Reply-To: <380463@nixpkgs.nixlore.dev>
+References: <380463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380463/commits/498e5b3c14e2a496ae50a7d536cc855a737410f5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/kaleido/default.nix        | 58 ++++++++++---------
+ 1 file changed, 30 insertions(+), 28 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380463
-base-commit: 1e0f6a405162baf1838d4c63ab7a2722727fa247
+diff --git a/pkgs/development/python-modules/kaleido/default.nix b/pkgs/development/python-modules/kaleido/default.nix
+index bfe516b8f886..5932fd4a8172 100644
+--- a/pkgs/development/python-modules/kaleido/default.nix
++++ b/pkgs/development/python-modules/kaleido/default.nix
+@@ -65,37 +65,39 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "kaleido" ];
+ 
+-  postInstall = ''
+-    # Expose kaleido binary
+-    mkdir -p $out/bin
+-    ln -s $out/${python.sitePackages}/kaleido/executable/bin/kaleido $out/bin/kaleido
++  postInstall =
++    ''
++      # Expose kaleido binary
++      mkdir -p $out/bin
++      ln -s $out/${python.sitePackages}/kaleido/executable/bin/kaleido $out/bin/kaleido
+ 
+-    # Replace bundled swiftshader with libGL
+-    rm -rf $out/${python.sitePackages}/kaleido/executable/bin/swiftshader
+-    ln -s ${libGL}/lib $out/${python.sitePackages}/kaleido/executable/bin/swiftshader
++      # Relace bundled libraries with nixpkgs-packaged libraries
++      rm -rf $out/${python.sitePackages}/kaleido/executable/lib
++      mkdir -p $out/${python.sitePackages}/kaleido/executable/lib
++      ln -s ${expat}/lib/* $out/${python.sitePackages}/kaleido/executable/lib/
++      ln -s ${nspr}/lib/* $out/${python.sitePackages}/kaleido/executable/lib/
++      ln -s ${nss}/lib/* $out/${python.sitePackages}/kaleido/executable/lib/
++      ln -s ${sqlite}/lib/* $out/${python.sitePackages}/kaleido/executable/lib/
+ 
+-    # Relace bundled libraries with nixpkgs-packaged libraries
+-    rm -rf $out/${python.sitePackages}/kaleido/executable/lib
+-    mkdir -p $out/${python.sitePackages}/kaleido/executable/lib
+-    ln -s ${expat}/lib/* $out/${python.sitePackages}/kaleido/executable/lib/
+-    ln -s ${nspr}/lib/* $out/${python.sitePackages}/kaleido/executable/lib/
+-    ln -s ${nss}/lib/* $out/${python.sitePackages}/kaleido/executable/lib/
+-    ln -s ${sqlite}/lib/* $out/${python.sitePackages}/kaleido/executable/lib/
++      # Replace bundled font configuration with nixpkgs-packaged font configuration
++      rm -rf $out/${python.sitePackages}/kaleido/executable/etc/fonts
++      mkdir -p $out/${python.sitePackages}/kaleido/executable/etc/fonts/conf.d
++      ln -s ${fontconfig.out}/etc/fonts/fonts.conf $out/${python.sitePackages}/kaleido/executable/etc/fonts/
++      ls -s ${fontconfig.out}/etc/fonts/conf.d/* $out/${python.sitePackages}/kaleido/executable/etc/fonts/conf.d/
++      ln -s ${sbclPackages.cl-dejavu}/dejavu-fonts-ttf-2.37/fontconfig/* $out/${python.sitePackages}/kaleido/executable/etc/fonts/conf.d/
+ 
+-    # Replace bundled font configuration with nixpkgs-packaged font configuration
+-    rm -rf $out/${python.sitePackages}/kaleido/executable/etc/fonts
+-    mkdir -p $out/${python.sitePackages}/kaleido/executable/etc/fonts/conf.d
+-    ln -s ${fontconfig.out}/etc/fonts/fonts.conf $out/${python.sitePackages}/kaleido/executable/etc/fonts/
+-    ls -s ${fontconfig.out}/etc/fonts/conf.d/* $out/${python.sitePackages}/kaleido/executable/etc/fonts/conf.d/
+-    ln -s ${sbclPackages.cl-dejavu}/dejavu-fonts-ttf-2.37/fontconfig/* $out/${python.sitePackages}/kaleido/executable/etc/fonts/conf.d/
+-
+-    # Replace bundled fonts with nixpkgs-packaged fonts
+-    # Currently this causes an issue where the fonts aren't found. I'm not sure why, so I'm leaving this commented out for now.
+-    #rm -rf $out/${python.sitePackages}/kaleido/executable/xdg/fonts
+-    #mkdir -p $out/${python.sitePackages}/kaleido/executable/xdg/fonts/truetype/dejavu $out/${python.sitePackages}/kaleido/executable/xdg/fonts/truetype/lato
+-    #ln -s ${dejavu_fonts}/share/fonts/truetype/* $out/${python.sitePackages}/kaleido/executable/xdg/fonts/truetype/dejavu/
+-    #ln -s ${lato}/share/fonts/lato/* $out/${python.sitePackages}/kaleido/executable/xdg/fonts/truetype/lato/
+-  '';
++      # Replace bundled fonts with nixpkgs-packaged fonts
++      # Currently this causes an issue where the fonts aren't found. I'm not sure why, so I'm leaving this commented out for now.
++      #rm -rf $out/${python.sitePackages}/kaleido/executable/xdg/fonts
++      #mkdir -p $out/${python.sitePackages}/kaleido/executable/xdg/fonts/truetype/dejavu $out/${python.sitePackages}/kaleido/executable/xdg/fonts/truetype/lato
++      #ln -s ${dejavu_fonts}/share/fonts/truetype/* $out/${python.sitePackages}/kaleido/executable/xdg/fonts/truetype/dejavu/
++      #ln -s ${lato}/share/fonts/lato/* $out/${python.sitePackages}/kaleido/executable/xdg/fonts/truetype/lato/
++    ''
++    + lib.optionalString (!stdenv.isDarwin) ''
++      # Replace bundled swiftshader with libGL
++      rm -rf $out/${python.sitePackages}/kaleido/executable/bin/swiftshader
++      ln -s ${libGL}/lib $out/${python.sitePackages}/kaleido/executable/bin/swiftshader
++    '';
+ 
+   passthru.tests = lib.optionalAttrs (!stdenv.hostPlatform.isDarwin) {
+     kaleido = callPackage ./tests.nix { };

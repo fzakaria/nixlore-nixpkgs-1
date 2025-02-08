@@ -1,17 +1,19 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo-lts: 7.0.12 -> 7.0.13, forgejo: 10.0.0 -> 10.0.1
-Date: Sat, 08 Feb 2025 17:57:17 +0000
-Message-ID: <380369.r2603985947@nixpkgs.nixlore.dev>
-In-Reply-To: <380369@nixpkgs.nixlore.dev>
-References: <380369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yazi: quote paths, use `lib.getExe'`
+Date: Sat, 08 Feb 2025 17:59:28 +0000
+Message-ID: <380092.c2645877959@nixpkgs.nixlore.dev>
+In-Reply-To: <380092@nixpkgs.nixlore.dev>
+References: <380092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380369#pullrequestreview-2603985947
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380092#issuecomment-2645877959
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I don't know Nix well, so I might be wrong, but `initLua` seems to refer to the user's own `init.lua` file, i.e., `~/.config/yazi/init.lua`, not the plugin's `init.lua` like `~/.config/yazi/plugins/foo.yazi/init.lua`.
+> 
+> [sxyazi/yazi#2168](https://github.com/sxyazi/yazi/pull/2168) only changes the plugin's entry file, not the user's.
 
-Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
+Okay so I was right originally. Started doubting myself lol

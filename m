@@ -1,51 +1,47 @@
-From: "three" <three@users.noreply.github.com>
+From: "Eric Roberts" <eric@ericroberts.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hoarder: 0.21.0 -> 0.22.0
-Date: Sat, 08 Feb 2025 15:12:50 +0000
-Message-ID: <380388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hoarder: 0.21.0 -> 0.22.0
+Date: Sat, 08 Feb 2025 15:12:51 +0000
+Message-ID: <380388.patch.aeec205af4f3@nixpkgs.nixlore.dev>
+In-Reply-To: <380388@nixpkgs.nixlore.dev>
+References: <380388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380388/commits/aeec205af4f3ff4d2135df4f4ac46f7713997016
 X-GitHub-Login: three
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade Hoarder to v0.22.0
-
-Hoarder v0.22.0 Release Notes: https://github.com/hoarder-app/hoarder/releases/tag/v0.22.0
-
-I have tested this with the example NixOS configuration I provided in https://github.com/NixOS/nixpkgs/pull/374312.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ho/hoarder/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380388
-base-commit: 69efc5afaddde1fb0c66763dcde7049837e5b744
+diff --git a/pkgs/by-name/ho/hoarder/package.nix b/pkgs/by-name/ho/hoarder/package.nix
+index 9635eceec1e2..b3072efb31c7 100644
+--- a/pkgs/by-name/ho/hoarder/package.nix
++++ b/pkgs/by-name/ho/hoarder/package.nix
+@@ -15,13 +15,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hoarder";
+-  version = "0.21.0";
++  version = "0.22.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hoarder-app";
+     repo = "hoarder";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-3xgpiqq+BV0a/OlcQiGDt59fYNF+zP0+HPeBCRiZj48=";
++    hash = "sha256-SYcJfobuDl2iPXy5qGGG8ukBX/CSboSo/hF2e/8ixVw=";
+   };
+ 
+   patches = [
+@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
+       installPhase = "cp -pr --reflink=auto -- . $out";
+     };
+ 
+-    hash = "sha256-U2wrjBhklP7c8S3QQoUtOPTYyJr7MBOwm0R/76FjhqE=";
++    hash = "sha256-4MSNh2lyl0PFUoG29Tmk3WOZSRnW8NBE3xoppJr8ZNY=";
+   };
+   buildPhase = ''
+     runHook preBuild

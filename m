@@ -1,18 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtasn1: 4.19.0 -> 4.20.0
-Date: Sat, 08 Feb 2025 09:49:31 +0000
-Message-ID: <379969.c2644787249@nixpkgs.nixlore.dev>
-In-Reply-To: <379969@nixpkgs.nixlore.dev>
-References: <379969@nixpkgs.nixlore.dev>
+Subject: Re: nvidia-oc: Failed to initialize NVML: LibloadingError(DlOpen { desc: "libnvidia-ml.so: cannot open shared object file: No such file or directory" })
+Date: Sat, 08 Feb 2025 10:23:53 +0000
+Message-ID: <379776.closed.1739010233@nixpkgs.nixlore.dev>
+In-Reply-To: <379776@nixpkgs.nixlore.dev>
+References: <379776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379969#issuecomment-2644787249
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379776
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/gnutls/libtasn1/-/blob/v4.20.0/NEWS
-> - Fix CVE-2024-12133: Potential DoS in handling of numerous SEQUENCE OF or SET OF elements
-
-Upstream advisory: https://lists.gnu.org/archive/html/help-libtasn1/2025-02/msg00001.html
+Closed.

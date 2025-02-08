@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsite: 0-unstable-2025-01-21 -> 0-unstable-2025-01-31
-Date: Sat, 08 Feb 2025 14:44:11 +0000
-Message-ID: <379288.merged.1739025851@nixpkgs.nixlore.dev>
-In-Reply-To: <379288@nixpkgs.nixlore.dev>
-References: <379288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] altair: 8.1.3 -> 8.1.4
+Date: Sat, 08 Feb 2025 14:44:34 +0000
+Message-ID: <379260.r2603861376@nixpkgs.nixlore.dev>
+In-Reply-To: <379260@nixpkgs.nixlore.dev>
+References: <379260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379260#pullrequestreview-2603861376
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae619aa0807a5df04d8b72e3871b698dcff05368.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

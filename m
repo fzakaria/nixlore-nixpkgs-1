@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fleeting-plugin-aws: init at 1.0.0
-Date: Wed, 05 Feb 2025 05:38:32 +0000
-Message-ID: <338276.merged.1738733912@nixpkgs.nixlore.dev>
-In-Reply-To: <338276@nixpkgs.nixlore.dev>
-References: <338276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] build-dotnet-module: reintroduce tmpdir fix
+Date: Sat, 08 Feb 2025 10:38:10 +0000
+Message-ID: <338377.c2644861233@nixpkgs.nixlore.dev>
+In-Reply-To: <338377@nixpkgs.nixlore.dev>
+References: <338377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338276
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338377#issuecomment-2644861233
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8891d45bf03bbaae70fdac9c4b138caf8644124.
+The fix introduced here is no longer needed with newer Nix versions.

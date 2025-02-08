@@ -1,74 +1,47 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] emscripten: 3.1.73 -> 4.0.8
-Date: Sat, 08 Feb 2025 06:21:12 +0000
-Message-ID: <380263.c2644534288@nixpkgs.nixlore.dev>
+Date: Sat, 08 Feb 2025 06:21:24 +0000
+Message-ID: <380263.c2644534360@nixpkgs.nixlore.dev>
 In-Reply-To: <380263@nixpkgs.nixlore.dev>
 References: <380263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380263#issuecomment-2644534288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380263#issuecomment-2644534360
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 380263`
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- magnetophonDSP.ConstantDetuneChorus
-- magnetophonDSP.VoiceOfFaust
-
-  :x: 44 packages failed to build:
-
-- binaryen
-- emscripten
-- faust (faust2)
-- faust2alqt
-- faust2alsa
-- faust2csound
-- faust2firefox
-- faust2jack
-- faust2jackrust
-- faust2jaqt
-- faust2ladspa
-- faust2lv2
-- faust2sc
-- faustPhysicalModeling
-- faustlive
-- guitarix
-- kapitonov-plugins-pack
-- lldap
-- lldap-cli
-- magnetophonDSP.CharacterCompressor
-- magnetophonDSP.CompBus
-- magnetophonDSP.LazyLimiter
-- magnetophonDSP.MBdistortion
-- magnetophonDSP.RhythmDelay
-- magnetophonDSP.faustCompressors
-- magnetophonDSP.pluginUtils
-- magnetophonDSP.shelfMultiBand
-- mooSpace
-- open-music-kontrollers.mephisto
-- pagefind
-- python312Packages.rerun-sdk
-- python312Packages.rerun-sdk.dist
-- python313Packages.rerun-sdk
-- python313Packages.rerun-sdk.dist
-- rerun
-- tambura
-- teleport (teleport_16)
-- teleport.client (teleport_16.client)
-- teleport_15
-- teleport_15.client
-- tetrio-plus
-- tinygo
-- tpsecore
-- vlang
+```
+binaryen> ======================================================================
+binaryen> ERROR: setUpClass (test.unit.test_cluster_fuzz.ClusterFuzz)
+binaryen> ----------------------------------------------------------------------
+binaryen> Traceback (most recent call last):
+binaryen>   File "/build/source/test/unit/test_cluster_fuzz.py", line 41, in setUpClass
+binaryen>     shared.run_process(cmd)
+binaryen>   File "/build/source/scripts/test/shared.py", line 323, in run_process
+binaryen>     ret = subprocess.run(cmd, check=check, input=input, *args, **kw)
+binaryen>           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+binaryen>   File "/nix/store/rfm2viz8cpyahnmraaayhmki7v9767gg-python3-3.12.8/lib/python3.12/subprocess.py", line 548, in run
+binaryen>     with Popen(*popenargs, **kwargs) as process:
+binaryen>          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+binaryen>   File "/nix/store/rfm2viz8cpyahnmraaayhmki7v9767gg-python3-3.12.8/lib/python3.12/subprocess.py", line 1026, in __init__
+binaryen>     self._execute_child(args, executable, preexec_fn, close_fds,
+binaryen>   File "/nix/store/rfm2viz8cpyahnmraaayhmki7v9767gg-python3-3.12.8/lib/python3.12/subprocess.py", line 1955, in _execute_child
+binaryen>     raise child_exception_type(errno_num, err_msg, err_filename)
+binaryen> FileNotFoundError: [Errno 2] No such file or directory: '/build/source/scripts/bundle_clusterfuzz.py'
+binaryen>
+binaryen> ----------------------------------------------------------------------
+binaryen> Ran 7 tests in 1.501s
+binaryen>
+binaryen> FAILED (errors=1)
+binaryen> Traceback (most recent call last):
+binaryen>   File "/build/source/build/../check.py", line 408, in <module>
+binaryen>     sys.exit(main())
+binaryen>              ^^^^^^
+binaryen>   File "/build/source/build/../check.py", line 391, in main
+binaryen>     TEST_SUITES[test]()
+binaryen>   File "/build/source/build/../check.py", line 317, in run_unittest
+binaryen>     raise Exception("unittest failed")
+binaryen> Exception: unittest failed
+```

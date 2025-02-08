@@ -1,17 +1,23 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksndiamonds: fix the build (dangling symlink)
-Date: Sat, 08 Feb 2025 16:02:28 +0000
-Message-ID: <380044.r2603892653@nixpkgs.nixlore.dev>
-In-Reply-To: <380044@nixpkgs.nixlore.dev>
-References: <380044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sonarr: upgrade to dotnet 8 and 4.0.11.2680 -> 4.0.12.2823
+Date: Sat, 08 Feb 2025 16:05:04 +0000
+Message-ID: <380045.rc1947860475@nixpkgs.nixlore.dev>
+In-Reply-To: <380045.rc1947847733@nixpkgs.nixlore.dev>
+References: <380045@nixpkgs.nixlore.dev> <380045.rc1947847733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380044#pullrequestreview-2603892653
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380045#discussion_r1947860475
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/so/sonarr/package.nix b/pkgs/by-name/so/sonarr/package.nix
+> @@ -69,8 +100,8 @@ buildDotnetModule {
+>  
+>    runtimeDeps = [ sqlite ];
+>  
+> -  dotnet-sdk = dotnetCorePackages.sdk_6_0-bin;
+> -  dotnet-runtime = dotnetCorePackages.aspnetcore_6_0-bin;
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Will give it a shot

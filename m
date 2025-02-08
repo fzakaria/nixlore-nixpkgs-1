@@ -1,36 +1,50 @@
-From: "Mitchell Pleune" <mitchpleune@gmail.com>
+From: "joyanhui" <joyanhui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpuinfo: disable tests
-Date: Sat, 08 Feb 2025 07:11:21 +0000
-Message-ID: <380285.patch.abf2fe76a892@nixpkgs.nixlore.dev>
-In-Reply-To: <380285@nixpkgs.nixlore.dev>
-References: <380285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] add Package code-editor windsurf ( AI-powered code editor built on vscode)
+Date: Sat, 08 Feb 2025 07:17:54 +0000
+Message-ID: <380286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380285/commits/abf2fe76a8927cddf842782763578636ee5999c1
-X-GitHub-Login: Pleune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380286
+X-GitHub-Login: joyanhui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests look to identify the host cpu, and will fail they cannot.
----
- pkgs/by-name/cp/cpuinfo/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Added a new code editor windsurf, which is AI-powered code editor built on vscode
 
-diff --git a/pkgs/by-name/cp/cpuinfo/package.nix b/pkgs/by-name/cp/cpuinfo/package.nix
-index 357e71fa0379..455e6f3d34e9 100644
---- a/pkgs/by-name/cp/cpuinfo/package.nix
-+++ b/pkgs/by-name/cp/cpuinfo/package.nix
-@@ -37,7 +37,11 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "USE_SYSTEM_LIBS" true)
-   ];
- 
--  doCheck = !(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
-+  # The tests check what CPU the host has and makes sure it can query information.
-+  # not all build environments may have this information availaible. And, cpuinfo may
-+  # not understand all CPUs (causing test failures such as https://github.com/pytorch/cpuinfo/issues/132)
-+  # Instead, allow building in any environment.
-+  doCheck = false;
- 
-   meta = {
-     description = "Tools and library to detect essential for performance optimization information about host CPU";
+homepage : https://codeium.com/
+
+download url : https://codeium.com/windsurf/download_linux
+
+licenses.unfree
+
+I've noticed several issues requesting this software, and I happen to need it too
+
+This PR resolves#356478, #378115,#360073, and #378115.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380286
+base-commit: 34e6fb68e5845dd3bbc9eb57e65abae043555682

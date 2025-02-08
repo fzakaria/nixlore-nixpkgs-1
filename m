@@ -1,174 +1,50 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Bradley-Cooley" <Bradley-Cooley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python313Packages.dateparser: 1.2.0 -> 1.2.1
-Date: Sat, 08 Feb 2025 17:59:34 +0000
-Message-ID: <380346.c2645878359@nixpkgs.nixlore.dev>
-In-Reply-To: <380346@nixpkgs.nixlore.dev>
-References: <380346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vscode-extensions.marus25.cortex-debug: init at 1.6.10
+Date: Sat, 08 Feb 2025 18:04:18 +0000
+Message-ID: <380416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380346#issuecomment-2645878359
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380416
+X-GitHub-Login: Bradley-Cooley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Description of Changes
+Add marus25/cortex-debug vscode extension
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Release: https://github.com/Marus/cortex-debug/releases/tag/v1.6.10
 
-Command: `nixpkgs-review pr 380346`
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [X] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 12 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- khoj
-- khoj.dist
-- krr
-- krr.dist
-- python312Packages.parsedmarc
-- python312Packages.parsedmarc.dist
-- python312Packages.prometrix
-- python312Packages.prometrix.dist
-- python313Packages.parsedmarc
-- python313Packages.parsedmarc.dist
-- python313Packages.prometrix
-- python313Packages.prometrix.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :x: 2 packages failed to build:
-
-- parsedmarc
-- parsedmarc.dist
-
-  :white_check_mark: 129 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- csvs-to-sqlite
-- csvs-to-sqlite.dist
-- gruut (python312Packages.gruut)
-- gruut.dist (python312Packages.gruut.dist)
-- home-assistant-cli
-- home-assistant-cli.dist
-- home-assistant-component-tests.gdacs
-- home-assistant-component-tests.geo_rss_events
-- home-assistant-component-tests.ign_sismologia
-- home-assistant-component-tests.qld_bushfire
-- home-assistant-component-tests.renault
-- home-assistant-component-tests.unifiprotect
-- hydrus
-- hydrus.doc
-- invoice2data
-- invoice2data.dist
-- komikku
-- lacus
-- lacus.dist
-- marge-bot
-- marge-bot.dist
-- paperless-ngx
-- python312Packages.aio-georss-client
-- python312Packages.aio-georss-client.dist
-- python312Packages.aio-georss-gdacs
-- python312Packages.aio-georss-gdacs.dist
-- python312Packages.asf-search
-- python312Packages.asf-search.dist
-- python312Packages.dateparser
-- python312Packages.dateparser.dist
-- python312Packages.georss-client
-- python312Packages.georss-client.dist
-- python312Packages.georss-generic-client
-- python312Packages.georss-generic-client.dist
-- python312Packages.georss-ign-sismologia-client
-- python312Packages.georss-ign-sismologia-client.dist
-- python312Packages.georss-ingv-centro-nazionale-terremoti-client
-- python312Packages.georss-ingv-centro-nazionale-terremoti-client.dist
-- python312Packages.georss-nrcan-earthquakes-client
-- python312Packages.georss-nrcan-earthquakes-client.dist
-- python312Packages.georss-qld-bushfire-alert-client
-- python312Packages.georss-qld-bushfire-alert-client.dist
-- python312Packages.georss-tfs-incidents-client
-- python312Packages.georss-tfs-incidents-client.dist
-- python312Packages.georss-wa-dfes-client
-- python312Packages.georss-wa-dfes-client.dist
-- python312Packages.htmldate
-- python312Packages.htmldate.dist
-- python312Packages.lacuscore
-- python312Packages.lacuscore.dist
-- python312Packages.maya
-- python312Packages.maya.dist
-- python312Packages.playwrightcapture
-- python312Packages.playwrightcapture.dist
-- python312Packages.prometheus-api-client
-- python312Packages.prometheus-api-client.dist
-- python312Packages.python-binance
-- python312Packages.python-binance.dist
-- python312Packages.renault-api
-- python312Packages.renault-api.dist
-- python312Packages.secure
-- python312Packages.secure.dist
-- python312Packages.trafilatura
-- python312Packages.trafilatura.dist
-- python312Packages.uiprotect
-- python312Packages.uiprotect.dist
-- python312Packages.wktutils
-- python312Packages.wktutils.dist
-- python313Packages.aio-georss-client
-- python313Packages.aio-georss-client.dist
-- python313Packages.aio-georss-gdacs
-- python313Packages.aio-georss-gdacs.dist
-- python313Packages.asf-search
-- python313Packages.asf-search.dist
-- python313Packages.dateparser
-- python313Packages.dateparser.dist
-- python313Packages.georss-client
-- python313Packages.georss-client.dist
-- python313Packages.georss-generic-client
-- python313Packages.georss-generic-client.dist
-- python313Packages.georss-ign-sismologia-client
-- python313Packages.georss-ign-sismologia-client.dist
-- python313Packages.georss-ingv-centro-nazionale-terremoti-client
-- python313Packages.georss-ingv-centro-nazionale-terremoti-client.dist
-- python313Packages.georss-nrcan-earthquakes-client
-- python313Packages.georss-nrcan-earthquakes-client.dist
-- python313Packages.georss-qld-bushfire-alert-client
-- python313Packages.georss-qld-bushfire-alert-client.dist
-- python313Packages.georss-tfs-incidents-client
-- python313Packages.georss-tfs-incidents-client.dist
-- python313Packages.georss-wa-dfes-client
-- python313Packages.georss-wa-dfes-client.dist
-- python313Packages.gruut
-- python313Packages.gruut.dist
-- python313Packages.htmldate
-- python313Packages.htmldate.dist
-- python313Packages.lacuscore
-- python313Packages.lacuscore.dist
-- python313Packages.maya
-- python313Packages.maya.dist
-- python313Packages.playwrightcapture
-- python313Packages.playwrightcapture.dist
-- python313Packages.prometheus-api-client
-- python313Packages.prometheus-api-client.dist
-- python313Packages.python-binance
-- python313Packages.python-binance.dist
-- python313Packages.renault-api
-- python313Packages.renault-api.dist
-- python313Packages.secure
-- python313Packages.secure.dist
-- python313Packages.trafilatura
-- python313Packages.trafilatura.dist
-- python313Packages.uiprotect
-- python313Packages.uiprotect.dist
-- python313Packages.wktutils
-- python313Packages.wktutils.dist
-- tts
-- tts.dist
-- undertime
-- undertime.dist
-- unifi-protect-backup
-- unifi-protect-backup.dist
-- weblate
-- weblate.dist
-- weblate.static
-- webmacs
-- webmacs.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380416
+base-commit: 19ad225139764181948ab0234e988f69aeeb23c1

@@ -1,30 +1,26 @@
 From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] gpu-screen-recorder{,-gtk}: add passthru.updateScript, update
-Date: Sat, 08 Feb 2025 16:47:56 +0000
-Message-ID: <367552.rc1947896060@nixpkgs.nixlore.dev>
-In-Reply-To: <367552.patch.110d7b29b302@nixpkgs.nixlore.dev>
-References: <367552@nixpkgs.nixlore.dev> <367552.patch.110d7b29b302@nixpkgs.nixlore.dev>
+Date: Sat, 08 Feb 2025 16:51:58 +0000
+Message-ID: <367552.rc1947899082@nixpkgs.nixlore.dev>
+In-Reply-To: <367552.patch.6fe3a6135eb9@nixpkgs.nixlore.dev>
+References: <367552@nixpkgs.nixlore.dev> <367552.patch.6fe3a6135eb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367552#discussion_r1947896060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367552#discussion_r1947899082
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gp/gpu-screen-recorder-gtk/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-gtk/package.nix
-> @@ -19,19 +19,19 @@
-> [...]
-> +  version = "5.1.2";
+> diff --git a/pkgs/by-name/gp/gpu-screen-recorder/package.nix b/pkgs/by-name/gp/gpu-screen-recorder/package.nix
+> @@ -68,6 +68,11 @@ stdenv.mkDerivation (finalAttrs: {
+>      (lib.mesonBool "nvidia_suspend_fix" false)
+>    ];
 >  
-> -  src = fetchurl {
-> -    url = "https://dec05eba.com/snapshot/gpu-screen-recorder-gtk.git.${finalAttrs.version}.tar.gz";
-> -    hash = "sha256-uXbiuA1XPWZVwQGLh47rKzCZSEUEPWqYALqMuCGA7do=";
-> +  src = fetchgit {
-> +    url = "https://repo.dec05eba.com/${pname}";
-> +    rev = version;
+> +  postPatch = ''
+> +    substituteInPlace extra/gpu-screen-recorder.service \
+> +      --replace-fail "ExecStart=gpu-screen-recorder" "ExecStart=$out/bin/gpu-screen-recorder"
+> +  '';
+> +
 
-```suggestion
-    tag = version;
-```
-https://github.com/NixOS/nixpkgs/pull/355973
+This change is included in the [by-name commit](https://github.com/NixOS/nixpkgs/pull/367552/commits/1c3fd94fd1e0e10b73fa636293330d38812026f1)

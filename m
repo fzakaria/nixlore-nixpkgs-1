@@ -1,42 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.azure-mgmt-storage: 21.2.1 -> 22.0.0
-Date: Sat, 08 Feb 2025 12:29:55 +0000
-Message-ID: <380343.patch.3d37a547f26a@nixpkgs.nixlore.dev>
-In-Reply-To: <380343@nixpkgs.nixlore.dev>
-References: <380343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unciv: 4.15.8 -> 4.15.9-patch1
+Date: Sat, 08 Feb 2025 12:31:27 +0000
+Message-ID: <380247.r2603651189@nixpkgs.nixlore.dev>
+In-Reply-To: <380247@nixpkgs.nixlore.dev>
+References: <380247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380343/commits/3d37a547f26af0ad2bdab2ddfc282dccafc7fcfc
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380247#pullrequestreview-2603651189
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-storage_22.0.0/sdk/storage/azure-mgmt-storage/CHANGELOG.md
----
- .../python-modules/azure-mgmt-storage/default.nix          | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-storage/default.nix b/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-index 1349ea2c4c24..400d15771baa 100644
---- a/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-@@ -11,14 +11,15 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-storage";
--  version = "21.2.1";
-+  version = "22.0.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-UDp/+cMSVAkrBlZEX1cov9/aLQnUaoLpcBnqqaHs7GQ=";
-+    pname = "azure_mgmt_storage";
-+    inherit version;
-+    hash = "sha256-9npGgbcVt5uDDln07+1v2s0sJizoYiJvbMXO+FIpa3A=";
-   };
- 
-   build-system = [ setuptools ];
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380247`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- unciv
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- unciv
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- unciv
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- unciv
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>

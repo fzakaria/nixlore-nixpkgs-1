@@ -1,22 +1,20 @@
 From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] haskellPackages: fixes for pkgsCross.ucrt64
-Date: Sat, 08 Feb 2025 03:49:29 +0000
-Message-ID: <357744.rc1947456445@nixpkgs.nixlore.dev>
-In-Reply-To: <357744.rc1851225790@nixpkgs.nixlore.dev>
-References: <357744@nixpkgs.nixlore.dev> <357744.rc1851225790@nixpkgs.nixlore.dev>
+Date: Sat, 08 Feb 2025 03:52:39 +0000
+Message-ID: <357744.c2644481473@nixpkgs.nixlore.dev>
+In-Reply-To: <357744@nixpkgs.nixlore.dev>
+References: <357744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357744#discussion_r1947456445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357744#issuecomment-2644481473
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-> @@ -109,6 +109,7 @@
->          # they seem to lead to `too many sections` errors when building base for
->          # profiling.
->          ++ lib.optionals (!stdenv.targetPlatform.isWindows) [ "split_sections" ]
-> +        ++ lib.optionals stdenv.targetPlatform.isWindows [ "no_split_sections" ]
+This no longer works with 9.10 due to toolchain upgrades, and would need a good deal of backporting on our end to fix. On the plus side, 9.12 now builds to the same level 9.10 did when PR was first opened.
+That is, TH doesn't work and executables fail to build, but rest seems fine.
 
-Done
+> Consider updating release-cross.nix to build ucrt including haskell stuff!
+
+9.12 only is fine?

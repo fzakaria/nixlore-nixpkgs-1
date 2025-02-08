@@ -1,15 +1,15 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: lldb_19
-Date: Sat, 08 Feb 2025 23:37:26 +0000
-Message-ID: <380196.c2645983335@nixpkgs.nixlore.dev>
-In-Reply-To: <380196@nixpkgs.nixlore.dev>
-References: <380196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.pyannote-audio: 3.1.1 -> 3.1.2; python312Packages.gpytorch: 1.13 -> 1.14; python312Packages.botorch: 0.12.0 -> 0.13.0: python312Packages.optuna: 4.1.0 -> 4.2.0
+Date: Sat, 08 Feb 2025 23:38:16 +0000
+Message-ID: <380409.closed.1739057896@nixpkgs.nixlore.dev>
+In-Reply-To: <380409@nixpkgs.nixlore.dev>
+References: <380409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380196#issuecomment-2645983335
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380409
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess it didn't cause enough build failures to be noticed :/
+Closed without merging.

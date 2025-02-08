@@ -1,27 +1,44 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Improve gradle section
-Date: Sat, 08 Feb 2025 12:59:18 +0000
-Message-ID: <380165.rc1947764270@nixpkgs.nixlore.dev>
-In-Reply-To: <380165.patch.7cf1e81bf127@nixpkgs.nixlore.dev>
-References: <380165@nixpkgs.nixlore.dev> <380165.patch.7cf1e81bf127@nixpkgs.nixlore.dev>
+Subject: libcryptopp.pc missing from cryptopp output
+Date: Sat, 08 Feb 2025 13:01:56 +0000
+Message-ID: <380355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380165#discussion_r1947764270
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380355
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/gradle.section.md b/doc/languages-frameworks/gradle.section.md
-> @@ -65,53 +65,24 @@ path printed by `nix-build`).
-> [...]
->    mitmCache = gradle.fetchDeps {
-> -    pkg = pdftk;
-> +    pkg = finalAttrs.finalPackage;
->      data = ./deps.json;
->    };
->  })
->  ```
-> -This allows you to `override` any arguments of the `pkg` used for
+The `cryptopp` package [asks for the `libcryptopp.pc` pkg-config file to be built](https://github.com/NixOS/nixpkgs/blob/f5a32fa27df91dfc4b762671a0e0a859a8a0058f/pkgs/by-name/cr/cryptopp/package.nix#L41C84-L41C98), but it does not appear in the output:
+```
+$ tree result
+result
+└── lib
+    ├── libcryptopp.so -> libcryptopp.so.8.9.0
+    ├── libcryptopp.so.8 -> libcryptopp.so.8.9.0
+    └── libcryptopp.so.8.9.0
+```
 
-While I don't strongly oppose the change, the previous way *does* allow you to override arguments using for the update script, so I think `finalPackage` should replace the second option rather than both options.
+
+**Nixpkgs version**
+
+Unstable
+
+**Steps to reproduce**
+1. Build `libcryptopp`
+
+**System metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.13.0, NixOS, 25.05 (Warbler), 25.05.20250129.9d3ae80`
+ - multi-user?: `yes`
+ - sandbox: `relaxed`
+ - version: `nix-env (Nix) 2.24.12`
+ - channels(lunik1): `""`
+ - nixpkgs: `/nix/store/pgg4vm83q0kr4hxzcwhdgdiv2yfnh3dw-source`
+
+**Notify maintainers**
+@c0bw3b
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/380355

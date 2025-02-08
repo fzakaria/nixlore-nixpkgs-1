@@ -1,15 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "hanckmann" <hanckmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.pyannote-audio: 3.1.1 -> 3.1.2; python312Packages.gpytorch: 1.13 -> 1.14; python312Packages.botorch: 0.12.0 -> 0.13.0: python312Packages.optuna: 4.1.0 -> 4.2.0
-Date: Sat, 08 Feb 2025 18:25:30 +0000
-Message-ID: <380409.c2645892181@nixpkgs.nixlore.dev>
-In-Reply-To: <380409@nixpkgs.nixlore.dev>
-References: <380409@nixpkgs.nixlore.dev>
+Subject: calibre-web: forced location of appData
+Date: Sat, 08 Feb 2025 18:28:52 +0000
+Message-ID: <380421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380409#issuecomment-2645892181
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380421
+X-GitHub-Login: hanckmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh, that looks wrong. Will investigate after dinner.
+To improve reproducability of my system, I want to store service/application data to my data disk (versus my OS disk).
+
+I usually update the path to dataDir. However, the dataDir for calibre-web is force to be a subfolder of `/var/lib`.
+
+This is documented in the settings
+```
+Name: services.calibre-web.dataDir
+Description: The directory below /var/lib where Calibre-Web stores its data.
+```
+This severely limits the adjustability of the application. I propose the default value of this variable to be `/var/lib/calibre-web` and to allow an absolute path to any folder as an alternative.
+
+Maintainer: [Pavel Borzenkov](https://github.com/pborzenkov) <[pavel@borzenkov.net](mailto:pavel@borzenkov.net)>
+@pborzenkov
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/380421

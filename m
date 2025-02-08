@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etesync-dav: 0.33.6 -> 0.34.0
-Date: Sat, 08 Feb 2025 15:02:20 +0000
-Message-ID: <379918.merged.1739026940@nixpkgs.nixlore.dev>
-In-Reply-To: <379918@nixpkgs.nixlore.dev>
-References: <379918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpt-cli: init at 0.3.2
+Date: Sat, 08 Feb 2025 15:02:25 +0000
+Message-ID: <379989.rc1947840290@nixpkgs.nixlore.dev>
+In-Reply-To: <379989.patch.49e018f37847@nixpkgs.nixlore.dev>
+References: <379989@nixpkgs.nixlore.dev> <379989.patch.49e018f37847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379918
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379989#discussion_r1947840290
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b1dd04c0f97f39c5fa3ec81541b01b704a3ff7f.
+> diff --git a/pkgs/by-name/gp/gpt-cli/package.nix b/pkgs/by-name/gp/gpt-cli/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +
+> +  SHELL = "${stdenv.shell}";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "kharvd";
+> +    repo = "gpt-cli";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-Zmqhdh+XMvJ3bhW+qkQOJT3nf+8luv7aJGW6xJSPuns=";
+
+should be `hash = "sha256-Zmqhdh+XMvJ3bhW+qkQOJT3nf+8luv7aJGW6xJSPuns="`

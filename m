@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv, cmake: drop `--oldincludedir`
-Date: Sat, 08 Feb 2025 16:51:07 +0000
-Message-ID: <380400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv, cmake: drop `--oldincludedir`
+Date: Sat, 08 Feb 2025 16:51:08 +0000
+Message-ID: <380400.patch.fe5e11faed62@nixpkgs.nixlore.dev>
+In-Reply-To: <380400@nixpkgs.nixlore.dev>
+References: <380400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380400/commits/fe5e11faed6241aacf7220436088789287507494
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,41 +17,39 @@ Without the change the build of upcoming `sqlite-3.49.0` will fail as:
     > Error: Unknown option --oldincludedir
     > Try: 'configure --help' for options
 
-Looking at https://www.gnu.org/prep/standards/html_node/Directory-Variables.html it feels like it's something that predates gcc and it should be an alias to `--includedir=`.
+Looking at https://www.gnu.org/prep/standards/html_node/Directory-Variables.html
+it feels like it's something that predates gcc and
+it should be an alias to `--includedir=`.
 
 Let's just drop the setting of `--oldincludedir=`
 (and `cmake` equivalent).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/setup-hooks/multiple-outputs.sh | 2 +-
+ pkgs/by-name/cm/cmake/setup-hook.sh                | 1 -
+ 2 files changed, 1 insertion(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380400
-base-commit: 0cd8ae654bf539226bf1faf60761d55ede9a8ba4
+diff --git a/pkgs/build-support/setup-hooks/multiple-outputs.sh b/pkgs/build-support/setup-hooks/multiple-outputs.sh
+index 45096d833b42..cc3ab4816fa2 100644
+--- a/pkgs/build-support/setup-hooks/multiple-outputs.sh
++++ b/pkgs/build-support/setup-hooks/multiple-outputs.sh
+@@ -85,7 +85,7 @@ _multioutConfig() {
+ 
+     prependToVar configureFlags \
+         --bindir="${!outputBin}"/bin --sbindir="${!outputBin}"/sbin \
+-        --includedir="${!outputInclude}"/include --oldincludedir="${!outputInclude}"/include \
++        --includedir="${!outputInclude}"/include \
+         --mandir="${!outputMan}"/share/man --infodir="${!outputInfo}"/share/info \
+         --docdir="${!outputDoc}"/share/doc/"${shareDocName}" \
+         --libdir="${!outputLib}"/lib --libexecdir="${!outputLib}"/libexec \
+diff --git a/pkgs/by-name/cm/cmake/setup-hook.sh b/pkgs/by-name/cm/cmake/setup-hook.sh
+index 3df8b9bd986b..f9db8f0919ac 100755
+--- a/pkgs/by-name/cm/cmake/setup-hook.sh
++++ b/pkgs/by-name/cm/cmake/setup-hook.sh
+@@ -93,7 +93,6 @@ cmakeConfigurePhase() {
+     prependToVar cmakeFlags "-DCMAKE_INSTALL_BINDIR=${!outputBin}/bin"
+     prependToVar cmakeFlags "-DCMAKE_INSTALL_SBINDIR=${!outputBin}/sbin"
+     prependToVar cmakeFlags "-DCMAKE_INSTALL_INCLUDEDIR=${!outputInclude}/include"
+-    prependToVar cmakeFlags "-DCMAKE_INSTALL_OLDINCLUDEDIR=${!outputInclude}/include"
+     prependToVar cmakeFlags "-DCMAKE_INSTALL_MANDIR=${!outputMan}/share/man"
+     prependToVar cmakeFlags "-DCMAKE_INSTALL_INFODIR=${!outputInfo}/share/info"
+     prependToVar cmakeFlags "-DCMAKE_INSTALL_DOCDIR=${!outputDoc}/share/doc/${shareDocName}"

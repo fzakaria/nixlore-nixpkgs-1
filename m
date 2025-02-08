@@ -1,29 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/mobilizon: update nginx config, mobilizon: fix media proxy
-Date: Sat, 08 Feb 2025 20:47:57 +0000
-Message-ID: <374273.rc1947945801@nixpkgs.nixlore.dev>
-In-Reply-To: <374273.patch.92dfde3dd8ab@nixpkgs.nixlore.dev>
-References: <374273@nixpkgs.nixlore.dev> <374273.patch.92dfde3dd8ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tzupdate: report timezone being set in journal
+Date: Sat, 08 Feb 2025 20:49:02 +0000
+Message-ID: <374485.rc1947945982@nixpkgs.nixlore.dev>
+In-Reply-To: <374485.rc1943661413@nixpkgs.nixlore.dev>
+References: <374485@nixpkgs.nixlore.dev> <374485.rc1943661413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374273#discussion_r1947945801
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374485#discussion_r1947945982
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mobilizon.nix b/nixos/modules/services/web-apps/mobilizon.nix
-> @@ -424,34 +432,35 @@ in
-> [...]
-> -              add_header Cache-Control "public, max-age=31536000, immutable";
-> +              add_header Cache-Control "public, max-age=31536000, s-maxage=31536000, immutable";
->              '';
->            };
->            locations."~ ^/(media|proxy)" = {
->              inherit proxyPass;
-> +            recommendedProxySettings = true;
-> +            # Combinaton of HTTP/1.1 and disabled request buffering is
+> diff --git a/nixos/modules/services/misc/tzupdate.nix b/nixos/modules/services/misc/tzupdate.nix
+> @@ -28,7 +28,12 @@ in {
+>        wants = [ "network-online.target" ];
+>        after = [ "network-online.target" ];
+>        script = ''
+> -        timedatectl set-timezone "$(${lib.getExe pkgs.tzupdate} --print-only)"
+> +        set -uo pipefail
 
-```suggestion
-            # Combination of HTTP/1.1 and disabled request buffering is
-```
+> It looks like there are no pipes in this script, so `pipefail` should be unnecessary.
+
+Thanks you are right! I thought that pipefail is relevant for `$(tzupdate --print-only)` subshells too, but apparently I was wrong.

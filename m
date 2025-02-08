@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] nixos/restic: add progressFps option
-Date: Sat, 08 Feb 2025 21:09:11 +0000
-Message-ID: <379421.merged.1739048951@nixpkgs.nixlore.dev>
-In-Reply-To: <379421@nixpkgs.nixlore.dev>
-References: <379421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang_26: 26.2.5.6 -> 26.2.5.7
+Date: Sat, 08 Feb 2025 21:22:16 +0000
+Message-ID: <379385.merged.1739049736@nixpkgs.nixlore.dev>
+In-Reply-To: <379385@nixpkgs.nixlore.dev>
+References: <379385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379421
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379385
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 68c8e78a4eaf35c6f0948b50348fbc0bfedeac6c.
+Merged into master as 9d23d740aad4e1f94ba163b78fa9299b5340e887.

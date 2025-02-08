@@ -1,50 +1,39 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-python.mypy-type-checker: do not set default `mypy` path
-Date: Sat, 08 Feb 2025 12:16:34 +0000
-Message-ID: <380338.patch.1004b767a493@nixpkgs.nixlore.dev>
-In-Reply-To: <380338@nixpkgs.nixlore.dev>
-References: <380338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.boto3-stubs: 1.36.15 -> 1.36.16, python313Packages.botocore-stubs: 1.36.15 -> 1.36.16
+Date: Sat, 08 Feb 2025 12:17:10 +0000
+Message-ID: <380335.c2645310828@nixpkgs.nixlore.dev>
+In-Reply-To: <380335@nixpkgs.nixlore.dev>
+References: <380335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380338/commits/1004b767a493b32b439401d207075eb88e3baca1
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380335#issuecomment-2645310828
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ms-python.mypy-type-checker/default.nix        | 14 --------------
- 1 file changed, 14 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.mypy-type-checker/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.mypy-type-checker/default.nix
-index 6119ebca6c6e..67f045c70787 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-python.mypy-type-checker/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-python.mypy-type-checker/default.nix
-@@ -1,9 +1,6 @@
- {
-   lib,
-   vscode-utils,
--  mypy,
--  jq,
--  moreutils,
- }:
- 
- vscode-utils.buildVscodeMarketplaceExtension {
-@@ -14,17 +11,6 @@ vscode-utils.buildVscodeMarketplaceExtension {
-     hash = "sha256-boKUxLOAgQJP13zX/NMhg1MtcrPVQJt5gLbxI7gVSu4=";
-   };
- 
--  buildInputs = [ mypy ];
--
--  nativeBuildInputs = [
--    jq
--    moreutils
--  ];
--
--  postInstall = ''
--    jq '.contributes.configuration.properties."mypy-type-checker.path".default = "${lib.getExe mypy}"' $out/$installPrefix/package.json | sponge $out/$installPrefix/package.json
--  '';
--
-   meta = {
-     changelog = "https://github.com/microsoft/vscode-mypy/releases";
-     description = "VSCode extension for type checking support for Python files using Mypy";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380335`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.botocore-stubs
+- python313Packages.botocore-stubs.dist
+- python313Packages.types-aiobotocore
+- python313Packages.types-aiobotocore.dist

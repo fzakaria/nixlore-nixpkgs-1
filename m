@@ -1,26 +1,26 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "js6pak" <js6pak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] gpu-screen-recorder{,-gtk}: add passthru.updateScript, update
-Date: Sat, 08 Feb 2025 16:51:58 +0000
-Message-ID: <367552.rc1947899082@nixpkgs.nixlore.dev>
-In-Reply-To: <367552.patch.6fe3a6135eb9@nixpkgs.nixlore.dev>
-References: <367552@nixpkgs.nixlore.dev> <367552.patch.6fe3a6135eb9@nixpkgs.nixlore.dev>
+Date: Sat, 08 Feb 2025 19:15:09 +0000
+Message-ID: <367552.rc1947932180@nixpkgs.nixlore.dev>
+In-Reply-To: <367552.rc1947894088@nixpkgs.nixlore.dev>
+References: <367552@nixpkgs.nixlore.dev> <367552.rc1947894088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367552#discussion_r1947899082
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367552#discussion_r1947932180
+X-GitHub-Login: js6pak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gp/gpu-screen-recorder/package.nix b/pkgs/by-name/gp/gpu-screen-recorder/package.nix
-> @@ -68,6 +68,11 @@ stdenv.mkDerivation (finalAttrs: {
->      (lib.mesonBool "nvidia_suspend_fix" false)
->    ];
+> diff --git a/pkgs/by-name/gp/gpu-screen-recorder-gtk/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-gtk/package.nix
+> @@ -19,19 +19,19 @@
+>    wayland,
+>    wrapGAppsHook3,
+>    wrapperDir ? "/run/wrappers/bin",
+> +  gitUpdater,
+>  }:
 >  
-> +  postPatch = ''
-> +    substituteInPlace extra/gpu-screen-recorder.service \
-> +      --replace-fail "ExecStart=gpu-screen-recorder" "ExecStart=$out/bin/gpu-screen-recorder"
-> +  '';
-> +
+> -stdenv.mkDerivation (finalAttrs: {
+> +stdenv.mkDerivation rec {
 
-This change is included in the [by-name commit](https://github.com/NixOS/nixpkgs/pull/367552/commits/1c3fd94fd1e0e10b73fa636293330d38812026f1)
+Using `finalAttrs` instead of `rec` for `version` here would lead to #310373. I don't think there is a consensus on the best solution, but `rec` works fine here.

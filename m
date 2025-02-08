@@ -1,31 +1,106 @@
 From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] doc: add services.umami to 25.11 release notes
-Date: Sat, 08 Feb 2025 01:05:28 +0000
-Message-ID: <380249.patch.5d6b6bad55de@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests/umami: init
+Date: Sat, 08 Feb 2025 01:05:29 +0000
+Message-ID: <380249.patch.35b5939fee8e@nixpkgs.nixlore.dev>
 In-Reply-To: <380249@nixpkgs.nixlore.dev>
 References: <380249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380249/commits/5d6b6bad55de551f493d211b973822841e8ef69e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380249/commits/35b5939fee8e27e6253afea0e51cd9fdcb02aca0
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2511.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/tests/all-tests.nix         |  1 +
+ nixos/tests/web-apps/umami.nix    | 45 +++++++++++++++++++++++++++++++
+ pkgs/by-name/um/umami/package.nix |  4 +++
+ 3 files changed, 50 insertions(+)
+ create mode 100644 nixos/tests/web-apps/umami.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index 588eff3b51b5..e92d82e69214 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -23,6 +23,8 @@
- 
- - [Fediwall](https://fediwall.social), a web application for live displaying toots from mastodon, inspired by mastowall. Available as [services.fediwall](#opt-services.fediwall.enable).
- 
-+- [umami](https://github.com/umami-software/umami), a simple, fast, privacy-focused alternative to Google Analytics. Available with [services.umami](#opt-services.umami.enable).
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index fd7caf0bacf6..85088c6b29a9 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1489,6 +1489,7 @@ in
+   ucarp = runTest ./ucarp.nix;
+   udisks2 = runTest ./udisks2.nix;
+   ulogd = runTest ./ulogd/ulogd.nix;
++  umami = runTest ./web-apps/umami.nix;
+   umurmur = runTest ./umurmur.nix;
+   unbound = runTest ./unbound.nix;
+   unifi = runTest ./unifi.nix;
+diff --git a/nixos/tests/web-apps/umami.nix b/nixos/tests/web-apps/umami.nix
+new file mode 100644
+index 000000000000..6004ae68226b
+--- /dev/null
++++ b/nixos/tests/web-apps/umami.nix
+@@ -0,0 +1,45 @@
++{ lib, ... }:
++{
++  name = "umami-nixos";
 +
- - [FileBrowser](https://filebrowser.org/), a web application for managing and sharing files. Available as [services.filebrowser](#opt-services.filebrowser.enable).
++  meta.maintainers = with lib.maintainers; [ diogotcorreia ];
++
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      services.umami = {
++        enable = true;
++        settings = {
++          APP_SECRET = "very_secret";
++        };
++      };
++    };
++
++  testScript = ''
++    import json
++
++    machine.wait_for_unit("umami.service")
++
++    machine.wait_for_open_port(3000)
++    machine.succeed("curl --fail http://localhost:3000/")
++    machine.succeed("curl --fail http://localhost:3000/script.js")
++
++    res = machine.succeed("""
++      curl -f --json '{ "username": "admin", "password": "umami" }' http://localhost:3000/api/auth/login
++    """)
++    token = json.loads(res)['token']
++
++    res = machine.succeed("""
++      curl -f -H 'Authorization: Bearer %s' --json '{ "domain": "localhost", "name": "Test" }' http://localhost:3000/api/websites
++    """ % token)
++    print(res)
++    websiteId = json.loads(res)['id']
++
++    res = machine.succeed("""
++      curl -f -H 'Authorization: Bearer %s' http://localhost:3000/api/websites/%s
++    """ % (token, websiteId))
++    website = json.loads(res)
++    assert website["name"] == "Test"
++    assert website["domain"] == "localhost"
++  '';
++}
+diff --git a/pkgs/by-name/um/umami/package.nix b/pkgs/by-name/um/umami/package.nix
+index 1827473b1a52..bcbc6140f01b 100644
+--- a/pkgs/by-name/um/umami/package.nix
++++ b/pkgs/by-name/um/umami/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   fetchurl,
+   makeWrapper,
++  nixosTests,
+   nodejs,
+   pnpm_10,
+   prisma-engines,
+@@ -174,6 +175,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   '';
  
- - Options under [networking.getaddrinfo](#opt-networking.getaddrinfo.enable) are now allowed to declaratively configure address selection and sorting behavior of `getaddrinfo` in dual-stack networks.
+   passthru = {
++    tests = {
++      inherit (nixosTests) umami;
++    };
+     inherit
+       sources
+       geocities

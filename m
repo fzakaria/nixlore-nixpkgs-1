@@ -1,15 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.help2man: fix build
-Date: Sat, 08 Feb 2025 02:00:45 +0000
-Message-ID: <376919.closed.1738980045@nixpkgs.nixlore.dev>
-In-Reply-To: <376919@nixpkgs.nixlore.dev>
-References: <376919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xz: 5.6.3 -> 5.6.4
+Date: Sat, 08 Feb 2025 09:31:37 +0000
+Message-ID: <376901.c2644746836@nixpkgs.nixlore.dev>
+In-Reply-To: <376901@nixpkgs.nixlore.dev>
+References: <376901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376919
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376901#issuecomment-2644746836
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Doesn't look really relevant to us, but why not.

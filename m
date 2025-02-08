@@ -1,55 +1,48 @@
 From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fplll: 5.4.5 -> 5.5.0
-Date: Sat, 08 Feb 2025 14:51:28 +0000
-Message-ID: <380381.patch.21382d8a87c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.fpylll: remove obsolete patches
+Date: Sat, 08 Feb 2025 14:51:29 +0000
+Message-ID: <380381.patch.e686fefbe05a@nixpkgs.nixlore.dev>
 In-Reply-To: <380381@nixpkgs.nixlore.dev>
 References: <380381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380381/commits/21382d8a87c459b4a2f4715db186f855f75d840c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380381/commits/e686fefbe05a951b068ccbe11c56416e2b487a87
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/fplll/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/fpylll/default.nix | 12 ------------
+ 1 file changed, 12 deletions(-)
 
-diff --git a/pkgs/development/libraries/fplll/default.nix b/pkgs/development/libraries/fplll/default.nix
-index aa27ad68e4f2..b00ba47bbe29 100644
---- a/pkgs/development/libraries/fplll/default.nix
-+++ b/pkgs/development/libraries/fplll/default.nix
+diff --git a/pkgs/development/python-modules/fpylll/default.nix b/pkgs/development/python-modules/fpylll/default.nix
+index b23a1ce96c2f..30c8db5b0ebc 100644
+--- a/pkgs/development/python-modules/fpylll/default.nix
++++ b/pkgs/development/python-modules/fpylll/default.nix
 @@ -2,7 +2,6 @@
    lib,
-   stdenv,
    fetchFromGitHub,
+   buildPythonPackage,
 -  fetchpatch,
-   pkg-config,
-   gettext,
-   autoreconfHook,
-@@ -12,22 +11,15 @@
  
- stdenv.mkDerivation rec {
-   pname = "fplll";
--  version = "5.4.5";
-+  version = "5.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "fplll";
-     repo = "fplll";
-     rev = version;
--    sha256 = "sha256-taSS7jpVyjVfNe6kSuUDXMD2PgKmtG64V5MjZyQzorI=";
-+    sha256 = "sha256-WvjXaCnUMioSmLlWmLV673mhRjnF+8DU9MqgUmBgaFQ=";
+   # build-system
+   cysignals,
+@@ -35,17 +34,6 @@ buildPythonPackage rec {
+     hash = "sha256-3+DXfCUuHQG+VSzJGEPa8qP6oxC+nngMa44XyFCJAVY=";
    };
  
 -  patches = [
 -    (fetchpatch {
--      url = "https://github.com/fplll/fplll/commit/317cf70893eebfb2625da12e5377189908c36240.diff";
--      sha256 = "sha256-GbYSolBgv/he4QzjuRFdg93wHJABVHvA9x3PjpJTSRE=";
+-      url = "https://github.com/fplll/fpylll/commit/fc432b21fa7e4b9891f5b761b3539989eb958f2b.diff";
+-      hash = "sha256-+UidQ5xnlmjeVeVvR4J2zDzAuXP5LUPXCh4RP4o9oGA=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/fplll/fpylll/commit/cece9c9b182dc3ac2c9121549cb427ccf4c4a9fe.diff";
+-      hash = "sha256-epJb8gorQ7gEEylZ2yZFdM9+EZ4ys9mUUUPiJ2D0VOM=";
 -    })
 -  ];
 -
    nativeBuildInputs = [
-     pkg-config
-     gettext
+     cython
+     cysignals

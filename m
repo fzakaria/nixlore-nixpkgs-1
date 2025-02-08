@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruler: 2.4.1 -> 2.5.0
-Date: Sun, 08 Dec 2024 12:45:17 +0000
-Message-ID: <267715.closed.1733661917@nixpkgs.nixlore.dev>
-In-Reply-To: <267715@nixpkgs.nixlore.dev>
-References: <267715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.nerdy-nvim: init at unstable 2023-10-09
+Date: Sat, 08 Feb 2025 01:34:23 +0000
+Message-ID: <267655.c2644413149@nixpkgs.nixlore.dev>
+In-Reply-To: <267655@nixpkgs.nixlore.dev>
+References: <267655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267715
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267655#issuecomment-2644413149
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing due to lack of response. Feel free to create a new PR if this is still relevant to you.

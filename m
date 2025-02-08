@@ -1,49 +1,42 @@
-From: "Rhys-T" <Rhys-T@users.noreply.github.com>
+From: "Rhys-T" <108157737+Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] timidity: fix symlink permissions for Darwin build
-Date: Sat, 08 Feb 2025 19:51:16 +0000
-Message-ID: <380440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] timidity: fix symlink permissions for Darwin build
+Date: Sat, 08 Feb 2025 19:51:17 +0000
+Message-ID: <380440.patch.fa3ebc5a7d2c@nixpkgs.nixlore.dev>
+In-Reply-To: <380440@nixpkgs.nixlore.dev>
+References: <380440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380440/commits/fa3ebc5a7d2cc6eb67bd4882b0443fbddf81c0fc
 X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All but one of the symlinks in the instruments.tar.gz tarball have their permissions set to 0000. This causes noBrokenSymlinks to fail silently at readlink on systems like Darwin/macOS that actually care about symlink permissions. It also seems to be the reason that turning on `dontRewriteSymlinks` on Darwin was necessary.
+All but one of the symlinks in the instruments.tar.gz tarball have their
+permissions set to 0000. This causes noBrokenSymlinks to fail silently
+at readlink on systems like Darwin/macOS that actually care about
+symlink permissions. It also seems to be the reason that turning on
+`dontRewriteSymlinks` on Darwin was necessary.
 
 Resolves #380436.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/timidity/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380440
-base-commit: b9a5b64696182df8fad30bcd76e4d2864704c65c
+diff --git a/pkgs/tools/misc/timidity/default.nix b/pkgs/tools/misc/timidity/default.nix
+index a624efc23759..c139d741fab2 100644
+--- a/pkgs/tools/misc/timidity/default.nix
++++ b/pkgs/tools/misc/timidity/default.nix
+@@ -114,9 +114,10 @@ stdenv.mkDerivation rec {
+     cp ${./timidity.cfg} $out/share/timidity/timidity.cfg
+     substituteAllInPlace $out/share/timidity/timidity.cfg
+     tar --strip-components=1 -xf $instruments -C $out/share/timidity/
++    # All but one of the symlinks in the instruments tarball have their permissions set to 0000.
++    # This causes problems on systems like Darwin that actually use symlink permissions.
++    chmod -Rh u+rwX $out/share/timidity/
+   '';
+-  # This fixup step is unnecessary and fails on Darwin
+-  dontRewriteSymlinks = stdenv.hostPlatform.isDarwin;
+ 
+   passthru.tests = nixosTests.timidity;
+ 

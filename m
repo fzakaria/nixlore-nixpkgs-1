@@ -1,15 +1,15 @@
-From: "joyanhui" <joyanhui@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] add Package code-editor windsurf ( AI-powered code editor built on vscode)
-Date: Sat, 08 Feb 2025 07:45:50 +0000
-Message-ID: <380286.closed.1739000750@nixpkgs.nixlore.dev>
-In-Reply-To: <380286@nixpkgs.nixlore.dev>
-References: <380286@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: bitwarden-cli and swagger-cli (nodejs: noBrokenSymlinks)
+Date: Sat, 08 Feb 2025 07:49:00 +0000
+Message-ID: <380227.c2644611521@nixpkgs.nixlore.dev>
+In-Reply-To: <380227@nixpkgs.nixlore.dev>
+References: <380227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380286
-X-GitHub-Login: joyanhui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380227#issuecomment-2644611521
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Trilium is fixed in the update PR

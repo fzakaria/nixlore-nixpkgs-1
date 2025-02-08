@@ -1,35 +1,63 @@
 From: "joyanhui" <joyanhui@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Add maintainer for code-windsurf package
-Date: Sat, 08 Feb 2025 07:02:49 +0000
-Message-ID: <380284.patch.28cbe80142fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Add code-windsurf package
+Date: Sat, 08 Feb 2025 07:02:50 +0000
+Message-ID: <380284.patch.cbccc3ed785b@nixpkgs.nixlore.dev>
 In-Reply-To: <380284@nixpkgs.nixlore.dev>
 References: <380284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380284/commits/28cbe80142fb32d8c34c1128bf17c6cf72a2e225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380284/commits/cbccc3ed785b016e8af024cc2d344c593eb09824
 X-GitHub-Login: joyanhui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/co/code-windsurf/package.nix | 38 +++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/co/code-windsurf/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d37138e2b3ee..1e6ff73aa1ae 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11432,6 +11432,12 @@
-     githubId = 3170771;
-     name = "Jo Vandeginste";
-   };
-+  joyanhui = {
-+    email = "leiyanhui@gmail.com";
-+    github = "joyanhui";
-+    githubId = 40133116;
-+    name = "Lei Yanhui";
+diff --git a/pkgs/by-name/co/code-windsurf/package.nix b/pkgs/by-name/co/code-windsurf/package.nix
+new file mode 100644
+index 000000000000..52c2d5288ae3
+--- /dev/null
++++ b/pkgs/by-name/co/code-windsurf/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  callPackage,
++  pkgs,
++  ...
++}:
++let
++  # Define version and source information
++  version = "1.2.6";
++  sha256 = "sha256-rXHrArkwLUzxQTwKg3Y/Rf5FXlvnTunhR3vqLoWgLKo="; # Change variable name from sha256Hash to sha256
++in
++
++callPackage (pkgs.path + "/pkgs/applications/editors/vscode/generic.nix") {
++  pname = "code-windsurf";
++  version = version;
++  src = pkgs.fetchurl {
++    inherit sha256;
++    url = "https://windsurf-stable.codeiumdata.com/linux-x64/stable/d08b8ea13d580d24be204c76e5dd1651d7234cd2/Windsurf-linux-x64-${version}.tar.gz";
 +  };
-   jpagex = {
-     name = "Jérémy Pagé";
-     email = "contact@jeremypage.me";
++  sourceRoot = "Windsurf";
++  executableName = "windsurf";
++  commandLineArgs = "";
++  meta = with lib; {
++    description = "Windsurf - AI-powered code editor built on vscode";
++    longDescription = "The Windsurf Editor is built for the way AI is meant to work with humans. Everything you love in Codeium and more, with unmatched performance and a user experience that keeps you in the flow.";
++    homepage = "https://codeium.com/";
++    changelog = "https://codeium.com/changelog";
++    license = licenses.unfree;
++    platforms = [
++      "x86_64-linux"
++    ];
++    mainProgram = "windsurf";
++    maintainers = [ "joyanhui@qq.com" ];
++  };
++  updateScript = "";
++  longName = "Windsurf - Agentic IDE";
++  shortName = "windsurf";
++}

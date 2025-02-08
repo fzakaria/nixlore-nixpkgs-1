@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sftpgo: 2.6.4 -> 2.6.5
+Subject: [PATCH 1/1] texstudio: 4.8.5 -> 4.8.6
 Date: Sat, 08 Feb 2025 01:23:54 +0000
-Message-ID: <380254.patch.d46c14d61709@nixpkgs.nixlore.dev>
-In-Reply-To: <380254@nixpkgs.nixlore.dev>
-References: <380254@nixpkgs.nixlore.dev>
+Message-ID: <380255.patch.c9dfceb8c527@nixpkgs.nixlore.dev>
+In-Reply-To: <380255@nixpkgs.nixlore.dev>
+References: <380255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380254/commits/d46c14d61709ca827c98f19c5114b6f59820ed78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380255/commits/c9dfceb8c527bef89a8cab1338f417affc85c918
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sf/sftpgo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/texstudio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sf/sftpgo/package.nix b/pkgs/by-name/sf/sftpgo/package.nix
-index bc106eb0bb12..24c44beefa9e 100644
---- a/pkgs/by-name/sf/sftpgo/package.nix
-+++ b/pkgs/by-name/sf/sftpgo/package.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/applications/editors/texstudio/default.nix b/pkgs/applications/editors/texstudio/default.nix
+index f762378a7e4e..6cd7a2dbd78c 100644
+--- a/pkgs/applications/editors/texstudio/default.nix
++++ b/pkgs/applications/editors/texstudio/default.nix
+@@ -18,13 +18,13 @@
  
- buildGoModule rec {
-   pname = "sftpgo";
--  version = "2.6.4";
-+  version = "2.6.5";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "texstudio";
+-  version = "4.8.5";
++  version = "4.8.6";
  
    src = fetchFromGitHub {
-     owner = "drakkan";
-     repo = "sftpgo";
-     tag = "v${version}";
--    hash = "sha256-4TGbOoF6cpaqZ3Jh6cAI+Jyk5R35om6NnuMoNRS/LY4=";
-+    hash = "sha256-dxHEcdsdH7/9NQA5m5TwkabsUMUM+Jrp1AnEW/f/Lpw=";
+     owner = "texstudio-org";
+     repo = "texstudio";
+     rev = finalAttrs.version;
+-    hash = "sha256-/sxXtapR55+/pTljFl03DYlJa7dMZVNlPji4/a06yZI=";
++    hash = "sha256-PvxzG4VPhCmwc/Kh5g85fV/Mc7ih08pt/zUNBgldZiI=";
    };
  
--  vendorHash = "sha256-DYyRcV/QxWFgo+85iG4HW0Fp2+JM86nDQj6GpO3Z9eA=";
-+  vendorHash = "sha256-XSqReUYfqH/NOYnvjJQLbnD4fEJjps7i0fWtujdYqV4=";
- 
-   ldflags = [
-     "-s"
+   nativeBuildInputs = [

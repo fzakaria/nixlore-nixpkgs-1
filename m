@@ -1,41 +1,25 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "bartman" <bartman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_20/20]_gtk-frdp:_0-unstable-2024-07-03_=E2=86=92_0-unsta?= =?utf-8?q?ble-2024-12-23?=
-Date: Sat, 08 Feb 2025 22:00:32 +0000
-Message-ID: <380474.patch.7de60b8d1502@nixpkgs.nixlore.dev>
-In-Reply-To: <380474@nixpkgs.nixlore.dev>
-References: <380474@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vim-language-server
+Date: Sat, 08 Feb 2025 22:02:07 +0000
+Message-ID: <380470.c2645959393@nixpkgs.nixlore.dev>
+In-Reply-To: <380470@nixpkgs.nixlore.dev>
+References: <380470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380474/commits/7de60b8d1502ab4f137748bc7961e77953c6ee56
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380470#issuecomment-2645959393
+X-GitHub-Login: bartman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gtk-frdp/-/compare/6cfdc840159bb349310c3b81cd2df949f1522760...46ca0beb9b5bf8c9b245a596231016bcca9baf6b
----
- pkgs/by-name/gt/gtk-frdp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I was able to find the last built that worked on aarch64, using hydra.
 
-diff --git a/pkgs/by-name/gt/gtk-frdp/package.nix b/pkgs/by-name/gt/gtk-frdp/package.nix
-index b2956f1926aa..8c777b771985 100644
---- a/pkgs/by-name/gt/gtk-frdp/package.nix
-+++ b/pkgs/by-name/gt/gtk-frdp/package.nix
-@@ -16,14 +16,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gtk-frdp";
--  version = "0-unstable-2024-07-03";
-+  version = "0-unstable-2024-12-23";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "GNOME";
-     repo = pname;
--    rev = "6cfdc840159bb349310c3b81cd2df949f1522760";
--    sha256 = "Fth2kaZEy5pOvaHu10Mr/6awWuAeyQ1T9JbNL9Sl8fU=";
-+    rev = "46ca0beb9b5bf8c9b245a596231016bcca9baf6b";
-+    sha256 = "zRC3YVe2WwOmVzEDaJwsct3YQ4ZbvYTr2CTyRmfCXFY=";
-   };
- 
-   nativeBuildInputs = [
+https://hydra.nixos.org/build/286007433#tabs-details
+
+and I tried...
+
+```
+nix copy --from https://cache.nixos.org/ /nix/store/yzh4pl7rfbc6lmhhlfq3gxjcxyibw48z-vim-language-server-2.3.1
+```
+
+anyone reading this: do you know how I can modify my home.nix to use this version?

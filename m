@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komac: 2.10.0 -> 2.10.1
-Date: Sat, 08 Feb 2025 16:15:15 +0000
-Message-ID: <380120.merged.1739031315@nixpkgs.nixlore.dev>
-In-Reply-To: <380120@nixpkgs.nixlore.dev>
-References: <380120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackfire: 2.28.22 -> 2.28.23
+Date: Sat, 08 Feb 2025 16:15:45 +0000
+Message-ID: <380142.c2645814825@nixpkgs.nixlore.dev>
+In-Reply-To: <380142@nixpkgs.nixlore.dev>
+References: <380142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380120
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380142#issuecomment-2645814825
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba25db74826df523bb4505918a77c31658a8208f.
+@NixOS/nixpkgs-merge-bot merge

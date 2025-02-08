@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312: 3.12.8 -> 3.12.9; python313; 3.13.1 -> 3.13.2
-Date: Sat, 08 Feb 2025 00:37:33 +0000
-Message-ID: <379441.merged.1738975053@nixpkgs.nixlore.dev>
-In-Reply-To: <379441@nixpkgs.nixlore.dev>
-References: <379441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-ge-bin: remove uneeded changes
+Date: Sat, 08 Feb 2025 02:36:47 +0000
+Message-ID: <379467.c2644442901@nixpkgs.nixlore.dev>
+In-Reply-To: <379467@nixpkgs.nixlore.dev>
+References: <379467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379441
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379467#issuecomment-2644442901
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c5a2a21f21ff35906e7271e97c6539a74fc2207e.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2238

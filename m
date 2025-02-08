@@ -1,51 +1,43 @@
-From: "365tuwe" <365tuwe@users.noreply.github.com>
+From: "Uwe Schlifkowitz" <supertuwe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tera-cli: 0.4.0 -> 0.5.0
-Date: Sat, 08 Feb 2025 18:24:55 +0000
-Message-ID: <380420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tera-cli: 0.4.0 -> 0.5.0
+Date: Sat, 08 Feb 2025 18:24:56 +0000
+Message-ID: <380420.patch.a902b13ea02c@nixpkgs.nixlore.dev>
+In-Reply-To: <380420@nixpkgs.nixlore.dev>
+References: <380420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380420/commits/a902b13ea02cb370763687f4e935bd63a52075ee
 X-GitHub-Login: 365tuwe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update from 0.4.0 to 0.5.0
-
-Changelog: https://github.com/chevdor/tera-cli/compare/v0.4.0...v0.5.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/te/tera-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380420
-base-commit: 1c7d92f05ab75555b8cbb1297b4b121bbb750ae3
+diff --git a/pkgs/by-name/te/tera-cli/package.nix b/pkgs/by-name/te/tera-cli/package.nix
+index 2b9f6077c088..66429fa08504 100644
+--- a/pkgs/by-name/te/tera-cli/package.nix
++++ b/pkgs/by-name/te/tera-cli/package.nix
+@@ -5,17 +5,17 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "tera-cli";
+-  version = "0.4.0";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "chevdor";
+     repo = "tera-cli";
+     rev = "v${version}";
+-    hash = "sha256-mYFvqzSnTljzRbb9W4/hY7fOO35UF31P5M49JkM58R8=";
++    hash = "sha256-TN3zkxZC0Y9lev2wmvzwyLU+t4rNwut/dQILIA7+qbw=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-7UKdnq5xmkO95Sf9YR3LqS2RoUYGbvWqRYUXNQXfkf0=";
++  cargoHash = "sha256-+qf/MlifpVXzDpADJoTqxU40wDntcPu+bW7eq6/iubk=";
+ 
+   meta = with lib; {
+     description = "Command line utility to render templates from json|toml|yaml and ENV, using the tera templating engine";

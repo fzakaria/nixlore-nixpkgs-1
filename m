@@ -1,24 +1,24 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.lunar-calendar: fix usability
-Date: Fri, 07 Feb 2025 21:24:55 +0000
-Message-ID: <352896.rc1947215826@nixpkgs.nixlore.dev>
-In-Reply-To: <352896.rc1946231922@nixpkgs.nixlore.dev>
-References: <352896@nixpkgs.nixlore.dev> <352896.rc1946231922@nixpkgs.nixlore.dev>
+Subject: Re: sqlite: 3.48 will break some assumptions in the package definition
+Date: Sat, 08 Feb 2025 16:40:32 +0000
+Message-ID: <352802.c2645834978@nixpkgs.nixlore.dev>
+In-Reply-To: <352802@nixpkgs.nixlore.dev>
+References: <352802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352896#discussion_r1947215826
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352802#issuecomment-2645834978
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/extensionOverrides.nix b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
-> @@ -110,6 +114,35 @@ super: lib.trivial.pipe super [
->      ];
->    }))
->  
-> +  (patchExtension "lunarcal@ailin.nemui" (old: let
+Silly question about `3.49.0`: when I attempt to update to 3.49.0 it fails now with `nixpkgs`'s generic builder as: https://github.com/NixOS/nixpkgs/pull/373944#issuecomment-2645813426
 
-This extension was rejected when the author tried to bundle the dependency within the extension. I don't know more about how the situation ended up like this. On GNOME extensions guidelines, it is mentioned that it is okay if the extension installs the dependency via npm or alike after explicit user action. I think it may be a good thing to remind the upstream author of this.
+```
+       > Error: Unknown option --oldincludedir
+       > Try: 'configure --help' for options
+```
 
-About the source codes, the codes can still be inspected (both the external dependency and the extension itself) for security problems. It still sucks that there is no source code repo though.
+`nixpkgs` passes `--oldincludedir=` unconditionally to `./configure` for a long while: https://github.com/NixOS/nixpkgs/commit/def75f028240ce2d38ec8e0707cc886c8b7596a4#diff-d5ce1dbe37e35a5baa932aac914a2f1a32ac46267f9400f2fff393f31d4aa44bR36
+
+Looking at https://www.gnu.org/prep/standards/html_node/Directory-Variables.html it feels like it's something that predates `gcc` and it should be an alias to `--includedir=`. Looks like `cmake` also supports `CMAKE_INSTALL_OLDINCLUDEDIR`. Would `sqlite` add support for this flag as well?

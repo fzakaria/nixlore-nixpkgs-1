@@ -1,39 +1,39 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_megacmd_1.7.0_=E2=86=92_2.0.0?=
-Date: Sat, 08 Feb 2025 01:30:12 +0000
-Message-ID: <380258@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_giada_1.0.0_=E2=86=92_1.1.1?=
+Date: Sat, 08 Feb 2025 01:31:55 +0000
+Message-ID: <380259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380258
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380259
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Nixpkgs version
 
-- Unstable (25.05)
+Please select a version.
 
 ### Package name
 
-megacmd
+giada
 
 ### Upstream version
 
-2.0.0
+1.1.1
 
 ### Nixpkgs version
 
-1.7.0
+1.0.0
 
 ### Changelog
 
-_No response_
+https://github.com/monocasual/giada/blob/master/ChangeLog
 
 ### Notify maintainers
 
-@lunik1 
-@UlyssesZh 
+@kashw2
+
 ---
 
 **Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
@@ -47,12 +47,10 @@ _No response_
 
 ### Is this issue important to you?
 
-Unfortunately this is not going to be trivial, will collect my findings so far below.
-
 Add a :+1: [reaction] to [issues you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/380258
+GitHub: https://github.com/NixOS/nixpkgs/issues/380259
